@@ -16,5 +16,5 @@ export function extractModules(md:string): CourseModule[]{
 }
 export function extractFlashcards(md:string){
   const rows = Array.from(md.matchAll(/^\|\s*([^|]+)\s*\|\s*([^|]+)\s*\|\s*([^|]+)\s*\|$/gm));
-  return rows.map((m,i)=>({id:`card-${i}`,front:m[1].trim(),pronunciation:m[2].trim(),back:m[3].trim()})).filter(c=>!/(almanca|okunuş|türkçe|---)/i.test(`${c.front}${c.back}`));
+  return rows.map((m,i)=>({id:`card-${i}`,front:m[1].trim(),pronunciation:m[2].trim(),back:m[3].trim()})).filter(c=>!/(almanca|okunuş|türkçe|harf|adı|açıklama|---)/i.test(`${c.front}${c.pronunciation}${c.back}`));
 }
