@@ -1,0 +1,190 @@
+// ── Core content model ────────────────────────────────────────────────
+// Course → Module → Lesson → Block(s). Mirrors Bölüm 8 of the source pack.
+
+export type Article = 'der' | 'die' | 'das';
+
+export interface Course {
+  id: string;
+  level: 'A1';
+  title: string;
+  modules: Module[];
+}
+
+export interface Module {
+  id: string; // "m01"
+  order: number;
+  title: string; // Türkçe başlık
+  titleDe: string; // Begrüßung & Vorstellung
+  goal: string; // ⭐ CAN-DO (TR)
+  icon: string; // lucide ikon adı
+  lessons: Lesson[];
+  test: Quiz; // modül sonu testi
+}
+
+export interface Lesson {
+  id: string; // "m01-l1"
+  order: number;
+  title: string;
+  canDo: string; // 🎯 mikro-hedef (TR)
+  blocks: Block[];
+  estMinutes: number;
+}
+
+export type Block =
+  | VocabBlock
+  | GrammarBlock
+  | DialogueBlock
+  | ReadingBlock
+  | ExerciseBlock
+  | CultureNote
+  | FlashcardBlock
+  | TaskBlock;
+
+export interface VocabItem {
+  de: string;
+  tr: string;
+  pron?: string;
+  article?: Article;
+  plural?: string;
+  example?: { de: string; tr: string };
+}
+export interface VocabBlock {
+  type: 'vocab';
+  title?: string;
+  items: VocabItem[];
+}
+
+export interface GrammarTable {
+  headers: string[];
+  rows: string[][];
+}
+export interface GrammarBlock {
+  type: 'grammar';
+  title: string;
+  explanationMd: string; // TR markdown (basit)
+  tables?: GrammarTable[];
+  examples: { de: string; tr: string }[];
+  pitfalls?: string[]; // ⚠️ sık hatalar
+}
+
+export interface DialogueLine {
+  speaker: string;
+  de: string;
+  tr: string;
+}
+export interface DialogueBlock {
+  type: 'dialogue';
+  situation?: string;
+  register?: 'formell' | 'informell';
+  lines: DialogueLine[];
+}
+
+export interface ReadingBlock {
+  type: 'reading';
+  title?: string;
+  textDe: string;
+  textTr?: string;
+  questions: { q: string; a: string }[];
+}
+
+export interface CultureNote {
+  type: 'culture';
+  title: string;
+  bodyMd: string;
+  austria: true; // 🇦🇹
+}
+
+export interface FlashcardBlock {
+  type: 'flashcards';
+  cards: { front: string; back: string }[];
+}
+
+export interface TaskBlock {
+  type: 'task';
+  instruction: string; // 🎯 mini görev
+}
+
+// ── Exercise engine ───────────────────────────────────────────────────
+export type Exercise =
+  | FillBlank
+  | MultipleChoice
+  | Matching
+  | Translation
+  | WordOrder
+  | DialogueComplete
+  | TrueFalse
+  | Dictation;
+
+export type ExerciseKind = Exercise['kind'];
+
+export interface FillBlank {
+  kind: 'fill';
+  promptMd: string; // boşluk "___" ile işaretli
+  blanks: { answer: string; alts?: string[] }[];
+  hint?: string;
+  explanation?: string;
+}
+export interface MultipleChoice {
+  kind: 'mc';
+  promptMd: string;
+  options: string[];
+  correctIndex: number;
+  explanation?: string;
+}
+export interface Matching {
+  kind: 'match';
+  promptMd?: string;
+  pairs: { left: string; right: string }[]; // DE ↔ TR
+}
+export interface Translation {
+  kind: 'translate';
+  direction: 'tr-de' | 'de-tr';
+  prompt: string;
+  answer: string;
+  alts?: string[];
+  hint?: string;
+}
+export interface WordOrder {
+  kind: 'order';
+  promptMd?: string;
+  words: string[];
+  answer: string;
+}
+export interface DialogueComplete {
+  kind: 'dialogue-complete';
+  promptMd?: string;
+  lines: (DialogueLine | { blank: true; answer: string; alts?: string[]; tr?: string })[];
+}
+export interface TrueFalse {
+  kind: 'tf';
+  textDe?: string;
+  statement: string;
+  answer: boolean;
+  explanation?: string;
+}
+export interface Dictation {
+  kind: 'dictation';
+  audioText: string; // TTS okur
+  answer: string;
+  tr?: string;
+}
+
+export interface ExerciseBlock {
+  type: 'exercise';
+  title?: string;
+  items: Exercise[];
+}
+
+export interface Quiz {
+  id: string;
+  title: string;
+  items: Exercise[];
+  passScore: number; // yüzde
+}
+
+// Helper: is a dialogue line a "blank" slot?
+export function isBlankLine(
+  l: DialogueComplete['lines'][number],
+): l is { blank: true; answer: string; alts?: string[]; tr?: string } {
+  return (l as { blank?: boolean }).blank === true;
+}

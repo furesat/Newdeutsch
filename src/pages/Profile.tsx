@@ -1,0 +1,120 @@
+import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { Settings as SettingsIcon, Flame, Zap, BookMarked, CheckCircle2, Target } from 'lucide-react';
+import { useStore } from '@/store/useStore';
+import { COURSE } from '@/content/course';
+import { ACHIEVEMENTS, levelInfo } from '@/lib/gamification';
+import { PageHeader } from '@/components/Layout';
+import { Card } from '@/components/ui/primitives';
+import { Icon } from '@/components/ui/Icon';
+import { todayStr, cn } from '@/lib/utils';
+
+export default function Profile() {
+  const progress = useStore((s) => s.progress);
+  const lvl = levelInfo(progress.xp);
+
+  const totalLessons = useMemo(() => COURSE.modules.reduce((n, m) => n + m.lessons.length, 0), []);
+  const doneLessons = Object.values(progress.completedLessons).filter(Boolean).length;
+  const accuracy = progress.exercisesAnswered
+    ? Math.round((progress.exercisesCorrect / progress.exercisesAnswered) * 100)
+    : 0;
+
+  const calendar = useMemo(() => {
+    const active = new Set(progress.activeDates);
+    const days: { date: string; active: boolean; isToday: boolean }[] = [];
+    const today = todayStr();
+    for (let i = 34; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const s = d.toISOString().slice(0, 10);
+      days.push({ date: s, active: active.has(s), isToday: s === today });
+    }
+    return days;
+  }, [progress.activeDates]);
+
+  const stats = [
+    { icon: Flame, label: 'Seri', value: `${progress.streakDays} gün`, cls: 'text-warn' },
+    { icon: Zap, label: 'XP', value: String(progress.xp), cls: 'text-primary' },
+    { icon: BookMarked, label: 'Kelime', value: String(progress.wordsLearned), cls: 'text-info' },
+    { icon: CheckCircle2, label: 'Ders', value: `${doneLessons}/${totalLessons}`, cls: 'text-teal' },
+    { icon: Target, label: 'Doğruluk', value: `%${accuracy}`, cls: 'text-die' },
+  ];
+
+  return (
+    <div className="px-4 pb-4 pt-5">
+      <PageHeader
+        title="Profil"
+        subtitle={`Seviye ${lvl.level} · Avusturya yolculuğu`}
+        right={
+          <Link to="/settings" aria-label="Ayarlar" className="rounded-full p-2 text-muted hover:bg-surface-2">
+            <SettingsIcon size={22} />
+          </Link>
+        }
+      />
+
+      {/* Level card */}
+      <Card className="mb-4 bg-gradient-to-br from-primary/10 to-surface">
+        <div className="mb-2 flex items-center justify-between">
+          <span className="font-bold">Seviye {lvl.level}</span>
+          <span className="text-sm text-muted">{lvl.intoLevel}/{lvl.needed} XP</span>
+        </div>
+        <div className="h-2.5 w-full overflow-hidden rounded-full bg-surface-2">
+          <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${lvl.pct}%` }} />
+        </div>
+      </Card>
+
+      {/* Stats grid */}
+      <div className="mb-5 grid grid-cols-3 gap-2">
+        {stats.map((s) => (
+          <Card key={s.label} className="p-3 text-center">
+            <s.icon size={20} className={cn('mx-auto', s.cls)} />
+            <p className="mt-1 text-lg font-extrabold">{s.value}</p>
+            <p className="text-xs text-muted">{s.label}</p>
+          </Card>
+        ))}
+      </div>
+
+      {/* Streak calendar */}
+      <section className="mb-5">
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Çalışma Takvimi</h2>
+        <Card>
+          <div className="grid grid-cols-7 gap-1.5">
+            {calendar.map((d) => (
+              <div
+                key={d.date}
+                title={d.date}
+                className={cn(
+                  'aspect-square rounded-md',
+                  d.active ? 'bg-teal' : 'bg-surface-2',
+                  d.isToday && 'ring-2 ring-primary',
+                )}
+              />
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-muted">Son 5 hafta · yeşil = çalıştığın günler</p>
+        </Card>
+      </section>
+
+      {/* Achievements */}
+      <section>
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Rozetler</h2>
+        <div className="grid grid-cols-2 gap-2">
+          {ACHIEVEMENTS.map((a) => {
+            const earned = progress.achievements.includes(a.id);
+            return (
+              <Card key={a.id} className={cn('flex items-center gap-3', !earned && 'opacity-50')}>
+                <div className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-xl', earned ? 'bg-primary-soft text-primary' : 'bg-surface-2 text-muted')}>
+                  <Icon name={a.icon} size={22} />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold">{a.title}</p>
+                  <p className="truncate text-xs text-muted">{a.desc}</p>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}

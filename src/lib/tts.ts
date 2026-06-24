@@ -1,0 +1,111 @@
+// Web Speech API ile Almanca telaffuz (TTS) ve opsiyonel konuşma tanıma.
+
+let voicesCache: SpeechSynthesisVoice[] = [];
+
+function loadVoices(): SpeechSynthesisVoice[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  if (voicesCache.length) return voicesCache;
+  voicesCache = window.speechSynthesis.getVoices();
+  return voicesCache;
+}
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => {
+    voicesCache = window.speechSynthesis.getVoices();
+  };
+}
+
+export function ttsSupported(): boolean {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+}
+
+function pickVoice(preferred: 'de-AT' | 'de-DE'): SpeechSynthesisVoice | undefined {
+  const voices = loadVoices();
+  return (
+    voices.find((v) => v.lang === preferred) ||
+    voices.find((v) => v.lang?.toLowerCase().startsWith('de-at')) ||
+    voices.find((v) => v.lang?.toLowerCase().startsWith('de')) ||
+    undefined
+  );
+}
+
+export interface SpeakOpts {
+  rate?: number;
+  accent?: 'de-AT' | 'de-DE';
+  onEnd?: () => void;
+}
+
+export function speak(text: string, opts: SpeakOpts = {}): void {
+  if (!ttsSupported() || !text) {
+    opts.onEnd?.();
+    return;
+  }
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const accent = opts.accent ?? 'de-AT';
+  const voice = pickVoice(accent);
+  if (voice) u.voice = voice;
+  u.lang = voice?.lang ?? accent;
+  u.rate = opts.rate ?? 0.9;
+  u.pitch = 1;
+  if (opts.onEnd) u.onend = opts.onEnd;
+  synth.speak(u);
+}
+
+export function stopSpeaking(): void {
+  if (ttsSupported()) window.speechSynthesis.cancel();
+}
+
+// ── Speech recognition (opsiyonel) ────────────────────────────────────
+type SpeechRecognitionCtor = new () => {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  continuous: boolean;
+  start: () => void;
+  stop: () => void;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((e: unknown) => void) | null;
+  onend: (() => void) | null;
+};
+
+export function recognitionSupported(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
+  );
+}
+
+export function listenOnce(
+  onResult: (text: string) => void,
+  onError?: () => void,
+  accent: 'de-AT' | 'de-DE' = 'de-AT',
+): () => void {
+  if (!recognitionSupported()) {
+    onError?.();
+    return () => {};
+  }
+  const Ctor = (window as unknown as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor })
+    .SpeechRecognition ?? (window as unknown as { webkitSpeechRecognition?: SpeechRecognitionCtor }).webkitSpeechRecognition;
+  if (!Ctor) {
+    onError?.();
+    return () => {};
+  }
+  const rec = new Ctor();
+  rec.lang = accent;
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  rec.continuous = false;
+  rec.onresult = (e) => {
+    const t = e.results?.[0]?.[0]?.transcript ?? '';
+    onResult(t);
+  };
+  rec.onerror = () => onError?.();
+  try {
+    rec.start();
+  } catch {
+    onError?.();
+  }
+  return () => rec.stop();
+}

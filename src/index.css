@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 247 248 250; /* #F7F8FA */
+    --surface: 255 255 255;
+    --surface-2: 247 248 250;
+    --border: 226 228 233;
+    --text: 26 26 46; /* #1A1A2E */
+    --muted: 100 105 122;
+    --primary-soft: 252 230 232;
+  }
+
+  .dark {
+    --bg: 21 21 31; /* #15151F */
+    --surface: 30 30 42; /* #1E1E2A */
+    --surface-2: 37 37 52;
+    --border: 48 48 66;
+    --text: 236 236 245; /* #ECECF5 */
+    --muted: 156 160 178;
+    --primary-soft: 58 33 38;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    font-size: calc(16px * var(--font-scale, 1));
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  /* Visible focus ring for keyboard users */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+    --tw-ring-offset-color: rgb(var(--bg));
+  }
+
+  ::selection {
+    background: #e6394633;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-surface shadow-soft;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold
+      transition-all duration-150 active:scale-[0.97] disabled:opacity-50
+      disabled:pointer-events-none select-none;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-fg shadow-soft hover:brightness-105;
+  }
+  .btn-secondary {
+    @apply btn border border-border bg-surface text-text hover:bg-surface-2;
+  }
+  .btn-ghost {
+    @apply btn text-text hover:bg-surface-2;
+  }
+  .btn-lg {
+    @apply h-12 px-6 text-base;
+  }
+  .btn-md {
+    @apply h-11 px-5 text-sm;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-border bg-surface px-4 py-3 text-text
+      placeholder:text-muted focus:border-primary focus:outline-none;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

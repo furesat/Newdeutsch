@@ -1,0 +1,166 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { RotateCcw, PartyPopper } from 'lucide-react';
+import type { SrsCard } from '@/types/progress';
+import { getDueCards, updateCard, countAllCards } from '@/lib/db';
+import { scheduleCard, type SrsRating } from '@/lib/srs';
+import { PageHeader } from '@/components/Layout';
+import { Button, EmptyState, ProgressBar, Skeleton } from '@/components/ui/primitives';
+import { SpeakButton } from '@/components/ui/SpeakButton';
+import { useStore } from '@/store/useStore';
+import { cn } from '@/lib/utils';
+
+const RATINGS: { key: SrsRating; label: string; cls: string }[] = [
+  { key: 'again', label: 'Tekrar', cls: 'bg-danger/15 text-danger border-danger/40' },
+  { key: 'hard', label: 'Zor', cls: 'bg-warn/15 text-warn border-warn/40' },
+  { key: 'good', label: 'İyi', cls: 'bg-info/15 text-info border-info/40' },
+  { key: 'easy', label: 'Kolay', cls: 'bg-teal/15 text-teal border-teal/40' },
+];
+
+export default function Review() {
+  const [queue, setQueue] = useState<SrsCard[] | null>(null);
+  const [idx, setIdx] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const [reviewed, setReviewed] = useState(0);
+  const [totalCards, setTotalCards] = useState(0);
+  const addXp = useStore((s) => s.addXp);
+  const markActive = useStore((s) => s.markActiveToday);
+
+  useEffect(() => {
+    void (async () => {
+      const [due, total] = await Promise.all([getDueCards(), countAllCards()]);
+      setQueue(due);
+      setTotalCards(total);
+    })();
+  }, []);
+
+  if (queue === null) {
+    return (
+      <div className="space-y-4 px-4 pt-7">
+        <PageHeader title="Kelime Tekrarı" />
+        <Skeleton className="h-56 w-full" />
+        <Skeleton className="h-12 w-full" />
+      </div>
+    );
+  }
+
+  if (queue.length === 0) {
+    return (
+      <div className="px-4 pt-7">
+        <PageHeader title="Kelime Tekrarı" />
+        <div className="mt-6">
+          <EmptyState
+            icon="🎉"
+            title="Bugün tekrar edilecek kart yok"
+            desc={
+              totalCards === 0
+                ? 'Bir ders tamamla; öğrendiğin kelimeler otomatik olarak tekrar havuzuna eklenir.'
+                : 'Harika! Tüm kartların güncel. Yarın yeni kartlar seni bekliyor.'
+            }
+            action={
+              <Link to={totalCards === 0 ? '/curriculum' : '/'} className="btn-primary btn-md">
+                {totalCards === 0 ? 'Derslere başla' : 'Ana sayfaya dön'}
+              </Link>
+            }
+          />
+        </div>
+      </div>
+    );
+  }
+
+  const done = idx >= queue.length;
+  if (done) {
+    return (
+      <div className="grid min-h-[70dvh] place-items-center px-4">
+        <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="space-y-5 text-center">
+          <PartyPopper size={56} className="mx-auto text-primary" />
+          <div>
+            <h2 className="text-2xl font-extrabold">Tekrar tamamlandı!</h2>
+            <p className="mt-1 text-muted">{reviewed} kart gözden geçirdin · +{reviewed * 2} XP</p>
+          </div>
+          <Link to="/" className="btn-primary btn-lg inline-flex">Ana sayfaya dön</Link>
+        </motion.div>
+      </div>
+    );
+  }
+
+  const card = queue[idx];
+
+  async function rate(rating: SrsRating) {
+    const sched = scheduleCard(card, rating);
+    await updateCard({ ...card, ...sched });
+    if (reviewed === 0) markActive();
+    addXp(2);
+    setReviewed((r) => r + 1);
+    setFlipped(false);
+    setIdx((i) => i + 1);
+  }
+
+  const progress = (idx / queue.length) * 100;
+
+  return (
+    <div className="flex min-h-[calc(100dvh-5rem)] flex-col px-4 pt-7">
+      <PageHeader title="Kelime Tekrarı" subtitle={`${idx + 1} / ${queue.length} kart`} />
+      <ProgressBar value={progress} className="mb-5" />
+
+      <div className="flex flex-1 flex-col justify-center">
+        <button
+          type="button"
+          onClick={() => setFlipped((f) => !f)}
+          className="relative mx-auto h-64 w-full max-w-sm [perspective:1200px]"
+          aria-label="Kartı çevir"
+        >
+          <motion.div
+            className="relative h-full w-full [transform-style:preserve-3d]"
+            animate={{ rotateY: flipped ? 180 : 0 }}
+            transition={{ duration: 0.45 }}
+          >
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-surface p-6 text-center shadow-soft [backface-visibility:hidden]">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted">Türkçe</span>
+              <span className="text-2xl font-bold">{card.front}</span>
+              <span className="mt-2 flex items-center gap-1 text-xs text-muted">
+                <RotateCcw size={13} /> Cevabı görmek için dokun
+              </span>
+            </div>
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-primary/40 bg-primary-soft p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
+              <span className="text-xs font-semibold uppercase tracking-wide text-primary">Almanca</span>
+              <span className="text-2xl font-bold">{card.back}</span>
+              {card.pron && <span className="text-sm text-muted">[{card.pron}]</span>}
+              <SpeakButton text={card.back.replace(/\[.*?\]/g, '')} size={26} />
+            </div>
+          </motion.div>
+        </button>
+      </div>
+
+      <div className="pb-6 pt-5">
+        <AnimatePresence mode="wait">
+          {flipped ? (
+            <motion.div
+              key="ratings"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="grid grid-cols-4 gap-2"
+            >
+              {RATINGS.map((r) => (
+                <button
+                  key={r.key}
+                  type="button"
+                  onClick={() => rate(r.key)}
+                  className={cn('rounded-xl border py-3 text-sm font-bold transition-transform active:scale-95', r.cls)}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </motion.div>
+          ) : (
+            <Button key="show" full size="lg" onClick={() => setFlipped(true)}>
+              Cevabı göster
+            </Button>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
