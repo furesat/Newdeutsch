@@ -1,0 +1,30 @@
+'use client';
+import { useEffect, useMemo, useState } from 'react';
+import { BookOpen, Brain, CloudOff, GraduationCap, Languages, Mic, Search, Sparkles, Trophy, Wifi } from 'lucide-react';
+import { Markdown } from '@/components/Markdown';
+import { extractModules, parseSections } from '@/lib/course';
+import { isSupabaseReady, supabase } from '@/lib/supabase';
+
+type Progress = { completed:string[]; notes:Record<string,string>; streak:number };
+const empty:Progress={completed:[],notes:{},streak:0};
+const storageKey='newdeutsch:a1-progress';
+
+export default function Home(){
+  const [md,setMd]=useState(''); const [query,setQuery]=useState(''); const [active,setActive]=useState(''); const [progress,setProgress]=useState<Progress>(empty); const [online,setOnline]=useState(true);
+  useEffect(()=>{fetch('/content/a1-almanca-egitim-paketi.md').then(r=>r.text()).then(setMd); setOnline(navigator.onLine); const on=()=>setOnline(navigator.onLine); addEventListener('online',on); addEventListener('offline',on); const cached=localStorage.getItem(storageKey); if(cached) setProgress(JSON.parse(cached)); return()=>{removeEventListener('online',on);removeEventListener('offline',on)}} ,[]);
+  const sections=useMemo(()=>parseSections(md),[md]); const modules=useMemo(()=>extractModules(md),[md]); const current=useMemo(()=>sections.find(s=>s.id===active)||sections[0],[sections,active]);
+  const filtered=useMemo(()=>sections.filter(s=>(s.title+s.content).toLowerCase().includes(query.toLowerCase())).slice(0,80),[sections,query]);
+  useEffect(()=>{if(sections[0]&&!active)setActive(sections[0].id)},[sections,active]);
+  async function save(next:Progress){setProgress(next); localStorage.setItem(storageKey,JSON.stringify(next)); if(isSupabaseReady&&supabase&&online){try{await supabase.from('learning_progress').upsert({id:'local-demo',payload:next,updated_at:new Date().toISOString()})}catch{}}}
+  const pct=modules.length?Math.round(progress.completed.length/modules.length*100):0;
+  return <main className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,#312e81,transparent_32%),radial-gradient(circle_at_top_right,#065f46,transparent_30%),#080b14]">
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#080b14]/75 backdrop-blur-xl"><div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4"><div className="flex items-center gap-3"><div className="rounded-2xl bg-violet-500 p-2 shadow-glow"><Languages/></div><div><h1 className="text-xl font-black">NewDeutsch Quantum Campus</h1><p className="text-xs text-indigo-200">A1/A2 hazır · B1/B2/C1 ölçeklenebilir · Markdown kaynak sadakati</p></div></div><div className="flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-sm">{online?<Wifi className="h-4 w-4 text-mint"/>:<CloudOff className="h-4 w-4 text-amber-300"/>}{isSupabaseReady?'Supabase senkron':'Offline-first mod'}</div></div></header>
+    <section className="mx-auto grid max-w-7xl gap-5 px-5 py-8 lg:grid-cols-[340px_1fr]">
+      <aside className="space-y-4"><div className="glass rounded-3xl p-5"><p className="mb-2 text-sm text-indigo-200">Öğrenme ilerlemesi</p><div className="h-3 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-mint to-violet-400" style={{width:`${pct}%`}}/></div><div className="mt-3 flex justify-between text-sm"><span>{pct}% tamamlandı</span><span>{progress.completed.length}/{modules.length} modül</span></div></div>
+      <div className="glass rounded-3xl p-4"><div className="mb-3 flex items-center gap-2"><Search className="h-4 w-4"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ders, kelime, Avusturya notu ara..." className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"/></div><div className="max-h-[52vh] space-y-2 overflow-auto pr-1">{filtered.map(s=><button key={s.id} onClick={()=>setActive(s.id)} className={`w-full rounded-2xl px-3 py-2 text-left text-sm transition ${active===s.id?'bg-violet-500 text-white':'bg-white/5 hover:bg-white/10'}`}><span className="text-xs opacity-70">H{s.level}</span> {s.title}</button>)}</div></div></aside>
+      <div className="space-y-5"><section className="grid gap-4 md:grid-cols-4">{[['Akıllı Ders',BookOpen],['Telaffuz Lab',Mic],['Sınav Modu',Trophy],['AI Hazırlık',Brain]].map(([t,I])=>{const Icon=I as typeof BookOpen;return <div key={t as string} className="glass rounded-3xl p-4"><Icon className="mb-3 text-mint"/><b>{t as string}</b><p className="mt-1 text-xs text-slate-300">Kaynak belge kuralları korunarak interaktif çalışma.</p></div>})}</section>
+      <section className="glass rounded-3xl p-5"><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm uppercase tracking-[.3em] text-mint">Canlı Müfredat</p><h2 className="text-3xl font-black">{current?.title}</h2></div><button onClick={()=>save({...progress,completed:progress.completed.includes(current?.id||'')?progress.completed:progress.completed.concat(current?.id||'')})} className="rounded-full bg-mint px-5 py-3 font-bold text-ink"><Sparkles className="mr-2 inline h-4 w-4"/>Tamamlandı</button></div>{current?<Markdown text={current.content}/>:<p>Yükleniyor...</p>}</section>
+      <section className="grid gap-4 md:grid-cols-2"><div className="glass rounded-3xl p-5"><h3 className="mb-3 flex items-center gap-2 text-xl font-black"><GraduationCap/> Seviye Mimarisi</h3><p className="text-slate-300">A1/A2 içeriği bu kaynak belgeyle başlar. Veri modeli modül, bölüm ve ilerleme temelli olduğu için B1, B2 ve C1 paketleri aynı yapıya eklenebilir.</p></div><div className="glass rounded-3xl p-5"><h3 className="mb-3 text-xl font-black">Kişisel not</h3><textarea value={progress.notes[current?.id||'']||''} onChange={e=>save({...progress,notes:{...progress.notes,[current?.id||'']:e.target.value}})} className="min-h-32 w-full rounded-2xl border border-white/10 bg-black/20 p-3 outline-none" placeholder="Bu ders için kendi örnek cümleni yaz..."/></div></section></div>
+    </section>
+  </main>
+}
