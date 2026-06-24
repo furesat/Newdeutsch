@@ -51,9 +51,11 @@ src/
 
 İçerik tamamen `src/content/` altındaki tipli TS dosyalarındadır. Bir modülü düzenlemek için `src/content/modules/mXX.ts` dosyasını aç; `Module` tipine (bkz. `src/types/content.ts`) uygun şekilde kelime/dil bilgisi/diyalog/alıştırma/test ekle. Yeni modül eklersen `src/content/course.ts` içindeki `COURSE.modules` dizisine dahil et. Kaynak müfredat: `A1 Almanca Egitim Paketi.md`.
 
-## 🌐 Deploy (Netlify)
+## 🌐 Deploy
 
-Repo `netlify.toml` ile gelir (build: `npm run build`, publish: `dist`, SPA redirect kuralı dahil). Netlify'a bağla ve dağıt — başka yapılandırma gerekmez.
+**Vercel (önerilen):** Repo `vercel.json` ile gelir — framework `vite`, build `npm run build`, çıktı `dist`, ve SPA için rewrite kuralı (statik dosyalar/`assets` hariç tüm yollar `index.html`'e gider). Vercel'e bağla ve dağıt; başka yapılandırma gerekmez.
+
+**Netlify (alternatif):** Repo ayrıca `netlify.toml` içerir (aynı build + SPA redirect).
 
 ---
 
