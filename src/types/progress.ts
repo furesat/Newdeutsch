@@ -24,6 +24,7 @@ export interface Progress {
   wordsLearned: number;
   exercisesAnswered: number;
   exercisesCorrect: number;
+  canDo: Record<string, boolean>; // ⭐ A1 bitirme öz-değerlendirmesi
 }
 
 export interface Settings {
@@ -50,6 +51,7 @@ export const defaultProgress: Progress = {
   wordsLearned: 0,
   exercisesAnswered: 0,
   exercisesCorrect: 0,
+  canDo: {},
 };
 
 export const defaultSettings: Settings = {

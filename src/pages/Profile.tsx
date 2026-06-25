@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Settings as SettingsIcon, Flame, Zap, BookMarked, CheckCircle2, Target } from 'lucide-react';
+import { Settings as SettingsIcon, Flame, Zap, BookMarked, CheckCircle2, Target, Check } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { COURSE } from '@/content/course';
+import { CAN_DO } from '@/content/cando';
 import { ACHIEVEMENTS, levelInfo } from '@/lib/gamification';
 import { PageHeader } from '@/components/Layout';
 import { Card } from '@/components/ui/primitives';
@@ -11,7 +12,9 @@ import { todayStr, cn } from '@/lib/utils';
 
 export default function Profile() {
   const progress = useStore((s) => s.progress);
+  const toggleCanDo = useStore((s) => s.toggleCanDo);
   const lvl = levelInfo(progress.xp);
+  const canDoDone = CAN_DO.filter((c) => progress.canDo[c.id]).length;
 
   const totalLessons = useMemo(() => COURSE.modules.reduce((n, m) => n + m.lessons.length, 0), []);
   const doneLessons = Object.values(progress.completedLessons).filter(Boolean).length;
@@ -114,6 +117,45 @@ export default function Profile() {
             );
           })}
         </div>
+      </section>
+
+      {/* A1 Can-Do checklist */}
+      <section className="mt-5">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-sm font-bold uppercase tracking-wide text-muted">⭐ A1 Bitirme — Can-Do</h2>
+          <span className="text-xs font-semibold text-muted">{canDoDone}/{CAN_DO.length}</span>
+        </div>
+        <Card className="space-y-1.5 p-3">
+          <p className="px-1 pb-1 text-xs text-muted">
+            Yapabildiklerini işaretle. Hepsini tamamlayınca A1’i bitirdin demektir! 🎉
+          </p>
+          {CAN_DO.map((c) => {
+            const done = !!progress.canDo[c.id];
+            return (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => toggleCanDo(c.id, CAN_DO.length)}
+                className={cn(
+                  'flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors',
+                  done ? 'border-teal/50 bg-teal/10' : 'border-border bg-surface hover:bg-surface-2',
+                )}
+              >
+                <span
+                  className={cn(
+                    'mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border',
+                    done ? 'border-teal bg-teal text-white' : 'border-border',
+                  )}
+                >
+                  {done && <Check size={14} />}
+                </span>
+                <span className={cn('flex-1', done && 'text-teal')}>
+                  {c.label} <span className="text-xs text-muted">({c.moduleRef})</span>
+                </span>
+              </button>
+            );
+          })}
+        </Card>
       </section>
     </div>
   );

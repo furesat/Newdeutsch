@@ -38,6 +38,7 @@ export type Block =
   | ExerciseBlock
   | CultureNote
   | FlashcardBlock
+  | SpeakingBlock
   | TaskBlock;
 
 export interface VocabItem {
@@ -102,6 +103,14 @@ export interface FlashcardBlock {
 export interface TaskBlock {
   type: 'task';
   instruction: string; // 🎯 mini görev
+}
+
+// 🗣️ Konuşma alıştırması: yönerge + TTS ile dinlenebilir model cümleler,
+// destekleniyorsa mikrofonla pratik (SpeakingBlockView içinde).
+export interface SpeakingBlock {
+  type: 'speaking';
+  prompt: string; // TR yönerge
+  modelPhrases: string[]; // örnek DE cümleler
 }
 
 // ── Exercise engine ───────────────────────────────────────────────────

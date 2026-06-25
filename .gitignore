@@ -9,3 +9,6 @@ dist-ssr
 coverage
 *.log
 .vite
+
+# TS build cache
+*.tsbuildinfo

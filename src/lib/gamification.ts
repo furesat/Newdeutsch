@@ -51,6 +51,14 @@ export const ACHIEVEMENTS: Achievement[] = [
     icon: 'Sparkles',
     check: (p) => p.xp >= 500,
   },
+  {
+    id: 'a1-complete',
+    title: 'A1 Tamamlandı! 🇦🇹',
+    desc: 'Tüm Can-Do hedeflerini işaretledin.',
+    icon: 'Award',
+    // Manuel verilir (Can-Do listesi tamamlanınca); otomatik kontrol etmez.
+    check: () => false,
+  },
 ];
 
 export function newlyEarned(p: Progress): string[] {
