@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Volume2, Mic, X, ArrowRight, Check } from 'lucide-react';
@@ -278,8 +278,13 @@ function SpeakItem({
   const [heard, setHeard] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
   const [revealed, setRevealed] = useState(false);
+  const stopRecRef = useRef<(() => void) | null>(null);
   const supported = recognitionSupported();
   const matched = heard ? checkAnswer(heard, item.model, [item.model]) : false;
+
+  // Stop any active recognition on unmount so the mic indicator/listener
+  // doesn't linger after navigating away.
+  useEffect(() => () => stopRecRef.current?.(), []);
 
   return (
     <div className="space-y-3">
@@ -290,14 +295,19 @@ function SpeakItem({
           <button
             type="button"
             onClick={() => {
+              stopRecRef.current?.();
               setListening(true);
               setHeard(null);
-              listenOnce(
+              stopRecRef.current = listenOnce(
                 (t) => {
                   setHeard(t);
                   setListening(false);
+                  stopRecRef.current = null;
                 },
-                () => setListening(false),
+                () => {
+                  setListening(false);
+                  stopRecRef.current = null;
+                },
                 accent,
               );
             }}

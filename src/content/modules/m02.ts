@@ -151,7 +151,7 @@ export const m02: Module = {
           situation: 'Yaş & meslek',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wie alt bist du, Elif?', tr: 'Kaç yaşındasın, Elif?' },
+            { speaker: 'A', de: 'Wie alt bist du, Gülben?', tr: 'Kaç yaşındasın, Gülben?' },
             { speaker: 'B', de: 'Ich bin vierundzwanzig.', tr: '24 yaşındayım.' },
             { speaker: 'A', de: 'Und was machst du beruflich?', tr: 'Ne iş yapıyorsun?' },
             { speaker: 'B', de: 'Ich arbeite in der IT und ich bin Content Creatorin.', tr: 'BT’de çalışıyorum ve içerik üreticisiyim.' },
@@ -246,8 +246,8 @@ export const m02: Module = {
           type: 'reading',
           title: 'Okuma (form)',
           textDe:
-            'Vorname: Elif · Nachname: Yılmaz · Geburtsdatum: 12.05.2001 · Staatsangehörigkeit: türkisch · Adresse: Hauptstraße 5, 1010 Wien · E-Mail: elif@mail.com',
-          textTr: 'Ad: Elif · Soyad: Yılmaz · Doğum tarihi: 12.05.2001 · Uyruk: Türk · Adres: Hauptstraße 5, 1010 Viyana · E-posta: elif@mail.com',
+            'Vorname: Gülben · Nachname: Yılmaz · Geburtsdatum: 12.05.2001 · Staatsangehörigkeit: türkisch · Adresse: Hauptstraße 5, 1010 Wien · E-Mail: elif@mail.com',
+          textTr: 'Ad: Gülben · Soyad: Yılmaz · Doğum tarihi: 12.05.2001 · Uyruk: Türk · Adres: Hauptstraße 5, 1010 Viyana · E-posta: elif@mail.com',
           questions: [
             { q: 'Wie ist die PLZ?', a: '1010.' },
             { q: 'Woher kommt sie (Staatsangehörigkeit)?', a: 'türkisch (Türkei).' },

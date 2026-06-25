@@ -69,10 +69,10 @@ export const m05: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Zum Frühstück isst Elif ein Ei, Brot und Käse. Sie trinkt einen Kaffee. Sie isst kein Fleisch, aber sie isst gern Fisch.',
-          textTr: 'Kahvaltıda Elif bir yumurta, ekmek ve peynir yer. Bir kahve içer. Et yemez ama balık yemeyi sever.',
+            'Zum Frühstück isst Gülben ein Ei, Brot und Käse. Sie trinkt einen Kaffee. Sie isst kein Fleisch, aber sie isst gern Fisch.',
+          textTr: 'Kahvaltıda Gülben bir yumurta, ekmek ve peynir yer. Bir kahve içer. Et yemez ama balık yemeyi sever.',
           questions: [
-            { q: 'Was trinkt Elif zum Frühstück?', a: 'einen Kaffee.' },
+            { q: 'Was trinkt Gülben zum Frühstück?', a: 'einen Kaffee.' },
             { q: 'Isst sie Fleisch?', a: 'Nein, kein Fleisch.' },
           ],
         },
@@ -168,10 +168,10 @@ export const m05: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elif geht ins Café. Sie bestellt einen Melange und ein Stück Kuchen. Der Kuchen ist sehr lecker. Sie bezahlt 6 Euro und sagt: „Stimmt so."',
-          textTr: 'Elif kafeye gider. Bir Melange ve bir dilim kek söyler. Kek çok lezzetli. 6 euro öder ve "Üstü kalsın" der.',
+            'Gülben geht ins Café. Sie bestellt einen Melange und ein Stück Kuchen. Der Kuchen ist sehr lecker. Sie bezahlt 6 Euro und sagt: „Stimmt so."',
+          textTr: 'Gülben kafeye gider. Bir Melange ve bir dilim kek söyler. Kek çok lezzetli. 6 euro öder ve "Üstü kalsın" der.',
           questions: [
-            { q: 'Was bestellt Elif?', a: 'einen Melange und Kuchen.' },
+            { q: 'Was bestellt Gülben?', a: 'einen Melange und Kuchen.' },
             { q: 'Wie viel bezahlt sie?', a: '6 Euro.' },
           ],
         },
@@ -272,10 +272,10 @@ export const m05: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elif mag Schokolade sehr. Sie isst gern süß. Aber sie isst nicht gern scharf. Heute hat sie keinen Hunger, nur Durst.',
-          textTr: 'Elif çikolatayı çok sever. Tatlı yemeyi sever. Ama acılı yemeyi sevmez. Bugün acıkmamış, sadece susamış.',
+            'Gülben mag Schokolade sehr. Sie isst gern süß. Aber sie isst nicht gern scharf. Heute hat sie keinen Hunger, nur Durst.',
+          textTr: 'Gülben çikolatayı çok sever. Tatlı yemeyi sever. Ama acılı yemeyi sevmez. Bugün acıkmamış, sadece susamış.',
           questions: [
-            { q: 'Isst Elif gern scharf?', a: 'Nein.' },
+            { q: 'Isst Gülben gern scharf?', a: 'Nein.' },
             { q: 'Was hat sie heute?', a: 'Durst (keinen Hunger).' },
           ],
         },

@@ -67,10 +67,10 @@ export const m04: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elif steht um sieben Uhr auf. Um halb neun beginnt die Arbeit. Um eins macht sie Mittagspause. Am Abend, um halb acht, isst sie zu Hause.',
-          textTr: 'Elif 7’de kalkar. 8:30’da iş başlar. Saat birde öğle molası verir. Akşam 7:30’da evde yemek yer.',
+            'Gülben steht um sieben Uhr auf. Um halb neun beginnt die Arbeit. Um eins macht sie Mittagspause. Am Abend, um halb acht, isst sie zu Hause.',
+          textTr: 'Gülben 7’de kalkar. 8:30’da iş başlar. Saat birde öğle molası verir. Akşam 7:30’da evde yemek yer.',
           questions: [
-            { q: 'Wann steht Elif auf?', a: 'um 7 Uhr.' },
+            { q: 'Wann steht Gülben auf?', a: 'um 7 Uhr.' },
             { q: 'Wann isst sie am Abend?', a: 'um halb acht (19:30).' },
           ],
         },
@@ -254,10 +254,10 @@ export const m04: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Am Vormittag arbeitet Elif. Am Nachmittag macht sie manchmal Videos. Am Abend kocht sie immer zu Hause. In der Nacht schläft sie sieben Stunden.',
-          textTr: 'Öğleden önce Elif çalışır. Öğleden sonra bazen video çeker. Akşam hep evde yemek yapar. Gece yedi saat uyur.',
+            'Am Vormittag arbeitet Gülben. Am Nachmittag macht sie manchmal Videos. Am Abend kocht sie immer zu Hause. In der Nacht schläft sie sieben Stunden.',
+          textTr: 'Öğleden önce Gülben çalışır. Öğleden sonra bazen video çeker. Akşam hep evde yemek yapar. Gece yedi saat uyur.',
           questions: [
-            { q: 'Was macht Elif am Abend?', a: 'Sie kocht (immer) zu Hause.' },
+            { q: 'Was macht Gülben am Abend?', a: 'Sie kocht (immer) zu Hause.' },
             { q: 'Wie oft macht sie Videos?', a: 'manchmal.' },
           ],
         },

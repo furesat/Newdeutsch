@@ -60,10 +60,10 @@ export const m13: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Letztes Wochenende hat Elif eine kleine Reise gemacht. Sie hat ein Hotel gebucht und einen Koffer gepackt. Im Urlaub hat sie viele Fotos gemacht und gut gegessen.',
-          textTr: 'Geçen hafta sonu Elif küçük bir gezi yaptı. Bir otel rezerve etti ve bavul hazırladı. Tatilde çok fotoğraf çekti ve güzel yedi.',
+            'Letztes Wochenende hat Gülben eine kleine Reise gemacht. Sie hat ein Hotel gebucht und einen Koffer gepackt. Im Urlaub hat sie viele Fotos gemacht und gut gegessen.',
+          textTr: 'Geçen hafta sonu Gülben küçük bir gezi yaptı. Bir otel rezerve etti ve bavul hazırladı. Tatilde çok fotoğraf çekti ve güzel yedi.',
           questions: [
-            { q: 'Was hat Elif gebucht?', a: 'ein Hotel.' },
+            { q: 'Was hat Gülben gebucht?', a: 'ein Hotel.' },
             { q: 'Was hat sie im Urlaub gemacht?', a: 'Fotos gemacht, gut gegessen.' },
           ],
         },
@@ -251,8 +251,8 @@ export const m13: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elif hat am Mittwoch einen Termin beim Arzt. Aber sie ist krank und muss den Termin verschieben. Sie ruft an und vereinbart einen neuen Termin: am Freitag um 10 Uhr.',
-          textTr: 'Elif’in çarşamba doktorda randevusu var. Ama hasta ve randevuyu ertelemek zorunda. Arar ve yeni bir randevu ayarlar: cuma saat 10’da.',
+            'Gülben hat am Mittwoch einen Termin beim Arzt. Aber sie ist krank und muss den Termin verschieben. Sie ruft an und vereinbart einen neuen Termin: am Freitag um 10 Uhr.',
+          textTr: 'Gülben’in çarşamba doktorda randevusu var. Ama hasta ve randevuyu ertelemek zorunda. Arar ve yeni bir randevu ayarlar: cuma saat 10’da.',
           questions: [
             { q: 'Wann war der erste Termin?', a: 'am Mittwoch.' },
             { q: 'Wann ist der neue Termin?', a: 'am Freitag um 10 Uhr.' },

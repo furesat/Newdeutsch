@@ -3,7 +3,10 @@ export function cn(...parts: Array<string | false | null | undefined>): string {
 }
 
 export function todayStr(d: Date = new Date()): string {
-  return d.toISOString().slice(0, 10);
+  // Local YYYY-MM-DD (not UTC) so streaks/calendar roll over at the user's
+  // local midnight rather than UTC midnight.
+  const offsetMs = d.getTimezoneOffset() * 60 * 1000;
+  return new Date(d.getTime() - offsetMs).toISOString().slice(0, 10);
 }
 
 export function daysBetween(a: string, b: string): number {

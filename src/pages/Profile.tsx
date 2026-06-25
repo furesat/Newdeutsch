@@ -29,7 +29,7 @@ export default function Profile() {
     for (let i = 34; i >= 0; i--) {
       const d = new Date();
       d.setDate(d.getDate() - i);
-      const s = d.toISOString().slice(0, 10);
+      const s = todayStr(d);
       days.push({ date: s, active: active.has(s), isToday: s === today });
     }
     return days;

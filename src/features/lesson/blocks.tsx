@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Star, AlertTriangle, RotateCcw, Target, Mic, MessageSquareQuote } from 'lucide-react';
 import type {
@@ -260,7 +260,11 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
   const accent = useStore((s) => s.settings.ttsAccent);
   const [heard, setHeard] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
+  const stopRecRef = useRef<(() => void) | null>(null);
   const supported = recognitionSupported();
+
+  // Stop recognition on unmount / when the block changes (lesson navigation).
+  useEffect(() => () => stopRecRef.current?.(), []);
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold text-teal">
@@ -282,14 +286,19 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
             <button
               type="button"
               onClick={() => {
+                stopRecRef.current?.();
                 setListening(true);
                 setHeard(null);
-                listenOnce(
+                stopRecRef.current = listenOnce(
                   (t) => {
                     setHeard(t);
                     setListening(false);
+                    stopRecRef.current = null;
                   },
-                  () => setListening(false),
+                  () => {
+                    setListening(false);
+                    stopRecRef.current = null;
+                  },
                   accent,
                 );
               }}

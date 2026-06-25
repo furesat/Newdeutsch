@@ -58,8 +58,8 @@ export const m08: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elifs Wohnung ist sehr zentral. In der Nähe gibt es einen Supermarkt, eine Apotheke und einen Park. Der Bahnhof ist auch nicht weit — nur fünf Minuten zu Fuß.',
-          textTr: 'Elif’in dairesi çok merkezi. Yakında bir market, bir eczane ve bir park var. Gar da uzak değil — sadece yürüyerek 5 dakika.',
+            'Gülbens Wohnung ist sehr zentral. In der Nähe gibt es einen Supermarkt, eine Apotheke und einen Park. Der Bahnhof ist auch nicht weit — nur fünf Minuten zu Fuß.',
+          textTr: 'Gülben’in dairesi çok merkezi. Yakında bir market, bir eczane ve bir park var. Gar da uzak değil — sadece yürüyerek 5 dakika.',
           questions: [
             { q: 'Was gibt es in der Nähe?', a: 'Supermarkt, Apotheke, Park.' },
             { q: 'Wie weit ist der Bahnhof?', a: '5 Minuten zu Fuß.' },

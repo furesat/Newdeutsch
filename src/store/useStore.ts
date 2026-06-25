@@ -47,6 +47,14 @@ export const useStore = create<StoreState>((set, get) => ({
 
   hydrate: async () => {
     const [progress, settings] = await Promise.all([loadProgress(), loadSettings()]);
+    // Migration: ensure the always-available starter modules are unlocked even
+    // for users whose saved progress predates m00 (Foundations) being added.
+    const required = ['m00', 'm01'];
+    const missing = required.filter((m) => !progress.unlockedModules.includes(m));
+    if (missing.length) {
+      progress.unlockedModules = [...missing, ...progress.unlockedModules];
+      void saveProgress(progress);
+    }
     set({ progress, settings, hydrated: true });
   },
 
@@ -176,7 +184,9 @@ export const useStore = create<StoreState>((set, get) => ({
     get().markActiveToday();
   },
 
-  clearCelebrations: () => set({ celebrations: [] }),
+  // Remove only the first celebration so multiple earned badges show one by
+  // one rather than being dropped together.
+  clearCelebrations: () => set((s) => ({ celebrations: s.celebrations.slice(1) })),
 
   hardReset: async () => {
     await resetAll();

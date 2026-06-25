@@ -93,7 +93,7 @@ export const m14: Module = {
           type: 'reading',
           title: 'Schreiben — Model Cevap',
           textDe:
-            'Hallo Lena, am Samstag möchte ich ins Kino gehen. Hast du Lust mitzukommen? Wir können uns um 18 Uhr vor dem Kino treffen. Bitte antworte mir! Liebe Grüße, Elif',
+            'Hallo Lena, am Samstag möchte ich ins Kino gehen. Hast du Lust mitzukommen? Wir können uns um 18 Uhr vor dem Kino treffen. Bitte antworte mir! Liebe Grüße, Gülben',
           textTr: 'Kısa mesaj (~30 kelime): 3 içerik noktasının hepsini yaz, selam + kapanış ekle.',
           questions: [
             { q: 'Yazma kontrol listesi neleri içerir?', a: 'İçerik (3 nokta), selam+kapanış, dilbilgisi (fiil 2., modal+mastar sonda), kelime/yazım (isimler büyük harf). 7+/10 = yeterli.' },
@@ -103,7 +103,7 @@ export const m14: Module = {
           type: 'speaking',
           prompt: 'Sprechen Teil 1 — Kendini tanıt (Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby).',
           modelPhrases: [
-            'Ich heiße Elif. Ich bin 24 Jahre alt und komme aus der Türkei.',
+            'Ich heiße Gülben. Ich bin 24 Jahre alt und komme aus der Türkei.',
             'Ich wohne in Wien. Ich spreche Türkisch und ein bisschen Deutsch.',
             'Ich arbeite in der IT und mache gern Videos.',
           ],
@@ -127,7 +127,7 @@ export const m14: Module = {
     title: 'Final Test — A1 Genel',
     passScore: 60,
     items: [
-      { kind: 'translate', direction: 'tr-de', prompt: '"Adım Elif, Türkiye’denim ve Viyana’da yaşıyorum."', answer: 'Ich heiße Elif, ich komme aus der Türkei und ich wohne in Wien', alts: ['Ich heiße Elif ich komme aus der Türkei und ich wohne in Wien', 'Ich heisse Elif, ich komme aus der Tuerkei und ich wohne in Wien'] },
+      { kind: 'translate', direction: 'tr-de', prompt: '"Adım Gülben, Türkiye’denim ve Viyana’da yaşıyorum."', answer: 'Ich heiße Gülben, ich komme aus der Türkei und ich wohne in Wien', alts: ['Ich heiße Gülben ich komme aus der Türkei und ich wohne in Wien', 'Ich heisse Gülben, ich komme aus der Tuerkei und ich wohne in Wien'] },
       { kind: 'translate', direction: 'tr-de', prompt: '(Akkusativ) "Bir kahve ve bir su istiyorum."', answer: 'Ich möchte einen Kaffee und ein Wasser', alts: ['Ich moechte einen Kaffee und ein Wasser'] },
       { kind: 'translate', direction: 'tr-de', prompt: '(modal) "Avusturya’da okumak istiyorum."', answer: 'Ich möchte in Österreich studieren', alts: ['Ich moechte in Oesterreich studieren'] },
       { kind: 'translate', direction: 'tr-de', prompt: '(ayrılabilen) "7’de kalkarım."', answer: 'Ich stehe um 7 Uhr auf' },

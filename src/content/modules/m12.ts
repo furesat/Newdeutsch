@@ -57,8 +57,8 @@ export const m12: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Heute ist das Wetter in Wien schlecht. Es ist kalt und es regnet. Es sind nur acht Grad. Elif bleibt zu Hause und trinkt einen Tee.',
-          textTr: 'Bugün Viyana’da hava kötü. Soğuk ve yağmur yağıyor. Sadece sekiz derece. Elif evde kalıp çay içiyor.',
+            'Heute ist das Wetter in Wien schlecht. Es ist kalt und es regnet. Es sind nur acht Grad. Gülben bleibt zu Hause und trinkt einen Tee.',
+          textTr: 'Bugün Viyana’da hava kötü. Soğuk ve yağmur yağıyor. Sadece sekiz derece. Gülben evde kalıp çay içiyor.',
           questions: [
             { q: 'Wie ist das Wetter?', a: 'kalt, es regnet.' },
             { q: 'Wie viel Grad sind es?', a: 'acht Grad.' },
@@ -245,10 +245,10 @@ export const m12: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Im Winter ist es in Wien sehr kalt. Elif braucht einen warmen Mantel, eine Mütze und Handschuhe. Im Sommer trägt sie ein T-Shirt und eine Sonnenbrille. Wenn es regnet, nimmt sie einen Regenschirm.',
-          textTr: 'Kışın Viyana’da çok soğuk olur. Elif sıcak bir palto, bir bere ve eldivene ihtiyaç duyar. Yazın tişört ve güneş gözlüğü takar. Yağmur yağdığında şemsiye alır.',
+            'Im Winter ist es in Wien sehr kalt. Gülben braucht einen warmen Mantel, eine Mütze und Handschuhe. Im Sommer trägt sie ein T-Shirt und eine Sonnenbrille. Wenn es regnet, nimmt sie einen Regenschirm.',
+          textTr: 'Kışın Viyana’da çok soğuk olur. Gülben sıcak bir palto, bir bere ve eldivene ihtiyaç duyar. Yazın tişört ve güneş gözlüğü takar. Yağmur yağdığında şemsiye alır.',
           questions: [
-            { q: 'Was braucht Elif im Winter?', a: 'Mantel, Mütze, Handschuhe.' },
+            { q: 'Was braucht Gülben im Winter?', a: 'Mantel, Mütze, Handschuhe.' },
             { q: 'Was nimmt sie bei Regen?', a: 'einen Regenschirm.' },
           ],
         },

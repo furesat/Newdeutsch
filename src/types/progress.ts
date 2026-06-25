@@ -46,7 +46,7 @@ export const defaultProgress: Progress = {
   streakDays: 0,
   lastActiveDate: '',
   activeDates: [],
-  unlockedModules: ['m01'],
+  unlockedModules: ['m00', 'm01'],
   achievements: [],
   wordsLearned: 0,
   exercisesAnswered: 0,
