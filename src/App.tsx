@@ -53,6 +53,7 @@ export default function App() {
   const hydrate = useStore((s) => s.hydrate);
   const hydrated = useStore((s) => s.hydrated);
   const onboarded = useStore((s) => s.settings.onboarded);
+  const reduceMotion = useStore((s) => s.settings.reduceMotion);
 
   useTheme();
 
@@ -72,8 +73,6 @@ export default function App() {
       </div>
     );
   }
-
-  const reduceMotion = useStore((s) => s.settings.reduceMotion);
 
   return (
     <ErrorBoundary>
