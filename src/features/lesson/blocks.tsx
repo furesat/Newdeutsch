@@ -1,0 +1,255 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Star, AlertTriangle, RotateCcw, Target } from 'lucide-react';
+import type {
+  VocabBlock,
+  GrammarBlock,
+  GrammarTable,
+  DialogueBlock,
+  ReadingBlock,
+  CultureNote,
+  FlashcardBlock,
+  TaskBlock,
+} from '@/types/content';
+import { SpeakButton } from '@/components/ui/SpeakButton';
+import { MarkdownLite } from '@/components/ui/MarkdownLite';
+import { Card, Chip } from '@/components/ui/primitives';
+import { articleColor, cn } from '@/lib/utils';
+import { useStore } from '@/store/useStore';
+
+function TranslationText({ children }: { children: string }) {
+  const show = useStore((s) => s.settings.showTranslation);
+  const [reveal, setReveal] = useState(false);
+  if (show) return <span className="text-sm text-muted">{children}</span>;
+  return (
+    <button
+      type="button"
+      onClick={() => setReveal((r) => !r)}
+      className="text-left text-sm text-muted underline decoration-dotted underline-offset-4"
+    >
+      {reveal ? children : 'çeviriyi göster'}
+    </button>
+  );
+}
+
+export function VocabBlockView({ block }: { block: VocabBlock }) {
+  const favorites = useStore((s) => s.settings.favorites);
+  const toggleFav = useStore((s) => s.toggleFavorite);
+  return (
+    <section>
+      {block.title && <h3 className="mb-2 flex items-center gap-2 text-lg font-bold">🟩 {block.title}</h3>}
+      <ul className="space-y-2">
+        {block.items.map((it) => {
+          const fav = favorites.includes(it.de);
+          return (
+            <Card key={it.de} className="flex items-center gap-3 p-3">
+              <SpeakButton text={it.example?.de ?? it.de} />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  {it.article && (
+                    <span className={cn('text-sm font-bold', articleColor(it.article))}>{it.article}</span>
+                  )}
+                  <span className="font-semibold">{it.de.replace(/^(der|die|das)\s/, '')}</span>
+                  {it.pron && <span className="text-xs text-muted">[{it.pron}]</span>}
+                </div>
+                <div className="text-sm text-muted">{it.tr}</div>
+                {it.example && (
+                  <div className="mt-1 text-xs italic text-muted">
+                    {it.example.de} — {it.example.tr}
+                  </div>
+                )}
+                {it.plural && <div className="text-xs text-muted">çoğul: {it.plural}</div>}
+              </div>
+              <button
+                type="button"
+                aria-label={fav ? 'Favoriden çıkar' : 'Favoriye ekle'}
+                onClick={() => toggleFav(it.de)}
+                className={cn('p-1 transition-colors', fav ? 'text-warn' : 'text-muted hover:text-warn')}
+              >
+                <Star size={18} fill={fav ? 'currentColor' : 'none'} />
+              </button>
+            </Card>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function TableView({ table }: { table: GrammarTable }) {
+  return (
+    <div className="overflow-x-auto rounded-xl border border-border">
+      <table className="w-full border-collapse text-sm">
+        <thead>
+          <tr className="bg-surface-2">
+            {table.headers.map((h, i) => (
+              <th key={i} className="px-3 py-2 text-left font-bold">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, ri) => (
+            <tr key={ri} className="border-t border-border">
+              {row.map((cell, ci) => (
+                <td key={ci} className={cn('px-3 py-2', ci === 0 && 'font-medium')}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function GrammarBlockView({ block }: { block: GrammarBlock }) {
+  return (
+    <section className="space-y-3">
+      <h3 className="text-lg font-bold text-info">{block.title}</h3>
+      <MarkdownLite text={block.explanationMd} className="text-[15px]" />
+      {block.tables?.map((t, i) => <TableView key={i} table={t} />)}
+      {block.examples.length > 0 && (
+        <Card className="space-y-2 bg-surface-2">
+          {block.examples.map((ex, i) => (
+            <div key={i} className="flex items-start gap-2">
+              <SpeakButton text={ex.de} size={16} />
+              <div>
+                <div className="font-medium">{ex.de}</div>
+                <TranslationText>{ex.tr}</TranslationText>
+              </div>
+            </div>
+          ))}
+        </Card>
+      )}
+      {block.pitfalls && block.pitfalls.length > 0 && (
+        <div className="rounded-xl border border-warn/40 bg-warn/10 p-3">
+          <div className="mb-1 flex items-center gap-1.5 font-bold text-warn">
+            <AlertTriangle size={16} /> Sık Hatalar
+          </div>
+          <ul className="space-y-1 text-sm">
+            {block.pitfalls.map((p, i) => (
+              <li key={i}>⚠️ {p}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export function DialogueBlockView({ block }: { block: DialogueBlock }) {
+  return (
+    <section className="space-y-2">
+      <h3 className="flex items-center gap-2 text-lg font-bold">💬 Diyalog</h3>
+      {block.situation && (
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+          <Chip className="bg-surface-2">{block.situation}</Chip>
+          {block.register && (
+            <Chip className={block.register === 'formell' ? 'bg-info/15 text-info' : 'bg-teal/15 text-teal'}>
+              {block.register === 'formell' ? 'resmî' : 'samimi'}
+            </Chip>
+          )}
+        </div>
+      )}
+      <Card className="space-y-3">
+        {block.lines.map((l, i) => (
+          <div key={i} className="flex items-start gap-2">
+            <SpeakButton text={l.de} size={16} />
+            <div className="min-w-0">
+              <div className="text-xs font-bold uppercase tracking-wide text-primary">{l.speaker}</div>
+              <div className="font-medium">{l.de}</div>
+              <TranslationText>{l.tr}</TranslationText>
+            </div>
+          </div>
+        ))}
+      </Card>
+    </section>
+  );
+}
+
+export function ReadingBlockView({ block }: { block: ReadingBlock }) {
+  return (
+    <section className="space-y-3">
+      <h3 className="flex items-center gap-2 text-lg font-bold">📖 {block.title ?? 'Okuma'}</h3>
+      <Card className="space-y-2">
+        <div className="flex items-start gap-2">
+          <SpeakButton text={block.textDe} size={16} />
+          <p className="font-medium leading-relaxed">{block.textDe}</p>
+        </div>
+        {block.textTr && <TranslationText>{block.textTr}</TranslationText>}
+      </Card>
+      <div className="space-y-2">
+        {block.questions.map((q, i) => (
+          <details key={i} className="rounded-xl border border-border bg-surface p-3">
+            <summary className="cursor-pointer font-medium">{q.q}</summary>
+            <p className="mt-2 text-sm text-teal">{q.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function CultureNoteView({ block }: { block: CultureNote }) {
+  return (
+    <section className="overflow-hidden rounded-2xl border border-info/30 bg-info/10">
+      <div className="flex items-center gap-2 bg-info/15 px-4 py-2">
+        <span className="text-lg">🇦🇹</span>
+        <span className="font-bold text-info">Avusturya Notu · {block.title}</span>
+      </div>
+      <div className="p-4">
+        <MarkdownLite text={block.bodyMd} className="text-sm" />
+      </div>
+    </section>
+  );
+}
+
+export function FlashcardBlockView({ block }: { block: FlashcardBlock }) {
+  return (
+    <section className="space-y-2">
+      <h3 className="flex items-center gap-2 text-lg font-bold">🧠 Hatırlatma Kartları</h3>
+      <div className="grid gap-2">
+        {block.cards.map((c, i) => (
+          <FlipCard key={i} front={c.front} back={c.back} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FlipCard({ front, back }: { front: string; back: string }) {
+  const [flipped, setFlipped] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={() => setFlipped((f) => !f)}
+      className="relative h-24 w-full text-left [perspective:1000px]"
+      aria-label={`Kart: ${front}`}
+    >
+      <motion.div
+        className="relative h-full w-full [transform-style:preserve-3d]"
+        animate={{ rotateY: flipped ? 180 : 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        <div className="absolute inset-0 flex items-center justify-between gap-2 rounded-2xl border border-border bg-surface p-4 [backface-visibility:hidden]">
+          <span className="font-semibold">{front}</span>
+          <RotateCcw size={16} className="text-muted" />
+        </div>
+        <div className="absolute inset-0 flex items-center gap-2 rounded-2xl border border-primary/40 bg-primary-soft p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+          <SpeakButton text={back.replace(/\[.*?\]/g, '')} size={16} />
+          <span className="font-medium">{back}</span>
+        </div>
+      </motion.div>
+    </button>
+  );
+}
+
+export function TaskBlockView({ block }: { block: TaskBlock }) {
+  return (
+    <section className="rounded-2xl border border-primary/30 bg-primary-soft p-4">
+      <div className="mb-1 flex items-center gap-2 font-bold text-primary">
+        <Target size={18} /> Mini Görev
+      </div>
+      <p className="text-sm">{block.instruction}</p>
+    </section>
+  );
+}

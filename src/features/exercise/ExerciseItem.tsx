@@ -1,0 +1,522 @@
+import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Check, X, Volume2, Lightbulb } from 'lucide-react';
+import type { Exercise, DialogueComplete } from '@/types/content';
+import { isBlankLine } from '@/types/content';
+import { checkAnswer, sameSentence } from '@/lib/answer';
+import { Button } from '@/components/ui/primitives';
+import { MarkdownLite } from '@/components/ui/MarkdownLite';
+import { SpeakButton } from '@/components/ui/SpeakButton';
+import { speak } from '@/lib/tts';
+import { useStore } from '@/store/useStore';
+import { cn, shuffle } from '@/lib/utils';
+
+interface ItemProps {
+  item: Exercise;
+  onDone: (correct: boolean) => void;
+}
+
+interface EvalResult {
+  correct: boolean;
+  correctText?: string;
+}
+
+function Feedback({ result, explanation }: { result: EvalResult; explanation?: string }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      className={cn(
+        'rounded-xl p-3 text-sm',
+        result.correct ? 'bg-teal/15 text-teal' : 'bg-danger/15 text-danger',
+      )}
+    >
+      <div className="flex items-center gap-2 font-bold">
+        {result.correct ? <Check size={18} /> : <X size={18} />}
+        {result.correct ? 'Harika, doğru! 🎉' : 'Yanlış — sorun değil, öğreniyoruz!'}
+      </div>
+      {!result.correct && result.correctText && (
+        <div className="mt-1">
+          Doğru cevap: <strong className="text-text">{result.correctText}</strong>
+        </div>
+      )}
+      {explanation && <div className="mt-1 text-muted">{explanation}</div>}
+    </motion.div>
+  );
+}
+
+/** Generic wrapper: owns submit/continue + feedback; children render the input. */
+function Shell({
+  canSubmit,
+  evaluate,
+  explanation,
+  onDone,
+  shakeOnWrong = true,
+  children,
+}: {
+  canSubmit: boolean;
+  evaluate: () => EvalResult;
+  explanation?: string;
+  onDone: (correct: boolean) => void;
+  shakeOnWrong?: boolean;
+  children: (submitted: boolean) => React.ReactNode;
+}) {
+  const [result, setResult] = useState<EvalResult | null>(null);
+  const record = useStore((s) => s.recordExercise);
+
+  function submit() {
+    const r = evaluate();
+    setResult(r);
+    record(r.correct);
+  }
+
+  return (
+    <div className="space-y-3">
+      <motion.div animate={result && !result.correct && shakeOnWrong ? { x: [0, -6, 6, -4, 4, 0] } : {}}>
+        {children(result !== null)}
+      </motion.div>
+      {result && <Feedback result={result} explanation={explanation} />}
+      {result ? (
+        <Button full size="lg" onClick={() => onDone(result.correct)}>
+          Devam
+        </Button>
+      ) : (
+        <Button full size="lg" disabled={!canSubmit} onClick={submit}>
+          Kontrol et
+        </Button>
+      )}
+    </div>
+  );
+}
+
+// ── Fill in the blanks ────────────────────────────────────────────────
+function FillItem({ item, onDone }: { item: Extract<Exercise, { kind: 'fill' }>; onDone: ItemProps['onDone'] }) {
+  const [vals, setVals] = useState<string[]>(() => item.blanks.map(() => ''));
+  const parts = item.promptMd.split('___');
+  return (
+    <Shell
+      canSubmit={vals.every((v) => v.trim())}
+      explanation={item.explanation}
+      evaluate={() => ({
+        correct: item.blanks.every((b, i) => checkAnswer(vals[i] ?? '', b.answer, b.alts)),
+        correctText: item.blanks.map((b) => b.answer).join(' · '),
+      })}
+      onDone={onDone}
+    >
+      {(submitted) => (
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-1.5 text-[15px] leading-loose">
+            {parts.map((p, i) => (
+              <span key={i} className="contents">
+                <MarkdownLiteInline text={p} />
+                {i < item.blanks.length && (
+                  <input
+                    value={vals[i]}
+                    disabled={submitted}
+                    onChange={(e) => setVals((v) => v.map((x, j) => (j === i ? e.target.value : x)))}
+                    className="w-28 rounded-lg border border-border bg-surface px-2 py-1 text-center focus:border-primary focus:outline-none"
+                    aria-label={`Boşluk ${i + 1}`}
+                  />
+                )}
+              </span>
+            ))}
+          </div>
+          {item.hint && (
+            <p className="flex items-center gap-1 text-xs text-muted">
+              <Lightbulb size={13} /> İpucu: {item.hint}
+            </p>
+          )}
+        </div>
+      )}
+    </Shell>
+  );
+}
+
+function MarkdownLiteInline({ text }: { text: string }) {
+  // bold-only inline for fill prompts
+  const nodes = text.split(/(\*\*[^*]+\*\*)/g).map((t, i) =>
+    t.startsWith('**') ? <strong key={i}>{t.slice(2, -2)}</strong> : <span key={i}>{t}</span>,
+  );
+  return <>{nodes}</>;
+}
+
+// ── Multiple choice ───────────────────────────────────────────────────
+function MCItem({ item, onDone }: { item: Extract<Exercise, { kind: 'mc' }>; onDone: ItemProps['onDone'] }) {
+  const [sel, setSel] = useState<number | null>(null);
+  return (
+    <Shell
+      canSubmit={sel !== null}
+      explanation={item.explanation}
+      evaluate={() => ({ correct: sel === item.correctIndex, correctText: item.options[item.correctIndex] })}
+      onDone={onDone}
+    >
+      {(submitted) => (
+        <div className="space-y-2">
+          <MarkdownLite text={item.promptMd} className="text-[15px] font-medium" />
+          <div className="grid gap-2">
+            {item.options.map((opt, i) => {
+              const chosen = sel === i;
+              const showCorrect = submitted && i === item.correctIndex;
+              const showWrong = submitted && chosen && i !== item.correctIndex;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  disabled={submitted}
+                  onClick={() => setSel(i)}
+                  className={cn(
+                    'flex items-center justify-between rounded-xl border px-4 py-3 text-left font-medium transition-colors',
+                    chosen && !submitted && 'border-primary bg-primary-soft',
+                    !chosen && !submitted && 'border-border bg-surface hover:bg-surface-2',
+                    showCorrect && 'border-teal bg-teal/15 text-teal',
+                    showWrong && 'border-danger bg-danger/15 text-danger',
+                    submitted && !showCorrect && !showWrong && 'border-border opacity-60',
+                  )}
+                >
+                  <span>{opt}</span>
+                  {showCorrect && <Check size={18} />}
+                  {showWrong && <X size={18} />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </Shell>
+  );
+}
+
+// ── True / False ──────────────────────────────────────────────────────
+function TFItem({ item, onDone }: { item: Extract<Exercise, { kind: 'tf' }>; onDone: ItemProps['onDone'] }) {
+  const [sel, setSel] = useState<boolean | null>(null);
+  return (
+    <Shell
+      canSubmit={sel !== null}
+      explanation={item.explanation}
+      evaluate={() => ({ correct: sel === item.answer, correctText: item.answer ? 'Richtig (Doğru)' : 'Falsch (Yanlış)' })}
+      onDone={onDone}
+    >
+      {(submitted) => (
+        <div className="space-y-3">
+          {item.textDe && (
+            <div className="flex items-start gap-2 rounded-xl bg-surface-2 p-3">
+              <SpeakButton text={item.textDe} size={16} />
+              <p className="text-sm font-medium">{item.textDe}</p>
+            </div>
+          )}
+          <p className="text-[15px] font-medium">{item.statement}</p>
+          <div className="grid grid-cols-2 gap-2">
+            {[true, false].map((val) => (
+              <button
+                key={String(val)}
+                type="button"
+                disabled={submitted}
+                onClick={() => setSel(val)}
+                className={cn(
+                  'rounded-xl border px-4 py-3 font-semibold transition-colors',
+                  sel === val && !submitted && 'border-primary bg-primary-soft',
+                  sel !== val && !submitted && 'border-border bg-surface hover:bg-surface-2',
+                  submitted && val === item.answer && 'border-teal bg-teal/15 text-teal',
+                  submitted && sel === val && val !== item.answer && 'border-danger bg-danger/15 text-danger',
+                )}
+              >
+                {val ? 'Doğru (Richtig)' : 'Yanlış (Falsch)'}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </Shell>
+  );
+}
+
+// ── Translation / Dictation (text input) ──────────────────────────────
+function TextInputItem({
+  prompt,
+  answer,
+  alts,
+  hint,
+  audioText,
+  onDone,
+}: {
+  prompt: React.ReactNode;
+  answer: string;
+  alts?: string[];
+  hint?: string;
+  audioText?: string;
+  onDone: ItemProps['onDone'];
+}) {
+  const [val, setVal] = useState('');
+  const settings = useStore((s) => s.settings);
+  return (
+    <Shell
+      canSubmit={!!val.trim()}
+      evaluate={() => ({ correct: checkAnswer(val, answer, alts), correctText: answer })}
+      onDone={onDone}
+    >
+      {(submitted) => (
+        <div className="space-y-2">
+          {prompt}
+          {audioText && (
+            <button
+              type="button"
+              onClick={() => speak(audioText, { rate: settings.ttsRate, accent: settings.ttsAccent })}
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 font-medium"
+            >
+              <Volume2 size={18} className="text-primary" /> Tekrar dinle
+            </button>
+          )}
+          <input
+            value={val}
+            disabled={submitted}
+            autoComplete="off"
+            autoCapitalize="off"
+            onChange={(e) => setVal(e.target.value)}
+            placeholder="Cevabını yaz…"
+            className="input"
+            aria-label="Cevap"
+          />
+          {hint && (
+            <p className="flex items-center gap-1 text-xs text-muted">
+              <Lightbulb size={13} /> İpucu: {hint}
+            </p>
+          )}
+        </div>
+      )}
+    </Shell>
+  );
+}
+
+// ── Matching (tap to connect) ─────────────────────────────────────────
+function MatchItem({ item, onDone }: { item: Extract<Exercise, { kind: 'match' }>; onDone: ItemProps['onDone'] }) {
+  const rights = useMemo(() => shuffle(item.pairs.map((p) => p.right)), [item]);
+  const [selLeft, setSelLeft] = useState<string | null>(null);
+  const [matches, setMatches] = useState<Record<string, string>>({});
+
+  function pick(left: string, right: string) {
+    setMatches((m) => {
+      const next = { ...m };
+      // remove any existing pairing that used this right
+      for (const k of Object.keys(next)) if (next[k] === right) delete next[k];
+      next[left] = right;
+      return next;
+    });
+    setSelLeft(null);
+  }
+
+  return (
+    <Shell
+      canSubmit={Object.keys(matches).length === item.pairs.length}
+      evaluate={() => ({
+        correct: item.pairs.every((p) => matches[p.left] === p.right),
+        correctText: item.pairs.map((p) => `${p.left} = ${p.right}`).join(' · '),
+      })}
+      onDone={onDone}
+    >
+      {(submitted) => (
+        <div className="space-y-2">
+          {item.promptMd && <MarkdownLite text={item.promptMd} className="text-sm font-medium" />}
+          <p className="text-xs text-muted">Soldan bir kelime, sonra sağdan karşılığını seç.</p>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-2">
+              {item.pairs.map((p) => {
+                const matched = matches[p.left];
+                const ok = submitted && matched === p.right;
+                const bad = submitted && matched && matched !== p.right;
+                return (
+                  <button
+                    key={p.left}
+                    type="button"
+                    disabled={submitted}
+                    onClick={() => setSelLeft(p.left)}
+                    className={cn(
+                      'flex w-full items-center justify-between gap-1 rounded-xl border px-3 py-2.5 text-left text-sm font-medium transition-colors',
+                      selLeft === p.left && 'border-primary bg-primary-soft',
+                      selLeft !== p.left && !matched && 'border-border bg-surface',
+                      matched && !submitted && 'border-info bg-info/10',
+                      ok && 'border-teal bg-teal/15 text-teal',
+                      bad && 'border-danger bg-danger/15 text-danger',
+                    )}
+                  >
+                    <span>{p.left}</span>
+                    {matched && <span className="text-xs text-muted">→ {matched}</span>}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="space-y-2">
+              {rights.map((r) => {
+                const used = Object.values(matches).includes(r);
+                return (
+                  <button
+                    key={r}
+                    type="button"
+                    disabled={submitted || !selLeft}
+                    onClick={() => selLeft && pick(selLeft, r)}
+                    className={cn(
+                      'w-full rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors',
+                      used ? 'border-border bg-surface-2 text-muted' : 'border-border bg-surface hover:bg-surface-2',
+                      !selLeft && !submitted && 'opacity-70',
+                    )}
+                  >
+                    {r}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+    </Shell>
+  );
+}
+
+// ── Word order ────────────────────────────────────────────────────────
+function OrderItem({ item, onDone }: { item: Extract<Exercise, { kind: 'order' }>; onDone: ItemProps['onDone'] }) {
+  const pool = useMemo(() => shuffle(item.words.map((w, i) => ({ w, i }))), [item]);
+  const [chosen, setChosen] = useState<{ w: string; i: number }[]>([]);
+  const remaining = pool.filter((p) => !chosen.some((c) => c.i === p.i));
+
+  return (
+    <Shell
+      canSubmit={chosen.length === item.words.length}
+      evaluate={() => ({ correct: sameSentence(chosen.map((c) => c.w).join(' '), item.answer), correctText: item.answer })}
+      onDone={onDone}
+    >
+      {(submitted) => (
+        <div className="space-y-3">
+          {item.promptMd && <MarkdownLite text={item.promptMd} className="text-sm font-medium" />}
+          <div className="flex min-h-[52px] flex-wrap gap-2 rounded-xl border border-dashed border-border bg-surface-2 p-2">
+            {chosen.length === 0 && <span className="self-center px-2 text-sm text-muted">Kelimelere dokun…</span>}
+            {chosen.map((c, idx) => (
+              <button
+                key={c.i}
+                type="button"
+                disabled={submitted}
+                onClick={() => setChosen((cs) => cs.filter((_, j) => j !== idx))}
+                className="rounded-lg border border-primary/40 bg-primary-soft px-3 py-1.5 text-sm font-medium"
+              >
+                {c.w}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {remaining.map((p) => (
+              <button
+                key={p.i}
+                type="button"
+                disabled={submitted}
+                onClick={() => setChosen((cs) => [...cs, p])}
+                className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium hover:bg-surface-2"
+              >
+                {p.w}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </Shell>
+  );
+}
+
+// ── Dialogue complete ─────────────────────────────────────────────────
+function DialogueCompleteItem({ item, onDone }: { item: DialogueComplete; onDone: ItemProps['onDone'] }) {
+  const blanks = item.lines.filter(isBlankLine);
+  const [vals, setVals] = useState<string[]>(() => blanks.map(() => ''));
+  let blankIdx = -1;
+  return (
+    <Shell
+      canSubmit={vals.every((v) => v.trim())}
+      evaluate={() => ({
+        correct: blanks.every((b, i) => checkAnswer(vals[i] ?? '', b.answer, b.alts)),
+        correctText: blanks.map((b) => b.answer).join(' · '),
+      })}
+      onDone={onDone}
+    >
+      {(submitted) => (
+        <div className="space-y-2">
+          {item.promptMd && <MarkdownLite text={item.promptMd} className="text-sm font-medium" />}
+          <div className="space-y-2 rounded-xl bg-surface-2 p-3">
+            {item.lines.map((l, i) => {
+              if (isBlankLine(l)) {
+                blankIdx += 1;
+                const bi = blankIdx;
+                return (
+                  <div key={i} className="space-y-1">
+                    <input
+                      value={vals[bi]}
+                      disabled={submitted}
+                      onChange={(e) => setVals((v) => v.map((x, j) => (j === bi ? e.target.value : x)))}
+                      placeholder="Cevabını yaz…"
+                      className="input py-2"
+                      aria-label="Diyalog cevabı"
+                    />
+                    {l.tr && <p className="text-xs text-muted">({l.tr})</p>}
+                  </div>
+                );
+              }
+              return (
+                <div key={i} className="flex items-start gap-2">
+                  <SpeakButton text={l.de} size={15} />
+                  <div>
+                    <span className="text-xs font-bold uppercase text-primary">{l.speaker}: </span>
+                    <span className="font-medium">{l.de}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </Shell>
+  );
+}
+
+export function ExerciseItemView({ item, onDone }: ItemProps) {
+  switch (item.kind) {
+    case 'fill':
+      return <FillItem item={item} onDone={onDone} />;
+    case 'mc':
+      return <MCItem item={item} onDone={onDone} />;
+    case 'tf':
+      return <TFItem item={item} onDone={onDone} />;
+    case 'match':
+      return <MatchItem item={item} onDone={onDone} />;
+    case 'order':
+      return <OrderItem item={item} onDone={onDone} />;
+    case 'dialogue-complete':
+      return <DialogueCompleteItem item={item} onDone={onDone} />;
+    case 'translate':
+      return (
+        <TextInputItem
+          prompt={
+            <div className="space-y-1">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                {item.direction === 'tr-de' ? 'Almancaya çevir' : 'Türkçeye çevir'}
+              </p>
+              <p className="text-lg font-semibold">{item.prompt}</p>
+            </div>
+          }
+          answer={item.answer}
+          alts={item.alts}
+          hint={item.hint}
+          onDone={onDone}
+        />
+      );
+    case 'dictation':
+      return (
+        <TextInputItem
+          prompt={
+            <div className="space-y-1">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Dikte — duyduğunu yaz</p>
+            </div>
+          }
+          answer={item.answer}
+          audioText={item.audioText}
+          onDone={onDone}
+        />
+      );
+    default:
+      return null;
+  }
+}

@@ -1,0 +1,52 @@
+import type { Lesson } from '@/types/content';
+import type { SrsCard } from '@/types/progress';
+import { newCard } from './srs';
+
+function slug(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '');
+}
+
+/**
+ * Build SRS cards from a lesson's vocab + flashcard blocks.
+ * Cards are front = Türkçe, back = Almanca (with pron) so review tests recall.
+ */
+export function cardsFromLesson(lesson: Lesson, moduleId: string, now = Date.now()): SrsCard[] {
+  const cards: SrsCard[] = [];
+  for (const block of lesson.blocks) {
+    if (block.type === 'vocab') {
+      for (const item of block.items) {
+        cards.push(
+          newCard(
+            {
+              id: `v:${moduleId}:${slug(item.de)}`,
+              front: item.tr,
+              back: item.de,
+              pron: item.pron,
+              moduleId,
+            },
+            now,
+          ),
+        );
+      }
+    } else if (block.type === 'flashcards') {
+      for (const c of block.cards) {
+        cards.push(
+          newCard(
+            {
+              id: `f:${moduleId}:${slug(c.front)}`,
+              front: c.front,
+              back: c.back,
+              moduleId,
+            },
+            now,
+          ),
+        );
+      }
+    }
+  }
+  return cards;
+}
+
+export function vocabCountOfLesson(lesson: Lesson): number {
+  return lesson.blocks.reduce((n, b) => (b.type === 'vocab' ? n + b.items.length : n), 0);
+}

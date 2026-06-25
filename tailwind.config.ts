@@ -1,2 +1,60 @@
 import type { Config } from 'tailwindcss';
-export default { content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'], theme: { extend: { colors: { ink: '#121826', aura: '#7c3aed', mint: '#10b981' }, boxShadow: { glow: '0 0 80px rgba(124,58,237,.25)' } } }, plugins: [] } satisfies Config;
+
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        // CSS-variable driven so light/dark themes share the same tokens.
+        bg: 'rgb(var(--bg) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        'surface-2': 'rgb(var(--surface-2) / <alpha-value>)',
+        border: 'rgb(var(--border) / <alpha-value>)',
+        text: 'rgb(var(--text) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        primary: {
+          DEFAULT: '#E63946',
+          fg: '#ffffff',
+          soft: 'rgb(var(--primary-soft) / <alpha-value>)',
+        },
+        navy: '#1D3557',
+        teal: '#2A9D8F',
+        info: '#457B9D',
+        warn: '#F4A261',
+        success: '#2A9D8F',
+        danger: '#E63946',
+        // Article gender colors
+        der: '#457B9D',
+        die: '#E76F8E',
+        das: '#2A9D8F',
+      },
+      fontFamily: {
+        display: ['"Plus Jakarta Sans"', 'Sora', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        xl: '1rem',
+        '2xl': '1.25rem',
+        '3xl': '1.75rem',
+      },
+      boxShadow: {
+        soft: '0 2px 8px -2px rgb(0 0 0 / 0.08), 0 4px 24px -8px rgb(0 0 0 / 0.10)',
+        lift: '0 8px 30px -6px rgb(0 0 0 / 0.18)',
+      },
+      keyframes: {
+        'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+        shake: {
+          '0%,100%': { transform: 'translateX(0)' },
+          '20%,60%': { transform: 'translateX(-6px)' },
+          '40%,80%': { transform: 'translateX(6px)' },
+        },
+      },
+      animation: {
+        'fade-in': 'fade-in 0.3s ease-out',
+        shake: 'shake 0.4s ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;
