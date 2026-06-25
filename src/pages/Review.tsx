@@ -5,6 +5,7 @@ import { RotateCcw, PartyPopper } from 'lucide-react';
 import type { SrsCard } from '@/types/progress';
 import { getDueCards, updateCard, countAllCards } from '@/lib/db';
 import { scheduleCard, type SrsRating } from '@/lib/srs';
+import { triggerSync } from '@/lib/sync';
 import { PageHeader } from '@/components/Layout';
 import { Button, EmptyState, ProgressBar, Skeleton } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
@@ -90,6 +91,7 @@ export default function Review() {
   async function rate(rating: SrsRating) {
     const sched = scheduleCard(card, rating);
     await updateCard({ ...card, ...sched });
+    triggerSync(); // SRS state changed → back up cards to the cloud
     if (reviewed === 0) markActive();
     addXp(2);
     setReviewed((r) => r + 1);

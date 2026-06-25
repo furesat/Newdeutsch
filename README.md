@@ -51,6 +51,17 @@ src/
 
 İçerik tamamen `src/content/` altındaki tipli TS dosyalarındadır. Bir modülü düzenlemek için `src/content/modules/mXX.ts` dosyasını aç; `Module` tipine (bkz. `src/types/content.ts`) uygun şekilde kelime/dil bilgisi/diyalog/alıştırma/test ekle. Yeni modül eklersen `src/content/course.ts` içindeki `COURSE.modules` dizisine dahil et. Kaynak müfredat: `A1 Almanca Egitim Paketi.md`.
 
+## ☁️ Bulut Senkronizasyonu (Supabase — opsiyonel, şimdilik girişsiz)
+
+Uygulama tamamen çevrimdışı çalışır (IndexedDB/Dexie). Supabase yapılandırılırsa, ilerleme + ayarlar + SRS kartları **otomatik olarak buluta yedeklenir** ve cihaz açılışında geri yüklenir. **Şimdilik kullanıcı adı/şifre (auth) yoktur:** her cihaz, `localStorage`’da saklanan rastgele bir **device id** ile tek bir satıra eşlenir; son-yazan-kazanır (timestamp) mantığı kullanılır.
+
+Kurulum:
+1. Supabase SQL editöründe `supabase/migrations/0001_device_state.sql` dosyasını çalıştır (tablo + RLS).
+2. Ortam değişkenlerini ayarla. Vite `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` bekler; ancak build (`vite.config.ts`) **mevcut Vercel değişkenlerini de kabul eder**: `SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_URL` ve `SUPABASE_ANON_KEY` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` / `*_PUBLISHABLE_KEY`. Yani Vercel’de zaten ekli olanlar yeniden adlandırma gerektirmeden çalışır.
+3. Yeniden deploy et. **Ayarlar → Bulut Yedekleme** bölümünde durum görünür.
+
+> ⚠️ Güvenlik notu: Auth olmadığı için RLS politikaları anonim erişime izin verir; veriler anon anahtarı bilen biri için teknik olarak erişilebilirdir (device id rastgele UUID). Bu **geçici**dir — giriş eklendiğinde politikalar `auth.uid()` ile daraltılmalıdır.
+
 ## 🌐 Deploy
 
 **Vercel (önerilen):** Repo `vercel.json` ile gelir — framework `vite`, build `npm run build`, çıktı `dist`, ve SPA için rewrite kuralı (statik dosyalar/`assets` hariç tüm yollar `index.html`'e gider). Vercel'e bağla ve dağıt; başka yapılandırma gerekmez.
