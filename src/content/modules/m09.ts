@@ -61,10 +61,10 @@ export const m09: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elif ist Content Creatorin. Sie fotografiert sehr gern und macht gern Videos. Am Wochenende geht sie gern spazieren. Sie kocht nicht so gern, aber sie isst gern.',
-          textTr: 'Elif içerik üreticisi. Fotoğraf çekmeyi çok sever ve video çekmeyi sever. Hafta sonu yürüyüşe çıkmayı sever. Yemek yapmayı pek sevmez ama yemek yemeyi sever.',
+            'Gülben ist Content Creatorin. Sie fotografiert sehr gern und macht gern Videos. Am Wochenende geht sie gern spazieren. Sie kocht nicht so gern, aber sie isst gern.',
+          textTr: 'Gülben içerik üreticisi. Fotoğraf çekmeyi çok sever ve video çekmeyi sever. Hafta sonu yürüyüşe çıkmayı sever. Yemek yapmayı pek sevmez ama yemek yemeyi sever.',
           questions: [
-            { q: 'Was macht Elif sehr gern?', a: 'fotografieren.' },
+            { q: 'Was macht Gülben sehr gern?', a: 'fotografieren.' },
             { q: 'Kocht sie gern?', a: 'Nein, nicht so gern.' },
           ],
         },
@@ -251,8 +251,8 @@ export const m09: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elif schreibt eine Nachricht: „Hallo Lena, hast du am Sonntag Lust, einen Kaffee zu trinken? Wir können uns um 15 Uhr treffen." Lena antwortet: „Gern! Bis Sonntag."',
-          textTr: 'Elif bir mesaj yazar: "Merhaba Lena, pazar kahve içmeye ne dersin? Saat 15’te buluşabiliriz." Lena cevap verir: "Memnuniyetle! Pazara."',
+            'Gülben schreibt eine Nachricht: „Hallo Lena, hast du am Sonntag Lust, einen Kaffee zu trinken? Wir können uns um 15 Uhr treffen." Lena antwortet: „Gern! Bis Sonntag."',
+          textTr: 'Gülben bir mesaj yazar: "Merhaba Lena, pazar kahve içmeye ne dersin? Saat 15’te buluşabiliriz." Lena cevap verir: "Memnuniyetle! Pazara."',
           questions: [
             { q: 'Wann möchten sie sich treffen?', a: 'am Sonntag um 15 Uhr.' },
             { q: 'Sagt Lena ja oder nein?', a: 'ja (Gern!).' },

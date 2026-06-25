@@ -152,8 +152,8 @@ export const m07: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elifs Zimmer ist klein, aber gemütlich. Es gibt ein Bett, einen Schrank und einen Tisch. Auf dem Tisch steht eine Lampe. Das Fenster ist groß und das Zimmer ist hell.',
-          textTr: 'Elif’in odası küçük ama rahat. Bir yatak, bir dolap ve bir masa var. Masanın üstünde bir lamba var. Pencere büyük ve oda aydınlık.',
+            'Gülbens Zimmer ist klein, aber gemütlich. Es gibt ein Bett, einen Schrank und einen Tisch. Auf dem Tisch steht eine Lampe. Das Fenster ist groß und das Zimmer ist hell.',
+          textTr: 'Gülben’in odası küçük ama rahat. Bir yatak, bir dolap ve bir masa var. Masanın üstünde bir lamba var. Pencere büyük ve oda aydınlık.',
           questions: [
             { q: 'Was steht auf dem Tisch?', a: 'eine Lampe.' },
             { q: 'Wie ist das Zimmer?', a: 'klein, aber hell/gemütlich.' },

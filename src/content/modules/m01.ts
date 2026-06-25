@@ -177,7 +177,7 @@ export const m01: Module = {
           type: 'grammar',
           title: '🟦 Kendini tanıtmanın 3 yolu + isim sorma',
           explanationMd:
-            '1) **Ich heiße Elif.** (en yaygın) 2) **Ich bin Elif.** 3) **Mein Name ist Elif.** (resmî)\n\nİsim sorma — samimi: **Wie heißt du? / Wie ist dein Name?** Resmî: **Wie heißen Sie? / Wie ist Ihr Name?** Başkasını tanıtma: **Das ist Mert.** → cevaben *Freut mich!*',
+            '1) **Ich heiße Gülben.** (en yaygın) 2) **Ich bin Gülben.** 3) **Mein Name ist Gülben.** (resmî)\n\nİsim sorma — samimi: **Wie heißt du? / Wie ist dein Name?** Resmî: **Wie heißen Sie? / Wie ist Ihr Name?** Başkasını tanıtma: **Das ist Mert.** → cevaben *Freut mich!*',
           tables: [
             {
               headers: ['heißen', 'çekim'],
@@ -192,11 +192,11 @@ export const m01: Module = {
             },
           ],
           examples: [
-            { de: 'Wie heißt du? – Ich heiße Elif.', tr: 'Adın ne? – Adım Elif.' },
+            { de: 'Wie heißt du? – Ich heiße Gülben.', tr: 'Adın ne? – Adım Gülben.' },
             { de: 'Mein Name ist Sara Klein.', tr: 'Benim adım Sara Klein.' },
           ],
           pitfalls: [
-            '"Ich heiße ist Elif" YANLIŞ → ya *Ich heiße Elif* ya *Mein Name ist Elif*.',
+            '"Ich heiße ist Gülben" YANLIŞ → ya *Ich heiße Gülben* ya *Mein Name ist Gülben*.',
             '"Wie heißt du?" (samimi) ile "Wie heißen Sie?" (resmî) karıştırma.',
             'du → heißt (sadece -t; kök -ß ile bitiyor). "heißst" YANLIŞ.',
           ],
@@ -206,8 +206,8 @@ export const m01: Module = {
           situation: 'Tanışma',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Hallo! Ich heiße Elif. Wie heißt du?', tr: 'Merhaba! Adım Elif. Senin adın ne?' },
-            { speaker: 'B', de: 'Hi Elif! Ich bin Jonas. Freut mich!', tr: 'Selam Elif! Ben Jonas. Memnun oldum!' },
+            { speaker: 'A', de: 'Hallo! Ich heiße Gülben. Wie heißt du?', tr: 'Merhaba! Adım Gülben. Senin adın ne?' },
+            { speaker: 'B', de: 'Hi Gülben! Ich bin Jonas. Freut mich!', tr: 'Selam Gülben! Ben Jonas. Memnun oldum!' },
             { speaker: 'A', de: 'Freut mich auch. Das ist meine Freundin Aylin.', tr: 'Ben de memnun oldum. Bu arkadaşım Aylin.' },
             { speaker: 'B', de: 'Hallo Aylin! Schön, dich kennenzulernen.', tr: 'Merhaba Aylin! Tanıştığımıza memnun oldum.' },
           ],
@@ -228,7 +228,7 @@ export const m01: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
-            { kind: 'fill', promptMd: 'Ich ___ Elif. (heißen)', blanks: [{ answer: 'heiße' }] },
+            { kind: 'fill', promptMd: 'Ich ___ Gülben. (heißen)', blanks: [{ answer: 'heiße' }] },
             { kind: 'fill', promptMd: 'Du ___ Jonas. (heißen)', blanks: [{ answer: 'heißt', alts: ['heisst'] }] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Resmî isim sorusu yaz', answer: 'Wie heißen Sie', alts: ['Wie heißen Sie?', 'Wie ist Ihr Name', 'Wie ist Ihr Name?'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bu benim (kız) arkadaşım."', answer: 'Das ist meine Freundin' },
@@ -239,7 +239,7 @@ export const m01: Module = {
         {
           type: 'speaking',
           prompt: 'Aynanın karşısında kendini tanıt, sonra adını harf harf hecele (buchstabieren).',
-          modelPhrases: ['Ich heiße Elif.', 'Ich bin Content Creatorin.', 'E – L – I – F.'],
+          modelPhrases: ['Ich heiße Gülben.', 'Ich bin Content Creatorin.', 'E – L – I – F.'],
         },
         {
           type: 'flashcards',
@@ -304,7 +304,7 @@ export const m01: Module = {
           situation: 'Köken ve diller',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Woher kommst du, Elif?', tr: 'Nerelisin, Elif?' },
+            { speaker: 'A', de: 'Woher kommst du, Gülben?', tr: 'Nerelisin, Gülben?' },
             { speaker: 'B', de: 'Ich komme aus der Türkei, aus Izmir. Und du?', tr: 'Türkiye’denim, İzmir’den. Ya sen?' },
             { speaker: 'A', de: 'Ich komme aus Österreich. Wo wohnst du jetzt?', tr: 'Avusturyalıyım. Şimdi nerede oturuyorsun?' },
             { speaker: 'B', de: 'Ich wohne in Wien.', tr: 'Viyana’da oturuyorum.' },
@@ -316,11 +316,11 @@ export const m01: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Hallo! Ich heiße Elif. Ich komme aus der Türkei, aber ich wohne jetzt in Wien. Ich spreche Türkisch und ein bisschen Deutsch. Ich lerne jeden Tag Deutsch, denn ich möchte in Österreich studieren.',
+            'Hallo! Ich heiße Gülben. Ich komme aus der Türkei, aber ich wohne jetzt in Wien. Ich spreche Türkisch und ein bisschen Deutsch. Ich lerne jeden Tag Deutsch, denn ich möchte in Österreich studieren.',
           textTr:
-            'Merhaba! Adım Elif. Türkiye’denim ama şimdi Viyana’da oturuyorum. Türkçe ve biraz Almanca konuşuyorum. Her gün Almanca öğreniyorum, çünkü Avusturya’da okumak istiyorum.',
+            'Merhaba! Adım Gülben. Türkiye’denim ama şimdi Viyana’da oturuyorum. Türkçe ve biraz Almanca konuşuyorum. Her gün Almanca öğreniyorum, çünkü Avusturya’da okumak istiyorum.',
           questions: [
-            { q: 'Woher kommt Elif?', a: 'aus der Türkei.' },
+            { q: 'Woher kommt Gülben?', a: 'aus der Türkei.' },
             { q: 'Wo wohnt sie jetzt?', a: 'in Wien.' },
             { q: 'Warum lernt sie Deutsch?', a: 'Sie möchte in Österreich studieren.' },
           ],

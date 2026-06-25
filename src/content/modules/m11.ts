@@ -155,10 +155,10 @@ export const m11: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elif fühlt sich heute nicht gut. Sie hat Kopfschmerzen und einen Schnupfen. Sie hat eine Erkältung. Heute arbeitet sie nicht — sie bleibt zu Hause und ruht sich aus.',
-          textTr: 'Elif bugün kendini iyi hissetmiyor. Baş ağrısı ve nezlesi var. Soğuk algınlığı var. Bugün çalışmıyor — evde kalıp dinleniyor.',
+            'Gülben fühlt sich heute nicht gut. Sie hat Kopfschmerzen und einen Schnupfen. Sie hat eine Erkältung. Heute arbeitet sie nicht — sie bleibt zu Hause und ruht sich aus.',
+          textTr: 'Gülben bugün kendini iyi hissetmiyor. Baş ağrısı ve nezlesi var. Soğuk algınlığı var. Bugün çalışmıyor — evde kalıp dinleniyor.',
           questions: [
-            { q: 'Was hat Elif?', a: 'Kopfschmerzen, Schnupfen (Erkältung).' },
+            { q: 'Was hat Gülben?', a: 'Kopfschmerzen, Schnupfen (Erkältung).' },
             { q: 'Was macht sie heute?', a: 'bleibt zu Hause, ruht sich aus.' },
           ],
         },

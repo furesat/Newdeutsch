@@ -64,7 +64,7 @@ export const EXAM: ExamSim = {
         {
           kind: 'listen',
           audioText:
-            'Hallo Elif, hier ist Lena. Wir treffen uns morgen um achtzehn Uhr vor dem Kino, nicht um siebzehn Uhr. Bitte bring die Tickets mit. Bis morgen!',
+            'Hallo Gülben, hier ist Lena. Wir treffen uns morgen um achtzehn Uhr vor dem Kino, nicht um siebzehn Uhr. Bitte bring die Tickets mit. Bis morgen!',
           question: {
             kind: 'mc',
             promptMd: 'Wann treffen sie sich? (Ne zaman buluşuyorlar?)',
@@ -76,10 +76,10 @@ export const EXAM: ExamSim = {
         {
           kind: 'listen',
           audioText:
-            'Hallo Elif, hier ist Lena. Wir treffen uns morgen um achtzehn Uhr vor dem Kino, nicht um siebzehn Uhr. Bitte bring die Tickets mit. Bis morgen!',
+            'Hallo Gülben, hier ist Lena. Wir treffen uns morgen um achtzehn Uhr vor dem Kino, nicht um siebzehn Uhr. Bitte bring die Tickets mit. Bis morgen!',
           question: {
             kind: 'mc',
-            promptMd: 'Was soll Elif mitbringen? (Elif ne getirmeli?)',
+            promptMd: 'Was soll Gülben mitbringen? (Gülben ne getirmeli?)',
             options: ['Geld', 'die Tickets', 'einen Regenschirm'],
             correctIndex: 1,
             explanation: '"Bitte bring die Tickets mit."',
@@ -156,8 +156,8 @@ export const EXAM: ExamSim = {
           item: {
             kind: 'tf',
             textDe:
-              'Liebe Sarah, wie geht es dir? Ich bin jetzt in Wien. Ich lerne Deutsch und ich möchte hier studieren. Am Wochenende habe ich die Stadt besucht und viele Fotos gemacht. Wien ist wunderschön! Besuchst du mich bald? Liebe Grüße, Elif',
-            statement: 'Elif wohnt in Salzburg. (Elif Salzburg’da yaşıyor.)',
+              'Liebe Sarah, wie geht es dir? Ich bin jetzt in Wien. Ich lerne Deutsch und ich möchte hier studieren. Am Wochenende habe ich die Stadt besucht und viele Fotos gemacht. Wien ist wunderschön! Besuchst du mich bald? Liebe Grüße, Gülben',
+            statement: 'Gülben wohnt in Salzburg. (Gülben Salzburg’da yaşıyor.)',
             answer: false,
             explanation: '"Ich bin jetzt in Wien." → Viyana.',
           },
@@ -167,7 +167,7 @@ export const EXAM: ExamSim = {
           item: {
             kind: 'mc',
             promptMd:
-              'E-posta (Elif): "Ich lerne Deutsch und ich möchte hier studieren."\n\nWas möchte Elif in Wien machen?',
+              'E-posta (Gülben): "Ich lerne Deutsch und ich möchte hier studieren."\n\nWas möchte Gülben in Wien machen?',
             options: ['arbeiten', 'studieren', 'Urlaub machen'],
             correctIndex: 1,
             explanation: '"ich möchte hier studieren."',
@@ -177,7 +177,7 @@ export const EXAM: ExamSim = {
           kind: 'exercise',
           item: {
             kind: 'mc',
-            promptMd: 'Aynı e-posta: Was hat Elif am Wochenende gemacht?',
+            promptMd: 'Aynı e-posta: Was hat Gülben am Wochenende gemacht?',
             options: ['Sie hat gearbeitet.', 'Sie hat die Stadt besucht und Fotos gemacht.', 'Sie ist nach Hause gefahren.'],
             correctIndex: 1,
             explanation: '"Am Wochenende habe ich die Stadt besucht und viele Fotos gemacht."',
@@ -217,7 +217,7 @@ export const EXAM: ExamSim = {
           points: ['Hafta sonu planı (ne yapmak istiyorsun)', 'Davet (Hast du Lust / Möchtest du …?)', 'Saat/yer önerisi'],
           minWords: 25,
           model:
-            'Hallo Lena,\nam Samstag möchte ich ins Kino gehen. Hast du Lust mitzukommen? Wir können uns um 18 Uhr vor dem Kino treffen. Bitte antworte mir!\nLiebe Grüße, Elif',
+            'Hallo Lena,\nam Samstag möchte ich ins Kino gehen. Hast du Lust mitzukommen? Wir können uns um 18 Uhr vor dem Kino treffen. Bitte antworte mir!\nLiebe Grüße, Gülben',
         },
       ],
     },
@@ -233,7 +233,7 @@ export const EXAM: ExamSim = {
           kind: 'speak',
           prompt: 'Teil 1 — Kendini tanıt: Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby.',
           model:
-            'Ich heiße Elif. Ich bin 24 Jahre alt und komme aus der Türkei. Ich wohne in Wien. Ich spreche Türkisch und ein bisschen Deutsch. Ich arbeite in der IT und mache gern Videos.',
+            'Ich heiße Gülben. Ich bin 24 Jahre alt und komme aus der Türkei. Ich wohne in Wien. Ich spreche Türkisch und ein bisschen Deutsch. Ich arbeite in der IT und mache gern Videos.',
         },
         {
           kind: 'speak',

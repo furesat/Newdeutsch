@@ -61,10 +61,10 @@ export const m06: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elif kauft im Supermarkt ein. Sie braucht Milch, Brot und Obst. Die Milch kostet einen Euro, das Brot zwei Euro. Heute ist das Obst im Sonderangebot.',
-          textTr: 'Elif markette alışveriş yapar. Süt, ekmek ve meyveye ihtiyacı var. Süt bir euro, ekmek iki euro. Bugün meyve indirimde.',
+            'Gülben kauft im Supermarkt ein. Sie braucht Milch, Brot und Obst. Die Milch kostet einen Euro, das Brot zwei Euro. Heute ist das Obst im Sonderangebot.',
+          textTr: 'Gülben markette alışveriş yapar. Süt, ekmek ve meyveye ihtiyacı var. Süt bir euro, ekmek iki euro. Bugün meyve indirimde.',
           questions: [
-            { q: 'Was braucht Elif?', a: 'Milch, Brot und Obst.' },
+            { q: 'Was braucht Gülben?', a: 'Milch, Brot und Obst.' },
             { q: 'Was ist im Sonderangebot?', a: 'das Obst.' },
           ],
         },
@@ -255,10 +255,10 @@ export const m06: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elif braucht eine neue Hose. Sie geht in ein Geschäft und probiert eine blaue Hose an. Die Hose passt gut, aber sie ist ein bisschen teuer. Elif kauft sie trotzdem.',
-          textTr: 'Elif yeni bir pantolona ihtiyaç duyar. Bir dükkâna gider ve mavi bir pantolon dener. Pantolon iyi olur ama biraz pahalı. Elif yine de alır.',
+            'Gülben braucht eine neue Hose. Sie geht in ein Geschäft und probiert eine blaue Hose an. Die Hose passt gut, aber sie ist ein bisschen teuer. Gülben kauft sie trotzdem.',
+          textTr: 'Gülben yeni bir pantolona ihtiyaç duyar. Bir dükkâna gider ve mavi bir pantolon dener. Pantolon iyi olur ama biraz pahalı. Gülben yine de alır.',
           questions: [
-            { q: 'Was probiert Elif an?', a: 'eine blaue Hose.' },
+            { q: 'Was probiert Gülben an?', a: 'eine blaue Hose.' },
             { q: 'Passt die Hose?', a: 'Ja, sie passt gut.' },
           ],
         },

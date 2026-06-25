@@ -58,10 +58,10 @@ export const m10: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elif arbeitet in der IT und macht Content. Sie arbeitet meistens im Homeoffice. Jeden Tag schreibt sie E-Mails und macht Videos. Am Montag hat sie immer ein Meeting.',
-          textTr: 'Elif BT’de çalışır ve içerik üretir. Genelde evden çalışır. Her gün e-posta yazar ve video çeker. Pazartesi hep bir toplantısı var.',
+            'Gülben arbeitet in der IT und macht Content. Sie arbeitet meistens im Homeoffice. Jeden Tag schreibt sie E-Mails und macht Videos. Am Montag hat sie immer ein Meeting.',
+          textTr: 'Gülben BT’de çalışır ve içerik üretir. Genelde evden çalışır. Her gün e-posta yazar ve video çeker. Pazartesi hep bir toplantısı var.',
           questions: [
-            { q: 'Wo arbeitet Elif meistens?', a: 'im Homeoffice.' },
+            { q: 'Wo arbeitet Gülben meistens?', a: 'im Homeoffice.' },
             { q: 'Was macht sie jeden Tag?', a: 'E-Mails schreiben und Videos machen.' },
           ],
         },
@@ -253,10 +253,10 @@ export const m10: Module = {
           type: 'reading',
           title: 'Okuma Metni',
           textDe:
-            'Elifs Ziel ist klar: Sie möchte in Österreich an der Universität studieren. Zuerst lernt sie Deutsch — Schritt für Schritt von A1 bis B2. Sie lernt jeden Tag, denn sie hat ein großes Ziel.',
-          textTr: 'Elif’in hedefi net: Avusturya’da üniversitede okumak istiyor. Önce Almanca öğreniyor — adım adım A1’den B2’ye. Her gün çalışıyor, çünkü büyük bir hedefi var.',
+            'Gülbens Ziel ist klar: Sie möchte in Österreich an der Universität studieren. Zuerst lernt sie Deutsch — Schritt für Schritt von A1 bis B2. Sie lernt jeden Tag, denn sie hat ein großes Ziel.',
+          textTr: 'Gülben’in hedefi net: Avusturya’da üniversitede okumak istiyor. Önce Almanca öğreniyor — adım adım A1’den B2’ye. Her gün çalışıyor, çünkü büyük bir hedefi var.',
           questions: [
-            { q: 'Was ist Elifs Ziel?', a: 'in Österreich studieren.' },
+            { q: 'Was ist Gülbens Ziel?', a: 'in Österreich studieren.' },
             { q: 'Wie lernt sie?', a: 'jeden Tag, Schritt für Schritt.' },
           ],
         },
