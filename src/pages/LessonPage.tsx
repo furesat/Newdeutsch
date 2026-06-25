@@ -11,6 +11,7 @@ import {
   ReadingBlockView,
   CultureNoteView,
   FlashcardBlockView,
+  SpeakingBlockView,
   TaskBlockView,
 } from '@/features/lesson/blocks';
 import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
@@ -28,6 +29,7 @@ function BlockView({ block, onContinue }: { block: Exclude<Block, { type: 'exerc
       {block.type === 'reading' && <ReadingBlockView block={block} />}
       {block.type === 'culture' && <CultureNoteView block={block} />}
       {block.type === 'flashcards' && <FlashcardBlockView block={block} />}
+      {block.type === 'speaking' && <SpeakingBlockView block={block} />}
       {block.type === 'task' && <TaskBlockView block={block} />}
       <Button full size="lg" onClick={onContinue}>
         Devam <ArrowRight size={18} />

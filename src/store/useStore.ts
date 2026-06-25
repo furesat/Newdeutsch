@@ -28,6 +28,7 @@ interface StoreState {
   unlockModule: (moduleId: string) => void;
   setSettings: (patch: Partial<Settings>) => void;
   toggleFavorite: (de: string) => void;
+  toggleCanDo: (id: string, total: number) => void;
   finishOnboarding: (dailyGoalMinutes: number) => void;
   clearCelebrations: () => void;
   hardReset: () => Promise<void>;
@@ -149,6 +150,23 @@ export const useStore = create<StoreState>((set, get) => ({
     const next = { ...settings, favorites };
     set({ settings: next });
     void saveSettings(next);
+  },
+
+  toggleCanDo: (id, total) => {
+    const { progress } = get();
+    const value = !progress.canDo[id];
+    const canDo = { ...progress.canDo, [id]: value };
+    const completedCount = Object.values(canDo).filter(Boolean).length;
+    const wasComplete = Object.values(progress.canDo).filter(Boolean).length >= total;
+    const next = { ...progress, canDo };
+    // Hepsi işaretlenince A1 bitirme rozeti + kutlama
+    if (completedCount >= total && !wasComplete && !next.achievements.includes('a1-complete')) {
+      next.achievements = [...next.achievements, 'a1-complete'];
+      set((s) => ({ progress: next, celebrations: [...s.celebrations, 'a1-complete'] }));
+    } else {
+      set({ progress: next });
+    }
+    persist(next);
   },
 
   finishOnboarding: (dailyGoalMinutes) => {

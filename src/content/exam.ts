@@ -23,6 +23,7 @@ export interface ExamSim {
   sections: ExamSection[];
 }
 
+// Modellprüfung A1 — A1_Almanca_Modul_Derinlestirilmis.md (Modül 14, Lektion 14.2).
 export const EXAM: ExamSim = {
   id: 'exam-a1',
   title: 'A1 Sınav Provası (ÖSD / Goethe)',
@@ -34,37 +35,78 @@ export const EXAM: ExamSim = {
       titleDe: 'Hören',
       icon: 'Headphones',
       intro:
-        'Önce soruyu oku, sonra 🔊 ile metni dinle. Anahtar kelimeleri (sayı, saat, isim, yer) yakala. Sık tuzak: saatler ("halb vier" = 3:30).',
+        'Önce soruyu oku, sonra 🔊 ile metni dinle (istediğin kadar tekrar). Anahtar kelimeleri (sayı, saat, isim, yer) yakala. Sık tuzak: saatler ("halb vier" = 3:30) ve "nicht … sondern …" düzeltmeleri.',
       items: [
         {
           kind: 'listen',
-          audioText: 'Der Zug nach Salzburg fährt um halb vier vom Gleis zwei ab.',
+          audioText:
+            'Achtung, bitte! Der Zug nach Salzburg fährt heute nicht von Gleis drei, sondern von Gleis sieben. Abfahrt um vierzehn Uhr zwanzig.',
           question: {
             kind: 'mc',
-            promptMd: 'Tren saat kaçta hareket ediyor?',
-            options: ['4:30', '3:30', '3:00'],
+            promptMd: 'Von welchem Gleis fährt der Zug? (Tren hangi perondan kalkıyor?)',
+            options: ['Gleis 3', 'Gleis 7', 'Gleis 4'],
             correctIndex: 1,
-            explanation: 'halb vier = 3:30.',
+            explanation: '"nicht von Gleis drei, sondern von Gleis sieben" → Gleis 7.',
           },
         },
         {
           kind: 'listen',
-          audioText: 'Hallo, hier ist Anna. Wir treffen uns am Montag um neun Uhr vor dem Bahnhof.',
+          audioText:
+            'Achtung, bitte! Der Zug nach Salzburg fährt heute nicht von Gleis drei, sondern von Gleis sieben. Abfahrt um vierzehn Uhr zwanzig.',
           question: {
             kind: 'mc',
-            promptMd: 'Nerede buluşuyorlar?',
-            options: ['gar önünde', 'kafede', 'okulda'],
-            correctIndex: 0,
-            explanation: 'vor dem Bahnhof = gar önünde.',
+            promptMd: 'Wann fährt der Zug ab? (Tren ne zaman kalkıyor?)',
+            options: ['14:00', '14:20', '4:20'],
+            correctIndex: 1,
+            explanation: 'vierzehn Uhr zwanzig = 14:20.',
           },
         },
         {
           kind: 'listen',
-          audioText: 'Das Brot kostet zwei Euro fünfzig.',
+          audioText:
+            'Hallo Elif, hier ist Lena. Wir treffen uns morgen um achtzehn Uhr vor dem Kino, nicht um siebzehn Uhr. Bitte bring die Tickets mit. Bis morgen!',
           question: {
-            kind: 'fill',
-            promptMd: 'Ekmek kaç euro? ___ Euro fünfzig',
-            blanks: [{ answer: 'zwei', alts: ['2'] }],
+            kind: 'mc',
+            promptMd: 'Wann treffen sie sich? (Ne zaman buluşuyorlar?)',
+            options: ['um 17 Uhr', 'um 18 Uhr', 'um 19 Uhr'],
+            correctIndex: 1,
+            explanation: '"um achtzehn Uhr …, nicht um siebzehn Uhr" → 18:00.',
+          },
+        },
+        {
+          kind: 'listen',
+          audioText:
+            'Hallo Elif, hier ist Lena. Wir treffen uns morgen um achtzehn Uhr vor dem Kino, nicht um siebzehn Uhr. Bitte bring die Tickets mit. Bis morgen!',
+          question: {
+            kind: 'mc',
+            promptMd: 'Was soll Elif mitbringen? (Elif ne getirmeli?)',
+            options: ['Geld', 'die Tickets', 'einen Regenschirm'],
+            correctIndex: 1,
+            explanation: '"Bitte bring die Tickets mit."',
+          },
+        },
+        {
+          kind: 'listen',
+          audioText:
+            'Guten Tag, was möchten Sie? – Ich möchte ein Kilo Äpfel und zwei Flaschen Wasser, bitte. – Das macht sechs Euro fünfzig.',
+          question: {
+            kind: 'mc',
+            promptMd: 'Was kauft die Person? (Kişi ne alıyor?)',
+            options: ['Äpfel und Wasser', 'Brot und Milch', 'Äpfel und Saft'],
+            correctIndex: 0,
+            explanation: 'ein Kilo Äpfel und zwei Flaschen Wasser.',
+          },
+        },
+        {
+          kind: 'listen',
+          audioText:
+            'Guten Tag, was möchten Sie? – Ich möchte ein Kilo Äpfel und zwei Flaschen Wasser, bitte. – Das macht sechs Euro fünfzig.',
+          question: {
+            kind: 'mc',
+            promptMd: 'Wie viel kostet es? (Ne kadar tutuyor?)',
+            options: ['6,15 €', '6,50 €', '16,50 €'],
+            correctIndex: 1,
+            explanation: 'sechs Euro fünfzig = 6,50 €.',
           },
         },
       ],
@@ -75,27 +117,17 @@ export const EXAM: ExamSim = {
       titleDe: 'Lesen',
       icon: 'BookOpen',
       intro:
-        'Tüm kelimeyi anlamana gerek yok; soruda geçen anahtar kelimeyi metinde bul. Doğru/Yanlış ve çoktan seçmeli sorular gelir.',
+        'Tüm kelimeyi anlamana gerek yok; soruda geçen anahtar kelimeyi metinde bul. Doğru/Yanlış (richtig/falsch) ve çoktan seçmeli sorular gelir.',
       items: [
         {
           kind: 'exercise',
           item: {
             kind: 'tf',
             textDe:
-              'WG-Zimmer frei! 18 m², hell, möbliert. Miete: 400 Euro im Monat. Nähe Universität Wien. Kontakt: 0660 12 34 567.',
-            statement: 'Oda Viyana Üniversitesi yakınında.',
-            answer: true,
-            explanation: '"Nähe Universität Wien" = üniversite yakını.',
-          },
-        },
-        {
-          kind: 'exercise',
-          item: {
-            kind: 'tf',
-            textDe: 'WG-Zimmer frei! 18 m², hell, möbliert. Miete: 400 Euro im Monat.',
-            statement: 'Kira ayda 800 euro.',
+              'Zimmer in WG frei! 18 m², in Wien, Nähe Universität. Miete: 380 € pro Monat. Möbliert (Bett, Schrank, Tisch). Ab 1. September frei. Kontakt: 0664 123 456.',
+            statement: 'Das Zimmer ist unmöbliert. (Oda mobilyasız.)',
             answer: false,
-            explanation: 'Miete: 400 Euro im Monat → 400 euro.',
+            explanation: 'İlanda "Möbliert (Bett, Schrank, Tisch)" yazıyor → mobilyalı.',
           },
         },
         {
@@ -103,10 +135,52 @@ export const EXAM: ExamSim = {
           item: {
             kind: 'mc',
             promptMd:
-              'E-posta: "Liebe Elif, der Deutschkurs beginnt am Dienstag um 18 Uhr. Bring bitte dein Buch mit!"\n\nKurs ne zaman başlıyor?',
-            options: ['Pazartesi 18:00', 'Salı 18:00', 'Salı 8:00'],
+              'İlan: "Zimmer in WG frei! 18 m², Nähe Universität. Miete: 380 € pro Monat. Möbliert. Ab 1. September frei."\n\nWie hoch ist die Miete?',
+            options: ['180 €', '380 €', '830 €'],
             correctIndex: 1,
-            explanation: 'am Dienstag um 18 Uhr = Salı 18:00.',
+            explanation: 'Miete: 380 € pro Monat.',
+          },
+        },
+        {
+          kind: 'exercise',
+          item: {
+            kind: 'mc',
+            promptMd: 'Aynı ilan: Ab wann ist das Zimmer frei? (Oda ne zaman boş?)',
+            options: ['ab 1. August', 'ab 1. September', 'sofort'],
+            correctIndex: 1,
+            explanation: '"Ab 1. September frei."',
+          },
+        },
+        {
+          kind: 'exercise',
+          item: {
+            kind: 'tf',
+            textDe:
+              'Liebe Sarah, wie geht es dir? Ich bin jetzt in Wien. Ich lerne Deutsch und ich möchte hier studieren. Am Wochenende habe ich die Stadt besucht und viele Fotos gemacht. Wien ist wunderschön! Besuchst du mich bald? Liebe Grüße, Elif',
+            statement: 'Elif wohnt in Salzburg. (Elif Salzburg’da yaşıyor.)',
+            answer: false,
+            explanation: '"Ich bin jetzt in Wien." → Viyana.',
+          },
+        },
+        {
+          kind: 'exercise',
+          item: {
+            kind: 'mc',
+            promptMd:
+              'E-posta (Elif): "Ich lerne Deutsch und ich möchte hier studieren."\n\nWas möchte Elif in Wien machen?',
+            options: ['arbeiten', 'studieren', 'Urlaub machen'],
+            correctIndex: 1,
+            explanation: '"ich möchte hier studieren."',
+          },
+        },
+        {
+          kind: 'exercise',
+          item: {
+            kind: 'mc',
+            promptMd: 'Aynı e-posta: Was hat Elif am Wochenende gemacht?',
+            options: ['Sie hat gearbeitet.', 'Sie hat die Stadt besucht und Fotos gemacht.', 'Sie ist nach Hause gefahren.'],
+            correctIndex: 1,
+            explanation: '"Am Wochenende habe ich die Stadt besucht und viele Fotos gemacht."',
           },
         },
       ],
@@ -123,19 +197,27 @@ export const EXAM: ExamSim = {
           kind: 'exercise',
           item: {
             kind: 'fill',
-            promptMd: 'Form: Vorname: Elif, Nachname: ___ (soyadını yaz)',
-            blanks: [{ answer: 'Yılmaz', alts: ['Yilmaz', 'Yonat', 'Mustermann'] }],
+            promptMd: 'Formular: Familienname: ___ (soyadını yaz)',
+            blanks: [{ answer: 'Yılmaz', alts: ['Yilmaz', 'Yonat', 'Mustermann', 'Klein'] }],
             hint: 'Herhangi bir soyad yazabilirsin.',
+          },
+        },
+        {
+          kind: 'exercise',
+          item: {
+            kind: 'fill',
+            promptMd: 'Formular: Land: ___ (ülke)',
+            blanks: [{ answer: 'die Türkei', alts: ['Türkei', 'Tuerkei', 'Türkiye', 'Österreich', 'Oesterreich'] }],
           },
         },
         {
           kind: 'write',
           prompt:
-            'Bir arkadaşına yazıyorsun. (1) Cumartesi buluşmak istediğini yaz, (2) bir saat öner, (3) nerede buluşacağınızı sor.',
-          points: ['Cumartesi buluşma isteği', 'Saat önerisi', 'Yer sorusu'],
+            'Bir arkadaşına yazıyorsun. Şu üç noktayı yaz: (1) bu hafta sonu ne yapmak istediğin, (2) onu davet et, (3) saat/yer öner.',
+          points: ['Hafta sonu planı (ne yapmak istiyorsun)', 'Davet (Hast du Lust / Möchtest du …?)', 'Saat/yer önerisi'],
           minWords: 25,
           model:
-            'Liebe Anna,\nwie geht es dir? Möchtest du am Samstag etwas machen? Wir können um 15 Uhr einen Kaffee trinken. Wo möchtest du dich treffen?\nLiebe Grüße,\nElif',
+            'Hallo Lena,\nam Samstag möchte ich ins Kino gehen. Hast du Lust mitzukommen? Wir können uns um 18 Uhr vor dem Kino treffen. Bitte antworte mir!\nLiebe Grüße, Elif',
         },
       ],
     },
@@ -145,23 +227,33 @@ export const EXAM: ExamSim = {
       titleDe: 'Sprechen',
       icon: 'Mic',
       intro:
-        'Kendini tanıt (Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby). Mikrofon destekleniyorsa konuş; değilse modeli sesli tekrar et.',
+        'Yavaş ama net konuş; tam cümle kur. Mikrofon destekleniyorsa konuş; değilse modeli sesli tekrar et. Takılırsan "Wie bitte?" veya "Können Sie das wiederholen?" de.',
       items: [
         {
           kind: 'speak',
-          prompt: 'Kendini tanıt: isim, yaş, ülke, şehir, diller, meslek, hobi.',
+          prompt: 'Teil 1 — Kendini tanıt: Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby.',
           model:
-            'Ich heiße Elif. Ich bin 24 Jahre alt. Ich komme aus der Türkei und ich wohne in Wien. Ich spreche Türkisch, ein bisschen Englisch und ein bisschen Deutsch. Ich arbeite in der IT und ich mache gern Videos.',
+            'Ich heiße Elif. Ich bin 24 Jahre alt und komme aus der Türkei. Ich wohne in Wien. Ich spreche Türkisch und ein bisschen Deutsch. Ich arbeite in der IT und mache gern Videos.',
         },
         {
           kind: 'speak',
-          prompt: 'Kart "Wohnung": Bir soru kur.',
-          model: 'Wie viele Zimmer hat deine Wohnung?',
+          prompt: 'Teil 2 — Kart "Hobby": Bir soru kur ve cevapla.',
+          model: 'Was machst du gern in der Freizeit? – Ich reise sehr gern.',
         },
         {
           kind: 'speak',
-          prompt: 'Kart "Telefon": Kibarca rica et.',
-          model: 'Kannst du mir bitte dein Handy geben?',
+          prompt: 'Teil 2 — Kart "Wohnort": Bir soru kur ve cevapla.',
+          model: 'Wo wohnst du? – Ich wohne in Wien.',
+        },
+        {
+          kind: 'speak',
+          prompt: 'Teil 3 — Kart "Wasser": Kibar bir rica kur.',
+          model: 'Kann ich bitte ein Wasser haben?',
+        },
+        {
+          kind: 'speak',
+          prompt: 'Teil 3 — Kart "Termin": Kibar bir rica kur.',
+          model: 'Ich möchte einen Termin vereinbaren.',
         },
       ],
     },

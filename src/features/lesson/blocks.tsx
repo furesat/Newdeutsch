@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Star, AlertTriangle, RotateCcw, Target } from 'lucide-react';
+import { Star, AlertTriangle, RotateCcw, Target, Mic, MessageSquareQuote } from 'lucide-react';
 import type {
   VocabBlock,
   GrammarBlock,
@@ -9,12 +9,14 @@ import type {
   ReadingBlock,
   CultureNote,
   FlashcardBlock,
+  SpeakingBlock,
   TaskBlock,
 } from '@/types/content';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { MarkdownLite } from '@/components/ui/MarkdownLite';
 import { Card, Chip } from '@/components/ui/primitives';
 import { articleColor, cn } from '@/lib/utils';
+import { listenOnce, recognitionSupported } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
 
 function TranslationText({ children }: { children: string }) {
@@ -250,6 +252,62 @@ export function TaskBlockView({ block }: { block: TaskBlock }) {
         <Target size={18} /> Mini Görev
       </div>
       <p className="text-sm">{block.instruction}</p>
+    </section>
+  );
+}
+
+export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
+  const accent = useStore((s) => s.settings.ttsAccent);
+  const [heard, setHeard] = useState<string | null>(null);
+  const [listening, setListening] = useState(false);
+  const supported = recognitionSupported();
+  return (
+    <section className="space-y-3">
+      <h3 className="flex items-center gap-2 text-lg font-bold text-teal">
+        <MessageSquareQuote size={20} /> Konuşma Alıştırması
+      </h3>
+      <Card className="space-y-3 border-teal/30 bg-teal/5">
+        <p className="text-[15px]">{block.prompt}</p>
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Örnek cümleler</p>
+          {block.modelPhrases.map((p, i) => (
+            <div key={i} className="flex items-start gap-2 rounded-xl bg-surface p-2.5">
+              <SpeakButton text={p} size={16} />
+              <span className="font-medium">{p}</span>
+            </div>
+          ))}
+        </div>
+        {supported && (
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => {
+                setListening(true);
+                setHeard(null);
+                listenOnce(
+                  (t) => {
+                    setHeard(t);
+                    setListening(false);
+                  },
+                  () => setListening(false),
+                  accent,
+                );
+              }}
+              className={cn(
+                'flex items-center gap-2 rounded-xl px-4 py-2.5 font-semibold text-white transition-colors active:scale-95',
+                listening ? 'animate-pulse bg-danger' : 'bg-teal',
+              )}
+            >
+              <Mic size={18} /> {listening ? 'Dinleniyor…' : 'Mikrofonla dene'}
+            </button>
+            {heard && (
+              <p className="text-sm text-muted">
+                Duyduğum: <em className="text-text">“{heard}”</em>
+              </p>
+            )}
+          </div>
+        )}
+      </Card>
     </section>
   );
 }
