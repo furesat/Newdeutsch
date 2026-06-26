@@ -1,9 +1,12 @@
+import type { ThemeMode, AccentKey } from '@/lib/theme';
+
 export interface SrsCard {
-  id: string; // unique (de string based)
+  id: string; // unique (profileId + de string based)
   front: string; // Türkçe / soru
   back: string; // Almanca / cevap
   pron?: string;
   moduleId: string;
+  profileId?: string; // hangi profile ait (çoklu profil desteği)
   ease: number; // SM-2 easiness factor
   intervalDays: number;
   dueAt: number; // epoch ms
@@ -27,9 +30,20 @@ export interface Progress {
   canDo: Record<string, boolean>; // ⭐ A1 bitirme öz-değerlendirmesi
 }
 
+/** Bir kullanıcı kimliği: ad, e-posta, avatar ve kişisel renk teması. */
+export interface Profile {
+  id: string;
+  name: string;
+  email: string;
+  avatarDataUrl?: string; // base64 data URL (yüklenen profil resmi)
+  accent: AccentKey; // kişisel vurgu rengi
+  bio?: string;
+  createdAt: number;
+}
+
 export interface Settings {
   showTranslation: boolean;
-  theme: 'light' | 'dark';
+  theme: ThemeMode; // light | dark | system
   fontScale: number; // 0.9 - 1.3
   ttsRate: number; // 0.6 - 1.2
   ttsAccent: 'de-AT' | 'de-DE';
@@ -37,6 +51,8 @@ export interface Settings {
   onboarded: boolean;
   favorites: string[]; // vocab "de" strings
   reduceMotion: boolean;
+  profiles: Profile[];
+  activeProfileId: string;
 }
 
 export const defaultProgress: Progress = {
@@ -54,6 +70,13 @@ export const defaultProgress: Progress = {
   canDo: {},
 };
 
+export const DEFAULT_PROFILE_ID = 'p_default';
+
+export const defaultProfiles: Profile[] = [
+  { id: DEFAULT_PROFILE_ID, name: 'Gülben Eser', email: '', accent: 'rose', createdAt: 0 },
+  { id: 'p_furkan', name: 'Furkan Yonat', email: 'furkanyonat@gmail.com', accent: 'blue', createdAt: 0 },
+];
+
 export const defaultSettings: Settings = {
   showTranslation: true,
   theme: 'dark',
@@ -64,4 +87,6 @@ export const defaultSettings: Settings = {
   onboarded: false,
   favorites: [],
   reduceMotion: false,
+  profiles: defaultProfiles,
+  activeProfileId: DEFAULT_PROFILE_ID,
 };

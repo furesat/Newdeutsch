@@ -14,7 +14,8 @@ export default {
         text: 'rgb(var(--text) / <alpha-value>)',
         muted: 'rgb(var(--muted) / <alpha-value>)',
         primary: {
-          DEFAULT: '#E63946',
+          // Accent is CSS-variable driven so the colour theme can be switched.
+          DEFAULT: 'rgb(var(--primary) / <alpha-value>)',
           fg: '#ffffff',
           soft: 'rgb(var(--primary-soft) / <alpha-value>)',
         },

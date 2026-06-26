@@ -12,7 +12,8 @@ import { articleColor, cn } from '@/lib/utils';
 
 export default function Dashboard() {
   const progress = useStore((s) => s.progress);
-  const dueCount = useLiveQuery(() => countDue(), [], -1);
+  const activeProfileId = useStore((s) => s.settings.activeProfileId);
+  const dueCount = useLiveQuery(() => countDue(), [activeProfileId], -1);
 
   const allLessons = useMemo(() => COURSE.modules.flatMap((m) => m.lessons.map((l) => ({ m, l }))), []);
   const doneCount = allLessons.filter(({ l }) => progress.completedLessons[l.id]).length;

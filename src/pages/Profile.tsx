@@ -1,18 +1,26 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Settings as SettingsIcon, Flame, Zap, BookMarked, CheckCircle2, Target, Check } from 'lucide-react';
+import { Settings as SettingsIcon, Flame, Zap, BookMarked, CheckCircle2, Target, Check, Pencil, Plus, Mail } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { COURSE } from '@/content/course';
 import { CAN_DO } from '@/content/cando';
 import { ACHIEVEMENTS, levelInfo } from '@/lib/gamification';
 import { PageHeader } from '@/components/Layout';
 import { Card } from '@/components/ui/primitives';
+import { Avatar } from '@/components/ui/Avatar';
+import { ProfileEditor } from '@/components/ProfileEditor';
 import { Icon } from '@/components/ui/Icon';
 import { todayStr, cn } from '@/lib/utils';
 
 export default function Profile() {
   const progress = useStore((s) => s.progress);
   const toggleCanDo = useStore((s) => s.toggleCanDo);
+  const profiles = useStore((s) => s.settings.profiles);
+  const activeProfileId = useStore((s) => s.settings.activeProfileId);
+  const switchProfile = useStore((s) => s.switchProfile);
+  const addProfile = useStore((s) => s.addProfile);
+  const [editing, setEditing] = useState(false);
+  const active = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
   const lvl = levelInfo(progress.xp);
   const canDoDone = CAN_DO.filter((c) => progress.canDo[c.id]).length;
 
@@ -54,6 +62,56 @@ export default function Profile() {
           </Link>
         }
       />
+
+      {/* Identity card */}
+      <Card className="mb-3 flex items-center gap-3">
+        <Avatar profile={active} size={64} />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-lg font-extrabold">{active.name}</p>
+          {active.email ? (
+            <p className="flex items-center gap-1 truncate text-sm text-muted">
+              <Mail size={13} /> {active.email}
+            </p>
+          ) : (
+            <p className="text-sm text-muted">E-posta ekle</p>
+          )}
+          {active.bio && <p className="mt-0.5 truncate text-xs text-muted">{active.bio}</p>}
+        </div>
+        <button
+          onClick={() => setEditing(true)}
+          aria-label="Profili düzenle"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-muted hover:text-text"
+        >
+          <Pencil size={18} />
+        </button>
+      </Card>
+
+      {/* Profile switcher */}
+      <div className="mb-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+        {profiles.map((p) => (
+          <button
+            key={p.id}
+            onClick={() => void switchProfile(p.id)}
+            className={cn(
+              'flex shrink-0 items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3.5 text-sm font-semibold transition-colors',
+              p.id === activeProfileId ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface text-muted hover:bg-surface-2',
+            )}
+          >
+            <Avatar profile={p} size={28} />
+            <span className="max-w-[8rem] truncate">{p.name}</span>
+          </button>
+        ))}
+        <button
+          onClick={() => {
+            const id = addProfile({ name: 'Yeni Profil' });
+            void switchProfile(id).then(() => setEditing(true));
+          }}
+          aria-label="Profil ekle"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-dashed border-border text-muted hover:bg-surface-2"
+        >
+          <Plus size={20} />
+        </button>
+      </div>
 
       {/* Level card */}
       <Card className="mb-4 bg-gradient-to-br from-primary/10 to-surface">
@@ -157,6 +215,8 @@ export default function Profile() {
           })}
         </Card>
       </section>
+
+      {editing && <ProfileEditor profile={active} onClose={() => setEditing(false)} />}
     </div>
   );
 }
