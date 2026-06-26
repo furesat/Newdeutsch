@@ -61,6 +61,17 @@ export function applyAppearance(mode: ThemeMode, accentKey: string, fontScale: n
   // Native form controls / scrollbars follow the right scheme in Chrome+Safari.
   root.style.colorScheme = resolved;
 
-  const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute('content', resolved === 'dark' ? '#15151F' : accent.hex);
+  // index.html'de media nitelikli birden fazla theme-color meta etiketi var;
+  // hepsini güncelleyerek açık/koyu modda tarayıcı chrome renginin doğru
+  // görünmesini sağla.
+  document.querySelectorAll('meta[name="theme-color"]').forEach((el) => {
+    const media = el.getAttribute('media') ?? '';
+    if (media.includes('dark')) {
+      el.setAttribute('content', '#15151F');
+    } else if (media.includes('light')) {
+      el.setAttribute('content', accent.hex);
+    } else {
+      el.setAttribute('content', resolved === 'dark' ? '#15151F' : accent.hex);
+    }
+  });
 }
