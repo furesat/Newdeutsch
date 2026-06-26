@@ -10,7 +10,10 @@
     --border: 226 228 233;
     --text: 26 26 46; /* #1A1A2E */
     --muted: 100 105 122;
+    /* Accent — JS (applyAppearance) bunları seçili renge göre günceller. */
+    --primary: 230 57 70; /* #E63946 */
     --primary-soft: 252 230 232;
+    color-scheme: light;
   }
 
   .dark {
@@ -21,10 +24,14 @@
     --text: 236 236 245; /* #ECECF5 */
     --muted: 156 160 178;
     --primary-soft: 58 33 38;
+    color-scheme: dark;
   }
 
   html {
     -webkit-tap-highlight-color: transparent;
+    /* iOS Safari: yatay/dikey kayma sıçramasını ve auto-zoom'u dengele. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -44,7 +51,7 @@
   }
 
   ::selection {
-    background: #e6394633;
+    background: rgb(var(--primary) / 0.2);
   }
 }
 

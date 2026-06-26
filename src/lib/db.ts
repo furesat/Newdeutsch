@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import type { SrsCard, Progress, Settings } from '@/types/progress';
-import { defaultProgress, defaultSettings } from '@/types/progress';
+import { defaultProgress, defaultSettings, DEFAULT_PROFILE_ID } from '@/types/progress';
 
 interface KV {
   key: string;
@@ -17,24 +17,72 @@ export class DeutschWegDB extends Dexie {
       cards: 'id, dueAt, moduleId',
       kv: 'key',
     });
+    // v2: çoklu profil. Kartlara profileId eklenir, eski kayıtlar varsayılan
+    // profile taşınır ve eski tekil "progress" anahtarı namespace'lenir.
+    this.version(2)
+      .stores({
+        cards: 'id, dueAt, moduleId, profileId',
+        kv: 'key',
+      })
+      .upgrade(async (tx) => {
+        const cards = (await tx.table('cards').toArray()) as SrsCard[];
+        if (cards.some((c) => !c.profileId)) {
+          // Birincil anahtar değiştiği için sil + yeniden yaz.
+          await tx.table('cards').clear();
+          await tx.table('cards').bulkPut(
+            cards.map((c) => ({
+              ...c,
+              profileId: c.profileId ?? DEFAULT_PROFILE_ID,
+              id: c.id.includes('::') ? c.id : `${DEFAULT_PROFILE_ID}::${c.id}`,
+            })),
+          );
+        }
+        const legacy = await tx.table('kv').get('progress');
+        if (legacy) {
+          const target = await tx.table('kv').get(progressKey(DEFAULT_PROFILE_ID));
+          if (!target) {
+            await tx.table('kv').put({ key: progressKey(DEFAULT_PROFILE_ID), value: legacy.value });
+          }
+        }
+      });
   }
 }
 
 export const db = new DeutschWegDB();
 
-// ── KV helpers for progress + settings ────────────────────────────────
-export async function loadProgress(): Promise<Progress> {
-  const row = await db.kv.get('progress');
+// ── Active profile (single source of truth for namespacing) ───────────
+let activeProfileId = DEFAULT_PROFILE_ID;
+
+export function setActiveProfileId(id: string): void {
+  activeProfileId = id || DEFAULT_PROFILE_ID;
+}
+export function getActiveProfileId(): string {
+  return activeProfileId;
+}
+
+function progressKey(id: string): string {
+  return `progress:${id}`;
+}
+
+// ── KV helpers for progress (per-profile) + settings (global) ─────────
+export async function loadProgress(profileId: string = activeProfileId): Promise<Progress> {
+  const row = await db.kv.get(progressKey(profileId));
   return { ...defaultProgress, ...((row?.value as Partial<Progress>) ?? {}) };
 }
 
-export async function saveProgress(p: Progress): Promise<void> {
-  await db.kv.put({ key: 'progress', value: p });
+export async function saveProgress(p: Progress, profileId: string = activeProfileId): Promise<void> {
+  await db.kv.put({ key: progressKey(profileId), value: p });
 }
 
 export async function loadSettings(): Promise<Settings> {
   const row = await db.kv.get('settings');
-  return { ...defaultSettings, ...((row?.value as Partial<Settings>) ?? {}) };
+  const merged = { ...defaultSettings, ...((row?.value as Partial<Settings>) ?? {}) };
+  // Hiç profil yoksa (eski kurulum) varsayılanları geri koy.
+  if (!merged.profiles?.length) merged.profiles = defaultSettings.profiles;
+  if (!merged.profiles.some((pr) => pr.id === merged.activeProfileId)) {
+    merged.activeProfileId = merged.profiles[0].id;
+  }
+  return merged;
 }
 
 export async function saveSettings(s: Settings): Promise<void> {
@@ -50,56 +98,72 @@ export async function setLocalUpdatedAt(ms: number): Promise<void> {
   await db.kv.put({ key: 'localUpdatedAt', value: ms });
 }
 
-// ── SRS card helpers ──────────────────────────────────────────────────
+// ── SRS card helpers (scoped to the active profile) ───────────────────
+function scopedId(rawId: string): string {
+  return rawId.includes('::') ? rawId : `${activeProfileId}::${rawId}`;
+}
+
 export async function upsertCards(cards: SrsCard[]): Promise<void> {
   if (!cards.length) return;
   await db.transaction('rw', db.cards, async () => {
     for (const c of cards) {
-      const existing = await db.cards.get(c.id);
-      if (!existing) await db.cards.put(c);
+      const id = scopedId(c.id);
+      const existing = await db.cards.get(id);
+      if (!existing) await db.cards.put({ ...c, id, profileId: activeProfileId });
     }
   });
 }
 
 export async function getDueCards(now: number = Date.now(), limit = 40): Promise<SrsCard[]> {
   const all = await db.cards.where('dueAt').belowOrEqual(now).toArray();
-  all.sort((a, b) => a.dueAt - b.dueAt);
-  return all.slice(0, limit);
+  const mine = all.filter((c) => c.profileId === activeProfileId);
+  mine.sort((a, b) => a.dueAt - b.dueAt);
+  return mine.slice(0, limit);
 }
 
 export async function countDue(now: number = Date.now()): Promise<number> {
-  return db.cards.where('dueAt').belowOrEqual(now).count();
+  return db.cards
+    .where('dueAt')
+    .belowOrEqual(now)
+    .filter((c) => c.profileId === activeProfileId)
+    .count();
 }
 
 export async function countAllCards(): Promise<number> {
-  return db.cards.count();
+  return db.cards.where('profileId').equals(activeProfileId).count();
 }
 
 export async function updateCard(card: SrsCard): Promise<void> {
   await db.cards.put(card);
 }
 
-// ── Backup / restore ──────────────────────────────────────────────────
+// ── Backup / restore (v2: çoklu profil) ───────────────────────────────
 export interface BackupBundle {
   app: 'deutschweg-a1';
-  version: 1;
+  version: 1 | 2;
   exportedAt: string;
-  progress: Progress;
+  progress?: Progress; // v1 (geriye dönük)
+  progressByProfile?: Record<string, Progress>; // v2
   settings: Settings;
   cards: SrsCard[];
 }
 
 export async function exportData(): Promise<BackupBundle> {
-  const [progress, settings, cards] = await Promise.all([
-    loadProgress(),
+  const [settings, cards, progressRows] = await Promise.all([
     loadSettings(),
     db.cards.toArray(),
+    db.kv.where('key').startsWith('progress:').toArray(),
   ]);
+  const progressByProfile: Record<string, Progress> = {};
+  for (const row of progressRows) {
+    const id = row.key.slice('progress:'.length);
+    progressByProfile[id] = { ...defaultProgress, ...(row.value as Partial<Progress>) };
+  }
   return {
     app: 'deutschweg-a1',
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
-    progress,
+    progressByProfile,
     settings,
     cards,
   };
@@ -107,9 +171,26 @@ export async function exportData(): Promise<BackupBundle> {
 
 export async function importData(bundle: BackupBundle): Promise<void> {
   if (bundle?.app !== 'deutschweg-a1') throw new Error('Geçersiz yedek dosyası.');
-  await Promise.all([saveProgress(bundle.progress), saveSettings(bundle.settings)]);
+  const tasks: Promise<unknown>[] = [saveSettings(bundle.settings)];
+  if (bundle.progressByProfile) {
+    for (const [id, p] of Object.entries(bundle.progressByProfile)) {
+      tasks.push(db.kv.put({ key: `progress:${id}`, value: p }));
+    }
+  } else if (bundle.progress) {
+    // v1 yedeği: tekil ilerlemeyi varsayılan profile yaz.
+    tasks.push(db.kv.put({ key: `progress:${DEFAULT_PROFILE_ID}`, value: bundle.progress }));
+  }
+  await Promise.all(tasks);
   await db.cards.clear();
-  if (bundle.cards?.length) await db.cards.bulkPut(bundle.cards);
+  if (bundle.cards?.length) {
+    await db.cards.bulkPut(
+      bundle.cards.map((c) => ({
+        ...c,
+        id: c.id.includes('::') ? c.id : `${DEFAULT_PROFILE_ID}::${c.id}`,
+        profileId: c.profileId ?? DEFAULT_PROFILE_ID,
+      })),
+    );
+  }
 }
 
 export async function resetAll(): Promise<void> {

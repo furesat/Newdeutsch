@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Cloud, CloudOff, RefreshCw } from 'lucide-react';
+import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Cloud, CloudOff, RefreshCw, Check } from 'lucide-react';
+import type { ThemeMode } from '@/lib/theme';
+import { ACCENT_LIST } from '@/lib/theme';
 import { useStore } from '@/store/useStore';
 import { Card, Button } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
@@ -8,6 +10,12 @@ import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
 import { cn } from '@/lib/utils';
+
+const THEME_OPTIONS: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
+  { value: 'light', label: 'Açık', icon: Sun },
+  { value: 'dark', label: 'Koyu', icon: Moon },
+  { value: 'system', label: 'Sistem', icon: Monitor },
+];
 
 function Row({ label, desc, children }: { label: string; desc?: string; children: React.ReactNode }) {
   return (
@@ -39,6 +47,9 @@ export default function Settings() {
   const navigate = useNavigate();
   const settings = useStore((s) => s.settings);
   const setSettings = useStore((s) => s.setSettings);
+  const setAccent = useStore((s) => s.setAccent);
+  const activeAccent =
+    settings.profiles.find((p) => p.id === settings.activeProfileId)?.accent ?? 'red';
   const hardReset = useStore((s) => s.hardReset);
   const hydrate = useStore((s) => s.hydrate);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -84,15 +95,45 @@ export default function Settings() {
         <Row label="Çevirileri göster" desc="Diyalog/örneklerde Türkçe çeviri">
           <Toggle on={settings.showTranslation} onChange={(v) => setSettings({ showTranslation: v })} />
         </Row>
-        <Row label="Karanlık mod">
-          <button
-            onClick={() => setSettings({ theme: settings.theme === 'dark' ? 'light' : 'dark' })}
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-2"
-            aria-label="Tema değiştir"
-          >
-            {settings.theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
-        </Row>
+        <div className="py-3">
+          <p className="mb-2 font-semibold">Tema</p>
+          <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-surface-2 p-1">
+            {THEME_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                onClick={() => setSettings({ theme: opt.value })}
+                aria-pressed={settings.theme === opt.value}
+                className={cn(
+                  'flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold transition-colors',
+                  settings.theme === opt.value ? 'bg-surface text-primary shadow-soft' : 'text-muted',
+                )}
+              >
+                <opt.icon size={16} /> {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="py-3">
+          <p className="mb-2 font-semibold">Renk teması</p>
+          <div className="flex flex-wrap gap-2.5">
+            {ACCENT_LIST.map((a) => (
+              <button
+                key={a.key}
+                onClick={() => setAccent(a.key)}
+                aria-label={a.label}
+                aria-pressed={activeAccent === a.key}
+                className={cn(
+                  'grid h-9 w-9 place-items-center rounded-full transition-transform active:scale-90',
+                  activeAccent === a.key && 'ring-2 ring-offset-2 ring-offset-surface',
+                )}
+                style={{ backgroundColor: a.hex }}
+              >
+                {activeAccent === a.key && <Check size={16} className="text-white" />}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-muted">Aktif profilin rengi · profil değişince güncellenir</p>
+        </div>
         <Row label="Yazı boyutu" desc={`${Math.round(settings.fontScale * 100)}%`}>
           <input
             type="range"
@@ -101,7 +142,7 @@ export default function Settings() {
             step={0.1}
             value={settings.fontScale}
             onChange={(e) => setSettings({ fontScale: Number(e.target.value) })}
-            className="w-28 accent-[#E63946]"
+            className="w-28 accent-primary"
             aria-label="Yazı boyutu"
           />
         </Row>
@@ -126,7 +167,7 @@ export default function Settings() {
             step={0.1}
             value={settings.ttsRate}
             onChange={(e) => setSettings({ ttsRate: Number(e.target.value) })}
-            className="w-28 accent-[#E63946]"
+            className="w-28 accent-primary"
             aria-label="Konuşma hızı"
           />
         </Row>

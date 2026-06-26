@@ -96,7 +96,7 @@ export function ProgressRing({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="#E63946"
+          stroke="rgb(var(--primary))"
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}

@@ -1,12 +1,14 @@
 import { create } from 'zustand';
-import type { Progress, Settings } from '@/types/progress';
+import type { Progress, Settings, Profile } from '@/types/progress';
 import { defaultProgress, defaultSettings } from '@/types/progress';
+import type { AccentKey } from '@/lib/theme';
 import {
   loadProgress,
   saveProgress,
   loadSettings,
   saveSettings,
   resetAll,
+  setActiveProfileId,
 } from '@/lib/db';
 import { reconcileOnStartup, triggerSync } from '@/lib/sync';
 import { newlyEarned } from '@/lib/gamification';
@@ -34,6 +36,17 @@ interface StoreState {
   clearCelebrations: () => void;
   hardReset: () => Promise<void>;
   applyImported: (progress: Progress, settings: Settings) => void;
+  // Çoklu profil
+  switchProfile: (id: string) => Promise<void>;
+  addProfile: (partial: Partial<Profile>) => string;
+  updateProfile: (id: string, patch: Partial<Profile>) => void;
+  deleteProfile: (id: string) => Promise<void>;
+  setAccent: (accent: AccentKey) => void;
+  activeProfile: () => Profile;
+}
+
+function findActive(settings: Settings): Profile {
+  return settings.profiles.find((p) => p.id === settings.activeProfileId) ?? settings.profiles[0];
 }
 
 function persist(progress: Progress) {
@@ -60,18 +73,23 @@ export const useStore = create<StoreState>((set, get) => ({
   celebrations: [],
 
   hydrate: async () => {
-    const [progress, settings] = await Promise.all([loadProgress(), loadSettings()]);
+    const settings = await loadSettings();
+    setActiveProfileId(settings.activeProfileId);
+    const progress = await loadProgress();
     const migrated = ensureStarterUnlocks(progress);
     if (migrated !== progress) void saveProgress(migrated);
     // Render immediately from local (offline-first), then reconcile with cloud.
     set({ progress: migrated, settings, hydrated: true });
 
-    void reconcileOnStartup().then((remote) => {
+    void reconcileOnStartup().then(async (remote) => {
       if (!remote) return; // local was newer (or no cloud) → nothing to adopt
-      // Adopt the already-fetched bundle directly (it was written to Dexie by
-      // reconcileOnStartup) instead of re-reading from IndexedDB.
-      const p = ensureStarterUnlocks({ ...defaultProgress, ...remote.progress });
+      // The bundle was written to Dexie by reconcileOnStartup; re-read the
+      // active profile's progress so the per-profile namespace is respected.
       const s = { ...defaultSettings, ...remote.settings };
+      if (!s.profiles?.length) s.profiles = defaultSettings.profiles;
+      if (!s.profiles.some((pr) => pr.id === s.activeProfileId)) s.activeProfileId = s.profiles[0].id;
+      setActiveProfileId(s.activeProfileId);
+      const p = ensureStarterUnlocks(await loadProgress());
       set({ progress: p, settings: s });
     });
   },
@@ -209,13 +227,80 @@ export const useStore = create<StoreState>((set, get) => ({
   hardReset: async () => {
     await resetAll();
     const settings = { ...defaultSettings, onboarded: true };
-    set({ progress: { ...defaultProgress }, settings });
-    await saveSettings(settings);
+    setActiveProfileId(settings.activeProfileId);
+    const progress = { ...defaultProgress };
+    set({ progress, settings });
+    await Promise.all([saveSettings(settings), saveProgress(progress)]);
     triggerSync(); // back up the reset state to the cloud too
   },
 
   applyImported: (progress, settings) => {
     set({ progress, settings });
     triggerSync();
+  },
+
+  // ── Çoklu profil ───────────────────────────────────────────────────
+  activeProfile: () => findActive(get().settings),
+
+  switchProfile: async (id) => {
+    const { settings } = get();
+    if (!settings.profiles.some((p) => p.id === id) || settings.activeProfileId === id) return;
+    const nextSettings = { ...settings, activeProfileId: id };
+    setActiveProfileId(id);
+    const progress = ensureStarterUnlocks(await loadProgress(id));
+    set({ settings: nextSettings, progress });
+    persistSettings(nextSettings);
+  },
+
+  addProfile: (partial) => {
+    const id = partial.id ?? `p_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    const profile: Profile = {
+      id,
+      name: partial.name?.trim() || 'Yeni Profil',
+      email: partial.email ?? '',
+      avatarDataUrl: partial.avatarDataUrl,
+      accent: partial.accent ?? 'teal',
+      bio: partial.bio,
+      createdAt: Date.now(),
+    };
+    const next = { ...get().settings, profiles: [...get().settings.profiles, profile] };
+    set({ settings: next });
+    persistSettings(next);
+    return id;
+  },
+
+  updateProfile: (id, patch) => {
+    const next = {
+      ...get().settings,
+      profiles: get().settings.profiles.map((p) => (p.id === id ? { ...p, ...patch } : p)),
+    };
+    set({ settings: next });
+    persistSettings(next);
+  },
+
+  deleteProfile: async (id) => {
+    const { settings } = get();
+    if (settings.profiles.length <= 1) return; // en az bir profil kalmalı
+    const profiles = settings.profiles.filter((p) => p.id !== id);
+    let activeProfileId = settings.activeProfileId;
+    let progress = get().progress;
+    if (activeProfileId === id) {
+      activeProfileId = profiles[0].id;
+      setActiveProfileId(activeProfileId);
+      progress = ensureStarterUnlocks(await loadProgress(activeProfileId));
+    }
+    const next = { ...settings, profiles, activeProfileId };
+    set({ settings: next, progress });
+    persistSettings(next);
+  },
+
+  setAccent: (accent) => {
+    const { settings } = get();
+    const next = {
+      ...settings,
+      profiles: settings.profiles.map((p) => (p.id === settings.activeProfileId ? { ...p, accent } : p)),
+    };
+    set({ settings: next });
+    persistSettings(next);
   },
 }));

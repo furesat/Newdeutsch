@@ -27,14 +27,19 @@ export default function Review() {
   const [totalCards, setTotalCards] = useState(0);
   const addXp = useStore((s) => s.addXp);
   const markActive = useStore((s) => s.markActiveToday);
+  const activeProfileId = useStore((s) => s.settings.activeProfileId);
 
   useEffect(() => {
+    setQueue(null);
+    setIdx(0);
+    setFlipped(false);
+    setReviewed(0);
     void (async () => {
       const [due, total] = await Promise.all([getDueCards(), countAllCards()]);
       setQueue(due);
       setTotalCards(total);
     })();
-  }, []);
+  }, [activeProfileId]);
 
   if (queue === null) {
     return (

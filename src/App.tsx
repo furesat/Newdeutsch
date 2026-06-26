@@ -5,6 +5,7 @@ import { useStore } from '@/store/useStore';
 import { Layout } from '@/components/Layout';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Skeleton } from '@/components/ui/primitives';
+import { applyAppearance } from '@/lib/theme';
 
 const Onboarding = lazy(() => import('@/pages/Onboarding'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
@@ -19,21 +20,32 @@ const Profile = lazy(() => import('@/pages/Profile'));
 const Settings = lazy(() => import('@/pages/Settings'));
 
 function useTheme() {
-  const settings = useStore((s) => s.settings);
+  const theme = useStore((s) => s.settings.theme);
+  const fontScale = useStore((s) => s.settings.fontScale);
+  const reduceMotion = useStore((s) => s.settings.reduceMotion);
+  const profiles = useStore((s) => s.settings.profiles);
+  const activeId = useStore((s) => s.settings.activeProfileId);
+  const accent = (profiles.find((p) => p.id === activeId) ?? profiles[0])?.accent ?? 'red';
+
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', settings.theme === 'dark');
-    root.style.setProperty('--font-scale', String(settings.fontScale));
-    root.classList.toggle('reduce-motion', settings.reduceMotion);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute('content', settings.theme === 'dark' ? '#15151F' : '#E63946');
-  }, [settings.theme, settings.fontScale, settings.reduceMotion]);
+    applyAppearance(theme, accent, fontScale, reduceMotion);
+    if (theme !== 'system' || typeof window === 'undefined' || !window.matchMedia) return;
+    // Sistem temasında işletim sistemi açık/koyu değişimini canlı yansıt.
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => applyAppearance(theme, accent, fontScale, reduceMotion);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [theme, accent, fontScale, reduceMotion]);
 }
 
 function ScrollTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0 });
+    try {
+      window.scrollTo({ top: 0 });
+    } catch {
+      // jsdom / eski Safari: sessizce yoksay.
+    }
   }, [pathname]);
   return null;
 }
