@@ -18,15 +18,20 @@ export function getDeviceId(): string {
   if (cachedDeviceId) return cachedDeviceId;
   try {
     cachedDeviceId = localStorage.getItem(DEVICE_KEY) ?? '';
-    if (!cachedDeviceId) {
-      cachedDeviceId =
-        typeof crypto !== 'undefined' && 'randomUUID' in crypto
-          ? crypto.randomUUID()
-          : `dev-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      localStorage.setItem(DEVICE_KEY, cachedDeviceId);
-    }
   } catch {
-    if (!cachedDeviceId) cachedDeviceId = `dev-${Date.now()}`;
+    // localStorage may be blocked (private mode) — fall through to generation.
+  }
+  if (!cachedDeviceId) {
+    // Always prefer a strong random id, even when localStorage is unavailable.
+    cachedDeviceId =
+      typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID()
+        : `dev-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    try {
+      localStorage.setItem(DEVICE_KEY, cachedDeviceId);
+    } catch {
+      // Can't persist (blocked/full) — the cached value stays stable for the session.
+    }
   }
   return cachedDeviceId;
 }
@@ -91,7 +96,14 @@ export async function syncNow(): Promise<boolean> {
     clearTimeout(timer);
     timer = null;
   }
-  if (inFlight) return false;
+  if (inFlight) {
+    // A sync is already running. Reschedule so the latest changes still get
+    // pushed once it finishes (instead of being silently dropped).
+    timer = setTimeout(() => {
+      void syncNow();
+    }, 1000);
+    return false;
+  }
   inFlight = true;
   setStatus('syncing');
   let ok = false;
