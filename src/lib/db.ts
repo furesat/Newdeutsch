@@ -45,6 +45,13 @@ export class DeutschWegDB extends Dexie {
           }
         }
       });
+    // v3: [profileId+dueAt] bileşik indeks — getDueCards/countDue tamamen
+    // indeks düzeyinde çalışır, JS-taraflı filtre veya tüm profil kartlarını
+    // belleğe çekme gerekmez.
+    this.version(3).stores({
+      cards: 'id, dueAt, moduleId, profileId, [profileId+dueAt]',
+      kv: 'key',
+    });
   }
 }
 
@@ -99,20 +106,17 @@ export async function setLocalUpdatedAt(ms: number): Promise<void> {
 }
 
 // ── SRS card helpers (scoped to the active profile) ───────────────────
-function scopedId(rawId: string): string {
-  return rawId.includes('::') ? rawId : `${activeProfileId}::${rawId}`;
-}
 
 export async function upsertCards(cards: SrsCard[]): Promise<void> {
   if (!cards.length) return;
   await db.transaction('rw', db.cards, async () => {
     for (const c of cards) {
-      const id = scopedId(c.id);
+      // profileId'yi önce belirle; ardından id'yi ondan türet — böylece id
+      // prefix'i ile profileId alanı her zaman uyumlu olur.
+      const cardProfileId = c.profileId ?? (c.id.includes('::') ? c.id.split('::')[0] : activeProfileId);
+      const id = c.id.includes('::') ? c.id : `${cardProfileId}::${c.id}`;
       const existing = await db.cards.get(id);
       if (!existing) {
-        // Kartın kendi profileId'si veya mevcut ID prefix'i; sync/yedek sırasında
-        // yabancı profil kartlarının aktif profile yazılmasını önler.
-        const cardProfileId = c.profileId ?? (c.id.includes('::') ? c.id.split('::')[0] : activeProfileId);
         await db.cards.put({ ...c, id, profileId: cardProfileId });
       }
     }
@@ -120,11 +124,11 @@ export async function upsertCards(cards: SrsCard[]): Promise<void> {
 }
 
 export async function getDueCards(now: number = Date.now(), limit = 40): Promise<SrsCard[]> {
-  // profileId indeksini kullanarak yalnızca aktif profile ait kartları sorgula.
+  // [profileId+dueAt] bileşik indeksini kullanarak tamamen indeks düzeyinde sorgula;
+  // JS taraflı filtre veya tüm profil kartlarını belleğe çekme gerekmez.
   const mine = await db.cards
-    .where('profileId')
-    .equals(activeProfileId)
-    .filter((c) => c.dueAt <= now)
+    .where('[profileId+dueAt]')
+    .between([activeProfileId, 0], [activeProfileId, now], true, true)
     .toArray();
   mine.sort((a, b) => a.dueAt - b.dueAt);
   return mine.slice(0, limit);
@@ -132,9 +136,8 @@ export async function getDueCards(now: number = Date.now(), limit = 40): Promise
 
 export async function countDue(now: number = Date.now()): Promise<number> {
   return db.cards
-    .where('profileId')
-    .equals(activeProfileId)
-    .filter((c) => c.dueAt <= now)
+    .where('[profileId+dueAt]')
+    .between([activeProfileId, 0], [activeProfileId, now], true, true)
     .count();
 }
 

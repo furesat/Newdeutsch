@@ -292,9 +292,10 @@ export const useStore = create<StoreState>((set, get) => ({
     }
     const next = { ...settings, profiles, activeProfileId };
     set({ settings: next, progress });
-    persistSettings(next);
-    // Silinen profile ait ilerleme (KV) ve SRS kartlarını temizle.
+    // Önce DB'yi temizle, ardından persist et — sıra önemli: sync çalışmadan
+    // önce silinen verinin DB'de kalmadığından emin ol.
     await deleteProfileData(id);
+    persistSettings(next);
   },
 
   setAccent: (accent) => {
