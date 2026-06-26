@@ -60,9 +60,13 @@ export async function pushRemote(): Promise<boolean> {
   const sb = getSupabase();
   if (!sb) return false;
   const bundle = await exportData();
+  const nowStr = new Date().toISOString();
   const { error } = await sb
     .from(TABLE)
-    .upsert({ device_id: getDeviceId(), data: bundle, updated_at: new Date().toISOString() });
+    .upsert({ device_id: getDeviceId(), data: bundle, updated_at: nowStr });
+  // Mirror the pushed timestamp into local so reconcileOnStartup doesn't keep
+  // seeing remote as "newer" and re-importing identical data on every launch.
+  if (!error) await setLocalUpdatedAt(new Date(nowStr).getTime());
   return !error;
 }
 
@@ -87,6 +91,7 @@ function setStatus(s: SyncStatus) {
 // ── Debounced push ────────────────────────────────────────────────────
 let timer: ReturnType<typeof setTimeout> | null = null;
 let inFlight = false;
+let hasPending = false;
 
 export async function syncNow(): Promise<boolean> {
   if (!supabaseEnabled) return false;
@@ -97,11 +102,9 @@ export async function syncNow(): Promise<boolean> {
     timer = null;
   }
   if (inFlight) {
-    // A sync is already running. Reschedule so the latest changes still get
-    // pushed once it finishes (instead of being silently dropped).
-    timer = setTimeout(() => {
-      void syncNow();
-    }, 1000);
+    // A sync is already running. Flag that the latest changes still need a push
+    // so they get flushed once it finishes (instead of being silently dropped).
+    hasPending = true;
     return false;
   }
   inFlight = true;
@@ -114,6 +117,11 @@ export async function syncNow(): Promise<boolean> {
   }
   inFlight = false;
   setStatus(ok ? 'idle' : 'error');
+  // If changes arrived while we were pushing, flush them now (no timer churn).
+  if (hasPending) {
+    hasPending = false;
+    return syncNow();
+  }
   return ok;
 }
 
