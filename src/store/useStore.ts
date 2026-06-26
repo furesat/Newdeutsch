@@ -68,9 +68,11 @@ export const useStore = create<StoreState>((set, get) => ({
 
     void reconcileOnStartup().then((remote) => {
       if (!remote) return; // local was newer (or no cloud) → nothing to adopt
-      void Promise.all([loadProgress(), loadSettings()]).then(([p, s]) => {
-        set({ progress: ensureStarterUnlocks(p), settings: s });
-      });
+      // Adopt the already-fetched bundle directly (it was written to Dexie by
+      // reconcileOnStartup) instead of re-reading from IndexedDB.
+      const p = ensureStarterUnlocks({ ...defaultProgress, ...remote.progress });
+      const s = { ...defaultSettings, ...remote.settings };
+      set({ progress: p, settings: s });
     });
   },
 

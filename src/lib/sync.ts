@@ -9,21 +9,26 @@ export { supabaseEnabled };
 const TABLE = 'device_state';
 const DEVICE_KEY = 'deutschweg-device-id';
 
+// Cached so we don't hit synchronous localStorage on every call (e.g. each
+// Settings render) and so a blocked/throwing localStorage still yields a
+// stable id for the whole session.
+let cachedDeviceId = '';
+
 export function getDeviceId(): string {
-  let id = '';
+  if (cachedDeviceId) return cachedDeviceId;
   try {
-    id = localStorage.getItem(DEVICE_KEY) ?? '';
-    if (!id) {
-      id =
+    cachedDeviceId = localStorage.getItem(DEVICE_KEY) ?? '';
+    if (!cachedDeviceId) {
+      cachedDeviceId =
         typeof crypto !== 'undefined' && 'randomUUID' in crypto
           ? crypto.randomUUID()
           : `dev-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      localStorage.setItem(DEVICE_KEY, id);
+      localStorage.setItem(DEVICE_KEY, cachedDeviceId);
     }
   } catch {
-    id = `dev-${Date.now()}`;
+    if (!cachedDeviceId) cachedDeviceId = `dev-${Date.now()}`;
   }
-  return id;
+  return cachedDeviceId;
 }
 
 export interface RemoteState {
@@ -39,7 +44,10 @@ export async function pullRemote(): Promise<RemoteState | null> {
     .select('data, updated_at')
     .eq('device_id', getDeviceId())
     .maybeSingle();
-  if (error || !data?.data) return null;
+  // Throw on a real error (network/service down) so the startup reconcile does
+  // NOT mistake it for "no remote data" and overwrite newer cloud data.
+  if (error) throw error;
+  if (!data?.data) return null;
   return { data: data.data as BackupBundle, updatedAt: new Date(data.updated_at).getTime() };
 }
 
@@ -77,6 +85,12 @@ let inFlight = false;
 
 export async function syncNow(): Promise<boolean> {
   if (!supabaseEnabled) return false;
+  // Cancel any pending debounced push so we don't fire a duplicate request
+  // right after a manual/explicit sync.
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
+  }
   if (inFlight) return false;
   inFlight = true;
   setStatus('syncing');
