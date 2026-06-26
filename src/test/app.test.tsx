@@ -15,6 +15,11 @@ vi.mock('@/lib/db', () => ({
   countDue: vi.fn(async () => 0),
   countAllCards: vi.fn(async () => 0),
   getDueCards: vi.fn(async () => []),
+  // used by the cloud-sync layer
+  getLocalUpdatedAt: vi.fn(async () => 0),
+  setLocalUpdatedAt: vi.fn(async () => {}),
+  exportData: vi.fn(async () => ({})),
+  importData: vi.fn(async () => {}),
 }));
 
 import App from '@/App';

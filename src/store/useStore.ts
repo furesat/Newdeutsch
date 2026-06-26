@@ -8,6 +8,7 @@ import {
   saveSettings,
   resetAll,
 } from '@/lib/db';
+import { reconcileOnStartup, triggerSync } from '@/lib/sync';
 import { newlyEarned } from '@/lib/gamification';
 import { todayStr, daysBetween } from '@/lib/utils';
 import { COURSE } from '@/content/course';
@@ -37,6 +38,19 @@ interface StoreState {
 
 function persist(progress: Progress) {
   void saveProgress(progress);
+  triggerSync(); // bump local timestamp + debounced cloud backup
+}
+
+function persistSettings(settings: Settings) {
+  void saveSettings(settings);
+  triggerSync();
+}
+
+// Always-available starter modules (m00 Foundations, m01) must stay unlocked.
+function ensureStarterUnlocks(p: Progress): Progress {
+  const required = ['m00', 'm01'];
+  const missing = required.filter((m) => !p.unlockedModules.includes(m));
+  return missing.length ? { ...p, unlockedModules: [...missing, ...p.unlockedModules] } : p;
 }
 
 export const useStore = create<StoreState>((set, get) => ({
@@ -47,15 +61,17 @@ export const useStore = create<StoreState>((set, get) => ({
 
   hydrate: async () => {
     const [progress, settings] = await Promise.all([loadProgress(), loadSettings()]);
-    // Migration: ensure the always-available starter modules are unlocked even
-    // for users whose saved progress predates m00 (Foundations) being added.
-    const required = ['m00', 'm01'];
-    const missing = required.filter((m) => !progress.unlockedModules.includes(m));
-    if (missing.length) {
-      progress.unlockedModules = [...missing, ...progress.unlockedModules];
-      void saveProgress(progress);
-    }
-    set({ progress, settings, hydrated: true });
+    const migrated = ensureStarterUnlocks(progress);
+    if (migrated !== progress) void saveProgress(migrated);
+    // Render immediately from local (offline-first), then reconcile with cloud.
+    set({ progress: migrated, settings, hydrated: true });
+
+    void reconcileOnStartup().then((remote) => {
+      if (!remote) return; // local was newer (or no cloud) → nothing to adopt
+      void Promise.all([loadProgress(), loadSettings()]).then(([p, s]) => {
+        set({ progress: ensureStarterUnlocks(p), settings: s });
+      });
+    });
   },
 
   markActiveToday: () => {
@@ -148,7 +164,7 @@ export const useStore = create<StoreState>((set, get) => ({
   setSettings: (patch) => {
     const next = { ...get().settings, ...patch };
     set({ settings: next });
-    void saveSettings(next);
+    persistSettings(next);
   },
 
   toggleFavorite: (de) => {
@@ -157,7 +173,7 @@ export const useStore = create<StoreState>((set, get) => ({
     const favorites = has ? settings.favorites.filter((f) => f !== de) : [...settings.favorites, de];
     const next = { ...settings, favorites };
     set({ settings: next });
-    void saveSettings(next);
+    persistSettings(next);
   },
 
   toggleCanDo: (id, total) => {
@@ -180,7 +196,7 @@ export const useStore = create<StoreState>((set, get) => ({
   finishOnboarding: (dailyGoalMinutes) => {
     const next = { ...get().settings, onboarded: true, dailyGoalMinutes };
     set({ settings: next });
-    void saveSettings(next);
+    persistSettings(next);
     get().markActiveToday();
   },
 
@@ -190,11 +206,14 @@ export const useStore = create<StoreState>((set, get) => ({
 
   hardReset: async () => {
     await resetAll();
-    set({ progress: { ...defaultProgress }, settings: { ...defaultSettings, onboarded: true } });
-    await saveSettings({ ...defaultSettings, onboarded: true });
+    const settings = { ...defaultSettings, onboarded: true };
+    set({ progress: { ...defaultProgress }, settings });
+    await saveSettings(settings);
+    triggerSync(); // back up the reset state to the cloud too
   },
 
   applyImported: (progress, settings) => {
     set({ progress, settings });
+    triggerSync();
   },
 }));

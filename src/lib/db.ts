@@ -41,6 +41,15 @@ export async function saveSettings(s: Settings): Promise<void> {
   await db.kv.put({ key: 'settings', value: s });
 }
 
+// Local "last changed" timestamp used by cloud sync for last-write-wins.
+export async function getLocalUpdatedAt(): Promise<number> {
+  const row = await db.kv.get('localUpdatedAt');
+  return (row?.value as number) ?? 0;
+}
+export async function setLocalUpdatedAt(ms: number): Promise<void> {
+  await db.kv.put({ key: 'localUpdatedAt', value: ms });
+}
+
 // ── SRS card helpers ──────────────────────────────────────────────────
 export async function upsertCards(cards: SrsCard[]): Promise<void> {
   if (!cards.length) return;

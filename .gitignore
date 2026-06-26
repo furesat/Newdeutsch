@@ -12,3 +12,5 @@ coverage
 
 # TS build cache
 *.tsbuildinfo
+vite.config.js
+tsconfig*.tsbuildinfo

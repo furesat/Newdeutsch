@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun } from 'lucide-react';
+import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Cloud, CloudOff, RefreshCw } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { Card, Button } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
-import { exportData, importData, type BackupBundle } from '@/lib/db';
+import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/lib/db';
+import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 
@@ -43,6 +44,9 @@ export default function Settings() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('disabled');
+
+  useEffect(() => onSyncStatus(setSyncStatus), []);
 
   async function doExport() {
     const bundle = await exportData();
@@ -59,7 +63,9 @@ export default function Settings() {
     try {
       const bundle = JSON.parse(await file.text()) as BackupBundle;
       await importData(bundle);
+      await setLocalUpdatedAt(Date.now());
       await hydrate();
+      triggerSync();
       setMsg('Yedek başarıyla yüklendi ✓');
     } catch {
       setMsg('Geçersiz yedek dosyası ✗');
@@ -149,6 +155,51 @@ export default function Settings() {
         <Link to="/dictionary"><Card className="flex items-center gap-2"><BookOpen size={18} className="text-info" /> Sözlük</Card></Link>
         <Link to="/grammar"><Card className="flex items-center gap-2"><Languages size={18} className="text-teal" /> Dil Bilgisi</Card></Link>
       </div>
+
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Bulut Yedekleme</h2>
+      <Card className="mb-4 space-y-3">
+        <div className="flex items-center gap-3">
+          <div
+            className={cn(
+              'grid h-10 w-10 shrink-0 place-items-center rounded-xl',
+              supabaseEnabled ? 'bg-teal/15 text-teal' : 'bg-surface-2 text-muted',
+            )}
+          >
+            {supabaseEnabled ? <Cloud size={20} /> : <CloudOff size={20} />}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold">
+              {supabaseEnabled ? 'Bulut yedekleme açık' : 'Bulut yedekleme kapalı'}
+            </p>
+            <p className="text-xs text-muted">
+              {!supabaseEnabled
+                ? 'Supabase yapılandırılmamış; veriler yalnızca bu cihazda saklanıyor.'
+                : syncStatus === 'syncing'
+                  ? 'Senkronize ediliyor…'
+                  : syncStatus === 'error'
+                    ? 'Son senkronizasyon başarısız (çevrimdışı olabilirsin).'
+                    : 'İlerlemen otomatik olarak buluta yedekleniyor.'}
+            </p>
+          </div>
+        </div>
+        {supabaseEnabled && (
+          <>
+            <Button
+              variant="secondary"
+              full
+              disabled={syncStatus === 'syncing'}
+              onClick={() => {
+                void syncNow().then((ok) => setMsg(ok ? 'Buluta yedeklendi ✓' : 'Yedekleme başarısız ✗'));
+              }}
+            >
+              <RefreshCw size={18} className={syncStatus === 'syncing' ? 'animate-spin' : ''} /> Şimdi yedekle
+            </Button>
+            <p className="text-center text-[11px] text-muted">
+              Cihaz kimliği: <span className="font-mono">{getDeviceId().slice(0, 8)}…</span> · Şimdilik giriş gerektirmez.
+            </p>
+          </>
+        )}
+      </Card>
 
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Veri</h2>
       {msg && <p className="mb-2 rounded-lg bg-surface-2 p-2 text-center text-sm">{msg}</p>}
