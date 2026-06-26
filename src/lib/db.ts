@@ -111,10 +111,13 @@ export async function upsertCards(cards: SrsCard[]): Promise<void> {
   if (!cards.length) return;
   await db.transaction('rw', db.cards, async () => {
     for (const c of cards) {
-      // profileId'yi önce belirle; ardından id'yi ondan türet — böylece id
-      // prefix'i ile profileId alanı her zaman uyumlu olur.
-      const cardProfileId = c.profileId ?? (c.id.includes('::') ? c.id.split('::')[0] : activeProfileId);
-      const id = c.id.includes('::') ? c.id : `${cardProfileId}::${c.id}`;
+      // Ham kart id'sini her zaman prefix'ten ayır; sonra cardProfileId'den
+      // yeniden üret. c.id'nin mevcut prefix'i c.profileId'den farklı olsa bile
+      // id alanı ile profileId alanı her zaman birebir uyumlu olur.
+      const sep = c.id.indexOf('::');
+      const rawId = sep === -1 ? c.id : c.id.slice(sep + 2);
+      const cardProfileId = c.profileId ?? (sep === -1 ? activeProfileId : c.id.slice(0, sep));
+      const id = `${cardProfileId}::${rawId}`;
       const existing = await db.cards.get(id);
       if (!existing) {
         await db.cards.put({ ...c, id, profileId: cardProfileId });
