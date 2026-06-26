@@ -9,6 +9,7 @@ import {
   saveSettings,
   resetAll,
   setActiveProfileId,
+  deleteProfileData,
 } from '@/lib/db';
 import { reconcileOnStartup, triggerSync } from '@/lib/sync';
 import { newlyEarned } from '@/lib/gamification';
@@ -292,6 +293,8 @@ export const useStore = create<StoreState>((set, get) => ({
     const next = { ...settings, profiles, activeProfileId };
     set({ settings: next, progress });
     persistSettings(next);
+    // Silinen profile ait ilerleme (KV) ve SRS kartlarını temizle.
+    await deleteProfileData(id);
   },
 
   setAccent: (accent) => {

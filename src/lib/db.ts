@@ -109,24 +109,40 @@ export async function upsertCards(cards: SrsCard[]): Promise<void> {
     for (const c of cards) {
       const id = scopedId(c.id);
       const existing = await db.cards.get(id);
-      if (!existing) await db.cards.put({ ...c, id, profileId: activeProfileId });
+      if (!existing) {
+        // Kartın kendi profileId'si veya mevcut ID prefix'i; sync/yedek sırasında
+        // yabancı profil kartlarının aktif profile yazılmasını önler.
+        const cardProfileId = c.profileId ?? (c.id.includes('::') ? c.id.split('::')[0] : activeProfileId);
+        await db.cards.put({ ...c, id, profileId: cardProfileId });
+      }
     }
   });
 }
 
 export async function getDueCards(now: number = Date.now(), limit = 40): Promise<SrsCard[]> {
-  const all = await db.cards.where('dueAt').belowOrEqual(now).toArray();
-  const mine = all.filter((c) => c.profileId === activeProfileId);
+  // profileId indeksini kullanarak yalnızca aktif profile ait kartları sorgula.
+  const mine = await db.cards
+    .where('profileId')
+    .equals(activeProfileId)
+    .filter((c) => c.dueAt <= now)
+    .toArray();
   mine.sort((a, b) => a.dueAt - b.dueAt);
   return mine.slice(0, limit);
 }
 
 export async function countDue(now: number = Date.now()): Promise<number> {
   return db.cards
-    .where('dueAt')
-    .belowOrEqual(now)
-    .filter((c) => c.profileId === activeProfileId)
+    .where('profileId')
+    .equals(activeProfileId)
+    .filter((c) => c.dueAt <= now)
     .count();
+}
+
+export async function deleteProfileData(profileId: string): Promise<void> {
+  await Promise.all([
+    db.kv.delete(`progress:${profileId}`),
+    db.cards.where('profileId').equals(profileId).delete(),
+  ]);
 }
 
 export async function countAllCards(): Promise<number> {
