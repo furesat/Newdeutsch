@@ -9,7 +9,7 @@
 // Yeni şarkı eklemek: mp3'ü `public/songs/` altına koy, tam sözleri
 // `lyrics.txt` içine `[Songtext zu „BAŞLIK"]` başlığıyla ekle ve aşağıdaki
 // SONGS dizisine `lyricsTitle` o başlıkla eşleşecek bir kayıt ekle.
-import type { Article } from '@/types/content';
+import type { Article, VocabItem } from '@/types/content';
 
 export interface SongVocab {
   de: string;
@@ -602,6 +602,139 @@ export const SONGS: Song[] = [
     ],
   },
 ];
+
+
+const SONG_FUNCTION_WORDS: Record<string, string> = {
+  a: 'bir / bir tür',
+  ab: '-den itibaren / kapalı',
+  ach: 'ah',
+  all: 'bütün, tüm',
+  alle: 'herkes / tüm',
+  allem: 'her şeye',
+  allen: 'herkese / tümüne',
+  alles: 'her şey',
+  als: '-den daha / olarak',
+  am: '-de/-da (an dem)',
+  an: '-de/-da / yanında',
+  auch: 'de/da, ayrıca',
+  auf: 'üzerinde / -e',
+  aus: '-den, dışarı',
+  bei: 'yanında / -de',
+  bin: '-im (sein)',
+  bis: '-e kadar',
+  bist: '-sin (sein)',
+  da: 'orada / o zaman',
+  dann: 'sonra',
+  das: 'bu/o; das artikel',
+  dass: '-diğini / ki',
+  dein: 'senin',
+  deine: 'senin',
+  deinem: 'senin (Dativ)',
+  deinen: 'senin (Akkusativ)',
+  der: 'der artikeli / o',
+  dich: 'seni',
+  die: 'die artikeli / onlar',
+  dir: 'sana / seninle',
+  doch: 'ama / yine de / pekiştirme',
+  du: 'sen',
+  ein: 'bir',
+  eine: 'bir',
+  einem: 'birine / bir şeyde',
+  einen: 'bir (Akkusativ)',
+  einer: 'birinin / bir',
+  es: 'o / onu',
+  für: 'için',
+  ganz: 'tamamen / bütün',
+  gar: 'hiç / tamamen',
+  hab: 'sahibim / yaptım (haben)',
+  habe: 'sahibim / yaptım (haben)',
+  haben: 'sahip olmak / yardımcı fiil',
+  hat: 'sahip / yaptı (haben)',
+  heute: 'bugün',
+  hier: 'burada',
+  ich: 'ben',
+  im: 'içinde / -de (in dem)',
+  immer: 'her zaman',
+  in: 'içinde / -de',
+  ist: '-dır / var (sein)',
+  ja: 'evet / pekiştirme',
+  kein: 'hiçbir / değil',
+  keine: 'hiçbir / değil',
+  man: 'insan / biri / genel özne',
+  mehr: 'daha fazla / artık',
+  mein: 'benim',
+  meine: 'benim',
+  meinem: 'benim (Dativ)',
+  meinen: 'benim (Akkusativ)',
+  mich: 'beni',
+  mir: 'bana',
+  mit: 'ile',
+  nach: 'sonra / -e doğru',
+  nicht: 'değil',
+  nie: 'asla',
+  noch: 'hâlâ / daha',
+  nur: 'sadece',
+  ohne: '-siz / olmadan',
+  schon: 'çoktan / bile',
+  sehr: 'çok',
+  sein: 'olmak / onun',
+  seit: '-den beri',
+  sich: 'kendini / kendine',
+  sie: 'o (dişil) / onlar',
+  so: 'öyle / bu kadar',
+  um: 'etrafında / saat ...de',
+  und: 've',
+  uns: 'bizi / bize',
+  unser: 'bizim',
+  vom: '-den (von dem)',
+  von: '-den / tarafından',
+  vor: 'önce / önünde',
+  war: 'idi (sein)',
+  was: 'ne',
+  weg: 'uzak / gitmiş',
+  weil: 'çünkü',
+  wenn: 'eğer / ne zaman',
+  wer: 'kim',
+  wie: 'nasıl / gibi',
+  wieder: 'tekrar',
+  wir: 'biz',
+  wo: 'nerede',
+  zu: '-e / çok',
+  zum: '-e (zu dem)',
+  zurück: 'geri',
+};
+
+export function normalizeSongWord(value: string): string {
+  return value.toLowerCase().replace(/^[^a-zäöüß]+|[^a-zäöüß]+$/gi, '');
+}
+
+export function getSongGlossary(song: Song): Record<string, string> {
+  const glossary: Record<string, string> = { ...SONG_FUNCTION_WORDS, ...song.glossary };
+  for (const item of song.vocab) {
+    const base = normalizeSongWord(item.de.replace(/^(der|die|das)\s+/i, ''));
+    if (base && !glossary[base]) glossary[base] = item.tr;
+  }
+  return glossary;
+}
+
+export function getSongDictionaryItems(): VocabItem[] {
+  const seen = new Set<string>();
+  const out: VocabItem[] = [];
+  for (const song of SONGS) {
+    for (const item of song.vocab) {
+      const key = item.de.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(item);
+    }
+    for (const [de, tr] of Object.entries(getSongGlossary(song))) {
+      if (seen.has(de)) continue;
+      seen.add(de);
+      out.push({ de, tr });
+    }
+  }
+  return out;
+}
 
 export function getSong(idOrSlug: string): Song | undefined {
   return SONGS.find((s) => s.id === idOrSlug || s.slug === idOrSlug);
