@@ -29,6 +29,7 @@ interface StoreState {
   completeLesson: (lessonId: string, vocabCount: number) => void;
   recordExercise: (correct: boolean) => void;
   recordQuiz: (quizId: string, score: number) => void;
+  completeSong: (songId: string) => void;
   unlockModule: (moduleId: string) => void;
   setSettings: (patch: Partial<Settings>) => void;
   toggleFavorite: (de: string) => void;
@@ -168,6 +169,20 @@ export const useStore = create<StoreState>((set, get) => ({
         next.unlockedModules = [...next.unlockedModules, nextMod.id];
       }
     }
+    const earned = newlyEarned(next);
+    next.achievements = [...next.achievements, ...earned];
+    set((s) => ({ progress: next, celebrations: [...s.celebrations, ...earned] }));
+    persist(next);
+  },
+
+  completeSong: (songId) => {
+    const { progress } = get();
+    if (progress.songsCompleted.includes(songId)) return;
+    const next: Progress = {
+      ...progress,
+      songsCompleted: [...progress.songsCompleted, songId],
+      xp: progress.xp + 25,
+    };
     const earned = newlyEarned(next);
     next.achievements = [...next.achievements, ...earned];
     set((s) => ({ progress: next, celebrations: [...s.celebrations, ...earned] }));

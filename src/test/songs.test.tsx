@@ -19,36 +19,93 @@ vi.mock('@/lib/db', () => ({
 import MusicLibrary from '@/pages/Music';
 import SongStudy from '@/pages/SongStudy';
 import { SONGS, getSong } from '@/content/songs';
+import { parseLyrics, lyricsForTitle } from '@/features/music/lyrics';
+import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
 
 describe('müzik içeriği bütünlüğü', () => {
-  it('en az 4 şarkı vardır ve id’ler benzersizdir', () => {
-    expect(SONGS.length).toBeGreaterThanOrEqual(4);
+  it('en az 8 şarkı vardır ve id’ler benzersizdir', () => {
+    expect(SONGS.length).toBeGreaterThanOrEqual(8);
     expect(new Set(SONGS.map((s) => s.id)).size).toBe(SONGS.length);
   });
 
-  it('her şarkıda ses yolu, söz, kelime, dil bilgisi ve alıştırma vardır', () => {
+  it('her şarkıda ses yolu, lyricsTitle, sözlük, kelime ve dil bilgisi vardır', () => {
     for (const s of SONGS) {
       expect(s.audio).toMatch(/^\/songs\/.+\.mp3$/);
-      expect(s.lyrics.length).toBeGreaterThan(0);
+      expect(s.lyricsTitle.length).toBeGreaterThan(0);
+      expect(Object.keys(s.glossary).length).toBeGreaterThan(3);
       expect(s.vocab.length).toBeGreaterThan(0);
       expect(s.grammar.length).toBeGreaterThan(0);
-      expect(s.cloze.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('her cloze geçerli bir söz satırına işaret eder ve cevap o satırda geçer', () => {
-    for (const s of SONGS) {
-      for (const c of s.cloze) {
-        const line = s.lyrics[c.lineIndex];
-        expect(line).toBeDefined();
-        expect(line.de.toLowerCase()).toContain(c.answer.toLowerCase());
-      }
     }
   });
 
   it('getSong id veya slug ile şarkı bulur', () => {
     expect(getSong('tage-wie-diese')?.title).toBe('Tage wie diese');
+    expect(getSong('wunder')?.artist).toContain('AYLIVA');
     expect(getSong('yok-boyle-sarki')).toBeUndefined();
+  });
+});
+
+describe('söz dosyası ayrıştırma (parseLyrics)', () => {
+  const sample = [
+    '[Songtext zu „Test“]',
+    '',
+    '[Strophe 1]',
+    'Hallo Welt',
+    'Ich singe gern',
+    'You might also like',
+    'Some Recommendation',
+    'Another Artist',
+    '[Refrain]',
+    'Noch eine Zeile5Embed',
+    '[Songtext zu „Zweite“]',
+    'Nur eine Zeile',
+  ].join('\n');
+
+  it('başlığa göre böler ve normalize başlıkla bulunur', () => {
+    const map = parseLyrics(sample);
+    expect(map.size).toBe(2);
+    expect(lyricsForTitle(map, 'Test').length).toBeGreaterThan(0);
+    expect(lyricsForTitle(map, 'zweite').length).toBe(1);
+  });
+
+  it('Genius artıklarını (öneriler, Embed) ayıklar, bölüm başlıklarını korur', () => {
+    const items = lyricsForTitle(parseLyrics(sample), 'Test');
+    const texts = items.map((i) => i.text);
+    expect(texts).toContain('Hallo Welt');
+    expect(texts).toContain('Noch eine Zeile'); // "5Embed" temizlendi
+    expect(texts).not.toContain('Some Recommendation');
+    expect(texts).not.toContain('Another Artist');
+    expect(items.some((i) => i.section && i.text === 'Refrain')).toBe(true);
+  });
+});
+
+describe('alıştırma üreteci', () => {
+  const items = [
+    { text: 'Strophe', section: true },
+    { text: 'Ich warte seit Wochen', section: false },
+    { text: 'auf diesen schönen Tag', section: false },
+  ];
+  const glossary = { warte: 'beklemek', wochen: 'haftalar', schönen: 'güzel' };
+
+  it('buildCloze sözlükteki kelimeyi boşluğa çevirir', () => {
+    const cloze = buildCloze(items, glossary, 5);
+    expect(cloze.length).toBeGreaterThan(0);
+    for (const c of cloze) {
+      expect(c.line.toLowerCase()).toContain(c.answer.toLowerCase());
+      expect(c.answer.length).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it('buildPairs sözlükten çift üretir', () => {
+    const pairs = buildPairs(glossary, 6);
+    expect(pairs.length).toBeGreaterThan(0);
+    expect(pairs[0]).toHaveProperty('de');
+    expect(pairs[0]).toHaveProperty('tr');
+  });
+
+  it('pronScore kelime örtüşmesini puanlar', () => {
+    expect(pronScore('ich warte seit wochen', 'Ich warte seit Wochen')).toBe(100);
+    expect(pronScore('völlig falsch', 'Ich warte seit Wochen')).toBe(0);
   });
 });
 
@@ -61,6 +118,7 @@ describe('Müzik sayfaları render', () => {
     );
     expect(screen.getByText('Müzik ile Almanca')).toBeInTheDocument();
     expect(screen.getByText('Tage wie diese')).toBeInTheDocument();
+    expect(screen.getByText('Wunder')).toBeInTheDocument();
   });
 
   it('şarkı çalışma sayfası (oynatıcı + sekmeler) çökmeden render olur', () => {
@@ -74,7 +132,6 @@ describe('Müzik sayfaları render', () => {
     expect(screen.getByText('Tage wie diese')).toBeInTheDocument();
     expect(screen.getByText('Die Toten Hosen')).toBeInTheDocument();
     expect(screen.getByText('Arkadaşlık')).toBeInTheDocument();
-    // Sekmeler
     expect(screen.getByText('Kelimeler')).toBeInTheDocument();
     expect(screen.getByText('Alıştırma')).toBeInTheDocument();
   });

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Music, Sparkles, ArrowRight, Mic2, Gauge, Repeat } from 'lucide-react';
-import { SONGS, songLineCount } from '@/content/songs';
+import { SONGS } from '@/content/songs';
 import { PageHeader } from '@/components/Layout';
 import { Card, Chip } from '@/components/ui/primitives';
 import { cn } from '@/lib/utils';
@@ -75,7 +75,7 @@ export default function MusicLibrary() {
                     </span>
                   </div>
                   <p className="truncate text-sm text-muted">
-                    {song.artist} · {songLineCount(song)} satır
+                    {song.artist} · {song.vocab.length} kelime
                   </p>
                   <div className="mt-1 flex flex-wrap gap-1">
                     {song.themes.slice(0, 3).map((t) => (

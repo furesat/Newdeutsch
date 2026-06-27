@@ -28,6 +28,7 @@ export interface Progress {
   exercisesAnswered: number;
   exercisesCorrect: number;
   canDo: Record<string, boolean>; // ⭐ A1 bitirme öz-değerlendirmesi
+  songsCompleted: string[]; // 🎵 tamamlanan şarkı id'leri (müzik ile öğrenme)
 }
 
 /** Bir kullanıcı kimliği: ad, e-posta, avatar ve kişisel renk teması. */
@@ -68,6 +69,7 @@ export const defaultProgress: Progress = {
   exercisesAnswered: 0,
   exercisesCorrect: 0,
   canDo: {},
+  songsCompleted: [],
 };
 
 export const DEFAULT_PROFILE_ID = 'p_default';
