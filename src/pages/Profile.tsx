@@ -158,19 +158,42 @@ export default function Profile() {
 
       {/* Achievements */}
       <section>
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Rozetler</h2>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-sm font-bold uppercase tracking-wide text-muted">Rozetler</h2>
+          <span className="text-xs font-semibold text-muted">
+            {progress.achievements.length}/{ACHIEVEMENTS.length} kazanıldı
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {ACHIEVEMENTS.map((a) => {
             const earned = progress.achievements.includes(a.id);
             return (
-              <Card key={a.id} className={cn('flex items-center gap-3', !earned && 'opacity-50')}>
-                <div className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-xl', earned ? 'bg-primary-soft text-primary' : 'bg-surface-2 text-muted')}>
-                  <Icon name={a.icon} size={22} />
+              <Card
+                key={a.id}
+                className={cn(
+                  'flex flex-col items-center gap-2 p-4 text-center transition-all',
+                  earned
+                    ? 'border-primary/30 shadow-soft'
+                    : 'opacity-40 grayscale',
+                )}
+              >
+                <div
+                  className={cn(
+                    'grid h-12 w-12 place-items-center rounded-2xl transition-colors',
+                    earned ? 'bg-primary-soft text-primary' : 'bg-surface-2 text-muted',
+                  )}
+                >
+                  <Icon name={a.icon} size={24} />
                 </div>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-bold">{a.title}</p>
-                  <p className="truncate text-xs text-muted">{a.desc}</p>
+                <div>
+                  <p className="text-xs font-bold leading-tight">{a.title}</p>
+                  <p className="mt-0.5 text-[10px] text-muted leading-tight">{a.desc}</p>
                 </div>
+                {earned && (
+                  <span className="rounded-full bg-teal/15 px-2 py-0.5 text-[10px] font-bold text-teal">
+                    Kazanıldı ✓
+                  </span>
+                )}
               </Card>
             );
           })}

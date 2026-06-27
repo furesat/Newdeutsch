@@ -102,6 +102,16 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  /* Prevent text selection on long-press for interactive word buttons */
+  .no-select {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  /* Desktop content max-width helper */
+  .content-area {
+    @apply w-full max-w-2xl mx-auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

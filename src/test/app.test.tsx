@@ -43,6 +43,7 @@ describe('App (hook-order / mount regression)', () => {
     // İlk render: yükleme ekranı
     expect(screen.getByText(/yükleniyor/i)).toBeInTheDocument();
     // hydrate() çözülünce uygulama çökmeden tam ağacı render etmeli
-    await waitFor(() => expect(screen.getByText('Ana Sayfa')).toBeInTheDocument());
+    // "Ana Sayfa" hem sidebar hem mobil navda bulunur; en az biri mevcut olmalı.
+    await waitFor(() => expect(screen.getAllByText('Ana Sayfa').length).toBeGreaterThan(0));
   });
 });

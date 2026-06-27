@@ -1,6 +1,14 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import { Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User } from 'lucide-react';
+import {
+  Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User,
+  Flame, Zap, Settings, BookOpen,
+} from 'lucide-react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useStore } from '@/store/useStore';
+import { countDue } from '@/lib/db';
+import { levelInfo } from '@/lib/gamification';
+import { Avatar } from '@/components/ui/Avatar';
 import { cn } from '@/lib/utils';
 import { Celebration } from './Celebration';
 
@@ -14,21 +22,194 @@ const TABS = [
   { to: '/profile', label: 'Profil', icon: User, end: false },
 ];
 
-// Routes where the bottom nav is hidden (immersive flows).
-// `/music/<id>` (şarkı çalışma ekranı) kendi alt oynatıcısına sahip → gizle;
-// `/music` (liste) navigasyonu gösterir.
 const HIDE_NAV = [/^\/lesson\//, /^\/onboarding/, /^\/music\/.+/];
+
+function SidebarNav() {
+  const progress = useStore((s) => s.progress);
+  const level = useStore((s) => s.settings.level);
+  const profiles = useStore((s) => s.settings.profiles);
+  const activeProfileId = useStore((s) => s.settings.activeProfileId);
+  const active = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
+  const lvl = levelInfo(progress.xp);
+  const dueCount = useLiveQuery(() => countDue(), [activeProfileId], 0) ?? 0;
+
+  const tabs = TABS.map((t) =>
+    t.to === '/exam' && level === 'C1'
+      ? { ...t, to: '/c1', label: 'C1 Müfredat', icon: GraduationCap }
+      : t,
+  );
+
+  return (
+    <aside className="hidden lg:flex w-[280px] shrink-0 flex-col sticky top-0 h-screen overflow-y-auto border-r border-border bg-surface z-30">
+      {/* Logo */}
+      <Link
+        to="/"
+        className="flex items-center gap-3 px-5 py-4 border-b border-border hover:bg-surface-2 transition-colors"
+      >
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-white text-lg font-black select-none">
+          DW
+        </div>
+        <div>
+          <p className="font-extrabold text-sm leading-tight">DeutschWeg</p>
+          <p className="text-[11px] text-muted leading-tight">
+            {level === 'C1' ? 'C1 İleri Almanca' : 'A1 Sıfırdan Almanca'}
+          </p>
+        </div>
+      </Link>
+
+      {/* Nav items */}
+      <nav className="flex-1 px-3 py-3 space-y-0.5" aria-label="Ana menü">
+        {tabs.map((t) => (
+          <NavLink
+            key={t.to}
+            to={t.to}
+            end={t.end}
+            className={({ isActive }) =>
+              cn(
+                'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors',
+                isActive
+                  ? 'bg-primary-soft text-primary'
+                  : 'text-muted hover:bg-surface-2 hover:text-text',
+              )
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <t.icon size={19} strokeWidth={isActive ? 2.4 : 2} />
+                <span className="flex-1">{t.label}</span>
+                {t.to === '/review' && dueCount > 0 && (
+                  <span className="flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-white">
+                    {dueCount}
+                  </span>
+                )}
+              </>
+            )}
+          </NavLink>
+        ))}
+      </nav>
+
+      {/* Bottom: stats + profile */}
+      <div className="border-t border-border p-3 space-y-2">
+        <div className="flex flex-wrap gap-1.5 px-1">
+          <span className="chip bg-warn/15 text-warn">
+            <Flame size={13} /> {progress.streakDays} gün
+          </span>
+          <span className="chip bg-primary-soft text-primary">
+            <Zap size={13} /> {progress.xp} XP
+          </span>
+          <span className="chip bg-surface-2 text-muted">Lv.{lvl.level}</span>
+        </div>
+        <NavLink
+          to="/profile"
+          className="flex items-center gap-2.5 rounded-xl p-2.5 hover:bg-surface-2 transition-colors"
+        >
+          {active && <Avatar profile={active} size={36} />}
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold">{active?.name ?? '…'}</p>
+            <p className="truncate text-xs text-muted">Profil & Rozetler</p>
+          </div>
+          <Settings size={16} className="text-muted shrink-0" />
+        </NavLink>
+      </div>
+    </aside>
+  );
+}
+
+function RightPanel() {
+  const progress = useStore((s) => s.progress);
+  const favorites = useStore((s) => s.settings.favorites);
+  const activeProfileId = useStore((s) => s.settings.activeProfileId);
+  const dueCount = useLiveQuery(() => countDue(), [activeProfileId], 0) ?? 0;
+  const lvl = levelInfo(progress.xp);
+
+  return (
+    <aside className="hidden xl:flex w-[340px] shrink-0 flex-col sticky top-0 h-screen overflow-y-auto border-l border-border bg-surface z-30 px-4 py-5 gap-4">
+      {/* SRS due card */}
+      <NavLink
+        to="/review"
+        className="block rounded-2xl border border-border bg-surface-2 p-4 hover:border-primary/40 transition-colors"
+      >
+        <p className="text-[11px] font-bold uppercase tracking-wide text-muted mb-1">Bugün Tekrar</p>
+        <p className="text-3xl font-extrabold text-primary leading-none">{dueCount}</p>
+        <p className="text-xs text-muted mt-1.5">
+          {dueCount === 0 ? 'Harika! Bugün kart yok 🎉' : `kart seni bekliyor →`}
+        </p>
+      </NavLink>
+
+      {/* XP & streak */}
+      <div className="rounded-2xl border border-border bg-surface-2 p-4">
+        <div className="flex items-center justify-between mb-2">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-muted">Seviye {lvl.level}</p>
+          <span className="text-xs text-muted">{lvl.intoLevel}/{lvl.needed} XP</span>
+        </div>
+        <div className="h-2 w-full overflow-hidden rounded-full bg-surface">
+          <div
+            className="h-full rounded-full bg-primary transition-[width] duration-500"
+            style={{ width: `${lvl.pct}%` }}
+          />
+        </div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          <span className="chip bg-warn/15 text-warn">
+            <Flame size={13} /> {progress.streakDays} günlük seri
+          </span>
+          <span className="chip bg-primary-soft text-primary">
+            <Zap size={13} /> {progress.xp} XP
+          </span>
+        </div>
+      </div>
+
+      {/* Saved words preview */}
+      {favorites.length > 0 && (
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-muted flex items-center gap-1.5">
+              <BookOpen size={13} /> Kelime Haznem
+            </p>
+            <NavLink to="/vocabulary" className="text-xs font-semibold text-primary">
+              {favorites.length} kelime →
+            </NavLink>
+          </div>
+          <div className="space-y-1.5">
+            {[...favorites].reverse().slice(0, 6).map((de) => (
+              <div key={de} className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2">
+                <span className="font-bold text-sm truncate">{de}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </aside>
+  );
+}
 
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const hideNav = HIDE_NAV.some((re) => re.test(pathname));
 
   return (
-    <div className="mx-auto flex min-h-[100dvh] max-w-md flex-col bg-bg sm:max-w-lg">
+    <div className="min-h-[100dvh] bg-bg">
       <Celebration />
-      <main className={cn('flex-1', !hideNav && 'pb-20')}>{children}</main>
+      <div className="flex">
+        {/* Left sidebar — desktop only */}
+        <SidebarNav />
+
+        {/* Main content */}
+        <div className="flex min-h-[100dvh] flex-1 flex-col min-w-0">
+          <main className={cn('flex-1', !hideNav && 'pb-20 lg:pb-6')}>
+            {children}
+          </main>
+        </div>
+
+        {/* Right panel — wide desktop only */}
+        <RightPanel />
+      </div>
+
+      {/* Mobile bottom nav — hidden on lg+ */}
       {!hideNav && (
-        <nav className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md border-t border-border bg-surface/95 backdrop-blur safe-bottom sm:max-w-lg">
+        <nav
+          className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur safe-bottom"
+          aria-label="Alt menü"
+        >
           <ul className="flex items-stretch justify-around">
             {TABS.map((t) => (
               <li key={t.to} className="flex-1">
