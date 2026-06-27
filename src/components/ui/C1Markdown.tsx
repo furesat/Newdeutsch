@@ -28,10 +28,18 @@ function inline(text: string, keyBase: string): ReactNode[] {
 }
 
 const hasMarkup = (t: string) => /[*`]/.test(t);
+const TURKISH_CHARS = /[çğıİşŞ]/;
+const GERMAN_HINTS = /[äöüß]|\b(der|die|das|ich|du|er|sie|es|wir|ihr|Sie|nicht|kein|eine?|einen|einem|ist|sind|wird|werden|kann|könnte|sollte|muss|mit|auf|für|von|zur|zum|dass|weil|obwohl|während|indem|wenn|Meines|Erachtens)\b/;
+
+function isLikelyGermanText(text: string): boolean {
+  const cleaned = text.replace(/[^\p{L}\säöüßÄÖÜ-]/gu, ' ').trim();
+  if (!cleaned || TURKISH_CHARS.test(cleaned)) return false;
+  return GERMAN_HINTS.test(cleaned);
+}
 
 // Markup yoksa ve source varsa → dokunulabilir; aksi halde düz inline.
 function renderText(text: string, keyBase: string, source?: string): ReactNode {
-  if (source && !hasMarkup(text)) return <TappableText text={text} source={source} />;
+  if (source && !hasMarkup(text) && isLikelyGermanText(text)) return <TappableText text={text} source={source} />;
   return <>{inline(text, keyBase)}</>;
 }
 
@@ -73,13 +81,13 @@ function Table({ rows, keyBase, source }: { rows: string[][]; keyBase: string; s
                     <span className="inline-flex items-baseline gap-1">
                       <SpeakButton text={c.replace(/\*/g, '')} size={14} className="translate-y-0.5" />
                       <span className="font-semibold text-text">
-                        {source ? <TappableText text={c.replace(/\*/g, '')} source={source} /> : inline(c, `${keyBase}-${r}-${ci}`)}
+                        {source && isLikelyGermanText(c) ? <TappableText text={c.replace(/\*/g, '')} source={source} /> : inline(c, `${keyBase}-${r}-${ci}`)}
                       </span>
                     </span>
                   ) : c.includes(' = ') ? (
                     <ExampleCell text={c} keyBase={`${keyBase}-${r}-${ci}`} source={source} />
                   ) : (
-                    renderText(c, `${keyBase}-${r}-${ci}`, source)
+                    <>{inline(c, `${keyBase}-${r}-${ci}`)}</>
                   )}
                 </td>
               ))}

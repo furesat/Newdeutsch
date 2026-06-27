@@ -14,6 +14,7 @@ This first audit pass validates the app's structured, addable vocabulary pipelin
 * Example sentence translation fields attached to dictionary vocabulary items.
 * Runtime vocabulary validation and legacy saved-word normalization.
 * Dictionary bulk/single add flows that create saved words and SRS cards.
+* C1 markdown tappable rendering was checked so Turkish translation cells are not addable vocabulary buttons.
 
 This pass still does **not** invent translations by splitting every German paragraph into individual words. It safely exposes existing German↔Turkish educational pairs as addable phrase vocabulary, then leaves true per-word C1/markdown expansion for later phases.
 
@@ -30,6 +31,7 @@ This pass still does **not** invent translations by splitting every German parag
 | Missing example Turkish translation where example German exists | 0 |
 | Existing paired education-document expressions added in prior pass | 419 |
 | Explicit C1 markdown/reference vocabulary items added in this pass | 317 |
+| C1 Turkish table cells made non-addable in this pass | validated by test |
 | Suspicious entries found by current validator | 0 |
 
 ## Incomplete items
@@ -58,7 +60,7 @@ The requested full-project vocabulary audit remains broad. The completed phases 
 
 Recommended next phases:
 
-1. Audit tappable vocabulary wrappers in lesson block rendering, `TappableText`, and song study interactions against the expanded dictionary.
+1. Audit lesson block and song-study tappable wrappers against the expanded dictionary.
 2. Review C1 markdown prose for additional intended vocabulary that is not already in explicit tables; add only reviewed German→Turkish entries.
 3. Add true per-word vocabulary expansion for education texts with reviewed Turkish meanings and optional explanations, rather than automatically splitting prose into unreviewed dictionary words.
 4. Gradually enrich static `VocabItem` content with first-class `id`, `level`, and `type` fields if the content schema is expanded.

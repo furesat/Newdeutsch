@@ -162,3 +162,10 @@
   * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
   * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
   * Remaining next steps: Review non-table C1 prose and tappable wrappers for additional intended vocabulary; avoid unreviewed automatic word splitting.
+
+* 2026-06-27 — Hardened C1 tappable markdown so Turkish translations are not addable vocabulary.
+  * Files changed: `src/components/ui/C1Markdown.tsx`, `src/components/ui/TappableText.tsx`, `src/test/c1.test.tsx`, `VOCABULARY_AUDIT_REPORT.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, or URL change.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Audit A1 lesson block and song-study tappable wrappers, then continue reviewed prose-to-vocabulary expansion.
