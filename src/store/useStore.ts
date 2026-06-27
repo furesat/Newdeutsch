@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { Progress, Settings, Profile } from '@/types/progress';
+import type { Progress, Settings, Profile, SavedWord } from '@/types/progress';
 import { defaultProgress, defaultSettings } from '@/types/progress';
 import type { AccentKey } from '@/lib/theme';
 import {
@@ -14,7 +14,7 @@ import {
 import { reconcileOnStartup, triggerSync } from '@/lib/sync';
 import { newlyEarned } from '@/lib/gamification';
 import { todayStr, daysBetween } from '@/lib/utils';
-import { COURSE } from '@/content/course';
+import { COURSE, getDictionary } from '@/content/course';
 
 interface StoreState {
   progress: Progress;
@@ -33,6 +33,8 @@ interface StoreState {
   unlockModule: (moduleId: string) => void;
   setSettings: (patch: Partial<Settings>) => void;
   toggleFavorite: (de: string) => void;
+  saveWord: (w: Omit<SavedWord, 'addedAt'> & { addedAt?: number }) => void;
+  removeWord: (de: string) => void;
   toggleCanDo: (id: string, total: number) => void;
   finishOnboarding: (dailyGoalMinutes: number) => void;
   clearCelebrations: () => void;
@@ -68,6 +70,24 @@ function ensureStarterUnlocks(p: Progress): Progress {
   return missing.length ? { ...p, unlockedModules: [...missing, ...p.unlockedModules] } : p;
 }
 
+const wordKey = (de: string) => de.trim().toLowerCase();
+
+// Eski "favorites" (sadece de string) listesini zengin savedWords'e taşı.
+function migrateVocab(settings: Settings): Settings {
+  if (!settings) return settings;
+  const savedWords = settings.savedWords ?? [];
+  const favorites = settings.favorites ?? [];
+  if (savedWords.length || !favorites.length) {
+    return savedWords === settings.savedWords ? settings : { ...settings, savedWords };
+  }
+  const dict = getDictionary();
+  const migrated: SavedWord[] = favorites.map((de) => {
+    const e = dict.find((d) => d.de === de || wordKey(d.de) === wordKey(de));
+    return { de, tr: e?.tr, pron: e?.pron, article: e?.article, source: e?.moduleTitle ?? 'Sözlük', addedAt: 0 };
+  });
+  return { ...settings, savedWords: migrated };
+}
+
 export const useStore = create<StoreState>((set, get) => ({
   progress: defaultProgress,
   settings: defaultSettings,
@@ -75,7 +95,7 @@ export const useStore = create<StoreState>((set, get) => ({
   celebrations: [],
 
   hydrate: async () => {
-    const settings = await loadSettings();
+    const settings = migrateVocab(await loadSettings());
     setActiveProfileId(settings.activeProfileId);
     const progress = await loadProgress();
     const migrated = ensureStarterUnlocks(progress);
@@ -87,7 +107,7 @@ export const useStore = create<StoreState>((set, get) => ({
       if (!remote) return; // local was newer (or no cloud) → nothing to adopt
       // The bundle was written to Dexie by reconcileOnStartup; re-read the
       // active profile's progress so the per-profile namespace is respected.
-      const s = { ...defaultSettings, ...remote.settings };
+      const s = migrateVocab({ ...defaultSettings, ...remote.settings });
       if (!s.profiles?.length) s.profiles = defaultSettings.profiles;
       if (!s.profiles.some((pr) => pr.id === s.activeProfileId)) s.activeProfileId = s.profiles[0].id;
       setActiveProfileId(s.activeProfileId);
@@ -203,13 +223,47 @@ export const useStore = create<StoreState>((set, get) => ({
     persistSettings(next);
   },
 
-  toggleFavorite: (de) => {
+  // Zengin kelime ekleme: her yerden (C1, şarkı, ders, sözlük) çağrılır.
+  saveWord: (w) => {
+    const key = wordKey(w.de);
+    if (!key) return;
     const { settings } = get();
-    const has = settings.favorites.includes(de);
-    const favorites = has ? settings.favorites.filter((f) => f !== de) : [...settings.favorites, de];
-    const next = { ...settings, favorites };
+    const exists = settings.savedWords.some((s) => wordKey(s.de) === key);
+    const savedWords = exists
+      ? settings.savedWords.map((s) =>
+          wordKey(s.de) === key
+            ? { ...s, tr: w.tr ?? s.tr, pron: w.pron ?? s.pron, article: w.article ?? s.article, source: w.source ?? s.source }
+            : s,
+        )
+      : [...settings.savedWords, { ...w, addedAt: w.addedAt ?? Date.now() }];
+    const favorites = settings.favorites.some((f) => wordKey(f) === key) ? settings.favorites : [...settings.favorites, w.de];
+    const next = { ...settings, savedWords, favorites };
     set({ settings: next });
     persistSettings(next);
+  },
+
+  removeWord: (de) => {
+    const key = wordKey(de);
+    const { settings } = get();
+    const savedWords = settings.savedWords.filter((s) => wordKey(s.de) !== key);
+    const favorites = settings.favorites.filter((f) => wordKey(f) !== key);
+    const next = { ...settings, savedWords, favorites };
+    set({ settings: next });
+    persistSettings(next);
+  },
+
+  // Geriye dönük: sözlük yıldızı vb. Kayıtlıysa çıkar, değilse sözlükten
+  // zenginleştirip ekle.
+  toggleFavorite: (de) => {
+    const key = wordKey(de);
+    const { settings } = get();
+    const has = settings.savedWords.some((s) => wordKey(s.de) === key) || settings.favorites.some((f) => wordKey(f) === key);
+    if (has) {
+      get().removeWord(de);
+      return;
+    }
+    const e = getDictionary().find((d) => d.de === de || wordKey(d.de) === key);
+    get().saveWord({ de, tr: e?.tr, pron: e?.pron, article: e?.article, source: e?.moduleTitle ?? 'Sözlük' });
   },
 
   toggleCanDo: (id, total) => {

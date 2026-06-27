@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { parseC1 } from '@/content/c1';
+import { parseLessonSections } from '@/content/c1sections';
 import C1Curriculum from '@/pages/C1Curriculum';
 
 const md = readFileSync('public/c1/modules.md', 'utf8');
@@ -33,6 +34,14 @@ describe('C1 modül dokümanı ayrıştırma', () => {
     const last = modules[modules.length - 1];
     expect(last.num).toBe(14);
     expect(last.testMd).not.toContain('DERS ÜRETİM ŞABLONU');
+  });
+
+  it('gerçek bir C1 dersi anlamlı bölümlere ayrılır (kelime + alıştırma)', () => {
+    const lesson = modules[0].lessons[0];
+    const kinds = parseLessonSections(lesson.bodyMd).map((s) => s.kind);
+    expect(kinds).toContain('vocab');
+    expect(kinds).toContain('exercises');
+    expect(kinds.length).toBeGreaterThan(3);
   });
 });
 

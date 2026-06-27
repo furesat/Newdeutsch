@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import { SpeakButton } from './SpeakButton';
+import { TappableText } from './TappableText';
 import { cn } from '@/lib/utils';
 
 // C1 ders gövdesi için MarkdownLite'tan daha zengin bir okuyucu:
-// başlıklar, tablolar (Almanca örneklerde TTS), alıntı/diyalog blokları,
-// sıralı/sırasız listeler, kalın/italik/kod ve paragraflar.
+// başlıklar, tablolar (Almanca örneklerde TTS + dokunulabilir kelimeler),
+// alıntı/diyalog blokları, listeler, kalın/italik/kod ve paragraflar.
+// `source` verilirse Almanca metinler dokunularak hazneye eklenebilir.
 
 function inline(text: string, keyBase: string): ReactNode[] {
   const out: ReactNode[] = [];
@@ -25,22 +27,29 @@ function inline(text: string, keyBase: string): ReactNode[] {
   return out;
 }
 
-// "Deutscher Satz. = Türkçe karşılık." → Almanca kısım için dinle butonu.
-function ExampleCell({ text, keyBase }: { text: string; keyBase: string }) {
+const hasMarkup = (t: string) => /[*`]/.test(t);
+
+// Markup yoksa ve source varsa → dokunulabilir; aksi halde düz inline.
+function renderText(text: string, keyBase: string, source?: string): ReactNode {
+  if (source && !hasMarkup(text)) return <TappableText text={text} source={source} />;
+  return <>{inline(text, keyBase)}</>;
+}
+
+function ExampleCell({ text, keyBase, source }: { text: string; keyBase: string; source?: string }) {
   const eq = text.indexOf(' = ');
-  if (eq === -1) return <>{inline(text, keyBase)}</>;
+  if (eq === -1) return <>{renderText(text, keyBase, source)}</>;
   const de = text.slice(0, eq).trim();
   const tr = text.slice(eq + 3).trim();
   return (
     <span className="inline-flex flex-wrap items-baseline gap-1">
       <SpeakButton text={de} size={14} className="translate-y-0.5" />
-      <span className="font-medium text-text">{inline(de, `${keyBase}-de`)}</span>
+      <span className="font-medium text-text">{source ? <TappableText text={de} source={source} /> : inline(de, `${keyBase}-de`)}</span>
       <span className="text-muted">— {inline(tr, `${keyBase}-tr`)}</span>
     </span>
   );
 }
 
-function Table({ rows, keyBase }: { rows: string[][]; keyBase: string }) {
+function Table({ rows, keyBase, source }: { rows: string[][]; keyBase: string; source?: string }) {
   if (!rows.length) return null;
   const [header, ...body] = rows;
   return (
@@ -63,12 +72,14 @@ function Table({ rows, keyBase }: { rows: string[][]; keyBase: string }) {
                   {ci === 0 ? (
                     <span className="inline-flex items-baseline gap-1">
                       <SpeakButton text={c.replace(/\*/g, '')} size={14} className="translate-y-0.5" />
-                      <span className="font-semibold text-text">{inline(c, `${keyBase}-${r}-${ci}`)}</span>
+                      <span className="font-semibold text-text">
+                        {source ? <TappableText text={c.replace(/\*/g, '')} source={source} /> : inline(c, `${keyBase}-${r}-${ci}`)}
+                      </span>
                     </span>
                   ) : c.includes(' = ') ? (
-                    <ExampleCell text={c} keyBase={`${keyBase}-${r}-${ci}`} />
+                    <ExampleCell text={c} keyBase={`${keyBase}-${r}-${ci}`} source={source} />
                   ) : (
-                    inline(c, `${keyBase}-${r}-${ci}`)
+                    renderText(c, `${keyBase}-${r}-${ci}`, source)
                   )}
                 </td>
               ))}
@@ -85,7 +96,7 @@ function splitRow(line: string): string[] {
 }
 const isTableSep = (line: string) => /^\|?[\s:|-]+\|?$/.test(line) && line.includes('-');
 
-export function C1Markdown({ text, className }: { text: string; className?: string }) {
+export function C1Markdown({ text, className, source }: { text: string; className?: string; source?: string }) {
   const lines = text.split('\n');
   const blocks: ReactNode[] = [];
   let i = 0;
@@ -106,7 +117,7 @@ export function C1Markdown({ text, className }: { text: string; className?: stri
         if (!isTableSep(lines[i].trim())) tableLines.push(lines[i].trim());
         i++;
       }
-      blocks.push(<Table key={`t${i}`} rows={tableLines.map(splitRow)} keyBase={`t${i}`} />);
+      blocks.push(<Table key={`t${i}`} rows={tableLines.map(splitRow)} keyBase={`t${i}`} source={source} />);
       continue;
     }
 
@@ -122,7 +133,7 @@ export function C1Markdown({ text, className }: { text: string; className?: stri
           {quote.filter(Boolean).map((q, qi) => (
             <div key={qi} className="flex items-start gap-1.5">
               <SpeakButton text={q.replace(/[–-]\s*/g, '').replace(/\*/g, '')} size={14} className="mt-0.5 shrink-0" />
-              <span>{inline(q, `q${i}-${qi}`)}</span>
+              <span>{renderText(q, `q${i}-${qi}`, source)}</span>
             </div>
           ))}
         </blockquote>,
@@ -158,7 +169,7 @@ export function C1Markdown({ text, className }: { text: string; className?: stri
       }
       blocks.push(
         <ol key={`ol${i}`} className="my-1.5 list-decimal space-y-1 pl-5 text-sm">
-          {items.map((it, ii) => <li key={ii}>{inline(it, `ol${i}-${ii}`)}</li>)}
+          {items.map((it, ii) => <li key={ii}>{renderText(it, `ol${i}-${ii}`, source)}</li>)}
         </ol>,
       );
       continue;
@@ -176,7 +187,7 @@ export function C1Markdown({ text, className }: { text: string; className?: stri
           {items.map((it, ii) => (
             <li key={ii} className="flex gap-2">
               <span className="text-primary">•</span>
-              <span>{inline(it, `ul${i}-${ii}`)}</span>
+              <span>{renderText(it, `ul${i}-${ii}`, source)}</span>
             </li>
           ))}
         </ul>,
@@ -198,7 +209,7 @@ export function C1Markdown({ text, className }: { text: string; className?: stri
     // Paragraf
     blocks.push(
       <p key={`p${i}`} className="text-sm leading-relaxed text-text/90">
-        {inline(trimmed, `p${i}`)}
+        {renderText(trimmed, `p${i}`, source)}
       </p>,
     );
     i++;

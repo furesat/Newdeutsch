@@ -1,4 +1,15 @@
 import type { ThemeMode, AccentKey } from '@/lib/theme';
+import type { Article } from '@/types/content';
+
+/** Kelime haznesine kaydedilen zengin kelime kaydı (her yerden eklenebilir). */
+export interface SavedWord {
+  de: string;
+  tr?: string;
+  pron?: string;
+  article?: Article;
+  source?: string; // nereden eklendi (ör. "C1 · Modül 1", "Şarkı: Wunder", "Sözlük")
+  addedAt: number;
+}
 
 export interface SrsCard {
   id: string; // unique (profileId + de string based)
@@ -54,7 +65,8 @@ export interface Settings {
   ttsAccent: 'de-AT' | 'de-DE';
   dailyGoalMinutes: number;
   onboarded: boolean;
-  favorites: string[]; // vocab "de" strings
+  favorites: string[]; // vocab "de" strings (geriye dönük; sözlük yıldızı)
+  savedWords: SavedWord[]; // 📚 zengin kelime haznesi (her yerden eklenen kelimeler)
   reduceMotion: boolean;
   level: CourseLevel; // aktif kurs seviyesi (A1 | C1) — uygulama buna göre açılır
   profiles: Profile[];
@@ -93,6 +105,7 @@ export const defaultSettings: Settings = {
   dailyGoalMinutes: 20,
   onboarded: false,
   favorites: [],
+  savedWords: [],
   reduceMotion: false,
   level: 'A1',
   profiles: defaultProfiles,

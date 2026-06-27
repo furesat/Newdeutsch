@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpenCheck, Layers, Search, Star, RotateCcw } from 'lucide-react';
-import { getDictionary } from '@/content/course';
+import { BookOpenCheck, Layers, Search, Star, RotateCcw, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, EmptyState } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
@@ -10,10 +9,12 @@ import { normalizeLoose } from '@/lib/answer';
 import { articleColor, cn } from '@/lib/utils';
 
 export default function Vocabulary() {
-  const dict = useMemo(() => getDictionary(), []);
-  const favorites = useStore((s) => s.settings.favorites);
-  const toggleFav = useStore((s) => s.toggleFavorite);
-  const words = useMemo(() => favorites.map((de) => dict.find((d) => d.de === de)).filter(Boolean), [dict, favorites]);
+  const savedWords = useStore((s) => s.settings.savedWords);
+  const removeWord = useStore((s) => s.removeWord);
+
+  // En yeni eklenen en üstte.
+  const words = useMemo(() => [...savedWords].sort((a, b) => b.addedAt - a.addedAt), [savedWords]);
+
   const [q, setQ] = useState('');
   const [mode, setMode] = useState<'list' | 'cards'>('list');
   const [idx, setIdx] = useState(0);
@@ -22,7 +23,7 @@ export default function Vocabulary() {
   const filtered = useMemo(() => {
     const nq = normalizeLoose(q);
     if (!nq) return words;
-    return words.filter((w) => normalizeLoose(w!.de).includes(nq) || normalizeLoose(w!.tr).includes(nq));
+    return words.filter((w) => normalizeLoose(w.de).includes(nq) || (w.tr && normalizeLoose(w.tr).includes(nq)));
   }, [q, words]);
 
   const cardWords = q ? filtered : words;
@@ -38,7 +39,7 @@ export default function Vocabulary() {
     <div className="px-4 pb-4 pt-5">
       <PageHeader
         title="Kelime Haznesi"
-        subtitle={`${words.length} kayıtlı kelime · detay, örnek ve kartlarla ezber`}
+        subtitle={`${words.length} kayıtlı kelime · her yerden ekle, kartlarla ezberle`}
         right={<BookOpenCheck className="text-primary" />}
       />
 
@@ -80,7 +81,7 @@ export default function Vocabulary() {
           <EmptyState
             icon="⭐"
             title="Kelime haznen boş"
-            desc="Sözlükte veya derslerde bir kelimenin yıldızına dokun; kelime tüm ayrıntılarıyla buraya eklensin. Derslerde kelimeye uzun basarak da ekleyebilirsin."
+            desc="Sözlükte, derslerde, C1'de veya şarkı sözlerinde herhangi bir Almanca kelimeye dokun → menüden 'Hazneye Ekle'. Tüm eklediğin kelimeler burada toplanır."
             action={<Link to="/dictionary" className="btn-primary btn-md">Sözlüğe git</Link>}
           />
         </div>
@@ -97,7 +98,7 @@ export default function Vocabulary() {
                 <div className={cn('relative h-full w-full rounded-3xl transition-transform duration-500 [transform-style:preserve-3d]', flipped && '[transform:rotateY(180deg)]')}>
                   <Card className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center [backface-visibility:hidden]">
                     <span className="text-xs font-semibold uppercase tracking-wide text-muted">Türkçe anlam</span>
-                    <span className="text-3xl font-extrabold">{current.tr}</span>
+                    <span className="text-3xl font-extrabold">{current.tr ?? '—'}</span>
                     <span className="mt-2 flex items-center gap-1 text-xs text-muted"><RotateCcw size={13} /> Almancasını görmek için dokun</span>
                   </Card>
                   <Card className="absolute inset-0 flex flex-col items-center justify-center gap-3 border-primary/40 bg-primary-soft p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
@@ -107,14 +108,13 @@ export default function Vocabulary() {
                       <span className="text-3xl font-extrabold">{current.de.replace(/^(der|die|das)\s/, '')}</span>
                     </div>
                     {current.pron && <span className="text-sm text-muted">[{current.pron}]</span>}
-                    <SpeakButton text={current.example?.de ?? current.de} size={28} />
-                    {current.example && <p className="text-sm text-muted">{current.example.de} — {current.example.tr}</p>}
+                    <SpeakButton text={current.de} size={28} />
                   </Card>
                 </div>
               </button>
               <div className="flex items-center justify-between text-sm text-muted">
                 <span>{Math.min(idx, cardWords.length - 1) + 1} / {cardWords.length}</span>
-                <span>Modül: {current.moduleTitle}</span>
+                {current.source && <span>Kaynak: {current.source}</span>}
               </div>
               <Button full size="lg" onClick={nextCard}>Sonraki kart</Button>
             </>
@@ -125,36 +125,30 @@ export default function Vocabulary() {
       ) : filtered.length === 0 ? (
         <div className="mt-6"><EmptyState icon="🔍" title="Sonuç yok" desc="Farklı bir kelime ara." /></div>
       ) : (
-        <ul className="mt-3 space-y-3">
-          {filtered.map((w) => w && (
-            <Card key={w.de} className="space-y-3 p-3">
-              <div className="flex items-start gap-3">
-                <SpeakButton text={w.example?.de ?? w.de} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    {w.article && <span className={cn('text-sm font-bold', articleColor(w.article))}>{w.article}</span>}
-                    <span className="font-semibold">{w.de.replace(/^(der|die|das)\s/, '')}</span>
-                    {w.pron && <span className="text-xs text-muted">[{w.pron}]</span>}
-                  </div>
-                  <div className="text-sm text-muted">{w.tr}</div>
+        <ul className="mt-3 space-y-2">
+          {filtered.map((w) => (
+            <Card key={w.de} className="flex items-start gap-3 p-3">
+              <SpeakButton text={w.de} />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  {w.article && <span className={cn('text-sm font-bold', articleColor(w.article))}>{w.article}</span>}
+                  <span className="font-semibold">{w.de.replace(/^(der|die|das)\s/, '')}</span>
+                  {w.pron && <span className="text-xs text-muted">[{w.pron}]</span>}
                 </div>
-                <button type="button" aria-label="Kelime haznesinden çıkar" onClick={() => toggleFav(w.de)} className="p-1 text-warn">
-                  <Star size={18} fill="currentColor" />
-                </button>
+                {w.tr && <div className="text-sm text-muted">{w.tr}</div>}
+                {w.source && <div className="mt-0.5 text-[11px] text-muted/80">Kaynak: {w.source}</div>}
               </div>
-              <div className="grid gap-2 rounded-2xl bg-surface-2 p-3 text-xs text-muted">
-                <div><b className="text-text">Kaynak:</b> {w.moduleTitle}</div>
-                {w.plural && <div><b className="text-text">Çoğul:</b> {w.plural}</div>}
-                {w.example && <div><b className="text-text">Örnek:</b> {w.example.de} — {w.example.tr}</div>}
-              </div>
+              <button type="button" aria-label="Hazneden çıkar" onClick={() => removeWord(w.de)} className="p-1 text-muted hover:text-danger">
+                <Trash2 size={16} />
+              </button>
             </Card>
           ))}
         </ul>
       )}
 
       <div className="mt-4 rounded-2xl border border-info/30 bg-info/10 p-3 text-sm text-info">
-        <div className="mb-1 flex items-center gap-2 font-bold"><Layers size={16} /> Ezber ipucu</div>
-        Önce kartta Türkçeden Almancayı hatırla, sonra sesi dinle ve örnek cümleyi yüksek sesle tekrarla.
+        <div className="mb-1 flex items-center gap-2 font-bold"><Layers size={16} /> İpucu</div>
+        Herhangi bir Almanca kelimeye dokun (veya uzun bas / sağ tıkla) → menüden <Star size={13} className="-mt-0.5 inline" /> <b>Hazneye Ekle</b>. C1 derslerindeki, şarkılardaki ve sözlükteki tüm kelimeler buraya eklenebilir.
       </div>
     </div>
   );
