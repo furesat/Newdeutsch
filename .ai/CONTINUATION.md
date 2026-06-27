@@ -1,46 +1,59 @@
-# Continuation State — Newdeutsch / DeutschWeg A1
+# AI Continuation State
 
-## Last completed phase
+## Last Completed Phase
 
-2026-06-27 — Corrected vocabulary coverage phase 1 after review feedback. Long education-document sentences are no longer treated as dictionary/tappable vocabulary phrases by default. Added `src/lib/lessonVocabulary.ts` as a shared helper for short learnable-pair filtering and current-lesson vocabulary collection. Added a desktop lesson vocabulary panel that shows only valid structured lesson words/short phrases with Turkish meanings.
+2026-06-27 — Added the common AI working protocol to the existing project handoff documentation. The root `AGENTS.md` was consolidated with verified repo-specific details instead of duplicating the long prompt verbatim, and this continuation file was refreshed for the next agent.
 
-## Current stable project status
+## Current Project Status
 
-* React + Vite + TypeScript PWA remains buildable.
-* `npm run validate:vocabulary`, full Vitest suite, lint/typecheck, production build, and `git diff --check` pass.
-* Existing test warnings remain: React Router future flag warnings and async `act(...)` warnings in route render tests.
-* No public/indexable route or metadata changed.
-* No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no sitemap change was needed.
-* `TappableText` still resolves known vocabulary/glossary hits only, but multi-word dictionary phrases are now limited by `isShortLearnablePair` so full lesson sentences do not become single addable vocabulary cards.
-* Lesson pages now have a desktop “Ders kelimeleri” panel populated from explicit vocab blocks and short paired grammar-table entries only.
+* React + Vite + TypeScript PWA.
+* Package manager is npm with `package-lock.json`.
+* Routing is an SPA in `src/App.tsx` using `react-router-dom`.
+* Base SEO metadata is in `index.html`; PWA manifest metadata is configured in `vite.config.ts`.
+* No route-level metadata manager, static sitemap, sitemap generator, or `robots.txt` exists.
+* No public/indexable route was added in the latest phase.
+* This latest phase changed documentation/handoff files only: `AGENTS.md` and `.ai/CONTINUATION.md`.
+* Validation, tests, lint/typecheck, build, and whitespace checks passed after the documentation update.
 
-## Next phase
+## Next Phase
 
-Continue reviewed vocabulary extraction for C1 markdown prose in `public/c1/modules.md` and `public/c1/reference.md`, comparing against `src/content/c1-vocabulary.ts` and adding only manually reviewed important words/phrases with natural Turkish meanings.
+Continue the previously planned reviewed vocabulary extraction phase for C1 markdown prose in `public/c1/modules.md` and `public/c1/reference.md`, comparing against `src/content/c1-vocabulary.ts` and adding only manually reviewed important German words/phrases with natural Turkish meanings.
 
-## Remaining phases
+## Remaining Phases
 
 1. C1 markdown prose extraction: add reviewed structured vocabulary items for important terms in `public/c1/modules.md` and `public/c1/reference.md` that are still only prose.
 2. A1 grammar/pitfall extraction: identify important German words inside Turkish explanatory markdown and add them to appropriate structured lesson vocabulary without making Turkish explanation text interactive.
 3. Speaking phrase coverage: add Turkish translations or a structured model for A1 `SpeakingBlock.modelPhrases` before making them addable.
 4. Song lyric coverage: review lyric-only important words against existing `song.vocab`/`glossary` and add only human-reviewed entries.
 5. Optional UX: consider a mobile lesson vocabulary drawer if the desktop side panel is useful.
+6. Optional SEO/ops: if the app is intended for public indexing, design a sitemap/robots and route-level metadata strategy.
 
-## Important files to read first
+## Important Files
+
+Read these first for the next vocabulary/content phase:
 
 * `AGENTS.md`
 * `.ai/CONTINUATION.md`
 * `VOCABULARY_COVERAGE_REPORT.md`
 * `src/lib/lessonVocabulary.ts`
 * `src/content/course.ts`
+* `src/content/c1-vocabulary.ts`
 * `src/components/ui/TappableText.tsx`
 * `src/pages/LessonPage.tsx`
 * `src/test/vocabulary-audit.test.ts`
-* `src/content/c1-vocabulary.ts`
 * `public/c1/modules.md`
 * `public/c1/reference.md`
 
-## Commands verified
+Read these for SEO/sitemap/deployment context:
+
+* `index.html`
+* `vite.config.ts`
+* `src/App.tsx`
+* `vercel.json`
+* `netlify.toml`
+* `.env.example`
+
+## Commands Verified
 
 * `npm run validate:vocabulary`
 * `npm test`
@@ -48,23 +61,37 @@ Continue reviewed vocabulary extraction for C1 markdown prose in `public/c1/modu
 * `npm run build`
 * `git diff --check`
 
-## Known risks
+## Known Risks
 
 * Do not auto-split arbitrary prose into vocabulary; this risks invented translations and false positives.
 * Long full sentences should stay out of addable vocabulary unless deliberately reviewed as fixed phrases.
 * C1 markdown prose still needs manual review beyond the existing structured C1 vocabulary list.
 * A1 grammar explanations/pitfalls can mix Turkish explanations with German examples; only German terms with reviewed Turkish meanings should become interactive.
 * Speaking model phrases currently lack explicit Turkish translations in the data model.
-* Build still reports the existing large chunk warning for the main bundle.
+* No sitemap/robots setup exists; this is technical debt if public indexing is desired.
+* Route-level SPA SEO metadata is minimal.
+* Existing test output may include React Router future flag warnings and jsdom async `act(...)` warnings.
+* Build may report an existing large chunk warning for the main bundle.
 
-## Do-not-do notes
+## Do Not Do
 
 * Do not invent Turkish translations.
-* Do not save raw clicked text.
+* Do not save raw clicked text as vocabulary.
 * Do not make Turkish translations or explanations tappable/addable.
+* Do not auto-split prose into vocabulary without human review.
 * Do not embed full song lyrics or full C1 curriculum content into source code.
-* Do not expose Supabase/Azure secrets.
+* Do not expose Supabase or Azure secrets.
+* Do not create duplicate systems when existing architecture can be extended.
+* Do not skip SEO/sitemap checks in final reports.
+* Do not silently continue to another phase after a task split; wait for `devam`.
 
-## Exact first step for the next agent
+## Required First Step For Next Agent
 
-Read `AGENTS.md`, this continuation file, latest `git log --oneline -8`, and `VOCABULARY_COVERAGE_REPORT.md`; then inspect `public/c1/modules.md`, `public/c1/reference.md`, and `src/content/c1-vocabulary.ts` to plan the next reviewed C1 prose extraction phase.
+The next agent must first read:
+
+1. `AGENTS.md`
+2. `.ai/CONTINUATION.md`
+3. latest `git log --oneline -8`
+4. relevant source/content files for the requested phase
+
+Only after reading these should the next agent plan or modify code.

@@ -1,107 +1,229 @@
 # AGENTS.md
 
+This file is the main operating guide for AI agents and developers working in this repository. Every AI agent must read it before making changes.
+
+The goal is not only to complete tasks, but to leave the project cleaner, safer, more scalable, more SEO-ready, better documented, and easier for the next AI agent or developer to continue.
+
 ## Project Identity
 
 * Project name: Newdeutsch / DeutschWeg A1.
-* Business purpose: Türkçe açıklamalı Almanca öğrenme uygulaması.
-* Target users: Türkçe konuşan, özellikle A1 başlangıç ve C1 ileri Almanca çalışan öğrenciler.
-* Main value proposition: Ders, kelime, sınav, müzikle öğrenme, SRS tekrarları, C1 müfredatı ve yerel/senkron ilerleme özelliklerini tek PWA içinde sunar.
+* Business purpose: Türkçe açıklamalı Almanca öğrenme uygulaması; A1 başlangıçtan C1 ileri seviyeye kadar ders, kelime, sınav, müzikle öğrenme ve tekrar akışlarını tek PWA içinde sunar.
+* Target users: Türkçe konuşan Almanca öğrencileri; özellikle A1 başlangıç ve C1 ileri Almanca çalışan kullanıcılar.
+* Main value proposition: Dersler, yapılandırılmış kelime haznesi, SRS tekrarları, sınav provası, müzikle öğrenme, C1 müfredatı ve yerel/opsiyonel senkron ilerleme özelliklerini mobil öncelikli bir PWA içinde birleştirir.
+* Product vision: A1'den C1'e güvenli, erişilebilir, offline çalışabilen ve Türkçe rehberlik sağlayan kapsamlı Almanca öğrenme deneyimini büyütmek. Ayrıntılı yol haritası: To be verified.
 
 ## Current Technical Stack
 
 * Framework: React + Vite PWA.
 * Language: TypeScript.
+* Routing: `react-router-dom` SPA routes in `src/App.tsx`.
 * Styling system: Tailwind CSS utility sınıfları + repo içi UI primitive bileşenleri.
 * Package manager: `npm` (`package-lock.json` mevcut).
-* Database/backend: Dexie/IndexedDB yerel veri; Supabase ile isteğe bağlı senkronizasyon.
-* Auth system: Supabase istemci entegrasyonu; çoklu yerel profil desteği.
-* CMS/content source: Kod içi A1 içerikleri (`src/content/**`), çalışma zamanında okunan C1 markdown dosyaları (`public/c1/modules.md`, `public/c1/reference.md`) ve şarkı söz/çeviri dosyaları (`public/songs/**`).
-* Deployment platform: Vercel hedeflenir; Netlify config de bulunur.
-* Important third-party services: Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Supabase sync.
+* Backend/database: Dexie/IndexedDB local data; Supabase optional backup/sync through migration files.
+* Auth system: Supabase client integration plus local multi-profile support; full user/password auth is not implemented in current documented flow.
+* CMS/content source: Typed A1 content in `src/content/**`; runtime C1 markdown in `public/c1/modules.md` and `public/c1/reference.md`; song lyrics/translations in `public/songs/**`.
+* Deployment platform: Vercel target (`vercel.json`) with Netlify alternative (`netlify.toml`).
+* Important third-party services: Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Supabase sync, Google Fonts, vite-plugin-pwa.
+
+## Core Operating Principle
+
+The AI agent must work like a senior product engineer, SEO architect, QA reviewer, documentation owner, and handoff manager. Do not behave like a blind code generator. Every change should improve stability, clarity, maintainability, scalability, SEO quality when relevant, developer experience, and future AI continuation quality.
+
+## Before Every Task
+
+Before editing, inspect and understand the project:
+
+1. `AGENTS.md`.
+2. `.ai/CONTINUATION.md`, `AI_STATE.md`, or any similar continuation file.
+3. `README.md` and project documentation.
+4. `package.json`, lockfiles, and available scripts.
+5. Framework configuration (`vite.config.ts`, Tailwind/PostCSS/TS configs as relevant).
+6. Routing structure (`src/App.tsx`).
+7. Sitemap and robots files.
+8. SEO and metadata setup (`index.html`, PWA manifest config).
+9. Environment example files.
+10. Database/schema/migration files when relevant (`supabase/migrations/**`, Dexie helpers).
+11. Deployment configuration (`vercel.json`, `netlify.toml`).
+12. Latest commit history and current git status.
+13. Relevant source files for the requested task.
+
+Before coding, identify framework, language, package manager, routing system, styling system, content/data source, build/test/lint/typecheck/validation commands, deployment target, SEO setup, sitemap setup, current unfinished phase, and business logic that must not be broken. Make a short implementation plan before editing.
+
+## Core Engineering Rules
+
+* Reuse existing architecture, naming patterns, components, routes, styling, database patterns, deployment logic, and conventions.
+* Do not create duplicate systems or replace working architecture without strong reason.
+* Prefer small, safe, production-ready changes and keep the project stable after every completed phase.
+* Never leave the project in a broken intermediate state.
+* Do not invent data, translations, routes, business rules, or content without a clear source.
+* Do not hardcode fragile values unless the project already uses that pattern.
+* Add types, validation, error handling, loading states, empty states, fallback states, and tests where useful.
+* Keep Turkish user-facing messages.
+* Keep UX simple, accessible, mobile-first, and clear.
+
+## Security Rules
+
+Never expose or commit secrets, API keys, passwords, tokens, private credentials, or sensitive personal data. Do not weaken authentication, bypass authorization/validation, or log sensitive user data. If environment variables are needed, add only safe placeholder names to env examples and document them here.
+
+## Accessibility Rules
+
+For UI changes, check semantic HTML, heading structure, input labels, meaningful image alt text, keyboard usability, focus states, readable contrast, useful aria attributes, mobile usability, and clear empty/error states.
+
+## Performance Rules
+
+Avoid unnecessary dependencies, oversized assets, blocking scripts, duplicate data fetching, huge bundles without reason, unoptimized images, unnecessary re-renders, and loading large datasets upfront when lazy loading is possible. If build tools warn about large bundles, report it and suggest safe next steps.
+
+## Task Splitting Rule
+
+If a task is too large, risky, broad, or complex to complete safely in one pass:
+
+1. Analyze full scope.
+2. Define clear phases.
+3. Complete only the first safe and meaningful phase.
+4. Keep that phase stable, documented, and tested where possible.
+5. Stop after that phase.
+6. Wait for the user to write `devam` before continuing.
+
+Do not silently continue into the next phase. Final reports for split tasks must explain the reason, completed items, remaining phases, and how to continue.
 
 ## Project Structure
 
-* `src/App.tsx`: Ana routing ve lazy page yükleme.
-* `src/main.tsx`: React uygulama girişi.
-* `src/components/`: Layout, global bileşenler ve kelime aksiyon menüsü.
-* `src/components/ui/`: UI primitive'leri, markdown render yardımcıları, TTS button ve tappable text.
-* `src/content/`: A1 kurs modülleri, sözlük, gramer, sınav ve şarkı meta verileri.
-* `src/features/lesson/`: Ders blok render bileşenleri.
-* `src/features/music/`: Şarkı sözlerini/çevirilerini ayrıştırma, sync ve alıştırma yardımcıları.
-* `src/lib/`: SRS, IndexedDB, sync, TTS, cevap normalizasyonu ve paylaşılan iş mantığı.
-* `src/pages/`: Uygulama sayfaları.
-* `src/test/`: Vitest testleri.
-* `public/c1/`: C1 modül bankası ve gramer referansı markdown kaynakları.
-* `public/songs/`: MP3 dosyaları, `lyrics.txt` ve satır çevirileri.
-* `api/tts.ts`: Vercel serverless Azure Speech proxy.
-* `supabase/migrations/`: Supabase migration dosyaları.
+```text
+/
+├── api/                  Vercel serverless functions, including Azure Speech TTS proxy
+├── public/               Static assets, PWA icons, C1 markdown, song audio/lyrics/translations
+├── public/c1/            Runtime C1 curriculum/reference markdown
+├── public/songs/         Song MP3 files, lyrics.txt, and translation data
+├── src/                  Main React/TypeScript source
+├── src/components/       Layout, global components, word action menu, UI primitives
+├── src/components/ui/    UI primitives, markdown helpers, TTS button, tappable text
+├── src/content/          A1 course modules, dictionary, grammar, exam, songs metadata
+├── src/features/lesson/  Lesson block render components
+├── src/features/music/   Lyrics parsing, sync, glossary, and music helpers
+├── src/lib/              SRS, IndexedDB, sync, TTS, vocabulary/cards/business helpers
+├── src/pages/            Route pages
+├── src/store/            Zustand app state
+├── src/test/             Vitest tests and setup
+├── src/types/            Shared TypeScript types
+├── supabase/migrations/  Supabase device-state backup/sync migration
+├── AGENTS.md             AI/developer project guide
+└── .ai/CONTINUATION.md   AI continuation state
+```
 
 ## Core Routes / Pages
 
-* `/`: Dashboard / ana sayfa.
-* `/curriculum`: A1/C1 müfredat seçimi ve kurs listesi.
-* `/module/:moduleId`: A1 modül detayları.
-* `/lesson/:lessonId`: A1 ders sayfası.
-* `/dictionary`: Yapılandırılmış A1/şarkı sözlüğü.
-* `/vocabulary`: Kullanıcının geçerli, Türkçe anlamı tamamlanmış kelime haznesi.
-* `/review`: SRS kelime tekrarı.
-* `/grammar`: Gramer referansı.
-* `/exam`: Sınav ekranı.
-* `/music` ve `/music/:songId`: Müzikle öğrenme listesi ve şarkı çalışma ekranı.
-* `/c1`, `/c1/module/:moduleId`, `/c1/lesson/:lessonId`, `/c1/test/:moduleId`: C1 müfredat, modül, ders ve test ekranları.
-* `/settings`, `/profile`, `/onboarding`: Kullanıcı ayarları, profil ve başlangıç akışı.
+Routes are defined in `src/App.tsx`.
+
+| Route | Purpose | SEO Notes |
+| --- | --- | --- |
+| `/` | Dashboard / ana sayfa after onboarding | SPA route; base metadata comes from `index.html`. |
+| `/onboarding` | Initial setup flow | App-internal, progress-oriented; usually not sitemap material. |
+| `/curriculum` | A1/C1 curriculum selector and course list | App-internal learning page. |
+| `/module/:id` | A1 module detail | Dynamic SPA learning route. |
+| `/lesson/:id` | A1 lesson page | Dynamic SPA learning route. |
+| `/dictionary` | Structured A1/song/C1 dictionary | App learning page; index decision should be deliberate if exposed publicly. |
+| `/vocabulary` | User saved vocabulary | User/progress-oriented; should not be indexed. |
+| `/review` | SRS vocabulary review | User/progress-oriented; should not be indexed. |
+| `/grammar` | Grammar reference | App learning route; route-level SEO is currently limited. |
+| `/exam` | Exam practice | App learning route. |
+| `/music` | Music learning library | App learning route. |
+| `/music/:id` | Song study screen | Dynamic SPA learning route; lyrics load from public files, do not embed full lyrics in source. |
+| `/c1` | C1 curriculum | App learning route. |
+| `/c1/module/:moduleId` | C1 module page | Dynamic SPA learning route. |
+| `/c1/lesson/:lessonId` | C1 lesson page | Dynamic SPA learning route. |
+| `/c1/test/:moduleId` | C1 module test | Dynamic SPA learning route. |
+| `/profile` | Profile settings | User/progress-oriented; should not be indexed. |
+| `/settings` | App settings and sync controls | User/settings-oriented; should not be indexed. |
 
 ## SEO System
 
-* Bu repo SPA/PWA olarak çalışır; rota bazlı dinamik metadata sistemi sınırlıdır.
-* Temel HTML metadata `index.html` içindedir.
-* Şu anda statik `public/sitemap.xml` yoktur.
-* Yeni herkese açık/indexlenebilir route veya landing page eklenirse benzersiz başlık, açıklama, anlaşılır link metni ve mümkünse canonical/OG metadata değerlendirilmelidir.
-* Uygulama içi öğrenme ekranları çoğunlukla SPA deneyimi olduğu için indeks kararı dikkatli verilmelidir.
-* Görsellerde `alt` metni ve boyut/performance etkisi kontrol edilmelidir.
-* Çok dilli/hreflang sistemi yoktur; kullanıcı arayüz dili Türkçedir.
+* This repo is an SPA/PWA; route-level dynamic metadata is limited.
+* Base title, description, canonical, keywords, Open Graph, Twitter Card, theme, icon, and font metadata live in `index.html`.
+* PWA manifest metadata is configured in `vite.config.ts` via `vite-plugin-pwa`.
+* Canonical and OG URL currently point to `https://newdeutsch.vercel.app/`.
+* No dedicated structured data system was found in the current project.
+* No route-specific title/meta manager was found in the current project.
+* No multilingual/hreflang system was found; UI language is Turkish.
+* New public/indexable routes or landing pages must consider unique title, description, canonical, OG/Twitter metadata, H1 structure, internal links, image alt/performance, and sitemap/robots impact.
+* Most learning/progress screens are SPA app experiences; index/noindex decisions should be deliberate.
 
-## Sitemap Rules
+## Sitemap System / Rules
 
-* Her görev sonunda `public/sitemap.xml`, sitemap generator veya `robots.txt` olup olmadığı kontrol edilir.
-* Yeni public/indexlenebilir route eklenirse `public/sitemap.xml` oluşturmayı veya güncellemeyi değerlendir.
-* Yeni route uygulama içi, oturum/ilerleme odaklı veya indekslenmemesi gereken bir ekran ise sitemap'e ekleme ve final raporunda belirt.
-* `robots.txt` eklenirse sitemap referansı doğru mutlak URL ile verilmelidir.
+* No static `public/sitemap.xml` was found.
+* No `robots.txt` was found.
+* No dynamic sitemap generator or sitemap package was found.
+* No framework SEO/sitemap config was found.
+* No sitemap system exists yet. Public SEO pages should add one when the project scope requires indexing.
+* Because this project is publicly deployable and currently has no sitemap/robots setup, this is technical debt; do not add sitemap/robots unless the task scope requires it or a new public indexable route is introduced.
+* At the end of every task, inspect sitemap/robots setup and report whether changes are needed.
+* If a new public route should be indexed, add it to the sitemap or sitemap generator. If a route is app-internal, user/progress-oriented, or should not be indexed, exclude it and document why.
+* If `robots.txt` is added, include a correct absolute sitemap reference.
 
 ## Build, Test, and Dev Commands
 
-* Install: `npm install`
-* Dev: `npm run dev`
-* Build: `npm run build`
-* Lint/typecheck: `npm run lint`
-* Test: `npm test`
-* Watch tests: `npm run test:watch`
-* Preview: `npm run preview`
+Verified from `package.json`:
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+npm test
+npm run test:watch
+npm run lint
+npm run validate:vocabulary
+```
+
+Notes:
+
+* `npm run build` runs `tsc -b && vite build`.
+* `npm run lint` currently runs `tsc -b`; there is no separate ESLint script in `package.json`.
+* `npm run validate:vocabulary` runs `vitest run src/test/vocabulary-audit.test.ts`.
 
 ## Environment Variables
 
-* Server-side Vercel Azure Speech variables, `VITE_` öneki olmadan:
-  * `MIC1` and/or `MIC2`: Azure Speech subscription keys.
-  * `REGION`: Azure Speech region, e.g. `westeurope`.
-  * `ENDPUNKT`: Optional Azure endpoint override.
-* Client-side Supabase variables are handled by the existing Supabase integration; never commit real secrets.
+Safe placeholders only; never commit real values.
+
+```env
+# Optional Supabase client sync variables accepted by vite.config.ts
+VITE_SUPABASE_URL="https://example.supabase.co"
+VITE_SUPABASE_ANON_KEY="public-anon-key-placeholder"
+SUPABASE_URL="https://example.supabase.co"
+NEXT_PUBLIC_SUPABASE_URL="https://example.supabase.co"
+SUPABASE_ANON_KEY="public-anon-key-placeholder"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="public-anon-key-placeholder"
+SUPABASE_PUBLISHABLE_KEY="publishable-key-placeholder"
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="publishable-key-placeholder"
+
+# Server-side Azure Speech variables for api/tts.ts / Vercel, without VITE_ prefix
+MIC1="azure-speech-key-placeholder"
+MIC2="azure-speech-key-placeholder"
+REGION="westeurope"
+ENDPUNKT="optional-azure-endpoint-placeholder"
+```
+
+* Supabase values are injected at build time into `__SUPABASE_URL__` and `__SUPABASE_ANON_KEY__` by `vite.config.ts`.
+* Azure Speech secrets must remain server-side; client calls `/api/tts` and falls back to Web Speech when unavailable.
 
 ## Data / Database Notes
 
 * Dexie DB name: `deutschweg-a1`.
 * IndexedDB stores include `cards` for SRS and `kv` for progress/settings.
 * Progress is profile-scoped via `progress:<profileId>` keys.
-* Settings are global and include `savedWords`, `favorites`, profiles and active level.
+* Settings are global and include saved words, favorites, profiles, and active level.
 * SRS cards are namespaced with active profile IDs.
-* Supabase migration `0001_device_state.sql` supports device state backup/sync.
+* Supabase migration `supabase/migrations/0001_device_state.sql` supports device-state backup/sync.
+* Current documented Supabase sync is optional and device-state based; auth hardening is future work.
 
 ## Design System / UI Rules
 
-* Use existing Tailwind tokens/classes and `Card`, `Button`, `EmptyState`, `PageHeader`, `SpeakButton` patterns.
+* Use existing Tailwind tokens/classes and repo UI primitives.
+* Reuse `Card`, `Button`, `EmptyState`, `PageHeader`, `SpeakButton`, tappable text, and layout patterns where appropriate.
 * UI copy remains Turkish.
 * Components should stay functional React components.
 * Preserve mobile-first touch behavior and desktop right-click behavior.
-* Use semantic buttons/labels and accessible aria text when interactive controls are icon-only.
+* Use semantic buttons/labels and accessible aria text for icon-only controls.
+* Do not introduce a new visual style unless requested.
 
 ## Coding Conventions
 
@@ -111,124 +233,149 @@
 * Keep Turkish user-facing messages; technical names and code comments may be English.
 * Validate data at boundaries before storing it.
 * Avoid noisy debug logs in committed code.
+* Tests are Vitest/jsdom and live mainly under `src/test/` plus colocated test files where already present.
+* Use `@/` imports for source aliases when consistent with existing files.
 
 ## Business Logic
 
 * Vocabulary saving must use structured vocabulary data, not raw selected/visible text.
 * Only valid German vocabulary items with non-empty Turkish translations may be saved.
-* Turkish translations, Turkish explanations, normal paragraph text and grammar explanation text must not be saved as vocabulary.
-* Missing Turkish translations must show the Turkish friendly message: `Bu kelime için henüz Türkçe anlam eklenmemiş.`
+* Turkish translations, Turkish explanations, normal paragraph text, and grammar explanation text must not be saved as vocabulary.
+* Missing Turkish translations must show: `Bu kelime için henüz Türkçe anlam eklenmemiş.`
 * Duplicate vocabulary entries are prevented by stable id and fallback German key.
 * Invalid legacy saved vocabulary entries are filtered out of normal vocabulary review/listing.
 * SRS cards must not be created from vocabulary items with missing German or Turkish fields.
+* Long full sentences should stay out of addable vocabulary unless deliberately reviewed as fixed phrases.
+* Do not auto-split arbitrary prose into vocabulary; this risks invented translations and false positives.
 * Music lyrics are loaded from `public/songs/lyrics.txt`; full lyrics are not embedded in source code.
 * Song line translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted and unquoted slug keys.
 * C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source code.
 * Azure Speech secrets stay server-side; client calls `/api/tts` and falls back to Web Speech when unavailable.
 
+## AI Working Protocol
+
+Every AI agent must:
+
+1. Read `AGENTS.md`.
+2. Read `.ai/CONTINUATION.md`, `AI_STATE.md`, or a similar continuation file if it exists.
+3. Inspect the project before editing.
+4. Understand existing architecture and latest commit history.
+5. Make a short plan.
+6. Split large/risky tasks into phases.
+7. Complete only the first safe phase when splitting and wait for `devam` before continuing.
+8. Keep the repo stable.
+9. Update `AGENTS.md` if important project knowledge changes.
+10. Update `.ai/CONTINUATION.md` at the end of meaningful work.
+11. Check SEO impact.
+12. Check sitemap/robots impact.
+13. Run relevant tests/build/lint/typecheck/validation when available.
+14. Report clearly what changed, what was verified, and what remains.
+
+### Git, Commit, and PR Rules
+
+* Before changes, check current branch, latest commits, and uncommitted changes.
+* Do not overwrite unrelated user changes.
+* Commit only coherent completed phases with clear messages.
+* If the platform expects PRs, open/update a PR after committing and summarize changed files, tests, and known risks.
+* If an open PR exists, inspect it before continuing and avoid conflicting branches.
+
+### Testing and Verification
+
+Only claim a command passed if it actually ran and passed. If a command cannot run or fails, report the command, failure summary, likely cause, whether it is related to the current task, and a safe next step.
+
+### Final Response Format
+
+At the end of every task, respond with:
+
+1. What changed
+2. Files changed
+3. SEO status
+4. Sitemap status
+5. AGENTS.md status
+6. Continuation file status
+7. Tests/build status
+8. Last completed phase
+9. Next phase
+10. Important notes or next steps
+
+## Do Not Do
+
+Do not:
+
+* make blind edits
+* create duplicate systems
+* ignore existing architecture
+* ignore `AGENTS.md`
+* ignore the continuation file
+* skip SEO checks on public pages
+* skip sitemap checks
+* invent translations, content, business rules, or routes
+* auto-split prose into vocabulary without review
+* bypass auth or weaken validation
+* expose secrets or store sensitive data
+* leave the project broken
+* silently continue after a split phase
+* hide failed commands or pretend tests passed
+* make broad rewrites without need
+* introduce unnecessary dependencies
+* remove useful documentation
+* overwrite important user work
+
 ## Known Issues / Technical Debt
 
 * SPA route-level SEO metadata and sitemap generation are minimal; public marketing/SEO pages would need a richer SEO setup.
-* Existing tests emit React Router future flag warnings and some jsdom `act(...)` warnings, but the current test suite passes. `window.scrollTo` is mocked in `src/test/setup.ts` for jsdom route-render tests.
-* Some legacy `favorites` entries may not have structured vocabulary metadata; migration filters invalid entries from normal saved words.
+* No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists, despite public deployment configs; this is technical debt if the app is intended to be indexed.
+* Existing tests may emit React Router future flag warnings and jsdom async `act(...)` warnings, but the suite is expected to pass.
+* Some legacy favorites entries may not have structured vocabulary metadata; migration/filtering keeps invalid entries out of normal saved words.
 * Vocabulary type metadata is not yet fully populated across all existing A1/song content.
+* Supabase sync currently documents anonymous/device-state backup behavior; auth/RLS hardening remains future work.
+* Build may report a large chunk warning for the main bundle.
 
 ## Recent Changes
 
-* 2026-06-27 — Applied Gemini Code Assist vocabulary consistency follow-ups.
-  * Files changed: `src/pages/SongStudy.tsx`, `src/store/useStore.ts`, `.ai/CONTINUATION.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Optional reviewed static id/level/type enrichment for A1/song content; optional cleanup of remaining React Router future flag and async `act(...)` warnings.
+## 2026-06-27: Added common AI working protocol
 
-* 2026-06-27 — Fixed vocabulary saving so only structured German words with Turkish meanings are accepted.
-  * Files changed: `src/lib/vocabulary.ts`, `src/types/progress.ts`, `src/store/useStore.ts`, `src/components/WordActionMenu.tsx`, `src/components/ui/TappableText.tsx`, `src/features/lesson/blocks.tsx`, `src/pages/Dictionary.tsx`, `src/pages/SongStudy.tsx`, `src/pages/Vocabulary.tsx`, `src/lib/cards.ts`, `src/test/vocab-store.test.ts`, `AGENTS.md`.
-  * SEO changes: No public route or metadata change.
-  * Sitemap status: No sitemap file exists; no new indexable route was added.
-  * Tests/build run: `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Gradually add stable vocabulary IDs, CEFR levels and word types directly to all content items; consider a visible cleanup UI for users with invalid legacy vocabulary entries.
+### Summary
 
-* 2026-06-27 — Applied vocabulary audit phase 1 and Gemini Code Assist critical fixes.
-  * Files changed: `src/lib/vocabulary.ts`, `src/store/useStore.ts`, `src/pages/Dictionary.tsx`, `src/test/vocabulary-audit.test.ts`, `package.json`, `VOCABULARY_AUDIT_REPORT.md`, `AGENTS.md`.
-  * SEO changes: No public route, page metadata, link structure, or indexable content route was added.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Continue full vocabulary audit in phases: tappable wrappers, C1 markdown/reference intended vocabulary, then optional schema enrichment with static ids/levels/types in content data.
+Merged the shared AI operating protocol into this root guide without duplicating the user prompt verbatim, preserved current project-specific knowledge, refreshed framework/SEO/sitemap/deployment/environment details from the repo, and aligned the handoff process with `.ai/CONTINUATION.md`.
 
-* 2026-06-27 — Expanded addable vocabulary to existing paired education-document expressions.
-  * Files changed: `src/content/course.ts`, `VOCABULARY_AUDIT_REPORT.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, or URL change.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Continue phased audit for C1 markdown/reference vocabulary and true per-word expansion with reviewed Turkish meanings/explanations.
+### Files Changed
 
-* 2026-06-27 — Added explicit C1 markdown/reference vocabulary to the addable dictionary.
-  * Files changed: `src/content/c1-vocabulary.ts`, `src/content/course.ts`, `src/pages/Dictionary.tsx`, `src/test/vocabulary-audit.test.ts`, `VOCABULARY_AUDIT_REPORT.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, or URL change.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Review non-table C1 prose and tappable wrappers for additional intended vocabulary; avoid unreviewed automatic word splitting.
+* `AGENTS.md`
+* `.ai/CONTINUATION.md`
 
-* 2026-06-27 — Hardened C1 tappable markdown so Turkish translations are not addable vocabulary.
-  * Files changed: `src/components/ui/C1Markdown.tsx`, `src/components/ui/TappableText.tsx`, `src/test/c1.test.tsx`, `VOCABULARY_AUDIT_REPORT.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, or URL change.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Audit A1 lesson block and song-study tappable wrappers, then continue reviewed prose-to-vocabulary expansion.
+### SEO Status
 
-* 2026-06-27 — Audited tappable vocabulary flows and fixed structured level/id preservation.
-  * Files changed: `src/components/WordActionMenu.tsx`, `src/components/ui/TappableText.tsx`, `src/pages/SongStudy.tsx`, `src/store/useStore.ts`, `src/test/c1.test.tsx`, `src/test/vocab-store.test.ts`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Continue deeper audit of multi-word tappable matching in prose and song lyrics; avoid automatic prose splitting or unreviewed translation creation.
+No public route, page metadata, link structure, or indexable content route was added. Base SEO remains in `index.html`; route-level metadata remains technical debt.
 
-* 2026-06-27 — Added structured multi-word dictionary phrase matching to tappable text.
-  * Files changed: `src/components/ui/TappableText.tsx`, `src/test/c1.test.tsx`, `.ai/CONTINUATION.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Audit A1 lesson block wrappers and song-study phrase-level glossary behavior; avoid automatic prose splitting or unreviewed translation creation.
+### Sitemap Status
 
-* 2026-06-27 — Aligned A1 lesson and SongStudy vocabulary IDs/guards with the structured vocabulary flow.
-  * Files changed: `src/features/lesson/blocks.tsx`, `src/lib/cards.ts`, `src/pages/SongStudy.tsx`, `src/lib/cards.test.ts`, `.ai/CONTINUATION.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Audit phrase-level song glossary behavior and optional static id/type enrichment; avoid automatic prose splitting or unreviewed translation creation.
+No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists. No new indexable route was added, so no sitemap change was made. Missing sitemap/robots remains documented technical debt for public indexing.
 
-* 2026-06-27 — Added phrase-level SongStudy glossary matching for existing song vocabulary.
-  * Files changed: `src/pages/SongStudy.tsx`, `src/test/songs.test.tsx`, `.ai/CONTINUATION.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Optional reviewed static id/level/type enrichment for A1/song content; avoid automatic prose splitting or unreviewed translation creation.
+### AGENTS.md Status
 
-* 2026-06-27 — Refactored SongStudy glossary phrase helpers into the music feature layer.
-  * Files changed: `src/features/music/glossary.ts`, `src/pages/SongStudy.tsx`, `src/test/songs.test.tsx`, `.ai/CONTINUATION.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Optional reviewed static id/level/type enrichment for A1/song content or non-behavioral test-warning cleanup.
+Root `AGENTS.md` existed and was consolidated with the common AI protocol plus verified project details.
 
-* 2026-06-27 — Added jsdom scroll mock for route-render tests.
-  * Files changed: `src/test/setup.ts`, `.ai/CONTINUATION.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Optional reviewed static id/level/type enrichment for A1/song content; optional cleanup of remaining React Router future flag and async `act(...)` warnings.
+### Continuation File Status
 
-* 2026-06-27 — Vocabulary coverage phase 1 connected paired education text.
-  * Files changed: `src/content/course.ts`, `src/features/lesson/blocks.tsx`, `src/pages/LessonPage.tsx`, `src/components/ui/TappableText.tsx`, `src/test/vocabulary-audit.test.ts`, `VOCABULARY_COVERAGE_REPORT.md`, `.ai/CONTINUATION.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, link structure, or indexable page was added.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Continue reviewed extraction for C1 markdown prose, A1 grammar explanations/pitfalls, speaking phrases, and song lyric vocabulary beyond existing structured glossary data.
+`.ai/CONTINUATION.md` existed and was updated to reflect this documentation/protocol phase.
 
-* 2026-06-27 — Corrected vocabulary coverage phase 1 and added lesson vocabulary panel.
-  * Files changed: `src/lib/lessonVocabulary.ts`, `src/content/course.ts`, `src/components/ui/TappableText.tsx`, `src/pages/LessonPage.tsx`, `src/test/vocabulary-audit.test.ts`, `VOCABULARY_COVERAGE_REPORT.md`, `.ai/CONTINUATION.md`, `AGENTS.md`.
-  * SEO changes: No public route, metadata, link structure, or indexable page was added.
-  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
-  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
-  * Remaining next steps: Continue reviewed extraction for C1 markdown prose and other unstructured content; keep long full sentences out of vocabulary unless deliberately reviewed as fixed phrases.
+### Commands Run
+
+* `npm run validate:vocabulary` result: pass
+* `npm test` result: pass with existing warnings
+* `npm run lint` result: pass
+* `npm run build` result: pass with existing large chunk warning
+* `git diff --check` result: pass
+
+### Last Completed Phase
+
+Common AI working protocol and continuation handoff documentation were added/updated for the existing React + Vite PWA.
+
+### Next Phase
+
+Continue the previously planned reviewed vocabulary extraction work, starting with C1 markdown prose, unless a higher-priority product task supersedes it.
+
+### Known Risks / Notes
+
+This task was documentation/protocol-only; no runtime code or routes changed.
