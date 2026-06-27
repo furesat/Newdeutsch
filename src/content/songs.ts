@@ -33,6 +33,7 @@ export interface Song {
   /** lyrics.txt içindeki „...“ başlığıyla eşleşir. */
   lyricsTitle: string;
   emoji: string;
+  coverImage?: string; // küçük kapak görseli (public yolu)
   gradient: string; // kapak arka planı (tailwind)
   level: 'A1' | 'A2' | 'B1';
   themes: string[]; // TR tema etiketleri
@@ -248,6 +249,7 @@ export const SONGS: Song[] = [
     audio: '/songs/liebe-auf-der-rueckbank.mp3',
     lyricsTitle: 'LiEBE AUF DER RÜCKBANK',
     emoji: '🚗',
+    coverImage: '/images/songs/liebe-auf-der-rueckbank-focus-2022.svg',
     gradient: 'from-sky-500/30 to-indigo-500/20',
     level: 'A2',
     themes: ['Gençlik', 'Aşk', 'Yaz'],
