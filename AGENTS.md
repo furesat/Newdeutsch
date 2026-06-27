@@ -1,61 +1,143 @@
-# AGENTS.md — Newdeutsch Proje Kılavuzu
+# AGENTS.md
 
-## Proje Özeti
-Newdeutsch / DeutschWeg A1, Türkçe açıklamalı Almanca öğrenme uygulamasıdır. React + Vite + TypeScript ile geliştirilmiş PWA yapısında çalışır. İçerik modülleri, kelime çalışmaları, sınav, müzikle öğrenme, SRS tekrarları ve yerel/senkron ilerleme özellikleri içerir.
+## Project Identity
 
-## Teknoloji ve Komutlar
-- Paket yöneticisi: `npm` (`package-lock.json` mevcut).
-- Geliştirme: `npm run dev`
-- Tip kontrolü / lint eşdeğeri: `npm run lint`
-- Test: `npm test`
-- Üretim derlemesi: `npm run build`
+* Project name: Newdeutsch / DeutschWeg A1.
+* Business purpose: Türkçe açıklamalı Almanca öğrenme uygulaması.
+* Target users: Türkçe konuşan, özellikle A1 başlangıç ve C1 ileri Almanca çalışan öğrenciler.
+* Main value proposition: Ders, kelime, sınav, müzikle öğrenme, SRS tekrarları, C1 müfredatı ve yerel/senkron ilerleme özelliklerini tek PWA içinde sunar.
 
-## Önemli Dizinler
-- `src/content/`: Kurs, modül, kelime, gramer ve şarkı meta içerikleri.
-- `src/pages/`: Uygulama sayfaları; müzik çalışma ekranı `SongStudy.tsx` içindedir.
-- `src/features/music/`: Şarkı sözleri, satır çevirileri, ses oynatıcı, senkron ve alıştırma yardımcıları.
-- `public/songs/`: MP3 dosyaları, `lyrics.txt` tam söz dosyası ve `translate` satır satır Türkçe çeviri dosyası.
-- `src/test/`: Vitest testleri.
+## Current Technical Stack
 
-## Müzik Özelliği Notları
-- Tam şarkı sözleri kaynak koda gömülmez; `public/songs/lyrics.txt` dosyasından çalışma zamanında okunur.
-- Satır çevirileri `public/songs/translate` içinde slug anahtarlarına göre tutulur.
-- `parseLyricTranslations` hem tırnaklı (`'tage-wie-diese'`) hem tırnaksız (`wunder`) slug anahtarlarını okuyabilmelidir.
-- Yeni şarkı eklerken:
-  1. MP3 dosyasını `public/songs/` altına ekle.
-  2. Sözleri `lyrics.txt` içine `[Songtext zu „Başlık“]` başlığıyla ekle.
-  3. `src/content/songs.ts` içindeki `SONGS` dizisine meta veriyi ekle.
-  4. `public/songs/translate` içine şarkı slug’ı için satır sayısı söz satırlarıyla eşleşen Türkçe çeviri dizisini ekle.
-  5. `src/test/songs.test.tsx` bütünlüğüyle çeviri/söz sayısını kontrol et.
+* Framework: React + Vite PWA.
+* Language: TypeScript.
+* Styling system: Tailwind CSS utility sınıfları + repo içi UI primitive bileşenleri.
+* Package manager: `npm` (`package-lock.json` mevcut).
+* Database/backend: Dexie/IndexedDB yerel veri; Supabase ile isteğe bağlı senkronizasyon.
+* Auth system: Supabase istemci entegrasyonu; çoklu yerel profil desteği.
+* CMS/content source: Kod içi A1 içerikleri (`src/content/**`), çalışma zamanında okunan C1 markdown dosyaları (`public/c1/modules.md`, `public/c1/reference.md`) ve şarkı söz/çeviri dosyaları (`public/songs/**`).
+* Deployment platform: Vercel hedeflenir; Netlify config de bulunur.
+* Important third-party services: Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Supabase sync.
 
-## C1 Modül İçeriği
-- Tam C1 müfredatı `public/c1/modules.md` (modül bankası) ve `public/c1/reference.md` (gramer referansı) dosyalarındadır; kaynak koda gömülmez.
-- `src/content/c1.ts` bu markdown'ı çalışma zamanında okuyup ayrıştırır: `# 🎓 MODÜL N — Başlık`, `## 📗 Lektion N.M — Başlık`, `## 📝 MODÜL N TESTİ`. EK/şablon (`# 🧩 ...`) bölümleri modül sayılmaz.
-- Render: `src/components/ui/C1Markdown.tsx` (tablolar, alıntı/diyalog, listeler; Almanca örneklerde TTS).
-- Sayfalar: `C1Curriculum`, `C1ModulePage`, `C1LessonPage`, `C1TestPage`. Giriş: Müfredat ekranındaki A1/C1 seviye seçici + Ana Sayfa kartı.
-- Yeni C1 içeriği: yalnızca `public/c1/modules.md` düzenlenir; uygulama otomatik yansıtır.
+## Project Structure
 
-## Ses / TTS (Azure Speech)
-- Telaffuz önce **Azure Speech** (doğal nöral ses) dener, olmazsa **Web Speech API**'ye düşer (`src/lib/tts.ts`).
-- Gizli anahtarlar istemciye sızmaz: `api/tts.ts` Vercel serverless fonksiyonu Azure'u sunucuda çağırıp MP3 döner. İstemci yalnızca `/api/tts?text=...&voice=...` ister (`src/lib/azureSpeech.ts`).
-- Gerekli Vercel ortam değişkenleri (VITE_ öneki YOK — sunucu tarafı): `MIC1` ve/veya `MIC2` (Azure anahtarları), `REGION` (ör. westeurope), `ENDPUNKT` (opsiyonel).
-- `/api/*` route'ları SPA rewrite'tan muaf tutuldu (`vercel.json`). Yalnızca Vercel'de çalışır; Netlify/yerel geliştirmede otomatik olarak Web Speech'e düşer.
-- Ayarlar → "Doğal ses (Azure)" toggle (`settings.useAzureVoice`) ile kapatılabilir.
+* `src/App.tsx`: Ana routing ve lazy page yükleme.
+* `src/main.tsx`: React uygulama girişi.
+* `src/components/`: Layout, global bileşenler ve kelime aksiyon menüsü.
+* `src/components/ui/`: UI primitive'leri, markdown render yardımcıları, TTS button ve tappable text.
+* `src/content/`: A1 kurs modülleri, sözlük, gramer, sınav ve şarkı meta verileri.
+* `src/features/lesson/`: Ders blok render bileşenleri.
+* `src/features/music/`: Şarkı sözlerini/çevirilerini ayrıştırma, sync ve alıştırma yardımcıları.
+* `src/lib/`: SRS, IndexedDB, sync, TTS, cevap normalizasyonu ve paylaşılan iş mantığı.
+* `src/pages/`: Uygulama sayfaları.
+* `src/test/`: Vitest testleri.
+* `public/c1/`: C1 modül bankası ve gramer referansı markdown kaynakları.
+* `public/songs/`: MP3 dosyaları, `lyrics.txt` ve satır çevirileri.
+* `api/tts.ts`: Vercel serverless Azure Speech proxy.
+* `supabase/migrations/`: Supabase migration dosyaları.
 
-## Kod Stili
-- TypeScript ve React fonksiyonel bileşenleri kullanılır.
-- Import etrafına try/catch koyma.
-- Var olan Tailwind utility ve UI primitive kalıplarını koru.
-- İçerik metinlerinde Türkçe kullanıcı deneyimini önceliklendir.
+## Core Routes / Pages
 
-## SEO ve Sitemap
-- Bu proje SPA/PWA olarak yapılandırılmıştır; şu anda repo içinde statik `sitemap.xml` yoktur.
-- Yeni herkese açık, indekslenebilir route/sayfa eklendiğinde `public/sitemap.xml` oluşturmayı veya güncellemeyi değerlendir.
-- Sayfa başlığı, açıklama ve erişilebilir link metinleri SEO açısından anlaşılır olmalıdır.
+* `/`: Dashboard / ana sayfa.
+* `/curriculum`: A1/C1 müfredat seçimi ve kurs listesi.
+* `/module/:moduleId`: A1 modül detayları.
+* `/lesson/:lessonId`: A1 ders sayfası.
+* `/dictionary`: Yapılandırılmış A1/şarkı sözlüğü.
+* `/vocabulary`: Kullanıcının geçerli, Türkçe anlamı tamamlanmış kelime haznesi.
+* `/review`: SRS kelime tekrarı.
+* `/grammar`: Gramer referansı.
+* `/exam`: Sınav ekranı.
+* `/music` ve `/music/:songId`: Müzikle öğrenme listesi ve şarkı çalışma ekranı.
+* `/c1`, `/c1/module/:moduleId`, `/c1/lesson/:lessonId`, `/c1/test/:moduleId`: C1 müfredat, modül, ders ve test ekranları.
+* `/settings`, `/profile`, `/onboarding`: Kullanıcı ayarları, profil ve başlangıç akışı.
 
-## Sonraki Yapay Zeka İçin Kontrol Listesi
-- Değişiklikten önce `git status --short` ile mevcut çalışma ağacını incele.
-- AGENTS.md kapsam talimatlarını tekrar oku.
-- Müzik çevirilerinde satır sayısı uyumsuzluğu varsa önce parser ve `public/songs/translate` dosyasını kontrol et.
-- Her görev sonunda AGENTS.md dosyasını güncel proje kılavuzu olarak gözden geçir.
-- Her görev sonunda sitemap gereksinimini kontrol et; yeni public sayfa yoksa bunu finalde belirt.
+## SEO System
+
+* Bu repo SPA/PWA olarak çalışır; rota bazlı dinamik metadata sistemi sınırlıdır.
+* Temel HTML metadata `index.html` içindedir.
+* Şu anda statik `public/sitemap.xml` yoktur.
+* Yeni herkese açık/indexlenebilir route veya landing page eklenirse benzersiz başlık, açıklama, anlaşılır link metni ve mümkünse canonical/OG metadata değerlendirilmelidir.
+* Uygulama içi öğrenme ekranları çoğunlukla SPA deneyimi olduğu için indeks kararı dikkatli verilmelidir.
+* Görsellerde `alt` metni ve boyut/performance etkisi kontrol edilmelidir.
+* Çok dilli/hreflang sistemi yoktur; kullanıcı arayüz dili Türkçedir.
+
+## Sitemap Rules
+
+* Her görev sonunda `public/sitemap.xml`, sitemap generator veya `robots.txt` olup olmadığı kontrol edilir.
+* Yeni public/indexlenebilir route eklenirse `public/sitemap.xml` oluşturmayı veya güncellemeyi değerlendir.
+* Yeni route uygulama içi, oturum/ilerleme odaklı veya indekslenmemesi gereken bir ekran ise sitemap'e ekleme ve final raporunda belirt.
+* `robots.txt` eklenirse sitemap referansı doğru mutlak URL ile verilmelidir.
+
+## Build, Test, and Dev Commands
+
+* Install: `npm install`
+* Dev: `npm run dev`
+* Build: `npm run build`
+* Lint/typecheck: `npm run lint`
+* Test: `npm test`
+* Watch tests: `npm run test:watch`
+* Preview: `npm run preview`
+
+## Environment Variables
+
+* Server-side Vercel Azure Speech variables, `VITE_` öneki olmadan:
+  * `MIC1` and/or `MIC2`: Azure Speech subscription keys.
+  * `REGION`: Azure Speech region, e.g. `westeurope`.
+  * `ENDPUNKT`: Optional Azure endpoint override.
+* Client-side Supabase variables are handled by the existing Supabase integration; never commit real secrets.
+
+## Data / Database Notes
+
+* Dexie DB name: `deutschweg-a1`.
+* IndexedDB stores include `cards` for SRS and `kv` for progress/settings.
+* Progress is profile-scoped via `progress:<profileId>` keys.
+* Settings are global and include `savedWords`, `favorites`, profiles and active level.
+* SRS cards are namespaced with active profile IDs.
+* Supabase migration `0001_device_state.sql` supports device state backup/sync.
+
+## Design System / UI Rules
+
+* Use existing Tailwind tokens/classes and `Card`, `Button`, `EmptyState`, `PageHeader`, `SpeakButton` patterns.
+* UI copy remains Turkish.
+* Components should stay functional React components.
+* Preserve mobile-first touch behavior and desktop right-click behavior.
+* Use semantic buttons/labels and accessible aria text when interactive controls are icon-only.
+
+## Coding Conventions
+
+* Do not wrap imports in try/catch.
+* Prefer small, typed helpers in `src/lib/` for shared business rules.
+* Reuse existing content structures rather than creating duplicate systems.
+* Keep Turkish user-facing messages; technical names and code comments may be English.
+* Validate data at boundaries before storing it.
+* Avoid noisy debug logs in committed code.
+
+## Business Logic
+
+* Vocabulary saving must use structured vocabulary data, not raw selected/visible text.
+* Only valid German vocabulary items with non-empty Turkish translations may be saved.
+* Turkish translations, Turkish explanations, normal paragraph text and grammar explanation text must not be saved as vocabulary.
+* Missing Turkish translations must show the Turkish friendly message: `Bu kelime için henüz Türkçe anlam eklenmemiş.`
+* Duplicate vocabulary entries are prevented by stable id and fallback German key.
+* Invalid legacy saved vocabulary entries are filtered out of normal vocabulary review/listing.
+* SRS cards must not be created from vocabulary items with missing German or Turkish fields.
+* Music lyrics are loaded from `public/songs/lyrics.txt`; full lyrics are not embedded in source code.
+* Song line translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted and unquoted slug keys.
+* C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source code.
+* Azure Speech secrets stay server-side; client calls `/api/tts` and falls back to Web Speech when unavailable.
+
+## Known Issues / Technical Debt
+
+* SPA route-level SEO metadata and sitemap generation are minimal; public marketing/SEO pages would need a richer SEO setup.
+* Existing tests emit React Router future flag warnings and some jsdom `act(...)`/`window.scrollTo` warnings, but the current test suite passes.
+* Some legacy `favorites` entries may not have structured vocabulary metadata; migration filters invalid entries from normal saved words.
+* Vocabulary type metadata is not yet fully populated across all existing A1/song content.
+
+## Recent Changes
+
+* 2026-06-27 — Fixed vocabulary saving so only structured German words with Turkish meanings are accepted.
+  * Files changed: `src/lib/vocabulary.ts`, `src/types/progress.ts`, `src/store/useStore.ts`, `src/components/WordActionMenu.tsx`, `src/components/ui/TappableText.tsx`, `src/features/lesson/blocks.tsx`, `src/pages/Dictionary.tsx`, `src/pages/SongStudy.tsx`, `src/pages/Vocabulary.tsx`, `src/lib/cards.ts`, `src/test/vocab-store.test.ts`, `AGENTS.md`.
+  * SEO changes: No public route or metadata change.
+  * Sitemap status: No sitemap file exists; no new indexable route was added.
+  * Tests/build run: `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Gradually add stable vocabulary IDs, CEFR levels and word types directly to all content items; consider a visible cleanup UI for users with invalid legacy vocabulary entries.

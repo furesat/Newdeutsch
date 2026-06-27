@@ -44,9 +44,22 @@ describe('zengin kelime haznesi (saveWord / removeWord)', () => {
   });
 
   it('toggleFavorite kayıtlı değilse ekler, kayıtlıysa çıkarır', () => {
-    useStore.getState().toggleFavorite('Brücke');
-    expect(useStore.getState().settings.savedWords.some((w) => w.de === 'Brücke')).toBe(true);
-    useStore.getState().toggleFavorite('Brücke');
-    expect(useStore.getState().settings.savedWords.some((w) => w.de === 'Brücke')).toBe(false);
+    useStore.getState().toggleFavorite('das Haus');
+    expect(useStore.getState().settings.savedWords.some((w) => w.de === 'das Haus')).toBe(true);
+    useStore.getState().toggleFavorite('das Haus');
+    expect(useStore.getState().settings.savedWords.some((w) => w.de === 'das Haus')).toBe(false);
   });
+});
+
+it('Türkçe anlamı olmayan veya Türkçe açıklama gibi görünen kelimeyi kaydetmez', () => {
+  useStore.getState().saveWord({ id: 'bad-empty', de: 'obwohl', tr: '', level: 'B1' });
+  useStore.getState().saveWord({ id: 'bad-tr', de: 'yağmur', tr: 'Regen', level: 'A1' });
+  expect(useStore.getState().settings.savedWords).toHaveLength(0);
+});
+
+it('stable id ile tekrar eklenen kelime için kopya oluşturmaz', () => {
+  useStore.getState().saveWord({ id: 'vocab_obwohl_b1_001', de: 'obwohl', tr: '-e rağmen / rağmen', level: 'B1' });
+  useStore.getState().saveWord({ id: 'vocab_obwohl_b1_001', de: 'obwohl', tr: '-e rağmen / rağmen', level: 'B1' });
+  expect(useStore.getState().settings.savedWords).toHaveLength(1);
+  expect(useStore.getState().settings.savedWords[0]).toMatchObject({ de: 'obwohl', tr: '-e rağmen / rağmen', level: 'B1' });
 });

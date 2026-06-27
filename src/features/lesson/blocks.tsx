@@ -39,15 +39,29 @@ function TranslationText({ children }: { children: string }) {
 
 export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleId: string }) {
   const favorites = useStore((s) => s.settings.favorites);
-  const toggleFav = useStore((s) => s.toggleFavorite);
+  const saveToVocabulary = useStore((s) => s.saveWord);
+  const removeWord = useStore((s) => s.removeWord);
   const [menuWord, setMenuWord] = useState<WordActionMenuState | null>(null);
   const longPressTimer = useRef<number>();
   function saveWord(de: string, isFavorite: boolean) {
     const item = block.items.find((it) => it.de === de);
-    if (!isFavorite) {
-      toggleFav(de);
-      if (item) void upsertCards([cardFromVocabItem(item, moduleId)]);
+    if (!item?.tr) return;
+    if (isFavorite) {
+      removeWord(de);
+      return;
     }
+    saveToVocabulary({
+      id: `vocab:A1:${moduleId}:${item.de}`,
+      de: item.de,
+      tr: item.tr,
+      pron: item.pron,
+      article: item.article,
+      plural: item.plural,
+      source: `A1 · ${moduleId}`,
+      level: 'A1',
+      example: item.example,
+    });
+    void upsertCards([cardFromVocabItem(item, moduleId)]);
   }
 
   function cancelLongPress() {
@@ -68,13 +82,13 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
               onContextMenu={(e) => {
                 e.preventDefault();
                 cancelLongPress();
-                setMenuWord({ de: it.de, tr: it.tr, isFavorite: fav });
+                setMenuWord({ de: it.de, tr: it.tr, pron: it.pron, article: it.article, source: `A1 · ${moduleId}`, example: it.example, level: 'A1', isFavorite: fav });
               }}
               onPointerDown={(e) => {
                 if (e.pointerType === 'mouse' && e.button !== 0) return;
                 cancelLongPress();
                 longPressTimer.current = window.setTimeout(
-                  () => setMenuWord({ de: it.de, tr: it.tr, isFavorite: fav }),
+                  () => setMenuWord({ de: it.de, tr: it.tr, pron: it.pron, article: it.article, source: `A1 · ${moduleId}`, example: it.example, level: 'A1', isFavorite: fav }),
                   450,
                 );
               }}

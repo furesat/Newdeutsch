@@ -3,15 +3,18 @@ import type { Article } from '@/types/content';
 
 /** Kelime haznesine kaydedilen zengin kelime kaydı (her yerden eklenebilir). */
 export interface SavedWord {
+  id?: string; // stable structured vocabulary id; fallback is level + source/lesson + German
   de: string;
   tr?: string;
   pron?: string;
   article?: Article;
+  plural?: string;
   source?: string; // nereden eklendi (ör. "C1 · Modül 1", "Şarkı: Wunder", "Sözlük")
   addedAt: number;
   level?: string; // A1 | A2 | B1 | B2 | C1
   wordType?: string; // isim | fiil | sıfat | zarf | bağlaç | …
   example?: { de: string; tr: string }; // örnek cümle
+  status?: 'complete' | 'incomplete'; // invalid legacy entries are hidden from normal practice
 }
 
 export interface SrsCard {
