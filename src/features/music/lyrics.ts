@@ -9,6 +9,8 @@ export interface LyricItem {
   section: boolean; // [Refrain], [Strophe 1] gibi yapı başlıkları
 }
 
+export type LyricTranslations = Record<string, string[]>;
+
 function normTitle(s: string): string {
   return s
     .toLowerCase()
@@ -107,4 +109,88 @@ export function useLyrics(title: string): { items: LyricItem[]; loading: boolean
     };
   }, [title]);
   return { items, loading };
+}
+
+
+// ── Satır satır Türkçe çeviriler ──────────────────────────────────────
+// public/songs/translate dosyası eski moddan gelen sade bir obje gövdesi
+// biçimindedir: 'slug': ['çeviri', ...]. Kaynak sözlerle aynı satır
+// sırasını kullanır; bölüm başlıkları çeviri dizisine dahil değildir.
+function readQuotedStrings(body: string): string[] {
+  const out: string[] = [];
+
+  for (let i = 0; i < body.length; i++) {
+    const quote = body[i];
+    if (quote !== "'" && quote !== '"') continue;
+
+    let value = '';
+    i++;
+    for (; i < body.length; i++) {
+      const ch = body[i];
+      if (ch === '\\' && i + 1 < body.length) {
+        value += body[i + 1];
+        i++;
+        continue;
+      }
+      if (ch === quote) break;
+      value += ch;
+    }
+    out.push(value);
+  }
+
+  return out;
+}
+
+export function parseLyricTranslations(raw: string): LyricTranslations {
+  const out: LyricTranslations = {};
+  const songRe = /['"]([^'"]+)['"]\s*:\s*\[([\s\S]*?)\]\s*,?/g;
+  let songMatch: RegExpExecArray | null;
+
+  while ((songMatch = songRe.exec(raw)) !== null) {
+    const slug = songMatch[1];
+    const body = songMatch[2];
+    out[slug] = readQuotedStrings(body);
+  }
+
+  return out;
+}
+
+let _translationCache: LyricTranslations | null = null;
+let _translationPending: Promise<LyricTranslations> | null = null;
+
+export async function loadLyricTranslations(): Promise<LyricTranslations> {
+  if (_translationCache) return _translationCache;
+  if (_translationPending) return _translationPending;
+  _translationPending = (async () => {
+    try {
+      const res = await fetch('/songs/translate');
+      const text = res.ok ? await res.text() : '';
+      _translationCache = parseLyricTranslations(text);
+    } catch {
+      _translationCache = {};
+    }
+    return _translationCache;
+  })();
+  return _translationPending;
+}
+
+/** Bir şarkının satır satır Türkçe çevirilerini yükler. */
+export function useLyricTranslations(slug: string): { translations: string[]; loading: boolean } {
+  const [translations, setTranslations] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    void loadLyricTranslations().then((m) => {
+      if (!alive) return;
+      setTranslations(m[slug] ?? []);
+      setLoading(false);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [slug]);
+
+  return { translations, loading };
 }
