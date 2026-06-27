@@ -52,6 +52,20 @@ export const ACHIEVEMENTS: Achievement[] = [
     check: (p) => p.xp >= 500,
   },
   {
+    id: 'song-first',
+    title: 'İlk Şarkı 🎵',
+    desc: 'Müzik ile ilk şarkını tamamladın.',
+    icon: 'Music',
+    check: (p) => p.songsCompleted.length >= 1,
+  },
+  {
+    id: 'song-master',
+    title: 'Müzik Kurdu',
+    desc: '3 şarkıyı sözleriyle çalıştın.',
+    icon: 'Headphones',
+    check: (p) => p.songsCompleted.length >= 3,
+  },
+  {
     id: 'a1-complete',
     title: 'A1 Tamamlandı! 🇦🇹',
     desc: 'Tüm Can-Do hedeflerini işaretledin.',

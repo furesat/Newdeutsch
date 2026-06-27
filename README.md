@@ -13,7 +13,12 @@ Hedef kullanıcı: ana dili Türkçe, Avusturya'da yerleşmek ve üniversite oku
 - **Sınav provası** — ÖSD/Goethe A1 formatında 4 bölüm: Hören (TTS), Lesen, Schreiben (öz-değerlendirme), Sprechen (mikrofon destekliyse).
 - **Gamification** — XP, günlük seri (🔥), seviyeler, rozetler, kutlama animasyonları + konfeti.
 - **Müfredat haritası** — dikey "yolculuk" patikası, modül kilit/aç sistemi (modül testini geçince sonraki açılır).
-- **🎵 Müzik ile Almanca** — şarkı sözleriyle öğrenme ekranı (alt menüde ayrı sekme): satır satır Almanca + Türkçe sözler, **kelimeye dokununca anlamı**, karaoke takip (zaman damgası yoksa tahmini otomatik kaydırma), **çalma hızı** (0.5×–1.25×, şarkıyı yavaşlatıp anlamak için), **satır tekrarı** (bir dizeyi döngüye al), satır numarasına dokununca şarkıyı oradan dinleme, şarkıya özel kelime hazinesi (tek dokunuşla **tekrar destesine ekleme** + favori), dil bilgisi notları ve **sözlerden üretilen boşluk-doldurma alıştırmaları**.
+- **🎵 Müzik ile Almanca** — şarkı sözleriyle öğrenme ekranı (alt menüde ayrı sekme):
+  - **Karaoke sözler** — tam sözler `public/songs/lyrics.txt`'ten okunur (bölüm başlıklarıyla), **kelimeye dokununca anlamı** çıkar, **🎤 mikrofonla söyle → telaffuz puanı** alırsın, satır başına telaffuz (TTS).
+  - **Gerçek karaoke senkronu** — *Senkronize et* moduyla şarkı çalarken her satıra dokunarak zaman damgalarını kaydedersin; sonrasında otomatik takip gerçek zamanı kullanır (kayıt yoksa tahmini kaydırma).
+  - **Oynatıcı** — **çalma hızı** (0.5×–1.25×), **satır tekrarı** (bir dizeyi döngüye al), satır numarasına dokununca oradan dinleme.
+  - **Kelimeler** — şarkıya özel kelime hazinesi; tek dokunuşla **SRS tekrar destesine ekleme** + favori.
+  - **Alıştırma** — sözlerden üretilen **boşluk doldurma**, **kelime eşleştirme** ve **çeviri**; tamamlayınca **"şarkı bitirme" rozeti** + XP.
 - **Sözlük & Dil Bilgisi Referansı** — aranabilir kelime bankası (favoriler) ve A1 dil bilgisi referansı.
 - **Telaffuz** — Web Speech API ile her Almanca metin dinlenebilir; `de-AT` (Avusturya) sesi tercih edilir.
 - **PWA** — yüklenebilir, çevrimdışı çalışır; tüm ilerleme IndexedDB'de (Dexie) saklanır.
@@ -54,11 +59,12 @@ src/
 
 ### 🎵 Yeni şarkı eklemek
 
-1. mp3 dosyasını `public/songs/` altına koy (temiz, küçük harf-tireli bir ad ver; ör. `mein-lied.mp3`).
-2. `src/content/songs.ts` içindeki `SONGS` dizisine `Song` tipine uygun bir kayıt ekle: `audio: '/songs/mein-lied.mp3'`, sözler (`lyrics` — Almanca + Türkçe), `glossary` (dokununca çeviri için kelime→anlam), `vocab`, `grammar` ve `cloze` (boşluk-doldurma). Şarkı otomatik olarak Müzik sekmesinde listelenir.
-3. **Karaoke senkronu (opsiyonel):** her söz satırına `t` (başlangıç saniyesi) eklersen otomatik takip gerçek zaman damgalarını kullanır; eklemezsen şarkı süresine göre **tahmini** kaydırma devreye girer.
+Sözlerin **tam metni kaynak koda gömülmez**; tek bir `public/songs/lyrics.txt` dosyasından çalışma zamanında okunur (bkz. `src/features/music/lyrics.ts`).
 
-> Not: Şarkı sözleri öğrenme amaçlı seçilmiş alıntılardır; tam sözleri dilediğin gibi genişletebilirsin.
+1. mp3 dosyasını `public/songs/` altına koy (temiz, küçük harf-tireli bir ad ver; ör. `mein-lied.mp3`).
+2. Tam sözleri `public/songs/lyrics.txt` içine `[Songtext zu „Mein Lied"]` başlığıyla ekle. `[Refrain]`, `[Strophe 1]` gibi bölüm başlıkları korunur; Genius dışa aktarımındaki artıklar (öneriler, "Embed", bilet satırları) otomatik ayıklanır.
+3. `src/content/songs.ts` içindeki `SONGS` dizisine bir kayıt ekle: `audio: '/songs/mein-lied.mp3'`, `lyricsTitle` (yukarıdaki başlıkla **eşleşmeli**), `glossary` (dokununca çeviri için kelime→anlam — alıştırmalar da bundan üretilir), `vocab`, `grammar`. Şarkı otomatik olarak Müzik sekmesinde listelenir; boşluk/eşleştirme/çeviri alıştırmaları ve karaoke kendiliğinden çalışır.
+4. **Gerçek karaoke zaman damgaları:** uygulama içinde şarkıyı aç → *Senkronize et* → çalarken her satıra dokunarak zamanları kaydet (cihazda saklanır). Kayıt yoksa süreye göre **tahmini** kaydırma kullanılır.
 
 ## ☁️ Bulut Senkronizasyonu (Supabase — opsiyonel, şimdilik girişsiz)
 
