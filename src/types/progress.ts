@@ -2,12 +2,19 @@ import type { ThemeMode, AccentKey } from '@/lib/theme';
 import type { Article } from '@/types/content';
 
 /** Kelime haznesine kaydedilen zengin kelime kaydı (her yerden eklenebilir). */
+export type SavedWordStatus = 'Yeni' | 'Öğreniliyor' | 'Tekrar edilmeli' | 'Öğrenildi' | 'Zor kelime';
+
 export interface SavedWord {
   de: string;
   tr?: string;
   pron?: string;
   article?: Article;
+  plural?: string;
   source?: string; // nereden eklendi (ör. "C1 · Modül 1", "Şarkı: Wunder", "Sözlük")
+  level?: 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
+  status?: SavedWordStatus;
+  wordType?: string;
+  example?: { de: string; tr: string };
   addedAt: number;
 }
 

@@ -232,14 +232,19 @@ export const useStore = create<StoreState>((set, get) => ({
     const savedWords = exists
       ? settings.savedWords.map((s) =>
           wordKey(s.de) === key
-            ? { ...s, tr: w.tr ?? s.tr, pron: w.pron ?? s.pron, article: w.article ?? s.article, source: w.source ?? s.source }
+            ? { ...s, tr: w.tr ?? s.tr, pron: w.pron ?? s.pron, article: w.article ?? s.article, plural: w.plural ?? s.plural, source: w.source ?? s.source, level: w.level ?? s.level, status: w.status ?? s.status, wordType: w.wordType ?? s.wordType, example: w.example ?? s.example }
             : s,
         )
       : [...settings.savedWords, { ...w, addedAt: w.addedAt ?? Date.now() }];
     const favorites = settings.favorites.some((f) => wordKey(f) === key) ? settings.favorites : [...settings.favorites, w.de];
-    const next = { ...settings, savedWords, favorites };
-    set({ settings: next });
-    persistSettings(next);
+    const nextSettings = { ...settings, savedWords, favorites };
+    const progress = get().progress;
+    const progressNext = exists ? progress : { ...progress, wordsLearned: progress.wordsLearned + 1 };
+    const earned = newlyEarned(progressNext);
+    progressNext.achievements = [...progressNext.achievements, ...earned];
+    set((state) => ({ settings: nextSettings, progress: progressNext, celebrations: [...state.celebrations, ...earned] }));
+    persistSettings(nextSettings);
+    if (!exists) persist(progressNext);
   },
 
   removeWord: (de) => {

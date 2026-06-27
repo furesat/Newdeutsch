@@ -17,14 +17,18 @@ export default function Vocabulary() {
 
   const [q, setQ] = useState('');
   const [mode, setMode] = useState<'list' | 'cards'>('list');
+  const [statusFilter, setStatusFilter] = useState<'Tümü' | 'Yeni' | 'Öğreniliyor' | 'Tekrar edilmeli' | 'Öğrenildi' | 'Zor kelime'>('Tümü');
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
   const filtered = useMemo(() => {
     const nq = normalizeLoose(q);
-    if (!nq) return words;
-    return words.filter((w) => normalizeLoose(w.de).includes(nq) || (w.tr && normalizeLoose(w.tr).includes(nq)));
-  }, [q, words]);
+    return words.filter((w) => {
+      const matchesQuery = !nq || normalizeLoose(w.de).includes(nq) || (w.tr && normalizeLoose(w.tr).includes(nq));
+      const matchesStatus = statusFilter === 'Tümü' || (w.status ?? 'Yeni') === statusFilter;
+      return matchesQuery && matchesStatus;
+    });
+  }, [q, statusFilter, words]);
 
   const cardWords = q ? filtered : words;
   const current = cardWords.length ? cardWords[Math.min(idx, cardWords.length - 1)] : undefined;
@@ -73,6 +77,21 @@ export default function Vocabulary() {
           >
             Kelime kartı
           </button>
+        </div>
+        <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Kelime durumu filtresi">
+          {(['Tümü', 'Yeni', 'Öğreniliyor', 'Tekrar edilmeli', 'Öğrenildi', 'Zor kelime'] as const).map((status) => (
+            <button
+              key={status}
+              type="button"
+              onClick={() => setStatusFilter(status)}
+              className={cn(
+                'shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold',
+                statusFilter === status ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface text-muted',
+              )}
+            >
+              {status}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -137,6 +156,12 @@ export default function Vocabulary() {
                 </div>
                 {w.tr && <div className="text-sm text-muted">{w.tr}</div>}
                 {w.source && <div className="mt-0.5 text-[11px] text-muted/80">Kaynak: {w.source}</div>}
+                <div className="mt-1 flex flex-wrap gap-1.5">
+                  <span className="chip bg-primary-soft text-primary">{w.status ?? 'Yeni'}</span>
+                  {w.level && <span className="chip bg-surface-2 text-muted">{w.level}</span>}
+                  {w.wordType && <span className="chip bg-surface-2 text-muted">{w.wordType}</span>}
+                </div>
+                {w.example && <div className="mt-1 text-xs italic text-muted">{w.example.de} — {w.example.tr}</div>}
               </div>
               <button type="button" aria-label="Hazneden çıkar" onClick={() => removeWord(w.de)} className="p-1 text-muted hover:text-danger">
                 <Trash2 size={16} />

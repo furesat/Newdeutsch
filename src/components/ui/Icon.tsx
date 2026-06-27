@@ -25,6 +25,10 @@ import {
   Trophy,
   BookMarked,
   Sparkles,
+  CheckCircle2,
+  Moon,
+  Sunrise,
+  RotateCcw,
   type LucideIcon,
   type LucideProps,
 } from 'lucide-react';
@@ -55,6 +59,10 @@ const REGISTRY: Record<string, LucideIcon> = {
   Trophy,
   BookMarked,
   Sparkles,
+  CheckCircle2,
+  Moon,
+  Sunrise,
+  RotateCcw,
 };
 
 export function Icon({ name, ...props }: { name: string } & LucideProps) {
