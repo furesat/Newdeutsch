@@ -533,7 +533,7 @@ function TappableLine({
             onContextMenu={(e) => {
               e.preventDefault();
               cancelLongPress();
-              setMenuWord({ de: de || key, tr, isFavorite: saved });
+              setMenuWord({ de: de || key, tr, isFavorite: saved, position: { x: e.clientX, y: e.clientY } });
               onWord({ de: de || key, tr });
             }}
             onPointerDown={(e) => {

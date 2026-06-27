@@ -1,0 +1,47 @@
+# AGENTS.md — Newdeutsch Proje Kılavuzu
+
+## Proje Özeti
+Newdeutsch / DeutschWeg A1, Türkçe açıklamalı Almanca öğrenme uygulamasıdır. React + Vite + TypeScript ile geliştirilmiş PWA yapısında çalışır. İçerik modülleri, kelime çalışmaları, sınav, müzikle öğrenme, SRS tekrarları ve yerel/senkron ilerleme özellikleri içerir.
+
+## Teknoloji ve Komutlar
+- Paket yöneticisi: `npm` (`package-lock.json` mevcut).
+- Geliştirme: `npm run dev`
+- Tip kontrolü / lint eşdeğeri: `npm run lint`
+- Test: `npm test`
+- Üretim derlemesi: `npm run build`
+
+## Önemli Dizinler
+- `src/content/`: Kurs, modül, kelime, gramer ve şarkı meta içerikleri.
+- `src/pages/`: Uygulama sayfaları; müzik çalışma ekranı `SongStudy.tsx` içindedir.
+- `src/features/music/`: Şarkı sözleri, satır çevirileri, ses oynatıcı, senkron ve alıştırma yardımcıları.
+- `public/songs/`: MP3 dosyaları, `lyrics.txt` tam söz dosyası ve `translate` satır satır Türkçe çeviri dosyası.
+- `src/test/`: Vitest testleri.
+
+## Müzik Özelliği Notları
+- Tam şarkı sözleri kaynak koda gömülmez; `public/songs/lyrics.txt` dosyasından çalışma zamanında okunur.
+- Satır çevirileri `public/songs/translate` içinde slug anahtarlarına göre tutulur.
+- `parseLyricTranslations` hem tırnaklı (`'tage-wie-diese'`) hem tırnaksız (`wunder`) slug anahtarlarını okuyabilmelidir.
+- Yeni şarkı eklerken:
+  1. MP3 dosyasını `public/songs/` altına ekle.
+  2. Sözleri `lyrics.txt` içine `[Songtext zu „Başlık“]` başlığıyla ekle.
+  3. `src/content/songs.ts` içindeki `SONGS` dizisine meta veriyi ekle.
+  4. `public/songs/translate` içine şarkı slug’ı için satır sayısı söz satırlarıyla eşleşen Türkçe çeviri dizisini ekle.
+  5. `src/test/songs.test.tsx` bütünlüğüyle çeviri/söz sayısını kontrol et.
+
+## Kod Stili
+- TypeScript ve React fonksiyonel bileşenleri kullanılır.
+- Import etrafına try/catch koyma.
+- Var olan Tailwind utility ve UI primitive kalıplarını koru.
+- İçerik metinlerinde Türkçe kullanıcı deneyimini önceliklendir.
+
+## SEO ve Sitemap
+- Bu proje SPA/PWA olarak yapılandırılmıştır; şu anda repo içinde statik `sitemap.xml` yoktur.
+- Yeni herkese açık, indekslenebilir route/sayfa eklendiğinde `public/sitemap.xml` oluşturmayı veya güncellemeyi değerlendir.
+- Sayfa başlığı, açıklama ve erişilebilir link metinleri SEO açısından anlaşılır olmalıdır.
+
+## Sonraki Yapay Zeka İçin Kontrol Listesi
+- Değişiklikten önce `git status --short` ile mevcut çalışma ağacını incele.
+- AGENTS.md kapsam talimatlarını tekrar oku.
+- Müzik çevirilerinde satır sayısı uyumsuzluğu varsa önce parser ve `public/songs/translate` dosyasını kontrol et.
+- Her görev sonunda AGENTS.md dosyasını güncel proje kılavuzu olarak gözden geçir.
+- Her görev sonunda sitemap gereksinimini kontrol et; yeni public sayfa yoksa bunu finalde belirt.
