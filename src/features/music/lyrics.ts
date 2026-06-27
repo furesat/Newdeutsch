@@ -143,12 +143,12 @@ function readQuotedStrings(body: string): string[] {
 
 export function parseLyricTranslations(raw: string): LyricTranslations {
   const out: LyricTranslations = {};
-  const songRe = /['"]([^'"]+)['"]\s*:\s*\[([\s\S]*?)\]\s*,?/g;
+  const songRe = /(?:['"]([^'"]+)['"]|([A-Za-z0-9_-]+))\s*:\s*\[([\s\S]*?)\]\s*,?/g;
   let songMatch: RegExpExecArray | null;
 
   while ((songMatch = songRe.exec(raw)) !== null) {
-    const slug = songMatch[1];
-    const body = songMatch[2];
+    const slug = songMatch[1] ?? songMatch[2];
+    const body = songMatch[3];
     out[slug] = readQuotedStrings(body);
   }
 

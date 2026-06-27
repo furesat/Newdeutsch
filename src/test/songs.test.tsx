@@ -96,6 +96,21 @@ describe('söz çevirileri ayrıştırma (parseLyricTranslations)', () => {
       "Kaçışlı 'tırnak' satırı",
     ]);
   });
+
+  it('tırnaksız slug anahtarlarını da okur', () => {
+    const translations = parseLyricTranslations(String.raw`
+      wunder: [
+        'Umarım',
+        'Benim gibi görünmüyordur',
+      ],
+      whatever: [
+        'Bu, açık ara en kötü haftaydı',
+      ],
+    `);
+
+    expect(translations.wunder).toEqual(['Umarım', 'Benim gibi görünmüyordur']);
+    expect(translations.whatever).toEqual(['Bu, açık ara en kötü haftaydı']);
+  });
 });
 
 describe('alıştırma üreteci', () => {
