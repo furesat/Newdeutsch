@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Search, Star } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { CheckCircle2, Search, Star } from 'lucide-react';
 import { getDictionary, COURSE } from '@/content/course';
 import { PageHeader } from '@/components/Layout';
 import { Card, EmptyState } from '@/components/ui/primitives';
@@ -9,6 +9,7 @@ import { normalizeLoose } from '@/lib/answer';
 import { articleColor, cn } from '@/lib/utils';
 import { cardFromVocabItem } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
+import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 
 export default function Dictionary() {
   const dict = useMemo(() => getDictionary(), []);
@@ -17,10 +18,32 @@ export default function Dictionary() {
   const [q, setQ] = useState('');
   const [moduleId, setModuleId] = useState<string>('all');
   const [favOnly, setFavOnly] = useState(false);
+  const [menuWord, setMenuWord] = useState<WordActionMenuState | null>(null);
+  const [allAdded, setAllAdded] = useState(false);
+  const longPressTimer = useRef<number>();
 
   function saveWord(d: (typeof dict)[number], isFavorite: boolean) {
-    toggleFav(d.de);
-    if (!isFavorite) void upsertCards([cardFromVocabItem(d, d.moduleId)]);
+    if (!isFavorite) {
+      toggleFav(d.de);
+      void upsertCards([cardFromVocabItem(d, d.moduleId)]);
+    }
+  }
+
+  function openWordMenu(word: WordActionMenuState) {
+    if (longPressTimer.current) window.clearTimeout(longPressTimer.current);
+    setMenuWord(word);
+  }
+
+  function cancelLongPress() {
+    if (longPressTimer.current) window.clearTimeout(longPressTimer.current);
+    longPressTimer.current = undefined;
+  }
+
+  function addAllWords() {
+    const missing = dict.filter((d) => !favorites.includes(d.de));
+    for (const d of missing) toggleFav(d.de);
+    void upsertCards(dict.map((d) => cardFromVocabItem(d, d.moduleId)));
+    setAllAdded(true);
   }
 
   const filtered = useMemo(() => {
@@ -49,6 +72,15 @@ export default function Dictionary() {
           />
         </div>
         <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <button
+            onClick={addAllWords}
+            className={cn(
+              'flex shrink-0 items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold',
+              allAdded ? 'border-success/40 bg-success/10 text-success' : 'border-primary bg-primary-soft text-primary',
+            )}
+          >
+            <CheckCircle2 size={14} /> Tüm Almanca kelimeleri ekle
+          </button>
           <button
             onClick={() => setFavOnly((f) => !f)}
             className={cn(
@@ -91,7 +123,25 @@ export default function Dictionary() {
           {filtered.map((d) => {
             const fav = favorites.includes(d.de);
             return (
-              <Card key={d.de} className="flex items-center gap-3 p-3">
+              <Card
+                key={d.de}
+                className="flex items-center gap-3 p-3"
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  openWordMenu({ de: d.de, tr: d.tr, isFavorite: fav });
+                }}
+                onPointerDown={(e) => {
+                  if (e.pointerType === 'mouse' && e.button !== 0) return;
+                  cancelLongPress();
+                  longPressTimer.current = window.setTimeout(
+                    () => openWordMenu({ de: d.de, tr: d.tr, isFavorite: fav }),
+                    450,
+                  );
+                }}
+                onPointerUp={cancelLongPress}
+                onPointerCancel={cancelLongPress}
+                onPointerLeave={cancelLongPress}
+              >
                 <SpeakButton text={d.example?.de ?? d.de} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
@@ -114,6 +164,15 @@ export default function Dictionary() {
           })}
         </ul>
       )}
+      <WordActionMenu
+        word={menuWord}
+        onClose={() => setMenuWord(null)}
+        onAdd={(word) => {
+          const d = dict.find((item) => item.de === word.de);
+          if (d) saveWord(d, favorites.includes(d.de));
+          setMenuWord(null);
+        }}
+      />
     </div>
   );
 }

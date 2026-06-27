@@ -20,6 +20,7 @@ import { listenOnce, recognitionSupported } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
 import { cardFromVocabItem } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
+import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 
 function TranslationText({ children }: { children: string }) {
   const show = useStore((s) => s.settings.showTranslation);
@@ -39,10 +40,19 @@ function TranslationText({ children }: { children: string }) {
 export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleId: string }) {
   const favorites = useStore((s) => s.settings.favorites);
   const toggleFav = useStore((s) => s.toggleFavorite);
+  const [menuWord, setMenuWord] = useState<WordActionMenuState | null>(null);
+  const longPressTimer = useRef<number>();
   function saveWord(de: string, isFavorite: boolean) {
     const item = block.items.find((it) => it.de === de);
-    toggleFav(de);
-    if (item && !isFavorite) void upsertCards([cardFromVocabItem(item, moduleId)]);
+    if (!isFavorite) {
+      toggleFav(de);
+      if (item) void upsertCards([cardFromVocabItem(item, moduleId)]);
+    }
+  }
+
+  function cancelLongPress() {
+    if (longPressTimer.current) window.clearTimeout(longPressTimer.current);
+    longPressTimer.current = undefined;
   }
 
   return (
@@ -57,8 +67,20 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
               className="flex items-center gap-3 p-3"
               onContextMenu={(e) => {
                 e.preventDefault();
-                if (!fav) saveWord(it.de, fav);
+                cancelLongPress();
+                setMenuWord({ de: it.de, tr: it.tr, isFavorite: fav });
               }}
+              onPointerDown={(e) => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                cancelLongPress();
+                longPressTimer.current = window.setTimeout(
+                  () => setMenuWord({ de: it.de, tr: it.tr, isFavorite: fav }),
+                  450,
+                );
+              }}
+              onPointerUp={cancelLongPress}
+              onPointerCancel={cancelLongPress}
+              onPointerLeave={cancelLongPress}
             >
               <SpeakButton text={it.example?.de ?? it.de} />
               <div className="min-w-0 flex-1">
@@ -89,6 +111,14 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
           );
         })}
       </ul>
+      <WordActionMenu
+        word={menuWord}
+        onClose={() => setMenuWord(null)}
+        onAdd={(word) => {
+          saveWord(word.de, favorites.includes(word.de));
+          setMenuWord(null);
+        }}
+      />
     </section>
   );
 }
