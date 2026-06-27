@@ -5,49 +5,97 @@ import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { safeVocabularyId } from '@/lib/vocabulary';
 
-// Almanca metinde HER kelimeyi dokunulabilir yapar: tıkla / sağ tıkla →
-// kelime menüsü (Dinle · Kopyala · Hazneye Ekle).
-// Sadece vocab elementlerinde user-select: none; mobil'de hiçbir zaman
-// tam ekran seçim olmaz.
+// Almanca metinde yapılandırılmış sözlükteki kelime/ifadeleri dokunulabilir yapar:
+// tıkla / sağ tıkla → kelime menüsü (Dinle · Kopyala · Hazneye Ekle).
+// Çok kelimeli eşleşmeler yalnızca mevcut dictionary kayıtlarından gelir; serbest
+// prose split veya yeni çeviri üretimi yapılmaz.
 
 type TappableDictionaryHit = {
   id?: string;
+  de: string;
   tr: string;
   pron?: string;
   article?: 'der' | 'die' | 'das';
   source?: string;
   level?: string;
   example?: { de: string; tr: string };
+  words: string[];
 };
 
-let _dictMap: Map<string, TappableDictionaryHit> | null = null;
-function dictLookup(key: string): TappableDictionaryHit | undefined {
-  if (!_dictMap) {
-    _dictMap = new Map();
+type DictionaryIndex = {
+  singles: Map<string, TappableDictionaryHit>;
+  phrases: TappableDictionaryHit[];
+};
+
+let _dictIndex: DictionaryIndex | null = null;
+
+const cleanWord = (tok: string) => tok.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
+const keyOf = (w: string) => w.toLowerCase();
+const wordsOf = (text: string) => text.split(/\s+/).map(cleanWord).filter(Boolean).map(keyOf);
+const TURKISH_CHARS = /[çğıİşŞ]/;
+
+function addHit(index: DictionaryIndex, key: string, hit: TappableDictionaryHit) {
+  if (key && !index.singles.has(key)) index.singles.set(key, hit);
+}
+
+function dictIndex(): DictionaryIndex {
+  if (!_dictIndex) {
+    const index: DictionaryIndex = { singles: new Map(), phrases: [] };
     for (const d of getDictionary()) {
-      const keys = [
-        d.de.trim().toLowerCase(),
-        d.de.replace(/^(der|die|das)\s/, '').trim().toLowerCase(),
-      ];
+      const canonicalWords = wordsOf(d.de);
+      if (!canonicalWords.length) continue;
       const hit: TappableDictionaryHit = {
         id: d.id,
+        de: d.de,
         tr: d.tr,
         pron: d.pron,
         article: d.article,
         source: d.moduleTitle,
         level: d.level ?? 'A1',
         example: d.example,
+        words: canonicalWords,
       };
-      for (const k of keys) {
-        if (k && !_dictMap.has(k)) _dictMap.set(k, hit);
-      }
+      if (canonicalWords.length > 1) index.phrases.push(hit);
+      addHit(index, d.de.trim().toLowerCase(), hit);
+      addHit(index, d.de.replace(/^(der|die|das)\s/, '').trim().toLowerCase(), hit);
     }
+    index.phrases.sort((a, b) => b.words.length - a.words.length);
+    _dictIndex = index;
   }
-  return _dictMap.get(key);
+  return _dictIndex;
 }
 
-const cleanWord = (tok: string) => tok.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
-const keyOf = (w: string) => w.toLowerCase();
+function dictLookup(key: string): TappableDictionaryHit | undefined {
+  return dictIndex().singles.get(key);
+}
+
+function matchPhrase(tokens: string[], start: number): { hit: TappableDictionaryHit; end: number } | undefined {
+  const first = cleanWord(tokens[start]);
+  if (!first) return undefined;
+
+  for (const hit of dictIndex().phrases) {
+    if (hit.words[0] !== keyOf(first)) continue;
+    let tokenIndex = start;
+    let wordIndex = 0;
+    let lastWordToken = start;
+
+    while (tokenIndex < tokens.length && wordIndex < hit.words.length) {
+      const current = tokens[tokenIndex];
+      if (/^\s+$/.test(current)) {
+        tokenIndex++;
+        continue;
+      }
+      const word = cleanWord(current);
+      if (!word || keyOf(word) !== hit.words[wordIndex]) break;
+      lastWordToken = tokenIndex;
+      wordIndex++;
+      tokenIndex++;
+    }
+
+    if (wordIndex === hit.words.length) return { hit, end: lastWordToken + 1 };
+  }
+  return undefined;
+}
 
 export function TappableText({
   text,
@@ -65,59 +113,114 @@ export function TappableText({
   const savedWords = useStore((s) => s.settings.savedWords);
   const [menu, setMenu] = useState<WordActionMenuState | null>(null);
 
+  function isSaved(german: string) {
+    const key = keyOf(german);
+    return savedWords.some((s) => keyOf(s.de.trim()) === key);
+  }
+
+  function openHit(hit: TappableDictionaryHit, e?: { clientX: number; clientY: number }) {
+    setMenu({
+      id: hit.id,
+      de: hit.de,
+      tr: hit.tr,
+      pron: hit.pron,
+      article: hit.article,
+      source: hit.source ?? source,
+      example: hit.example,
+      level: hit.level ?? (source?.startsWith('C1') ? 'C1' : 'A1'),
+      isFavorite: isSaved(hit.de),
+      position: e ? { x: e.clientX, y: e.clientY } : undefined,
+    });
+  }
+
   function open(word: string, e?: { clientX: number; clientY: number }) {
     const w = cleanWord(word);
-    if (w.length < 2) return;
+    if (w.length < 2 || TURKISH_CHARS.test(w)) return;
     const key = keyOf(w);
     const hit = dictLookup(key);
     const tr = (glossary && glossary[key]) || hit?.tr;
-    const isFavorite = savedWords.some((s) => s.de.trim().toLowerCase() === key);
     setMenu({
-      de: w,
+      id: hit?.id,
+      de: hit?.de ?? w,
       tr,
       pron: hit?.pron,
       article: hit?.article,
       source: hit?.source ?? source,
       example: hit?.example,
       level: hit?.level ?? (source?.startsWith('C1') ? 'C1' : 'A1'),
-      isFavorite,
+      isFavorite: isSaved(hit?.de ?? w),
       position: e ? { x: e.clientX, y: e.clientY } : undefined,
     });
   }
 
   const tokens = text.split(/(\s+)/);
+  const nodes = [];
+  for (let i = 0; i < tokens.length;) {
+    const tok = tokens[i];
+    const phrase = matchPhrase(tokens, i);
+    if (phrase) {
+      const label = tokens.slice(i, phrase.end).join('');
+      const saved = isSaved(phrase.hit.de);
+      nodes.push(
+        <button
+          key={i}
+          type="button"
+          onClick={(e) => openHit(phrase.hit, e)}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            openHit(phrase.hit, e);
+          }}
+          style={{ userSelect: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
+          className={cn(
+            'rounded px-px text-left hover:bg-primary-soft',
+            saved && 'bg-warn/10',
+            !saved && 'underline decoration-primary/30 decoration-dotted underline-offset-2',
+          )}
+        >
+          {label}
+        </button>,
+      );
+      i = phrase.end;
+      continue;
+    }
+
+    const w = cleanWord(tok);
+    if (!w || w.length < 2 || TURKISH_CHARS.test(w)) {
+      nodes.push(<span key={i}>{tok}</span>);
+      i++;
+      continue;
+    }
+    const key = keyOf(w);
+    const hit = dictLookup(key);
+    const known = !!((glossary && glossary[key]) || hit);
+    const saved = isSaved(hit?.de ?? w);
+    nodes.push(
+      <button
+        key={i}
+        type="button"
+        // Tap on mobile, click on desktop — no long-press timer (avoids native selection)
+        onClick={(e) => open(w, e)}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          open(w, e);
+        }}
+        // Critical: prevent native text selection on long press (mobile)
+        style={{ userSelect: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
+        className={cn(
+          'rounded px-px text-left hover:bg-primary-soft',
+          saved && 'bg-warn/10',
+          known && !saved && 'underline decoration-primary/30 decoration-dotted underline-offset-2',
+        )}
+      >
+        {tok}
+      </button>,
+    );
+    i++;
+  }
+
   return (
     <>
-      <span className={className}>
-        {tokens.map((tok, i) => {
-          const w = cleanWord(tok);
-          if (!w || w.length < 2) return <span key={i}>{tok}</span>;
-          const key = keyOf(w);
-          const known = !!((glossary && glossary[key]) || dictLookup(key));
-          const saved = savedWords.some((s) => s.de.trim().toLowerCase() === key);
-          return (
-            <button
-              key={i}
-              type="button"
-              // Tap on mobile, click on desktop — no long-press timer (avoids native selection)
-              onClick={(e) => open(w, e)}
-              onContextMenu={(e) => {
-                e.preventDefault();
-                open(w, e);
-              }}
-              // Critical: prevent native text selection on long press (mobile)
-              style={{ userSelect: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
-              className={cn(
-                'rounded px-px text-left hover:bg-primary-soft',
-                saved && 'bg-warn/10',
-                known && !saved && 'underline decoration-primary/30 decoration-dotted underline-offset-2',
-              )}
-            >
-              {tok}
-            </button>
-          );
-        })}
-      </span>
+      <span className={className}>{nodes}</span>
       <WordActionMenu
         word={menu}
         onClose={() => setMenu(null)}
@@ -126,7 +229,7 @@ export function TappableText({
           else {
             const level = word.level || (word.source?.startsWith('C1') ? 'C1' : 'A1');
             saveWord({
-              id: safeVocabularyId(level, word.source ?? 'text', word.de),
+              id: word.id || safeVocabularyId(level, word.source ?? 'text', word.de),
               de: word.de,
               tr: word.tr,
               pron: word.pron,

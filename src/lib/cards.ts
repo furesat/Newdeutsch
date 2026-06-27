@@ -30,7 +30,7 @@ export function cardsFromLesson(lesson: Lesson, moduleId: string, now = Date.now
   for (const block of lesson.blocks) {
     if (block.type === 'vocab') {
       for (const item of block.items) {
-        cards.push(cardFromVocabItem(item, moduleId, now));
+        if (item.de?.trim() && item.tr?.trim()) cards.push(cardFromVocabItem(item, moduleId, now));
       }
     } else if (block.type === 'flashcards') {
       for (const c of block.cards) {

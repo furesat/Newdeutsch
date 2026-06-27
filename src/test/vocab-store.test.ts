@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { defaultSettings, defaultProgress } from '@/types/progress';
+import { savedWordToVocabularyItem } from '@/lib/vocabulary';
 
 vi.mock('@/lib/db', () => ({
   saveProgress: vi.fn(async () => {}),
@@ -62,4 +63,10 @@ it('stable id ile tekrar eklenen kelime için kopya oluşturmaz', () => {
   useStore.getState().saveWord({ id: 'vocab_obwohl_b1_001', de: 'obwohl', tr: '-e rağmen / rağmen', level: 'B1' });
   expect(useStore.getState().settings.savedWords).toHaveLength(1);
   expect(useStore.getState().settings.savedWords[0]).toMatchObject({ de: 'obwohl', tr: '-e rağmen / rağmen', level: 'B1' });
+});
+
+
+it('legacy saved words without level default to A1 instead of becoming invalid', () => {
+  const item = savedWordToVocabularyItem({ id: 'legacy-haus', de: 'Haus', tr: 'ev' });
+  expect(item).toMatchObject({ german: 'Haus', turkish: 'ev', level: 'A1' });
 });

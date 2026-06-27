@@ -129,7 +129,7 @@
 ## Known Issues / Technical Debt
 
 * SPA route-level SEO metadata and sitemap generation are minimal; public marketing/SEO pages would need a richer SEO setup.
-* Existing tests emit React Router future flag warnings and some jsdom `act(...)`/`window.scrollTo` warnings, but the current test suite passes.
+* Existing tests emit React Router future flag warnings and some jsdom `act(...)` warnings, but the current test suite passes. `window.scrollTo` is mocked in `src/test/setup.ts` for jsdom route-render tests.
 * Some legacy `favorites` entries may not have structured vocabulary metadata; migration filters invalid entries from normal saved words.
 * Vocabulary type metadata is not yet fully populated across all existing A1/song content.
 
@@ -169,3 +169,45 @@
   * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
   * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
   * Remaining next steps: Audit A1 lesson block and song-study tappable wrappers, then continue reviewed prose-to-vocabulary expansion.
+
+* 2026-06-27 — Audited tappable vocabulary flows and fixed structured level/id preservation.
+  * Files changed: `src/components/WordActionMenu.tsx`, `src/components/ui/TappableText.tsx`, `src/pages/SongStudy.tsx`, `src/store/useStore.ts`, `src/test/c1.test.tsx`, `src/test/vocab-store.test.ts`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Continue deeper audit of multi-word tappable matching in prose and song lyrics; avoid automatic prose splitting or unreviewed translation creation.
+
+* 2026-06-27 — Added structured multi-word dictionary phrase matching to tappable text.
+  * Files changed: `src/components/ui/TappableText.tsx`, `src/test/c1.test.tsx`, `.ai/CONTINUATION.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Audit A1 lesson block wrappers and song-study phrase-level glossary behavior; avoid automatic prose splitting or unreviewed translation creation.
+
+* 2026-06-27 — Aligned A1 lesson and SongStudy vocabulary IDs/guards with the structured vocabulary flow.
+  * Files changed: `src/features/lesson/blocks.tsx`, `src/lib/cards.ts`, `src/pages/SongStudy.tsx`, `src/lib/cards.test.ts`, `.ai/CONTINUATION.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Audit phrase-level song glossary behavior and optional static id/type enrichment; avoid automatic prose splitting or unreviewed translation creation.
+
+* 2026-06-27 — Added phrase-level SongStudy glossary matching for existing song vocabulary.
+  * Files changed: `src/pages/SongStudy.tsx`, `src/test/songs.test.tsx`, `.ai/CONTINUATION.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Optional reviewed static id/level/type enrichment for A1/song content; avoid automatic prose splitting or unreviewed translation creation.
+
+* 2026-06-27 — Refactored SongStudy glossary phrase helpers into the music feature layer.
+  * Files changed: `src/features/music/glossary.ts`, `src/pages/SongStudy.tsx`, `src/test/songs.test.tsx`, `.ai/CONTINUATION.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Optional reviewed static id/level/type enrichment for A1/song content or non-behavioral test-warning cleanup.
+
+* 2026-06-27 — Added jsdom scroll mock for route-render tests.
+  * Files changed: `src/test/setup.ts`, `.ai/CONTINUATION.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Optional reviewed static id/level/type enrichment for A1/song content; optional cleanup of remaining React Router future flag and async `act(...)` warnings.

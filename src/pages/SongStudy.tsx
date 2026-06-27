@@ -26,6 +26,7 @@ import { useAudioPlayer, fmtTime } from '@/features/music/useAudioPlayer';
 import { useLyrics, useLyricTranslations, type LyricItem } from '@/features/music/lyrics';
 import { loadSync, saveSync, clearSync } from '@/features/music/songSync';
 import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
+import { buildSongGlossaryPhrases, matchSongGlossaryPhrase } from '@/features/music/glossary';
 import { Button, Card, Chip, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { MarkdownLite } from '@/components/ui/MarkdownLite';
@@ -36,6 +37,7 @@ import { newCard } from '@/lib/srs';
 import { recognitionSupported, listenOnce } from '@/lib/tts';
 import { articleColor, cn, shuffle } from '@/lib/utils';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
+import { safeVocabularyId } from '@/lib/vocabulary';
 
 type Tab = 'lyrics' | 'vocab' | 'grammar' | 'exercise';
 
@@ -368,10 +370,13 @@ function LyricsTab({
               isActive={li === active}
               glossary={songGlossary}
               favorites={favorites}
+              songLevel={song.level}
               onWord={setGloss}
               onAddWord={(de) => {
-                const key = de.toLowerCase().replace(/[^a-zäöüß]/gi, '');
-                saveWord({ id: `vocab:${song.level}:${song.id}:${de}`, de, tr: songGlossary[key] ?? songGlossary[de.toLowerCase()], source: `Şarkı: ${song.title}`, level: song.level });
+                const key = normalizeSongWord(de);
+                const tr = songGlossary[key] ?? songGlossary[de.toLowerCase()];
+                if (!tr) return;
+                saveWord({ id: safeVocabularyId(song.level, song.id, de), de, tr, source: `Şarkı: ${song.title}`, level: song.level });
               }}
               micOk={micOk}
               translation={showTranslations ? translations[li] : undefined}
@@ -422,13 +427,14 @@ const LyricRow = forwardRef<
     isActive: boolean;
     glossary: Record<string, string>;
     favorites: string[];
+    songLevel: string;
     onWord: (g: { de: string; tr: string }) => void;
     onAddWord: (de: string) => void;
     micOk: boolean;
     translation?: string;
     onSeek: () => void;
   }
->(function LyricRow({ text, lineNo, isActive, glossary, favorites, onWord, onAddWord, micOk, onSeek, translation }, ref) {
+>(function LyricRow({ text, lineNo, isActive, glossary, favorites, songLevel, onWord, onAddWord, micOk, onSeek, translation }, ref) {
   const [score, setScore] = useState<number | null>(null);
   const [listening, setListening] = useState(false);
 
@@ -466,7 +472,7 @@ const LyricRow = forwardRef<
           {lineNo}
         </button>
         <p className="min-w-0 flex-1 font-semibold leading-snug">
-          <TappableLine line={text} glossary={glossary} favorites={favorites} onWord={onWord} onAddWord={onAddWord} />
+          <TappableLine line={text} glossary={glossary} favorites={favorites} songLevel={songLevel} onWord={onWord} onAddWord={onAddWord} />
         </p>
         {micOk && (
           <button
@@ -501,68 +507,120 @@ function TappableLine({
   line,
   glossary,
   favorites,
+  songLevel,
   onWord,
   onAddWord,
 }: {
   line: string;
   glossary: Record<string, string>;
   favorites: string[];
+  songLevel: string;
   onWord: (g: { de: string; tr: string }) => void;
   onAddWord: (de: string) => void;
 }) {
   const tokens = line.split(/(\s+)/);
+  const phrases = useMemo(() => buildSongGlossaryPhrases(glossary), [glossary]);
   const [menuWord, setMenuWord] = useState<WordActionMenuState | null>(null);
   const longPressTimer = useRef<number>();
   const cancelLongPress = () => {
     if (longPressTimer.current) window.clearTimeout(longPressTimer.current);
     longPressTimer.current = undefined;
   };
+  const nodes = [];
+  for (let i = 0; i < tokens.length;) {
+    const phraseMatch = matchSongGlossaryPhrase(tokens, i, phrases);
+    if (phraseMatch) {
+      const label = tokens.slice(i, phraseMatch.end).join('');
+      const { phrase } = phraseMatch;
+      const saved = favorites.some((f) => normalizeSongWord(f) === normalizeSongWord(phrase.de));
+      nodes.push(
+        <button
+          key={i}
+          type="button"
+          onClick={() => onWord({ de: phrase.de, tr: phrase.tr })}
+          onDoubleClick={() => onAddWord(phrase.de)}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            cancelLongPress();
+            setMenuWord({ de: phrase.de, tr: phrase.tr, source: 'Şarkı', level: songLevel, isFavorite: saved, position: { x: e.clientX, y: e.clientY } });
+            onWord({ de: phrase.de, tr: phrase.tr });
+          }}
+          onPointerDown={(e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            cancelLongPress();
+            longPressTimer.current = window.setTimeout(() => {
+              setMenuWord({ de: phrase.de, tr: phrase.tr, source: 'Şarkı', level: songLevel, isFavorite: saved });
+              onWord({ de: phrase.de, tr: phrase.tr });
+            }, 450);
+          }}
+          onPointerUp={cancelLongPress}
+          onPointerCancel={cancelLongPress}
+          onPointerLeave={cancelLongPress}
+          title="Çift tıkla veya uzun bas: Kelime Haznesi’ne ekle"
+          className={cn(
+            'rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
+            saved && 'bg-success/10 text-success decoration-success/60',
+          )}
+        >
+          {label}
+        </button>,
+      );
+      i = phraseMatch.end;
+      continue;
+    }
+
+    const tok = tokens[i];
+    const key = normalizeSongWord(tok);
+    const tr = key && glossary[key];
+    const de = tok.replace(/^[^\wäöüßÄÖÜ]+|[^\wäöüßÄÖÜ]+$/g, '');
+    const saved = favorites.some((f) => normalizeSongWord(f) === key);
+    if (!tr) {
+      nodes.push(<span key={i}>{tok}</span>);
+      i++;
+      continue;
+    }
+    nodes.push(
+      <button
+        key={i}
+        type="button"
+        onClick={() => onWord({ de, tr })}
+        onDoubleClick={() => onAddWord(de || key)}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          cancelLongPress();
+          setMenuWord({ de: de || key, tr, source: 'Şarkı', level: songLevel, isFavorite: saved, position: { x: e.clientX, y: e.clientY } });
+          onWord({ de: de || key, tr });
+        }}
+        onPointerDown={(e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          cancelLongPress();
+          longPressTimer.current = window.setTimeout(() => {
+            setMenuWord({ de: de || key, tr, source: 'Şarkı', level: songLevel, isFavorite: saved });
+            onWord({ de: de || key, tr });
+          }, 450);
+        }}
+        onPointerUp={cancelLongPress}
+        onPointerCancel={cancelLongPress}
+        onPointerLeave={cancelLongPress}
+        title="Çift tıkla veya uzun bas: Kelime Haznesi’ne ekle"
+        className={cn(
+          'rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
+          saved && 'bg-success/10 text-success decoration-success/60',
+        )}
+      >
+        {tok}
+      </button>,
+    );
+    i++;
+  }
   return (
     <>
-      {tokens.map((tok, i) => {
-        const key = normalizeSongWord(tok);
-        const tr = key && glossary[key];
-        const de = tok.replace(/^[^\wäöüßÄÖÜ]+|[^\wäöüßÄÖÜ]+$/g, '');
-        const saved = favorites.includes(key);
-        if (!tr) return <span key={i}>{tok}</span>;
-        return (
-          <button
-            key={i}
-            type="button"
-            onClick={() => onWord({ de, tr })}
-            onDoubleClick={() => onAddWord(key)}
-            onContextMenu={(e) => {
-              e.preventDefault();
-              cancelLongPress();
-              setMenuWord({ de: de || key, tr, source: 'Şarkı', level: 'A1', isFavorite: saved, position: { x: e.clientX, y: e.clientY } });
-              onWord({ de: de || key, tr });
-            }}
-            onPointerDown={(e) => {
-              if (e.pointerType === 'mouse' && e.button !== 0) return;
-              cancelLongPress();
-              longPressTimer.current = window.setTimeout(() => {
-                setMenuWord({ de: de || key, tr, source: 'Şarkı', level: 'A1', isFavorite: saved });
-                onWord({ de: de || key, tr });
-              }, 450);
-            }}
-            onPointerUp={cancelLongPress}
-            onPointerCancel={cancelLongPress}
-            onPointerLeave={cancelLongPress}
-            title="Çift tıkla veya uzun bas: Kelime Haznesi’ne ekle"
-            className={cn(
-              'rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
-              saved && 'bg-success/10 text-success decoration-success/60',
-            )}
-          >
-            {tok}
-          </button>
-        );
-      })}
+      {nodes}
       <WordActionMenu
         word={menuWord}
         onClose={() => setMenuWord(null)}
         onAdd={(word) => {
-          onAddWord(normalizeSongWord(word.de));
+          onAddWord(word.de);
           setMenuWord(null);
         }}
       />
@@ -589,7 +647,7 @@ function VocabTab({ song }: { song: Song }) {
   function addToDeck() {
     const cards = songWords.map((v) =>
       newCard({
-        id: `song:${song.id}:${v.de.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-')}`,
+        id: safeVocabularyId(song.level, `song:${song.id}`, v.de),
         front: v.tr,
         back: v.de,
         pron: v.pron,
@@ -620,7 +678,7 @@ function VocabTab({ song }: { song: Song }) {
 
       <ul className="space-y-2">
         {songWords.map((v) => {
-          const fav = favorites.includes(v.de);
+          const fav = favorites.some((f) => normalizeSongWord(f) === normalizeSongWord(v.de));
           return (
             <Card key={v.de} className="flex items-center gap-3 p-3">
               <SpeakButton text={v.example?.de ?? v.de} />
@@ -636,7 +694,7 @@ function VocabTab({ song }: { song: Song }) {
               <button
                 type="button"
                 aria-label={fav ? 'Favoriden çıkar' : 'Favoriye ekle'}
-                onClick={() => fav ? removeWord(v.de) : saveToVocabulary({ id: `vocab:${song.level}:${song.id}:${v.de}`, de: v.de, tr: v.tr, pron: v.pron, article: v.article, source: `Şarkı: ${song.title}`, level: song.level, example: v.example })}
+                onClick={() => fav ? removeWord(v.de) : saveToVocabulary({ id: safeVocabularyId(song.level, song.id, v.de), de: v.de, tr: v.tr, pron: v.pron, article: v.article, source: `Şarkı: ${song.title}`, level: song.level, example: v.example })}
                 className={cn('p-1', fav ? 'text-warn' : 'text-muted')}
               >
                 <Star size={18} fill={fav ? 'currentColor' : 'none'} />
