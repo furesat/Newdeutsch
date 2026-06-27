@@ -35,6 +35,7 @@ import { upsertCards } from '@/lib/db';
 import { newCard } from '@/lib/srs';
 import { recognitionSupported, listenOnce } from '@/lib/tts';
 import { articleColor, cn, shuffle } from '@/lib/utils';
+import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 
 type Tab = 'lyrics' | 'vocab' | 'grammar' | 'exercise';
 
@@ -509,6 +510,12 @@ function TappableLine({
   onAddWord: (de: string) => void;
 }) {
   const tokens = line.split(/(\s+)/);
+  const [menuWord, setMenuWord] = useState<WordActionMenuState | null>(null);
+  const longPressTimer = useRef<number>();
+  const cancelLongPress = () => {
+    if (longPressTimer.current) window.clearTimeout(longPressTimer.current);
+    longPressTimer.current = undefined;
+  };
   return (
     <>
       {tokens.map((tok, i) => {
@@ -525,9 +532,21 @@ function TappableLine({
             onDoubleClick={() => onAddWord(key)}
             onContextMenu={(e) => {
               e.preventDefault();
-              onAddWord(key);
+              cancelLongPress();
+              setMenuWord({ de: de || key, tr, isFavorite: saved });
               onWord({ de: de || key, tr });
             }}
+            onPointerDown={(e) => {
+              if (e.pointerType === 'mouse' && e.button !== 0) return;
+              cancelLongPress();
+              longPressTimer.current = window.setTimeout(() => {
+                setMenuWord({ de: de || key, tr, isFavorite: saved });
+                onWord({ de: de || key, tr });
+              }, 450);
+            }}
+            onPointerUp={cancelLongPress}
+            onPointerCancel={cancelLongPress}
+            onPointerLeave={cancelLongPress}
             title="Çift tıkla veya uzun bas: Kelime Haznesi’ne ekle"
             className={cn(
               'rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
@@ -538,6 +557,14 @@ function TappableLine({
           </button>
         );
       })}
+      <WordActionMenu
+        word={menuWord}
+        onClose={() => setMenuWord(null)}
+        onAdd={(word) => {
+          onAddWord(normalizeSongWord(word.de));
+          setMenuWord(null);
+        }}
+      />
     </>
   );
 }
