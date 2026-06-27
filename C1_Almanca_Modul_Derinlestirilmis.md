@@ -1,0 +1,3137 @@
+
+# C1 ALMANCA — DERİNLEŞTİRİLMİŞ MODÜL BANKASI
+### Her modül alt derslere (Lektionen) bölünmüş · Türkçe anlatımlı · Avusturya odaklı · Üniversite ve sınav hedefli
+
+> **Bu dosya nedir?** Ana C1 müfredatındaki 14 modülün derin sürümüdür. Her modül 3 alt derse bölünmüştür. Her Lektion şunları içerir:
+> - 🎯 Mikro-hedef · 🟩 C1 kelime/Redemittel seti · 🟦 Dil bilgisi veya strateji · ⚠️ Sık hatalar · 💬 Diyalog / tartışma · 📖 Okuma metni + sorular · ✍️ 6–10 alıştırma + cevap anahtarı · 🗣️ Konuşma alıştırması · 🧠 Kartlar · 🇦🇹 Avusturya notu · 🎯 Mini görev
+> - Her modül sonunda 📝 **Modül Testi** bulunur.
+>
+> **Yapay zeka için:** Bu dosya uygulamaya ders bankası olarak yerleştirilebilir. Her Lektion daha sonra çoğaltılabilir: ek okuma, ek dinleme senaryosu, daha fazla alıştırma, alternatif sınav görevi ve öğrenciye özel geribildirim üretilebilir. Anlatım dili Türkçedir. Almanca örneklerin yanında Türkçe anlam verilir. C1 seviyesi olduğu için hedef sadece doğru cümle kurmak değil, **nüanslı, kontrollü, ikna edici ve akademik ifade** üretmektir.
+
+---
+
+## 📌 C1 DERİNLEŞTİRME MANTIĞI
+
+C1'de öğrenci artık sadece “konuşabiliyor” değildir. Artık şunları yapmalıdır:
+
+- Karmaşık metinleri ana fikir, alt fikir ve yazar tavrı açısından çözmek.
+- Bir konuyu tek taraflı değil, çok boyutlu tartışmak.
+- Akademik veya profesyonel bağlamda net, tutarlı ve ikna edici yazmak.
+- Resmî, yarı resmî, akademik ve samimi kayıtları ayırmak.
+- Fikir belirtirken aşırı kesinlikten kaçınmak, nüans kurmak.
+- Dinleme sırasında sadece kelimeleri değil, ima edilen tutumu anlamak.
+- Sınavda zaman baskısı altında kontrollü üretim yapmak.
+
+**C1 altın formül:**
+> Basit fikir + güçlü yapı + doğru bağlaç + nüans + örnek = C1 ifade.
+
+**A1 mantığı:** “Ben kahve istiyorum.”
+
+**C1 mantığı:** “Kahvenin günlük yaşam kültüründeki rolü, özellikle Avusturya bağlamında yalnızca tüketim alışkanlığıyla değil, sosyal ritüeller ve kamusal alan kullanımıyla da yakından ilişkilidir.”
+
+---
+# 🎓 MODÜL 1 — C1 Zihniyeti ve Kayıt Yönetimi (Register, Stil & Ausdrucksniveau)
+
+**Modül hedefi:** C1 seviyesinde konuşma ve yazının sadece doğru değil, bağlama uygun, kontrollü ve nüanslı olması gerektiğini öğrenmek.
+
+---
+
+## 📗 Lektion 1.1 — C1 Ne Demektir? Basitten Nüanslıya Geçiş
+🎯 **Mikro-hedef:** B2 ile C1 arasındaki farkı ayırt eder, basit cümleyi C1 seviyesine yükseltebilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| differenziert | nüanslı, ayrıntılı | Eine differenzierte Betrachtung ist notwendig. = Nüanslı bir değerlendirme gereklidir. |
+| präzise | net, kesin | Die Formulierung ist präzise. = İfade nettir. |
+| nachvollziehbar | anlaşılır, takip edilebilir | Das Argument ist nachvollziehbar. = Argüman takip edilebilir. |
+| oberflächlich | yüzeysel | Diese Analyse bleibt oberflächlich. = Bu analiz yüzeysel kalıyor. |
+| vielschichtig | çok katmanlı | Das Thema ist vielschichtig. = Konu çok katmanlıdır. |
+| sich beziehen auf + Akk. | ... ile ilgili olmak / atıfta bulunmak | Ich beziehe mich auf Ihre Aussage. = İfadenize atıfta bulunuyorum. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1’de amaç daha uzun cümle yazmak değildir. Amaç, düşünceyi kontrollü şekilde yapılandırmaktır. “Ich finde das gut” B1/B2 düzeyinde kalır. C1’de fikir gerekçe, sınır ve örnekle desteklenir: *Ich halte diesen Ansatz grundsätzlich für sinnvoll, sofern er sozial ausgewogen umgesetzt wird.* = Bu yaklaşımı, sosyal açıdan dengeli uygulanması şartıyla temelde mantıklı buluyorum.
+
+⚠️ **SIK HATALAR**
+- Uzun cümle yazınca otomatik C1 olur sanmak.
+- Her fikri “Ich denke” ile başlatmak.
+- Kesin bilmediğin konuda aşırı kesin ifadeler kullanmak: *Das ist immer so* yerine *Das lässt sich häufig beobachten* daha C1’dir.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie würdest du den Unterschied zwischen B2 und C1 beschreiben?  
+> – B2’de iletişim kurarım; C1’de ise fikrimi bağlama uygun, ayrıntılı ve ikna edici biçimde savunurum.
+> – Also geht es nicht nur um Grammatik?  
+> – Genau. Grammatik ist temel; C1’de asıl mesele düşünce mimarisidir.
+
+📖 **OKUMA METNİ**
+> *Viele Lernende verwechseln C1 mit komplizierten Sätzen. Tatsächlich zeigt sich C1 jedoch vor allem daran, dass man Gedanken präzise ordnet, Gegenpositionen berücksichtigt und sprachlich angemessen reagiert. Wer nur lange Sätze bildet, aber keine klare Struktur hat, wirkt nicht fortgeschritten, sondern unkontrolliert.*
+
+**Sorular:**
+1. C1 sadece uzun cümle midir? → ______
+2. Metne göre kontrolsüz uzun cümle nasıl görünür? → ______
+
+**Cevap:**
+1) Hayır. Asıl mesele yapı, nüans ve uygunluktur.
+2) İleri değil, kontrolsüz görünür.
+
+✍️ **ALIŞTIRMALAR**
+1. Basit cümleyi yükselt: *Ich finde Online-Unterricht gut.*
+2. C1’e uygun olmayanı bul: a) differenziert b) voll krass c) nachvollziehbar
+3. “Bu konu karmaşık” cümlesini C1 Almancaya çevir.
+4. “Bana göre” için 3 C1 kalıp yaz.
+5. Aşırı kesin ifadeyi yumuşat: *Das ist immer schlecht.*
+6. “Bu argüman anlaşılır” çevir.
+
+**CEVAP ANAHTARI**
+1) *Ich halte Online-Unterricht für sinnvoll, weil er zeitliche Flexibilität ermöglicht.*
+2) b) voll krass
+3) *Dieses Thema ist vielschichtig.*
+4) *Meines Erachtens / Aus meiner Sicht / Ich vertrete die Auffassung, dass ...*
+5) *Das kann unter bestimmten Umständen problematisch sein.*
+6) *Dieses Argument ist nachvollziehbar.*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: “C1 neden sadece gramer seviyesi değildir?” En az 3 Redemittel kullan.
+
+🧠 **KARTLAR:** [nüanslı] → *differenziert* · [Bana göre] → *Meines Erachtens* · [çok katmanlı] → *vielschichtig*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya’da üniversite ve resmi ortamlarda aşırı iddialı, keskin konuşmak yerine ölçülü, gerekçeli ve nazik ifade güçlü görünür. “Ich würde sagen ...” ve “Meines Erachtens ...” gibi kalıplar doğal durur.
+
+🎯 **MİNİ GÖREV:** Bir B1 cümle seç ve onu 3 seviyede yaz: B1, B2, C1.
+
+---
+## 📗 Lektion 1.2 — Resmî, Akademik ve Samimi Kayıtlar
+🎯 **Mikro-hedef:** Aynı fikri samimi, profesyonel ve akademik biçimde ayrı ayrı ifade edebilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| umgangssprachlich | günlük/samimi dil | Das klingt umgangssprachlich. = Bu günlük dil gibi geliyor. |
+| sachlich | nesnel, sakin | Bitte formulieren Sie sachlich. = Lütfen nesnel ifade edin. |
+| förmlich | resmî | Eine förmliche E-Mail ist hier angemessen. = Burada resmi e-posta uygundur. |
+| wissenschaftlich | bilimsel/akademik | Der Text ist wissenschaftlich formuliert. = Metin akademik formüle edilmiş. |
+| unangemessen | uygunsuz | Der Ton ist unangemessen. = Ton uygun değil. |
+| adressatengerecht | muhataba uygun | Der Text muss adressatengerecht sein. = Metin muhataba uygun olmalı. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1’de “doğru” cümle yetmez. Kime yazdığın veya konuştuğun belirleyicidir. Samimi: *Kannst du mir kurz helfen?* Resmî: *Könnten Sie mir bitte weiterhelfen?* Akademik: *Im Folgenden soll untersucht werden, inwiefern diese Annahme zutrifft.*
+
+⚠️ **SIK HATALAR**
+- Hocaya “Hi” ile mail başlatmak.
+- Arkadaşa gereksiz ağır akademik dil kullanmak.
+- Resmî yazıda duygu patlaması: *Ich bin total genervt* yerine *Ich möchte darauf hinweisen, dass ...*
+
+💬 **DİYALOG / TARTIŞMA**
+> – Kann ich an den Professor “Hallo” schreiben?  
+> – Mümkün ama riskli. Daha güvenli: *Sehr geehrter Herr Professor ...* veya Avusturya’da unvana dikkat ederek yazmak.
+> – Peki öğrenci danışmanına?  
+> – *Sehr geehrte Damen und Herren* veya isim biliniyorsa *Sehr geehrte Frau ...* en güvenlisi.
+
+📖 **OKUMA METNİ**
+> *Ein sprachlich angemessener Text orientiert sich nicht nur am Thema, sondern auch an der Beziehung zwischen Schreibendem und Empfänger. Während eine Nachricht an Freunde kurz und direkt sein darf, erfordert eine E-Mail an eine Universität eine höfliche, strukturierte und sachliche Form.*
+
+**Sorular:**
+1. Metne göre dil uygunluğu neye bağlıdır? → ______
+2. Üniversiteye e-posta nasıl olmalıdır? → ______
+
+**Cevap:**
+1) Konuya ve alıcıyla ilişkiye bağlıdır.
+2) Kibar, yapılandırılmış ve nesnel.
+
+✍️ **ALIŞTIRMALAR**
+1. Samimi kalıbı resmîleştir: *Schick mir die Infos.*
+2. Akademik başlangıç yaz: “Bu metinde ... incelenecek.”
+3. Yanlış tonu düzelt: *Ich will sofort eine Antwort.*
+4. “muhataba uygun” Almanca?
+5. “Bu ifade fazla günlük” çevir.
+6. Aynı fikri 2 kayıtla yaz: “Bunu anlamadım.”
+
+**CEVAP ANAHTARI**
+1) *Könnten Sie mir bitte die Informationen zusenden?*
+2) *In diesem Text wird untersucht, ...*
+3) *Ich wäre Ihnen für eine zeitnahe Rückmeldung dankbar.*
+4) *adressatengerecht*
+5) *Diese Formulierung ist zu umgangssprachlich.*
+6) *Ich verstehe das nicht.* / *Diese Passage ist für mich nicht ganz nachvollziehbar.*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** Aynı talebi 3 kişiye söyle: arkadaş, hoca, belediye memuru.
+
+🧠 **KARTLAR:** [nesnel] → *sachlich* · [resmî] → *förmlich* · [muhataba uygun] → *adressatengerecht*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya’da akademik ve resmi unvanlar daha görünürdür. *Herr/Frau Magister, Doktor, Professor* gibi unvanlarla karşılaşabilirsin. Emin değilsen aşırı samimi olmamak daha güvenlidir.
+
+🎯 **MİNİ GÖREV:** Bir üniversite danışmanına 6 cümlelik resmi e-posta taslağı yaz.
+
+---
+## 📗 Lektion 1.3 — Nüans, Ölçülülük ve Akademik Tavır
+🎯 **Mikro-hedef:** Kesin, yumuşatılmış ve dengeli ifadeleri ayırt edip C1 düzeyinde kullanabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| tendenziell | eğilim olarak | Tendenziell nimmt die Nutzung zu. = Kullanım eğilim olarak artıyor. |
+| in gewissem Maße | bir ölçüde | Das stimmt in gewissem Maße. = Bu bir ölçüde doğru. |
+| unter bestimmten Umständen | belirli koşullarda | Das kann unter bestimmten Umständen sinnvoll sein. = Bu belirli koşullarda mantıklı olabilir. |
+| nicht zwangsläufig | zorunlu olarak değil | Das führt nicht zwangsläufig zu besseren Ergebnissen. = Bu zorunlu olarak daha iyi sonuçlara yol açmaz. |
+| kaum zu bestreiten | inkâr edilmesi zor | Es ist kaum zu bestreiten, dass ... = ... olduğu inkâr edilmesi zor. |
+| relativieren | mutlaklığı yumuşatmak | Man sollte diese Aussage relativieren. = Bu ifadeyi yumuşatmak gerekir. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1’de güçlü görünmek, her şeyi kesin söylemek değildir. Güçlü ifade çoğu zaman ölçülüdür: *Es ist kaum zu bestreiten, dass digitale Medien den Alltag verändert haben. Dennoch bedeutet dies nicht zwangsläufig, dass alle Veränderungen positiv sind.*
+
+⚠️ **SIK HATALAR**
+- Her yerde *immer, nie, alle, niemand* kullanmak.
+- Karşı fikri tamamen yok saymak.
+- “Belki” deyip argümanı zayıflatmak yerine kontrollü kalıplar kullanmamak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Soll ich in der Prüfung starke Meinungen äußern?  
+> – Evet ama körü körüne değil. Güçlü fikir + sınır + örnek C1 yapar.
+> – Nasıl?  
+> – *Diese Maßnahme erscheint sinnvoll, sofern sie sozial gerecht umgesetzt wird.*
+
+📖 **OKUMA METNİ**
+> *Eine überzeugende Stellungnahme zeichnet sich dadurch aus, dass sie weder übertreibt noch ausweicht. Sie benennt eine klare Position, erkennt aber zugleich Grenzen und Gegenargumente an. Gerade diese Balance wirkt auf C1-Niveau sprachlich reif.*
+
+**Sorular:**
+1. İkna edici metin ne yapmaz? → ______
+2. C1’de olgunluk neyle oluşur? → ______
+
+**Cevap:**
+1) Ne abartır ne de konudan kaçar.
+2) Net pozisyon + sınır + karşı argüman dengesiyle.
+
+✍️ **ALIŞTIRMALAR**
+1. Kesin ifadeyi yumuşat: *Alle Jugendlichen sind abhängig vom Handy.*
+2. “zorunlu olarak değil” Almanca?
+3. Cümleyi tamamla: *Das ist unter bestimmten Umständen ...*
+4. “Bu bir ölçüde doğru” çevir.
+5. Karşı fikir girişi yaz.
+6. Bir C1 cümle yaz: sosyal medya + olumlu ama sınırlı.
+
+**CEVAP ANAHTARI**
+1) *Viele Jugendliche nutzen ihr Handy sehr intensiv; von Abhängigkeit kann jedoch nicht in jedem Fall gesprochen werden.*
+2) *nicht zwangsläufig*
+3) Örn. *sinnvoll/problematisch/nachvollziehbar.*
+4) *Das stimmt in gewissem Maße.*
+5) *Dem lässt sich entgegenhalten, dass ...*
+6) Örn. *Soziale Medien können den Zugang zu Informationen erleichtern, sofern die Quellen kritisch geprüft werden.*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye: “Sosyal medya zararlı mı?” Mutlak cevap verme. Ölçülü konuş.
+
+🧠 **KARTLAR:** [bir ölçüde] → *in gewissem Maße* · [zorunlu olarak değil] → *nicht zwangsläufig* · [belirli koşullarda] → *unter bestimmten Umständen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya’daki tartışma kültüründe özellikle üniversite ortamında “ölçülü karşı çıkma” önemlidir: *Ich sehe Ihren Punkt, allerdings ...* kalıbı sert görünmeden fikir ayrılığı yaratır.
+
+🎯 **MİNİ GÖREV:** Bir konuda çok kesin 5 Türkçe iddia yaz, sonra hepsini C1 Almancada ölçülü hale getir.
+
+---
+## 📝 MODÜL 1 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 2 — Kompleks Cümle Mimarisi (Satzbau auf C1)
+
+**Modül hedefi:** Yan cümle, relative cümle, bağlaç ve cümle parantezini kontrollü kullanmak.
+
+---
+
+## 📗 Lektion 2.1 — Nebensatz Kontrolü: weil, obwohl, während, indem
+🎯 **Mikro-hedef:** Yan cümlelerde fiili sona atarak sebep, zıtlık, eşzamanlılık ve yöntem ilişkisi kurabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| obwohl | -e rağmen | Obwohl die Maßnahme teuer ist, bleibt sie notwendig. |
+| während | iken / buna karşın | Während manche profitieren, geraten andere unter Druck. |
+| indem | -erek / yoluyla | Man verbessert die Sprache, indem man regelmäßig schreibt. |
+| sodass | öyle ki / bu nedenle | Die Nachfrage stieg, sodass neue Kurse eröffnet wurden. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Yan cümlede çekimli fiil sona gider: *Ich lerne täglich, weil ich C1 erreichen möchte.* C1’de tek bağlaçla kalma. Sebep için *weil/da*, zıtlık için *obwohl/während*, sonuç için *sodass*, yöntem için *indem* kullan.
+
+⚠️ **SIK HATALAR**
+- Yan cümlede fiili ikinci sırada bırakmak.
+- Her sebep için sadece *weil* kullanmak.
+- *während* kelimesinin hem “iken” hem “oysa” anlamını unutmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Obwohl die Maßnahme teuer ist, bleibt sie notwendig.
+
+📖 **OKUMA METNİ**
+> *Nebensatz Kontrolü: weil, obwohl, während, indem ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: obwohl
+2. Cümleyi Türkçeye çevir: *Obwohl die Maßnahme teuer ist, bleibt sie notwendig.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) -e rağmen
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Nebensatz Kontrolü: weil, obwohl, während, indem neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [-e rağmen] → *obwohl* · [iken / buna karşın] → *während* · [-erek / yoluyla] → *indem*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Nebensatz Kontrolü: weil, obwohl, während, indem konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 2.2 — Relative Cümleler ve Prepositional Relative
+🎯 **Mikro-hedef:** İsimleri tekrar etmeden, daha akademik ve akıcı açıklamalar yapabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| die Maßnahme, die ... | ... olan önlem | Die Maßnahme, die gestern beschlossen wurde, ist umstritten. |
+| worauf | neye / buna | Das Thema, worauf ich eingehen möchte, ist komplex. |
+| mit dem / mit der | ... ile | Das Programm, mit dem viele Studierende arbeiten, ist kostenlos. |
+| was | bu şey / ki bu | Er hat das Projekt abgeschlossen, was bemerkenswert ist. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Relative cümle ismi açar: *Die Studie, die 2024 veröffentlicht wurde, zeigt ...* Edatlı yapıda edat + relative pronoun gerekir: *das Thema, über das wir sprechen*. Cansız/genel şeylerde *worüber, womit, wofür* kullanılır.
+
+⚠️ **SIK HATALAR**
+- Relative zamirin cinsiyet/hal uyumunu unutmak.
+- Her yerde *was* kullanmak.
+- Edatı cümlenin sonunda bırakmak: İngilizce mantığı Almancada çalışmaz.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Die Maßnahme, die gestern beschlossen wurde, ist umstritten.
+
+📖 **OKUMA METNİ**
+> *Relative Cümleler ve Prepositional Relative ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: die Maßnahme, die ...
+2. Cümleyi Türkçeye çevir: *Die Maßnahme, die gestern beschlossen wurde, ist umstritten.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) ... olan önlem
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Relative Cümleler ve Prepositional Relative neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [... olan önlem] → *die Maßnahme, die ...* · [neye / buna] → *worauf* · [... ile] → *mit dem / mit der*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Relative Cümleler ve Prepositional Relative konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 2.3 — Satzklammer ve Bilgi Akışı
+🎯 **Mikro-hedef:** Uzun cümlede okurun nefesini kaybetmeden bilgi sıralayabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| zum einen ... zum anderen | bir yandan ... diğer yandan | Zum einen spart man Zeit, zum anderen entstehen neue Risiken. |
+| nicht nur ... sondern auch | sadece ... değil, aynı zamanda | Nicht nur die Kosten, sondern auch die Qualität spielt eine Rolle. |
+| je ... desto | ne kadar ... o kadar | Je häufiger man übt, desto sicherer wird man. |
+| weder ... noch | ne ... ne de | Das ist weder realistisch noch gerecht. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Almanca cümlede çekimli fiil 2. yerde, diğer fiil/fiil parçası sonda olabilir. C1’de bilgi akışı önemlidir: önce bilinen bilgi, sonra yeni bilgi. Çok uzun cümlede virgül ve ara yapı kontrol edilmeli.
+
+⚠️ **SIK HATALAR**
+- Cümleyi gereksiz uzatmak.
+- Sonda gelecek fiili unutmak.
+- *je desto* yapısında fiil sırasını bozmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Zum einen spart man Zeit, zum anderen entstehen neue Risiken.
+
+📖 **OKUMA METNİ**
+> *Satzklammer ve Bilgi Akışı ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: zum einen ... zum anderen
+2. Cümleyi Türkçeye çevir: *Zum einen spart man Zeit, zum anderen entstehen neue Risiken.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) bir yandan ... diğer yandan
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Satzklammer ve Bilgi Akışı neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [bir yandan ... diğer yandan] → *zum einen ... zum anderen* · [sadece ... değil, aynı zamanda] → *nicht nur ... sondern auch* · [ne kadar ... o kadar] → *je ... desto*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Satzklammer ve Bilgi Akışı konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 2 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 3 — Argüman Kurma ve Eleştirel Düşünme (Argumentation & kritisches Denken)
+
+**Modül hedefi:** Tez, gerekçe, örnek, karşı argüman ve sentezle C1 düzeyinde fikir savunmak.
+
+---
+
+## 📗 Lektion 3.1 — Tez Cümlesi ve Argüman Zinciri
+🎯 **Mikro-hedef:** Net bir tez kurup onu gerekçe ve örnekle destekleyebilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Ich vertrete die Auffassung, dass ... | Şu görüşü savunuyorum: ... | Ich vertrete die Auffassung, dass Bildung digitaler werden muss. |
+| dies lässt sich daran erkennen, dass ... | bu şundan anlaşılır: ... | Dies lässt sich daran erkennen, dass immer mehr Kurse online stattfinden. |
+| ein zentrales Argument lautet ... | temel bir argüman şudur | Ein zentrales Argument lautet, dass Flexibilität Lernchancen erhöht. |
+| daraus ergibt sich | buradan şu sonuç çıkar | Daraus ergibt sich ein klarer Handlungsbedarf. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1 argüman zinciri: Tez → gerekçe → örnek → sonuç. Örnek: *Ich vertrete die Auffassung, dass Homeoffice langfristig sinnvoll ist, weil es Pendelzeiten reduziert. Dies zeigt sich insbesondere bei Arbeitnehmern in ländlichen Regionen. Daraus ergibt sich, dass flexible Arbeitsmodelle gefördert werden sollten.*
+
+⚠️ **SIK HATALAR**
+- Tez olmadan örnek vermek.
+- Örneği açıklamadan bırakmak.
+- Her paragrafı yeni fikirle doldurup ana çizgiyi kaybetmek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Ich vertrete die Auffassung, dass Bildung digitaler werden muss.
+
+📖 **OKUMA METNİ**
+> *Tez Cümlesi ve Argüman Zinciri ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Ich vertrete die Auffassung, dass ...
+2. Cümleyi Türkçeye çevir: *Ich vertrete die Auffassung, dass Bildung digitaler werden muss.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) Şu görüşü savunuyorum: ...
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Tez Cümlesi ve Argüman Zinciri neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [Şu görüşü savunuyorum: ...] → *Ich vertrete die Auffassung, dass ...* · [bu şundan anlaşılır: ...] → *dies lässt sich daran erkennen, dass ...* · [temel bir argüman şudur] → *ein zentrales Argument lautet ...*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Tez Cümlesi ve Argüman Zinciri konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 3.2 — Karşı Argüman ve Çürütme
+🎯 **Mikro-hedef:** Karşı fikri adil biçimde verip kendi pozisyonumu güçlendirebilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Dem lässt sich entgegenhalten, dass ... | Buna karşı şu söylenebilir: ... | Dem lässt sich entgegenhalten, dass nicht alle Zugang haben. |
+| Zwar ..., jedoch ... | Gerçi ..., ancak ... | Zwar ist die Lösung teuer, jedoch langfristig effizient. |
+| Dieses Argument überzeugt nur teilweise | Bu argüman sadece kısmen ikna edici | Dieses Argument überzeugt nur teilweise, weil es soziale Unterschiede ignoriert. |
+| nicht außer Acht lassen | göz ardı etmemek | Man darf die Kosten nicht außer Acht lassen. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1’de karşı argümanı zayıf göstermeden aktarmak gerekir. Formül: *Zwar ... , jedoch ...* veya *Dem lässt sich entgegenhalten, dass ... Allerdings ...*
+
+⚠️ **SIK HATALAR**
+- Karşı fikri karikatürize etmek.
+- *aber* ile her şeyi bağlamak.
+- Kendi fikrine dönmeyi unutmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Dem lässt sich entgegenhalten, dass nicht alle Zugang haben.
+
+📖 **OKUMA METNİ**
+> *Karşı Argüman ve Çürütme ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Dem lässt sich entgegenhalten, dass ...
+2. Cümleyi Türkçeye çevir: *Dem lässt sich entgegenhalten, dass nicht alle Zugang haben.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) Buna karşı şu söylenebilir: ...
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Karşı Argüman ve Çürütme neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [Buna karşı şu söylenebilir: ...] → *Dem lässt sich entgegenhalten, dass ...* · [Gerçi ..., ancak ...] → *Zwar ..., jedoch ...* · [Bu argüman sadece kısmen ikna edici] → *Dieses Argument überzeugt nur teilweise*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Karşı Argüman ve Çürütme konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 3.3 — Sonuç, Sentez ve Tavsiye
+🎯 **Mikro-hedef:** Tartışmayı sadece özetlemeyip olgun bir sonuca bağlayabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| zusammenfassend lässt sich sagen | özetle söylenebilir ki | Zusammenfassend lässt sich sagen, dass ... |
+| unter Abwägung der Argumente | argümanlar tartıldığında | Unter Abwägung der Argumente erscheint ... sinnvoll. |
+| es wäre empfehlenswert | tavsiye edilir | Es wäre empfehlenswert, klare Regeln einzuführen. |
+| langfristig betrachtet | uzun vadede bakıldığında | Langfristig betrachtet überwiegen die Vorteile. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1 sonuç paragrafı: sadece “bu yüzden katılıyorum” değildir. Kısa sentez + ana pozisyon + şart/öneri içerir.
+
+⚠️ **SIK HATALAR**
+- Sonuçta yeni ve açıklanmamış argüman vermek.
+- Aynı cümleleri kopyalayıp tekrar etmek.
+- Öneriyi çok genel bırakmak: *Man muss etwas machen.* zayıftır.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Zusammenfassend lässt sich sagen, dass ...
+
+📖 **OKUMA METNİ**
+> *Sonuç, Sentez ve Tavsiye ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: zusammenfassend lässt sich sagen
+2. Cümleyi Türkçeye çevir: *Zusammenfassend lässt sich sagen, dass ...*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) özetle söylenebilir ki
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Sonuç, Sentez ve Tavsiye neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [özetle söylenebilir ki] → *zusammenfassend lässt sich sagen* · [argümanlar tartıldığında] → *unter Abwägung der Argumente* · [tavsiye edilir] → *es wäre empfehlenswert*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Sonuç, Sentez ve Tavsiye konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 3 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 4 — Akademik Okuma ve Metin Analizi (Lesen & Textanalyse)
+
+**Modül hedefi:** Uzun metinlerde ana fikir, yazar tavrı, argüman akışı ve ima edilen anlamı çözmek.
+
+---
+
+## 📗 Lektion 4.1 — Skimming, Scanning ve Ana Fikir
+🎯 **Mikro-hedef:** Metni önce genel yapı, sonra detay için okuyabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| die Kernaussage | ana ifade | Die Kernaussage des Textes ist klar. |
+| überfliegen | gözden geçirmek | Ich überfliege zuerst die Überschriften. |
+| gezielt suchen | hedefli aramak | Ich suche gezielt nach Zahlen und Namen. |
+| Abschnitt | paragraf/bölüm | Der zweite Abschnitt enthält ein Gegenargument. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Skimming = metni hızlıca genel fikir için okumak. Scanning = belirli bilgi aramak. C1’de her kelimeyi çevirmek zaman kaybıdır. Önce başlık, giriş, sonuç ve bağlaçlar okunur.
+
+⚠️ **SIK HATALAR**
+- Bilinmeyen her kelimede durmak.
+- Detay sorusunu ana fikir sanmak.
+- Paragraf işlevini görmeden cümle çevirmek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Die Kernaussage des Textes ist klar.
+
+📖 **OKUMA METNİ**
+> *Skimming, Scanning ve Ana Fikir ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: die Kernaussage
+2. Cümleyi Türkçeye çevir: *Die Kernaussage des Textes ist klar.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) ana ifade
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Skimming, Scanning ve Ana Fikir neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [ana ifade] → *die Kernaussage* · [gözden geçirmek] → *überfliegen* · [hedefli aramak] → *gezielt suchen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Skimming, Scanning ve Ana Fikir konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 4.2 — Yazar Tavrı ve Değerlendirme Dili
+🎯 **Mikro-hedef:** Metindeki tutumu, eleştiriyi ve mesafeli dili anlayabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| kritisch gegenüber + Dat. | ... karşı eleştirel | Der Autor steht der Reform kritisch gegenüber. |
+| befürworten | desteklemek | Die Autorin befürwortet strengere Regeln. |
+| infrage stellen | sorgulamak | Der Text stellt diese Annahme infrage. |
+| ambivalent | ikircikli/çift yönlü | Die Haltung bleibt ambivalent. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Yazar her zaman “Ich finde” demez. Tavır; sıfat, bağlaç ve seçilen fiillerden anlaşılır: *problematisch, fraglich, überzeugend, bedenklich, begrüßenswert*.
+
+⚠️ **SIK HATALAR**
+- Metni kendi fikrinle karıştırmak.
+- Olumsuz sıfatları kaçırmak.
+- *jedoch/allerdings* sonrası gelen dönüşü önemsememek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Der Autor steht der Reform kritisch gegenüber.
+
+📖 **OKUMA METNİ**
+> *Yazar Tavrı ve Değerlendirme Dili ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: kritisch gegenüber + Dat.
+2. Cümleyi Türkçeye çevir: *Der Autor steht der Reform kritisch gegenüber.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) ... karşı eleştirel
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Yazar Tavrı ve Değerlendirme Dili neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [... karşı eleştirel] → *kritisch gegenüber + Dat.* · [desteklemek] → *befürworten* · [sorgulamak] → *infrage stellen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Yazar Tavrı ve Değerlendirme Dili konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 4.3 — Metin Haritası Çıkarma
+🎯 **Mikro-hedef:** Uzun akademik metni tez, gerekçe, örnek, karşı fikir şeklinde haritalayabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| These | tez | Die These steht meist am Anfang. |
+| Beleg | kanıt | Der Autor liefert mehrere Belege. |
+| Einwand | itiraz | Ein möglicher Einwand wird später genannt. |
+| Schlussfolgerung | çıkarım | Die Schlussfolgerung ist nachvollziehbar. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Metin haritası şu sorularla çıkarılır: Yazar ne iddia ediyor? Hangi gerekçeyi veriyor? Hangi örneği kullanıyor? Karşı görüş var mı? Sonuç ne?
+
+⚠️ **SIK HATALAR**
+- Özet yerine metni yeniden yazmak.
+- Örnekle ana fikri karıştırmak.
+- Yazarın sonucunu kendi sonucuyla değiştirmek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Die These steht meist am Anfang.
+
+📖 **OKUMA METNİ**
+> *Metin Haritası Çıkarma ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: These
+2. Cümleyi Türkçeye çevir: *Die These steht meist am Anfang.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) tez
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Metin Haritası Çıkarma neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [tez] → *These* · [kanıt] → *Beleg* · [itiraz] → *Einwand*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Metin Haritası Çıkarma konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 4 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 5 — Dinleme: Ders, Tartışma ve Röportaj Anlama (Hören auf C1)
+
+**Modül hedefi:** Uzun konuşmalarda yapı, vurgu, ima ve konuşmacı tutumunu anlayabilmek.
+
+---
+
+## 📗 Lektion 5.1 — Akademik Ders Dinleme
+🎯 **Mikro-hedef:** Bir ders kaydında ana tez, örnek ve geçişleri not alabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| zunächst | öncelikle | Zunächst wird der Begriff definiert. |
+| im weiteren Verlauf | ilerleyen kısımda | Im weiteren Verlauf werden Beispiele genannt. |
+| hervorheben | vurgulamak | Der Dozent hebt die Kosten hervor. |
+| zusammenfassend | özetle | Zusammenfassend nennt sie drei Punkte. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Dinlerken her kelimeyi değil, sinyal kelimelerini yakala: *erstens, außerdem, jedoch, daraus folgt, zusammenfassend*. Notlar kısa olmalı: anahtar kelime + ok işareti + sonuç.
+
+⚠️ **SIK HATALAR**
+- Her cümleyi yazmaya çalışmak.
+- Örnekleri ana fikir sanmak.
+- Vurgu kelimelerini kaçırmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Zunächst wird der Begriff definiert.
+
+📖 **OKUMA METNİ**
+> *Akademik Ders Dinleme ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: zunächst
+2. Cümleyi Türkçeye çevir: *Zunächst wird der Begriff definiert.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) öncelikle
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Akademik Ders Dinleme neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [öncelikle] → *zunächst* · [ilerleyen kısımda] → *im weiteren Verlauf* · [vurgulamak] → *hervorheben*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Akademik Ders Dinleme konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 5.2 — Tartışma ve Görüş Ayrılığı Dinleme
+🎯 **Mikro-hedef:** Birden fazla konuşmacının pozisyonunu ayırabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| zustimmen | katılmak | Er stimmt der Expertin teilweise zu. |
+| widersprechen | itiraz etmek | Sie widerspricht dem Moderator. |
+| einräumen | kabul etmek | Er räumt ein, dass es Risiken gibt. |
+| relativieren | yumuşatmak | Sie relativiert ihre frühere Aussage. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1 dinlemede konuşmacı bazen doğrudan karşı çıkmaz: *Das mag stimmen, allerdings ...* Bu kalıp “kısmi kabul + itiraz” demektir.
+
+⚠️ **SIK HATALAR**
+- Sadece “ja/nein” aramak.
+- Kısmi katılımı tam katılım sanmak.
+- Tonlamayı dikkate almamak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Er stimmt der Expertin teilweise zu.
+
+📖 **OKUMA METNİ**
+> *Tartışma ve Görüş Ayrılığı Dinleme ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: zustimmen
+2. Cümleyi Türkçeye çevir: *Er stimmt der Expertin teilweise zu.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) katılmak
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Tartışma ve Görüş Ayrılığı Dinleme neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [katılmak] → *zustimmen* · [itiraz etmek] → *widersprechen* · [kabul etmek] → *einräumen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Tartışma ve Görüş Ayrılığı Dinleme konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 5.3 — Not Alma ve Cevap Üretme
+🎯 **Mikro-hedef:** Dinledikten sonra yapılandırılmış cevap verebilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Stichpunkte | madde notlar | Ich notiere nur Stichpunkte. |
+| Kernaussage | ana mesaj | Die Kernaussage lautet ... |
+| Beispiel hierfür | buna örnek | Ein Beispiel hierfür ist ... |
+| daraus folgt | buradan çıkar | Daraus folgt, dass ... |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Not alma şablonu: Konu → 3 ana nokta → örnek → sonuç. Sınavda cevap yazarken tam cümle kur: *Die Sprecherin betont, dass ...*
+
+⚠️ **SIK HATALAR**
+- Notu Türkçe alıp Almancaya çevirmeye zaman harcamak.
+- Kişi zamirlerini karıştırmak.
+- Notu cevap yerine aynen bırakmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Ich notiere nur Stichpunkte.
+
+📖 **OKUMA METNİ**
+> *Not Alma ve Cevap Üretme ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Stichpunkte
+2. Cümleyi Türkçeye çevir: *Ich notiere nur Stichpunkte.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) madde notlar
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Not Alma ve Cevap Üretme neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [madde notlar] → *Stichpunkte* · [ana mesaj] → *Kernaussage* · [buna örnek] → *Beispiel hierfür*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Not Alma ve Cevap Üretme konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 5 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 6 — C1 Yazma: Erörterung, Stellungnahme, Leserbrief (Schreiben auf C1)
+
+**Modül hedefi:** Sınav ve üniversite düzeyinde yapılandırılmış, tutarlı ve ikna edici metinler yazmak.
+
+---
+
+## 📗 Lektion 6.1 — Stellungnahme Yazma
+🎯 **Mikro-hedef:** Kısa bir görüş metnini giriş, gelişme ve sonuçla yazabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| einleitend | giriş olarak | Einleitend lässt sich sagen, dass ... |
+| meines Erachtens | bana göre | Meines Erachtens sollte ... |
+| dafür spricht | bunun lehine şu var | Dafür spricht vor allem, dass ... |
+| abschließend | sonuç olarak | Abschließend möchte ich betonen, dass ... |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Stellungnahme yapısı: 1) Konuyu tanıt, 2) pozisyonunu belirt, 3) iki gerekçe ver, 4) karşı görüşe değin, 5) sonuç çıkar.
+
+⚠️ **SIK HATALAR**
+- Girişte hemen çok sert fikir vermek.
+- Paragrafsız yazmak.
+- Sonuçta yeni konu açmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Einleitend lässt sich sagen, dass ...
+
+📖 **OKUMA METNİ**
+> *Stellungnahme Yazma ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: einleitend
+2. Cümleyi Türkçeye çevir: *Einleitend lässt sich sagen, dass ...*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) giriş olarak
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Stellungnahme Yazma neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [giriş olarak] → *einleitend* · [bana göre] → *meines Erachtens* · [bunun lehine şu var] → *dafür spricht*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Stellungnahme Yazma konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 6.2 — Erörterung: Pro-Contra ve Tartma
+🎯 **Mikro-hedef:** Bir konuyu iki yönlü tartıp dengeli sonuca bağlayabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| einerseits ... andererseits | bir yandan ... diğer yandan | Einerseits ist es praktisch, andererseits entstehen Risiken. |
+| überwiegen | ağır basmak | Die Vorteile überwiegen. |
+| unter Berücksichtigung | dikkate alındığında | Unter Berücksichtigung der Kosten ... |
+| differenziert betrachten | nüanslı değerlendirmek | Man muss die Frage differenziert betrachten. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Erörterung’da amaç “liste” değil tartmadır. Her pro/contra maddesi açıklanmalı ve sonuçta hangisinin neden ağır bastığı belirtilmelidir.
+
+⚠️ **SIK HATALAR**
+- Sadece Pro/Contra listesi yapmak.
+- Kendi pozisyonunu saklamak.
+- Aynı bağlacı sürekli kullanmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Einerseits ist es praktisch, andererseits entstehen Risiken.
+
+📖 **OKUMA METNİ**
+> *Erörterung: Pro-Contra ve Tartma ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: einerseits ... andererseits
+2. Cümleyi Türkçeye çevir: *Einerseits ist es praktisch, andererseits entstehen Risiken.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) bir yandan ... diğer yandan
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Erörterung: Pro-Contra ve Tartma neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [bir yandan ... diğer yandan] → *einerseits ... andererseits* · [ağır basmak] → *überwiegen* · [dikkate alındığında] → *unter Berücksichtigung*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Erörterung: Pro-Contra ve Tartma konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 6.3 — Leserbrief ve Resmi Şikâyet
+🎯 **Mikro-hedef:** Resmi ama etkili bir okuyucu mektubu/şikâyet yazabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| hiermit möchte ich ... | bu yazıyla ... | Hiermit möchte ich mich über ... beschweren. |
+| mit großem Interesse habe ich gelesen | büyük ilgiyle okudum | Mit großem Interesse habe ich Ihren Artikel gelesen. |
+| ich möchte darauf hinweisen | şuna dikkat çekmek istiyorum | Ich möchte darauf hinweisen, dass ... |
+| ich bitte um Stellungnahme | açıklama rica ediyorum | Ich bitte um eine Stellungnahme. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Leserbrief yapısı: hitap → makaleye referans → ana görüş → gerekçeler → talep/sonuç → kapanış. Şikâyette duygu değil, olay ve talep netliği önemlidir.
+
+⚠️ **SIK HATALAR**
+- Çok sinirli ton kullanmak.
+- Talebi net yazmamak.
+- Hitap ve kapanış unutmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Hiermit möchte ich mich über ... beschweren.
+
+📖 **OKUMA METNİ**
+> *Leserbrief ve Resmi Şikâyet ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: hiermit möchte ich ...
+2. Cümleyi Türkçeye çevir: *Hiermit möchte ich mich über ... beschweren.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) bu yazıyla ...
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Leserbrief ve Resmi Şikâyet neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [bu yazıyla ...] → *hiermit möchte ich ...* · [büyük ilgiyle okudum] → *mit großem Interesse habe ich gelesen* · [şuna dikkat çekmek istiyorum] → *ich möchte darauf hinweisen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Leserbrief ve Resmi Şikâyet konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 6 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 7 — C1 Konuşma: Sunum, Tartışma ve Spontane Cevap (Sprechen auf C1)
+
+**Modül hedefi:** Sunum yapma, fikir savunma, karşı çıkma ve spontane cevap üretme becerisi geliştirmek.
+
+---
+
+## 📗 Lektion 7.1 — Kısa Sunum Yapısı
+🎯 **Mikro-hedef:** 2–4 dakikalık konuşmayı giriş, ana noktalar ve sonuçla kurabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Ich möchte über ... sprechen | ... hakkında konuşmak istiyorum | Ich möchte über digitale Bildung sprechen. |
+| zunächst gehe ich auf ... ein | önce ... değineceğim | Zunächst gehe ich auf die Vorteile ein. |
+| anschließend | ardından | Anschließend nenne ich mögliche Risiken. |
+| zum Schluss | son olarak | Zum Schluss ziehe ich ein Fazit. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Sunum şablonu: Konu → neden önemli → 2 ana nokta → örnek → sonuç. C1’de konuşma ezber değil, yönlendirilmiş olmalı.
+
+⚠️ **SIK HATALAR**
+- Başlamadan doğrudan detaya girmek.
+- Sonuç cümlesi olmadan bitirmek.
+- Sürekli “ähm” ve “also” kullanmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Ich möchte über digitale Bildung sprechen.
+
+📖 **OKUMA METNİ**
+> *Kısa Sunum Yapısı ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Ich möchte über ... sprechen
+2. Cümleyi Türkçeye çevir: *Ich möchte über digitale Bildung sprechen.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) ... hakkında konuşmak istiyorum
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Kısa Sunum Yapısı neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [... hakkında konuşmak istiyorum] → *Ich möchte über ... sprechen* · [önce ... değineceğim] → *zunächst gehe ich auf ... ein* · [ardından] → *anschließend*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Kısa Sunum Yapısı konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 7.2 — Tartışmada Karşı Çıkma
+🎯 **Mikro-hedef:** Nazik ama net şekilde itiraz edebilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Ich sehe das etwas anders | Bunu biraz farklı görüyorum | Ich sehe das etwas anders, weil ... |
+| Da bin ich nur teilweise einverstanden | Buna sadece kısmen katılıyorum | Da bin ich nur teilweise einverstanden. |
+| Man darf nicht vergessen, dass ... | Unutmamak gerekir ki | Man darf nicht vergessen, dass viele Menschen betroffen sind. |
+| Ihr Punkt ist nachvollziehbar, allerdings ... | Noktanız anlaşılır, ancak | Ihr Punkt ist nachvollziehbar, allerdings fehlen Daten. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1 tartışma dili sert değildir. Önce karşı tarafın noktasını tanı, sonra sınır koy: *Das ist ein wichtiger Aspekt. Dennoch ...*
+
+⚠️ **SIK HATALAR**
+- “Nein, das ist falsch” diye keskin başlamak.
+- Karşı tarafı dinlemeden kendi metnini okumak.
+- İtirazı gerekçesiz bırakmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Ich sehe das etwas anders, weil ...
+
+📖 **OKUMA METNİ**
+> *Tartışmada Karşı Çıkma ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Ich sehe das etwas anders
+2. Cümleyi Türkçeye çevir: *Ich sehe das etwas anders, weil ...*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) Bunu biraz farklı görüyorum
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Tartışmada Karşı Çıkma neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [Bunu biraz farklı görüyorum] → *Ich sehe das etwas anders* · [Buna sadece kısmen katılıyorum] → *Da bin ich nur teilweise einverstanden* · [Unutmamak gerekir ki] → *Man darf nicht vergessen, dass ...*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Tartışmada Karşı Çıkma konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 7.3 — Spontane Cevap ve Zaman Kazanma
+🎯 **Mikro-hedef:** Beklenmeyen soruya panik yapmadan cevap verebilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Das ist eine interessante Frage | Bu ilginç bir soru | Das ist eine interessante Frage. |
+| spontan würde ich sagen | spontan olarak derdim ki | Spontan würde ich sagen, dass ... |
+| ich müsste darüber genauer nachdenken | Bunu daha detaylı düşünmem gerekir | Ich müsste darüber genauer nachdenken, aber ... |
+| wenn ich es richtig verstanden habe | doğru anladıysam | Wenn ich es richtig verstanden habe, geht es um ... |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1’de hemen mükemmel cevap vermek zorunda değilsin. Önce soruyu çerçevele, sonra kısa pozisyon ver, sonra gerekçe ekle.
+
+⚠️ **SIK HATALAR**
+- Sessiz kalmak.
+- Soruyu anlamadan cevaplamak.
+- “Keine Ahnung” demek yerine zaman kazanma kalıplarını kullanmamak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Das ist eine interessante Frage.
+
+📖 **OKUMA METNİ**
+> *Spontane Cevap ve Zaman Kazanma ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Das ist eine interessante Frage
+2. Cümleyi Türkçeye çevir: *Das ist eine interessante Frage.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) Bu ilginç bir soru
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Spontane Cevap ve Zaman Kazanma neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [Bu ilginç bir soru] → *Das ist eine interessante Frage* · [spontan olarak derdim ki] → *spontan würde ich sagen* · [Bunu daha detaylı düşünmem gerekir] → *ich müsste darüber genauer nachdenken*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Spontane Cevap ve Zaman Kazanma konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 7 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 8 — Redemittel ve Bağlaç Sistemi (Diskursmarker & Kohärenz)
+
+**Modül hedefi:** Metni ve konuşmayı bağlaçlarla mantıklı, akıcı ve C1 düzeyinde kurmak.
+
+---
+
+## 📗 Lektion 8.1 — Yapı Kurucu Redemittel
+🎯 **Mikro-hedef:** Giriş, geçiş ve sonuç kalıplarıyla metni taşıyabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| im Folgenden | aşağıda / bundan sonra | Im Folgenden wird gezeigt, dass ... |
+| darüber hinaus | bunun ötesinde | Darüber hinaus spielt die Finanzierung eine Rolle. |
+| im Gegensatz dazu | buna karşılık | Im Gegensatz dazu steht die zweite Position. |
+| abschließend | sonuç olarak | Abschließend lässt sich festhalten, dass ... |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1 metin okurun elinden tutar. Bağlaçlar sadece süs değil, düşünce yönlendirmesidir.
+
+⚠️ **SIK HATALAR**
+- Bağlaçsız paragraf yazmak.
+- Her cümleye *Außerdem* ile başlamak.
+- Sonuç kalıbını girişte kullanmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Im Folgenden wird gezeigt, dass ...
+
+📖 **OKUMA METNİ**
+> *Yapı Kurucu Redemittel ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: im Folgenden
+2. Cümleyi Türkçeye çevir: *Im Folgenden wird gezeigt, dass ...*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) aşağıda / bundan sonra
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Yapı Kurucu Redemittel neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [aşağıda / bundan sonra] → *im Folgenden* · [bunun ötesinde] → *darüber hinaus* · [buna karşılık] → *im Gegensatz dazu*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Yapı Kurucu Redemittel konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 8.2 — Sebep, Sonuç, Amaç ve Koşul
+🎯 **Mikro-hedef:** Fikirler arası ilişkiyi açık kurabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| aufgrund + Gen. | nedeniyle | Aufgrund der hohen Kosten ... |
+| infolgedessen | bunun sonucunda | Infolgedessen steigen die Preise. |
+| damit | böylece / amacıyla | Damit mehr Menschen teilnehmen können, ... |
+| vorausgesetzt, dass | şartıyla | Vorausgesetzt, dass die Qualität stimmt, ... |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Bağlaç sistemi C1’de neden-sonuç zincirini görünür yapar: *Aufgrund ... infolgedessen ... daher ...*
+
+⚠️ **SIK HATALAR**
+- *wegen* yerine her yerde *weil* kullanmak.
+- Amaç ve sonuç farkını karıştırmak.
+- Koşul cümlesinde fiil sırasını bozmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Aufgrund der hohen Kosten ...
+
+📖 **OKUMA METNİ**
+> *Sebep, Sonuç, Amaç ve Koşul ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: aufgrund + Gen.
+2. Cümleyi Türkçeye çevir: *Aufgrund der hohen Kosten ...*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) nedeniyle
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Sebep, Sonuç, Amaç ve Koşul neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [nedeniyle] → *aufgrund + Gen.* · [bunun sonucunda] → *infolgedessen* · [böylece / amacıyla] → *damit*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Sebep, Sonuç, Amaç ve Koşul konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 8.3 — Zıtlık, Sınırlama ve Vurgu
+🎯 **Mikro-hedef:** Karşıt fikirleri ve istisnaları olgun biçimde bağlayabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| dennoch | yine de | Die Kosten sind hoch. Dennoch lohnt sich das Projekt. |
+| allerdings | ancak | Allerdings gibt es praktische Probleme. |
+| nichtsdestotrotz | buna rağmen | Nichtsdestotrotz bleibt der Ansatz relevant. |
+| insbesondere | özellikle | Insbesondere Studierende profitieren davon. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Zıtlık bağlaçları metne derinlik verir. *aber* yerine bağlama göre *jedoch, allerdings, dennoch, hingegen* kullan.
+
+⚠️ **SIK HATALAR**
+- Her zıtlık için *aber* kullanmak.
+- *dennoch* sonrası cümle sırasını unutmak: *Dennoch bleibt ...*
+- Vurguyu abartmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Die Kosten sind hoch. Dennoch lohnt sich das Projekt.
+
+📖 **OKUMA METNİ**
+> *Zıtlık, Sınırlama ve Vurgu ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: dennoch
+2. Cümleyi Türkçeye çevir: *Die Kosten sind hoch. Dennoch lohnt sich das Projekt.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) yine de
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Zıtlık, Sınırlama ve Vurgu neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [yine de] → *dennoch* · [ancak] → *allerdings* · [buna rağmen] → *nichtsdestotrotz*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Zıtlık, Sınırlama ve Vurgu konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 8 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 9 — Konjunktiv I, Konjunktiv II ve Dolaylı Anlatım (Konjunktiv & indirekte Rede)
+
+**Modül hedefi:** Nazik, varsayımsal ve dolaylı anlatım yapılarını akademik ve resmi bağlamda kullanmak.
+
+---
+
+## 📗 Lektion 9.1 — Konjunktiv II: Nazik Talep ve Varsayım
+🎯 **Mikro-hedef:** Daha kibar ve varsayımsal konuşabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| könnte | olabilir / yapabilir miydi | Könnten Sie mir bitte helfen? |
+| würde | -irdi / -ardım | Ich würde vorschlagen, ... |
+| hätte | olurdu / sahip olurdu | Das hätte mehrere Vorteile. |
+| wäre | olurdu | Es wäre sinnvoll, ... |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Konjunktiv II kibar ve varsayımsal dilin temelidir. *Ich will* serttir, *Ich würde gern* daha uygundur. C1’de öneri için: *Es wäre empfehlenswert, ...*
+
+⚠️ **SIK HATALAR**
+- Kibar talepte Präsens kullanıp sertleşmek.
+- *würde* ile her fiili gereksiz kurmak.
+- Varsayım ile gerçek durumu karıştırmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Könnten Sie mir bitte helfen?
+
+📖 **OKUMA METNİ**
+> *Konjunktiv II: Nazik Talep ve Varsayım ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: könnte
+2. Cümleyi Türkçeye çevir: *Könnten Sie mir bitte helfen?*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) olabilir / yapabilir miydi
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Konjunktiv II: Nazik Talep ve Varsayım neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [olabilir / yapabilir miydi] → *könnte* · [-irdi / -ardım] → *würde* · [olurdu / sahip olurdu] → *hätte*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Konjunktiv II: Nazik Talep ve Varsayım konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 9.2 — Konjunktiv I: Dolaylı Anlatım
+🎯 **Mikro-hedef:** Başkasının sözünü tarafsız biçimde aktarabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| er sagte, er sei ... | dedi ki o ... imiş | Der Minister sagte, die Lage sei stabil. |
+| sie erklärte, sie habe ... | açıkladı ki ... varmış | Die Expertin erklärte, sie habe neue Daten. |
+| laut Angaben | verilere göre | Laut Angaben der Universität ... |
+| zufolge | -e göre | Dem Bericht zufolge ... |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Konjunktiv I özellikle haber, akademik özet ve rapor dilinde kullanılır: *Die Studie zeige, dass ...* Eğer Konjunktiv I Präsens ile aynı görünüyorsa Konjunktiv II kullanılır.
+
+⚠️ **SIK HATALAR**
+- Dolaylı anlatımda her şeyi *dass* ile ve Indikativ yazmak.
+- Kimin söylediğini belirsiz bırakmak.
+- Kendi fikrinle aktarılan fikri karıştırmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Der Minister sagte, die Lage sei stabil.
+
+📖 **OKUMA METNİ**
+> *Konjunktiv I: Dolaylı Anlatım ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: er sagte, er sei ...
+2. Cümleyi Türkçeye çevir: *Der Minister sagte, die Lage sei stabil.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) dedi ki o ... imiş
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Konjunktiv I: Dolaylı Anlatım neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [dedi ki o ... imiş] → *er sagte, er sei ...* · [açıkladı ki ... varmış] → *sie erklärte, sie habe ...* · [verilere göre] → *laut Angaben*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Konjunktiv I: Dolaylı Anlatım konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 9.3 — Medyada ve Akademik Yazıda Aktarım
+🎯 **Mikro-hedef:** Kaynak bildirerek iddia aktarabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| der Studie zufolge | araştırmaya göre | Der Studie zufolge steigt die Nachfrage. |
+| es wird behauptet, dass ... | şu iddia ediliyor | Es wird behauptet, dass ... |
+| es wird darauf hingewiesen, dass ... | şuna dikkat çekiliyor | Es wird darauf hingewiesen, dass ... |
+| die Autorin vertritt die Ansicht | yazar şu görüşü savunuyor | Die Autorin vertritt die Ansicht, dass ... |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1’de kaynaklı ifade güven yaratır. *Man sagt* zayıftır. Daha iyi: *Der Studie zufolge / Laut dem Bericht / Die Autorin betont ...*
+
+⚠️ **SIK HATALAR**
+- Kaynak vermeden büyük iddia yazmak.
+- Aktarılan fikri gerçek gibi sunmak.
+- *laut* ile Dativ/Genitiv yapılarına dikkat etmemek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Der Studie zufolge steigt die Nachfrage.
+
+📖 **OKUMA METNİ**
+> *Medyada ve Akademik Yazıda Aktarım ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: der Studie zufolge
+2. Cümleyi Türkçeye çevir: *Der Studie zufolge steigt die Nachfrage.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) araştırmaya göre
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Medyada ve Akademik Yazıda Aktarım neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [araştırmaya göre] → *der Studie zufolge* · [şu iddia ediliyor] → *es wird behauptet, dass ...* · [şuna dikkat çekiliyor] → *es wird darauf hingewiesen, dass ...*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Medyada ve Akademik Yazıda Aktarım konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 9 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 10 — Nominalstil, Passiv ve Partizipialkonstruktionen (Akademik Stil)
+
+**Modül hedefi:** Akademik Almancanın yoğun yapılarını çözmek ve kontrollü üretmek.
+
+---
+
+## 📗 Lektion 10.1 — Nominalstil: Fiilden İsme
+🎯 **Mikro-hedef:** Akademik metinlerde fiil yapılarını isimleştirerek yoğun ifade kurabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| die Durchführung | uygulama/gerçekleştirme | Die Durchführung der Studie dauerte sechs Monate. |
+| die Verbesserung | iyileştirme | Die Verbesserung der Qualität ist zentral. |
+| die Einführung | yürürlüğe koyma/tanıtma | Die Einführung neuer Regeln ist geplant. |
+| die Berücksichtigung | dikkate alma | Die Berücksichtigung sozialer Faktoren ist notwendig. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Verbalstil: *Wenn man neue Regeln einführt, entstehen Kosten.* Nominalstil: *Die Einführung neuer Regeln verursacht Kosten.* C1’de nominalstil özellikle akademik ve resmi metinlerde yaygındır.
+
+⚠️ **SIK HATALAR**
+- Her cümleyi nominal yapıp metni ağırlaştırmak.
+- Genitiv zincirlerini kontrolsüz uzatmak.
+- Fiili tamamen kaybedip anlamı bulanıklaştırmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Die Durchführung der Studie dauerte sechs Monate.
+
+📖 **OKUMA METNİ**
+> *Nominalstil: Fiilden İsme ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: die Durchführung
+2. Cümleyi Türkçeye çevir: *Die Durchführung der Studie dauerte sechs Monate.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) uygulama/gerçekleştirme
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Nominalstil: Fiilden İsme neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [uygulama/gerçekleştirme] → *die Durchführung* · [iyileştirme] → *die Verbesserung* · [yürürlüğe koyma/tanıtma] → *die Einführung*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Nominalstil: Fiilden İsme konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 10.2 — Passiv: Süreç ve Sonuç
+🎯 **Mikro-hedef:** Eylemi yapan kişi değil süreç önemli olduğunda Passiv kullanabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| wird durchgeführt | yapılıyor | Die Studie wird durchgeführt. |
+| wurde beschlossen | kararlaştırıldı | Die Reform wurde beschlossen. |
+| ist abgeschlossen | tamamlanmış durumda | Das Projekt ist abgeschlossen. |
+| es wird erwartet | bekleniyor | Es wird erwartet, dass ... |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Vorgangspassiv: *Die Regel wird geändert* = süreç. Zustandspassiv: *Die Regel ist geändert* = sonuç/durum. Akademik dilde yapan kişi belirsiz veya önemsizse passiv doğal olur.
+
+⚠️ **SIK HATALAR**
+- Passiv ile zamanları karıştırmak.
+- Her yerde passiv kullanıp metni cansızlaştırmak.
+- Vorgang ve Zustand farkını kaçırmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Die Studie wird durchgeführt.
+
+📖 **OKUMA METNİ**
+> *Passiv: Süreç ve Sonuç ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: wird durchgeführt
+2. Cümleyi Türkçeye çevir: *Die Studie wird durchgeführt.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) yapılıyor
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Passiv: Süreç ve Sonuç neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [yapılıyor] → *wird durchgeführt* · [kararlaştırıldı] → *wurde beschlossen* · [tamamlanmış durumda] → *ist abgeschlossen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Passiv: Süreç ve Sonuç konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 10.3 — Partizipialkonstruktionen
+🎯 **Mikro-hedef:** Relative cümleleri daha yoğun akademik yapıya dönüştürebilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| die im Jahr 2025 veröffentlichte Studie | 2025’te yayımlanan çalışma | Die im Jahr 2025 veröffentlichte Studie zeigt ... |
+| die steigende Nachfrage | artan talep | Die steigende Nachfrage führt zu Problemen. |
+| die betroffenen Personen | etkilenen kişiler | Die betroffenen Personen benötigen Unterstützung. |
+| die zu berücksichtigenden Faktoren | dikkate alınması gereken faktörler | Die zu berücksichtigenden Faktoren sind vielfältig. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Partizipial yapı relative cümleyi yoğunlaştırır: *Die Studie, die 2025 veröffentlicht wurde* → *die 2025 veröffentlichte Studie*. C1’de okuma için çok önemli, üretimde kontrollü kullanılmalı.
+
+⚠️ **SIK HATALAR**
+- Çok uzun partizip zincirleri kurmak.
+- Artikel/sıfat çekimini bozmak.
+- Anlam belirsizleştiğinde relative cümleye dönmemek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Die im Jahr 2025 veröffentlichte Studie zeigt ...
+
+📖 **OKUMA METNİ**
+> *Partizipialkonstruktionen ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: die im Jahr 2025 veröffentlichte Studie
+2. Cümleyi Türkçeye çevir: *Die im Jahr 2025 veröffentlichte Studie zeigt ...*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) 2025’te yayımlanan çalışma
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Partizipialkonstruktionen neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [2025’te yayımlanan çalışma] → *die im Jahr 2025 veröffentlichte Studie* · [artan talep] → *die steigende Nachfrage* · [etkilenen kişiler] → *die betroffenen Personen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Partizipialkonstruktionen konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 10 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 11 — Üniversite, Bürokrasi ve Resmi Yazışma (Studium, Behörden & formelle Kommunikation)
+
+**Modül hedefi:** Avusturya’da üniversite, kurum ve resmi yazışmalarda C1 düzeyi iletişim kurmak.
+
+---
+
+## 📗 Lektion 11.1 — Üniversite E-postası
+🎯 **Mikro-hedef:** Hocaya, öğrenci işleri veya danışmana net ve kibar e-posta yazabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Sehr geehrte Frau ... | Sayın Bayan ... | Sehr geehrte Frau Dr. Müller, |
+| ich wende mich an Sie, weil ... | size şundan dolayı yazıyorum | Ich wende mich an Sie, weil ich eine Frage zur Zulassung habe. |
+| Für Ihre Rückmeldung danke ich Ihnen im Voraus | Cevabınız için şimdiden teşekkür ederim | Für Ihre Rückmeldung danke ich Ihnen im Voraus. |
+| Mit freundlichen Grüßen | Saygılarımla | Mit freundlichen Grüßen |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Resmi e-posta yapısı: konu satırı → hitap → kısa bağlam → net talep → teşekkür → kapanış. C1’de uzun ama dağınık değil, kısa ve tam bilgi veren metin idealdir.
+
+⚠️ **SIK HATALAR**
+- Konu satırını belirsiz yazmak.
+- Duygusal veya baskıcı ton.
+- Talebi paragraf sonunda saklamak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Sehr geehrte Frau Dr. Müller,
+
+📖 **OKUMA METNİ**
+> *Üniversite E-postası ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Sehr geehrte Frau ...
+2. Cümleyi Türkçeye çevir: *Sehr geehrte Frau Dr. Müller,*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) Sayın Bayan ...
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Üniversite E-postası neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [Sayın Bayan ...] → *Sehr geehrte Frau ...* · [size şundan dolayı yazıyorum] → *ich wende mich an Sie, weil ...* · [Cevabınız için şimdiden teşekkür ederim] → *Für Ihre Rückmeldung danke ich Ihnen im Voraus*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Üniversite E-postası konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 11.2 — Danışmanlık Görüşmesi ve Sprechstunde
+🎯 **Mikro-hedef:** Sprechstunde’de durumumu açıklayıp soru sorabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Sprechstunde | danışma saati | Ich würde gern einen Termin in Ihrer Sprechstunde vereinbaren. |
+| Zulassung | kabul | Ich habe eine Frage zur Zulassung. |
+| Nachreichfrist | eksik belge tamamlama süresi | Gibt es eine Nachreichfrist? |
+| Anerkennung | denklik/tanıma | Ich möchte mich nach der Anerkennung erkundigen. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Görüşmede önce bağlam, sonra sorun, sonra net soru ver: *Ich studiere derzeit ... / Mein Anliegen betrifft ... / Könnten Sie mir sagen, ob ...?*
+
+⚠️ **SIK HATALAR**
+- Soru listesiz görüşmeye gitmek.
+- Bütün hayat hikâyesini anlatmak.
+- Resmi kişiye “du” kullanmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Ich würde gern einen Termin in Ihrer Sprechstunde vereinbaren.
+
+📖 **OKUMA METNİ**
+> *Danışmanlık Görüşmesi ve Sprechstunde ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Sprechstunde
+2. Cümleyi Türkçeye çevir: *Ich würde gern einen Termin in Ihrer Sprechstunde vereinbaren.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) danışma saati
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Danışmanlık Görüşmesi ve Sprechstunde neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [danışma saati] → *Sprechstunde* · [kabul] → *Zulassung* · [eksik belge tamamlama süresi] → *Nachreichfrist*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Danışmanlık Görüşmesi ve Sprechstunde konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 11.3 — Bürokratik Dil ve Belgeler
+🎯 **Mikro-hedef:** Form, belge ve resmi açıklamaları anlayabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| erforderlich | gerekli | Folgende Unterlagen sind erforderlich. |
+| fristgerecht | süresi içinde | Der Antrag muss fristgerecht eingereicht werden. |
+| einreichen | teslim etmek | Bitte reichen Sie die Dokumente ein. |
+| Nachweis | kanıt/belge | Ein Sprachnachweis ist erforderlich. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Resmi dilde fiiller sıkça nominal veya passiv gelir: *Der Antrag ist fristgerecht einzureichen.* = Başvuru süresi içinde teslim edilmelidir.
+
+⚠️ **SIK HATALAR**
+- *Frist* kelimesini kaçırmak.
+- Belge listesini tam okumamak.
+- “einreichen” ve “beantragen” farkını karıştırmak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Folgende Unterlagen sind erforderlich.
+
+📖 **OKUMA METNİ**
+> *Bürokratik Dil ve Belgeler ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: erforderlich
+2. Cümleyi Türkçeye çevir: *Folgende Unterlagen sind erforderlich.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) gerekli
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Bürokratik Dil ve Belgeler neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [gerekli] → *erforderlich* · [süresi içinde] → *fristgerecht* · [teslim etmek] → *einreichen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Bürokratik Dil ve Belgeler konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 11 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 12 — Medya, Dijital Dünya ve İçerik Üretimi (Medien, KI & Content)
+
+**Modül hedefi:** Sosyal medya, yapay zeka, veri, algoritma ve içerik üretimi hakkında C1 düzeyinde konuşmak/yazmak.
+
+---
+
+## 📗 Lektion 12.1 — Algoritmalar ve Sosyal Medya
+🎯 **Mikro-hedef:** Algoritmaların davranış, dikkat ve görünürlük üzerindeki etkisini tartışabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| der Algorithmus | algoritma | Der Algorithmus beeinflusst die Sichtbarkeit. |
+| Aufmerksamkeit | dikkat | Aufmerksamkeit ist eine zentrale Ressource. |
+| Reichweite | erişim | Die Reichweite hängt von vielen Faktoren ab. |
+| Nutzungsverhalten | kullanım davranışı | Das Nutzungsverhalten verändert sich. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Bu temada iyi argüman: teknoloji ne iyi ne kötü; kullanım biçimi, güç ilişkisi ve düzenleme önemlidir. C1 cümle: *Algorithmen strukturieren nicht nur Inhalte, sondern beeinflussen auch, welche Themen gesellschaftlich sichtbar werden.*
+
+⚠️ **SIK HATALAR**
+- Teknolojiyi tamamen iyi/kötü anlatmak.
+- Algoritma, platform ve kullanıcı sorumluluğunu ayırmamak.
+- İngilizce kelimeleri Almanca yapıya uydurmamak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Der Algorithmus beeinflusst die Sichtbarkeit.
+
+📖 **OKUMA METNİ**
+> *Algoritmalar ve Sosyal Medya ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: der Algorithmus
+2. Cümleyi Türkçeye çevir: *Der Algorithmus beeinflusst die Sichtbarkeit.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) algoritma
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Algoritmalar ve Sosyal Medya neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [algoritma] → *der Algorithmus* · [dikkat] → *Aufmerksamkeit* · [erişim] → *Reichweite*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Algoritmalar ve Sosyal Medya konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 12.2 — Profesyonel İçerik Stratejisi Dili
+🎯 **Mikro-hedef:** İçerik üretimini profesyonel ve analitik dille açıklayabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Zielgruppe | hedef kitle | Die Zielgruppe muss klar definiert werden. |
+| Positionierung | konumlandırma | Die Positionierung entscheidet über die Wahrnehmung. |
+| Mehrwert | katma değer | Der Beitrag bietet einen klaren Mehrwert. |
+| Markenwahrnehmung | marka algısı | Die Markenwahrnehmung wird langfristig aufgebaut. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1’de “güzel içerik” değil, strateji konuşulur: hedef kitle, değer önerisi, kanal, ton, dönüşüm. *Ein erfolgreicher Beitrag verbindet emotionale Ansprache mit einem klaren Nutzenversprechen.*
+
+⚠️ **SIK HATALAR**
+- Her şeyi “viral” hedefe indirmek.
+- Hedef kitleyi tanımlamadan içerik önermek.
+- Duygu ve fayda dengesini kurmamak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Die Zielgruppe muss klar definiert werden.
+
+📖 **OKUMA METNİ**
+> *Profesyonel İçerik Stratejisi Dili ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Zielgruppe
+2. Cümleyi Türkçeye çevir: *Die Zielgruppe muss klar definiert werden.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) hedef kitle
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Profesyonel İçerik Stratejisi Dili neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [hedef kitle] → *Zielgruppe* · [konumlandırma] → *Positionierung* · [katma değer] → *Mehrwert*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Profesyonel İçerik Stratejisi Dili konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 12.3 — Yapay Zeka, Veri ve Etik
+🎯 **Mikro-hedef:** AI ve veri konularını dengeli, etik ve teknik olmayan C1 diliyle anlatabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| künstliche Intelligenz | yapay zeka | Künstliche Intelligenz verändert Arbeitsprozesse. |
+| Datenschutz | veri koruma | Datenschutz spielt eine zentrale Rolle. |
+| Transparenz | şeffaflık | Mehr Transparenz wäre notwendig. |
+| Verantwortung | sorumluluk | Die Verantwortung liegt nicht nur bei den Nutzern. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+AI tartışmasında C1 denge: verimlilik + risk + etik + düzenleme. *KI kann Prozesse beschleunigen, wirft jedoch zugleich Fragen nach Transparenz, Verantwortung und Datenschutz auf.*
+
+⚠️ **SIK HATALAR**
+- AI’yi sihir gibi anlatmak.
+- Veri korumayı sadece teknik mesele sanmak.
+- Etik tartışmada somut örnek vermemek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Künstliche Intelligenz verändert Arbeitsprozesse.
+
+📖 **OKUMA METNİ**
+> *Yapay Zeka, Veri ve Etik ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: künstliche Intelligenz
+2. Cümleyi Türkçeye çevir: *Künstliche Intelligenz verändert Arbeitsprozesse.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) yapay zeka
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Yapay Zeka, Veri ve Etik neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [yapay zeka] → *künstliche Intelligenz* · [veri koruma] → *Datenschutz* · [şeffaflık] → *Transparenz*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Yapay Zeka, Veri ve Etik konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 12 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 13 — Toplum, Kültür, Etik ve Politika Dili (Gesellschaft, Kultur & Ethik)
+
+**Modül hedefi:** Hassas toplumsal konularda tarafsız, analitik ve C1 düzeyi dil kullanmak.
+
+---
+
+## 📗 Lektion 13.1 — Göç, Uyum ve Kimlik
+🎯 **Mikro-hedef:** Göç ve uyum konularını genelleme yapmadan tartışabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Integration | uyum/entegrasyon | Integration ist ein wechselseitiger Prozess. |
+| Teilhabe | katılım | Sprachkenntnisse fördern gesellschaftliche Teilhabe. |
+| Herkunft | köken | Die Herkunft allein erklärt nicht alles. |
+| Vorurteil | önyargı | Vorurteile erschweren den Dialog. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als einseitige Anpassung verstanden werden, sondern als gesellschaftlicher Prozess, der Teilhabe ermöglicht.*
+
+⚠️ **SIK HATALAR**
+- “Tüm göçmenler...” gibi genelleme.
+- Kültürü sabit ve tek boyutlu anlatmak.
+- Uyum kavramını sadece dil öğrenmeye indirmek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Integration ist ein wechselseitiger Prozess.
+
+📖 **OKUMA METNİ**
+> *Göç, Uyum ve Kimlik ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Integration
+2. Cümleyi Türkçeye çevir: *Integration ist ein wechselseitiger Prozess.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) uyum/entegrasyon
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Göç, Uyum ve Kimlik neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [uyum/entegrasyon] → *Integration* · [katılım] → *Teilhabe* · [köken] → *Herkunft*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Göç, Uyum ve Kimlik konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 13.2 — İklim, Tüketim ve Sorumluluk
+🎯 **Mikro-hedef:** Çevre konularında birey, devlet ve şirket sorumluluğunu ayırabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Nachhaltigkeit | sürdürülebilirlik | Nachhaltigkeit erfordert langfristiges Denken. |
+| Konsumverhalten | tüketim davranışı | Das Konsumverhalten muss reflektiert werden. |
+| Ressourcen | kaynaklar | Ressourcen sind begrenzt. |
+| Verbindliche Regeln | bağlayıcı kurallar | Verbindliche Regeln können Wirkung zeigen. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+İyi C1 argüman birey-devlet-şirket üçgenini ayırır. *Individuelle Entscheidungen sind wichtig, reichen jedoch ohne politische Rahmenbedingungen kaum aus.*
+
+⚠️ **SIK HATALAR**
+- Sorumluluğu tek tarafa yüklemek.
+- Slogan gibi konuşmak.
+- Somut politika/örnek vermemek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Nachhaltigkeit erfordert langfristiges Denken.
+
+📖 **OKUMA METNİ**
+> *İklim, Tüketim ve Sorumluluk ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Nachhaltigkeit
+2. Cümleyi Türkçeye çevir: *Nachhaltigkeit erfordert langfristiges Denken.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) sürdürülebilirlik
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “İklim, Tüketim ve Sorumluluk neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [sürdürülebilirlik] → *Nachhaltigkeit* · [tüketim davranışı] → *Konsumverhalten* · [kaynaklar] → *Ressourcen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** İklim, Tüketim ve Sorumluluk konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 13.3 — Etik ve Politik Nötrlük
+🎯 **Mikro-hedef:** Hassas konularda ölçülü ve saygılı tartışabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| ethisch vertretbar | etik olarak savunulabilir | Das ist nur unter bestimmten Bedingungen ethisch vertretbar. |
+| kontrovers | tartışmalı | Das Thema ist kontrovers. |
+| abwägen | tartmak | Man muss Chancen und Risiken abwägen. |
+| gesellschaftlicher Zusammenhalt | toplumsal birlik | Der gesellschaftliche Zusammenhalt darf nicht gefährdet werden. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+C1’de hassas konularda dil çok önemlidir: *Ich möchte keine pauschale Aussage treffen, aber ...* Bu kalıp genellemeden kaçınmanı sağlar.
+
+⚠️ **SIK HATALAR**
+- Provokatif ama gerekçesiz ifade.
+- İnsan grupları hakkında kaba genelleme.
+- Karşı tarafı ahlaken küçümsemek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Das ist nur unter bestimmten Bedingungen ethisch vertretbar.
+
+📖 **OKUMA METNİ**
+> *Etik ve Politik Nötrlük ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: ethisch vertretbar
+2. Cümleyi Türkçeye çevir: *Das ist nur unter bestimmten Bedingungen ethisch vertretbar.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) etik olarak savunulabilir
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Etik ve Politik Nötrlük neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [etik olarak savunulabilir] → *ethisch vertretbar* · [tartışmalı] → *kontrovers* · [tartmak] → *abwägen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Etik ve Politik Nötrlük konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 13 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+# 🎓 MODÜL 14 — C1 Tekrar ve Sınav Simülasyonu (Prüfungstraining & Wiederholung)
+
+**Modül hedefi:** Tüm C1 becerilerini sınav formatında birleştirmek ve kişisel çalışma sistemine dönüştürmek.
+
+---
+
+## 📗 Lektion 14.1 — Okuma ve Dinleme Simülasyonu
+🎯 **Mikro-hedef:** Süre baskısıyla ana fikir, detay ve tutumu yakalayabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| unter Zeitdruck | zaman baskısı altında | Unter Zeitdruck muss man strategisch lesen. |
+| Aufgabentyp | soru tipi | Jeder Aufgabentyp braucht eine eigene Strategie. |
+| Ausschlussverfahren | eleme yöntemi | Das Ausschlussverfahren hilft bei Multiple Choice. |
+| Signalwort | sinyal kelime | Signalwörter zeigen die Struktur. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Sınavda önce soru tipi okunur. Okumada anahtar kelimeler işaretlenir; dinlemede ilk dinleme ana fikir, ikinci dinleme detay içindir.
+
+⚠️ **SIK HATALAR**
+- Metni baştan sona kusursuz çevirmeye çalışmak.
+- Soru kökünü okumadan metne girmek.
+- Yanlış şıkları neden yanlış olduğunu anlamadan geçmek.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Unter Zeitdruck muss man strategisch lesen.
+
+📖 **OKUMA METNİ**
+> *Okuma ve Dinleme Simülasyonu ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: unter Zeitdruck
+2. Cümleyi Türkçeye çevir: *Unter Zeitdruck muss man strategisch lesen.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) zaman baskısı altında
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Okuma ve Dinleme Simülasyonu neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [zaman baskısı altında] → *unter Zeitdruck* · [soru tipi] → *Aufgabentyp* · [eleme yöntemi] → *Ausschlussverfahren*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Okuma ve Dinleme Simülasyonu konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 14.2 — Yazma ve Konuşma Simülasyonu
+🎯 **Mikro-hedef:** Sınavda üretim becerilerini zaman içinde yönetebilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| Gliederung | taslak/plan | Eine klare Gliederung spart Zeit. |
+| Überleitung | geçiş | Eine gute Überleitung verbindet Absätze. |
+| Fazit ziehen | sonuç çıkarmak | Am Ende sollte man ein Fazit ziehen. |
+| frei sprechen | serbest konuşmak | Man sollte nicht auswendig sprechen. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber metin değil, esnek iskelet gerekir.
+
+⚠️ **SIK HATALAR**
+- Plansız yazmak.
+- Konuşmada metin okur gibi olmak.
+- Son kontrolü atlamak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Eine klare Gliederung spart Zeit.
+
+📖 **OKUMA METNİ**
+> *Yazma ve Konuşma Simülasyonu ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: Gliederung
+2. Cümleyi Türkçeye çevir: *Eine klare Gliederung spart Zeit.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) taslak/plan
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Yazma ve Konuşma Simülasyonu neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [taslak/plan] → *Gliederung* · [geçiş] → *Überleitung* · [sonuç çıkarmak] → *Fazit ziehen*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** Yazma ve Konuşma Simülasyonu konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📗 Lektion 14.3 — 30 Günlük C1 Drill Sistemi
+🎯 **Mikro-hedef:** Her gün küçük ama yüksek etkili C1 çalışması yapabilirim.
+🟩 **C1 KELİME / REDEMITTEL**
+| Almanca | Türkçe | Örnek |
+|---|---|---|
+| tägliche Routine | günlük rutin | Eine tägliche Routine ist entscheidend. |
+| gezieltes Feedback | hedefli geri bildirim | Gezieltes Feedback beschleunigt den Fortschritt. |
+| Fehleranalyse | hata analizi | Fehleranalyse ist wichtiger als Wiederholung ohne System. |
+| Output | üretim | Ohne Output bleibt Wissen passiv. |
+
+🟦 **DİL BİLGİSİ / STRATEJİ**
+30 gün sistemi: Her gün 20 dk okuma, 15 dk dinleme, 20 dk yazma veya konuşma, 5 dk hata analizi. Haftada bir tam simülasyon.
+
+⚠️ **SIK HATALAR**
+- Sadece input yapmak.
+- Hata defteri tutmamak.
+- Her gün konu değiştirip sistem kurmamak.
+
+💬 **DİYALOG / TARTIŞMA**
+> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
+> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
+> – Welche Formulierung wäre passend?  
+> – Eine tägliche Routine ist entscheidend.
+
+📖 **OKUMA METNİ**
+> *30 Günlük C1 Drill Sistemi ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+
+**Sorular:**
+1. Metne göre bu beceri C1’de neden önemlidir? → ______
+2. Örnekler nasıl kullanılmalıdır? → ______
+
+**Cevap:**
+1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
+2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+
+✍️ **ALIŞTIRMALAR**
+1. Kelimeyi çevir: tägliche Routine
+2. Cümleyi Türkçeye çevir: *Eine tägliche Routine ist entscheidend.*
+3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
+4. Bir karşı argüman girişi yaz.
+5. Bir sonuç cümlesi yaz.
+6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
+7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
+8. Bir paragraf geçişi yaz.
+
+**CEVAP ANAHTARI**
+1) günlük rutin
+2) Anlam bağlama göre çevrilir.
+3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
+4) *Dem lässt sich entgegenhalten, dass ...*
+5) *Zusammenfassend lässt sich sagen, dass ...*
+6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
+7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
+8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “30 Günlük C1 Drill Sistemi neden C1 için önemlidir?” En az 4 Redemittel kullan.
+
+🧠 **KARTLAR:** [günlük rutin] → *tägliche Routine* · [hedefli geri bildirim] → *gezieltes Feedback* · [hata analizi] → *Fehleranalyse*
+
+🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+
+🎯 **MİNİ GÖREV:** 30 Günlük C1 Drill Sistemi konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+
+---
+## 📝 MODÜL 14 TESTİ (100 puan)
+1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
+2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
+3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
+4. (10) Bir karşı argüman kalıbı yaz.
+5. (10) Bir sonuç kalıbı yaz.
+6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
+7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
+8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
+9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+
+**CEVAP ANAHTARI / DEĞERLENDİRME**
+- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
+- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
+- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
+- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+
+---
+
+
+# 🧩 EK — C1 DERS ÜRETİM ŞABLONU
+
+Bir yapay zeka veya öğretmen yeni C1 Lektion üretirken şu sırayı izlemeli:
+
+1. 🎯 Mikro-hedef: Öğrenci bu dersten sonra neyi yapabilecek?
+2. 🟩 Redemittel: En az 6 C1 kalıp, her biri örnek cümleli.
+3. 🟦 Strateji / Dil bilgisi: Türkçe açıklama + Almanca örnek.
+4. ⚠️ Sık hatalar: En az 3 gerçek hata.
+5. 💬 Diyalog veya tartışma: C1 konuşma tarzında, doğal ama kontrollü.
+6. 📖 Okuma metni: 80–150 kelime, C1 yapıda.
+7. ✍️ Alıştırma: 6–10 soru, cevap anahtarlı.
+8. 🗣️ Konuşma görevi: süreli üretim.
+9. 🧠 Kartlar: hızlı tekrar.
+10. 🇦🇹 Avusturya notu: üniversite, kurum, kültür veya günlük kullanım bağlantısı.
+11. 🎯 Mini görev: öğrencinin gerçek üretim yapacağı kısa output.
+
+---
+
+# 🔥 C1 GÜNLÜK ÇALIŞMA SİSTEMİ
+
+**Her gün 60 dakika:**
+
+- 15 dk okuma: bir C1 metin, ana fikir + 5 kelime.
+- 15 dk dinleme: kısa ders/röportaj, 5 madde not.
+- 20 dk output: dönüşümlü olarak yazma veya konuşma.
+- 10 dk hata analizi: bugün hangi yapı bozuldu?
+
+**Haftalık döngü:**
+
+- Pazartesi: Satzbau + Nebensatz
+- Salı: Lesen + kelime çıkarma
+- Çarşamba: Schreiben
+- Perşembe: Hören + not alma
+- Cuma: Sprechen + tartışma
+- Cumartesi: tam mini simülasyon
+- Pazar: hata defteri + tekrar
+
+**Hata defteri formatı:**
+
+| Tarih | Hatalı cümle | Doğru cümle | Hata türü | Yeni kart |
+|---|---|---|---|---|
+| 27.06 | Ich bin einverstanden nur teilweise. | Ich bin nur teilweise einverstanden. | kelime sırası | nur teilweise einverstanden |
+
+---
+
+# ✅ C1 ÇIKIŞ HEDEFİ
+
+Bu derinleştirilmiş bankayı bitiren öğrenci şunları yapabilmelidir:
+
+- Akademik ve resmi metinleri ana fikir, tutum ve yapı açısından çözmek.
+- 250–350 kelimelik C1 yazı yazmak.
+- 2–4 dakikalık sunum yapmak.
+- Karşı argümanla tartışmak.
+- Avusturya üniversite ve kurum bağlamında uygun e-posta yazmak.
+- Sosyal medya, AI, toplum, eğitim, iklim gibi soyut konularda nüanslı konuşmak.
+- Sınavda zamanı yönetmek ve cevabı yapılandırmak.
+
+**Son prensip:** C1, “çok Almanca bilmek” değil, Almancayla düşünceyi yönetmektir.
