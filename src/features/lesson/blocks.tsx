@@ -18,6 +18,8 @@ import { Card, Chip } from '@/components/ui/primitives';
 import { articleColor, cn } from '@/lib/utils';
 import { listenOnce, recognitionSupported } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
+import { cardFromVocabItem } from '@/lib/cards';
+import { upsertCards } from '@/lib/db';
 
 function TranslationText({ children }: { children: string }) {
   const show = useStore((s) => s.settings.showTranslation);
@@ -34,9 +36,15 @@ function TranslationText({ children }: { children: string }) {
   );
 }
 
-export function VocabBlockView({ block }: { block: VocabBlock }) {
+export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleId: string }) {
   const favorites = useStore((s) => s.settings.favorites);
   const toggleFav = useStore((s) => s.toggleFavorite);
+  function saveWord(de: string, isFavorite: boolean) {
+    const item = block.items.find((it) => it.de === de);
+    toggleFav(de);
+    if (item && !isFavorite) void upsertCards([cardFromVocabItem(item, moduleId)]);
+  }
+
   return (
     <section>
       {block.title && <h3 className="mb-2 flex items-center gap-2 text-lg font-bold">🟩 {block.title}</h3>}
@@ -44,7 +52,14 @@ export function VocabBlockView({ block }: { block: VocabBlock }) {
         {block.items.map((it) => {
           const fav = favorites.includes(it.de);
           return (
-            <Card key={it.de} className="flex items-center gap-3 p-3">
+            <Card
+              key={it.de}
+              className="flex items-center gap-3 p-3"
+              onContextMenu={(e) => {
+                e.preventDefault();
+                if (!fav) saveWord(it.de, fav);
+              }}
+            >
               <SpeakButton text={it.example?.de ?? it.de} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline gap-x-2">
@@ -65,7 +80,7 @@ export function VocabBlockView({ block }: { block: VocabBlock }) {
               <button
                 type="button"
                 aria-label={fav ? 'Favoriden çıkar' : 'Favoriye ekle'}
-                onClick={() => toggleFav(it.de)}
+                onClick={() => saveWord(it.de, fav)}
                 className={cn('p-1 transition-colors', fav ? 'text-warn' : 'text-muted hover:text-warn')}
               >
                 <Star size={18} fill={fav ? 'currentColor' : 'none'} />

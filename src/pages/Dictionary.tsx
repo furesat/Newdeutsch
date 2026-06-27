@@ -7,6 +7,8 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { useStore } from '@/store/useStore';
 import { normalizeLoose } from '@/lib/answer';
 import { articleColor, cn } from '@/lib/utils';
+import { cardFromVocabItem } from '@/lib/cards';
+import { upsertCards } from '@/lib/db';
 
 export default function Dictionary() {
   const dict = useMemo(() => getDictionary(), []);
@@ -15,6 +17,11 @@ export default function Dictionary() {
   const [q, setQ] = useState('');
   const [moduleId, setModuleId] = useState<string>('all');
   const [favOnly, setFavOnly] = useState(false);
+
+  function saveWord(d: (typeof dict)[number], isFavorite: boolean) {
+    toggleFav(d.de);
+    if (!isFavorite) void upsertCards([cardFromVocabItem(d, d.moduleId)]);
+  }
 
   const filtered = useMemo(() => {
     const nq = normalizeLoose(q);
@@ -97,7 +104,7 @@ export default function Dictionary() {
                 <button
                   type="button"
                   aria-label={fav ? 'Favoriden çıkar' : 'Favoriye ekle'}
-                  onClick={() => toggleFav(d.de)}
+                  onClick={() => saveWord(d, fav)}
                   className={cn('p-1', fav ? 'text-warn' : 'text-muted')}
                 >
                   <Star size={18} fill={fav ? 'currentColor' : 'none'} />

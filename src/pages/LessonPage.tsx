@@ -20,10 +20,10 @@ import { useStore } from '@/store/useStore';
 import { cardsFromLesson, vocabCountOfLesson } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
 
-function BlockView({ block, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; onContinue: () => void }) {
+function BlockView({ block, moduleId, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; onContinue: () => void }) {
   return (
     <div className="space-y-5">
-      {block.type === 'vocab' && <VocabBlockView block={block} />}
+      {block.type === 'vocab' && <VocabBlockView block={block} moduleId={moduleId} />}
       {block.type === 'grammar' && <GrammarBlockView block={block} />}
       {block.type === 'dialogue' && <DialogueBlockView block={block} />}
       {block.type === 'reading' && <ReadingBlockView block={block} />}
@@ -103,7 +103,7 @@ export default function LessonPage() {
               <ExercisePlayer items={current.items} onComplete={next} />
             </div>
           ) : (
-            <BlockView block={current} onContinue={next} />
+            <BlockView block={current} moduleId={module.id} onContinue={next} />
           )}
         </motion.div>
       </div>
