@@ -65,7 +65,11 @@ export default function MusicLibrary() {
                   )}
                   aria-hidden
                 >
-                  {song.emoji}
+                  {song.coverImage ? (
+                    <img src={song.coverImage} alt="" className="h-full w-full rounded-2xl object-cover" />
+                  ) : (
+                    song.emoji
+                  )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">

@@ -127,7 +127,11 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
       <div className="px-4 pt-4">
         <div className={cn('flex items-center gap-3 rounded-2xl bg-gradient-to-br p-4', song.gradient)}>
           <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-bg/30 text-4xl" aria-hidden>
-            {song.emoji}
+            {song.coverImage ? (
+              <img src={song.coverImage} alt="" className="h-full w-full rounded-2xl object-cover" />
+            ) : (
+              song.emoji
+            )}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {song.themes.map((t) => (
