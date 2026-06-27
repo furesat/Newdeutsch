@@ -24,19 +24,21 @@ export default function Dictionary() {
   const longPressTimer = useRef<number>();
 
   function saveWord(d: (typeof dict)[number], isFavorite: boolean) {
+    const level = d.level ?? 'A1';
     if (isFavorite) {
       removeWord(d.de);
       return;
     }
+    if (!d.tr?.trim()) return;
     saveToVocabulary({
-      id: `vocab:A1:${d.moduleId}:${d.de}`,
+      id: d.id ?? `vocab:${level}:${d.moduleId}:${d.de}`,
       de: d.de,
       tr: d.tr,
       pron: d.pron,
       article: d.article,
       plural: d.plural,
       source: d.moduleTitle ?? 'Sözlük',
-      level: 'A1',
+      level,
       example: d.example,
     });
     void upsertCards([cardFromVocabItem(d, d.moduleId)]);
@@ -53,9 +55,13 @@ export default function Dictionary() {
   }
 
   function addAllWords() {
-    const missing = dict.filter((d) => !favorites.includes(d.de));
-    for (const d of missing) saveToVocabulary({ id: `vocab:A1:${d.moduleId}:${d.de}`, de: d.de, tr: d.tr, pron: d.pron, article: d.article, plural: d.plural, source: d.moduleTitle ?? 'Sözlük', level: 'A1', example: d.example });
-    void upsertCards(dict.map((d) => cardFromVocabItem(d, d.moduleId)));
+    const completeDict = dict.filter((d) => d.tr?.trim());
+    const missing = completeDict.filter((d) => !favorites.includes(d.de));
+    for (const d of missing) {
+      const level = d.level ?? 'A1';
+      saveToVocabulary({ id: d.id ?? `vocab:${level}:${d.moduleId}:${d.de}`, de: d.de, tr: d.tr, pron: d.pron, article: d.article, plural: d.plural, source: d.moduleTitle ?? 'Sözlük', level, example: d.example });
+    }
+    void upsertCards(completeDict.map((d) => cardFromVocabItem(d, d.moduleId)));
     setAllAdded(true);
   }
 
@@ -141,13 +147,13 @@ export default function Dictionary() {
                 className="flex items-center gap-3 p-3"
                 onContextMenu={(e) => {
                   e.preventDefault();
-                  openWordMenu({ de: d.de, tr: d.tr, pron: d.pron, article: d.article, source: d.moduleTitle, example: d.example, level: 'A1', isFavorite: fav });
+                  openWordMenu({ de: d.de, tr: d.tr, pron: d.pron, article: d.article, source: d.moduleTitle, example: d.example, level: d.level ?? 'A1', isFavorite: fav });
                 }}
                 onPointerDown={(e) => {
                   if (e.pointerType === 'mouse' && e.button !== 0) return;
                   cancelLongPress();
                   longPressTimer.current = window.setTimeout(
-                    () => openWordMenu({ de: d.de, tr: d.tr, pron: d.pron, article: d.article, source: d.moduleTitle, example: d.example, level: 'A1', isFavorite: fav }),
+                    () => openWordMenu({ de: d.de, tr: d.tr, pron: d.pron, article: d.article, source: d.moduleTitle, example: d.example, level: d.level ?? 'A1', isFavorite: fav }),
                     450,
                   );
                 }}

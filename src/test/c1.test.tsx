@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { parseC1 } from '@/content/c1';
 import { parseLessonSections } from '@/content/c1sections';
+import { C1Markdown } from '@/components/ui/C1Markdown';
 import C1Curriculum from '@/pages/C1Curriculum';
 
 const md = readFileSync('public/c1/modules.md', 'utf8');
@@ -53,5 +54,15 @@ describe('C1 müfredat sayfası render', () => {
       </MemoryRouter>,
     );
     expect(screen.getByText('C1 Almanca')).toBeInTheDocument();
+  });
+});
+
+describe('C1 markdown etkileşimli kelime güvenliği', () => {
+  it('Türkçe çeviri hücrelerini kelime menüsü butonu yapmaz', () => {
+    render(<C1Markdown source="C1 · test" text={`| Almanca | Türkçe | Örnek |
+|---|---|---|
+| präzise | nüanslı | Die Formulierung ist präzise. = İfade nettir. |`} />);
+    expect(screen.getByRole('button', { name: 'präzise' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'nüanslı' })).not.toBeInTheDocument();
   });
 });

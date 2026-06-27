@@ -80,8 +80,7 @@ function migrateVocab(settings: Settings): Settings {
   const savedWords = (settings.savedWords ?? []).filter(isValidSavedWord);
   const favorites = settings.favorites ?? [];
   if (savedWords.length || !favorites.length) {
-    const validFavorites = favorites.filter((de) => savedWords.some((w) => wordKey(w.de) === wordKey(de)));
-    return savedWords === settings.savedWords && validFavorites === favorites ? settings : { ...settings, savedWords, favorites: validFavorites };
+    return savedWords === settings.savedWords ? settings : { ...settings, savedWords };
   }
   const dict = getDictionary();
   const migrated: SavedWord[] = favorites.map((de) => {

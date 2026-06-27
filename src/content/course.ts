@@ -1,6 +1,7 @@
-import type { Course, Module, VocabItem, Lesson } from '@/types/content';
+import type { Course, Module, VocabItem, Lesson, Exercise } from '@/types/content';
 import { EXTRA_VOCAB } from './vocab';
 import { getSongDictionaryItems } from './songs';
+import { C1_VOCABULARY } from './c1-vocabulary';
 import { foundations } from './foundations';
 import { m01 } from './modules/m01';
 import { m02 } from './modules/m02';
@@ -41,11 +42,79 @@ export function moduleLessonCount(m: Module): number {
 }
 
 export interface DictionaryEntry extends VocabItem {
+  id?: string;
   moduleId: string;
   moduleTitle: string;
+  level?: 'A1' | 'C1';
 }
 
 let _dict: DictionaryEntry[] | null = null;
+const LETTER_RE = /\p{L}/u;
+const TURKISH_ONLY_MARKERS_RE = /[çğıİşŞ]|(^|\s)(mastar|sonda|hareket|yardımcı|fiili|belirsiz|eril|dişil)(\s|$)/i;
+
+function cleanGermanText(text: string): string {
+  return text.replace(/\s*\[[^\]]+\]\s*/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function cleanPromptTranslation(prompt: string): string {
+  return prompt
+    .replace(/^["“”'`]+|["“”'`]+$/g, '')
+    .replace(/\s*\([^)]*\)\s*$/g, '')
+    .trim();
+}
+
+function addDictionaryEntry(
+  out: DictionaryEntry[],
+  seen: Set<string>,
+  item: VocabItem & Partial<Pick<DictionaryEntry, 'id' | 'level'>>,
+  moduleId: string,
+  moduleTitle: string,
+) {
+  const de = cleanGermanText(item.de ?? '');
+  const tr = item.tr?.trim() ?? '';
+  if (!de || !tr) return;
+  if (!LETTER_RE.test(de) || !LETTER_RE.test(tr)) return;
+  if (TURKISH_ONLY_MARKERS_RE.test(de)) return;
+  const key = de
+    .toLowerCase()
+    .replace(/[^a-z0-9äöüß]+/gi, ' ')
+    .trim();
+  if (seen.has(key)) return;
+  seen.add(key);
+  out.push({ ...item, de, tr, moduleId, moduleTitle });
+}
+
+function addExerciseDictionaryEntries(
+  out: DictionaryEntry[],
+  seen: Set<string>,
+  exercise: Exercise,
+  moduleId: string,
+  moduleTitle: string,
+) {
+  if (exercise.kind === 'match') {
+    for (const pair of exercise.pairs) {
+      addDictionaryEntry(out, seen, { de: pair.left, tr: pair.right }, moduleId, moduleTitle);
+    }
+    return;
+  }
+  if (exercise.kind === 'translate') {
+    if (exercise.direction === 'tr-de' && !/^["“”'`]/.test(exercise.prompt.trim())) return;
+    const tr = cleanPromptTranslation(exercise.direction === 'tr-de' ? exercise.prompt : exercise.answer);
+    const de = exercise.direction === 'tr-de' ? exercise.answer : exercise.prompt;
+    addDictionaryEntry(out, seen, { de, tr }, moduleId, moduleTitle);
+    return;
+  }
+  if (exercise.kind === 'dialogue-complete') {
+    for (const line of exercise.lines) {
+      if ('blank' in line) addDictionaryEntry(out, seen, { de: line.answer, tr: line.tr ?? cleanPromptTranslation(line.answer) }, moduleId, moduleTitle);
+      else addDictionaryEntry(out, seen, { de: line.de, tr: line.tr }, moduleId, moduleTitle);
+    }
+    return;
+  }
+  if (exercise.kind === 'dictation' && exercise.tr) {
+    addDictionaryEntry(out, seen, { de: exercise.audioText, tr: exercise.tr }, moduleId, moduleTitle);
+  }
+}
 
 /** Flattened, de-duplicated vocabulary across all modules (for Sözlük). */
 export function getDictionary(): DictionaryEntry[] {
@@ -57,10 +126,7 @@ export function getDictionary(): DictionaryEntry[] {
       for (const block of lesson.blocks) {
         if (block.type !== 'vocab') continue;
         for (const item of block.items) {
-          const key = item.de.toLowerCase();
-          if (seen.has(key)) continue;
-          seen.add(key);
-          out.push({ ...item, moduleId: module.id, moduleTitle: module.title });
+          addDictionaryEntry(out, seen, item, module.id, module.title);
         }
       }
     }
@@ -68,17 +134,37 @@ export function getDictionary(): DictionaryEntry[] {
   // Bölüm 5 yüksek frekanslı kelimeler (modüllerde olmayanlar)
   for (const group of EXTRA_VOCAB) {
     for (const item of group.items) {
-      const key = item.de.toLowerCase();
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push({ ...item, moduleId: 'top', moduleTitle: group.title });
+      addDictionaryEntry(out, seen, item, 'top', group.title);
     }
   }
   for (const item of getSongDictionaryItems()) {
-    const key = item.de.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push({ ...item, moduleId: 'songs', moduleTitle: 'Şarkılar' });
+    addDictionaryEntry(out, seen, item, 'songs', 'Şarkılar');
+  }
+  for (const item of C1_VOCABULARY) {
+    addDictionaryEntry(out, seen, item, 'c1', item.source);
+  }
+  // Eğitim dokümanlarında zaten Türkçe karşılığı bulunan Almanca örnekleri,
+  // diyalogları, okuma parçalarını, flashcardları ve çeviri/dinleme alıştırmalarını
+  // "phrase" olarak sözlüğe eklenebilir hale getir. Bu otomatik kelime bölme
+  // yapmaz; yalnızca mevcut Almanca↔Türkçe eşleşmeleri kullanır.
+  for (const module of COURSE.modules) {
+    const sourceTitle = `${module.title} · Eğitim ifadeleri`;
+    for (const lesson of module.lessons) {
+      for (const block of lesson.blocks) {
+        if (block.type === 'grammar') {
+          for (const example of block.examples) addDictionaryEntry(out, seen, { de: example.de, tr: example.tr }, module.id, sourceTitle);
+        } else if (block.type === 'dialogue') {
+          for (const line of block.lines) addDictionaryEntry(out, seen, { de: line.de, tr: line.tr }, module.id, sourceTitle);
+        } else if (block.type === 'reading' && block.textTr) {
+          addDictionaryEntry(out, seen, { de: block.textDe, tr: block.textTr }, module.id, sourceTitle);
+        } else if (block.type === 'flashcards') {
+          for (const card of block.cards) addDictionaryEntry(out, seen, { de: card.back, tr: card.front }, module.id, sourceTitle);
+        } else if (block.type === 'exercise') {
+          for (const exercise of block.items) addExerciseDictionaryEntries(out, seen, exercise, module.id, sourceTitle);
+        }
+      }
+    }
+    for (const exercise of module.test.items) addExerciseDictionaryEntries(out, seen, exercise, module.id, sourceTitle);
   }
   _dict = out;
   return out;

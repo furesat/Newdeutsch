@@ -3,19 +3,44 @@ import { WordActionMenu, type WordActionMenuState } from '@/components/WordActio
 import { getDictionary } from '@/content/course';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { safeVocabularyId } from '@/lib/vocabulary';
 
 // Almanca metinde HER kelimeyi dokunulabilir yapar: tıkla / sağ tıkla →
 // kelime menüsü (Dinle · Kopyala · Hazneye Ekle).
 // Sadece vocab elementlerinde user-select: none; mobil'de hiçbir zaman
 // tam ekran seçim olmaz.
 
-let _dictMap: Map<string, { tr: string; pron?: string }> | null = null;
-function dictLookup(key: string): { tr: string; pron?: string } | undefined {
+type TappableDictionaryHit = {
+  id?: string;
+  tr: string;
+  pron?: string;
+  article?: 'der' | 'die' | 'das';
+  source?: string;
+  level?: string;
+  example?: { de: string; tr: string };
+};
+
+let _dictMap: Map<string, TappableDictionaryHit> | null = null;
+function dictLookup(key: string): TappableDictionaryHit | undefined {
   if (!_dictMap) {
     _dictMap = new Map();
     for (const d of getDictionary()) {
-      const k = d.de.replace(/^(der|die|das)\s/, '').trim().toLowerCase();
-      if (!_dictMap.has(k)) _dictMap.set(k, { tr: d.tr, pron: d.pron });
+      const keys = [
+        d.de.trim().toLowerCase(),
+        d.de.replace(/^(der|die|das)\s/, '').trim().toLowerCase(),
+      ];
+      const hit: TappableDictionaryHit = {
+        id: d.id,
+        tr: d.tr,
+        pron: d.pron,
+        article: d.article,
+        source: d.moduleTitle,
+        level: d.level ?? 'A1',
+        example: d.example,
+      };
+      for (const k of keys) {
+        if (k && !_dictMap.has(k)) _dictMap.set(k, hit);
+      }
     }
   }
   return _dictMap.get(key);
@@ -44,10 +69,20 @@ export function TappableText({
     const w = cleanWord(word);
     if (w.length < 2) return;
     const key = keyOf(w);
-    const tr = (glossary && glossary[key]) || dictLookup(key)?.tr;
-    const pron = dictLookup(key)?.pron;
+    const hit = dictLookup(key);
+    const tr = (glossary && glossary[key]) || hit?.tr;
     const isFavorite = savedWords.some((s) => s.de.trim().toLowerCase() === key);
-    setMenu({ de: w, tr, pron, source, isFavorite, position: e ? { x: e.clientX, y: e.clientY } : undefined });
+    setMenu({
+      de: w,
+      tr,
+      pron: hit?.pron,
+      article: hit?.article,
+      source: hit?.source ?? source,
+      example: hit?.example,
+      level: hit?.level ?? (source?.startsWith('C1') ? 'C1' : 'A1'),
+      isFavorite,
+      position: e ? { x: e.clientX, y: e.clientY } : undefined,
+    });
   }
 
   const tokens = text.split(/(\s+)/);
@@ -88,7 +123,19 @@ export function TappableText({
         onClose={() => setMenu(null)}
         onAdd={(word) => {
           if (word.isFavorite) removeWord(word.de);
-          else saveWord({ id: `vocab:A1:${word.source ?? 'text'}:${word.de}`, de: word.de, tr: word.tr, pron: word.pron, article: word.article, source: word.source, level: 'A1' });
+          else {
+            const level = word.level || (word.source?.startsWith('C1') ? 'C1' : 'A1');
+            saveWord({
+              id: safeVocabularyId(level, word.source ?? 'text', word.de),
+              de: word.de,
+              tr: word.tr,
+              pron: word.pron,
+              article: word.article,
+              source: word.source,
+              level,
+              example: word.example,
+            });
+          }
           setMenu(null);
         }}
       />
