@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Settings as SettingsIcon, Flame, Zap, BookMarked, CheckCircle2, Target, Check, Pencil, Plus, Mail } from 'lucide-react';
 import { useStore } from '@/store/useStore';
-import { COURSE } from '@/content/course';
+import { getActiveCourse } from '@/content/course';
 import { CAN_DO } from '@/content/cando';
 import { ACHIEVEMENTS, levelInfo } from '@/lib/gamification';
 import { PageHeader } from '@/components/Layout';
@@ -20,11 +20,15 @@ export default function Profile() {
   const switchProfile = useStore((s) => s.switchProfile);
   const addProfile = useStore((s) => s.addProfile);
   const [editing, setEditing] = useState(false);
+  const level = useStore((s) => s.settings.level);
   const active = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
   const lvl = levelInfo(progress.xp);
   const canDoDone = CAN_DO.filter((c) => progress.canDo[c.id]).length;
 
-  const totalLessons = useMemo(() => COURSE.modules.reduce((n, m) => n + m.lessons.length, 0), []);
+  const totalLessons = useMemo(
+    () => getActiveCourse().modules.reduce((n, m) => n + m.lessons.length, 0),
+    [level],
+  );
   const doneLessons = Object.values(progress.completedLessons).filter(Boolean).length;
   const accuracy = progress.exercisesAnswered
     ? Math.round((progress.exercisesCorrect / progress.exercisesAnswered) * 100)
@@ -177,7 +181,8 @@ export default function Profile() {
         </div>
       </section>
 
-      {/* A1 Can-Do checklist */}
+      {/* A1 Can-Do checklist (yalnızca A1 seviyesinde) */}
+      {level === 'A1' && (
       <section className="mt-5">
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-sm font-bold uppercase tracking-wide text-muted">⭐ A1 Bitirme — Can-Do</h2>
@@ -215,6 +220,7 @@ export default function Profile() {
           })}
         </Card>
       </section>
+      )}
 
       {editing && <ProfileEditor profile={active} onClose={() => setEditing(false)} />}
     </div>

@@ -10,7 +10,8 @@ import { normalizeLoose } from '@/lib/answer';
 import { articleColor, cn } from '@/lib/utils';
 
 export default function Vocabulary() {
-  const dict = useMemo(() => getDictionary(), []);
+  const level = useStore((s) => s.settings.level);
+  const dict = useMemo(() => getDictionary(), [level]);
   const favorites = useStore((s) => s.settings.favorites);
   const toggleFav = useStore((s) => s.toggleFavorite);
   const words = useMemo(() => favorites.map((de) => dict.find((d) => d.de === de)).filter(Boolean), [dict, favorites]);

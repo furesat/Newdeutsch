@@ -1,4 +1,5 @@
 import type { ThemeMode, AccentKey } from '@/lib/theme';
+import type { Level } from '@/types/content';
 
 export interface SrsCard {
   id: string; // unique (profileId + de string based)
@@ -43,6 +44,7 @@ export interface Profile {
 }
 
 export interface Settings {
+  level: Level; // aktif kurs seviyesi (A1 / C1)
   showTranslation: boolean;
   theme: ThemeMode; // light | dark | system
   fontScale: number; // 0.9 - 1.3
@@ -63,7 +65,7 @@ export const defaultProgress: Progress = {
   streakDays: 0,
   lastActiveDate: '',
   activeDates: [],
-  unlockedModules: ['m00', 'm01'],
+  unlockedModules: ['m00', 'm01', 'c1m01'],
   achievements: [],
   wordsLearned: 0,
   exercisesAnswered: 0,
@@ -80,6 +82,7 @@ export const defaultProfiles: Profile[] = [
 ];
 
 export const defaultSettings: Settings = {
+  level: 'A1',
   showTranslation: true,
   theme: 'dark',
   fontScale: 1,

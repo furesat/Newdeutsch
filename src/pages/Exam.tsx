@@ -2,7 +2,7 @@ import { useMemo, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Volume2, Mic, X, ArrowRight, Check } from 'lucide-react';
-import { EXAM, type ExamSection, type ExamItem } from '@/content/exam';
+import { getExam, type ExamSection, type ExamItem } from '@/content/exam';
 import { ExerciseItemView } from '@/features/exercise/ExerciseItem';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card } from '@/components/ui/primitives';
@@ -22,9 +22,10 @@ interface Step {
 
 export default function Exam() {
   const settings = useStore((s) => s.settings);
+  const exam = useMemo(() => getExam(settings.level), [settings.level]);
   const recordQuiz = useStore((s) => s.recordQuiz);
   const markActive = useStore((s) => s.markActiveToday);
-  const bestScore = useStore((s) => s.progress.quizScores[EXAM.id]);
+  const bestScore = useStore((s) => s.progress.quizScores[exam.id]);
 
   const [started, setStarted] = useState(false);
   const [stepIdx, setStepIdx] = useState(0);
@@ -33,18 +34,18 @@ export default function Exam() {
 
   const steps = useMemo<Step[]>(() => {
     const out: Step[] = [];
-    for (const section of EXAM.sections) {
+    for (const section of exam.sections) {
       section.items.forEach((item, i) =>
         out.push({ section, item, indexInSection: i, sectionSize: section.items.length }),
       );
     }
     return out;
-  }, []);
+  }, [exam]);
 
   function finish(allScores: number[]) {
     const pct = Math.round((allScores.reduce((a, b) => a + b, 0) / allScores.length) * 100);
     markActive();
-    recordQuiz(EXAM.id, pct);
+    recordQuiz(exam.id, pct);
     setDone(true);
   }
 
@@ -58,16 +59,16 @@ export default function Exam() {
   if (!started) {
     return (
       <div className="px-4 pb-4 pt-5">
-        <PageHeader title="Sınav Provası" subtitle="ÖSD / Goethe A1 simülasyonu" />
+        <PageHeader title="Sınav Provası" subtitle={`ÖSD / Goethe ${settings.level} simülasyonu`} />
         <Card className="mb-4 space-y-1 bg-gradient-to-br from-info/10 to-surface">
           <p className="text-sm">
-            Gerçek A1 sınavı 4 bölümden oluşur. Bu prova her bölümden örnek görevler içerir. Geçme barajı{' '}
-            <strong>%{EXAM.passScore}</strong>.
+            Gerçek {settings.level} sınavı 4 bölümden oluşur. Bu prova her bölümden örnek görevler içerir. Geçme barajı{' '}
+            <strong>%{exam.passScore}</strong>.
           </p>
           {bestScore !== undefined && <p className="text-sm font-semibold text-teal">En iyi puanın: %{bestScore}</p>}
         </Card>
         <div className="space-y-2">
-          {EXAM.sections.map((s) => (
+          {exam.sections.map((s) => (
             <Card key={s.id} className="flex items-center gap-3">
               <div className="grid h-10 w-10 place-items-center rounded-xl bg-info/15 text-info">
                 <Icon name={s.icon} size={20} />
@@ -90,7 +91,7 @@ export default function Exam() {
 
   if (done) {
     const pct = Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 100);
-    const passed = pct >= EXAM.passScore;
+    const passed = pct >= exam.passScore;
     return (
       <div className="grid min-h-[70dvh] place-items-center px-4">
         <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="max-w-sm space-y-5 text-center">
@@ -101,7 +102,7 @@ export default function Exam() {
           </div>
           <div className={cn('rounded-2xl p-4 text-sm', passed ? 'bg-teal/15 text-teal' : 'bg-warn/15 text-warn')}>
             {passed
-              ? 'A1 seviyesini provada geçtin! Gerçek sınava hazırsın. +30 XP'
+              ? `${settings.level} seviyesini provada geçtin! Gerçek sınava hazırsın. +30 XP`
               : 'Zayıf bölümlerin modüllerine dönüp tekrar et, sonra yeniden dene.'}
           </div>
           <div className="grid gap-2">

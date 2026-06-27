@@ -105,6 +105,17 @@ export async function setLocalUpdatedAt(ms: number): Promise<void> {
   await db.kv.put({ key: 'localUpdatedAt', value: ms });
 }
 
+// Timestamp of the last value successfully pushed to the cloud. Local data is
+// "dirty" (has un-pushed edits) when localUpdatedAt > lastPushedAt; the
+// cloud-first reconcile uses this to avoid clobbering offline changes.
+export async function getLastPushedAt(): Promise<number> {
+  const row = await db.kv.get('lastPushedAt');
+  return (row?.value as number) ?? 0;
+}
+export async function setLastPushedAt(ms: number): Promise<void> {
+  await db.kv.put({ key: 'lastPushedAt', value: ms });
+}
+
 // ── SRS card helpers (scoped to the active profile) ───────────────────
 
 export async function upsertCards(cards: SrsCard[]): Promise<void> {

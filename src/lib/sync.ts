@@ -1,8 +1,18 @@
-// Cloud sync (Supabase) WITHOUT auth for now: a random device id keys a single
-// row holding the full backup bundle. Dexie stays the offline source of truth;
-// Supabase is a best-effort cloud backup/mirror. Last-write-wins by timestamp.
+// Cloud-first sync (Supabase) WITHOUT auth for now: a random device id keys a
+// single row holding the full backup bundle. The CLOUD is the source of truth;
+// Dexie is a local cache that lets the app keep working offline. On startup the
+// cloud copy is adopted as authoritative; local-only edits made while offline
+// are protected via a dirty flag (localUpdatedAt > lastPushedAt) and pushed up.
 import { getSupabase, supabaseEnabled } from './supabase';
-import { exportData, importData, getLocalUpdatedAt, setLocalUpdatedAt, type BackupBundle } from './db';
+import {
+  exportData,
+  importData,
+  getLocalUpdatedAt,
+  setLocalUpdatedAt,
+  getLastPushedAt,
+  setLastPushedAt,
+  type BackupBundle,
+} from './db';
 
 export { supabaseEnabled };
 
@@ -66,7 +76,12 @@ export async function pushRemote(): Promise<boolean> {
     .upsert({ device_id: getDeviceId(), data: bundle, updated_at: nowStr });
   // Mirror the pushed timestamp into local so reconcileOnStartup doesn't keep
   // seeing remote as "newer" and re-importing identical data on every launch.
-  if (!error) await setLocalUpdatedAt(new Date(nowStr).getTime());
+  // lastPushedAt == localUpdatedAt means local is in sync (not dirty).
+  if (!error) {
+    const ms = new Date(nowStr).getTime();
+    await setLocalUpdatedAt(ms);
+    await setLastPushedAt(ms);
+  }
   return !error;
 }
 
@@ -136,26 +151,42 @@ export function triggerSync(delay = 3000): void {
 }
 
 /**
- * On startup: pull remote and adopt it if it is newer than local; otherwise
- * push local up. Returns the freshly-imported bundle if remote won (so the
- * store can reload state), else null.
+ * On startup (CLOUD-FIRST): pull the cloud copy and adopt it as authoritative.
+ * Local-only edits made offline are detected via the dirty flag
+ * (localUpdatedAt > lastPushedAt) and kept only when they're newer than the
+ * cloud (last-write-wins); otherwise the cloud always wins. Returns the
+ * imported bundle if the cloud copy was adopted (so the store reloads), else
+ * null. On network/service errors we fall back to the local cache (offline).
  */
 export async function reconcileOnStartup(): Promise<BackupBundle | null> {
   if (!supabaseEnabled) return null;
+  setStatus('syncing');
   try {
     const remote = await pullRemote();
-    const localUpdated = await getLocalUpdatedAt();
-    if (remote && remote.updatedAt > localUpdated) {
+    if (!remote) {
+      // No cloud copy yet → seed it with whatever is local (first device).
+      void syncNow();
+      return null;
+    }
+    const [localUpdated, lastPushed] = await Promise.all([
+      getLocalUpdatedAt(),
+      getLastPushedAt(),
+    ]);
+    const dirty = localUpdated > lastPushed; // un-pushed offline edits exist
+    // Cloud is authoritative unless we hold strictly newer un-pushed edits.
+    const cloudWins = !dirty || remote.updatedAt >= localUpdated;
+    if (cloudWins) {
       await importData(remote.data);
       await setLocalUpdatedAt(remote.updatedAt);
+      await setLastPushedAt(remote.updatedAt);
       setStatus('idle');
       return remote.data;
     }
-    // Local is newer (or no remote yet) → back it up.
+    // Local has newer offline edits → push them up to the cloud.
     void syncNow();
     return null;
   } catch {
     setStatus('error');
-    return null;
+    return null; // offline / service down → keep using the local cache
   }
 }

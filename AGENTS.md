@@ -12,10 +12,37 @@ Newdeutsch / DeutschWeg A1, Türkçe açıklamalı Almanca öğrenme uygulaması
 
 ## Önemli Dizinler
 - `src/content/`: Kurs, modül, kelime, gramer ve şarkı meta içerikleri.
+- `src/content/modules/`: A1 modülleri (`m00`–`m14`).
+- `src/content/modules/c1/`: C1 modülleri (`c1m01`–`c1m14`) — otomatik üretilir, elle düzenleme.
 - `src/pages/`: Uygulama sayfaları; müzik çalışma ekranı `SongStudy.tsx` içindedir.
 - `src/features/music/`: Şarkı sözleri, satır çevirileri, ses oynatıcı, senkron ve alıştırma yardımcıları.
 - `public/songs/`: MP3 dosyaları, `lyrics.txt` tam söz dosyası ve `translate` satır satır Türkçe çeviri dosyası.
+- `scripts/`: İçerik üreticileri (örn. `gen-c1-content.mjs`).
 - `src/test/`: Vitest testleri.
+
+## Seviye / Kurs Sistemi (A1 + C1)
+- Birden çok seviye `src/content/course.ts` içindeki `COURSES` kayıt defterinde tutulur (`A1`, `C1`).
+- Aktif seviye `Settings.level` alanından gelir; `course.ts` içindeki `setActiveLevel`/`getActiveCourse`
+  store tarafından `hydrate` ve `setSettings` sırasında ayarlanır (db.ts'teki `activeProfileId` kalıbına benzer).
+- Seviye değişimi **Ayarlar → Seviye** bölümündeki anahtardan yapılır.
+- Sayfalar `getActiveCourse()` / `getDictionary()` kullanır ve `settings.level`'i bağımlılık olarak izler.
+- İlerleme (`Progress`) tek profilde paylaşılır; modül/ders kimlikleri seviyeye göre benzersizdir
+  (A1: `m01-l1`, C1: `c1m01-l1`) böylece çakışmaz. Her seviyenin ilk modülü `ensureStarterUnlocks` ile açık tutulur.
+- C1 sınav provası `src/content/exam.ts` içinde `EXAM_C1`; `getExam(level)` ile seçilir.
+
+## C1 İçerik Üretimi
+- C1 modülleri `C1_Almanca_Modul_Derinlestirilmis.md` kaynağından üretilir.
+- Yeniden üretmek için: `node scripts/gen-c1-content.mjs "C1_Almanca_Modul_Derinlestirilmis.md" "src/content/modules/c1"`
+- Üretici; Redemittel tablosu → vocab, strateji+sık hatalar → grammar, okuma metni → reading,
+  KARTLAR ve alıştırmalar → flashcards, Avusturya notu → culture, mini görev → task bloklarına eşler;
+  modül testini (otomatik notlu çoktan seçmeli) modül kelimelerinden kurar.
+- İçeriği elle değil, üreticiyi güncelleyerek değiştir.
+
+## Bulut Öncelikli (Cloud-First) Senkron
+- Artık offline-first değil **cloud-first**: bulut (Supabase) birincil kaynaktır, Dexie yerel önbellektir.
+- `reconcileOnStartup` başlangıçta bulutu otoriter kabul eder; yalnızca buluta gönderilmemiş yerel
+  düzenlemeler (`localUpdatedAt > lastPushedAt`) ve daha yeniyse korunur (last-write-wins).
+- Çevrimdışıyken yerel önbellekle çalışır; `hydrate` yavaş ağ için kısa bir zaman aşımıyla yarışır.
 
 ## Müzik Özelliği Notları
 - Tam şarkı sözleri kaynak koda gömülmez; `public/songs/lyrics.txt` dosyasından çalışma zamanında okunur.

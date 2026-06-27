@@ -1,6 +1,7 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, Check } from 'lucide-react';
-import { COURSE, moduleProgressPct } from '@/content/course';
+import { getActiveCourse, moduleProgressPct } from '@/content/course';
 import { useStore } from '@/store/useStore';
 import { PageHeader } from '@/components/Layout';
 import { ProgressBar } from '@/components/ui/primitives';
@@ -9,15 +10,17 @@ import { cn } from '@/lib/utils';
 
 export default function Curriculum() {
   const progress = useStore((s) => s.progress);
+  const level = useStore((s) => s.settings.level);
+  const course = useMemo(() => getActiveCourse(), [level]);
 
   return (
     <div className="pb-4">
-      <PageHeader title="Müfredat" subtitle="14 modüllük A1 yolculuğu" />
+      <PageHeader title="Müfredat" subtitle={`${course.modules.length} modüllük ${level} yolculuğu`} />
       <div className="relative px-4">
         {/* vertical path line */}
         <div className="absolute bottom-6 left-[2.65rem] top-6 w-0.5 bg-border" aria-hidden />
         <ul className="space-y-3">
-          {COURSE.modules.map((m) => {
+          {course.modules.map((m) => {
             const unlocked = progress.unlockedModules.includes(m.id);
             const pct = moduleProgressPct(m, progress.completedLessons);
             const passed = (progress.quizScores[m.test.id] ?? 0) >= m.test.passScore;

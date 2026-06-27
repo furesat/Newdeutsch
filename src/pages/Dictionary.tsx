@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Search, Star } from 'lucide-react';
-import { getDictionary, COURSE } from '@/content/course';
+import { getDictionary, getActiveCourse } from '@/content/course';
 import { PageHeader } from '@/components/Layout';
 import { Card, EmptyState } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
@@ -12,7 +12,9 @@ import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 
 export default function Dictionary() {
-  const dict = useMemo(() => getDictionary(), []);
+  const level = useStore((s) => s.settings.level);
+  const dict = useMemo(() => getDictionary(), [level]);
+  const modules = useMemo(() => getActiveCourse().modules, [level]);
   const favorites = useStore((s) => s.settings.favorites);
   const toggleFav = useStore((s) => s.toggleFavorite);
   const [q, setQ] = useState('');
@@ -99,7 +101,7 @@ export default function Dictionary() {
           >
             Tümü
           </button>
-          {COURSE.modules.map((m) => (
+          {modules.map((m) => (
             <button
               key={m.id}
               onClick={() => setModuleId(m.id)}

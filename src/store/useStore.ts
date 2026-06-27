@@ -14,7 +14,7 @@ import {
 import { reconcileOnStartup, triggerSync } from '@/lib/sync';
 import { newlyEarned } from '@/lib/gamification';
 import { todayStr, daysBetween } from '@/lib/utils';
-import { COURSE } from '@/content/course';
+import { getActiveCourse, setActiveLevel, firstModuleId, LEVELS } from '@/content/course';
 
 interface StoreState {
   progress: Progress;
@@ -61,10 +61,12 @@ function persistSettings(settings: Settings) {
   triggerSync();
 }
 
-// Always-available starter modules (m00 Foundations, m01) must stay unlocked.
+// Always-available starter modules must stay unlocked: A1 Foundations + first
+// real module, plus the first module of every other level (e.g. C1) so the
+// learner can enter any level from the start.
 function ensureStarterUnlocks(p: Progress): Progress {
-  const required = ['m00', 'm01'];
-  const missing = required.filter((m) => !p.unlockedModules.includes(m));
+  const required = ['m00', 'm01', ...LEVELS.map((l) => firstModuleId(l))];
+  const missing = required.filter((m) => m && !p.unlockedModules.includes(m));
   return missing.length ? { ...p, unlockedModules: [...missing, ...p.unlockedModules] } : p;
 }
 
@@ -75,25 +77,34 @@ export const useStore = create<StoreState>((set, get) => ({
   celebrations: [],
 
   hydrate: async () => {
-    const settings = await loadSettings();
-    setActiveProfileId(settings.activeProfileId);
-    const progress = await loadProgress();
-    const migrated = ensureStarterUnlocks(progress);
-    if (migrated !== progress) void saveProgress(migrated);
-    // Render immediately from local (offline-first), then reconcile with cloud.
-    set({ progress: migrated, settings, hydrated: true });
+    // Cloud-first: önce buluttan en güncel veriyi almayı dene; yerel veri
+    // çevrimdışı önbellek olarak kullanılır. reconcileOnStartup bulutu
+    // otoriter kabul eder ve yereli buna göre günceller. Yavaş ağda arayüzü
+    // bloklamamak için kısa bir zaman aşımıyla yarıştırılır (sonra arka planda
+    // senkron devam eder).
+    const reconcile = reconcileOnStartup();
+    let timedOut = false;
+    const timeout = new Promise<null>((resolve) =>
+      setTimeout(() => {
+        timedOut = true;
+        resolve(null);
+      }, 6000),
+    );
+    await Promise.race([reconcile, timeout]);
 
-    void reconcileOnStartup().then(async (remote) => {
-      if (!remote) return; // local was newer (or no cloud) → nothing to adopt
-      // The bundle was written to Dexie by reconcileOnStartup; re-read the
-      // active profile's progress so the per-profile namespace is respected.
-      const s = { ...defaultSettings, ...remote.settings };
-      if (!s.profiles?.length) s.profiles = defaultSettings.profiles;
-      if (!s.profiles.some((pr) => pr.id === s.activeProfileId)) s.activeProfileId = s.profiles[0].id;
-      setActiveProfileId(s.activeProfileId);
-      const p = ensureStarterUnlocks(await loadProgress());
-      set({ progress: p, settings: s });
-    });
+    const applyLocal = async () => {
+      const settings = await loadSettings();
+      setActiveProfileId(settings.activeProfileId);
+      setActiveLevel(settings.level);
+      const progress = ensureStarterUnlocks(await loadProgress());
+      set({ progress, settings, hydrated: true });
+      return progress;
+    };
+    const migrated = await applyLocal();
+    void saveProgress(migrated);
+
+    // If the cloud copy lost the race but arrives later, re-apply once it lands.
+    if (timedOut) void reconcile.then((remote) => remote && applyLocal());
   },
 
   markActiveToday: () => {
@@ -161,10 +172,11 @@ export const useStore = create<StoreState>((set, get) => ({
       xp: progress.xp + 30,
     };
     // Unlock next module if this is a passing module test
-    const mod = COURSE.modules.find((m) => m.test.id === quizId);
+    const modules = getActiveCourse().modules;
+    const mod = modules.find((m) => m.test.id === quizId);
     if (mod && score >= mod.test.passScore) {
-      const idx = COURSE.modules.findIndex((m) => m.id === mod.id);
-      const nextMod = COURSE.modules[idx + 1];
+      const idx = modules.findIndex((m) => m.id === mod.id);
+      const nextMod = modules[idx + 1];
       if (nextMod && !next.unlockedModules.includes(nextMod.id)) {
         next.unlockedModules = [...next.unlockedModules, nextMod.id];
       }
@@ -199,6 +211,16 @@ export const useStore = create<StoreState>((set, get) => ({
 
   setSettings: (patch) => {
     const next = { ...get().settings, ...patch };
+    // Seviye değişince aktif kursu güncelle ve ilk modülün açık olduğundan
+    // emin ol (yeni seviyeye giriş yapılabilsin).
+    if (patch.level && patch.level !== get().settings.level) {
+      setActiveLevel(patch.level);
+      const p = ensureStarterUnlocks(get().progress);
+      if (p !== get().progress) {
+        set({ progress: p });
+        persist(p);
+      }
+    }
     set({ settings: next });
     persistSettings(next);
   },

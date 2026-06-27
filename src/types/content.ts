@@ -3,9 +3,12 @@
 
 export type Article = 'der' | 'die' | 'das';
 
+// Desteklenen kurslar / seviyeler. Ayarlardan seçilir.
+export type Level = 'A1' | 'C1';
+
 export interface Course {
   id: string;
-  level: 'A1';
+  level: Level;
   title: string;
   modules: Module[];
 }

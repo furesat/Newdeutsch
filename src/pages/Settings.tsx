@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Cloud, CloudOff, RefreshCw, Check } from 'lucide-react';
+import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Cloud, CloudOff, RefreshCw, Check, GraduationCap } from 'lucide-react';
 import type { ThemeMode } from '@/lib/theme';
 import { ACCENT_LIST } from '@/lib/theme';
+import type { Level } from '@/types/content';
+import { LEVELS, COURSES } from '@/content/course';
 import { useStore } from '@/store/useStore';
 import { Card, Button } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
@@ -16,6 +18,11 @@ const THEME_OPTIONS: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
   { value: 'dark', label: 'Koyu', icon: Moon },
   { value: 'system', label: 'Sistem', icon: Monitor },
 ];
+
+const LEVEL_DESC: Record<Level, string> = {
+  A1: 'Başlangıç · günlük hayatta temel iletişim',
+  C1: 'İleri · üniversite, akademik ve profesyonel ifade',
+};
 
 function Row({ label, desc, children }: { label: string; desc?: string; children: React.ReactNode }) {
   return (
@@ -89,6 +96,39 @@ export default function Settings() {
         <ChevronLeft size={18} /> Geri
       </button>
       <h1 className="mb-4 text-2xl font-extrabold">Ayarlar</h1>
+
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Seviye</h2>
+      <Card className="mb-4 space-y-3">
+        <div className="flex items-center gap-3">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+            <GraduationCap size={20} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold">Kurs seviyesi</p>
+            <p className="text-xs text-muted">{LEVEL_DESC[settings.level]}</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-surface-2 p-1">
+          {LEVELS.map((lv) => (
+            <button
+              key={lv}
+              onClick={() => setSettings({ level: lv })}
+              aria-pressed={settings.level === lv}
+              className={cn(
+                'flex flex-col items-center justify-center gap-0.5 rounded-lg py-2.5 text-sm font-semibold transition-colors',
+                settings.level === lv ? 'bg-surface text-primary shadow-soft' : 'text-muted',
+              )}
+            >
+              <span className="text-base font-extrabold">{lv}</span>
+              <span className="text-[11px] font-medium opacity-80">{COURSES[lv].modules.length} modül</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-[11px] text-muted">
+          Seviyeyi değiştirince müfredat, sözlük, sınav ve kelime tekrarı seçilen seviyeye göre güncellenir. İlerlemen her
+          seviye için ayrı tutulur.
+        </p>
+      </Card>
 
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Görünüm</h2>
       <Card className="mb-4 divide-y divide-border py-0">
@@ -197,7 +237,7 @@ export default function Settings() {
         <Link to="/grammar"><Card className="flex items-center gap-2"><Languages size={18} className="text-teal" /> Dil Bilgisi</Card></Link>
       </div>
 
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Bulut Yedekleme</h2>
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Bulut Senkronizasyon</h2>
       <Card className="mb-4 space-y-3">
         <div className="flex items-center gap-3">
           <div
@@ -210,16 +250,16 @@ export default function Settings() {
           </div>
           <div className="min-w-0 flex-1">
             <p className="font-semibold">
-              {supabaseEnabled ? 'Bulut yedekleme açık' : 'Bulut yedekleme kapalı'}
+              {supabaseEnabled ? 'Bulut senkronizasyon açık' : 'Bulut senkronizasyon kapalı'}
             </p>
             <p className="text-xs text-muted">
               {!supabaseEnabled
                 ? 'Supabase yapılandırılmamış; veriler yalnızca bu cihazda saklanıyor.'
                 : syncStatus === 'syncing'
-                  ? 'Senkronize ediliyor…'
+                  ? 'Bulutla senkronize ediliyor…'
                   : syncStatus === 'error'
-                    ? 'Son senkronizasyon başarısız (çevrimdışı olabilirsin).'
-                    : 'İlerlemen otomatik olarak buluta yedekleniyor.'}
+                    ? 'Buluta ulaşılamadı (çevrimdışı olabilirsin); yerel kopya kullanılıyor.'
+                    : 'Bulut birincil kaynaktır; ilerlemen otomatik olarak buluta kaydedilir ve cihazlar arası eşitlenir.'}
             </p>
           </div>
         </div>
@@ -230,10 +270,10 @@ export default function Settings() {
               full
               disabled={syncStatus === 'syncing'}
               onClick={() => {
-                void syncNow().then((ok) => setMsg(ok ? 'Buluta yedeklendi ✓' : 'Yedekleme başarısız ✗'));
+                void syncNow().then((ok) => setMsg(ok ? 'Bulutla eşitlendi ✓' : 'Eşitleme başarısız ✗'));
               }}
             >
-              <RefreshCw size={18} className={syncStatus === 'syncing' ? 'animate-spin' : ''} /> Şimdi yedekle
+              <RefreshCw size={18} className={syncStatus === 'syncing' ? 'animate-spin' : ''} /> Şimdi eşitle
             </Button>
             <p className="text-center text-[11px] text-muted">
               Cihaz kimliği: <span className="font-mono">{getDeviceId().slice(0, 8)}…</span> · Şimdilik giriş gerektirmez.
@@ -267,7 +307,7 @@ export default function Settings() {
         <Trash2 size={18} /> Tüm verileri sıfırla
       </Button>
 
-      <p className="mt-6 text-center text-xs text-muted">DeutschWeg A1 · Viel Erfolg! Du schaffst das 🇦🇹</p>
+      <p className="mt-6 text-center text-xs text-muted">DeutschWeg {settings.level} · Viel Erfolg! Du schaffst das 🇦🇹</p>
 
       {confirmReset && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-6" role="dialog" aria-modal="true">

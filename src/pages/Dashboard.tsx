@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Flame, Zap, RefreshCw, GraduationCap, BookOpen, ArrowRight, Play, Music } from 'lucide-react';
-import { COURSE, getDictionary } from '@/content/course';
+import { getActiveCourse, getDictionary } from '@/content/course';
 import { useStore } from '@/store/useStore';
 import { Card, ProgressRing, Chip } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
@@ -13,26 +13,28 @@ import { articleColor, cn } from '@/lib/utils';
 export default function Dashboard() {
   const progress = useStore((s) => s.progress);
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
+  const level = useStore((s) => s.settings.level);
   const dueCount = useLiveQuery(() => countDue(), [activeProfileId], -1);
 
-  const allLessons = useMemo(() => COURSE.modules.flatMap((m) => m.lessons.map((l) => ({ m, l }))), []);
+  const course = useMemo(() => getActiveCourse(), [level]);
+  const allLessons = useMemo(() => course.modules.flatMap((m) => m.lessons.map((l) => ({ m, l }))), [course]);
   const doneCount = allLessons.filter(({ l }) => progress.completedLessons[l.id]).length;
-  const coursePct = Math.round((doneCount / allLessons.length) * 100);
+  const coursePct = allLessons.length ? Math.round((doneCount / allLessons.length) * 100) : 0;
 
   const next = useMemo(() => {
-    for (const m of COURSE.modules) {
+    for (const m of course.modules) {
       if (!progress.unlockedModules.includes(m.id)) continue;
       const lesson = m.lessons.find((l) => !progress.completedLessons[l.id]);
       if (lesson) return { m, lesson };
     }
     return undefined;
-  }, [progress]);
+  }, [progress, course]);
 
   const word = useMemo(() => {
     const dict = getDictionary();
     const day = Math.floor(Date.now() / 86_400_000);
     return dict[day % dict.length];
-  }, []);
+  }, [level]);
 
   const lvl = levelInfo(progress.xp);
 
@@ -57,7 +59,7 @@ export default function Dashboard() {
       <Card className="flex items-center gap-5 bg-gradient-to-br from-primary/10 to-surface">
         <ProgressRing value={coursePct} size={104}>
           <span className="text-2xl font-extrabold">{coursePct}%</span>
-          <span className="text-[10px] font-semibold text-muted">A1 yolu</span>
+          <span className="text-[10px] font-semibold text-muted">{level} yolu</span>
         </ProgressRing>
         <div className="flex-1">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Seviye {lvl.level}</p>
@@ -107,7 +109,7 @@ export default function Dashboard() {
           <Card className="h-full transition-transform hover:-translate-y-0.5">
             <GraduationCap size={22} className="text-info" />
             <p className="mt-2 font-bold">Sınav Provası</p>
-            <p className="text-xs text-muted">A1 simülasyonu (4 bölüm)</p>
+            <p className="text-xs text-muted">{level} simülasyonu (4 bölüm)</p>
           </Card>
         </Link>
       </div>
