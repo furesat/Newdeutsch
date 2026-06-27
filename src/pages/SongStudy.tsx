@@ -21,7 +21,7 @@ import {
   RotateCcw,
   Trophy,
 } from 'lucide-react';
-import { getSong, type Song } from '@/content/songs';
+import { getSong, getSongGlossary, normalizeSongWord, type Song } from '@/content/songs';
 import { useAudioPlayer, fmtTime } from '@/features/music/useAudioPlayer';
 import { useLyrics, useLyricTranslations, type LyricItem } from '@/features/music/lyrics';
 import { loadSync, saveSync, clearSync } from '@/features/music/songSync';
@@ -210,6 +210,9 @@ function LyricsTab({
   const [autoScroll, setAutoScroll] = useState(true);
   const [showTranslations, setShowTranslations] = useState(true);
   const [gloss, setGloss] = useState<{ de: string; tr: string } | null>(null);
+  const songGlossary = useMemo(() => getSongGlossary(song), [song]);
+  const favorites = useStore((s) => s.settings.favorites);
+  const toggleFavorite = useStore((s) => s.toggleFavorite);
   const rowRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   const [syncing, setSyncing] = useState(false);
@@ -358,8 +361,12 @@ function LyricsTab({
               text={it.text}
               lineNo={li + 1}
               isActive={li === active}
-              glossary={song.glossary}
+              glossary={songGlossary}
+              favorites={favorites}
               onWord={setGloss}
+              onAddWord={(de) => {
+                if (!favorites.includes(de)) toggleFavorite(de);
+              }}
               micOk={micOk}
               translation={showTranslations ? translations[li] : undefined}
               onSeek={() => {
@@ -373,7 +380,7 @@ function LyricsTab({
       </ul>
 
       <p className="mt-4 rounded-xl bg-surface-2 p-3 text-xs text-muted">
-        💡 <b>Kelimeye dokun</b> → anlamı. <b>Satır numarası</b> → şarkıyı oradan dinle. <b>Çeviri</b> düğmesiyle Türkçe satırları anında açıp kapat.{' '}
+        💡 <b>Kelimeye dokun</b> → anlamı; <b>çift dokun/uzun bas</b> → Kelime Haznesi’ne ekle. <b>Satır numarası</b> → şarkıyı oradan dinle. <b>Çeviri</b> düğmesiyle Türkçe satırları anında açıp kapat.{' '}
         {micOk && <><b>🎤</b> → satırı söyle, telaffuz puanı al. </>}
         <b>Senkronize et</b> ile her satırın zamanını kaydedip gerçek karaoke takibi yapabilirsin.
       </p>
@@ -389,6 +396,7 @@ function LyricsTab({
             <div className="min-w-0 flex-1">
               <p className="truncate font-bold">{gloss.de}</p>
               <p className="truncate text-sm text-muted">{gloss.tr}</p>
+              <p className="text-[11px] text-muted/80">Çift dokun veya uzun bas: Kelime Haznesi’ne ekle</p>
             </div>
             <button onClick={() => setGloss(null)} aria-label="Kapat" className="p-1 text-muted">
               <X size={18} />
@@ -407,12 +415,14 @@ const LyricRow = forwardRef<
     lineNo: number;
     isActive: boolean;
     glossary: Record<string, string>;
+    favorites: string[];
     onWord: (g: { de: string; tr: string }) => void;
+    onAddWord: (de: string) => void;
     micOk: boolean;
     translation?: string;
     onSeek: () => void;
   }
->(function LyricRow({ text, lineNo, isActive, glossary, onWord, micOk, onSeek, translation }, ref) {
+>(function LyricRow({ text, lineNo, isActive, glossary, favorites, onWord, onAddWord, micOk, onSeek, translation }, ref) {
   const [score, setScore] = useState<number | null>(null);
   const [listening, setListening] = useState(false);
 
@@ -450,7 +460,7 @@ const LyricRow = forwardRef<
           {lineNo}
         </button>
         <p className="min-w-0 flex-1 font-semibold leading-snug">
-          <TappableLine line={text} glossary={glossary} onWord={onWord} />
+          <TappableLine line={text} glossary={glossary} favorites={favorites} onWord={onWord} onAddWord={onAddWord} />
         </p>
         {micOk && (
           <button
@@ -484,25 +494,41 @@ const LyricRow = forwardRef<
 function TappableLine({
   line,
   glossary,
+  favorites,
   onWord,
+  onAddWord,
 }: {
   line: string;
   glossary: Record<string, string>;
+  favorites: string[];
   onWord: (g: { de: string; tr: string }) => void;
+  onAddWord: (de: string) => void;
 }) {
   const tokens = line.split(/(\s+)/);
   return (
     <>
       {tokens.map((tok, i) => {
-        const key = tok.toLowerCase().replace(/^[^a-zäöüß]+|[^a-zäöüß]+$/gi, '');
+        const key = normalizeSongWord(tok);
         const tr = key && glossary[key];
+        const de = tok.replace(/^[^\wäöüßÄÖÜ]+|[^\wäöüßÄÖÜ]+$/g, '');
+        const saved = favorites.includes(key);
         if (!tr) return <span key={i}>{tok}</span>;
         return (
           <button
             key={i}
             type="button"
-            onClick={() => onWord({ de: tok.replace(/^[^\wäöüßÄÖÜ]+|[^\wäöüßÄÖÜ]+$/g, ''), tr })}
-            className="rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary"
+            onClick={() => onWord({ de, tr })}
+            onDoubleClick={() => onAddWord(key)}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              onAddWord(key);
+              onWord({ de: de || key, tr });
+            }}
+            title="Çift tıkla veya uzun bas: Kelime Haznesi’ne ekle"
+            className={cn(
+              'rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
+              saved && 'bg-success/10 text-success decoration-success/60',
+            )}
           >
             {tok}
           </button>
@@ -518,9 +544,17 @@ function VocabTab({ song }: { song: Song }) {
   const toggleFav = useStore((s) => s.toggleFavorite);
   const addXp = useStore((s) => s.addXp);
   const [added, setAdded] = useState(false);
+  const songWords = useMemo(() => {
+    const byKey = new Map(song.vocab.map((v) => [normalizeSongWord(v.de.replace(/^(der|die|das)\s+/i, '')), v]));
+    for (const [de, tr] of Object.entries(getSongGlossary(song))) {
+      const key = normalizeSongWord(de);
+      if (!byKey.has(key)) byKey.set(key, { de, tr });
+    }
+    return Array.from(byKey.values()).sort((a, b) => a.de.localeCompare(b.de, 'de'));
+  }, [song]);
 
   function addToDeck() {
-    const cards = song.vocab.map((v) =>
+    const cards = songWords.map((v) =>
       newCard({
         id: `song:${song.id}:${v.de.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-')}`,
         front: v.tr,
@@ -552,7 +586,7 @@ function VocabTab({ song }: { song: Song }) {
       </button>
 
       <ul className="space-y-2">
-        {song.vocab.map((v) => {
+        {songWords.map((v) => {
           const fav = favorites.includes(v.de);
           return (
             <Card key={v.de} className="flex items-center gap-3 p-3">

@@ -1,5 +1,6 @@
 import type { Course, Module, VocabItem, Lesson } from '@/types/content';
 import { EXTRA_VOCAB } from './vocab';
+import { getSongDictionaryItems } from './songs';
 import { foundations } from './foundations';
 import { m01 } from './modules/m01';
 import { m02 } from './modules/m02';
@@ -72,6 +73,12 @@ export function getDictionary(): DictionaryEntry[] {
       seen.add(key);
       out.push({ ...item, moduleId: 'top', moduleTitle: group.title });
     }
+  }
+  for (const item of getSongDictionaryItems()) {
+    const key = item.de.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ ...item, moduleId: 'songs', moduleTitle: 'Şarkılar' });
   }
   _dict = out;
   return out;
