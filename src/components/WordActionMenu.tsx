@@ -3,6 +3,7 @@ import type { Article } from '@/types/content';
 import { speak, ttsSupported } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { isValidSavedWord, safeVocabularyId } from '@/lib/vocabulary';
 
 export interface WordActionMenuState {
   de: string;
@@ -30,6 +31,14 @@ export function WordActionMenu({
   const ttsAccent = useStore((s) => s.settings.ttsAccent);
   if (!word) return null;
 
+  const canAdd = isValidSavedWord({
+    id: safeVocabularyId(word.level || 'A1', word.source, word.de),
+    de: word.de,
+    tr: word.tr,
+    level: word.level || 'A1',
+    addedAt: Date.now(),
+  });
+  const addMessage = canAdd ? undefined : 'Bu kelime için henüz Türkçe anlam eklenmemiş.';
   const isDesktopPopover = !!word.position;
   const desktopStyle = word.position
     ? {
@@ -77,7 +86,11 @@ export function WordActionMenu({
               <p className="text-xl font-extrabold">{word.de}</p>
               {word.pron && <p className="text-xs text-muted">[{word.pron}]</p>}
             </div>
-            {word.tr && <p className="mt-0.5 text-sm text-muted">{word.tr}</p>}
+            {word.tr ? (
+              <p className="mt-0.5 text-sm text-muted">{word.tr}</p>
+            ) : (
+              <p className="mt-0.5 text-sm font-medium text-warn">Bu kelime için henüz Türkçe anlam eklenmemiş.</p>
+            )}
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {word.level && (
                 <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold text-primary">
@@ -134,16 +147,20 @@ export function WordActionMenu({
           </button>
           <button
             type="button"
-            onClick={() => onAdd(word)}
+            onClick={() => { if (canAdd) onAdd(word); }}
+            disabled={!canAdd}
+            title={addMessage}
             className={cn(
               'btn-md flex w-full items-center justify-center gap-2 rounded-2xl border font-semibold',
-              word.isFavorite
-                ? 'border-teal/40 bg-teal/10 text-teal'
-                : 'border-primary bg-primary text-primary-fg',
+              !canAdd
+                ? 'cursor-not-allowed border-border bg-surface-2 text-muted opacity-70'
+                : word.isFavorite
+                  ? 'border-teal/40 bg-teal/10 text-teal'
+                  : 'border-primary bg-primary text-primary-fg',
             )}
           >
             {word.isFavorite ? <Star size={18} fill="currentColor" /> : <Plus size={18} />}
-            {word.isFavorite ? 'Haznede ✓' : 'Hazneye ekle'}
+            {!canAdd ? 'Anlam eksik' : word.isFavorite ? 'Kelime haznende' : 'Hazneye ekle'}
           </button>
         </div>
       </div>

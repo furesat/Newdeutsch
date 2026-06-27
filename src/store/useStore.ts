@@ -15,6 +15,7 @@ import { reconcileOnStartup, triggerSync } from '@/lib/sync';
 import { newlyEarned } from '@/lib/gamification';
 import { todayStr, daysBetween } from '@/lib/utils';
 import { COURSE, getDictionary } from '@/content/course';
+import { isValidSavedWord, safeVocabularyId } from '@/lib/vocabulary';
 
 interface StoreState {
   progress: Progress;
@@ -76,17 +77,18 @@ const wordKey = (de: string) => de.trim().toLowerCase();
 // Eski "favorites" (sadece de string) listesini zengin savedWords'e taşı.
 function migrateVocab(settings: Settings): Settings {
   if (!settings) return settings;
-  const savedWords = settings.savedWords ?? [];
+  const savedWords = (settings.savedWords ?? []).filter(isValidSavedWord);
   const favorites = settings.favorites ?? [];
   if (savedWords.length || !favorites.length) {
-    return savedWords === settings.savedWords ? settings : { ...settings, savedWords };
+    const validFavorites = favorites.filter((de) => savedWords.some((w) => wordKey(w.de) === wordKey(de)));
+    return savedWords === settings.savedWords && validFavorites === favorites ? settings : { ...settings, savedWords, favorites: validFavorites };
   }
   const dict = getDictionary();
   const migrated: SavedWord[] = favorites.map((de) => {
     const e = dict.find((d) => d.de === de || wordKey(d.de) === wordKey(de));
-    return { de, tr: e?.tr, pron: e?.pron, article: e?.article, source: e?.moduleTitle ?? 'Sözlük', addedAt: 0 };
+    return { id: safeVocabularyId('A1', e?.moduleId ?? e?.moduleTitle, de), de, tr: e?.tr, pron: e?.pron, article: e?.article, plural: e?.plural, source: e?.moduleTitle ?? 'Sözlük', level: 'A1', example: e?.example, status: e?.tr ? 'complete' : 'incomplete', addedAt: 0 };
   });
-  return { ...settings, savedWords: migrated };
+  return { ...settings, savedWords: migrated.filter(isValidSavedWord), favorites: favorites.filter((de) => migrated.some((w) => isValidSavedWord(w) && wordKey(w.de) === wordKey(de))) };
 }
 
 export const useStore = create<StoreState>((set, get) => ({
@@ -227,20 +229,31 @@ export const useStore = create<StoreState>((set, get) => ({
     persistSettings(next);
   },
 
-  // Zengin kelime ekleme: her yerden (C1, şarkı, ders, sözlük) çağrılır.
+  // Zengin kelime ekleme: yalnızca yapılandırılmış, Türkçe anlamı olan Almanca kelimeler kaydedilir.
   saveWord: (w) => {
-    const key = wordKey(w.de);
-    if (!key) return;
+    const normalized = {
+      ...w,
+      id: w.id || safeVocabularyId(w.level || 'A1', w.source, w.de),
+      tr: w.tr?.trim(),
+      de: w.de?.trim(),
+      level: w.level || 'A1',
+      status: 'complete' as const,
+      addedAt: w.addedAt ?? Date.now(),
+    };
+    if (!isValidSavedWord(normalized)) return;
+    const key = wordKey(normalized.de);
+    const idKey = normalized.id;
     const { settings, progress } = get();
-    const exists = settings.savedWords.some((s) => wordKey(s.de) === key);
+    const cleanExisting = (settings.savedWords ?? []).filter(isValidSavedWord);
+    const exists = cleanExisting.some((s) => s.id === idKey || wordKey(s.de) === key);
     const savedWords = exists
-      ? settings.savedWords.map((s) =>
-          wordKey(s.de) === key
-            ? { ...s, tr: w.tr ?? s.tr, pron: w.pron ?? s.pron, article: w.article ?? s.article, source: w.source ?? s.source, example: w.example ?? s.example }
+      ? cleanExisting.map((s) =>
+          s.id === idKey || wordKey(s.de) === key
+            ? { ...s, ...normalized, addedAt: s.addedAt || normalized.addedAt }
             : s,
         )
-      : [...settings.savedWords, { ...w, addedAt: w.addedAt ?? Date.now() }];
-    const favorites = settings.favorites.some((f) => wordKey(f) === key) ? settings.favorites : [...settings.favorites, w.de];
+      : [...cleanExisting, normalized];
+    const favorites = settings.favorites.some((f) => wordKey(f) === key) ? settings.favorites : [...settings.favorites, normalized.de];
     const nextSettings = { ...settings, savedWords, favorites };
     set({ settings: nextSettings });
     persistSettings(nextSettings);
@@ -257,7 +270,7 @@ export const useStore = create<StoreState>((set, get) => ({
   removeWord: (de) => {
     const key = wordKey(de);
     const { settings } = get();
-    const savedWords = settings.savedWords.filter((s) => wordKey(s.de) !== key);
+    const savedWords = settings.savedWords.filter((s) => wordKey(s.de) !== key && s.id !== de);
     const favorites = settings.favorites.filter((f) => wordKey(f) !== key);
     const next = { ...settings, savedWords, favorites };
     set({ settings: next });
@@ -275,7 +288,8 @@ export const useStore = create<StoreState>((set, get) => ({
       return;
     }
     const e = getDictionary().find((d) => d.de === de || wordKey(d.de) === key);
-    get().saveWord({ de, tr: e?.tr, pron: e?.pron, article: e?.article, source: e?.moduleTitle ?? 'Sözlük' });
+    if (!e?.tr) return;
+    get().saveWord({ id: safeVocabularyId('A1', e.moduleId, e.de), de: e.de, tr: e.tr, pron: e.pron, article: e.article, plural: e.plural, source: e.moduleTitle ?? 'Sözlük', level: 'A1', example: e.example });
   },
 
   setLessonNote: (lessonId, note) => {

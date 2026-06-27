@@ -8,6 +8,7 @@ function slug(s: string): string {
 
 
 export function cardFromVocabItem(item: VocabItem, moduleId: string, now = Date.now()): SrsCard {
+  if (!item.de?.trim() || !item.tr?.trim()) throw new Error('Eksik Türkçe anlamı olan kelime tekrar kartına eklenemez.');
   return newCard(
     {
       id: `v:${moduleId}:${slug(item.de)}`,

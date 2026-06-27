@@ -371,7 +371,7 @@ function LyricsTab({
               onWord={setGloss}
               onAddWord={(de) => {
                 const key = de.toLowerCase().replace(/[^a-zäöüß]/gi, '');
-                saveWord({ de, tr: songGlossary[key] ?? songGlossary[de.toLowerCase()], source: `Şarkı: ${song.title}` });
+                saveWord({ id: `vocab:${song.level}:${song.id}:${de}`, de, tr: songGlossary[key] ?? songGlossary[de.toLowerCase()], source: `Şarkı: ${song.title}`, level: song.level });
               }}
               micOk={micOk}
               translation={showTranslations ? translations[li] : undefined}
@@ -534,14 +534,14 @@ function TappableLine({
             onContextMenu={(e) => {
               e.preventDefault();
               cancelLongPress();
-              setMenuWord({ de: de || key, tr, isFavorite: saved, position: { x: e.clientX, y: e.clientY } });
+              setMenuWord({ de: de || key, tr, source: 'Şarkı', level: 'A1', isFavorite: saved, position: { x: e.clientX, y: e.clientY } });
               onWord({ de: de || key, tr });
             }}
             onPointerDown={(e) => {
               if (e.pointerType === 'mouse' && e.button !== 0) return;
               cancelLongPress();
               longPressTimer.current = window.setTimeout(() => {
-                setMenuWord({ de: de || key, tr, isFavorite: saved });
+                setMenuWord({ de: de || key, tr, source: 'Şarkı', level: 'A1', isFavorite: saved });
                 onWord({ de: de || key, tr });
               }, 450);
             }}
@@ -573,7 +573,8 @@ function TappableLine({
 // ── Kelimeler sekmesi ─────────────────────────────────────────────────
 function VocabTab({ song }: { song: Song }) {
   const favorites = useStore((s) => s.settings.favorites);
-  const toggleFav = useStore((s) => s.toggleFavorite);
+  const saveToVocabulary = useStore((s) => s.saveWord);
+  const removeWord = useStore((s) => s.removeWord);
   const addXp = useStore((s) => s.addXp);
   const [added, setAdded] = useState(false);
   const songWords = useMemo(() => {
@@ -635,7 +636,7 @@ function VocabTab({ song }: { song: Song }) {
               <button
                 type="button"
                 aria-label={fav ? 'Favoriden çıkar' : 'Favoriye ekle'}
-                onClick={() => toggleFav(v.de)}
+                onClick={() => fav ? removeWord(v.de) : saveToVocabulary({ id: `vocab:${song.level}:${song.id}:${v.de}`, de: v.de, tr: v.tr, pron: v.pron, article: v.article, source: `Şarkı: ${song.title}`, level: song.level, example: v.example })}
                 className={cn('p-1', fav ? 'text-warn' : 'text-muted')}
               >
                 <Star size={18} fill={fav ? 'currentColor' : 'none'} />

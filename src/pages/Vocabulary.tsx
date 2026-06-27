@@ -8,6 +8,7 @@ import { useStore } from '@/store/useStore';
 import { normalizeLoose } from '@/lib/answer';
 import { articleColor, cn } from '@/lib/utils';
 import type { SavedWord } from '@/types/progress';
+import { isValidSavedWord } from '@/lib/vocabulary';
 
 const SOURCE_FILTERS = [
   { key: '', label: 'Tümü' },
@@ -78,7 +79,7 @@ export default function Vocabulary() {
   const savedWords = useStore((s) => s.settings.savedWords);
   const removeWord = useStore((s) => s.removeWord);
 
-  const words = useMemo(() => [...savedWords].sort((a, b) => b.addedAt - a.addedAt), [savedWords]);
+  const words = useMemo(() => savedWords.filter(isValidSavedWord).sort((a, b) => b.addedAt - a.addedAt), [savedWords]);
 
   const [q, setQ] = useState('');
   const [mode, setMode] = useState<'list' | 'cards'>('list');
@@ -117,7 +118,7 @@ export default function Vocabulary() {
     <div className="px-4 pb-4 pt-5">
       <PageHeader
         title="Kelime Haznesi"
-        subtitle={`${words.length} kayıtlı kelime · her yerden ekle, kartlarla ezberle`}
+        subtitle={`${words.length} kayıtlı kelime · yalnızca Türkçe anlamı tamamlanmış Almanca kelimeler`}
         right={<BookOpenCheck className="text-primary" />}
       />
 

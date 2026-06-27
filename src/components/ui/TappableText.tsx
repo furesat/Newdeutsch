@@ -88,7 +88,7 @@ export function TappableText({
         onClose={() => setMenu(null)}
         onAdd={(word) => {
           if (word.isFavorite) removeWord(word.de);
-          else saveWord({ de: word.de, tr: word.tr, pron: word.pron, article: word.article, source: word.source });
+          else saveWord({ id: `vocab:A1:${word.source ?? 'text'}:${word.de}`, de: word.de, tr: word.tr, pron: word.pron, article: word.article, source: word.source, level: 'A1' });
           setMenu(null);
         }}
       />
