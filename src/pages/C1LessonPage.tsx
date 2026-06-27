@@ -7,6 +7,7 @@ import { parseLessonSections, splitAnswers, parseCards, type C1Section } from '@
 import { useStore } from '@/store/useStore';
 import { Button, Card, ProgressBar, Skeleton, EmptyState } from '@/components/ui/primitives';
 import { C1Markdown } from '@/components/ui/C1Markdown';
+import { LessonNotes } from '@/components/ui/LessonNotes';
 
 export default function C1LessonPage() {
   const { lessonId = '' } = useParams();
@@ -85,6 +86,7 @@ function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson 
         <motion.div key={step} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }}>
           {section ? <SectionView section={section} source={source} /> : <C1Markdown text={lesson.bodyMd} source={source} />}
         </motion.div>
+        {atEnd && <LessonNotes lessonId={lesson.id} />}
       </div>
 
       <div className="sticky bottom-0 z-20 grid grid-cols-[auto_1fr] gap-2 border-t border-border bg-bg/95 px-4 py-3 backdrop-blur safe-bottom">

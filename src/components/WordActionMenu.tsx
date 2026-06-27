@@ -10,6 +10,9 @@ export interface WordActionMenuState {
   pron?: string;
   article?: Article;
   source?: string;
+  example?: { de: string; tr: string };
+  wordType?: string;
+  level?: string;
   isFavorite: boolean;
   position?: { x: number; y: number };
 }
@@ -27,10 +30,11 @@ export function WordActionMenu({
   const ttsAccent = useStore((s) => s.settings.ttsAccent);
   if (!word) return null;
 
+  const isDesktopPopover = !!word.position;
   const desktopStyle = word.position
     ? {
-        left: Math.min(word.position.x, window.innerWidth - 320),
-        top: Math.min(word.position.y, window.innerHeight - 220),
+        left: Math.min(word.position.x, window.innerWidth - 340),
+        top: Math.min(word.position.y + 8, window.innerHeight - 280),
       }
     : undefined;
 
@@ -41,36 +45,82 @@ export function WordActionMenu({
   return (
     <div
       className={cn(
-        'fixed z-50 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]',
-        word.position ? 'inset-0 p-0' : 'inset-x-0 bottom-0',
+        'fixed z-50',
+        isDesktopPopover ? 'inset-0 p-0' : 'inset-x-0 bottom-0 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]',
       )}
     >
-      <button type="button" aria-label="Kelime menüsünü kapat" className="fixed inset-0 -z-10 bg-black/25" onClick={onClose} />
+      {/* Backdrop */}
+      <button
+        type="button"
+        aria-label="Kelime menüsünü kapat"
+        className="fixed inset-0 -z-10 bg-black/25"
+        onClick={onClose}
+      />
+
+      {/* Card */}
       <div
         style={desktopStyle}
         className={cn(
-          'mx-auto max-w-xl rounded-3xl border border-border bg-surface p-4 shadow-soft',
-          word.position && 'fixed w-80 max-w-[calc(100vw-1rem)] rounded-2xl',
+          'rounded-3xl border border-border bg-surface shadow-lift',
+          isDesktopPopover
+            ? 'fixed w-[340px] max-w-[calc(100vw-1rem)] rounded-2xl p-4'
+            : 'mx-auto max-w-xl p-4',
         )}
       >
+        {/* Header */}
         <div className="mb-3 flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wide text-muted">Kelime menüsü</p>
-            <p className="truncate text-lg font-extrabold">{word.de}</p>
-            {word.pron && <p className="text-xs text-muted">[{word.pron}]</p>}
-            {word.tr && <p className="text-sm text-muted">{word.tr}</p>}
-            {word.source && <p className="mt-0.5 text-[11px] text-muted/80">Kaynak: {word.source}</p>}
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              {word.article && (
+                <span className="text-sm font-bold text-info">{word.article}</span>
+              )}
+              <p className="text-xl font-extrabold">{word.de}</p>
+              {word.pron && <p className="text-xs text-muted">[{word.pron}]</p>}
+            </div>
+            {word.tr && <p className="mt-0.5 text-sm text-muted">{word.tr}</p>}
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {word.level && (
+                <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold text-primary">
+                  {word.level}
+                </span>
+              )}
+              {word.wordType && (
+                <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] text-muted">
+                  {word.wordType}
+                </span>
+              )}
+              {word.source && (
+                <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] text-muted">
+                  {word.source}
+                </span>
+              )}
+            </div>
           </div>
-          <button type="button" className="rounded-full p-2 text-muted hover:bg-surface-2" onClick={onClose}>
+          <button
+            type="button"
+            className="rounded-full p-2 text-muted hover:bg-surface-2"
+            onClick={onClose}
+            aria-label="Kapat"
+          >
             <X size={18} />
           </button>
         </div>
+
+        {/* Example sentence */}
+        {word.example && (
+          <div className="mb-3 rounded-xl bg-surface-2 px-3 py-2 text-sm">
+            <p className="font-medium">{word.example.de}</p>
+            {word.example.tr && <p className="mt-0.5 text-xs text-muted">{word.example.tr}</p>}
+          </div>
+        )}
+
+        {/* Actions */}
         <div className="grid gap-2 sm:grid-cols-3">
           {ttsSupported() && (
             <button
               type="button"
               onClick={() => speak(word.de, { rate: ttsRate, accent: ttsAccent })}
-              className="btn-md flex w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 font-extrabold text-primary"
+              className="btn-md flex w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 font-semibold text-primary"
             >
               <Volume2 size={18} /> Dinle
             </button>
@@ -78,7 +128,7 @@ export function WordActionMenu({
           <button
             type="button"
             onClick={() => copyWord(word.de)}
-            className="btn-md flex w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 font-extrabold text-text"
+            className="btn-md flex w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 font-semibold text-text"
           >
             <Copy size={18} /> Kopyala
           </button>
@@ -86,16 +136,17 @@ export function WordActionMenu({
             type="button"
             onClick={() => onAdd(word)}
             className={cn(
-              'btn-md flex w-full items-center justify-center gap-2 rounded-2xl border font-extrabold',
-              word.isFavorite ? 'border-success/40 bg-success/10 text-success' : 'border-primary bg-primary text-primary-fg',
+              'btn-md flex w-full items-center justify-center gap-2 rounded-2xl border font-semibold',
+              word.isFavorite
+                ? 'border-teal/40 bg-teal/10 text-teal'
+                : 'border-primary bg-primary text-primary-fg',
             )}
           >
             {word.isFavorite ? <Star size={18} fill="currentColor" /> : <Plus size={18} />}
-            {word.isFavorite ? 'Zaten eklendi' : 'Ekle'}
+            {word.isFavorite ? 'Haznede ✓' : 'Hazneye ekle'}
           </button>
         </div>
       </div>
     </div>
   );
 }
-

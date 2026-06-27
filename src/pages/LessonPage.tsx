@@ -15,6 +15,7 @@ import {
   TaskBlockView,
 } from '@/features/lesson/blocks';
 import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
+import { LessonNotes } from '@/components/ui/LessonNotes';
 import { Button, ProgressBar, EmptyState } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cardsFromLesson, vocabCountOfLesson } from '@/lib/cards';
@@ -106,6 +107,7 @@ export default function LessonPage() {
             <BlockView block={current} moduleId={module.id} onContinue={next} />
           )}
         </motion.div>
+        <LessonNotes lessonId={lesson.id} />
       </div>
 
       {confirmExit && (

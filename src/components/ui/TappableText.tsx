@@ -1,12 +1,13 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { getDictionary } from '@/content/course';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
-// Almanca metinde HER kelimeyi dokunulabilir yapar: tıkla / uzun bas / sağ tık →
-// kelime menüsü (Dinle · Kopyala · Hazneye Ekle). Çeviri; verilen glossary,
-// yoksa sözlük araması ile doldurulur. Her yerde (C1, ders, okuma) kullanılır.
+// Almanca metinde HER kelimeyi dokunulabilir yapar: tıkla / sağ tıkla →
+// kelime menüsü (Dinle · Kopyala · Hazneye Ekle).
+// Sadece vocab elementlerinde user-select: none; mobil'de hiçbir zaman
+// tam ekran seçim olmaz.
 
 let _dictMap: Map<string, { tr: string; pron?: string }> | null = null;
 function dictLookup(key: string): { tr: string; pron?: string } | undefined {
@@ -38,7 +39,6 @@ export function TappableText({
   const removeWord = useStore((s) => s.removeWord);
   const savedWords = useStore((s) => s.settings.savedWords);
   const [menu, setMenu] = useState<WordActionMenuState | null>(null);
-  const timer = useRef<number>();
 
   function open(word: string, e?: { clientX: number; clientY: number }) {
     const w = cleanWord(word);
@@ -48,11 +48,6 @@ export function TappableText({
     const pron = dictLookup(key)?.pron;
     const isFavorite = savedWords.some((s) => s.de.trim().toLowerCase() === key);
     setMenu({ de: w, tr, pron, source, isFavorite, position: e ? { x: e.clientX, y: e.clientY } : undefined });
-  }
-
-  function cancelTimer() {
-    if (timer.current) window.clearTimeout(timer.current);
-    timer.current = undefined;
   }
 
   const tokens = text.split(/(\s+)/);
@@ -69,18 +64,14 @@ export function TappableText({
             <button
               key={i}
               type="button"
-              onClick={() => open(w)}
+              // Tap on mobile, click on desktop — no long-press timer (avoids native selection)
+              onClick={(e) => open(w, e)}
               onContextMenu={(e) => {
                 e.preventDefault();
                 open(w, e);
               }}
-              onPointerDown={(e) => {
-                const { clientX, clientY } = e;
-                timer.current = window.setTimeout(() => open(w, { clientX, clientY }), 450);
-              }}
-              onPointerUp={cancelTimer}
-              onPointerCancel={cancelTimer}
-              onPointerLeave={cancelTimer}
+              // Critical: prevent native text selection on long press (mobile)
+              style={{ userSelect: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
               className={cn(
                 'rounded px-px text-left hover:bg-primary-soft',
                 saved && 'bg-warn/10',

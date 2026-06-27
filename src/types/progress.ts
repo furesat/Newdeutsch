@@ -9,6 +9,9 @@ export interface SavedWord {
   article?: Article;
   source?: string; // nereden eklendi (ör. "C1 · Modül 1", "Şarkı: Wunder", "Sözlük")
   addedAt: number;
+  level?: string; // A1 | A2 | B1 | B2 | C1
+  wordType?: string; // isim | fiil | sıfat | zarf | bağlaç | …
+  example?: { de: string; tr: string }; // örnek cümle
 }
 
 export interface SrsCard {
@@ -40,6 +43,9 @@ export interface Progress {
   exercisesCorrect: number;
   canDo: Record<string, boolean>; // ⭐ A1 bitirme öz-değerlendirmesi
   songsCompleted: string[]; // 🎵 tamamlanan şarkı id'leri (müzik ile öğrenme)
+  perfectQuizCount: number; // 💯 100/100 quiz sayısı
+  savedWordsCount: number; // 📚 hazneyekelime ekleme sayacı (settings.savedWords.length ile senkron)
+  lessonNotes: Record<string, string>; // 📝 ders id'sine göre kişisel notlar
 }
 
 /** Bir kullanıcı kimliği: ad, e-posta, avatar ve kişisel renk teması. */
@@ -88,6 +94,9 @@ export const defaultProgress: Progress = {
   exercisesCorrect: 0,
   canDo: {},
   songsCompleted: [],
+  perfectQuizCount: 0,
+  savedWordsCount: 0,
+  lessonNotes: {},
 };
 
 export const DEFAULT_PROFILE_ID = 'p_default';
