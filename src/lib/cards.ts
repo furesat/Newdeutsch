@@ -1,9 +1,23 @@
-import type { Lesson } from '@/types/content';
+import type { Lesson, VocabItem } from '@/types/content';
 import type { SrsCard } from '@/types/progress';
 import { newCard } from './srs';
 
 function slug(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '');
+}
+
+
+export function cardFromVocabItem(item: VocabItem, moduleId: string, now = Date.now()): SrsCard {
+  return newCard(
+    {
+      id: `v:${moduleId}:${slug(item.de)}`,
+      front: item.tr,
+      back: item.de,
+      pron: item.pron,
+      moduleId,
+    },
+    now,
+  );
 }
 
 /**
@@ -15,18 +29,7 @@ export function cardsFromLesson(lesson: Lesson, moduleId: string, now = Date.now
   for (const block of lesson.blocks) {
     if (block.type === 'vocab') {
       for (const item of block.items) {
-        cards.push(
-          newCard(
-            {
-              id: `v:${moduleId}:${slug(item.de)}`,
-              front: item.tr,
-              back: item.de,
-              pron: item.pron,
-              moduleId,
-            },
-            now,
-          ),
-        );
+        cards.push(cardFromVocabItem(item, moduleId, now));
       }
     } else if (block.type === 'flashcards') {
       for (const c of block.cards) {

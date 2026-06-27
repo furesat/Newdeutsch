@@ -1,6 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import { Home, Map, Music, RefreshCw, GraduationCap, User } from 'lucide-react';
+import { Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Celebration } from './Celebration';
 
@@ -10,6 +10,7 @@ const TABS = [
   { to: '/music', label: 'Müzik', icon: Music, end: false },
   { to: '/review', label: 'Tekrar', icon: RefreshCw, end: false },
   { to: '/exam', label: 'Sınav', icon: GraduationCap, end: false },
+  { to: '/vocabulary', label: 'Hazne', icon: BookOpenCheck, end: false },
   { to: '/profile', label: 'Profil', icon: User, end: false },
 ];
 
