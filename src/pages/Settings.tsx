@@ -153,6 +153,9 @@ export default function Settings() {
 
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Ses & Telaffuz</h2>
       <Card className="mb-4 divide-y divide-border py-0">
+        <Row label="Doğal ses (Azure)" desc="Daha gerçekçi nöral ses · yoksa cihaz sesine düşer">
+          <Toggle on={settings.useAzureVoice} onChange={(v) => setSettings({ useAzureVoice: v })} />
+        </Row>
         <Row label="Avusturya sesi (de-AT)" desc="Yoksa otomatik Almanca sese düşer">
           <Toggle
             on={settings.ttsAccent === 'de-AT'}

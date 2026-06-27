@@ -1,0 +1,77 @@
+// Vercel Serverless Function — Azure Speech (Text-to-Speech) vekili.
+// Gizli anahtarlar (MIC1/MIC2) yalnızca sunucuda kalır; istemci asla görmez.
+// İstemci /api/tts?text=...&voice=... çağırır, MP3 döner.
+//
+// Vercel ortam değişkenleri (kullanıcı tarafından eklendi):
+//   MIC1 / MIC2 = Azure Speech abonelik anahtarları (key1 / key2)
+//   REGION      = Azure bölgesi (ör. westeurope)
+//   ENDPUNKT    = Azure Cognitive Services endpoint (opsiyonel, bölge çıkarımı için)
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+function escapeXml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function regionFrom(endpoint?: string): string | undefined {
+  if (!endpoint) return undefined;
+  const m = endpoint.match(/https?:\/\/([a-z0-9-]+)\.(?:api\.cognitive|tts\.speech)/i);
+  return m?.[1];
+}
+
+export default async function handler(req: any, res: any): Promise<void> {
+  try {
+    const q = req.query ?? {};
+    const text = String(q.text ?? '').slice(0, 600).trim();
+    const voice = String(q.voice ?? 'de-AT-IngridNeural');
+    const rate = Math.max(0.5, Math.min(1.5, Number(q.rate) || 1));
+    if (!text) {
+      res.status(400).json({ error: 'text required' });
+      return;
+    }
+
+    const key = process.env.MIC1 || process.env.MIC2;
+    const region = process.env.REGION || regionFrom(process.env.ENDPUNKT);
+    if (!key || !region) {
+      res.status(503).json({ error: 'azure not configured' });
+      return;
+    }
+
+    const lang = voice.startsWith('de-AT') ? 'de-AT' : voice.startsWith('de-CH') ? 'de-CH' : 'de-DE';
+    const ratePct = `${Math.round((rate - 1) * 100)}%`;
+    const ssml =
+      `<speak version='1.0' xml:lang='${lang}'>` +
+      `<voice xml:lang='${lang}' name='${escapeXml(voice)}'>` +
+      `<prosody rate='${ratePct}'>${escapeXml(text)}</prosody>` +
+      `</voice></speak>`;
+
+    const url = `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`;
+    const azure = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Ocp-Apim-Subscription-Key': key,
+        'Content-Type': 'application/ssml+xml',
+        'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+        'User-Agent': 'deutschweg',
+      },
+      body: ssml,
+    });
+
+    if (!azure.ok) {
+      res.status(502).json({ error: 'azure tts failed', status: azure.status });
+      return;
+    }
+
+    const buf = Buffer.from(await azure.arrayBuffer());
+    res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
+    res.status(200).send(buf);
+  } catch {
+    res.status(500).json({ error: 'tts error' });
+  }
+}

@@ -63,6 +63,7 @@ export interface Settings {
   fontScale: number; // 0.9 - 1.3
   ttsRate: number; // 0.6 - 1.2
   ttsAccent: 'de-AT' | 'de-DE';
+  useAzureVoice: boolean; // 🔊 doğal Azure sesi (kapalıysa Web Speech)
   dailyGoalMinutes: number;
   onboarded: boolean;
   favorites: string[]; // vocab "de" strings (geriye dönük; sözlük yıldızı)
@@ -102,6 +103,7 @@ export const defaultSettings: Settings = {
   fontScale: 1,
   ttsRate: 0.9,
   ttsAccent: 'de-AT',
+  useAzureVoice: true,
   dailyGoalMinutes: 20,
   onboarded: false,
   favorites: [],

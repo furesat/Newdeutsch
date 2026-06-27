@@ -6,6 +6,7 @@ import { Layout } from '@/components/Layout';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Skeleton } from '@/components/ui/primitives';
 import { applyAppearance } from '@/lib/theme';
+import { setAzureVoice } from '@/lib/tts';
 
 const Onboarding = lazy(() => import('@/pages/Onboarding'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
@@ -74,11 +75,17 @@ export default function App() {
   const onboarded = useStore((s) => s.settings.onboarded);
   const reduceMotion = useStore((s) => s.settings.reduceMotion);
 
+  const useAzure = useStore((s) => s.settings.useAzureVoice);
+
   useTheme();
 
   useEffect(() => {
     void hydrate();
   }, [hydrate]);
+
+  useEffect(() => {
+    setAzureVoice(useAzure !== false);
+  }, [useAzure]);
 
   if (!hydrated) {
     return (

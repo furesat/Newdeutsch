@@ -35,6 +35,13 @@ Newdeutsch / DeutschWeg A1, Türkçe açıklamalı Almanca öğrenme uygulaması
 - Sayfalar: `C1Curriculum`, `C1ModulePage`, `C1LessonPage`, `C1TestPage`. Giriş: Müfredat ekranındaki A1/C1 seviye seçici + Ana Sayfa kartı.
 - Yeni C1 içeriği: yalnızca `public/c1/modules.md` düzenlenir; uygulama otomatik yansıtır.
 
+## Ses / TTS (Azure Speech)
+- Telaffuz önce **Azure Speech** (doğal nöral ses) dener, olmazsa **Web Speech API**'ye düşer (`src/lib/tts.ts`).
+- Gizli anahtarlar istemciye sızmaz: `api/tts.ts` Vercel serverless fonksiyonu Azure'u sunucuda çağırıp MP3 döner. İstemci yalnızca `/api/tts?text=...&voice=...` ister (`src/lib/azureSpeech.ts`).
+- Gerekli Vercel ortam değişkenleri (VITE_ öneki YOK — sunucu tarafı): `MIC1` ve/veya `MIC2` (Azure anahtarları), `REGION` (ör. westeurope), `ENDPUNKT` (opsiyonel).
+- `/api/*` route'ları SPA rewrite'tan muaf tutuldu (`vercel.json`). Yalnızca Vercel'de çalışır; Netlify/yerel geliştirmede otomatik olarak Web Speech'e düşer.
+- Ayarlar → "Doğal ses (Azure)" toggle (`settings.useAzureVoice`) ile kapatılabilir.
+
 ## Kod Stili
 - TypeScript ve React fonksiyonel bileşenleri kullanılır.
 - Import etrafına try/catch koyma.
