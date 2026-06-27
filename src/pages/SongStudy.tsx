@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { getSong, type Song } from '@/content/songs';
 import { useAudioPlayer, fmtTime } from '@/features/music/useAudioPlayer';
-import { useLyrics, type LyricItem } from '@/features/music/lyrics';
+import { useLyrics, useLyricTranslations, type LyricItem } from '@/features/music/lyrics';
 import { loadSync, saveSync, clearSync } from '@/features/music/songSync';
 import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
 import { Button, Card, Chip, EmptyState, Skeleton } from '@/components/ui/primitives';
@@ -99,6 +99,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
   const [tab, setTab] = useState<Tab>('lyrics');
   const { ref, state, controls } = useAudioPlayer();
   const { items, loading } = useLyrics(song.lyricsTitle);
+  const { translations } = useLyricTranslations(song.slug);
 
   const lyricLines = useMemo(() => items.filter((i) => !i.section), [items]);
   const lyricIndexOf = useMemo(() => {
@@ -169,6 +170,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
             controls={controls}
             times={times}
             setTimes={setTimes}
+            translations={translations}
           />
         )}
         {tab === 'vocab' && <VocabTab song={song} />}
@@ -192,6 +194,7 @@ function LyricsTab({
   controls,
   times,
   setTimes,
+  translations,
 }: {
   song: Song;
   items: LyricItem[];
@@ -202,8 +205,10 @@ function LyricsTab({
   controls: ReturnType<typeof useAudioPlayer>['controls'];
   times: number[] | null;
   setTimes: (t: number[] | null) => void;
+  translations: string[];
 }) {
   const [autoScroll, setAutoScroll] = useState(true);
+  const [showTranslations, setShowTranslations] = useState(true);
   const [gloss, setGloss] = useState<{ de: string; tr: string } | null>(null);
   const rowRefs = useRef<(HTMLLIElement | null)[]>([]);
 
@@ -290,6 +295,15 @@ function LyricsTab({
           {autoScroll && estimated && <span className="ml-1 opacity-70">(tahmini)</span>}
           {autoScroll && !estimated && <span className="ml-1 opacity-70">(senkron)</span>}
         </button>
+        <button
+          onClick={() => setShowTranslations((v) => !v)}
+          className={cn(
+            'rounded-full border px-3 py-1.5 text-xs font-semibold',
+            showTranslations ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface text-muted',
+          )}
+        >
+          {showTranslations ? '🇹🇷 Çeviri açık' : '🇹🇷 Çeviri kapalı'}
+        </button>
         {!syncing ? (
           <button
             onClick={startSync}
@@ -347,6 +361,7 @@ function LyricsTab({
               glossary={song.glossary}
               onWord={setGloss}
               micOk={micOk}
+              translation={showTranslations ? translations[li] : undefined}
               onSeek={() => {
                 const [start] = lyricBounds(li, count, state.duration, times);
                 controls.seek(start);
@@ -358,7 +373,7 @@ function LyricsTab({
       </ul>
 
       <p className="mt-4 rounded-xl bg-surface-2 p-3 text-xs text-muted">
-        💡 <b>Kelimeye dokun</b> → anlamı. <b>Satır numarası</b> → şarkıyı oradan dinle.{' '}
+        💡 <b>Kelimeye dokun</b> → anlamı. <b>Satır numarası</b> → şarkıyı oradan dinle. <b>Çeviri</b> düğmesiyle Türkçe satırları anında açıp kapat.{' '}
         {micOk && <><b>🎤</b> → satırı söyle, telaffuz puanı al. </>}
         <b>Senkronize et</b> ile her satırın zamanını kaydedip gerçek karaoke takibi yapabilirsin.
       </p>
@@ -394,9 +409,10 @@ const LyricRow = forwardRef<
     glossary: Record<string, string>;
     onWord: (g: { de: string; tr: string }) => void;
     micOk: boolean;
+    translation?: string;
     onSeek: () => void;
   }
->(function LyricRow({ text, lineNo, isActive, glossary, onWord, micOk, onSeek }, ref) {
+>(function LyricRow({ text, lineNo, isActive, glossary, onWord, micOk, onSeek, translation }, ref) {
   const [score, setScore] = useState<number | null>(null);
   const [listening, setListening] = useState(false);
 
@@ -448,6 +464,9 @@ const LyricRow = forwardRef<
         )}
         <SpeakButton text={text} className="mt-0.5" />
       </div>
+      {translation && (
+        <p className="ml-8 mt-1 text-sm leading-snug text-muted">{translation}</p>
+      )}
       {score !== null && (
         <div
           className={cn(

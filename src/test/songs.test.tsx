@@ -19,7 +19,7 @@ vi.mock('@/lib/db', () => ({
 import MusicLibrary from '@/pages/Music';
 import SongStudy from '@/pages/SongStudy';
 import { SONGS, getSong } from '@/content/songs';
-import { parseLyrics, lyricsForTitle } from '@/features/music/lyrics';
+import { parseLyrics, lyricsForTitle, parseLyricTranslations } from '@/features/music/lyrics';
 import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
 
 describe('müzik içeriği bütünlüğü', () => {
@@ -76,6 +76,25 @@ describe('söz dosyası ayrıştırma (parseLyrics)', () => {
     expect(texts).not.toContain('Some Recommendation');
     expect(texts).not.toContain('Another Artist');
     expect(items.some((i) => i.section && i.text === 'Refrain')).toBe(true);
+  });
+});
+
+
+describe('söz çevirileri ayrıştırma (parseLyricTranslations)', () => {
+  it('eski translate dosyası biçiminden slug bazlı satır çevirilerini okur', () => {
+    const translations = parseLyricTranslations(String.raw`
+      'test-song': [
+        'İlk satır',
+        "İçinde kesme işareti olan Hawaii'de satırı",
+        'Kaçışlı \'tırnak\' satırı',
+      ],
+    `);
+
+    expect(translations['test-song']).toEqual([
+      'İlk satır',
+      "İçinde kesme işareti olan Hawaii'de satırı",
+      "Kaçışlı 'tırnak' satırı",
+    ]);
   });
 });
 
