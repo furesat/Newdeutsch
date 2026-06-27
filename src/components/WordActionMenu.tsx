@@ -91,7 +91,7 @@ export function WordActionMenu({
             )}
           >
             {word.isFavorite ? <Star size={18} fill="currentColor" /> : <Plus size={18} />}
-            {word.isFavorite ? 'Zaten eklendi' : 'Ekle'}
+            {word.isFavorite ? 'Kelime haznende' : 'Kelime hazneme ekle'}
           </button>
         </div>
       </div>
