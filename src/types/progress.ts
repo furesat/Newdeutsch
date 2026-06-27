@@ -39,8 +39,12 @@ export interface Profile {
   avatarDataUrl?: string; // base64 data URL (yüklenen profil resmi)
   accent: AccentKey; // kişisel vurgu rengi
   bio?: string;
+  romantic?: boolean; // 💕 bu profil aktifken küçük romantik dokunuşlar göster
   createdAt: number;
 }
+
+/** Kurs seviyesi: A1 (sıfırdan) veya doğrudan C1 (ileri). */
+export type CourseLevel = 'A1' | 'C1';
 
 export interface Settings {
   showTranslation: boolean;
@@ -52,6 +56,7 @@ export interface Settings {
   onboarded: boolean;
   favorites: string[]; // vocab "de" strings
   reduceMotion: boolean;
+  level: CourseLevel; // aktif kurs seviyesi (A1 | C1) — uygulama buna göre açılır
   profiles: Profile[];
   activeProfileId: string;
 }
@@ -75,7 +80,7 @@ export const defaultProgress: Progress = {
 export const DEFAULT_PROFILE_ID = 'p_default';
 
 export const defaultProfiles: Profile[] = [
-  { id: DEFAULT_PROFILE_ID, name: 'Gülben Eser', email: '', accent: 'rose', createdAt: 0 },
+  { id: DEFAULT_PROFILE_ID, name: 'Gülben Eser', email: '', accent: 'rose', romantic: true, createdAt: 0 },
   { id: 'p_furkan', name: 'Furkan Yonat', email: 'furkanyonat@gmail.com', accent: 'blue', createdAt: 0 },
 ];
 
@@ -89,6 +94,7 @@ export const defaultSettings: Settings = {
   onboarded: false,
   favorites: [],
   reduceMotion: false,
+  level: 'A1',
   profiles: defaultProfiles,
   activeProfileId: DEFAULT_PROFILE_ID,
 };

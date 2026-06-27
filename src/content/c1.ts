@@ -130,11 +130,12 @@ export async function loadC1(): Promise<C1Module[]> {
   return _pending;
 }
 
-export function useC1(): { modules: C1Module[]; loading: boolean } {
+export function useC1(enabled = true): { modules: C1Module[]; loading: boolean } {
   const [modules, setModules] = useState<C1Module[]>(_cache ?? []);
-  const [loading, setLoading] = useState(!_cache);
+  const [loading, setLoading] = useState(enabled && !_cache);
   useEffect(() => {
     let alive = true;
+    if (!enabled) return;
     if (_cache) {
       setModules(_cache);
       setLoading(false);
@@ -148,7 +149,7 @@ export function useC1(): { modules: C1Module[]; loading: boolean } {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [enabled]);
   return { modules, loading };
 }
 

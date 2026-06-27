@@ -176,6 +176,36 @@ export default function Settings() {
         </Row>
       </Card>
 
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Kurs Seviyesi</h2>
+      <Card className="mb-4">
+        <p className="mb-2 text-sm text-muted">
+          Hangi seviyeden çalışmak istersin? Seçtiğin seviye uygulamanın ana ekranını ve müfredatını belirler.
+          <b> A1 bitirmen gerekmez</b> — istersen doğrudan C1'e geçebilirsin.
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          {([
+            { v: 'A1', t: 'A1 — Sıfırdan', d: 'Temellerden başla' },
+            { v: 'C1', t: 'C1 — İleri', d: 'Üniversite & akademik' },
+          ] as const).map((o) => (
+            <button
+              key={o.v}
+              onClick={() => setSettings({ level: o.v })}
+              aria-pressed={settings.level === o.v}
+              className={cn(
+                'rounded-2xl border p-3 text-left transition-colors',
+                settings.level === o.v ? 'border-primary bg-primary-soft' : 'border-border bg-surface',
+              )}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-bold">{o.t}</span>
+                {settings.level === o.v && <Check size={16} className="text-primary" />}
+              </div>
+              <span className="text-xs text-muted">{o.d}</span>
+            </button>
+          ))}
+        </div>
+      </Card>
+
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Öğrenme</h2>
       <Card className="mb-4 divide-y divide-border py-0">
         <Row label="Günlük hedef" desc="dakika / gün">
