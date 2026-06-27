@@ -2,6 +2,7 @@ import type { Course, Module, VocabItem, Lesson, Exercise } from '@/types/conten
 import { EXTRA_VOCAB } from './vocab';
 import { getSongDictionaryItems } from './songs';
 import { C1_VOCABULARY } from './c1-vocabulary';
+import { isShortLearnablePair } from '@/lib/lessonVocabulary';
 import { foundations } from './foundations';
 import { m01 } from './modules/m01';
 import { m02 } from './modules/m02';
@@ -84,6 +85,11 @@ function addDictionaryEntry(
   out.push({ ...item, de, tr, moduleId, moduleTitle });
 }
 
+function addEducationDictionaryEntry(out: DictionaryEntry[], seen: Set<string>, item: VocabItem, moduleId: string, moduleTitle: string) {
+  if (!isShortLearnablePair(item.de)) return;
+  addDictionaryEntry(out, seen, item, moduleId, moduleTitle);
+}
+
 function addExerciseDictionaryEntries(
   out: DictionaryEntry[],
   seen: Set<string>,
@@ -93,7 +99,7 @@ function addExerciseDictionaryEntries(
 ) {
   if (exercise.kind === 'match') {
     for (const pair of exercise.pairs) {
-      addDictionaryEntry(out, seen, { de: pair.left, tr: pair.right }, moduleId, moduleTitle);
+      addEducationDictionaryEntry(out, seen, { de: pair.left, tr: pair.right }, moduleId, moduleTitle);
     }
     return;
   }
@@ -101,18 +107,18 @@ function addExerciseDictionaryEntries(
     if (exercise.direction === 'tr-de' && !/^["“”'`]/.test(exercise.prompt.trim())) return;
     const tr = cleanPromptTranslation(exercise.direction === 'tr-de' ? exercise.prompt : exercise.answer);
     const de = exercise.direction === 'tr-de' ? exercise.answer : exercise.prompt;
-    addDictionaryEntry(out, seen, { de, tr }, moduleId, moduleTitle);
+    addEducationDictionaryEntry(out, seen, { de, tr }, moduleId, moduleTitle);
     return;
   }
   if (exercise.kind === 'dialogue-complete') {
     for (const line of exercise.lines) {
-      if ('blank' in line) addDictionaryEntry(out, seen, { de: line.answer, tr: line.tr ?? cleanPromptTranslation(line.answer) }, moduleId, moduleTitle);
-      else addDictionaryEntry(out, seen, { de: line.de, tr: line.tr }, moduleId, moduleTitle);
+      if ('blank' in line) addEducationDictionaryEntry(out, seen, { de: line.answer, tr: line.tr ?? cleanPromptTranslation(line.answer) }, moduleId, moduleTitle);
+      else addEducationDictionaryEntry(out, seen, { de: line.de, tr: line.tr }, moduleId, moduleTitle);
     }
     return;
   }
   if (exercise.kind === 'dictation' && exercise.tr) {
-    addDictionaryEntry(out, seen, { de: exercise.audioText, tr: exercise.tr }, moduleId, moduleTitle);
+    addEducationDictionaryEntry(out, seen, { de: exercise.audioText, tr: exercise.tr }, moduleId, moduleTitle);
   }
 }
 
@@ -152,13 +158,22 @@ export function getDictionary(): DictionaryEntry[] {
     for (const lesson of module.lessons) {
       for (const block of lesson.blocks) {
         if (block.type === 'grammar') {
-          for (const example of block.examples) addDictionaryEntry(out, seen, { de: example.de, tr: example.tr }, module.id, sourceTitle);
+          for (const example of block.examples) addEducationDictionaryEntry(out, seen, { de: example.de, tr: example.tr }, module.id, sourceTitle);
+          for (const table of block.tables ?? []) {
+            const trIndex = table.headers.findIndex((h) => /türkçe/i.test(h));
+            const deIndex = trIndex === 0 ? 1 : 0;
+            if (trIndex >= 0) {
+              for (const row of table.rows) {
+                if (row[deIndex] && row[trIndex]) addEducationDictionaryEntry(out, seen, { de: row[deIndex], tr: row[trIndex] }, module.id, sourceTitle);
+              }
+            }
+          }
         } else if (block.type === 'dialogue') {
-          for (const line of block.lines) addDictionaryEntry(out, seen, { de: line.de, tr: line.tr }, module.id, sourceTitle);
+          for (const line of block.lines) addEducationDictionaryEntry(out, seen, { de: line.de, tr: line.tr }, module.id, sourceTitle);
         } else if (block.type === 'reading' && block.textTr) {
-          addDictionaryEntry(out, seen, { de: block.textDe, tr: block.textTr }, module.id, sourceTitle);
+          addEducationDictionaryEntry(out, seen, { de: block.textDe, tr: block.textTr }, module.id, sourceTitle);
         } else if (block.type === 'flashcards') {
-          for (const card of block.cards) addDictionaryEntry(out, seen, { de: card.back, tr: card.front }, module.id, sourceTitle);
+          for (const card of block.cards) addEducationDictionaryEntry(out, seen, { de: card.back, tr: card.front }, module.id, sourceTitle);
         } else if (block.type === 'exercise') {
           for (const exercise of block.items) addExerciseDictionaryEntries(out, seen, exercise, module.id, sourceTitle);
         }

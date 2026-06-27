@@ -21,6 +21,7 @@ import { useStore } from '@/store/useStore';
 import { cardFromVocabItem } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
+import { TappableText } from '@/components/ui/TappableText';
 import { safeVocabularyId } from '@/lib/vocabulary';
 
 function TranslationText({ children }: { children: string }) {
@@ -163,7 +164,7 @@ function TableView({ table }: { table: GrammarTable }) {
   );
 }
 
-export function GrammarBlockView({ block }: { block: GrammarBlock }) {
+export function GrammarBlockView({ block, source }: { block: GrammarBlock; source?: string }) {
   return (
     <section className="space-y-3">
       <h3 className="text-lg font-bold text-info">{block.title}</h3>
@@ -175,7 +176,7 @@ export function GrammarBlockView({ block }: { block: GrammarBlock }) {
             <div key={i} className="flex items-start gap-2">
               <SpeakButton text={ex.de} size={16} />
               <div>
-                <div className="font-medium">{ex.de}</div>
+                <div className="font-medium"><TappableText text={ex.de} source={source} /></div>
                 <TranslationText>{ex.tr}</TranslationText>
               </div>
             </div>
@@ -198,7 +199,7 @@ export function GrammarBlockView({ block }: { block: GrammarBlock }) {
   );
 }
 
-export function DialogueBlockView({ block }: { block: DialogueBlock }) {
+export function DialogueBlockView({ block, source }: { block: DialogueBlock; source?: string }) {
   return (
     <section className="space-y-2">
       <h3 className="flex items-center gap-2 text-lg font-bold">💬 Diyalog</h3>
@@ -218,7 +219,7 @@ export function DialogueBlockView({ block }: { block: DialogueBlock }) {
             <SpeakButton text={l.de} size={16} />
             <div className="min-w-0">
               <div className="text-xs font-bold uppercase tracking-wide text-primary">{l.speaker}</div>
-              <div className="font-medium">{l.de}</div>
+              <div className="font-medium"><TappableText text={l.de} source={source} /></div>
               <TranslationText>{l.tr}</TranslationText>
             </div>
           </div>
@@ -228,14 +229,14 @@ export function DialogueBlockView({ block }: { block: DialogueBlock }) {
   );
 }
 
-export function ReadingBlockView({ block }: { block: ReadingBlock }) {
+export function ReadingBlockView({ block, source }: { block: ReadingBlock; source?: string }) {
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold">📖 {block.title ?? 'Okuma'}</h3>
       <Card className="space-y-2">
         <div className="flex items-start gap-2">
           <SpeakButton text={block.textDe} size={16} />
-          <p className="font-medium leading-relaxed">{block.textDe}</p>
+          <p className="font-medium leading-relaxed"><TappableText text={block.textDe} source={source} /></p>
         </div>
         {block.textTr && <TranslationText>{block.textTr}</TranslationText>}
       </Card>

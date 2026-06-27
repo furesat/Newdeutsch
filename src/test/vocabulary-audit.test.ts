@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { getDictionary } from '@/content/course';
+import { getDictionary, COURSE, getLesson } from '@/content/course';
 import { isValidVocabularyItem, safeVocabularyId, vocabItemToVocabularyItem } from '@/lib/vocabulary';
+import { getLessonVocabularyItems, isShortLearnablePair } from '@/lib/lessonVocabulary';
 
 describe('static vocabulary audit', () => {
   it('dictionary vocabulary has stable ids, levels, and Turkish meanings', () => {
@@ -24,6 +25,55 @@ describe('static vocabulary audit', () => {
 
     expect(invalid).toEqual([]);
     expect([...duplicates]).toEqual([]);
+  });
+
+  it('lesson education vocabulary coverage includes short paired grammar table entries but not long sentences', () => {
+    const dictionary = getDictionary();
+    const byGerman = new Map(dictionary.map((entry) => [entry.de.toLowerCase(), entry]));
+
+    expect(byGerman.get('sehr gut!')?.tr).toBe('çok iyi');
+    expect(byGerman.get('wie geht es ihnen? – sehr gut, danke. und ihnen?')).toBeUndefined();
+    expect(isShortLearnablePair('Sehr gut!')).toBe(true);
+    expect(isShortLearnablePair('Wie geht es Ihnen? – Sehr gut, danke. Und Ihnen?')).toBe(false);
+  });
+
+  it('all explicit lesson vocab blocks have addable structured data', () => {
+    const missing: string[] = [];
+    let totalExplicitVocab = 0;
+    for (const module of COURSE.modules) {
+      for (const lesson of module.lessons) {
+        let count = 0;
+        for (const block of lesson.blocks) {
+          if (block.type !== 'vocab') continue;
+          count += block.items.length;
+          for (const item of block.items) {
+            const structured = vocabItemToVocabularyItem(item, {
+              id: safeVocabularyId('A1', module.id, item.de),
+              level: 'A1',
+              lessonId: lesson.id,
+              source: module.title,
+            });
+            if (!isValidVocabularyItem(structured)) missing.push(`${lesson.id}: ${item.de}`);
+          }
+        }
+        totalExplicitVocab += count;
+      }
+    }
+
+    expect(totalExplicitVocab).toBeGreaterThan(0);
+    expect(missing).toEqual([]);
+  });
+
+  it('builds a validated current-lesson vocabulary panel list from explicit and short paired items', () => {
+    const found = getLesson('m01-l1');
+    expect(found).toBeDefined();
+    const items = getLessonVocabularyItems(found!.module, found!.lesson);
+    const byGerman = new Map(items.map((item) => [item.german.toLowerCase(), item]));
+
+    expect(byGerman.get('hallo')?.turkish).toMatch(/merhaba/);
+    expect(byGerman.get('sehr gut!')?.turkish).toBe('çok iyi');
+    expect(byGerman.get('wie geht es ihnen? – sehr gut, danke. und ihnen?')).toBeUndefined();
+    expect(items.every(isValidVocabularyItem)).toBe(true);
   });
 
   it('rejects empty Turkish meanings and Turkish text as German vocabulary', () => {
