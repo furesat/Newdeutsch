@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Lock, Check } from 'lucide-react';
+import { Lock, Check, ArrowRight } from 'lucide-react';
 import { COURSE, moduleProgressPct } from '@/content/course';
 import { useStore } from '@/store/useStore';
 import { PageHeader } from '@/components/Layout';
@@ -13,6 +13,20 @@ export default function Curriculum() {
   return (
     <div className="pb-4">
       <PageHeader title="Müfredat" subtitle="14 modüllük A1 yolculuğu" />
+
+      {/* Seviye seçici: A1 (bu sayfa) / C1 */}
+      <div className="mb-3 flex gap-2 px-4">
+        <span className="flex-1 rounded-xl border border-primary bg-primary-soft px-3 py-2 text-center text-sm font-bold text-primary">
+          A1 Müfredatı
+        </span>
+        <Link
+          to="/c1"
+          className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-border bg-surface px-3 py-2 text-center text-sm font-bold text-muted hover:text-text"
+        >
+          C1 (İleri) <ArrowRight size={15} />
+        </Link>
+      </div>
+
       <div className="relative px-4">
         {/* vertical path line */}
         <div className="absolute bottom-6 left-[2.65rem] top-6 w-0.5 bg-border" aria-hidden />

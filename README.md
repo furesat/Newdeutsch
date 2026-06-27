@@ -19,6 +19,7 @@ Hedef kullanıcı: ana dili Türkçe, Avusturya'da yerleşmek ve üniversite oku
   - **Oynatıcı** — **çalma hızı** (0.5×–1.25×), **satır tekrarı** (bir dizeyi döngüye al), satır numarasına dokununca oradan dinleme.
   - **Kelimeler** — şarkıya özel kelime hazinesi; tek dokunuşla **SRS tekrar destesine ekleme** + favori.
   - **Alıştırma** — sözlerden üretilen **boşluk doldurma**, **kelime eşleştirme** ve **çeviri**; tamamlayınca **"şarkı bitirme" rozeti** + XP.
+- **🎓 C1 Almanca (İleri seviye)** — Müfredat ekranındaki **A1 / C1 seviye seçici** ile erişilir. 14 modüllük C1 müfredatı (`public/c1/modules.md` dosyasından çalışma zamanında okunur): her modül Lektion'lara bölünür (C1 kelime/Redemittel tabloları, dil bilgisi-strateji, diyalog, okuma, alıştırma) + modül testi. Almanca örneklerde 🔊 telaffuz, ders tamamlama (+XP), önceki/sonraki gezinme. İçeriği güncellemek için yalnızca `public/c1/modules.md` düzenlenir.
 - **Sözlük & Dil Bilgisi Referansı** — aranabilir kelime bankası (favoriler) ve A1 dil bilgisi referansı.
 - **Telaffuz** — Web Speech API ile her Almanca metin dinlenebilir; `de-AT` (Avusturya) sesi tercih edilir.
 - **PWA** — yüklenebilir, çevrimdışı çalışır; tüm ilerleme IndexedDB'de (Dexie) saklanır.

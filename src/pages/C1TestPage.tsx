@@ -1,0 +1,51 @@
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, Info } from 'lucide-react';
+import { useC1, findC1Module } from '@/content/c1';
+import { Card, Skeleton, EmptyState } from '@/components/ui/primitives';
+import { C1Markdown } from '@/components/ui/C1Markdown';
+
+export default function C1TestPage() {
+  const { moduleId = '' } = useParams();
+  const { modules, loading } = useC1();
+  const mod = findC1Module(modules, moduleId);
+
+  if (loading) {
+    return (
+      <div className="space-y-2 p-4 pt-6">
+        <Skeleton className="h-8 w-2/3" />
+        <Skeleton className="h-40 w-full" />
+      </div>
+    );
+  }
+
+  if (!mod || !mod.testMd) {
+    return (
+      <div className="p-4 pt-10">
+        <EmptyState icon="🔍" title="Test bulunamadı" desc="Bu modül için test mevcut değil." action={<Link to="/c1" className="btn-primary btn-md">C1'e dön</Link>} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="px-4 pb-8 pt-5">
+      <header className="mb-3 flex items-center gap-3">
+        <Link to={`/c1/module/${mod.id}`} aria-label="Geri" className="rounded-full p-1.5 text-muted hover:bg-surface-2">
+          <ArrowLeft size={22} />
+        </Link>
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">C1 · Modül {mod.num}</p>
+          <h1 className="text-xl font-extrabold leading-tight">Modül Testi</h1>
+        </div>
+      </header>
+
+      <div className="mb-3 flex items-start gap-2 rounded-xl border border-info/30 bg-info/10 p-3 text-xs text-info">
+        <Info size={15} className="mt-0.5 shrink-0" />
+        <span>Bu test öz-değerlendirme içindir: soruları yazılı/sözlü cevapla, sonra kendini puanla. (Toplam 100 puan)</span>
+      </div>
+
+      <Card className="p-4">
+        <C1Markdown text={mod.testMd} />
+      </Card>
+    </div>
+  );
+}

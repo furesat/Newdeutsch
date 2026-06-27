@@ -144,6 +144,19 @@ export default function Dashboard() {
         </Card>
       </Link>
 
+      <Link to="/c1" className="block">
+        <Card className="flex items-center gap-3 bg-gradient-to-br from-info/10 to-surface">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-info text-white">
+            <GraduationCap size={20} />
+          </div>
+          <div className="flex-1">
+            <p className="font-bold">🎓 C1 Almanca (İleri)</p>
+            <p className="text-xs text-muted">14 modüllük C1 müfredatı · üniversite & akademik</p>
+          </div>
+          <ArrowRight size={18} className="text-muted" />
+        </Card>
+      </Link>
+
       <Link to="/grammar" className="block">
         <Card className="flex items-center justify-between">
           <span className="font-semibold">📐 Dil Bilgisi Referansı</span>
