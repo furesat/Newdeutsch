@@ -1,0 +1,70 @@
+// Azure Speech (TTS) istemci tarafı: sesi /api/tts sunucu vekilinden MP3 olarak
+// çalar. Gizli anahtar istemcide bulunmaz. Azure ulaşılamazsa (yerel geliştirme,
+// yapılandırılmamış, çevrimdışı) çağıran taraf Web Speech API'ye düşer.
+
+// Doğal Almanca nöral sesler.
+const VOICES: Record<'de-AT' | 'de-DE', string> = {
+  'de-AT': 'de-AT-IngridNeural',
+  'de-DE': 'de-DE-KatjaNeural',
+};
+
+export function azureVoiceFor(accent: 'de-AT' | 'de-DE'): string {
+  return VOICES[accent] ?? VOICES['de-DE'];
+}
+
+export function azureTtsUrl(text: string, accent: 'de-AT' | 'de-DE', rate = 1): string {
+  const params = new URLSearchParams({ text, voice: azureVoiceFor(accent), rate: String(rate) });
+  return `/api/tts?${params.toString()}`;
+}
+
+// Azure'un kullanılabilirliği: null = bilinmiyor, true/false = denendi.
+let _available: boolean | null = null;
+let _current: HTMLAudioElement | null = null;
+
+export function azureKnownUnavailable(): boolean {
+  return _available === false;
+}
+
+export function stopAzure(): void {
+  if (_current) {
+    _current.pause();
+    _current = null;
+  }
+}
+
+/**
+ * Azure ile seslendir. Başarılıysa promise çözülür (ses çalmaya başlar),
+ * başarısızsa reddedilir → çağıran Web Speech'e düşmeli.
+ */
+export function speakAzure(
+  text: string,
+  opts: { accent?: 'de-AT' | 'de-DE'; rate?: number; onEnd?: () => void } = {},
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (typeof window === 'undefined' || !text) return reject(new Error('no-window'));
+    const accent = opts.accent ?? 'de-AT';
+    const url = azureTtsUrl(text, accent, opts.rate ?? 1);
+    stopAzure();
+    const audio = new Audio(url);
+    _current = audio;
+    let started = false;
+    audio.onplaying = () => {
+      started = true;
+      _available = true;
+      resolve();
+    };
+    audio.onended = () => {
+      if (_current === audio) _current = null;
+      opts.onEnd?.();
+    };
+    audio.onerror = () => {
+      _available = false;
+      if (_current === audio) _current = null;
+      if (!started) reject(new Error('azure-failed'));
+    };
+    audio.play().catch(() => {
+      _available = false;
+      if (!started) reject(new Error('azure-blocked'));
+    });
+  });
+}

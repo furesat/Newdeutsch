@@ -1,4 +1,12 @@
-// Web Speech API ile Almanca telaffuz (TTS) ve opsiyonel konuşma tanıma.
+// Almanca telaffuz (TTS): önce Azure Speech (doğal nöral ses, /api/tts vekili),
+// olmazsa Web Speech API'ye düşer. Ayrıca opsiyonel konuşma tanıma.
+import { speakAzure, stopAzure, azureKnownUnavailable } from './azureSpeech';
+
+// Azure tercihi (Ayarlar'dan açılıp kapanır; varsayılan açık).
+let preferAzure = true;
+export function setAzureVoice(on: boolean): void {
+  preferAzure = on;
+}
 
 let voicesCache: SpeechSynthesisVoice[] = [];
 
@@ -35,7 +43,7 @@ export interface SpeakOpts {
   onEnd?: () => void;
 }
 
-export function speak(text: string, opts: SpeakOpts = {}): void {
+function speakWeb(text: string, opts: SpeakOpts = {}): void {
   if (!ttsSupported() || !text) {
     opts.onEnd?.();
     return;
@@ -53,7 +61,24 @@ export function speak(text: string, opts: SpeakOpts = {}): void {
   synth.speak(u);
 }
 
+export function speak(text: string, opts: SpeakOpts = {}): void {
+  if (!text) {
+    opts.onEnd?.();
+    return;
+  }
+  if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
+  // Azure tercih ediliyorsa ve daha önce başarısız olmadıysa önce onu dene.
+  if (preferAzure && !azureKnownUnavailable()) {
+    speakAzure(text, { accent: opts.accent ?? 'de-AT', rate: opts.rate ?? 0.9, onEnd: opts.onEnd }).catch(() =>
+      speakWeb(text, opts),
+    );
+    return;
+  }
+  speakWeb(text, opts);
+}
+
 export function stopSpeaking(): void {
+  stopAzure();
   if (ttsSupported()) window.speechSynthesis.cancel();
 }
 

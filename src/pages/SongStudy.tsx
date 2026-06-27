@@ -217,7 +217,7 @@ function LyricsTab({
   const [gloss, setGloss] = useState<{ de: string; tr: string } | null>(null);
   const songGlossary = useMemo(() => getSongGlossary(song), [song]);
   const favorites = useStore((s) => s.settings.favorites);
-  const toggleFavorite = useStore((s) => s.toggleFavorite);
+  const saveWord = useStore((s) => s.saveWord);
   const rowRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   const [syncing, setSyncing] = useState(false);
@@ -370,7 +370,8 @@ function LyricsTab({
               favorites={favorites}
               onWord={setGloss}
               onAddWord={(de) => {
-                if (!favorites.includes(de)) toggleFavorite(de);
+                const key = de.toLowerCase().replace(/[^a-zäöüß]/gi, '');
+                saveWord({ de, tr: songGlossary[key] ?? songGlossary[de.toLowerCase()], source: `Şarkı: ${song.title}` });
               }}
               micOk={micOk}
               translation={showTranslations ? translations[li] : undefined}
