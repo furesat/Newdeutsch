@@ -218,3 +218,17 @@
   * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
   * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
   * Remaining next steps: Optional reviewed static id/level/type enrichment for A1/song content; optional cleanup of remaining React Router future flag and async `act(...)` warnings.
+
+* 2026-06-27 — Vocabulary coverage phase 1 connected paired education text.
+  * Files changed: `src/content/course.ts`, `src/features/lesson/blocks.tsx`, `src/pages/LessonPage.tsx`, `src/components/ui/TappableText.tsx`, `src/test/vocabulary-audit.test.ts`, `VOCABULARY_COVERAGE_REPORT.md`, `.ai/CONTINUATION.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, link structure, or indexable page was added.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Continue reviewed extraction for C1 markdown prose, A1 grammar explanations/pitfalls, speaking phrases, and song lyric vocabulary beyond existing structured glossary data.
+
+* 2026-06-27 — Corrected vocabulary coverage phase 1 and added lesson vocabulary panel.
+  * Files changed: `src/lib/lessonVocabulary.ts`, `src/content/course.ts`, `src/components/ui/TappableText.tsx`, `src/pages/LessonPage.tsx`, `src/test/vocabulary-audit.test.ts`, `VOCABULARY_COVERAGE_REPORT.md`, `.ai/CONTINUATION.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, link structure, or indexable page was added.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Continue reviewed extraction for C1 markdown prose and other unstructured content; keep long full sentences out of vocabulary unless deliberately reviewed as fixed phrases.

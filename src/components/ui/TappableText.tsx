@@ -4,6 +4,7 @@ import { getDictionary } from '@/content/course';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { safeVocabularyId } from '@/lib/vocabulary';
+import { isShortLearnablePair } from '@/lib/lessonVocabulary';
 
 // Almanca metinde yapılandırılmış sözlükteki kelime/ifadeleri dokunulabilir yapar:
 // tıkla / sağ tıkla → kelime menüsü (Dinle · Kopyala · Hazneye Ekle).
@@ -55,7 +56,7 @@ function dictIndex(): DictionaryIndex {
         example: d.example,
         words: canonicalWords,
       };
-      if (canonicalWords.length > 1) index.phrases.push(hit);
+      if (canonicalWords.length > 1 && isShortLearnablePair(d.de)) index.phrases.push(hit);
       addHit(index, d.de.trim().toLowerCase(), hit);
       addHit(index, d.de.replace(/^(der|die|das)\s/, '').trim().toLowerCase(), hit);
     }
@@ -139,6 +140,7 @@ export function TappableText({
     const key = keyOf(w);
     const hit = dictLookup(key);
     const tr = (glossary && glossary[key]) || hit?.tr;
+    if (!tr?.trim()) return;
     setMenu({
       id: hit?.id,
       de: hit?.de ?? w,
@@ -193,6 +195,11 @@ export function TappableText({
     const key = keyOf(w);
     const hit = dictLookup(key);
     const known = !!((glossary && glossary[key]) || hit);
+    if (!known) {
+      nodes.push(<span key={i}>{tok}</span>);
+      i++;
+      continue;
+    }
     const saved = isSaved(hit?.de ?? w);
     nodes.push(
       <button
