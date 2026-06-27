@@ -647,7 +647,7 @@ function VocabTab({ song }: { song: Song }) {
   function addToDeck() {
     const cards = songWords.map((v) =>
       newCard({
-        id: safeVocabularyId(song.level, `song:${song.id}`, v.de),
+        id: safeVocabularyId(song.level, song.id, v.de),
         front: v.tr,
         back: v.de,
         pron: v.pron,
@@ -678,7 +678,8 @@ function VocabTab({ song }: { song: Song }) {
 
       <ul className="space-y-2">
         {songWords.map((v) => {
-          const fav = favorites.some((f) => normalizeSongWord(f) === normalizeSongWord(v.de));
+          const matchedFav = favorites.find((f) => normalizeSongWord(f) === normalizeSongWord(v.de));
+          const fav = !!matchedFav;
           return (
             <Card key={v.de} className="flex items-center gap-3 p-3">
               <SpeakButton text={v.example?.de ?? v.de} />
@@ -694,7 +695,7 @@ function VocabTab({ song }: { song: Song }) {
               <button
                 type="button"
                 aria-label={fav ? 'Favoriden çıkar' : 'Favoriye ekle'}
-                onClick={() => fav ? removeWord(v.de) : saveToVocabulary({ id: safeVocabularyId(song.level, song.id, v.de), de: v.de, tr: v.tr, pron: v.pron, article: v.article, source: `Şarkı: ${song.title}`, level: song.level, example: v.example })}
+                onClick={() => fav && matchedFav ? removeWord(matchedFav) : saveToVocabulary({ id: safeVocabularyId(song.level, song.id, v.de), de: v.de, tr: v.tr, pron: v.pron, article: v.article, source: `Şarkı: ${song.title}`, level: song.level, example: v.example })}
                 className={cn('p-1', fav ? 'text-warn' : 'text-muted')}
               >
                 <Star size={18} fill={fav ? 'currentColor' : 'none'} />
