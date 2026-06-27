@@ -1,32 +1,108 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpenCheck, Layers, Search, Star, RotateCcw, Trash2 } from 'lucide-react';
+import { BookOpenCheck, Layers, Search, RotateCcw, Trash2, Filter, X } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, EmptyState } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { useStore } from '@/store/useStore';
 import { normalizeLoose } from '@/lib/answer';
 import { articleColor, cn } from '@/lib/utils';
+import type { SavedWord } from '@/types/progress';
+
+const SOURCE_FILTERS = [
+  { key: '', label: 'Tümü' },
+  { key: 'Sözlük', label: 'Sözlük' },
+  { key: 'C1', label: 'C1 Dersi' },
+  { key: 'Şarkı', label: 'Şarkı' },
+  { key: 'A1', label: 'A1 Dersi' },
+] as const;
+
+const LEVEL_COLORS: Record<string, string> = {
+  A1: 'bg-teal/15 text-teal',
+  A2: 'bg-info/15 text-info',
+  B1: 'bg-primary/15 text-primary',
+  B2: 'bg-warn/15 text-warn',
+  C1: 'bg-die/15 text-die',
+};
+
+function WordCard({ w, onRemove }: { w: SavedWord; onRemove: () => void }) {
+  return (
+    <Card className="flex items-start gap-3 p-3">
+      <SpeakButton text={w.de} />
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          {w.article && (
+            <span className={cn('text-sm font-bold', articleColor(w.article))}>{w.article}</span>
+          )}
+          <span className="font-semibold">{w.de.replace(/^(der|die|das)\s/, '')}</span>
+          {w.pron && <span className="text-xs text-muted">[{w.pron}]</span>}
+        </div>
+        {w.tr && <div className="text-sm text-muted">{w.tr}</div>}
+        {w.example && (
+          <div className="mt-1.5 rounded-xl bg-surface-2 px-2.5 py-1.5 text-xs">
+            <span className="font-medium">{w.example.de}</span>
+            {w.example.tr && <span className="ml-1 text-muted">— {w.example.tr}</span>}
+          </div>
+        )}
+        <div className="mt-1.5 flex flex-wrap gap-1.5">
+          {w.level && (
+            <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-bold', LEVEL_COLORS[w.level] ?? 'bg-surface-2 text-muted')}>
+              {w.level}
+            </span>
+          )}
+          {w.wordType && (
+            <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] text-muted">
+              {w.wordType}
+            </span>
+          )}
+          {w.source && (
+            <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] text-muted">
+              {w.source}
+            </span>
+          )}
+        </div>
+      </div>
+      <button
+        type="button"
+        aria-label="Hazneden çıkar"
+        onClick={onRemove}
+        className="p-1 text-muted hover:text-danger"
+      >
+        <Trash2 size={16} />
+      </button>
+    </Card>
+  );
+}
 
 export default function Vocabulary() {
   const savedWords = useStore((s) => s.settings.savedWords);
   const removeWord = useStore((s) => s.removeWord);
 
-  // En yeni eklenen en üstte.
   const words = useMemo(() => [...savedWords].sort((a, b) => b.addedAt - a.addedAt), [savedWords]);
 
   const [q, setQ] = useState('');
   const [mode, setMode] = useState<'list' | 'cards'>('list');
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [sourceFilter, setSourceFilter] = useState('');
+  const [showFilters, setShowFilters] = useState(false);
 
   const filtered = useMemo(() => {
+    let list = words;
+    if (sourceFilter) {
+      list = list.filter((w) => w.source?.includes(sourceFilter));
+    }
     const nq = normalizeLoose(q);
-    if (!nq) return words;
-    return words.filter((w) => normalizeLoose(w.de).includes(nq) || (w.tr && normalizeLoose(w.tr).includes(nq)));
-  }, [q, words]);
+    if (!nq) return list;
+    return list.filter(
+      (w) =>
+        normalizeLoose(w.de).includes(nq) ||
+        (w.tr && normalizeLoose(w.tr).includes(nq)) ||
+        (w.example?.de && normalizeLoose(w.example.de).includes(nq)),
+    );
+  }, [q, words, sourceFilter]);
 
-  const cardWords = q ? filtered : words;
+  const cardWords = filtered;
   const current = cardWords.length ? cardWords[Math.min(idx, cardWords.length - 1)] : undefined;
 
   function nextCard() {
@@ -34,6 +110,8 @@ export default function Vocabulary() {
     setFlipped(false);
     setIdx((i) => (i + 1) % cardWords.length);
   }
+
+  const hasActiveFilter = !!sourceFilter || !!q;
 
   return (
     <div className="px-4 pb-4 pt-5">
@@ -43,21 +121,57 @@ export default function Vocabulary() {
         right={<BookOpenCheck className="text-primary" />}
       />
 
+      {/* Search + filter bar */}
       <div className="sticky top-0 z-10 -mx-4 space-y-2 bg-bg/95 px-4 pb-2 pt-1 backdrop-blur">
-        <div className="relative">
-          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-          <input
-            value={q}
-            onChange={(e) => {
-              setQ(e.target.value);
-              setIdx(0);
-              setFlipped(false);
-            }}
-            placeholder="Kaydedilen kelimelerde ara…"
-            className="input pl-10"
-            aria-label="Kelime haznesinde ara"
-          />
+        <div className="flex gap-2">
+          <div className="relative flex-1">
+            <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+            <input
+              value={q}
+              onChange={(e) => { setQ(e.target.value); setIdx(0); setFlipped(false); }}
+              placeholder="Ara…"
+              className="input pl-10"
+              aria-label="Kelime haznesinde ara"
+            />
+            {q && (
+              <button type="button" onClick={() => setQ('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted">
+                <X size={16} />
+              </button>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowFilters((v) => !v)}
+            aria-label="Filtreler"
+            className={cn(
+              'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors',
+              hasActiveFilter ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface text-muted',
+            )}
+          >
+            <Filter size={18} />
+          </button>
         </div>
+
+        {showFilters && (
+          <div className="flex flex-wrap gap-1.5">
+            {SOURCE_FILTERS.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                onClick={() => { setSourceFilter(f.key); setIdx(0); }}
+                className={cn(
+                  'rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
+                  sourceFilter === f.key
+                    ? 'border-primary bg-primary-soft text-primary'
+                    : 'border-border bg-surface text-muted',
+                )}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
@@ -81,7 +195,7 @@ export default function Vocabulary() {
           <EmptyState
             icon="⭐"
             title="Kelime haznen boş"
-            desc="Sözlükte, derslerde, C1'de veya şarkı sözlerinde herhangi bir Almanca kelimeye dokun → menüden 'Hazneye Ekle'. Tüm eklediğin kelimeler burada toplanır."
+            desc="Sözlükte, derslerde, C1'de veya şarkı sözlerinde herhangi bir Almanca kelimeye dokun → 'Hazneye Ekle'. Tüm eklediğin kelimeler burada toplanır."
             action={<Link to="/dictionary" className="btn-primary btn-md">Sözlüğe git</Link>}
           />
         </div>
@@ -95,20 +209,35 @@ export default function Vocabulary() {
                 className="relative mx-auto h-72 w-full max-w-sm [perspective:1200px]"
                 aria-label="Kelime kartını çevir"
               >
-                <div className={cn('relative h-full w-full rounded-3xl transition-transform duration-500 [transform-style:preserve-3d]', flipped && '[transform:rotateY(180deg)]')}>
+                <div
+                  className={cn(
+                    'relative h-full w-full rounded-3xl transition-transform duration-500 [transform-style:preserve-3d]',
+                    flipped && '[transform:rotateY(180deg)]',
+                  )}
+                >
                   <Card className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center [backface-visibility:hidden]">
                     <span className="text-xs font-semibold uppercase tracking-wide text-muted">Türkçe anlam</span>
                     <span className="text-3xl font-extrabold">{current.tr ?? '—'}</span>
-                    <span className="mt-2 flex items-center gap-1 text-xs text-muted"><RotateCcw size={13} /> Almancasını görmek için dokun</span>
+                    <span className="mt-2 flex items-center gap-1 text-xs text-muted">
+                      <RotateCcw size={13} /> Almancasını görmek için dokun
+                    </span>
                   </Card>
                   <Card className="absolute inset-0 flex flex-col items-center justify-center gap-3 border-primary/40 bg-primary-soft p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
                     <span className="text-xs font-semibold uppercase tracking-wide text-primary">Almanca</span>
                     <div className="flex items-baseline gap-2">
-                      {current.article && <span className={cn('text-lg font-bold', articleColor(current.article))}>{current.article}</span>}
+                      {current.article && (
+                        <span className={cn('text-lg font-bold', articleColor(current.article))}>{current.article}</span>
+                      )}
                       <span className="text-3xl font-extrabold">{current.de.replace(/^(der|die|das)\s/, '')}</span>
                     </div>
                     {current.pron && <span className="text-sm text-muted">[{current.pron}]</span>}
                     <SpeakButton text={current.de} size={28} />
+                    {current.example && (
+                      <p className="mt-1 text-xs text-muted leading-relaxed">
+                        {current.example.de}
+                        {current.example.tr && <> — {current.example.tr}</>}
+                      </p>
+                    )}
                   </Card>
                 </div>
               </button>
@@ -123,33 +252,27 @@ export default function Vocabulary() {
           )}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="mt-6"><EmptyState icon="🔍" title="Sonuç yok" desc="Farklı bir kelime ara." /></div>
+        <div className="mt-6">
+          <EmptyState icon="🔍" title="Sonuç yok" desc="Farklı bir kelime ara veya filtre kaldır." />
+        </div>
       ) : (
         <ul className="mt-3 space-y-2">
           {filtered.map((w) => (
-            <Card key={w.de} className="flex items-start gap-3 p-3">
-              <SpeakButton text={w.de} />
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline gap-x-2">
-                  {w.article && <span className={cn('text-sm font-bold', articleColor(w.article))}>{w.article}</span>}
-                  <span className="font-semibold">{w.de.replace(/^(der|die|das)\s/, '')}</span>
-                  {w.pron && <span className="text-xs text-muted">[{w.pron}]</span>}
-                </div>
-                {w.tr && <div className="text-sm text-muted">{w.tr}</div>}
-                {w.source && <div className="mt-0.5 text-[11px] text-muted/80">Kaynak: {w.source}</div>}
-              </div>
-              <button type="button" aria-label="Hazneden çıkar" onClick={() => removeWord(w.de)} className="p-1 text-muted hover:text-danger">
-                <Trash2 size={16} />
-              </button>
-            </Card>
+            <li key={w.de}>
+              <WordCard w={w} onRemove={() => removeWord(w.de)} />
+            </li>
           ))}
         </ul>
       )}
 
-      <div className="mt-4 rounded-2xl border border-info/30 bg-info/10 p-3 text-sm text-info">
-        <div className="mb-1 flex items-center gap-2 font-bold"><Layers size={16} /> İpucu</div>
-        Herhangi bir Almanca kelimeye dokun (veya uzun bas / sağ tıkla) → menüden <Star size={13} className="-mt-0.5 inline" /> <b>Hazneye Ekle</b>. C1 derslerindeki, şarkılardaki ve sözlükteki tüm kelimeler buraya eklenebilir.
-      </div>
+      {words.length > 0 && (
+        <div className="mt-4 rounded-2xl border border-info/30 bg-info/10 p-3 text-sm text-info">
+          <div className="mb-1 flex items-center gap-2 font-bold">
+            <Layers size={16} /> Ezber İpucu
+          </div>
+          Kelime kartı modunda Türkçeden Almancayı hatırla, sonra sesi dinle ve örnek cümleyi yüksek sesle tekrarla.
+        </div>
+      )}
     </div>
   );
 }

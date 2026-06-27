@@ -35,6 +35,7 @@ interface StoreState {
   toggleFavorite: (de: string) => void;
   saveWord: (w: Omit<SavedWord, 'addedAt'> & { addedAt?: number }) => void;
   removeWord: (de: string) => void;
+  setLessonNote: (lessonId: string, note: string) => void;
   toggleCanDo: (id: string, total: number) => void;
   finishOnboarding: (dailyGoalMinutes: number) => void;
   clearCelebrations: () => void;
@@ -175,10 +176,13 @@ export const useStore = create<StoreState>((set, get) => ({
   recordQuiz: (quizId, score) => {
     const { progress } = get();
     const best = Math.max(progress.quizScores[quizId] ?? 0, score);
+    const prevBest = progress.quizScores[quizId] ?? 0;
+    const isPerfect = score === 100 && prevBest < 100; // count only first perfect
     const next: Progress = {
       ...progress,
       quizScores: { ...progress.quizScores, [quizId]: best },
       xp: progress.xp + 30,
+      perfectQuizCount: (progress.perfectQuizCount ?? 0) + (isPerfect ? 1 : 0),
     };
     // Unlock next module if this is a passing module test
     const mod = COURSE.modules.find((m) => m.test.id === quizId);
@@ -227,19 +231,27 @@ export const useStore = create<StoreState>((set, get) => ({
   saveWord: (w) => {
     const key = wordKey(w.de);
     if (!key) return;
-    const { settings } = get();
+    const { settings, progress } = get();
     const exists = settings.savedWords.some((s) => wordKey(s.de) === key);
     const savedWords = exists
       ? settings.savedWords.map((s) =>
           wordKey(s.de) === key
-            ? { ...s, tr: w.tr ?? s.tr, pron: w.pron ?? s.pron, article: w.article ?? s.article, source: w.source ?? s.source }
+            ? { ...s, tr: w.tr ?? s.tr, pron: w.pron ?? s.pron, article: w.article ?? s.article, source: w.source ?? s.source, example: w.example ?? s.example }
             : s,
         )
       : [...settings.savedWords, { ...w, addedAt: w.addedAt ?? Date.now() }];
     const favorites = settings.favorites.some((f) => wordKey(f) === key) ? settings.favorites : [...settings.favorites, w.de];
-    const next = { ...settings, savedWords, favorites };
-    set({ settings: next });
-    persistSettings(next);
+    const nextSettings = { ...settings, savedWords, favorites };
+    set({ settings: nextSettings });
+    persistSettings(nextSettings);
+    // Track savedWordsCount in progress for badge checks.
+    if (!exists) {
+      const nextProgress: Progress = { ...progress, savedWordsCount: (progress.savedWordsCount ?? 0) + 1 };
+      const earned = newlyEarned(nextProgress);
+      nextProgress.achievements = [...nextProgress.achievements, ...earned];
+      set((s) => ({ progress: nextProgress, celebrations: [...s.celebrations, ...earned] }));
+      persist(nextProgress);
+    }
   },
 
   removeWord: (de) => {
@@ -264,6 +276,21 @@ export const useStore = create<StoreState>((set, get) => ({
     }
     const e = getDictionary().find((d) => d.de === de || wordKey(d.de) === key);
     get().saveWord({ de, tr: e?.tr, pron: e?.pron, article: e?.article, source: e?.moduleTitle ?? 'Sözlük' });
+  },
+
+  setLessonNote: (lessonId, note) => {
+    const { progress } = get();
+    const lessonNotes = { ...(progress.lessonNotes ?? {}), [lessonId]: note };
+    const next = { ...progress, lessonNotes };
+    set({ progress: next });
+    persist(next);
+    // Check note-first badge
+    const earned = newlyEarned(next).filter((id) => !progress.achievements.includes(id));
+    if (earned.length) {
+      next.achievements = [...next.achievements, ...earned];
+      set((s) => ({ progress: next, celebrations: [...s.celebrations, ...earned] }));
+      persist(next);
+    }
   },
 
   toggleCanDo: (id, total) => {
