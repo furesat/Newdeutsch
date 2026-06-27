@@ -28,6 +28,13 @@ Newdeutsch / DeutschWeg A1, Türkçe açıklamalı Almanca öğrenme uygulaması
   4. `public/songs/translate` içine şarkı slug’ı için satır sayısı söz satırlarıyla eşleşen Türkçe çeviri dizisini ekle.
   5. `src/test/songs.test.tsx` bütünlüğüyle çeviri/söz sayısını kontrol et.
 
+## C1 Modül İçeriği
+- Tam C1 müfredatı `public/c1/modules.md` (modül bankası) ve `public/c1/reference.md` (gramer referansı) dosyalarındadır; kaynak koda gömülmez.
+- `src/content/c1.ts` bu markdown'ı çalışma zamanında okuyup ayrıştırır: `# 🎓 MODÜL N — Başlık`, `## 📗 Lektion N.M — Başlık`, `## 📝 MODÜL N TESTİ`. EK/şablon (`# 🧩 ...`) bölümleri modül sayılmaz.
+- Render: `src/components/ui/C1Markdown.tsx` (tablolar, alıntı/diyalog, listeler; Almanca örneklerde TTS).
+- Sayfalar: `C1Curriculum`, `C1ModulePage`, `C1LessonPage`, `C1TestPage`. Giriş: Müfredat ekranındaki A1/C1 seviye seçici + Ana Sayfa kartı.
+- Yeni C1 içeriği: yalnızca `public/c1/modules.md` düzenlenir; uygulama otomatik yansıtır.
+
 ## Kod Stili
 - TypeScript ve React fonksiyonel bileşenleri kullanılır.
 - Import etrafına try/catch koyma.

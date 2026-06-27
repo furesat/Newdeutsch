@@ -19,6 +19,10 @@ const Vocabulary = lazy(() => import('@/pages/Vocabulary'));
 const Grammar = lazy(() => import('@/pages/Grammar'));
 const MusicLibrary = lazy(() => import('@/pages/Music'));
 const SongStudy = lazy(() => import('@/pages/SongStudy'));
+const C1Curriculum = lazy(() => import('@/pages/C1Curriculum'));
+const C1ModulePage = lazy(() => import('@/pages/C1ModulePage'));
+const C1LessonPage = lazy(() => import('@/pages/C1LessonPage'));
+const C1TestPage = lazy(() => import('@/pages/C1TestPage'));
 const Profile = lazy(() => import('@/pages/Profile'));
 const Settings = lazy(() => import('@/pages/Settings'));
 
@@ -111,6 +115,10 @@ export default function App() {
             <Route path="/grammar" element={<Grammar />} />
             <Route path="/music" element={<MusicLibrary />} />
             <Route path="/music/:id" element={<SongStudy />} />
+            <Route path="/c1" element={<C1Curriculum />} />
+            <Route path="/c1/module/:moduleId" element={<C1ModulePage />} />
+            <Route path="/c1/lesson/:lessonId" element={<C1LessonPage />} />
+            <Route path="/c1/test/:moduleId" element={<C1TestPage />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
