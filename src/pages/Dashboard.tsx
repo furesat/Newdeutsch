@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Flame, Zap, RefreshCw, GraduationCap, BookOpen, ArrowRight, Play } from 'lucide-react';
+import { Flame, Zap, RefreshCw, GraduationCap, BookOpen, ArrowRight, Play, Music } from 'lucide-react';
 import { COURSE, getDictionary } from '@/content/course';
 import { useStore } from '@/store/useStore';
 import { Card, ProgressRing, Chip } from '@/components/ui/primitives';
@@ -130,6 +130,19 @@ export default function Dashboard() {
           <Link to="/dictionary" className="text-xs font-semibold text-primary">Sözlük →</Link>
         </Card>
       </section>
+
+      <Link to="/music" className="block">
+        <Card className="flex items-center gap-3 bg-gradient-to-br from-primary/10 to-surface">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-white">
+            <Music size={20} />
+          </div>
+          <div className="flex-1">
+            <p className="font-bold">🎵 Müzik ile Almanca</p>
+            <p className="text-xs text-muted">Şarkı sözleriyle, anlamlarıyla öğren</p>
+          </div>
+          <ArrowRight size={18} className="text-muted" />
+        </Card>
+      </Link>
 
       <Link to="/grammar" className="block">
         <Card className="flex items-center justify-between">
