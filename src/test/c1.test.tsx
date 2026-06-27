@@ -1,11 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { parseC1 } from '@/content/c1';
 import { parseLessonSections } from '@/content/c1sections';
 import { C1Markdown } from '@/components/ui/C1Markdown';
 import C1Curriculum from '@/pages/C1Curriculum';
+import { TappableText } from '@/components/ui/TappableText';
 
 const md = readFileSync('public/c1/modules.md', 'utf8');
 
@@ -64,5 +65,23 @@ describe('C1 markdown etkileşimli kelime güvenliği', () => {
 | präzise | nüanslı | Die Formulierung ist präzise. = İfade nettir. |`} />);
     expect(screen.getByRole('button', { name: 'präzise' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'nüanslı' })).not.toBeInTheDocument();
+  });
+});
+
+describe('TappableText dictionary integration', () => {
+  it('C1 dictionary hits keep their structured id and C1 level in the word menu', () => {
+    render(<TappableText source="C1 · test" text="präzise" />);
+    fireEvent.click(screen.getByRole('button', { name: 'präzise' }));
+    expect(screen.getByText('C1')).toBeInTheDocument();
+    expect(screen.getByText('net, kesin')).toBeInTheDocument();
+  });
+
+  it('matches existing multi-word C1 dictionary phrases without making Turkish text tappable', () => {
+    render(<TappableText source="C1 · test" text="Das stimmt in gewissem Maße. Bu bir ölçüde doğru." />);
+    fireEvent.click(screen.getByRole('button', { name: 'in gewissem Maße.' }));
+    expect(screen.getByText('in gewissem Maße')).toBeInTheDocument();
+    expect(screen.getByText('bir ölçüde')).toBeInTheDocument();
+    expect(screen.getByText('C1')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'ölçüde' })).not.toBeInTheDocument();
   });
 });

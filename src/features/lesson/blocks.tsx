@@ -21,6 +21,7 @@ import { useStore } from '@/store/useStore';
 import { cardFromVocabItem } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
+import { safeVocabularyId } from '@/lib/vocabulary';
 
 function TranslationText({ children }: { children: string }) {
   const show = useStore((s) => s.settings.showTranslation);
@@ -51,7 +52,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
       return;
     }
     saveToVocabulary({
-      id: `vocab:A1:${moduleId}:${item.de}`,
+      id: safeVocabularyId('A1', moduleId, item.de),
       de: item.de,
       tr: item.tr,
       pron: item.pron,
@@ -74,7 +75,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
       {block.title && <h3 className="mb-2 flex items-center gap-2 text-lg font-bold">🟩 {block.title}</h3>}
       <ul className="space-y-2">
         {block.items.map((it) => {
-          const fav = favorites.includes(it.de);
+          const fav = favorites.some((f) => f.trim().toLowerCase() === it.de.trim().toLowerCase());
           return (
             <Card
               key={it.de}
@@ -129,7 +130,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
         word={menuWord}
         onClose={() => setMenuWord(null)}
         onAdd={(word) => {
-          saveWord(word.de, favorites.includes(word.de));
+          saveWord(word.de, favorites.some((f) => f.trim().toLowerCase() === word.de.trim().toLowerCase()));
           setMenuWord(null);
         }}
       />

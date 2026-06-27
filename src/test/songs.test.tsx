@@ -18,9 +18,10 @@ vi.mock('@/lib/db', () => ({
 
 import MusicLibrary from '@/pages/Music';
 import SongStudy from '@/pages/SongStudy';
-import { SONGS, getSong } from '@/content/songs';
+import { SONGS, getSong, getSongGlossary } from '@/content/songs';
 import { parseLyrics, lyricsForTitle, parseLyricTranslations } from '@/features/music/lyrics';
 import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
+import { buildSongGlossaryPhrases, matchSongGlossaryPhrase } from '@/features/music/glossary';
 
 describe('müzik içeriği bütünlüğü', () => {
   it('en az 8 şarkı vardır ve id’ler benzersizdir', () => {
@@ -140,6 +141,22 @@ describe('alıştırma üreteci', () => {
   it('pronScore kelime örtüşmesini puanlar', () => {
     expect(pronScore('ich warte seit wochen', 'Ich warte seit Wochen')).toBe(100);
     expect(pronScore('völlig falsch', 'Ich warte seit Wochen')).toBe(0);
+  });
+});
+
+
+
+describe('şarkı sözlüğü çok kelimeli ifade eşleştirme', () => {
+  it('mevcut song.vocab kaynaklı çok kelimeli ifadeyi tek eşleşme yapar', () => {
+    const song = getSong('mit-dir');
+    expect(song).toBeTruthy();
+    const glossary = getSongGlossary(song!);
+    const phrases = buildSongGlossaryPhrases(glossary);
+    const tokens = 'Ich bleibe für immer bei dir'.split(/(\s+)/);
+    const match = matchSongGlossaryPhrase(tokens, 4, phrases);
+
+    expect(match?.phrase).toMatchObject({ de: 'für immer', tr: 'sonsuza dek' });
+    expect(tokens.slice(4, match?.end).join('')).toBe('für immer');
   });
 });
 

@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { isValidSavedWord, safeVocabularyId } from '@/lib/vocabulary';
 
 export interface WordActionMenuState {
+  id?: string;
   de: string;
   tr?: string;
   pron?: string;
@@ -32,7 +33,7 @@ export function WordActionMenu({
   if (!word) return null;
 
   const canAdd = isValidSavedWord({
-    id: safeVocabularyId(word.level || 'A1', word.source, word.de),
+    id: word.id || safeVocabularyId(word.level || 'A1', word.source, word.de),
     de: word.de,
     tr: word.tr,
     level: word.level || 'A1',

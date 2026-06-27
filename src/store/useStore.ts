@@ -85,9 +85,10 @@ function migrateVocab(settings: Settings): Settings {
   const dict = getDictionary();
   const migrated: SavedWord[] = favorites.map((de) => {
     const e = dict.find((d) => d.de === de || wordKey(d.de) === wordKey(de));
-    return { id: safeVocabularyId('A1', e?.moduleId ?? e?.moduleTitle, de), de, tr: e?.tr, pron: e?.pron, article: e?.article, plural: e?.plural, source: e?.moduleTitle ?? 'Sözlük', level: 'A1', example: e?.example, status: e?.tr ? 'complete' : 'incomplete', addedAt: 0 };
+    const level = e?.level ?? 'A1';
+    return { id: e?.id ?? safeVocabularyId(level, e?.moduleId ?? e?.moduleTitle, de), de: e?.de ?? de, tr: e?.tr, pron: e?.pron, article: e?.article, plural: e?.plural, source: e?.moduleTitle ?? 'Sözlük', level, example: e?.example, status: e?.tr ? 'complete' : 'incomplete', addedAt: 0 };
   });
-  return { ...settings, savedWords: migrated.filter(isValidSavedWord), favorites: favorites.filter((de) => migrated.some((w) => isValidSavedWord(w) && wordKey(w.de) === wordKey(de))) };
+  return { ...settings, savedWords: migrated.filter(isValidSavedWord), favorites };
 }
 
 export const useStore = create<StoreState>((set, get) => ({
@@ -288,7 +289,8 @@ export const useStore = create<StoreState>((set, get) => ({
     }
     const e = getDictionary().find((d) => d.de === de || wordKey(d.de) === key);
     if (!e?.tr) return;
-    get().saveWord({ id: safeVocabularyId('A1', e.moduleId, e.de), de: e.de, tr: e.tr, pron: e.pron, article: e.article, plural: e.plural, source: e.moduleTitle ?? 'Sözlük', level: 'A1', example: e.example });
+    const level = e.level ?? 'A1';
+    get().saveWord({ id: e.id ?? safeVocabularyId(level, e.moduleId, e.de), de: e.de, tr: e.tr, pron: e.pron, article: e.article, plural: e.plural, source: e.moduleTitle ?? 'Sözlük', level, example: e.example });
   },
 
   setLessonNote: (lessonId, note) => {
