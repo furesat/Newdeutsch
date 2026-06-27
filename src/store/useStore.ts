@@ -290,7 +290,7 @@ export const useStore = create<StoreState>((set, get) => ({
     const e = getDictionary().find((d) => d.de === de || wordKey(d.de) === key);
     if (!e?.tr) return;
     const level = e.level ?? 'A1';
-    get().saveWord({ id: e.id ?? safeVocabularyId(level, e.moduleId, e.de), de: e.de, tr: e.tr, pron: e.pron, article: e.article, plural: e.plural, source: e.moduleTitle ?? 'Sözlük', level, example: e.example });
+    get().saveWord({ id: e.id ?? safeVocabularyId(level, e.moduleId ?? e.moduleTitle, e.de), de: e.de, tr: e.tr, pron: e.pron, article: e.article, plural: e.plural, source: e.moduleTitle ?? 'Sözlük', level, example: e.example });
   },
 
   setLessonNote: (lessonId, note) => {

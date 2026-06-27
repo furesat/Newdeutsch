@@ -135,6 +135,13 @@
 
 ## Recent Changes
 
+* 2026-06-27 — Applied Gemini Code Assist vocabulary consistency follow-ups.
+  * Files changed: `src/pages/SongStudy.tsx`, `src/store/useStore.ts`, `.ai/CONTINUATION.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, link structure, or indexable content route was added.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Optional reviewed static id/level/type enrichment for A1/song content; optional cleanup of remaining React Router future flag and async `act(...)` warnings.
+
 * 2026-06-27 — Fixed vocabulary saving so only structured German words with Turkish meanings are accepted.
   * Files changed: `src/lib/vocabulary.ts`, `src/types/progress.ts`, `src/store/useStore.ts`, `src/components/WordActionMenu.tsx`, `src/components/ui/TappableText.tsx`, `src/features/lesson/blocks.tsx`, `src/pages/Dictionary.tsx`, `src/pages/SongStudy.tsx`, `src/pages/Vocabulary.tsx`, `src/lib/cards.ts`, `src/test/vocab-store.test.ts`, `AGENTS.md`.
   * SEO changes: No public route or metadata change.
