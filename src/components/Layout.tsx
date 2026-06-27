@@ -1,19 +1,22 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import { Home, Map, RefreshCw, GraduationCap, User } from 'lucide-react';
+import { Home, Map, Music, RefreshCw, GraduationCap, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Celebration } from './Celebration';
 
 const TABS = [
   { to: '/', label: 'Ana Sayfa', icon: Home, end: true },
   { to: '/curriculum', label: 'Müfredat', icon: Map, end: false },
+  { to: '/music', label: 'Müzik', icon: Music, end: false },
   { to: '/review', label: 'Tekrar', icon: RefreshCw, end: false },
   { to: '/exam', label: 'Sınav', icon: GraduationCap, end: false },
   { to: '/profile', label: 'Profil', icon: User, end: false },
 ];
 
 // Routes where the bottom nav is hidden (immersive flows).
-const HIDE_NAV = [/^\/lesson\//, /^\/onboarding/];
+// `/music/<id>` (şarkı çalışma ekranı) kendi alt oynatıcısına sahip → gizle;
+// `/music` (liste) navigasyonu gösterir.
+const HIDE_NAV = [/^\/lesson\//, /^\/onboarding/, /^\/music\/.+/];
 
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -33,15 +36,15 @@ export function Layout({ children }: { children: ReactNode }) {
                   end={t.end}
                   className={({ isActive }) =>
                     cn(
-                      'flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold transition-colors',
+                      'flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold transition-colors',
                       isActive ? 'text-primary' : 'text-muted hover:text-text',
                     )
                   }
                 >
                   {({ isActive }) => (
                     <>
-                      <t.icon size={22} strokeWidth={isActive ? 2.4 : 2} />
-                      <span>{t.label}</span>
+                      <t.icon size={21} strokeWidth={isActive ? 2.4 : 2} />
+                      <span className="whitespace-nowrap">{t.label}</span>
                     </>
                   )}
                 </NavLink>

@@ -13,6 +13,7 @@ Hedef kullanıcı: ana dili Türkçe, Avusturya'da yerleşmek ve üniversite oku
 - **Sınav provası** — ÖSD/Goethe A1 formatında 4 bölüm: Hören (TTS), Lesen, Schreiben (öz-değerlendirme), Sprechen (mikrofon destekliyse).
 - **Gamification** — XP, günlük seri (🔥), seviyeler, rozetler, kutlama animasyonları + konfeti.
 - **Müfredat haritası** — dikey "yolculuk" patikası, modül kilit/aç sistemi (modül testini geçince sonraki açılır).
+- **🎵 Müzik ile Almanca** — şarkı sözleriyle öğrenme ekranı (alt menüde ayrı sekme): satır satır Almanca + Türkçe sözler, **kelimeye dokununca anlamı**, karaoke takip (zaman damgası yoksa tahmini otomatik kaydırma), **çalma hızı** (0.5×–1.25×, şarkıyı yavaşlatıp anlamak için), **satır tekrarı** (bir dizeyi döngüye al), satır numarasına dokununca şarkıyı oradan dinleme, şarkıya özel kelime hazinesi (tek dokunuşla **tekrar destesine ekleme** + favori), dil bilgisi notları ve **sözlerden üretilen boşluk-doldurma alıştırmaları**.
 - **Sözlük & Dil Bilgisi Referansı** — aranabilir kelime bankası (favoriler) ve A1 dil bilgisi referansı.
 - **Telaffuz** — Web Speech API ile her Almanca metin dinlenebilir; `de-AT` (Avusturya) sesi tercih edilir.
 - **PWA** — yüklenebilir, çevrimdışı çalışır; tüm ilerleme IndexedDB'de (Dexie) saklanır.
@@ -50,6 +51,14 @@ src/
 ## 📝 İçerik Nasıl Güncellenir?
 
 İçerik tamamen `src/content/` altındaki tipli TS dosyalarındadır. Bir modülü düzenlemek için `src/content/modules/mXX.ts` dosyasını aç; `Module` tipine (bkz. `src/types/content.ts`) uygun şekilde kelime/dil bilgisi/diyalog/alıştırma/test ekle. Yeni modül eklersen `src/content/course.ts` içindeki `COURSE.modules` dizisine dahil et. Kaynak müfredat: `A1 Almanca Egitim Paketi.md`.
+
+### 🎵 Yeni şarkı eklemek
+
+1. mp3 dosyasını `public/songs/` altına koy (temiz, küçük harf-tireli bir ad ver; ör. `mein-lied.mp3`).
+2. `src/content/songs.ts` içindeki `SONGS` dizisine `Song` tipine uygun bir kayıt ekle: `audio: '/songs/mein-lied.mp3'`, sözler (`lyrics` — Almanca + Türkçe), `glossary` (dokununca çeviri için kelime→anlam), `vocab`, `grammar` ve `cloze` (boşluk-doldurma). Şarkı otomatik olarak Müzik sekmesinde listelenir.
+3. **Karaoke senkronu (opsiyonel):** her söz satırına `t` (başlangıç saniyesi) eklersen otomatik takip gerçek zaman damgalarını kullanır; eklemezsen şarkı süresine göre **tahmini** kaydırma devreye girer.
+
+> Not: Şarkı sözleri öğrenme amaçlı seçilmiş alıntılardır; tam sözleri dilediğin gibi genişletebilirsin.
 
 ## ☁️ Bulut Senkronizasyonu (Supabase — opsiyonel, şimdilik girişsiz)
 
