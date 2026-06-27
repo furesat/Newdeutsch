@@ -38,7 +38,7 @@ export function isValidVocabularyItem(item: Partial<VocabularyItem> | null | und
   const turkish = item.turkish?.trim() ?? '';
   if (!item.id?.trim() || !german || !turkish || !item.level || !LEVELS.has(item.level)) return false;
   if (!WORD_RE.test(german) || !WORD_RE.test(turkish)) return false;
-  if (german.toLocaleLowerCase('tr') === turkish.toLocaleLowerCase('tr')) return false;
+  if (german.toLowerCase() === turkish.toLowerCase()) return false;
   // A conservative guard: obviously Turkish-only explanatory text must never be saved as German.
   if (TURKISH_CHARS.test(german)) return false;
   return true;
@@ -55,7 +55,7 @@ export function savedWordToVocabularyItem(word: Partial<SavedWord>): Partial<Voc
     id: word.id || safeVocabularyId(word.level || 'A1', word.source, word.de || ''),
     german: word.de,
     turkish: word.tr,
-    level: normalizeLevel(word.level),
+    level: normalizeLevel(word.level || 'A1'),
     type: normalizeWordType(word.wordType),
     article: word.article,
     plural: word.plural,

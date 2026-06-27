@@ -141,3 +141,24 @@
   * Sitemap status: No sitemap file exists; no new indexable route was added.
   * Tests/build run: `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
   * Remaining next steps: Gradually add stable vocabulary IDs, CEFR levels and word types directly to all content items; consider a visible cleanup UI for users with invalid legacy vocabulary entries.
+
+* 2026-06-27 — Applied vocabulary audit phase 1 and Gemini Code Assist critical fixes.
+  * Files changed: `src/lib/vocabulary.ts`, `src/store/useStore.ts`, `src/pages/Dictionary.tsx`, `src/test/vocabulary-audit.test.ts`, `package.json`, `VOCABULARY_AUDIT_REPORT.md`, `AGENTS.md`.
+  * SEO changes: No public route, page metadata, link structure, or indexable content route was added.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Continue full vocabulary audit in phases: tappable wrappers, C1 markdown/reference intended vocabulary, then optional schema enrichment with static ids/levels/types in content data.
+
+* 2026-06-27 — Expanded addable vocabulary to existing paired education-document expressions.
+  * Files changed: `src/content/course.ts`, `VOCABULARY_AUDIT_REPORT.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, or URL change.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Continue phased audit for C1 markdown/reference vocabulary and true per-word expansion with reviewed Turkish meanings/explanations.
+
+* 2026-06-27 — Added explicit C1 markdown/reference vocabulary to the addable dictionary.
+  * Files changed: `src/content/c1-vocabulary.ts`, `src/content/course.ts`, `src/pages/Dictionary.tsx`, `src/test/vocabulary-audit.test.ts`, `VOCABULARY_AUDIT_REPORT.md`, `AGENTS.md`.
+  * SEO changes: No public route, metadata, or URL change.
+  * Sitemap status: No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists; no new indexable route was added, so no sitemap change was needed.
+  * Tests/build run: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run build`, `git diff --check`.
+  * Remaining next steps: Review non-table C1 prose and tappable wrappers for additional intended vocabulary; avoid unreviewed automatic word splitting.
