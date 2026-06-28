@@ -277,15 +277,22 @@ Every AI agent must:
 12. Check sitemap/robots impact; write details to `.ai/CONTINUATION.md` only when relevant.
 13. Run relevant tests/build/lint/typecheck/validation when available.
 14. Apply the Silent Chat Output Rule: chat is only a completion signal unless an exception applies.
-15. Put real handoff details in `.ai/CONTINUATION.md`, commit messages, PR notes, changed files, or test logs.
+15. Put real handoff details in `.ai/CONTINUATION.md`, commit messages, changed files, diffs, checks, or test logs; keep PR/MR output minimal by default.
 
 ### Git, Commit, and PR Rules
 
 * Before changes, check current branch, latest commits, and uncommitted changes.
 * Do not overwrite unrelated user changes.
 * Commit only coherent completed phases with clear messages.
-* If the platform expects PRs, open/update a PR after committing and summarize changed files, tests, and known risks.
+* If the platform expects PRs, open/update a PR after committing; follow the Minimal PR Output Rule unless an exception applies.
 * If an open PR exists, inspect it before continuing and avoid conflicting branches.
+
+
+### Minimal PR Output Rule
+
+For normal successful tasks, PR/MR output must be minimal: a short action title is enough, and the body should be empty when the platform allows it. If a body is required, write only `done`. Do not include motivation, descriptions, testing, file lists, SEO/sitemap status, checklists, repeated commit details, or file-by-file explanations by default.
+
+Only write a detailed PR/MR body when the user explicitly asks, security/auth/database/deployment changed, tests failed, the repo is unstable, or manual user action is required. Details belong in commits, diffs, checks, `.ai/CONTINUATION.md`, and `AGENTS.md` when relevant.
 
 ### Testing and Verification
 
@@ -386,6 +393,22 @@ vfy:
 ```
 
 Only include `seo`, `map`, `route`, `env`, `db`, `auth`, `risk`, or `next` when actually relevant. Avoid client-style long reports.
+
+## 2026-06-28: Minimal PR output rule
+
+chg:
+- f: AGENTS.md
+  a: docs
+  n: PR/MR descriptions default to empty or done; details stay in commits/diffs/checks/continuation
+- f: .ai/CONTINUATION.md
+  a: docs
+  n: latest snapshot records minimal PR output protocol
+
+vfy:
+- c: npm run lint
+  r: pass
+- c: git diff --check
+  r: pass
 
 ## 2026-06-28: Silent chat output rule
 
