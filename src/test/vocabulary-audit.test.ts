@@ -28,14 +28,26 @@ function readProjectFile(path: string): string {
 function extractMarkdownVocabularyRows(file: string): MarkdownVocabularyRow[] {
   const lines = readProjectFile(file).split(/\r?\n/);
   const rows: MarkdownVocabularyRow[] = [];
+  const reviewedHeaderPairs: Array<{ de: RegExp; tr: RegExp }> = [
+    { de: /^Almanca$/i, tr: /^Türkçe$/i },
+    { de: /^Kalıp$/i, tr: /^Türkçe$/i },
+    { de: /^Ön$/i, tr: /^Arka$/i },
+    { de: /^Avusturya$/i, tr: /^Türkçe$/i },
+  ];
 
   for (let i = 0; i < lines.length; i += 1) {
     const headerLine = lines[i];
     if (!headerLine.startsWith('|')) continue;
 
     const headers = headerLine.split('|').slice(1, -1).map((cell) => cell.trim());
-    const deIndex = headers.findIndex((header) => /^Almanca$/i.test(header));
-    const trIndex = headers.findIndex((header) => /^Türkçe$/i.test(header));
+    const headerPair = reviewedHeaderPairs
+      .map((pair) => ({
+        deIndex: headers.findIndex((header) => pair.de.test(header)),
+        trIndex: headers.findIndex((header) => pair.tr.test(header)),
+      }))
+      .find((pair) => pair.deIndex >= 0 && pair.trIndex >= 0);
+    const deIndex = headerPair?.deIndex ?? -1;
+    const trIndex = headerPair?.trIndex ?? -1;
     if (deIndex < 0 || trIndex < 0) continue;
 
     i += 2; // header separator line
