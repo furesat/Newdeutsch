@@ -152,6 +152,17 @@ describe('static vocabulary audit', () => {
     expect(missing).toEqual([]);
   });
 
+  it('does not treat unreviewed C1 prose and long examples as addable vocabulary', () => {
+    const dictionaryKeys = new Set(
+      getDictionary().map((entry) => normalizeGermanKey(entry.de)),
+    );
+
+    expect(dictionaryKeys.has(normalizeGermanKey('Meines Erachtens ...'))).toBe(true);
+    expect(dictionaryKeys.has(normalizeGermanKey('Gern. Mir geht es nicht darum, die Idee abzulehnen, sondern ihre Folgen realistischer einzuschätzen.'))).toBe(false);
+    expect(dictionaryKeys.has(normalizeGermanKey('Homeoffice kann die Produktivität erhöhen, birgt aber Risiken für Teamkommunikation und klare Arbeitsgrenzen.'))).toBe(false);
+    expect(dictionaryKeys.has(normalizeGermanKey('Die Idee ist grundsätzlich vielversprechend, weist jedoch mehrere praktische Schwachstellen auf.'))).toBe(false);
+  });
+
   it('rejects empty Turkish meanings and Turkish text as German vocabulary', () => {
     expect(isValidVocabularyItem({ id: 'bad_empty_tr', german: 'obwohl', turkish: '', level: 'B1' })).toBe(false);
     expect(isValidVocabularyItem({ id: 'bad_turkish_de', german: 'yağmur', turkish: 'Regen', level: 'A1' })).toBe(false);
