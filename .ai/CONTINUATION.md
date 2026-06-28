@@ -5,7 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: done
-last: "Token discipline rule added; compact reports and snapshot handoff remain default."
+last: "AI-to-AI compact report notation documented; compact reports and snapshot handoff remain default."
 
 proj:
 - React + Vite + TypeScript PWA
@@ -16,10 +16,10 @@ proj:
 chg:
 - f: AGENTS.md
   a: docs
-  n: token discipline rule + compact final chat/split/continuation rules
+  n: token discipline rule + compact auditable AI-to-AI report notation
 - f: .ai/CONTINUATION.md
   a: docs
-  n: refreshed compact snapshot
+  n: refreshed compact snapshot with report notation status
 
 vfy:
 - c: npm run lint
@@ -28,6 +28,7 @@ vfy:
   r: pass
 
 recent:
+- 2026-06-28: AI-to-AI compact report notation added to AGENTS.md; continuation snapshot refreshed.
 - 2026-06-28: Token discipline rule added to AGENTS.md; continuation snapshot refreshed.
 - 2026-06-28: C1 table vocabulary guard in src/test/vocabulary-audit.test.ts; protects reviewed C1 markdown table rows in dictionary.
 - 2026-06-28: A1 speaking prompt/count alignment.

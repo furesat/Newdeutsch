@@ -33,6 +33,8 @@ The AI agent must work like a senior product engineer, SEO architect, QA reviewe
 
 AI agents must treat tokens as project resources. Think deeply, write shortly, and document only useful deltas. Avoid long final reports, repeated unchanged status, verbose plans, full command logs, duplicated rules, historical changelog bloat, and repeating `AGENTS.md` or `.ai/CONTINUATION.md` content in chat. Use snapshot-style continuation files, keep only the latest useful state, and archive or delete stale handoff notes when they no longer help.
 
+When writing AI-to-AI report markdown such as `AGENTS.md` recent-change entries, `.ai/CONTINUATION.md`, or similar handoff files, prefer the shortest stable compact notation that Codex, Claude, and future AI agents can reliably parse. Use explicit keys such as `st`, `phase`, `chg`, `f`, `a`, `n`, `vfy`, `c`, `r`, `risk`, `next`, and `avoid` instead of verbose prose when clarity is preserved. Do not invent opaque, private, or lossy languages that humans cannot audit; compactness must never hide risks, failed checks, secrets, or required next steps.
+
 ## Before Every Task
 
 Before editing, inspect and understand the project:
@@ -381,6 +383,22 @@ vfy:
 ```
 
 Only include `seo`, `map`, `route`, `env`, `db`, `auth`, `risk`, or `next` when actually relevant. Avoid client-style long reports.
+
+## 2026-06-28: AI-to-AI compact report notation
+
+chg:
+- f: AGENTS.md
+  a: docs
+  n: added compact, auditable AI-to-AI report notation rule
+- f: .ai/CONTINUATION.md
+  a: docs
+  n: refreshed compact snapshot with report notation status
+
+vfy:
+- c: npm run lint
+  r: pass
+- c: git diff --check
+  r: pass
 
 ## 2026-06-28: Token discipline rule
 
