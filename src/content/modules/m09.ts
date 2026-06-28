@@ -85,7 +85,7 @@ export const m09: Module = {
         {
           type: 'speaking',
           prompt: '4 hobini "Ich … gern" ile say; birini "nicht gern" yap.',
-          modelPhrases: ['Ich mache gern Videos. = Video çekmeyi severim.', 'Ich reise sehr gern. = Seyahat etmeyi çok severim.', 'Ich koche nicht gern. = Yemek yapmayı sevmem.'],
+          modelPhrases: ['Ich mache gern Videos. = Video çekmeyi severim.', 'Ich reise sehr gern. = Seyahat etmeyi çok severim.', 'Ich koche nicht gern. = Yemek yapmayı sevmem.', 'Ich lese gern. = Kitap okumayı severim.'],
         },
         {
           type: 'flashcards',

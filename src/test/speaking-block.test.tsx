@@ -30,4 +30,28 @@ describe('SpeakingBlockView — Almanca + Türkçe model cümleler', () => {
     }
     expect(missing).toEqual([]);
   });
+
+  it('sayı belirten konuşma yönergelerinde model cümle sayısı yönergeyle uyumludur', () => {
+    const expectedCounts = new Map<string, number>([
+      ['m03-l1', 4],
+      ['m07-l1', 4],
+      ['m07-l2', 5],
+      ['m08-l1', 5],
+      ['m09-l1', 4],
+      ['m10-l3', 4],
+      ['m11-l1', 6],
+    ]);
+
+    for (const m of COURSE.modules) {
+      for (const lesson of m.lessons) {
+        const expected = expectedCounts.get(lesson.id);
+        if (!expected) continue;
+
+        const speakingBlocks = lesson.blocks.filter((block): block is SpeakingBlock => block.type === 'speaking');
+        expect(speakingBlocks, `${lesson.id} konuşma bloğu bulunmalı`).toHaveLength(1);
+        expect(speakingBlocks[0].modelPhrases, `${lesson.id} model cümle sayısı`).toHaveLength(expected);
+      }
+    }
+  });
+
 });

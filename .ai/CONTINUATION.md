@@ -2,6 +2,8 @@
 
 ## Last Completed Phase
 
+2026-06-28 (f) — A1 speaking prompt/model count alignment. Addressed reviewer feedback from the A1 speaking translation PR. Updated the reviewed numeric speaking prompts so their `modelPhrases` align with prompt counts: m03 family intro covers 5 people via 4 phrases (parents count as two), m07 home description has 4 sentences, m07 furniture has 5 items, m08 neighbourhood has 5 places, m09 hobbies has 4 hobbies, m10 goals has 4 sentences including `denn`, and m11 body parts has 6 article-bearing items. Added a regression assertion in `src/test/speaking-block.test.tsx` for these counts. Lint, targeted speaking-block test, vocabulary validation, build, and `git diff --check` pass; build still reports the existing large chunk warning.
+
 2026-06-28 (e) — Listening (Hören): dictation UX upgrade + audio gap-fill. The `dictation` type/renderer existed but was unused. Added a shared `AudioPrompt` (auto-play once + 🔊 listen + 🐢 slow 0.6×) in `ExerciseItem.tsx`, made dictation reveal Turkish after submit, added optional `FillBlank.audioText` to enable listening-cloze via the existing fill engine, and authored one dictation + one listening-cloze per A1 module m01–m13 from each module's own first two dialogue lines (no invented content; m14 is the exam-sim module, left as-is). Tests in `src/test/hoeren.test.tsx`; lint/test(104)/vocab/build pass. To add more: set `audioText` on a `fill` item, or add a `dictation` item to an exercise block.
 
 2026-06-28 (d) — Free pronunciation scoring in lesson speaking blocks. New `src/lib/pronunciation.ts` (`levenshtein`, `similarity`, `scorePronunciation`) gives a 0–100 word-coverage score with Levenshtein-tolerant matching and per-word matched/missed detail off the Web Speech API transcript. `SpeakingBlockView` now has a per-phrase 🎤 button, % badge, per-word colour feedback and a retry hint; unsupported browsers (iOS Safari/Firefox) show a note and keep 🔊 playback. Music `pronScore` delegates to the shared engine. Tests in `src/test/pronunciation.test.ts`; lint/test(100)/vocab/build pass. User chose the FREE on-device path (no Azure phoneme assessment). NEXT FOCUS the user selected: Listening (Hören) exercises — expand dictation + gap-listening using existing Azure/Web TTS. That is the next phase to do on `devam`.
@@ -22,8 +24,8 @@
 * Base SEO metadata is in `index.html`; PWA manifest metadata is configured in `vite.config.ts`.
 * No route-level metadata manager, static sitemap, sitemap generator, or `robots.txt` exists.
 * No public/indexable route was added in the latest phase.
-* This latest phase changed documentation/handoff files only: `AGENTS.md` and `.ai/CONTINUATION.md`.
-* Validation, tests, lint/typecheck, build, and whitespace checks passed after the documentation update.
+* Latest phase changed A1 speaking lesson content, a targeted speaking-block regression test, and handoff docs.
+* Lint/typecheck, targeted speaking-block test, vocabulary validation, build, and whitespace checks passed after the count-alignment update.
 
 ## Next Phase
 

@@ -277,7 +277,7 @@ export const m10: Module = {
         {
           type: 'speaking',
           prompt: 'Hedefini 4 cümlede anlat: ne istersin + nerede + hangi seviye + bir "muss/denn" cümlesi.',
-          modelPhrases: ['Ich möchte in Österreich studieren. = Avusturya’da okumak istiyorum.', 'Ich will B2 erreichen. = B2 seviyesine ulaşmak istiyorum.', 'Zuerst muss ich die Prüfung bestehen. = Önce sınavı geçmem gerekiyor.'],
+          modelPhrases: ['Ich möchte in Österreich studieren. = Avusturya’da okumak istiyorum.', 'Ich will B2 erreichen. = B2 seviyesine ulaşmak istiyorum.', 'Zuerst muss ich die Prüfung bestehen. = Önce sınavı geçmem gerekiyor.', 'Ich lerne viel Deutsch, denn ich möchte studieren. = Çok Almanca çalışıyorum, çünkü üniversitede okumak istiyorum.'],
         },
         {
           type: 'flashcards',

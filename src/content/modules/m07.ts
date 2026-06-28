@@ -81,7 +81,7 @@ export const m07: Module = {
         {
           type: 'speaking',
           prompt: 'Kendi evini "Es gibt …" ve "Die Wohnung hat …" ile 4 cümlede anlat.',
-          modelPhrases: ['Es gibt zwei Zimmer. = İki oda var.', 'Die Wohnung hat eine Küche und ein Bad. = Dairede bir mutfak ve bir banyo var.', 'Es gibt auch einen Balkon. = Ayrıca bir balkon var.'],
+          modelPhrases: ['Es gibt zwei Zimmer. = İki oda var.', 'Die Wohnung hat eine Küche und ein Bad. = Dairede bir mutfak ve bir banyo var.', 'Es gibt auch einen Balkon. = Ayrıca bir balkon var.', 'Es gibt keinen Garten. = Bahçe yok.'],
         },
         {
           type: 'flashcards',
@@ -176,7 +176,7 @@ export const m07: Module = {
         {
           type: 'speaking',
           prompt: 'Odandaki 5 eşyayı say ve her birinin hangi odada olduğunu "ist im/in der …" ile söyle.',
-          modelPhrases: ['Der Tisch ist in der Küche. = Masa mutfakta.', 'Das Bett ist im Schlafzimmer. = Yatak yatak odasında.', 'Der Fernseher ist im Wohnzimmer. = Televizyon oturma odasında.'],
+          modelPhrases: ['Der Tisch ist in der Küche. = Masa mutfakta.', 'Das Bett ist im Schlafzimmer. = Yatak yatak odasında.', 'Der Fernseher ist im Wohnzimmer. = Televizyon oturma odasında.', 'Der Schrank ist im Schlafzimmer. = Dolap yatak odasında.', 'Der Kühlschrank ist in der Küche. = Buzdolabı mutfakta.'],
         },
         {
           type: 'flashcards',
