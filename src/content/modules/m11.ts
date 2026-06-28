@@ -71,6 +71,8 @@ export const m11: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Was ist los?', answer: 'Was ist los?', tr: 'Ne oldu?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: ___ Kopf und mein Hals tun weh.', blanks: [{ answer: 'Mein' }], audioText: 'Mein Kopf und mein Hals tun weh.', hint: 'Başım ve boğazım ağrıyor.' },
             { kind: 'translate', direction: 'tr-de', prompt: 'die Hand → çoğul', answer: 'die Hände', alts: ['die Haende'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'der Fuß → çoğul', answer: 'die Füße', alts: ['die Fuesse', 'die Füsse'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'das Auge → çoğul', answer: 'die Augen' },

@@ -68,6 +68,8 @@ export const m12: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Wie ist das Wetter heute?', answer: 'Wie ist das Wetter heute?', tr: 'Bugün hava nasıl?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Es ist kalt und es ___.', blanks: [{ answer: 'regnet' }], audioText: 'Es ist kalt und es regnet.', hint: 'Soğuk ve yağmur yağıyor.' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Güneşli ve sıcak."', answer: 'Es ist sonnig und heiß', alts: ['Es ist sonnig und warm', 'Es ist sonnig und heiss'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Yağmur yağıyor."', answer: 'Es regnet' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Kar yağıyor."', answer: 'Es schneit' },

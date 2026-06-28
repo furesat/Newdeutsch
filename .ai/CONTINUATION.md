@@ -2,6 +2,8 @@
 
 ## Last Completed Phase
 
+2026-06-28 (e) — Listening (Hören): dictation UX upgrade + audio gap-fill. The `dictation` type/renderer existed but was unused. Added a shared `AudioPrompt` (auto-play once + 🔊 listen + 🐢 slow 0.6×) in `ExerciseItem.tsx`, made dictation reveal Turkish after submit, added optional `FillBlank.audioText` to enable listening-cloze via the existing fill engine, and authored one dictation + one listening-cloze per A1 module m01–m13 from each module's own first two dialogue lines (no invented content; m14 is the exam-sim module, left as-is). Tests in `src/test/hoeren.test.tsx`; lint/test(104)/vocab/build pass. To add more: set `audioText` on a `fill` item, or add a `dictation` item to an exercise block.
+
 2026-06-28 (d) — Free pronunciation scoring in lesson speaking blocks. New `src/lib/pronunciation.ts` (`levenshtein`, `similarity`, `scorePronunciation`) gives a 0–100 word-coverage score with Levenshtein-tolerant matching and per-word matched/missed detail off the Web Speech API transcript. `SpeakingBlockView` now has a per-phrase 🎤 button, % badge, per-word colour feedback and a retry hint; unsupported browsers (iOS Safari/Firefox) show a note and keep 🔊 playback. Music `pronScore` delegates to the shared engine. Tests in `src/test/pronunciation.test.ts`; lint/test(100)/vocab/build pass. User chose the FREE on-device path (no Azure phoneme assessment). NEXT FOCUS the user selected: Listening (Hören) exercises — expand dictation + gap-listening using existing Azure/Web TTS. That is the next phase to do on `devam`.
 
 2026-06-28 (c) — A1 speaking model-phrase Turkish coverage. Added Turkish translations to every A1 `SpeakingBlock.modelPhrases` entry (all 42 arrays across `src/content/modules/m01..m14.ts`) using the existing inline `"Deutsch = Türkçe"` convention (same separator `C1Markdown`/`ExampleCell` already use). `SpeakingBlockView` (`src/features/lesson/blocks.tsx`) now splits on ` = ` and renders the German line (with TTS) plus a muted Turkish line; phrases without ` = ` still render plainly (backward compatible). These are full model sentences shown for reading/speaking practice — they are intentionally NOT added to the addable vocabulary pipeline. Test `src/test/speaking-block.test.tsx` verifies the DE/TR split renders and that no A1 speaking phrase is missing a Turkish translation. Lint/test(93)/vocab/build pass. This clears the remaining human-review vocabulary item; user explicitly authorized translating these simple A1 sentences.
@@ -25,7 +27,7 @@
 
 ## Next Phase
 
-Continue the previously planned reviewed vocabulary extraction phase for C1 markdown prose in `public/c1/modules.md` and `public/c1/reference.md`, comparing against `src/content/c1-vocabulary.ts` and adding only manually reviewed important German words/phrases with natural Turkish meanings.
+No phase in progress — awaiting user direction. Recently completed: C1 reference page, cross-platform PWA, A1 speaking translations, free pronunciation scoring, and listening (Hören) dictation/audio gap-fill. Candidate next focuses discussed with the user: (a) extend Hören to C1 + more A1 coverage / a dedicated listening practice screen; (b) adaptive SRS + progress analytics; (c) writing feedback; (d) optional paid Azure phoneme assessment for iOS pronunciation. Lower-priority backlog below.
 
 ## Remaining Phases
 

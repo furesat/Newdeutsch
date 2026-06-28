@@ -334,6 +334,41 @@ Do not:
 
 ## Recent Changes
 
+## 2026-06-28: Listening (Hören) — dictation UX + audio gap-fill
+
+### Summary
+
+Activated and expanded listening practice. The `dictation` exercise type and renderer already existed but no content used it. Upgraded the audio UX and authored Hören content reusing existing dialogue sentences (no invented content):
+
+* New shared `AudioPrompt` control in `ExerciseItem.tsx`: auto-plays once on mount, plus 🔊 listen and 🐢 slow (rate 0.6) buttons. Used by both dictation and audio gap-fill.
+* Dictation now reveals the Turkish meaning (`tr`) after submit.
+* `FillBlank` gained optional `audioText` (`src/types/content.ts`); when present, `FillItem` shows `AudioPrompt` → enables "boşluklu dinleme" (listening cloze) reusing the fill engine.
+* Authored one dictation + one listening-cloze per A1 module m01–m13, derived from each module's own first two dialogue lines (full line → dictation; second line with its longest word blanked → cloze). m14 is the exam-simulation module and was left as-is.
+
+### Files Changed
+
+* `src/types/content.ts` (FillBlank.audioText)
+* `src/features/exercise/ExerciseItem.tsx`
+* `src/content/modules/m01.ts` … `m13.ts`
+* `src/test/hoeren.test.tsx` (new)
+* `AGENTS.md`
+* `.ai/CONTINUATION.md`
+
+### SEO Status
+
+No public route or crawler-facing metadata changed; in-app learning content only.
+
+### Sitemap Status
+
+No sitemap/robots change. Unchanged technical debt.
+
+### Commands Run
+
+* `npm run lint` result: pass
+* `npm test` result: pass (104 tests)
+* `npm run validate:vocabulary` result: pass
+* `npm run build` result: pass with existing large chunk warning
+
 ## 2026-06-28: Free pronunciation scoring in lesson speaking blocks
 
 ### Summary

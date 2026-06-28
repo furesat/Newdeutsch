@@ -80,6 +80,8 @@ export const m05: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Was möchtest du trinken?', answer: 'Was möchtest du trinken?', tr: 'Ne içmek istersin?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ich ___ einen Kaffee. Und du?', blanks: [{ answer: 'möchte' }], audioText: 'Ich möchte einen Kaffee. Und du?', hint: 'Bir kahve istiyorum. Ya sen?' },
             { kind: 'fill', promptMd: 'Akkusativ: Ich möchte ___ Kaffee, ___ Suppe und ___ Wasser.', blanks: [{ answer: 'einen' }, { answer: 'eine' }, { answer: 'ein' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bir salata alayım."', answer: 'Ich nehme einen Salat' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bir çay istiyorum."', answer: 'Ich möchte einen Tee', alts: ['Ich moechte einen Tee'] },

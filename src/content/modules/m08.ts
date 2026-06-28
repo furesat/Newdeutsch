@@ -69,6 +69,8 @@ export const m08: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Gibt es hier eine Apotheke?', answer: 'Gibt es hier eine Apotheke?', tr: 'Burada eczane var mı?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ja, in der Nähe. Da vorne ___.', blanks: [{ answer: 'rechts' }], audioText: 'Ja, in der Nähe. Da vorne rechts.', hint: 'Evet, yakında. Şurada ileride sağda.' },
             { kind: 'fill', promptMd: 'es gibt: In der Stadt gibt es ___ Kino (nötr) und ___ Park (eril).', blanks: [{ answer: 'ein' }, { answer: 'einen' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Eczane nerede?"', answer: 'Wo ist die Apotheke', alts: ['Wo ist die Apotheke?'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Burada banka var mı?"', answer: 'Gibt es hier eine Bank', alts: ['Gibt es hier eine Bank?'] },

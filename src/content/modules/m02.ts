@@ -76,6 +76,8 @@ export const m02: Module = {
           type: 'exercise',
           title: 'Alıştırmalar (yazıyla yaz)',
           items: [
+            { kind: 'dictation', audioText: 'Wie ist deine Handynummer?', answer: 'Wie ist deine Handynummer?', tr: 'Cep numaran ne?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Null ___ sechs vier – drei zwei eins – fünf fünf.', blanks: [{ answer: 'sechs' }], audioText: 'Null sechs sechs vier – drei zwei eins – fünf fünf.', hint: '0664 321 55.' },
             { kind: 'translate', direction: 'tr-de', prompt: '21', answer: 'einundzwanzig' },
             { kind: 'translate', direction: 'tr-de', prompt: '47', answer: 'siebenundvierzig' },
             { kind: 'translate', direction: 'tr-de', prompt: '88', answer: 'achtundachtzig' },

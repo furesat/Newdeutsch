@@ -69,6 +69,8 @@ export const m10: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Wo arbeitest du?', answer: 'Wo arbeitest du?', tr: 'Nerede çalışıyorsun?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ich arbeite in der IT. Ich bin ___.', blanks: [{ answer: 'selbstständig' }], audioText: 'Ich arbeite in der IT. Ich bin selbstständig.', hint: 'BT’de çalışıyorum. Serbest çalışıyorum.' },
             { kind: 'translate', direction: 'tr-de', prompt: '"BT’de çalışıyorum."', answer: 'Ich arbeite in der IT' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Serbest çalışıyorum."', answer: 'Ich bin selbstständig', alts: ['Ich bin selbststaendig'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'müssen: "Bugün çalışmam gerek."', answer: 'Ich muss heute arbeiten' },

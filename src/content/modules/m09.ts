@@ -72,6 +72,8 @@ export const m09: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Was machst du gern in der Freizeit?', answer: 'Was machst du gern in der Freizeit?', tr: 'Boş zamanında ne yapmayı seversin?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ich mache gern ___ und ich reise sehr gern. Und du?', blanks: [{ answer: 'Videos' }], audioText: 'Ich mache gern Videos und ich reise sehr gern. Und du?', hint: 'Video çekmeyi ve seyahat etmeyi çok severim. Ya sen?' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Müzik dinlemeyi severim."', answer: 'Ich höre gern Musik', alts: ['Ich hoere gern Musik'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Video çekmeyi severim."', answer: 'Ich mache gern Videos' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Yemek yapmayı sevmem."', answer: 'Ich koche nicht gern' },

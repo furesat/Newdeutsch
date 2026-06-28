@@ -78,6 +78,8 @@ export const m04: Module = {
           type: 'exercise',
           title: 'Alıştırmalar (günlük dilde yaz)',
           items: [
+            { kind: 'dictation', audioText: 'Entschuldigung, wie spät ist es?', answer: 'Entschuldigung, wie spät ist es?', tr: 'Affedersiniz, saat kaç?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Es ist halb ___.', blanks: [{ answer: 'sechs' }], audioText: 'Es ist halb sechs.', hint: '5:30.' },
             { kind: 'translate', direction: 'tr-de', prompt: '4:30 (günlük)', answer: 'halb fünf', alts: ['halb fuenf'] },
             { kind: 'translate', direction: 'tr-de', prompt: '8:15 (günlük)', answer: 'Viertel nach acht' },
             { kind: 'translate', direction: 'tr-de', prompt: '9:45 (günlük)', answer: 'Viertel vor zehn' },

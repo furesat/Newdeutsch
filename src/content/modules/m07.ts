@@ -69,6 +69,8 @@ export const m07: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Wie ist deine neue Wohnung?', answer: 'Wie ist deine neue Wohnung?', tr: 'Yeni dairen nasıl?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Sie ist schön! Es gibt zwei ___ und einen Balkon.', blanks: [{ answer: 'Zimmer' }], audioText: 'Sie ist schön! Es gibt zwei Zimmer und einen Balkon.', hint: 'Güzel! İki oda ve bir balkon var.' },
             { kind: 'fill', promptMd: 'es gibt: In der Wohnung gibt es ___ Balkon (eril) und ___ Küche (dişil).', blanks: [{ answer: 'einen' }, { answer: 'eine' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Dairenin iki odası var."', answer: 'Die Wohnung hat zwei Zimmer' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Kaç odası var?"', answer: 'Wie viele Zimmer hat die Wohnung', alts: ['Wie viele Zimmer hat die Wohnung?'] },

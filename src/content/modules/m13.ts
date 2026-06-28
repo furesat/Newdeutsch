@@ -71,6 +71,8 @@ export const m13: Module = {
           type: 'exercise',
           title: 'Alıştırmalar (Perfekt yap)',
           items: [
+            { kind: 'dictation', audioText: 'Was hast du im Urlaub gemacht?', answer: 'Was hast du im Urlaub gemacht?', tr: 'Tatilde ne yaptın?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ich habe ein Museum ___ und viele Fotos gemacht.', blanks: [{ answer: 'besucht' }], audioText: 'Ich habe ein Museum besucht und viele Fotos gemacht.', hint: 'Bir müze gezdim ve çok fotoğraf çektim.' },
             { kind: 'fill', promptMd: '"Çok fotoğraf çektim." → Ich ___ viele Fotos ___ .', blanks: [{ answer: 'habe' }, { answer: 'gemacht' }] },
             { kind: 'fill', promptMd: '"Bir otel rezerve ettik." → Wir ___ ein Hotel ___ .', blanks: [{ answer: 'haben' }, { answer: 'gebucht' }] },
             { kind: 'fill', promptMd: '"Bir müze gezdim." → Ich ___ ein Museum ___ . (besuchen)', blanks: [{ answer: 'habe' }, { answer: 'besucht' }] },

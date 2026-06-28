@@ -72,6 +72,8 @@ export const m06: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Entschuldigung, was kostet das Brot?', answer: 'Entschuldigung, was kostet das Brot?', tr: 'Affedersiniz, ekmek kaça?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Zwei Euro ___.', blanks: [{ answer: 'zwanzig' }], audioText: 'Zwei Euro zwanzig.', hint: '2 euro 20.' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bu kaça?"', answer: 'Was kostet das', alts: ['Was kostet das?', 'Wie viel kostet das', 'Wie viel kostet das?'] },
             { kind: 'fill', promptMd: 'kostet/kosten: Was ___ das Brot? Was ___ die Eier?', blanks: [{ answer: 'kostet' }, { answer: 'kosten' }] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Fiyat oku: 2,50 €', answer: 'zwei Euro fünfzig', alts: ['zwei Euro fuenfzig'] },

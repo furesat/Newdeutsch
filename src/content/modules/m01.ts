@@ -110,6 +110,8 @@ export const m01: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Hallo Mert! Wie geht’s?', answer: 'Hallo Mert! Wie geht’s?', tr: 'Merhaba Mert! Nasılsın?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Hi! Gut, ___. Und dir?', blanks: [{ answer: 'danke' }], audioText: 'Hi! Gut, danke. Und dir?', hint: 'Selam! İyiyim, teşekkürler. Ya sen?' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Saat 9’da ne dersin?', answer: 'Guten Morgen', hint: 'sabah selamı' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Yatmadan önce ne dersin?', answer: 'Gute Nacht' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Resmî "nasılsınız?"', answer: 'Wie geht es Ihnen', alts: ['Wie geht es Ihnen?'] },

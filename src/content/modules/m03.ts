@@ -88,6 +88,8 @@ export const m03: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Ist das deine Familie?', answer: 'Ist das deine Familie?', tr: 'Bu senin ailen mi?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ja. Das ist meine ___ und das ist mein Vater.', blanks: [{ answer: 'Mutter' }], audioText: 'Ja. Das ist meine Mutter und das ist mein Vater.', hint: 'Evet. Bu annem, bu da babam.' },
             { kind: 'fill', promptMd: 'Das ist ___ Mutter. (benim)', blanks: [{ answer: 'meine' }] },
             { kind: 'fill', promptMd: 'Das ist ___ Vater. (benim)', blanks: [{ answer: 'mein' }] },
             { kind: 'fill', promptMd: 'Das sind ___ Eltern. (benim)', blanks: [{ answer: 'meine' }] },
