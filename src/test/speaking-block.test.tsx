@@ -33,7 +33,7 @@ describe('SpeakingBlockView — Almanca + Türkçe model cümleler', () => {
 
   it('sayı belirten konuşma yönergelerinde model cümle sayısı yönergeyle uyumludur', () => {
     const expectedCounts = new Map<string, number>([
-      ['m03-l1', 4],
+      ['m03-l1', 5],
       ['m07-l1', 4],
       ['m07-l2', 5],
       ['m08-l1', 5],

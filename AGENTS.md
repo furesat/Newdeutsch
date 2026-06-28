@@ -338,7 +338,7 @@ Do not:
 
 ### Summary
 
-Addressed review feedback on the A1 speaking model-phrase translation phase. Six prompt/count mismatches are now aligned: m03 family introduction covers five people through four model phrases (parents count as two), m07 home description has four sentences, m07 furniture has five items, m08 neighbourhood has five places, m09 hobbies has four hobbies, m10 goals has four sentences including `denn`, and m11 body parts has six article-bearing items. Added a regression test that checks the reviewed numeric speaking prompts against their expected model phrase counts.
+Addressed review feedback on the A1 speaking model-phrase translation phase. Six prompt/count mismatches are now aligned: m03 family introduction now uses five singular `Das ist mein/meine …` model phrases, m07 home description has four sentences, m07 furniture has five items, m08 neighbourhood has five places, m09 hobbies has four hobbies, m10 goals has four sentences including `denn`, and m11 body parts has six article-bearing items. Added a regression test that checks the reviewed numeric speaking prompts against their expected model phrase counts.
 
 ### Files Changed
 
