@@ -5,7 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: done
-last: "Compact AI reporting protocol; chat reports short by default; details live here."
+last: "Token discipline rule added; compact reports and snapshot handoff remain default."
 
 proj:
 - React + Vite + TypeScript PWA
@@ -16,10 +16,10 @@ proj:
 chg:
 - f: AGENTS.md
   a: docs
-  n: compact final chat, split report, continuation, recent changes rules
+  n: token discipline rule + compact final chat/split/continuation rules
 - f: .ai/CONTINUATION.md
   a: docs
-  n: AI-compact handoff format
+  n: refreshed compact snapshot
 
 vfy:
 - c: npm run lint
@@ -28,6 +28,7 @@ vfy:
   r: pass
 
 recent:
+- 2026-06-28: Token discipline rule added to AGENTS.md; continuation snapshot refreshed.
 - 2026-06-28: C1 table vocabulary guard in src/test/vocabulary-audit.test.ts; protects reviewed C1 markdown table rows in dictionary.
 - 2026-06-28: A1 speaking prompt/count alignment.
 - 2026-06-28: Listening dictation UX + audio gap-fill for A1 m01-m13.
@@ -53,6 +54,7 @@ audit_first:
 - relevant source/content files for requested task
 
 avoid:
+- keep token use disciplined; do not paste unchanged AGENTS/continuation content into chat
 - invent translations or content
 - auto-split arbitrary prose into vocabulary
 - make Turkish explanation/translation text addable
