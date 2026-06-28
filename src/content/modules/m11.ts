@@ -84,7 +84,7 @@ export const m11: Module = {
         {
           type: 'speaking',
           prompt: 'Vücudundaki 6 bölümü işaret ederek artikeliyle söyle (der Kopf, die Hand...).',
-          modelPhrases: ['der Kopf = baş', 'die Hand = el', 'der Fuß = ayak', 'das Auge = göz'],
+          modelPhrases: ['der Kopf = baş', 'die Hand = el', 'der Fuß = ayak', 'das Auge = göz', 'das Ohr = kulak', 'der Arm = kol'],
         },
         {
           type: 'flashcards',

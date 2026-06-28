@@ -101,7 +101,7 @@ export const m03: Module = {
         {
           type: 'speaking',
           prompt: 'Aile fotoğrafına bakıp "Das ist mein/meine …" diye 5 kişiyi tanıt.',
-          modelPhrases: ['Das ist meine Mutter. = Bu benim annem.', 'Das ist mein Bruder. = Bu benim erkek kardeşim.', 'Das sind meine Eltern. = Bunlar benim ebeveynlerim.'],
+          modelPhrases: ['Das ist meine Mutter. = Bu benim annem.', 'Das ist mein Vater. = Bu benim babam.', 'Das ist mein Bruder. = Bu benim erkek kardeşim.', 'Das ist meine Schwester. = Bu benim kız kardeşim.', 'Das ist meine Oma. = Bu benim anneannem.'],
         },
         {
           type: 'flashcards',

@@ -81,7 +81,7 @@ export const m08: Module = {
         {
           type: 'speaking',
           prompt: 'Mahallendeki 5 yeri "In der Nähe gibt es …" ile say.',
-          modelPhrases: ['In der Nähe gibt es einen Supermarkt. = Yakında bir süpermarket var.', 'Es gibt auch eine Apotheke. = Ayrıca bir eczane var.', 'Der Park ist in der Nähe. = Park yakında.'],
+          modelPhrases: ['In der Nähe gibt es einen Supermarkt. = Yakında bir süpermarket var.', 'Es gibt auch eine Apotheke. = Ayrıca bir eczane var.', 'Der Park ist in der Nähe. = Park yakında.', 'Es gibt auch eine Bank. = Ayrıca bir banka var.', 'Das Kino ist in der Nähe. = Sinema yakında.'],
         },
         {
           type: 'flashcards',

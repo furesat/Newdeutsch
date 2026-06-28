@@ -334,6 +334,40 @@ Do not:
 
 ## Recent Changes
 
+## 2026-06-28: A1 speaking prompt/model count alignment
+
+### Summary
+
+Addressed review feedback on the A1 speaking model-phrase translation phase. Six prompt/count mismatches are now aligned: m03 family introduction now uses five singular `Das ist mein/meine …` model phrases, m07 home description has four sentences, m07 furniture has five items, m08 neighbourhood has five places, m09 hobbies has four hobbies, m10 goals has four sentences including `denn`, and m11 body parts has six article-bearing items. Added a regression test that checks the reviewed numeric speaking prompts against their expected model phrase counts.
+
+### Files Changed
+
+* `src/content/modules/m03.ts`
+* `src/content/modules/m07.ts`
+* `src/content/modules/m08.ts`
+* `src/content/modules/m09.ts`
+* `src/content/modules/m10.ts`
+* `src/content/modules/m11.ts`
+* `src/test/speaking-block.test.tsx`
+* `AGENTS.md`
+* `.ai/CONTINUATION.md`
+
+### SEO Status
+
+No public route, crawler-facing metadata, or indexable page changed; A1 lesson content only.
+
+### Sitemap Status
+
+No sitemap/robots change. No new public route was added; missing sitemap/robots remains documented technical debt.
+
+### Commands Run
+
+* `npm run lint` result: pass
+* `npm test -- src/test/speaking-block.test.tsx` result: pass (3 tests)
+* `npm run validate:vocabulary` result: pass
+* `npm run build` result: pass with existing large chunk warning
+* `git diff --check` result: pass
+
 ## 2026-06-28: Listening (Hören) — dictation UX + audio gap-fill
 
 ### Summary
