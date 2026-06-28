@@ -394,6 +394,27 @@ vfy:
 
 Only include `seo`, `map`, `route`, `env`, `db`, `auth`, `risk`, or `next` when actually relevant. Avoid client-style long reports.
 
+## 2026-06-28: C1 prose vocabulary guard
+
+chg:
+- f: src/test/vocabulary-audit.test.ts
+  a: test
+  n: guard reviewed C1 redemittel while excluding unreviewed long prose/examples from addable vocabulary
+- f: AGENTS.md
+  a: docs
+  n: recorded phase
+- f: .ai/CONTINUATION.md
+  a: docs
+  n: refreshed compact snapshot
+
+vfy:
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm run lint
+  r: pass
+- c: git diff --check
+  r: pass
+
 ## 2026-06-28: Minimal PR output rule
 
 chg:
