@@ -28,9 +28,10 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
+        id: '/',
         name: 'DeutschWeg — Almanca Öğren',
         short_name: 'DeutschWeg',
         description: "Türkçe açıklamalı A1'den C1'e Almanca öğrenme uygulaması. Müzik, SRS tekrar, kelime haznesi.",
@@ -40,6 +41,7 @@ export default defineConfig({
         display_override: ['window-controls-overlay', 'standalone', 'browser'],
         orientation: 'portrait',
         lang: 'tr',
+        dir: 'ltr',
         start_url: '/',
         scope: '/',
         categories: ['education', 'language'],

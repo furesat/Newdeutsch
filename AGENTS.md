@@ -334,6 +334,40 @@ Do not:
 
 ## Recent Changes
 
+## 2026-06-28: Cross-platform PWA install/update UX + iOS fix
+
+### Summary
+
+Made the PWA installable and update-aware across Android, iOS, Windows and macOS with clear in-app affordances. Added `src/lib/pwa.ts` (standalone/iOS/iOS-Safari detection), `src/components/PwaPrompts.tsx` (service-worker registration via `virtual:pwa-register/react`, an offline-ready toast, a "Yeni sürüm · Güncelle" prompt, an Android/desktop `beforeinstallprompt` "Yükle" CTA, and an iOS Safari "Paylaş → Ana Ekrana Ekle" instruction), and `src/vite-env.d.ts` for PWA + `beforeinstallprompt` types. Mounted `PwaPrompts` in `Layout`. Switched `registerType` to `prompt` (user-controlled updates instead of silent reloads), added manifest `id: '/'` and `dir: 'ltr'`. Fixed an iOS bug: `apple-mobile-web-app-status-bar-style` was `black-translucent` while no top safe-area padding existed, so headers slid under the status bar/notch — changed to `default`. Verified service-worker registration and the offline-ready toast in a real Chromium session.
+
+### Files Changed
+
+* `src/lib/pwa.ts` (new)
+* `src/components/PwaPrompts.tsx` (new)
+* `src/vite-env.d.ts` (new)
+* `src/test/pwa.test.tsx` (new)
+* `src/components/Layout.tsx`
+* `vite.config.ts`
+* `index.html`
+* `AGENTS.md`
+* `.ai/CONTINUATION.md`
+
+### SEO Status
+
+No public indexable route or crawler-facing metadata changed. PWA/install metadata only.
+
+### Sitemap Status
+
+No sitemap/robots change. Unchanged technical debt.
+
+### Commands Run
+
+* `npm run lint` result: pass
+* `npm test` result: pass (91 tests)
+* `npm run validate:vocabulary` result: pass
+* `npm run build` result: pass with existing large chunk warning
+* Real-browser smoke (Chromium): SW registrations = 1, manifest linked, offline-ready toast shown
+
 ## 2026-06-28: Surfaced C1 reference document in the app
 
 ### Summary
