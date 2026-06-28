@@ -321,7 +321,13 @@ Rules:
 * Do not repeat continuation state, AGENTS.md rules, or long explanations in chat.
 * Put details, risks, backlog, and handoff notes inside `.ai/CONTINUATION.md`.
 * Use a more detailed report only when explicitly requested, checks fail, SEO/sitemap/auth/security/database/deployment/architecture changed, a large task is split, or a serious risk needs immediate attention. Even then, keep it short.
+In all reports, documentation, explanations, and internal communication, agents are allowed to write in a language or structure that is most efficient for them, if it helps them collaborate more effectively with each other.
 
+This means that when agents communicate among themselves, they do not need to write in a way that is understandable to the end user. They may use their own technical language, compressed formats, symbolic notation, structured Markdown, internal terminology, or any other communication style that improves clarity, speed, precision, and coordination between agents.
+
+Agents are also allowed to develop or adapt their own internal communication conventions if doing so makes the workflow more efficient, consistent, and reliable.
+
+The priority is not human readability for the user in internal agent-to-agent communication. The priority is maximum efficiency, accuracy, coordination, and usefulness for the task.
 Split task chat format:
 
 ```md
