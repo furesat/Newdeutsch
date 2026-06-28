@@ -11,6 +11,7 @@ import { levelInfo } from '@/lib/gamification';
 import { Avatar } from '@/components/ui/Avatar';
 import { cn } from '@/lib/utils';
 import { Celebration } from './Celebration';
+import { PwaPrompts } from './PwaPrompts';
 
 const TABS = [
   { to: '/', label: 'Ana Sayfa', icon: Home, end: true },
@@ -189,6 +190,7 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-[100dvh] bg-bg">
       <Celebration />
+      <PwaPrompts />
       <div className="flex">
         {/* Left sidebar — desktop only */}
         <SidebarNav />

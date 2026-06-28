@@ -129,6 +129,7 @@ Routes are defined in `src/App.tsx`.
 | `/music` | Music learning library | App learning route. |
 | `/music/:id` | Song study screen | Dynamic SPA learning route; lyrics load from public files, do not embed full lyrics in source. |
 | `/c1` | C1 curriculum | App learning route. |
+| `/c1/reference` | C1 grammar/vocabulary/exam reference | App learning route; content loads from `public/c1/reference.md`, do not embed full reference in source. |
 | `/c1/module/:moduleId` | C1 module page | Dynamic SPA learning route. |
 | `/c1/lesson/:lessonId` | C1 lesson page | Dynamic SPA learning route. |
 | `/c1/test/:moduleId` | C1 module test | Dynamic SPA learning route. |
@@ -249,7 +250,7 @@ ENDPUNKT="optional-azure-endpoint-placeholder"
 * Do not auto-split arbitrary prose into vocabulary; this risks invented translations and false positives.
 * Music lyrics are loaded from `public/songs/lyrics.txt`; full lyrics are not embedded in source code.
 * Song line translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted and unquoted slug keys.
-* C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source code.
+* C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source code. `modules.md` powers `/c1` lessons/tests; `reference.md` powers the `/c1/reference` page (parsed by `src/content/c1reference.ts`, rendered with `C1Markdown`).
 * Azure Speech secrets stay server-side; client calls `/api/tts` and falls back to Web Speech when unavailable.
 
 ## AI Working Protocol
@@ -332,6 +333,71 @@ Do not:
 * Build may report a large chunk warning for the main bundle.
 
 ## Recent Changes
+
+## 2026-06-28: Cross-platform PWA install/update UX + iOS fix
+
+### Summary
+
+Made the PWA installable and update-aware across Android, iOS, Windows and macOS with clear in-app affordances. Added `src/lib/pwa.ts` (standalone/iOS/iOS-Safari detection), `src/components/PwaPrompts.tsx` (service-worker registration via `virtual:pwa-register/react`, an offline-ready toast, a "Yeni sürüm · Güncelle" prompt, an Android/desktop `beforeinstallprompt` "Yükle" CTA, and an iOS Safari "Paylaş → Ana Ekrana Ekle" instruction), and `src/vite-env.d.ts` for PWA + `beforeinstallprompt` types. Mounted `PwaPrompts` in `Layout`. Switched `registerType` to `prompt` (user-controlled updates instead of silent reloads), added manifest `id: '/'` and `dir: 'ltr'`. Fixed an iOS bug: `apple-mobile-web-app-status-bar-style` was `black-translucent` while no top safe-area padding existed, so headers slid under the status bar/notch — changed to `default`. Verified service-worker registration and the offline-ready toast in a real Chromium session.
+
+### Files Changed
+
+* `src/lib/pwa.ts` (new)
+* `src/components/PwaPrompts.tsx` (new)
+* `src/vite-env.d.ts` (new)
+* `src/test/pwa.test.tsx` (new)
+* `src/components/Layout.tsx`
+* `vite.config.ts`
+* `index.html`
+* `AGENTS.md`
+* `.ai/CONTINUATION.md`
+
+### SEO Status
+
+No public indexable route or crawler-facing metadata changed. PWA/install metadata only.
+
+### Sitemap Status
+
+No sitemap/robots change. Unchanged technical debt.
+
+### Commands Run
+
+* `npm run lint` result: pass
+* `npm test` result: pass (91 tests)
+* `npm run validate:vocabulary` result: pass
+* `npm run build` result: pass with existing large chunk warning
+* Real-browser smoke (Chromium): SW registrations = 1, manifest linked, offline-ready toast shown
+
+## 2026-06-28: Surfaced C1 reference document in the app
+
+### Summary
+
+`public/c1/reference.md` (the complete C1 grammar/vocabulary/Redemittel/exam reference) was documented as runtime content but never fetched or displayed anywhere. Added a runtime loader (`src/content/c1reference.ts`, mirroring the `loadC1`/`useC1` cache pattern) that parses the document into `## BÖLÜM` sections, a new `/c1/reference` page (`src/pages/C1Reference.tsx`) with search and collapsible sections rendered through the existing `C1Markdown` (tappable German + TTS + dictionary add), an entry link on the C1 curriculum page, the lazy route in `src/App.tsx`, and a parser/render test (`src/test/c1reference.test.tsx`). No markdown content was changed; the C1 modules and reference markdown were verified structurally complete (14 modules × 3 lessons + test, all 11 lesson sections present).
+
+### Files Changed
+
+* `src/content/c1reference.ts` (new)
+* `src/pages/C1Reference.tsx` (new)
+* `src/test/c1reference.test.tsx` (new)
+* `src/App.tsx`
+* `src/pages/C1Curriculum.tsx`
+* `AGENTS.md`
+* `.ai/CONTINUATION.md`
+
+### SEO Status
+
+`/c1/reference` is an app-internal SPA learning route; base metadata still comes from `index.html`. No public indexable landing page or link structure for crawlers was added, so route-level SEO remains as-is.
+
+### Sitemap Status
+
+No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists. The new route is app-internal/learning-oriented; no sitemap change was made. Missing sitemap/robots remains documented technical debt.
+
+### Commands Run
+
+* `npm run lint` result: pass
+* `npm test` result: pass (88 tests, existing act/router warnings)
+* `npm run validate:vocabulary` result: pass
+* `npm run build` result: pass with existing large chunk warning
 
 ## 2026-06-27: Added common AI working protocol
 
