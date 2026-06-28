@@ -1,7 +1,55 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getDictionary, COURSE, getLesson } from '@/content/course';
 import { isValidVocabularyItem, safeVocabularyId, vocabItemToVocabularyItem } from '@/lib/vocabulary';
 import { getLessonVocabularyItems, isShortLearnablePair } from '@/lib/lessonVocabulary';
+
+interface MarkdownVocabularyRow {
+  file: string;
+  line: number;
+  de: string;
+  tr: string;
+}
+
+function normalizeGermanKey(text: string): string {
+  return text
+    .replace(/`/g, '')
+    .toLowerCase()
+    .replace(/^(der|die|das)\s+/i, '')
+    .replace(/[^a-z0-9äöüß]+/gi, ' ')
+    .trim();
+}
+
+function readProjectFile(path: string): string {
+  return readFileSync(resolve(process.cwd(), path), 'utf8');
+}
+
+function extractMarkdownVocabularyRows(file: string): MarkdownVocabularyRow[] {
+  const lines = readProjectFile(file).split(/\r?\n/);
+  const rows: MarkdownVocabularyRow[] = [];
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const headerLine = lines[i];
+    if (!headerLine.startsWith('|')) continue;
+
+    const headers = headerLine.split('|').slice(1, -1).map((cell) => cell.trim());
+    const deIndex = headers.findIndex((header) => /^Almanca$/i.test(header));
+    const trIndex = headers.findIndex((header) => /^Türkçe$/i.test(header));
+    if (deIndex < 0 || trIndex < 0) continue;
+
+    i += 2; // header separator line
+    while (i < lines.length && lines[i].startsWith('|')) {
+      const cells = lines[i].split('|').slice(1, -1).map((cell) => cell.trim());
+      const de = cells[deIndex]?.replace(/`/g, '').trim();
+      const tr = cells[trIndex]?.trim();
+      if (de && tr && !/^[-: ]+$/.test(de)) rows.push({ file, line: i + 1, de, tr });
+      i += 1;
+    }
+  }
+
+  return rows;
+}
 
 describe('static vocabulary audit', () => {
   it('dictionary vocabulary has stable ids, levels, and Turkish meanings', () => {
@@ -74,6 +122,22 @@ describe('static vocabulary audit', () => {
     expect(byGerman.get('sehr gut!')?.turkish).toBe('çok iyi');
     expect(byGerman.get('wie geht es ihnen? – sehr gut, danke. und ihnen?')).toBeUndefined();
     expect(items.every(isValidVocabularyItem)).toBe(true);
+  });
+
+  it('keeps reviewed C1 markdown vocabulary tables available in the structured dictionary', () => {
+    const c1Rows = [
+      ...extractMarkdownVocabularyRows('public/c1/modules.md'),
+      ...extractMarkdownVocabularyRows('public/c1/reference.md'),
+    ];
+    const dictionaryKeys = new Set(
+      getDictionary().map((entry) => normalizeGermanKey(entry.de)),
+    );
+    const missing = c1Rows
+      .filter((row) => !dictionaryKeys.has(normalizeGermanKey(row.de)))
+      .map((row) => `${row.file}:${row.line} ${row.de}`);
+
+    expect(c1Rows.length).toBeGreaterThan(300);
+    expect(missing).toEqual([]);
   });
 
   it('rejects empty Turkish meanings and Turkish text as German vocabulary', () => {

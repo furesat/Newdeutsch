@@ -84,7 +84,7 @@ If a task is too large, risky, broad, or complex to complete safely in one pass:
 5. Stop after that phase.
 6. Wait for the user to write `devam` before continuing.
 
-Do not silently continue into the next phase. Final reports for split tasks must explain the reason, completed items, remaining phases, and how to continue.
+Do not silently continue into the next phase. Chat report for split tasks must use the compact split format in `Final Response Format`.
 
 ## Project Structure
 
@@ -156,7 +156,7 @@ Routes are defined in `src/App.tsx`.
 * No framework SEO/sitemap config was found.
 * No sitemap system exists yet. Public SEO pages should add one when the project scope requires indexing.
 * Because this project is publicly deployable and currently has no sitemap/robots setup, this is technical debt; do not add sitemap/robots unless the task scope requires it or a new public indexable route is introduced.
-* At the end of every task, inspect sitemap/robots setup and report whether changes are needed.
+* At the end of every task, inspect sitemap/robots setup. In chat, mention it only if sitemap/robots changed, a new public route was added, or there is an immediate risk the user must act on.
 * If a new public route should be indexed, add it to the sitemap or sitemap generator. If a route is app-internal, user/progress-oriented, or should not be indexed, exclude it and document why.
 * If `robots.txt` is added, include a correct absolute sitemap reference.
 
@@ -267,10 +267,10 @@ Every AI agent must:
 8. Keep the repo stable.
 9. Update `AGENTS.md` if important project knowledge changes.
 10. Update `.ai/CONTINUATION.md` at the end of meaningful work.
-11. Check SEO impact.
-12. Check sitemap/robots impact.
+11. Check SEO impact, but report it in chat only when public routes/metadata/indexable content changed or there is an immediate SEO risk.
+12. Check sitemap/robots impact, but report it in chat only when relevant.
 13. Run relevant tests/build/lint/typecheck/validation when available.
-14. Report clearly what changed, what was verified, and what remains.
+14. Keep final chat reports compact; put detailed handoff in `.ai/CONTINUATION.md`.
 
 ### Git, Commit, and PR Rules
 
@@ -286,18 +286,44 @@ Only claim a command passed if it actually ran and passed. If a command cannot r
 
 ### Final Response Format
 
-At the end of every task, respond with:
+Final chat reports must be compact by default. Use this format, omitting any section that has nothing useful to say:
 
-1. What changed
-2. Files changed
-3. SEO status
-4. Sitemap status
-5. AGENTS.md status
-6. Continuation file status
-7. Tests/build status
-8. Last completed phase
-9. Next phase
-10. Important notes or next steps
+```md
+Changed:
+- real change (max 3 bullets)
+
+Files:
+- only files actually changed
+
+Checks:
+- exact commands actually run
+
+Commit/PR:
+- only if created
+
+Next:
+- only if there is a clear required next step
+```
+
+Rules:
+
+* Do not use the old long 10-section report for normal tasks.
+* Do not say “no change needed” for SEO, sitemap, robots, routes, metadata, tests, or next phase unless the user asked or it is important.
+* Do not mention SEO if no public route, metadata, canonical, schema, sitemap, robots, or indexable content changed.
+* Do not mention sitemap if no new public route was added and sitemap was not touched.
+* Do not repeat continuation state, AGENTS.md rules, or long explanations in chat.
+* Put details, risks, backlog, and handoff notes inside `.ai/CONTINUATION.md`.
+* Use a more detailed report only when explicitly requested, checks fail, SEO/sitemap/auth/security/database/deployment/architecture changed, a large task is split, or a serious risk needs immediate attention. Even then, keep it short.
+
+Split task chat format:
+
+```md
+Split:
+- Reason: short reason
+- Done: short list
+- Remaining: short list
+- Continue with: `devam`
+```
 
 ## Do Not Do
 
@@ -334,242 +360,227 @@ Do not:
 
 ## Recent Changes
 
+Keep this section short. Preferred entry shape:
+
+```md
+## YYYY-MM-DD: Short title
+
+chg:
+- f: path
+  a: add|edit|fix|rm|docs|test|cfg
+  n: short note
+
+vfy:
+- c: command
+  r: pass|fail|skip
+```
+
+Only include `seo`, `map`, `route`, `env`, `db`, `auth`, `risk`, or `next` when actually relevant. Avoid client-style long reports.
+
+## 2026-06-28: Compact AI reporting protocol
+
+chg:
+- f: AGENTS.md
+  a: docs
+  n: compact chat report + compact continuation rules
+- f: .ai/CONTINUATION.md
+  a: docs
+  n: converted to AI-compact handoff style
+
+vfy:
+- c: npm run lint
+  r: pass
+- c: git diff --check
+  r: pass
+
+## 2026-06-28: C1 markdown vocabulary coverage guard
+
+chg:
+- f: src/test/vocabulary-audit.test.ts
+  a: test
+  n: guard reviewed C1 markdown table rows in dictionary
+- f: AGENTS.md
+  a: docs
+  n: recorded phase
+- f: .ai/CONTINUATION.md
+  a: docs
+  n: recorded phase
+
+vfy:
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm run lint
+  r: pass
+- c: npm test
+  r: pass
+- c: npm run build
+  r: pass
+- c: git diff --check
+  r: pass
+
 ## 2026-06-28: A1 speaking prompt/model count alignment
 
-### Summary
+chg:
+- f: src/content/modules/m03.ts, src/content/modules/m07.ts, src/content/modules/m08.ts, src/content/modules/m09.ts, src/content/modules/m10.ts, src/content/modules/m11.ts
+  a: fix
+  n: aligned numeric speaking prompts with model phrase counts
+- f: src/test/speaking-block.test.tsx
+  a: test
+  n: regression for reviewed counts
 
-Addressed review feedback on the A1 speaking model-phrase translation phase. Six prompt/count mismatches are now aligned: m03 family introduction now uses five singular `Das ist mein/meine …` model phrases, m07 home description has four sentences, m07 furniture has five items, m08 neighbourhood has five places, m09 hobbies has four hobbies, m10 goals has four sentences including `denn`, and m11 body parts has six article-bearing items. Added a regression test that checks the reviewed numeric speaking prompts against their expected model phrase counts.
+vfy:
+- c: npm run lint
+  r: pass
+- c: npm test -- src/test/speaking-block.test.tsx
+  r: pass
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm run build
+  r: pass
+- c: git diff --check
+  r: pass
 
-### Files Changed
+## 2026-06-28: Listening dictation UX + audio gap-fill
 
-* `src/content/modules/m03.ts`
-* `src/content/modules/m07.ts`
-* `src/content/modules/m08.ts`
-* `src/content/modules/m09.ts`
-* `src/content/modules/m10.ts`
-* `src/content/modules/m11.ts`
-* `src/test/speaking-block.test.tsx`
-* `AGENTS.md`
-* `.ai/CONTINUATION.md`
+chg:
+- f: src/features/exercise/ExerciseItem.tsx
+  a: edit
+  n: shared AudioPrompt, dictation reveal TR, listening cloze playback
+- f: src/types/content.ts
+  a: edit
+  n: FillBlank.audioText
+- f: src/content/modules/m01.ts..src/content/modules/m13.ts
+  a: edit
+  n: one dictation + one listening cloze per A1 module
+- f: src/test/hoeren.test.tsx
+  a: test
+  n: listening coverage
 
-### SEO Status
+vfy:
+- c: npm run lint
+  r: pass
+- c: npm test
+  r: pass
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm run build
+  r: pass
 
-No public route, crawler-facing metadata, or indexable page changed; A1 lesson content only.
+## 2026-06-28: Free pronunciation scoring
 
-### Sitemap Status
+chg:
+- f: src/lib/pronunciation.ts
+  a: add
+  n: Web Speech transcript scoring helper
+- f: src/features/lesson/blocks.tsx
+  a: edit
+  n: per-phrase speaking score UI
+- f: src/features/music/exercises.ts
+  a: edit
+  n: reuse shared scoring
+- f: src/test/pronunciation.test.ts
+  a: test
+  n: scoring helper coverage
 
-No sitemap/robots change. No new public route was added; missing sitemap/robots remains documented technical debt.
-
-### Commands Run
-
-* `npm run lint` result: pass
-* `npm test -- src/test/speaking-block.test.tsx` result: pass (3 tests)
-* `npm run validate:vocabulary` result: pass
-* `npm run build` result: pass with existing large chunk warning
-* `git diff --check` result: pass
-
-## 2026-06-28: Listening (Hören) — dictation UX + audio gap-fill
-
-### Summary
-
-Activated and expanded listening practice. The `dictation` exercise type and renderer already existed but no content used it. Upgraded the audio UX and authored Hören content reusing existing dialogue sentences (no invented content):
-
-* New shared `AudioPrompt` control in `ExerciseItem.tsx`: auto-plays once on mount, plus 🔊 listen and 🐢 slow (rate 0.6) buttons. Used by both dictation and audio gap-fill.
-* Dictation now reveals the Turkish meaning (`tr`) after submit.
-* `FillBlank` gained optional `audioText` (`src/types/content.ts`); when present, `FillItem` shows `AudioPrompt` → enables "boşluklu dinleme" (listening cloze) reusing the fill engine.
-* Authored one dictation + one listening-cloze per A1 module m01–m13, derived from each module's own first two dialogue lines (full line → dictation; second line with its longest word blanked → cloze). m14 is the exam-simulation module and was left as-is.
-
-### Files Changed
-
-* `src/types/content.ts` (FillBlank.audioText)
-* `src/features/exercise/ExerciseItem.tsx`
-* `src/content/modules/m01.ts` … `m13.ts`
-* `src/test/hoeren.test.tsx` (new)
-* `AGENTS.md`
-* `.ai/CONTINUATION.md`
-
-### SEO Status
-
-No public route or crawler-facing metadata changed; in-app learning content only.
-
-### Sitemap Status
-
-No sitemap/robots change. Unchanged technical debt.
-
-### Commands Run
-
-* `npm run lint` result: pass
-* `npm test` result: pass (104 tests)
-* `npm run validate:vocabulary` result: pass
-* `npm run build` result: pass with existing large chunk warning
-
-## 2026-06-28: Free pronunciation scoring in lesson speaking blocks
-
-### Summary
-
-Added a shared, free (on-device) pronunciation engine and wired real scoring into A1 lesson speaking blocks. `src/lib/pronunciation.ts` exposes `levenshtein`, `similarity`, and `scorePronunciation(said, target)` → `{ score 0–100, heard, words[] }`; matching is Levenshtein-tolerant (accepts close/umlaut variants) and the overall score is the share of target words matched above threshold (word-coverage, so it is not true phoneme assessment — it relies on the Web Speech API transcript). `SpeakingBlockView` now gives each model phrase its own 🎤 button, an overall % badge with emoji, and per-word colour feedback (matched = normal, missed = red wavy underline) plus a retry hint. Browsers without `SpeechRecognition` (iOS Safari, Firefox) show a clear note and keep 🔊 model playback. The music `pronScore` now delegates to the shared engine (same 100/0 behaviour, slightly more tolerant matching). Pronunciation grading via a paid server-side phoneme service (e.g. Azure Pronunciation Assessment) was intentionally NOT used — the user chose the free path.
-
-### Files Changed
-
-* `src/lib/pronunciation.ts` (new)
-* `src/test/pronunciation.test.ts` (new)
-* `src/features/lesson/blocks.tsx`
-* `src/features/music/exercises.ts`
-* `AGENTS.md`
-* `.ai/CONTINUATION.md`
-
-### SEO Status
-
-No public route or crawler-facing metadata changed; in-app learning feature only.
-
-### Sitemap Status
-
-No sitemap/robots change. Unchanged technical debt.
-
-### Commands Run
-
-* `npm run lint` result: pass
-* `npm test` result: pass (100 tests)
-* `npm run validate:vocabulary` result: pass
-* `npm run build` result: pass with existing large chunk warning
+vfy:
+- c: npm run lint
+  r: pass
+- c: npm test
+  r: pass
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm run build
+  r: pass
 
 ## 2026-06-28: A1 speaking model-phrase Turkish translations
 
-### Summary
+chg:
+- f: src/content/modules/m01.ts..src/content/modules/m14.ts
+  a: edit
+  n: inline `Deutsch = Türkçe` model phrases
+- f: src/features/lesson/blocks.tsx
+  a: edit
+  n: split/render DE + muted TR
+- f: src/test/speaking-block.test.tsx
+  a: test
+  n: translation coverage
 
-Every A1 `SpeakingBlock.modelPhrases` entry (42 arrays across `src/content/modules/m01..m14.ts`) now carries a Turkish translation using the existing inline `"Deutsch = Türkçe"` convention. `SpeakingBlockView` splits on ` = ` and shows the German line (with TTS) above a muted Turkish line; phrases without ` = ` still render plainly. These remain full model sentences for reading/speaking practice and are intentionally NOT routed into the addable vocabulary pipeline (per the long-sentence rule). Added `src/test/speaking-block.test.tsx` asserting the render split and full A1 coverage.
+vfy:
+- c: npm run lint
+  r: pass
+- c: npm test
+  r: pass
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm run build
+  r: pass
 
-### Files Changed
+## 2026-06-28: Cross-platform PWA install/update UX
 
-* `src/content/modules/m01.ts` … `m14.ts`
-* `src/features/lesson/blocks.tsx`
-* `src/test/speaking-block.test.tsx` (new)
-* `AGENTS.md`
-* `.ai/CONTINUATION.md`
+chg:
+- f: src/components/PwaPrompts.tsx, src/lib/pwa.ts, src/vite-env.d.ts
+  a: add
+  n: install/update/offline prompts and PWA helpers
+- f: src/components/Layout.tsx, vite.config.ts, index.html
+  a: edit
+  n: mount prompts, prompt SW updates, manifest id/dir, iOS status bar fix
+- f: src/test/pwa.test.tsx
+  a: test
+  n: PWA prompt coverage
 
-### SEO Status
+vfy:
+- c: npm run lint
+  r: pass
+- c: npm test
+  r: pass
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm run build
+  r: pass
+- c: Chromium smoke
+  r: pass
 
-No public route or crawler-facing metadata changed; content-only update.
+## 2026-06-28: C1 reference page
 
-### Sitemap Status
+chg:
+- f: src/content/c1reference.ts, src/pages/C1Reference.tsx
+  a: add
+  n: runtime loader/parser and searchable reference page
+- f: src/App.tsx, src/pages/C1Curriculum.tsx
+  a: edit
+  n: route and entry link
+- f: src/test/c1reference.test.tsx
+  a: test
+  n: parser/render coverage
 
-No sitemap/robots change. Unchanged technical debt.
+vfy:
+- c: npm run lint
+  r: pass
+- c: npm test
+  r: pass
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm run build
+  r: pass
 
-### Commands Run
+## 2026-06-27: Common AI working protocol
 
-* `npm run lint` result: pass
-* `npm test` result: pass (93 tests)
-* `npm run validate:vocabulary` result: pass
-* `npm run build` result: pass with existing large chunk warning
+chg:
+- f: AGENTS.md
+  a: docs
+  n: consolidated project protocol
+- f: .ai/CONTINUATION.md
+  a: docs
+  n: refreshed handoff
 
-## 2026-06-28: Cross-platform PWA install/update UX + iOS fix
-
-### Summary
-
-Made the PWA installable and update-aware across Android, iOS, Windows and macOS with clear in-app affordances. Added `src/lib/pwa.ts` (standalone/iOS/iOS-Safari detection), `src/components/PwaPrompts.tsx` (service-worker registration via `virtual:pwa-register/react`, an offline-ready toast, a "Yeni sürüm · Güncelle" prompt, an Android/desktop `beforeinstallprompt` "Yükle" CTA, and an iOS Safari "Paylaş → Ana Ekrana Ekle" instruction), and `src/vite-env.d.ts` for PWA + `beforeinstallprompt` types. Mounted `PwaPrompts` in `Layout`. Switched `registerType` to `prompt` (user-controlled updates instead of silent reloads), added manifest `id: '/'` and `dir: 'ltr'`. Fixed an iOS bug: `apple-mobile-web-app-status-bar-style` was `black-translucent` while no top safe-area padding existed, so headers slid under the status bar/notch — changed to `default`. Verified service-worker registration and the offline-ready toast in a real Chromium session.
-
-### Files Changed
-
-* `src/lib/pwa.ts` (new)
-* `src/components/PwaPrompts.tsx` (new)
-* `src/vite-env.d.ts` (new)
-* `src/test/pwa.test.tsx` (new)
-* `src/components/Layout.tsx`
-* `vite.config.ts`
-* `index.html`
-* `AGENTS.md`
-* `.ai/CONTINUATION.md`
-
-### SEO Status
-
-No public indexable route or crawler-facing metadata changed. PWA/install metadata only.
-
-### Sitemap Status
-
-No sitemap/robots change. Unchanged technical debt.
-
-### Commands Run
-
-* `npm run lint` result: pass
-* `npm test` result: pass (91 tests)
-* `npm run validate:vocabulary` result: pass
-* `npm run build` result: pass with existing large chunk warning
-* Real-browser smoke (Chromium): SW registrations = 1, manifest linked, offline-ready toast shown
-
-## 2026-06-28: Surfaced C1 reference document in the app
-
-### Summary
-
-`public/c1/reference.md` (the complete C1 grammar/vocabulary/Redemittel/exam reference) was documented as runtime content but never fetched or displayed anywhere. Added a runtime loader (`src/content/c1reference.ts`, mirroring the `loadC1`/`useC1` cache pattern) that parses the document into `## BÖLÜM` sections, a new `/c1/reference` page (`src/pages/C1Reference.tsx`) with search and collapsible sections rendered through the existing `C1Markdown` (tappable German + TTS + dictionary add), an entry link on the C1 curriculum page, the lazy route in `src/App.tsx`, and a parser/render test (`src/test/c1reference.test.tsx`). No markdown content was changed; the C1 modules and reference markdown were verified structurally complete (14 modules × 3 lessons + test, all 11 lesson sections present).
-
-### Files Changed
-
-* `src/content/c1reference.ts` (new)
-* `src/pages/C1Reference.tsx` (new)
-* `src/test/c1reference.test.tsx` (new)
-* `src/App.tsx`
-* `src/pages/C1Curriculum.tsx`
-* `AGENTS.md`
-* `.ai/CONTINUATION.md`
-
-### SEO Status
-
-`/c1/reference` is an app-internal SPA learning route; base metadata still comes from `index.html`. No public indexable landing page or link structure for crawlers was added, so route-level SEO remains as-is.
-
-### Sitemap Status
-
-No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists. The new route is app-internal/learning-oriented; no sitemap change was made. Missing sitemap/robots remains documented technical debt.
-
-### Commands Run
-
-* `npm run lint` result: pass
-* `npm test` result: pass (88 tests, existing act/router warnings)
-* `npm run validate:vocabulary` result: pass
-* `npm run build` result: pass with existing large chunk warning
-
-## 2026-06-27: Added common AI working protocol
-
-### Summary
-
-Merged the shared AI operating protocol into this root guide without duplicating the user prompt verbatim, preserved current project-specific knowledge, refreshed framework/SEO/sitemap/deployment/environment details from the repo, and aligned the handoff process with `.ai/CONTINUATION.md`.
-
-### Files Changed
-
-* `AGENTS.md`
-* `.ai/CONTINUATION.md`
-
-### SEO Status
-
-No public route, page metadata, link structure, or indexable content route was added. Base SEO remains in `index.html`; route-level metadata remains technical debt.
-
-### Sitemap Status
-
-No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists. No new indexable route was added, so no sitemap change was made. Missing sitemap/robots remains documented technical debt for public indexing.
-
-### AGENTS.md Status
-
-Root `AGENTS.md` existed and was consolidated with the common AI protocol plus verified project details.
-
-### Continuation File Status
-
-`.ai/CONTINUATION.md` existed and was updated to reflect this documentation/protocol phase.
-
-### Commands Run
-
-* `npm run validate:vocabulary` result: pass
-* `npm test` result: pass with existing warnings
-* `npm run lint` result: pass
-* `npm run build` result: pass with existing large chunk warning
-* `git diff --check` result: pass
-
-### Last Completed Phase
-
-Common AI working protocol and continuation handoff documentation were added/updated for the existing React + Vite PWA.
-
-### Next Phase
-
-Continue the previously planned reviewed vocabulary extraction work, starting with C1 markdown prose, unless a higher-priority product task supersedes it.
-
-### Known Risks / Notes
-
-This task was documentation/protocol-only; no runtime code or routes changed.
+vfy:
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm test
+  r: pass
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: git diff --check
+  r: pass
