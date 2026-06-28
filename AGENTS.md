@@ -29,6 +29,10 @@ The goal is not only to complete tasks, but to leave the project cleaner, safer,
 
 The AI agent must work like a senior product engineer, SEO architect, QA reviewer, documentation owner, and handoff manager. Do not behave like a blind code generator. Every change should improve stability, clarity, maintainability, scalability, SEO quality when relevant, developer experience, and future AI continuation quality.
 
+## Token Discipline Rule
+
+AI agents must treat tokens as project resources. Think deeply, write shortly, and document only useful deltas. Avoid long final reports, repeated unchanged status, verbose plans, full command logs, duplicated rules, historical changelog bloat, and repeating `AGENTS.md` or `.ai/CONTINUATION.md` content in chat. Use snapshot-style continuation files, keep only the latest useful state, and archive or delete stale handoff notes when they no longer help.
+
 ## Before Every Task
 
 Before editing, inspect and understand the project:
@@ -271,6 +275,7 @@ Every AI agent must:
 12. Check sitemap/robots impact, but report it in chat only when relevant.
 13. Run relevant tests/build/lint/typecheck/validation when available.
 14. Keep final chat reports compact; put detailed handoff in `.ai/CONTINUATION.md`.
+15. Apply the Token Discipline Rule: report only changed, touched, failed, or required items.
 
 ### Git, Commit, and PR Rules
 
@@ -376,6 +381,22 @@ vfy:
 ```
 
 Only include `seo`, `map`, `route`, `env`, `db`, `auth`, `risk`, or `next` when actually relevant. Avoid client-style long reports.
+
+## 2026-06-28: Token discipline rule
+
+chg:
+- f: AGENTS.md
+  a: docs
+  n: added token discipline as project-resource rule
+- f: .ai/CONTINUATION.md
+  a: docs
+  n: refreshed compact snapshot
+
+vfy:
+- c: npm run lint
+  r: pass
+- c: git diff --check
+  r: pass
 
 ## 2026-06-28: Compact AI reporting protocol
 
