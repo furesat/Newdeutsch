@@ -334,6 +334,36 @@ Do not:
 
 ## Recent Changes
 
+## 2026-06-28: Free pronunciation scoring in lesson speaking blocks
+
+### Summary
+
+Added a shared, free (on-device) pronunciation engine and wired real scoring into A1 lesson speaking blocks. `src/lib/pronunciation.ts` exposes `levenshtein`, `similarity`, and `scorePronunciation(said, target)` → `{ score 0–100, heard, words[] }`; matching is Levenshtein-tolerant (accepts close/umlaut variants) and the overall score is the share of target words matched above threshold (word-coverage, so it is not true phoneme assessment — it relies on the Web Speech API transcript). `SpeakingBlockView` now gives each model phrase its own 🎤 button, an overall % badge with emoji, and per-word colour feedback (matched = normal, missed = red wavy underline) plus a retry hint. Browsers without `SpeechRecognition` (iOS Safari, Firefox) show a clear note and keep 🔊 model playback. The music `pronScore` now delegates to the shared engine (same 100/0 behaviour, slightly more tolerant matching). Pronunciation grading via a paid server-side phoneme service (e.g. Azure Pronunciation Assessment) was intentionally NOT used — the user chose the free path.
+
+### Files Changed
+
+* `src/lib/pronunciation.ts` (new)
+* `src/test/pronunciation.test.ts` (new)
+* `src/features/lesson/blocks.tsx`
+* `src/features/music/exercises.ts`
+* `AGENTS.md`
+* `.ai/CONTINUATION.md`
+
+### SEO Status
+
+No public route or crawler-facing metadata changed; in-app learning feature only.
+
+### Sitemap Status
+
+No sitemap/robots change. Unchanged technical debt.
+
+### Commands Run
+
+* `npm run lint` result: pass
+* `npm test` result: pass (100 tests)
+* `npm run validate:vocabulary` result: pass
+* `npm run build` result: pass with existing large chunk warning
+
 ## 2026-06-28: A1 speaking model-phrase Turkish translations
 
 ### Summary

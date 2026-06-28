@@ -1,5 +1,5 @@
 // Şarkıdan çalışma zamanında üretilen alıştırmalar + telaffuz puanı.
-import { normalizeLoose } from '@/lib/answer';
+import { scorePronunciation } from '@/lib/pronunciation';
 import { shuffle } from '@/lib/utils';
 import type { LyricItem } from './lyrics';
 
@@ -49,21 +49,8 @@ export function buildPairs(glossary: Record<string, string>, count = 6): { de: s
 
 /**
  * Telaffuz puanı: söylenen ile hedef satırın kelime örtüşmesi (0–100).
- * Sıra önemsiz; her hedef kelime en fazla bir kez eşleşir.
+ * Ortak telaffuz motoruna delege eder (Levenshtein toleranslı eşleşme).
  */
 export function pronScore(said: string, target: string): number {
-  const norm = (s: string) => normalizeLoose(s).split(' ').filter(Boolean);
-  const a = norm(said);
-  const b = norm(target);
-  if (!b.length) return 0;
-  const pool = [...b];
-  let hit = 0;
-  for (const w of a) {
-    const i = pool.indexOf(w);
-    if (i >= 0) {
-      hit++;
-      pool.splice(i, 1);
-    }
-  }
-  return Math.round((hit / b.length) * 100);
+  return scorePronunciation(said, target).score;
 }

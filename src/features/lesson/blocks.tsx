@@ -17,6 +17,7 @@ import { MarkdownLite } from '@/components/ui/MarkdownLite';
 import { Card, Chip } from '@/components/ui/primitives';
 import { articleColor, cn } from '@/lib/utils';
 import { listenOnce, recognitionSupported } from '@/lib/tts';
+import { scorePronunciation, type PronResult } from '@/lib/pronunciation';
 import { useStore } from '@/store/useStore';
 import { cardFromVocabItem } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
@@ -318,14 +319,7 @@ export function TaskBlockView({ block }: { block: TaskBlock }) {
 }
 
 export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
-  const accent = useStore((s) => s.settings.ttsAccent);
-  const [heard, setHeard] = useState<string | null>(null);
-  const [listening, setListening] = useState(false);
-  const stopRecRef = useRef<(() => void) | null>(null);
   const supported = recognitionSupported();
-
-  // Stop recognition on unmount / when the block changes (lesson navigation).
-  useEffect(() => () => stopRecRef.current?.(), []);
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold text-teal">
@@ -334,58 +328,105 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
       <Card className="space-y-3 border-teal/30 bg-teal/5">
         <p className="text-[15px]">{block.prompt}</p>
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Örnek cümleler</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+            Örnek cümleler{supported && ' · 🎤 söyle, telaffuz puanı al'}
+          </p>
           {block.modelPhrases.map((p, i) => {
             const eq = p.indexOf(' = ');
             const de = eq === -1 ? p : p.slice(0, eq).trim();
             const tr = eq === -1 ? null : p.slice(eq + 3).trim();
-            return (
-              <div key={i} className="flex items-start gap-2 rounded-xl bg-surface p-2.5">
-                <SpeakButton text={de} size={16} />
-                <span className="min-w-0">
-                  <span className="font-medium">{de}</span>
-                  {tr && <span className="block text-sm text-muted">{tr}</span>}
-                </span>
-              </div>
-            );
+            return <ModelPhraseRow key={i} de={de} tr={tr} supported={supported} />;
           })}
         </div>
-        {supported && (
-          <div className="space-y-2">
-            <button
-              type="button"
-              onClick={() => {
-                stopRecRef.current?.();
-                setListening(true);
-                setHeard(null);
-                stopRecRef.current = listenOnce(
-                  (t) => {
-                    setHeard(t);
-                    setListening(false);
-                    stopRecRef.current = null;
-                  },
-                  () => {
-                    setListening(false);
-                    stopRecRef.current = null;
-                  },
-                  accent,
-                );
-              }}
-              className={cn(
-                'flex items-center gap-2 rounded-xl px-4 py-2.5 font-semibold text-white transition-colors active:scale-95',
-                listening ? 'animate-pulse bg-danger' : 'bg-teal',
-              )}
-            >
-              <Mic size={18} /> {listening ? 'Dinleniyor…' : 'Mikrofonla dene'}
-            </button>
-            {heard && (
-              <p className="text-sm text-muted">
-                Duyduğum: <em className="text-text">“{heard}”</em>
-              </p>
-            )}
-          </div>
+        {!supported && (
+          <p className="text-xs text-muted">
+            🎤 Telaffuz puanı için Chrome, Edge veya Android tarayıcısını kullan. Yine de 🔊 ile model sesi dinleyebilirsin.
+          </p>
         )}
       </Card>
     </section>
+  );
+}
+
+function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; supported: boolean }) {
+  const accent = useStore((s) => s.settings.ttsAccent);
+  const [listening, setListening] = useState(false);
+  const [result, setResult] = useState<PronResult | null>(null);
+  const stopRecRef = useRef<(() => void) | null>(null);
+
+  // Tanımayı bileşen kalkınca / ders değişince durdur.
+  useEffect(() => () => stopRecRef.current?.(), []);
+
+  function practice() {
+    if (listening) return;
+    stopRecRef.current?.();
+    setResult(null);
+    setListening(true);
+    stopRecRef.current = listenOnce(
+      (said) => {
+        setResult(scorePronunciation(said, de));
+        setListening(false);
+        stopRecRef.current = null;
+      },
+      () => {
+        setListening(false);
+        stopRecRef.current = null;
+      },
+      accent,
+    );
+  }
+
+  const score = result?.score ?? null;
+  return (
+    <div className="rounded-xl bg-surface p-2.5">
+      <div className="flex items-start gap-2">
+        <SpeakButton text={de} size={16} />
+        <span className="min-w-0 flex-1">
+          <span className="font-medium">
+            {result ? (
+              result.words.map((w, i) => (
+                <span
+                  key={i}
+                  className={cn(
+                    w.matched ? 'text-text' : 'text-danger underline decoration-wavy underline-offset-2',
+                  )}
+                >
+                  {w.word}
+                  {i < result.words.length - 1 ? ' ' : ''}
+                </span>
+              ))
+            ) : (
+              de
+            )}
+          </span>
+          {tr && <span className="block text-sm text-muted">{tr}</span>}
+        </span>
+        {supported && (
+          <button
+            type="button"
+            aria-label={listening ? 'Dinleniyor' : 'Söyle ve puan al'}
+            onClick={practice}
+            className={cn('mt-0.5 shrink-0 p-1', listening ? 'animate-pulse text-danger' : 'text-muted hover:text-teal')}
+          >
+            <Mic size={16} />
+          </button>
+        )}
+      </div>
+      {score !== null && (
+        <div className="ml-8 mt-1.5 space-y-1">
+          <span
+            className={cn(
+              'inline-block rounded-lg px-2 py-0.5 text-xs font-bold',
+              score >= 80 ? 'bg-success/15 text-success' : score >= 50 ? 'bg-warn/15 text-warn' : 'bg-danger/15 text-danger',
+            )}
+          >
+            {score >= 80 ? '😍' : score >= 50 ? '🙂' : '🔁'} Telaffuz: %{score}
+          </span>
+          {score < 100 && result && result.words.some((w) => !w.matched) && (
+            <p className="text-xs text-muted">Kırmızı kelimeleri 🔊 dinleyip tekrar dene.</p>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
