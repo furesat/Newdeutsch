@@ -71,6 +71,8 @@ export const m13: Module = {
           type: 'exercise',
           title: 'Alıştırmalar (Perfekt yap)',
           items: [
+            { kind: 'dictation', audioText: 'Was hast du im Urlaub gemacht?', answer: 'Was hast du im Urlaub gemacht?', tr: 'Tatilde ne yaptın?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ich habe ein Museum ___ und viele Fotos gemacht.', blanks: [{ answer: 'besucht' }], audioText: 'Ich habe ein Museum besucht und viele Fotos gemacht.', hint: 'Bir müze gezdim ve çok fotoğraf çektim.' },
             { kind: 'fill', promptMd: '"Çok fotoğraf çektim." → Ich ___ viele Fotos ___ .', blanks: [{ answer: 'habe' }, { answer: 'gemacht' }] },
             { kind: 'fill', promptMd: '"Bir otel rezerve ettik." → Wir ___ ein Hotel ___ .', blanks: [{ answer: 'haben' }, { answer: 'gebucht' }] },
             { kind: 'fill', promptMd: '"Bir müze gezdim." → Ich ___ ein Museum ___ . (besuchen)', blanks: [{ answer: 'habe' }, { answer: 'besucht' }] },
@@ -82,7 +84,7 @@ export const m13: Module = {
         {
           type: 'speaking',
           prompt: 'Dünü 3 cümleyle anlat (haben + Partizip: gemacht / gegessen / getrunken).',
-          modelPhrases: ['Ich habe viele Fotos gemacht.', 'Ich habe gut gegessen.', 'Ich habe Kaffee getrunken.'],
+          modelPhrases: ['Ich habe viele Fotos gemacht. = Çok fotoğraf çektim.', 'Ich habe gut gegessen. = İyi yemek yedim.', 'Ich habe Kaffee getrunken. = Kahve içtim.'],
         },
         {
           type: 'flashcards',
@@ -179,7 +181,7 @@ export const m13: Module = {
         {
           type: 'speaking',
           prompt: 'Son seyahatini anlat: nereye gittin (sein) + ne yaptın (haben) + ne zaman döndün (sein).',
-          modelPhrases: ['Ich bin nach Salzburg gefahren.', 'Ich habe viele Fotos gemacht.', 'Ich bin am Sonntag zurückgekommen.'],
+          modelPhrases: ['Ich bin nach Salzburg gefahren. = Salzburg’a gittim.', 'Ich habe viele Fotos gemacht. = Çok fotoğraf çektim.', 'Ich bin am Sonntag zurückgekommen. = Pazar günü geri döndüm.'],
         },
         {
           type: 'flashcards',
@@ -273,7 +275,7 @@ export const m13: Module = {
         {
           type: 'speaking',
           prompt: 'Telefonla randevu ayarladığın bir diyaloğu canlandır (vereinbaren → gün/saat öner → passt).',
-          modelPhrases: ['Ich möchte einen Termin vereinbaren.', 'Wann passt es Ihnen?', 'Am Freitag um 10 Uhr passt mir.'],
+          modelPhrases: ['Ich möchte einen Termin vereinbaren. = Bir randevu almak istiyorum.', 'Wann passt es Ihnen? = Size ne zaman uygun?', 'Am Freitag um 10 Uhr passt mir. = Cuma saat 10 bana uygun.'],
         },
         {
           type: 'flashcards',

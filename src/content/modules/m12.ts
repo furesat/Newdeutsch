@@ -68,6 +68,8 @@ export const m12: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Wie ist das Wetter heute?', answer: 'Wie ist das Wetter heute?', tr: 'Bugün hava nasıl?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Es ist kalt und es ___.', blanks: [{ answer: 'regnet' }], audioText: 'Es ist kalt und es regnet.', hint: 'Soğuk ve yağmur yağıyor.' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Güneşli ve sıcak."', answer: 'Es ist sonnig und heiß', alts: ['Es ist sonnig und warm', 'Es ist sonnig und heiss'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Yağmur yağıyor."', answer: 'Es regnet' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Kar yağıyor."', answer: 'Es schneit' },
@@ -79,7 +81,7 @@ export const m12: Module = {
         {
           type: 'speaking',
           prompt: 'Bugünkü havayı 3 cümlede anlat (durum + olay + derece).',
-          modelPhrases: ['Es ist kalt.', 'Es regnet.', 'Es sind acht Grad.'],
+          modelPhrases: ['Es ist kalt. = Hava soğuk.', 'Es regnet. = Yağmur yağıyor.', 'Es sind acht Grad. = Hava sekiz derece.'],
         },
         {
           type: 'flashcards',
@@ -172,7 +174,7 @@ export const m12: Module = {
         {
           type: 'speaking',
           prompt: '4 mevsimi tek cümleyle betimle (Im … ist es …).',
-          modelPhrases: ['Im Sommer ist es heiß.', 'Im Winter ist es kalt.', 'Im Frühling wird es warm.'],
+          modelPhrases: ['Im Sommer ist es heiß. = Yazın hava sıcaktır.', 'Im Winter ist es kalt. = Kışın hava soğuktur.', 'Im Frühling wird es warm. = İlkbaharda hava ısınır.'],
         },
         {
           type: 'flashcards',
@@ -267,7 +269,7 @@ export const m12: Module = {
         {
           type: 'speaking',
           prompt: 'Bugünkü havaya göre ne giydiğini anlat (Es ist … + ich ziehe … an).',
-          modelPhrases: ['Es ist kalt.', 'Ich ziehe einen Mantel an.', 'Ich brauche auch eine Mütze.'],
+          modelPhrases: ['Es ist kalt. = Hava soğuk.', 'Ich ziehe einen Mantel an. = Bir palto giyerim.', 'Ich brauche auch eine Mütze. = Ayrıca bir bereye ihtiyacım var.'],
         },
         {
           type: 'flashcards',

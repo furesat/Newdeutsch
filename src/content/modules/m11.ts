@@ -71,6 +71,8 @@ export const m11: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Was ist los?', answer: 'Was ist los?', tr: 'Ne oldu?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: ___ Kopf und mein Hals tun weh.', blanks: [{ answer: 'Mein' }], audioText: 'Mein Kopf und mein Hals tun weh.', hint: 'Başım ve boğazım ağrıyor.' },
             { kind: 'translate', direction: 'tr-de', prompt: 'die Hand → çoğul', answer: 'die Hände', alts: ['die Haende'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'der Fuß → çoğul', answer: 'die Füße', alts: ['die Fuesse', 'die Füsse'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'das Auge → çoğul', answer: 'die Augen' },
@@ -82,7 +84,7 @@ export const m11: Module = {
         {
           type: 'speaking',
           prompt: 'Vücudundaki 6 bölümü işaret ederek artikeliyle söyle (der Kopf, die Hand...).',
-          modelPhrases: ['der Kopf', 'die Hand', 'der Fuß', 'das Auge'],
+          modelPhrases: ['der Kopf = baş', 'die Hand = el', 'der Fuß = ayak', 'das Auge = göz'],
         },
         {
           type: 'flashcards',
@@ -177,7 +179,7 @@ export const m11: Module = {
         {
           type: 'speaking',
           prompt: '"Hasta" rolünü oyna: 3 şikâyet söyle (tut weh + …schmerzen + bir hastalık).',
-          modelPhrases: ['Mein Kopf tut weh.', 'Ich habe Halsschmerzen.', 'Ich habe eine Erkältung.'],
+          modelPhrases: ['Mein Kopf tut weh. = Başım ağrıyor.', 'Ich habe Halsschmerzen. = Boğazım ağrıyor.', 'Ich habe eine Erkältung. = Üşüttüm / nezle oldum.'],
         },
         {
           type: 'flashcards',
@@ -273,7 +275,7 @@ export const m11: Module = {
         {
           type: 'speaking',
           prompt: 'Doktordan telefonla randevu aldığın 5 satırlık diyaloğu canlandır.',
-          modelPhrases: ['Ich brauche einen Termin.', 'Ich habe seit zwei Tagen Fieber.', 'Ja, das passt. Vielen Dank!'],
+          modelPhrases: ['Ich brauche einen Termin. = Bir randevuya ihtiyacım var.', 'Ich habe seit zwei Tagen Fieber. = İki gündür ateşim var.', 'Ja, das passt. Vielen Dank! = Evet, uygun. Çok teşekkürler!'],
         },
         {
           type: 'flashcards',

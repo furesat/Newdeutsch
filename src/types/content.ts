@@ -132,6 +132,7 @@ export interface FillBlank {
   blanks: { answer: string; alts?: string[] }[];
   hint?: string;
   explanation?: string;
+  audioText?: string; // verilirse "boşluklu dinleme": TTS bu metni okur
 }
 export interface MultipleChoice {
   kind: 'mc';

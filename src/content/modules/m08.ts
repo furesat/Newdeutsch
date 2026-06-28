@@ -69,6 +69,8 @@ export const m08: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Gibt es hier eine Apotheke?', answer: 'Gibt es hier eine Apotheke?', tr: 'Burada eczane var mı?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ja, in der Nähe. Da vorne ___.', blanks: [{ answer: 'rechts' }], audioText: 'Ja, in der Nähe. Da vorne rechts.', hint: 'Evet, yakında. Şurada ileride sağda.' },
             { kind: 'fill', promptMd: 'es gibt: In der Stadt gibt es ___ Kino (nötr) und ___ Park (eril).', blanks: [{ answer: 'ein' }, { answer: 'einen' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Eczane nerede?"', answer: 'Wo ist die Apotheke', alts: ['Wo ist die Apotheke?'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Burada banka var mı?"', answer: 'Gibt es hier eine Bank', alts: ['Gibt es hier eine Bank?'] },
@@ -79,7 +81,7 @@ export const m08: Module = {
         {
           type: 'speaking',
           prompt: 'Mahallendeki 5 yeri "In der Nähe gibt es …" ile say.',
-          modelPhrases: ['In der Nähe gibt es einen Supermarkt.', 'Es gibt auch eine Apotheke.', 'Der Park ist in der Nähe.'],
+          modelPhrases: ['In der Nähe gibt es einen Supermarkt. = Yakında bir süpermarket var.', 'Es gibt auch eine Apotheke. = Ayrıca bir eczane var.', 'Der Park ist in der Nähe. = Park yakında.'],
         },
         {
           type: 'flashcards',
@@ -176,7 +178,7 @@ export const m08: Module = {
         {
           type: 'speaking',
           prompt: 'Günlük ulaşımını anlat: "Ich fahre mit …" + süre ("Die Fahrt dauert …").',
-          modelPhrases: ['Ich fahre mit der U-Bahn.', 'Die Fahrt dauert zwanzig Minuten.', 'Am Wochenende gehe ich zu Fuß.'],
+          modelPhrases: ['Ich fahre mit der U-Bahn. = Metroyla giderim.', 'Die Fahrt dauert zwanzig Minuten. = Yolculuk yirmi dakika sürer.', 'Am Wochenende gehe ich zu Fuß. = Hafta sonu yürüyerek giderim.'],
         },
         {
           type: 'flashcards',
@@ -271,7 +273,7 @@ export const m08: Module = {
         {
           type: 'speaking',
           prompt: 'Evinden en yakın markete giden yolu emir kipiyle tarif et (geradeaus, links/rechts, abbiegen).',
-          modelPhrases: ['Gehen Sie geradeaus.', 'Biegen Sie an der Ampel rechts ab.', 'Der Supermarkt ist an der Ecke.'],
+          modelPhrases: ['Gehen Sie geradeaus. = Düz gidin.', 'Biegen Sie an der Ampel rechts ab. = Trafik ışığından sağa dönün.', 'Der Supermarkt ist an der Ecke. = Süpermarket köşede.'],
         },
         {
           type: 'flashcards',

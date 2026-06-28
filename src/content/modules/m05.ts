@@ -80,6 +80,8 @@ export const m05: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Was möchtest du trinken?', answer: 'Was möchtest du trinken?', tr: 'Ne içmek istersin?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ich ___ einen Kaffee. Und du?', blanks: [{ answer: 'möchte' }], audioText: 'Ich möchte einen Kaffee. Und du?', hint: 'Bir kahve istiyorum. Ya sen?' },
             { kind: 'fill', promptMd: 'Akkusativ: Ich möchte ___ Kaffee, ___ Suppe und ___ Wasser.', blanks: [{ answer: 'einen' }, { answer: 'eine' }, { answer: 'ein' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bir salata alayım."', answer: 'Ich nehme einen Salat' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bir çay istiyorum."', answer: 'Ich möchte einen Tee', alts: ['Ich moechte einen Tee'] },
@@ -91,7 +93,7 @@ export const m05: Module = {
         {
           type: 'speaking',
           prompt: 'Bir kahvaltı tabağı düşün; "Ich esse/trinke …" diye 5 şey söyle (doğru artikellerle).',
-          modelPhrases: ['Ich esse ein Ei und Brot.', 'Ich trinke einen Kaffee.', 'Ich esse kein Fleisch.'],
+          modelPhrases: ['Ich esse ein Ei und Brot. = Bir yumurta ve ekmek yerim.', 'Ich trinke einen Kaffee. = Bir kahve içerim.', 'Ich esse kein Fleisch. = Et yemem.'],
         },
         {
           type: 'flashcards',
@@ -197,7 +199,7 @@ export const m05: Module = {
         {
           type: 'speaking',
           prompt: 'Garson + müşteri rolünü tek başına oynayarak 6 satırlık bir sipariş diyaloğu söyle.',
-          modelPhrases: ['Was möchten Sie bestellen?', 'Ich möchte eine Suppe, bitte.', 'Die Rechnung, bitte! Stimmt so.'],
+          modelPhrases: ['Was möchten Sie bestellen? = Ne sipariş etmek istersiniz?', 'Ich möchte eine Suppe, bitte. = Bir çorba istiyorum, lütfen.', 'Die Rechnung, bitte! Stimmt so. = Hesap, lütfen! Üstü kalsın.'],
         },
         {
           type: 'flashcards',
@@ -294,7 +296,7 @@ export const m05: Module = {
         {
           type: 'speaking',
           prompt: 'Sevdiğin/sevmediğin 3 yiyeceği "Ich esse gern/nicht gern …" ile söyle.',
-          modelPhrases: ['Ich esse gern Fisch.', 'Ich esse nicht gern scharf.', 'Schokolade schmeckt mir sehr.'],
+          modelPhrases: ['Ich esse gern Fisch. = Balık yemeyi severim.', 'Ich esse nicht gern scharf. = Acı yemeyi sevmem.', 'Schokolade schmeckt mir sehr. = Çikolatayı çok severim.'],
         },
         {
           type: 'flashcards',

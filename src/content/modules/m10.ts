@@ -69,6 +69,8 @@ export const m10: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Wo arbeitest du?', answer: 'Wo arbeitest du?', tr: 'Nerede çalışıyorsun?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ich arbeite in der IT. Ich bin ___.', blanks: [{ answer: 'selbstständig' }], audioText: 'Ich arbeite in der IT. Ich bin selbstständig.', hint: 'BT’de çalışıyorum. Serbest çalışıyorum.' },
             { kind: 'translate', direction: 'tr-de', prompt: '"BT’de çalışıyorum."', answer: 'Ich arbeite in der IT' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Serbest çalışıyorum."', answer: 'Ich bin selbstständig', alts: ['Ich bin selbststaendig'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'müssen: "Bugün çalışmam gerek."', answer: 'Ich muss heute arbeiten' },
@@ -80,7 +82,7 @@ export const m10: Module = {
         {
           type: 'speaking',
           prompt: 'İşini anlat: nerede + ne yaparsın + bir "muss" cümlesi.',
-          modelPhrases: ['Ich arbeite in der IT.', 'Ich mache Content und schreibe E-Mails.', 'Manchmal muss ich zu Besprechungen gehen.'],
+          modelPhrases: ['Ich arbeite in der IT. = Bilişim (IT) alanında çalışıyorum.', 'Ich mache Content und schreibe E-Mails. = İçerik üretirim ve e-posta yazarım.', 'Manchmal muss ich zu Besprechungen gehen. = Bazen toplantılara gitmem gerekir.'],
         },
         {
           type: 'flashcards',
@@ -179,7 +181,7 @@ export const m10: Module = {
         {
           type: 'speaking',
           prompt: 'Ne okumak istediğini anlat: bölüm + üniversite + "zuerst muss ich Deutsch lernen".',
-          modelPhrases: ['Ich möchte Informatik studieren.', 'An der Universität Wien.', 'Zuerst muss ich gut Deutsch lernen.'],
+          modelPhrases: ['Ich möchte Informatik studieren. = Bilgisayar bilimleri okumak istiyorum.', 'An der Universität Wien. = Viyana Üniversitesi’nde.', 'Zuerst muss ich gut Deutsch lernen. = Önce iyi Almanca öğrenmem gerekiyor.'],
         },
         {
           type: 'flashcards',
@@ -275,7 +277,7 @@ export const m10: Module = {
         {
           type: 'speaking',
           prompt: 'Hedefini 4 cümlede anlat: ne istersin + nerede + hangi seviye + bir "muss/denn" cümlesi.',
-          modelPhrases: ['Ich möchte in Österreich studieren.', 'Ich will B2 erreichen.', 'Zuerst muss ich die Prüfung bestehen.'],
+          modelPhrases: ['Ich möchte in Österreich studieren. = Avusturya’da okumak istiyorum.', 'Ich will B2 erreichen. = B2 seviyesine ulaşmak istiyorum.', 'Zuerst muss ich die Prüfung bestehen. = Önce sınavı geçmem gerekiyor.'],
         },
         {
           type: 'flashcards',

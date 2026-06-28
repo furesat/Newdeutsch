@@ -110,6 +110,8 @@ export const m01: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Hallo Mert! Wie geht’s?', answer: 'Hallo Mert! Wie geht’s?', tr: 'Merhaba Mert! Nasılsın?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Hi! Gut, ___. Und dir?', blanks: [{ answer: 'danke' }], audioText: 'Hi! Gut, danke. Und dir?', hint: 'Selam! İyiyim, teşekkürler. Ya sen?' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Saat 9’da ne dersin?', answer: 'Guten Morgen', hint: 'sabah selamı' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Yatmadan önce ne dersin?', answer: 'Gute Nacht' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Resmî "nasılsınız?"', answer: 'Wie geht es Ihnen', alts: ['Wie geht es Ihnen?'] },
@@ -128,7 +130,7 @@ export const m01: Module = {
         {
           type: 'speaking',
           prompt: 'Şablonu farklı kişilerle yüksek sesle tekrarla; isim ve selamı değiştir (Hallo/Servus/Grüß dich).',
-          modelPhrases: ['Hallo, Mert! Wie geht’s?', 'Gut, danke. Und dir?', 'Servus! Bis später!'],
+          modelPhrases: ['Hallo, Mert! Wie geht’s? = Merhaba Mert! Nasılsın?', 'Gut, danke. Und dir? = İyiyim, teşekkürler. Ya sen?', 'Servus! Bis später! = Selam! Sonra görüşürüz!'],
         },
         {
           type: 'flashcards',
@@ -239,7 +241,7 @@ export const m01: Module = {
         {
           type: 'speaking',
           prompt: 'Aynanın karşısında kendini tanıt, sonra adını harf harf hecele (buchstabieren).',
-          modelPhrases: ['Ich heiße Gülben.', 'Ich bin Content Creatorin.', 'E – L – I – F.'],
+          modelPhrases: ['Ich heiße Gülben. = Benim adım Gülben.', 'Ich bin Content Creatorin. = İçerik üreticisiyim.', 'E – L – I – F. = E – L – I – F (harf harf).'],
         },
         {
           type: 'flashcards',
@@ -340,7 +342,7 @@ export const m01: Module = {
         {
           type: 'speaking',
           prompt: 'Şu 4 soruyu kendine sorup yüksek sesle cevapla.',
-          modelPhrases: ['Wie heißt du?', 'Woher kommst du?', 'Wo wohnst du?', 'Welche Sprachen sprichst du?'],
+          modelPhrases: ['Wie heißt du? = Adın ne?', 'Woher kommst du? = Nerelisin?', 'Wo wohnst du? = Nerede oturuyorsun?', 'Welche Sprachen sprichst du? = Hangi dilleri konuşuyorsun?'],
         },
         {
           type: 'flashcards',

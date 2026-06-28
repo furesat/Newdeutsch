@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, X, Volume2, Lightbulb } from 'lucide-react';
+import { Check, X, Volume2, Lightbulb, Turtle } from 'lucide-react';
 import type { Exercise, DialogueComplete } from '@/types/content';
 import { isBlankLine } from '@/types/content';
 import { checkAnswer, sameSentence } from '@/lib/answer';
@@ -89,6 +89,37 @@ function Shell({
   );
 }
 
+// ── Sesli dinleme kontrolleri (dikte + boşluklu dinleme) ──────────────
+function AudioPrompt({ text, label = 'Dinle' }: { text: string; label?: string }) {
+  const settings = useStore((s) => s.settings);
+  const played = useRef(false);
+  useEffect(() => {
+    // Yalnızca ilk montajda bir kez otomatik oynat (tarayıcı izin verirse).
+    if (played.current) return;
+    played.current = true;
+    speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent });
+  }, [text, settings.ttsRate, settings.ttsAccent]);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        onClick={() => speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent })}
+        className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 font-medium"
+      >
+        <Volume2 size={18} className="text-primary" /> {label}
+      </button>
+      <button
+        type="button"
+        aria-label="Yavaş dinle"
+        onClick={() => speak(text, { rate: 0.6, accent: settings.ttsAccent })}
+        className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 font-medium text-muted"
+      >
+        <Turtle size={18} /> Yavaş
+      </button>
+    </div>
+  );
+}
+
 // ── Fill in the blanks ────────────────────────────────────────────────
 function FillItem({ item, onDone }: { item: Extract<Exercise, { kind: 'fill' }>; onDone: ItemProps['onDone'] }) {
   const [vals, setVals] = useState<string[]>(() => item.blanks.map(() => ''));
@@ -105,6 +136,7 @@ function FillItem({ item, onDone }: { item: Extract<Exercise, { kind: 'fill' }>;
     >
       {(submitted) => (
         <div className="space-y-2">
+          {item.audioText && <AudioPrompt text={item.audioText} />}
           <div className="flex flex-wrap items-center gap-1.5 text-[15px] leading-loose">
             {parts.map((p, i) => (
               <span key={i} className="contents">
@@ -237,6 +269,7 @@ function TextInputItem({
   alts,
   hint,
   audioText,
+  tr,
   onDone,
 }: {
   prompt: React.ReactNode;
@@ -244,10 +277,10 @@ function TextInputItem({
   alts?: string[];
   hint?: string;
   audioText?: string;
+  tr?: string;
   onDone: ItemProps['onDone'];
 }) {
   const [val, setVal] = useState('');
-  const settings = useStore((s) => s.settings);
   return (
     <Shell
       canSubmit={!!val.trim()}
@@ -257,15 +290,7 @@ function TextInputItem({
       {(submitted) => (
         <div className="space-y-2">
           {prompt}
-          {audioText && (
-            <button
-              type="button"
-              onClick={() => speak(audioText, { rate: settings.ttsRate, accent: settings.ttsAccent })}
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 font-medium"
-            >
-              <Volume2 size={18} className="text-primary" /> Tekrar dinle
-            </button>
-          )}
+          {audioText && <AudioPrompt text={audioText} label="Tekrar dinle" />}
           <input
             value={val}
             disabled={submitted}
@@ -280,6 +305,9 @@ function TextInputItem({
             <p className="flex items-center gap-1 text-xs text-muted">
               <Lightbulb size={13} /> İpucu: {hint}
             </p>
+          )}
+          {submitted && tr && (
+            <p className="text-sm text-muted">Anlamı: {tr}</p>
           )}
         </div>
       )}
@@ -508,11 +536,12 @@ export function ExerciseItemView({ item, onDone }: ItemProps) {
         <TextInputItem
           prompt={
             <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Dikte — duyduğunu yaz</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">🎧 Dikte — duyduğunu yaz</p>
             </div>
           }
           answer={item.answer}
           audioText={item.audioText}
+          tr={item.tr}
           onDone={onDone}
         />
       );

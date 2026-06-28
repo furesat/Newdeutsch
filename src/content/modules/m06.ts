@@ -72,6 +72,8 @@ export const m06: Module = {
           type: 'exercise',
           title: 'Alıştırmalar',
           items: [
+            { kind: 'dictation', audioText: 'Entschuldigung, was kostet das Brot?', answer: 'Entschuldigung, was kostet das Brot?', tr: 'Affedersiniz, ekmek kaça?' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Zwei Euro ___.', blanks: [{ answer: 'zwanzig' }], audioText: 'Zwei Euro zwanzig.', hint: '2 euro 20.' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bu kaça?"', answer: 'Was kostet das', alts: ['Was kostet das?', 'Wie viel kostet das', 'Wie viel kostet das?'] },
             { kind: 'fill', promptMd: 'kostet/kosten: Was ___ das Brot? Was ___ die Eier?', blanks: [{ answer: 'kostet' }, { answer: 'kosten' }] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Fiyat oku: 2,50 €', answer: 'zwei Euro fünfzig', alts: ['zwei Euro fuenfzig'] },
@@ -83,7 +85,7 @@ export const m06: Module = {
         {
           type: 'speaking',
           prompt: '5 ürün düşün, her biri için "Was kostet …?" sor ve hayalî bir fiyat söyle.',
-          modelPhrases: ['Was kostet das Brot?', 'Das kostet zwei Euro fünfzig.', 'Das ist zu teuer.'],
+          modelPhrases: ['Was kostet das Brot? = Ekmek ne kadar?', 'Das kostet zwei Euro fünfzig. = İki euro elli (cent) tutuyor.', 'Das ist zu teuer. = Bu çok pahalı.'],
         },
         {
           type: 'flashcards',
@@ -179,7 +181,7 @@ export const m06: Module = {
         {
           type: 'speaking',
           prompt: 'Kasada ödeme diyaloğunu canlandır: sipariş → toplam → ödeme şekli.',
-          modelPhrases: ['Ich möchte ein Kilo Äpfel.', 'Wie viel macht das?', 'Mit Karte, bitte.'],
+          modelPhrases: ['Ich möchte ein Kilo Äpfel. = Bir kilo elma istiyorum.', 'Wie viel macht das? = Ne kadar tuttu?', 'Mit Karte, bitte. = Kartla, lütfen.'],
         },
         {
           type: 'flashcards',
@@ -277,7 +279,7 @@ export const m06: Module = {
         {
           type: 'speaking',
           prompt: 'Bir mağaza diyaloğu canlandır: ne aradığın → beden → deneme → "passt".',
-          modelPhrases: ['Ich suche eine Jacke.', 'Welche Größe haben Sie? – Größe M.', 'Das passt gut!'],
+          modelPhrases: ['Ich suche eine Jacke. = Bir ceket arıyorum.', 'Welche Größe haben Sie? – Größe M. = Hangi bedensiniz? – M beden.', 'Das passt gut! = İyi oldu / çok yakıştı!'],
         },
         {
           type: 'flashcards',
