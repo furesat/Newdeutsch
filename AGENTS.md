@@ -3,7 +3,7 @@
 Operating guide for AI agents. **Read before any change.**
 
 **Prime directive:** think deep · change small · verify real · handoff compact · chat silent.
-**Never invent** facts (routes, translations, content, business logic, env values, pricing). When unknown → write `to verify`, don't guess.
+**Never invent** facts (routes, content, business logic, env values, pricing). When unknown → write `to verify`, don't guess.
 
 ---
 
@@ -36,7 +36,7 @@ No status dumps, file-by-file lists, full logs, or "no change in X" notes — de
 
 ## Hard rules (always)
 
-- **No invented** routes, translations, content, business rules, env values.
+- **No invented** routes, content, business rules, env values.
 - **No exposed** secrets; never weaken auth, validation, permissions, or RLS.
 - **No duplicate** systems — reuse what works; don't rewrite working architecture without strong reason.
 - **No broken repo**, no overwriting unrelated user work.
@@ -47,6 +47,13 @@ No status dumps, file-by-file lists, full logs, or "no change in X" notes — de
 ---
 
 ## Conditional rules (apply only when the task touches them — silent in chat if untouched)
+
+### i18n (çok dilli — dile dokunan her task'ta)
+
+- Yeni/değişen metin → DE/EN/TR üçü için de çeviri üret. Bir dili eksik bırakma.
+- Var olmayan çeviri key'ine atıfta bulunma; key yapısını/isimlerini mevcut desene göre tut.
+- Internal enum değerleri İngilizce kalır — enumları çevirme.
+- Dile özgü biçimi (tarih, sayı, para, çoğul) her dile uygula.
 
 - **UI** → semantic HTML, input labels, useful alt text, keyboard + focus states, contrast, mobile, empty/error/loading states. ARIA only when it helps.
 - **Public page/route** → unique title, meta description, canonical, OG/Twitter, one H1, readable slug, internal links, schema where useful, hreflang (multilingual), index/noindex decision.
@@ -445,7 +452,7 @@ Work like a product engineer, SEO architect, QA reviewer, documentation owner, a
 * Prefer small, safe, production-ready changes.
 * Keep the project stable after every completed phase.
 * Never leave the project in a broken intermediate state.
-* Never invent data, translations, routes, business logic, or content without a clear source.
+* Never invent data, routes, business logic, or content without a clear source.
 * Never expose secrets, tokens, passwords, API keys, or private credentials.
 * If something is uncertain, inspect the repo first and choose the safest reasonable path.
 
@@ -676,7 +683,6 @@ The next agent must first read AGENTS.md, the continuation file, latest commit h
 
 Do not:
 
-* invent translations
 * auto-split prose into vocabulary without review
 * create duplicate systems
 * bypass existing architecture
