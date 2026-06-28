@@ -13,7 +13,8 @@ Operating guide for AI agents. **Read before any change.**
 2. **INSPECT** — framework, package manager, commands (build/test/lint/typecheck), routes, data source, SEO/sitemap setup
 3. **PATCH** — smallest safe change that fits existing architecture; reuse existing patterns
 4. **VERIFY** — run the real commands; only claim *pass* if it actually passed
-5. **HANDOFF** — overwrite `.ai/CONTINUATION.md` snapshot
+5. HANDOFF — `.ai/CONTINUATION.md` snapshot'ını üzerine yaz;
+   yapı/rota/giriş noktası değiştiyse `.ai/MAP.md`'yi de güncelle (kaba tut)
 6. **REPLY** — `done` (see Chat output)
 
 ---
@@ -41,6 +42,7 @@ No status dumps, file-by-file lists, full logs, or "no change in X" notes — de
 - **No broken repo**, no overwriting unrelated user work.
 - Env vars → placeholder names only, documented (`PUBLIC_SITE_URL="https://example.com"`).
 - Add dependencies only when necessary.
+- Yapısal değişiklikten sonra bayat `.ai/MAP.md` bırakma — bayat harita hiç haritadan kötüdür.
 
 ---
 

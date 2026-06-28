@@ -1,0 +1,16 @@
+# MAP
+entry:    src/main.tsx -> src/App.tsx; index.html; vite.config.ts
+routes:   src/App.tsx -> src/pages/; React Router SPA routes; FRAGILE — route changes affect navigation/SEO/sitemap assumptions
+auth:     src/lib/supabase.ts; src/lib/sync.ts; src/pages/Settings.tsx; no full user/password auth in verified flow; FRAGILE — anonymous/device sync only
+db:       src/lib/db.ts; src/types/progress.ts; supabase/migrations/0001_device_state.sql; FRAGILE — Dexie schema/profile namespace/sync contract
+logic:    src/lib/cards.ts; src/lib/srs.ts; src/lib/vocabulary.ts; src/lib/lessonVocabulary.ts; src/store/useStore.ts; FRAGILE — SRS/progress/vocabulary validity/business rules
+config:   package.json; tsconfig*.json; vite.config.ts; tailwind.config.ts; postcss.config.js; vercel.json; netlify.toml
+api:      api/tts.ts; FRAGILE — Azure Speech secrets server-side only, client uses /api/tts fallback path
+content:  src/content/; src/content/modules/; public/c1/; public/songs/; FRAGILE — typed A1 data, runtime C1 markdown, lyrics/translations stay in public runtime assets
+ui:       src/components/; src/components/ui/; src/features/lesson/; src/features/exercise/; src/features/music/
+pages:    src/pages/; lazy-loaded route pages from src/App.tsx
+state:    src/store/useStore.ts; src/lib/db.ts; FRAGILE — hydration, active profile, settings/progress persistence
+tests:    src/test/; src/lib/*.test.ts; vitest/jsdom setup in src/test/setup.ts
+assets:   public/; public/images/; public/songs/; PWA icons and static markdown/audio
+seo:      index.html; vite.config.ts PWA manifest; no verified sitemap.xml/robots.txt/dynamic sitemap generator
+ai:       AGENTS.md; .ai/CONTINUATION.md; .ai/MAP.md
