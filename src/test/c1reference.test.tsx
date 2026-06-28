@@ -1,0 +1,43 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { parseC1Reference } from '@/content/c1reference';
+import C1Reference from '@/pages/C1Reference';
+
+const md = readFileSync('public/c1/reference.md', 'utf8');
+
+describe('C1 referans dokümanı ayrıştırma', () => {
+  const ref = parseC1Reference(md);
+
+  it('doküman başlığını ve bölümleri ayrıştırır', () => {
+    expect(ref.title.length).toBeGreaterThan(0);
+    expect(ref.sections.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('bölüm id\'leri benzersizdir ve gövdeleri doludur', () => {
+    const ids = ref.sections.map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const s of ref.sections) {
+      expect(s.title.length).toBeGreaterThan(0);
+      expect(s.bodyMd.length).toBeGreaterThan(10);
+    }
+  });
+
+  it('### alt başlıkları bölüm sınırı olarak ayırmaz (gövdede kalır)', () => {
+    const grammar = ref.sections.find((s) => s.title.includes('DİL BİLGİSİ'));
+    expect(grammar).toBeTruthy();
+    expect(grammar?.bodyMd).toContain('###');
+  });
+});
+
+describe('C1 referans sayfası render', () => {
+  it('başlık çökmeden render olur', () => {
+    render(
+      <MemoryRouter>
+        <C1Reference />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('C1 Referans')).toBeInTheDocument();
+  });
+});

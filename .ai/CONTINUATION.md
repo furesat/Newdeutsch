@@ -2,6 +2,8 @@
 
 ## Last Completed Phase
 
+2026-06-28 — Surfaced the previously orphaned C1 reference document. `public/c1/reference.md` was documented as runtime content but no code fetched or displayed it. Added `src/content/c1reference.ts` (loader/parser mirroring `c1.ts`), the `/c1/reference` page (`src/pages/C1Reference.tsx`) with search + collapsible `## BÖLÜM` sections rendered via `C1Markdown`, an entry link on the C1 curriculum page, the lazy route in `src/App.tsx`, and `src/test/c1reference.test.tsx`. The A1/C1 markdown content itself was reviewed and found structurally complete (no content was invented or changed). Lint, full test suite (88), vocabulary validation, and build all pass.
+
 2026-06-27 — Added the common AI working protocol to the existing project handoff documentation. The root `AGENTS.md` was consolidated with verified repo-specific details instead of duplicating the long prompt verbatim, and this continuation file was refreshed for the next agent.
 
 ## Current Project Status

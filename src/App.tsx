@@ -24,6 +24,7 @@ const C1Curriculum = lazy(() => import('@/pages/C1Curriculum'));
 const C1ModulePage = lazy(() => import('@/pages/C1ModulePage'));
 const C1LessonPage = lazy(() => import('@/pages/C1LessonPage'));
 const C1TestPage = lazy(() => import('@/pages/C1TestPage'));
+const C1Reference = lazy(() => import('@/pages/C1Reference'));
 const Profile = lazy(() => import('@/pages/Profile'));
 const Settings = lazy(() => import('@/pages/Settings'));
 
@@ -123,6 +124,7 @@ export default function App() {
             <Route path="/music" element={<MusicLibrary />} />
             <Route path="/music/:id" element={<SongStudy />} />
             <Route path="/c1" element={<C1Curriculum />} />
+            <Route path="/c1/reference" element={<C1Reference />} />
             <Route path="/c1/module/:moduleId" element={<C1ModulePage />} />
             <Route path="/c1/lesson/:lessonId" element={<C1LessonPage />} />
             <Route path="/c1/test/:moduleId" element={<C1TestPage />} />

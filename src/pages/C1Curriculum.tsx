@@ -21,13 +21,26 @@ export default function C1Curriculum() {
         <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">C1</span>
       </header>
 
-      <Card className="mb-4 bg-gradient-to-br from-primary/10 to-surface">
+      <Card className="mb-3 bg-gradient-to-br from-primary/10 to-surface">
         <div className="flex items-center gap-2 font-bold"><BookText size={18} className="text-primary" /> C1 modül bankası</div>
         <p className="mt-1 text-sm text-muted">
           Her modül alt derslere (Lektion) ayrılmıştır: C1 kelime/Redemittel, dil bilgisi-strateji, diyalog,
           okuma, alıştırma ve modül testi. Almanca örneklerin yanındaki 🔊 ile telaffuzu dinleyebilirsin.
         </p>
       </Card>
+
+      <Link to="/c1/reference" className="mb-4 block">
+        <Card className="flex items-center gap-3 p-3 transition-transform hover:-translate-y-0.5">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+            <BookText size={20} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-bold">C1 Referans</p>
+            <p className="text-xs text-muted">Dil bilgisi, kelime listeleri, Redemittel ve sınav hazırlığı</p>
+          </div>
+          <ArrowRight size={18} className="shrink-0 text-muted" />
+        </Card>
+      </Link>
 
       {loading ? (
         <div className="space-y-2">
