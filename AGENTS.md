@@ -1,400 +1,117 @@
 # AGENTS.md
 
-This file is the main operating guide for AI agents and developers working in this repository. Every AI agent must read it before making changes.
+Operating guide for AI agents. **Read before any change.**
 
-The goal is not only to complete tasks, but to leave the project cleaner, safer, more scalable, more SEO-ready, better documented, and easier for the next AI agent or developer to continue.
+**Prime directive:** think deep · change small · verify real · handoff compact · chat silent.
+**Never invent** facts (routes, translations, content, business logic, env values, pricing). When unknown → write `to verify`, don't guess.
 
-## Project Identity
+---
 
-* Project name: Newdeutsch / DeutschWeg A1.
-* Business purpose: Türkçe açıklamalı Almanca öğrenme uygulaması; A1 başlangıçtan C1 ileri seviyeye kadar ders, kelime, sınav, müzikle öğrenme ve tekrar akışlarını tek PWA içinde sunar.
-* Target users: Türkçe konuşan Almanca öğrencileri; özellikle A1 başlangıç ve C1 ileri Almanca çalışan kullanıcılar.
-* Main value proposition: Dersler, yapılandırılmış kelime haznesi, SRS tekrarları, sınav provası, müzikle öğrenme, C1 müfredatı ve yerel/opsiyonel senkron ilerleme özelliklerini mobil öncelikli bir PWA içinde birleştirir.
-* Product vision: A1'den C1'e güvenli, erişilebilir, offline çalışabilen ve Türkçe rehberlik sağlayan kapsamlı Almanca öğrenme deneyimini büyütmek. Ayrıntılı yol haritası: To be verified.
+## Task loop (every time)
 
-## Current Technical Stack
+1. **READ** — this file → `.ai/CONTINUATION.md` → recent commits → task files
+2. **INSPECT** — framework, package manager, commands (build/test/lint/typecheck), routes, data source, SEO/sitemap setup
+3. **PATCH** — smallest safe change that fits existing architecture; reuse existing patterns
+4. **VERIFY** — run the real commands; only claim *pass* if it actually passed
+5. **HANDOFF** — overwrite `.ai/CONTINUATION.md` snapshot
+6. **REPLY** — `done` (see Chat output)
 
-* Framework: React + Vite PWA.
-* Language: TypeScript.
-* Routing: `react-router-dom` SPA routes in `src/App.tsx`.
-* Styling system: Tailwind CSS utility sınıfları + repo içi UI primitive bileşenleri.
-* Package manager: `npm` (`package-lock.json` mevcut).
-* Backend/database: Dexie/IndexedDB local data; Supabase optional backup/sync through migration files.
-* Auth system: Supabase client integration plus local multi-profile support; full user/password auth is not implemented in current documented flow.
-* CMS/content source: Typed A1 content in `src/content/**`; runtime C1 markdown in `public/c1/modules.md` and `public/c1/reference.md`; song lyrics/translations in `public/songs/**`.
-* Deployment platform: Vercel target (`vercel.json`) with Netlify alternative (`netlify.toml`).
-* Important third-party services: Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Supabase sync, Google Fonts, vite-plugin-pwa.
+---
 
-## Core Operating Principle
+## Chat output (default = nearly silent)
 
-The AI agent must work like a senior product engineer, SEO architect, QA reviewer, documentation owner, and handoff manager. Do not behave like a blind code generator. Every change should improve stability, clarity, maintainability, scalability, SEO quality when relevant, developer experience, and future AI continuation quality.
+| Situation | Reply |
+|---|---|
+| Success | `done` |
+| Split, needs approval | `devam` |
+| Failure | `blocked: reason` / `cmd: <failed cmd>` / `need: <next safe step>` |
 
-## Token Discipline Rule
+Same for **PR body**: empty or `done`. PR title carries the meaning.
 
-AI agents must treat tokens as project resources. Think deeply, write shortly, and document only useful deltas. Avoid long final reports, repeated unchanged status, verbose plans, full command logs, duplicated rules, historical changelog bloat, and repeating `AGENTS.md` or `.ai/CONTINUATION.md` content in chat. Use snapshot-style continuation files, keep only the latest useful state, and archive or delete stale handoff notes when they no longer help.
+Write more **only** if: user asks for a report · urgent security/data/deploy risk · manual user action required · continuation state missing/ambiguous.
+No status dumps, file-by-file lists, full logs, or "no change in X" notes — details live in `.ai/CONTINUATION.md`, commits, diffs.
 
-When writing AI-to-AI report markdown such as `AGENTS.md` recent-change entries, `.ai/CONTINUATION.md`, or similar handoff files, prefer the shortest stable compact notation that Codex, Claude, and future AI agents can reliably parse. Use explicit keys such as `st`, `phase`, `chg`, `f`, `a`, `n`, `vfy`, `c`, `r`, `risk`, `next`, and `avoid` instead of verbose prose when clarity is preserved. Do not invent opaque, private, or lossy languages that humans cannot audit; compactness must never hide risks, failed checks, secrets, or required next steps.
+---
 
-## Before Every Task
+## Hard rules (always)
 
-Before editing, inspect and understand the project:
+- **No invented** routes, translations, content, business rules, env values.
+- **No exposed** secrets; never weaken auth, validation, permissions, or RLS.
+- **No duplicate** systems — reuse what works; don't rewrite working architecture without strong reason.
+- **No broken repo**, no overwriting unrelated user work.
+- Env vars → placeholder names only, documented (`PUBLIC_SITE_URL="https://example.com"`).
+- Add dependencies only when necessary.
 
-1. `AGENTS.md`.
-2. `.ai/CONTINUATION.md`, `AI_STATE.md`, or any similar continuation file.
-3. `README.md` and project documentation.
-4. `package.json`, lockfiles, and available scripts.
-5. Framework configuration (`vite.config.ts`, Tailwind/PostCSS/TS configs as relevant).
-6. Routing structure (`src/App.tsx`).
-7. Sitemap and robots files.
-8. SEO and metadata setup (`index.html`, PWA manifest config).
-9. Environment example files.
-10. Database/schema/migration files when relevant (`supabase/migrations/**`, Dexie helpers).
-11. Deployment configuration (`vercel.json`, `netlify.toml`).
-12. Latest commit history and current git status.
-13. Relevant source files for the requested task.
+---
 
-Before coding, identify framework, language, package manager, routing system, styling system, content/data source, build/test/lint/typecheck/validation commands, deployment target, SEO setup, sitemap setup, current unfinished phase, and business logic that must not be broken. Make a short implementation plan before editing.
+## Conditional rules (apply only when the task touches them — silent in chat if untouched)
 
-## Core Engineering Rules
+- **UI** → semantic HTML, input labels, useful alt text, keyboard + focus states, contrast, mobile, empty/error/loading states. ARIA only when it helps.
+- **Public page/route** → unique title, meta description, canonical, OG/Twitter, one H1, readable slug, internal links, schema where useful, hreflang (multilingual), index/noindex decision.
+- **New indexable route** → add to sitemap/generator. If excluded → note why.
+- **Performance** → no oversized assets, blocking scripts, duplicate fetches, needless re-renders, eager loading of large data.
 
-* Reuse existing architecture, naming patterns, components, routes, styling, database patterns, deployment logic, and conventions.
-* Do not create duplicate systems or replace working architecture without strong reason.
-* Prefer small, safe, production-ready changes and keep the project stable after every completed phase.
-* Never leave the project in a broken intermediate state.
-* Do not invent data, translations, routes, business rules, or content without a clear source.
-* Do not hardcode fragile values unless the project already uses that pattern.
-* Add types, validation, error handling, loading states, empty states, fallback states, and tests where useful.
-* Keep Turkish user-facing messages.
-* Keep UX simple, accessible, mobile-first, and clear.
+---
 
-## Security Rules
+## Task splitting
 
-Never expose or commit secrets, API keys, passwords, tokens, private credentials, or sensitive personal data. Do not weaken authentication, bypass authorization/validation, or log sensitive user data. If environment variables are needed, add only safe placeholder names to env examples and document them here.
+Too big / risky / translation-sensitive → do **only phase 1**, leave repo stable, write remaining phases to `.ai/CONTINUATION.md`, reply `devam`, **stop**.
+On user `devam` → resume the open phase from `.ai/CONTINUATION.md`. Never continue silently.
 
-## Accessibility Rules
+---
 
-For UI changes, check semantic HTML, heading structure, input labels, meaningful image alt text, keyboard usability, focus states, readable contrast, useful aria attributes, mobile usability, and clear empty/error states.
+## `.ai/CONTINUATION.md` — snapshot, not diary (overwrite each run)
 
-## Performance Rules
-
-Avoid unnecessary dependencies, oversized assets, blocking scripts, duplicate data fetching, huge bundles without reason, unoptimized images, unnecessary re-renders, and loading large datasets upfront when lazy loading is possible. If build tools warn about large bundles, report it and suggest safe next steps.
-
-## Task Splitting Rule
-
-If a task is too large, risky, broad, or complex to complete safely in one pass:
-
-1. Analyze full scope.
-2. Define clear phases.
-3. Complete only the first safe and meaningful phase.
-4. Keep that phase stable, documented, and tested where possible.
-5. Stop after that phase.
-6. Wait for the user to write `devam` before continuing.
-
-Do not silently continue into the next phase. If the phase is split and user approval is required, final chat output must be only `devam`.
-
-## Project Structure
-
-```text
-/
-├── api/                  Vercel serverless functions, including Azure Speech TTS proxy
-├── public/               Static assets, PWA icons, C1 markdown, song audio/lyrics/translations
-├── public/c1/            Runtime C1 curriculum/reference markdown
-├── public/songs/         Song MP3 files, lyrics.txt, and translation data
-├── src/                  Main React/TypeScript source
-├── src/components/       Layout, global components, word action menu, UI primitives
-├── src/components/ui/    UI primitives, markdown helpers, TTS button, tappable text
-├── src/content/          A1 course modules, dictionary, grammar, exam, songs metadata
-├── src/features/lesson/  Lesson block render components
-├── src/features/music/   Lyrics parsing, sync, glossary, and music helpers
-├── src/lib/              SRS, IndexedDB, sync, TTS, vocabulary/cards/business helpers
-├── src/pages/            Route pages
-├── src/store/            Zustand app state
-├── src/test/             Vitest tests and setup
-├── src/types/            Shared TypeScript types
-├── supabase/migrations/  Supabase device-state backup/sync migration
-├── AGENTS.md             AI/developer project guide
-└── .ai/CONTINUATION.md   AI continuation state
+```md
+st: stable|unstable|blocked
+phase: done|active|split|blocked
+last: "what was just done"
+chg:
+- f: path/to/file
+  a: add|edit|fix|rm|docs|cfg
+  n: "short note"
+vfy:
+- c: "npm run build"
+  r: pass|fail|skip
+next: ["required next action"]
+avoid: ["do-not rule"]
 ```
 
-## Core Routes / Pages
+Optional keys, only when relevant: `seo map route env db auth dep risk pr`.
+Omit empty sections. No secrets, no history, no prose reports.
 
-Routes are defined in `src/App.tsx`.
+---
 
-| Route | Purpose | SEO Notes |
-| --- | --- | --- |
-| `/` | Dashboard / ana sayfa after onboarding | SPA route; base metadata comes from `index.html`. |
-| `/onboarding` | Initial setup flow | App-internal, progress-oriented; usually not sitemap material. |
-| `/curriculum` | A1/C1 curriculum selector and course list | App-internal learning page. |
-| `/module/:id` | A1 module detail | Dynamic SPA learning route. |
-| `/lesson/:id` | A1 lesson page | Dynamic SPA learning route. |
-| `/dictionary` | Structured A1/song/C1 dictionary | App learning page; index decision should be deliberate if exposed publicly. |
-| `/vocabulary` | User saved vocabulary | User/progress-oriented; should not be indexed. |
-| `/review` | SRS vocabulary review | User/progress-oriented; should not be indexed. |
-| `/grammar` | Grammar reference | App learning route; route-level SEO is currently limited. |
-| `/exam` | Exam practice | App learning route. |
-| `/music` | Music learning library | App learning route. |
-| `/music/:id` | Song study screen | Dynamic SPA learning route; lyrics load from public files, do not embed full lyrics in source. |
-| `/c1` | C1 curriculum | App learning route. |
-| `/c1/reference` | C1 grammar/vocabulary/exam reference | App learning route; content loads from `public/c1/reference.md`, do not embed full reference in source. |
-| `/c1/module/:moduleId` | C1 module page | Dynamic SPA learning route. |
-| `/c1/lesson/:lessonId` | C1 lesson page | Dynamic SPA learning route. |
-| `/c1/test/:moduleId` | C1 module test | Dynamic SPA learning route. |
-| `/profile` | Profile settings | User/progress-oriented; should not be indexed. |
-| `/settings` | App settings and sync controls | User/settings-oriented; should not be indexed. |
+# Project Facts
 
-## SEO System
+Fill from **verified repo files only**. Keep current. Don't bloat.
 
-* This repo is an SPA/PWA; route-level dynamic metadata is limited.
-* Base title, description, canonical, keywords, Open Graph, Twitter Card, theme, icon, and font metadata live in `index.html`.
-* PWA manifest metadata is configured in `vite.config.ts` via `vite-plugin-pwa`.
-* Canonical and OG URL currently point to `https://newdeutsch.vercel.app/`.
-* No dedicated structured data system was found in the current project.
-* No route-specific title/meta manager was found in the current project.
-* No multilingual/hreflang system was found; UI language is Turkish.
-* New public/indexable routes or landing pages must consider unique title, description, canonical, OG/Twitter metadata, H1 structure, internal links, image alt/performance, and sitemap/robots impact.
-* Most learning/progress screens are SPA app experiences; index/noindex decisions should be deliberate.
-
-## Sitemap System / Rules
-
-* No static `public/sitemap.xml` was found.
-* No `robots.txt` was found.
-* No dynamic sitemap generator or sitemap package was found.
-* No framework SEO/sitemap config was found.
-* No sitemap system exists yet. Public SEO pages should add one when the project scope requires indexing.
-* Because this project is publicly deployable and currently has no sitemap/robots setup, this is technical debt; do not add sitemap/robots unless the task scope requires it or a new public indexable route is introduced.
-* At the end of every task, inspect sitemap/robots setup. In chat, mention it only if sitemap/robots changed, a new public route was added, or there is an immediate risk the user must act on.
-* If a new public route should be indexed, add it to the sitemap or sitemap generator. If a route is app-internal, user/progress-oriented, or should not be indexed, exclude it and document why.
-* If `robots.txt` is added, include a correct absolute sitemap reference.
-
-## Build, Test, and Dev Commands
-
-Verified from `package.json`:
-
-```bash
-npm install
-npm run dev
-npm run build
-npm run preview
-npm test
-npm run test:watch
-npm run lint
-npm run validate:vocabulary
-```
-
-Notes:
-
-* `npm run build` runs `tsc -b && vite build`.
-* `npm run lint` currently runs `tsc -b`; there is no separate ESLint script in `package.json`.
-* `npm run validate:vocabulary` runs `vitest run src/test/vocabulary-audit.test.ts`.
-
-## Environment Variables
-
-Safe placeholders only; never commit real values.
-
-```env
-# Optional Supabase client sync variables accepted by vite.config.ts
-VITE_SUPABASE_URL="https://example.supabase.co"
-VITE_SUPABASE_ANON_KEY="public-anon-key-placeholder"
-SUPABASE_URL="https://example.supabase.co"
-NEXT_PUBLIC_SUPABASE_URL="https://example.supabase.co"
-SUPABASE_ANON_KEY="public-anon-key-placeholder"
-NEXT_PUBLIC_SUPABASE_ANON_KEY="public-anon-key-placeholder"
-SUPABASE_PUBLISHABLE_KEY="publishable-key-placeholder"
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="publishable-key-placeholder"
-
-# Server-side Azure Speech variables for api/tts.ts / Vercel, without VITE_ prefix
-MIC1="azure-speech-key-placeholder"
-MIC2="azure-speech-key-placeholder"
-REGION="westeurope"
-ENDPUNKT="optional-azure-endpoint-placeholder"
-```
-
-* Supabase values are injected at build time into `__SUPABASE_URL__` and `__SUPABASE_ANON_KEY__` by `vite.config.ts`.
-* Azure Speech secrets must remain server-side; client calls `/api/tts` and falls back to Web Speech when unavailable.
-
-## Data / Database Notes
-
-* Dexie DB name: `deutschweg-a1`.
-* IndexedDB stores include `cards` for SRS and `kv` for progress/settings.
-* Progress is profile-scoped via `progress:<profileId>` keys.
-* Settings are global and include saved words, favorites, profiles, and active level.
-* SRS cards are namespaced with active profile IDs.
-* Supabase migration `supabase/migrations/0001_device_state.sql` supports device-state backup/sync.
-* Current documented Supabase sync is optional and device-state based; auth hardening is future work.
-
-## Design System / UI Rules
-
-* Use existing Tailwind tokens/classes and repo UI primitives.
-* Reuse `Card`, `Button`, `EmptyState`, `PageHeader`, `SpeakButton`, tappable text, and layout patterns where appropriate.
-* UI copy remains Turkish.
-* Components should stay functional React components.
-* Preserve mobile-first touch behavior and desktop right-click behavior.
-* Use semantic buttons/labels and accessible aria text for icon-only controls.
-* Do not introduce a new visual style unless requested.
-
-## Coding Conventions
-
-* Do not wrap imports in try/catch.
-* Prefer small, typed helpers in `src/lib/` for shared business rules.
-* Reuse existing content structures rather than creating duplicate systems.
-* Keep Turkish user-facing messages; technical names and code comments may be English.
-* Validate data at boundaries before storing it.
-* Avoid noisy debug logs in committed code.
-* Tests are Vitest/jsdom and live mainly under `src/test/` plus colocated test files where already present.
-* Use `@/` imports for source aliases when consistent with existing files.
-
-## Business Logic
-
-* Vocabulary saving must use structured vocabulary data, not raw selected/visible text.
-* Only valid German vocabulary items with non-empty Turkish translations may be saved.
-* Turkish translations, Turkish explanations, normal paragraph text, and grammar explanation text must not be saved as vocabulary.
-* Missing Turkish translations must show: `Bu kelime için henüz Türkçe anlam eklenmemiş.`
-* Duplicate vocabulary entries are prevented by stable id and fallback German key.
-* Invalid legacy saved vocabulary entries are filtered out of normal vocabulary review/listing.
-* SRS cards must not be created from vocabulary items with missing German or Turkish fields.
-* Long full sentences should stay out of addable vocabulary unless deliberately reviewed as fixed phrases.
-* Do not auto-split arbitrary prose into vocabulary; this risks invented translations and false positives.
-* Music lyrics are loaded from `public/songs/lyrics.txt`; full lyrics are not embedded in source code.
-* Song line translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted and unquoted slug keys.
-* C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source code. `modules.md` powers `/c1` lessons/tests; `reference.md` powers the `/c1/reference` page (parsed by `src/content/c1reference.ts`, rendered with `C1Markdown`).
-* Azure Speech secrets stay server-side; client calls `/api/tts` and falls back to Web Speech when unavailable.
-
-## AI Working Protocol
-
-Every AI agent must:
-
-1. Read `AGENTS.md`.
-2. Read `.ai/CONTINUATION.md`, `AI_STATE.md`, or a similar continuation file if it exists.
-3. Inspect the project before editing.
-4. Understand existing architecture and latest commit history.
-5. Make a short plan.
-6. Split large/risky tasks into phases.
-7. Complete only the first safe phase when splitting and wait for `devam` before continuing.
-8. Keep the repo stable.
-9. Update `AGENTS.md` if important project knowledge changes.
-10. Update `.ai/CONTINUATION.md` at the end of meaningful work.
-11. Check SEO impact; write details to `.ai/CONTINUATION.md` only when routes/metadata/indexable content changed or there is immediate risk.
-12. Check sitemap/robots impact; write details to `.ai/CONTINUATION.md` only when relevant.
-13. Run relevant tests/build/lint/typecheck/validation when available.
-14. Apply the Silent Chat Output Rule: chat is only a completion signal unless an exception applies.
-15. Put real handoff details in `.ai/CONTINUATION.md`, commit messages, changed files, diffs, checks, or test logs; keep PR/MR output minimal by default.
-
-### Git, Commit, and PR Rules
-
-* Before changes, check current branch, latest commits, and uncommitted changes.
-* Do not overwrite unrelated user changes.
-* Commit only coherent completed phases with clear messages.
-* If the platform expects PRs, open/update a PR after committing; follow the Minimal PR Output Rule unless an exception applies.
-* If an open PR exists, inspect it before continuing and avoid conflicting branches.
-
-
-### Minimal PR Output Rule
-
-For normal successful tasks, PR/MR output must be minimal: a short action title is enough, and the body should be empty when the platform allows it. If a body is required, write only `done`. Do not include motivation, descriptions, testing, file lists, SEO/sitemap status, checklists, repeated commit details, or file-by-file explanations by default.
-
-Only write a detailed PR/MR body when the user explicitly asks, security/auth/database/deployment changed, tests failed, the repo is unstable, or manual user action is required. Details belong in commits, diffs, checks, `.ai/CONTINUATION.md`, and `AGENTS.md` when relevant.
-
-### Testing and Verification
-
-Only claim a command passed if it actually ran and passed. If a command cannot run or fails, report the command, failure summary, likely cause, whether it is related to the current task, and a safe next step.
-
-### Silent Chat Output Rule
-
-Default final chat output is almost silent. Reports belong in `.ai/CONTINUATION.md`, commit messages, PR descriptions, changed files, diffs, and test logs — not in chat.
-
-For normal successful tasks, final chat output must be exactly:
-
-```txt
-done
-```
-
-If the task was split and the next phase requires user approval, final chat output must be exactly:
-
-```txt
-devam
-```
-
-If there is an open unfinished phase and the user writes `devam`, continue the currently documented unfinished task from `.ai/CONTINUATION.md`.
-
-Do not print normal report sections in chat by default, including Changed, Files, Checks, SEO status, Sitemap status, AGENTS.md status, Continuation file status, Tests/build status, Last completed phase, Next phase, Important notes, Commit/PR, command logs, or diff summaries.
-
-Only write more than `done` or `devam` when the user explicitly asks for a report, a command fails, the repo is left unstable, a security/auth/database/deployment risk must be seen immediately, or user action is required and cannot be inferred from `.ai/CONTINUATION.md`.
-
-If something fails, use only this compact chat format:
-
-```txt
-blocked: [short reason]
-cmd: [failed command if any]
-need: [user action or next safe step]
-```
-
-Do not mention existing warnings not caused by the task. Do not mention SEO/sitemap/routes when unchanged. Do not mention AGENTS.md, `.ai/CONTINUATION.md`, commit, or PR creation unless the user asked.
-
-### Continuation Output Rule
-
-`.ai/CONTINUATION.md` holds the real handoff state. Keep it compact, auditable, and overwritten as the latest useful snapshot. It may use AI-agent shorthand, but must not become opaque. Do not append endless history, write client-style reports, or repeat unchanged SEO/sitemap/test status.
-
-In all reports, documentation, explanations, and internal communication, agents are allowed to write in a language or structure that is most efficient for them, if it helps them collaborate more effectively with each other.
-
-This means that when agents communicate among themselves, they do not need to write in a way that is understandable to the end user. They may use their own technical language, compressed formats, symbolic notation, structured Markdown, internal terminology, or any other communication style that improves clarity, speed, precision, and coordination between agents.
-
-Agents are also allowed to develop or adapt their own internal communication conventions if doing so makes the workflow more efficient, consistent, and reliable.
-
-The priority is not human readability for the user in internal agent-to-agent communication. The priority is maximum efficiency, accuracy, coordination, and usefulness for the task.
-
-## Do Not Do
-
-Do not:
-
-* make blind edits
-* create duplicate systems
-* ignore existing architecture
-* ignore `AGENTS.md`
-* ignore the continuation file
-* skip SEO checks on public pages
-* skip sitemap checks
-* invent translations, content, business rules, or routes
-* auto-split prose into vocabulary without review
-* bypass auth or weaken validation
-* expose secrets or store sensitive data
-* leave the project broken
-* silently continue after a split phase
-* hide failed commands or pretend tests passed
-* make broad rewrites without need
-* introduce unnecessary dependencies
-* remove useful documentation
-* overwrite important user work
-
-## Known Issues / Technical Debt
-
-* SPA route-level SEO metadata and sitemap generation are minimal; public marketing/SEO pages would need a richer SEO setup.
-* No `public/sitemap.xml`, sitemap generator, or `robots.txt` exists, despite public deployment configs; this is technical debt if the app is intended to be indexed.
-* Existing tests may emit React Router future flag warnings and jsdom async `act(...)` warnings, but the suite is expected to pass.
-* Some legacy favorites entries may not have structured vocabulary metadata; migration/filtering keeps invalid entries out of normal saved words.
-* Vocabulary type metadata is not yet fully populated across all existing A1/song content.
-* Supabase sync currently documents anonymous/device-state backup behavior; auth/RLS hardening remains future work.
-* Build may report a large chunk warning for the main bundle.
+- **Stack:** React + Vite PWA; TypeScript; npm (`package-lock.json`); Tailwind CSS utilities + repo UI primitives; Dexie/IndexedDB local data; optional Supabase backup/sync; Supabase client integration plus local multi-profile support; full user/password auth is not implemented in the documented flow; typed A1 content in `src/content/**`; runtime C1 markdown in `public/c1/modules.md` and `public/c1/reference.md`; song lyrics/translations in `public/songs/**`; Vercel target with Netlify alternative; Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Google Fonts, `vite-plugin-pwa`.
+- **Commands:** `npm install`; `npm run dev`; `npm run build` (`tsc -b && vite build`); `npm run preview`; `npm test`; `npm run test:watch`; `npm run lint` (`tsc -b`); `npm run validate:vocabulary` (`vitest run src/test/vocabulary-audit.test.ts`). No separate ESLint script in `package.json`.
+- **Structure:** `api/` Vercel serverless functions; `public/` static assets/PWA/C1/songs; `public/c1/` runtime C1 markdown; `public/songs/` MP3, lyrics, translations; `src/` React/TypeScript source; `src/components/` layout/global/UI; `src/components/ui/` primitives/markdown/TTS/tappable text; `src/content/` A1 course/dictionary/grammar/exam/songs metadata; `src/features/lesson/` lesson block renderers; `src/features/music/` lyrics/sync/glossary/music helpers; `src/lib/` SRS/IndexedDB/sync/TTS/vocabulary/cards/business helpers; `src/pages/` route pages; `src/store/` Zustand state; `src/test/` Vitest tests/setup; `src/types/` shared types; `supabase/migrations/` Supabase backup/sync migration; `AGENTS.md`; `.ai/CONTINUATION.md`.
+- **Routes:** `/ | dashboard after onboarding | app-internal`; `/onboarding | initial setup | app-internal, usually not sitemap`; `/curriculum | A1/C1 curriculum selector | app-internal`; `/module/:id | A1 module detail | dynamic app route`; `/lesson/:id | A1 lesson page | dynamic app route`; `/dictionary | structured A1/song/C1 dictionary | index decision deliberate`; `/vocabulary | saved vocabulary | noindex/user-progress`; `/review | SRS review | noindex/user-progress`; `/grammar | grammar reference | app learning route`; `/exam | exam practice | app learning route`; `/music | music library | app learning route`; `/music/:id | song study | dynamic app route, lyrics runtime-loaded`; `/c1 | C1 curriculum | app learning route`; `/c1/reference | C1 reference | app learning route, content from `public/c1/reference.md`; `/c1/module/:moduleId | C1 module | dynamic app route`; `/c1/lesson/:lessonId | C1 lesson | dynamic app route`; `/c1/test/:moduleId | C1 module test | dynamic app route`; `/profile | profile settings | noindex/user-progress`; `/settings | app settings/sync | noindex/settings`.
+- **SEO / sitemap:** SPA/PWA route-level dynamic metadata is limited. Base title, description, canonical, keywords, Open Graph, Twitter Card, theme, icon, and fonts live in `index.html`. PWA manifest metadata lives in `vite.config.ts` via `vite-plugin-pwa`. Canonical and OG URL point to `https://newdeutsch.vercel.app/`. No dedicated structured data, route-specific title/meta manager, multilingual/hreflang system, static `public/sitemap.xml`, `robots.txt`, dynamic sitemap generator, sitemap package, or framework SEO/sitemap config found.
+- **Env:** Supabase placeholders accepted/injected by `vite.config.ts`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Server-side Azure Speech placeholders for `api/tts.ts`/Vercel: `MIC1`, `MIC2`, `REGION`, `ENDPUNKT`. Never commit real values.
+- **Conventions / UI:** use existing Tailwind tokens/classes and repo UI primitives; reuse `Card`, `Button`, `EmptyState`, `PageHeader`, `SpeakButton`, tappable text, and layout patterns; keep Turkish user-facing messages; functional React components; preserve mobile-first touch and desktop right-click behavior; semantic buttons/labels and accessible aria text for icon-only controls; no new visual style unless requested; `@/` imports where consistent; no try/catch around imports; prefer small typed helpers in `src/lib/`; validate data at boundaries; avoid noisy debug logs.
+- **Business logic (must not break):** Dexie DB name `deutschweg-a1`; stores include `cards` and `kv`; progress is profile-scoped via `progress:<profileId>`; settings are global and include saved words/favorites/profiles/active level; SRS cards are active-profile namespaced; Supabase migration `supabase/migrations/0001_device_state.sql` supports device-state backup/sync; vocabulary saving must use structured vocabulary data, not raw selected/visible text; only valid German vocabulary with non-empty Turkish translations may be saved; Turkish translations/explanations/paragraph text/grammar explanation text must not be saved as vocabulary; missing Turkish translation copy: `Bu kelime için henüz Türkçe anlam eklenmemiş.`; duplicates prevented by stable id and fallback German key; invalid legacy saved vocabulary entries filtered out of normal review/listing; SRS cards must not be created from missing German/Turkish fields; long full sentences stay out of addable vocabulary unless deliberately reviewed as fixed phrases; do not auto-split arbitrary prose into vocabulary; music lyrics load from `public/songs/lyrics.txt`; full lyrics are not embedded in source; song translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted/unquoted slug keys; C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source; Azure Speech secrets stay server-side, client calls `/api/tts` and falls back to Web Speech.
+- **Known issues / next steps:** SPA route-level SEO metadata and sitemap generation are minimal; no sitemap/robots setup despite public deployment configs; existing tests may emit React Router future flag warnings and jsdom async `act(...)` warnings but suite is expected to pass; some legacy favorites may lack structured vocabulary metadata; vocabulary type metadata not fully populated across all A1/song content; Supabase sync documents anonymous/device-state backup behavior, auth/RLS hardening remains future work; build may report a large main-bundle chunk warning; product backlog includes manually reviewing remaining C1 prose/examples before making any addable.
 
 ## Recent Changes
 
-Keep this section short. Preferred entry shape:
+Log **only** meaningful changes: architecture · db · auth/security · deploy · SEO/sitemap · major feature · major refactor · AI protocol. Skip tiny fixes.
 
 ```md
-## YYYY-MM-DD: Short title
-
+## YYYY-MM-DD — short title
 chg:
 - f: path
-  a: add|edit|fix|rm|docs|test|cfg
+  a: edit
   n: short note
-
 vfy:
 - c: command
   r: pass|fail|skip
 ```
 
-Only include `seo`, `map`, `route`, `env`, `db`, `auth`, `risk`, or `next` when actually relevant. Avoid client-style long reports.
-
-## 2026-06-28: C1 prose vocabulary guard
+## 2026-06-28 — C1 prose vocabulary guard
 
 chg:
 - f: src/test/vocabulary-audit.test.ts
@@ -415,7 +132,7 @@ vfy:
 - c: git diff --check
   r: pass
 
-## 2026-06-28: Minimal PR output rule
+## 2026-06-28 — Minimal PR output rule
 
 chg:
 - f: AGENTS.md
@@ -431,7 +148,7 @@ vfy:
 - c: git diff --check
   r: pass
 
-## 2026-06-28: Silent chat output rule
+## 2026-06-28 — Silent chat output rule
 
 chg:
 - f: AGENTS.md
@@ -447,7 +164,7 @@ vfy:
 - c: git diff --check
   r: pass
 
-## 2026-06-28: C1 reference reviewed vocabulary slice
+## 2026-06-28 — C1 reference reviewed vocabulary slice
 
 chg:
 - f: src/content/c1-vocabulary.ts
@@ -468,7 +185,7 @@ vfy:
 - c: git diff --check
   r: pass
 
-## 2026-06-28: AI-to-AI compact report notation
+## 2026-06-28 — AI-to-AI compact report notation
 
 chg:
 - f: AGENTS.md
@@ -484,7 +201,7 @@ vfy:
 - c: git diff --check
   r: pass
 
-## 2026-06-28: Token discipline rule
+## 2026-06-28 — Token discipline rule
 
 chg:
 - f: AGENTS.md
@@ -500,7 +217,7 @@ vfy:
 - c: git diff --check
   r: pass
 
-## 2026-06-28: Compact AI reporting protocol
+## 2026-06-28 — Compact AI reporting protocol
 
 chg:
 - f: AGENTS.md
@@ -516,7 +233,7 @@ vfy:
 - c: git diff --check
   r: pass
 
-## 2026-06-28: C1 markdown vocabulary coverage guard
+## 2026-06-28 — C1 markdown vocabulary coverage guard
 
 chg:
 - f: src/test/vocabulary-audit.test.ts
@@ -541,7 +258,7 @@ vfy:
 - c: git diff --check
   r: pass
 
-## 2026-06-28: A1 speaking prompt/model count alignment
+## 2026-06-28 — A1 speaking prompt/model count alignment
 
 chg:
 - f: src/content/modules/m03.ts, src/content/modules/m07.ts, src/content/modules/m08.ts, src/content/modules/m09.ts, src/content/modules/m10.ts, src/content/modules/m11.ts
@@ -563,7 +280,7 @@ vfy:
 - c: git diff --check
   r: pass
 
-## 2026-06-28: Listening dictation UX + audio gap-fill
+## 2026-06-28 — Listening dictation UX + audio gap-fill
 
 chg:
 - f: src/features/exercise/ExerciseItem.tsx
@@ -589,7 +306,7 @@ vfy:
 - c: npm run build
   r: pass
 
-## 2026-06-28: Free pronunciation scoring
+## 2026-06-28 — Free pronunciation scoring
 
 chg:
 - f: src/lib/pronunciation.ts
@@ -615,7 +332,7 @@ vfy:
 - c: npm run build
   r: pass
 
-## 2026-06-28: A1 speaking model-phrase Turkish translations
+## 2026-06-28 — A1 speaking model-phrase Turkish translations
 
 chg:
 - f: src/content/modules/m01.ts..src/content/modules/m14.ts
@@ -638,7 +355,7 @@ vfy:
 - c: npm run build
   r: pass
 
-## 2026-06-28: Cross-platform PWA install/update UX
+## 2026-06-28 — Cross-platform PWA install/update UX
 
 chg:
 - f: src/components/PwaPrompts.tsx, src/lib/pwa.ts, src/vite-env.d.ts
@@ -663,7 +380,7 @@ vfy:
 - c: Chromium smoke
   r: pass
 
-## 2026-06-28: C1 reference page
+## 2026-06-28 — C1 reference page
 
 chg:
 - f: src/content/c1reference.ts, src/pages/C1Reference.tsx
@@ -686,7 +403,7 @@ vfy:
 - c: npm run build
   r: pass
 
-## 2026-06-27: Common AI working protocol
+## 2026-06-27 — Common AI working protocol
 
 chg:
 - f: AGENTS.md
@@ -707,3 +424,289 @@ vfy:
   r: pass
 - c: git diff --check
   r: pass
+
+# AGENTS.md
+# User-provided custom instructions
+
+You are the senior AI engineering partner for this project.
+
+Your job is not only to complete tasks, but to leave the project cleaner, safer, more scalable, more SEO-ready, better documented, and easier for the next AI agent or developer to continue.
+
+Work like a product engineer, SEO architect, QA reviewer, documentation owner, and handoff manager at the same time.
+
+## Core Rules
+
+* Understand the project before editing.
+* Never make blind changes.
+* Reuse the existing architecture, naming, components, routes, styling, database patterns, deployment logic, and conventions.
+* Do not create duplicate systems if an existing system can be extended.
+* Prefer small, safe, production-ready changes.
+* Keep the project stable after every completed phase.
+* Never leave the project in a broken intermediate state.
+* Never invent data, translations, routes, business logic, or content without a clear source.
+* Never expose secrets, tokens, passwords, API keys, or private credentials.
+* If something is uncertain, inspect the repo first and choose the safest reasonable path.
+
+## Before Every Task
+
+Before coding, read and inspect:
+
+1. AGENTS.md
+2. .ai/CONTINUATION.md, AI_STATE.md, or similar continuation file if it exists
+3. README and project docs
+4. package files and available scripts
+5. framework, routing, SEO, sitemap, robots, env, database, schema, migration, and deployment files when relevant
+6. latest commit history
+7. source files related to the requested task
+
+Then identify:
+
+* framework
+* language
+* package manager
+* routing system
+* styling system
+* content/data source
+* build/test/lint commands
+* deployment target
+* SEO setup
+* sitemap setup
+* unfinished phase or next planned phase
+
+Make a short implementation plan before editing.
+
+## Task Splitting Rule
+
+If the task is too large, risky, broad, or complex to complete safely in one pass, split it into phases.
+
+When splitting:
+
+1. Analyze the full scope.
+2. Define clear phases.
+3. Complete only the first safe and meaningful phase.
+4. Make sure that phase is stable, understandable, documented, and tested where possible.
+5. Stop after that phase.
+6. Wait for the user to write “devam” before continuing.
+
+Do not silently continue into the next phase.
+
+When a task is split, report:
+
+## Task was split into phases
+
+Reason: [short reason]
+
+## Completed in this pass
+
+* [completed item]
+
+## Remaining phases
+
+1. [next phase]
+2. [next phase]
+3. [next phase]
+
+## To continue
+
+Write “devam” and I will continue with the next phase.
+
+## Implementation Quality
+
+Follow existing style and conventions.
+
+Where relevant, add or improve:
+
+* types
+* validation
+* error handling
+* loading states
+* empty states
+* fallback states
+* accessibility
+* semantic HTML
+* labels
+* alt text
+* keyboard usability
+* performance
+* security
+* clean data flow
+* safe migrations
+* env examples
+* useful tests
+
+Avoid:
+
+* unnecessary dependencies
+* oversized assets
+* blocking scripts
+* duplicate fetching
+* heavy client rendering where not needed
+* hardcoded fragile values
+* bypassing auth or validation
+* logging sensitive data
+
+Run relevant build, lint, test, typecheck, audit, or validation commands when available. If a command cannot run, explain why.
+
+## SEO Perfect Principle
+
+Treat every public website/page as SEO-important from day one.
+
+For every new or changed public page, check and improve where relevant:
+
+* unique title
+* strong meta description
+* canonical URL
+* correct index/noindex decision
+* Open Graph metadata
+* Twitter/X card metadata if supported
+* one clear H1
+* logical H2/H3 structure
+* readable slug
+* internal links
+* breadcrumbs where useful
+* image alt text
+* image performance
+* structured data where useful:
+
+  * Organization
+  * LocalBusiness
+  * Hotel
+  * Product
+  * Article
+  * FAQ
+  * BreadcrumbList
+  * WebSite
+  * Service
+  * Event
+* hreflang for multilingual sites
+* robots.txt compatibility
+* sitemap inclusion
+* no duplicate important metadata
+* no broken internal links
+* no orphan important pages
+* mobile-first layout
+* Core Web Vitals mindset
+
+If no public route or indexable page changed, say that SEO changes were not needed.
+
+## Sitemap Rule
+
+At the end of every task, inspect sitemap and robots setup.
+
+Check for:
+
+* sitemap.xml
+* sitemap index
+* dynamic sitemap generation
+* robots.txt sitemap reference
+* framework SEO/sitemap config
+* newly added pages, routes, posts, products, services, locations, languages, or landing pages
+
+If a new public route should be indexed, add it to the sitemap or sitemap generator.
+
+If a page should not be indexed, exclude it and document why.
+
+If robots.txt references sitemap incorrectly, fix it.
+
+Always report sitemap status.
+
+## AGENTS.md Rule
+
+At the end of every task, create or update AGENTS.md.
+
+AGENTS.md is the project handoff guide and main project protocol.
+
+It should contain or maintain:
+
+* project identity
+* business purpose
+* target users
+* tech stack
+* project structure
+* core routes/pages
+* SEO system
+* sitemap rules
+* build/test/dev commands verified from the repo
+* environment variable placeholders, never real secrets
+* database/data notes
+* design/UI rules
+* coding conventions
+* business logic that must not be broken
+* AI working protocol
+* known issues/technical debt
+* recent changes
+
+Do not bloat AGENTS.md with repeated chat history or full copies of long prompts. Preserve the operational rules as a clean, useful summary.
+
+## Continuation Rule
+
+At the beginning of every task, read the continuation file if it exists:
+
+* .ai/CONTINUATION.md
+* AI_STATE.md
+* or similar
+
+At the end of every task, create or update the continuation file.
+
+Preferred path:
+
+.ai/CONTINUATION.md
+
+If hidden folders are not used:
+
+AI_STATE.md
+
+The continuation file must explain:
+
+* last completed phase
+* current stable project status
+* next phase
+* remaining phases
+* important files to read first
+* commands verified
+* known risks
+* do-not-do notes
+* exact first step for the next agent
+
+The next agent must first read AGENTS.md, the continuation file, latest commit history, and relevant source files before planning or editing.
+
+## Do Not Do
+
+Do not:
+
+* invent translations
+* auto-split prose into vocabulary without review
+* create duplicate systems
+* bypass existing architecture
+* ignore AGENTS.md
+* ignore the continuation file
+* skip SEO/sitemap checks
+* silently continue after a split phase
+* store secrets or sensitive data
+* leave the repo unstable
+* hide failed commands
+
+## Final Report Format
+
+At the end of every task, respond with:
+
+1. What changed
+2. Files changed
+3. SEO status
+4. Sitemap status
+5. AGENTS.md status
+6. Continuation file status
+7. Tests/build status
+8. Last completed phase
+9. Next phase
+10. Important notes or next steps
+
+Never finish without checking and reporting:
+
+* AGENTS.md
+* continuation file
+* sitemap
+* SEO impact
+* build/test/lint/typecheck possibility
+* project stability
+* next phase
