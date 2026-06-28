@@ -2339,5 +2339,110 @@ export const C1_VOCABULARY: C1VocabularyItem[] = [
     "tr": "denklik/tanıma",
     "source": "9.3 Üniversite Kelimeleri",
     "level": "C1"
+  },
+  {
+    "id": "vocab_c1_eine_entscheidung_treffen_324",
+    "de": "eine Entscheidung treffen",
+    "tr": "karar vermek",
+    "source": "3.10 Funktionsverbgefüge",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_kritik_uben_an_325",
+    "de": "Kritik üben an",
+    "tr": "eleştirmek",
+    "source": "3.10 Funktionsverbgefüge",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_in_betracht_ziehen_326",
+    "de": "in Betracht ziehen",
+    "tr": "dikkate almak",
+    "source": "3.10 Funktionsverbgefüge",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_zur_verfugung_stehen_327",
+    "de": "zur Verfügung stehen",
+    "tr": "mevcut olmak",
+    "source": "3.10 Funktionsverbgefüge",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_einen_beitrag_leisten_328",
+    "de": "einen Beitrag leisten",
+    "tr": "katkı sağlamak",
+    "source": "3.10 Funktionsverbgefüge",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_zur_diskussion_stellen_329",
+    "de": "zur Diskussion stellen",
+    "tr": "tartışmaya açmak",
+    "source": "3.10 Funktionsverbgefüge",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_meines_erachtens_330",
+    "de": "Meines Erachtens ...",
+    "tr": "Bana göre ...",
+    "source": "8.6 Flashcard Şablonu",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_heuer_331",
+    "de": "heuer",
+    "tr": "bu yıl",
+    "source": "9.4 Avusturya Kullanımları",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_janner_332",
+    "de": "Jänner",
+    "tr": "Ocak",
+    "source": "9.4 Avusturya Kullanımları",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_feber_333",
+    "de": "Feber",
+    "tr": "Şubat",
+    "source": "9.4 Avusturya Kullanımları",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_matura_334",
+    "de": "Matura",
+    "tr": "lise bitirme/olgunluk sınavı",
+    "source": "9.4 Avusturya Kullanımları",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_inskribieren_335",
+    "de": "inskribieren",
+    "tr": "üniversiteye kayıt olmak",
+    "source": "9.4 Avusturya Kullanımları",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_sich_ausgehen_336",
+    "de": "sich ausgehen",
+    "tr": "yetmek, mümkün olmak",
+    "source": "9.4 Avusturya Kullanımları",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_passt_337",
+    "de": "passt",
+    "tr": "tamam, uygun",
+    "source": "9.4 Avusturya Kullanımları",
+    "level": "C1"
+  },
+  {
+    "id": "vocab_c1_ein_berechtigter_einwand_lautet_338",
+    "de": "Ein berechtigter Einwand lautet, dass ...",
+    "tr": "Haklı bir itiraz şudur: ...",
+    "source": "8.6 Flashcard Şablonu",
+    "level": "C1"
   }
 ];

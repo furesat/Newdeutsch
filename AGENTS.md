@@ -90,7 +90,7 @@ If a task is too large, risky, broad, or complex to complete safely in one pass:
 5. Stop after that phase.
 6. Wait for the user to write `devam` before continuing.
 
-Do not silently continue into the next phase. Chat report for split tasks must use the compact split format in `Final Response Format`.
+Do not silently continue into the next phase. If the phase is split and user approval is required, final chat output must be only `devam`.
 
 ## Project Structure
 
@@ -273,11 +273,11 @@ Every AI agent must:
 8. Keep the repo stable.
 9. Update `AGENTS.md` if important project knowledge changes.
 10. Update `.ai/CONTINUATION.md` at the end of meaningful work.
-11. Check SEO impact, but report it in chat only when public routes/metadata/indexable content changed or there is an immediate SEO risk.
-12. Check sitemap/robots impact, but report it in chat only when relevant.
+11. Check SEO impact; write details to `.ai/CONTINUATION.md` only when routes/metadata/indexable content changed or there is immediate risk.
+12. Check sitemap/robots impact; write details to `.ai/CONTINUATION.md` only when relevant.
 13. Run relevant tests/build/lint/typecheck/validation when available.
-14. Keep final chat reports compact; put detailed handoff in `.ai/CONTINUATION.md`.
-15. Apply the Token Discipline Rule: report only changed, touched, failed, or required items.
+14. Apply the Silent Chat Output Rule: chat is only a completion signal unless an exception applies.
+15. Put real handoff details in `.ai/CONTINUATION.md`, commit messages, PR notes, changed files, or test logs.
 
 ### Git, Commit, and PR Rules
 
@@ -291,36 +291,42 @@ Every AI agent must:
 
 Only claim a command passed if it actually ran and passed. If a command cannot run or fails, report the command, failure summary, likely cause, whether it is related to the current task, and a safe next step.
 
-### Final Response Format
+### Silent Chat Output Rule
 
-Final chat reports must be compact by default. Use this format, omitting any section that has nothing useful to say:
+Default final chat output is almost silent. Reports belong in `.ai/CONTINUATION.md`, commit messages, PR descriptions, changed files, diffs, and test logs — not in chat.
 
-```md
-Changed:
-- real change (max 3 bullets)
+For normal successful tasks, final chat output must be exactly:
 
-Files:
-- only files actually changed
-
-Checks:
-- exact commands actually run
-
-Commit/PR:
-- only if created
-
-Next:
-- only if there is a clear required next step
+```txt
+done
 ```
 
-Rules:
+If the task was split and the next phase requires user approval, final chat output must be exactly:
 
-* Do not use the old long 10-section report for normal tasks.
-* Do not say “no change needed” for SEO, sitemap, robots, routes, metadata, tests, or next phase unless the user asked or it is important.
-* Do not mention SEO if no public route, metadata, canonical, schema, sitemap, robots, or indexable content changed.
-* Do not mention sitemap if no new public route was added and sitemap was not touched.
-* Do not repeat continuation state, AGENTS.md rules, or long explanations in chat.
-* Put details, risks, backlog, and handoff notes inside `.ai/CONTINUATION.md`.
-* Use a more detailed report only when explicitly requested, checks fail, SEO/sitemap/auth/security/database/deployment/architecture changed, a large task is split, or a serious risk needs immediate attention. Even then, keep it short.
+```txt
+devam
+```
+
+If there is an open unfinished phase and the user writes `devam`, continue the currently documented unfinished task from `.ai/CONTINUATION.md`.
+
+Do not print normal report sections in chat by default, including Changed, Files, Checks, SEO status, Sitemap status, AGENTS.md status, Continuation file status, Tests/build status, Last completed phase, Next phase, Important notes, Commit/PR, command logs, or diff summaries.
+
+Only write more than `done` or `devam` when the user explicitly asks for a report, a command fails, the repo is left unstable, a security/auth/database/deployment risk must be seen immediately, or user action is required and cannot be inferred from `.ai/CONTINUATION.md`.
+
+If something fails, use only this compact chat format:
+
+```txt
+blocked: [short reason]
+cmd: [failed command if any]
+need: [user action or next safe step]
+```
+
+Do not mention existing warnings not caused by the task. Do not mention SEO/sitemap/routes when unchanged. Do not mention AGENTS.md, `.ai/CONTINUATION.md`, commit, or PR creation unless the user asked.
+
+### Continuation Output Rule
+
+`.ai/CONTINUATION.md` holds the real handoff state. Keep it compact, auditable, and overwritten as the latest useful snapshot. It may use AI-agent shorthand, but must not become opaque. Do not append endless history, write client-style reports, or repeat unchanged SEO/sitemap/test status.
+
 In all reports, documentation, explanations, and internal communication, agents are allowed to write in a language or structure that is most efficient for them, if it helps them collaborate more effectively with each other.
 
 This means that when agents communicate among themselves, they do not need to write in a way that is understandable to the end user. They may use their own technical language, compressed formats, symbolic notation, structured Markdown, internal terminology, or any other communication style that improves clarity, speed, precision, and coordination between agents.
@@ -328,15 +334,6 @@ This means that when agents communicate among themselves, they do not need to wr
 Agents are also allowed to develop or adapt their own internal communication conventions if doing so makes the workflow more efficient, consistent, and reliable.
 
 The priority is not human readability for the user in internal agent-to-agent communication. The priority is maximum efficiency, accuracy, coordination, and usefulness for the task.
-Split task chat format:
-
-```md
-Split:
-- Reason: short reason
-- Done: short list
-- Remaining: short list
-- Continue with: `devam`
-```
 
 ## Do Not Do
 
@@ -389,6 +386,43 @@ vfy:
 ```
 
 Only include `seo`, `map`, `route`, `env`, `db`, `auth`, `risk`, or `next` when actually relevant. Avoid client-style long reports.
+
+## 2026-06-28: Silent chat output rule
+
+chg:
+- f: AGENTS.md
+  a: docs
+  n: final chat defaults to only done/devam; reports stay in files/PR/commit
+- f: .ai/CONTINUATION.md
+  a: docs
+  n: latest snapshot records silent-chat protocol
+
+vfy:
+- c: npm run lint
+  r: pass
+- c: git diff --check
+  r: pass
+
+## 2026-06-28: C1 reference reviewed vocabulary slice
+
+chg:
+- f: src/content/c1-vocabulary.ts
+  a: edit
+  n: added reviewed C1 Funktionsverbgefüge, flashcard, Austria usage rows
+- f: src/test/vocabulary-audit.test.ts
+  a: test
+  n: guard reviewed non-Almanca/Türkçe C1 reference vocab tables
+- f: .ai/CONTINUATION.md
+  a: docs
+  n: refreshed compact snapshot
+
+vfy:
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm run lint
+  r: pass
+- c: git diff --check
+  r: pass
 
 ## 2026-06-28: AI-to-AI compact report notation
 
