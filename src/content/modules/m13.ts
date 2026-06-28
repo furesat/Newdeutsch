@@ -82,7 +82,7 @@ export const m13: Module = {
         {
           type: 'speaking',
           prompt: 'Dünü 3 cümleyle anlat (haben + Partizip: gemacht / gegessen / getrunken).',
-          modelPhrases: ['Ich habe viele Fotos gemacht.', 'Ich habe gut gegessen.', 'Ich habe Kaffee getrunken.'],
+          modelPhrases: ['Ich habe viele Fotos gemacht. = Çok fotoğraf çektim.', 'Ich habe gut gegessen. = İyi yemek yedim.', 'Ich habe Kaffee getrunken. = Kahve içtim.'],
         },
         {
           type: 'flashcards',
@@ -179,7 +179,7 @@ export const m13: Module = {
         {
           type: 'speaking',
           prompt: 'Son seyahatini anlat: nereye gittin (sein) + ne yaptın (haben) + ne zaman döndün (sein).',
-          modelPhrases: ['Ich bin nach Salzburg gefahren.', 'Ich habe viele Fotos gemacht.', 'Ich bin am Sonntag zurückgekommen.'],
+          modelPhrases: ['Ich bin nach Salzburg gefahren. = Salzburg’a gittim.', 'Ich habe viele Fotos gemacht. = Çok fotoğraf çektim.', 'Ich bin am Sonntag zurückgekommen. = Pazar günü geri döndüm.'],
         },
         {
           type: 'flashcards',
@@ -273,7 +273,7 @@ export const m13: Module = {
         {
           type: 'speaking',
           prompt: 'Telefonla randevu ayarladığın bir diyaloğu canlandır (vereinbaren → gün/saat öner → passt).',
-          modelPhrases: ['Ich möchte einen Termin vereinbaren.', 'Wann passt es Ihnen?', 'Am Freitag um 10 Uhr passt mir.'],
+          modelPhrases: ['Ich möchte einen Termin vereinbaren. = Bir randevu almak istiyorum.', 'Wann passt es Ihnen? = Size ne zaman uygun?', 'Am Freitag um 10 Uhr passt mir. = Cuma saat 10 bana uygun.'],
         },
         {
           type: 'flashcards',

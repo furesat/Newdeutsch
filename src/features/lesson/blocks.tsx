@@ -335,12 +335,20 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
         <p className="text-[15px]">{block.prompt}</p>
         <div className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Örnek cümleler</p>
-          {block.modelPhrases.map((p, i) => (
-            <div key={i} className="flex items-start gap-2 rounded-xl bg-surface p-2.5">
-              <SpeakButton text={p} size={16} />
-              <span className="font-medium">{p}</span>
-            </div>
-          ))}
+          {block.modelPhrases.map((p, i) => {
+            const eq = p.indexOf(' = ');
+            const de = eq === -1 ? p : p.slice(0, eq).trim();
+            const tr = eq === -1 ? null : p.slice(eq + 3).trim();
+            return (
+              <div key={i} className="flex items-start gap-2 rounded-xl bg-surface p-2.5">
+                <SpeakButton text={de} size={16} />
+                <span className="min-w-0">
+                  <span className="font-medium">{de}</span>
+                  {tr && <span className="block text-sm text-muted">{tr}</span>}
+                </span>
+              </div>
+            );
+          })}
         </div>
         {supported && (
           <div className="space-y-2">

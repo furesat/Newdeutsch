@@ -89,7 +89,7 @@ export const m04: Module = {
         {
           type: 'speaking',
           prompt: 'Telefonundaki saate bakıp günlük dilde söyle (her saat başı tekrar et).',
-          modelPhrases: ['Es ist halb sechs.', 'Es ist Viertel nach acht.', 'Es ist Viertel vor zehn.'],
+          modelPhrases: ['Es ist halb sechs. = Saat beş buçuk.', 'Es ist Viertel nach acht. = Sekizi çeyrek geçiyor.', 'Es ist Viertel vor zehn. = Ona çeyrek var.'],
         },
         {
           type: 'flashcards',
@@ -186,7 +186,7 @@ export const m04: Module = {
         {
           type: 'speaking',
           prompt: 'Sabah rutinini ayrılabilen fiillerle anlat (einkaufen, anrufen, fernsehen, aufräumen).',
-          modelPhrases: ['Ich stehe um sieben Uhr auf.', 'Ich kaufe im Supermarkt ein.', 'Am Abend sehe ich fern.'],
+          modelPhrases: ['Ich stehe um sieben Uhr auf. = Saat yedide kalkarım.', 'Ich kaufe im Supermarkt ein. = Süpermarketten alışveriş yaparım.', 'Am Abend sehe ich fern. = Akşamları televizyon izlerim.'],
         },
         {
           type: 'flashcards',
@@ -276,7 +276,7 @@ export const m04: Module = {
         {
           type: 'speaking',
           prompt: 'Gününü gün bölümlerine göre anlat; her cümlede bir sıklık zarfı (oft/manchmal/immer) kullan.',
-          modelPhrases: ['Am Morgen trinke ich immer Kaffee.', 'Am Nachmittag mache ich oft Sport.', 'Am Abend koche ich manchmal.'],
+          modelPhrases: ['Am Morgen trinke ich immer Kaffee. = Sabahları hep kahve içerim.', 'Am Nachmittag mache ich oft Sport. = Öğleden sonra sık sık spor yaparım.', 'Am Abend koche ich manchmal. = Akşamları bazen yemek yaparım.'],
         },
         {
           type: 'flashcards',

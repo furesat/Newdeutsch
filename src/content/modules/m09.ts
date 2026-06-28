@@ -83,7 +83,7 @@ export const m09: Module = {
         {
           type: 'speaking',
           prompt: '4 hobini "Ich … gern" ile say; birini "nicht gern" yap.',
-          modelPhrases: ['Ich mache gern Videos.', 'Ich reise sehr gern.', 'Ich koche nicht gern.'],
+          modelPhrases: ['Ich mache gern Videos. = Video çekmeyi severim.', 'Ich reise sehr gern. = Seyahat etmeyi çok severim.', 'Ich koche nicht gern. = Yemek yapmayı sevmem.'],
         },
         {
           type: 'flashcards',
@@ -177,7 +177,7 @@ export const m09: Module = {
         {
           type: 'speaking',
           prompt: '3 aktivitenin sıklığını söyle (jeden Tag / …mal pro Woche / manchmal).',
-          modelPhrases: ['Ich mache jeden Tag Sport.', 'Ich gehe zweimal pro Woche schwimmen.', 'Ich reise manchmal.'],
+          modelPhrases: ['Ich mache jeden Tag Sport. = Her gün spor yaparım.', 'Ich gehe zweimal pro Woche schwimmen. = Haftada iki kez yüzmeye giderim.', 'Ich reise manchmal. = Bazen seyahat ederim.'],
         },
         {
           type: 'flashcards',
@@ -273,7 +273,7 @@ export const m09: Module = {
         {
           type: 'speaking',
           prompt: 'Bir arkadaşını hafta sonu bir etkinliğe davet et; hem davet hem cevap repliklerini söyle.',
-          modelPhrases: ['Hast du am Samstag Zeit?', 'Möchtest du ins Kino gehen?', 'Ja, gern! Wann treffen wir uns?'],
+          modelPhrases: ['Hast du am Samstag Zeit? = Cumartesi vaktin var mı?', 'Möchtest du ins Kino gehen? = Sinemaya gitmek ister misin?', 'Ja, gern! Wann treffen wir uns? = Evet, memnuniyetle! Ne zaman buluşalım?'],
         },
         {
           type: 'flashcards',

@@ -88,7 +88,7 @@ export const m02: Module = {
         {
           type: 'speaking',
           prompt: 'Doğum yılını, yaşını, ev numaranı ve takipçi sayını yüksek sesle söyle.',
-          modelPhrases: ['Ich bin vierundzwanzig.', 'Meine Nummer ist null sechs sechs vier …', 'Ich habe zweitausend Follower.'],
+          modelPhrases: ['Ich bin vierundzwanzig. = Yirmi dört yaşındayım.', 'Meine Nummer ist null sechs sechs vier … = Numaram sıfır altı altı dört …', 'Ich habe zweitausend Follower. = İki bin takipçim var.'],
         },
         {
           type: 'flashcards',
@@ -182,7 +182,7 @@ export const m02: Module = {
         {
           type: 'speaking',
           prompt: '"Ich bin … Jahre alt und ich bin … von Beruf." cümlesini kendinle doldur.',
-          modelPhrases: ['Ich bin 24 Jahre alt.', 'Ich bin Content Creatorin von Beruf.'],
+          modelPhrases: ['Ich bin 24 Jahre alt. = 24 yaşındayım.', 'Ich bin Content Creatorin von Beruf. = Mesleğim içerik üreticiliği.'],
         },
         {
           type: 'flashcards',
@@ -267,7 +267,7 @@ export const m02: Module = {
         {
           type: 'speaking',
           prompt: 'Sınav 1. bölümü provası — adını hecele + numaranı söyle.',
-          modelPhrases: ['Mein Nachname ist Yılmaz: Y-I-L-M-A-Z.', 'Meine Nummer ist 0664 321 55 67.'],
+          modelPhrases: ['Mein Nachname ist Yılmaz: Y-I-L-M-A-Z. = Soyadım Yılmaz: Y-I-L-M-A-Z.', 'Meine Nummer ist 0664 321 55 67. = Numaram 0664 321 55 67.'],
         },
         {
           type: 'flashcards',

@@ -2,6 +2,8 @@
 
 ## Last Completed Phase
 
+2026-06-28 (c) — A1 speaking model-phrase Turkish coverage. Added Turkish translations to every A1 `SpeakingBlock.modelPhrases` entry (all 42 arrays across `src/content/modules/m01..m14.ts`) using the existing inline `"Deutsch = Türkçe"` convention (same separator `C1Markdown`/`ExampleCell` already use). `SpeakingBlockView` (`src/features/lesson/blocks.tsx`) now splits on ` = ` and renders the German line (with TTS) plus a muted Turkish line; phrases without ` = ` still render plainly (backward compatible). These are full model sentences shown for reading/speaking practice — they are intentionally NOT added to the addable vocabulary pipeline. Test `src/test/speaking-block.test.tsx` verifies the DE/TR split renders and that no A1 speaking phrase is missing a Turkish translation. Lint/test(93)/vocab/build pass. This clears the remaining human-review vocabulary item; user explicitly authorized translating these simple A1 sentences.
+
 2026-06-28 (b) — Cross-platform PWA install/update UX. Added `src/lib/pwa.ts`, `src/components/PwaPrompts.tsx` (SW registration via `virtual:pwa-register/react`, offline-ready toast, update prompt, Android/desktop install CTA, iOS Safari add-to-home instructions), `src/vite-env.d.ts`, mounted in `Layout`. `registerType` → `prompt`; manifest gained `id`/`dir`. Fixed iOS status-bar overlap (`black-translucent` → `default`). Verified in real Chromium (SW registrations = 1, offline toast shown) plus lint/test(91)/vocab/build. NOTE on the planned vocabulary phase: C1 reference (`reference.md`) section-5 vocab is already covered by `src/content/c1-vocabulary.ts` and is now addable through the new `/c1/reference` page, so explicit C1 table extraction is effectively done. The remaining A1 speaking-phrase coverage still requires human-reviewed Turkish translations and must NOT be auto-generated.
 
 2026-06-28 (a) — Surfaced the previously orphaned C1 reference document. `public/c1/reference.md` was documented as runtime content but no code fetched or displayed it. Added `src/content/c1reference.ts` (loader/parser mirroring `c1.ts`), the `/c1/reference` page (`src/pages/C1Reference.tsx`) with search + collapsible `## BÖLÜM` sections rendered via `C1Markdown`, an entry link on the C1 curriculum page, the lazy route in `src/App.tsx`, and `src/test/c1reference.test.tsx`. The A1/C1 markdown content itself was reviewed and found structurally complete (no content was invented or changed). Lint, full test suite (88), vocabulary validation, and build all pass.
@@ -27,7 +29,7 @@ Continue the previously planned reviewed vocabulary extraction phase for C1 mark
 
 1. C1 markdown prose extraction: add reviewed structured vocabulary items for important terms in `public/c1/modules.md` and `public/c1/reference.md` that are still only prose.
 2. A1 grammar/pitfall extraction: identify important German words inside Turkish explanatory markdown and add them to appropriate structured lesson vocabulary without making Turkish explanation text interactive.
-3. Speaking phrase coverage: add Turkish translations or a structured model for A1 `SpeakingBlock.modelPhrases` before making them addable.
+3. ✅ DONE (2026-06-28c) — Speaking phrase coverage: A1 `SpeakingBlock.modelPhrases` now carry inline `"Deutsch = Türkçe"` translations rendered by `SpeakingBlockView`. Kept display-only (not added to the addable pipeline) per the long-sentence rule.
 4. Song lyric coverage: review lyric-only important words against existing `song.vocab`/`glossary` and add only human-reviewed entries.
 5. Optional UX: consider a mobile lesson vocabulary drawer if the desktop side panel is useful.
 6. Optional SEO/ops: if the app is intended for public indexing, design a sitemap/robots and route-level metadata strategy.
@@ -71,7 +73,7 @@ Read these for SEO/sitemap/deployment context:
 * Long full sentences should stay out of addable vocabulary unless deliberately reviewed as fixed phrases.
 * C1 markdown prose still needs manual review beyond the existing structured C1 vocabulary list.
 * A1 grammar explanations/pitfalls can mix Turkish explanations with German examples; only German terms with reviewed Turkish meanings should become interactive.
-* Speaking model phrases currently lack explicit Turkish translations in the data model.
+* Speaking model phrases now carry inline `"Deutsch = Türkçe"` translations (rendered by `SpeakingBlockView`); they are display-only and intentionally excluded from the addable vocabulary pipeline.
 * No sitemap/robots setup exists; this is technical debt if public indexing is desired.
 * Route-level SPA SEO metadata is minimal.
 * Existing test output may include React Router future flag warnings and jsdom async `act(...)` warnings.

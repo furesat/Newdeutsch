@@ -334,6 +334,35 @@ Do not:
 
 ## Recent Changes
 
+## 2026-06-28: A1 speaking model-phrase Turkish translations
+
+### Summary
+
+Every A1 `SpeakingBlock.modelPhrases` entry (42 arrays across `src/content/modules/m01..m14.ts`) now carries a Turkish translation using the existing inline `"Deutsch = Türkçe"` convention. `SpeakingBlockView` splits on ` = ` and shows the German line (with TTS) above a muted Turkish line; phrases without ` = ` still render plainly. These remain full model sentences for reading/speaking practice and are intentionally NOT routed into the addable vocabulary pipeline (per the long-sentence rule). Added `src/test/speaking-block.test.tsx` asserting the render split and full A1 coverage.
+
+### Files Changed
+
+* `src/content/modules/m01.ts` … `m14.ts`
+* `src/features/lesson/blocks.tsx`
+* `src/test/speaking-block.test.tsx` (new)
+* `AGENTS.md`
+* `.ai/CONTINUATION.md`
+
+### SEO Status
+
+No public route or crawler-facing metadata changed; content-only update.
+
+### Sitemap Status
+
+No sitemap/robots change. Unchanged technical debt.
+
+### Commands Run
+
+* `npm run lint` result: pass
+* `npm test` result: pass (93 tests)
+* `npm run validate:vocabulary` result: pass
+* `npm run build` result: pass with existing large chunk warning
+
 ## 2026-06-28: Cross-platform PWA install/update UX + iOS fix
 
 ### Summary

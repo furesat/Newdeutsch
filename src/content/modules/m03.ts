@@ -99,7 +99,7 @@ export const m03: Module = {
         {
           type: 'speaking',
           prompt: 'Aile fotoğrafına bakıp "Das ist mein/meine …" diye 5 kişiyi tanıt.',
-          modelPhrases: ['Das ist meine Mutter.', 'Das ist mein Bruder.', 'Das sind meine Eltern.'],
+          modelPhrases: ['Das ist meine Mutter. = Bu benim annem.', 'Das ist mein Bruder. = Bu benim erkek kardeşim.', 'Das sind meine Eltern. = Bunlar benim ebeveynlerim.'],
         },
         {
           type: 'flashcards',
@@ -192,7 +192,7 @@ export const m03: Module = {
         {
           type: 'speaking',
           prompt: '"Ich habe …" diye kendi kardeş/çocuk durumunu söyle, sonra "keine" ile bir olumsuz cümle kur.',
-          modelPhrases: ['Ich habe einen Bruder.', 'Ich habe keine Kinder.'],
+          modelPhrases: ['Ich habe einen Bruder. = Bir erkek kardeşim var.', 'Ich habe keine Kinder. = Hiç çocuğum yok.'],
         },
         {
           type: 'flashcards',
@@ -280,7 +280,7 @@ export const m03: Module = {
         {
           type: 'speaking',
           prompt: 'Bir aile üyeni 3 cümleyle tanıt: ad → yaş/meslek → bir özellik (sıfat).',
-          modelPhrases: ['Das ist meine Schwester.', 'Sie ist Studentin.', 'Sie ist sehr lustig.'],
+          modelPhrases: ['Das ist meine Schwester. = Bu benim kız kardeşim.', 'Sie ist Studentin. = O (kız) üniversite öğrencisi.', 'Sie ist sehr lustig. = O çok neşeli.'],
         },
         {
           type: 'flashcards',

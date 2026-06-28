@@ -83,7 +83,7 @@ export const m06: Module = {
         {
           type: 'speaking',
           prompt: '5 ürün düşün, her biri için "Was kostet …?" sor ve hayalî bir fiyat söyle.',
-          modelPhrases: ['Was kostet das Brot?', 'Das kostet zwei Euro fünfzig.', 'Das ist zu teuer.'],
+          modelPhrases: ['Was kostet das Brot? = Ekmek ne kadar?', 'Das kostet zwei Euro fünfzig. = İki euro elli (cent) tutuyor.', 'Das ist zu teuer. = Bu çok pahalı.'],
         },
         {
           type: 'flashcards',
@@ -179,7 +179,7 @@ export const m06: Module = {
         {
           type: 'speaking',
           prompt: 'Kasada ödeme diyaloğunu canlandır: sipariş → toplam → ödeme şekli.',
-          modelPhrases: ['Ich möchte ein Kilo Äpfel.', 'Wie viel macht das?', 'Mit Karte, bitte.'],
+          modelPhrases: ['Ich möchte ein Kilo Äpfel. = Bir kilo elma istiyorum.', 'Wie viel macht das? = Ne kadar tuttu?', 'Mit Karte, bitte. = Kartla, lütfen.'],
         },
         {
           type: 'flashcards',
@@ -277,7 +277,7 @@ export const m06: Module = {
         {
           type: 'speaking',
           prompt: 'Bir mağaza diyaloğu canlandır: ne aradığın → beden → deneme → "passt".',
-          modelPhrases: ['Ich suche eine Jacke.', 'Welche Größe haben Sie? – Größe M.', 'Das passt gut!'],
+          modelPhrases: ['Ich suche eine Jacke. = Bir ceket arıyorum.', 'Welche Größe haben Sie? – Größe M. = Hangi bedensiniz? – M beden.', 'Das passt gut! = İyi oldu / çok yakıştı!'],
         },
         {
           type: 'flashcards',

@@ -103,9 +103,9 @@ export const m14: Module = {
           type: 'speaking',
           prompt: 'Sprechen Teil 1 — Kendini tanıt (Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby).',
           modelPhrases: [
-            'Ich heiße Gülben. Ich bin 24 Jahre alt und komme aus der Türkei.',
-            'Ich wohne in Wien. Ich spreche Türkisch und ein bisschen Deutsch.',
-            'Ich arbeite in der IT und mache gern Videos.',
+            'Ich heiße Gülben. Ich bin 24 Jahre alt und komme aus der Türkei. = Benim adım Gülben. 24 yaşındayım ve Türkiye’denim.',
+            'Ich wohne in Wien. Ich spreche Türkisch und ein bisschen Deutsch. = Viyana’da oturuyorum. Türkçe ve biraz Almanca konuşuyorum.',
+            'Ich arbeite in der IT und mache gern Videos. = Bilişim alanında çalışıyorum ve video çekmeyi severim.',
           ],
         },
         {
