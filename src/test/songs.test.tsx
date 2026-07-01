@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { defaultProgress, defaultSettings } from '@/types/progress';
@@ -185,5 +186,16 @@ describe('Müzik sayfaları render', () => {
     expect(screen.getByText('Arkadaşlık')).toBeInTheDocument();
     expect(screen.getByText('Kelimeler')).toBeInTheDocument();
     expect(screen.getByText('Alıştırma')).toBeInTheDocument();
+  });
+});
+
+
+describe('şarkı sözleri iOS dokunma güvenliği', () => {
+  it('söz satırı ve dokunulabilir kelime düğmeleri öğrenme no-select sınıfını kullanır', () => {
+    const source = readFileSync('src/pages/SongStudy.tsx', 'utf8');
+    expect(source).toContain('className="learning-no-select min-w-0 flex-1 font-semibold leading-snug"');
+    expect(source).toContain('learning-no-select rounded underline');
+    expect(source).toContain('onContextMenu={(e) => {');
+    expect(source).toContain('e.preventDefault();');
   });
 });

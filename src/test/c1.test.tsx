@@ -71,8 +71,19 @@ describe('C1 markdown etkileşimli kelime güvenliği', () => {
 describe('TappableText dictionary integration', () => {
   it('C1 dictionary hits keep their structured id and C1 level in the word menu', () => {
     render(<TappableText source="C1 · test" text="präzise" />);
-    fireEvent.click(screen.getByRole('button', { name: 'präzise' }));
+    const token = screen.getByRole('button', { name: 'präzise' });
+    expect(token).toHaveClass('learning-no-select');
+    expect(token.parentElement).toHaveClass('learning-no-select');
+    fireEvent.click(token);
     expect(screen.getByText('C1')).toBeInTheDocument();
+    expect(screen.getByText('net, kesin')).toBeInTheDocument();
+  });
+
+  it('keeps desktop context-menu word actions while suppressing the native menu', () => {
+    render(<TappableText source="C1 · test" text="präzise" />);
+    const token = screen.getByRole('button', { name: 'präzise' });
+    const prevented = !fireEvent.contextMenu(token);
+    expect(prevented).toBe(true);
     expect(screen.getByText('net, kesin')).toBeInTheDocument();
   });
 
