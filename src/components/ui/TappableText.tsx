@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { getDictionary } from '@/content/course';
 import { useStore } from '@/store/useStore';
@@ -113,6 +113,16 @@ export function TappableText({
   const removeWord = useStore((s) => s.removeWord);
   const savedWords = useStore((s) => s.settings.savedWords);
   const [menu, setMenu] = useState<WordActionMenuState | null>(null);
+  const longPressTimer = useRef<number>();
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
+
+  function cancelLongPress() {
+    if (longPressTimer.current) window.clearTimeout(longPressTimer.current);
+    longPressTimer.current = undefined;
+    pointerStart.current = null;
+  }
+
+  useEffect(() => cancelLongPress, []);
 
   function isSaved(german: string) {
     const key = keyOf(german);
@@ -155,6 +165,22 @@ export function TappableText({
     });
   }
 
+  function tokenPointerDown(e: PointerEvent<HTMLButtonElement>, onLongPress: () => void) {
+    if (e.pointerType === 'mouse') {
+      if (e.button === 0) e.preventDefault();
+      return;
+    }
+    cancelLongPress();
+    pointerStart.current = { x: e.clientX, y: e.clientY };
+    longPressTimer.current = window.setTimeout(onLongPress, 450);
+  }
+
+  function tokenPointerMove(e: PointerEvent<HTMLButtonElement>) {
+    const start = pointerStart.current;
+    if (!start) return;
+    if (Math.abs(e.clientX - start.x) > 8 || Math.abs(e.clientY - start.y) > 8) cancelLongPress();
+  }
+
   const tokens = text.split(/(\s+)/);
   const nodes = [];
   for (let i = 0; i < tokens.length;) {
@@ -170,11 +196,16 @@ export function TappableText({
           onClick={(e) => openHit(phrase.hit, e)}
           onContextMenu={(e) => {
             e.preventDefault();
+            cancelLongPress();
             openHit(phrase.hit, e);
           }}
-          style={{ userSelect: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
+          onPointerDown={(e) => tokenPointerDown(e, () => openHit(phrase.hit))}
+          onPointerMove={tokenPointerMove}
+          onPointerUp={cancelLongPress}
+          onPointerCancel={cancelLongPress}
+          onPointerLeave={cancelLongPress}
           className={cn(
-            'rounded px-px text-left hover:bg-primary-soft',
+            'learning-no-select rounded px-px text-left hover:bg-primary-soft',
             saved && 'bg-warn/10',
             !saved && 'underline decoration-primary/30 decoration-dotted underline-offset-2',
           )}
@@ -205,16 +236,19 @@ export function TappableText({
       <button
         key={i}
         type="button"
-        // Tap on mobile, click on desktop — no long-press timer (avoids native selection)
         onClick={(e) => open(w, e)}
         onContextMenu={(e) => {
           e.preventDefault();
+          cancelLongPress();
           open(w, e);
         }}
-        // Critical: prevent native text selection on long press (mobile)
-        style={{ userSelect: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
+        onPointerDown={(e) => tokenPointerDown(e, () => open(w))}
+        onPointerMove={tokenPointerMove}
+        onPointerUp={cancelLongPress}
+        onPointerCancel={cancelLongPress}
+        onPointerLeave={cancelLongPress}
         className={cn(
-          'rounded px-px text-left hover:bg-primary-soft',
+          'learning-no-select rounded px-px text-left hover:bg-primary-soft',
           saved && 'bg-warn/10',
           known && !saved && 'underline decoration-primary/30 decoration-dotted underline-offset-2',
         )}
@@ -227,7 +261,7 @@ export function TappableText({
 
   return (
     <>
-      <span className={className}>{nodes}</span>
+      <span className={cn('learning-no-select', className)}>{nodes}</span>
       <WordActionMenu
         word={menu}
         onClose={() => setMenu(null)}

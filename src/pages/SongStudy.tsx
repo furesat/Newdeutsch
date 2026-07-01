@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
+import { forwardRef, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -471,7 +471,7 @@ const LyricRow = forwardRef<
         >
           {lineNo}
         </button>
-        <p className="min-w-0 flex-1 font-semibold leading-snug">
+        <p className="learning-no-select min-w-0 flex-1 font-semibold leading-snug">
           <TappableLine line={text} glossary={glossary} favorites={favorites} songLevel={songLevel} onWord={onWord} onAddWord={onAddWord} />
         </p>
         {micOk && (
@@ -522,10 +522,27 @@ function TappableLine({
   const phrases = useMemo(() => buildSongGlossaryPhrases(glossary), [glossary]);
   const [menuWord, setMenuWord] = useState<WordActionMenuState | null>(null);
   const longPressTimer = useRef<number>();
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const cancelLongPress = () => {
     if (longPressTimer.current) window.clearTimeout(longPressTimer.current);
     longPressTimer.current = undefined;
+    pointerStart.current = null;
   };
+  useEffect(() => cancelLongPress, []);
+  function tokenPointerDown(e: PointerEvent<HTMLButtonElement>, onLongPress: () => void) {
+    if (e.pointerType === 'mouse') {
+      if (e.button === 0) e.preventDefault();
+      return;
+    }
+    cancelLongPress();
+    pointerStart.current = { x: e.clientX, y: e.clientY };
+    longPressTimer.current = window.setTimeout(onLongPress, 450);
+  }
+  function tokenPointerMove(e: PointerEvent<HTMLButtonElement>) {
+    const start = pointerStart.current;
+    if (!start) return;
+    if (Math.abs(e.clientX - start.x) > 8 || Math.abs(e.clientY - start.y) > 8) cancelLongPress();
+  }
   const nodes = [];
   for (let i = 0; i < tokens.length;) {
     const phraseMatch = matchSongGlossaryPhrase(tokens, i, phrases);
@@ -545,20 +562,17 @@ function TappableLine({
             setMenuWord({ de: phrase.de, tr: phrase.tr, source: 'Şarkı', level: songLevel, isFavorite: saved, position: { x: e.clientX, y: e.clientY } });
             onWord({ de: phrase.de, tr: phrase.tr });
           }}
-          onPointerDown={(e) => {
-            if (e.pointerType === 'mouse' && e.button !== 0) return;
-            cancelLongPress();
-            longPressTimer.current = window.setTimeout(() => {
-              setMenuWord({ de: phrase.de, tr: phrase.tr, source: 'Şarkı', level: songLevel, isFavorite: saved });
-              onWord({ de: phrase.de, tr: phrase.tr });
-            }, 450);
-          }}
+          onPointerDown={(e) => tokenPointerDown(e, () => {
+            setMenuWord({ de: phrase.de, tr: phrase.tr, source: 'Şarkı', level: songLevel, isFavorite: saved });
+            onWord({ de: phrase.de, tr: phrase.tr });
+          })}
+          onPointerMove={tokenPointerMove}
           onPointerUp={cancelLongPress}
           onPointerCancel={cancelLongPress}
           onPointerLeave={cancelLongPress}
           title="Çift tıkla veya uzun bas: Kelime Haznesi’ne ekle"
           className={cn(
-            'rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
+            'learning-no-select rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
             saved && 'bg-success/10 text-success decoration-success/60',
           )}
         >
@@ -591,20 +605,17 @@ function TappableLine({
           setMenuWord({ de: de || key, tr, source: 'Şarkı', level: songLevel, isFavorite: saved, position: { x: e.clientX, y: e.clientY } });
           onWord({ de: de || key, tr });
         }}
-        onPointerDown={(e) => {
-          if (e.pointerType === 'mouse' && e.button !== 0) return;
-          cancelLongPress();
-          longPressTimer.current = window.setTimeout(() => {
-            setMenuWord({ de: de || key, tr, source: 'Şarkı', level: songLevel, isFavorite: saved });
-            onWord({ de: de || key, tr });
-          }, 450);
-        }}
+        onPointerDown={(e) => tokenPointerDown(e, () => {
+          setMenuWord({ de: de || key, tr, source: 'Şarkı', level: songLevel, isFavorite: saved });
+          onWord({ de: de || key, tr });
+        })}
+        onPointerMove={tokenPointerMove}
         onPointerUp={cancelLongPress}
         onPointerCancel={cancelLongPress}
         onPointerLeave={cancelLongPress}
         title="Çift tıkla veya uzun bas: Kelime Haznesi’ne ekle"
         className={cn(
-          'rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
+          'learning-no-select rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
           saved && 'bg-success/10 text-success decoration-success/60',
         )}
       >
