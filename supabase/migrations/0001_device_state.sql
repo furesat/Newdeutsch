@@ -36,3 +36,36 @@ create policy "device_state anon update"
   to anon, authenticated
   using (true)
   with check (true);
+
+-- v2 cloud shape: one row per stable local profile id. The legacy device_state
+-- table remains for backward-compatible reads/imports; new writes use this
+-- profile-scoped table so one profile cannot overwrite another profile.
+create table if not exists public.device_profile_state (
+  device_id             text not null,
+  profile_id            text not null,
+  profile_name_snapshot text not null default '',
+  data                  jsonb not null,
+  updated_at            timestamptz not null default now(),
+  primary key (device_id, profile_id)
+);
+
+alter table public.device_profile_state enable row level security;
+
+drop policy if exists "device_profile_state anon select" on public.device_profile_state;
+create policy "device_profile_state anon select"
+  on public.device_profile_state for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "device_profile_state anon insert" on public.device_profile_state;
+create policy "device_profile_state anon insert"
+  on public.device_profile_state for insert
+  to anon, authenticated
+  with check (true);
+
+drop policy if exists "device_profile_state anon update" on public.device_profile_state;
+create policy "device_profile_state anon update"
+  on public.device_profile_state for update
+  to anon, authenticated
+  using (true)
+  with check (true);

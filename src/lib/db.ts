@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie';
-import type { SrsCard, Progress, Settings } from '@/types/progress';
-import { defaultProgress, defaultSettings, DEFAULT_PROFILE_ID } from '@/types/progress';
+import type { SrsCard, Progress, Settings, ProfileLearningSettings } from '@/types/progress';
+import { defaultProgress, defaultSettings, defaultProfileLearningSettings, DEFAULT_PROFILE_ID } from '@/types/progress';
 
 interface KV {
   key: string;
@@ -71,6 +71,18 @@ function progressKey(id: string): string {
   return `progress:${id}`;
 }
 
+function profileSettingsKey(id: string): string {
+  return `profileSettings:${id}`;
+}
+
+export function pickProfileLearningSettings(settings: Pick<Settings, 'favorites' | 'savedWords' | 'level'>): ProfileLearningSettings {
+  return {
+    favorites: [...(settings.favorites ?? [])],
+    savedWords: [...(settings.savedWords ?? [])],
+    level: settings.level ?? defaultProfileLearningSettings.level,
+  };
+}
+
 // ── KV helpers for progress (per-profile) + settings (global) ─────────
 export async function loadProgress(profileId: string = activeProfileId): Promise<Progress> {
   const row = await db.kv.get(progressKey(profileId));
@@ -94,6 +106,21 @@ export async function loadSettings(): Promise<Settings> {
 
 export async function saveSettings(s: Settings): Promise<void> {
   await db.kv.put({ key: 'settings', value: s });
+}
+
+export async function loadProfileLearningSettings(profileId: string = activeProfileId): Promise<ProfileLearningSettings> {
+  const row = await db.kv.get(profileSettingsKey(profileId));
+  return {
+    ...defaultProfileLearningSettings,
+    ...((row?.value as Partial<ProfileLearningSettings>) ?? {}),
+  };
+}
+
+export async function saveProfileLearningSettings(
+  learning: ProfileLearningSettings,
+  profileId: string = activeProfileId,
+): Promise<void> {
+  await db.kv.put({ key: profileSettingsKey(profileId), value: learning });
 }
 
 // Local "last changed" timestamp used by cloud sync for last-write-wins.
@@ -147,6 +174,7 @@ export async function countDue(now: number = Date.now()): Promise<number> {
 export async function deleteProfileData(profileId: string): Promise<void> {
   await Promise.all([
     db.kv.delete(`progress:${profileId}`),
+    db.kv.delete(profileSettingsKey(profileId)),
     db.cards.where('profileId').equals(profileId).delete(),
   ]);
 }
@@ -162,30 +190,44 @@ export async function updateCard(card: SrsCard): Promise<void> {
 // ── Backup / restore (v2: çoklu profil) ───────────────────────────────
 export interface BackupBundle {
   app: 'deutschweg-a1';
-  version: 1 | 2;
+  version: 1 | 2 | 3;
   exportedAt: string;
   progress?: Progress; // v1 (geriye dönük)
-  progressByProfile?: Record<string, Progress>; // v2
+  progressByProfile?: Record<string, Progress>; // v2+
+  profileSettingsByProfile?: Record<string, ProfileLearningSettings>; // v3
   settings: Settings;
   cards: SrsCard[];
 }
 
 export async function exportData(): Promise<BackupBundle> {
-  const [settings, cards, progressRows] = await Promise.all([
+  const [settings, cards, progressRows, profileSettingsRows] = await Promise.all([
     loadSettings(),
     db.cards.toArray(),
     db.kv.where('key').startsWith('progress:').toArray(),
+    db.kv.where('key').startsWith('profileSettings:').toArray(),
   ]);
   const progressByProfile: Record<string, Progress> = {};
   for (const row of progressRows) {
     const id = row.key.slice('progress:'.length);
     progressByProfile[id] = { ...defaultProgress, ...(row.value as Partial<Progress>) };
   }
+  const profileSettingsByProfile: Record<string, ProfileLearningSettings> = {};
+  for (const row of profileSettingsRows) {
+    const id = row.key.slice('profileSettings:'.length);
+    profileSettingsByProfile[id] = {
+      ...defaultProfileLearningSettings,
+      ...(row.value as Partial<ProfileLearningSettings>),
+    };
+  }
+  if (!profileSettingsByProfile[settings.activeProfileId]) {
+    profileSettingsByProfile[settings.activeProfileId] = pickProfileLearningSettings(settings);
+  }
   return {
     app: 'deutschweg-a1',
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     progressByProfile,
+    profileSettingsByProfile,
     settings,
     cards,
   };
@@ -201,6 +243,13 @@ export async function importData(bundle: BackupBundle): Promise<void> {
   } else if (bundle.progress) {
     // v1 yedeği: tekil ilerlemeyi varsayılan profile yaz.
     tasks.push(db.kv.put({ key: `progress:${DEFAULT_PROFILE_ID}`, value: bundle.progress }));
+  }
+  if (bundle.profileSettingsByProfile) {
+    for (const [id, learning] of Object.entries(bundle.profileSettingsByProfile)) {
+      tasks.push(db.kv.put({ key: profileSettingsKey(id), value: { ...defaultProfileLearningSettings, ...learning } }));
+    }
+  } else if (bundle.settings) {
+    tasks.push(db.kv.put({ key: profileSettingsKey(bundle.settings.activeProfileId ?? DEFAULT_PROFILE_ID), value: pickProfileLearningSettings(bundle.settings) }));
   }
   await Promise.all(tasks);
   await db.cards.clear();

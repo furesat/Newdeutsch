@@ -6,7 +6,7 @@ Hedef kullanıcı: ana dili Türkçe, Avusturya'da yerleşmek ve üniversite oku
 
 ## ✨ Özellikler
 
-- **15 modül** (Temeller + 14 tematik modül), her biri alt derslerle: kelime, dil bilgisi, diyalog, alıştırma, 🇦🇹 Avusturya notu, hatırlatma kartları ve mini görev.
+- **15 modül** (Temeller + 14 tematik modül; uygulamadaki `COURSE.modules` sayısıyla uyumlu), her biri alt derslerle: kelime, dil bilgisi, diyalog, alıştırma, 🇦🇹 Avusturya notu, hatırlatma kartları ve mini görev.
 - **Bloklu ders oynatıcı** — kelime/dil bilgisi/diyalog/okuma/kültür/kart/görev blokları, satır satır TTS telaffuz, artikel renk kodu (der/die/das).
 - **8 alıştırma tipi**: boşluk doldurma, çoktan seçmeli, eşleştirme, çeviri, sıralama, diyalog tamamlama, doğru/yanlış, dikte — anında geri bildirim, yazım toleransı (umlaut/ß, büyük-küçük harf), yanlışları tekrar sorma.
 - **SRS (aralıklı tekrar)** — SM-2 türevi algoritma; tamamlanan derslerin kelimeleri otomatik kart havuzuna eklenir.
@@ -69,14 +69,21 @@ Sözlerin **tam metni kaynak koda gömülmez**; tek bir `public/songs/lyrics.txt
 
 ## ☁️ Bulut Senkronizasyonu (Supabase — opsiyonel, şimdilik girişsiz)
 
-Uygulama tamamen çevrimdışı çalışır (IndexedDB/Dexie). Supabase yapılandırılırsa, ilerleme + ayarlar + SRS kartları **otomatik olarak buluta yedeklenir** ve cihaz açılışında geri yüklenir. **Şimdilik kullanıcı adı/şifre (auth) yoktur:** her cihaz, `localStorage`’da saklanan rastgele bir **device id** ile tek bir satıra eşlenir; son-yazan-kazanır (timestamp) mantığı kullanılır.
+Uygulama tamamen çevrimdışı çalışır (IndexedDB/Dexie). Supabase yapılandırılırsa, ilerleme + ayarlar + SRS kartları **opsiyonel olarak buluta yedeklenir** ve cihaz açılışında geri yüklenir. Bu MVP yedekleme akışı tam hesap sistemi yerine cihaz + profil bazlıdır; kalıcı hesap/giriş deneyiminin yerini tutmaz. **Şimdilik kullanıcı adı/şifre (auth) yoktur:** her cihaz, `localStorage`’da saklanan rastgele bir **device id** ile tanınır; her yerel profil ise değişmeyen **profile id** ile ayrı bulut satırına yazılır. Profil adı yalnızca görüntü etiketidir; ad değişse bile kayıt kimliği değişmez.
+
+Profil kapsamı:
+- Her profilin ilerlemesi, rozetleri, quiz sonuçları, kayıtlı kelimeleri, favorileri, aktif seviyesi ve SRS kartları ayrı saklanır.
+- Örn. “Gülben” profilindeki kelime/SRS/progress kaydı “Furkan” profiline yazılmaz.
+- Son-yazan-kazanır mantığı profil başına uygulanır.
 
 Kurulum:
-1. Supabase SQL editöründe `supabase/migrations/0001_device_state.sql` dosyasını çalıştır (tablo + RLS).
+1. Supabase SQL editöründe `supabase/migrations/0001_device_state.sql` dosyasını çalıştır (legacy `device_state` + profil kapsamlı `device_profile_state` tabloları ve RLS).
 2. Ortam değişkenlerini ayarla. Vite `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` bekler; ancak build (`vite.config.ts`) **mevcut Vercel değişkenlerini de kabul eder**: `SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_URL` ve `SUPABASE_ANON_KEY` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` / `*_PUBLISHABLE_KEY`. Yani Vercel’de zaten ekli olanlar yeniden adlandırma gerektirmeden çalışır.
-3. Yeniden deploy et. **Ayarlar → Bulut Yedekleme** bölümünde durum görünür.
+3. Yeniden deploy et. **Ayarlar → Bulut Yedekleme** bölümünde aktif profil, durum ve son eşitleme görünür.
 
-> ⚠️ Güvenlik notu: Auth olmadığı için RLS politikaları anonim erişime izin verir; veriler anon anahtarı bilen biri için teknik olarak erişilebilirdir (device id rastgele UUID). Bu **geçici**dir — giriş eklendiğinde politikalar `auth.uid()` ile daraltılmalıdır.
+> ⚠️ Güvenlik notu: Auth olmadığı için RLS politikaları anonim erişime izin verir; veriler anon anahtarı bilen biri için teknik olarak erişilebilirdir (device id rastgele UUID). Bu **geçici**dir — giriş eklendiğinde politikalar `auth.uid()` ile daraltılmalıdır. Client kodunda service-role key kullanılmaz.
+
+Kısa işletim notu: `docs/CLOUD_SYNC.md`.
 
 ## 🌐 Deploy
 

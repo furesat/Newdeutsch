@@ -172,3 +172,21 @@ describe('static vocabulary audit', () => {
     expect(isValidVocabularyItem({ id: 'vocab_b1_obwohl_001', german: 'obwohl', turkish: '-e rağmen / rağmen', level: 'B1' })).toBe(true);
   });
 });
+
+describe('music vocabulary safety', () => {
+  it('keeps music glossary and vocab addable only as German + Turkish pairs', async () => {
+    const { SONGS, getSongDictionaryItems } = await import('@/content/songs');
+    const badGlossary: string[] = [];
+    for (const song of SONGS) {
+      for (const [de, tr] of Object.entries(song.glossary)) {
+        if (!de.trim() || !tr.trim() || /[çğıİşŞ]/.test(de)) badGlossary.push(`${song.id}:${de}`);
+      }
+      for (const item of song.vocab) {
+        expect(item.de.trim(), `${song.id}:${item.de}`).not.toBe('');
+        expect(item.tr.trim(), `${song.id}:${item.de}`).not.toBe('');
+      }
+    }
+    expect(badGlossary).toEqual([]);
+    expect(getSongDictionaryItems().every((item) => item.de.trim() && item.tr.trim())).toBe(true);
+  });
+});

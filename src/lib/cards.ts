@@ -1,5 +1,6 @@
 import type { Lesson, VocabItem } from '@/types/content';
 import type { SrsCard } from '@/types/progress';
+import { isValidVocabularyItem, safeVocabularyId, vocabItemToVocabularyItem } from './vocabulary';
 import { newCard } from './srs';
 
 function slug(s: string): string {
@@ -8,7 +9,12 @@ function slug(s: string): string {
 
 
 export function cardFromVocabItem(item: VocabItem, moduleId: string, now = Date.now()): SrsCard {
-  if (!item.de?.trim() || !item.tr?.trim()) throw new Error('Eksik Türkçe anlamı olan kelime tekrar kartına eklenemez.');
+  const vocabularyItem = vocabItemToVocabularyItem(item, {
+    id: safeVocabularyId('A1', moduleId, item.de ?? ''),
+    level: 'A1',
+    lessonId: moduleId,
+  });
+  if (!isValidVocabularyItem(vocabularyItem)) throw new Error('Eksik Türkçe anlamı olan kelime tekrar kartına eklenemez.');
   return newCard(
     {
       id: `v:${moduleId}:${slug(item.de)}`,
@@ -30,7 +36,13 @@ export function cardsFromLesson(lesson: Lesson, moduleId: string, now = Date.now
   for (const block of lesson.blocks) {
     if (block.type === 'vocab') {
       for (const item of block.items) {
-        if (item.de?.trim() && item.tr?.trim()) cards.push(cardFromVocabItem(item, moduleId, now));
+        if (item.de?.trim() && item.tr?.trim()) {
+          try {
+            cards.push(cardFromVocabItem(item, moduleId, now));
+          } catch {
+            // Güvenlik: Türkçe açıklama veya eksik anlam gibi geçersiz girdiler SRS kartı olmaz.
+          }
+        }
       }
     } else if (block.type === 'flashcards') {
       for (const c of block.cards) {

@@ -16,7 +16,7 @@ export default function Curriculum() {
     <div className="pb-4">
       <PageHeader
         title="Müfredat"
-        subtitle={level === 'C1' ? '14 modüllük C1 yolculuğu' : '14 modüllük A1 yolculuğu'}
+        subtitle={level === 'C1' ? '14 modüllük C1 yolculuğu' : `${COURSE.modules.length} modüllük A1 yolculuğu`}
       />
 
       {/* Seviye seçici — Müfredat tabı aktif seviyeye göre açılır */}

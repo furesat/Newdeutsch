@@ -7,7 +7,7 @@ import { useStore } from '@/store/useStore';
 import { Card, Button } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/lib/db';
-import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, triggerSync, type SyncStatus } from '@/lib/sync';
+import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 
@@ -48,16 +48,18 @@ export default function Settings() {
   const settings = useStore((s) => s.settings);
   const setSettings = useStore((s) => s.setSettings);
   const setAccent = useStore((s) => s.setAccent);
-  const activeAccent =
-    settings.profiles.find((p) => p.id === settings.activeProfileId)?.accent ?? 'red';
+  const activeProfile = settings.profiles.find((p) => p.id === settings.activeProfileId) ?? settings.profiles[0];
+  const activeAccent = activeProfile?.accent ?? 'red';
   const hardReset = useStore((s) => s.hardReset);
   const hydrate = useStore((s) => s.hydrate);
   const fileRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('disabled');
+  const [lastSyncedAt, setLastSyncedAt] = useState(0);
 
   useEffect(() => onSyncStatus(setSyncStatus), []);
+  useEffect(() => onLastSyncedAt(setLastSyncedAt), []);
 
   async function doExport() {
     const bundle = await exportData();
@@ -243,7 +245,7 @@ export default function Settings() {
           </div>
           <div className="min-w-0 flex-1">
             <p className="font-semibold">
-              {supabaseEnabled ? 'Bulut yedekleme açık' : 'Bulut yedekleme kapalı'}
+              {supabaseEnabled ? 'Opsiyonel bulut yedekleme açık' : 'Bulut yedekleme kapalı'}
             </p>
             <p className="text-xs text-muted">
               {!supabaseEnabled
@@ -252,7 +254,7 @@ export default function Settings() {
                   ? 'Senkronize ediliyor…'
                   : syncStatus === 'error'
                     ? 'Son senkronizasyon başarısız (çevrimdışı olabilirsin).'
-                    : 'İlerlemen otomatik olarak buluta yedekleniyor.'}
+                    : `Bulut yedekleme aktif. Her profil ayrı saklanır; ${activeProfile?.name ?? 'aktif profil'} profilindeki ilerleme sadece bu profile yazılır.`}
             </p>
           </div>
         </div>
@@ -269,7 +271,10 @@ export default function Settings() {
               <RefreshCw size={18} className={syncStatus === 'syncing' ? 'animate-spin' : ''} /> Şimdi yedekle
             </Button>
             <p className="text-center text-[11px] text-muted">
-              Cihaz kimliği: <span className="font-mono">{getDeviceId().slice(0, 8)}…</span> · Şimdilik giriş gerektirmez.
+              Aktif profil: <span className="font-semibold">{activeProfile?.name ?? 'Profil'}</span> · ID: <span className="font-mono">{settings.activeProfileId}</span>
+            </p>
+            <p className="text-center text-[11px] text-muted">
+              Son eşitleme: {lastSyncedAt ? new Date(lastSyncedAt).toLocaleString('tr-TR') : 'henüz yok'} · Cihaz: <span className="font-mono">{getDeviceId().slice(0, 8)}…</span>
             </p>
           </>
         )}

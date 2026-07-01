@@ -7,6 +7,9 @@ import {
   saveProgress,
   loadSettings,
   saveSettings,
+  loadProfileLearningSettings,
+  saveProfileLearningSettings,
+  pickProfileLearningSettings,
   resetAll,
   setActiveProfileId,
   deleteProfileData,
@@ -62,6 +65,7 @@ function persist(progress: Progress) {
 
 function persistSettings(settings: Settings) {
   void saveSettings(settings);
+  void saveProfileLearningSettings(pickProfileLearningSettings(settings), settings.activeProfileId);
   triggerSync();
 }
 
@@ -98,8 +102,10 @@ export const useStore = create<StoreState>((set, get) => ({
   celebrations: [],
 
   hydrate: async () => {
-    const settings = migrateVocab(await loadSettings());
-    setActiveProfileId(settings.activeProfileId);
+    const baseSettings = await loadSettings();
+    setActiveProfileId(baseSettings.activeProfileId);
+    const profileLearning = await loadProfileLearningSettings(baseSettings.activeProfileId);
+    const settings = migrateVocab({ ...baseSettings, ...profileLearning });
     const progress = await loadProgress();
     const migrated = ensureStarterUnlocks(progress);
     if (migrated !== progress) void saveProgress(migrated);
@@ -110,10 +116,12 @@ export const useStore = create<StoreState>((set, get) => ({
       if (!remote) return; // local was newer (or no cloud) → nothing to adopt
       // The bundle was written to Dexie by reconcileOnStartup; re-read the
       // active profile's progress so the per-profile namespace is respected.
-      const s = migrateVocab({ ...defaultSettings, ...remote.settings });
-      if (!s.profiles?.length) s.profiles = defaultSettings.profiles;
-      if (!s.profiles.some((pr) => pr.id === s.activeProfileId)) s.activeProfileId = s.profiles[0].id;
-      setActiveProfileId(s.activeProfileId);
+      const importedSettings = { ...defaultSettings, ...remote.settings };
+      if (!importedSettings.profiles?.length) importedSettings.profiles = defaultSettings.profiles;
+      if (!importedSettings.profiles.some((pr) => pr.id === importedSettings.activeProfileId)) importedSettings.activeProfileId = importedSettings.profiles[0].id;
+      setActiveProfileId(importedSettings.activeProfileId);
+      const profileLearning = await loadProfileLearningSettings(importedSettings.activeProfileId);
+      const s = migrateVocab({ ...importedSettings, ...profileLearning });
       const p = ensureStarterUnlocks(await loadProgress());
       set({ progress: p, settings: s });
     });
@@ -357,10 +365,17 @@ export const useStore = create<StoreState>((set, get) => ({
   switchProfile: async (id) => {
     const { settings } = get();
     if (!settings.profiles.some((p) => p.id === id) || settings.activeProfileId === id) return;
-    const nextSettings = { ...settings, activeProfileId: id };
+    await Promise.all([
+      saveProfileLearningSettings(pickProfileLearningSettings(settings), settings.activeProfileId),
+      saveSettings(settings),
+    ]);
     setActiveProfileId(id);
-    const progress = ensureStarterUnlocks(await loadProgress(id));
-    set({ settings: nextSettings, progress });
+    const [progress, profileLearning] = await Promise.all([
+      loadProgress(id),
+      loadProfileLearningSettings(id),
+    ]);
+    const nextSettings = migrateVocab({ ...settings, activeProfileId: id, ...profileLearning });
+    set({ settings: nextSettings, progress: ensureStarterUnlocks(progress) });
     persistSettings(nextSettings);
   },
 
@@ -377,6 +392,7 @@ export const useStore = create<StoreState>((set, get) => ({
     };
     const next = { ...get().settings, profiles: [...get().settings.profiles, profile] };
     set({ settings: next });
+    void saveProfileLearningSettings(pickProfileLearningSettings({ ...next, favorites: [], savedWords: [], level: 'A1' }), id);
     persistSettings(next);
     return id;
   },

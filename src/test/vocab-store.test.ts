@@ -1,10 +1,17 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { defaultSettings, defaultProgress } from '@/types/progress';
+import { defaultSettings, defaultProgress, defaultProfileLearningSettings } from '@/types/progress';
 import { savedWordToVocabularyItem } from '@/lib/vocabulary';
 
 vi.mock('@/lib/db', () => ({
   saveProgress: vi.fn(async () => {}),
   saveSettings: vi.fn(async () => {}),
+  loadProfileLearningSettings: vi.fn(async (profileId: string) => (
+    profileId === 'p_furkan'
+      ? { favorites: ['das Auto'], savedWords: [{ id: 'furkan-auto', de: 'das Auto', tr: 'araba', level: 'A1', addedAt: 2 }], level: 'C1' }
+      : { ...defaultProfileLearningSettings }
+  )),
+  saveProfileLearningSettings: vi.fn(async () => {}),
+  pickProfileLearningSettings: vi.fn((settings) => ({ favorites: settings.favorites ?? [], savedWords: settings.savedWords ?? [], level: settings.level ?? 'A1' })),
   loadProgress: vi.fn(async () => ({ ...defaultProgress })),
   loadSettings: vi.fn(async () => ({ ...defaultSettings })),
   setActiveProfileId: vi.fn(() => {}),
@@ -69,4 +76,27 @@ it('stable id ile tekrar eklenen kelime için kopya oluşturmaz', () => {
 it('legacy saved words without level default to A1 instead of becoming invalid', () => {
   const item = savedWordToVocabularyItem({ id: 'legacy-haus', de: 'Haus', tr: 'ev' });
   expect(item).toMatchObject({ german: 'Haus', turkish: 'ev', level: 'A1' });
+});
+
+
+it('profil değiştirirken aktif profil kelime haznesini sızdırmaz', async () => {
+  useStore.setState({
+    settings: {
+      ...defaultSettings,
+      activeProfileId: 'p_default',
+      favorites: ['das Haus'],
+      savedWords: [{ id: 'gulben-haus', de: 'das Haus', tr: 'ev', level: 'A1', addedAt: 1 }],
+      level: 'A1',
+    },
+    progress: { ...defaultProgress, xp: 10 },
+  });
+
+  await useStore.getState().switchProfile('p_furkan');
+
+  const s = useStore.getState().settings;
+  expect(s.activeProfileId).toBe('p_furkan');
+  expect(s.savedWords).toHaveLength(1);
+  expect(s.savedWords[0]).toMatchObject({ id: 'furkan-auto', de: 'das Auto', tr: 'araba' });
+  expect(s.favorites).toEqual(['das Auto']);
+  expect(s.level).toBe('C1');
 });
