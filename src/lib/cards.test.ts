@@ -34,4 +34,8 @@ describe('cardFromVocabItem', () => {
   it('still rejects direct SRS card creation without Turkish meaning', () => {
     expect(() => cardFromVocabItem({ de: 'der Fehler', tr: '' }, 'm-test', NOW)).toThrow('Eksik Türkçe anlamı olan kelime tekrar kartına eklenemez.');
   });
+
+  it('rejects Turkish-only text as a German SRS card back', () => {
+    expect(() => cardFromVocabItem({ de: 'yağmur', tr: 'Regen' }, 'm-test', NOW)).toThrow('Eksik Türkçe anlamı olan kelime tekrar kartına eklenemez.');
+  });
 });

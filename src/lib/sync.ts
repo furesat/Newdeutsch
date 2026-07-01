@@ -1,12 +1,22 @@
-// Cloud sync (Supabase) WITHOUT auth for now: a random device id keys a single
-// row holding the full backup bundle. Dexie stays the offline source of truth;
-// Supabase is a best-effort cloud backup/mirror. Last-write-wins by timestamp.
+// Cloud sync (Supabase) WITHOUT auth for now: a random device id scopes rows.
+// Dexie stays the offline source of truth; Supabase is a best-effort cloud
+// backup/mirror. Profile learning state is stored in one row per stable profile
+// id so switching profiles cannot overwrite another profile's progress/cards.
 import { getSupabase, supabaseEnabled } from './supabase';
-import { exportData, importData, getLocalUpdatedAt, setLocalUpdatedAt, type BackupBundle } from './db';
+import {
+  exportData,
+  importData,
+  getLocalUpdatedAt,
+  setLocalUpdatedAt,
+  type BackupBundle,
+} from './db';
+import type { Profile, ProfileLearningSettings, Progress, Settings, SrsCard } from '@/types/progress';
+import { defaultProgress, defaultProfileLearningSettings } from '@/types/progress';
 
 export { supabaseEnabled };
 
-const TABLE = 'device_state';
+const LEGACY_TABLE = 'device_state';
+const PROFILE_TABLE = 'device_profile_state';
 const DEVICE_KEY = 'deutschweg-device-id';
 
 // Cached so we don't hit synchronous localStorage on every call (e.g. each
@@ -41,19 +51,146 @@ export interface RemoteState {
   updatedAt: number;
 }
 
-export async function pullRemote(): Promise<RemoteState | null> {
+export interface ProfileCloudData {
+  app: 'deutschweg-a1';
+  version: 1;
+  profileId: string;
+  progress: Progress;
+  learning: ProfileLearningSettings;
+  cards: SrsCard[];
+  globalSettings: Settings;
+}
+
+interface ProfileCloudRow {
+  device_id: string;
+  profile_id: string;
+  profile_name_snapshot: string;
+  data: ProfileCloudData;
+  updated_at: string;
+}
+
+function stripProfilePrefix(id: string): string {
+  const sep = id.indexOf('::');
+  return sep === -1 ? id : id.slice(sep + 2);
+}
+
+function cardBelongsToProfile(card: SrsCard, profileId: string): boolean {
+  if (card.profileId) return card.profileId === profileId;
+  return card.id.startsWith(`${profileId}::`);
+}
+
+export function profileCloudRowsFromBundle(
+  bundle: BackupBundle,
+  deviceId: string,
+  updatedAt: string,
+): ProfileCloudRow[] {
+  const settings = bundle.settings;
+  return settings.profiles.map((profile: Profile) => {
+    const profileId = profile.id;
+    const learning = bundle.profileSettingsByProfile?.[profileId]
+      ?? (settings.activeProfileId === profileId
+        ? { favorites: settings.favorites, savedWords: settings.savedWords, level: settings.level }
+        : defaultProfileLearningSettings);
+    const data: ProfileCloudData = {
+      app: 'deutschweg-a1',
+      version: 1,
+      profileId,
+      progress: bundle.progressByProfile?.[profileId]
+        ?? (settings.activeProfileId === profileId ? bundle.progress : undefined)
+        ?? defaultProgress,
+      learning,
+      cards: bundle.cards
+        .filter((card) => cardBelongsToProfile(card, profileId))
+        .map((card) => ({
+          ...card,
+          profileId,
+          id: `${profileId}::${stripProfilePrefix(card.id)}`,
+        })),
+      globalSettings: settings,
+    };
+    return {
+      device_id: deviceId,
+      profile_id: profileId,
+      profile_name_snapshot: profile.name,
+      data,
+      updated_at: updatedAt,
+    };
+  });
+}
+
+export function bundleFromProfileCloudRows(rows: Pick<ProfileCloudRow, 'data' | 'updated_at'>[]): RemoteState | null {
+  if (!rows.length) return null;
+  const sorted = [...rows].sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
+  const newest = sorted[0];
+  const settings = newest.data.globalSettings;
+  const progressByProfile: Record<string, Progress> = {};
+  const profileSettingsByProfile: Record<string, ProfileLearningSettings> = {};
+  const cards: SrsCard[] = [];
+  for (const row of rows) {
+    const { profileId, progress, learning } = row.data;
+    progressByProfile[profileId] = { ...defaultProgress, ...progress };
+    profileSettingsByProfile[profileId] = { ...defaultProfileLearningSettings, ...learning };
+    cards.push(
+      ...row.data.cards.map((card) => ({
+        ...card,
+        profileId,
+        id: `${profileId}::${stripProfilePrefix(card.id)}`,
+      })),
+    );
+  }
+  return {
+    data: {
+      app: 'deutschweg-a1',
+      version: 3,
+      exportedAt: new Date(newest.updated_at).toISOString(),
+      progressByProfile,
+      profileSettingsByProfile,
+      settings,
+      cards,
+    },
+    updatedAt: new Date(newest.updated_at).getTime(),
+  };
+}
+
+function isMissingProfileTable(error: unknown): boolean {
+  const message = String((error as { message?: unknown; code?: unknown })?.message ?? '').toLowerCase();
+  const code = String((error as { code?: unknown })?.code ?? '');
+  return code === '42P01' || message.includes(PROFILE_TABLE);
+}
+
+async function pullProfileRemote(): Promise<RemoteState | null> {
   const sb = getSupabase();
   if (!sb) return null;
   const { data, error } = await sb
-    .from(TABLE)
+    .from(PROFILE_TABLE)
+    .select('data, updated_at')
+    .eq('device_id', getDeviceId());
+  if (error) {
+    if (isMissingProfileTable(error)) return null;
+    throw error;
+  }
+  return bundleFromProfileCloudRows((data ?? []) as Pick<ProfileCloudRow, 'data' | 'updated_at'>[]);
+}
+
+async function pullLegacyRemote(): Promise<RemoteState | null> {
+  const sb = getSupabase();
+  if (!sb) return null;
+  const { data, error } = await sb
+    .from(LEGACY_TABLE)
     .select('data, updated_at')
     .eq('device_id', getDeviceId())
     .maybeSingle();
-  // Throw on a real error (network/service down) so the startup reconcile does
-  // NOT mistake it for "no remote data" and overwrite newer cloud data.
+  // Throw on a real error (network/service down) so startup reconcile does NOT
+  // mistake it for "no remote data" and overwrite newer cloud data.
   if (error) throw error;
   if (!data?.data) return null;
   return { data: data.data as BackupBundle, updatedAt: new Date(data.updated_at).getTime() };
+}
+
+export async function pullRemote(): Promise<RemoteState | null> {
+  const profileRemote = await pullProfileRemote();
+  if (profileRemote) return profileRemote;
+  return pullLegacyRemote();
 }
 
 export async function pushRemote(): Promise<boolean> {
@@ -61,31 +198,57 @@ export async function pushRemote(): Promise<boolean> {
   if (!sb) return false;
   const bundle = await exportData();
   const nowStr = new Date().toISOString();
+  const rows = profileCloudRowsFromBundle(bundle, getDeviceId(), nowStr)
+    .filter((row) => row.profile_id === bundle.settings.activeProfileId);
   const { error } = await sb
-    .from(TABLE)
-    .upsert({ device_id: getDeviceId(), data: bundle, updated_at: nowStr });
+    .from(PROFILE_TABLE)
+    .upsert(rows, { onConflict: 'device_id,profile_id' });
+  if (error) {
+    if (!isMissingProfileTable(error)) return false;
+    // Migration not applied yet: keep old whole-device backup path as a safe
+    // temporary fallback. The next migrated deploy writes only the active
+    // profile row to avoid stale inactive-profile overwrites.
+    const legacy = await sb
+      .from(LEGACY_TABLE)
+      .upsert({ device_id: getDeviceId(), data: bundle, updated_at: nowStr });
+    if (legacy.error) return false;
+  }
   // Mirror the pushed timestamp into local so reconcileOnStartup doesn't keep
   // seeing remote as "newer" and re-importing identical data on every launch.
-  if (!error) await setLocalUpdatedAt(new Date(nowStr).getTime());
-  return !error;
+  await setLocalUpdatedAt(new Date(nowStr).getTime());
+  return true;
 }
 
 // ── Status broadcasting (for the Settings UI indicator) ───────────────
 export type SyncStatus = 'disabled' | 'idle' | 'syncing' | 'error';
 let status: SyncStatus = supabaseEnabled ? 'idle' : 'disabled';
 const listeners = new Set<(s: SyncStatus) => void>();
+let lastSyncedAt = 0;
+const timeListeners = new Set<(ms: number) => void>();
 
 export function getSyncStatus(): SyncStatus {
   return status;
+}
+export function getLastSyncedAt(): number {
+  return lastSyncedAt;
 }
 export function onSyncStatus(cb: (s: SyncStatus) => void): () => void {
   listeners.add(cb);
   cb(status);
   return () => listeners.delete(cb);
 }
+export function onLastSyncedAt(cb: (ms: number) => void): () => void {
+  timeListeners.add(cb);
+  cb(lastSyncedAt);
+  return () => timeListeners.delete(cb);
+}
 function setStatus(s: SyncStatus) {
   status = s;
   listeners.forEach((cb) => cb(s));
+}
+function setLastSyncedAt(ms: number) {
+  lastSyncedAt = ms;
+  timeListeners.forEach((cb) => cb(ms));
 }
 
 // ── Debounced push ────────────────────────────────────────────────────
@@ -116,6 +279,7 @@ export async function syncNow(): Promise<boolean> {
     ok = false;
   }
   inFlight = false;
+  if (ok) setLastSyncedAt(Date.now());
   setStatus(ok ? 'idle' : 'error');
   // If changes arrived while we were pushing, flush them now (no timer churn).
   if (hasPending) {
@@ -148,6 +312,7 @@ export async function reconcileOnStartup(): Promise<BackupBundle | null> {
     if (remote && remote.updatedAt > localUpdated) {
       await importData(remote.data);
       await setLocalUpdatedAt(remote.updatedAt);
+      setLastSyncedAt(remote.updatedAt);
       setStatus('idle');
       return remote.data;
     }

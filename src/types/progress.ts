@@ -66,6 +66,12 @@ export interface Profile {
 /** Kurs seviyesi: A1 (sıfırdan) veya doğrudan C1 (ileri). */
 export type CourseLevel = 'A1' | 'C1';
 
+export interface ProfileLearningSettings {
+  favorites: string[];
+  savedWords: SavedWord[];
+  level: CourseLevel;
+}
+
 export interface Settings {
   showTranslation: boolean;
   theme: ThemeMode; // light | dark | system
@@ -108,6 +114,12 @@ export const defaultProfiles: Profile[] = [
   { id: DEFAULT_PROFILE_ID, name: 'Gülben Eser', email: '', accent: 'rose', romantic: true, createdAt: 0 },
   { id: 'p_furkan', name: 'Furkan Yonat', email: 'furkanyonat@gmail.com', accent: 'blue', createdAt: 0 },
 ];
+
+export const defaultProfileLearningSettings: ProfileLearningSettings = {
+  favorites: [],
+  savedWords: [],
+  level: 'A1',
+};
 
 export const defaultSettings: Settings = {
   showTranslation: true,

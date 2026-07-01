@@ -5,64 +5,75 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: done
-last: "C1 vocabulary audit now guards reviewed redemittel inclusion and excludes unreviewed long prose/examples from addable vocabulary."
+last: "Cloud sync is profile-scoped: stable profile IDs shape Supabase rows, local profile learning settings are separated, Settings/README/docs explain device/profile MVP."
 
 proj:
 - React + Vite + TypeScript PWA; npm; routes in src/App.tsx; Tailwind + UI primitives
 - A1 typed content in src/content/**; C1 runtime markdown in public/c1/*.md; songs in public/songs/**
-- Dexie local state; optional Supabase device sync; Azure TTS serverless proxy
-
-protocol:
-- final_ok: exactly `done`
-- final_split_wait: exactly `devam`
-- final_blocked: compact `blocked/cmd/need` only
-- pr_normal_title: short action title
-- pr_normal_body: empty if allowed; otherwise exactly `done`
-- pr_detail_only_if: user asks OR security/auth/db/deploy changed OR tests failed OR repo unstable OR manual user action required
-- details_go_to: commits, diffs, checks, .ai/CONTINUATION.md, AGENTS.md when relevant
+- Dexie local source of truth; optional Supabase backup/sync; Azure TTS serverless proxy
 
 chg:
-- f: src/test/vocabulary-audit.test.ts
+- f: supabase/migrations/0001_device_state.sql
+  a: db
+  n: added device_profile_state keyed by device_id + profile_id with same temporary anon MVP policy; legacy device_state kept
+- f: src/lib/sync.ts
+  a: edit
+  n: pushes/pulls profile rows, falls back to legacy device_state if profile table missing/empty, tracks last sync time
+- f: src/lib/db.ts, src/types/progress.ts
+  a: edit
+  n: BackupBundle v3 + profileSettings:<profileId> for favorites/savedWords/level
+- f: src/store/useStore.ts
+  a: edit
+  n: hydrate/switch/persist load and save profile learning settings by stable profile id
+- f: src/pages/Settings.tsx
+  a: edit
+  n: shows active synced profile id/name and last sync time; explains each profile is separate
+- f: README.md, docs/CLOUD_SYNC.md
+  a: docs
+  n: documented optional device/profile sync, stable profile ids, no full auth/service-role keys
+- f: src/lib/sync-profile.test.ts, src/lib/sync.test.ts, src/test/vocab-store.test.ts, src/test/app.test.tsx
   a: test
-  n: added C1 prose/long-example exclusion guard plus reviewed redemittel presence check
-- f: AGENTS.md
+  n: profile row separation, stable ids, no service-role refs, disabled sync, switch isolation/mocks
+- f: AGENTS.md, .ai/MAP.md, .ai/CONTINUATION.md
   a: docs
-  n: recorded phase in recent changes
-- f: .ai/CONTINUATION.md
-  a: docs
-  n: overwritten latest useful snapshot
+  n: refreshed cloud sync facts/map/state
 
 vfy:
 - c: npm run validate:vocabulary
   r: pass
+- c: npm test
+  r: pass
 - c: npm run lint
+  r: pass
+- c: npm run build
   r: pass
 - c: git diff --check
   r: pass
 
-seo: unchanged; no public routes/metadata/indexable pages changed
-map: unchanged; no sitemap/robots files added because no new public indexable route changed
-
+seo: unchanged; no public route/metadata/sitemap changes this pass
+map: updated because sync entry points and DB schema changed
 next:
-- If user writes `devam`, continue documented unfinished task if phase != done; currently no open unfinished phase.
-- Product backlog: manually review remaining C1 prose/examples before making any of them addable; do not auto-split prose.
+- No open split phase. Deploy migration before relying on profile rows in production; legacy device_state fallback remains until then.
 
 risk:
-- C1 prose examples remain intentionally excluded unless manually paired with sourced Turkish meanings.
-- Existing tests may print React Router/jsdom warnings; build may print existing large chunk warning.
+- Supabase RLS remains temporary anonymous MVP per existing no-auth model; future auth should narrow policies with auth.uid().
+- Existing tests still print React Router future-flag and jsdom act warnings while passing.
+- Build still prints existing >500 kB main chunk warning.
 
 audit_first:
 - AGENTS.md
 - .ai/CONTINUATION.md
+- .ai/MAP.md
 - git log --oneline -8
-- src/test/vocabulary-audit.test.ts
-- src/content/c1-vocabulary.ts
-- public/c1/modules.md
-- public/c1/reference.md
+- docs/CLOUD_SYNC.md
+- src/lib/sync.ts
+- src/lib/db.ts
+- src/store/useStore.ts
+- supabase/migrations/0001_device_state.sql
 
 avoid:
-- verbose final chat; output only `done`/`devam` unless exception applies
-- verbose PR/MR body for normal success; use empty body or `done`
+- remove/simplify features or routes
+- use profile display name as storage identity; mix profile data; add service-role keys; expose secrets; weaken RLS
 - invent translations/content; auto-split prose into vocabulary; make TR explanation text addable
-- embed full song lyrics or full C1 content into source code; expose secrets; duplicate systems
-- skip relevant checks or hide failures; silently continue after split phase
+- embed full song lyrics or full C1 markdown into source code
+- verbose final chat; output only `done`/`devam` unless exception applies
