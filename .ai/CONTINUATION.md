@@ -5,7 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Sprechtrainer faz 3: /sprechen sayfası (kalıp SRS + mikrofon kontrolü, 5 sn Blitz, Salzburg kulağı) + Dashboard girişi; mevcut SRS/Dexie cards üzerinde moduleId 'speak'."
+last: "Speaking Lab v2 vizyonu plana işlendi (docs/SPEAKING_COACH_PLAN.md §v2) + teknik gerçeklik kontrolü; kod değişmedi. Önceki: Sprechtrainer faz 3: /sprechen sayfası (kalıp SRS + mikrofon kontrolü, 5 sn Blitz, Salzburg kulağı) + Dashboard girişi; mevcut SRS/Dexie cards üzerinde moduleId 'speak'."
 
 chg:
 - f: src/lib/speaking.ts
@@ -42,9 +42,9 @@ vfy:
 seo: /sprechen kişisel ilerleme → sitemap dışı; public metadata değişmedi
 map: updated
 next:
-- "devam" → faz 4: Gürültüde dinleme (Hören im Lärm) — Web Audio ile üretilen gürültü (pembe/kalabalık benzeri) + TTS misafir cümlesi, kademeli SNR/ses kısma; görev: anlamını seç/sesli tekrar; takılınca repair kalıbı öner. Not: Azure TTS audio element'i ile Web Speech farklı; gürültü ayrı AudioContext kaynağı olarak eşzamanlı çalınabilir
-- faz 5–8: docs/SPEAKING_COACH_PLAN.md §8
-- açık: Sie/du teyidi; Gemini anahtarı/model/fiyat to verify
+- faz 4: docs/SPEAKING_LAB_SPEC.md tam ürün spesifikasyonu (kullanıcı kimin yazacağını teyit edecek); sonra faz 5 Reflex + yerel VAD
+- faz 5–10: docs/SPEAKING_COACH_PLAN.md §v2 tablo
+- açık: Sie/du; Gemini güncel model/fiyat + Live word timestamp desteği resmi dokümandan to verify; DiÖ korpus lisansı to verify
 
 risk:
 - Speak kartları genel /review havuzunda da görünür (ön yüz TR durum, arka yüz DE) — bilinçli; ayırmak gerekirse Review'da moduleId 'speak' filtrelenebilir

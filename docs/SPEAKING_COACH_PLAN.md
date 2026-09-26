@@ -172,3 +172,59 @@ Rota: `/sprechen` (tek sayfa, modlar sayfa içi durum; noindex — kişisel iler
 - Skehan, P. (1998). *A Cognitive Approach to Language Learning*. OUP.
 - Lyster, R., & Ranta, L. (1997). Corrective feedback and learner uptake. *SSLA*, 19.
 - Li, S. (2010). The effectiveness of corrective feedback in SLA: A meta-analysis. *Language Learning*, 60.
+
+---
+
+# v2 — Speaking Lab yönü (kullanıcı onaylı vizyon, 2026-09-26)
+
+Ürün ilkesi: uygulama Almanca **öğretmez**, bilinen Almancayı **hızlandırır**.
+Döngü: Dinle → cevapla → zorlan → düzelt → tekrar söyle → günler sonra yeniden çağır → işte kullan.
+Mevcut Sprechtrainer (faz 2–3) = **Chunk Engine** çekirdeği; atılmaz.
+
+## Modüller
+
+| # | Modül | Hedef | Mevcut durum |
+|---|---|---|---|
+| 1 | Reflex | 1,5–3 sn içinde konuşmaya başlama (cevap gösterilmez) | yok |
+| 2 | Gespräch Live | AI ile spontan konuşma, söz kesme, yanlış anlama | yok (Gemini) |
+| 3 | Lobby Noise | kontrollü SNR merdiveni ile gürültüde dinleme | yok |
+| 4 | Explain It | karmaşık olayı müdür/misafire anlatma | `explain` kalıpları var |
+| 5 | Repeat Better | aynı anlatım 120 → 90 → 60 sn | yok |
+| 6 | Chunk Engine | işlev tabanlı konuşma blokları + SRS | **var** (`/sprechen`) |
+| 7 | Austrian Ear | Standarddeutsch AT/DE + bölgesel + konuşmacı çeşitliliği | 25 öğe var |
+| 8 | Shadow & Rebuild | 20 sn dinle → shadow → sesi kapat → kendi cümlenle kur | yok |
+| 9 | Work Replay | "bugün takıldım" → kalıplar + mini rol oyunu + yarının kuyruğu | yok (Gemini) |
+
+## Teknik gerçeklik kontrolü (kod yazmadan önce bilinmesi gerekenler)
+
+- **Tepki süresi (response latency) yerelde ölçülür:** mikrofon + Web Audio enerji tabanlı VAD ile
+  "istem bitti → ses başladı" farkı. AI gerektirmez, ücretsiz, çevrimdışı, ms hassasiyetinde.
+- **Live API kelime zaman damgası vermez** (üçüncü taraf kaynaklara göre yalnızca ifade düzeyinde; resmi doküman
+  to verify). Cümle içi duraksama / run length için: yerel kayıt → **toplu (batch) VERBATIM transkripsiyon +
+  word timestamps** → yerel metrik hesabı. SMART mod kullanılmaz (dolgu sözcükleri = ölçüm verisi).
+- **Gürültü eğitimi Web Speech ile yapılamaz:** tarayıcı `speechSynthesis` sesi Web Audio'ya yönlendirilemez,
+  SNR ölçülemez. Lobby Noise için ses **tampon (buffer)** olarak gelmeli → mevcut Azure `/api/tts` ya da
+  önceden üretilmiş dosyalar. Kalabalık uğultusu (babble) lisans sorunu olmadan birden çok TTS sesinin
+  karıştırılmasıyla üretilebilir; gerçek ortam kayıtları için lisans to verify.
+- **Salzburg konuşmacısı TTS ile üretilemez:** Azure'da de-AT/de-DE/de-CH sesleri var (çeşitlilik için
+  kullanılır), lehçe için gerçek kayıt gerekir. "Deutsch in Österreich" korpusu: lisans to verify.
+- **Gemini güvenliği:** API anahtarı yalnızca Vercel env'de (`GEMINI_API_KEY` yer tutucu). Tarayıcı Live
+  bağlantısı sunucunun ürettiği **kısıtlı, kısa ömürlü ephemeral token** ile (model/config kilitli, tek kullanım).
+- **Maliyet:** Live yalnızca canlı konuşmada; analiz ucuz metin modeliyle; SRS + metrikler yerelde.
+  Güncel model adı/fiyat: resmi fiyat sayfasından to verify (bu ortamdan ai.google.dev erişilemedi).
+- **Veri:** ses kayıtları yerelde (IndexedDB) kalır; Gemini'ye yalnızca ilgili görevde ses/metin gider
+  (kullanıcı bilgilendirilir). Kişisel dil profili (Furkan modeli) Dexie'de profil kapsamlı.
+
+## Önerilen yeni faz sırası (ucuz + yerel önce, AI sonra)
+
+| Faz | Kapsam |
+|---|---|
+| 4 | **Ürün spesifikasyonu** (`docs/SPEAKING_LAB_SPEC.md`): ekranlar, günlük seçim algoritması (%50 zayıf / %25 eski / %15 yeni / %10 sürpriz, adaptif), profil veri modeli, Diagnostic, puanlama, AI tutor davranış kuralları (akış sırasında düzeltme yok; sonra en önemli hata → önce kendin düzelt [prompt] → gerekirse doğru biçim [recast] → tekrar söyle), Gemini mimarisi |
+| 5 | Reflex + yerel VAD latency + metrik deposu; kalıpları işlev yollarına genişlet (Zeit gewinnen, Problem erklären, Unsicherheit, Korrektur) |
+| 6 | Lobby Noise (Azure buffer + babble, SNR +12/+8/+4/0, "Was hast du verstanden?" → 2. dinleme → transcript) |
+| 7 | Repeat Better + Explain It (kayıt, 120/90/60, yerel pause metrikleri) + Shadow & Rebuild |
+| 8 | Gemini altyapısı: `api/` token + analiz fonksiyonu, batch VERBATIM transkripsiyon, geri bildirim |
+| 9 | Gespräch Live + Work Replay |
+| 10 | Speaking Diagnostic (3 akşama bölünmüş ~8 dk parçalar) + beceri profili + ana ekran 5/15/30/Frei |
+
+Not: v1'deki faz 4–8 bu tabloyla değiştirildi.
