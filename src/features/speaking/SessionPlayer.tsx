@@ -10,6 +10,7 @@ import { ReflexSession } from './Reflex';
 import { LobbyNoiseSession } from './LobbyNoise';
 import { InterruptSession } from './Interrupt';
 import { ExplainSession } from './Explain';
+import { ShadowSession } from './Shadow';
 import { EXPLAIN_TASKS } from '@/content/speaking';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from './drills';
 
@@ -20,6 +21,7 @@ export const BLOCK_LABELS: Record<BlockKind, { title: string; desc: string }> = 
   'chunk-srs': { title: 'Kalıp tekrarı', desc: 'Vadesi gelen kalıpları sesli söyle.' },
   'chunk-blitz': { title: 'Blitz', desc: 'Türkçeyi gör, 5 saniyede Almancasını söyle.' },
   ear: { title: 'Salzburg kulağı', desc: 'Avusturya/lehçe ifadelerini tanı.' },
+  shadow: { title: 'Shadow & Rebuild', desc: 'Dinle, birlikte konuş, sonra kendi cümlenle kur.' },
   explain: { title: 'Explain It', desc: 'Bir olayı 120 → 90 → 60 sn’de anlat.' },
   noise: { title: 'Lobby Noise', desc: 'Resepsiyon uğultusunda misafiri anla.' },
 };
@@ -92,6 +94,8 @@ export function SessionPlayer({ plan, onExit }: { plan: PlanBlock[]; onExit: () 
       return <BlitzSession key={idx} onBack={onExit} limit={block.count} onDone={blockDone} />;
     case 'ear':
       return <DialectList key={idx} onBack={onExit} limit={block.count} onDone={blockDone} />;
+    case 'shadow':
+      return <ShadowSession key={idx} header={header} count={block.count} onDone={blockDone} />;
     case 'explain':
       return (
         <ExplainSession

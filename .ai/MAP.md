@@ -7,7 +7,7 @@ logic:    src/lib/vad.ts (local mic VAD, latency); src/lib/labPlanner.ts + src/l
 config:   package.json; tsconfig*.json; vite.config.ts; tailwind.config.ts; postcss.config.js; vercel.json; netlify.toml
 api:      api/tts.ts; FRAGILE — Azure Speech secrets server-side only, client uses /api/tts fallback path
 content:  src/content/; src/content/speaking/ (reception + function chunks, SPEAKING_CHUNKS, dialect list); src/content/modules/; public/c1/; public/songs/; FRAGILE — typed A1 data, runtime C1 markdown, lyrics/translations stay in public runtime assets
-ui:       src/components/; src/features/speaking/ (Speaking Lab: Reflex, Interrupt, Explain, LobbyNoise, drills, SessionPlayer); src/components/ui/; src/features/lesson/; src/features/exercise/; src/features/music/
+ui:       src/components/; src/features/speaking/ (Speaking Lab: Reflex, Interrupt, Explain, Shadow, LobbyNoise, drills, SessionPlayer, useTimedRecording); src/components/ui/; src/features/lesson/; src/features/exercise/; src/features/music/
 pages:    src/pages/; lazy-loaded route pages from src/App.tsx; /sprechen -> src/pages/Speaking.tsx (Sprechtrainer, noindex/personal)
 state:    src/store/useStore.ts; src/lib/db.ts; FRAGILE — hydration, active profile, global settings + profile learning settings/progress persistence
 tests:    src/test/; src/lib/*.test.ts; vitest/jsdom setup in src/test/setup.ts

@@ -5,19 +5,17 @@ import { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Square } from 'lucide-react';
 import { AUDIENCE_LABELS, EXPLAIN_TASKS, SPEAKING_CHUNKS, type ExplainTask } from '@/content/speaking';
 import { addAttempt, addRecording } from '@/lib/db';
-import { explainScore, fluencyFromFrames, type FluencyMetrics } from '@/lib/fluency';
+import { explainScore, type FluencyMetrics } from '@/lib/fluency';
 import type { BlockResult } from '@/lib/labPlanner';
-import { Recording, recorderSupported } from '@/lib/recorder';
 import { formatSeconds } from '@/lib/speaking';
-import { MicLevelMeter, calibrateThreshold, micSupported } from '@/lib/vad';
 import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { useTimedRecording, type TimedResult } from './useTimedRecording';
 
 export const EXPLAIN_ROUNDS_S = [120, 90, 60];
-const CALIBRATION_MS = 600;
 
-type Phase = 'pick' | 'ready' | 'calibrate' | 'recording' | 'result' | 'summary';
+type Phase = 'pick' | 'ready' | 'result' | 'summary';
 
 interface RoundResult {
   limitS: number;
@@ -45,113 +43,48 @@ export function ExplainSession({
   const [phase, setPhase] = useState<Phase>(fixedTask ? 'ready' : 'pick');
   const [round, setRound] = useState(0);
   const [elapsed, setElapsed] = useState(0);
-  const [voicedNow, setVoicedNow] = useState(false);
-  const [micError, setMicError] = useState(false);
   const [results, setResults] = useState<RoundResult[]>([]);
-
-  const meter = useRef<MicLevelMeter | null>(null);
-  const recording = useRef<Recording | null>(null);
-  const frames = useRef<number[]>([]);
-  const threshold = useRef(-50);
-  const onFrame = useRef<(db: number) => void>(() => {});
-  const startedAt = useRef(0);
-  const timers = useRef<number[]>([]);
+  const rec = useTimedRecording();
   const urls = useRef<string[]>([]);
 
-  const clearTimers = () => {
-    timers.current.forEach((t) => window.clearTimeout(t));
-    timers.current = [];
-  };
+  useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
-  useEffect(
-    () => () => {
-      clearTimers();
-      meter.current?.stop();
-      urls.current.forEach((u) => URL.revokeObjectURL(u));
-    },
-    [],
-  );
-
+  const recording = rec.status === 'recording';
   // Geri sayım
   useEffect(() => {
-    if (phase !== 'recording') return;
-    const id = window.setInterval(() => setElapsed(Date.now() - startedAt.current), 250);
+    if (!recording) return;
+    const id = window.setInterval(() => setElapsed(Date.now() - rec.startedAt.current), 250);
     return () => window.clearInterval(id);
-  }, [phase]);
+  }, [recording, rec.startedAt]);
 
   const limitS = EXPLAIN_ROUNDS_S[round];
 
-  async function ensureMic(): Promise<boolean> {
-    if (meter.current) return true;
-    if (!micSupported()) return false;
-    try {
-      const m = new MicLevelMeter();
-      await m.start((db) => onFrame.current(db));
-      meter.current = m;
-      return true;
-    } catch {
-      setMicError(true);
-      return false;
-    }
-  }
-
   async function startRound() {
-    const mic = await ensureMic();
-    frames.current = [];
-    if (!mic) {
-      beginRecording(false);
-      return;
-    }
-    setPhase('calibrate');
-    const noise: number[] = [];
-    onFrame.current = (db) => noise.push(db);
-    timers.current.push(
-      window.setTimeout(() => {
-        threshold.current = calibrateThreshold(noise);
-        beginRecording(true);
-      }, CALIBRATION_MS),
-    );
+    setElapsed(0);
+    await rec.start(limitS, onRoundEnd);
   }
 
-  function beginRecording(mic: boolean) {
-    const stream = meter.current?.getStream();
-    recording.current = mic && stream && recorderSupported() ? safeRecording(stream) : null;
-    onFrame.current = (db) => {
-      frames.current.push(db);
-      setVoicedNow(db >= threshold.current);
-    };
-    startedAt.current = Date.now();
-    setElapsed(0);
-    setPhase('recording');
-    timers.current.push(window.setTimeout(() => void stopRound(), limitS * 1000));
+  function onRoundEnd(r: TimedResult) {
+    let audioUrl: string | null = null;
+    if (r.blob && task) {
+      audioUrl = URL.createObjectURL(r.blob);
+      urls.current.push(audioUrl);
+      void addRecording({
+        id: `rec-${r.startedAt}`,
+        createdAt: r.startedAt,
+        taskId: task.id,
+        round,
+        mimeType: r.blob.type,
+        durationMs: r.durationMs,
+        blob: r.blob,
+      }).catch(() => {});
+    }
+    setResults((x) => [...x, { limitS, metrics: r.metrics, covered: task ? task.points.map(() => false) : [], audioUrl }]);
+    setPhase('result');
   }
 
   async function stopRound() {
-    clearTimers();
-    onFrame.current = () => {};
-    setVoicedNow(false);
-    const durationMs = Date.now() - startedAt.current;
-    const metrics = meter.current ? fluencyFromFrames(frames.current, threshold.current) : null;
-    let audioUrl: string | null = null;
-    if (recording.current && task) {
-      const blob = await recording.current.stop();
-      recording.current = null;
-      if (blob.size) {
-        audioUrl = URL.createObjectURL(blob);
-        urls.current.push(audioUrl);
-        void addRecording({
-          id: `rec-${startedAt.current}`,
-          createdAt: startedAt.current,
-          taskId: task.id,
-          round,
-          mimeType: blob.type,
-          durationMs,
-          blob,
-        }).catch(() => {});
-      }
-    }
-    setResults((r) => [...r, { limitS, metrics, covered: task ? task.points.map(() => false) : [], audioUrl }]);
-    setPhase('result');
+    onRoundEnd(await rec.stop());
   }
 
   function toggleCovered(i: number) {
@@ -165,10 +98,10 @@ export function ExplainSession({
     if (task && r) {
       const coverage = r.covered.filter(Boolean).length / Math.max(1, r.covered.length);
       void addAttempt({
-        id: `explain-${startedAt.current}-${task.id}-${round}`,
+        id: `explain-${rec.startedAt.current}-${task.id}-${round}`,
         exerciseType: 'explain-repeat',
         contentId: `${task.id}#${round + 1}`,
-        startedAt: startedAt.current,
+        startedAt: rec.startedAt.current,
         durationMs: r.metrics?.spanMs ?? 0,
         metrics: {
           coverage,
@@ -183,8 +116,7 @@ export function ExplainSession({
       }).catch(() => {});
     }
     if (round + 1 >= EXPLAIN_ROUNDS_S.length) {
-      meter.current?.stop();
-      meter.current = null;
+      rec.release();
       markActive();
       addXp(10);
       setPhase('summary');
@@ -297,7 +229,7 @@ export function ExplainSession({
     <div className="flex min-h-[calc(100dvh-5rem)] flex-col px-4 pt-2">
       {header}
       <ProgressBar value={(round / EXPLAIN_ROUNDS_S.length) * 100} className="mb-4" />
-      {micError && (
+      {rec.micError && (
         <p className="mb-3 flex items-center gap-2 text-xs text-muted">
           <MicOff size={14} /> Mikrofona erişilemedi; süre tutulur ama ölçüm ve kayıt yapılamaz.
         </p>
@@ -309,7 +241,7 @@ export function ExplainSession({
         </p>
         <p className="text-lg font-bold">{task.title}</p>
         <p className="text-sm">{task.situation}</p>
-        {(phase === 'ready' || phase === 'calibrate') && (
+        {phase === 'ready' && rec.status !== 'recording' && (
           <>
             <p className="pt-1 text-xs font-semibold text-muted">Anlatman gerekenler</p>
             <ul className="list-disc space-y-0.5 pl-5 text-sm">
@@ -334,13 +266,13 @@ export function ExplainSession({
         )}
       </Card>
 
-      {phase === 'recording' && (
+      {recording && (
         <Card className="mt-4 space-y-2 text-center">
           <p className="text-4xl font-black tabular-nums text-primary" aria-live="off">
             {Math.max(0, Math.ceil(limitS - elapsed / 1000))}
           </p>
-          <p className={cn('text-sm font-semibold', voicedNow ? 'text-teal' : 'text-muted')}>
-            {meter.current ? (voicedNow ? '● konuşuyorsun' : '○ sessiz') : 'Süre tutuluyor'}
+          <p className={cn('text-sm font-semibold', rec.voicedNow ? 'text-teal' : 'text-muted')}>
+            {rec.hasMic ? (rec.voicedNow ? '● konuşuyorsun' : '○ sessiz') : 'Süre tutuluyor'}
           </p>
         </Card>
       )}
@@ -388,17 +320,17 @@ export function ExplainSession({
       )}
 
       <div className="mt-auto pb-6 pt-5">
-        {phase === 'ready' ? (
-          <Button full size="lg" onClick={() => void startRound()}>
-            <Mic size={18} className="mr-2" /> Kaydı başlat ({limitS} sn)
-          </Button>
-        ) : phase === 'calibrate' ? (
+        {rec.status === 'calibrating' ? (
           <Button full size="lg" disabled>
             Hazırlan…
           </Button>
-        ) : phase === 'recording' ? (
+        ) : recording ? (
           <Button full size="lg" variant="secondary" onClick={() => void stopRound()}>
             <Square size={16} className="mr-2" /> Bitirdim
+          </Button>
+        ) : phase === 'ready' ? (
+          <Button full size="lg" onClick={() => void startRound()}>
+            <Mic size={18} className="mr-2" /> Kaydı başlat ({limitS} sn)
           </Button>
         ) : phase === 'result' ? (
           <Button full size="lg" onClick={finishRound}>
@@ -423,12 +355,4 @@ function Row({ label, values }: { label: string; values: string[] }) {
       ))}
     </tr>
   );
-}
-
-function safeRecording(stream: MediaStream): Recording | null {
-  try {
-    return new Recording(stream);
-  } catch {
-    return null;
-  }
 }

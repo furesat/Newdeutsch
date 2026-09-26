@@ -18,7 +18,8 @@ export type BlockKind =
   | 'chunk-blitz'
   | 'ear'
   | 'noise'
-  | 'explain';
+  | 'explain'
+  | 'shadow';
 
 export interface PlanBlock {
   kind: BlockKind;
@@ -38,6 +39,7 @@ export const BLOCK_SPECS: Record<BlockKind, { count: number; estSeconds: number;
   noise: { count: 8, estSeconds: 150, skill: 'noise-listening', maxPerSession: 1 },
   // 120 + 90 + 60 sn konuşma + hazırlık/değerlendirme
   explain: { count: 1, estSeconds: 420, skill: 'complex-explanation', maxPerSession: 1 },
+  shadow: { count: 2, estSeconds: 200, skill: 'lexical-access', maxPerSession: 1 },
 };
 
 /** Kova payları (başlangıç; ileride adaptif). */
@@ -98,7 +100,7 @@ export function planSession(
     else if (bucket === 'retrieval') preferred = opts.dueCount > 0 ? ['chunk-srs', 'reflex-situation'] : ['reflex-situation'];
     else if (bucket === 'new') preferred = ['reflex-function', 'reflex-situation'];
     else {
-      const surprise: BlockKind[] = ['ear', 'noise', 'reflex-interrupt', 'reflex-situation', 'chunk-blitz'];
+      const surprise: BlockKind[] = ['ear', 'noise', 'reflex-interrupt', 'shadow', 'reflex-situation', 'chunk-blitz'];
       preferred = [surprise[Math.floor(random() * surprise.length) % surprise.length]];
     }
     const choice = [...preferred, ...byWeakness].find(canUse);
@@ -118,7 +120,7 @@ export interface BlockResult {
   total?: number;
   /** Lobby Noise: merdiven eşiği (dB SNR, düşük = iyi). */
   thresholdDb?: number;
-  /** Explain It: kapsam + konuşma oranı puanı (0–100). */
+  /** Explain It / Shadow & Rebuild: kapsam + konuşma oranı puanı (0–100). */
   explainScore?: number;
 }
 
@@ -141,6 +143,8 @@ export function applyBlockResult(model: LearnerModel, r: BlockResult, now = Date
     obs.push(['listening', ((r.knew ?? 0) / r.total) * 100]);
   } else if (r.kind === 'explain' && typeof r.explainScore === 'number') {
     obs.push(['complex-explanation', r.explainScore]);
+  } else if (r.kind === 'shadow' && typeof r.explainScore === 'number') {
+    obs.push(['lexical-access', r.explainScore]);
   } else if (r.kind === 'chunk-blitz' && r.total) {
     obs.push(['spontaneous-fluency', ((r.knew ?? 0) / r.total) * 100]);
   }

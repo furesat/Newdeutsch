@@ -1,6 +1,6 @@
 # DeutschWeg Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
 
-sürüm: 1.0 · 2026-09-26 · durum: faz 5, 6 ve 7a tamam (Reflex durum/işlev/söz kesme, işlev bankası, oturum motoru, profil, Lobby Noise, Explain It + Repeat Better + kayıt); sıradaki: 7b Shadow & Rebuild → faz 8 Gemini
+sürüm: 1.0 · 2026-09-26 · durum: faz 5, 6 ve 7 tamam (Reflex durum/işlev/söz kesme, işlev bankası, oturum motoru, profil, Lobby Noise, Explain It + Repeat Better, Shadow & Rebuild, cihazda kayıt); sıradaki: faz 8 Gemini altyapısı
 girdi: `docs/SPEAKING_COACH_PLAN.md` (v1 araştırma + v2 vizyon), kullanıcının ChatGPT araştırma belgesi
 okuyucu: kodu yazacak ajan. Belirsiz olan her şey `to verify` olarak işaretlidir; uydurma.
 
