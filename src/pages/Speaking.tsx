@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Ear, Mic, PartyPopper, Repeat, Timer } from 'lucide-react';
+import { ArrowLeft, Ear, Gauge, Mic, PartyPopper, Repeat, Timer, Zap } from 'lucide-react';
 import { CHUNK_CATEGORY_LABELS, DIALECT_ITEMS, RECEPTION_CHUNKS, type SpeakingChunk } from '@/content/speaking';
-import { getCardsForModule, updateCard, upsertCards } from '@/lib/db';
+import { getAttemptsSince, getCardsForModule, updateCard, upsertCards } from '@/lib/db';
 import { scheduleCard, isDue, type SrsRating } from '@/lib/srs';
 import { triggerSync } from '@/lib/sync';
 import { listenOnce, recognitionSupported, speak } from '@/lib/tts';
@@ -12,9 +12,12 @@ import {
   REGISTER_LABELS,
   cardFromChunk,
   chunkIdFromCardId,
+  formatSeconds,
+  latencyTrend,
   pickBlitzRound,
   pickNewChunks,
 } from '@/lib/speaking';
+import { ReflexSession } from '@/features/speaking/Reflex';
 import type { SrsCard } from '@/types/progress';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, Chip, EmptyState, ProgressBar, Skeleton } from '@/components/ui/primitives';
@@ -22,7 +25,7 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
-type Mode = 'home' | 'chunks' | 'blitz' | 'dialect';
+type Mode = 'home' | 'reflex' | 'chunks' | 'blitz' | 'dialect';
 
 const CHUNK_BY_ID = new Map(RECEPTION_CHUNKS.map((c) => [c.id, c]));
 
@@ -37,6 +40,7 @@ export default function Speaking() {
   const [mode, setMode] = useState<Mode>('home');
   const back = () => setMode('home');
 
+  if (mode === 'reflex') return <ReflexSession header={<SubHeader title="Reflex" onBack={back} />} />;
   if (mode === 'chunks') return <ChunkSession onBack={back} />;
   if (mode === 'blitz') return <BlitzSession onBack={back} />;
   if (mode === 'dialect') return <DialectList onBack={back} />;
@@ -53,6 +57,14 @@ export default function Speaking() {
         </p>
       </Card>
 
+      <LatencyCard />
+
+      <ModeCard
+        icon={<Zap size={22} />}
+        title="Reflex"
+        desc="Durumu gör, 3 saniye içinde konuşmaya başla. Tepki süren ölçülür."
+        onClick={() => setMode('reflex')}
+      />
       <ModeCard
         icon={<Repeat size={22} />}
         title="Kalıp tekrarı"
@@ -75,6 +87,40 @@ export default function Speaking() {
         Sırada: gürültüde dinleme, resepsiyon rol oyunu ve karmaşık konu anlatımı.
       </p>
     </div>
+  );
+}
+
+function LatencyCard() {
+  const activeProfileId = useStore((s) => s.settings.activeProfileId);
+  const [trend, setTrend] = useState<ReturnType<typeof latencyTrend> | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    const now = Date.now();
+    getAttemptsSince(now - 14 * 86_400_000)
+      .then((a) => alive && setTrend(latencyTrend(a, now)))
+      .catch(() => alive && setTrend(null));
+    return () => {
+      alive = false;
+    };
+  }, [activeProfileId]);
+
+  if (!trend) return null;
+  return (
+    <Card className="flex items-center gap-3">
+      <Gauge size={22} className="shrink-0 text-teal" />
+      <div className="min-w-0 flex-1 text-sm">
+        <p className="font-bold">Tepki süresi (7 gün)</p>
+        {trend.current === null ? (
+          <p className="text-xs text-muted">Henüz ölçüm yok — Reflex ile başla.</p>
+        ) : (
+          <p className="text-xs text-muted">
+            {trend.previous !== null ? `${formatSeconds(trend.previous)} → ` : ''}
+            <span className="font-bold text-text">{formatSeconds(trend.current)}</span> · {trend.count} ölçüm
+          </p>
+        )}
+      </div>
+    </Card>
   );
 }
 

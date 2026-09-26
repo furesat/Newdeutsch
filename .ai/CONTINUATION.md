@@ -5,27 +5,30 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Speaking Lab faz 4: tam ürün spesifikasyonu docs/SPEAKING_LAB_SPEC.md yazıldı (ekranlar, oturum motoru, egzersiz aileleri, metrik tanımları, geri bildirim protokolü, Gemini mimarisi, veri modeli, Diagnostic, fazlar 5–10 + kabul kriterleri). Sie teyit edildi. Kod değişmedi."
+last: "Speaking Lab faz 5a: yerel VAD (src/lib/vad.ts) + Reflex modülü (src/features/speaking/Reflex.tsx) + Dexie v4 attempts tablosu + 7 günlük tepki süresi kartı (/sprechen)."
 
 chg:
+- f: src/lib/db.ts, src/types/lab.ts
+  a: db
+  n: v4 yalnızca `attempts` ekler ('id, profileId, startedAt, [profileId+startedAt]'); addAttempt, getAttemptsSince; deleteProfileData + resetAll kapsar; export/import henüz attempts içermez
+- f: src/lib/vad.ts
+  a: add
+  n: frameRms/rmsToDb/calibrateThreshold(medyan+9.5 dB, min -50)/detectOnset/OnsetTracker/MicLevelMeter(getUserMedia+AnalyserNode 20 ms, kayıt yok)/micSupported
 - f: src/lib/speaking.ts
-  a: add
-  n: cardFromChunk (id s:<chunkId>, front=situation, back=de), pickNewChunks (vadesi gelen <8 ise tamamla), blitzPool/pickBlitzRound ("…" çerçeveler hariç)
-- f: src/lib/db.ts
   a: edit
-  n: getCardsForModule(moduleId) aktif profil kapsamlı
+  n: REFLEX_* sabitleri, pickReflexRound, latencyTrend (7g vs önceki 7g medyan, timeout hariç), formatSeconds (tr-TR)
+- f: src/features/speaking/Reflex.tsx
+  a: add
+  n: setup→calibrate(600 ms)→prompt(t0, cevap gizli, 3 sn bar, 8 sn timeout)→speaking(1,5 sn sessizlik ya da Bitirdim)→review(model+focus+TTS, puan→SRS kartı s:<chunkId>)→done özeti; mikrofon yoksa "Başladım" dokunuşu (latencySource 'tap')
 - f: src/pages/Speaking.tsx
-  a: add
-  n: menü + ChunkSession (SRS puanlama, SayCheck listenOnce+scorePronunciation, focus notu) + BlitzSession (geri sayım, cevapta TTS, bilemediklerin SRS'e) + DialectList
-- f: src/App.tsx, src/pages/Dashboard.tsx
   a: edit
-  n: lazy /sprechen route; Dashboard Sprechtrainer kartı (alt menüye eklenmedi: mobil 7 sekme dolu)
-- f: src/lib/speaking.test.ts, src/test/speaking-page.test.tsx, src/test/smoke.test.tsx
+  n: Reflex modu (menüde ilk), LatencyCard
+- f: src/lib/vad.test.ts, src/lib/speaking.test.ts, src/test/speaking-page.test.tsx
   a: test
-  n: yardımcılar, sayfa akışları, rota koruması
-- f: AGENTS.md, .ai/MAP.md, docs/SPEAKING_COACH_PLAN.md
+  n: VAD matematiği/izleyici, trend, Reflex dokunma akışı + attempt kaydı
+- f: AGENTS.md, .ai/MAP.md, docs/SPEAKING_LAB_SPEC.md
   a: docs
-  n: rota/yapı/faz durumu
+  n: db v4, rota açıklaması, faz durumu
 
 vfy:
 - c: npm run validate:vocabulary
@@ -36,25 +39,28 @@ vfy:
   r: pass
 - c: npm run build
   r: pass
+- c: Chromium --use-file-for-fake-audio-capture (sentetik WAV) Reflex
+  r: pass (onset algılandı 1,4 sn; sessizlikte review)
 - c: git diff --check
   r: pass
 
-seo: /sprechen kişisel ilerleme → sitemap dışı; public metadata değişmedi
-map: updated
+seo: değişmedi; /sprechen kişisel → sitemap dışı
+map: updated (db v4, vad, features/speaking)
 next:
-- "devam" → faz 5 (SPEAKING_LAB_SPEC.md §15): Lab ana ekranı 5/15/30/Frei, yerel VAD + kalibrasyon, Reflex, Dexie v4 attempts, LearnerModel, oturum motoru v1, işlev taksonomisi + ≥60 kalıp. Büyük → kendi içinde 5a (VAD+Reflex+attempts) / 5b (motor+ana ekran+kalıplar) bölünebilir
-- açık (to verify): SPEAKING_LAB_SPEC.md §16
+- "devam" → faz 5b (SPEAKING_LAB_SPEC §15): /sprechen ana ekranı 5/15/30/Frei + oturum motoru v1 (LAB_WEIGHTS, deterministik testler, yalnızca yerel egzersizler: reflex/chunk/blitz/ear) + LearnerModel temel (kv `lab:<profileId>`) + işlev taksonomisi (ChunkFunction 15 değer) ve ≥60 yeni elle yazılmış kalıp (DE/TR/EN, focus) + reflex-function/reflex-interrupt; exportData'ya attempts eklemeyi değerlendir
+- faz 6–10: SPEAKING_LAB_SPEC §15
+- açık (to verify): SPEAKING_LAB_SPEC §16; gerçek telefon (iOS/Android) mikrofon eşiği testi
 
 risk:
-- Speak kartları genel /review havuzunda da görünür (ön yüz TR durum, arka yüz DE) — bilinçli; ayırmak gerekirse Review'da moduleId 'speak' filtrelenebilir
-- Web Speech tanıma iOS Safari'de sınırlı; SayCheck desteklenmiyorsa gizlenir
+- Enerji VAD gürültülü odada erken tetiklenebilir; kalibrasyon her durumda 600 ms ortam ölçer. Gerçek cihazda doğrulanmadı
+- Speak kartları genel /review havuzunda da görünür (bilinçli)
 
 audit_first:
-- AGENTS.md, .ai/CONTINUATION.md, docs/SPEAKING_LAB_SPEC.md, docs/SPEAKING_COACH_PLAN.md
-- src/pages/Speaking.tsx, src/lib/speaking.ts, src/content/speaking/*, src/lib/tts.ts, src/lib/azureSpeech.ts
+- AGENTS.md, .ai/CONTINUATION.md, docs/SPEAKING_LAB_SPEC.md
+- src/features/speaking/Reflex.tsx, src/lib/vad.ts, src/lib/speaking.ts, src/pages/Speaking.tsx, src/lib/db.ts, src/content/speaking/*
 
 avoid:
-- kalıpları sözlüğe/kelime haznesine "kelime" olarak ekleme; ayrı kart türü (moduleId 'speak') kullan
-- yeni SRS/TTS/DB sistemi kurma; kayıtları buluta gönderme; Gemini anahtarını istemciye koyma
-- mobil alt menüye 8. sekme ekleme (sığmıyor)
+- mikrofon sesini kaydetme/buluta gönderme (faz 7'ye kadar kayıt yok)
+- yeni SRS/TTS/DB sistemi; kalıpları sözlüğe kelime olarak ekleme; kalıpları düz yazıdan otomatik üretme
+- Gemini anahtarını istemciye koyma; mobil alt menüye 8. sekme
 - verbose final chat

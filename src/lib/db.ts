@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import type { SrsCard, Progress, Settings, ProfileLearningSettings } from '@/types/progress';
+import type { LabAttempt } from '@/types/lab';
 import { defaultProgress, defaultSettings, defaultProfileLearningSettings, DEFAULT_PROFILE_ID } from '@/types/progress';
 
 interface KV {
@@ -10,6 +11,7 @@ interface KV {
 export class DeutschWegDB extends Dexie {
   cards!: Table<SrsCard, string>;
   kv!: Table<KV, string>;
+  attempts!: Table<LabAttempt, string>;
 
   constructor() {
     super('deutschweg-a1');
@@ -51,6 +53,12 @@ export class DeutschWegDB extends Dexie {
     this.version(3).stores({
       cards: 'id, dueAt, moduleId, profileId, [profileId+dueAt]',
       kv: 'key',
+    });
+    // v4: Speaking Lab denemeleri (yalnızca tablo ekler; veri taşıma yok).
+    this.version(4).stores({
+      cards: 'id, dueAt, moduleId, profileId, [profileId+dueAt]',
+      kv: 'key',
+      attempts: 'id, profileId, startedAt, [profileId+startedAt]',
     });
   }
 }
@@ -181,6 +189,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.kv.delete(`progress:${profileId}`),
     db.kv.delete(profileSettingsKey(profileId)),
     db.cards.where('profileId').equals(profileId).delete(),
+    db.attempts.where('profileId').equals(profileId).delete(),
   ]);
 }
 
@@ -190,6 +199,19 @@ export async function countAllCards(): Promise<number> {
 
 export async function updateCard(card: SrsCard): Promise<void> {
   await db.cards.put(card);
+}
+
+// ── Speaking Lab denemeleri (aktif profil kapsamlı) ─────────────────
+
+export async function addAttempt(a: Omit<LabAttempt, 'profileId'>): Promise<void> {
+  await db.attempts.put({ ...a, profileId: activeProfileId });
+}
+
+export async function getAttemptsSince(since: number): Promise<LabAttempt[]> {
+  return db.attempts
+    .where('[profileId+startedAt]')
+    .between([activeProfileId, since], [activeProfileId, Number.MAX_SAFE_INTEGER], true, true)
+    .toArray();
 }
 
 // ── Backup / restore (v2: çoklu profil) ───────────────────────────────
@@ -272,4 +294,5 @@ export async function importData(bundle: BackupBundle): Promise<void> {
 export async function resetAll(): Promise<void> {
   await db.cards.clear();
   await db.kv.clear();
+  await db.attempts.clear();
 }

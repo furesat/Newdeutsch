@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { DIALECT_ITEMS } from '@/content/speaking';
 
-const store = vi.hoisted(() => ({ cards: [] as Array<Record<string, unknown>> }));
+const store = vi.hoisted(() => ({ cards: [] as Array<Record<string, unknown>>, attempts: [] as Array<Record<string, unknown>> }));
 
 vi.mock('@/lib/db', () => ({
   getCardsForModule: vi.fn(async () => store.cards),
@@ -11,6 +11,10 @@ vi.mock('@/lib/db', () => ({
     for (const c of cards) if (!store.cards.some((x) => x.id === c.id)) store.cards.push(c);
   }),
   updateCard: vi.fn(async () => {}),
+  addAttempt: vi.fn(async (a: Record<string, unknown>) => {
+    store.attempts.push(a);
+  }),
+  getAttemptsSince: vi.fn(async () => store.attempts),
 }));
 vi.mock('@/lib/sync', () => ({ triggerSync: vi.fn() }));
 vi.mock('@/lib/tts', () => ({
@@ -40,8 +44,10 @@ function renderPage() {
 }
 
 describe('Sprechtrainer sayfası', () => {
-  it('menü üç modu gösterir', () => {
+  it('menü modları ve boş tepki süresi kartını gösterir', async () => {
     renderPage();
+    expect(await screen.findByText('Henüz ölçüm yok — Reflex ile başla.')).toBeInTheDocument();
+    expect(screen.getByText('Reflex')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Sprechtrainer' })).toBeInTheDocument();
     expect(screen.getByText('Kalıp tekrarı')).toBeInTheDocument();
     expect(screen.getByText('Blitz')).toBeInTheDocument();
@@ -79,5 +85,24 @@ describe('Sprechtrainer sayfası', () => {
     fireEvent.click(btn);
     expect(btn).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText(d.tr)).toBeInTheDocument();
+  });
+
+  it('Reflex: mikrofon yoksa dokunmayla ölçer, cevabı sonra gösterir ve denemeyi kaydeder', async () => {
+    store.attempts = [];
+    renderPage();
+    fireEvent.click(screen.getByText('Reflex'));
+    fireEvent.click(screen.getByRole('button', { name: /Başla/ }));
+    const tap = await screen.findByRole('button', { name: 'Başladım' });
+    // Cevap istem sırasında görünmez.
+    const shown = RECEPTION_CHUNKS.find((c) => screen.queryByText(c.situation));
+    expect(shown).toBeDefined();
+    expect(screen.queryByText(shown!.de)).not.toBeInTheDocument();
+    fireEvent.click(tap);
+    fireEvent.click(screen.getByRole('button', { name: 'Bitirdim' }));
+    expect(screen.getByText(shown!.de)).toBeInTheDocument();
+    expect(screen.getByText(/Tepki süresi:/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'İyi' }));
+    await waitFor(() => expect(store.attempts).toHaveLength(1));
+    expect(store.attempts[0]).toMatchObject({ exerciseType: 'reflex-situation', contentId: shown!.id, latencySource: 'tap', selfRating: 'good' });
   });
 });

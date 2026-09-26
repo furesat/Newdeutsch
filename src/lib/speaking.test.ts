@@ -6,8 +6,11 @@ import {
   blitzPool,
   cardFromChunk,
   chunkIdFromCardId,
+  formatSeconds,
+  latencyTrend,
   pickBlitzRound,
   pickNewChunks,
+  pickReflexRound,
 } from './speaking';
 
 const NOW = 1_700_000_000_000;
@@ -49,5 +52,33 @@ describe('Sprechtrainer kart yardımcıları', () => {
     const round = pickBlitzRound(RECEPTION_CHUNKS, 10, () => 0.42);
     expect(round).toHaveLength(10);
     expect(new Set(round.map((c) => c.id)).size).toBe(10);
+  });
+});
+
+describe('Reflex yardımcıları', () => {
+  const DAY = 86_400_000;
+  const a = (daysAgo: number, latencyMs: number, timedOut = false) => ({
+    startedAt: NOW - daysAgo * DAY,
+    exerciseType: 'reflex-situation',
+    metrics: { latencyMs },
+    timedOut,
+  });
+
+  it('tur benzersiz kalıplardan oluşur', () => {
+    const round = pickReflexRound(RECEPTION_CHUNKS, 8, () => 0.3);
+    expect(round).toHaveLength(8);
+    expect(new Set(round.map((c) => c.id)).size).toBe(8);
+  });
+
+  it('7 günlük trend medyanı hesaplar, zaman aşımlarını dışlar', () => {
+    const t = latencyTrend([a(1, 1200), a(2, 1800), a(3, 9000, true), a(8, 2500), a(10, 2700), a(20, 100)], NOW);
+    expect(t.current).toBe(1500);
+    expect(t.previous).toBe(2600);
+    expect(t.count).toBe(2);
+    expect(latencyTrend([], NOW)).toEqual({ current: null, previous: null, count: 0 });
+  });
+
+  it('süreyi Türkçe ondalıkla biçimler', () => {
+    expect(formatSeconds(1840)).toBe('1,8 sn');
   });
 });

@@ -1,0 +1,21 @@
+// Speaking Lab veri modeli (docs/SPEAKING_LAB_SPEC.md §9). Enum değerleri İngilizce.
+
+export type LabExerciseType = 'reflex-situation';
+
+export type LabMetricId = 'latencyMs';
+
+/** Tek bir egzersiz denemesi — ham ölçüm; türetilmiş puanlar bundan hesaplanır. */
+export interface LabAttempt {
+  id: string;
+  profileId: string;
+  exerciseType: LabExerciseType;
+  contentId: string;
+  startedAt: number;
+  durationMs: number;
+  metrics: Partial<Record<LabMetricId, number>>;
+  /** Tepki süresi nasıl ölçüldü: mikrofon (yerel VAD) ya da dokunma yedeği. */
+  latencySource?: 'vad' | 'tap';
+  /** Pencere içinde konuşma algılanmadı. */
+  timedOut?: boolean;
+  selfRating?: 'again' | 'hard' | 'good' | 'easy';
+}

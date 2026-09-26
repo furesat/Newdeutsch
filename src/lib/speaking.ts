@@ -62,3 +62,54 @@ export const REGISTER_LABELS: Record<SpeakingChunk['register'], string> = {
   informal: 'du',
   neutral: 'Sie / du',
 };
+
+// ── Reflex (SPEAKING_LAB_SPEC §5.1) ────────────────────────────────────
+export const REFLEX_ROUND_SIZE = 8;
+/** Bu süre içinde konuşmaya başlamak hedeflenir. */
+export const REFLEX_WINDOW_MS = 3000;
+/** Bu sürede konuşma algılanmazsa deneme "zaman aşımı" sayılır. */
+export const REFLEX_TIMEOUT_MS = 8000;
+export const REFLEX_MAX_SPEAK_MS = 20000;
+export const REFLEX_CALIBRATION_MS = 600;
+
+export function pickReflexRound(
+  chunks: SpeakingChunk[],
+  size = REFLEX_ROUND_SIZE,
+  random: () => number = Math.random,
+): SpeakingChunk[] {
+  const pool = chunks.slice();
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, size);
+}
+
+const DAY_MS = 86_400_000;
+
+/** Son 7 gün ve önceki 7 günün Reflex tepki süresi medyanı (zaman aşımları hariç). */
+export function latencyTrend(
+  attempts: { startedAt: number; exerciseType: string; metrics: { latencyMs?: number }; timedOut?: boolean }[],
+  now = Date.now(),
+): { current: number | null; previous: number | null; count: number } {
+  const pick = (from: number, to: number) =>
+    attempts
+      .filter((a) => a.exerciseType === 'reflex-situation' && !a.timedOut && a.startedAt >= from && a.startedAt < to)
+      .map((a) => a.metrics.latencyMs)
+      .filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  const cur = pick(now - 7 * DAY_MS, now + 1);
+  const prev = pick(now - 14 * DAY_MS, now - 7 * DAY_MS);
+  return { current: median(cur), previous: median(prev), count: cur.length };
+}
+
+function median(values: number[]): number | null {
+  if (!values.length) return null;
+  const s = [...values].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+}
+
+/** Saniye biçimi (TR ondalık virgül): 1840 → "1,8 sn". */
+export function formatSeconds(ms: number): string {
+  return `${(ms / 1000).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} sn`;
+}
