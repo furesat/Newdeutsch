@@ -8,6 +8,7 @@ export { FUNCTION_CHUNKS, FUNCTION_LABELS } from './functions';
 export { DIALECT_ITEMS } from './dialect';
 export { GUEST_LINES, type GuestLine } from './guestLines';
 export { INTERRUPTIONS, type Interruption } from './interruptions';
+export { AUDIENCE_LABELS, EXPLAIN_TASKS, type ExplainAudience, type ExplainTask } from './explainTasks';
 
 /** Tüm konuşma kalıpları (resepsiyon senaryoları + işlev bankası). */
 export const SPEAKING_CHUNKS: SpeakingChunk[] = [...RECEPTION_CHUNKS, ...FUNCTION_CHUNKS];

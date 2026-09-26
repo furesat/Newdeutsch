@@ -28,6 +28,12 @@ describe('oturum motoru', () => {
     expect(planSession(15, m, { dueCount: 0 }, seq([0.2]))[0].kind).toBe('chunk-blitz');
   });
 
+  it('30 dk en az bir uzun görev (Explain It) içerir; 5 dk içermez', () => {
+    const m = defaultLearnerModel();
+    expect(planSession(30, m, { dueCount: 5 }, seq([0.3])).some((b) => b.kind === 'explain')).toBe(true);
+    expect(planSession(5, m, { dueCount: 5 }, seq([0.3])).some((b) => b.kind === 'explain')).toBe(false);
+  });
+
   it('en zayıf beceriyi öne çıkarır, sınırları korur', () => {
     let m = defaultLearnerModel();
     for (let i = 0; i < 5; i++) m = observeSkill(m, 'austrian-variation', 0);
@@ -58,6 +64,8 @@ describe('kişisel profil', () => {
     expect(m.skills['lexical-access'].score).toBeGreaterThan(50);
     const b = applyBlockResult(defaultLearnerModel(), { kind: 'chunk-blitz', knew: 0, total: 6 }, 1);
     expect(b.skills['spontaneous-fluency'].score).toBeLessThan(50);
+    const x = applyBlockResult(defaultLearnerModel(), { kind: 'explain', explainScore: 90, total: 3 }, 1);
+    expect(x.skills['complex-explanation'].score).toBeGreaterThan(50);
     const e = applyBlockResult(defaultLearnerModel(), { kind: 'ear', total: 5 }, 1);
     expect(e).toEqual(defaultLearnerModel());
   });

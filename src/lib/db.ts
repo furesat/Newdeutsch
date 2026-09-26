@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import type { SrsCard, Progress, Settings, ProfileLearningSettings } from '@/types/progress';
-import type { LabAttempt } from '@/types/lab';
+import type { LabAttempt, LabRecording } from '@/types/lab';
 import { normalizeLearnerModel, type LearnerModel } from './labModel';
 import { defaultProgress, defaultSettings, defaultProfileLearningSettings, DEFAULT_PROFILE_ID } from '@/types/progress';
 
@@ -13,6 +13,7 @@ export class DeutschWegDB extends Dexie {
   cards!: Table<SrsCard, string>;
   kv!: Table<KV, string>;
   attempts!: Table<LabAttempt, string>;
+  recordings!: Table<LabRecording, string>;
 
   constructor() {
     super('deutschweg-a1');
@@ -60,6 +61,13 @@ export class DeutschWegDB extends Dexie {
       cards: 'id, dueAt, moduleId, profileId, [profileId+dueAt]',
       kv: 'key',
       attempts: 'id, profileId, startedAt, [profileId+startedAt]',
+    });
+    // v5: Speaking Lab ses kayıtları (yalnızca cihazda; yedeğe/buluta girmez).
+    this.version(5).stores({
+      cards: 'id, dueAt, moduleId, profileId, [profileId+dueAt]',
+      kv: 'key',
+      attempts: 'id, profileId, startedAt, [profileId+startedAt]',
+      recordings: 'id, profileId, createdAt, taskId',
     });
   }
 }
@@ -192,6 +200,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.cards.where('profileId').equals(profileId).delete(),
     db.attempts.where('profileId').equals(profileId).delete(),
     db.kv.delete(`lab:${profileId}`),
+    db.recordings.where('profileId').equals(profileId).delete(),
   ]);
 }
 
@@ -214,6 +223,29 @@ export async function getAttemptsSince(since: number): Promise<LabAttempt[]> {
     .where('[profileId+startedAt]')
     .between([activeProfileId, since], [activeProfileId, Number.MAX_SAFE_INTEGER], true, true)
     .toArray();
+}
+
+// ── Ses kayıtları: 30 gün / toplam 200 MB sınırı (SPEAKING_LAB_SPEC §9) ──
+export const RECORDING_MAX_AGE_MS = 30 * 86_400_000;
+export const RECORDING_MAX_TOTAL_BYTES = 200 * 1024 * 1024;
+
+export async function addRecording(r: Omit<LabRecording, 'profileId'>): Promise<void> {
+  await db.recordings.put({ ...r, profileId: activeProfileId });
+  await pruneRecordings();
+}
+
+/** Eski kayıtları siler: 30 günden eski olanlar, sonra toplam boyut sınırı aşılırsa en eskiden. */
+export async function pruneRecordings(now: number = Date.now()): Promise<number> {
+  let removed = await db.recordings.where('createdAt').below(now - RECORDING_MAX_AGE_MS).delete();
+  const all = await db.recordings.orderBy('createdAt').toArray();
+  let total = all.reduce((a, r) => a + (r.blob?.size ?? 0), 0);
+  for (const r of all) {
+    if (total <= RECORDING_MAX_TOTAL_BYTES) break;
+    await db.recordings.delete(r.id);
+    total -= r.blob?.size ?? 0;
+    removed += 1;
+  }
+  return removed;
 }
 
 export async function loadLabModel(profileId: string = activeProfileId): Promise<LearnerModel> {
@@ -324,4 +356,5 @@ export async function resetAll(): Promise<void> {
   await db.cards.clear();
   await db.kv.clear();
   await db.attempts.clear();
+  await db.recordings.clear();
 }

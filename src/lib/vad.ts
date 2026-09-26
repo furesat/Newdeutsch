@@ -114,6 +114,11 @@ export class MicLevelMeter {
     }, VAD_FRAME_MS);
   }
 
+  /** Kayıt için aynı mikrofon akışı (ikinci izin istemeden). */
+  getStream(): MediaStream | null {
+    return this.stream;
+  }
+
   stop(): void {
     if (this.timer !== null) window.clearInterval(this.timer);
     this.timer = null;

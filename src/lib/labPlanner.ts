@@ -17,7 +17,8 @@ export type BlockKind =
   | 'chunk-srs'
   | 'chunk-blitz'
   | 'ear'
-  | 'noise';
+  | 'noise'
+  | 'explain';
 
 export interface PlanBlock {
   kind: BlockKind;
@@ -35,6 +36,8 @@ export const BLOCK_SPECS: Record<BlockKind, { count: number; estSeconds: number;
   'chunk-blitz': { count: 6, estSeconds: 60, skill: 'spontaneous-fluency', maxPerSession: 3 },
   ear: { count: 5, estSeconds: 60, skill: 'austrian-variation', maxPerSession: 2 },
   noise: { count: 8, estSeconds: 150, skill: 'noise-listening', maxPerSession: 1 },
+  // 120 + 90 + 60 sn konuşma + hazırlık/değerlendirme
+  explain: { count: 1, estSeconds: 420, skill: 'complex-explanation', maxPerSession: 1 },
 };
 
 /** Kova payları (başlangıç; ileride adaptif). */
@@ -84,6 +87,8 @@ export function planSession(
 
   // Isınma: kısa ve tanıdık blok.
   push(minutes === 5 || opts.dueCount <= 0 ? 'chunk-blitz' : 'chunk-srs');
+  // 30 dk: en az bir uzun görev (SPEAKING_LAB_SPEC §3.3).
+  if (minutes === 30) push('explain');
 
   let guard = 0;
   while (remaining >= MIN_BLOCK_SECONDS && guard++ < 50) {
@@ -113,6 +118,8 @@ export interface BlockResult {
   total?: number;
   /** Lobby Noise: merdiven eşiği (dB SNR, düşük = iyi). */
   thresholdDb?: number;
+  /** Explain It: kapsam + konuşma oranı puanı (0–100). */
+  explainScore?: number;
 }
 
 /** Blok sonucunu beceri gözlemlerine çevirip modele işler. */
@@ -132,6 +139,8 @@ export function applyBlockResult(model: LearnerModel, r: BlockResult, now = Date
   } else if (r.kind === 'noise' && r.total) {
     if (typeof r.thresholdDb === 'number') obs.push(['noise-listening', thresholdToScore(r.thresholdDb)]);
     obs.push(['listening', ((r.knew ?? 0) / r.total) * 100]);
+  } else if (r.kind === 'explain' && typeof r.explainScore === 'number') {
+    obs.push(['complex-explanation', r.explainScore]);
   } else if (r.kind === 'chunk-blitz' && r.total) {
     obs.push(['spontaneous-fluency', ((r.knew ?? 0) / r.total) * 100]);
   }

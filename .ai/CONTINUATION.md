@@ -5,36 +5,30 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Speaking Lab: söz kesme turu (reflex-interrupt) — sen anlatırken 3,5 sn sonra TTS misafir araya girer, sözü bitince toparlanma süresi VAD/dokunma ile ölçülür; 8 senaryo; oturum motoruna eklendi. Önceki: faz 6 Lobby Noise."
+last: "Speaking Lab faz 7a: Explain It + Repeat Better — 8 olay görevi, 120/90/60 sn kayıtlı anlatım, VAD'den yerel akıcılık metrikleri, öz kapsam kontrolü, kendini dinleme, 3 tur karşılaştırma tablosu; Dexie v5 recordings (yalnızca cihaz, 30 gün/200 MB temizlik); oturum motorunda explain bloğu (30 dk'da her zaman)."
 
 chg:
-- f: src/features/speaking/Interrupt.tsx
+- f: src/lib/fluency.ts
   a: add
-  n: setup→calibrate→start(onset)→talking(3,5 sn)→interrupting(TTS, mikrofon çerçeveleri yok sayılır; onEnd yoksa kelime×450ms+2 sn yedek)→recover(t0)→responding→review(örnek cevap)→done; attempt reflex-interrupt
-- f: src/content/speaking/interruptions.ts, src/lib/labPlanner.ts, src/types/lab.ts, src/features/speaking/SessionPlayer.tsx, src/pages/Speaking.tsx
+  n: fluencyFromFrames (ilk–son sesli çerçeve arası; ≥250 ms boşluk = duraksama; kısa boşluk akışa dahil) → spanMs, speechMs, phonationRatio, pauses, pausesPerMin, meanRunMs, longestPauseMs; explainScore = 0,5·kapsam + 0,5·konuşma oranı
+- f: src/lib/recorder.ts, src/lib/vad.ts
+  a: add
+  n: Recording (MediaRecorder, 32 kbps, webm/opus ya da iOS mp4), pickMimeType; MicLevelMeter.getStream()
+- f: src/lib/db.ts, src/types/lab.ts
+  a: db
+  n: v5 recordings tablosu; addRecording (+prune), pruneRecordings; import kayıtları silmez; export'ta yok; LabMetricId genişledi; exerciseType explain-repeat
+- f: src/content/speaking/explainTasks.ts
+  a: add
+  n: 8 görev (misafir/şef/meslektaş/arkadaş), içerik noktaları TR, frameIds → SPEAKING_CHUNKS
+- f: src/features/speaking/Explain.tsx
+  a: add
+  n: pick→ready(noktalar; çerçeveler sadece tur 1)→calibrate→recording(geri sayım, sesli/sessiz göstergesi)→result(metrikler, audio, kapsam checkbox)→summary(tablo)→onDone
+- f: src/lib/labPlanner.ts, src/features/speaking/SessionPlayer.tsx, src/pages/Speaking.tsx
   a: edit
-  n: 8 du/ihr senaryo; BlockKind reflex-interrupt (3 durum, 120 sn, max 1, sürpriz kovası) → spontaneous-fluency + professional-interaction; menü kartı
-- f: src/test/interrupt.test.tsx
+  n: BlockKind explain (420 sn, max 1, 30 dk'da zorunlu) → complex-explanation; menü kartı; tek başına modlar (explain/noise) profili saveAndBack ile günceller
+- f: src/lib/fluency.test.ts, src/lib/labPlanner.test.ts, src/test/explain.test.tsx
   a: test
-  n: dokunma akışı (sahte zamanlayıcı), TTS çağrısı, attempt, içerik bütünlüğü
-- f: src/lib/noise.ts
-  a: add
-  n: rms, noiseGainForSnr/snrOf, Staircase (newStaircase/stepStaircase/staircaseThreshold son 6 dönüm), thresholdToScore, pinkNoise (Kellet), mixBabble
-- f: src/lib/noiseAudio.ts
-  a: add
-  n: LobbyAudio (resume, loadSpeech fetch /api/tts→decodeAudioData, prepareNoise 4 ses babble + %30 pembe; hata → pembe), play (konuşma RMS 0.08'e normalize, 0.8 sn gürültü önde, 0.6 sn sonda, DynamicsCompressor), LOBBY_VOICES (to verify)
-- f: src/content/speaking/guestLines.ts, src/content/speaking/index.ts
-  a: add
-  n: 16 misafir cümlesi (du/ihr), TR doğru anlam + 2 çeldirici + EN
-- f: src/features/speaking/LobbyNoise.tsx
-  a: add
-  n: setup→loading→listening→answer(→Tekrar dinle→Metni göster)→reveal→done(eşik); attempt noise-sentence {snrDb, correct}; Azure yoksa unavailable + Devam
-- f: src/features/speaking/SessionPlayer.tsx, src/pages/Speaking.tsx, src/lib/labPlanner.ts, src/types/lab.ts
-  a: edit
-  n: noise bloğu (8 cümle, 150 sn, max 1, sürpriz kovasında), özet eşiği, menü kartı + tek başına mod profili günceller; applyBlockResult noise → noise-listening + listening
-- f: src/lib/noise.test.ts, src/test/lobby-noise.test.tsx
-  a: test
-  n: SNR matematiği, merdiven adım/sınır/yakınsama, akış (doğru/yanlış/2. dinleme/eşik), içerik bütünlüğü
+  n: metrik hesabı, 30 dk explain, 3 tur akışı + çerçeve görünürlüğü + onDone, içerik/frameId bütünlüğü
 
 vfy:
 - c: npm run validate:vocabulary
@@ -45,33 +39,31 @@ vfy:
   r: pass
 - c: npm run build
   r: pass
-- c: Chromium /sprechen Lobby Noise (/api/tts WAV ile taklit)
-  r: pass (5 TTS isteği, karışım çalındı, cevap ekranı)
-- c: Chromium /sprechen Söz kesme (sahte mikrofon WAV)
-  r: pass (onset → araya girme → toparlanma 1,3 sn → review)
+- c: Chromium sahte mikrofon Explain It
+  r: pass (metrikler: oran %55, en uzun sessizlik 5,0 sn = test WAV; recordings=1; audio oynatıcı)
 - c: git diff --check
   r: pass
 
 seo: değişmedi; /sprechen kişisel → sitemap dışı
-map: updated (noise libs, LobbyNoise)
+map: updated (db v5, fluency/recorder, Explain)
 next:
-- "devam" → faz 7 (SPEAKING_LAB_SPEC §5.3/§5.4): Explain It + Repeat Better (görev kartı, 120/90/60 sn kayıt MediaRecorder → Dexie v5 recordings (30 gün/200 MB temizlik, buluta gitmez), yerel VAD ile phonation ratio + pause/dk, 3 tur karşılaştırma) + Shadow & Rebuild; görev içerikleri du/ihr elle yazılır
-- sonra faz 8: Gemini altyapısı (api/lab-token, lab-analyze, lab-transcribe VERBATIM, LAB_ACCESS_CODE + günlük kota; /api/tts'ye de erişim kodu)
-- açık: Austrian Ear konuşmacı çeşitliliği (de-AT/de-DE/de-CH aynı cümle), Lobby Noise reverb + sessiz misafir; Azure ses adları, gerçek cihazda VAD (to verify)
+- "devam" → faz 7b Shadow & Rebuild (SPEAKING_LAB_SPEC §5.4): 20 sn model (Azure sesleri, farklı konuşmacı) → dinle → shadow (eşzamanlı, kayıt) → ses kapanır → aynı fikri 30 sn'de kendi cümlenle kur (kayıt + metrik); içerik: kısa model paragraflar du/ihr elle yazılır; Azure yoksa Web Speech ile shadow olur ama konuşmacı çeşitliliği yok
+- sonra faz 8: Gemini altyapısı (api/lab-token ephemeral kısıtlı, api/lab-analyze JSON şema, api/lab-transcribe VERBATIM + kelime zaman damgası; LAB_ACCESS_CODE + günlük kota; /api/tts de erişim koduyla); SPEAKING_LAB_SPEC §6 geri bildirim protokolü (prompt → recast → tekrar)
+- açık: Austrian Ear konuşmacı çeşitliliği; Lobby Noise reverb/sessiz misafir; Azure ses adları, gerçek cihazda VAD ve kayıt (iOS mp4) — to verify
 
 risk:
-- /api/tts herkese açık; Lobby Noise tur başına ~12 TTS isteği üretir (4 babble + 8 cümle) → Azure maliyeti; faz 8'de erişim kodu şart
-- Yankı (reverb) ve "sessiz misafir" seviyeleri henüz yok (spec §5.2 sonraki adım)
-- Enerji VAD gerçek cihazda doğrulanmadı
+- Explain kapsamı öz değerlendirme; AI analizi faz 8'de gelecek
+- iOS Safari'de MediaRecorder/mp4 ve eşzamanlı ölçüm gerçek cihazda doğrulanmadı
+- /api/tts herkese açık (Lobby Noise maliyeti) → faz 8 erişim kodu
 
 audit_first:
 - AGENTS.md, .ai/CONTINUATION.md, docs/SPEAKING_LAB_SPEC.md
-- src/features/speaking/*, src/lib/noise.ts, src/lib/noiseAudio.ts, src/lib/labPlanner.ts, src/lib/labModel.ts, src/pages/Speaking.tsx
+- src/features/speaking/*, src/lib/fluency.ts, src/lib/recorder.ts, src/lib/vad.ts, src/lib/db.ts, src/lib/labPlanner.ts, src/pages/Speaking.tsx
 
 avoid:
+- kayıtları buluta/yedeğe koyma; Gemini'ye yalnızca faz 8'de, kullanıcı bilgilendirilerek gönder
 - kalıplarda/cümlelerde/AI personalarında Sie kullanma (otel: herkese du/ihr)
 - Lobby Noise'ta Web Speech kullanma (SNR ölçülemez)
-- mikrofon sesini kaydetme/buluta gönderme (faz 7'ye kadar kayıt yok)
 - yeni SRS/TTS/DB sistemi; kalıpları sözlüğe kelime olarak ekleme; içeriği düz yazıdan otomatik üretme
 - Gemini anahtarını istemciye koyma; mobil alt menüye 8. sekme
 - verbose final chat
