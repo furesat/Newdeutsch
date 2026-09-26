@@ -1,9 +1,11 @@
 // İstemci: Speaking Lab AI uç noktaları. Anahtar istemcide yok; erişim HttpOnly çerezle.
 import { validateFeedback, type FeedbackTask, type LabFeedback } from './labFeedback';
+import { validateReplay, type ReplaySuggestion } from './labReplay';
 
 export interface AccessStatus {
   configured: boolean;
   aiConfigured: boolean;
+  liveConfigured?: boolean;
   authorized: boolean;
 }
 
@@ -23,7 +25,7 @@ export async function getAccessStatus(): Promise<AccessStatus | null> {
     const r = await fetch('/api/lab-auth', { credentials: 'same-origin' });
     if (!r.ok) return null;
     const j = (await r.json()) as Partial<AccessStatus>;
-    return { configured: !!j.configured, aiConfigured: !!j.aiConfigured, authorized: !!j.authorized };
+    return { configured: !!j.configured, aiConfigured: !!j.aiConfigured, liveConfigured: !!j.liveConfigured, authorized: !!j.authorized };
   } catch {
     return null;
   }
@@ -61,14 +63,41 @@ export function blobToBase64(blob: Blob): Promise<string> {
   });
 }
 
+/** Canlı konuşma dökümünden geri bildirim (ses gönderilmez). */
+export async function requestTranscriptFeedback(transcript: string, task: FeedbackTask): Promise<LabFeedback | AiError> {
+  return postJson('/api/lab-feedback', { transcript, task }, (j) => validateFeedback(j, task.points.length));
+}
+
+/** Gespräch Live için tek kullanımlık, kısıtlı token. */
+export async function requestLiveToken(scenarioId: string): Promise<{ token: string; model: string; maxMinutes: number } | AiError> {
+  return postJson('/api/lab-live-token', { scenarioId }, (j) => {
+    const r = j as { token?: unknown; model?: unknown; maxMinutes?: unknown };
+    return typeof r?.token === 'string' && typeof r?.model === 'string'
+      ? { token: r.token, model: r.model, maxMinutes: Number(r.maxMinutes) > 0 ? Number(r.maxMinutes) : 5 }
+      : null;
+  });
+}
+
 export async function requestFeedback(blob: Blob, task: FeedbackTask): Promise<LabFeedback | AiError> {
+  let audioBase64: string;
+  try {
+    audioBase64 = await blobToBase64(blob);
+  } catch {
+    return 'failed';
+  }
+  return postJson('/api/lab-feedback', { audioBase64, mimeType: blob.type || 'audio/webm', task }, (j) =>
+    validateFeedback(j, task.points.length),
+  );
+}
+
+async function postJson<T>(url: string, body: unknown, validate: (j: unknown) => T | null): Promise<T | AiError> {
   let r: Response;
   try {
-    r = await fetch('/api/lab-feedback', {
+    r = await fetch(url, {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ audioBase64: await blobToBase64(blob), mimeType: blob.type || 'audio/webm', task }),
+      body: JSON.stringify(body),
     });
   } catch {
     return 'offline';
@@ -79,8 +108,19 @@ export async function requestFeedback(blob: Blob, task: FeedbackTask): Promise<L
   if (r.status === 413) return 'too-large';
   if (!r.ok) return 'failed';
   try {
-    return validateFeedback(await r.json(), task.points.length) ?? 'failed';
+    return validate(await r.json()) ?? 'failed';
   } catch {
     return 'failed';
   }
+}
+
+/** "Bugün takıldım": yazı ve/veya ses → kalıp + rol oyunu önerisi. */
+export async function requestReplay(input: { text?: string; blob?: Blob | null }): Promise<ReplaySuggestion | AiError> {
+  const body: Record<string, string> = {};
+  if (input.text?.trim()) body.text = input.text.trim();
+  if (input.blob) {
+    body.audioBase64 = await blobToBase64(input.blob);
+    body.mimeType = input.blob.type || 'audio/webm';
+  }
+  return postJson('/api/lab-replay', body, validateReplay);
 }

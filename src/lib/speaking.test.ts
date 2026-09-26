@@ -12,6 +12,7 @@ import {
   pickNewChunks,
   pickReflexRound,
   refreshChunkCard,
+  chunkMatchesTags,
 } from './speaking';
 
 const NOW = 1_700_000_000_000;
@@ -91,5 +92,15 @@ describe('kart içerik yenileme', () => {
     const fresh = refreshChunkCard(old, chunk);
     expect(fresh).toMatchObject({ back: chunk.de, front: chunk.situation, intervalDays: 6, reps: 3 });
     expect(refreshChunkCard(cardFromChunk(chunk, NOW), chunk)).toBeNull();
+  });
+});
+
+describe('kişisel hatalara göre kalıp seçimi', () => {
+  it('sık hata etiketiyle eşleşen kalıplar öne alınır', () => {
+    const picked = pickNewChunks(RECEPTION_CHUNKS, [], NOW, ['case-dative']);
+    expect(picked.length).toBeGreaterThan(0);
+    expect(chunkMatchesTags(picked[0], ['case-dative'])).toBe(true);
+    const plain = pickNewChunks(RECEPTION_CHUNKS, [], NOW);
+    expect(plain[0].id).toBe(RECEPTION_CHUNKS[0].id);
   });
 });

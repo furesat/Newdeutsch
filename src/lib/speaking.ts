@@ -37,21 +37,64 @@ export function fixCard(excerpt: string, correction: string, now = Date.now()): 
   return newCard({ id: `fx:${slug}`, front: `Düzelt: „${excerpt.trim()}"`, back: correction.trim(), moduleId: FIX_MODULE_ID }, now);
 }
 
+export const REPLAY_MODULE_ID = 'speak-replay';
+const HOUR_MS = 3_600_000;
+
+/** Work Replay: kullanıcının onayladığı kalıp → yarın vadesi gelen konuşma kartı. */
+export function replayCard(situation: string, de: string, now = Date.now()): SrsCard {
+  if (!situation.trim() || !de.trim()) throw new Error('Eksik replay kartı.');
+  const slug = de.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60);
+  return { ...newCard({ id: `rp:${slug}`, front: situation.trim(), back: de.trim(), moduleId: REPLAY_MODULE_ID }, now), dueAt: now + 12 * HOUR_MS };
+}
+
+/** Kalıp tekrarında çalışılan kart modülleri: banka + AI düzeltmeleri + iş günü kalıpları. */
+export const PRACTICE_MODULES = [SPEAK_MODULE_ID, 'speak-fix', 'speak-replay'] as const;
+
 /** İçerik güncellendiyse (ör. Sie → du/ihr) eski kartın ön/arka yüzünü yeniler; SRS durumu korunur. */
 export function refreshChunkCard(card: SrsCard, chunk: SpeakingChunk): SrsCard | null {
   if (card.front === chunk.situation && card.back === chunk.de) return null;
   return { ...card, front: chunk.situation, back: chunk.de };
 }
 
+/** AI hata etiketi → kalıbın "Dikkat" notunda aranan ipucu (kişisel hatalara göre kalıp seçimi). */
+export const TAG_FOCUS_PATTERNS: Record<string, RegExp> = {
+  'verb-final-subclause': /sonda|sona gider/i,
+  'verb-second': /ikinci sırada|fiil ikinci|fiille başlar/i,
+  'separable-verb': /ayrılabilir|ayrılır/i,
+  'case-dative': /Dativ/,
+  'case-accusative': /Akkusativ/,
+  'preposition-case': /\+ (Dativ|Akkusativ)/,
+  'adjective-ending': /sıfat|-en\b|eki/i,
+  'tense-perfect-aux': /Perfekt|Partizip/,
+  'konjunktiv-politeness': /Konjunktiv|kibar/i,
+  'plural': /çoğul|Plural/i,
+  'article-gender': /\b(der|die|das)\b.*→/,
+};
+
+export function chunkMatchesTags(chunk: SpeakingChunk, tags: string[]): boolean {
+  if (!chunk.focus) return false;
+  return tags.some((t) => TAG_FOCUS_PATTERNS[t]?.test(chunk.focus!));
+}
+
 /**
  * Henüz kartı olmayan kalıplardan, vadesi gelen kart sayısını hedefe tamamlayacak
- * kadarını banka sırasıyla seçer (her açılışta 63 kartı birden yığmamak için).
+ * kadarını seçer (her açılışta tüm bankayı yığmamak için). Kişisel sık hatalarla
+ * eşleşen kalıplar öne alınır; gerisi banka sırasıyla.
  */
-export function pickNewChunks(chunks: SpeakingChunk[], existing: SrsCard[], now = Date.now()): SpeakingChunk[] {
+export function pickNewChunks(
+  chunks: SpeakingChunk[],
+  existing: SrsCard[],
+  now = Date.now(),
+  priorityTags: string[] = [],
+): SpeakingChunk[] {
   const have = new Set(existing.map((c) => chunkIdFromCardId(c.id)).filter(Boolean));
   const due = existing.filter((c) => isDue(c, now)).length;
   const room = Math.max(0, SPEAK_SESSION_TARGET - due);
-  return chunks.filter((c) => !have.has(c.id)).slice(0, room);
+  const fresh = chunks.filter((c) => !have.has(c.id));
+  const ordered = priorityTags.length
+    ? [...fresh.filter((c) => chunkMatchesTags(c, priorityTags)), ...fresh.filter((c) => !chunkMatchesTags(c, priorityTags))]
+    : fresh;
+  return ordered.slice(0, room);
 }
 
 /** Blitz yalnızca tam cümlelerle yapılır ("…" içeren anlatım çerçeveleri hariç). */

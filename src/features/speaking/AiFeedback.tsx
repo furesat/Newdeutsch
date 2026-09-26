@@ -3,8 +3,9 @@
 // daha doğal ifade → bir kez sesli söyle → düzeltme tekrar kartına girer.
 import { useEffect, useState } from 'react';
 import { AlertCircle, Sparkles } from 'lucide-react';
-import { upsertCards } from '@/lib/db';
-import { AI_ERROR_TEXT, getAccessStatus, requestFeedback, type AccessStatus, type AiError } from '@/lib/labAi';
+import { loadLabModel, saveLabModel, upsertCards } from '@/lib/db';
+import { recordErrors } from '@/lib/labModel';
+import { AI_ERROR_TEXT, getAccessStatus, requestFeedback, requestTranscriptFeedback, type AccessStatus, type AiError } from '@/lib/labAi';
 import { ERROR_TAG_LABELS, type FeedbackTask, type LabFeedback } from '@/lib/labFeedback';
 import { fixCard } from '@/lib/speaking';
 import { triggerSync } from '@/lib/sync';
@@ -15,10 +16,13 @@ type Stage = 'idle' | 'loading' | 'prompt' | 'reveal' | 'none' | 'error';
 
 export function AiFeedback({
   blob,
+  transcript,
   task,
   onCovered,
 }: {
-  blob: Blob;
+  /** Ses kaydı ya da (canlı konuşma için) metin dökümü. */
+  blob?: Blob;
+  transcript?: string;
   task: FeedbackTask;
   /** AI'nin kapsandı dediği noktalar (öz değerlendirmeye öneri). */
   onCovered?: (indexes: number[]) => void;
@@ -43,13 +47,20 @@ export function AiFeedback({
   async function ask() {
     setStage('loading');
     setError(null);
-    const r = await requestFeedback(blob, task);
+    const r = blob ? await requestFeedback(blob, task) : await requestTranscriptFeedback(transcript ?? '', task);
     if (typeof r === 'string') {
       setError(r);
       setStage('error');
       return;
     }
     setFb(r);
+    // Hata etiketleri kişisel profile işlenir (sık hatalara göre kalıp seçimi için).
+    const tags = [...(r.mainError ? [r.mainError.tag] : []), ...r.secondary.map((x) => x.tag)];
+    if (tags.length && r.confident) {
+      void loadLabModel()
+        .then((m) => saveLabModel(recordErrors(m, tags)))
+        .catch(() => {});
+    }
     if (r.coveredPoints.length) onCovered?.(r.coveredPoints);
     setStage(r.mainError ? 'prompt' : 'none');
   }
@@ -74,7 +85,9 @@ export function AiFeedback({
           <Sparkles size={16} className="mr-2" /> AI geri bildirim al
         </Button>
       )}
-      {stage === 'idle' && <p className="text-[11px] text-muted">Bu kayıt geri bildirim için Gemini'ye gönderilir.</p>}
+      {stage === 'idle' && (
+        <p className="text-[11px] text-muted">{blob ? 'Bu kayıt' : 'Bu konuşma dökümü'} geri bildirim için Gemini'ye gönderilir.</p>
+      )}
       {stage === 'loading' && <p className="text-sm text-muted" aria-live="polite">Gemini dinliyor…</p>}
       {stage === 'error' && error && (
         <p className="flex items-start gap-2 text-sm text-danger" role="alert">

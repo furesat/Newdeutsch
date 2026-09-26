@@ -1,6 +1,6 @@
 # DeutschWeg Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
 
-sürüm: 1.0 · 2026-09-26 · durum: faz 5–8 tamam (… + faz 8: Gemini geri bildirimi tek uç nokta /api/lab-feedback, erişim çerezi, /api/tts koruması); sıradaki: faz 9 Gespräch Live + Work Replay
+sürüm: 1.0 · 2026-09-26 · durum: faz 5–10 tamam (… + Work Replay + Gespräch Live + Diagnostic/adaptif karışım/errorStats); sıradaki: gerçek cihaz/API doğrulaması, Austrian Ear çeşitliliği
 girdi: `docs/SPEAKING_COACH_PLAN.md` (v1 araştırma + v2 vizyon), kullanıcının ChatGPT araştırma belgesi
 okuyucu: kodu yazacak ajan. Belirsiz olan her şey `to verify` olarak işaretlidir; uydurma.
 
@@ -444,3 +444,15 @@ Her fazda: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run b
 - Kelime zaman damgası henüz yok; duraksama metrikleri yerel VAD'den. Gerekirse transkripsiyon modeli ayrı uç noktayla eklenir (to verify).
 - Erişim: `LAB_ACCESS_CODE` → `/api/lab-auth` HMAC HttpOnly çerez (`Path=/api`, `SameSite=Strict`); `<audio>` başlık gönderemediği için çerez `/api/tts`'yi de korur. Kod ayarlı değilse `/api/tts` eski davranışta açık, `/api/lab-feedback` kapalı.
 - Kota: örnek başına bellek içi (en iyi çaba). Kesin bütçe sınırı Google AI Studio ve Azure tarafında ayarlanmalı.
+
+## Uygulama notları (faz 9b — Gespräch Live)
+
+- Token: `POST https://generativelanguage.googleapis.com/v1alpha/auth_tokens` (başlık `x-goog-api-key`), gövde `{uses: 1, expireTime, newSessionExpireTime, bidiGenerateContentSetup: {model, generationConfig, systemInstruction, inputAudioTranscription, outputAudioTranscription}}` → yanıt `name: "auth_tokens/…"`. Biçim `@google/genai` SDK `tokens.create` eşlemesinden doğrulandı.
+- İstemci: `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=<name>`; ilk mesaj `{setup: {model}}` (diğer alanlar token'da kilitli); ses `realtimeInput.audio {mimeType: "audio/pcm;rate=16000", data}`; çıkış `serverContent.modelTurn.parts[].inlineData` (24 kHz PCM16), `interrupted`, `inputTranscription`/`outputTranscription`.
+- Model adı `GEMINI_LIVE_MODEL` env'den (canlı modeller metin modellerinden farklı; to verify).
+
+## Uygulama notları (faz 10 — Diagnostic, adaptif karışım, errorStats)
+
+- Ölçüm 3 parça (`src/lib/labDiagnostic.ts`): 1) Reflex durum 6 + işlev 4 + söz kesme 2; 2) Lobby Noise 10 + Salzburg kulağı 5; 3) Explain It 120/90/60. Her parça SessionPlayer ile çalışır, sonuçlar normal beceri modeline işlenir; `diagnostic.partsDone` 3 olunca profil kartı 8 beceriyi gösterir. 6 hafta sonra tekrar önerilir.
+- Adaptif karışım: her blok kovasıyla (weak/retrieval/new/surprise) işaretlenir; blok puanı gözlemlerin ortalaması; son 5 puan ortalaması >85 olan kova −5 puan (zayıfa), genel ortalama <50 ise yeni −5 / zayıf +5; paylar %5–%60, toplam 1.
+- errorStats: yalnız `confident` AI geri bildirimlerinin etiketleri sayılır; en sık 3 etiket `TAG_FOCUS_PATTERNS` ile eşleşen yeni kalıpları öne alır. Eşik değerleri sezgisel (to verify: kullanımla ayarlanmalı).

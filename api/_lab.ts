@@ -73,3 +73,41 @@ export function dailyLimit(env: NodeJS.ProcessEnv = process.env): number {
   const n = Number(env.LAB_DAILY_AI_CALLS);
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : 60;
 }
+
+// ── Gemini (ortak) ───────────────────────────────────────────────────
+export type GeminiPart = { text: string } | { inline_data: { mime_type: string; data: string } };
+
+/** generateContent çağrısı; JSON metnini döner. Anahtar yalnızca başlıkta. */
+export async function callGeminiJson(
+  key: string,
+  model: string,
+  parts: GeminiPart[],
+): Promise<{ ok: true; json: unknown } | { ok: false; status: number }> {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts }],
+      generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+    }),
+  });
+  if (!r.ok) return { ok: false, status: r.status };
+  const data: any = await r.json();
+  const text: string = data?.candidates?.[0]?.content?.parts?.map((p: any) => p?.text ?? '').join('') ?? '';
+  try {
+    return { ok: true, json: JSON.parse(text) };
+  } catch {
+    return { ok: true, json: null };
+  }
+}
+
+export function safeJson(s: string): any {
+  try {
+    return JSON.parse(s);
+  } catch {
+    return null;
+  }
+}
+
+export const MAX_AUDIO_B64 = 4_000_000; // Vercel gövde sınırının altında (~3 MB ses)
+export const AUDIO_TYPES = /^audio\/(webm|mp4|ogg|mpeg|wav|x-wav|aac)(;.*)?$/;

@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
-import { AudioLines, Ear, Gauge, Headphones, MessageSquareWarning, Presentation, Repeat, Timer, Zap } from 'lucide-react';
+import { AudioLines, BriefcaseBusiness, Ear, Phone, Gauge, Headphones, MessageSquareWarning, Presentation, Repeat, Timer, Zap } from 'lucide-react';
 import { DIALECT_ITEMS, SPEAKING_CHUNKS } from '@/content/speaking';
 import { getAttemptsSince, getCardsForModule, loadLabModel, saveLabModel } from '@/lib/db';
 import { isDue } from '@/lib/srs';
 import { BLITZ_ROUND_SIZE, BLITZ_SECONDS, formatSeconds, latencyTrend, pickNewChunks } from '@/lib/speaking';
 import { applyBlockResult, planSession, type BlockResult, type PlanBlock, type SessionMinutes } from '@/lib/labPlanner';
-import { SKILL_IDS, SKILL_LABELS, type LearnerModel } from '@/lib/labModel';
+import { SKILL_IDS, SKILL_LABELS, topErrorTags, type LearnerModel } from '@/lib/labModel';
+import { ERROR_TAG_LABELS } from '@/lib/labFeedback';
+import { DIAGNOSTIC_PARTS, DIAGNOSTIC_REPEAT_MS, diagnosticMinutes } from '@/lib/labDiagnostic';
+import { DiagnosticSession } from '@/features/speaking/Diagnostic';
 import { ReflexSession } from '@/features/speaking/Reflex';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from '@/features/speaking/drills';
 import { SessionPlayer } from '@/features/speaking/SessionPlayer';
@@ -14,12 +17,14 @@ import { LobbyNoiseSession } from '@/features/speaking/LobbyNoise';
 import { InterruptSession } from '@/features/speaking/Interrupt';
 import { ExplainSession } from '@/features/speaking/Explain';
 import { ShadowSession } from '@/features/speaking/Shadow';
+import { WorkReplay } from '@/features/speaking/WorkReplay';
+import { LiveConversationSession } from '@/features/speaking/LiveConversation';
 import { PageHeader } from '@/components/Layout';
 import { Card } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
-type Mode = 'home' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'noise' | 'chunks' | 'blitz' | 'dialect';
+type Mode = 'home' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'live' | 'diagnostic' | 'noise' | 'chunks' | 'blitz' | 'dialect';
 
 const DURATIONS: SessionMinutes[] = [5, 15, 30];
 
@@ -27,6 +32,7 @@ export default function Speaking() {
   const [mode, setMode] = useState<Mode>('home');
   const [plan, setPlan] = useState<PlanBlock[]>([]);
   const [planning, setPlanning] = useState(false);
+  const [diagPart, setDiagPart] = useState(0);
   const back = () => setMode('home');
 
   async function startSession(minutes: SessionMinutes) {
@@ -54,6 +60,9 @@ export default function Speaking() {
   };
 
   if (mode === 'explain') return <ExplainSession header={<SubHeader title="Explain It" onBack={back} />} onDone={saveAndBack} />;
+  if (mode === 'diagnostic') return <DiagnosticSession part={diagPart} onExit={back} />;
+  if (mode === 'live') return <LiveConversationSession header={<SubHeader title="Gespräch Live" onBack={back} />} />;
+  if (mode === 'replay') return <WorkReplay header={<SubHeader title="Bugün takıldım" onBack={back} />} />;
   if (mode === 'shadow') return <ShadowSession header={<SubHeader title="Shadow & Rebuild" onBack={back} />} onDone={saveAndBack} />;
   if (mode === 'noise')
     return (
@@ -97,6 +106,24 @@ export default function Speaking() {
         <p className="text-xs text-muted">Seçtiğin süreye göre günün en değerli egzersizleri otomatik seçilir. 5 dk da tam gündür.</p>
       </section>
 
+      <button
+        type="button"
+        onClick={() => setMode('replay')}
+        className="flex w-full items-center gap-3 rounded-2xl border border-border bg-surface p-3 text-left transition-transform active:scale-[0.99]"
+      >
+        <BriefcaseBusiness size={22} className="shrink-0 text-primary" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold">Bugün takıldım</span>
+          <span className="block text-xs text-muted">İşte zorlandığın anı anlat; yarının kalıplarına dönüşsün.</span>
+        </span>
+      </button>
+
+      <DiagnosticCard
+        onStart={(part) => {
+          setDiagPart(part);
+          setMode('diagnostic');
+        }}
+      />
       <LatencyCard />
       <FocusCard />
       <AiAccessCard />
@@ -104,6 +131,12 @@ export default function Speaking() {
       <h2 id="lab-modules" className="pt-2 text-sm font-bold uppercase tracking-wide text-muted">
         Modüller
       </h2>
+      <ModeCard
+        icon={<Phone size={22} />}
+        title="Gespräch Live"
+        desc="Gemini ile gerçek zamanlı sesli rol oyunu: misafir, şef ya da meslektaş."
+        onClick={() => setMode('live')}
+      />
       <ModeCard
         icon={<Zap size={22} />}
         title="Reflex"
@@ -152,13 +185,12 @@ export default function Speaking() {
         desc={`${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`}
         onClick={() => setMode('dialect')}
       />
-      <p className="px-1 text-xs text-muted">Sırada: AI ile canlı konuşma (Gespräch Live) ve "Bugün takıldım".</p>
+      <p className="px-1 text-xs text-muted">Kısa gün de sayılır: 5 dk seç, gerisini Lab halletsin.</p>
     </div>
   );
 }
 
-/** En zayıf ölçülmüş beceri → bugünün odağı (henüz ölçüm yoksa gizli). */
-function FocusCard() {
+function useLabModel(): LearnerModel | null {
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const [model, setModel] = useState<LearnerModel | null>(null);
   useEffect(() => {
@@ -170,27 +202,64 @@ function FocusCard() {
       alive = false;
     };
   }, [activeProfileId]);
+  return model;
+}
+
+/** Başlangıç ölçümü: sıradaki parça ya da 6 hafta sonra tekrar önerisi. */
+function DiagnosticCard({ onStart }: { onStart: (part: number) => void }) {
+  const model = useLabModel();
   if (!model) return null;
+  const { partsDone, completedAt } = model.diagnostic;
+  const due = partsDone >= 3 && completedAt !== undefined && Date.now() - completedAt > DIAGNOSTIC_REPEAT_MS;
+  if (partsDone >= 3 && !due) return null;
+  const part = partsDone >= 3 ? 0 : partsDone;
+  return (
+    <button type="button" onClick={() => onStart(part)} className="block w-full text-left">
+      <Card className="space-y-1 border-primary/40 bg-primary-soft transition-transform hover:-translate-y-0.5">
+        <p className="font-bold">{due ? 'Yeniden ölçüm zamanı' : 'Başlangıç ölçümü'}</p>
+        <p className="text-xs text-muted">
+          {DIAGNOSTIC_PARTS[part].title} · ~{diagnosticMinutes(DIAGNOSTIC_PARTS[part])} dk · {part + 1}/3 — her akşam bir parça yeterli.
+        </p>
+      </Card>
+    </button>
+  );
+}
+
+/** Beceri profili + bugünün odağı + sık hatalar (henüz ölçüm yoksa gizli). */
+function FocusCard() {
+  const model = useLabModel();
+  if (!model) return null;
+  const complete = model.diagnostic.partsDone >= 3;
   const measured = SKILL_IDS.filter((id) => model.skills[id].confidence > 0);
-  if (!measured.length) return null;
+  const errors = topErrorTags(model);
+  if (!measured.length && !errors.length) return null;
+  const shown = complete ? SKILL_IDS : measured;
   const weakest = [...measured].sort((a, b) => model.skills[a].score - model.skills[b].score)[0];
   return (
     <Card className="space-y-2 text-sm">
       <p className="font-bold">Beceri profili</p>
       <ul className="space-y-1.5">
-        {measured.map((id) => (
-          <li key={id}>
-            <div className="flex justify-between text-xs">
-              <span className={cn(id === weakest && 'font-bold text-warn')}>{SKILL_LABELS[id]}</span>
-              <span className="tabular-nums">{Math.round(model.skills[id].score)}</span>
-            </div>
-            <div className="h-1.5 rounded-full bg-surface-2">
-              <div className="h-1.5 rounded-full bg-teal" style={{ width: `${model.skills[id].score}%` }} />
-            </div>
-          </li>
-        ))}
+        {shown.map((id) => {
+          const ok = model.skills[id].confidence > 0;
+          return (
+            <li key={id}>
+              <div className="flex justify-between text-xs">
+                <span className={cn(id === weakest && 'font-bold text-warn')}>{SKILL_LABELS[id]}</span>
+                <span className="tabular-nums">{ok ? Math.round(model.skills[id].score) : 'ölçülmedi'}</span>
+              </div>
+              <div className="h-1.5 rounded-full bg-surface-2">
+                <div className="h-1.5 rounded-full bg-teal" style={{ width: `${ok ? model.skills[id].score : 0}%` }} />
+              </div>
+            </li>
+          );
+        })}
       </ul>
-      <p className="text-xs text-muted">Bugünün odağı: {SKILL_LABELS[weakest]} — oturumlar bunu daha sık seçer.</p>
+      {weakest && <p className="text-xs text-muted">Bugünün odağı: {SKILL_LABELS[weakest]} — oturumlar bunu daha sık seçer.</p>}
+      {errors.length > 0 && (
+        <p className="text-xs text-muted">
+          Sık hataların: {errors.map((t) => `${ERROR_TAG_LABELS[t]} ×${model.errorStats[t]?.count ?? 0}`).join(' · ')} — ilgili kalıplar öne alınır.
+        </p>
+      )}
     </Card>
   );
 }

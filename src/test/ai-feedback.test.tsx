@@ -2,7 +2,17 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const cards = vi.hoisted(() => [] as Array<Record<string, unknown>>);
-vi.mock('@/lib/db', () => ({ upsertCards: vi.fn(async (c: Array<Record<string, unknown>>) => cards.push(...c)) }));
+const model = vi.hoisted(() => ({ saved: null as unknown }));
+vi.mock('@/lib/db', async () => {
+  const { defaultLearnerModel } = await import('@/lib/labModel');
+  return {
+    upsertCards: vi.fn(async (c: Array<Record<string, unknown>>) => cards.push(...c)),
+    loadLabModel: vi.fn(async () => defaultLearnerModel()),
+    saveLabModel: vi.fn(async (m: unknown) => {
+      model.saved = m;
+    }),
+  };
+});
 vi.mock('@/lib/sync', () => ({ triggerSync: vi.fn() }));
 vi.mock('@/lib/tts', () => ({ speak: vi.fn(), ttsSupported: () => false }));
 vi.mock('@/store/useStore', () => {
@@ -43,5 +53,6 @@ describe('AI geri bildirim akışı', () => {
     expect(screen.getByText('wir können die Zahlung nicht finden')).toBeInTheDocument();
     expect(screen.getByText('Wir finden die Zahlung leider nicht.')).toBeInTheDocument();
     await waitFor(() => expect(cards[0]).toMatchObject({ moduleId: 'speak-fix', back: 'wir können die Zahlung nicht finden' }));
+    await waitFor(() => expect((model.saved as { errorStats: Record<string, { count: number }> }).errorStats['verb-second'].count).toBe(1));
   });
 });

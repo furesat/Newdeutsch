@@ -9,6 +9,7 @@ export { DIALECT_ITEMS } from './dialect';
 export { GUEST_LINES, type GuestLine } from './guestLines';
 export { INTERRUPTIONS, type Interruption } from './interruptions';
 export { SHADOW_TEXTS, type ShadowText } from './shadowTexts';
+export { LIVE_ROLE_LABELS, LIVE_SCENARIOS, buildLiveInstruction, type LiveRole, type LiveScenario } from './liveScenarios';
 export { AUDIENCE_LABELS, EXPLAIN_TASKS, type ExplainAudience, type ExplainTask } from './explainTasks';
 
 /** Tüm konuşma kalıpları (resepsiyon senaryoları + işlev bankası). */

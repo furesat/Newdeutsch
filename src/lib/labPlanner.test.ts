@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BLOCK_SPECS, applyBlockResult, planSession } from './labPlanner';
+import { BLOCK_SPECS, applyBlockResult, blockScore, planSession } from './labPlanner';
 import { defaultLearnerModel, latencyToScore, normalizeLearnerModel, observeSkill } from './labModel';
 
 const seq = (vals: number[]) => {
@@ -43,6 +43,23 @@ describe('oturum motoru', () => {
     for (let i = 2; i < plan.length; i++) {
       expect(plan[i].kind === plan[i - 1].kind && plan[i].kind === plan[i - 2].kind).toBe(false);
     }
+  });
+});
+
+describe('karışım ve kova', () => {
+  it('ısınma dışındaki bloklar kovasıyla işaretlenir; karışım modelden okunur', () => {
+    const m = defaultLearnerModel();
+    const plan = planSession(15, m, { dueCount: 5 }, seq([0.1, 0.6, 0.8, 0.95]));
+    expect(plan[0].bucket).toBeUndefined();
+    expect(plan.slice(1).every((b) => !!b.bucket)).toBe(true);
+    const onlyNew = { ...m, mix: { weak: 0, retrieval: 0, new: 1, surprise: 0 } };
+    const p2 = planSession(15, onlyNew, { dueCount: 0 }, seq([0.5]));
+    expect(p2.slice(1).every((b) => b.bucket === 'new')).toBe(true);
+  });
+
+  it('blok puanı gözlemlerin ortalaması; ölçüm yoksa null', () => {
+    expect(blockScore({ kind: 'chunk-blitz', knew: 3, total: 6 })).toBe(50);
+    expect(blockScore({ kind: 'ear', total: 5 })).toBeNull();
   });
 });
 

@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Mic, PartyPopper } from 'lucide-react';
 import { CHUNK_CATEGORY_LABELS, DIALECT_ITEMS, SPEAKING_CHUNKS, type SpeakingChunk } from '@/content/speaking';
-import { getCardsForModule, updateCard, upsertCards } from '@/lib/db';
+import { getCardsForModule, loadLabModel, loadReplayStore, updateCard, upsertCards } from '@/lib/db';
+import { topErrorTags } from '@/lib/labModel';
 import { scheduleCard, isDue, type SrsRating } from '@/lib/srs';
 import { triggerSync } from '@/lib/sync';
 import { listenOnce, recognitionSupported, speak } from '@/lib/tts';
@@ -16,6 +17,7 @@ import {
   cardFromChunk,
   chunkIdFromCardId,
   pickBlitzRound,
+  PRACTICE_MODULES,
   pickNewChunks,
   refreshChunkCard,
 } from '@/lib/speaking';
@@ -116,6 +118,7 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
   const [revealed, setRevealed] = useState(false);
   const [reviewed, setReviewed] = useState(0);
   const [ratings, setRatings] = useState<SrsRating[]>([]);
+  const [replayMeta, setReplayMeta] = useState<Record<string, { tr: string; focus?: string }>>({});
   const finish = () => (onDone ? onDone({ kind: 'chunk-srs', ratings }) : onBack());
 
   useEffect(() => {
@@ -126,7 +129,11 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
     void (async () => {
       const now = Date.now();
       const existing = await getCardsForModule('speak');
-      const fresh = pickNewChunks(SPEAKING_CHUNKS, existing, now).map((c) => cardFromChunk(c, now));
+      // Kişisel sık hatalarla ilgili kalıplar önce gelir.
+      const tags = await loadLabModel()
+        .then((m) => topErrorTags(m))
+        .catch(() => []);
+      const fresh = pickNewChunks(SPEAKING_CHUNKS, existing, now, tags).map((c) => cardFromChunk(c, now));
       await upsertCards(fresh);
       const all = await getCardsForModule('speak');
       // İçeriği değişmiş eski kartları (ör. Sie → du/ihr) yerinde güncelle.
@@ -138,11 +145,17 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
           all[i] = fresh;
         }
       }
-      const due = all
-        .filter((c) => isDue(c, now) && CHUNK_BY_ID.has(chunkIdFromCardId(c.id) ?? ''))
+      // AI düzeltmeleri ve "Bugün takıldım" kalıpları da aynı sesli tekrarda çalışılır.
+      const extra = (await Promise.all(PRACTICE_MODULES.slice(1).map((m) => getCardsForModule(m)))).flat();
+      const meta = (await loadReplayStore().catch(() => null))?.meta ?? {};
+      const due = [...all.filter((c) => CHUNK_BY_ID.has(chunkIdFromCardId(c.id) ?? '')), ...extra]
+        .filter((c) => isDue(c, now))
         .sort((a, b) => a.dueAt - b.dueAt)
         .slice(0, limit);
-      if (alive) setQueue(due);
+      if (alive) {
+        setReplayMeta(meta);
+        setQueue(due);
+      }
     })();
     return () => {
       alive = false;
@@ -187,6 +200,8 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
 
   const card = queue[idx];
   const chunk = CHUNK_BY_ID.get(chunkIdFromCardId(card.id) ?? '');
+  const rawId = card.id.includes('::') ? card.id.slice(card.id.indexOf('::') + 2) : card.id;
+  const extraMeta = chunk ? undefined : replayMeta[rawId];
 
   async function rate(rating: SrsRating) {
     await updateCard({ ...card, ...scheduleCard(card, rating) });
@@ -226,6 +241,13 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
             <SpeakButton text={card.back} size={24} />
           </div>
           {chunk && <p className="text-sm text-muted">{chunk.tr}</p>}
+          {extraMeta && <p className="text-sm text-muted">{extraMeta.tr}</p>}
+          {extraMeta?.focus && (
+            <p className="rounded-lg bg-surface p-2 text-sm">
+              <span className="font-bold">Dikkat: </span>
+              {extraMeta.focus}
+            </p>
+          )}
           {chunk?.focus && (
             <p className="rounded-lg bg-surface p-2 text-sm">
               <span className="font-bold">Dikkat: </span>
