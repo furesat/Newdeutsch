@@ -1,11 +1,11 @@
 # MAP
 entry:    src/main.tsx -> src/App.tsx; index.html; vite.config.ts
 routes:   src/App.tsx -> src/pages/; React Router SPA routes; FRAGILE — route changes affect navigation/SEO/sitemap assumptions
-auth:     src/lib/supabase.ts; src/lib/sync.ts; src/pages/Settings.tsx; no full user/password auth in verified flow; FRAGILE — anonymous device/profile sync only
+auth:     api/_lab.ts (LAB_ACCESS_CODE HMAC cookie for /api/tts + /api/lab-feedback); src/lib/supabase.ts; src/lib/sync.ts; src/pages/Settings.tsx; no full user/password auth in verified flow; FRAGILE — anonymous device/profile sync only
 db:       src/lib/db.ts (Dexie v5: cards, kv, attempts, recordings); src/types/lab.ts; src/types/progress.ts; supabase/migrations/0001_device_state.sql; FRAGILE — Dexie progress/profileSettings namespaces, SRS profile ids, Supabase device_profile_state contract
 logic:    src/lib/vad.ts (local mic VAD, latency); src/lib/labPlanner.ts + src/lib/labModel.ts (session engine, learner model kv lab:<profileId>); src/lib/noise.ts + noiseAudio.ts (SNR/staircase, Web Audio mix over /api/tts); src/lib/fluency.ts + recorder.ts (local fluency metrics, MediaRecorder); src/lib/cards.ts; src/lib/speaking.ts (speak cards moduleId 'speak', id s:<chunkId>); src/lib/srs.ts; src/lib/vocabulary.ts; src/lib/lessonVocabulary.ts; src/store/useStore.ts; FRAGILE — SRS/progress/vocabulary validity/business rules
 config:   package.json; tsconfig*.json; vite.config.ts; tailwind.config.ts; postcss.config.js; vercel.json; netlify.toml
-api:      api/tts.ts; FRAGILE — Azure Speech secrets server-side only, client uses /api/tts fallback path
+api:      api/tts.ts; api/lab-auth.ts + api/lab-feedback.ts + api/_lab.ts (access cookie, Gemini feedback, quota); FRAGILE — Azure Speech secrets server-side only, client uses /api/tts fallback path
 content:  src/content/; src/content/speaking/ (reception + function chunks, SPEAKING_CHUNKS, dialect list); src/content/modules/; public/c1/; public/songs/; FRAGILE — typed A1 data, runtime C1 markdown, lyrics/translations stay in public runtime assets
 ui:       src/components/; src/features/speaking/ (Speaking Lab: Reflex, Interrupt, Explain, Shadow, LobbyNoise, drills, SessionPlayer, useTimedRecording); src/components/ui/; src/features/lesson/; src/features/exercise/; src/features/music/
 pages:    src/pages/; lazy-loaded route pages from src/App.tsx; /sprechen -> src/pages/Speaking.tsx (Sprechtrainer, noindex/personal)

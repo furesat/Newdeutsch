@@ -12,6 +12,7 @@ import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { useTimedRecording, type TimedResult } from './useTimedRecording';
+import { AiFeedback } from './AiFeedback';
 
 export const REBUILD_SECONDS = 30;
 
@@ -22,6 +23,7 @@ interface ItemResult {
   metrics: FluencyMetrics | null;
   covered: boolean[];
   audioUrl: string | null;
+  blob: Blob | null;
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -116,8 +118,14 @@ export function ShadowSession({
         blob: r.blob,
       }).catch(() => {});
     }
-    setResults((x) => [...x, { text, metrics: r.metrics, covered: text.keyIdeas.map(() => false), audioUrl }]);
+    setResults((x) => [...x, { text, metrics: r.metrics, covered: text.keyIdeas.map(() => false), audioUrl, blob: r.blob }]);
     setPhase('result');
+  }
+
+  function markCovered(indexes: number[]) {
+    setResults((rs) =>
+      rs.map((r, k) => (k === rs.length - 1 ? { ...r, covered: r.covered.map((c, j) => c || indexes.includes(j)) } : r)),
+    );
   }
 
   function toggle(i: number) {
@@ -274,6 +282,14 @@ export function ShadowSession({
             ))}
           </fieldset>
           <p className="text-xs text-muted">{text.tr}</p>
+          {last.blob && (
+            <AiFeedback
+              key={results.length}
+              blob={last.blob}
+              task={{ kind: 'shadow', title: text.title, points: text.keyIdeas, modelText: text.de }}
+              onCovered={markCovered}
+            />
+          )}
         </Card>
       )}
 

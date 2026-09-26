@@ -6,8 +6,11 @@
 //   MIC1 / MIC2 = Azure Speech abonelik anahtarları (key1 / key2)
 //   REGION      = Azure bölgesi (ör. westeurope)
 //   ENDPUNKT    = Azure Cognitive Services endpoint (opsiyonel, bölge çıkarımı için)
+//   LAB_ACCESS_CODE = (opsiyonel) ayarlanırsa yalnızca erişim çerezi olan cihazlar kullanabilir
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
+import { accessConfigured, isAuthorized } from './_lab';
 
 function escapeXml(s: string): string {
   return s
@@ -25,6 +28,12 @@ function regionFrom(endpoint?: string): string | undefined {
 }
 
 export default async function handler(req: any, res: any): Promise<void> {
+  // LAB_ACCESS_CODE ayarlıysa yalnızca erişim çerezi olan cihazlar Azure'u kullanabilir
+  // (ayarlı değilse eski davranış: açık). İstemci 401'de Web Speech'e düşer.
+  if (accessConfigured() && !isAuthorized(req)) {
+    res.status(401).json({ error: 'unauthorized' });
+    return;
+  }
   try {
     const q = req.query ?? {};
     const text = String(q.text ?? '').slice(0, 600).trim();
@@ -69,7 +78,8 @@ export default async function handler(req: any, res: any): Promise<void> {
 
     const buf = Buffer.from(await azure.arrayBuffer());
     res.setHeader('Content-Type', 'audio/mpeg');
-    res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
+    // Erişim kodu açıkken CDN'de paylaşılan önbellek olmaz (şifresiz istek önbellekten ses almasın).
+    res.setHeader('Cache-Control', accessConfigured() ? 'private, max-age=2592000, immutable' : 'public, max-age=2592000, immutable');
     res.status(200).send(buf);
   } catch {
     res.status(500).json({ error: 'tts error' });

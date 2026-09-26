@@ -28,6 +28,15 @@ export function cardFromChunk(chunk: SpeakingChunk, now = Date.now()): SrsCard {
   return newCard({ id: speakCardId(chunk.id), front: chunk.situation, back: chunk.de, moduleId: SPEAK_MODULE_ID }, now);
 }
 
+export const FIX_MODULE_ID = 'speak-fix';
+
+/** AI'nin bulduğu ana hatadan düzeltme kartı: ön = hatalı parça, arka = doğru biçim. */
+export function fixCard(excerpt: string, correction: string, now = Date.now()): SrsCard {
+  if (!excerpt.trim() || !correction.trim()) throw new Error('Eksik düzeltme kartı.');
+  const slug = correction.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60);
+  return newCard({ id: `fx:${slug}`, front: `Düzelt: „${excerpt.trim()}"`, back: correction.trim(), moduleId: FIX_MODULE_ID }, now);
+}
+
 /** İçerik güncellendiyse (ör. Sie → du/ihr) eski kartın ön/arka yüzünü yeniler; SRS durumu korunur. */
 export function refreshChunkCard(card: SrsCard, chunk: SpeakingChunk): SrsCard | null {
   if (card.front === chunk.situation && card.back === chunk.de) return null;

@@ -9,6 +9,7 @@ import { SKILL_IDS, SKILL_LABELS, type LearnerModel } from '@/lib/labModel';
 import { ReflexSession } from '@/features/speaking/Reflex';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from '@/features/speaking/drills';
 import { SessionPlayer } from '@/features/speaking/SessionPlayer';
+import { AiAccessCard } from '@/features/speaking/AiAccessCard';
 import { LobbyNoiseSession } from '@/features/speaking/LobbyNoise';
 import { InterruptSession } from '@/features/speaking/Interrupt';
 import { ExplainSession } from '@/features/speaking/Explain';
@@ -98,6 +99,7 @@ export default function Speaking() {
 
       <LatencyCard />
       <FocusCard />
+      <AiAccessCard />
 
       <h2 id="lab-modules" className="pt-2 text-sm font-bold uppercase tracking-wide text-muted">
         Modüller
@@ -150,7 +152,7 @@ export default function Speaking() {
         desc={`${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`}
         onClick={() => setMode('dialect')}
       />
-      <p className="px-1 text-xs text-muted">Sırada: AI geri bildirimi (Gemini) ve canlı konuşma.</p>
+      <p className="px-1 text-xs text-muted">Sırada: AI ile canlı konuşma (Gespräch Live) ve "Bugün takıldım".</p>
     </div>
   );
 }

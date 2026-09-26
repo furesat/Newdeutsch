@@ -12,6 +12,7 @@ import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { useTimedRecording, type TimedResult } from './useTimedRecording';
+import { AiFeedback } from './AiFeedback';
 
 export const EXPLAIN_ROUNDS_S = [120, 90, 60];
 
@@ -22,6 +23,7 @@ interface RoundResult {
   metrics: FluencyMetrics | null;
   covered: boolean[];
   audioUrl: string | null;
+  blob: Blob | null;
 }
 
 const CHUNK_BY_ID = new Map(SPEAKING_CHUNKS.map((c) => [c.id, c]));
@@ -79,12 +81,19 @@ export function ExplainSession({
         blob: r.blob,
       }).catch(() => {});
     }
-    setResults((x) => [...x, { limitS, metrics: r.metrics, covered: task ? task.points.map(() => false) : [], audioUrl }]);
+    setResults((x) => [...x, { limitS, metrics: r.metrics, covered: task ? task.points.map(() => false) : [], audioUrl, blob: r.blob }]);
     setPhase('result');
   }
 
   async function stopRound() {
     onRoundEnd(await rec.stop());
+  }
+
+  /** AI'nin kapsandı dediği noktaları işaretle (kullanıcı yine değiştirebilir). */
+  function markCovered(indexes: number[]) {
+    setResults((rs) =>
+      rs.map((r, k) => (k === rs.length - 1 ? { ...r, covered: r.covered.map((c, j) => c || indexes.includes(j)) } : r)),
+    );
   }
 
   function toggleCovered(i: number) {
@@ -316,6 +325,14 @@ export function ExplainSession({
               </label>
             ))}
           </fieldset>
+          {last.blob && (
+            <AiFeedback
+              key={results.length}
+              blob={last.blob}
+              task={{ kind: 'explain', title: `${task.title} — ${task.situation}`, points: task.points }}
+              onCovered={markCovered}
+            />
+          )}
         </Card>
       )}
 

@@ -1,6 +1,6 @@
 # DeutschWeg Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
 
-sürüm: 1.0 · 2026-09-26 · durum: faz 5, 6 ve 7 tamam (Reflex durum/işlev/söz kesme, işlev bankası, oturum motoru, profil, Lobby Noise, Explain It + Repeat Better, Shadow & Rebuild, cihazda kayıt); sıradaki: faz 8 Gemini altyapısı
+sürüm: 1.0 · 2026-09-26 · durum: faz 5–8 tamam (… + faz 8: Gemini geri bildirimi tek uç nokta /api/lab-feedback, erişim çerezi, /api/tts koruması); sıradaki: faz 9 Gespräch Live + Work Replay
 girdi: `docs/SPEAKING_COACH_PLAN.md` (v1 araştırma + v2 vizyon), kullanıcının ChatGPT araştırma belgesi
 okuyucu: kodu yazacak ajan. Belirsiz olan her şey `to verify` olarak işaretlidir; uydurma.
 
@@ -435,3 +435,12 @@ Her fazda: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run b
 - Azure'daki güncel de-AT/de-DE/de-CH ses listesi.
 - "Deutsch in Österreich" korpusu ses parçalarının uygulamada kullanım lisansı.
 - iOS'ta eşzamanlı çalma + kayıt davranışı (gerçek cihaz testi).
+
+---
+
+## Uygulama notları (faz 8)
+
+- §8'deki ayrı `lab-analyze` + `lab-transcribe` yerine tek çağrı: `/api/lab-feedback` (ses + görev → VERBATIM döküm + geri bildirim JSON). Maliyet ve gecikme için.
+- Kelime zaman damgası henüz yok; duraksama metrikleri yerel VAD'den. Gerekirse transkripsiyon modeli ayrı uç noktayla eklenir (to verify).
+- Erişim: `LAB_ACCESS_CODE` → `/api/lab-auth` HMAC HttpOnly çerez (`Path=/api`, `SameSite=Strict`); `<audio>` başlık gönderemediği için çerez `/api/tts`'yi de korur. Kod ayarlı değilse `/api/tts` eski davranışta açık, `/api/lab-feedback` kapalı.
+- Kota: örnek başına bellek içi (en iyi çaba). Kesin bütçe sınırı Google AI Studio ve Azure tarafında ayarlanmalı.

@@ -167,7 +167,7 @@ export function LobbyNoiseSession({
           <p className="font-bold">Ses servisi şu an kullanılamıyor</p>
           <p className="text-sm text-muted">
             Gürültü eğitimi için sesin sunucudan (Azure) gelmesi gerekir; cihazın kendi sesiyle gürültü seviyesi ölçülemez.
-            İnternet bağlantını kontrol edip daha sonra tekrar dene.
+            İnternet bağlantını kontrol et; sunucuda erişim kodu açıksa önce Speaking Lab ana ekranından kodunu gir.
           </p>
           <Button full onClick={() => onDone({ kind: 'noise', total: 0 })}>
             Devam
