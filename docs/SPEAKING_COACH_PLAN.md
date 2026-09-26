@@ -13,7 +13,7 @@ durum: faz 3 tamam (`/sprechen`: kalıp tekrarı, Blitz, Salzburg kulağı) · s
   (c) Salzburg lehçesi/Avusturya biçimleri çok, çoğunu biliyor; (d) anlaşabiliyor ama
   **küçük hatalar misafirin gözüne batıyor**; (e) akşam sesli kayıt sorun değil;
   (f) AI geri bildirim: **Google Gemini** (daha ucuz). Sie/du: varsayılan misafire Sie,
-  meslektaş/çocuğa du (to verify).
+  meslektaş/çocuğa du (teyit edildi: misafire her zaman Sie).
 - Hedef: B2 → C1 konuşma. Kullanım: **akşam evde, telefonda, 15–30 dk**, istediği yerden
   hem alıştırma hem araştırma (sözlük/referans).
 
@@ -141,7 +141,7 @@ Rota: `/sprechen` (tek sayfa, modlar sayfa içi durum; noindex — kişisel iler
 
 ## 9. Açık noktalar (to verify)
 
-- Misafirlerle Sie mi du mu? (varsayılan: Sie)
+- ~~Sie/du~~ → teyit edildi: misafire her zaman Sie.
 - Gemini API anahtarı ve güncel model/fiyat — kullanıcı Vercel env'e ekleyecek.
 - Kalıplardaki saat/fiyat/tesis bilgileri yalnızca dil örneği; kendi otelinle değiştirilebilir.
 
@@ -219,7 +219,7 @@ Mevcut Sprechtrainer (faz 2–3) = **Chunk Engine** çekirdeği; atılmaz.
 
 | Faz | Kapsam |
 |---|---|
-| 4 | **Ürün spesifikasyonu** (`docs/SPEAKING_LAB_SPEC.md`): ekranlar, günlük seçim algoritması (%50 zayıf / %25 eski / %15 yeni / %10 sürpriz, adaptif), profil veri modeli, Diagnostic, puanlama, AI tutor davranış kuralları (akış sırasında düzeltme yok; sonra en önemli hata → önce kendin düzelt [prompt] → gerekirse doğru biçim [recast] → tekrar söyle), Gemini mimarisi |
+| **4 (tamam)** | **Ürün spesifikasyonu** (`docs/SPEAKING_LAB_SPEC.md`): ekranlar, günlük seçim algoritması (%50 zayıf / %25 eski / %15 yeni / %10 sürpriz, adaptif), profil veri modeli, Diagnostic, puanlama, AI tutor davranış kuralları (akış sırasında düzeltme yok; sonra en önemli hata → önce kendin düzelt [prompt] → gerekirse doğru biçim [recast] → tekrar söyle), Gemini mimarisi |
 | 5 | Reflex + yerel VAD latency + metrik deposu; kalıpları işlev yollarına genişlet (Zeit gewinnen, Problem erklären, Unsicherheit, Korrektur) |
 | 6 | Lobby Noise (Azure buffer + babble, SNR +12/+8/+4/0, "Was hast du verstanden?" → 2. dinleme → transcript) |
 | 7 | Repeat Better + Explain It (kayıt, 120/90/60, yerel pause metrikleri) + Shadow & Rebuild |

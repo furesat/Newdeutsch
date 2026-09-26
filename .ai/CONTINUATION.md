@@ -5,7 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Speaking Lab v2 vizyonu plana işlendi (docs/SPEAKING_COACH_PLAN.md §v2) + teknik gerçeklik kontrolü; kod değişmedi. Önceki: Sprechtrainer faz 3: /sprechen sayfası (kalıp SRS + mikrofon kontrolü, 5 sn Blitz, Salzburg kulağı) + Dashboard girişi; mevcut SRS/Dexie cards üzerinde moduleId 'speak'."
+last: "Speaking Lab faz 4: tam ürün spesifikasyonu docs/SPEAKING_LAB_SPEC.md yazıldı (ekranlar, oturum motoru, egzersiz aileleri, metrik tanımları, geri bildirim protokolü, Gemini mimarisi, veri modeli, Diagnostic, fazlar 5–10 + kabul kriterleri). Sie teyit edildi. Kod değişmedi."
 
 chg:
 - f: src/lib/speaking.ts
@@ -42,16 +42,15 @@ vfy:
 seo: /sprechen kişisel ilerleme → sitemap dışı; public metadata değişmedi
 map: updated
 next:
-- faz 4: docs/SPEAKING_LAB_SPEC.md tam ürün spesifikasyonu (kullanıcı kimin yazacağını teyit edecek); sonra faz 5 Reflex + yerel VAD
-- faz 5–10: docs/SPEAKING_COACH_PLAN.md §v2 tablo
-- açık: Sie/du; Gemini güncel model/fiyat + Live word timestamp desteği resmi dokümandan to verify; DiÖ korpus lisansı to verify
+- "devam" → faz 5 (SPEAKING_LAB_SPEC.md §15): Lab ana ekranı 5/15/30/Frei, yerel VAD + kalibrasyon, Reflex, Dexie v4 attempts, LearnerModel, oturum motoru v1, işlev taksonomisi + ≥60 kalıp. Büyük → kendi içinde 5a (VAD+Reflex+attempts) / 5b (motor+ana ekran+kalıplar) bölünebilir
+- açık (to verify): SPEAKING_LAB_SPEC.md §16
 
 risk:
 - Speak kartları genel /review havuzunda da görünür (ön yüz TR durum, arka yüz DE) — bilinçli; ayırmak gerekirse Review'da moduleId 'speak' filtrelenebilir
 - Web Speech tanıma iOS Safari'de sınırlı; SayCheck desteklenmiyorsa gizlenir
 
 audit_first:
-- AGENTS.md, .ai/CONTINUATION.md, docs/SPEAKING_COACH_PLAN.md
+- AGENTS.md, .ai/CONTINUATION.md, docs/SPEAKING_LAB_SPEC.md, docs/SPEAKING_COACH_PLAN.md
 - src/pages/Speaking.tsx, src/lib/speaking.ts, src/content/speaking/*, src/lib/tts.ts, src/lib/azureSpeech.ts
 
 avoid:

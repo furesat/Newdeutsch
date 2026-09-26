@@ -1,5 +1,5 @@
 // Resepsiyon kalıp bankası — aile/çocuk oteli, Avusturya.
-// Misafire "Sie", meslektaşa/çocuğa "du". Saat, fiyat, tesis bilgileri yalnızca
+// Misafire her zaman "Sie" (kullanıcı teyitli), meslektaşa/çocuğa "du". Saat, fiyat, tesis bilgileri yalnızca
 // dil örneğidir; gerçek otel kuralı değildir.
 import type { ChunkCategory, SpeakingChunk } from './types';
 
