@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { PartyPopper } from 'lucide-react';
 import { loadLabModel, saveLabModel } from '@/lib/db';
-import { applyBlockResult, type BlockKind, type BlockResult, type PlanBlock } from '@/lib/labPlanner';
+import { applyBlockResult, blockScore, type BlockKind, type BlockResult, type PlanBlock } from '@/lib/labPlanner';
+import { adaptMix, recordBucketScore } from '@/lib/labModel';
 import { formatSeconds } from '@/lib/speaking';
 import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { ReflexSession } from './Reflex';
@@ -26,19 +27,38 @@ export const BLOCK_LABELS: Record<BlockKind, { title: string; desc: string }> = 
   noise: { title: 'Lobby Noise', desc: 'Resepsiyon uğultusunda misafiri anla.' },
 };
 
-export function SessionPlayer({ plan, onExit }: { plan: PlanBlock[]; onExit: () => void }) {
+export function SessionPlayer({
+  plan,
+  onExit,
+  onComplete,
+  title = 'Bugünkü oturum',
+}: {
+  plan: PlanBlock[];
+  onExit: () => void;
+  /** Tüm bloklar bitince (özetten önce) bir kez çağrılır. */
+  onComplete?: (results: BlockResult[]) => void | Promise<void>;
+  title?: string;
+}) {
   const [idx, setIdx] = useState(0);
   const [running, setRunning] = useState(false);
   const [results, setResults] = useState<BlockResult[]>([]);
 
   async function blockDone(r: BlockResult) {
-    setResults((x) => [...x, r]);
+    const all = [...results, r];
+    setResults(all);
+    const last = idx + 1 >= plan.length;
     try {
-      const model = await loadLabModel();
-      await saveLabModel(applyBlockResult(model, r));
+      let model = applyBlockResult(await loadLabModel(), r);
+      const bucket = plan[idx]?.bucket;
+      const score = blockScore(r);
+      if (bucket && score !== null) model = recordBucketScore(model, bucket, score);
+      // Oturum sonunda karışımı performansa göre ayarla (SPEAKING_LAB_SPEC §3.2).
+      if (last) model = { ...adaptMix(model), sessions: model.sessions + 1 };
+      await saveLabModel(model);
     } catch {
       // Profil güncellenemese de oturum devam eder.
     }
+    if (last) await Promise.resolve(onComplete?.(all)).catch(() => {});
     setRunning(false);
     setIdx((i) => i + 1);
   }
@@ -52,7 +72,7 @@ export function SessionPlayer({ plan, onExit }: { plan: PlanBlock[]; onExit: () 
   if (!running) {
     return (
       <div className="space-y-4 px-4 pb-8 pt-2">
-        <SubHeader title="Bugünkü oturum" subtitle={`Blok ${idx + 1} / ${plan.length}`} onBack={onExit} />
+        <SubHeader title={title} subtitle={`Blok ${idx + 1} / ${plan.length}`} onBack={onExit} />
         <ProgressBar value={(idx / plan.length) * 100} />
         <Card className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Sıradaki</p>

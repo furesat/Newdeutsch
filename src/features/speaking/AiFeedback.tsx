@@ -3,7 +3,8 @@
 // daha doğal ifade → bir kez sesli söyle → düzeltme tekrar kartına girer.
 import { useEffect, useState } from 'react';
 import { AlertCircle, Sparkles } from 'lucide-react';
-import { upsertCards } from '@/lib/db';
+import { loadLabModel, saveLabModel, upsertCards } from '@/lib/db';
+import { recordErrors } from '@/lib/labModel';
 import { AI_ERROR_TEXT, getAccessStatus, requestFeedback, requestTranscriptFeedback, type AccessStatus, type AiError } from '@/lib/labAi';
 import { ERROR_TAG_LABELS, type FeedbackTask, type LabFeedback } from '@/lib/labFeedback';
 import { fixCard } from '@/lib/speaking';
@@ -53,6 +54,13 @@ export function AiFeedback({
       return;
     }
     setFb(r);
+    // Hata etiketleri kişisel profile işlenir (sık hatalara göre kalıp seçimi için).
+    const tags = [...(r.mainError ? [r.mainError.tag] : []), ...r.secondary.map((x) => x.tag)];
+    if (tags.length && r.confident) {
+      void loadLabModel()
+        .then((m) => saveLabModel(recordErrors(m, tags)))
+        .catch(() => {});
+    }
     if (r.coveredPoints.length) onCovered?.(r.coveredPoints);
     setStage(r.mainError ? 'prompt' : 'none');
   }

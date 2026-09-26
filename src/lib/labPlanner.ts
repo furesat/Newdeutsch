@@ -3,10 +3,13 @@
 import type { SrsRating } from './srs';
 import { thresholdToScore } from './noise';
 import {
+  DEFAULT_MIX,
   RATING_SCORES,
   latencyToScore,
   observeSkill,
   type LearnerModel,
+  type Mix,
+  type MixBucket,
   type SkillId,
 } from './labModel';
 
@@ -25,6 +28,8 @@ export interface PlanBlock {
   kind: BlockKind;
   count: number;
   estSeconds: number;
+  /** Bu bloğu seçen kova (adaptif karışım için); ısınma/ölçüm bloklarında yok. */
+  bucket?: MixBucket;
 }
 
 export type SessionMinutes = 5 | 15 | 30;
@@ -42,17 +47,16 @@ export const BLOCK_SPECS: Record<BlockKind, { count: number; estSeconds: number;
   shadow: { count: 2, estSeconds: 200, skill: 'lexical-access', maxPerSession: 1 },
 };
 
-/** Kova payları (başlangıç; ileride adaptif). */
-export const LAB_WEIGHTS = { weak: 0.5, retrieval: 0.25, new: 0.15, surprise: 0.1 } as const;
-type Bucket = keyof typeof LAB_WEIGHTS;
+/** Başlangıç kova payları; asıl paylar model.mix'ten (adaptMix) gelir. */
+export const LAB_WEIGHTS: Mix = DEFAULT_MIX;
 
 const KINDS = Object.keys(BLOCK_SPECS) as BlockKind[];
 const MIN_BLOCK_SECONDS = Math.min(...KINDS.map((k) => BLOCK_SPECS[k].estSeconds));
 
-function pickBucket(random: () => number): Bucket {
+function pickBucket(random: () => number, mix: Mix): MixBucket {
   let r = random();
-  for (const b of Object.keys(LAB_WEIGHTS) as Bucket[]) {
-    r -= LAB_WEIGHTS[b];
+  for (const b of Object.keys(mix) as MixBucket[]) {
+    r -= mix[b];
     if (r < 0) return b;
   }
   return 'weak';
@@ -78,9 +82,9 @@ export function planSession(
     if (n >= 2 && plan[n - 1].kind === k && plan[n - 2].kind === k) return false;
     return true;
   };
-  const push = (k: BlockKind) => {
+  const push = (k: BlockKind, bucket?: MixBucket) => {
     const spec = BLOCK_SPECS[k];
-    plan.push({ kind: k, count: spec.count, estSeconds: spec.estSeconds });
+    plan.push({ kind: k, count: spec.count, estSeconds: spec.estSeconds, ...(bucket ? { bucket } : {}) });
     used[k] = (used[k] ?? 0) + 1;
     remaining -= spec.estSeconds;
   };
@@ -90,11 +94,11 @@ export function planSession(
   // Isınma: kısa ve tanıdık blok.
   push(minutes === 5 || opts.dueCount <= 0 ? 'chunk-blitz' : 'chunk-srs');
   // 30 dk: en az bir uzun görev (SPEAKING_LAB_SPEC §3.3).
-  if (minutes === 30) push('explain');
+  if (minutes === 30) push('explain', 'weak');
 
   let guard = 0;
   while (remaining >= MIN_BLOCK_SECONDS && guard++ < 50) {
-    const bucket = pickBucket(random);
+    const bucket = pickBucket(random, model.mix ?? DEFAULT_MIX);
     let preferred: BlockKind[];
     if (bucket === 'weak') preferred = byWeakness;
     else if (bucket === 'retrieval') preferred = opts.dueCount > 0 ? ['chunk-srs', 'reflex-situation'] : ['reflex-situation'];
@@ -105,7 +109,7 @@ export function planSession(
     }
     const choice = [...preferred, ...byWeakness].find(canUse);
     if (!choice) break;
-    push(choice);
+    push(choice, bucket);
   }
   return plan;
 }
@@ -124,9 +128,8 @@ export interface BlockResult {
   explainScore?: number;
 }
 
-/** Blok sonucunu beceri gözlemlerine çevirip modele işler. */
-export function applyBlockResult(model: LearnerModel, r: BlockResult, now = Date.now()): LearnerModel {
-  let m = model;
+/** Blok sonucundan beceri gözlemleri (0–100). */
+export function blockObservations(r: BlockResult): [SkillId, number][] {
   const obs: [SkillId, number][] = [];
   if (r.kind === 'reflex-situation' || r.kind === 'reflex-function' || r.kind === 'reflex-interrupt') {
     const scores = [...(r.latencies ?? []).map(latencyToScore), ...Array(r.timeouts ?? 0).fill(0)];
@@ -148,6 +151,18 @@ export function applyBlockResult(model: LearnerModel, r: BlockResult, now = Date
   } else if (r.kind === 'chunk-blitz' && r.total) {
     obs.push(['spontaneous-fluency', ((r.knew ?? 0) / r.total) * 100]);
   }
-  for (const [skill, v] of obs) m = observeSkill(m, skill, v, now);
+  return obs;
+}
+
+/** Bloğun tek puanı (adaptif karışım için); ölçüm yoksa null. */
+export function blockScore(r: BlockResult): number | null {
+  const obs = blockObservations(r);
+  return obs.length ? obs.reduce((a, [, v]) => a + v, 0) / obs.length : null;
+}
+
+/** Blok sonucunu beceri gözlemlerine çevirip modele işler. */
+export function applyBlockResult(model: LearnerModel, r: BlockResult, now = Date.now()): LearnerModel {
+  let m = model;
+  for (const [skill, v] of blockObservations(r)) m = observeSkill(m, skill, v, now);
   return m;
 }

@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Mic, PartyPopper } from 'lucide-react';
 import { CHUNK_CATEGORY_LABELS, DIALECT_ITEMS, SPEAKING_CHUNKS, type SpeakingChunk } from '@/content/speaking';
-import { getCardsForModule, loadReplayStore, updateCard, upsertCards } from '@/lib/db';
+import { getCardsForModule, loadLabModel, loadReplayStore, updateCard, upsertCards } from '@/lib/db';
+import { topErrorTags } from '@/lib/labModel';
 import { scheduleCard, isDue, type SrsRating } from '@/lib/srs';
 import { triggerSync } from '@/lib/sync';
 import { listenOnce, recognitionSupported, speak } from '@/lib/tts';
@@ -128,7 +129,11 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
     void (async () => {
       const now = Date.now();
       const existing = await getCardsForModule('speak');
-      const fresh = pickNewChunks(SPEAKING_CHUNKS, existing, now).map((c) => cardFromChunk(c, now));
+      // Kişisel sık hatalarla ilgili kalıplar önce gelir.
+      const tags = await loadLabModel()
+        .then((m) => topErrorTags(m))
+        .catch(() => []);
+      const fresh = pickNewChunks(SPEAKING_CHUNKS, existing, now, tags).map((c) => cardFromChunk(c, now));
       await upsertCards(fresh);
       const all = await getCardsForModule('speak');
       // İçeriği değişmiş eski kartları (ör. Sie → du/ihr) yerinde güncelle.
