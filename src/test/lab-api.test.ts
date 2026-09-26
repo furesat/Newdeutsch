@@ -4,6 +4,7 @@ import authHandler from '../../api/lab-auth';
 import feedbackHandler from '../../api/lab-feedback';
 import ttsHandler from '../../api/tts';
 import replayHandler from '../../api/lab-replay';
+import liveTokenHandler from '../../api/lab-live-token';
 
 function mockRes() {
   const res: any = { statusCode: 0, headers: {} as Record<string, string>, body: undefined as unknown };
@@ -37,7 +38,7 @@ describe('/api/lab-auth', () => {
     expect(ok.headers['set-cookie']).not.toContain('geheim-123');
     const st = mockRes();
     await authHandler({ method: 'GET', headers: withCookie('geheim-123') }, st);
-    expect(st.body).toEqual({ configured: true, aiConfigured: true, authorized: true });
+    expect(st.body).toMatchObject({ configured: true, aiConfigured: true, authorized: true });
   });
 });
 
@@ -138,5 +139,71 @@ describe('/api/lab-replay', () => {
     await replayHandler({ method: 'POST', body: { text: 'Bugün takıldım' }, headers: withCookie('geheim-123') }, r3);
     expect(r3.statusCode).toBe(200);
     expect(r3.body).toMatchObject({ summaryTr: 'Olay', chunks: [{ de: 'Ich kläre das sofort für euch.' }] });
+  });
+});
+
+describe('/api/lab-live-token', () => {
+  it('çerezsiz 401, model ayarsız 503, bilinmeyen senaryo 400', async () => {
+    const r1 = mockRes();
+    await liveTokenHandler({ method: 'POST', body: { scenarioId: 'live-late-arrival' }, headers: {} }, r1);
+    expect(r1.statusCode).toBe(401);
+    const r2 = mockRes();
+    await liveTokenHandler({ method: 'POST', body: { scenarioId: 'live-late-arrival' }, headers: withCookie('geheim-123') }, r2);
+    expect(r2.statusCode).toBe(503);
+    process.env.GEMINI_LIVE_MODEL = 'live-test';
+    const r3 = mockRes();
+    await liveTokenHandler({ method: 'POST', body: { scenarioId: 'yok' }, headers: withCookie('geheim-123') }, r3);
+    expect(r3.statusCode).toBe(400);
+  });
+
+  it('kısıtlı, tek kullanımlık token ister; kurulum kilitli; anahtar yanıt ve gövdede yok', async () => {
+    process.env.GEMINI_LIVE_MODEL = 'live-test';
+    const fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({ name: 'auth_tokens/abc' }) }));
+    vi.stubGlobal('fetch', fetchMock);
+    const res = mockRes();
+    await liveTokenHandler({ method: 'POST', body: { scenarioId: 'live-noise-complaint' }, headers: withCookie('geheim-123') }, res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toEqual({ token: 'auth_tokens/abc', model: 'models/live-test', maxMinutes: 5 });
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('https://generativelanguage.googleapis.com/v1alpha/auth_tokens');
+    const sent = JSON.parse(String(init.body));
+    expect(sent.uses).toBe(1);
+    expect(sent.bidiGenerateContentSetup.model).toBe('models/live-test');
+    expect(sent.bidiGenerateContentSetup.generationConfig.responseModalities).toEqual(['AUDIO']);
+    const instr = sent.bidiGenerateContentSetup.systemInstruction.parts[0].text as string;
+    expect(instr).toMatch(/niemals Sie/);
+    expect(instr).toMatch(/Korrigiere KEINE Fehler/);
+    expect(instr).toMatch(/Unterbrich/); // level 4 senaryo
+    expect(String(init.body)).not.toContain('test-key');
+    expect(JSON.stringify(res.body)).not.toContain('test-key');
+    expect(Date.parse(sent.newSessionExpireTime)).toBeLessThan(Date.parse(sent.expireTime));
+  });
+
+  it('günlük canlı oturum sınırı', async () => {
+    process.env.GEMINI_LIVE_MODEL = 'live-test';
+    process.env.LAB_DAILY_LIVE_SESSIONS = '1';
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ name: 'auth_tokens/x' }) })));
+    const a = mockRes();
+    await liveTokenHandler({ method: 'POST', body: { scenarioId: 'live-late-arrival' }, headers: withCookie('geheim-123') }, a);
+    const b = mockRes();
+    await liveTokenHandler({ method: 'POST', body: { scenarioId: 'live-late-arrival' }, headers: withCookie('geheim-123') }, b);
+    expect(a.statusCode).toBe(200);
+    expect(b.statusCode).toBe(429);
+  });
+});
+
+describe('/api/lab-feedback döküm modu', () => {
+  it('ses olmadan döküm kabul eder; ikisi de yoksa 400', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ transcript: 'x', mainError: null, confident: true }) }] } }] }) })),
+    );
+    const task = { kind: 'live', title: 'T', points: ['hedef'] };
+    const ok = mockRes();
+    await feedbackHandler({ method: 'POST', body: { transcript: 'REZEPTIONIST: Hallo', task }, headers: withCookie('geheim-123') }, ok);
+    expect(ok.statusCode).toBe(200);
+    const bad = mockRes();
+    await feedbackHandler({ method: 'POST', body: { task }, headers: withCookie('geheim-123') }, bad);
+    expect(bad.statusCode).toBe(400);
   });
 });

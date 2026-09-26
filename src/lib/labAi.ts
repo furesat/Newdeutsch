@@ -5,6 +5,7 @@ import { validateReplay, type ReplaySuggestion } from './labReplay';
 export interface AccessStatus {
   configured: boolean;
   aiConfigured: boolean;
+  liveConfigured?: boolean;
   authorized: boolean;
 }
 
@@ -24,7 +25,7 @@ export async function getAccessStatus(): Promise<AccessStatus | null> {
     const r = await fetch('/api/lab-auth', { credentials: 'same-origin' });
     if (!r.ok) return null;
     const j = (await r.json()) as Partial<AccessStatus>;
-    return { configured: !!j.configured, aiConfigured: !!j.aiConfigured, authorized: !!j.authorized };
+    return { configured: !!j.configured, aiConfigured: !!j.aiConfigured, liveConfigured: !!j.liveConfigured, authorized: !!j.authorized };
   } catch {
     return null;
   }
@@ -59,6 +60,21 @@ export function blobToBase64(blob: Blob): Promise<string> {
     fr.onload = () => resolve(String(fr.result).split(',')[1] ?? '');
     fr.onerror = () => reject(fr.error);
     fr.readAsDataURL(blob);
+  });
+}
+
+/** Canlı konuşma dökümünden geri bildirim (ses gönderilmez). */
+export async function requestTranscriptFeedback(transcript: string, task: FeedbackTask): Promise<LabFeedback | AiError> {
+  return postJson('/api/lab-feedback', { transcript, task }, (j) => validateFeedback(j, task.points.length));
+}
+
+/** Gespräch Live için tek kullanımlık, kısıtlı token. */
+export async function requestLiveToken(scenarioId: string): Promise<{ token: string; model: string; maxMinutes: number } | AiError> {
+  return postJson('/api/lab-live-token', { scenarioId }, (j) => {
+    const r = j as { token?: unknown; model?: unknown; maxMinutes?: unknown };
+    return typeof r?.token === 'string' && typeof r?.model === 'string'
+      ? { token: r.token, model: r.model, maxMinutes: Number(r.maxMinutes) > 0 ? Number(r.maxMinutes) : 5 }
+      : null;
   });
 }
 

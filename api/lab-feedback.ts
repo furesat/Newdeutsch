@@ -27,7 +27,9 @@ export default async function handler(req: any, res: any): Promise<void> {
   const audio = typeof body?.audioBase64 === 'string' ? body.audioBase64 : '';
   const mimeType = typeof body?.mimeType === 'string' ? body.mimeType : '';
   const task = parseTask(body?.task);
-  if (!audio || !AUDIO_TYPES.test(mimeType) || !task) {
+  const transcript = typeof body?.transcript === 'string' ? body.transcript.trim().slice(0, 6000) : '';
+  const hasAudio = !!audio && AUDIO_TYPES.test(mimeType);
+  if (!task || (!hasAudio && !transcript)) {
     res.status(400).json({ error: 'bad request' });
     return;
   }
@@ -41,10 +43,13 @@ export default async function handler(req: any, res: any): Promise<void> {
   }
 
   try {
-    const r = await callGeminiJson(key, model, [
-      { text: buildFeedbackPrompt(task) },
-      { inline_data: { mime_type: mimeType.split(';')[0], data: audio } },
-    ]);
+    const r = await callGeminiJson(
+      key,
+      model,
+      hasAudio
+        ? [{ text: buildFeedbackPrompt(task) }, { inline_data: { mime_type: mimeType.split(';')[0], data: audio } }]
+        : [{ text: buildFeedbackPrompt(task, transcript) }],
+    );
     if (!r.ok) {
       res.status(502).json({ error: 'ai request failed', status: r.status });
       return;
@@ -61,7 +66,7 @@ export default async function handler(req: any, res: any): Promise<void> {
 }
 
 function parseTask(t: any): FeedbackTask | null {
-  if (!t || (t.kind !== 'explain' && t.kind !== 'shadow')) return null;
+  if (!t || (t.kind !== 'explain' && t.kind !== 'shadow' && t.kind !== 'live')) return null;
   const title = typeof t.title === 'string' ? t.title.slice(0, 200) : '';
   const points = Array.isArray(t.points) ? t.points.filter((p: unknown) => typeof p === 'string').slice(0, 10).map((p: string) => p.slice(0, 200)) : [];
   const modelText = typeof t.modelText === 'string' ? t.modelText.slice(0, 1500) : undefined;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AudioLines, BriefcaseBusiness, Ear, Gauge, Headphones, MessageSquareWarning, Presentation, Repeat, Timer, Zap } from 'lucide-react';
+import { AudioLines, BriefcaseBusiness, Ear, Phone, Gauge, Headphones, MessageSquareWarning, Presentation, Repeat, Timer, Zap } from 'lucide-react';
 import { DIALECT_ITEMS, SPEAKING_CHUNKS } from '@/content/speaking';
 import { getAttemptsSince, getCardsForModule, loadLabModel, saveLabModel } from '@/lib/db';
 import { isDue } from '@/lib/srs';
@@ -15,12 +15,13 @@ import { InterruptSession } from '@/features/speaking/Interrupt';
 import { ExplainSession } from '@/features/speaking/Explain';
 import { ShadowSession } from '@/features/speaking/Shadow';
 import { WorkReplay } from '@/features/speaking/WorkReplay';
+import { LiveConversationSession } from '@/features/speaking/LiveConversation';
 import { PageHeader } from '@/components/Layout';
 import { Card } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
-type Mode = 'home' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'noise' | 'chunks' | 'blitz' | 'dialect';
+type Mode = 'home' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'live' | 'noise' | 'chunks' | 'blitz' | 'dialect';
 
 const DURATIONS: SessionMinutes[] = [5, 15, 30];
 
@@ -55,6 +56,7 @@ export default function Speaking() {
   };
 
   if (mode === 'explain') return <ExplainSession header={<SubHeader title="Explain It" onBack={back} />} onDone={saveAndBack} />;
+  if (mode === 'live') return <LiveConversationSession header={<SubHeader title="Gespräch Live" onBack={back} />} />;
   if (mode === 'replay') return <WorkReplay header={<SubHeader title="Bugün takıldım" onBack={back} />} />;
   if (mode === 'shadow') return <ShadowSession header={<SubHeader title="Shadow & Rebuild" onBack={back} />} onDone={saveAndBack} />;
   if (mode === 'noise')
@@ -119,6 +121,12 @@ export default function Speaking() {
         Modüller
       </h2>
       <ModeCard
+        icon={<Phone size={22} />}
+        title="Gespräch Live"
+        desc="Gemini ile gerçek zamanlı sesli rol oyunu: misafir, şef ya da meslektaş."
+        onClick={() => setMode('live')}
+      />
+      <ModeCard
         icon={<Zap size={22} />}
         title="Reflex"
         desc="Durum ya da konuşma işlevi gör, 3 saniye içinde başla. Tepki süren ölçülür."
@@ -166,7 +174,7 @@ export default function Speaking() {
         desc={`${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`}
         onClick={() => setMode('dialect')}
       />
-      <p className="px-1 text-xs text-muted">Sırada: AI ile canlı konuşma (Gespräch Live).</p>
+      <p className="px-1 text-xs text-muted">Sırada: başlangıç ölçümü (Diagnostic) ve kişisel hata istatistikleri.</p>
     </div>
   );
 }

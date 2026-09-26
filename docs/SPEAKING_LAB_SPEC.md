@@ -1,6 +1,6 @@
 # DeutschWeg Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
 
-sürüm: 1.0 · 2026-09-26 · durum: faz 5–8 ve 9a tamam (… + Work Replay "Bugün takıldım"); sıradaki: 9b Gespräch Live
+sürüm: 1.0 · 2026-09-26 · durum: faz 5–9 tamam (… + Work Replay + Gespräch Live); sıradaki: faz 10 Diagnostic + adaptif karışım + errorStats
 girdi: `docs/SPEAKING_COACH_PLAN.md` (v1 araştırma + v2 vizyon), kullanıcının ChatGPT araştırma belgesi
 okuyucu: kodu yazacak ajan. Belirsiz olan her şey `to verify` olarak işaretlidir; uydurma.
 
@@ -444,3 +444,9 @@ Her fazda: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run b
 - Kelime zaman damgası henüz yok; duraksama metrikleri yerel VAD'den. Gerekirse transkripsiyon modeli ayrı uç noktayla eklenir (to verify).
 - Erişim: `LAB_ACCESS_CODE` → `/api/lab-auth` HMAC HttpOnly çerez (`Path=/api`, `SameSite=Strict`); `<audio>` başlık gönderemediği için çerez `/api/tts`'yi de korur. Kod ayarlı değilse `/api/tts` eski davranışta açık, `/api/lab-feedback` kapalı.
 - Kota: örnek başına bellek içi (en iyi çaba). Kesin bütçe sınırı Google AI Studio ve Azure tarafında ayarlanmalı.
+
+## Uygulama notları (faz 9b — Gespräch Live)
+
+- Token: `POST https://generativelanguage.googleapis.com/v1alpha/auth_tokens` (başlık `x-goog-api-key`), gövde `{uses: 1, expireTime, newSessionExpireTime, bidiGenerateContentSetup: {model, generationConfig, systemInstruction, inputAudioTranscription, outputAudioTranscription}}` → yanıt `name: "auth_tokens/…"`. Biçim `@google/genai` SDK `tokens.create` eşlemesinden doğrulandı.
+- İstemci: `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=<name>`; ilk mesaj `{setup: {model}}` (diğer alanlar token'da kilitli); ses `realtimeInput.audio {mimeType: "audio/pcm;rate=16000", data}`; çıkış `serverContent.modelTurn.parts[].inlineData` (24 kHz PCM16), `interrupted`, `inputTranscription`/`outputTranscription`.
+- Model adı `GEMINI_LIVE_MODEL` env'den (canlı modeller metin modellerinden farklı; to verify).

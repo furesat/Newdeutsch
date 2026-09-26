@@ -38,7 +38,7 @@ export const ERROR_TAG_LABELS: Record<ErrorTag, string> = {
   'pronunciation-intelligibility': 'Anlaşılırlık',
 };
 
-export type FeedbackTaskKind = 'explain' | 'shadow';
+export type FeedbackTaskKind = 'explain' | 'shadow' | 'live';
 
 export interface FeedbackTask {
   kind: FeedbackTaskKind;
@@ -123,12 +123,16 @@ export function validateFeedback(raw: unknown, pointCount: number): LabFeedback 
 }
 
 /** Gemini'ye giden talimat: akış önce, tek ana hata, önce öğrencinin kendi düzeltmesi. */
-export function buildFeedbackPrompt(task: FeedbackTask): string {
+export function buildFeedbackPrompt(task: FeedbackTask, transcript?: string): string {
   const points = task.points.map((p, i) => `${i}: ${p}`).join('\n');
   return [
     'Du bist ein erfahrener, ruhiger Deutsch-Sprechcoach für einen türkischsprachigen Rezeptionisten (Niveau B2 → C1) in einem Familienhotel in Salzburg, Österreich.',
-    'Du bekommst eine Audioaufnahme seiner freien Rede. Aufgabe:',
-    '1) Transkribiere WÖRTLICH (verbatim): Füllwörter (äh, ähm, also), Wiederholungen, Abbrüche und Selbstkorrekturen bleiben erhalten. Nichts glätten.',
+    transcript
+      ? 'Du bekommst das automatische Transkript eines Live-Rollenspiels (REZEPTIONIST = er, PARTNER = KI). Bewerte NUR seine Beiträge. Aufgabe:'
+      : 'Du bekommst eine Audioaufnahme seiner freien Rede. Aufgabe:',
+    transcript
+      ? '1) transcript: gib seine Beiträge unverändert zurück (ohne Glättung).'
+      : '1) Transkribiere WÖRTLICH (verbatim): Füllwörter (äh, ähm, also), Wiederholungen, Abbrüche und Selbstkorrekturen bleiben erhalten. Nichts glätten.',
     '2) Finde den EINEN wichtigsten Fehler, der Bedeutung oder professionellen Eindruck am meisten stört (mainError). Höchstens 2 weitere (secondary).',
     'Regeln:',
     '- Im Hotel duzen alle, auch Gäste (du/ihr). Korrigiere NIE du/ihr zu Sie.',
@@ -141,7 +145,8 @@ export function buildFeedbackPrompt(task: FeedbackTask): string {
     '- naturalAlternative: EINE natürlichere Formulierung eines Satzes aus der Rede (Rezeptions-Ton, du/ihr) mit türkischer Übersetzung.',
     `- coveredPoints: Indizes der inhaltlichen Punkte, die tatsächlich erwähnt wurden.`,
     '',
-    `Aufgabe (${task.kind === 'shadow' ? 'eine gehörte Aussage mit eigenen Worten wiedergeben' : 'einen Sachverhalt erklären'}): ${task.title}`,
+    `Aufgabe (${task.kind === 'shadow' ? 'eine gehörte Aussage mit eigenen Worten wiedergeben' : task.kind === 'live' ? 'ein Live-Gespräch an der Rezeption führen' : 'einen Sachverhalt erklären'}): ${task.title}`,
+    transcript ? `Transkript:\n${transcript.slice(0, 6000)}` : '',
     task.modelText ? `Originaltext, den er gehört hat: ${task.modelText}` : '',
     `Inhaltliche Punkte (Index: Punkt):\n${points}`,
     '',

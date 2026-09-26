@@ -5,32 +5,29 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Speaking Lab faz 9a: 'Bugün takıldım' (Work Replay) — yazı ve/veya 60 sn ses → /api/lab-replay (Gemini) → özet + 3–4 du/ihr kalıp + mini rol oyunu; kullanıcı düzenler/eler/onaylar → speak-replay kartları (yarın vadeli) + kv replay:<profileId>; kalıp tekrarı artık speak-fix ve speak-replay kartlarını da TR anlamıyla çalıştırıyor."
+last: "Speaking Lab faz 9b: Gespräch Live — çerez korumalı /api/lab-live-token (tek kullanımlık, kilitli kurulumlu ephemeral token) + tarayıcıdan doğrudan Gemini Live WSS (16 kHz PCM mikrofon, 24 kHz çalma, söz kesmede susma) + 6 du/ihr senaryo + oturum sonunda döküm üzerinden AI geri bildirimi. Faz 9 tamam (9a Work Replay dahil, henüz main'e alınmadı)."
 
-pr: "#48 (faz 1–8) merged → main 417665a; dal main'den yeniden başlatıldı"
+pr: "#48 merged (faz 1–8); faz 9a+9b bu dalda, PR açılmadı"
 
 chg:
-- f: api/lab-replay.ts
+- f: api/lab-live-token.ts
+  a: auth
+  n: POST {scenarioId}; 401/503(GEMINI_LIVE_MODEL yok)/400/429 (LAB_DAILY_LIVE_SESSIONS, varsayılan 4); v1alpha/auth_tokens gövdesi SDK'dan doğrulandı; yanıt {token, model, maxMinutes: 5}
+- f: src/lib/liveClient.ts, src/lib/liveAudio.ts
   a: add
-  n: POST {text ≤2000 | audioBase64 ≤4 MB + mimeType}; 401/503/400/413/429; callGeminiJson; validateReplay
-- f: api/_lab.ts, api/lab-feedback.ts
-  a: refactor
-  n: callGeminiJson (x-goog-api-key başlığı, JSON yanıt), safeJson, MAX_AUDIO_B64, AUDIO_TYPES ortak
-- f: src/lib/labReplay.ts
+  n: LiveConversation (start/stop/isSpeaking), satır içi AudioWorklet (+ScriptProcessor yedeği), ~100 ms paket; downsample/floatToPcm16/pcm16ToFloat/base64; parseServerMessage
+- f: src/content/speaking/liveScenarios.ts
   a: add
-  n: ReplayChunk/ReplayRoleplay/ReplaySuggestion, validateReplay (Sie/Ihnen/Ihre içeren öneri atılır, en fazla 4 kalıp), buildReplayPrompt
-- f: src/lib/labAi.ts
+  n: 6 senaryo (misafir 4, şef 1, meslektaş 1), persona + gizli komplikasyon + seviye; buildLiveInstruction (du/ihr, düzeltme yok, bir kez yanlış anla, seviye ≥3 söz kes, fiyat uydurma)
+- f: src/features/speaking/LiveConversation.tsx, src/pages/Speaking.tsx
+  a: add
+  n: pick→connecting→live (5 dk sayaç, metni göster/gizle, Bitir)→done (döküm + AiFeedback transcript); ana ekranda Gespräch Live kartı (ilk sırada)
+- f: api/lab-feedback.ts, src/lib/labFeedback.ts, src/lib/labAi.ts, src/features/speaking/AiFeedback.tsx, api/lab-auth.ts
   a: edit
-  n: postJson ortak hata eşlemesi; requestReplay; requestFeedback postJson'a taşındı
-- f: src/lib/speaking.ts, src/lib/db.ts
-  a: edit
-  n: replayCard (rp:<slug>, speak-replay, dueAt +12 sa), PRACTICE_MODULES; loadReplayStore/saveReplayStore (meta + son 20 rol oyunu); deleteProfileData replay: siler
-- f: src/features/speaking/WorkReplay.tsx, src/features/speaking/drills.tsx, src/pages/Speaking.tsx
-  a: add
-  n: erişim/AI yoksa açıklamalı boş durum; düzenlenebilir öneriler; kayıtlı rol oyunları (önce sesli cevap, sonra örnek); ana ekranda "Bugün takıldım" kısayolu
-- f: src/lib/labReplay.test.ts, src/test/lab-api.test.ts, src/test/work-replay.test.tsx, src/test/speaking-page.test.tsx
+  n: döküm modu (ses yerine transcript), kind 'live'; requestTranscriptFeedback, requestLiveToken; AccessStatus.liveConfigured
+- f: src/lib/liveAudio.test.ts, src/test/lab-api.test.ts, src/test/live-conversation.test.tsx
   a: test
-  n: doğrulayıcı/prompt/kart, replay uç noktası, onay akışı (yalnız işaretliler kart olur), kalıp tekrarında replay kartı
+  n: PCM/base64/yeniden örnekleme, mesaj ayrıştırma, token gövdesi (uses 1, kilitli kurulum, anahtar sızmıyor), kota, döküm geri bildirimi, UI akışı
 
 vfy:
 - c: npm run validate:vocabulary
@@ -41,30 +38,31 @@ vfy:
   r: pass
 - c: npm run build
   r: pass
-- c: git diff --check
-  r: pass
-- c: canlı Gemini çağrısı
+- c: Chromium + Playwright routeWebSocket (sahte Gemini Live) + sahte mikrofon
+  r: pass (doğru WSS URL, setup {model}, 38 ses paketi audio/pcm;rate=16000, gelen ses çalındı, döküm özete geldi)
+- c: gerçek Gemini Live
   r: skip (anahtar yok)
 
-env: GEMINI_API_KEY, GEMINI_MODEL, LAB_ACCESS_CODE, LAB_DAILY_AI_CALLS (ops.) — Vercel sunucu ortamı (kullanıcı ekleyecek)
+env: GEMINI_API_KEY, GEMINI_MODEL, GEMINI_LIVE_MODEL (yeni), LAB_ACCESS_CODE, LAB_DAILY_AI_CALLS, LAB_DAILY_LIVE_SESSIONS (ops.)
 seo: değişmedi; /sprechen kişisel → sitemap dışı
-map: updated (api/lab-replay, WorkReplay)
+map: updated (api/lab-live-token, liveClient, LiveConversation)
 next:
-- "devam" → faz 9b Gespräch Live: Gemini Live API (WebSocket) için sunucuda kısıtlı ephemeral token (/api/lab-live-token, çerez korumalı, model/sistem talimatı/ses ayarı token içinde kilitli, tek kullanım, kısa ömür), istemci mikrofon → PCM 16 kHz akış, ses çıkışı çalma, persona du/ihr (misafir/şef/meslektaş), söz kesme, oturum 5 dk / gün 20 dk (env), konuşma sırasında düzeltme yok → sonda /api/lab-feedback benzeri özet. Live API mesaj biçimi/model adı/ephemeral token uç noktası resmî dokümandan to verify (bu ortamdan ai.google.dev erişilemiyor) → gerekirse kullanıcıdan doküman bağlantısı iste
-- faz 10: Diagnostic (3×8 dk) + adaptif karışım + errorStats (AI hata etiketleri LearnerModel'e)
-- açık: replay store dışa aktarımda yok; Austrian Ear konuşmacı çeşitliliği; Lobby Noise reverb/sessiz misafir; gerçek cihazda VAD/kayıt (iOS)
+- kullanıcı: Vercel env'e GEMINI_LIVE_MODEL (Google AI Studio'daki canlı ses modeli adı) ekle → redeploy; faz 9 için PR istenirse aç + birleştir
+- "devam" → faz 10: Speaking Diagnostic (3 akşam × ~8 dk; SPEAKING_LAB_SPEC §10: parça1 Reflex+telefon+beklenmedik soru, parça2 Lobby Noise merdiveni+Ear, parça3 Explain 120/60 + görüş + şikâyet) → 8 beceri profili; adaptif karışım (LAB_WEIGHTS son 5 oturum başarısına göre ±5, %5–%60); errorStats (AI hata etiketleri → LearnerModel, zayıf etikete göre kalıp seçimi)
+- açık: replay store dışa aktarımda yok; Austrian Ear konuşmacı çeşitliliği; Lobby Noise reverb/sessiz misafir; gerçek cihazda VAD/kayıt/Live (iOS AudioWorklet) doğrulaması
 
 risk:
-- Gemini istek/yanıt biçimi canlıda doğrulanmadı; hata → UI hata metni
+- Gemini Live model adı/kota/gecikme canlıda doğrulanmadı; token uç noktası "experimental" (v1alpha) — Google değiştirebilir
+- Canlı konuşma sesi Google'a gider (UI'da belirtiliyor); cihazda kayıt tutulmaz
 - Kota örnek başına bellek içi; sağlayıcı panelinde bütçe sınırı şart
 
 audit_first:
-- AGENTS.md, .ai/CONTINUATION.md, docs/SPEAKING_LAB_SPEC.md
-- api/*, src/lib/labAi.ts, src/lib/labReplay.ts, src/lib/labFeedback.ts, src/features/speaking/*
+- AGENTS.md, .ai/CONTINUATION.md, docs/SPEAKING_LAB_SPEC.md (sondaki faz 8/9b notları)
+- api/*, src/lib/liveClient.ts, src/lib/liveAudio.ts, src/lib/labAi.ts, src/features/speaking/*
 
 avoid:
-- AI önerisini kullanıcı onayı olmadan karta/kalıba çevirme
-- Gemini/Azure anahtarını istemciye koyma; erişim kodunu localStorage'a yazma
+- Gemini anahtarını istemciye/tokena koyma; kısıtsız (bidiGenerateContentSetup'sız) token üretme
+- AI önerisini kullanıcı onayı olmadan karta çevirme; konuşma sırasında düzeltme
 - AI personalarında/kalıplarda Sie kullanma (otel: herkese du/ihr)
 - kayıtları buluta/yedeğe koyma; Lobby Noise'ta Web Speech kullanma
 - yeni SRS/TTS/DB sistemi; mobil alt menüye 8. sekme
