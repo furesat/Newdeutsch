@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookText, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookText, Check, Mic } from 'lucide-react';
 import { useC1 } from '@/content/c1';
 import { useStore } from '@/store/useStore';
 import { Card, Skeleton, EmptyState } from '@/components/ui/primitives';
@@ -37,6 +37,19 @@ export default function C1Curriculum() {
           <div className="min-w-0 flex-1">
             <p className="font-bold">C1 Referans</p>
             <p className="text-xs text-muted">Dil bilgisi, kelime listeleri, Redemittel ve sınav hazırlığı</p>
+          </div>
+          <ArrowRight size={18} className="shrink-0 text-muted" />
+        </Card>
+      </Link>
+
+      <Link to="/sprechen" className="mb-4 block">
+        <Card className="flex items-center gap-3 bg-gradient-to-br from-teal/10 to-surface p-3 transition-transform hover:-translate-y-0.5">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal text-white">
+            <Mic size={20} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-bold">Speaking Lab</p>
+            <p className="text-xs text-muted">Konuşma pratiği: Reflex, Gespräch Live, Lobby Noise, Explain It</p>
           </div>
           <ArrowRight size={18} className="shrink-0 text-muted" />
         </Card>

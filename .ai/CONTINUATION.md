@@ -5,32 +5,20 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: done
-last: "Speaking Lab faz 10: 3 parçalı Speaking Diagnostic (~8 dk/parça) → 8 beceri profili; adaptif oturum karışımı (kova başarısına göre ±%5, %5–%60); AI hata etiketleri → errorStats → sık hataya uyan yeni kalıplar öne. Faz 9a+9b+10 PR ile main'e alınıyor."
+last: "C1 müfredat sayfasına (/c1) Speaking Lab giriş kartı eklendi (C1 Referans kartının altında). Faz 9a+9b+10 PR #49 ile main'de."
+pr: "#49 merged; bu değişiklik main'den yeniden başlatılan dalda"
 
 chg:
-- f: src/lib/labModel.ts
+- f: src/pages/C1Curriculum.tsx
   a: edit
-  n: mix, mixHistory, errorStats, diagnostic; recordBucketScore/adaptMix/recordErrors/topErrorTags/markDiagnosticPart; normalize geriye uyumlu
-- f: src/lib/labPlanner.ts, src/features/speaking/SessionPlayer.tsx
-  a: edit
-  n: blok kovası, model.mix'ten seçim, blockScore; oturum sonunda adaptMix; onComplete/title
-- f: src/lib/speaking.ts, src/features/speaking/drills.tsx, src/features/speaking/AiFeedback.tsx
-  a: edit
-  n: pickNewChunks priorityTags + chunkMatchesTags; confident hata etiketleri modele yazılır
-- f: src/lib/labDiagnostic.ts, src/features/speaking/Diagnostic.tsx, src/pages/Speaking.tsx
-  a: add
-  n: DIAGNOSTIC_PARTS, DiagnosticSession, DiagnosticCard, FocusCard (8 beceri + sık hatalar)
-- f: src/lib/labModel.test.ts, src/test/diagnostic.test.tsx, src/lib/labPlanner.test.ts, src/lib/speaking.test.ts, src/test/ai-feedback.test.tsx
+  n: /sprechen bağlantı kartı (Dashboard kartıyla aynı stil)
+- f: src/test/c1.test.tsx
   a: test
-  n: karışım/sınırlar, hata sayımı, normalize, kova planı, ölçüm akışı
+  n: kartın /sprechen'e bağlandığını doğrular
 
 vfy:
-- c: npm run validate:vocabulary
-  r: pass
 - c: npm test
   r: pass (210)
-- c: npm run lint
-  r: pass
 - c: npm run build
   r: pass
 

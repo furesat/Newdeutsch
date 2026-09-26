@@ -55,6 +55,7 @@ describe('C1 müfredat sayfası render', () => {
       </MemoryRouter>,
     );
     expect(screen.getByText('C1 Almanca')).toBeInTheDocument();
+    expect(screen.getByText('Speaking Lab').closest('a')).toHaveAttribute('href', '/sprechen');
   });
 });
 
