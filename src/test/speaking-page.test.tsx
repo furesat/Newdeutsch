@@ -8,10 +8,12 @@ const store = vi.hoisted(() => ({
   cards: [] as Array<Record<string, unknown>>,
   attempts: [] as Array<Record<string, unknown>>,
   model: undefined as unknown,
+  replay: [] as Array<Record<string, unknown>>,
 }));
 
 vi.mock('@/lib/db', () => ({
-  getCardsForModule: vi.fn(async () => store.cards),
+  getCardsForModule: vi.fn(async (m: string) => (m === 'speak' ? store.cards : m === 'speak-replay' ? store.replay : [])),
+  loadReplayStore: vi.fn(async () => ({ meta: { 'rp:x': { tr: 'Sıcak su kesildi.' } }, roleplays: [] })),
   upsertCards: vi.fn(async (cards: Array<Record<string, unknown>>) => {
     for (const c of cards) if (!store.cards.some((x) => x.id === c.id)) store.cards.push(c);
   }),
@@ -149,5 +151,18 @@ describe('Sprechtrainer sayfası', () => {
       expect((store.model as ReturnType<typeof defaultLearnerModel>).skills['spontaneous-fluency'].confidence).toBeGreaterThan(0),
     );
     expect(await screen.findByText(/Blok 2 \//)).toBeInTheDocument();
+  });
+
+  it('kalıp tekrarı "Bugün takıldım" kartlarını da Türkçe anlamıyla çalıştırır', async () => {
+    store.cards = [];
+    store.replay = [
+      { id: 'p1::rp:x', front: 'Kesintiyi açıkla', back: 'Das warme Wasser ist ausgefallen.', moduleId: 'speak-replay', profileId: 'p1', ease: 2.5, intervalDays: 0, dueAt: 0, reps: 0, lapses: 0, createdAt: 0 },
+    ];
+    renderPage();
+    fireEvent.click(screen.getByText('Kalıp tekrarı'));
+    expect(await screen.findByText('Kesintiyi açıkla')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cevabı göster' }));
+    expect(screen.getByText('Sıcak su kesildi.')).toBeInTheDocument();
+    store.replay = [];
   });
 });

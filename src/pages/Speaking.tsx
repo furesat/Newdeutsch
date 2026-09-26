@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AudioLines, Ear, Gauge, Headphones, MessageSquareWarning, Presentation, Repeat, Timer, Zap } from 'lucide-react';
+import { AudioLines, BriefcaseBusiness, Ear, Gauge, Headphones, MessageSquareWarning, Presentation, Repeat, Timer, Zap } from 'lucide-react';
 import { DIALECT_ITEMS, SPEAKING_CHUNKS } from '@/content/speaking';
 import { getAttemptsSince, getCardsForModule, loadLabModel, saveLabModel } from '@/lib/db';
 import { isDue } from '@/lib/srs';
@@ -14,12 +14,13 @@ import { LobbyNoiseSession } from '@/features/speaking/LobbyNoise';
 import { InterruptSession } from '@/features/speaking/Interrupt';
 import { ExplainSession } from '@/features/speaking/Explain';
 import { ShadowSession } from '@/features/speaking/Shadow';
+import { WorkReplay } from '@/features/speaking/WorkReplay';
 import { PageHeader } from '@/components/Layout';
 import { Card } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
-type Mode = 'home' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'noise' | 'chunks' | 'blitz' | 'dialect';
+type Mode = 'home' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'noise' | 'chunks' | 'blitz' | 'dialect';
 
 const DURATIONS: SessionMinutes[] = [5, 15, 30];
 
@@ -54,6 +55,7 @@ export default function Speaking() {
   };
 
   if (mode === 'explain') return <ExplainSession header={<SubHeader title="Explain It" onBack={back} />} onDone={saveAndBack} />;
+  if (mode === 'replay') return <WorkReplay header={<SubHeader title="Bugün takıldım" onBack={back} />} />;
   if (mode === 'shadow') return <ShadowSession header={<SubHeader title="Shadow & Rebuild" onBack={back} />} onDone={saveAndBack} />;
   if (mode === 'noise')
     return (
@@ -96,6 +98,18 @@ export default function Speaking() {
         </div>
         <p className="text-xs text-muted">Seçtiğin süreye göre günün en değerli egzersizleri otomatik seçilir. 5 dk da tam gündür.</p>
       </section>
+
+      <button
+        type="button"
+        onClick={() => setMode('replay')}
+        className="flex w-full items-center gap-3 rounded-2xl border border-border bg-surface p-3 text-left transition-transform active:scale-[0.99]"
+      >
+        <BriefcaseBusiness size={22} className="shrink-0 text-primary" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold">Bugün takıldım</span>
+          <span className="block text-xs text-muted">İşte zorlandığın anı anlat; yarının kalıplarına dönüşsün.</span>
+        </span>
+      </button>
 
       <LatencyCard />
       <FocusCard />
@@ -152,7 +166,7 @@ export default function Speaking() {
         desc={`${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`}
         onClick={() => setMode('dialect')}
       />
-      <p className="px-1 text-xs text-muted">Sırada: AI ile canlı konuşma (Gespräch Live) ve "Bugün takıldım".</p>
+      <p className="px-1 text-xs text-muted">Sırada: AI ile canlı konuşma (Gespräch Live).</p>
     </div>
   );
 }

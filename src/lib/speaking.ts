@@ -37,6 +37,19 @@ export function fixCard(excerpt: string, correction: string, now = Date.now()): 
   return newCard({ id: `fx:${slug}`, front: `Düzelt: „${excerpt.trim()}"`, back: correction.trim(), moduleId: FIX_MODULE_ID }, now);
 }
 
+export const REPLAY_MODULE_ID = 'speak-replay';
+const HOUR_MS = 3_600_000;
+
+/** Work Replay: kullanıcının onayladığı kalıp → yarın vadesi gelen konuşma kartı. */
+export function replayCard(situation: string, de: string, now = Date.now()): SrsCard {
+  if (!situation.trim() || !de.trim()) throw new Error('Eksik replay kartı.');
+  const slug = de.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60);
+  return { ...newCard({ id: `rp:${slug}`, front: situation.trim(), back: de.trim(), moduleId: REPLAY_MODULE_ID }, now), dueAt: now + 12 * HOUR_MS };
+}
+
+/** Kalıp tekrarında çalışılan kart modülleri: banka + AI düzeltmeleri + iş günü kalıpları. */
+export const PRACTICE_MODULES = [SPEAK_MODULE_ID, 'speak-fix', 'speak-replay'] as const;
+
 /** İçerik güncellendiyse (ör. Sie → du/ihr) eski kartın ön/arka yüzünü yeniler; SRS durumu korunur. */
 export function refreshChunkCard(card: SrsCard, chunk: SpeakingChunk): SrsCard | null {
   if (card.front === chunk.situation && card.back === chunk.de) return null;

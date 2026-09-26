@@ -1,6 +1,6 @@
 # DeutschWeg Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
 
-sürüm: 1.0 · 2026-09-26 · durum: faz 5–8 tamam (… + faz 8: Gemini geri bildirimi tek uç nokta /api/lab-feedback, erişim çerezi, /api/tts koruması); sıradaki: faz 9 Gespräch Live + Work Replay
+sürüm: 1.0 · 2026-09-26 · durum: faz 5–8 ve 9a tamam (… + Work Replay "Bugün takıldım"); sıradaki: 9b Gespräch Live
 girdi: `docs/SPEAKING_COACH_PLAN.md` (v1 araştırma + v2 vizyon), kullanıcının ChatGPT araştırma belgesi
 okuyucu: kodu yazacak ajan. Belirsiz olan her şey `to verify` olarak işaretlidir; uydurma.
 

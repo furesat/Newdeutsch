@@ -3,6 +3,7 @@ import { accessToken, resetQuota, takeQuota } from '../../api/_lab';
 import authHandler from '../../api/lab-auth';
 import feedbackHandler from '../../api/lab-feedback';
 import ttsHandler from '../../api/tts';
+import replayHandler from '../../api/lab-replay';
 
 function mockRes() {
   const res: any = { statusCode: 0, headers: {} as Record<string, string>, body: undefined as unknown };
@@ -99,5 +100,43 @@ describe('/api/tts koruması', () => {
     const r2 = mockRes();
     await ttsHandler({ query: { text: 'Hallo' }, headers: {} }, r2);
     expect(r2.statusCode).toBe(503);
+  });
+});
+
+describe('/api/lab-replay', () => {
+  it('çerezsiz 401, boş istek 400; Gemini önerisini doğrulayıp döner', async () => {
+    const r1 = mockRes();
+    await replayHandler({ method: 'POST', body: { text: 'x' }, headers: {} }, r1);
+    expect(r1.statusCode).toBe(401);
+    const r2 = mockRes();
+    await replayHandler({ method: 'POST', body: {}, headers: withCookie('geheim-123') }, r2);
+    expect(r2.statusCode).toBe(400);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      summaryTr: 'Olay',
+                      chunks: [{ situation: 'S', de: 'Ich kläre das sofort für euch.', tr: 'T', en: 'E', fn: 'gain-time', register: 'plural' }],
+                      roleplay: null,
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      })),
+    );
+    const r3 = mockRes();
+    await replayHandler({ method: 'POST', body: { text: 'Bugün takıldım' }, headers: withCookie('geheim-123') }, r3);
+    expect(r3.statusCode).toBe(200);
+    expect(r3.body).toMatchObject({ summaryTr: 'Olay', chunks: [{ de: 'Ich kläre das sofort für euch.' }] });
   });
 });

@@ -201,6 +201,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.attempts.where('profileId').equals(profileId).delete(),
     db.kv.delete(`lab:${profileId}`),
     db.recordings.where('profileId').equals(profileId).delete(),
+    db.kv.delete(`replay:${profileId}`),
   ]);
 }
 
@@ -246,6 +247,27 @@ export async function pruneRecordings(now: number = Date.now()): Promise<number>
     removed += 1;
   }
   return removed;
+}
+
+// ── Work Replay (kv replay:<profileId>): onaylı kalıp meta + mini rol oyunları ──
+export interface ReplayStore {
+  /** Kart ham id'si (rp:…) → Türkçe anlam ve dikkat notu. */
+  meta: Record<string, { tr: string; focus?: string }>;
+  roleplays: { id: string; createdAt: number; summaryTr: string; guestLineDe: string; guestLineTr: string; goalTr: string; modelReplyDe: string; modelReplyTr: string }[];
+}
+const REPLAY_KEEP = 20;
+
+export async function loadReplayStore(profileId: string = activeProfileId): Promise<ReplayStore> {
+  const row = await db.kv.get(`replay:${profileId}`);
+  const v = (row?.value ?? {}) as Partial<ReplayStore>;
+  return {
+    meta: v.meta && typeof v.meta === 'object' ? v.meta : {},
+    roleplays: Array.isArray(v.roleplays) ? v.roleplays.slice(0, REPLAY_KEEP) : [],
+  };
+}
+
+export async function saveReplayStore(store: ReplayStore, profileId: string = activeProfileId): Promise<void> {
+  await db.kv.put({ key: `replay:${profileId}`, value: { meta: store.meta, roleplays: store.roleplays.slice(0, REPLAY_KEEP) } });
 }
 
 export async function loadLabModel(profileId: string = activeProfileId): Promise<LearnerModel> {

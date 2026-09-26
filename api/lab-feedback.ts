@@ -1,12 +1,10 @@
 // Speaking Lab AI geri bildirimi: kayıt (base64) + görev bağlamı → Gemini → doğrulanmış JSON.
 // Anahtar yalnızca sunucuda. Model adı ortamdan (GEMINI_MODEL; güncel ad Google dokümanından).
-import { dailyLimit, isAuthorized, takeQuota } from './_lab';
+import { AUDIO_TYPES, MAX_AUDIO_B64, callGeminiJson, dailyLimit, isAuthorized, safeJson, takeQuota } from './_lab';
 import { buildFeedbackPrompt, validateFeedback, type FeedbackTask } from '../src/lib/labFeedback';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-const MAX_AUDIO_B64 = 4_000_000; // Vercel gövde sınırının altında (~3 MB ses)
-const AUDIO_TYPES = /^audio\/(webm|mp4|ogg|mpeg|wav|x-wav|aac)(;.*)?$/;
 
 export default async function handler(req: any, res: any): Promise<void> {
   res.setHeader('Cache-Control', 'no-store');
@@ -43,26 +41,15 @@ export default async function handler(req: any, res: any): Promise<void> {
   }
 
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: buildFeedbackPrompt(task) }, { inline_data: { mime_type: mimeType.split(';')[0], data: audio } }],
-          },
-        ],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
-      }),
-    });
+    const r = await callGeminiJson(key, model, [
+      { text: buildFeedbackPrompt(task) },
+      { inline_data: { mime_type: mimeType.split(';')[0], data: audio } },
+    ]);
     if (!r.ok) {
       res.status(502).json({ error: 'ai request failed', status: r.status });
       return;
     }
-    const data: any = await r.json();
-    const text: string = data?.candidates?.[0]?.content?.parts?.map((p: any) => p?.text ?? '').join('') ?? '';
-    const feedback = validateFeedback(safeJson(text), task.points.length);
+    const feedback = validateFeedback(r.json, task.points.length);
     if (!feedback) {
       res.status(502).json({ error: 'invalid ai response' });
       return;
@@ -80,12 +67,4 @@ function parseTask(t: any): FeedbackTask | null {
   const modelText = typeof t.modelText === 'string' ? t.modelText.slice(0, 1500) : undefined;
   if (!title) return null;
   return { kind: t.kind, title, points, modelText };
-}
-
-function safeJson(s: string): any {
-  try {
-    return JSON.parse(s);
-  } catch {
-    return null;
-  }
 }
