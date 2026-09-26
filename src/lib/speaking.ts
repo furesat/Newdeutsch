@@ -93,14 +93,14 @@ export function pickReflexRound(
 
 const DAY_MS = 86_400_000;
 
-/** Son 7 gün ve önceki 7 günün Reflex tepki süresi medyanı (zaman aşımları hariç). */
+/** Son 7 gün ve önceki 7 günün Reflex (durum + işlev) tepki süresi medyanı (zaman aşımları hariç). */
 export function latencyTrend(
   attempts: { startedAt: number; exerciseType: string; metrics: { latencyMs?: number }; timedOut?: boolean }[],
   now = Date.now(),
 ): { current: number | null; previous: number | null; count: number } {
   const pick = (from: number, to: number) =>
     attempts
-      .filter((a) => a.exerciseType === 'reflex-situation' && !a.timedOut && a.startedAt >= from && a.startedAt < to)
+      .filter((a) => a.exerciseType.startsWith('reflex-') && !a.timedOut && a.startedAt >= from && a.startedAt < to)
       .map((a) => a.metrics.latencyMs)
       .filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
   const cur = pick(now - 7 * DAY_MS, now + 1);

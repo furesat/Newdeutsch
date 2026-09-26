@@ -1,6 +1,6 @@
 # DeutschWeg Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
 
-sürüm: 1.0 · 2026-09-26 · durum: faz 5a tamam (yerel VAD + Reflex + attempts); sıradaki 5b
+sürüm: 1.0 · 2026-09-26 · durum: faz 5a (VAD + Reflex + attempts) ve 5b (15 işlev × 4 kalıp + Reflex işlev turu) tamam; sıradaki 5c
 girdi: `docs/SPEAKING_COACH_PLAN.md` (v1 araştırma + v2 vizyon), kullanıcının ChatGPT araştırma belgesi
 okuyucu: kodu yazacak ajan. Belirsiz olan her şey `to verify` olarak işaretlidir; uydurma.
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Ear, Gauge, Mic, PartyPopper, Repeat, Timer, Zap } from 'lucide-react';
-import { CHUNK_CATEGORY_LABELS, DIALECT_ITEMS, RECEPTION_CHUNKS, type SpeakingChunk } from '@/content/speaking';
+import { CHUNK_CATEGORY_LABELS, DIALECT_ITEMS, SPEAKING_CHUNKS, type SpeakingChunk } from '@/content/speaking';
 import { getAttemptsSince, getCardsForModule, updateCard, upsertCards } from '@/lib/db';
 import { scheduleCard, isDue, type SrsRating } from '@/lib/srs';
 import { triggerSync } from '@/lib/sync';
@@ -28,7 +28,7 @@ import { cn } from '@/lib/utils';
 
 type Mode = 'home' | 'reflex' | 'chunks' | 'blitz' | 'dialect';
 
-const CHUNK_BY_ID = new Map(RECEPTION_CHUNKS.map((c) => [c.id, c]));
+const CHUNK_BY_ID = new Map(SPEAKING_CHUNKS.map((c) => [c.id, c]));
 
 const RATINGS: { key: SrsRating; label: string; cls: string }[] = [
   { key: 'again', label: 'Tekrar', cls: 'bg-danger/15 text-danger border-danger/40' },
@@ -63,7 +63,7 @@ export default function Speaking() {
       <ModeCard
         icon={<Zap size={22} />}
         title="Reflex"
-        desc="Durumu gör, 3 saniye içinde konuşmaya başla. Tepki süren ölçülür."
+        desc="Durum ya da konuşma işlevi gör, 3 saniye içinde başla. Tepki süren ölçülür."
         onClick={() => setMode('reflex')}
       />
       <ModeCard
@@ -225,7 +225,7 @@ function ChunkSession({ onBack }: { onBack: () => void }) {
     void (async () => {
       const now = Date.now();
       const existing = await getCardsForModule('speak');
-      const fresh = pickNewChunks(RECEPTION_CHUNKS, existing, now).map((c) => cardFromChunk(c, now));
+      const fresh = pickNewChunks(SPEAKING_CHUNKS, existing, now).map((c) => cardFromChunk(c, now));
       await upsertCards(fresh);
       const all = await getCardsForModule('speak');
       // İçeriği değişmiş eski kartları (ör. Sie → du/ihr) yerinde güncelle.
@@ -362,7 +362,7 @@ function BlitzSession({ onBack }: { onBack: () => void }) {
   const ttsAccent = useStore((s) => s.settings.ttsAccent);
   const markActive = useStore((s) => s.markActiveToday);
   const addXp = useStore((s) => s.addXp);
-  const [round, setRound] = useState(() => pickBlitzRound(RECEPTION_CHUNKS));
+  const [round, setRound] = useState(() => pickBlitzRound(SPEAKING_CHUNKS));
   const [idx, setIdx] = useState(0);
   const [left, setLeft] = useState(BLITZ_SECONDS);
   const [revealed, setRevealed] = useState(false);
@@ -402,7 +402,7 @@ function BlitzSession({ onBack }: { onBack: () => void }) {
   }
 
   function restart() {
-    setRound(pickBlitzRound(RECEPTION_CHUNKS));
+    setRound(pickBlitzRound(SPEAKING_CHUNKS));
     setIdx(0);
     setMissed([]);
     setRevealed(false);

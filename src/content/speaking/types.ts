@@ -20,6 +20,24 @@ export type ChunkCategory =
  */
 export type ChunkRegister = 'singular' | 'plural' | 'neutral';
 
+/** Konuşma işlevi (SPEAKING_LAB_SPEC §5.1): SRS birimi kelime değil konuşma yoludur. */
+export type ChunkFunction =
+  | 'gain-time'
+  | 'explain-problem'
+  | 'hedge-uncertainty'
+  | 'self-correct'
+  | 'apologize'
+  | 'offer-solution'
+  | 'decline-politely'
+  | 'confirm-understanding'
+  | 'ask-repeat'
+  | 'summarize'
+  | 'contrast'
+  | 'give-reason'
+  | 'escalate'
+  | 'small-talk'
+  | 'handover';
+
 /** Sesli üretim için hazır kalıp (chunk). Elle yazılır ve gözden geçirilir. */
 export interface SpeakingChunk {
   id: string; // "rc-checkin-01" — kalıcı, SRS kart id'si bundan türetilir
@@ -30,6 +48,8 @@ export interface SpeakingChunk {
   de: string;
   tr: string;
   en: string;
+  /** Konuşma işlevi (işlev bankasındaki kalıplarda zorunlu). */
+  fn?: ChunkFunction;
   /** Doğruluk tuzağı (TR): küçük ama göze batan hata noktası. */
   focus?: string;
 }

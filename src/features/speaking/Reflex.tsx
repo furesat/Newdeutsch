@@ -2,7 +2,13 @@
 // Mikrofon yoksa/izin verilmezse "Başladım" dokunuşuyla ölçülür (daha kaba, işaretlenir).
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, PartyPopper } from 'lucide-react';
-import { CHUNK_CATEGORY_LABELS, RECEPTION_CHUNKS, type SpeakingChunk } from '@/content/speaking';
+import {
+  CHUNK_CATEGORY_LABELS,
+  FUNCTION_CHUNKS,
+  FUNCTION_LABELS,
+  RECEPTION_CHUNKS,
+  type SpeakingChunk,
+} from '@/content/speaking';
 import { addAttempt, getCardsForModule, updateCard, upsertCards } from '@/lib/db';
 import { scheduleCard, type SrsRating } from '@/lib/srs';
 import { triggerSync } from '@/lib/sync';
@@ -23,6 +29,11 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
+/** situation = resepsiyon durumu; function = konuşma işlevi ("Zeit gewinnen") → kalıp. */
+export type ReflexVariant = 'situation' | 'function';
+
+const poolFor = (v: ReflexVariant) => (v === 'function' ? FUNCTION_CHUNKS : RECEPTION_CHUNKS);
+
 type Phase = 'setup' | 'calibrate' | 'prompt' | 'speaking' | 'review' | 'done';
 
 interface Result {
@@ -42,6 +53,7 @@ const now = () => (typeof performance !== 'undefined' ? performance.now() : Date
 export function ReflexSession({ header }: { header: React.ReactNode }) {
   const addXp = useStore((s) => s.addXp);
   const markActive = useStore((s) => s.markActiveToday);
+  const [variant, setVariant] = useState<ReflexVariant>('situation');
   const [round, setRound] = useState(() => pickReflexRound(RECEPTION_CHUNKS));
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState<Phase>('setup');
@@ -128,7 +140,9 @@ export function ReflexSession({ header }: { header: React.ReactNode }) {
     return () => window.clearInterval(id);
   }, [phase, idx]);
 
-  async function start() {
+  async function start(v: ReflexVariant) {
+    setVariant(v);
+    setRound(pickReflexRound(poolFor(v)));
     let mic = false;
     if (micSupported()) {
       try {
@@ -158,7 +172,7 @@ export function ReflexSession({ header }: { header: React.ReactNode }) {
     const timedOut = latency === null;
     await addAttempt({
       id: `reflex-${itemStart.current}-${chunk.id}`,
-      exerciseType: 'reflex-situation',
+      exerciseType: variant === 'function' ? 'reflex-function' : 'reflex-situation',
       contentId: chunk.id,
       startedAt: itemStart.current,
       durationMs: Date.now() - itemStart.current,
@@ -186,7 +200,6 @@ export function ReflexSession({ header }: { header: React.ReactNode }) {
   }
 
   function restart() {
-    setRound(pickReflexRound(RECEPTION_CHUNKS));
     setIdx(0);
     setResults([]);
     setPhase('setup');
@@ -199,15 +212,18 @@ export function ReflexSession({ header }: { header: React.ReactNode }) {
         <Card className="space-y-2 text-sm">
           <p className="font-bold">Nasıl çalışır?</p>
           <p className="text-muted">
-            Bir durum göreceksin, cevap gösterilmez. <strong>3 saniye içinde</strong> Almanca konuşmaya başla — mükemmel
+            Bir durum ya da konuşma işlevi (ör. „Zeit gewinnen") göreceksin, cevap gösterilmez. <strong>3 saniye içinde</strong> Almanca konuşmaya başla — mükemmel
             olmak zorunda değil. Bitince sus; model cümle gelir, bir kez sesli tekrar et.
           </p>
           <p className="text-xs text-muted">
             Mikrofon yalnızca ses seviyesini ölçer; kayıt yapılmaz, hiçbir yere gönderilmez.
           </p>
         </Card>
-        <Button full size="lg" onClick={() => void start()}>
-          <Mic size={18} className="mr-2" /> Başla ({round.length} durum)
+        <Button full size="lg" onClick={() => void start('situation')}>
+          <Mic size={18} className="mr-2" /> Başla: resepsiyon durumları
+        </Button>
+        <Button full size="lg" variant="secondary" onClick={() => void start('function')}>
+          <Mic size={18} className="mr-2" /> Başla: konuşma işlevleri
         </Button>
       </div>
     );
@@ -265,6 +281,14 @@ export function ReflexSession({ header }: { header: React.ReactNode }) {
         </div>
         {phase === 'calibrate' ? (
           <p className="py-6 text-center text-lg font-bold text-muted">Hazırlan…</p>
+        ) : variant === 'function' && chunk.fn ? (
+          <div className="space-y-1">
+            <p className="text-2xl font-extrabold" lang="de">
+              {FUNCTION_LABELS[chunk.fn].de}
+            </p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{FUNCTION_LABELS[chunk.fn].tr}</p>
+            <p className="text-base font-semibold">{chunk.situation}</p>
+          </div>
         ) : (
           <p className="text-xl font-bold">{chunk.situation}</p>
         )}

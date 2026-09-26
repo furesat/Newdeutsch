@@ -5,36 +5,27 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Hitap düzeltmesi: otelde misafire de du/ihr (Sie yok). 63 kalıp du/ihr ile yeniden yazıldı; ChunkRegister singular|plural|neutral; eski kartlar refreshChunkCard ile yerinde güncellenir (SRS durumu korunur). Önceki: faz 5a (VAD + Reflex + attempts)."
+last: "Speaking Lab faz 5b: 15 konuşma işlevi × 4 = 60 elle yazılmış kalıp (du/ihr, DE/TR/EN, focus) + Reflex işlev turu (reflex-function) + tüm banka SPEAKING_CHUNKS ile kalıp tekrarı/Blitz'e bağlandı."
 
 chg:
-- f: src/content/speaking/reception.ts, src/content/speaking/types.ts, src/lib/speaking.ts, src/pages/Speaking.tsx
-  a: fix
-  n: du/ihr hitap, register singular|plural|neutral, REGISTER_LABELS du/ihr, refreshChunkCard + ChunkSession stale kart güncellemesi
-- f: src/test/speaking-content.test.ts, src/lib/speaking.test.ts
-  a: test
-  n: Sie/Ihnen/Ihre yasak; register ↔ zamir uyumu; kart yenileme
-- f: src/lib/db.ts, src/types/lab.ts
-  a: db
-  n: v4 yalnızca `attempts` ekler ('id, profileId, startedAt, [profileId+startedAt]'); addAttempt, getAttemptsSince; deleteProfileData + resetAll kapsar; export/import henüz attempts içermez
-- f: src/lib/vad.ts
-  a: add
-  n: frameRms/rmsToDb/calibrateThreshold(medyan+9.5 dB, min -50)/detectOnset/OnsetTracker/MicLevelMeter(getUserMedia+AnalyserNode 20 ms, kayıt yok)/micSupported
-- f: src/lib/speaking.ts
+- f: src/content/speaking/types.ts
   a: edit
-  n: REFLEX_* sabitleri, pickReflexRound, latencyTrend (7g vs önceki 7g medyan, timeout hariç), formatSeconds (tr-TR)
+  n: ChunkFunction (15 İngilizce enum) + SpeakingChunk.fn?
+- f: src/content/speaking/functions.ts
+  a: add
+  n: FUNCTION_LABELS (de/tr) + FUNCTION_CHUNKS (id fn-<fn>-NN, mevcut category değerleri)
+- f: src/content/speaking/index.ts
+  a: edit
+  n: SPEAKING_CHUNKS = RECEPTION_CHUNKS + FUNCTION_CHUNKS
 - f: src/features/speaking/Reflex.tsx
-  a: add
-  n: setup→calibrate(600 ms)→prompt(t0, cevap gizli, 3 sn bar, 8 sn timeout)→speaking(1,5 sn sessizlik ya da Bitirdim)→review(model+focus+TTS, puan→SRS kartı s:<chunkId>)→done özeti; mikrofon yoksa "Başladım" dokunuşu (latencySource 'tap')
-- f: src/pages/Speaking.tsx
   a: edit
-  n: Reflex modu (menüde ilk), LatencyCard
-- f: src/lib/vad.test.ts, src/lib/speaking.test.ts, src/test/speaking-page.test.tsx
+  n: ReflexVariant situation|function; kurulumda iki başlat düğmesi; işlev turunda büyük DE işlev adı + TR + durum; attempt exerciseType reflex-function
+- f: src/pages/Speaking.tsx, src/lib/speaking.ts, src/types/lab.ts
+  a: edit
+  n: kalıp tekrarı/Blitz tüm bankayı kullanır; latencyTrend tüm reflex-* türleri; LabExerciseType genişledi
+- f: src/test/speaking-content.test.ts, src/test/speaking-page.test.tsx
   a: test
-  n: VAD matematiği/izleyici, trend, Reflex dokunma akışı + attempt kaydı
-- f: AGENTS.md, .ai/MAP.md, docs/SPEAKING_LAB_SPEC.md
-  a: docs
-  n: db v4, rota açıklaması, faz durumu
+  n: 15 işlev ≥4 kalıp, id/işlev uyumu, tüm bankada benzersizlik + du/ihr (du-emir kipi dahil), işlev turu akışı
 
 vfy:
 - c: npm run validate:vocabulary
@@ -45,28 +36,26 @@ vfy:
   r: pass
 - c: npm run build
   r: pass
-- c: Chromium --use-file-for-fake-audio-capture (sentetik WAV) Reflex
-  r: pass (onset algılandı 1,4 sn; sessizlikte review)
 - c: git diff --check
   r: pass
 
 seo: değişmedi; /sprechen kişisel → sitemap dışı
-map: updated (db v4, vad, features/speaking)
+map: updated (content/speaking)
 next:
-- "devam" → faz 5b (SPEAKING_LAB_SPEC §15): /sprechen ana ekranı 5/15/30/Frei + oturum motoru v1 (LAB_WEIGHTS, deterministik testler, yalnızca yerel egzersizler: reflex/chunk/blitz/ear) + LearnerModel temel (kv `lab:<profileId>`) + işlev taksonomisi (ChunkFunction 15 değer) ve ≥60 yeni elle yazılmış kalıp (DE/TR/EN, focus) + reflex-function/reflex-interrupt; exportData'ya attempts eklemeyi değerlendir
-- faz 6–10: SPEAKING_LAB_SPEC §15
-- açık (to verify): SPEAKING_LAB_SPEC §16; gerçek telefon (iOS/Android) mikrofon eşiği testi
+- "devam" → faz 5c (SPEAKING_LAB_SPEC §2.1, §3, §9): /sprechen ana ekranı 5/15/30/Frei + oturum motoru v1 (src/lib/labPlanner.ts: LAB_WEIGHTS, bütçe, kovalar %50/%25/%15/%10, deterministik random; yalnızca yerel egzersizler reflex-situation/reflex-function/chunk-srs/chunk-blitz/ear) + oturum oynatıcı (sırayla mevcut bileşenleri çalıştır, özet) + LearnerModel temel (kv `lab:<profileId>`, EWMA skill güncelleme) + exportData'ya attempts
+- sonra reflex-interrupt (TTS söz kesme + turn recovery) → faz 6 Lobby Noise
+- açık (to verify): SPEAKING_LAB_SPEC §16; gerçek telefonda mikrofon eşiği
 
 risk:
-- Enerji VAD gürültülü odada erken tetiklenebilir; kalibrasyon her durumda 600 ms ortam ölçer. Gerçek cihazda doğrulanmadı
-- Speak kartları genel /review havuzunda da görünür (bilinçli)
+- Enerji VAD gerçek cihazda doğrulanmadı
+- Speak kartları genel /review havuzunda da görünür (bilinçli); yeni banka ile havuz 123 kalıba çıktı ama günlük doz 8 ile sınırlı
 
 audit_first:
 - AGENTS.md, .ai/CONTINUATION.md, docs/SPEAKING_LAB_SPEC.md
-- src/features/speaking/Reflex.tsx, src/lib/vad.ts, src/lib/speaking.ts, src/pages/Speaking.tsx, src/lib/db.ts, src/content/speaking/*
+- src/pages/Speaking.tsx, src/features/speaking/Reflex.tsx, src/lib/speaking.ts, src/content/speaking/*, src/lib/db.ts
 
 avoid:
-- kalıplarda/AI personalarında Sie kullanma (otel kültürü: herkese du/ihr)
+- kalıplarda/AI personalarında Sie kullanma (otel: herkese du/ihr)
 - mikrofon sesini kaydetme/buluta gönderme (faz 7'ye kadar kayıt yok)
 - yeni SRS/TTS/DB sistemi; kalıpları sözlüğe kelime olarak ekleme; kalıpları düz yazıdan otomatik üretme
 - Gemini anahtarını istemciye koyma; mobil alt menüye 8. sekme

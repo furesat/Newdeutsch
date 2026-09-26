@@ -1,12 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { CHUNK_CATEGORY_LABELS, DIALECT_ITEMS, RECEPTION_CHUNKS } from '@/content/speaking';
-import type { ChunkCategory } from '@/content/speaking';
+import {
+  CHUNK_CATEGORY_LABELS,
+  DIALECT_ITEMS,
+  FUNCTION_CHUNKS,
+  FUNCTION_LABELS,
+  RECEPTION_CHUNKS,
+  SPEAKING_CHUNKS,
+} from '@/content/speaking';
+import type { ChunkCategory, ChunkFunction } from '@/content/speaking';
 
 const REGISTERS = ['singular', 'plural', 'neutral'];
 
 describe('Sprechtrainer kalıp bankası', () => {
   it('her kalıpta zorunlu DE/TR/EN ve durum alanları dolu', () => {
-    for (const c of RECEPTION_CHUNKS) {
+    for (const c of SPEAKING_CHUNKS) {
       expect(c.de.trim(), c.id).not.toBe('');
       expect(c.tr.trim(), c.id).not.toBe('');
       expect(c.en.trim(), c.id).not.toBe('');
@@ -24,7 +31,7 @@ describe('Sprechtrainer kalıp bankası', () => {
   });
 
   it('Almanca metinler de benzersiz (kopya kart yok)', () => {
-    const de = RECEPTION_CHUNKS.map((c) => c.de);
+    const de = SPEAKING_CHUNKS.map((c) => c.de);
     expect(new Set(de).size).toBe(de.length);
   });
 
@@ -38,20 +45,44 @@ describe('Sprechtrainer kalıp bankası', () => {
   });
 
   it('otelde Sie hitabı yok: kalıplar du/ihr kullanır', () => {
-    for (const c of RECEPTION_CHUNKS) {
+    for (const c of SPEAKING_CHUNKS) {
       expect(c.de, c.id).not.toMatch(/\b(Sie|Ihnen|Ihre[nmrs]?)\b/);
       expect(c.focus ?? '', c.id).not.toMatch(/\b(Sie|Ihnen)\b/);
     }
   });
 
   it('hitap etiketi metinle uyumlu', () => {
-    for (const c of RECEPTION_CHUNKS) {
-      const du = /\b(du|dir|dich|dein\w*)\b/i.test(c.de);
+    for (const c of SPEAKING_CHUNKS) {
+      // du-emir kipleri zamirsiz da du hitabıdır (lass mich, ruf mich an, komm mit, gib mir).
+      const du = /\b(du|dir|dich|dein\w*|lass|ruf|komm|gib)\b/i.test(c.de);
       const ihr = /\b(ihr|euch|euer|eure\w*)\b/i.test(c.de);
       if (c.register === 'singular') expect(du, c.id).toBe(true);
       if (c.register === 'plural') expect(ihr, c.id).toBe(true);
       if (c.register === 'neutral') expect(du || ihr, c.id).toBe(false);
     }
+  });
+});
+
+describe('İşlev tabanlı kalıp bankası', () => {
+  it('15 işlevin her birinde en az 4 kalıp; id ve işlev uyumlu', () => {
+    const fns = Object.keys(FUNCTION_LABELS) as ChunkFunction[];
+    expect(fns).toHaveLength(15);
+    for (const fn of fns) {
+      expect(FUNCTION_LABELS[fn].de.trim(), fn).not.toBe('');
+      expect(FUNCTION_LABELS[fn].tr.trim(), fn).not.toBe('');
+      expect(FUNCTION_CHUNKS.filter((c) => c.fn === fn).length, fn).toBeGreaterThanOrEqual(4);
+    }
+    for (const c of FUNCTION_CHUNKS) {
+      expect(c.fn, c.id).toBeDefined();
+      expect(c.id).toMatch(new RegExp(`^fn-${c.fn}-\\d{2}$`));
+      expect(Object.keys(CHUNK_CATEGORY_LABELS), c.id).toContain(c.category);
+    }
+  });
+
+  it('tüm bankada id’ler benzersiz', () => {
+    const ids = SPEAKING_CHUNKS.map((c) => c.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(SPEAKING_CHUNKS.length).toBe(RECEPTION_CHUNKS.length + FUNCTION_CHUNKS.length);
   });
 });
 

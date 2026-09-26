@@ -33,7 +33,7 @@ vi.mock('@/store/useStore', () => {
 });
 
 import Speaking from '@/pages/Speaking';
-import { RECEPTION_CHUNKS } from '@/content/speaking';
+import { FUNCTION_CHUNKS, FUNCTION_LABELS, RECEPTION_CHUNKS } from '@/content/speaking';
 
 function renderPage() {
   return render(
@@ -91,7 +91,7 @@ describe('Sprechtrainer sayfası', () => {
     store.attempts = [];
     renderPage();
     fireEvent.click(screen.getByText('Reflex'));
-    fireEvent.click(screen.getByRole('button', { name: /Başla/ }));
+    fireEvent.click(screen.getByRole('button', { name: /resepsiyon durumları/ }));
     const tap = await screen.findByRole('button', { name: 'Başladım' });
     // Cevap istem sırasında görünmez.
     const shown = RECEPTION_CHUNKS.find((c) => screen.queryByText(c.situation));
@@ -104,5 +104,21 @@ describe('Sprechtrainer sayfası', () => {
     fireEvent.click(screen.getByRole('button', { name: 'İyi' }));
     await waitFor(() => expect(store.attempts).toHaveLength(1));
     expect(store.attempts[0]).toMatchObject({ exerciseType: 'reflex-situation', contentId: shown!.id, latencySource: 'tap', selfRating: 'good' });
+  });
+
+  it('Reflex işlev turu: işlev adını gösterir ve reflex-function olarak kaydeder', async () => {
+    store.attempts = [];
+    renderPage();
+    fireEvent.click(screen.getByText('Reflex'));
+    fireEvent.click(screen.getByRole('button', { name: /konuşma işlevleri/ }));
+    const tap = await screen.findByRole('button', { name: 'Başladım' });
+    const shown = FUNCTION_CHUNKS.find((c) => screen.queryByText(c.situation));
+    expect(shown).toBeDefined();
+    expect(screen.getByText(FUNCTION_LABELS[shown!.fn!].de)).toBeInTheDocument();
+    fireEvent.click(tap);
+    fireEvent.click(screen.getByRole('button', { name: 'Bitirdim' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Kolay' }));
+    await waitFor(() => expect(store.attempts).toHaveLength(1));
+    expect(store.attempts[0]).toMatchObject({ exerciseType: 'reflex-function', contentId: shown!.id });
   });
 });

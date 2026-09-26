@@ -6,7 +6,7 @@ db:       src/lib/db.ts (Dexie v4: cards, kv, attempts); src/types/lab.ts; src/t
 logic:    src/lib/vad.ts (local mic VAD, latency); src/lib/cards.ts; src/lib/speaking.ts (speak cards moduleId 'speak', id s:<chunkId>); src/lib/srs.ts; src/lib/vocabulary.ts; src/lib/lessonVocabulary.ts; src/store/useStore.ts; FRAGILE — SRS/progress/vocabulary validity/business rules
 config:   package.json; tsconfig*.json; vite.config.ts; tailwind.config.ts; postcss.config.js; vercel.json; netlify.toml
 api:      api/tts.ts; FRAGILE — Azure Speech secrets server-side only, client uses /api/tts fallback path
-content:  src/content/; src/content/speaking/ (reception chunks + dialect list); src/content/modules/; public/c1/; public/songs/; FRAGILE — typed A1 data, runtime C1 markdown, lyrics/translations stay in public runtime assets
+content:  src/content/; src/content/speaking/ (reception + function chunks, SPEAKING_CHUNKS, dialect list); src/content/modules/; public/c1/; public/songs/; FRAGILE — typed A1 data, runtime C1 markdown, lyrics/translations stay in public runtime assets
 ui:       src/components/; src/features/speaking/ (Speaking Lab modules: Reflex); src/components/ui/; src/features/lesson/; src/features/exercise/; src/features/music/
 pages:    src/pages/; lazy-loaded route pages from src/App.tsx; /sprechen -> src/pages/Speaking.tsx (Sprechtrainer, noindex/personal)
 state:    src/store/useStore.ts; src/lib/db.ts; FRAGILE — hydration, active profile, global settings + profile learning settings/progress persistence

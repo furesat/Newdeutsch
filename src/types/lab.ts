@@ -1,6 +1,6 @@
 // Speaking Lab veri modeli (docs/SPEAKING_LAB_SPEC.md §9). Enum değerleri İngilizce.
 
-export type LabExerciseType = 'reflex-situation';
+export type LabExerciseType = 'reflex-situation' | 'reflex-function';
 
 export type LabMetricId = 'latencyMs';
 
