@@ -1,0 +1,154 @@
+// AI geri bildirim sözleşmesi (SPEAKING_LAB_SPEC §6): prompt + yanıt doğrulama.
+// Hem sunucu (api/lab-feedback.ts) hem istemci kullanır; saf TypeScript, bağımlılık yok.
+
+export const ERROR_TAGS = [
+  'verb-final-subclause',
+  'verb-second',
+  'separable-verb',
+  'case-dative',
+  'case-accusative',
+  'preposition-case',
+  'article-gender',
+  'adjective-ending',
+  'plural',
+  'tense-perfect-aux',
+  'konjunktiv-politeness',
+  'word-choice',
+  'collocation',
+  'missing-connector',
+  'pronunciation-intelligibility',
+] as const;
+export type ErrorTag = (typeof ERROR_TAGS)[number];
+
+export const ERROR_TAG_LABELS: Record<ErrorTag, string> = {
+  'verb-final-subclause': 'Yan cümlede fiil sonda',
+  'verb-second': 'Fiil ikinci sırada',
+  'separable-verb': 'Ayrılabilir fiil',
+  'case-dative': 'Dativ',
+  'case-accusative': 'Akkusativ',
+  'preposition-case': 'Edat + hâl',
+  'article-gender': 'Artikel / cinsiyet',
+  'adjective-ending': 'Sıfat eki',
+  plural: 'Çoğul',
+  'tense-perfect-aux': 'Perfekt yardımcı fiili',
+  'konjunktiv-politeness': 'Kibarlık (Konjunktiv II)',
+  'word-choice': 'Kelime seçimi',
+  collocation: 'Kalıp / eşdizim',
+  'missing-connector': 'Bağlaç eksik',
+  'pronunciation-intelligibility': 'Anlaşılırlık',
+};
+
+export type FeedbackTaskKind = 'explain' | 'shadow';
+
+export interface FeedbackTask {
+  kind: FeedbackTaskKind;
+  title: string;
+  /** Anlatılması beklenen noktalar (TR). */
+  points: string[];
+  /** Shadow için model metin (DE). */
+  modelText?: string;
+}
+
+export interface FeedbackError {
+  excerpt: string;
+  correction: string;
+  tag: ErrorTag;
+  severity: 'critical' | 'minor';
+  /** Türkçe ipucu — doğru biçimi söylemeden. */
+  hintTr: string;
+  /** Öğrenciyi kendi düzeltmesine yönelten Almanca soru. */
+  promptDe: string;
+}
+
+export interface LabFeedback {
+  transcript: string;
+  mainError: FeedbackError | null;
+  secondary: { excerpt: string; correction: string; tag: ErrorTag }[];
+  naturalAlternative: { de: string; tr: string } | null;
+  coveredPoints: number[];
+  confident: boolean;
+}
+
+const MAX = 600;
+const str = (v: unknown, max = MAX): string | null =>
+  typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null;
+const tagOf = (v: unknown): ErrorTag => (ERROR_TAGS as readonly string[]).includes(v as string) ? (v as ErrorTag) : 'word-choice';
+
+/** Modelden gelen JSON'u güvenle doğrular; biçim bozuksa null (sınırda doğrulama). */
+export function validateFeedback(raw: unknown, pointCount: number): LabFeedback | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  const transcript = typeof r.transcript === 'string' ? r.transcript.trim().slice(0, 4000) : null;
+  if (transcript === null) return null;
+
+  let mainError: FeedbackError | null = null;
+  if (r.mainError && typeof r.mainError === 'object') {
+    const e = r.mainError as Record<string, unknown>;
+    const excerpt = str(e.excerpt);
+    const correction = str(e.correction);
+    if (excerpt && correction && excerpt !== correction) {
+      mainError = {
+        excerpt,
+        correction,
+        tag: tagOf(e.tag),
+        severity: e.severity === 'critical' ? 'critical' : 'minor',
+        hintTr: str(e.hintTr) ?? 'Bu kısmı bir kez daha kurmayı dene.',
+        promptDe: str(e.promptDe) ?? 'Kannst du den letzten Teil noch einmal formulieren?',
+      };
+    }
+  }
+
+  const secondary = Array.isArray(r.secondary)
+    ? r.secondary
+        .map((x) => (x && typeof x === 'object' ? (x as Record<string, unknown>) : null))
+        .filter((x): x is Record<string, unknown> => !!x)
+        .map((x) => ({ excerpt: str(x.excerpt), correction: str(x.correction), tag: tagOf(x.tag) }))
+        .filter((x): x is { excerpt: string; correction: string; tag: ErrorTag } => !!x.excerpt && !!x.correction)
+        .slice(0, 2)
+    : [];
+
+  let naturalAlternative: LabFeedback['naturalAlternative'] = null;
+  if (r.naturalAlternative && typeof r.naturalAlternative === 'object') {
+    const n = r.naturalAlternative as Record<string, unknown>;
+    const de = str(n.de);
+    const tr = str(n.tr);
+    if (de && tr) naturalAlternative = { de, tr };
+  }
+
+  const coveredPoints = Array.isArray(r.coveredPoints)
+    ? [...new Set(r.coveredPoints.filter((i): i is number => Number.isInteger(i) && i >= 0 && i < pointCount))]
+    : [];
+
+  return { transcript, mainError, secondary, naturalAlternative, coveredPoints, confident: r.confident !== false };
+}
+
+/** Gemini'ye giden talimat: akış önce, tek ana hata, önce öğrencinin kendi düzeltmesi. */
+export function buildFeedbackPrompt(task: FeedbackTask): string {
+  const points = task.points.map((p, i) => `${i}: ${p}`).join('\n');
+  return [
+    'Du bist ein erfahrener, ruhiger Deutsch-Sprechcoach für einen türkischsprachigen Rezeptionisten (Niveau B2 → C1) in einem Familienhotel in Salzburg, Österreich.',
+    'Du bekommst eine Audioaufnahme seiner freien Rede. Aufgabe:',
+    '1) Transkribiere WÖRTLICH (verbatim): Füllwörter (äh, ähm, also), Wiederholungen, Abbrüche und Selbstkorrekturen bleiben erhalten. Nichts glätten.',
+    '2) Finde den EINEN wichtigsten Fehler, der Bedeutung oder professionellen Eindruck am meisten stört (mainError). Höchstens 2 weitere (secondary).',
+    'Regeln:',
+    '- Im Hotel duzen alle, auch Gäste (du/ihr). Korrigiere NIE du/ihr zu Sie.',
+    '- Österreichische Varianten (Jänner, heuer, Grüß Gott, Paradeiser, Semmel …) sind KEINE Fehler.',
+    '- Füllwörter und Pausen sind keine Fehler.',
+    '- Wenn du dir nicht sicher bist, setze mainError auf null und confident auf false. Erfinde keine Fehler.',
+    '- Erfinde keine Hotelregeln, Preise oder Fakten.',
+    '- hintTr: kurzer türkischer Hinweis (max. 1 Satz), der die Regel nennt, aber die richtige Form NICHT verrät.',
+    '- promptDe: kurze deutsche Aufforderung zur Selbstkorrektur, z. B. „Kannst du den letzten Teil noch einmal formulieren?"',
+    '- naturalAlternative: EINE natürlichere Formulierung eines Satzes aus der Rede (Rezeptions-Ton, du/ihr) mit türkischer Übersetzung.',
+    `- coveredPoints: Indizes der inhaltlichen Punkte, die tatsächlich erwähnt wurden.`,
+    '',
+    `Aufgabe (${task.kind === 'shadow' ? 'eine gehörte Aussage mit eigenen Worten wiedergeben' : 'einen Sachverhalt erklären'}): ${task.title}`,
+    task.modelText ? `Originaltext, den er gehört hat: ${task.modelText}` : '',
+    `Inhaltliche Punkte (Index: Punkt):\n${points}`,
+    '',
+    'Antworte NUR mit JSON in genau dieser Form:',
+    '{"transcript": string, "mainError": {"excerpt": string, "correction": string, "tag": string, "severity": "critical"|"minor", "hintTr": string, "promptDe": string} | null, "secondary": [{"excerpt": string, "correction": string, "tag": string}], "naturalAlternative": {"de": string, "tr": string} | null, "coveredPoints": number[], "confident": boolean}',
+    `Erlaubte tag-Werte: ${ERROR_TAGS.join(', ')}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}

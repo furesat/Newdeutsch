@@ -1,0 +1,159 @@
+// AI geri bildirimi (SPEAKING_LAB_SPEC §6): görev bittikten sonra, tek ana hata.
+// Sıra: hatalı parça + ipucu → önce sen yeniden kur (prompt) → doğru biçim (recast) →
+// daha doğal ifade → bir kez sesli söyle → düzeltme tekrar kartına girer.
+import { useEffect, useState } from 'react';
+import { AlertCircle, Sparkles } from 'lucide-react';
+import { upsertCards } from '@/lib/db';
+import { AI_ERROR_TEXT, getAccessStatus, requestFeedback, type AccessStatus, type AiError } from '@/lib/labAi';
+import { ERROR_TAG_LABELS, type FeedbackTask, type LabFeedback } from '@/lib/labFeedback';
+import { fixCard } from '@/lib/speaking';
+import { triggerSync } from '@/lib/sync';
+import { Button, Card, Chip } from '@/components/ui/primitives';
+import { SpeakButton } from '@/components/ui/SpeakButton';
+
+type Stage = 'idle' | 'loading' | 'prompt' | 'reveal' | 'none' | 'error';
+
+export function AiFeedback({
+  blob,
+  task,
+  onCovered,
+}: {
+  blob: Blob;
+  task: FeedbackTask;
+  /** AI'nin kapsandı dediği noktalar (öz değerlendirmeye öneri). */
+  onCovered?: (indexes: number[]) => void;
+}) {
+  const [status, setStatus] = useState<AccessStatus | null | undefined>(undefined);
+  const [stage, setStage] = useState<Stage>('idle');
+  const [fb, setFb] = useState<LabFeedback | null>(null);
+  const [error, setError] = useState<AiError | null>(null);
+  const [showTranscript, setShowTranscript] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    void getAccessStatus().then((s) => alive && setStatus(s));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // Sunucuya ulaşılamıyorsa ya da AI ayarlı değilse bileşen görünmez (yerel egzersiz bozulmaz).
+  if (!status || !status.configured || !status.aiConfigured) return null;
+
+  async function ask() {
+    setStage('loading');
+    setError(null);
+    const r = await requestFeedback(blob, task);
+    if (typeof r === 'string') {
+      setError(r);
+      setStage('error');
+      return;
+    }
+    setFb(r);
+    if (r.coveredPoints.length) onCovered?.(r.coveredPoints);
+    setStage(r.mainError ? 'prompt' : 'none');
+  }
+
+  function reveal() {
+    setStage('reveal');
+    if (fb?.mainError) {
+      void upsertCards([fixCard(fb.mainError.excerpt, fb.mainError.correction)])
+        .then(() => triggerSync())
+        .catch(() => {});
+    }
+  }
+
+  if (!status.authorized) {
+    return <p className="text-xs text-muted">{AI_ERROR_TEXT.unauthorized}</p>;
+  }
+
+  return (
+    <div className="space-y-2">
+      {stage === 'idle' && (
+        <Button variant="secondary" full onClick={() => void ask()}>
+          <Sparkles size={16} className="mr-2" /> AI geri bildirim al
+        </Button>
+      )}
+      {stage === 'idle' && <p className="text-[11px] text-muted">Bu kayıt geri bildirim için Gemini'ye gönderilir.</p>}
+      {stage === 'loading' && <p className="text-sm text-muted" aria-live="polite">Gemini dinliyor…</p>}
+      {stage === 'error' && error && (
+        <p className="flex items-start gap-2 text-sm text-danger" role="alert">
+          <AlertCircle size={16} className="mt-0.5 shrink-0" /> {AI_ERROR_TEXT[error]}
+        </p>
+      )}
+
+      {fb && (stage === 'prompt' || stage === 'reveal' || stage === 'none') && (
+        <Card className="space-y-2 border-info/40">
+          {!fb.confident && <p className="text-xs text-muted">AI bu kayıtta emin değil; öneri olarak gör.</p>}
+          {stage === 'none' && <p className="text-sm font-semibold text-teal">Belirgin bir hata bulunmadı. Akış iyi!</p>}
+          {fb.mainError && (
+            <>
+              <div className="flex flex-wrap gap-1.5">
+                <Chip>{ERROR_TAG_LABELS[fb.mainError.tag]}</Chip>
+                {fb.mainError.severity === 'critical' && <Chip className="bg-danger/15 text-danger">önemli</Chip>}
+              </div>
+              <p className="text-sm">
+                <span className="text-muted">Söylediğin: </span>
+                <span className="font-semibold" lang="de">„{fb.mainError.excerpt}"</span>
+              </p>
+              <p className="text-sm font-bold" lang="de">
+                {fb.mainError.promptDe}
+              </p>
+              <p className="text-xs text-muted">{fb.mainError.hintTr}</p>
+            </>
+          )}
+          {stage === 'prompt' && (
+            <Button full onClick={reveal}>
+              Sesli yeniden kurdum — doğrusunu göster
+            </Button>
+          )}
+          {stage === 'reveal' && fb.mainError && (
+            <div className="space-y-1 rounded-lg bg-primary-soft p-2">
+              <div className="flex items-start gap-2">
+                <p className="flex-1 font-bold" lang="de">
+                  {fb.mainError.correction}
+                </p>
+                <SpeakButton text={fb.mainError.correction} size={20} />
+              </div>
+              <p className="text-xs text-muted">Bir kez sesli söyle. Bu düzeltme tekrar kartlarına eklendi.</p>
+            </div>
+          )}
+          {(stage === 'reveal' || stage === 'none') && (
+            <>
+              {fb.naturalAlternative && (
+                <div className="space-y-0.5">
+                  <p className="text-xs font-semibold text-muted">Daha doğal</p>
+                  <div className="flex items-start gap-2">
+                    <p className="flex-1 text-sm font-semibold" lang="de">
+                      {fb.naturalAlternative.de}
+                    </p>
+                    <SpeakButton text={fb.naturalAlternative.de} size={18} />
+                  </div>
+                  <p className="text-xs text-muted">{fb.naturalAlternative.tr}</p>
+                </div>
+              )}
+              {fb.secondary.length > 0 && (
+                <ul className="space-y-0.5 text-xs">
+                  {fb.secondary.map((s) => (
+                    <li key={s.excerpt}>
+                      <span lang="de">„{s.excerpt}"</span> → <span lang="de" className="font-semibold">„{s.correction}"</span>{' '}
+                      <span className="text-muted">({ERROR_TAG_LABELS[s.tag]})</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <button type="button" className="text-xs font-semibold text-primary" onClick={() => setShowTranscript((v) => !v)} aria-expanded={showTranscript}>
+                {showTranscript ? 'Dökümü gizle' : 'Kelimesi kelimesine dökümü göster'}
+              </button>
+              {showTranscript && (
+                <p className="rounded-lg bg-surface-2 p-2 text-xs" lang="de">
+                  {fb.transcript}
+                </p>
+              )}
+            </>
+          )}
+        </Card>
+      )}
+    </div>
+  );
+}

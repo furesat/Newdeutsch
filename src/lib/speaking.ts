@@ -1,0 +1,130 @@
+// Sprechtrainer yardımcıları: kalıp → sesli üretim SRS kartı, günlük yeni kart
+// dozu ve Blitz turu seçimi. Mevcut SRS (srs.ts) ve Dexie `cards` tablosunu kullanır.
+import type { SpeakingChunk } from '@/content/speaking';
+import type { SrsCard } from '@/types/progress';
+import { isDue, newCard } from './srs';
+
+export const SPEAK_MODULE_ID = 'speak';
+/** Bir oturumda en fazla bu kadar kart vadesi gelmiş olacak şekilde yeni kalıp eklenir. */
+export const SPEAK_SESSION_TARGET = 8;
+export const BLITZ_ROUND_SIZE = 10;
+export const BLITZ_SECONDS = 5;
+
+export function speakCardId(chunkId: string): string {
+  return `s:${chunkId}`;
+}
+
+/** Profil öneki olsun ya da olmasın kart id'sinden kalıp id'sini çıkarır. */
+export function chunkIdFromCardId(cardId: string): string | null {
+  const raw = cardId.includes('::') ? cardId.slice(cardId.indexOf('::') + 2) : cardId;
+  return raw.startsWith('s:') ? raw.slice(2) : null;
+}
+
+/** Ön yüz = Türkçe durum ipucu, arka yüz = Almanca kalıp. Eksik alanlı kalıp kart olmaz. */
+export function cardFromChunk(chunk: SpeakingChunk, now = Date.now()): SrsCard {
+  if (!chunk.de?.trim() || !chunk.tr?.trim() || !chunk.situation?.trim()) {
+    throw new Error('Eksik alanlı kalıp tekrar kartına eklenemez.');
+  }
+  return newCard({ id: speakCardId(chunk.id), front: chunk.situation, back: chunk.de, moduleId: SPEAK_MODULE_ID }, now);
+}
+
+export const FIX_MODULE_ID = 'speak-fix';
+
+/** AI'nin bulduğu ana hatadan düzeltme kartı: ön = hatalı parça, arka = doğru biçim. */
+export function fixCard(excerpt: string, correction: string, now = Date.now()): SrsCard {
+  if (!excerpt.trim() || !correction.trim()) throw new Error('Eksik düzeltme kartı.');
+  const slug = correction.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60);
+  return newCard({ id: `fx:${slug}`, front: `Düzelt: „${excerpt.trim()}"`, back: correction.trim(), moduleId: FIX_MODULE_ID }, now);
+}
+
+/** İçerik güncellendiyse (ör. Sie → du/ihr) eski kartın ön/arka yüzünü yeniler; SRS durumu korunur. */
+export function refreshChunkCard(card: SrsCard, chunk: SpeakingChunk): SrsCard | null {
+  if (card.front === chunk.situation && card.back === chunk.de) return null;
+  return { ...card, front: chunk.situation, back: chunk.de };
+}
+
+/**
+ * Henüz kartı olmayan kalıplardan, vadesi gelen kart sayısını hedefe tamamlayacak
+ * kadarını banka sırasıyla seçer (her açılışta 63 kartı birden yığmamak için).
+ */
+export function pickNewChunks(chunks: SpeakingChunk[], existing: SrsCard[], now = Date.now()): SpeakingChunk[] {
+  const have = new Set(existing.map((c) => chunkIdFromCardId(c.id)).filter(Boolean));
+  const due = existing.filter((c) => isDue(c, now)).length;
+  const room = Math.max(0, SPEAK_SESSION_TARGET - due);
+  return chunks.filter((c) => !have.has(c.id)).slice(0, room);
+}
+
+/** Blitz yalnızca tam cümlelerle yapılır ("…" içeren anlatım çerçeveleri hariç). */
+export function blitzPool(chunks: SpeakingChunk[]): SpeakingChunk[] {
+  return chunks.filter((c) => !c.de.includes('…'));
+}
+
+export function pickBlitzRound(
+  chunks: SpeakingChunk[],
+  size = BLITZ_ROUND_SIZE,
+  random: () => number = Math.random,
+): SpeakingChunk[] {
+  const pool = blitzPool(chunks).slice();
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, size);
+}
+
+export const REGISTER_LABELS: Record<SpeakingChunk['register'], string> = {
+  singular: 'du',
+  plural: 'ihr',
+  neutral: 'du / ihr',
+};
+
+// ── Reflex (SPEAKING_LAB_SPEC §5.1) ────────────────────────────────────
+export const REFLEX_ROUND_SIZE = 8;
+/** Bu süre içinde konuşmaya başlamak hedeflenir. */
+export const REFLEX_WINDOW_MS = 3000;
+/** Bu sürede konuşma algılanmazsa deneme "zaman aşımı" sayılır. */
+export const REFLEX_TIMEOUT_MS = 8000;
+export const REFLEX_MAX_SPEAK_MS = 20000;
+export const REFLEX_CALIBRATION_MS = 600;
+
+export function pickReflexRound(
+  chunks: SpeakingChunk[],
+  size = REFLEX_ROUND_SIZE,
+  random: () => number = Math.random,
+): SpeakingChunk[] {
+  const pool = chunks.slice();
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, size);
+}
+
+const DAY_MS = 86_400_000;
+
+/** Son 7 gün ve önceki 7 günün Reflex (durum + işlev) tepki süresi medyanı (zaman aşımları hariç). */
+export function latencyTrend(
+  attempts: { startedAt: number; exerciseType: string; metrics: { latencyMs?: number }; timedOut?: boolean }[],
+  now = Date.now(),
+): { current: number | null; previous: number | null; count: number } {
+  const pick = (from: number, to: number) =>
+    attempts
+      .filter((a) => a.exerciseType.startsWith('reflex-') && !a.timedOut && a.startedAt >= from && a.startedAt < to)
+      .map((a) => a.metrics.latencyMs)
+      .filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  const cur = pick(now - 7 * DAY_MS, now + 1);
+  const prev = pick(now - 14 * DAY_MS, now - 7 * DAY_MS);
+  return { current: median(cur), previous: median(prev), count: cur.length };
+}
+
+function median(values: number[]): number | null {
+  if (!values.length) return null;
+  const s = [...values].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+}
+
+/** Saniye biçimi (TR ondalık virgül): 1840 → "1,8 sn". */
+export function formatSeconds(ms: number): string {
+  return `${(ms / 1000).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} sn`;
+}

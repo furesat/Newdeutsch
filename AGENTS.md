@@ -97,12 +97,12 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 - **Stack:** React + Vite PWA; TypeScript; npm (`package-lock.json`); Tailwind CSS utilities + repo UI primitives; Dexie/IndexedDB local data; optional Supabase backup/sync; Supabase client integration plus local multi-profile support; full user/password auth is not implemented in the documented flow; typed A1 content in `src/content/**`; runtime C1 markdown in `public/c1/modules.md` and `public/c1/reference.md`; song lyrics/translations in `public/songs/**`; Vercel target with Netlify alternative; Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Google Fonts, `vite-plugin-pwa`.
 - **Commands:** `npm install`; `npm run dev`; `npm run build` (`tsc -b && vite build`); `npm run preview`; `npm test`; `npm run test:watch`; `npm run lint` (`tsc -b`); `npm run validate:vocabulary` (`vitest run src/test/vocabulary-audit.test.ts`). No separate ESLint script in `package.json`.
-- **Structure:** `api/` Vercel serverless functions; `public/` static assets/PWA/C1/songs; `public/c1/` runtime C1 markdown; `public/songs/` MP3, lyrics, translations; `src/` React/TypeScript source; `src/components/` layout/global/UI; `src/components/ui/` primitives/markdown/TTS/tappable text; `src/content/` A1 course/dictionary/grammar/exam/songs metadata; `src/features/lesson/` lesson block renderers; `src/features/music/` lyrics/sync/glossary/music helpers; `src/lib/` SRS/IndexedDB/sync/TTS/vocabulary/cards/business helpers; `src/pages/` route pages; `src/store/` Zustand state; `src/test/` Vitest tests/setup; `src/types/` shared types; `supabase/migrations/` Supabase backup/sync migration; `AGENTS.md`; `.ai/CONTINUATION.md`.
-- **Routes:** `/ | dashboard after onboarding | app-internal`; `/onboarding | initial setup | app-internal, usually not sitemap`; `/curriculum | A1/C1 curriculum selector | app-internal`; `/module/:id | A1 module detail | dynamic app route`; `/lesson/:id | A1 lesson page | dynamic app route`; `/dictionary | structured A1/song/C1 dictionary | index decision deliberate`; `/vocabulary | saved vocabulary | noindex/user-progress`; `/review | SRS review | noindex/user-progress`; `/grammar | grammar reference | app learning route`; `/exam | exam practice | app learning route`; `/music | music library | app learning route`; `/music/:id | song study | dynamic app route, lyrics runtime-loaded`; `/c1 | C1 curriculum | app learning route`; `/c1/reference | C1 reference | app learning route, content from `public/c1/reference.md`; `/c1/module/:moduleId | C1 module | dynamic app route`; `/c1/lesson/:lessonId | C1 lesson | dynamic app route`; `/c1/test/:moduleId | C1 module test | dynamic app route`; `/profile | profile settings | noindex/user-progress`; `/settings | app settings/sync | noindex/settings`.
+- **Structure:** `api/` Vercel serverless functions (`tts.ts`, `lab-auth.ts`, `lab-feedback.ts`; `_lab.ts` shared helper, not a route); `public/` static assets/PWA/C1/songs; `public/c1/` runtime C1 markdown; `public/songs/` MP3, lyrics, translations; `src/` React/TypeScript source; `src/components/` layout/global/UI; `src/components/ui/` primitives/markdown/TTS/tappable text; `src/content/` A1 course/dictionary/grammar/exam/songs metadata; `src/content/speaking/` Speaking Lab chunks (reception scenarios + 15-function bank `functions.ts`, de/tr/en, du/ihr) + receptive Austrian/Salzburg dialect list; `src/features/lesson/` lesson block renderers; `src/features/music/` lyrics/sync/glossary/music helpers; `src/lib/` SRS/IndexedDB/sync/TTS/vocabulary/cards/business helpers; `src/pages/` route pages; `src/store/` Zustand state; `src/test/` Vitest tests/setup; `src/types/` shared types; `supabase/migrations/` Supabase backup/sync migration; `AGENTS.md`; `.ai/CONTINUATION.md`.
+- **Routes:** `/ | dashboard after onboarding | app-internal`; `/onboarding | initial setup | app-internal, usually not sitemap`; `/curriculum | A1/C1 curriculum selector | app-internal`; `/module/:id | A1 module detail | dynamic app route`; `/lesson/:id | A1 lesson page | dynamic app route`; `/dictionary | structured A1/song/C1 dictionary | index decision deliberate`; `/vocabulary | saved vocabulary | noindex/user-progress`; `/review | SRS review | noindex/user-progress`; `/grammar | grammar reference | app learning route`; `/exam | exam practice | app learning route`; `/music | music library | app learning route`; `/music/:id | song study | dynamic app route, lyrics runtime-loaded`; `/c1 | C1 curriculum | app learning route`; `/c1/reference | C1 reference | app learning route, content from `public/c1/reference.md`; `/c1/module/:moduleId | C1 module | dynamic app route`; `/c1/lesson/:lessonId | C1 lesson | dynamic app route`; `/c1/test/:moduleId | C1 module test | dynamic app route`; `/sprechen | Speaking Lab (5/15/30 dk planned sessions, Reflex latency, interrupt/turn recovery, Explain It 120/90/60 + Shadow & Rebuild with local fluency metrics + on-device recordings, Lobby Noise SNR staircase, chunk SRS, Blitz, Salzburg dialect; spec docs/SPEAKING_LAB_SPEC.md) | noindex/user-progress, not in sitemap`; `/profile | profile settings | noindex/user-progress`; `/settings | app settings/sync | noindex/settings`.
 - **SEO / sitemap:** SPA/PWA route-level dynamic metadata is limited. Base title, description, canonical, keywords, Open Graph, Twitter Card, theme, icon, and fonts live in `index.html`. PWA manifest metadata lives in `vite.config.ts` via `vite-plugin-pwa`. Canonical and OG URL point to `https://newdeutsch.vercel.app/`. Static `public/sitemap.xml` and `public/robots.txt` exist for the main public/app landing routes. No dedicated structured data, route-specific title/meta manager, multilingual/hreflang system, dynamic sitemap generator, sitemap package, or framework SEO/sitemap config found.
-- **Env:** Supabase placeholders accepted/injected by `vite.config.ts`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Server-side Azure Speech placeholders for `api/tts.ts`/Vercel: `MIC1`, `MIC2`, `REGION`, `ENDPUNKT`. Never commit real values.
+- **Env:** Supabase placeholders accepted/injected by `vite.config.ts`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Server-side Azure Speech placeholders for `api/tts.ts`/Vercel: `MIC1`, `MIC2`, `REGION`, `ENDPUNKT`. Speaking Lab AI/access (server-only, Vercel): `GEMINI_API_KEY="your-gemini-key"`, `GEMINI_MODEL="model-name-from-google-docs"` (to verify current name), `LAB_ACCESS_CODE="choose-a-passphrase"` (when set, `/api/tts` + `/api/lab-feedback` require the HttpOnly `lab_access` cookie from `/api/lab-auth`), `LAB_DAILY_AI_CALLS="60"` (best-effort per-instance cap). Never commit real values.
 - **Conventions / UI:** use existing Tailwind tokens/classes and repo UI primitives; reuse `Card`, `Button`, `EmptyState`, `PageHeader`, `SpeakButton`, tappable text, and layout patterns; keep Turkish user-facing messages; functional React components; preserve mobile-first touch and desktop right-click behavior; semantic buttons/labels and accessible aria text for icon-only controls; no new visual style unless requested; `@/` imports where consistent; no try/catch around imports; prefer small typed helpers in `src/lib/`; validate data at boundaries; avoid noisy debug logs.
-- **Business logic (must not break):** Dexie DB name `deutschweg-a1`; stores include `cards` and `kv`; progress is profile-scoped via `progress:<profileId>`; profile learning settings are scoped via `profileSettings:<profileId>` and include saved words/favorites/active level; global settings keep profiles/display/app preferences; SRS cards are active-profile namespaced; Supabase migration `supabase/migrations/0001_device_state.sql` supports legacy `device_state` plus profile-scoped `device_profile_state` backup/sync keyed by `(device_id, profile_id)`; vocabulary saving must use structured vocabulary data, not raw selected/visible text; only valid German vocabulary with non-empty Turkish translations may be saved; Turkish translations/explanations/paragraph text/grammar explanation text must not be saved as vocabulary; missing Turkish translation copy: `Bu kelime için henüz Türkçe anlam eklenmemiş.`; duplicates prevented by stable id and fallback German key; invalid legacy saved vocabulary entries filtered out of normal review/listing; SRS cards must not be created from missing German/Turkish fields; long full sentences stay out of addable vocabulary unless deliberately reviewed as fixed phrases; do not auto-split arbitrary prose into vocabulary; music lyrics load from `public/songs/lyrics.txt`; full lyrics are not embedded in source; song translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted/unquoted slug keys; C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source; Azure Speech secrets stay server-side, client calls `/api/tts` and falls back to Web Speech.
+- **Business logic (must not break):** Dexie DB name `deutschweg-a1`; stores include `cards`, `kv`, (v4) `attempts` (Speaking Lab measurements, profile-scoped, local only) and (v5) `recordings` (voice blobs, device-only, never in backup/cloud, auto-pruned 30 days / 200 MB); Speaking Lab learner model in kv `lab:<profileId>` (in local backup export, not in Supabase profile rows); progress is profile-scoped via `progress:<profileId>`; profile learning settings are scoped via `profileSettings:<profileId>` and include saved words/favorites/active level; global settings keep profiles/display/app preferences; SRS cards are active-profile namespaced; Supabase migration `supabase/migrations/0001_device_state.sql` supports legacy `device_state` plus profile-scoped `device_profile_state` backup/sync keyed by `(device_id, profile_id)`; vocabulary saving must use structured vocabulary data, not raw selected/visible text; only valid German vocabulary with non-empty Turkish translations may be saved; Turkish translations/explanations/paragraph text/grammar explanation text must not be saved as vocabulary; missing Turkish translation copy: `Bu kelime için henüz Türkçe anlam eklenmemiş.`; duplicates prevented by stable id and fallback German key; invalid legacy saved vocabulary entries filtered out of normal review/listing; SRS cards must not be created from missing German/Turkish fields; long full sentences stay out of addable vocabulary unless deliberately reviewed as fixed phrases; do not auto-split arbitrary prose into vocabulary; music lyrics load from `public/songs/lyrics.txt`; full lyrics are not embedded in source; song translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted/unquoted slug keys; C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source; Azure Speech secrets stay server-side, client calls `/api/tts` and falls back to Web Speech (Lobby Noise needs `/api/tts` audio buffers — no Web Speech fallback, shows unavailable state); Speaking Lab content addresses hotel guests with du/ihr (never Sie — user's hotel culture).
 - **Known issues / next steps:** SPA route-level SEO metadata is minimal; sitemap/robots are static and should be manually updated when public indexable routes change; existing tests may emit React Router future flag warnings and jsdom async `act(...)` warnings but suite is expected to pass; some legacy favorites may lack structured vocabulary metadata; vocabulary type metadata not fully populated across all A1/song content; Supabase sync documents anonymous device/profile-state backup behavior, auth/RLS hardening remains future work; build may report a large main-bundle chunk warning; product backlog includes manually reviewing remaining C1 prose/examples before making any addable.
 
 ## Recent Changes
@@ -119,6 +119,156 @@ vfy:
 - c: command
   r: pass|fail|skip
 ```
+
+## 2026-09-26 — Speaking Lab phase 8: Gemini feedback + access protection
+
+chg:
+- f: api/_lab.ts, api/lab-auth.ts, api/lab-feedback.ts, api/tts.ts
+  a: auth
+  n: LAB_ACCESS_CODE → HMAC HttpOnly cookie (code never stored client-side); feedback endpoint (audio base64 + task → Gemini generateContent, key in header, JSON validated, 401/400/413/429/503); /api/tts guarded when code set, cache private
+- f: src/lib/labFeedback.ts, src/lib/labAi.ts, src/lib/speaking.ts
+  a: add
+  n: shared prompt (verbatim, one main error, du/ihr, Austrian variants OK) + validator; client helpers; fix cards (moduleId speak-fix)
+- f: src/features/speaking/AiFeedback.tsx, src/features/speaking/AiAccessCard.tsx, Explain.tsx, Shadow.tsx, src/pages/Speaking.tsx
+  a: add
+  n: prompt → recast → natural alternative → fix SRS card; access code card on Lab home; hidden when server not configured
+vfy:
+- c: npm test
+  r: pass
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+
+## 2026-09-26 — Speaking Lab phase 7: Explain It + Repeat Better, Shadow & Rebuild, recordings (Dexie v5)
+
+chg:
+- f: src/features/speaking/Shadow.tsx, src/features/speaking/useTimedRecording.ts, src/content/speaking/shadowTexts.ts
+  a: add
+  n: listen (text hidden) → shadow (text shown) → 30 s rebuild (hidden, key ideas) with metrics/recording; shared recording hook used by Explain + Shadow; 6 du/ihr model texts
+- f: src/lib/db.ts, src/types/lab.ts
+  a: db
+  n: Dexie v5 adds `recordings` (id, profileId, createdAt, taskId); addRecording + pruneRecordings (30 d / 200 MB); excluded from export; deleteProfileData/resetAll cover it
+- f: src/lib/fluency.ts, src/lib/recorder.ts, src/lib/vad.ts
+  a: add
+  n: phonation ratio, ≥250 ms pauses/min, mean run, longest pause from VAD frames; MediaRecorder wrapper; meter exposes stream
+- f: src/features/speaking/Explain.tsx, src/content/speaking/explainTasks.ts
+  a: add
+  n: 8 tasks (du/ihr), 120/90/60 s rounds, frames only round 1, self-check coverage, playback, 3-round comparison; planner `explain` block (30 dk always)
+vfy:
+- c: npm test
+  r: pass
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: Chromium fake-mic Explain It (metrics + recording saved)
+  r: pass
+
+## 2026-09-26 — Speaking Lab phase 6: Lobby Noise (+ interrupt/turn recovery)
+
+chg:
+- f: src/features/speaking/Interrupt.tsx, src/content/speaking/interruptions.ts
+  a: add
+  n: user talks → TTS guest interrupts after 3.5 s → recovery latency via VAD/tap; 8 du/ihr scenarios; TTS end fallback timeout
+- f: src/lib/noise.ts, src/lib/noiseAudio.ts
+  a: add
+  n: SNR gain math, 2-down/1-up staircase + threshold, pink noise, babble mix; Web Audio mixer over /api/tts buffers (4 Azure voices, to verify)
+- f: src/content/speaking/guestLines.ts
+  a: add
+  n: 16 guest utterances (du/ihr) with TR meaning + 2 distractors + EN
+- f: src/features/speaking/LobbyNoise.tsx, src/features/speaking/SessionPlayer.tsx, src/pages/Speaking.tsx, src/lib/labPlanner.ts, src/types/lab.ts
+  a: add
+  n: listen → "Was hast du verstanden?" → 2nd listen → transcript + repair chunk; noise block in planner; noise-listening/listening skills
+vfy:
+- c: npm test
+  r: pass
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: Chromium /sprechen Lobby Noise with stubbed /api/tts WAV
+  r: pass
+
+## 2026-09-26 — Speaking Lab phase 5b/5c: function bank, session engine, learner model
+
+chg:
+- f: src/content/speaking/functions.ts, src/content/speaking/types.ts, src/content/speaking/index.ts
+  a: add
+  n: 15 speaking functions × 4 reviewed chunks (du/ihr); SPEAKING_CHUNKS combined bank
+- f: src/lib/labPlanner.ts, src/lib/labModel.ts
+  a: add
+  n: deterministic session planner (budget, weak/retrieval/new/surprise buckets, per-kind caps) + EWMA skill model
+- f: src/features/speaking/SessionPlayer.tsx, src/features/speaking/drills.tsx, src/features/speaking/Reflex.tsx, src/pages/Speaking.tsx
+  a: refactor
+  n: drills extracted (limit/onDone), session player + summary, home 5/15/30/Frei + skill profile card
+- f: src/lib/db.ts
+  a: db
+  n: loadLabModel/saveLabModel (kv lab:<profileId>); backup export/import includes attempts + lab models; deleteProfileData covers lab
+vfy:
+- c: npm test
+  r: pass
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: Chromium smoke /sprechen 15 dk plan
+  r: pass
+
+## 2026-09-26 — Speaking Lab phase 5a: local VAD + Reflex + attempts (Dexie v4)
+
+chg:
+- f: src/lib/db.ts, src/types/lab.ts
+  a: db
+  n: Dexie v4 adds `attempts` table only (no migration); addAttempt/getAttemptsSince; deleteProfileData/resetAll cover it
+- f: src/lib/vad.ts, src/lib/speaking.ts
+  a: add
+  n: energy VAD (calibrated threshold, 3-frame onset, 1.5 s silence end), mic level meter (no recording), Reflex round/latency trend
+- f: src/features/speaking/Reflex.tsx, src/pages/Speaking.tsx
+  a: add
+  n: Reflex (hidden answer, 3 s window, latency via mic or tap fallback, model repeat + SRS) + 7-day latency card
+- f: src/lib/vad.test.ts, src/lib/speaking.test.ts, src/test/speaking-page.test.tsx
+  a: test
+  n: VAD math/tracker, trend, Reflex tap flow + attempt saved
+
+vfy:
+- c: npm test
+  r: pass
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: Chromium fake-mic (synthetic WAV) Reflex onset
+  r: pass
+
+## 2026-09-26 — Sprechtrainer (personal B2→C1 speaking coach) phases 1–3
+
+chg:
+- f: docs/SPEAKING_COACH_PLAN.md
+  a: docs
+  n: research-based design (fluency/automaticity, chunks, 4/3/2, noise listening, accuracy, habits) + phases 1–8
+- f: src/content/speaking/*
+  a: add
+  n: 63 reviewed reception chunks (de/tr/en, register, focus) + 25 receptive Austrian/Salzburg items
+- f: src/lib/speaking.ts, src/lib/db.ts
+  a: add
+  n: speak cards on existing SRS/Dexie cards (moduleId 'speak'), daily new-card dose, Blitz round; getCardsForModule
+- f: src/pages/Speaking.tsx, src/App.tsx, src/pages/Dashboard.tsx
+  a: add
+  n: /sprechen route (chunk SRS with mic check, 5 s Blitz, dialect list) + dashboard entry
+- f: src/test/speaking-content.test.ts, src/lib/speaking.test.ts, src/test/speaking-page.test.tsx, src/test/smoke.test.tsx
+  a: test
+  n: content integrity, card helpers, page flows, route guard
+
+vfy:
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm test
+  r: pass
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
 
 ## 2026-07-01 — Profile-scoped cloud sync
 
