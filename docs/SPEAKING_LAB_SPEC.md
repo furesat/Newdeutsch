@@ -1,6 +1,6 @@
 # DeutschWeg Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
 
-sürüm: 1.0 · 2026-09-26 · durum: faz 5 tamam (5a VAD+Reflex+attempts · 5b işlev bankası · 5c oturum motoru v1 + ana ekran + profil); sıradaki: reflex-interrupt → faz 6 Lobby Noise
+sürüm: 1.0 · 2026-09-26 · durum: faz 5 ve 6 tamam (Reflex, işlev bankası, oturum motoru, profil, Lobby Noise); sıradaki: reflex-interrupt + Austrian Ear konuşmacı çeşitliliği → faz 7
 girdi: `docs/SPEAKING_COACH_PLAN.md` (v1 araştırma + v2 vizyon), kullanıcının ChatGPT araştırma belgesi
 okuyucu: kodu yazacak ajan. Belirsiz olan her şey `to verify` olarak işaretlidir; uydurma.
 

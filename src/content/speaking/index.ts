@@ -6,6 +6,7 @@ export * from './types';
 export { RECEPTION_CHUNKS, CHUNK_CATEGORY_LABELS } from './reception';
 export { FUNCTION_CHUNKS, FUNCTION_LABELS } from './functions';
 export { DIALECT_ITEMS } from './dialect';
+export { GUEST_LINES, type GuestLine } from './guestLines';
 
 /** Tüm konuşma kalıpları (resepsiyon senaryoları + işlev bankası). */
 export const SPEAKING_CHUNKS: SpeakingChunk[] = [...RECEPTION_CHUNKS, ...FUNCTION_CHUNKS];

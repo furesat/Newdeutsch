@@ -1,8 +1,8 @@
 // Speaking Lab veri modeli (docs/SPEAKING_LAB_SPEC.md §9). Enum değerleri İngilizce.
 
-export type LabExerciseType = 'reflex-situation' | 'reflex-function';
+export type LabExerciseType = 'reflex-situation' | 'reflex-function' | 'noise-sentence';
 
-export type LabMetricId = 'latencyMs';
+export type LabMetricId = 'latencyMs' | 'snrDb';
 
 /** Tek bir egzersiz denemesi — ham ölçüm; türetilmiş puanlar bundan hesaplanır. */
 export interface LabAttempt {
@@ -18,4 +18,6 @@ export interface LabAttempt {
   /** Pencere içinde konuşma algılanmadı. */
   timedOut?: boolean;
   selfRating?: 'again' | 'hard' | 'good' | 'easy';
+  /** Anlama görevlerinde ilk cevap doğru mu. */
+  correct?: boolean;
 }

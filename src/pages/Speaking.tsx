@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react';
-import { Ear, Gauge, Repeat, Timer, Zap } from 'lucide-react';
+import { Ear, Gauge, Headphones, Repeat, Timer, Zap } from 'lucide-react';
 import { DIALECT_ITEMS, SPEAKING_CHUNKS } from '@/content/speaking';
-import { getAttemptsSince, getCardsForModule, loadLabModel } from '@/lib/db';
+import { getAttemptsSince, getCardsForModule, loadLabModel, saveLabModel } from '@/lib/db';
 import { isDue } from '@/lib/srs';
 import { BLITZ_ROUND_SIZE, BLITZ_SECONDS, formatSeconds, latencyTrend, pickNewChunks } from '@/lib/speaking';
-import { planSession, type PlanBlock, type SessionMinutes } from '@/lib/labPlanner';
+import { applyBlockResult, planSession, type BlockResult, type PlanBlock, type SessionMinutes } from '@/lib/labPlanner';
 import { SKILL_IDS, SKILL_LABELS, type LearnerModel } from '@/lib/labModel';
 import { ReflexSession } from '@/features/speaking/Reflex';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from '@/features/speaking/drills';
 import { SessionPlayer } from '@/features/speaking/SessionPlayer';
+import { LobbyNoiseSession } from '@/features/speaking/LobbyNoise';
 import { PageHeader } from '@/components/Layout';
 import { Card } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
-type Mode = 'home' | 'session' | 'reflex' | 'chunks' | 'blitz' | 'dialect';
+type Mode = 'home' | 'session' | 'reflex' | 'noise' | 'chunks' | 'blitz' | 'dialect';
 
 const DURATIONS: SessionMinutes[] = [5, 15, 30];
 
@@ -40,6 +41,18 @@ export default function Speaking() {
 
   if (mode === 'session') return <SessionPlayer plan={plan} onExit={back} />;
   if (mode === 'reflex') return <ReflexSession header={<SubHeader title="Reflex" onBack={back} />} />;
+  if (mode === 'noise')
+    return (
+      <LobbyNoiseSession
+        header={<SubHeader title="Lobby Noise" onBack={back} />}
+        onDone={(r: BlockResult) => {
+          void loadLabModel()
+            .then((m) => saveLabModel(applyBlockResult(m, r)))
+            .catch(() => {})
+            .finally(back);
+        }}
+      />
+    );
   if (mode === 'chunks') return <ChunkSession onBack={back} />;
   if (mode === 'blitz') return <BlitzSession onBack={back} />;
   if (mode === 'dialect') return <DialectList onBack={back} />;
@@ -88,6 +101,12 @@ export default function Speaking() {
         onClick={() => setMode('reflex')}
       />
       <ModeCard
+        icon={<Headphones size={22} />}
+        title="Lobby Noise"
+        desc="Resepsiyon uğultusunda misafiri anla. Gürültü seviyene göre ayarlanır."
+        onClick={() => setMode('noise')}
+      />
+      <ModeCard
         icon={<Repeat size={22} />}
         title="Kalıp tekrarı"
         desc="Durumu gör, Almanca kalıbı sesli söyle, kontrol et."
@@ -105,7 +124,7 @@ export default function Speaking() {
         desc={`${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`}
         onClick={() => setMode('dialect')}
       />
-      <p className="px-1 text-xs text-muted">Sırada: gürültüde dinleme, resepsiyon rol oyunu ve karmaşık konu anlatımı.</p>
+      <p className="px-1 text-xs text-muted">Sırada: söz kesme turu, karmaşık konu anlatımı (Explain It) ve AI ile canlı konuşma.</p>
     </div>
   );
 }

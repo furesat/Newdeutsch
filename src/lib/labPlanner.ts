@@ -1,6 +1,7 @@
 // Oturum motoru v1 (SPEAKING_LAB_SPEC §3): bütçeye göre yerel egzersiz blokları seçer.
 // Saf ve deterministik (random enjekte edilir) — testlenebilir.
 import type { SrsRating } from './srs';
+import { thresholdToScore } from './noise';
 import {
   RATING_SCORES,
   latencyToScore,
@@ -9,7 +10,7 @@ import {
   type SkillId,
 } from './labModel';
 
-export type BlockKind = 'reflex-situation' | 'reflex-function' | 'chunk-srs' | 'chunk-blitz' | 'ear';
+export type BlockKind = 'reflex-situation' | 'reflex-function' | 'chunk-srs' | 'chunk-blitz' | 'ear' | 'noise';
 
 export interface PlanBlock {
   kind: BlockKind;
@@ -25,6 +26,7 @@ export const BLOCK_SPECS: Record<BlockKind, { count: number; estSeconds: number;
   'chunk-srs': { count: 6, estSeconds: 120, skill: 'lexical-access', maxPerSession: 1 },
   'chunk-blitz': { count: 6, estSeconds: 60, skill: 'spontaneous-fluency', maxPerSession: 3 },
   ear: { count: 5, estSeconds: 60, skill: 'austrian-variation', maxPerSession: 2 },
+  noise: { count: 8, estSeconds: 150, skill: 'noise-listening', maxPerSession: 1 },
 };
 
 /** Kova payları (başlangıç; ileride adaptif). */
@@ -83,7 +85,7 @@ export function planSession(
     else if (bucket === 'retrieval') preferred = opts.dueCount > 0 ? ['chunk-srs', 'reflex-situation'] : ['reflex-situation'];
     else if (bucket === 'new') preferred = ['reflex-function', 'reflex-situation'];
     else {
-      const surprise: BlockKind[] = ['ear', 'reflex-situation', 'chunk-blitz'];
+      const surprise: BlockKind[] = ['ear', 'noise', 'reflex-situation', 'chunk-blitz'];
       preferred = [surprise[Math.floor(random() * surprise.length) % surprise.length]];
     }
     const choice = [...preferred, ...byWeakness].find(canUse);
@@ -101,6 +103,8 @@ export interface BlockResult {
   ratings?: SrsRating[];
   knew?: number;
   total?: number;
+  /** Lobby Noise: merdiven eşiği (dB SNR, düşük = iyi). */
+  thresholdDb?: number;
 }
 
 /** Blok sonucunu beceri gözlemlerine çevirip modele işler. */
@@ -116,6 +120,9 @@ export function applyBlockResult(model: LearnerModel, r: BlockResult, now = Date
     }
   } else if (r.kind === 'chunk-srs' && r.ratings?.length) {
     obs.push(['lexical-access', r.ratings.reduce((a, x) => a + RATING_SCORES[x], 0) / r.ratings.length]);
+  } else if (r.kind === 'noise' && r.total) {
+    if (typeof r.thresholdDb === 'number') obs.push(['noise-listening', thresholdToScore(r.thresholdDb)]);
+    obs.push(['listening', ((r.knew ?? 0) / r.total) * 100]);
   } else if (r.kind === 'chunk-blitz' && r.total) {
     obs.push(['spontaneous-fluency', ((r.knew ?? 0) / r.total) * 100]);
   }

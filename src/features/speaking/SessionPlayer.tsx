@@ -7,6 +7,7 @@ import { applyBlockResult, type BlockKind, type BlockResult, type PlanBlock } fr
 import { formatSeconds } from '@/lib/speaking';
 import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { ReflexSession } from './Reflex';
+import { LobbyNoiseSession } from './LobbyNoise';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from './drills';
 
 export const BLOCK_LABELS: Record<BlockKind, { title: string; desc: string }> = {
@@ -15,6 +16,7 @@ export const BLOCK_LABELS: Record<BlockKind, { title: string; desc: string }> = 
   'chunk-srs': { title: 'Kalıp tekrarı', desc: 'Vadesi gelen kalıpları sesli söyle.' },
   'chunk-blitz': { title: 'Blitz', desc: 'Türkçeyi gör, 5 saniyede Almancasını söyle.' },
   ear: { title: 'Salzburg kulağı', desc: 'Avusturya/lehçe ifadelerini tanı.' },
+  noise: { title: 'Lobby Noise', desc: 'Resepsiyon uğultusunda misafiri anla.' },
 };
 
 export function SessionPlayer({ plan, onExit }: { plan: PlanBlock[]; onExit: () => void }) {
@@ -83,12 +85,15 @@ export function SessionPlayer({ plan, onExit }: { plan: PlanBlock[]; onExit: () 
       return <BlitzSession key={idx} onBack={onExit} limit={block.count} onDone={blockDone} />;
     case 'ear':
       return <DialectList key={idx} onBack={onExit} limit={block.count} onDone={blockDone} />;
+    case 'noise':
+      return <LobbyNoiseSession key={idx} header={header} count={block.count} onDone={blockDone} />;
   }
 }
 
 function SessionSummary({ results, onExit }: { results: BlockResult[]; onExit: () => void }) {
   const latencies = results.flatMap((r) => r.latencies ?? []).sort((a, b) => a - b);
   const median = latencies.length ? latencies[Math.floor(latencies.length / 2)] : null;
+  const noise = results.find((r) => r.kind === 'noise' && typeof r.thresholdDb === 'number');
   const blitz = results.filter((r) => r.kind === 'chunk-blitz');
   const knew = blitz.reduce((a, r) => a + (r.knew ?? 0), 0);
   const total = blitz.reduce((a, r) => a + (r.total ?? 0), 0);
@@ -107,6 +112,7 @@ function SessionSummary({ results, onExit }: { results: BlockResult[]; onExit: (
             </li>
           )}
           {cards > 0 && <li>{cards} kalıp tekrar edildi</li>}
+          {noise && <li>Gürültü eşiği: {noise.thresholdDb!.toLocaleString('tr-TR')} dB</li>}
         </ul>
         <p className="text-xs text-muted">Kısa gün de sayılır. Yarın aynı saatte görüşürüz.</p>
         <Button full onClick={onExit}>
