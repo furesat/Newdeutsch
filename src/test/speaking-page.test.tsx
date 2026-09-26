@@ -2,8 +2,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { DIALECT_ITEMS } from '@/content/speaking';
+import { defaultLearnerModel } from '@/lib/labModel';
 
-const store = vi.hoisted(() => ({ cards: [] as Array<Record<string, unknown>>, attempts: [] as Array<Record<string, unknown>> }));
+const store = vi.hoisted(() => ({
+  cards: [] as Array<Record<string, unknown>>,
+  attempts: [] as Array<Record<string, unknown>>,
+  model: undefined as unknown,
+}));
 
 vi.mock('@/lib/db', () => ({
   getCardsForModule: vi.fn(async () => store.cards),
@@ -15,6 +20,10 @@ vi.mock('@/lib/db', () => ({
     store.attempts.push(a);
   }),
   getAttemptsSince: vi.fn(async () => store.attempts),
+  loadLabModel: vi.fn(async () => store.model),
+  saveLabModel: vi.fn(async (m: unknown) => {
+    store.model = m;
+  }),
 }));
 vi.mock('@/lib/sync', () => ({ triggerSync: vi.fn() }));
 vi.mock('@/lib/tts', () => ({
@@ -48,7 +57,8 @@ describe('Sprechtrainer sayfası', () => {
     renderPage();
     expect(await screen.findByText('Henüz ölçüm yok — Reflex ile başla.')).toBeInTheDocument();
     expect(screen.getByText('Reflex')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Sprechtrainer' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Speaking Lab' })).toBeInTheDocument();
+    for (const t of ['5 dk', '15 dk', '30 dk', 'Frei']) expect(screen.getByRole('button', { name: t })).toBeInTheDocument();
     expect(screen.getByText('Kalıp tekrarı')).toBeInTheDocument();
     expect(screen.getByText('Blitz')).toBeInTheDocument();
     expect(screen.getByText('Salzburg kulağı')).toBeInTheDocument();
@@ -120,5 +130,24 @@ describe('Sprechtrainer sayfası', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Kolay' }));
     await waitFor(() => expect(store.attempts).toHaveLength(1));
     expect(store.attempts[0]).toMatchObject({ exerciseType: 'reflex-function', contentId: shown!.id });
+  });
+
+  it('5 dk oturumu plan üretir, Blitz ile ısınır ve blok sonunda profili günceller', async () => {
+    store.cards = [];
+    store.model = defaultLearnerModel();
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: '5 dk' }));
+    expect(await screen.findByText('Bugünkü oturum')).toBeInTheDocument();
+    expect(screen.getAllByText('Blitz').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Başla' }));
+    for (let i = 0; i < 6; i++) {
+      fireEvent.click(screen.getByRole('button', { name: 'Cevabı göster' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Söyledim' }));
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Devam' }));
+    await waitFor(() =>
+      expect((store.model as ReturnType<typeof defaultLearnerModel>).skills['spontaneous-fluency'].confidence).toBeGreaterThan(0),
+    );
+    expect(await screen.findByText(/Blok 2 \//)).toBeInTheDocument();
   });
 });

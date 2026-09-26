@@ -1,0 +1,124 @@
+// Oturum motoru v1 (SPEAKING_LAB_SPEC §3): bütçeye göre yerel egzersiz blokları seçer.
+// Saf ve deterministik (random enjekte edilir) — testlenebilir.
+import type { SrsRating } from './srs';
+import {
+  RATING_SCORES,
+  latencyToScore,
+  observeSkill,
+  type LearnerModel,
+  type SkillId,
+} from './labModel';
+
+export type BlockKind = 'reflex-situation' | 'reflex-function' | 'chunk-srs' | 'chunk-blitz' | 'ear';
+
+export interface PlanBlock {
+  kind: BlockKind;
+  count: number;
+  estSeconds: number;
+}
+
+export type SessionMinutes = 5 | 15 | 30;
+
+export const BLOCK_SPECS: Record<BlockKind, { count: number; estSeconds: number; skill: SkillId; maxPerSession: number }> = {
+  'reflex-situation': { count: 4, estSeconds: 90, skill: 'professional-interaction', maxPerSession: 3 },
+  'reflex-function': { count: 4, estSeconds: 90, skill: 'lexical-access', maxPerSession: 3 },
+  'chunk-srs': { count: 6, estSeconds: 120, skill: 'lexical-access', maxPerSession: 1 },
+  'chunk-blitz': { count: 6, estSeconds: 60, skill: 'spontaneous-fluency', maxPerSession: 3 },
+  ear: { count: 5, estSeconds: 60, skill: 'austrian-variation', maxPerSession: 2 },
+};
+
+/** Kova payları (başlangıç; ileride adaptif). */
+export const LAB_WEIGHTS = { weak: 0.5, retrieval: 0.25, new: 0.15, surprise: 0.1 } as const;
+type Bucket = keyof typeof LAB_WEIGHTS;
+
+const KINDS = Object.keys(BLOCK_SPECS) as BlockKind[];
+const MIN_BLOCK_SECONDS = Math.min(...KINDS.map((k) => BLOCK_SPECS[k].estSeconds));
+
+function pickBucket(random: () => number): Bucket {
+  let r = random();
+  for (const b of Object.keys(LAB_WEIGHTS) as Bucket[]) {
+    r -= LAB_WEIGHTS[b];
+    if (r < 0) return b;
+  }
+  return 'weak';
+}
+
+export function planSession(
+  minutes: SessionMinutes,
+  model: LearnerModel,
+  opts: { dueCount: number },
+  random: () => number = Math.random,
+): PlanBlock[] {
+  let remaining = minutes * 60;
+  const plan: PlanBlock[] = [];
+  const used: Partial<Record<BlockKind, number>> = {};
+
+  const canUse = (k: BlockKind) => {
+    const spec = BLOCK_SPECS[k];
+    if ((used[k] ?? 0) >= spec.maxPerSession) return false;
+    if (spec.estSeconds > remaining) return false;
+    if (k === 'chunk-srs' && opts.dueCount <= 0 && plan.length > 0) return false;
+    // Aynı modül üst üste en fazla 2 kez.
+    const n = plan.length;
+    if (n >= 2 && plan[n - 1].kind === k && plan[n - 2].kind === k) return false;
+    return true;
+  };
+  const push = (k: BlockKind) => {
+    const spec = BLOCK_SPECS[k];
+    plan.push({ kind: k, count: spec.count, estSeconds: spec.estSeconds });
+    used[k] = (used[k] ?? 0) + 1;
+    remaining -= spec.estSeconds;
+  };
+  const weakness = (k: BlockKind) => 100 - model.skills[BLOCK_SPECS[k].skill].score;
+  const byWeakness = [...KINDS].sort((a, b) => weakness(b) - weakness(a));
+
+  // Isınma: kısa ve tanıdık blok.
+  push(minutes === 5 || opts.dueCount <= 0 ? 'chunk-blitz' : 'chunk-srs');
+
+  let guard = 0;
+  while (remaining >= MIN_BLOCK_SECONDS && guard++ < 50) {
+    const bucket = pickBucket(random);
+    let preferred: BlockKind[];
+    if (bucket === 'weak') preferred = byWeakness;
+    else if (bucket === 'retrieval') preferred = opts.dueCount > 0 ? ['chunk-srs', 'reflex-situation'] : ['reflex-situation'];
+    else if (bucket === 'new') preferred = ['reflex-function', 'reflex-situation'];
+    else {
+      const surprise: BlockKind[] = ['ear', 'reflex-situation', 'chunk-blitz'];
+      preferred = [surprise[Math.floor(random() * surprise.length) % surprise.length]];
+    }
+    const choice = [...preferred, ...byWeakness].find(canUse);
+    if (!choice) break;
+    push(choice);
+  }
+  return plan;
+}
+
+export interface BlockResult {
+  kind: BlockKind;
+  /** Reflex: ölçülen tepki süreleri (zaman aşımı hariç). */
+  latencies?: number[];
+  timeouts?: number;
+  ratings?: SrsRating[];
+  knew?: number;
+  total?: number;
+}
+
+/** Blok sonucunu beceri gözlemlerine çevirip modele işler. */
+export function applyBlockResult(model: LearnerModel, r: BlockResult, now = Date.now()): LearnerModel {
+  let m = model;
+  const obs: [SkillId, number][] = [];
+  if (r.kind === 'reflex-situation' || r.kind === 'reflex-function') {
+    const scores = [...(r.latencies ?? []).map(latencyToScore), ...Array(r.timeouts ?? 0).fill(0)];
+    if (scores.length) {
+      const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+      obs.push([BLOCK_SPECS[r.kind].skill, avg]);
+      if (r.kind === 'reflex-situation') obs.push(['spontaneous-fluency', avg]);
+    }
+  } else if (r.kind === 'chunk-srs' && r.ratings?.length) {
+    obs.push(['lexical-access', r.ratings.reduce((a, x) => a + RATING_SCORES[x], 0) / r.ratings.length]);
+  } else if (r.kind === 'chunk-blitz' && r.total) {
+    obs.push(['spontaneous-fluency', ((r.knew ?? 0) / r.total) * 100]);
+  }
+  for (const [skill, v] of obs) m = observeSkill(m, skill, v, now);
+  return m;
+}

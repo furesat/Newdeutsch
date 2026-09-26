@@ -142,8 +142,8 @@ export default function Dashboard() {
             <Mic size={20} />
           </div>
           <div className="flex-1">
-            <p className="font-bold">Sprechtrainer</p>
-            <p className="text-xs text-muted">Resepsiyon kalıpları · Blitz · Salzburg kulağı</p>
+            <p className="font-bold">Speaking Lab</p>
+            <p className="text-xs text-muted">5 / 15 / 30 dk oturum · Reflex · kalıplar · Blitz</p>
           </div>
           <ArrowRight size={18} className="text-muted" />
         </Card>

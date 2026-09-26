@@ -5,27 +5,33 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Speaking Lab faz 5b: 15 konuşma işlevi × 4 = 60 elle yazılmış kalıp (du/ihr, DE/TR/EN, focus) + Reflex işlev turu (reflex-function) + tüm banka SPEAKING_CHUNKS ile kalıp tekrarı/Blitz'e bağlandı."
+last: "Speaking Lab faz 5c: /sprechen ana ekranı 5/15/30/Frei + oturum motoru v1 (labPlanner) + oturum oynatıcı + kişisel beceri profili (labModel, kv lab:<profileId>) + yedeklemeye attempts/lab eklendi. Faz 5 tamam."
 
 chg:
-- f: src/content/speaking/types.ts
-  a: edit
-  n: ChunkFunction (15 İngilizce enum) + SpeakingChunk.fn?
-- f: src/content/speaking/functions.ts
+- f: src/lib/labPlanner.ts
   a: add
-  n: FUNCTION_LABELS (de/tr) + FUNCTION_CHUNKS (id fn-<fn>-NN, mevcut category değerleri)
-- f: src/content/speaking/index.ts
-  a: edit
-  n: SPEAKING_CHUNKS = RECEPTION_CHUNKS + FUNCTION_CHUNKS
+  n: planSession(minutes, model, {dueCount}, random): ısınma (5 dk/kalıp yoksa Blitz, yoksa chunk-srs), LAB_WEIGHTS kovaları, BLOCK_SPECS (count/estSeconds/skill/maxPerSession), üst üste ≤2; applyBlockResult → beceri gözlemi
+- f: src/lib/labModel.ts
+  a: add
+  n: SkillId (8), SKILL_LABELS TR, default 50/0, normalize (sınır doğrulama), observeSkill EWMA α .3/.1, latencyToScore (3000→0, 800→100), RATING_SCORES
+- f: src/features/speaking/drills.tsx
+  a: add
+  n: ChunkSession/BlitzSession/DialectList/SayCheck/SubHeader Speaking.tsx'ten taşındı; limit + onDone(BlockResult)
 - f: src/features/speaking/Reflex.tsx
   a: edit
-  n: ReflexVariant situation|function; kurulumda iki başlat düğmesi; işlev turunda büyük DE işlev adı + TR + durum; attempt exerciseType reflex-function
-- f: src/pages/Speaking.tsx, src/lib/speaking.ts, src/types/lab.ts
+  n: variant/count/onDone props (oturumda sabit tur türü)
+- f: src/features/speaking/SessionPlayer.tsx
+  a: add
+  n: blok giriş kartı → blok → profil güncelle (loadLabModel/saveLabModel) → özet
+- f: src/pages/Speaking.tsx, src/pages/Dashboard.tsx
   a: edit
-  n: kalıp tekrarı/Blitz tüm bankayı kullanır; latencyTrend tüm reflex-* türleri; LabExerciseType genişledi
-- f: src/test/speaking-content.test.ts, src/test/speaking-page.test.tsx
+  n: başlık Speaking Lab; süre düğmeleri; hazır kart = vadesi gelen + bugünkü yeni; FocusCard (ölçülmüş beceriler + odak); Dashboard kart metni
+- f: src/lib/db.ts
+  a: db
+  n: loadLabModel/saveLabModel; BackupBundle.attempts/labByProfile (opsiyonel, eski yedeklerle uyumlu); deleteProfileData lab: siler
+- f: src/lib/labPlanner.test.ts, src/test/speaking-page.test.tsx
   a: test
-  n: 15 işlev ≥4 kalıp, id/işlev uyumu, tüm bankada benzersizlik + du/ihr (du-emir kipi dahil), işlev turu akışı
+  n: bütçe/ısınma/zayıf beceri/sınırlar, EWMA, normalize, 5 dk oturum uçtan uca
 
 vfy:
 - c: npm run validate:vocabulary
@@ -36,23 +42,26 @@ vfy:
   r: pass
 - c: npm run build
   r: pass
+- c: Chromium smoke /sprechen (ana ekran + 15 dk plan)
+  r: pass
 - c: git diff --check
   r: pass
 
 seo: değişmedi; /sprechen kişisel → sitemap dışı
-map: updated (content/speaking)
+map: updated (labPlanner/labModel, features/speaking)
 next:
-- "devam" → faz 5c (SPEAKING_LAB_SPEC §2.1, §3, §9): /sprechen ana ekranı 5/15/30/Frei + oturum motoru v1 (src/lib/labPlanner.ts: LAB_WEIGHTS, bütçe, kovalar %50/%25/%15/%10, deterministik random; yalnızca yerel egzersizler reflex-situation/reflex-function/chunk-srs/chunk-blitz/ear) + oturum oynatıcı (sırayla mevcut bileşenleri çalıştır, özet) + LearnerModel temel (kv `lab:<profileId>`, EWMA skill güncelleme) + exportData'ya attempts
-- sonra reflex-interrupt (TTS söz kesme + turn recovery) → faz 6 Lobby Noise
+- "devam" → reflex-interrupt (TTS misafir cümlesi ortasında kesilir → turn recovery latency) küçük adım; ardından faz 6 Lobby Noise (SPEAKING_LAB_SPEC §5.2: Azure /api/tts buffer + Web Audio gürültü, SNR saf fonksiyon, 2-down/1-up merdiven, "Was hast du verstanden?" → 2. dinleme → transcript; Azure yoksa boş durum)
+- sonra faz 7 (Explain/Repeat Better/Shadow + kayıt), faz 8 (Gemini altyapısı + erişim kodu + kota)
 - açık (to verify): SPEAKING_LAB_SPEC §16; gerçek telefonda mikrofon eşiği
 
 risk:
 - Enerji VAD gerçek cihazda doğrulanmadı
-- Speak kartları genel /review havuzunda da görünür (bilinçli); yeni banka ile havuz 123 kalıba çıktı ama günlük doz 8 ile sınırlı
+- Supabase legacy fallback yolu (device_state) tüm bundle'ı yazar → attempts de gider; profil tablosu yolu bunları içermez (lab modeli buluta senkron değil)
+- 15 dk planı ~11 kısa blok üretir; kullanıcı geri bildirimine göre blok boyları ayarlanabilir
 
 audit_first:
 - AGENTS.md, .ai/CONTINUATION.md, docs/SPEAKING_LAB_SPEC.md
-- src/pages/Speaking.tsx, src/features/speaking/Reflex.tsx, src/lib/speaking.ts, src/content/speaking/*, src/lib/db.ts
+- src/pages/Speaking.tsx, src/features/speaking/*, src/lib/labPlanner.ts, src/lib/labModel.ts, src/lib/speaking.ts, src/lib/db.ts
 
 avoid:
 - kalıplarda/AI personalarında Sie kullanma (otel: herkese du/ihr)

@@ -23,6 +23,7 @@ import {
   pickReflexRound,
   speakCardId,
 } from '@/lib/speaking';
+import type { BlockResult } from '@/lib/labPlanner';
 import { MicLevelMeter, OnsetTracker, calibrateThreshold, micSupported } from '@/lib/vad';
 import { Button, Card, Chip, ProgressBar } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
@@ -50,11 +51,22 @@ const RATINGS: { key: SrsRating; label: string; cls: string }[] = [
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
-export function ReflexSession({ header }: { header: React.ReactNode }) {
+export function ReflexSession({
+  header,
+  variant: fixedVariant,
+  count,
+  onDone,
+}: {
+  header: React.ReactNode;
+  /** Oturumda tur türü sabitlenir; menüden açılınca kullanıcı seçer. */
+  variant?: ReflexVariant;
+  count?: number;
+  onDone?: (r: BlockResult) => void;
+}) {
   const addXp = useStore((s) => s.addXp);
   const markActive = useStore((s) => s.markActiveToday);
-  const [variant, setVariant] = useState<ReflexVariant>('situation');
-  const [round, setRound] = useState(() => pickReflexRound(RECEPTION_CHUNKS));
+  const [variant, setVariant] = useState<ReflexVariant>(fixedVariant ?? 'situation');
+  const [round, setRound] = useState(() => pickReflexRound(poolFor(fixedVariant ?? 'situation'), count));
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState<Phase>('setup');
   const [useMic, setUseMic] = useState(false);
@@ -142,7 +154,7 @@ export function ReflexSession({ header }: { header: React.ReactNode }) {
 
   async function start(v: ReflexVariant) {
     setVariant(v);
-    setRound(pickReflexRound(poolFor(v)));
+    setRound(pickReflexRound(poolFor(v), count));
     let mic = false;
     if (micSupported()) {
       try {
@@ -219,12 +231,16 @@ export function ReflexSession({ header }: { header: React.ReactNode }) {
             Mikrofon yalnızca ses seviyesini ölçer; kayıt yapılmaz, hiçbir yere gönderilmez.
           </p>
         </Card>
-        <Button full size="lg" onClick={() => void start('situation')}>
-          <Mic size={18} className="mr-2" /> Başla: resepsiyon durumları
-        </Button>
-        <Button full size="lg" variant="secondary" onClick={() => void start('function')}>
-          <Mic size={18} className="mr-2" /> Başla: konuşma işlevleri
-        </Button>
+        {fixedVariant !== 'function' && (
+          <Button full size="lg" onClick={() => void start('situation')}>
+            <Mic size={18} className="mr-2" /> Başla: resepsiyon durumları
+          </Button>
+        )}
+        {fixedVariant !== 'situation' && (
+          <Button full size="lg" variant={fixedVariant ? 'primary' : 'secondary'} onClick={() => void start('function')}>
+            <Mic size={18} className="mr-2" /> Başla: konuşma işlevleri
+          </Button>
+        )}
       </div>
     );
   }
@@ -254,9 +270,24 @@ export function ReflexSession({ header }: { header: React.ReactNode }) {
             ))}
           </ul>
           {!useMic && <p className="text-xs text-muted">Süreler dokunmayla ölçüldü (mikrofon kullanılamadı).</p>}
-          <Button full onClick={restart}>
-            Yeni tur
-          </Button>
+          {onDone ? (
+            <Button
+              full
+              onClick={() =>
+                onDone({
+                  kind: variant === 'function' ? 'reflex-function' : 'reflex-situation',
+                  latencies: measured,
+                  timeouts: results.length - measured.length,
+                })
+              }
+            >
+              Devam
+            </Button>
+          ) : (
+            <Button full onClick={restart}>
+              Yeni tur
+            </Button>
+          )}
         </Card>
       </div>
     );

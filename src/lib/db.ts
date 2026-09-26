@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { SrsCard, Progress, Settings, ProfileLearningSettings } from '@/types/progress';
 import type { LabAttempt } from '@/types/lab';
+import { normalizeLearnerModel, type LearnerModel } from './labModel';
 import { defaultProgress, defaultSettings, defaultProfileLearningSettings, DEFAULT_PROFILE_ID } from '@/types/progress';
 
 interface KV {
@@ -190,6 +191,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.kv.delete(profileSettingsKey(profileId)),
     db.cards.where('profileId').equals(profileId).delete(),
     db.attempts.where('profileId').equals(profileId).delete(),
+    db.kv.delete(`lab:${profileId}`),
   ]);
 }
 
@@ -214,6 +216,15 @@ export async function getAttemptsSince(since: number): Promise<LabAttempt[]> {
     .toArray();
 }
 
+export async function loadLabModel(profileId: string = activeProfileId): Promise<LearnerModel> {
+  const row = await db.kv.get(`lab:${profileId}`);
+  return normalizeLearnerModel(row?.value);
+}
+
+export async function saveLabModel(model: LearnerModel, profileId: string = activeProfileId): Promise<void> {
+  await db.kv.put({ key: `lab:${profileId}`, value: model });
+}
+
 // ── Backup / restore (v2: çoklu profil) ───────────────────────────────
 export interface BackupBundle {
   app: 'deutschweg-a1';
@@ -224,15 +235,22 @@ export interface BackupBundle {
   profileSettingsByProfile?: Record<string, ProfileLearningSettings>; // v3
   settings: Settings;
   cards: SrsCard[];
+  /** Speaking Lab (opsiyonel; eski yedeklerde yok). */
+  attempts?: LabAttempt[];
+  labByProfile?: Record<string, LearnerModel>;
 }
 
 export async function exportData(): Promise<BackupBundle> {
-  const [settings, cards, progressRows, profileSettingsRows] = await Promise.all([
+  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows] = await Promise.all([
     loadSettings(),
     db.cards.toArray(),
     db.kv.where('key').startsWith('progress:').toArray(),
     db.kv.where('key').startsWith('profileSettings:').toArray(),
+    db.attempts.toArray(),
+    db.kv.where('key').startsWith('lab:').toArray(),
   ]);
+  const labByProfile: Record<string, LearnerModel> = {};
+  for (const row of labRows) labByProfile[row.key.slice('lab:'.length)] = normalizeLearnerModel(row.value);
   const progressByProfile: Record<string, Progress> = {};
   for (const row of progressRows) {
     const id = row.key.slice('progress:'.length);
@@ -257,6 +275,8 @@ export async function exportData(): Promise<BackupBundle> {
     profileSettingsByProfile,
     settings,
     cards,
+    attempts,
+    labByProfile,
   };
 }
 
@@ -278,7 +298,16 @@ export async function importData(bundle: BackupBundle): Promise<void> {
   } else if (bundle.settings) {
     tasks.push(db.kv.put({ key: profileSettingsKey(bundle.settings.activeProfileId ?? DEFAULT_PROFILE_ID), value: pickProfileLearningSettings(bundle.settings) }));
   }
+  if (bundle.labByProfile) {
+    for (const [id, model] of Object.entries(bundle.labByProfile)) {
+      tasks.push(db.kv.put({ key: `lab:${id}`, value: normalizeLearnerModel(model) }));
+    }
+  }
   await Promise.all(tasks);
+  if (Array.isArray(bundle.attempts)) {
+    await db.attempts.clear();
+    await db.attempts.bulkPut(bundle.attempts.filter((a) => a && typeof a.id === 'string' && typeof a.profileId === 'string'));
+  }
   await db.cards.clear();
   if (bundle.cards?.length) {
     await db.cards.bulkPut(
