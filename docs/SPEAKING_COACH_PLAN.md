@@ -1,0 +1,146 @@
+# Sprechtrainer — Kişisel B2→C1 Konuşma Akıcılığı Planı
+
+durum: faz 1 (tasarım) · kod değişikliği yok · uygulama fazları aşağıda
+
+## 1. Öğrenci profili (kullanıcının kendi anlatımından)
+
+- ~6 yıl Almanya, ~1,5 yıl Kıbrıs (Almanca pratiği azaldı), şimdi Avusturya.
+- Üniversiteyi bıraktı; ~6 aydır Avusturya'da **çocuk/aile otelinde resepsiyonda** çalışıyor.
+- **Anlama iyi** (ara sıra boşluklar). **Konuşma zayıf halka:** kelimeleri bağlayamıyor,
+  cümleye geç başlıyor, "kafa fazla düşünüyor".
+- Hedef: B2 → C1 konuşma. Kullanım: **akşam evde, telefonda, 15–30 dk**, istediği yerden
+  hem alıştırma hem araştırma (sözlük/referans).
+
+## 2. Teşhis — sorun bilgi değil, otomatiklik
+
+| Gözlem | Araştırma karşılığı | Sonuç |
+|---|---|---|
+| Anlıyor ama üretemiyor | Anlama ile üretim ayrı beceriler; üretim ayrıca pratik ister (Swain, *Output Hypothesis*, 1985/1995) | Dinlemek/okumak tek başına yetmez; her oturum **sesli üretim** içermeli |
+| "Düşünüyorum, sonra konuşuyorum" | Levelt'in konuşma üretim modeli (1989): kavramlaştırma → **formülasyon** (kelime erişimi + dil bilgisi kodlama) → artikülasyon. L2'de formülasyon otomatik değil, dikkat tüketir (Kormos, 2006; Segalowitz, 2010) | Hedef: formülasyon yükünü azaltmak |
+| Kural biliyor, akışta uygulayamıyor | Beceri edinimi kuramı: bildirimsel bilgi → prosedürel → otomatik; yalnızca **aynı işin tekrarlı, anlamlı pratiği** ile (Anderson ACT-R; DeKeyser, 2007) | Az konu, çok tekrar |
+| Kelimeleri "bağlayamıyor" | Akıcı konuşucular hazır **kalıp/chunk** kullanır; kalıplar tek birim olarak geri çağrılır (Pawley & Syder, 1983; Wray, 2002; Boers ve ark., 2006) | Kelime değil **kalıp** öğret: "Darf ich kurz …", "Da muss ich kurz nachschauen, …" |
+| İş yerinde hata korkusu | Yabancı dil kaygısı işleyen belleği tüketir (Horwitz ve ark., 1986; MacIntyre & Gardner, 1994); aşırı "monitor" kullanımı akıcılığı düşürür (Krashen) | Güvenli ortamda, düşük riskli, zaman baskılı prova; hatayı cezalandırma |
+| Uzun ara sonrası unutma | Aralıklı tekrar ve **geri çağırma pratiği** kalıcılığı artırır (Ebbinghaus; Cepeda ve ark., 2006; Roediger & Karpicke, 2006) | Mevcut SRS'i kalıplar için kullan, ama tanıma değil **sesli üretim** kartı |
+
+Kısaca: bilgin (B2+) var; eksik olan **erişim hızı**. Uygulama yeni kural öğretmekten çok,
+bildiğini **hızlı ve otomatik** hale getirmeli.
+
+## 3. Kanıta dayalı teknikler (uygulamaya dönüşecek)
+
+1. **4/3/2 tekniği** (Maurice, 1983; Nation, 1989; de Jong & Perfetti, 2011): aynı konuyu
+   4 dk → 3 dk → 2 dk anlat. Tekrar + zaman baskısı = konuşma hızı ↑, duraksama ↓.
+   Telefon sürümü: 90 sn → 60 sn → 45 sn.
+2. **Görev tekrarı** (Bygate, 2001): aynı resepsiyon senaryosunu farklı günlerde tekrar;
+   ikinci seferde dikkat içerikten biçime kayar.
+3. **Görev öncesi planlama** (Ellis, 2005; Yuan & Ellis, 2003): 20–30 sn kısa plan
+   (anahtar kalıplar göster) → sonra planlamasız tekrar.
+4. **Chunk/kalıp bankası + sesli SRS**: Türkçe durum/istek gör → Almanca kalıbı **sesli**
+   söyle → dinle/karşılaştır → kendini puanla (Tekrar/Zor/İyi/Kolay).
+5. **Shadowing / gölgeleme** (Kadota, 2019; Hamada, 2016): modeli 0,5 sn geriden eşzamanlı
+   tekrar → ritim, bağlama, prozodi. Mevcut TTS (Azure/Web Speech) ile.
+6. **Hızlı çeviri/dönüşüm drilli** ("Blitz"): Türkçe ipucu → 3–5 sn içinde Almanca cümle.
+   Süre sınırı monitörü kapatmaya zorlar (Segalowitz, 2010: işlem hızı pratiği).
+7. **Kendini kayıt + karşılaştırma**: mikrofonla kayıt, modeli dinle, farkı işaretle
+   (öz-izleme, farkına varma — Schmidt, *Noticing*, 1990).
+8. **Yeterlilik ≠ mükemmellik — iletişim stratejileri**: takılınca kurtaran kalıplar
+   ("Wie sagt man das …", "Also, ich meine …", "Moment, lassen Sie mich kurz …")
+   (Dörnyei, 1995: strateji eğitimi).
+
+## 4. Motivasyon ve alışkanlık tasarımı (psikoloji)
+
+- **Öz-belirleme kuramı** (Deci & Ryan): *yetkinlik* (görünür ilerleme: saniye başı kelime,
+  duraksama sayısı düşüşü), *özerklik* (senaryo seçimi), *bağlılık* (gerçek iş hayatı
+  senaryoları — "bu yarın resepsiyonda işime yarar").
+- **Uygulama niyeti** (Gollwitzer, 1999): "Akşam yemekten sonra kanepeye oturunca
+  Sprechtrainer'ı açarım." Onboarding'de saat/durum seçtir; hatırlatıcı metni bu cümle.
+- **Minimum başarılı gün**: 5 dk'lık "mini oturum" seçeneği (streak kırılmasın; yorgun
+  akşamlar için). Tam oturum 15–20 dk.
+- **Suçlama yok**: kaçırılan gün için "kaldığın yerden devam" (streak ceza değil, geri dönüş).
+- **Bilişsel yük** (Sweller): mobilde tek ekranda tek görev; büyük butonlar, tek elle kullanım.
+- **İlerleme = ustalık, puan değil**: gerçek ölçü kişinin kendi kayıtlarının karşılaştırması.
+
+## 5. Önerilen akşam oturumu (15–20 dk, telefon)
+
+| Adım | Süre | İçerik |
+|---|---|---|
+| 1. Isınma — Kalıp SRS | 4–5 dk | Vadesi gelen 8–12 kalıp, sesli üretim kartları |
+| 2. Senaryo provası | 5–6 dk | 1 resepsiyon senaryosu: plan (30 sn) → rol oyunu (misafir TTS ile konuşur, sen cevaplarsın) |
+| 3. Blitz | 2–3 dk | 10 hızlı Türkçe→Almanca cümle, 5 sn sınır |
+| 4. 4/3/2 anlatım | 3–4 dk | Bir konu (ör. "Otelin çocuk kulübünü anlat") 90/60/45 sn, kayıt |
+| 5. Kapanış | 1 dk | Bugün zorlanılan 3 kalıp → SRS'e; yarının niyeti |
+
+Mini oturum (5 dk): sadece 1 + 3.
+
+## 6. İçerik alanları (öncelik sırası: iş → günlük → C1)
+
+1. **Resepsiyon çekirdeği:** Check-in/-out, rezervasyon, oda sorunları, şikâyet yönetimi,
+   telefon, bilgi verme (Kinderclub, Wellness, Essenszeiten), ödeme, geç check-out,
+   özür + çözüm önerme, nazik ret ("Leider ist das nicht möglich, aber …").
+2. **Aile/çocuk oteli özel:** çocuk programı, bebek karyolası, alerji, yaş sınırları,
+   ebeveynle konuşma, küçük çocuğa basit dil.
+3. **Avusturya varyantı:** Grüß Gott, Servus, Jänner, Paradeiser, Topfen, "heuer" vb.
+   (mevcut `public/c1/` Avusturya notlarıyla bağlanır).
+4. **Meslektaş/amir:** vardiya devri, sorun bildirme, izin isteme, small talk.
+5. **C1 köprüsü:** mevcut C1 modüllerinin *Redemittel* kalıpları → konuşma kartına.
+
+İçerik kuralı (AGENTS.md): Almanca kalıplar + Türkçe anlam **elle yazılır ve gözden
+geçirilir**; düz yazıdan otomatik kelime çıkarılmaz; her kalıpta `de`, `tr`, `register`
+(formell/informell), `situation` alanları zorunlu.
+
+## 7. Mevcut uygulamayla entegrasyon (yeni sistem kurma, genişlet)
+
+| İhtiyaç | Yeniden kullanılacak | Not |
+|---|---|---|
+| Kalıp tekrarı | `src/lib/srs.ts`, `src/lib/cards.ts`, Dexie `cards` | Yeni kart türü: `speakChunk`; profil-kapsamlı |
+| Ses | `src/lib/tts.ts` (Azure `/api/tts` + Web Speech) | Misafir sesi, shadowing modeli |
+| Telaffuz/eşleşme | `src/lib/pronunciation.ts` | Rol oyununda "anahtar kalıbı söyledi mi" kontrolü |
+| Kayıt | Tarayıcı `MediaRecorder` | Yerel (IndexedDB), buluta gönderilmez |
+| İlerleme/streak | `src/lib/gamification.ts`, `progress:<profileId>` | Yeni metrikler: oturum sayısı, blitz süresi |
+| UI | `Card`, `Button`, `PageHeader`, `SpeakButton`, `TappableText` | Yeni görsel stil yok |
+| Seviye | `CourseLevel` (`A1`/`C1`) | Sprechtrainer seviye bağımsız ayrı rota |
+
+Yeni rotalar (öneri, noindex — kişisel ilerleme): `/sprechen`, `/sprechen/szenario/:id`,
+`/sprechen/blitz`, `/sprechen/432`. Sitemap'e eklenmez (kullanıcıya özel).
+
+## 8. Fazlar
+
+| Faz | Kapsam | Çıktı |
+|---|---|---|
+| **1 (bu)** | Araştırma + tasarım | Bu belge |
+| 2 | Veri modeli + içerik: `src/content/speaking/` tipli kalıp bankası (resepsiyon çekirdeği ~60 kalıp, gözden geçirilmiş) + testler | Tip, içerik, doğrulama testi |
+| 3 | `/sprechen` sayfası + Kalıp-SRS (sesli üretim kartı) + Blitz drilli | İlk kullanılabilir akşam oturumu (adım 1+3 = mini oturum) |
+| 4 | Senaryo rol oyunu (TTS misafir, plan → yanıt, anahtar kalıp kontrolü) — 8 senaryo | Adım 2 |
+| 5 | 4/3/2 kayıtlı anlatım + kendini dinleme + basit metrikler (süre, kelime/dk tahmini) | Adım 4 |
+| 6 | Oturum akışı + alışkanlık (niyet cümlesi, mini oturum, ilerleme ekranı), Dashboard kartı | Tam akşam rutini |
+| 7 (opsiyonel) | AI geri bildirim (serbest konuşma düzeltme) — sunucu tarafı anahtar, maliyet kararı kullanıcıda | `to verify` |
+
+## 9. Kullanıcıdan netleşmesi gerekenler (to verify)
+
+- Resepsiyonda en çok takıldığın 5 durum (ör. şikâyet, telefon, fiyat açıklama)?
+- Otelde misafirlerle "Sie" mi, "du" mu (bazı aile otellerinde du kültürü var)?
+- Kayıt/mikrofon kullanımı akşam evde sorun mu (sessiz mod gerekir mi)?
+- Faz 7 AI geri bildirim istenir mi (API maliyeti)?
+
+## Kaynaklar
+
+- Levelt, W. J. M. (1989). *Speaking: From Intention to Articulation*. MIT Press.
+- Kormos, J. (2006). *Speech Production and Second Language Acquisition*. Erlbaum.
+- Segalowitz, N. (2010). *Cognitive Bases of Second Language Fluency*. Routledge.
+- DeKeyser, R. (2007). Skill acquisition theory. In VanPatten & Williams (Eds.), *Theories in SLA*.
+- Swain, M. (1995). Three functions of output in second language learning.
+- Pawley, A., & Syder, F. H. (1983). Two puzzles for linguistic theory: nativelike selection and nativelike fluency.
+- Wray, A. (2002). *Formulaic Language and the Lexicon*. CUP.
+- Boers, F., et al. (2006). Formulaic sequences and perceived oral proficiency. *Language Teaching Research*.
+- Nation, P. (1989). Improving speaking fluency. *System*, 17(3).
+- de Jong, N., & Perfetti, C. (2011). Fluency training in the ESL classroom (4/3/2). *Language Learning*.
+- Bygate, M. (2001). Effects of task repetition on the structure and control of oral language.
+- Ellis, R. (Ed.) (2005). *Planning and Task Performance in a Second Language*. Benjamins.
+- Kadota, S. (2019). *Shadowing as a Practice in Second Language Acquisition*. Routledge.
+- Schmidt, R. (1990). The role of consciousness in second language learning.
+- Dörnyei, Z. (1995). On the teachability of communication strategies. *TESOL Quarterly*.
+- Horwitz, E. K., Horwitz, M. B., & Cope, J. (1986). Foreign language classroom anxiety.
+- Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning.
+- Cepeda, N. J., et al. (2006). Distributed practice in verbal recall tasks.
+- Deci, E. L., & Ryan, R. M. (2000). Self-determination theory.
+- Gollwitzer, P. M. (1999). Implementation intentions.
+- Sweller, J. (1988). Cognitive load during problem solving.

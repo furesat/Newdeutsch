@@ -4,62 +4,36 @@ style: compact handoff; auditable shorthand; no client-style reports
 keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=action, n=note, vfy=verification, c=command, r=result, risk=real risk, next=required action, avoid=do-not-do
 
 st: stable
-phase: done
-last: "iOS/Safari long-press protection added for tappable German learning text and song lyric tokens without disabling global selection or lyric scrolling."
-
-proj:
-- React + Vite + TypeScript PWA; npm; routes in src/App.tsx; Tailwind + UI primitives
-- A1 typed content in src/content/**; C1 runtime markdown in public/c1/*.md; songs in public/songs/**
-- Dexie local source of truth; optional Supabase backup/sync; Azure TTS serverless proxy
+phase: split
+last: "Sprechtrainer faz 1: kullanıcıya özel B2→C1 konuşma akıcılığı (Avusturya aile oteli resepsiyonu, akşam telefon oturumu) için araştırma temelli tasarım yazıldı; kod değişikliği yok."
 
 chg:
-- f: src/index.css
-  a: edit
-  n: added scoped learning-no-select utility with user-select, webkit user-select/touch-callout, touch-action manipulation, and tap highlight suppression
-- f: src/components/ui/TappableText.tsx
-  a: fix
-  n: applied scoped no-select wrapper/token classes and movement-aware long-press pointer handling while preserving click/context menu/keyboard menu behavior
-- f: src/pages/SongStudy.tsx
-  a: fix
-  n: applied no-select to lyric line/token containers; long-press timers cancel on scroll movement/unmount and keep right-click word menu
-- f: src/test/c1.test.tsx, src/test/songs.test.tsx
-  a: test
-  n: guards no-select application, context-menu word actions, and song lyric token protection
+- f: docs/SPEAKING_COACH_PLAN.md
+  a: docs
+  n: teşhis (Levelt/otomatiklik/chunk/kaygı), teknikler (4/3/2, görev tekrarı, planlama, sesli SRS, shadowing, blitz), alışkanlık tasarımı, oturum akışı, entegrasyon, fazlar 2–7
 
 vfy:
-- c: npm run validate:vocabulary
-  r: pass
-- c: npm test
-  r: pass
 - c: npm run lint
-  r: pass
-- c: npm run build
   r: pass
 - c: git diff --check
   r: pass
 
-seo: unchanged; no public route/metadata/content/indexing change
-map: unchanged; no structure/route/entry-point change
+seo: unchanged; planned /sprechen* routes are personal-progress → noindex, not sitemap
+map: unchanged (no code/route change yet)
 next:
-- No open split phase.
-
-risk:
-- Native iOS callout behavior cannot be fully simulated in jsdom; protection is covered by scoped CSS/class/static tests plus existing menu interaction tests.
-- Existing tests still print React Router future-flag and jsdom act warnings while passing.
-- Build still prints existing >500 kB main chunk warning.
+- "devam" → faz 2: src/content/speaking/ tipli kalıp bankası (de,tr,register,situation zorunlu; resepsiyon çekirdeği ~60 elle yazılmış kalıp) + doğrulama testi
+- sonra faz 3: /sprechen sayfası + sesli üretim SRS kartı + Blitz (mini oturum)
+- faz 4–7: docs/SPEAKING_COACH_PLAN.md §8
+- açık sorular (to verify): §9 (en zor 5 durum, Sie/du, mikrofon, AI geri bildirim maliyeti)
 
 audit_first:
 - AGENTS.md
 - .ai/CONTINUATION.md
-- .ai/MAP.md
-- src/components/ui/TappableText.tsx
-- src/pages/SongStudy.tsx
-- src/index.css
-- src/test/c1.test.tsx
-- src/test/songs.test.tsx
+- docs/SPEAKING_COACH_PLAN.md
+- src/lib/srs.ts, src/lib/cards.ts, src/lib/tts.ts, src/lib/pronunciation.ts, src/types/progress.ts
 
 avoid:
-- disable global selection or scrolling; remove tappable text, word popup, copy/listen/add-to-vocabulary, lyrics/karaoke/C1/A1/SRS/vocabulary systems
-- invent translations/content; auto-split prose into vocabulary; make TR explanation text addable
-- embed full song lyrics or full C1 markdown into source code
-- verbose final chat; output only `done`/`devam` unless exception applies
+- yeni SRS/TTS/DB sistemi kurma; mevcutları genişlet
+- kalıpları düz yazıdan otomatik çıkarma; Türkçe açıklamayı kelime olarak kaydetme
+- kayıtları buluta gönderme (yerel kalmalı)
+- verbose final chat
