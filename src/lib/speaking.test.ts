@@ -11,6 +11,7 @@ import {
   pickBlitzRound,
   pickNewChunks,
   pickReflexRound,
+  refreshChunkCard,
 } from './speaking';
 
 const NOW = 1_700_000_000_000;
@@ -80,5 +81,15 @@ describe('Reflex yardımcıları', () => {
 
   it('süreyi Türkçe ondalıkla biçimler', () => {
     expect(formatSeconds(1840)).toBe('1,8 sn');
+  });
+});
+
+describe('kart içerik yenileme', () => {
+  it('metin değiştiyse ön/arka yüzü yeniler, SRS durumunu korur', () => {
+    const chunk = RECEPTION_CHUNKS[0];
+    const old = { ...cardFromChunk(chunk, NOW), back: 'Darf ich bitte Ihren Namen haben?', intervalDays: 6, reps: 3 };
+    const fresh = refreshChunkCard(old, chunk);
+    expect(fresh).toMatchObject({ back: chunk.de, front: chunk.situation, intervalDays: 6, reps: 3 });
+    expect(refreshChunkCard(cardFromChunk(chunk, NOW), chunk)).toBeNull();
   });
 });

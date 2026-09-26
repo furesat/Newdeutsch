@@ -12,8 +12,8 @@ durum: faz 3 tamam (`/sprechen`: kalıp tekrarı, Blitz, Salzburg kulağı) · s
   (b) yoğun/gürültülü anlarda **sessiz konuşan** misafiri anlamıyor (yüksek sesi anlıyor);
   (c) Salzburg lehçesi/Avusturya biçimleri çok, çoğunu biliyor; (d) anlaşabiliyor ama
   **küçük hatalar misafirin gözüne batıyor**; (e) akşam sesli kayıt sorun değil;
-  (f) AI geri bildirim: **Google Gemini** (daha ucuz). Sie/du: varsayılan misafire Sie,
-  meslektaş/çocuğa du (teyit edildi: misafire her zaman Sie).
+  (f) AI geri bildirim: **Google Gemini** (daha ucuz). Hitap: misafire de du / ihr
+  (teyit edildi: otelde misafire de her zaman du / ihr; Sie yok).
 - Hedef: B2 → C1 konuşma. Kullanım: **akşam evde, telefonda, 15–30 dk**, istediği yerden
   hem alıştırma hem araştırma (sözlük/referans).
 
@@ -52,7 +52,7 @@ bildiğini **hızlı ve otomatik** hale getirmeli.
 7. **Kendini kayıt + karşılaştırma**: mikrofonla kayıt, modeli dinle, farkı işaretle
    (öz-izleme, farkına varma — Schmidt, *Noticing*, 1990).
 8. **Yeterlilik ≠ mükemmellik — iletişim stratejileri**: takılınca kurtaran kalıplar
-   ("Wie sagt man das …", "Also, ich meine …", "Moment, lassen Sie mich kurz …")
+   ("Wie sagt man das …", "Also, ich meine …", "Moment, lass mich kurz …")
    (Dörnyei, 1995: strateji eğitimi).
 
 ## 4. Motivasyon ve alışkanlık tasarımı (psikoloji)
@@ -73,7 +73,7 @@ bildiğini **hızlı ve otomatik** hale getirmeli.
 - **Gürültüde dinleme (Hören im Lärm):** Web Audio ile üretilen kalabalık/pembe gürültü
   üstüne TTS misafir cümlesi; sinyal/gürültü oranı kademeli düşer, ses seviyesi kısılır.
   Görev: duyduğunu sesli tekrar et / ne istediğini seç. Takılınca `repair` kalıbını kullan.
-- **Onarım kalıpları (repair):** "Es ist gerade etwas laut hier, könnten Sie das bitte
+- **Onarım kalıpları (repair):** "Es ist gerade etwas laut hier, kannst du das bitte
   wiederholen?" — anlamamak hata değil, profesyonel çözüm. Kaygıyı düşürür.
 - **Anlatım çerçeveleri (explain):** "Das funktioniert so: Zuerst … danach …",
   "Das hängt davon ab, ob …" + 4/3/2 ile karmaşık konu anlatımı.
@@ -141,7 +141,7 @@ Rota: `/sprechen` (tek sayfa, modlar sayfa içi durum; noindex — kişisel iler
 
 ## 9. Açık noktalar (to verify)
 
-- ~~Sie/du~~ → teyit edildi: misafire her zaman Sie.
+- Hitap teyit edildi: otelde misafire de du / ihr (Sie yok).
 - Gemini API anahtarı ve güncel model/fiyat — kullanıcı Vercel env'e ekleyecek.
 - Kalıplardaki saat/fiyat/tesis bilgileri yalnızca dil örneği; kendi otelinle değiştirilebilir.
 

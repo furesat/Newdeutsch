@@ -28,6 +28,12 @@ export function cardFromChunk(chunk: SpeakingChunk, now = Date.now()): SrsCard {
   return newCard({ id: speakCardId(chunk.id), front: chunk.situation, back: chunk.de, moduleId: SPEAK_MODULE_ID }, now);
 }
 
+/** İçerik güncellendiyse (ör. Sie → du/ihr) eski kartın ön/arka yüzünü yeniler; SRS durumu korunur. */
+export function refreshChunkCard(card: SrsCard, chunk: SpeakingChunk): SrsCard | null {
+  if (card.front === chunk.situation && card.back === chunk.de) return null;
+  return { ...card, front: chunk.situation, back: chunk.de };
+}
+
 /**
  * Henüz kartı olmayan kalıplardan, vadesi gelen kart sayısını hedefe tamamlayacak
  * kadarını banka sırasıyla seçer (her açılışta 63 kartı birden yığmamak için).
@@ -58,9 +64,9 @@ export function pickBlitzRound(
 }
 
 export const REGISTER_LABELS: Record<SpeakingChunk['register'], string> = {
-  formal: 'Sie',
-  informal: 'du',
-  neutral: 'Sie / du',
+  singular: 'du',
+  plural: 'ihr',
+  neutral: 'du / ihr',
 };
 
 // ── Reflex (SPEAKING_LAB_SPEC §5.1) ────────────────────────────────────

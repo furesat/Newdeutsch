@@ -14,6 +14,7 @@ import {
   chunkIdFromCardId,
   formatSeconds,
   latencyTrend,
+  refreshChunkCard,
   pickBlitzRound,
   pickNewChunks,
 } from '@/lib/speaking';
@@ -227,6 +228,15 @@ function ChunkSession({ onBack }: { onBack: () => void }) {
       const fresh = pickNewChunks(RECEPTION_CHUNKS, existing, now).map((c) => cardFromChunk(c, now));
       await upsertCards(fresh);
       const all = await getCardsForModule('speak');
+      // İçeriği değişmiş eski kartları (ör. Sie → du/ihr) yerinde güncelle.
+      for (let i = 0; i < all.length; i++) {
+        const chunk = CHUNK_BY_ID.get(chunkIdFromCardId(all[i].id) ?? '');
+        const fresh = chunk && refreshChunkCard(all[i], chunk);
+        if (fresh) {
+          await updateCard(fresh);
+          all[i] = fresh;
+        }
+      }
       const due = all
         .filter((c) => isDue(c, now) && CHUNK_BY_ID.has(chunkIdFromCardId(c.id) ?? ''))
         .sort((a, b) => a.dueAt - b.dueAt)

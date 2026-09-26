@@ -35,7 +35,7 @@ durum → Almanca yapı → kelime → cümle → ses yolunu otomatikleştirir. 
 - ~6 yıl Almanya, ~1,5 yıl Kıbrıs, şimdi Avusturya (Salzburg bölgesi), aile/çocuk oteli resepsiyonu.
 - Anlama iyi; yoğun/gürültülü anda **sessiz konuşan** misafiri kaçırıyor.
 - Zayıf: karmaşık konuyu anlatma, spontan cümleye başlama gecikmesi, kelime bağlama; küçük hatalar misafirin gözüne batıyor.
-- Misafire **her zaman Sie**; meslektaş ve çocuklara du.
+- Otelde herkese **du / ihr** (misafir dahil; tek kişi du, aile/grup ihr). Sie kullanılmaz; kalıplar ve AI personaları buna göre.
 - Kullanım: akşam evde, telefon, 5–30 dk; sesli konuşma ve kayıt sorun değil.
 - AI: Google Gemini.
 
@@ -220,7 +220,7 @@ aynı fikri kendi Almancanla 30 sn içinde yeniden kur. Blok başına en fazla 3
 
 ### 5.6 Gespräch Live (faz 9)
 
-- Senaryo şeması: `{ id, role: 'guest'|'manager'|'colleague', persona, goal, hiddenComplication, register: 'Sie'|'du', level: 1..5, maxMinutes }`.
+- Senaryo şeması: `{ id, role: 'guest'|'manager'|'colleague', persona, goal, hiddenComplication, register: 'singular'|'plural', level: 1..5, maxMinutes }`.
 - Persona davranışı: doğal hız, ara sıra söz keser (level ≥3), bir kez yanlış anlar, bir kez sessiz konuşur.
 - **Konuşma sırasında düzeltme yok.** Tutor yalnızca rolünde kalır.
 - Oturum sonu: §6 geri bildirim protokolü.

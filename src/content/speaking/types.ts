@@ -14,8 +14,11 @@ export type ChunkCategory =
   | 'explain'
   | 'colleague';
 
-/** formal = Sie (misafir), informal = du (meslektaş/çocuk), neutral = ikisinde de olur. */
-export type ChunkRegister = 'formal' | 'informal' | 'neutral';
+/**
+ * Hitap: otelde misafire de "du"/"ihr" kullanılır (Sie yok).
+ * singular = du (tek kişi), plural = ihr (aile/grup), neutral = hitap zamiri yok.
+ */
+export type ChunkRegister = 'singular' | 'plural' | 'neutral';
 
 /** Sesli üretim için hazır kalıp (chunk). Elle yazılır ve gözden geçirilir. */
 export interface SpeakingChunk {

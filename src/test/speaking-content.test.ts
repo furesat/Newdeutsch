@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CHUNK_CATEGORY_LABELS, DIALECT_ITEMS, RECEPTION_CHUNKS } from '@/content/speaking';
 import type { ChunkCategory } from '@/content/speaking';
 
-const REGISTERS = ['formal', 'informal', 'neutral'];
+const REGISTERS = ['singular', 'plural', 'neutral'];
 
 describe('Sprechtrainer kalıp bankası', () => {
   it('her kalıpta zorunlu DE/TR/EN ve durum alanları dolu', () => {
@@ -37,9 +37,20 @@ describe('Sprechtrainer kalıp bankası', () => {
     expect(count('explain')).toBeGreaterThanOrEqual(5);
   });
 
-  it('misafire yönelik resmî kalıplar "du" içermez', () => {
-    for (const c of RECEPTION_CHUNKS.filter((x) => x.register === 'formal')) {
-      expect(c.de, c.id).not.toMatch(/\b(du|dir|dich)\b/i);
+  it('otelde Sie hitabı yok: kalıplar du/ihr kullanır', () => {
+    for (const c of RECEPTION_CHUNKS) {
+      expect(c.de, c.id).not.toMatch(/\b(Sie|Ihnen|Ihre[nmrs]?)\b/);
+      expect(c.focus ?? '', c.id).not.toMatch(/\b(Sie|Ihnen)\b/);
+    }
+  });
+
+  it('hitap etiketi metinle uyumlu', () => {
+    for (const c of RECEPTION_CHUNKS) {
+      const du = /\b(du|dir|dich|dein\w*)\b/i.test(c.de);
+      const ihr = /\b(ihr|euch|euer|eure\w*)\b/i.test(c.de);
+      if (c.register === 'singular') expect(du, c.id).toBe(true);
+      if (c.register === 'plural') expect(ihr, c.id).toBe(true);
+      if (c.register === 'neutral') expect(du || ihr, c.id).toBe(false);
     }
   });
 });

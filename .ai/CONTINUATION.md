@@ -5,9 +5,15 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Speaking Lab faz 5a: yerel VAD (src/lib/vad.ts) + Reflex modülü (src/features/speaking/Reflex.tsx) + Dexie v4 attempts tablosu + 7 günlük tepki süresi kartı (/sprechen)."
+last: "Hitap düzeltmesi: otelde misafire de du/ihr (Sie yok). 63 kalıp du/ihr ile yeniden yazıldı; ChunkRegister singular|plural|neutral; eski kartlar refreshChunkCard ile yerinde güncellenir (SRS durumu korunur). Önceki: faz 5a (VAD + Reflex + attempts)."
 
 chg:
+- f: src/content/speaking/reception.ts, src/content/speaking/types.ts, src/lib/speaking.ts, src/pages/Speaking.tsx
+  a: fix
+  n: du/ihr hitap, register singular|plural|neutral, REGISTER_LABELS du/ihr, refreshChunkCard + ChunkSession stale kart güncellemesi
+- f: src/test/speaking-content.test.ts, src/lib/speaking.test.ts
+  a: test
+  n: Sie/Ihnen/Ihre yasak; register ↔ zamir uyumu; kart yenileme
 - f: src/lib/db.ts, src/types/lab.ts
   a: db
   n: v4 yalnızca `attempts` ekler ('id, profileId, startedAt, [profileId+startedAt]'); addAttempt, getAttemptsSince; deleteProfileData + resetAll kapsar; export/import henüz attempts içermez
@@ -60,6 +66,7 @@ audit_first:
 - src/features/speaking/Reflex.tsx, src/lib/vad.ts, src/lib/speaking.ts, src/pages/Speaking.tsx, src/lib/db.ts, src/content/speaking/*
 
 avoid:
+- kalıplarda/AI personalarında Sie kullanma (otel kültürü: herkese du/ihr)
 - mikrofon sesini kaydetme/buluta gönderme (faz 7'ye kadar kayıt yok)
 - yeni SRS/TTS/DB sistemi; kalıpları sözlüğe kelime olarak ekleme; kalıpları düz yazıdan otomatik üretme
 - Gemini anahtarını istemciye koyma; mobil alt menüye 8. sekme
