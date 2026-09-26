@@ -171,6 +171,11 @@ export async function countDue(now: number = Date.now()): Promise<number> {
     .count();
 }
 
+/** Aktif profilin belirli bir modüle ait kartları (ör. Sprechtrainer "speak"). */
+export async function getCardsForModule(moduleId: string): Promise<SrsCard[]> {
+  return db.cards.where('profileId').equals(activeProfileId).filter((c) => c.moduleId === moduleId).toArray();
+}
+
 export async function deleteProfileData(profileId: string): Promise<void> {
   await Promise.all([
     db.kv.delete(`progress:${profileId}`),

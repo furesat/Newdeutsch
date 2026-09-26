@@ -57,6 +57,7 @@ describe('content integrity', () => {
       '/c1/module/:moduleId',
       '/c1/lesson/:lessonId',
       '/c1/test/:moduleId',
+      '/sprechen',
       '/settings',
     ]) {
       expect(app, route).toContain(`path="${route}"`);

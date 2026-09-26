@@ -25,6 +25,7 @@ const C1ModulePage = lazy(() => import('@/pages/C1ModulePage'));
 const C1LessonPage = lazy(() => import('@/pages/C1LessonPage'));
 const C1TestPage = lazy(() => import('@/pages/C1TestPage'));
 const C1Reference = lazy(() => import('@/pages/C1Reference'));
+const Speaking = lazy(() => import('@/pages/Speaking'));
 const Profile = lazy(() => import('@/pages/Profile'));
 const Settings = lazy(() => import('@/pages/Settings'));
 
@@ -128,6 +129,7 @@ export default function App() {
             <Route path="/c1/module/:moduleId" element={<C1ModulePage />} />
             <Route path="/c1/lesson/:lessonId" element={<C1LessonPage />} />
             <Route path="/c1/test/:moduleId" element={<C1TestPage />} />
+            <Route path="/sprechen" element={<Speaking />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />

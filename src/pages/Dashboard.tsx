@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Flame, Zap, RefreshCw, GraduationCap, BookOpen, ArrowRight, Play, Music, Heart } from 'lucide-react';
+import { Flame, Zap, RefreshCw, GraduationCap, BookOpen, ArrowRight, Play, Music, Heart, Mic } from 'lucide-react';
 import { COURSE, getDictionary } from '@/content/course';
 import { useC1 } from '@/content/c1';
 import { isRomantic, greetingOfTheDay, phraseOfTheDay } from '@/content/romantic';
@@ -135,6 +135,19 @@ export default function Dashboard() {
           <p className="mt-1 text-sm text-muted">Müfredattan istediğin modülü tekrar edebilirsin.</p>
         </Card>
       )}
+
+      <Link to="/sprechen" className="block">
+        <Card className="flex items-center gap-3 bg-gradient-to-br from-teal/10 to-surface transition-transform hover:-translate-y-0.5">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal text-white">
+            <Mic size={20} />
+          </div>
+          <div className="flex-1">
+            <p className="font-bold">Sprechtrainer</p>
+            <p className="text-xs text-muted">Resepsiyon kalıpları · Blitz · Salzburg kulağı</p>
+          </div>
+          <ArrowRight size={18} className="text-muted" />
+        </Card>
+      </Link>
 
       {/* Quick actions */}
       <div className="grid grid-cols-2 gap-3">

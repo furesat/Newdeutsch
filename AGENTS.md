@@ -97,8 +97,8 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 - **Stack:** React + Vite PWA; TypeScript; npm (`package-lock.json`); Tailwind CSS utilities + repo UI primitives; Dexie/IndexedDB local data; optional Supabase backup/sync; Supabase client integration plus local multi-profile support; full user/password auth is not implemented in the documented flow; typed A1 content in `src/content/**`; runtime C1 markdown in `public/c1/modules.md` and `public/c1/reference.md`; song lyrics/translations in `public/songs/**`; Vercel target with Netlify alternative; Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Google Fonts, `vite-plugin-pwa`.
 - **Commands:** `npm install`; `npm run dev`; `npm run build` (`tsc -b && vite build`); `npm run preview`; `npm test`; `npm run test:watch`; `npm run lint` (`tsc -b`); `npm run validate:vocabulary` (`vitest run src/test/vocabulary-audit.test.ts`). No separate ESLint script in `package.json`.
-- **Structure:** `api/` Vercel serverless functions; `public/` static assets/PWA/C1/songs; `public/c1/` runtime C1 markdown; `public/songs/` MP3, lyrics, translations; `src/` React/TypeScript source; `src/components/` layout/global/UI; `src/components/ui/` primitives/markdown/TTS/tappable text; `src/content/` A1 course/dictionary/grammar/exam/songs metadata; `src/features/lesson/` lesson block renderers; `src/features/music/` lyrics/sync/glossary/music helpers; `src/lib/` SRS/IndexedDB/sync/TTS/vocabulary/cards/business helpers; `src/pages/` route pages; `src/store/` Zustand state; `src/test/` Vitest tests/setup; `src/types/` shared types; `supabase/migrations/` Supabase backup/sync migration; `AGENTS.md`; `.ai/CONTINUATION.md`.
-- **Routes:** `/ | dashboard after onboarding | app-internal`; `/onboarding | initial setup | app-internal, usually not sitemap`; `/curriculum | A1/C1 curriculum selector | app-internal`; `/module/:id | A1 module detail | dynamic app route`; `/lesson/:id | A1 lesson page | dynamic app route`; `/dictionary | structured A1/song/C1 dictionary | index decision deliberate`; `/vocabulary | saved vocabulary | noindex/user-progress`; `/review | SRS review | noindex/user-progress`; `/grammar | grammar reference | app learning route`; `/exam | exam practice | app learning route`; `/music | music library | app learning route`; `/music/:id | song study | dynamic app route, lyrics runtime-loaded`; `/c1 | C1 curriculum | app learning route`; `/c1/reference | C1 reference | app learning route, content from `public/c1/reference.md`; `/c1/module/:moduleId | C1 module | dynamic app route`; `/c1/lesson/:lessonId | C1 lesson | dynamic app route`; `/c1/test/:moduleId | C1 module test | dynamic app route`; `/profile | profile settings | noindex/user-progress`; `/settings | app settings/sync | noindex/settings`.
+- **Structure:** `api/` Vercel serverless functions; `public/` static assets/PWA/C1/songs; `public/c1/` runtime C1 markdown; `public/songs/` MP3, lyrics, translations; `src/` React/TypeScript source; `src/components/` layout/global/UI; `src/components/ui/` primitives/markdown/TTS/tappable text; `src/content/` A1 course/dictionary/grammar/exam/songs metadata; `src/content/speaking/` Sprechtrainer reception chunks (de/tr/en) + receptive Austrian/Salzburg dialect list; `src/features/lesson/` lesson block renderers; `src/features/music/` lyrics/sync/glossary/music helpers; `src/lib/` SRS/IndexedDB/sync/TTS/vocabulary/cards/business helpers; `src/pages/` route pages; `src/store/` Zustand state; `src/test/` Vitest tests/setup; `src/types/` shared types; `supabase/migrations/` Supabase backup/sync migration; `AGENTS.md`; `.ai/CONTINUATION.md`.
+- **Routes:** `/ | dashboard after onboarding | app-internal`; `/onboarding | initial setup | app-internal, usually not sitemap`; `/curriculum | A1/C1 curriculum selector | app-internal`; `/module/:id | A1 module detail | dynamic app route`; `/lesson/:id | A1 lesson page | dynamic app route`; `/dictionary | structured A1/song/C1 dictionary | index decision deliberate`; `/vocabulary | saved vocabulary | noindex/user-progress`; `/review | SRS review | noindex/user-progress`; `/grammar | grammar reference | app learning route`; `/exam | exam practice | app learning route`; `/music | music library | app learning route`; `/music/:id | song study | dynamic app route, lyrics runtime-loaded`; `/c1 | C1 curriculum | app learning route`; `/c1/reference | C1 reference | app learning route, content from `public/c1/reference.md`; `/c1/module/:moduleId | C1 module | dynamic app route`; `/c1/lesson/:lessonId | C1 lesson | dynamic app route`; `/c1/test/:moduleId | C1 module test | dynamic app route`; `/sprechen | Sprechtrainer speaking coach (chunk SRS, Blitz, Salzburg dialect) | noindex/user-progress, not in sitemap`; `/profile | profile settings | noindex/user-progress`; `/settings | app settings/sync | noindex/settings`.
 - **SEO / sitemap:** SPA/PWA route-level dynamic metadata is limited. Base title, description, canonical, keywords, Open Graph, Twitter Card, theme, icon, and fonts live in `index.html`. PWA manifest metadata lives in `vite.config.ts` via `vite-plugin-pwa`. Canonical and OG URL point to `https://newdeutsch.vercel.app/`. Static `public/sitemap.xml` and `public/robots.txt` exist for the main public/app landing routes. No dedicated structured data, route-specific title/meta manager, multilingual/hreflang system, dynamic sitemap generator, sitemap package, or framework SEO/sitemap config found.
 - **Env:** Supabase placeholders accepted/injected by `vite.config.ts`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Server-side Azure Speech placeholders for `api/tts.ts`/Vercel: `MIC1`, `MIC2`, `REGION`, `ENDPUNKT`. Never commit real values.
 - **Conventions / UI:** use existing Tailwind tokens/classes and repo UI primitives; reuse `Card`, `Button`, `EmptyState`, `PageHeader`, `SpeakButton`, tappable text, and layout patterns; keep Turkish user-facing messages; functional React components; preserve mobile-first touch and desktop right-click behavior; semantic buttons/labels and accessible aria text for icon-only controls; no new visual style unless requested; `@/` imports where consistent; no try/catch around imports; prefer small typed helpers in `src/lib/`; validate data at boundaries; avoid noisy debug logs.
@@ -119,6 +119,35 @@ vfy:
 - c: command
   r: pass|fail|skip
 ```
+
+## 2026-09-26 — Sprechtrainer (personal B2→C1 speaking coach) phases 1–3
+
+chg:
+- f: docs/SPEAKING_COACH_PLAN.md
+  a: docs
+  n: research-based design (fluency/automaticity, chunks, 4/3/2, noise listening, accuracy, habits) + phases 1–8
+- f: src/content/speaking/*
+  a: add
+  n: 63 reviewed reception chunks (de/tr/en, register, focus) + 25 receptive Austrian/Salzburg items
+- f: src/lib/speaking.ts, src/lib/db.ts
+  a: add
+  n: speak cards on existing SRS/Dexie cards (moduleId 'speak'), daily new-card dose, Blitz round; getCardsForModule
+- f: src/pages/Speaking.tsx, src/App.tsx, src/pages/Dashboard.tsx
+  a: add
+  n: /sprechen route (chunk SRS with mic check, 5 s Blitz, dialect list) + dashboard entry
+- f: src/test/speaking-content.test.ts, src/lib/speaking.test.ts, src/test/speaking-page.test.tsx, src/test/smoke.test.tsx
+  a: test
+  n: content integrity, card helpers, page flows, route guard
+
+vfy:
+- c: npm run validate:vocabulary
+  r: pass
+- c: npm test
+  r: pass
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
 
 ## 2026-07-01 — Profile-scoped cloud sync
 

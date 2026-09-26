@@ -1,6 +1,6 @@
 # Sprechtrainer — Kişisel B2→C1 Konuşma Akıcılığı Planı
 
-durum: faz 2 tamam (kalıp bankası `src/content/speaking/`) · sonraki: faz 3
+durum: faz 3 tamam (`/sprechen`: kalıp tekrarı, Blitz, Salzburg kulağı) · sonraki: faz 4
 
 ## 1. Öğrenci profili (kullanıcının kendi anlatımından)
 
@@ -124,8 +124,7 @@ geçirilir**; düz yazıdan otomatik kelime çıkarılmaz; her kalıpta `de`, `t
 | UI | `Card`, `Button`, `PageHeader`, `SpeakButton`, `TappableText` | Yeni görsel stil yok |
 | Seviye | `CourseLevel` (`A1`/`C1`) | Sprechtrainer seviye bağımsız ayrı rota |
 
-Yeni rotalar (öneri, noindex — kişisel ilerleme): `/sprechen`, `/sprechen/szenario/:id`,
-`/sprechen/blitz`, `/sprechen/432`. Sitemap'e eklenmez (kullanıcıya özel).
+Rota: `/sprechen` (tek sayfa, modlar sayfa içi durum; noindex — kişisel ilerleme). Sitemap'e eklenmez.
 
 ## 8. Fazlar
 
@@ -133,7 +132,7 @@ Yeni rotalar (öneri, noindex — kişisel ilerleme): `/sprechen`, `/sprechen/sz
 |---|---|---|
 | **1 (bu)** | Araştırma + tasarım | Bu belge |
 | **2 (tamam)** | `src/content/speaking/`: 63 resepsiyon kalıbı (DE/TR/EN, register, focus) + 25 Salzburg/Avusturya anlama öğesi + `src/test/speaking-content.test.ts` | Tipli içerik |
-| 3 | `/sprechen` sayfası + Kalıp-SRS (sesli üretim kartı) + Blitz drilli + lehçe anlama kartları | İlk mini oturum |
+| **3 (tamam)** | `/sprechen` (`src/pages/Speaking.tsx`): kalıp SRS (mikrofon kontrolü, focus notu), 5 sn Blitz (bilemediklerin SRS'e), Salzburg kulağı; Dashboard kartı | İlk mini oturum |
 | 4 | Gürültüde dinleme drilli (Web Audio gürültü + TTS, kademeli) | Dinleme sorunu |
 | 5 | Senaryo rol oyunu (TTS misafir, plan → yanıt, anahtar kalıp kontrolü) — 8 senaryo | Adım 2 |
 | 6 | 4/3/2 kayıtlı anlatım + anlatım çerçeveleri + basit metrikler | Karmaşık anlatım |

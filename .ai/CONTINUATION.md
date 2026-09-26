@@ -5,18 +5,27 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Sprechtrainer faz 2: kullanıcı cevapları (gürültüde sessiz konuşma, karmaşık anlatım, küçük hatalar, Salzburg lehçesi, kayıt OK, Gemini) plana işlendi; tipli kalıp bankası + lehçe anlama listesi + testler eklendi. UI/rota yok."
+last: "Sprechtrainer faz 3: /sprechen sayfası (kalıp SRS + mikrofon kontrolü, 5 sn Blitz, Salzburg kulağı) + Dashboard girişi; mevcut SRS/Dexie cards üzerinde moduleId 'speak'."
 
 chg:
-- f: src/content/speaking/types.ts, reception.ts, dialect.ts, index.ts
+- f: src/lib/speaking.ts
   a: add
-  n: 63 resepsiyon kalıbı (DE/TR/EN, register formal|informal|neutral, category, focus doğruluk notu) + 25 Avusturya/Salzburg anlama öğesi (receptive only)
-- f: src/test/speaking-content.test.ts
+  n: cardFromChunk (id s:<chunkId>, front=situation, back=de), pickNewChunks (vadesi gelen <8 ise tamamla), blitzPool/pickBlitzRound ("…" çerçeveler hariç)
+- f: src/lib/db.ts
+  a: edit
+  n: getCardsForModule(moduleId) aktif profil kapsamlı
+- f: src/pages/Speaking.tsx
+  a: add
+  n: menü + ChunkSession (SRS puanlama, SayCheck listenOnce+scorePronunciation, focus notu) + BlitzSession (geri sayım, cevapta TTS, bilemediklerin SRS'e) + DialectList
+- f: src/App.tsx, src/pages/Dashboard.tsx
+  a: edit
+  n: lazy /sprechen route; Dashboard Sprechtrainer kartı (alt menüye eklenmedi: mobil 7 sekme dolu)
+- f: src/lib/speaking.test.ts, src/test/speaking-page.test.tsx, src/test/smoke.test.tsx
   a: test
-  n: zorunlu alanlar, benzersiz id/DE, kategori kapsaması (repair/explain ≥5), formal kalıpta du yok
-- f: docs/SPEAKING_COACH_PLAN.md
+  n: yardımcılar, sayfa akışları, rota koruması
+- f: AGENTS.md, .ai/MAP.md, docs/SPEAKING_COACH_PLAN.md
   a: docs
-  n: kullanıcı cevapları, gürültüde dinleme + doğruluk araştırması, Gemini, fazlar 3–8
+  n: rota/yapı/faz durumu
 
 vfy:
 - c: npm run validate:vocabulary
@@ -30,19 +39,23 @@ vfy:
 - c: git diff --check
   r: pass
 
-seo: unchanged; planned /sprechen* routes personal → noindex, not sitemap
-map: unchanged (content dir added, no route/entry change)
+seo: /sprechen kişisel ilerleme → sitemap dışı; public metadata değişmedi
+map: updated
 next:
-- "devam" → faz 3: /sprechen sayfası (lazy route in src/App.tsx) + sesli üretim SRS (kart id `s:<chunkId>`, mevcut srs.ts/cards.ts/Dexie cards, profil-kapsamlı) + Blitz (TR ipucu → 5 sn) + lehçe anlama kartları; MAP.md + nav güncelle
-- faz 4–8: docs/SPEAKING_COACH_PLAN.md §8
+- "devam" → faz 4: Gürültüde dinleme (Hören im Lärm) — Web Audio ile üretilen gürültü (pembe/kalabalık benzeri) + TTS misafir cümlesi, kademeli SNR/ses kısma; görev: anlamını seç/sesli tekrar; takılınca repair kalıbı öner. Not: Azure TTS audio element'i ile Web Speech farklı; gürültü ayrı AudioContext kaynağı olarak eşzamanlı çalınabilir
+- faz 5–8: docs/SPEAKING_COACH_PLAN.md §8
 - açık: Sie/du teyidi; Gemini anahtarı/model/fiyat to verify
+
+risk:
+- Speak kartları genel /review havuzunda da görünür (ön yüz TR durum, arka yüz DE) — bilinçli; ayırmak gerekirse Review'da moduleId 'speak' filtrelenebilir
+- Web Speech tanıma iOS Safari'de sınırlı; SayCheck desteklenmiyorsa gizlenir
 
 audit_first:
 - AGENTS.md, .ai/CONTINUATION.md, docs/SPEAKING_COACH_PLAN.md
-- src/content/speaking/*, src/lib/srs.ts, src/lib/cards.ts, src/lib/tts.ts, src/lib/pronunciation.ts, src/store/useStore.ts, src/pages/Review.tsx
+- src/pages/Speaking.tsx, src/lib/speaking.ts, src/content/speaking/*, src/lib/tts.ts, src/lib/azureSpeech.ts
 
 avoid:
-- kalıpları sözlüğe/kelime haznesine "kelime" olarak ekleme (uzun cümle); ayrı kart türü kullan
+- kalıpları sözlüğe/kelime haznesine "kelime" olarak ekleme; ayrı kart türü (moduleId 'speak') kullan
 - yeni SRS/TTS/DB sistemi kurma; kayıtları buluta gönderme; Gemini anahtarını istemciye koyma
-- kalıp içeriğini düz yazıdan otomatik üretme
+- mobil alt menüye 8. sekme ekleme (sığmıyor)
 - verbose final chat
