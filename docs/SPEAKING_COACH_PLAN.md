@@ -1,6 +1,6 @@
 # Sprechtrainer — Kişisel B2→C1 Konuşma Akıcılığı Planı
 
-durum: faz 1 (tasarım) · kod değişikliği yok · uygulama fazları aşağıda
+durum: faz 2 tamam (kalıp bankası `src/content/speaking/`) · sonraki: faz 3
 
 ## 1. Öğrenci profili (kullanıcının kendi anlatımından)
 
@@ -8,6 +8,12 @@ durum: faz 1 (tasarım) · kod değişikliği yok · uygulama fazları aşağıd
 - Üniversiteyi bıraktı; ~6 aydır Avusturya'da **çocuk/aile otelinde resepsiyonda** çalışıyor.
 - **Anlama iyi** (ara sıra boşluklar). **Konuşma zayıf halka:** kelimeleri bağlayamıyor,
   cümleye geç başlıyor, "kafa fazla düşünüyor".
+- **Kullanıcı cevapları (faz 2):** (a) karmaşık konuları anlatmakta zorlanıyor;
+  (b) yoğun/gürültülü anlarda **sessiz konuşan** misafiri anlamıyor (yüksek sesi anlıyor);
+  (c) Salzburg lehçesi/Avusturya biçimleri çok, çoğunu biliyor; (d) anlaşabiliyor ama
+  **küçük hatalar misafirin gözüne batıyor**; (e) akşam sesli kayıt sorun değil;
+  (f) AI geri bildirim: **Google Gemini** (daha ucuz). Sie/du: varsayılan misafire Sie,
+  meslektaş/çocuğa du (to verify).
 - Hedef: B2 → C1 konuşma. Kullanım: **akşam evde, telefonda, 15–30 dk**, istediği yerden
   hem alıştırma hem araştırma (sözlük/referans).
 
@@ -21,6 +27,9 @@ durum: faz 1 (tasarım) · kod değişikliği yok · uygulama fazları aşağıd
 | Kelimeleri "bağlayamıyor" | Akıcı konuşucular hazır **kalıp/chunk** kullanır; kalıplar tek birim olarak geri çağrılır (Pawley & Syder, 1983; Wray, 2002; Boers ve ark., 2006) | Kelime değil **kalıp** öğret: "Darf ich kurz …", "Da muss ich kurz nachschauen, …" |
 | İş yerinde hata korkusu | Yabancı dil kaygısı işleyen belleği tüketir (Horwitz ve ark., 1986; MacIntyre & Gardner, 1994); aşırı "monitor" kullanımı akıcılığı düşürür (Krashen) | Güvenli ortamda, düşük riskli, zaman baskılı prova; hatayı cezalandırma |
 | Uzun ara sonrası unutma | Aralıklı tekrar ve **geri çağırma pratiği** kalıcılığı artırır (Ebbinghaus; Cepeda ve ark., 2006; Roediger & Karpicke, 2006) | Mevcut SRS'i kalıplar için kullan, ama tanıma değil **sesli üretim** kartı |
+
+| Gürültüde sessiz konuşmayı kaçırıyor | L2 dinleyiciler gürültüden anadil konuşucularına göre çok daha fazla etkilenir (Lecumberri, Cooke & Cutler, 2010); algısal öğrenme gürültülü eğitimle gelişir | **Gürültüde dinleme** drilli: TTS + arka plan gürültüsü, kademeli zorluk, düşük ses |
+| Küçük hatalar göze batıyor | Dikkat sınırlı: akıcılık–doğruluk–karmaşıklık yarışır (Skehan, 1998); düzeltici geri bildirim etkilidir (Lyster & Ranta, 1997; Li, 2010) | Her kalıpta `focus` doğruluk notu; AI ile kişisel **hata günlüğü** → SRS |
 
 Kısaca: bilgin (B2+) var; eksik olan **erişim hızı**. Uygulama yeni kural öğretmekten çok,
 bildiğini **hızlı ve otomatik** hale getirmeli.
@@ -58,6 +67,22 @@ bildiğini **hızlı ve otomatik** hale getirmeli.
 - **Suçlama yok**: kaçırılan gün için "kaldığın yerden devam" (streak ceza değil, geri dönüş).
 - **Bilişsel yük** (Sweller): mobilde tek ekranda tek görev; büyük butonlar, tek elle kullanım.
 - **İlerleme = ustalık, puan değil**: gerçek ölçü kişinin kendi kayıtlarının karşılaştırması.
+
+## 4b. Kullanıcı cevaplarından gelen ek modüller
+
+- **Gürültüde dinleme (Hören im Lärm):** Web Audio ile üretilen kalabalık/pembe gürültü
+  üstüne TTS misafir cümlesi; sinyal/gürültü oranı kademeli düşer, ses seviyesi kısılır.
+  Görev: duyduğunu sesli tekrar et / ne istediğini seç. Takılınca `repair` kalıbını kullan.
+- **Onarım kalıpları (repair):** "Es ist gerade etwas laut hier, könnten Sie das bitte
+  wiederholen?" — anlamamak hata değil, profesyonel çözüm. Kaygıyı düşürür.
+- **Anlatım çerçeveleri (explain):** "Das funktioniert so: Zuerst … danach …",
+  "Das hängt davon ab, ob …" + 4/3/2 ile karmaşık konu anlatımı.
+- **Doğruluk odağı:** her kalıpta `focus` (Dativ/Akkusativ, fiil sonda, ayrılabilir fiil,
+  Konjunktiv II kibarlık). Gemini geri bildirimi tekrar eden hataları kişisel listeye yazar.
+- **Salzburg/Avusturya anlama listesi:** `DIALECT_ITEMS` — yalnızca anlama; öğrencinin
+  söylemesi beklenmez.
+- **Gemini:** sunucu tarafı fonksiyon (`api/coach.ts`, env `GEMINI_API_KEY` yer tutucu);
+  istemci anahtar görmez; ses değil yalnızca konuşma dökümü gönderilir. Fiyat/model: to verify.
 
 ## 5. Önerilen akşam oturumu (15–20 dk, telefon)
 
@@ -107,19 +132,19 @@ Yeni rotalar (öneri, noindex — kişisel ilerleme): `/sprechen`, `/sprechen/sz
 | Faz | Kapsam | Çıktı |
 |---|---|---|
 | **1 (bu)** | Araştırma + tasarım | Bu belge |
-| 2 | Veri modeli + içerik: `src/content/speaking/` tipli kalıp bankası (resepsiyon çekirdeği ~60 kalıp, gözden geçirilmiş) + testler | Tip, içerik, doğrulama testi |
-| 3 | `/sprechen` sayfası + Kalıp-SRS (sesli üretim kartı) + Blitz drilli | İlk kullanılabilir akşam oturumu (adım 1+3 = mini oturum) |
-| 4 | Senaryo rol oyunu (TTS misafir, plan → yanıt, anahtar kalıp kontrolü) — 8 senaryo | Adım 2 |
-| 5 | 4/3/2 kayıtlı anlatım + kendini dinleme + basit metrikler (süre, kelime/dk tahmini) | Adım 4 |
-| 6 | Oturum akışı + alışkanlık (niyet cümlesi, mini oturum, ilerleme ekranı), Dashboard kartı | Tam akşam rutini |
-| 7 (opsiyonel) | AI geri bildirim (serbest konuşma düzeltme) — sunucu tarafı anahtar, maliyet kararı kullanıcıda | `to verify` |
+| **2 (tamam)** | `src/content/speaking/`: 63 resepsiyon kalıbı (DE/TR/EN, register, focus) + 25 Salzburg/Avusturya anlama öğesi + `src/test/speaking-content.test.ts` | Tipli içerik |
+| 3 | `/sprechen` sayfası + Kalıp-SRS (sesli üretim kartı) + Blitz drilli + lehçe anlama kartları | İlk mini oturum |
+| 4 | Gürültüde dinleme drilli (Web Audio gürültü + TTS, kademeli) | Dinleme sorunu |
+| 5 | Senaryo rol oyunu (TTS misafir, plan → yanıt, anahtar kalıp kontrolü) — 8 senaryo | Adım 2 |
+| 6 | 4/3/2 kayıtlı anlatım + anlatım çerçeveleri + basit metrikler | Karmaşık anlatım |
+| 7 | Gemini geri bildirimi (`api/coach.ts`, döküm → düzeltme + hata günlüğü → SRS) | Doğruluk |
+| 8 | Oturum akışı + alışkanlık (niyet, mini oturum, ilerleme), Dashboard kartı | Tam akşam rutini |
 
-## 9. Kullanıcıdan netleşmesi gerekenler (to verify)
+## 9. Açık noktalar (to verify)
 
-- Resepsiyonda en çok takıldığın 5 durum (ör. şikâyet, telefon, fiyat açıklama)?
-- Otelde misafirlerle "Sie" mi, "du" mu (bazı aile otellerinde du kültürü var)?
-- Kayıt/mikrofon kullanımı akşam evde sorun mu (sessiz mod gerekir mi)?
-- Faz 7 AI geri bildirim istenir mi (API maliyeti)?
+- Misafirlerle Sie mi du mu? (varsayılan: Sie)
+- Gemini API anahtarı ve güncel model/fiyat — kullanıcı Vercel env'e ekleyecek.
+- Kalıplardaki saat/fiyat/tesis bilgileri yalnızca dil örneği; kendi otelinle değiştirilebilir.
 
 ## Kaynaklar
 
@@ -144,3 +169,7 @@ Yeni rotalar (öneri, noindex — kişisel ilerleme): `/sprechen`, `/sprechen/sz
 - Deci, E. L., & Ryan, R. M. (2000). Self-determination theory.
 - Gollwitzer, P. M. (1999). Implementation intentions.
 - Sweller, J. (1988). Cognitive load during problem solving.
+- Lecumberri, M. L. G., Cooke, M., & Cutler, A. (2010). Non-native speech perception in adverse conditions: A review. *Speech Communication*, 52.
+- Skehan, P. (1998). *A Cognitive Approach to Language Learning*. OUP.
+- Lyster, R., & Ranta, L. (1997). Corrective feedback and learner uptake. *SSLA*, 19.
+- Li, S. (2010). The effectiveness of corrective feedback in SLA: A meta-analysis. *Language Learning*, 60.
