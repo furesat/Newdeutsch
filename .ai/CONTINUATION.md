@@ -5,9 +5,18 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Speaking Lab faz 6: Lobby Noise — Azure /api/tts konuşma tamponu + babble/pembe gürültü Web Audio'da kontrollü SNR ile karışır; 2-down/1-up merdiven (+12 dB başlangıç, 4→2 dB adım, -6..+15) eşik ölçer; ilk cevap merdiveni ilerletir, yanlışta 2. dinleme, sonra transcript + onarım kalıbı; oturum motoruna 'noise' bloğu."
+last: "Speaking Lab: söz kesme turu (reflex-interrupt) — sen anlatırken 3,5 sn sonra TTS misafir araya girer, sözü bitince toparlanma süresi VAD/dokunma ile ölçülür; 8 senaryo; oturum motoruna eklendi. Önceki: faz 6 Lobby Noise."
 
 chg:
+- f: src/features/speaking/Interrupt.tsx
+  a: add
+  n: setup→calibrate→start(onset)→talking(3,5 sn)→interrupting(TTS, mikrofon çerçeveleri yok sayılır; onEnd yoksa kelime×450ms+2 sn yedek)→recover(t0)→responding→review(örnek cevap)→done; attempt reflex-interrupt
+- f: src/content/speaking/interruptions.ts, src/lib/labPlanner.ts, src/types/lab.ts, src/features/speaking/SessionPlayer.tsx, src/pages/Speaking.tsx
+  a: edit
+  n: 8 du/ihr senaryo; BlockKind reflex-interrupt (3 durum, 120 sn, max 1, sürpriz kovası) → spontaneous-fluency + professional-interaction; menü kartı
+- f: src/test/interrupt.test.tsx
+  a: test
+  n: dokunma akışı (sahte zamanlayıcı), TTS çağrısı, attempt, içerik bütünlüğü
 - f: src/lib/noise.ts
   a: add
   n: rms, noiseGainForSnr/snrOf, Staircase (newStaircase/stepStaircase/staircaseThreshold son 6 dönüm), thresholdToScore, pinkNoise (Kellet), mixBabble
@@ -38,16 +47,17 @@ vfy:
   r: pass
 - c: Chromium /sprechen Lobby Noise (/api/tts WAV ile taklit)
   r: pass (5 TTS isteği, karışım çalındı, cevap ekranı)
+- c: Chromium /sprechen Söz kesme (sahte mikrofon WAV)
+  r: pass (onset → araya girme → toparlanma 1,3 sn → review)
 - c: git diff --check
   r: pass
 
 seo: değişmedi; /sprechen kişisel → sitemap dışı
 map: updated (noise libs, LobbyNoise)
 next:
-- "devam" → küçük adım: reflex-interrupt (TTS misafir cümlesi ortasında durur → turn recovery latency, VAD) + Austrian Ear konuşmacı çeşitliliği (aynı cümle de-AT/de-DE/de-CH sesleriyle, LOBBY_VOICES/Azure)
-- sonra faz 7: Explain It + Repeat Better (120/90/60 kayıt, yerel pause/phonation metrikleri, Dexie recordings tablosu 30 gün/200 MB temizlik) + Shadow & Rebuild
-- faz 8: Gemini altyapısı (api/lab-token, lab-analyze, lab-transcribe VERBATIM, LAB_ACCESS_CODE + günlük kota; /api/tts'ye de erişim kodu)
-- açık (to verify): Azure ses adları (de-AT-JonasNeural, de-DE-ConradNeural), gerçek telefonda VAD eşiği ve Lobby Noise ses seviyesi; SPEAKING_LAB_SPEC §16
+- "devam" → faz 7 (SPEAKING_LAB_SPEC §5.3/§5.4): Explain It + Repeat Better (görev kartı, 120/90/60 sn kayıt MediaRecorder → Dexie v5 recordings (30 gün/200 MB temizlik, buluta gitmez), yerel VAD ile phonation ratio + pause/dk, 3 tur karşılaştırma) + Shadow & Rebuild; görev içerikleri du/ihr elle yazılır
+- sonra faz 8: Gemini altyapısı (api/lab-token, lab-analyze, lab-transcribe VERBATIM, LAB_ACCESS_CODE + günlük kota; /api/tts'ye de erişim kodu)
+- açık: Austrian Ear konuşmacı çeşitliliği (de-AT/de-DE/de-CH aynı cümle), Lobby Noise reverb + sessiz misafir; Azure ses adları, gerçek cihazda VAD (to verify)
 
 risk:
 - /api/tts herkese açık; Lobby Noise tur başına ~12 TTS isteği üretir (4 babble + 8 cümle) → Azure maliyeti; faz 8'de erişim kodu şart

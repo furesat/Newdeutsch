@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Ear, Gauge, Headphones, Repeat, Timer, Zap } from 'lucide-react';
+import { Ear, Gauge, Headphones, MessageSquareWarning, Repeat, Timer, Zap } from 'lucide-react';
 import { DIALECT_ITEMS, SPEAKING_CHUNKS } from '@/content/speaking';
 import { getAttemptsSince, getCardsForModule, loadLabModel, saveLabModel } from '@/lib/db';
 import { isDue } from '@/lib/srs';
@@ -10,12 +10,13 @@ import { ReflexSession } from '@/features/speaking/Reflex';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from '@/features/speaking/drills';
 import { SessionPlayer } from '@/features/speaking/SessionPlayer';
 import { LobbyNoiseSession } from '@/features/speaking/LobbyNoise';
+import { InterruptSession } from '@/features/speaking/Interrupt';
 import { PageHeader } from '@/components/Layout';
 import { Card } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
-type Mode = 'home' | 'session' | 'reflex' | 'noise' | 'chunks' | 'blitz' | 'dialect';
+type Mode = 'home' | 'session' | 'reflex' | 'interrupt' | 'noise' | 'chunks' | 'blitz' | 'dialect';
 
 const DURATIONS: SessionMinutes[] = [5, 15, 30];
 
@@ -41,6 +42,7 @@ export default function Speaking() {
 
   if (mode === 'session') return <SessionPlayer plan={plan} onExit={back} />;
   if (mode === 'reflex') return <ReflexSession header={<SubHeader title="Reflex" onBack={back} />} />;
+  if (mode === 'interrupt') return <InterruptSession header={<SubHeader title="Söz kesme" onBack={back} />} />;
   if (mode === 'noise')
     return (
       <LobbyNoiseSession
@@ -101,6 +103,12 @@ export default function Speaking() {
         onClick={() => setMode('reflex')}
       />
       <ModeCard
+        icon={<MessageSquareWarning size={22} />}
+        title="Söz kesme"
+        desc="Sen anlatırken misafir araya girer; ne kadar hızlı toparladığın ölçülür."
+        onClick={() => setMode('interrupt')}
+      />
+      <ModeCard
         icon={<Headphones size={22} />}
         title="Lobby Noise"
         desc="Resepsiyon uğultusunda misafiri anla. Gürültü seviyene göre ayarlanır."
@@ -124,7 +132,7 @@ export default function Speaking() {
         desc={`${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`}
         onClick={() => setMode('dialect')}
       />
-      <p className="px-1 text-xs text-muted">Sırada: söz kesme turu, karmaşık konu anlatımı (Explain It) ve AI ile canlı konuşma.</p>
+      <p className="px-1 text-xs text-muted">Sırada: karmaşık konu anlatımı (Explain It), Shadow & Rebuild ve AI ile canlı konuşma.</p>
     </div>
   );
 }

@@ -8,11 +8,13 @@ import { formatSeconds } from '@/lib/speaking';
 import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { ReflexSession } from './Reflex';
 import { LobbyNoiseSession } from './LobbyNoise';
+import { InterruptSession } from './Interrupt';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from './drills';
 
 export const BLOCK_LABELS: Record<BlockKind, { title: string; desc: string }> = {
   'reflex-situation': { title: 'Reflex · durumlar', desc: 'Resepsiyon durumu gör, 3 saniye içinde başla.' },
   'reflex-function': { title: 'Reflex · işlevler', desc: 'Konuşma işlevi gör („Zeit gewinnen"), kalıpla başla.' },
+  'reflex-interrupt': { title: 'Söz kesme', desc: 'Anlatırken misafir araya girer; hemen toparla.' },
   'chunk-srs': { title: 'Kalıp tekrarı', desc: 'Vadesi gelen kalıpları sesli söyle.' },
   'chunk-blitz': { title: 'Blitz', desc: 'Türkçeyi gör, 5 saniyede Almancasını söyle.' },
   ear: { title: 'Salzburg kulağı', desc: 'Avusturya/lehçe ifadelerini tanı.' },
@@ -79,6 +81,8 @@ export function SessionPlayer({ plan, onExit }: { plan: PlanBlock[]; onExit: () 
           onDone={blockDone}
         />
       );
+    case 'reflex-interrupt':
+      return <InterruptSession key={idx} header={header} count={block.count} onDone={blockDone} />;
     case 'chunk-srs':
       return <ChunkSession key={idx} onBack={onExit} limit={block.count} onDone={blockDone} />;
     case 'chunk-blitz':
