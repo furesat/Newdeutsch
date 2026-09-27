@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, PartyPopper } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import type { SrsCard } from '@/types/progress';
 import { getDueCards, updateCard, countAllCards } from '@/lib/db';
 import { scheduleCard, type SrsRating } from '@/lib/srs';
@@ -12,6 +12,7 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { haptic } from '@/lib/haptics';
+import { Landmark } from '@/components/ui/Landmarks';
 
 // `review-rate-<key>`: iOS Cam temasında dolu renkli düğme (index.css).
 const RATINGS: { key: SrsRating; label: string; cls: string }[] = [
@@ -60,7 +61,7 @@ export default function Review() {
         <PageHeader title="Kelime Tekrarı" />
         <div className="mt-6">
           <EmptyState
-            icon="🎉"
+            icon={<Landmark kind="wheel" className="h-auto w-32" />}
             title="Bugün tekrar edilecek kart yok"
             desc={
               totalCards === 0
@@ -83,7 +84,7 @@ export default function Review() {
     return (
       <div className="grid min-h-[70dvh] place-items-center px-4">
         <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="space-y-5 text-center">
-          <PartyPopper size={56} className="mx-auto text-primary" />
+          <Landmark kind="wheel" className="mx-auto h-auto w-40" />
           <div>
             <h2 className="text-2xl font-extrabold">Tekrar tamamlandı!</h2>
             <p className="mt-1 text-muted">{reviewed} kart gözden geçirdin · +{reviewed * 2} XP</p>

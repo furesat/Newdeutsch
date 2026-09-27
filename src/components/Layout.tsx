@@ -186,7 +186,7 @@ function RightPanel() {
         <p className="text-[11px] font-bold uppercase tracking-wide text-muted mb-1">Bugün Tekrar</p>
         <p className="text-3xl font-extrabold text-primary leading-none">{dueCount}</p>
         <p className="text-xs text-muted mt-1.5">
-          {dueCount === 0 ? 'Harika! Bugün kart yok 🎉' : `kart seni bekliyor →`}
+          {dueCount === 0 ? 'Harika! Bugün kart yok' : `kart seni bekliyor →`}
         </p>
       </NavLink>
 

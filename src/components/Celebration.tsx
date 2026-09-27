@@ -69,7 +69,7 @@ export function Celebration() {
                 <Icon name={ach.icon} size={22} />
               </span>
               <span className="text-left">
-                <span className="block text-xs font-semibold text-primary">Rozet kazanıldı! 🎉</span>
+                <span className="block text-xs font-semibold text-primary">Rozet kazanıldı!</span>
                 <span className="block font-bold">{ach.title}</span>
                 <span className="block text-xs text-muted">{ach.desc}</span>
               </span>

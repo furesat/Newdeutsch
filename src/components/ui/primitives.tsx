@@ -1,6 +1,7 @@
 import { forwardRef } from 'react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { FileText, KeyRound, Mic, Music, Ruler, Search, Sparkles, Star, Volume2, type LucideIcon } from 'lucide-react';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type Size = 'lg' | 'md' | 'sm';
@@ -113,6 +114,30 @@ export function Skeleton({ className }: { className?: string }) {
   return <div className={cn('animate-pulse rounded-xl bg-surface-2', className)} />;
 }
 
+// Boş durum emojileri yerine tasarıma uyan cam rozetli ikonlar (çağrı yerleri emoji geçmeye devam edebilir).
+const EMOJI_GLYPHS: Record<string, LucideIcon> = {
+  '🔍': Search,
+  '📄': FileText,
+  '⭐': Star,
+  '🎵': Music,
+  '🎉': Sparkles,
+  '🎙️': Mic,
+  '🔈': Volume2,
+  '🔑': KeyRound,
+  '📐': Ruler,
+};
+
+function EmptyGlyph({ icon }: { icon: ReactNode }) {
+  if (typeof icon !== 'string') return <>{icon}</>;
+  const Glyph = EMOJI_GLYPHS[icon];
+  if (!Glyph) return <div className="text-3xl">{icon}</div>;
+  return (
+    <div className="glass grid h-14 w-14 place-items-center rounded-[18px] text-text">
+      <Glyph size={26} strokeWidth={1.8} aria-hidden />
+    </div>
+  );
+}
+
 export function EmptyState({
   icon,
   title,
@@ -126,7 +151,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border px-6 py-10 text-center">
-      {icon && <div className="text-3xl">{icon}</div>}
+      {icon && <EmptyGlyph icon={icon} />}
       <h3 className="text-lg font-bold">{title}</h3>
       {desc && <p className="max-w-xs text-sm text-muted">{desc}</p>}
       {action}

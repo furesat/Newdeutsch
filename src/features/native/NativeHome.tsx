@@ -9,6 +9,7 @@ import { getAttemptsSince } from '@/lib/db';
 import { ringValues, todayCounts, SPEAK_GOAL_MIN, LESSON_GOAL } from '@/lib/dailyActivity';
 import { useStore } from '@/store/useStore';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
+import { DachSkyline } from '@/components/ui/Landmarks';
 
 export interface NativeHomeProps {
   dueCount: number; // -1 = yükleniyor
@@ -124,6 +125,10 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         </div>
         <SpeakButton text={line.de} size={22} />
       </section>
+      <footer className="flex flex-col items-center gap-1 pt-4" aria-label="Berlin, Wien, Zermatt">
+        <DachSkyline className="h-12 w-auto opacity-70" />
+        <p lang="de" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Berlin · Wien · Zermatt</p>
+      </footer>
     </div>
   );
 }

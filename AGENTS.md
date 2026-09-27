@@ -139,6 +139,28 @@ vfy:
   r: pending; browser loopback preview blocked
 n: see docs/SPEAKING_LAB_REVIEW_2026-09-27.md; no production merge without explicit authorization
 
+## 2026-09-27 — DACH landmarks + emoji → design glyphs (D1)
+
+chg:
+- f: src/components/ui/Landmarks.tsx, src/index.css
+  a: add
+  n: neon line-art Brandenburger Tor / Wiener Riesenrad / Matterhorn (ring-palette gradient, userSpaceOnUse), DachSkyline; glow + draw-in animation under html.cam (reduce-motion off)
+- f: src/pages/{LessonPage,C1LessonPage,Review,Exam,ModuleDetail,Onboarding}.tsx, src/features/native/NativeHome.tsx
+  a: edit
+  n: completion/empty screens use landmarks (gate = lesson/module passed, wheel = review, peak = exam); home footer skyline "Berlin · Wien · Zermatt" (lang=de); onboarding hero skyline
+- f: src/components/ui/primitives.tsx, Layout, Dashboard, ExerciseItem, Celebration
+  a: edit
+  n: EmptyState maps emoji icons to glass-badged lucide glyphs; trailing 🎉 removed from UI strings
+vfy:
+- c: npm test
+  r: pass (254)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: Chromium 390px dark/light (onboarding, home, review empty/done)
+  r: pass (no page errors)
+
 ## 2026-09-27 — Cam polish P1: motion + onboarding
 
 chg:

@@ -7,6 +7,7 @@ import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { useCamUI } from '@/lib/camUI';
 import { ActivityRings, RING_COLORS } from '@/components/ui/ActivityRings';
+import { DachSkyline } from '@/components/ui/Landmarks';
 
 const GOALS = [10, 20, 30];
 
@@ -31,8 +32,11 @@ function BrandMark({ size = 96 }: { size?: number }) {
 function CamHero({ step }: { step: number }) {
   if (step === 0)
     return (
-      <div className="mic-breath mx-auto mb-8 grid h-32 w-32 place-items-center rounded-[36px]">
-        <BrandMark size={112} />
+      <div className="mb-6 flex flex-col items-center gap-6">
+        <div className="mic-breath grid h-32 w-32 place-items-center rounded-[36px]">
+          <BrandMark size={112} />
+        </div>
+        <DachSkyline className="h-12 w-auto opacity-80" />
       </div>
     );
   if (step === 1)

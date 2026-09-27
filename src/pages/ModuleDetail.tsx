@@ -7,6 +7,7 @@ import { useStore } from '@/store/useStore';
 import { Button, Card, EmptyState, ProgressBar } from '@/components/ui/primitives';
 import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
 import { cn } from '@/lib/utils';
+import { Landmark } from '@/components/ui/Landmarks';
 
 export default function ModuleDetail() {
   const { id = '' } = useParams();
@@ -163,7 +164,7 @@ function QuizResult({
       animate={{ opacity: 1, scale: 1 }}
       className="mx-auto max-w-sm space-y-5 py-8 text-center"
     >
-      <div className="text-6xl">{passed ? '🎉' : '💪'}</div>
+      <Landmark kind={passed ? 'gate' : 'peak'} className={cn('mx-auto h-auto w-40', !passed && 'opacity-60')} />
       <div>
         <h2 className="text-2xl font-extrabold">{passed ? 'Tebrikler, geçtin!' : 'Az kaldı!'}</h2>
         <p className="mt-1 text-muted">
