@@ -1,5 +1,7 @@
 import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { CompactTitleBar } from '@/features/native/CompactTitleBar';
 import {
   Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User,
   Flame, Zap, Settings, BookOpen, Mic, Ellipsis,
@@ -271,7 +273,19 @@ export function Layout({ children }: { children: ReactNode }) {
               !hideNav && (native ? 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))]' : 'pb-20 lg:pb-6'),
             )}
           >
-            {children}
+            {native ? (
+              // Uygulama: sayfa değişince hafif yukarı kayarak belirme (azaltılmış harekette kapalı).
+              <motion.div
+                key={pathname}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+              >
+                {children}
+              </motion.div>
+            ) : (
+              children
+            )}
           </main>
         </div>
 
@@ -326,10 +340,12 @@ export function PageHeader({
   subtitle?: string;
   right?: ReactNode;
 }) {
+  const titleRef = useRef<HTMLHeadingElement>(null);
   return (
     <header className="flex items-end justify-between gap-3 px-4 pb-3 pt-6">
+      {isNativeApp() && <CompactTitleBar title={title} targetRef={titleRef} />}
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>
+        <h1 ref={titleRef} className="page-title text-2xl font-extrabold tracking-tight">{title}</h1>
         {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
       </div>
       {right}

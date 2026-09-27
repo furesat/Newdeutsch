@@ -5,7 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "Cam faz 3–4 (branch, main'de değil): Tekrar/Müfredat cam; alttan sayfalar, cam yapışkan başlıklar, açık tema Cam varyantı. PR #54 (faz 1–2) merged. Tüm Cam fazları kodlandı; kalan iş cihaz testi."
+last: "PR #54 (Cam 1–2) ve #55 (Cam 3–4) merged. Branch main'den yeniden başlatıldı. Cam faz 5: büyük başlık + küçük cam başlık çubuğu (CompactTitleBar), sayfa geçiş animasyonu. Kullanıcı: önce app bitsin, sonra web'e Cam uyarlaması konuşulacak."
 chg:
 - f: src/index.css, src/components/Layout.tsx
   a: add
@@ -27,6 +27,9 @@ chg:
 - f: src/index.css, WordActionMenu, ProfileEditor, NativeHome, NativeLabHero, Layout
   a: edit
   n: faz 4; .sheet, .cta-pill, .tab-active, html.native:not(.dark) açık Cam
+- f: src/features/native/CompactTitleBar.tsx, Layout (PageHeader, motion wrapper), NativeHome, index.css
+  a: add
+  n: faz 5; .page-title, .compact-title
 
 vfy:
 - c: npm test
@@ -45,11 +48,12 @@ vfy:
 route: /more eklendi (app-internal, noindex, sitemap dışı)
 seo: değişmedi (web görünümü aynı)
 map: updated
-pr: #54 merged (1d407de); faz 3 aynı branch'te, yeni PR gerekecek
+pr: #54, #55 merged; faz 5 branch'te (PR yok)
 next:
-- faz 3–4 için PR aç + merge (kullanıcı onayıyla)
+- faz 5 için PR aç + merge (kullanıcı onayıyla)
 - kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi" (Mac/Xcode/iPhone) → geri bildirime göre düzelt
-- sonra (cihaz testinden sonra): büyük başlık kaydırınca küçülme, sayfa geçiş animasyonu, widget/Siri (ücretli hesap), Explain It transkripti
+- app kalan (cihaz/ücretli hesap gerektirir): widget + Siri kısayolu, Paylaş uzantısı, Explain It transkripti
+- sonra: Cam tasarımını web'e uyarlama (kullanıcı "önce app" dedi)
 risk:
 - backdrop-filter çok kartta iOS'ta kaydırma performansı → cihazda kontrol
 - Swift değişiklikleri burada derlenmedi

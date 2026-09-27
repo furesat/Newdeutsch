@@ -139,6 +139,22 @@ vfy:
   r: pending; browser loopback preview blocked
 n: see docs/SPEAKING_LAB_REVIEW_2026-09-27.md; no production merge without explicit authorization
 
+## 2026-09-27 — iOS redesign phase 5: large titles + page transitions
+
+chg:
+- f: src/features/native/CompactTitleBar.tsx, src/components/Layout.tsx, src/features/native/NativeHome.tsx, src/index.css
+  a: add
+  n: native only — PageHeader 34px large title; IntersectionObserver shows glass compact title bar when the large title scrolls away; route content fades/slides in (framer-motion, key=pathname, transform ends as none so fixed children stay correct; reduce-motion respected via MotionConfig)
+vfy:
+- c: npm test
+  r: pass (251)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: Chromium 390px + fake Capacitor /sprechen top + scrolled
+  r: pass (compact bar visible after scroll, wrapper transform none)
+
 ## 2026-09-27 — iOS redesign phase 4: sheets, sticky glass, light Cam
 
 chg:

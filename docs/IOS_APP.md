@@ -18,8 +18,8 @@ Vercel deploy sonrası uygulamada görünür.
 
 Evde, sırayla:
 
-1. **PR + merge:** `claude/iphone-app-conversion-kjr5d9` → main (Claude'a "PR aç" de). Vercel deploy'u
-   bitince web tarafı (Bildirimler, Apple Speech, kilit ekranı, çentik düzeltmesi) uygulamaya da gelir.
+1. **PR + merge:** PR #54 ve #55 merge edildi. Yeni commit'ler için Claude'a "PR aç, merge et" de; Vercel
+   deploy'u bitince uygulamaya da gelir.
 2. **Mac hazırlığı:** Xcode (App Store) kur, bir kez aç. Xcode → Settings → Accounts → Apple ID ekle.
 3. **Derle:** `git clone` (ya da `git pull`) → `npm install` → `npm run ios:sync` → `npm run ios:open`.
 4. **Xcode:** App target → Signing & Capabilities → Team = Apple ID'n. Bundle ID hata verirse
@@ -106,7 +106,7 @@ Evde, sırayla:
    ✅ Cam faz 3: Tekrar (büyük cam kart, renkli puan hapları), Müfredat satırları, beyaz birincil düğmeler.
    ✅ Cam faz 4: alttan açılan sayfalar (kelime menüsü, profil), cam yapışkan başlıklar/şarkı oynatıcı, açık tema
    Cam varyantı (pastel zemin, beyaz cam, koyu hap düğme).
-   Açık: büyük başlığın kaydırınca küçülmesi, sayfa geçiş animasyonu (cihaz testinden sonra).
+   ✅ Cam faz 5: iOS büyük başlık (34 px) + kaydırınca beliren küçük cam başlık çubuğu; sayfa geçiş animasyonu.
    Premium görünüm (eski plan): büyük başlık → kaydırınca küçülen iOS başlığı, sayfa geçiş animasyonu,
    alttan açılan sayfa (sheet) modallar, sekme çubuğu sadeleştirme (7 → 5, kullanıcı kararı).
 7. Widget + Kısayollar/Siri (faz C, açık): Swift hedefleri + App Groups (ücretli hesap).
