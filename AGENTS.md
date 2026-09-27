@@ -95,8 +95,8 @@ Omit empty sections. No secrets, no history, no prose reports.
 
 Fill from **verified repo files only**. Keep current. Don't bloat.
 
-- **Stack:** React + Vite PWA; TypeScript; npm (`package-lock.json`); Tailwind CSS utilities + repo UI primitives; Dexie/IndexedDB local data; optional Supabase backup/sync; Supabase client integration plus local multi-profile support; full user/password auth is not implemented in the documented flow; typed A1 content in `src/content/**`; runtime C1 markdown in `public/c1/modules.md` and `public/c1/reference.md`; song lyrics/translations in `public/songs/**`; Vercel target with Netlify alternative; Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Google Fonts, `vite-plugin-pwa`.
-- **Commands:** `npm install`; `npm run dev`; `npm run build` (`tsc -b && vite build`); `npm run preview`; `npm test`; `npm run test:watch`; `npm run lint` (`tsc -b`); `npm run validate:vocabulary` (`vitest run src/test/vocabulary-audit.test.ts`). No separate ESLint script in `package.json`.
+- **Stack:** React + Vite PWA; TypeScript; npm (`package-lock.json`); Tailwind CSS utilities + repo UI primitives; Dexie/IndexedDB local data; optional Supabase backup/sync; Supabase client integration plus local multi-profile support; full user/password auth is not implemented in the documented flow; typed A1 content in `src/content/**`; runtime C1 markdown in `public/c1/modules.md` and `public/c1/reference.md`; song lyrics/translations in `public/songs/**`; Vercel target with Netlify alternative; Capacitor 8 iOS shell (`ios/`, `capacitor.config.ts`, remote URL mode → live site; docs/IOS_APP.md); Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Google Fonts, `vite-plugin-pwa`.
+- **Commands:** `npm install`; `npm run dev`; `npm run build` (`tsc -b && vite build`); `npm run preview`; `npm test`; `npm run test:watch`; `npm run lint` (`tsc -b`); `npm run validate:vocabulary` (`vitest run src/test/vocabulary-audit.test.ts`); `npm run ios:sync` (build + `cap sync ios`, Mac); `npm run ios:open` (Xcode). No separate ESLint script in `package.json`.
 - **Structure:** `api/` Vercel serverless functions (`tts.ts`, `lab-auth.ts`, `lab-feedback.ts`, `lab-replay.ts`, `lab-live-token.ts`; `_lab.ts` shared helper incl. Gemini call, not a route); `public/` static assets/PWA/C1/songs; `public/c1/` runtime C1 markdown; `public/songs/` MP3, lyrics, translations; `src/` React/TypeScript source; `src/components/` layout/global/UI; `src/components/ui/` primitives/markdown/TTS/tappable text; `src/content/` A1 course/dictionary/grammar/exam/songs metadata; `src/content/speaking/` Speaking Lab chunks (reception scenarios + 15-function bank `functions.ts`, de/tr/en, du/ihr) + receptive Austrian/Salzburg dialect list; `src/features/lesson/` lesson block renderers; `src/features/music/` lyrics/sync/glossary/music helpers; `src/lib/` SRS/IndexedDB/sync/TTS/vocabulary/cards/business helpers; `src/pages/` route pages; `src/store/` Zustand state; `src/test/` Vitest tests/setup; `src/types/` shared types; `supabase/migrations/` Supabase backup/sync migration; `AGENTS.md`; `.ai/CONTINUATION.md`.
 - **Routes:** `/ | dashboard after onboarding | app-internal`; `/onboarding | initial setup | app-internal, usually not sitemap`; `/curriculum | A1/C1 curriculum selector | app-internal`; `/module/:id | A1 module detail | dynamic app route`; `/lesson/:id | A1 lesson page | dynamic app route`; `/dictionary | structured A1/song/C1 dictionary | index decision deliberate`; `/vocabulary | saved vocabulary | noindex/user-progress`; `/review | SRS review | noindex/user-progress`; `/grammar | grammar reference | app learning route`; `/exam | exam practice | app learning route`; `/music | music library | app learning route`; `/music/:id | song study | dynamic app route, lyrics runtime-loaded`; `/c1 | C1 curriculum | app learning route`; `/c1/reference | C1 reference | app learning route, content from `public/c1/reference.md`; `/c1/module/:moduleId | C1 module | dynamic app route`; `/c1/lesson/:lessonId | C1 lesson | dynamic app route`; `/c1/test/:moduleId | C1 module test | dynamic app route`; `/sprechen | Speaking Lab (5/15/30 dk planned sessions, Reflex latency, interrupt/turn recovery, Explain It 120/90/60 + Shadow & Rebuild with local fluency metrics + on-device recordings, 3-part Speaking Diagnostic, adaptive mix, Gemini feedback, "Bugün takıldım" work replay, Gespräch Live (Gemini Live voice roleplay), Lobby Noise SNR staircase, Konuşmacı kulağı speaker pool (AT/DE/CH Azure voices), chunk SRS, Blitz, Salzburg dialect; spec docs/SPEAKING_LAB_SPEC.md) | noindex/user-progress, not in sitemap`; `/profile | profile settings | noindex/user-progress`; `/settings | app settings/sync | noindex/settings`.
 - **SEO / sitemap:** SPA/PWA route-level dynamic metadata is limited. Base title, description, canonical, keywords, Open Graph, Twitter Card, theme, icon, and fonts live in `index.html`. PWA manifest metadata lives in `vite.config.ts` via `vite-plugin-pwa`. Canonical and OG URL point to `https://newdeutsch.vercel.app/`. Static `public/sitemap.xml` and `public/robots.txt` exist for the main public/app landing routes. No dedicated structured data, route-specific title/meta manager, multilingual/hreflang system, dynamic sitemap generator, sitemap package, or framework SEO/sitemap config found.
@@ -138,6 +138,26 @@ vfy:
 - c: real iPhone and live Gemini/Azure
   r: pending; browser loopback preview blocked
 n: see docs/SPEAKING_LAB_REVIEW_2026-09-27.md; no production merge without explicit authorization
+
+## 2026-09-27 — iOS app shell (Capacitor, phase 1)
+
+chg:
+- f: capacitor.config.ts, ios/, package.json
+  a: add
+  n: Capacitor 8 iOS project (SPM); server.url = live Vercel site (CAP_SERVER_URL override) so /api + cookies stay same-origin and web deploys reach the app; App-Bound Domains; mic/speech usage strings; portrait; icon from favicon
+- f: src/lib/pwa.ts, src/test/pwa.test.tsx
+  a: edit
+  n: isNativeApp(); native shell counts as standalone → no install prompts
+- f: docs/IOS_APP.md
+  a: docs
+  n: Mac/Xcode free Apple ID install steps, limits, next phases
+vfy:
+- c: npm test
+  r: pass
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
 
 ## 2026-09-27 — Speaking Lab phase 12: speaker-pool ear training
 

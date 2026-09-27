@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc -b",
-    "validate:vocabulary": "vitest run src/test/vocabulary-audit.test.ts"
+    "validate:vocabulary": "vitest run src/test/vocabulary-audit.test.ts",
+    "ios:sync": "npm run build && cap sync ios",
+    "ios:open": "cap open ios"
   },
   "dependencies": {
     "@capacitor/core": "^8.5.2",

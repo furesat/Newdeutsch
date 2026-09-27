@@ -1,40 +1,47 @@
 # AI_STATE
 
-st: stable; branch review pending; production unchanged
-phase: 13 complete
-base: 14904ab2b6d2bcc153740c927fb4f1f528b6d4e0 (main, PR #52)
-last: Calm real-life speaking for an advanced learner; see docs/SPEAKING_LAB_REVIEW_2026-09-27.md.
+style: compact handoff; auditable shorthand; no client-style reports
+keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=action, n=note, vfy=verification, c=command, r=result, risk=real risk, next=required action, avoid=do-not-do
+
+st: stable
+phase: split
+last: "iOS faz 1: Capacitor 8 kabuk (uzak URL → canlı Vercel sitesi). Web sürümü değişmedi; native kabukta kurulum uyarıları gizli."
 
 chg:
-- 8 authored scenarios shared by Explain and Live, 12 reusable function chunks, TR/DE/EN copy; total Explain 16, Live 14
-- calm rehearsal: optional second round, no visible countdown or speed grade, optional measurement details; existing timed drills preserved
-- voluntary transfer mission: transactional profile-scoped learner-model state; no deadlines; JSON backup included, Supabase sync unchanged
-- explicit AI confidence required before corrections; consequential feedback, no accent/psychological judgments
-- microphone late-permission cancellation, unmount release, shared stop promise; actual elapsed time without mic
+- f: capacitor.config.ts, ios/, package.json (ios:sync, ios:open)
+  a: add
+  n: appId com.deutschweg.app (kullanıcı değiştirebilir); CAP_SERVER_URL override; App-Bound Domains; Info.plist mikrofon/konuşma izinleri, dikey; ikon favicon'dan 1024
+- f: src/lib/pwa.ts, src/test/pwa.test.tsx
+  a: edit
+  n: isNativeApp() (window.Capacitor köprüsü); isStandalone native'de true
+- f: docs/IOS_APP.md
+  a: docs
+  n: Mac/Xcode ücretsiz Apple ID kurulum, sınırlar, sonraki fazlar
 
 vfy:
-- npm test: pass (230 tests, 46 files)
-- npm run lint: pass
-- npm run validate:vocabulary: pass; final full suite includes vocabulary audit
-- npm run build: pass (existing large-chunk warning)
-- browser: loopback preview blocked (ERR_BLOCKED_BY_CLIENT); real device/live services not verified
+- c: npm test
+  r: pass (231)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: npx cap sync ios
+  r: pass (Linux; Xcode derlemesi skip — Mac gerekir)
 
+seo: değişmedi (web rotaları aynı)
+map: updated (ios satırı)
 next:
-- review PR; merge only with explicit user authorization
-- real iPhone: calm early finish/repeat, microphone permission/navigation, profile switching and transfer persistence
-- real Gemini/Azure: new Live scenarios, feedback/replay, iOS AudioWorklet; confirm de-CH voice names
-- prior open items: Lobby Noise reverb/quiet guest, adaptive thresholds after usage data
+- kullanıcı (Mac): docs/IOS_APP.md adımları → cihazda doğrula: mikrofon izni, AudioWorklet/Gemini Live, MediaRecorder, SW/offline
+- faz 2: arka plan sesi (AVAudioSession playback + UIBackgroundModes audio) + yerel bildirim (SRS hatırlatma) — native plugin, yalnız isNativeApp() iken
+- faz 3: Apple Speech cihaz üstü tanıma (de-DE/de-AT) → pronunciation.ts yedeği
+- faz 4: Paylaş uzantısı → WorkReplay (App Groups; ücretli hesap gerekebilir)
 
 risk:
-- Gemini model names/quota require live verification; Live token endpoint v1alpha
-- quota counters are per-instance memory; provider budget settings remain important
-- calm mode is a practice choice, not treatment or validated CEFR assessment
+- WKWebView'da mikrofon izninin tekrar sorulması ve SW davranışı cihazda doğrulanmadı
+- @capacitor/cli node>=22 ister; Vercel Node 20 ise yalnız uyarı (install başarısız olmaz)
 
-seo: unchanged; personal /sprechen remains outside sitemap
-map: updated
-storage: existing Dexie v5; lab:<profileId>.transfer optional; no new SRS/DB/TTS architecture
 avoid:
-- merge without explicit user authorization; publish with Sites (existing host is Vercel)
-- expose provider keys; send recordings to cloud/backup; auto-add AI corrections to SRS
-- replace hotel du/ihr; mix profile progress; add mobile navigation tab
-- chain verification with commit using shell separators
+- web davranışını native için değiştirme; native özellik her zaman isNativeApp() arkasında, web yolu çalışır kalmalı
+- webDir'i gömülü moda çevirip /api göreli çağrılarını/SameSite=Strict cookie'yi bozma
+- doğrulama komutlarını `;` ile commit'e zincirleme; önce ayrı çalıştır
+- Gemini anahtarını istemciye koyma; Speaking Lab'da Sie kullanma; kayıtları buluta koyma

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, act } from '@testing-library/react';
 import { PwaPrompts } from '@/components/PwaPrompts';
-import { isStandalone, isIOS } from '@/lib/pwa';
+import { isStandalone, isIOS, isNativeApp } from '@/lib/pwa';
 
 // `virtual:pwa-register/react` test ortamında bir dev-stub döndürür; hook'un
 // çökmeden çalıştığını ve varsayılan durumda görünür uyarı olmadığını doğrularız.
@@ -38,5 +38,17 @@ describe('pwa platform helpers', () => {
   it('jsdom ortamında çökmeden boolean döner', () => {
     expect(typeof isStandalone()).toBe('boolean');
     expect(typeof isIOS()).toBe('boolean');
+  });
+
+  it('Capacitor iOS kabuğunda native + standalone sayılır (kurulum uyarısı çıkmaz)', () => {
+    const w = window as Window & { Capacitor?: unknown };
+    expect(isNativeApp()).toBe(false);
+    w.Capacitor = { isNativePlatform: () => true };
+    try {
+      expect(isNativeApp()).toBe(true);
+      expect(isStandalone()).toBe(true);
+    } finally {
+      delete w.Capacitor;
+    }
   });
 });
