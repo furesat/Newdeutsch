@@ -14,6 +14,32 @@ Native eklenti eklenince (ör. `@capacitor/local-notifications`) Mac'te `npm ins
 sonra Xcode'da yeniden ▶ Run gerekir. Web tarafı (ör. Ayarlar → Bildirimler) ise ancak main'e merge +
 Vercel deploy sonrası uygulamada görünür.
 
+## ✅ Yapılacaklar listesi (kullanıcı)
+
+Evde, sırayla:
+
+1. **PR + merge:** `claude/iphone-app-conversion-kjr5d9` → main (Claude'a "PR aç" de). Vercel deploy'u
+   bitince web tarafı (Bildirimler, Apple Speech, kilit ekranı, çentik düzeltmesi) uygulamaya da gelir.
+2. **Mac hazırlığı:** Xcode (App Store) kur, bir kez aç. Xcode → Settings → Accounts → Apple ID ekle.
+3. **Derle:** `git clone` (ya da `git pull`) → `npm install` → `npm run ios:sync` → `npm run ios:open`.
+4. **Xcode:** App target → Signing & Capabilities → Team = Apple ID'n. Bundle ID hata verirse
+   `com.<adın>.deutschweg` yap.
+5. **iPhone:** kabloyla bağla → Ayarlar → Gizlilik ve Güvenlik → Geliştirici Modu aç (yeniden başlar) →
+   Xcode'da cihazı seç → ▶ Run → iPhone'da Ayarlar → Genel → VPN ve Cihaz Yönetimi → güven.
+6. **Veri taşı:** Safari'deki DeutschWeg → Ayarlar → yedek dışa aktar → uygulamada içe aktar.
+7. **Dene ve Claude'a söyle:**
+   - [ ] Üstte içerik saat/pil yazısının altına girmiyor mu?
+   - [ ] Mikrofon izni: bir kez mi soruluyor, her açılışta mı?
+   - [ ] Ders telaffuz puanı (Apple tanıma) çalışıyor mu?
+   - [ ] Tanımadan sonra ses hoparlörden normal seviyede mi?
+   - [ ] Ayarlar → Bildirimler aç, saati 2 dk sonraya kur, uygulamayı kapat → bildirim geliyor mu,
+         dokununca Tekrar ekranı açılıyor mu?
+   - [ ] Şarkı çalarken ekranı kilitle → ses sürüyor mu, kilit ekranında kontroller var mı?
+   - [ ] Sessiz tuşu açıkken ses çıkıyor mu?
+   - [ ] Sprechen: kayıt (Explain It), Gespräch Live çalışıyor mu?
+   - [ ] Uçak modunda uygulama açılıyor mu?
+8. **Her 7 günde bir** (ücretsiz hesap): telefonu bağla → Xcode ▶ Run.
+
 ## İlk kurulum (Mac)
 
 1. Xcode'u kur (App Store), bir kez açıp ek bileşenleri yükle.
@@ -65,4 +91,5 @@ Vercel deploy sonrası uygulamada görünür.
 
 1. ✅ Arka plan sesi + yerel bildirimler (SRS hatırlatma); bildirime dokununca `/review`; şarkılarda kilit ekranı/Denetim Merkezi kontrolleri (Media Session, web'de de çalışır).
 2. ✅ Apple Speech ile Almanca tanıma (telaffuz). Uzun kayıtların transkripti (Explain It) henüz yok.
-3. Paylaş menüsünden "Bugün takıldım" (App Groups gerekebilir → ücretli hesap).
+3. ✅ Çentik/durum çubuğu: `env(safe-area-inset-top)` (body, sticky başlıklar, üst şerit; tarayıcıda 0).
+4. Paylaş menüsünden "Bugün takıldım" (App Groups gerekebilir → ücretli hesap).

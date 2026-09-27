@@ -123,7 +123,7 @@ export default function Vocabulary() {
       />
 
       {/* Search + filter bar */}
-      <div className="sticky top-0 z-10 -mx-4 space-y-2 bg-bg/95 px-4 pb-2 pt-1 backdrop-blur">
+      <div className="sticky top-[env(safe-area-inset-top,0px)] z-10 -mx-4 space-y-2 bg-bg/95 px-4 pb-2 pt-1 backdrop-blur">
         <div className="flex gap-2">
           <div className="relative flex-1">
             <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />

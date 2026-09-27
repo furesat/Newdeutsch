@@ -204,7 +204,9 @@ export function Layout({ children }: { children: ReactNode }) {
   useEffect(() => onReminderTap((route) => navigate(route)), [navigate]);
 
   return (
-    <div className="min-h-[100dvh] bg-bg">
+    <div className="min-h-[calc(100dvh-env(safe-area-inset-top,0px))] bg-bg">
+      {/* Durum çubuğu şeridi: kaydırılan içerik saat/pil yazılarının altına girmesin (tarayıcıda yükseklik 0). */}
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[env(safe-area-inset-top,0px)] bg-bg" />
       <Celebration />
       <PwaPrompts />
       <div className="flex">
@@ -212,7 +214,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <SidebarNav />
 
         {/* Main content */}
-        <div className="flex min-h-[100dvh] flex-1 flex-col min-w-0">
+        <div className="flex min-h-[calc(100dvh-env(safe-area-inset-top,0px))] flex-1 flex-col min-w-0">
           <main className={cn('flex-1', !hideNav && 'pb-20 lg:pb-6')}>
             {children}
           </main>

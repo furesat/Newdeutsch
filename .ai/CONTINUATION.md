@@ -5,17 +5,15 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "iOS faz 4: hatırlatmaya dokununca /review (onReminderTap, yalnız kendi id'leri) + şarkı oynatıcıda Media Session (kilit ekranı/Denetim Merkezi/kulaklık; web'de de). Yeni native eklenti yok → Xcode yeniden derleme gerekmez; merge + deploy yeter."
+last: "iOS faz 5: safe-area (çentik/durum çubuğu) — body padding-top, sticky başlıklar ve üst şerit env(safe-area-inset-top); tarayıcıda 0. Kullanıcı yapılacaklar listesi docs/IOS_APP.md başında. Kullanıcı evde Mac'ten dönüş yapacak."
 chg:
-- f: src/lib/nativeReminders.ts (+test), src/components/Layout.tsx
-  a: edit
-  n: localNotificationActionPerformed → navigate(route); route yalnız "/" ile başlarsa
-- f: src/features/music/useAudioPlayer.ts (+test), src/pages/SongStudy.tsx
-  a: edit
-  n: useAudioPlayer(meta?) → mediaSession metadata + play/pause/seek; unmount temizler
-- f: docs/IOS_APP.md, AGENTS.md
+- f: src/index.css, src/components/Layout.tsx, src/pages/{SongStudy,C1LessonPage,Vocabulary,LessonPage,Dictionary}.tsx
+  a: fix
+  n: safe-area-inset-top; yeni sticky başlık eklenirse aynı top değerini kullan
+- f: docs/IOS_APP.md
   a: docs
-- önceki fazlar: 1 kabuk, 2 arka plan sesi + bildirim, 3 Apple Speech (bkz. AGENTS.md Recent Changes)
+  n: "Yapılacaklar listesi (kullanıcı)" — kullanıcı sorunca buradan özetle
+- önceki fazlar: 1 kabuk, 2 arka plan sesi + bildirim, 3 Apple Speech, 4 bildirim dokunuşu + Media Session
 vfy:
 - c: npm test
   r: pass (243)
@@ -23,15 +21,16 @@ vfy:
   r: pass
 - c: npm run build
   r: pass
-- c: Xcode derleme/cihaz
-  r: skip (Mac gerekir)
+- c: Xcode derleme/cihaz, safe-area görsel kontrol
+  r: skip (Mac/iPhone gerekir)
 seo: değişmedi
 map: updated
 pr: branch claude/iphone-app-conversion-kjr5d9 main'e merge değil (PR yok); web kısmı canlıya merge + deploy ile gider
 next:
-- kullanıcı (Mac): git pull → npm install → npm run ios:sync → Xcode ▶ Run; doğrula: konuşma tanıma izni + ders telaffuz puanı (de-AT), eklenti sonrası ses çıkışının hoparlörde kalması (plugin playAndRecord ayarlıyor), bildirimler, kilit ekranı müzik
-- faz 5 (seçenek): Explain It uzun kayıt transkripti (Apple Speech, continuous) · Paylaş uzantısı → WorkReplay (Swift share extension + App Groups; ücretli hesap gerekebilir; burada derlenemez → riskli)
-- soğuk açılışta bildirim dokunuşunun (retain) cihazda /review'a gittiğini doğrula
+- kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi" (PR+merge → Mac/Xcode → cihaz testleri); sonuçlarına göre düzelt
+- ertelendi: Explain It transkripti — Apple Speech eklentisi mikrofonu AVAudioEngine ile ayrı açıyor, WebKit getUserMedia/MediaRecorder ile eşzamanlı çalışması cihazda doğrulanmadan yapma; Gemini geri bildirimi zaten transkript veriyor
+- ertelendi: Paylaş uzantısı (Swift share extension + App Groups) — ancak cihaz testleri başarılıysa
+- açık: durum çubuğu yazı rengi (koyu tema) cihazda kontrol
 risk:
 - Swift/SPM derlemesi burada doğrulanmadı; capgo eklentisi MPL-2.0 lisans
 - Eklenti AVAudioSession'ı playAndRecord'a çeviriyor; tanıma sonrası oynatma yolu/ses seviyesi cihazda doğrulanmalı

@@ -116,7 +116,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
     <div className="flex min-h-[100dvh] flex-col pb-40">
       <audio ref={ref} src={song.audio} preload="metadata" />
 
-      <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-bg/95 px-3 py-3 backdrop-blur">
+      <header className="sticky top-[env(safe-area-inset-top,0px)] z-30 flex items-center gap-3 border-b border-border bg-bg/95 px-3 py-3 backdrop-blur">
         <button type="button" aria-label="Geri" onClick={onBack} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
           <ArrowLeft size={22} />
         </button>

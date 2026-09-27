@@ -139,6 +139,23 @@ vfy:
   r: pending; browser loopback preview blocked
 n: see docs/SPEAKING_LAB_REVIEW_2026-09-27.md; no production merge without explicit authorization
 
+## 2026-09-27 — iOS phase 5: safe-area (notch/status bar)
+
+chg:
+- f: src/index.css, src/components/Layout.tsx, src/pages/{SongStudy,C1LessonPage,Vocabulary,LessonPage,Dictionary}.tsx
+  a: fix
+  n: body padding-top + sticky headers top = env(safe-area-inset-top); fixed status-bar strip; min-h compensates; 0 in browsers → web unchanged
+- f: docs/IOS_APP.md
+  a: docs
+  n: user checklist (merge, Mac/Xcode, device tests)
+vfy:
+- c: npm test
+  r: pass (243)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+
 ## 2026-09-27 — iOS phase 4: reminder tap → /review, Media Session
 
 chg:

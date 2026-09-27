@@ -38,6 +38,8 @@
     @apply bg-bg text-text font-sans antialiased;
     font-size: calc(16px * var(--font-scale, 1));
     overscroll-behavior-y: none;
+    /* iOS uygulama kabuğu / çentik: içerik durum çubuğunun altından başlar. Tarayıcıda 0. */
+    padding-top: env(safe-area-inset-top, 0px);
   }
 
   h1, h2, h3, h4 {
