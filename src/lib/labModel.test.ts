@@ -53,7 +53,7 @@ describe('hata istatistikleri ve ölçüm', () => {
 
   it('"bu yanlış" sayımı bir azaltır, sıfırda etiketi kaldırır', () => {
     let m = recordErrors(recordErrors(defaultLearnerModel(), ['verb-second'], 1), ['verb-second', 'case-dative'], 2);
-    m = forgetErrors(m, ['verb-second', 'case-dative', 'gender']);
+    m = forgetErrors(m, ['verb-second', 'case-dative', 'article-gender']);
     expect(m.errorStats).toEqual({ 'verb-second': { count: 1, lastAt: 2 } });
   });
 
