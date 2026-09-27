@@ -5,52 +5,52 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "iOS premium faz A: html.native katmanı (SF Pro, basma efekti, callout yok), haptics (sekme/doğru-yanlış/SRS/başarı), AppViewController (kenardan geri, koyu arka plan), marka splash, native'de offline toast yok. Web görünümü değişmedi. Kullanıcı henüz Mac/iPhone adımlarını yapmadı (docs/IOS_APP.md yapılacaklar listesi)."
+last: "iOS yeniden tasarım faz 1 (kullanıcı seçimi: 'Cam' + Fitness halkaları; tasarım https://claude.ai/artifact/T8pEu9jz4CD1BhzBenrCU8 satır 3). Yalnız uygulamada (html.native.dark): cam tema, 5 sekmeli yüzen çubuk, NativeHome halkalar, /more. Web aynı."
 
 chg:
-- f: src/main.tsx, src/index.css
+- f: src/index.css, src/components/Layout.tsx
   a: add
-  n: html.native CSS katmanı
-- f: src/lib/haptics.ts (+test), Layout, Celebration, ExerciseItem, Review
+  n: .glass bileşeni (web: düz kart), html.native.dark cam katmanı; NativeTabBar
+- f: src/features/native/NativeHome.tsx, src/components/ui/ActivityRings.tsx, src/pages/Dashboard.tsx
   a: add
-  n: haptic(kind) lazy, hasNativePlugin('Haptics')
-- f: ios/App/App/SceneDelegate.swift, capacitor.config.ts, Splash.imageset, CapApp-SPM/Package.swift
-  a: cfg
-  n: AppViewController.capacitorDidLoad; backgroundColor; splash 2732 koyu + logo
-- f: src/components/PwaPrompts.tsx
-  a: edit
-- önceki iOS fazları: kabuk, arka plan sesi+bildirim, Apple Speech, bildirim dokunuşu+Media Session, safe-area, status bar (AGENTS.md Recent Changes)
+  n: Dashboard isNativeApp() dalı
+- f: src/lib/dailyActivity.ts (+test), src/types/progress.ts, src/store/useStore.ts, src/pages/Review.tsx
+  a: add
+  n: progress.today {date, reviews, lessons}; recordReview
+- f: src/pages/More.tsx, src/App.tsx, src/test/native-home.test.tsx
+  a: add
 
 vfy:
 - c: npm test
-  r: pass (247)
+  r: pass (251)
 - c: npm run lint
+  r: pass
+- c: npm run validate:vocabulary
   r: pass
 - c: npm run build
   r: pass
-- c: npx cap sync ios
-  r: pass (4 eklenti, SPM uyarısı yok)
-- c: Chromium 390x844 + sahte Capacitor
-  r: pass (html.native, sayfa hatası yok)
-- c: Xcode derleme/cihaz
-  r: skip (Mac gerekir; Swift değişiklikleri derlenmedi)
+- c: Chromium 390x844 sahte Capacitor koyu (/, /more, /sprechen)
+  r: pass (sayfa hatası yok)
+- c: Xcode/cihaz
+  r: skip (Mac gerekir)
 
-seo: değişmedi (web aynı)
+route: /more eklendi (app-internal, noindex, sitemap dışı)
+seo: değişmedi (web görünümü aynı)
 map: updated
 pr: branch claude/iphone-app-conversion-kjr5d9 main'e merge değil; PR yok
 next:
-- kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi" (sorunca oradan özetle)
-- faz B (premium görünüm, yalnız html.native): kaydırınca küçülen büyük başlık (PageHeader), sayfa geçiş animasyonu (framer-motion zaten var), alttan sheet modallar, iskelet yükleyiciler; sekme çubuğu 7→5 kullanıcı kararı bekliyor ("no 8th tab" kuralı korunur)
-- faz C: Widget (vadesi gelen kart / günün kalıbı) + App Shortcuts/Siri ("5 dk Sprechen") — Swift hedefleri, App Groups, ücretli hesap; burada derlenemez
-- ertelendi: Explain It transkripti (mikrofon çakışması riski), Paylaş uzantısı
+- faz 2: Sprechen (/sprechen) Cam uyarlaması — ortada büyük mikrofon düğmesi + süre çipleri + modül kutuları (tasarım C-Sprechen); pembe bg-primary düğmeler/solid kartlar html.native.dark'ta cam
+- faz 3: Tekrar ekranı (C-Review): cam kart, renkli puan düğmeleri; Öğren/Müfredat listeleri
+- faz 4: kalan sayfalar (ders, şarkı, ayarlar, sheet modallar), açık tema cam varyantı (şu an native açık temada eski görünüm)
+- kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi"
 
 risk:
-- Swift (AppViewController, AppDelegate) burada derlenmedi
-- html.native: user-select none düğme/bağlantılarda; kelime seçimi davranışı cihazda kontrol
+- backdrop-filter çok kartta iOS'ta kaydırma performansı → cihazda kontrol
+- Swift değişiklikleri burada derlenmedi
 
 avoid:
-- native görünüm değişikliklerini html.native / isNativeApp() dışına taşıma (web aynı kalmalı)
+- Cam görünümünü html.native / isNativeApp() dışına taşıma (kullanıcı: yalnız uygulama)
 - eklentileri statik import etme; hasNativePlugin ile kapıla
-- webDir gömülü moda geçip /api göreli çağrıları/SameSite=Strict cookie'yi bozma
+- webDir gömülü moda geçip /api ve SameSite=Strict cookie'yi bozma
 - doğrulama komutlarını `;` ile commit'e zincirleme
 - Gemini anahtarını istemciye koyma; Speaking Lab'da Sie kullanma; kayıtları buluta koyma

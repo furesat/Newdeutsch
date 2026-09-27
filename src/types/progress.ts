@@ -1,5 +1,6 @@
 import type { ThemeMode, AccentKey } from '@/lib/theme';
 import type { Article } from '@/types/content';
+import type { DailyActivity } from '@/lib/dailyActivity';
 
 /** Kelime haznesine kaydedilen zengin kelime kaydı (her yerden eklenebilir). */
 export interface SavedWord {
@@ -49,6 +50,8 @@ export interface Progress {
   perfectQuizCount: number; // 💯 100/100 quiz sayısı
   savedWordsCount: number; // 📚 hazneyekelime ekleme sayacı (settings.savedWords.length ile senkron)
   lessonNotes: Record<string, string>; // 📝 ders id'sine göre kişisel notlar
+  /** Bugünün sayaçları (halkalar); eski kayıtlarda yok. */
+  today?: DailyActivity;
 }
 
 /** Bir kullanıcı kimliği: ad, e-posta, avatar ve kişisel renk teması. */

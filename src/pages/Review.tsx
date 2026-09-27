@@ -28,6 +28,7 @@ export default function Review() {
   const [totalCards, setTotalCards] = useState(0);
   const addXp = useStore((s) => s.addXp);
   const markActive = useStore((s) => s.markActiveToday);
+  const recordReview = useStore((s) => s.recordReview);
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
 
   useEffect(() => {
@@ -96,6 +97,7 @@ export default function Review() {
 
   async function rate(rating: SrsRating) {
     haptic(rating === 'again' ? 'warning' : 'light');
+    recordReview();
     const sched = scheduleCard(card, rating);
     await updateCard({ ...card, ...sched });
     triggerSync(); // SRS state changed → back up cards to the cloud

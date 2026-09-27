@@ -27,6 +27,7 @@ const C1TestPage = lazy(() => import('@/pages/C1TestPage'));
 const C1Reference = lazy(() => import('@/pages/C1Reference'));
 const Speaking = lazy(() => import('@/pages/Speaking'));
 const Profile = lazy(() => import('@/pages/Profile'));
+const More = lazy(() => import('@/pages/More'));
 const Settings = lazy(() => import('@/pages/Settings'));
 
 function useTheme() {
@@ -131,6 +132,7 @@ export default function App() {
             <Route path="/c1/test/:moduleId" element={<C1TestPage />} />
             <Route path="/sprechen" element={<Speaking />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/more" element={<More />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

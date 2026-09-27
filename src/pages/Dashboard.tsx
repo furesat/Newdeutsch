@@ -11,6 +11,8 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { levelInfo } from '@/lib/gamification';
 import { countDue } from '@/lib/db';
 import { articleColor, cn } from '@/lib/utils';
+import { isNativeApp } from '@/lib/pwa';
+import { NativeHome } from '@/features/native/NativeHome';
 
 export default function Dashboard() {
   const progress = useStore((s) => s.progress);
@@ -61,6 +63,14 @@ export default function Dashboard() {
   const phrase = useMemo(() => phraseOfTheDay(), []);
 
   const lvl = levelInfo(progress.xp);
+
+  // iOS uygulaması: Cam tasarımı + Fitness halkaları (web görünümü aşağıda, değişmedi).
+  if (isNativeApp()) {
+    const line = romantic
+      ? { de: phrase.de, tr: phrase.tr, label: 'Günün cümlesi' }
+      : { de: word.de, tr: word.tr, label: 'Günün kelimesi' };
+    return <NativeHome dueCount={dueCount} next={next} line={line} />;
+  }
 
   return (
     <div className="space-y-5 px-4 pb-4 pt-7">

@@ -2,7 +2,7 @@ import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useEffect, type ReactNode } from 'react';
 import {
   Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User,
-  Flame, Zap, Settings, BookOpen,
+  Flame, Zap, Settings, BookOpen, Mic, Ellipsis,
 } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useStore } from '@/store/useStore';
@@ -25,6 +25,53 @@ const TABS = [
   { to: '/vocabulary', label: 'Hazne', icon: BookOpenCheck, end: false },
   { to: '/profile', label: 'Profil', icon: User, end: false },
 ];
+
+// iOS uygulaması: 5 sekmeli yüzen cam çubuk (web'deki 7 sekme değişmedi).
+const NATIVE_TABS = [
+  { to: '/', label: 'Bugün', icon: Home, match: (p: string) => p === '/' },
+  { to: '/curriculum', label: 'Öğren', icon: BookOpen, match: (p: string) => /^\/(curriculum|module|lesson|c1)(\/|$)/.test(p) },
+  { to: '/sprechen', label: 'Sprechen', icon: Mic, match: (p: string) => p.startsWith('/sprechen') },
+  { to: '/review', label: 'Tekrar', icon: RefreshCw, match: (p: string) => p.startsWith('/review') },
+  { to: '/more', label: 'Daha', icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings)(\/|$)/.test(p) },
+];
+
+function NativeTabBar({ pathname }: { pathname: string }) {
+  const activeProfileId = useStore((s) => s.settings.activeProfileId);
+  const due = useLiveQuery(() => countDue(), [activeProfileId], 0) ?? 0;
+  return (
+    <nav
+      className="glass fixed inset-x-4 z-40 rounded-[32px] lg:hidden bottom-[calc(env(safe-area-inset-bottom,0px)+8px)]"
+      aria-label="Alt menü"
+    >
+      <ul className="grid h-16 grid-cols-5 items-center px-1.5">
+        {NATIVE_TABS.map((t) => {
+          const active = t.match(pathname);
+          return (
+            <li key={t.to} className="relative">
+              <Link
+                to={t.to}
+                onClick={() => haptic('selection')}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  'mx-auto flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-[26px] text-[10px] font-semibold transition-colors',
+                  active ? 'bg-white/20 text-text' : 'text-muted',
+                )}
+              >
+                <t.icon size={22} strokeWidth={active ? 2.3 : 2} aria-hidden />
+                {t.label}
+              </Link>
+              {t.to === '/review' && due > 0 && (
+                <span className="pointer-events-none absolute left-1/2 top-0.5 ml-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#FF5A5F] px-1 text-[11px] font-bold text-white">
+                  {due > 99 ? '99+' : due}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
 
 const HIDE_NAV = [/^\/lesson\//, /^\/onboarding/, /^\/music\/.+/];
 
@@ -204,10 +251,12 @@ export function Layout({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   useEffect(() => onReminderTap((route) => navigate(route)), [navigate]);
 
+  const native = isNativeApp();
+
   return (
-    <div className="min-h-[calc(100dvh-env(safe-area-inset-top,0px))] bg-bg">
+    <div className="app-root min-h-[calc(100dvh-env(safe-area-inset-top,0px))] bg-bg">
       {/* Durum çubuğu şeridi: kaydırılan içerik saat/pil yazılarının altına girmesin (tarayıcıda yükseklik 0). */}
-      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[env(safe-area-inset-top,0px)] bg-bg" />
+      <div aria-hidden className="status-strip pointer-events-none fixed inset-x-0 top-0 z-50 h-[env(safe-area-inset-top,0px)] bg-bg" />
       <Celebration />
       <PwaPrompts />
       <div className="flex">
@@ -216,7 +265,12 @@ export function Layout({ children }: { children: ReactNode }) {
 
         {/* Main content */}
         <div className="flex min-h-[calc(100dvh-env(safe-area-inset-top,0px))] flex-1 flex-col min-w-0">
-          <main className={cn('flex-1', !hideNav && 'pb-20 lg:pb-6')}>
+          <main
+            className={cn(
+              'flex-1',
+              !hideNav && (native ? 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))]' : 'pb-20 lg:pb-6'),
+            )}
+          >
             {children}
           </main>
         </div>
@@ -225,8 +279,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <RightPanel />
       </div>
 
+      {!hideNav && native && <NativeTabBar pathname={pathname} />}
+
       {/* Mobile bottom nav — hidden on lg+ */}
-      {!hideNav && (
+      {!hideNav && !native && (
         <nav
           className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur safe-bottom"
           aria-label="Alt menü"

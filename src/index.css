@@ -61,6 +61,10 @@
   .card {
     @apply rounded-2xl border border-border bg-surface shadow-soft;
   }
+  /* Cam yüzey: web/açık temada düz kart; iOS uygulaması koyu temada buzlu cam (aşağıda). */
+  .glass {
+    @apply border border-border bg-surface;
+  }
 
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold
@@ -188,4 +192,47 @@ html.native :is(a, button).card:active {
 html.native.reduce-motion :is(a, button):active > .card,
 html.native.reduce-motion :is(a, button).card:active {
   transform: none;
+}
+
+/* ── "Cam" tasarımı: iOS uygulaması + koyu tema (html.native.dark) ─────────── */
+html.native.dark {
+  --bg: 10 15 31; /* #0A0F1F */
+  --surface: 24 29 48;
+  --surface-2: 33 39 62;
+  --border: 58 64 92;
+}
+html.native.dark body {
+  background-color: #0a0f1f;
+}
+/* Renkli bulanık zemin (sabit; içerik üstünde kayar). */
+html.native.dark body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10% 6%, rgba(229, 72, 77, 0.5), transparent 42%),
+    radial-gradient(circle at 95% 32%, rgba(52, 195, 176, 0.38), transparent 40%),
+    radial-gradient(circle at 25% 88%, rgba(124, 92, 255, 0.4), transparent 45%);
+}
+html.native.dark .app-root {
+  background-color: transparent;
+}
+html.native.dark .status-strip {
+  background-color: rgba(10, 15, 31, 0.55);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+html.native.dark :is(.glass, .card) {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+html.native.dark nav.glass {
+  background-color: rgba(255, 255, 255, 0.13);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
 }
