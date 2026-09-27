@@ -22,7 +22,12 @@ export interface AudioControls {
  * bağla. Karaoke (zaman takibi), oynat/duraklat, ileri-geri sarma ve
  * **çalma hızı** (dil öğrenirken yavaşlatmak için) tek yerden kontrol edilir.
  */
-export function useAudioPlayer(): {
+export interface MediaMeta {
+  title: string;
+  artist?: string;
+}
+
+export function useAudioPlayer(meta?: MediaMeta): {
   ref: React.RefObject<HTMLAudioElement>;
   state: AudioState;
   controls: AudioControls;
@@ -63,6 +68,43 @@ export function useAudioPlayer(): {
       el.removeEventListener('error', onErr);
     };
   }, []);
+
+  // Kilit ekranı / Denetim Merkezi / kulaklık tuşları (Media Session; iOS uygulaması + tarayıcılar).
+  const metaTitle = meta?.title;
+  const metaArtist = meta?.artist;
+  useEffect(() => {
+    const ms = typeof navigator !== 'undefined' ? navigator.mediaSession : undefined;
+    const el = ref.current;
+    if (!ms || !el || !metaTitle || typeof MediaMetadata === 'undefined') return;
+    ms.metadata = new MediaMetadata({
+      title: metaTitle,
+      artist: metaArtist ?? 'DeutschWeg',
+      album: 'DeutschWeg',
+      artwork: [{ src: '/pwa-512.png', sizes: '512x512', type: 'image/png' }],
+    });
+    const set = (action: MediaSessionAction, fn: MediaSessionActionHandler | null) => {
+      try {
+        ms.setActionHandler(action, fn);
+      } catch {
+        /* desteklenmeyen eylem */
+      }
+    };
+    set('play', () => void el.play().catch(() => {}));
+    set('pause', () => el.pause());
+    set('seekbackward', (d) => {
+      el.currentTime = Math.max(0, el.currentTime - (d.seekOffset ?? 5));
+    });
+    set('seekforward', (d) => {
+      el.currentTime = Math.min(el.duration || el.currentTime, el.currentTime + (d.seekOffset ?? 5));
+    });
+    set('seekto', (d) => {
+      if (typeof d.seekTime === 'number') el.currentTime = d.seekTime;
+    });
+    return () => {
+      (['play', 'pause', 'seekbackward', 'seekforward', 'seekto'] as MediaSessionAction[]).forEach((a) => set(a, null));
+      ms.metadata = null;
+    };
+  }, [metaTitle, metaArtist]);
 
   const play = useCallback(() => {
     void ref.current?.play().catch(() => setState((s) => ({ ...s, error: true })));

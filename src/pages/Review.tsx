@@ -11,6 +11,7 @@ import { Button, EmptyState, ProgressBar, Skeleton } from '@/components/ui/primi
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { haptic } from '@/lib/haptics';
 
 const RATINGS: { key: SrsRating; label: string; cls: string }[] = [
   { key: 'again', label: 'Tekrar', cls: 'bg-danger/15 text-danger border-danger/40' },
@@ -27,6 +28,7 @@ export default function Review() {
   const [totalCards, setTotalCards] = useState(0);
   const addXp = useStore((s) => s.addXp);
   const markActive = useStore((s) => s.markActiveToday);
+  const recordReview = useStore((s) => s.recordReview);
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
 
   useEffect(() => {
@@ -94,6 +96,8 @@ export default function Review() {
   const card = queue[idx];
 
   async function rate(rating: SrsRating) {
+    haptic(rating === 'again' ? 'warning' : 'light');
+    recordReview();
     const sched = scheduleCard(card, rating);
     await updateCard({ ...card, ...sched });
     triggerSync(); // SRS state changed → back up cards to the cloud

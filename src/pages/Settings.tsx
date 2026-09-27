@@ -10,6 +10,7 @@ import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
 import { cn } from '@/lib/utils';
+import { remindersAvailable, loadReminderPref, updateReminderPref, type ReminderPref } from '@/lib/nativeReminders';
 
 const THEME_OPTIONS: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
   { value: 'light', label: 'Açık', icon: Sun },
@@ -57,6 +58,17 @@ export default function Settings() {
   const [msg, setMsg] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('disabled');
   const [lastSyncedAt, setLastSyncedAt] = useState(0);
+
+  const native = remindersAvailable();
+  const [reminder, setReminder] = useState<ReminderPref>(loadReminderPref);
+  const [reminderMsg, setReminderMsg] = useState<string | null>(null);
+
+  async function changeReminder(next: ReminderPref) {
+    const ok = await updateReminderPref(next);
+    const applied = next.enabled && !ok ? { ...next, enabled: false } : next;
+    setReminder(applied);
+    setReminderMsg(next.enabled && !ok ? 'Bildirim izni verilmedi. iPhone Ayarlar → DeutschWeg → Bildirimler.' : null);
+  }
 
   useEffect(() => onSyncStatus(setSyncStatus), []);
   useEffect(() => onLastSyncedAt(setLastSyncedAt), []);
@@ -225,6 +237,32 @@ export default function Settings() {
           </select>
         </Row>
       </Card>
+
+      {native && (
+        <>
+          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Bildirimler</h2>
+          <Card className="mb-4 divide-y divide-border py-0">
+            <Row label="Günlük tekrar hatırlatması" desc="Vadesi gelen kart sayısıyla, cihazda planlanır">
+              <Toggle on={reminder.enabled} onChange={(v) => void changeReminder({ ...reminder, enabled: v })} />
+            </Row>
+            {reminder.enabled && (
+              <Row label="Saat">
+                <input
+                  type="time"
+                  aria-label="Hatırlatma saati"
+                  value={`${String(reminder.hour).padStart(2, '0')}:${String(reminder.minute).padStart(2, '0')}`}
+                  onChange={(e) => {
+                    const [h, m] = e.target.value.split(':').map(Number);
+                    if (Number.isInteger(h) && Number.isInteger(m)) void changeReminder({ ...reminder, hour: h, minute: m });
+                  }}
+                  className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-semibold"
+                />
+              </Row>
+            )}
+            {reminderMsg && <p role="status" className="py-3 text-xs text-muted">{reminderMsg}</p>}
+          </Card>
+        </>
+      )}
 
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Kısayollar</h2>
       <div className="mb-4 grid grid-cols-2 gap-2">

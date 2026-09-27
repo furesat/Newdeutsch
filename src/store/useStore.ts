@@ -19,6 +19,7 @@ import { newlyEarned } from '@/lib/gamification';
 import { todayStr, daysBetween } from '@/lib/utils';
 import { COURSE, getDictionary } from '@/content/course';
 import { isValidSavedWord, safeVocabularyId } from '@/lib/vocabulary';
+import { bumpToday } from '@/lib/dailyActivity';
 
 interface StoreState {
   progress: Progress;
@@ -32,6 +33,8 @@ interface StoreState {
   addXp: (amount: number) => void;
   completeLesson: (lessonId: string, vocabCount: number) => void;
   recordExercise: (correct: boolean) => void;
+  /** SRS kartı puanlandı (bugünün tekrar sayacı). */
+  recordReview: () => void;
   recordQuiz: (quizId: string, score: number) => void;
   completeSong: (songId: string) => void;
   unlockModule: (moduleId: string) => void;
@@ -156,12 +159,20 @@ export const useStore = create<StoreState>((set, get) => ({
     persist(next);
   },
 
+  recordReview: () => {
+    const { progress } = get();
+    const next = { ...progress, today: bumpToday(progress.today, 'reviews') };
+    set({ progress: next });
+    persist(next);
+  },
+
   completeLesson: (lessonId, vocabCount) => {
     const { progress } = get();
     const already = progress.completedLessons[lessonId];
     const next: Progress = {
       ...progress,
       completedLessons: { ...progress.completedLessons, [lessonId]: true },
+      today: already ? progress.today : bumpToday(progress.today, 'lessons'),
       wordsLearned: already ? progress.wordsLearned : progress.wordsLearned + vocabCount,
       xp: progress.xp + (already ? 5 : 20),
     };

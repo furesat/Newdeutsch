@@ -67,7 +67,7 @@ function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson 
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-border bg-bg/95 px-3 py-3 backdrop-blur">
+      <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 flex items-center gap-3 border-b border-border bg-bg/95 px-3 py-3 backdrop-blur">
         <Link to={`/c1/module/${module.id}`} aria-label="Geri" className="rounded-full p-1.5 text-muted hover:bg-surface-2">
           <ArrowLeft size={22} />
         </Link>

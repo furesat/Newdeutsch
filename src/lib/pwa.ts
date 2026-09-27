@@ -2,9 +2,24 @@
 // iOS Safari `beforeinstallprompt` desteklemez; kullanıcıya elle "Ana Ekrana
 // Ekle" yönergesi göstermek için platform/standalone tespiti gerekir.
 
-/** Uygulama yüklü (standalone) modda mı çalışıyor? (Android/desktop + iOS) */
+/** iOS kabuğu (Capacitor) içinde mi? Köprü `window.Capacitor`'ı uzak URL'ye de enjekte eder. */
+export function isNativeApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  const cap = (window as Window & { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+  return cap?.isNativePlatform?.() === true;
+}
+
+/** Native eklenti bu uygulama derlemesinde var mı? (Web deploy'u, eklentisiz eski iOS derlemesine de ulaşır.) */
+export function hasNativePlugin(name: string): boolean {
+  if (!isNativeApp()) return false;
+  const cap = (window as Window & { Capacitor?: { isPluginAvailable?: (n: string) => boolean } }).Capacitor;
+  return cap?.isPluginAvailable?.(name) === true;
+}
+
+/** Uygulama yüklü (standalone) modda mı çalışıyor? (Android/desktop + iOS + native kabuk) */
 export function isStandalone(): boolean {
   if (typeof window === 'undefined') return false;
+  if (isNativeApp()) return true;
   const mql = window.matchMedia?.('(display-mode: standalone)')?.matches;
   // iOS Safari yüklü PWA'da `navigator.standalone` true döner.
   const iosStandalone = (window.navigator as Navigator & { standalone?: boolean }).standalone === true;

@@ -27,6 +27,8 @@ import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { PRACTICE_COPY as copy } from '@/content/speaking/practiceCopy';
 import { TransferMission } from '@/features/speaking/TransferMission';
+import { NativeLabHero } from '@/features/native/NativeLabHero';
+import { isNativeApp } from '@/lib/pwa';
 
 type Mode = 'home' | 'calm' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'live' | 'diagnostic' | 'noise' | 'chunks' | 'blitz' | 'dialect' | 'speakers';
 
@@ -84,6 +86,75 @@ export default function Speaking() {
   if (mode === 'speakers')
     return <SpeakerEarSession header={<SubHeader title="Konuşmacı kulağı" onBack={back} />} onDone={saveAndBack} />;
 
+  const modules: { mode: Mode; icon: typeof Phone; title: string; desc: string; tint: string }[] = [
+    { mode: 'live', icon: Phone, title: 'Gespräch Live', desc: copy.liveDesc.tr, tint: '#34C3B0' },
+    { mode: 'reflex', icon: Zap, title: 'Reflex', desc: 'Durum ya da konuşma işlevi gör, 3 saniye içinde başla. Tepki süren ölçülür.', tint: '#9D8CFF' },
+    { mode: 'interrupt', icon: MessageSquareWarning, title: 'Söz kesme', desc: 'Sen anlatırken misafir araya girer; ne kadar hızlı toparladığın ölçülür.', tint: '#FF5A5F' },
+    { mode: 'explain', icon: Presentation, title: 'Explain It', desc: "Karmaşık bir olayı 120 → 90 → 60 sn'de anlat; akıcılığın ölçülür, kendini dinlersin.", tint: '#FFB547' },
+    { mode: 'shadow', icon: AudioLines, title: 'Shadow & Rebuild', desc: 'Dinle, konuşmacıyla birlikte tekrar et, sonra aynı fikri kendi cümlelerinle kur.', tint: '#5AC8FA' },
+    { mode: 'noise', icon: Headphones, title: 'Lobby Noise', desc: 'Resepsiyon uğultusunda misafiri anla. Gürültü seviyene göre ayarlanır.', tint: '#7C8CFF' },
+    { mode: 'chunks', icon: Repeat, title: 'Kalıp tekrarı', desc: 'Durumu gör, Almanca kalıbı sesli söyle, kontrol et.', tint: '#34C3B0' },
+    { mode: 'blitz', icon: Timer, title: 'Blitz', desc: `${BLITZ_ROUND_SIZE} cümle · her biri ${BLITZ_SECONDS} saniye. Düşünmeden konuşma alıştırması.`, tint: '#FF8A5B' },
+    { mode: 'speakers', icon: Ear, title: 'Konuşmacı kulağı', desc: 'Aynı misafir cümlesi farklı seslerden (Avusturya, Almanya, İsviçre), farklı hız ve seviyede.', tint: '#FF5A5F' },
+    { mode: 'dialect', icon: Ear, title: 'Salzburg kulağı', desc: `${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`, tint: '#FFB547' },
+  ];
+  const scrollToModules = () => document.getElementById('lab-modules')?.scrollIntoView({ behavior: 'smooth' });
+
+  // iOS uygulaması: Cam tasarımı (web düzeni aşağıda, değişmedi).
+  if (isNativeApp()) {
+    return (
+      <div className="space-y-4 px-4 pb-8 pt-2">
+        <PageHeader title="Sprechen" subtitle={copy.subtitle.tr} />
+        <NativeLabHero durations={DURATIONS} planning={planning} onStart={(m) => void startSession(m)} onFree={scrollToModules} />
+        <div className="grid grid-cols-2 gap-3">
+          <button type="button" onClick={() => setMode('calm')} className="glass flex min-h-[104px] flex-col justify-between rounded-[24px] p-4 text-left">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FFB547]" aria-hidden />
+            <span>
+              <span className="block text-[16px] font-semibold leading-tight">{copy.title.tr}</span>
+              <span className="block text-[12px] text-muted">{copy.start.tr}</span>
+            </span>
+          </button>
+          <button type="button" onClick={() => setMode('replay')} className="glass flex min-h-[104px] flex-col justify-between rounded-[24px] p-4 text-left">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5A5F]" aria-hidden />
+            <span>
+              <span className="block text-[16px] font-semibold leading-tight">Bugün takıldım</span>
+              <span className="block text-[12px] text-muted">İşteki anı kalıba çevir</span>
+            </span>
+          </button>
+        </div>
+        <TransferMission />
+        <DiagnosticCard
+          onStart={(part) => {
+            setDiagPart(part);
+            setMode('diagnostic');
+          }}
+        />
+        <LatencyCard />
+        <FocusCard />
+        <AiAccessCard key={aiKey} />
+        <h2 id="lab-modules" className="px-1 pt-2 text-[13px] font-semibold uppercase tracking-wide text-muted">
+          Modüller
+        </h2>
+        <div className="grid grid-cols-2 gap-3">
+          {modules.map((m) => (
+            <button
+              key={m.mode}
+              type="button"
+              onClick={() => setMode(m.mode)}
+              className="glass flex min-h-[112px] flex-col justify-between rounded-[24px] p-4 text-left"
+            >
+              <span className="grid h-9 w-9 place-items-center rounded-xl text-white" style={{ background: m.tint }}>
+                <m.icon size={18} aria-hidden />
+              </span>
+              <span className="block text-[16px] font-semibold leading-tight">{m.title}</span>
+            </button>
+          ))}
+        </div>
+        <LabPrivacyCard onAiChange={() => setAiKey((k) => k + 1)} />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4 px-4 pb-8 pt-2">
       <PageHeader title="Speaking Lab" subtitle={copy.subtitle.tr} />
@@ -116,7 +187,7 @@ export default function Speaking() {
           ))}
           <button
             type="button"
-            onClick={() => document.getElementById('lab-modules')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={scrollToModules}
             className="rounded-xl border border-border bg-surface py-4 text-lg font-extrabold transition-transform active:scale-95"
           >
             Frei
@@ -150,66 +221,9 @@ export default function Speaking() {
       <h2 id="lab-modules" className="pt-2 text-sm font-bold uppercase tracking-wide text-muted">
         Modüller
       </h2>
-      <ModeCard
-        icon={<Phone size={22} />}
-        title="Gespräch Live"
-        desc={copy.liveDesc.tr}
-        onClick={() => setMode('live')}
-      />
-      <ModeCard
-        icon={<Zap size={22} />}
-        title="Reflex"
-        desc="Durum ya da konuşma işlevi gör, 3 saniye içinde başla. Tepki süren ölçülür."
-        onClick={() => setMode('reflex')}
-      />
-      <ModeCard
-        icon={<MessageSquareWarning size={22} />}
-        title="Söz kesme"
-        desc="Sen anlatırken misafir araya girer; ne kadar hızlı toparladığın ölçülür."
-        onClick={() => setMode('interrupt')}
-      />
-      <ModeCard
-        icon={<Presentation size={22} />}
-        title="Explain It"
-        desc="Karmaşık bir olayı 120 → 90 → 60 sn'de anlat; akıcılığın ölçülür, kendini dinlersin."
-        onClick={() => setMode('explain')}
-      />
-      <ModeCard
-        icon={<AudioLines size={22} />}
-        title="Shadow & Rebuild"
-        desc="Dinle, konuşmacıyla birlikte tekrar et, sonra aynı fikri kendi cümlelerinle kur."
-        onClick={() => setMode('shadow')}
-      />
-      <ModeCard
-        icon={<Headphones size={22} />}
-        title="Lobby Noise"
-        desc="Resepsiyon uğultusunda misafiri anla. Gürültü seviyene göre ayarlanır."
-        onClick={() => setMode('noise')}
-      />
-      <ModeCard
-        icon={<Repeat size={22} />}
-        title="Kalıp tekrarı"
-        desc="Durumu gör, Almanca kalıbı sesli söyle, kontrol et."
-        onClick={() => setMode('chunks')}
-      />
-      <ModeCard
-        icon={<Timer size={22} />}
-        title="Blitz"
-        desc={`${BLITZ_ROUND_SIZE} cümle · her biri ${BLITZ_SECONDS} saniye. Düşünmeden konuşma alıştırması.`}
-        onClick={() => setMode('blitz')}
-      />
-      <ModeCard
-        icon={<Ear size={22} />}
-        title="Konuşmacı kulağı"
-        desc="Aynı misafir cümlesi farklı seslerden (Avusturya, Almanya, İsviçre), farklı hız ve seviyede."
-        onClick={() => setMode('speakers')}
-      />
-      <ModeCard
-        icon={<Ear size={22} />}
-        title="Salzburg kulağı"
-        desc={`${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`}
-        onClick={() => setMode('dialect')}
-      />
+      {modules.map((m) => (
+        <ModeCard key={m.mode} icon={<m.icon size={22} />} title={m.title} desc={m.desc} onClick={() => setMode(m.mode)} />
+      ))}
       <LabPrivacyCard onAiChange={() => setAiKey((k) => k + 1)} />
       <p className="px-1 text-xs text-muted">Kısa gün de sayılır: 5 dk seç, gerisini Lab halletsin.</p>
     </div>

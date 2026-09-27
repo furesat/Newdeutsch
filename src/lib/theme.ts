@@ -2,6 +2,8 @@
 // accent colour are applied consistently from a single place. Colours are fed
 // into CSS variables that Tailwind reads (see tailwind.config.ts / index.css).
 
+import { syncStatusBar } from '@/lib/nativeStatusBar';
+
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type AccentKey = 'red' | 'rose' | 'blue' | 'purple' | 'teal' | 'orange';
 
@@ -68,4 +70,5 @@ export function applyAppearance(mode: ThemeMode, accentKey: string, fontScale: n
   document.querySelectorAll('meta[name="theme-color"]').forEach((el) => {
     el.setAttribute('content', themeColor);
   });
+  syncStatusBar(resolved);
 }

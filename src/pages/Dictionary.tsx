@@ -79,7 +79,7 @@ export default function Dictionary() {
     <div className="px-4 pb-4 pt-5">
       <PageHeader title="Sözlük" subtitle={`${dict.length} kelime`} />
 
-      <div className="sticky top-0 z-10 -mx-4 space-y-2 bg-bg/95 px-4 pb-2 pt-1 backdrop-blur">
+      <div className="sticky top-[env(safe-area-inset-top,0px)] z-10 -mx-4 space-y-2 bg-bg/95 px-4 pb-2 pt-1 backdrop-blur">
         <div className="relative">
           <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input
