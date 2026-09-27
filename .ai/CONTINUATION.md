@@ -5,8 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "iOS yeniden tasarım faz 1 (kullanıcı seçimi: 'Cam' + Fitness halkaları; tasarım https://claude.ai/artifact/T8pEu9jz4CD1BhzBenrCU8 satır 3). Yalnız uygulamada (html.native.dark): cam tema, 5 sekmeli yüzen çubuk, NativeHome halkalar, /more. Web aynı."
-
+last: "iOS Cam faz 2: Sprechen yerel ana ekranı (büyük cam mikrofon + süre çipleri + modül ızgarası). PR #54 açık (kullanıcı açtı; başlık güncellendi). Faz 1: cam tema, halkalar, 5 sekme, /more."
 chg:
 - f: src/index.css, src/components/Layout.tsx
   a: add
@@ -19,6 +18,9 @@ chg:
   n: progress.today {date, reviews, lessons}; recordReview
 - f: src/pages/More.tsx, src/App.tsx, src/test/native-home.test.tsx
   a: add
+- f: src/features/native/NativeLabHero.tsx, src/pages/Speaking.tsx
+  a: add
+  n: faz 2; modules dizisi web+native ortak
 
 vfy:
 - c: npm test
@@ -37,9 +39,8 @@ vfy:
 route: /more eklendi (app-internal, noindex, sitemap dışı)
 seo: değişmedi (web görünümü aynı)
 map: updated
-pr: branch claude/iphone-app-conversion-kjr5d9 main'e merge değil; PR yok
+pr: #54 açık (claude/iphone-app-conversion-kjr5d9 → main), Vercel preview/GitGuardian yeşil
 next:
-- faz 2: Sprechen (/sprechen) Cam uyarlaması — ortada büyük mikrofon düğmesi + süre çipleri + modül kutuları (tasarım C-Sprechen); pembe bg-primary düğmeler/solid kartlar html.native.dark'ta cam
 - faz 3: Tekrar ekranı (C-Review): cam kart, renkli puan düğmeleri; Öğren/Müfredat listeleri
 - faz 4: kalan sayfalar (ders, şarkı, ayarlar, sheet modallar), açık tema cam varyantı (şu an native açık temada eski görünüm)
 - kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi"

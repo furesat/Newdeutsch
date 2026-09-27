@@ -102,6 +102,7 @@ Evde, sırayla:
    (`AppViewController`), marka açılış ekranı + beyaz flaş yok, uygulamada "çevrimdışı hazır" toast'u yok.
 6. ✅ Cam tasarımı faz 1 (koyu tema): renkli bulanık zemin, cam kartlar, 5 sekmeli yüzen çubuk, "Bugün" ekranı
    Fitness halkaları (Tekrar / Ders / Sprechen 5 dk). Tasarım: https://claude.ai/artifact/T8pEu9jz4CD1BhzBenrCU8
+   ✅ Cam faz 2: Sprechen — büyük cam mikrofon, süre çipleri, modül ızgarası.
    Premium görünüm (faz B, açık): büyük başlık → kaydırınca küçülen iOS başlığı, sayfa geçiş animasyonu,
    alttan açılan sayfa (sheet) modallar, sekme çubuğu sadeleştirme (7 → 5, kullanıcı kararı).
 7. Widget + Kısayollar/Siri (faz C, açık): Swift hedefleri + App Groups (ücretli hesap).

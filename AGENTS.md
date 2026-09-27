@@ -139,6 +139,22 @@ vfy:
   r: pending; browser loopback preview blocked
 n: see docs/SPEAKING_LAB_REVIEW_2026-09-27.md; no production merge without explicit authorization
 
+## 2026-09-27 — iOS redesign phase 2: Sprechen (Cam)
+
+chg:
+- f: src/features/native/NativeLabHero.tsx, src/pages/Speaking.tsx
+  a: add
+  n: native-only Lab home: big glass mic button + 5/15/30/Serbest chips, calm/replay tiles, module grid (tinted icons); module list moved to one `modules` array shared with the web ModeCard list (web order/copy unchanged)
+vfy:
+- c: npm test
+  r: pass (251)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: Chromium 390px + fake Capacitor, dark /sprechen full page
+  r: pass (no page errors)
+
 ## 2026-09-27 — iOS redesign phase 1: "Cam" + activity rings
 
 chg:
