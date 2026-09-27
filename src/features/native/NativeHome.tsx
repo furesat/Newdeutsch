@@ -1,4 +1,5 @@
 // iOS uygulamasının "Bugün" ekranı (Cam tasarımı + Fitness halkaları). Web Dashboard'u değişmez.
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { BookOpen, Flame, Mic } from 'lucide-react';
@@ -7,6 +8,7 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { getAttemptsSince } from '@/lib/db';
 import { ringValues, todayCounts, SPEAK_GOAL_MIN, LESSON_GOAL } from '@/lib/dailyActivity';
 import { useStore } from '@/store/useStore';
+import { CompactTitleBar } from '@/features/native/CompactTitleBar';
 
 export interface NativeHomeProps {
   dueCount: number; // -1 = yükleniyor
@@ -28,6 +30,7 @@ function startOfToday(): number {
 
 export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const progress = useStore((s) => s.progress);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const speakMs = useLiveQuery(
     async () => (await getAttemptsSince(startOfToday())).reduce((sum, a) => sum + (a.durationMs || 0), 0),
@@ -59,10 +62,11 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
 
   return (
     <div className="space-y-4 px-5 pb-6 pt-6">
+      <CompactTitleBar title={greeting(now.getHours())} targetRef={titleRef} />
       <header className="flex items-center justify-between">
         <div>
           <p className="text-[15px] capitalize text-muted">{date}</p>
-          <h1 className="text-[34px] font-bold leading-10 tracking-tight">{greeting(now.getHours())}</h1>
+          <h1 ref={titleRef} className="text-[34px] font-bold leading-10 tracking-tight">{greeting(now.getHours())}</h1>
         </div>
         <span className="glass flex h-9 items-center gap-1.5 rounded-full px-3 text-[15px] font-semibold" aria-label={`${progress.streakDays} günlük seri`}>
           <Flame size={15} className="text-warn" fill="currentColor" /> {progress.streakDays}

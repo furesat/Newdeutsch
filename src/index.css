@@ -391,3 +391,23 @@ html.native:not(.dark) .review-rate-again { background-color: #c8323a; }
 html.native:not(.dark) .review-rate-hard { background-color: #a86200; }
 html.native:not(.dark) .review-rate-good { background-color: #6d5bff; }
 html.native:not(.dark) .review-rate-easy { background-color: #157a6c; }
+
+/* iOS büyük başlık + kaydırınca beliren küçük başlık çubuğu (yalnız uygulama). */
+html.native .page-title {
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+html.native.dark .compact-title {
+  background-color: rgba(10, 15, 31, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+html.native:not(.dark) .compact-title {
+  background-color: rgba(242, 244, 250, 0.7);
+  border-bottom: 1px solid rgba(16, 24, 40, 0.06);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
