@@ -1,6 +1,7 @@
 // Gespräch Live (SPEAKING_LAB_SPEC §5.6): Gemini ile gerçek zamanlı sesli rol oyunu.
 // Konuşma sırasında düzeltme yok; bitince döküm üzerinden tek ana hata geri bildirimi.
 import { useEffect, useRef, useState } from 'react';
+import { PRACTICE_COPY } from '@/content/speaking/practiceCopy';
 import { AlertCircle, Mic, PhoneOff } from 'lucide-react';
 import { LIVE_ROLE_LABELS, LIVE_SCENARIOS, type LiveScenario } from '@/content/speaking';
 import { AI_DISABLED_TEXT, AI_ERROR_TEXT, getAccessStatus, requestLiveToken, type AccessStatus, type AiError } from '@/lib/labAi';
@@ -146,8 +147,7 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
       <div className="space-y-3 px-4 pb-8 pt-2">
         {header}
         <p className="text-sm text-muted">
-          Gemini bir misafiri, şefini ya da meslektaşını oynar. Gerçek biri gibi konuşur, bazen sözünü keser ya da yanlış anlar.
-          Konuşma sırasında düzeltme yok; bitince geri bildirim alırsın. Oturum en fazla birkaç dakika sürer.
+          {PRACTICE_COPY.liveIntro.tr}
         </p>
         {error && (
           <p className="flex items-start gap-2 text-sm text-danger" role="alert">

@@ -1,6 +1,7 @@
 // İşlev tabanlı kalıp bankası (SPEAKING_LAB_SPEC §5.1): konuşma yolları, kelime değil.
 // Hitap: otelde herkese du / ihr (Sie yok). Saat/oda/fiyat bilgileri yalnızca dil örneğidir.
 import type { ChunkFunction, SpeakingChunk } from './types';
+import { REAL_LIFE_CHUNKS } from './realLifeChunks';
 
 export const FUNCTION_LABELS: Record<ChunkFunction, { de: string; tr: string }> = {
   'gain-time': { de: 'Zeit gewinnen', tr: 'Zaman kazanmak' },
@@ -688,4 +689,5 @@ export const FUNCTION_CHUNKS: SpeakingChunk[] = [
     en: 'If anything comes up, just call me.',
     focus: 'du-emri: "ruf … an" (anrufen ayrılır).',
   },
+  ...REAL_LIFE_CHUNKS,
 ];

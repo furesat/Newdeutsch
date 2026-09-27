@@ -469,3 +469,10 @@ Her fazda: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run b
 - Akış (`SpeakerEar.tsx`): 1. ses → anlam seç (+ "Anlamadım") → yanlışsa 2. sesten → metin + üç sesi karşılaştır, sesli tekrar. Puan = ilk dinlemede doğru oranı → `austrian-variation`.
 - Oturumdaki `ear` bloğu artık bu alıştırmayı kullanır; `/api/tts` yoksa yerel Salzburg listesine (DialectList) düşer. Web Speech kullanılmaz (ses seçilemez).
 - Gerçek lehçe kayıtları hâlâ yok (lisanslı kaynak to verify).
+
+
+## Uygulama notları — faz 13 (2026-09-27)
+
+Sakin prova: görünür geri sayım veya hız notu olmadan iki dakikaya kadar konuşma; ilk turdan sonra bitirme veya isteğe bağlı tekrar. Mevcut süreli çalışmalar korunur. Sekiz yeni gerçek hayat senaryosu Explain ve Live'da ortak kullanılır (toplam 16/14); 12 yeni işlevsel kalıp ve TR/DE/EN içerik eklendi. İsteğe bağlı gerçek konuşma hedefi profilin mevcut yerel learner modelinde tutulur; son tarih/ceza yoktur. Mikrofon yaşam döngüsü yarışları ve belirsiz AI düzeltmelerinin karta dönüşmesi düzeltildi. Bu akış klinik değerlendirme veya CEFR sınavı değildir.
+
+Doğrulama: 230 test, lint, vocabulary ve production build geçti. Gerçek iPhone ve canlı Gemini/Azure kontrolü bekliyor; production merge yapılmadı. Ayrıntılar: `docs/SPEAKING_LAB_REVIEW_2026-09-27.md`.

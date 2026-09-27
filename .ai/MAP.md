@@ -1,4 +1,5 @@
 # MAP
+practice: src/content/speaking/{realLife,realLifeChunks,practiceCopy}.ts -> Explain (calm/timed), LiveConversation; TransferMission -> db.saveLabTransfer -> lab:<profileId>.transfer (local JSON backup, not cloud sync)
 entry:    src/main.tsx -> src/App.tsx; index.html; vite.config.ts
 routes:   src/App.tsx -> src/pages/; React Router SPA routes; FRAGILE — route changes affect navigation/SEO/sitemap assumptions
 auth:     api/_lab.ts (LAB_ACCESS_CODE HMAC cookie for /api/tts + /api/lab-feedback); src/lib/supabase.ts; src/lib/sync.ts; src/pages/Settings.tsx; no full user/password auth in verified flow; FRAGILE — anonymous device/profile sync only
@@ -14,3 +15,4 @@ tests:    src/test/; src/lib/*.test.ts; vitest/jsdom setup in src/test/setup.ts
 assets:   public/; public/images/; public/songs/; PWA icons and static markdown/audio
 seo:      index.html; vite.config.ts PWA manifest; public/sitemap.xml; public/robots.txt; no dynamic sitemap generator
 ai:       AGENTS.md; .ai/CONTINUATION.md; .ai/MAP.md
+

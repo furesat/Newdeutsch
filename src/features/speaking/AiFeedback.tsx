@@ -11,6 +11,7 @@ import { fixCard } from '@/lib/speaking';
 import { triggerSync } from '@/lib/sync';
 import { Button, Card, Chip } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PRACTICE_COPY as copy } from '@/content/speaking/practiceCopy';
 
 type Stage = 'idle' | 'loading' | 'prompt' | 'reveal' | 'none' | 'error' | 'rejected';
 
@@ -127,7 +128,7 @@ export function AiFeedback({
       {fb && (stage === 'prompt' || stage === 'reveal' || stage === 'none') && (
         <Card className="space-y-2 border-info/40">
           {!fb.confident && <p className="text-xs text-muted">AI bu kayıtta emin değil; öneri olarak gör.</p>}
-          {stage === 'none' && <p className="text-sm font-semibold text-teal">Belirgin bir hata bulunmadı. Akış iyi!</p>}
+          {stage === 'none' && <p className="text-sm font-semibold text-teal">{fb.confident ? copy.aiNoError.tr : copy.aiUncertain.tr}</p>}
           {fb.mainError && (
             <>
               <div className="flex flex-wrap gap-1.5">
