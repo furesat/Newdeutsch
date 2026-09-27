@@ -148,9 +148,12 @@ chg:
 - f: docs/IOS_APP.md
   a: docs
   n: user checklist (merge, Mac/Xcode, device tests)
+- f: src/lib/nativeStatusBar.ts, src/lib/theme.ts, package.json
+  a: add
+  n: @capacitor/status-bar (lazy, hasNativePlugin) → status bar text follows resolved app theme
 vfy:
 - c: npm test
-  r: pass (243)
+  r: pass (245)
 - c: npm run lint
   r: pass
 - c: npm run build

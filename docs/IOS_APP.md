@@ -28,7 +28,7 @@ Evde, sırayla:
    Xcode'da cihazı seç → ▶ Run → iPhone'da Ayarlar → Genel → VPN ve Cihaz Yönetimi → güven.
 6. **Veri taşı:** Safari'deki DeutschWeg → Ayarlar → yedek dışa aktar → uygulamada içe aktar.
 7. **Dene ve Claude'a söyle:**
-   - [ ] Üstte içerik saat/pil yazısının altına girmiyor mu?
+   - [ ] Üstte içerik saat/pil yazısının altına girmiyor mu? Koyu/açık temada saat yazısı okunuyor mu?
    - [ ] Mikrofon izni: bir kez mi soruluyor, her açılışta mı?
    - [ ] Ders telaffuz puanı (Apple tanıma) çalışıyor mu?
    - [ ] Tanımadan sonra ses hoparlörden normal seviyede mi?
@@ -84,7 +84,8 @@ Evde, sırayla:
 
 - İnternet olmadan ilk açılış çalışmaz; service worker önbelleği iOS cihazda doğrulanmalı (to verify).
 - Arka planda mikrofon kaydı hedeflenmiyor (yalnız oynatma).
-- Mikrofon izninin her açılışta sorulup sorulmadığı cihazda doğrulanmalı (to verify).
+- Mikrofon: iOS sistem izni bir kez sorulur; web görünümü düzeyindeki istek Capacitor tarafından otomatik verilir
+  (`WebViewDelegationHandler` → `.grant`). Cihazda yine de bak.
 - App Store'a gönderim hedeflenmiyor (uzak URL kabukları genelde reddedilir).
 
 ## Sonraki fazlar
@@ -92,4 +93,5 @@ Evde, sırayla:
 1. ✅ Arka plan sesi + yerel bildirimler (SRS hatırlatma); bildirime dokununca `/review`; şarkılarda kilit ekranı/Denetim Merkezi kontrolleri (Media Session, web'de de çalışır).
 2. ✅ Apple Speech ile Almanca tanıma (telaffuz). Uzun kayıtların transkripti (Explain It) henüz yok.
 3. ✅ Çentik/durum çubuğu: `env(safe-area-inset-top)` (body, sticky başlıklar, üst şerit; tarayıcıda 0).
-4. Paylaş menüsünden "Bugün takıldım" (App Groups gerekebilir → ücretli hesap).
+4. ✅ Durum çubuğu yazı rengi uygulama temasını izler (`@capacitor/status-bar`, `src/lib/nativeStatusBar.ts`).
+5. Paylaş menüsünden "Bugün takıldım" (App Groups gerekebilir → ücretli hesap).

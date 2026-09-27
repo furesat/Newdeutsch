@@ -13,10 +13,13 @@ chg:
 - f: docs/IOS_APP.md
   a: docs
   n: "Yapılacaklar listesi (kullanıcı)" — kullanıcı sorunca buradan özetle
+- f: src/lib/nativeStatusBar.ts (+test), src/lib/theme.ts, ios/App/CapApp-SPM/Package.swift
+  a: add
+  n: durum çubuğu yazı rengi = çözümlenmiş tema (applyAppearance)
 - önceki fazlar: 1 kabuk, 2 arka plan sesi + bildirim, 3 Apple Speech, 4 bildirim dokunuşu + Media Session
 vfy:
 - c: npm test
-  r: pass (243)
+  r: pass (245)
 - c: npm run lint
   r: pass
 - c: npm run build
@@ -30,7 +33,7 @@ next:
 - kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi" (PR+merge → Mac/Xcode → cihaz testleri); sonuçlarına göre düzelt
 - ertelendi: Explain It transkripti — Apple Speech eklentisi mikrofonu AVAudioEngine ile ayrı açıyor, WebKit getUserMedia/MediaRecorder ile eşzamanlı çalışması cihazda doğrulanmadan yapma; Gemini geri bildirimi zaten transkript veriyor
 - ertelendi: Paylaş uzantısı (Swift share extension + App Groups) — ancak cihaz testleri başarılıysa
-- açık: durum çubuğu yazı rengi (koyu tema) cihazda kontrol
+- doğrulandı (kaynak): Capacitor WKWebView mikrofon isteğini otomatik .grant eder; sistem izni bir kez
 risk:
 - Swift/SPM derlemesi burada doğrulanmadı; capgo eklentisi MPL-2.0 lisans
 - Eklenti AVAudioSession'ı playAndRecord'a çeviriyor; tanıma sonrası oynatma yolu/ses seviyesi cihazda doğrulanmalı
