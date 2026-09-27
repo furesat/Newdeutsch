@@ -13,6 +13,7 @@ import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { haptic } from '@/lib/haptics';
 
+// `review-rate-<key>`: iOS Cam temasında dolu renkli düğme (index.css).
 const RATINGS: { key: SrsRating; label: string; cls: string }[] = [
   { key: 'again', label: 'Tekrar', cls: 'bg-danger/15 text-danger border-danger/40' },
   { key: 'hard', label: 'Zor', cls: 'bg-warn/15 text-warn border-warn/40' },
@@ -119,7 +120,7 @@ export default function Review() {
         <button
           type="button"
           onClick={() => setFlipped((f) => !f)}
-          className="relative mx-auto h-64 w-full max-w-sm [perspective:1200px]"
+          className="review-card relative mx-auto h-64 w-full max-w-sm [perspective:1200px]"
           aria-label="Kartı çevir"
         >
           <motion.div
@@ -127,14 +128,14 @@ export default function Review() {
             animate={{ rotateY: flipped ? 180 : 0 }}
             transition={{ duration: 0.45 }}
           >
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-surface p-6 text-center shadow-soft [backface-visibility:hidden]">
+            <div className="review-face absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-surface p-6 text-center shadow-soft [backface-visibility:hidden]">
               <span className="text-xs font-semibold uppercase tracking-wide text-muted">Türkçe</span>
               <span className="text-2xl font-bold">{card.front}</span>
               <span className="mt-2 flex items-center gap-1 text-xs text-muted">
                 <RotateCcw size={13} /> Cevabı görmek için dokun
               </span>
             </div>
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-primary/40 bg-primary-soft p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
+            <div className="review-face review-face-back absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-primary/40 bg-primary-soft p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
               <span className="text-xs font-semibold uppercase tracking-wide text-primary">Almanca</span>
               <span className="text-2xl font-bold">{card.back}</span>
               {card.pron && <span className="text-sm text-muted">[{card.pron}]</span>}
@@ -159,7 +160,7 @@ export default function Review() {
                   key={r.key}
                   type="button"
                   onClick={() => rate(r.key)}
-                  className={cn('rounded-xl border py-3 text-sm font-bold transition-transform active:scale-95', r.cls)}
+                  className={cn('review-rate rounded-xl border py-3 text-sm font-bold transition-transform active:scale-95', `review-rate-${r.key}`, r.cls)}
                 >
                   {r.label}
                 </button>

@@ -55,7 +55,7 @@ export function ProfileEditor({ profile, onClose }: { profile: Profile; onClose:
       onClick={onClose}
     >
       <div
-        className="card max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-b-none rounded-t-3xl p-5 sm:rounded-3xl"
+        className="card sheet max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-b-none rounded-t-3xl p-5 sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">

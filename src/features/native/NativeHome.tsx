@@ -78,7 +78,10 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
           <dl className="flex-1 space-y-2.5">
             {legend.map((l) => (
               <div key={l.label}>
-                <dt className="text-[13px] font-semibold" style={{ color: l.color }}>{l.label}</dt>
+                <dt className="flex items-center gap-1.5 text-[13px] font-semibold text-muted">
+                  <span className="h-2 w-2 rounded-full" style={{ background: l.color }} aria-hidden />
+                  {l.label}
+                </dt>
                 <dd className="text-[17px] font-semibold">{l.value}</dd>
               </div>
             ))}
@@ -86,7 +89,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         </div>
         <Link
           to={cta.to}
-          className="mt-4 flex h-[50px] items-center justify-center rounded-full bg-white text-[17px] font-bold text-[#0A0F1F]"
+          className="cta-pill mt-4 flex h-[50px] items-center justify-center rounded-full text-[17px] font-bold"
         >
           {cta.label}
         </Link>

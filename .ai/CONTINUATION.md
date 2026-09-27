@@ -5,7 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "iOS Cam faz 2: Sprechen yerel ana ekranı (büyük cam mikrofon + süre çipleri + modül ızgarası). PR #54 açık (kullanıcı açtı; başlık güncellendi). Faz 1: cam tema, halkalar, 5 sekme, /more."
+last: "Cam faz 3–4 (branch, main'de değil): Tekrar/Müfredat cam; alttan sayfalar, cam yapışkan başlıklar, açık tema Cam varyantı. PR #54 (faz 1–2) merged. Tüm Cam fazları kodlandı; kalan iş cihaz testi."
 chg:
 - f: src/index.css, src/components/Layout.tsx
   a: add
@@ -21,6 +21,12 @@ chg:
 - f: src/features/native/NativeLabHero.tsx, src/pages/Speaking.tsx
   a: add
   n: faz 2; modules dizisi web+native ortak
+- f: src/index.css, src/pages/Review.tsx, src/pages/Curriculum.tsx
+  a: edit
+  n: faz 3; review-card/review-face/review-rate-*, curriculum-row kancaları (web'de etkisiz)
+- f: src/index.css, WordActionMenu, ProfileEditor, NativeHome, NativeLabHero, Layout
+  a: edit
+  n: faz 4; .sheet, .cta-pill, .tab-active, html.native:not(.dark) açık Cam
 
 vfy:
 - c: npm test
@@ -39,12 +45,11 @@ vfy:
 route: /more eklendi (app-internal, noindex, sitemap dışı)
 seo: değişmedi (web görünümü aynı)
 map: updated
-pr: #54 açık (claude/iphone-app-conversion-kjr5d9 → main), Vercel preview/GitGuardian yeşil
+pr: #54 merged (1d407de); faz 3 aynı branch'te, yeni PR gerekecek
 next:
-- faz 3: Tekrar ekranı (C-Review): cam kart, renkli puan düğmeleri; Öğren/Müfredat listeleri
-- faz 4: kalan sayfalar (ders, şarkı, ayarlar, sheet modallar), açık tema cam varyantı (şu an native açık temada eski görünüm)
-- kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi"
-
+- faz 3–4 için PR aç + merge (kullanıcı onayıyla)
+- kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi" (Mac/Xcode/iPhone) → geri bildirime göre düzelt
+- sonra (cihaz testinden sonra): büyük başlık kaydırınca küçülme, sayfa geçiş animasyonu, widget/Siri (ücretli hesap), Explain It transkripti
 risk:
 - backdrop-filter çok kartta iOS'ta kaydırma performansı → cihazda kontrol
 - Swift değişiklikleri burada derlenmedi

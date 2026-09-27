@@ -63,7 +63,7 @@ export function WordActionMenu({
       <button
         type="button"
         aria-label="Kelime menüsünü kapat"
-        className="fixed inset-0 -z-10 bg-black/25"
+        className="sheet-backdrop fixed inset-0 -z-10 bg-black/25"
         onClick={onClose}
       />
 
@@ -71,7 +71,7 @@ export function WordActionMenu({
       <div
         style={desktopStyle}
         className={cn(
-          'rounded-3xl border border-border bg-surface shadow-lift',
+          'sheet rounded-3xl border border-border bg-surface shadow-lift',
           isDesktopPopover
             ? 'fixed w-[340px] max-w-[calc(100vw-1rem)] rounded-2xl p-4'
             : 'mx-auto max-w-xl p-4',

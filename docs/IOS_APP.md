@@ -103,7 +103,11 @@ Evde, sırayla:
 6. ✅ Cam tasarımı faz 1 (koyu tema): renkli bulanık zemin, cam kartlar, 5 sekmeli yüzen çubuk, "Bugün" ekranı
    Fitness halkaları (Tekrar / Ders / Sprechen 5 dk). Tasarım: https://claude.ai/artifact/T8pEu9jz4CD1BhzBenrCU8
    ✅ Cam faz 2: Sprechen — büyük cam mikrofon, süre çipleri, modül ızgarası.
-   Premium görünüm (faz B, açık): büyük başlık → kaydırınca küçülen iOS başlığı, sayfa geçiş animasyonu,
+   ✅ Cam faz 3: Tekrar (büyük cam kart, renkli puan hapları), Müfredat satırları, beyaz birincil düğmeler.
+   ✅ Cam faz 4: alttan açılan sayfalar (kelime menüsü, profil), cam yapışkan başlıklar/şarkı oynatıcı, açık tema
+   Cam varyantı (pastel zemin, beyaz cam, koyu hap düğme).
+   Açık: büyük başlığın kaydırınca küçülmesi, sayfa geçiş animasyonu (cihaz testinden sonra).
+   Premium görünüm (eski plan): büyük başlık → kaydırınca küçülen iOS başlığı, sayfa geçiş animasyonu,
    alttan açılan sayfa (sheet) modallar, sekme çubuğu sadeleştirme (7 → 5, kullanıcı kararı).
 7. Widget + Kısayollar/Siri (faz C, açık): Swift hedefleri + App Groups (ücretli hesap).
 8. Paylaş menüsünden "Bugün takıldım" (App Groups gerekebilir → ücretli hesap).
