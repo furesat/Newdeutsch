@@ -5,22 +5,30 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: done
-last: "C1 müfredat sayfasına (/c1) Speaking Lab giriş kartı eklendi (C1 Referans kartının altında). Faz 9a+9b+10 PR #49 ile main'de."
-pr: "#49 merged; bu değişiklik main'den yeniden başlatılan dalda"
+last: "Speaking Lab faz 11: Gizlilik kartı (AI anahtarı cihazda kapat, kayıt özeti + tümünü sil), AI geri bildiriminde 'Bu düzeltme yanlış' (errorStats geri alınır, yeni eklenen düzeltme kartı silinir), Work Replay deposu yedeğe eklendi."
 
 chg:
-- f: src/pages/C1Curriculum.tsx
+- f: src/features/speaking/LabPrivacyCard.tsx, src/lib/labAi.ts, src/pages/Speaking.tsx, AiAccessCard.tsx, WorkReplay.tsx, LiveConversation.tsx
+  a: add
+  n: isAiDisabled/setAiDisabled, AccessStatus.disabled, AI_DISABLED_TEXT; kart ana ekranın sonunda
+- f: src/features/speaking/AiFeedback.tsx, src/lib/labModel.ts, src/lib/db.ts
   a: edit
-  n: /sprechen bağlantı kartı (Dashboard kartıyla aynı stil)
-- f: src/test/c1.test.tsx
+  n: forgetErrors, hasCard/deleteCard, getRecordingStats/deleteAllRecordings, normalizeReplayStore + replayByProfile
+- f: src/test/lab-privacy.test.tsx, src/test/ai-feedback.test.tsx, src/lib/labModel.test.ts, src/test/speaking-page.test.tsx
   a: test
-  n: kartın /sprechen'e bağlandığını doğrular
+  n: anahtar/erişim maskesi, iki adımlı silme, "bu yanlış" akışı, forgetErrors
 
 vfy:
+- c: npm run validate:vocabulary
+  r: pass
 - c: npm test
-  r: pass (210)
+  r: pass (215)
+- c: npm run lint
+  r: pass
 - c: npm run build
   r: pass
+- c: replay export/import gerçek IndexedDB
+  r: skip (fake-indexeddb yok; tip kontrolü geçti)
 
 env: GEMINI_API_KEY, GEMINI_MODEL, GEMINI_LIVE_MODEL, LAB_ACCESS_CODE, LAB_DAILY_AI_CALLS, LAB_DAILY_LIVE_SESSIONS (ops.)
 seo: değişmedi; /sprechen kişisel → sitemap dışı
@@ -28,7 +36,7 @@ map: updated (labDiagnostic, Diagnostic)
 next:
 - kullanıcı: Vercel env değerlerini gir → redeploy → /sprechen'de erişim kodu; Google AI Studio bütçe sınırı
 - gerçek cihazda doğrula: VAD eşikleri, kayıt, Gemini feedback/replay/Live (iOS AudioWorklet)
-- açık: replay store dışa aktarımda yok; Austrian Ear konuşmacı çeşitliliği; Lobby Noise reverb/sessiz misafir; adaptMix eşiklerini kullanım verisiyle ayarla
+- açık (sıradaki faz 12 adayı): Austrian Ear konuşmacı havuzu (aynı cümle 3 ses, §5.5; Azure ses listesi to verify); konuşmacı çeşitliliği; Lobby Noise reverb/sessiz misafir; adaptMix eşiklerini kullanım verisiyle ayarla
 
 risk:
 - Gemini model adları/kota canlıda doğrulanmadı; Live token uç noktası v1alpha

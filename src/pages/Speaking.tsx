@@ -13,6 +13,7 @@ import { ReflexSession } from '@/features/speaking/Reflex';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from '@/features/speaking/drills';
 import { SessionPlayer } from '@/features/speaking/SessionPlayer';
 import { AiAccessCard } from '@/features/speaking/AiAccessCard';
+import { LabPrivacyCard } from '@/features/speaking/LabPrivacyCard';
 import { LobbyNoiseSession } from '@/features/speaking/LobbyNoise';
 import { InterruptSession } from '@/features/speaking/Interrupt';
 import { ExplainSession } from '@/features/speaking/Explain';
@@ -33,6 +34,8 @@ export default function Speaking() {
   const [plan, setPlan] = useState<PlanBlock[]>([]);
   const [planning, setPlanning] = useState(false);
   const [diagPart, setDiagPart] = useState(0);
+  // Gizlilik kartında AI açılıp kapanınca erişim kartı yeniden okunur.
+  const [aiKey, setAiKey] = useState(0);
   const back = () => setMode('home');
 
   async function startSession(minutes: SessionMinutes) {
@@ -126,7 +129,7 @@ export default function Speaking() {
       />
       <LatencyCard />
       <FocusCard />
-      <AiAccessCard />
+      <AiAccessCard key={aiKey} />
 
       <h2 id="lab-modules" className="pt-2 text-sm font-bold uppercase tracking-wide text-muted">
         Modüller
@@ -185,6 +188,7 @@ export default function Speaking() {
         desc={`${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`}
         onClick={() => setMode('dialect')}
       />
+      <LabPrivacyCard onAiChange={() => setAiKey((k) => k + 1)} />
       <p className="px-1 text-xs text-muted">Kısa gün de sayılır: 5 dk seç, gerisini Lab halletsin.</p>
     </div>
   );

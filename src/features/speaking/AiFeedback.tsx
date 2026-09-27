@@ -3,16 +3,16 @@
 // daha doğal ifade → bir kez sesli söyle → düzeltme tekrar kartına girer.
 import { useEffect, useState } from 'react';
 import { AlertCircle, Sparkles } from 'lucide-react';
-import { loadLabModel, saveLabModel, upsertCards } from '@/lib/db';
-import { recordErrors } from '@/lib/labModel';
+import { deleteCard, hasCard, loadLabModel, saveLabModel, upsertCards } from '@/lib/db';
+import { forgetErrors, recordErrors } from '@/lib/labModel';
 import { AI_ERROR_TEXT, getAccessStatus, requestFeedback, requestTranscriptFeedback, type AccessStatus, type AiError } from '@/lib/labAi';
-import { ERROR_TAG_LABELS, type FeedbackTask, type LabFeedback } from '@/lib/labFeedback';
+import { ERROR_TAG_LABELS, type ErrorTag, type FeedbackTask, type LabFeedback } from '@/lib/labFeedback';
 import { fixCard } from '@/lib/speaking';
 import { triggerSync } from '@/lib/sync';
 import { Button, Card, Chip } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 
-type Stage = 'idle' | 'loading' | 'prompt' | 'reveal' | 'none' | 'error';
+type Stage = 'idle' | 'loading' | 'prompt' | 'reveal' | 'none' | 'error' | 'rejected';
 
 export function AiFeedback({
   blob,
@@ -32,6 +32,9 @@ export function AiFeedback({
   const [fb, setFb] = useState<LabFeedback | null>(null);
   const [error, setError] = useState<AiError | null>(null);
   const [showTranscript, setShowTranscript] = useState(false);
+  // "Bu düzeltme yanlış" geri alımı için: modele yazılan etiketler ve bu geri bildirimle yeni eklenen kart.
+  const [recorded, setRecorded] = useState<ErrorTag[]>([]);
+  const [addedCardId, setAddedCardId] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -57,6 +60,7 @@ export function AiFeedback({
     // Hata etiketleri kişisel profile işlenir (sık hatalara göre kalıp seçimi için).
     const tags = [...(r.mainError ? [r.mainError.tag] : []), ...r.secondary.map((x) => x.tag)];
     if (tags.length && r.confident) {
+      setRecorded(tags);
       void loadLabModel()
         .then((m) => saveLabModel(recordErrors(m, tags)))
         .catch(() => {});
@@ -68,10 +72,29 @@ export function AiFeedback({
   function reveal() {
     setStage('reveal');
     if (fb?.mainError) {
-      void upsertCards([fixCard(fb.mainError.excerpt, fb.mainError.correction)])
-        .then(() => triggerSync())
+      const card = fixCard(fb.mainError.excerpt, fb.mainError.correction);
+      void hasCard(card.id)
+        .then(async (existed) => {
+          await upsertCards([card]);
+          if (!existed) setAddedCardId(card.id);
+          triggerSync();
+        })
         .catch(() => {});
     }
+  }
+
+  /** AI yanlış düzelttiyse: hata sayımı geri alınır, bu geri bildirimin eklediği kart silinir. */
+  function reject() {
+    setStage('rejected');
+    const tags = recorded;
+    const cardId = addedCardId;
+    setRecorded([]);
+    setAddedCardId(null);
+    void (async () => {
+      if (tags.length) await saveLabModel(forgetErrors(await loadLabModel(), tags));
+      if (cardId) await deleteCard(cardId);
+      triggerSync();
+    })().catch(() => {});
   }
 
   if (!status.authorized) {
@@ -92,6 +115,12 @@ export function AiFeedback({
       {stage === 'error' && error && (
         <p className="flex items-start gap-2 text-sm text-danger" role="alert">
           <AlertCircle size={16} className="mt-0.5 shrink-0" /> {AI_ERROR_TEXT[error]}
+        </p>
+      )}
+
+      {stage === 'rejected' && (
+        <p className="text-sm text-muted" role="status">
+          Tamam, bu düzeltme sayılmadı ve tekrar kartlarından çıkarıldı.
         </p>
       )}
 
@@ -164,6 +193,11 @@ export function AiFeedback({
                 </p>
               )}
             </>
+          )}
+          {fb.mainError && (stage === 'prompt' || stage === 'reveal') && (
+            <button type="button" className="block text-xs font-semibold text-muted underline" onClick={reject}>
+              Bu düzeltme yanlış
+            </button>
           )}
         </Card>
       )}

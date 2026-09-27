@@ -249,6 +249,27 @@ export async function pruneRecordings(now: number = Date.now()): Promise<number>
   return removed;
 }
 
+/** Aktif profilin cihazdaki kayıt sayısı ve toplam boyutu. */
+export async function getRecordingStats(): Promise<{ count: number; bytes: number }> {
+  const rows = await db.recordings.where('profileId').equals(activeProfileId).toArray();
+  return { count: rows.length, bytes: rows.reduce((a, r) => a + (r.blob?.size ?? 0), 0) };
+}
+
+/** Aktif profilin tüm ses kayıtlarını siler (Gizlilik: "tüm kayıtları sil"). */
+export async function deleteAllRecordings(): Promise<number> {
+  return db.recordings.where('profileId').equals(activeProfileId).delete();
+}
+
+/** Aktif profilde ham id'li kartı siler (ör. yanlış bulunan AI düzeltme kartı). */
+export async function deleteCard(rawId: string): Promise<void> {
+  await db.cards.delete(`${activeProfileId}::${rawId}`);
+}
+
+/** Aktif profilde bu ham id'li kart var mı. */
+export async function hasCard(rawId: string): Promise<boolean> {
+  return !!(await db.cards.get(`${activeProfileId}::${rawId}`));
+}
+
 // ── Work Replay (kv replay:<profileId>): onaylı kalıp meta + mini rol oyunları ──
 export interface ReplayStore {
   /** Kart ham id'si (rp:…) → Türkçe anlam ve dikkat notu. */
@@ -257,13 +278,17 @@ export interface ReplayStore {
 }
 const REPLAY_KEEP = 20;
 
-export async function loadReplayStore(profileId: string = activeProfileId): Promise<ReplayStore> {
-  const row = await db.kv.get(`replay:${profileId}`);
-  const v = (row?.value ?? {}) as Partial<ReplayStore>;
+function normalizeReplayStore(value: unknown): ReplayStore {
+  const v = (value && typeof value === 'object' ? value : {}) as Partial<ReplayStore>;
   return {
-    meta: v.meta && typeof v.meta === 'object' ? v.meta : {},
+    meta: v.meta && typeof v.meta === 'object' && !Array.isArray(v.meta) ? v.meta : {},
     roleplays: Array.isArray(v.roleplays) ? v.roleplays.slice(0, REPLAY_KEEP) : [],
   };
+}
+
+export async function loadReplayStore(profileId: string = activeProfileId): Promise<ReplayStore> {
+  const row = await db.kv.get(`replay:${profileId}`);
+  return normalizeReplayStore(row?.value);
 }
 
 export async function saveReplayStore(store: ReplayStore, profileId: string = activeProfileId): Promise<void> {
@@ -292,17 +317,21 @@ export interface BackupBundle {
   /** Speaking Lab (opsiyonel; eski yedeklerde yok). */
   attempts?: LabAttempt[];
   labByProfile?: Record<string, LearnerModel>;
+  replayByProfile?: Record<string, ReplayStore>;
 }
 
 export async function exportData(): Promise<BackupBundle> {
-  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows] = await Promise.all([
+  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows, replayRows] = await Promise.all([
     loadSettings(),
     db.cards.toArray(),
     db.kv.where('key').startsWith('progress:').toArray(),
     db.kv.where('key').startsWith('profileSettings:').toArray(),
     db.attempts.toArray(),
     db.kv.where('key').startsWith('lab:').toArray(),
+    db.kv.where('key').startsWith('replay:').toArray(),
   ]);
+  const replayByProfile: Record<string, ReplayStore> = {};
+  for (const row of replayRows) replayByProfile[row.key.slice('replay:'.length)] = normalizeReplayStore(row.value);
   const labByProfile: Record<string, LearnerModel> = {};
   for (const row of labRows) labByProfile[row.key.slice('lab:'.length)] = normalizeLearnerModel(row.value);
   const progressByProfile: Record<string, Progress> = {};
@@ -331,6 +360,7 @@ export async function exportData(): Promise<BackupBundle> {
     cards,
     attempts,
     labByProfile,
+    replayByProfile,
   };
 }
 
@@ -355,6 +385,11 @@ export async function importData(bundle: BackupBundle): Promise<void> {
   if (bundle.labByProfile) {
     for (const [id, model] of Object.entries(bundle.labByProfile)) {
       tasks.push(db.kv.put({ key: `lab:${id}`, value: normalizeLearnerModel(model) }));
+    }
+  }
+  if (bundle.replayByProfile) {
+    for (const [id, store] of Object.entries(bundle.replayByProfile)) {
+      tasks.push(db.kv.put({ key: `replay:${id}`, value: normalizeReplayStore(store) }));
     }
   }
   await Promise.all(tasks);

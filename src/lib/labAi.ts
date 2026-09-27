@@ -7,7 +7,30 @@ export interface AccessStatus {
   aiConfigured: boolean;
   liveConfigured?: boolean;
   authorized: boolean;
+  /** Kullanıcı bu cihazda AI özelliklerini kapattı (SPEAKING_LAB_SPEC §13). */
+  disabled?: boolean;
 }
+
+const AI_OFF_KEY = 'deutschweg:lab-ai-off';
+
+export function isAiDisabled(): boolean {
+  try {
+    return localStorage.getItem(AI_OFF_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setAiDisabled(off: boolean): void {
+  try {
+    if (off) localStorage.setItem(AI_OFF_KEY, '1');
+    else localStorage.removeItem(AI_OFF_KEY);
+  } catch {
+    /* depolama yoksa tercih bu oturumla sınırlı kalır */
+  }
+}
+
+export const AI_DISABLED_TEXT = 'AI özellikleri bu cihazda kapalı. Speaking Lab ana ekranındaki "Gizlilik" kartından açabilirsin.';
 
 export type AiError = 'unauthorized' | 'not-configured' | 'quota' | 'too-large' | 'offline' | 'failed';
 
@@ -25,7 +48,9 @@ export async function getAccessStatus(): Promise<AccessStatus | null> {
     const r = await fetch('/api/lab-auth', { credentials: 'same-origin' });
     if (!r.ok) return null;
     const j = (await r.json()) as Partial<AccessStatus>;
-    return { configured: !!j.configured, aiConfigured: !!j.aiConfigured, liveConfigured: !!j.liveConfigured, authorized: !!j.authorized };
+    const s: AccessStatus = { configured: !!j.configured, aiConfigured: !!j.aiConfigured, liveConfigured: !!j.liveConfigured, authorized: !!j.authorized };
+    // Kapalıysa AI yüzeyleri gizlenir; erişim kodu (TTS için de gerekli) etkilenmez.
+    return isAiDisabled() ? { ...s, aiConfigured: false, liveConfigured: false, disabled: true } : s;
   } catch {
     return null;
   }

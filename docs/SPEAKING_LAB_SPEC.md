@@ -1,6 +1,6 @@
 # DeutschWeg Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
 
-sürüm: 1.0 · 2026-09-26 · durum: faz 5–10 tamam (… + Work Replay + Gespräch Live + Diagnostic/adaptif karışım/errorStats); sıradaki: gerçek cihaz/API doğrulaması, Austrian Ear çeşitliliği
+sürüm: 1.0 · 2026-09-26 · durum: faz 5–11 tamam (… + Work Replay + Gespräch Live + Diagnostic/adaptif karışım/errorStats + gizlilik/§14 "bu yanlış"); sıradaki: gerçek cihaz/API doğrulaması, Austrian Ear çeşitliliği
 girdi: `docs/SPEAKING_COACH_PLAN.md` (v1 araştırma + v2 vizyon), kullanıcının ChatGPT araştırma belgesi
 okuyucu: kodu yazacak ajan. Belirsiz olan her şey `to verify` olarak işaretlidir; uydurma.
 
@@ -456,3 +456,9 @@ Her fazda: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run b
 - Ölçüm 3 parça (`src/lib/labDiagnostic.ts`): 1) Reflex durum 6 + işlev 4 + söz kesme 2; 2) Lobby Noise 10 + Salzburg kulağı 5; 3) Explain It 120/90/60. Her parça SessionPlayer ile çalışır, sonuçlar normal beceri modeline işlenir; `diagnostic.partsDone` 3 olunca profil kartı 8 beceriyi gösterir. 6 hafta sonra tekrar önerilir.
 - Adaptif karışım: her blok kovasıyla (weak/retrieval/new/surprise) işaretlenir; blok puanı gözlemlerin ortalaması; son 5 puan ortalaması >85 olan kova −5 puan (zayıfa), genel ortalama <50 ise yeni −5 / zayıf +5; paylar %5–%60, toplam 1.
 - errorStats: yalnız `confident` AI geri bildirimlerinin etiketleri sayılır; en sık 3 etiket `TAG_FOCUS_PATTERNS` ile eşleşen yeni kalıpları öne alır. Eşik değerleri sezgisel (to verify: kullanımla ayarlanmalı).
+
+## Uygulama notları (faz 11 — gizlilik, "bu yanlış")
+
+- §13: ana ekranda Gizlilik kartı. "AI özellikleri" anahtarı cihaz tercihi (`localStorage deutschweg:lab-ai-off`); kapalıyken `getAccessStatus` AI/Live'ı yapılandırılmamış gösterir, AiFeedback gizlenir, Live/Work Replay açıklamalı boş durum gösterir; erişim çerezi (TTS) etkilenmez. Kayıt sayısı/boyutu + iki adımlı "tüm kayıtları sil" (aktif profil).
+- §14: AiFeedback'te "Bu düzeltme yanlış" → modele yazılan etiketler `forgetErrors` ile geri alınır; bu geri bildirimle **yeni** eklenen düzeltme kartı silinir (önceden var olan kart korunur).
+- Work Replay deposu yedek dışa/içe aktarımına eklendi (`replayByProfile`).
