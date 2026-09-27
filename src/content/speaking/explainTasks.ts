@@ -1,7 +1,10 @@
 // Explain It + Repeat Better görevleri (SPEAKING_LAB_SPEC §5.3): karmaşık bir olayı
 // 120 → 90 → 60 sn'de anlat. İçerik noktaları kapsam kontrolü içindir (öz değerlendirme).
 // Olay ayrıntıları yalnızca dil örneğidir; gerçek otel bilgisi değildir. Hitap du/ihr.
-export type ExplainAudience = 'guest' | 'manager' | 'colleague' | 'friend';
+import { REAL_LIFE_SCENARIOS, type LocalText } from './realLife';
+import { PRACTICE_COPY } from './practiceCopy';
+
+export type ExplainAudience = 'guest' | 'manager' | 'colleague' | 'friend' | 'interviewer';
 
 export interface ExplainTask {
   id: string;
@@ -13,6 +16,7 @@ export interface ExplainTask {
   points: string[];
   /** İlk turda gösterilen çerçeve kalıplarının id'leri (SPEAKING_CHUNKS). */
   frameIds: string[];
+  transfer?: LocalText;
 }
 
 export const AUDIENCE_LABELS: Record<ExplainAudience, string> = {
@@ -20,9 +24,11 @@ export const AUDIENCE_LABELS: Record<ExplainAudience, string> = {
   manager: 'Şefine (du)',
   colleague: 'Meslektaşına (du)',
   friend: 'Bir arkadaşına (du)',
+  interviewer: PRACTICE_COPY.interviewer.tr,
 };
 
 export const EXPLAIN_TASKS: ExplainTask[] = [
+
   {
     id: 'ex-hot-water',
     title: '902 numaralı odada sıcak su yok',
@@ -122,4 +128,8 @@ export const EXPLAIN_TASKS: ExplainTask[] = [
     points: ['Önceki durum (Almanya, Kıbrıs, üniversite)', 'Kararın nedenleri', 'Şu anki işin ve sevdiğin/zorlandığın yanlar', 'Gelecek planın'],
     frameIds: ['fn-give-reason-02', 'fn-contrast-04', 'fn-summarize-04'],
   },
+  ...REAL_LIFE_SCENARIOS.map((s) => ({
+    id: s.id, title: s.title.tr, situation: s.brief.tr, audience: s.role,
+    points: s.points.map((p) => p.tr), frameIds: s.frames, transfer: s.transfer,
+  })),
 ];

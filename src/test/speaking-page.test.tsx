@@ -57,9 +57,10 @@ function renderPage() {
 }
 
 describe('Sprechtrainer sayfası', () => {
-  it('menü modları ve boş tepki süresi kartını gösterir', async () => {
+  it('sakin prova ve modları gösterir; veri yokken hız ölçümüne yönlendirmez', async () => {
     renderPage();
-    expect(await screen.findByText('Henüz ölçüm yok — Reflex ile başla.')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Sakin provaya başla' })).toBeInTheDocument();
+    expect(screen.queryByText('Henüz ölçüm yok — Reflex ile başla.')).not.toBeInTheDocument();
     expect(screen.getByText('Reflex')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Speaking Lab' })).toBeInTheDocument();
     for (const t of ['5 dk', '15 dk', '30 dk', 'Frei']) expect(screen.getByRole('button', { name: t })).toBeInTheDocument();

@@ -1,6 +1,9 @@
 // Gespräch Live senaryoları (SPEAKING_LAB_SPEC §5.6). Persona talimatı sunucuda kurulur;
 // istemci yalnızca senaryo id'si gönderir. Hitap du/ihr; olay ayrıntıları dil örneğidir.
-export type LiveRole = 'guest' | 'manager' | 'colleague';
+import { REAL_LIFE_SCENARIOS } from './realLife';
+import { PRACTICE_COPY } from './practiceCopy';
+
+export type LiveRole = 'guest' | 'manager' | 'colleague' | 'friend' | 'interviewer';
 
 export interface LiveScenario {
   id: string;
@@ -15,15 +18,19 @@ export interface LiveScenario {
   complicationDe: string;
   /** 1–5: 3+ ise model ara sıra söz keser. */
   level: 1 | 2 | 3 | 4 | 5;
+  contextDe?: string;
 }
 
 export const LIVE_ROLE_LABELS: Record<LiveRole, string> = {
   guest: 'Misafir',
   manager: 'Şef',
   colleague: 'Meslektaş',
+  friend: PRACTICE_COPY.friend.tr,
+  interviewer: PRACTICE_COPY.interviewer.tr,
 };
 
 export const LIVE_SCENARIOS: LiveScenario[] = [
+
   {
     id: 'live-late-arrival',
     role: 'guest',
@@ -84,22 +91,29 @@ export const LIVE_SCENARIOS: LiveScenario[] = [
     complicationDe: 'Du hast ein Detail falsch verstanden (Zimmer 214 statt 241) und musst korrigiert werden.',
     level: 2,
   },
+  ...REAL_LIFE_SCENARIOS.map((s): LiveScenario => ({
+    id: s.id, role: s.role, title: s.title.tr, briefTr: s.brief.tr,
+    goalTr: s.points.map((p) => p.tr).join('; '), personaDe: s.personaDe,
+    complicationDe: s.complicationDe, level: 2,
+    contextDe: `Ein alltagsnahes B2/C1-Rollenspiel in Österreich. Situation: ${s.brief.de} Gesprächsziel: ${s.points.map((p) => p.de).join('; ')}`,
+  })),
 ];
 
 /** Sunucu: senaryodan sistem talimatı. Konuşma sırasında düzeltme yok (SPEAKING_LAB_SPEC §6). */
 export function buildLiveInstruction(s: LiveScenario): string {
   const roleDe = s.role === 'guest' ? 'einen Hotelgast' : s.role === 'manager' ? 'die Chefin des Rezeptionisten' : 'einen Kollegen an der Rezeption';
   return [
-    `Du spielst ${roleDe} in einem Familienhotel in Salzburg, Österreich. Dein Gegenüber ist der Rezeptionist (Deutsch B2, Muttersprache Türkisch), der Sprechen übt.`,
+    s.contextDe ?? `Du spielst ${roleDe} in einem Familienhotel in Salzburg, Österreich. Dein Gegenüber ist der Rezeptionist (Deutsch B2, Muttersprache Türkisch), der Sprechen übt.`,
     `Rolle: ${s.personaDe}`,
     `Wendung im Gespräch: ${s.complicationDe}`,
     'Regeln:',
     '- Sprich nur Deutsch (österreichisches Standarddeutsch), natürliches Tempo, kurze Beiträge (1–3 Sätze).',
-    '- Im Hotel duzen sich alle: benutze du bzw. ihr, niemals Sie.',
+    '- In diesen Szenarien ist das Du vereinbart: benutze du bzw. ihr, niemals Sie.',
     '- Bleib immer in deiner Rolle. Korrigiere KEINE Fehler und erkläre keine Grammatik während des Gesprächs.',
-    '- Verstehe einmal im Gespräch etwas bewusst falsch, damit er nachfragen oder klären muss.',
+    s.level >= 3 ? '- Verstehe einmal im Gespräch etwas bewusst falsch, damit er nachfragen oder klären muss.' : '- Frage natürlich nach, wenn etwas unklar ist. Erzwinge kein Missverständnis.',
     s.level >= 3 ? '- Unterbrich ihn gelegentlich, wie ein echter ungeduldiger Mensch.' : '- Lass ihn ausreden.',
     '- Erfinde keine konkreten Hotelpreise; bei Details reagiere auf das, was er sagt.',
+    '- Stelle nur eine Frage auf einmal. Akzeptiere Denkpausen, Umschreibungen und Bitten um Wiederholung. Kein Spott und kein Druck, Privates zu erzählen.',
     '- Beginne das Gespräch selbst mit deinem ersten Satz.',
   ].join('\n');
 }

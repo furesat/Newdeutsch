@@ -119,7 +119,9 @@ export function validateFeedback(raw: unknown, pointCount: number): LabFeedback 
     ? [...new Set(r.coveredPoints.filter((i): i is number => Number.isInteger(i) && i >= 0 && i < pointCount))]
     : [];
 
-  return { transcript, mainError, secondary, naturalAlternative, coveredPoints, confident: r.confident !== false };
+  // Uncertain AI output must not become a confident correction or an SRS card.
+  const confident = r.confident === true;
+  return { transcript, mainError: confident ? mainError : null, secondary: confident ? secondary : [], naturalAlternative, coveredPoints, confident };
 }
 
 /** Gemini'ye giden talimat: akış önce, tek ana hata, önce öğrencinin kendi düzeltmesi. */
@@ -133,19 +135,20 @@ export function buildFeedbackPrompt(task: FeedbackTask, transcript?: string): st
     transcript
       ? '1) transcript: gib seine Beiträge unverändert zurück (ohne Glättung).'
       : '1) Transkribiere WÖRTLICH (verbatim): Füllwörter (äh, ähm, also), Wiederholungen, Abbrüche und Selbstkorrekturen bleiben erhalten. Nichts glätten.',
-    '2) Finde den EINEN wichtigsten Fehler, der Bedeutung oder professionellen Eindruck am meisten stört (mainError). Höchstens 2 weitere (secondary).',
+    '2) Wähle höchstens EINEN belegbaren Fehler, der Verständlichkeit oder das Gesprächsziel beeinträchtigt (mainError). Wenn keiner vorliegt, mainError=null. secondary=[]; keine Fehlerliste.',
     'Regeln:',
     '- Im Hotel duzen alle, auch Gäste (du/ihr). Korrigiere NIE du/ihr zu Sie.',
     '- Österreichische Varianten (Jänner, heuer, Grüß Gott, Paradeiser, Semmel …) sind KEINE Fehler.',
     '- Füllwörter und Pausen sind keine Fehler.',
+    '- Ein Akzent ist kein Fehler. Bewerte Aussprache nur anhand hörbaren Audios, niemals aus einem Transkript. Keine Aussagen über Persönlichkeit, Intelligenz oder psychische Gesundheit.',
     '- Wenn du dir nicht sicher bist, setze mainError auf null und confident auf false. Erfinde keine Fehler.',
     '- Erfinde keine Hotelregeln, Preise oder Fakten.',
     '- hintTr: kurzer türkischer Hinweis (max. 1 Satz), der die Regel nennt, aber die richtige Form NICHT verrät.',
     '- promptDe: kurze deutsche Aufforderung zur Selbstkorrektur, z. B. „Kannst du den letzten Teil noch einmal formulieren?"',
-    '- naturalAlternative: EINE natürlichere Formulierung eines Satzes aus der Rede (Rezeptions-Ton, du/ihr) mit türkischer Übersetzung.',
+    '- naturalAlternative: EINE mögliche Formulierung eines Satzes aus der Rede, passend zur Situation (du/ihr), mit türkischer Übersetzung. Eine Stilalternative ist keine Fehlerkorrektur.',
     `- coveredPoints: Indizes der inhaltlichen Punkte, die tatsächlich erwähnt wurden.`,
     '',
-    `Aufgabe (${task.kind === 'shadow' ? 'eine gehörte Aussage mit eigenen Worten wiedergeben' : task.kind === 'live' ? 'ein Live-Gespräch an der Rezeption führen' : 'einen Sachverhalt erklären'}): ${task.title}`,
+    `Aufgabe (${task.kind === 'shadow' ? 'eine gehörte Aussage mit eigenen Worten wiedergeben' : task.kind === 'live' ? 'ein alltagsnahes Live-Gespräch führen' : 'einen Sachverhalt erklären'}): ${task.title}`,
     transcript ? `Transkript:\n${transcript.slice(0, 6000)}` : '',
     task.modelText ? `Originaltext, den er gehört hat: ${task.modelText}` : '',
     `Inhaltliche Punkte (Index: Punkt):\n${points}`,

@@ -25,8 +25,10 @@ import { PageHeader } from '@/components/Layout';
 import { Card } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { PRACTICE_COPY as copy } from '@/content/speaking/practiceCopy';
+import { TransferMission } from '@/features/speaking/TransferMission';
 
-type Mode = 'home' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'live' | 'diagnostic' | 'noise' | 'chunks' | 'blitz' | 'dialect' | 'speakers';
+type Mode = 'home' | 'calm' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'live' | 'diagnostic' | 'noise' | 'chunks' | 'blitz' | 'dialect' | 'speakers';
 
 const DURATIONS: SessionMinutes[] = [5, 15, 30];
 
@@ -54,6 +56,7 @@ export default function Speaking() {
   }
 
   if (mode === 'session') return <SessionPlayer plan={plan} onExit={back} />;
+  if (mode === 'calm') return <ExplainSession practiceMode="calm" header={<SubHeader title={copy.title.tr} onBack={back} />} onDone={back} />;
   if (mode === 'reflex') return <ReflexSession header={<SubHeader title="Reflex" onBack={back} />} />;
   if (mode === 'interrupt') return <InterruptSession header={<SubHeader title="Söz kesme" onBack={back} />} />;
   const saveAndBack = (r: BlockResult) => {
@@ -83,7 +86,17 @@ export default function Speaking() {
 
   return (
     <div className="space-y-4 px-4 pb-8 pt-2">
-      <PageHeader title="Speaking Lab" subtitle="Bildiğin Almancayı hızlandır" />
+      <PageHeader title="Speaking Lab" subtitle={copy.subtitle.tr} />
+
+      <button type="button" onClick={() => setMode('calm')} className="block w-full text-left" aria-label={copy.start.tr}>
+        <Card className="space-y-2 border-primary/40 bg-primary-soft">
+          <h2 className="text-lg font-bold">{copy.title.tr}</h2>
+          <p className="text-sm text-muted">{copy.intro.tr}</p>
+          <span className="block font-semibold text-primary">{copy.start.tr}</span>
+        </Card>
+      </button>
+
+      <TransferMission />
 
       <section aria-labelledby="lab-start" className="space-y-2">
         <h2 id="lab-start" className="text-sm font-bold uppercase tracking-wide text-muted">
@@ -140,7 +153,7 @@ export default function Speaking() {
       <ModeCard
         icon={<Phone size={22} />}
         title="Gespräch Live"
-        desc="Gemini ile gerçek zamanlı sesli rol oyunu: misafir, şef ya da meslektaş."
+        desc={copy.liveDesc.tr}
         onClick={() => setMode('live')}
       />
       <ModeCard
@@ -251,6 +264,7 @@ function FocusCard() {
   return (
     <Card className="space-y-2 text-sm">
       <p className="font-bold">Beceri profili</p>
+      <p className="text-sm text-muted">{copy.measures.tr}</p>
       <ul className="space-y-1.5">
         {shown.map((id) => {
           const ok = model.skills[id].confidence > 0;
@@ -292,7 +306,7 @@ function LatencyCard() {
     };
   }, [activeProfileId]);
 
-  if (!trend) return null;
+  if (!trend || trend.current === null) return null;
   return (
     <Card className="flex items-center gap-3">
       <Gauge size={22} className="shrink-0 text-teal" />

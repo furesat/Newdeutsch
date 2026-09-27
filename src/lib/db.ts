@@ -304,6 +304,14 @@ export async function saveLabModel(model: LearnerModel, profileId: string = acti
   await db.kv.put({ key: `lab:${profileId}`, value: model });
 }
 
+/** Preserve the latest skill state and bind an async write to the initiating profile. */
+export async function saveLabTransfer(transfer: LearnerModel['transfer'], profileId: string = activeProfileId): Promise<void> {
+  await db.transaction('rw', db.kv, async () => {
+    const model = await loadLabModel(profileId);
+    await saveLabModel({ ...model, transfer }, profileId);
+  });
+}
+
 // ── Backup / restore (v2: çoklu profil) ───────────────────────────────
 export interface BackupBundle {
   app: 'deutschweg-a1';

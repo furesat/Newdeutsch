@@ -18,6 +18,14 @@ const good = {
 };
 
 describe('AI geri bildirim doğrulama', () => {
+  it('belirsiz veya güven bayrağı eksik düzeltmeleri hata kartına dönüştürmez', () => {
+    for (const confident of [false, undefined]) {
+      const result = validateFeedback({ ...good, confident }, 3)!;
+      expect(result.confident).toBe(false);
+      expect(result.mainError).toBeNull();
+      expect(result.secondary).toEqual([]);
+    }
+  });
   it('geçerli yanıtı normalize eder; bilinmeyen etiket → word-choice; kapsam indeksleri sınırlı', () => {
     const f = validateFeedback(good, 3)!;
     expect(f.mainError?.tag).toBe('verb-second');
