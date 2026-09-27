@@ -14,6 +14,7 @@ import { Celebration } from './Celebration';
 import { PwaPrompts } from './PwaPrompts';
 import { isNativeApp } from '@/lib/pwa';
 import { syncReminders, onReminderTap } from '@/lib/nativeReminders';
+import { haptic } from '@/lib/haptics';
 
 const TABS = [
   { to: '/', label: 'Ana Sayfa', icon: Home, end: true },
@@ -236,6 +237,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 <NavLink
                   to={t.to}
                   end={t.end}
+                  onClick={() => haptic('selection')}
                   className={({ isActive }) =>
                     cn(
                       'flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold transition-colors',

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { Download, X, RefreshCw, Share, Plus, CheckCircle2 } from 'lucide-react';
-import { isStandalone, isIOSSafari } from '@/lib/pwa';
+import { isStandalone, isIOSSafari, isNativeApp } from '@/lib/pwa';
 
 const INSTALL_DISMISS_KEY = 'dw-install-dismissed';
 
@@ -76,7 +76,8 @@ export function PwaPrompts() {
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 px-3 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-4">
       {/* Çevrimdışı kullanıma hazır */}
-      {offlineReady && (
+      {/* Uygulamada gereksiz: kabuk zaten "uygulama"; toast alt düğmeleri örtüyordu. */}
+      {offlineReady && !isNativeApp() && (
         <Toast onClose={() => setOfflineReady(false)}>
           <CheckCircle2 size={18} className="shrink-0 text-success" />
           <span className="flex-1 text-sm">Uygulama çevrimdışı kullanıma hazır.</span>

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Icon } from '@/components/ui/Icon';
 import { useStore } from '@/store/useStore';
 import { ACHIEVEMENTS } from '@/lib/gamification';
+import { haptic } from '@/lib/haptics';
 
 const COLORS = ['#E63946', '#2A9D8F', '#F4A261', '#457B9D', '#E76F8E'];
 
@@ -36,6 +37,7 @@ export function Celebration() {
 
   useEffect(() => {
     if (!current) return;
+    haptic('success');
     const t = setTimeout(clear, 3200);
     return () => clearTimeout(t);
   }, [current, clear]);

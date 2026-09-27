@@ -10,6 +10,8 @@ const config: CapacitorConfig = {
   appId: 'com.deutschweg.app',
   appName: 'DeutschWeg',
   webDir: 'dist',
+  // Uzak site yüklenirken beyaz flaş olmasın (uygulama koyu arka planı).
+  backgroundColor: '#15151F',
   server: {
     url: serverUrl,
     cleartext: false,

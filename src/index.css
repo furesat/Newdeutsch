@@ -141,3 +141,51 @@
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
+
+/* ── iOS uygulama kabuğu (html.native; tarayıcıda hiç uygulanmaz) ─────────── */
+html.native body,
+html.native .font-sans {
+  /* SF Pro: sistem fontu, ağ gerektirmez, iOS ile birebir. */
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+}
+html.native .font-display,
+html.native h1,
+html.native h2,
+html.native h3,
+html.native h4 {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+html.native {
+  /* Uzun basınca iOS sistem menüsü/büyüteç çıkmasın (kelime menüsü kendi uzun basışını yönetir). */
+  -webkit-touch-callout: none;
+}
+html.native :is(button, a, [role='button'], nav) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.native :is(input, textarea, [contenteditable='true']) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+/* Dokununca kartlar hafifçe içeri basılır (iOS hissi). */
+html.native :is(a, button) > .card,
+html.native :is(a, button).card {
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+html.native :is(a, button):active > .card,
+html.native :is(a, button).card:active {
+  transform: scale(0.98);
+  opacity: 0.92;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.native :is(a, button):active > .card,
+  html.native :is(a, button).card:active {
+    transform: none;
+  }
+}
+html.native.reduce-motion :is(a, button):active > .card,
+html.native.reduce-motion :is(a, button).card:active {
+  transform: none;
+}

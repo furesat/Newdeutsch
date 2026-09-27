@@ -37,6 +37,8 @@ Evde, sırayla:
    - [ ] Şarkı çalarken ekranı kilitle → ses sürüyor mu, kilit ekranında kontroller var mı?
    - [ ] Sessiz tuşu açıkken ses çıkıyor mu?
    - [ ] Sprechen: kayıt (Explain It), Gespräch Live çalışıyor mu?
+   - [ ] Sekmeye dokununca / doğru-yanlış cevapta titreşim var mı? Kenardan kaydırınca geri gidiyor mu?
+   - [ ] Açılışta beyaz flaş yerine koyu ekran + logo mu?
    - [ ] Uçak modunda uygulama açılıyor mu?
 8. **Her 7 günde bir** (ücretsiz hesap): telefonu bağla → Xcode ▶ Run.
 
@@ -94,4 +96,10 @@ Evde, sırayla:
 2. ✅ Apple Speech ile Almanca tanıma (telaffuz). Uzun kayıtların transkripti (Explain It) henüz yok.
 3. ✅ Çentik/durum çubuğu: `env(safe-area-inset-top)` (body, sticky başlıklar, üst şerit; tarayıcıda 0).
 4. ✅ Durum çubuğu yazı rengi uygulama temasını izler (`@capacitor/status-bar`, `src/lib/nativeStatusBar.ts`).
-5. Paylaş menüsünden "Bugün takıldım" (App Groups gerekebilir → ücretli hesap).
+5. ✅ Premium his (faz A): `html.native` katmanı — SF Pro sistem fontu, dokunsal titreşim (sekme, doğru/yanlış,
+   SRS puanı, başarı), kartlarda basma efekti, uzun basışta sistem menüsü yok, kenardan kaydırarak geri
+   (`AppViewController`), marka açılış ekranı + beyaz flaş yok, uygulamada "çevrimdışı hazır" toast'u yok.
+6. Premium görünüm (faz B, açık): büyük başlık → kaydırınca küçülen iOS başlığı, sayfa geçiş animasyonu,
+   alttan açılan sayfa (sheet) modallar, sekme çubuğu sadeleştirme (7 → 5, kullanıcı kararı).
+7. Widget + Kısayollar/Siri (faz C, açık): Swift hedefleri + App Groups (ücretli hesap).
+8. Paylaş menüsünden "Bugün takıldım" (App Groups gerekebilir → ücretli hesap).

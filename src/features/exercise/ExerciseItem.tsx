@@ -10,6 +10,7 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { speak } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
 import { cn, shuffle } from '@/lib/utils';
+import { haptic } from '@/lib/haptics';
 
 interface ItemProps {
   item: Exercise;
@@ -68,6 +69,7 @@ function Shell({
     const r = evaluate();
     setResult(r);
     record(r.correct);
+    haptic(r.correct ? 'success' : 'error');
   }
 
   return (
