@@ -14,6 +14,7 @@ import { ExplainSession } from './Explain';
 import { ShadowSession } from './Shadow';
 import { EXPLAIN_TASKS } from '@/content/speaking';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from './drills';
+import { SpeakerEarSession } from './SpeakerEar';
 
 export const BLOCK_LABELS: Record<BlockKind, { title: string; desc: string }> = {
   'reflex-situation': { title: 'Reflex · durumlar', desc: 'Resepsiyon durumu gör, 3 saniye içinde başla.' },
@@ -113,7 +114,15 @@ export function SessionPlayer({
     case 'chunk-blitz':
       return <BlitzSession key={idx} onBack={onExit} limit={block.count} onDone={blockDone} />;
     case 'ear':
-      return <DialectList key={idx} onBack={onExit} limit={block.count} onDone={blockDone} />;
+      return (
+        <SpeakerEarSession
+          key={idx}
+          header={header}
+          count={block.count}
+          onDone={blockDone}
+          fallback={<DialectList onBack={onExit} limit={block.count} onDone={blockDone} />}
+        />
+      );
     case 'shadow':
       return <ShadowSession key={idx} header={header} count={block.count} onDone={blockDone} />;
     case 'explain':

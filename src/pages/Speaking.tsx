@@ -13,6 +13,7 @@ import { ReflexSession } from '@/features/speaking/Reflex';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from '@/features/speaking/drills';
 import { SessionPlayer } from '@/features/speaking/SessionPlayer';
 import { AiAccessCard } from '@/features/speaking/AiAccessCard';
+import { SpeakerEarSession } from '@/features/speaking/SpeakerEar';
 import { LabPrivacyCard } from '@/features/speaking/LabPrivacyCard';
 import { LobbyNoiseSession } from '@/features/speaking/LobbyNoise';
 import { InterruptSession } from '@/features/speaking/Interrupt';
@@ -25,7 +26,7 @@ import { Card } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
-type Mode = 'home' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'live' | 'diagnostic' | 'noise' | 'chunks' | 'blitz' | 'dialect';
+type Mode = 'home' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'live' | 'diagnostic' | 'noise' | 'chunks' | 'blitz' | 'dialect' | 'speakers';
 
 const DURATIONS: SessionMinutes[] = [5, 15, 30];
 
@@ -77,6 +78,8 @@ export default function Speaking() {
   if (mode === 'chunks') return <ChunkSession onBack={back} />;
   if (mode === 'blitz') return <BlitzSession onBack={back} />;
   if (mode === 'dialect') return <DialectList onBack={back} />;
+  if (mode === 'speakers')
+    return <SpeakerEarSession header={<SubHeader title="Konuşmacı kulağı" onBack={back} />} onDone={saveAndBack} />;
 
   return (
     <div className="space-y-4 px-4 pb-8 pt-2">
@@ -181,6 +184,12 @@ export default function Speaking() {
         title="Blitz"
         desc={`${BLITZ_ROUND_SIZE} cümle · her biri ${BLITZ_SECONDS} saniye. Düşünmeden konuşma alıştırması.`}
         onClick={() => setMode('blitz')}
+      />
+      <ModeCard
+        icon={<Ear size={22} />}
+        title="Konuşmacı kulağı"
+        desc="Aynı misafir cümlesi farklı seslerden (Avusturya, Almanya, İsviçre), farklı hız ve seviyede."
+        onClick={() => setMode('speakers')}
       />
       <ModeCard
         icon={<Ear size={22} />}

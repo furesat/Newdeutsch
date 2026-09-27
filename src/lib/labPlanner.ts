@@ -148,6 +148,8 @@ export function blockObservations(r: BlockResult): [SkillId, number][] {
     obs.push(['complex-explanation', r.explainScore]);
   } else if (r.kind === 'shadow' && typeof r.explainScore === 'number') {
     obs.push(['lexical-access', r.explainScore]);
+  } else if (r.kind === 'ear' && r.total && typeof r.knew === 'number') {
+    obs.push(['austrian-variation', (r.knew / r.total) * 100]);
   } else if (r.kind === 'chunk-blitz' && r.total) {
     obs.push(['spontaneous-fluency', ((r.knew ?? 0) / r.total) * 100]);
   }
