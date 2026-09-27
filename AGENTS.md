@@ -139,6 +139,22 @@ vfy:
   r: pending; browser loopback preview blocked
 n: see docs/SPEAKING_LAB_REVIEW_2026-09-27.md; no production merge without explicit authorization
 
+## 2026-09-27 — iOS redesign phase 3: Tekrar + Müfredat (Cam)
+
+chg:
+- f: src/index.css, src/pages/Review.tsx, src/pages/Curriculum.tsx
+  a: edit
+  n: html.native.dark only — white pill .btn-primary, glass .btn-secondary, larger glass flashcard (no blur on 3D faces: WebKit), filled rating pills (review-rate-<key>), white progress bars, glass curriculum rows; hook classes are no-ops on web
+vfy:
+- c: npm test
+  r: pass (251)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: Chromium 390px + fake Capacitor, dark (/, /review with seeded cards, /curriculum, /module/m01)
+  r: pass (no page errors)
+
 ## 2026-09-27 — iOS redesign phase 2: Sprechen (Cam)
 
 chg:

@@ -236,3 +236,50 @@ html.native.dark nav.glass {
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   backdrop-filter: blur(30px) saturate(180%);
 }
+/* Birincil düğme: Cam temasında beyaz hap (tasarım: "Tekrara başla"). */
+html.native.dark .btn-primary {
+  background-color: #ffffff;
+  color: #0a0f1f;
+  border-radius: 9999px;
+  box-shadow: none;
+}
+html.native.dark .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+/* Tekrar kartı: daha büyük cam kart. 3B çevirmede backdrop-filter WebKit'te bozulabildiği için bulanıklık yok. */
+html.native.dark .review-card {
+  height: min(52dvh, 26rem);
+}
+html.native.dark .review-face {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  border-radius: 34px;
+  box-shadow: none;
+}
+html.native.dark .review-face-back {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+html.native.dark .review-rate {
+  height: 56px;
+  border-radius: 9999px;
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 15px;
+}
+html.native.dark .review-rate-again { background-color: rgba(229, 72, 77, 0.6); }
+html.native.dark .review-rate-hard { background-color: rgba(255, 181, 71, 0.45); }
+html.native.dark .review-rate-good { background-color: rgba(124, 92, 255, 0.55); }
+html.native.dark .review-rate-easy { background-color: rgba(52, 195, 176, 0.55); }
+html.native.dark [role='progressbar'] {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+html.native.dark [role='progressbar'] > div {
+  background-color: #ffffff;
+}
+html.native.dark .curriculum-row {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+}

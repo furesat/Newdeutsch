@@ -5,7 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "iOS Cam faz 2: Sprechen yerel ana ekranı (büyük cam mikrofon + süre çipleri + modül ızgarası). PR #54 açık (kullanıcı açtı; başlık güncellendi). Faz 1: cam tema, halkalar, 5 sekme, /more."
+last: "PR #54 kullanıcı onayıyla merge edildi (faz 1–2 canlıda). Branch main'den yeniden başlatıldı. Cam faz 3: Tekrar ekranı (büyük cam kart, dolu renkli puan hapları, beyaz birincil düğme) + Müfredat satırları cam."
 chg:
 - f: src/index.css, src/components/Layout.tsx
   a: add
@@ -21,6 +21,9 @@ chg:
 - f: src/features/native/NativeLabHero.tsx, src/pages/Speaking.tsx
   a: add
   n: faz 2; modules dizisi web+native ortak
+- f: src/index.css, src/pages/Review.tsx, src/pages/Curriculum.tsx
+  a: edit
+  n: faz 3; review-card/review-face/review-rate-*, curriculum-row kancaları (web'de etkisiz)
 
 vfy:
 - c: npm test
@@ -39,9 +42,8 @@ vfy:
 route: /more eklendi (app-internal, noindex, sitemap dışı)
 seo: değişmedi (web görünümü aynı)
 map: updated
-pr: #54 açık (claude/iphone-app-conversion-kjr5d9 → main), Vercel preview/GitGuardian yeşil
+pr: #54 merged (1d407de); faz 3 aynı branch'te, yeni PR gerekecek
 next:
-- faz 3: Tekrar ekranı (C-Review): cam kart, renkli puan düğmeleri; Öğren/Müfredat listeleri
 - faz 4: kalan sayfalar (ders, şarkı, ayarlar, sheet modallar), açık tema cam varyantı (şu an native açık temada eski görünüm)
 - kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi"
 
