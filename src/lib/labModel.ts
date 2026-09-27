@@ -183,6 +183,18 @@ export function recordErrors(model: LearnerModel, tags: ErrorTag[], now = Date.n
   return { ...model, errorStats };
 }
 
+/** Kullanıcı "bu düzeltme yanlış" dediğinde sayımı geri alır (SPEAKING_LAB_SPEC §14). */
+export function forgetErrors(model: LearnerModel, tags: ErrorTag[]): LearnerModel {
+  const errorStats = { ...model.errorStats };
+  for (const t of tags) {
+    const cur = errorStats[t];
+    if (!cur) continue;
+    if (cur.count <= 1) delete errorStats[t];
+    else errorStats[t] = { ...cur, count: cur.count - 1 };
+  }
+  return { ...model, errorStats };
+}
+
 /** En sık (eşitlikte en yeni) hata etiketleri. */
 export function topErrorTags(model: LearnerModel, n = 3): ErrorTag[] {
   return (Object.entries(model.errorStats) as [ErrorTag, ErrorStat][])

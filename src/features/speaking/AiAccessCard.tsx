@@ -42,9 +42,13 @@ export function AiAccessCard() {
       <Card className="flex items-center gap-3 text-sm">
         <Sparkles size={20} className="shrink-0 text-info" />
         <div className="min-w-0 flex-1">
-          <p className="font-bold">AI geri bildirimi açık</p>
+          <p className="font-bold">{status.disabled ? 'Cihaz yetkili · AI kapalı' : 'AI geri bildirimi açık'}</p>
           <p className="text-xs text-muted">
-            {status.aiConfigured ? 'Explain It ve Shadow sonrası Gemini geri bildirimi alabilirsin.' : 'Sunucuda Gemini henüz ayarlı değil.'}
+            {status.disabled
+              ? 'Ses servisi çalışır; AI özelliklerini Gizlilik kartından açabilirsin.'
+              : status.aiConfigured
+                ? 'Explain It ve Shadow sonrası Gemini geri bildirimi alabilirsin.'
+                : 'Sunucuda Gemini henüz ayarlı değil.'}
           </p>
         </div>
         <button

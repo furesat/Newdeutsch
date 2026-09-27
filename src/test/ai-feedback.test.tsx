@@ -3,11 +3,16 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const cards = vi.hoisted(() => [] as Array<Record<string, unknown>>);
 const model = vi.hoisted(() => ({ saved: null as unknown }));
+const deleted = vi.hoisted(() => [] as string[]);
 vi.mock('@/lib/db', async () => {
   const { defaultLearnerModel } = await import('@/lib/labModel');
   return {
     upsertCards: vi.fn(async (c: Array<Record<string, unknown>>) => cards.push(...c)),
-    loadLabModel: vi.fn(async () => defaultLearnerModel()),
+    hasCard: vi.fn(async (id: string) => cards.some((c) => c.id === id)),
+    deleteCard: vi.fn(async (id: string) => {
+      deleted.push(id);
+    }),
+    loadLabModel: vi.fn(async () => model.saved ?? defaultLearnerModel()),
     saveLabModel: vi.fn(async (m: unknown) => {
       model.saved = m;
     }),
@@ -54,5 +59,19 @@ describe('AI geri bildirim akışı', () => {
     expect(screen.getByText('Wir finden die Zahlung leider nicht.')).toBeInTheDocument();
     await waitFor(() => expect(cards[0]).toMatchObject({ moduleId: 'speak-fix', back: 'wir können die Zahlung nicht finden' }));
     await waitFor(() => expect((model.saved as { errorStats: Record<string, { count: number }> }).errorStats['verb-second'].count).toBe(1));
+  });
+
+  it('"Bu düzeltme yanlış": hata sayımı geri alınır, bu geri bildirimin eklediği kart silinir', async () => {
+    cards.length = 0;
+    model.saved = null;
+    render(<AiFeedback blob={new Blob(['x'], { type: 'audio/webm' })} task={{ kind: 'explain', title: 'T', points: ['a'] }} />);
+    fireEvent.click(await screen.findByRole('button', { name: /AI geri bildirim al/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /doğrusunu göster/ }));
+    await waitFor(() => expect(cards).toHaveLength(1));
+    await waitFor(() => expect((model.saved as { errorStats: Record<string, unknown> }).errorStats['verb-second']).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: 'Bu düzeltme yanlış' }));
+    expect(await screen.findByText(/bu düzeltme sayılmadı/)).toBeInTheDocument();
+    await waitFor(() => expect(deleted).toEqual([cards[0].id]));
+    await waitFor(() => expect((model.saved as { errorStats: Record<string, unknown> }).errorStats['verb-second']).toBeUndefined());
   });
 });

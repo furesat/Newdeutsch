@@ -4,6 +4,7 @@ import {
   MIX_BUCKETS,
   adaptMix,
   defaultLearnerModel,
+  forgetErrors,
   markDiagnosticPart,
   normalizeLearnerModel,
   recordBucketScore,
@@ -48,6 +49,12 @@ describe('hata istatistikleri ve ölçüm', () => {
     m = recordErrors(m, ['verb-second'], 2);
     expect(m.errorStats['verb-second']).toEqual({ count: 2, lastAt: 2 });
     expect(topErrorTags(m)).toEqual(['verb-second', 'case-dative']);
+  });
+
+  it('"bu yanlış" sayımı bir azaltır, sıfırda etiketi kaldırır', () => {
+    let m = recordErrors(recordErrors(defaultLearnerModel(), ['verb-second'], 1), ['verb-second', 'case-dative'], 2);
+    m = forgetErrors(m, ['verb-second', 'case-dative', 'gender']);
+    expect(m.errorStats).toEqual({ 'verb-second': { count: 1, lastAt: 2 } });
   });
 
   it('ölçüm parçaları sırayla işaretlenir; 3 parça bitince tarih kaydedilir', () => {

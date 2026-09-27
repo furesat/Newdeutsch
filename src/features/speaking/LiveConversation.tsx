@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, Mic, PhoneOff } from 'lucide-react';
 import { LIVE_ROLE_LABELS, LIVE_SCENARIOS, type LiveScenario } from '@/content/speaking';
-import { AI_ERROR_TEXT, getAccessStatus, requestLiveToken, type AccessStatus, type AiError } from '@/lib/labAi';
+import { AI_DISABLED_TEXT, AI_ERROR_TEXT, getAccessStatus, requestLiveToken, type AccessStatus, type AiError } from '@/lib/labAi';
 import type { LiveEvent } from '@/lib/liveAudio';
 import { LiveConversation as LiveClient, liveSupported } from '@/lib/liveClient';
 import { Button, Card, Chip, EmptyState } from '@/components/ui/primitives';
@@ -130,9 +130,11 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
               ? 'Bu tarayıcı canlı ses bağlantısını desteklemiyor.'
               : !status
                 ? AI_ERROR_TEXT.offline
-                : !status.configured || !status.liveConfigured
-                  ? 'Sunucuda canlı konuşma ayarlı değil (GEMINI_API_KEY / GEMINI_LIVE_MODEL).'
-                  : AI_ERROR_TEXT.unauthorized
+                : status.disabled
+                  ? AI_DISABLED_TEXT
+                  : !status.configured || !status.liveConfigured
+                    ? 'Sunucuda canlı konuşma ayarlı değil (GEMINI_API_KEY / GEMINI_LIVE_MODEL).'
+                    : AI_ERROR_TEXT.unauthorized
           }
         />
       </div>

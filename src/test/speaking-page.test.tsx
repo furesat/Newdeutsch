@@ -22,6 +22,8 @@ vi.mock('@/lib/db', () => ({
     store.attempts.push(a);
   }),
   getAttemptsSince: vi.fn(async () => store.attempts),
+  getRecordingStats: vi.fn(async () => ({ count: 2, bytes: 3 * 1024 * 1024 })),
+  deleteAllRecordings: vi.fn(async () => 2),
   loadLabModel: vi.fn(async () => store.model),
   saveLabModel: vi.fn(async (m: unknown) => {
     store.model = m;

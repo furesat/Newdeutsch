@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, Mic, Square } from 'lucide-react';
 import { FUNCTION_LABELS } from '@/content/speaking';
 import { loadReplayStore, saveReplayStore, upsertCards, type ReplayStore } from '@/lib/db';
-import { AI_ERROR_TEXT, getAccessStatus, requestReplay, type AccessStatus, type AiError } from '@/lib/labAi';
+import { AI_DISABLED_TEXT, AI_ERROR_TEXT, getAccessStatus, requestReplay, type AccessStatus, type AiError } from '@/lib/labAi';
 import type { ReplayChunk, ReplaySuggestion } from '@/lib/labReplay';
 import { REGISTER_LABELS, replayCard } from '@/lib/speaking';
 import { triggerSync } from '@/lib/sync';
@@ -118,9 +118,11 @@ export function WorkReplay({ header }: { header: React.ReactNode }) {
           desc={
             !status
               ? AI_ERROR_TEXT.offline
-              : !status.configured || !status.aiConfigured
-                ? AI_ERROR_TEXT['not-configured']
-                : AI_ERROR_TEXT.unauthorized
+              : status.disabled
+                ? AI_DISABLED_TEXT
+                : !status.configured || !status.aiConfigured
+                  ? AI_ERROR_TEXT['not-configured']
+                  : AI_ERROR_TEXT.unauthorized
           }
         />
       </div>
