@@ -47,6 +47,10 @@
 	<string>Konuşma pratiği için mikrofonunu kullanır: tepki süresi, kayıt ve telaffuz geri bildirimi. Kayıtlar cihazında kalır.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Telaffuz puanı için söylediğini yazıya çevirir.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>WKAppBoundDomains</key>
 	<array>
 		<string>newdeutsch.vercel.app</string>

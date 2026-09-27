@@ -1,5 +1,5 @@
 import { NavLink, useLocation, Link } from 'react-router-dom';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import {
   Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User,
   Flame, Zap, Settings, BookOpen,
@@ -12,6 +12,8 @@ import { Avatar } from '@/components/ui/Avatar';
 import { cn } from '@/lib/utils';
 import { Celebration } from './Celebration';
 import { PwaPrompts } from './PwaPrompts';
+import { isNativeApp } from '@/lib/pwa';
+import { syncReminders } from '@/lib/nativeReminders';
 
 const TABS = [
   { to: '/', label: 'Ana Sayfa', icon: Home, end: true },
@@ -186,6 +188,16 @@ function RightPanel() {
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const hideNav = HIDE_NAV.some((re) => re.test(pathname));
+
+  // iOS kabuğu: arka plana geçerken hatırlatmaları güncel kart sayısıyla yeniden planla.
+  useEffect(() => {
+    if (!isNativeApp()) return;
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') void syncReminders();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
 
   return (
     <div className="min-h-[100dvh] bg-bg">

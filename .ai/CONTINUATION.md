@@ -5,43 +5,45 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "iOS faz 1: Capacitor 8 kabuk (uzak URL → canlı Vercel sitesi). Web sürümü değişmedi; native kabukta kurulum uyarıları gizli."
+last: "iOS faz 2: arka plan sesi (AVAudioSession .playback + UIBackgroundModes audio) + yerel günlük SRS hatırlatması (@capacitor/local-notifications, lazy, yalnız isNativeApp()). Web davranışı aynı; Ayarlar → Bildirimler yalnız uygulamada."
 
 chg:
-- f: capacitor.config.ts, ios/, package.json (ios:sync, ios:open)
+- f: ios/App/App/AppDelegate.swift, ios/App/App/Info.plist, ios/App/CapApp-SPM/Package.swift
+  a: cfg
+  n: ses oturumu, arka plan ses modu, SPM eklenti bağımlılığı (cap sync üretti)
+- f: src/lib/nativeReminders.ts (+test), src/pages/Settings.tsx, src/components/Layout.tsx
   a: add
-  n: appId com.deutschweg.app (kullanıcı değiştirebilir); CAP_SERVER_URL override; App-Bound Domains; Info.plist mikrofon/konuşma izinleri, dikey; ikon favicon'dan 1024
-- f: src/lib/pwa.ts, src/test/pwa.test.tsx
-  a: edit
-  n: isNativeApp() (window.Capacitor köprüsü); isStandalone native'de true
-- f: docs/IOS_APP.md
+  n: 3 günlük bildirim (ids 9001–9003), gövde countDue(at); visibility hidden'da yeniden planla; izin reddi → kapalı + mesaj
+- f: docs/IOS_APP.md, AGENTS.md, .ai/MAP.md
   a: docs
-  n: Mac/Xcode ücretsiz Apple ID kurulum, sınırlar, sonraki fazlar
 
 vfy:
 - c: npm test
-  r: pass (231)
+  r: pass (235)
 - c: npm run lint
   r: pass
 - c: npm run build
-  r: pass
+  r: pass (eklenti ayrı lazy chunk; ana bundle +~2 KB)
 - c: npx cap sync ios
-  r: pass (Linux; Xcode derlemesi skip — Mac gerekir)
+  r: pass
+- c: Xcode derleme/cihaz
+  r: skip (Mac gerekir)
 
-seo: değişmedi (web rotaları aynı)
-map: updated (ios satırı)
+seo: değişmedi
+map: updated
+pr: branch claude/iphone-app-conversion-kjr5d9 henüz main'e merge değil; web kısmı (Bildirimler) canlıda görünmesi için merge + deploy gerekir
 next:
-- kullanıcı (Mac): docs/IOS_APP.md adımları → cihazda doğrula: mikrofon izni, AudioWorklet/Gemini Live, MediaRecorder, SW/offline
-- faz 2: arka plan sesi (AVAudioSession playback + UIBackgroundModes audio) + yerel bildirim (SRS hatırlatma) — native plugin, yalnız isNativeApp() iken
-- faz 3: Apple Speech cihaz üstü tanıma (de-DE/de-AT) → pronunciation.ts yedeği
+- kullanıcı (Mac): git pull → npm install → npm run ios:sync → Xcode ▶ Run; doğrula: bildirim izni/zamanlama, kilit ekranında müzik, sessiz tuşunda ses, mikrofon + Gespräch Live
+- faz 3: Apple Speech cihaz üstü tanıma (de-DE/de-AT) → src/lib/pronunciation.ts için native yedek (eklenti seç/doğrula; SFSpeechRecognizer, NSSpeechRecognitionUsageDescription zaten var)
 - faz 4: Paylaş uzantısı → WorkReplay (App Groups; ücretli hesap gerekebilir)
+- açık: bildirime dokununca /review'a git (localNotificationActionPerformed); Media Session kilit ekranı kontrolleri
 
 risk:
-- WKWebView'da mikrofon izninin tekrar sorulması ve SW davranışı cihazda doğrulanmadı
-- @capacitor/cli node>=22 ister; Vercel Node 20 ise yalnız uyarı (install başarısız olmaz)
+- Swift/plist değişiklikleri burada derlenmedi (Linux)
+- WKWebView'da mikrofon izninin tekrar sorulması, SW/offline cihazda doğrulanmadı
 
 avoid:
-- web davranışını native için değiştirme; native özellik her zaman isNativeApp() arkasında, web yolu çalışır kalmalı
-- webDir'i gömülü moda çevirip /api göreli çağrılarını/SameSite=Strict cookie'yi bozma
+- native özellik her zaman isNativeApp() arkasında; eklentileri statik import etme (web bundle)
+- webDir gömülü moda geçip /api göreli çağrıları/SameSite=Strict cookie'yi bozma
 - doğrulama komutlarını `;` ile commit'e zincirleme; önce ayrı çalıştır
 - Gemini anahtarını istemciye koyma; Speaking Lab'da Sie kullanma; kayıtları buluta koyma

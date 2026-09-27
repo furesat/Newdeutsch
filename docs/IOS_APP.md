@@ -10,6 +10,10 @@ bir Capacitor kabuğudur. Böylece:
 
 Uygulamayı yeniden derlemek yalnızca `ios/` veya `capacitor.config.ts` değişince gerekir.
 
+Native eklenti eklenince (ör. `@capacitor/local-notifications`) Mac'te `npm install && npm run ios:sync`
+sonra Xcode'da yeniden ▶ Run gerekir. Web tarafı (ör. Ayarlar → Bildirimler) ise ancak main'e merge +
+Vercel deploy sonrası uygulamada görünür.
+
 ## İlk kurulum (Mac)
 
 1. Xcode'u kur (App Store), bir kez açıp ek bileşenleri yükle.
@@ -38,16 +42,21 @@ Uygulamayı yeniden derlemek yalnızca `ios/` veya `capacitor.config.ts` değiş
   Başka alan adı kullanırsan `ios/App/App/Info.plist` → `WKAppBoundDomains` listesine de ekle
   (App-Bound Domains service worker/offline önbellek için gerekli).
 - Info.plist izin metinleri: mikrofon, konuşma tanıma. Yalnızca dikey yön.
+- Arka plan sesi: `UIBackgroundModes: audio` + `AVAudioSession` `.playback` (AppDelegate). Sessiz tuşu
+  açıkken de ses çalar; ekran kilitlenince medya sesinin sürmesi cihazda doğrulanmalı (to verify).
+- Günlük hatırlatma (yalnız uygulamada): Ayarlar → Bildirimler. Yerel bildirim, sunucu yok; uygulama
+  arka plana geçerken önümüzdeki 3 gün için o saatteki vadesi gelen kart sayısıyla yeniden planlanır.
+  Web sürümünde bu bölüm görünmez. Tercih cihazda: localStorage `deutschweg:ios-reminder`.
 
 ## Bilinen sınırlar (bu faz)
 
 - İnternet olmadan ilk açılış çalışmaz; service worker önbelleği iOS cihazda doğrulanmalı (to verify).
-- Ekran kilitlenince ses/kayıt durur (arka plan sesi sonraki faz).
+- Arka planda mikrofon kaydı hedeflenmiyor (yalnız oynatma).
 - Mikrofon izninin her açılışta sorulup sorulmadığı cihazda doğrulanmalı (to verify).
 - App Store'a gönderim hedeflenmiyor (uzak URL kabukları genelde reddedilir).
 
 ## Sonraki fazlar
 
-1. Arka plan sesi + kilit ekranı kontrolleri, yerel bildirimler (SRS hatırlatma).
+1. ✅ Arka plan sesi + yerel bildirimler (SRS hatırlatma). Kilit ekranı kontrolleri (Media Session) henüz yok.
 2. Apple Speech ile cihaz üstü Almanca tanıma (telaffuz, transkript).
 3. Paylaş menüsünden "Bugün takıldım" (App Groups gerekebilir → ücretli hesap).
