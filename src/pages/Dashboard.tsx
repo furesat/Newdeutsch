@@ -167,7 +167,7 @@ export default function Dashboard() {
             <RefreshCw size={22} className="text-teal" />
             <p className="mt-2 font-bold">Kelime Tekrarı</p>
             <p className="text-xs text-muted">
-              {dueCount === -1 ? '…' : dueCount > 0 ? `Bugün ${dueCount} kart` : 'Bugün kart yok 🎉'}
+              {dueCount === -1 ? '…' : dueCount > 0 ? `Bugün ${dueCount} kart` : 'Bugün kart yok'}
             </p>
           </Card>
         </Link>

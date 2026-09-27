@@ -12,6 +12,7 @@ import { speak, listenOnce, recognitionSupported } from '@/lib/tts';
 import { checkAnswer } from '@/lib/answer';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { Landmark } from '@/components/ui/Landmarks';
 
 interface Step {
   section: ExamSection;
@@ -94,7 +95,7 @@ export default function Exam() {
     return (
       <div className="grid min-h-[70dvh] place-items-center px-4">
         <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="max-w-sm space-y-5 text-center">
-          <div className="text-6xl">{passed ? '🏅' : '📚'}</div>
+          <Landmark kind="peak" className={cn('mx-auto h-auto w-40', !passed && 'opacity-60')} />
           <div>
             <h2 className="text-2xl font-extrabold">{passed ? 'Tebrikler!' : 'İyi deneme!'}</h2>
             <p className="mt-1 text-muted">Genel puanın: <strong className="text-text">%{pct}</strong></p>

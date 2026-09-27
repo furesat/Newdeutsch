@@ -519,3 +519,23 @@ html.cam.reduce-motion .mic-breath::after,
 html.cam.reduce-motion .flame {
   animation: none;
 }
+
+/* DACH simgeleri: neon parıltı + Cam'da çizilerek belirme. */
+.landmark-glow {
+  filter: drop-shadow(0 0 5px rgba(255, 90, 95, 0.35)) drop-shadow(0 0 9px rgba(52, 195, 176, 0.25));
+}
+html:not(.dark) .landmark-glow {
+  filter: drop-shadow(0 1px 3px rgba(16, 24, 40, 0.12));
+}
+@keyframes landmark-draw {
+  to { stroke-dashoffset: 0; }
+}
+html.cam .landmark :is(path, rect, circle) {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: landmark-draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cam .landmark :is(path, rect, circle) { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+}
+html.cam.reduce-motion .landmark :is(path, rect, circle) { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }

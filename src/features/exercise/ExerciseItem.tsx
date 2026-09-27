@@ -34,7 +34,7 @@ function Feedback({ result, explanation }: { result: EvalResult; explanation?: s
     >
       <div className="flex items-center gap-2 font-bold">
         {result.correct ? <Check size={18} /> : <X size={18} />}
-        {result.correct ? 'Harika, doğru! 🎉' : 'Yanlış — sorun değil, öğreniyoruz!'}
+        {result.correct ? 'Harika, doğru!' : 'Yanlış — sorun değil, öğreniyoruz!'}
       </div>
       {!result.correct && result.correctText && (
         <div className="mt-1">

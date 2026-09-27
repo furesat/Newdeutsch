@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Check, Eye, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Eye, RotateCcw } from 'lucide-react';
 import { useC1, findC1Lesson, type C1Lesson, type C1Module } from '@/content/c1';
 import { parseLessonSections, splitAnswers, parseCards, type C1Section } from '@/content/c1sections';
 import { useStore } from '@/store/useStore';
 import { Button, Card, ProgressBar, Skeleton, EmptyState } from '@/components/ui/primitives';
 import { C1Markdown } from '@/components/ui/C1Markdown';
 import { LessonNotes } from '@/components/ui/LessonNotes';
+import { Landmark } from '@/components/ui/Landmarks';
 
 export default function C1LessonPage() {
   const { lessonId = '' } = useParams();
@@ -196,11 +197,9 @@ function DoneScreen({ module, lesson, next, onRestart }: { module: C1Module; les
   return (
     <div className="grid min-h-[100dvh] place-items-center p-6">
       <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 240, damping: 20 }} className="w-full max-w-sm space-y-5 text-center">
-        <div className="mx-auto grid h-24 w-24 place-items-center rounded-3xl bg-primary text-white shadow-lift">
-          <Sparkles size={44} />
-        </div>
+        <Landmark kind="gate" className="mx-auto h-auto w-40" />
         <div>
-          <h2 className="text-2xl font-extrabold">Ders tamamlandı! 🎉</h2>
+          <h2 className="text-2xl font-extrabold">Ders tamamlandı!</h2>
           <p className="mt-1 text-muted">{lesson.title}</p>
           <p className="mt-1 text-sm font-semibold text-teal">+20 XP</p>
         </div>

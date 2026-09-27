@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { X, Sparkles, ArrowRight, Star } from 'lucide-react';
+import { X, ArrowRight, Star } from 'lucide-react';
 import { getLesson } from '@/content/course';
 import type { Block } from '@/types/content';
 import {
@@ -23,6 +23,7 @@ import { getLessonVocabularyItems } from '@/lib/lessonVocabulary';
 import { savedWordFromVocabularyItem, vocabularyKey, type VocabularyItem } from '@/lib/vocabulary';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { upsertCards } from '@/lib/db';
+import { Landmark } from '@/components/ui/Landmarks';
 
 function BlockView({ block, moduleId, source, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; source: string; onContinue: () => void }) {
   return (
@@ -197,12 +198,12 @@ function LessonSummary({ moduleId, lessonTitle }: { moduleId: string; lessonTitl
           initial={{ rotate: -10, scale: 0 }}
           animate={{ rotate: 0, scale: 1 }}
           transition={{ delay: 0.1, type: 'spring' }}
-          className="mx-auto grid h-24 w-24 place-items-center rounded-3xl bg-primary text-white shadow-lift"
+          className="mx-auto w-40"
         >
-          <Sparkles size={44} />
+          <Landmark kind="gate" className="h-auto w-full" />
         </motion.div>
         <div>
-          <h2 className="text-2xl font-extrabold">Ders tamamlandı! 🎉</h2>
+          <h2 className="text-2xl font-extrabold">Ders tamamlandı!</h2>
           <p className="mt-1 text-muted">{lessonTitle}</p>
         </div>
         <div className="flex items-center justify-center gap-2 rounded-2xl bg-surface-2 p-4 font-bold text-teal">
