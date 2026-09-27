@@ -10,8 +10,7 @@ import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
 import { cn } from '@/lib/utils';
-import { isNativeApp } from '@/lib/pwa';
-import { loadReminderPref, updateReminderPref, type ReminderPref } from '@/lib/nativeReminders';
+import { remindersAvailable, loadReminderPref, updateReminderPref, type ReminderPref } from '@/lib/nativeReminders';
 
 const THEME_OPTIONS: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
   { value: 'light', label: 'Açık', icon: Sun },
@@ -60,7 +59,7 @@ export default function Settings() {
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('disabled');
   const [lastSyncedAt, setLastSyncedAt] = useState(0);
 
-  const native = isNativeApp();
+  const native = remindersAvailable();
   const [reminder, setReminder] = useState<ReminderPref>(loadReminderPref);
   const [reminderMsg, setReminderMsg] = useState<string | null>(null);
 

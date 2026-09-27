@@ -47,6 +47,12 @@ Vercel deploy sonrası uygulamada görünür.
 - Günlük hatırlatma (yalnız uygulamada): Ayarlar → Bildirimler. Yerel bildirim, sunucu yok; uygulama
   arka plana geçerken önümüzdeki 3 gün için o saatteki vadesi gelen kart sayısıyla yeniden planlanır.
   Web sürümünde bu bölüm görünmez. Tercih cihazda: localStorage `deutschweg:ios-reminder`.
+- Konuşma tanıma (yalnız uygulamada): `@capgo/capacitor-speech-recognition` (Apple SFSpeechRecognizer,
+  de-AT/de-DE). `listenOnce`/`recognitionSupported` (src/lib/tts.ts) uygulamada otomatik bunu kullanır →
+  derslerdeki telaffuz puanı, Sprechen mikrofon kontrolü, şarkı/sınav konuşma adımları. 1,5 sn sessizlik
+  veya 10 sn sonra biter. Cihaz üstü mü sunucu mu Apple'a bağlı (varsayılan yol; to verify).
+- Eklenti kontrolü: web deploy'u eski iOS derlemesine de ulaşır; native özellikler yalnız eklenti o
+  derlemede varsa (`hasNativePlugin`) görünür/çalışır, yoksa web davranışına düşer.
 
 ## Bilinen sınırlar (bu faz)
 
@@ -58,5 +64,5 @@ Vercel deploy sonrası uygulamada görünür.
 ## Sonraki fazlar
 
 1. ✅ Arka plan sesi + yerel bildirimler (SRS hatırlatma). Kilit ekranı kontrolleri (Media Session) henüz yok.
-2. Apple Speech ile cihaz üstü Almanca tanıma (telaffuz, transkript).
+2. ✅ Apple Speech ile Almanca tanıma (telaffuz). Uzun kayıtların transkripti (Explain It) henüz yok.
 3. Paylaş menüsünden "Bugün takıldım" (App Groups gerekebilir → ücretli hesap).

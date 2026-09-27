@@ -1,6 +1,7 @@
 // Almanca telaffuz (TTS): önce Azure Speech (doğal nöral ses, /api/tts vekili),
 // olmazsa Web Speech API'ye düşer. Ayrıca opsiyonel konuşma tanıma.
 import { speakAzure, stopAzure, azureKnownUnavailable } from './azureSpeech';
+import { nativeRecognitionAvailable, nativeListenOnce } from './nativeSpeech';
 
 // Azure tercihi (Ayarlar'dan açılıp kapanır; varsayılan açık).
 let preferAzure = true;
@@ -96,6 +97,7 @@ type SpeechRecognitionCtor = new () => {
 };
 
 export function recognitionSupported(): boolean {
+  if (nativeRecognitionAvailable()) return true;
   return (
     typeof window !== 'undefined' &&
     ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
@@ -107,6 +109,8 @@ export function listenOnce(
   onError?: () => void,
   accent: 'de-AT' | 'de-DE' = 'de-AT',
 ): () => void {
+  // iOS kabuğu: Apple konuşma tanıma (WKWebView'daki Web Speech güvenilmez).
+  if (nativeRecognitionAvailable()) return nativeListenOnce(onResult, onError, accent);
   if (!recognitionSupported()) {
     onError?.();
     return () => {};

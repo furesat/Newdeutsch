@@ -1,11 +1,16 @@
 // iOS kabuğunda (Capacitor) günlük tekrar hatırlatması — yerel bildirim, sunucu yok.
 // Web'de hiçbir şey yapmaz; eklenti yalnızca native'de dinamik yüklenir.
 import { countDue } from '@/lib/db';
-import { isNativeApp } from '@/lib/pwa';
+import { hasNativePlugin } from '@/lib/pwa';
 
 const PREF_KEY = 'deutschweg:ios-reminder';
 /** Önümüzdeki günler için planlanan bildirim kimlikleri (uygulama açılmasa da birkaç gün hatırlatır). */
 const IDS = [9001, 9002, 9003];
+
+/** Bu derlemede yerel bildirim eklentisi var mı? (Ayarlar bölümü buna göre görünür.) */
+export function remindersAvailable(): boolean {
+  return hasNativePlugin('LocalNotifications');
+}
 
 export interface ReminderPref {
   enabled: boolean;
@@ -59,7 +64,7 @@ async function plugin() {
 
 /** Tercihe göre bildirimleri yeniden planlar. Uygulama arka plana geçerken çağrılır. */
 export async function syncReminders(): Promise<void> {
-  if (!isNativeApp()) return;
+  if (!remindersAvailable()) return;
   try {
     const ln = await plugin();
     await ln.cancel({ notifications: IDS.map((id) => ({ id })) });
@@ -83,7 +88,7 @@ export async function syncReminders(): Promise<void> {
 
 /** Ayarlardan aç/kapat/saat değiştir. İzin reddedilirse false döner (tercih kapalı kalır). */
 export async function updateReminderPref(next: ReminderPref): Promise<boolean> {
-  if (!isNativeApp()) return false;
+  if (!remindersAvailable()) return false;
   if (next.enabled) {
     try {
       const ln = await plugin();
