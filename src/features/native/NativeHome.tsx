@@ -69,7 +69,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
           <h1 ref={titleRef} className="text-[34px] font-bold leading-10 tracking-tight">{greeting(now.getHours())}</h1>
         </div>
         <span className="glass flex h-9 items-center gap-1.5 rounded-full px-3 text-[15px] font-semibold" aria-label={`${progress.streakDays} günlük seri`}>
-          <Flame size={15} className="text-warn" fill="currentColor" /> {progress.streakDays}
+          <Flame size={15} className="flame text-warn" fill="currentColor" /> {progress.streakDays}
         </span>
       </header>
 

@@ -139,6 +139,31 @@ vfy:
   r: pending; browser loopback preview blocked
 n: see docs/SPEAKING_LAB_REVIEW_2026-09-27.md; no production merge without explicit authorization
 
+## 2026-09-27 — Cam polish P1: motion + onboarding
+
+chg:
+- f: src/index.css
+  a: add
+  n: html.cam motion — drifting colour field, staggered card rise, breathing mic rings, flame flicker, press/hover lift, PWA toasts on top; all off with reduce-motion
+- f: src/components/ui/ActivityRings.tsx
+  a: edit
+  n: rings fill from empty on mount (staggered)
+- f: src/pages/Onboarding.tsx
+  a: edit
+  n: Cam variant — brand mark hero, demo rings, glass option cards; classic unchanged
+- f: src/components/PwaPrompts.tsx
+  a: edit
+  n: offline-ready toast auto-hides after 4 s
+vfy:
+- c: npm test
+  r: pass (254)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+- c: Chromium 390px onboarding steps + home
+  r: pass (no page errors)
+
 ## 2026-09-27 — Cam on desktop web (W2) + classic toggle
 
 chg:

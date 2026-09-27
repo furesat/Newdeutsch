@@ -5,7 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "PR #57 (Cam mobil web) merged. W2: Cam masaüstü web'de de açık (cam yan menü/sağ panel, ortalı halkalı ana sayfa); Ayarlar → \"Cam tasarımı\" anahtarı ile klasik görünüme dönüş (cihaz tercihi)."
+last: "W2 (masaüstü Cam + klasik anahtarı) ve P1 cila (hareket katmanı, dolan halkalar, Cam onboarding, toast otomatik kapanma) branch'te; ikisi de main'de değil."
 chg:
 - f: src/index.css, src/components/Layout.tsx
   a: add
@@ -54,12 +54,12 @@ vfy:
 route: /more eklendi (app-internal, noindex, sitemap dışı)
 seo: değişmedi (web görünümü aynı)
 map: updated
-pr: #54–#57 merged; W2 branch'te (PR yok)
+pr: #54–#57 merged; W2 + P1 branch'te (PR yok)
 next:
-- W2 için PR aç + merge (kullanıcı onayıyla; masaüstü web görünümü değişir)
-- W3 (isteğe bağlı): kalan klasik parçalar (sağ panel iç kartları, ders içi bloklar, sınav) cam cilası
+- W2 + P1 için PR aç + merge (kullanıcı onayıyla)
+- P2: ders içi bloklar/alıştırma geri bildirimi, profil rozet ızgarası (kilitli/açık), sınav akışı cam cilası
+- P3: mikro kutlamalar (ders/tekrar bitince konfeti + halka tamamlama), sayıların sayarak artması
 - kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi" (Mac/Xcode/iPhone)
-- app kalan (cihaz/ücretli hesap): widget + Siri, Paylaş uzantısı, Explain It transkripti
 risk:
 - backdrop-filter çok kartta iOS'ta kaydırma performansı → cihazda kontrol
 - Swift değişiklikleri burada derlenmedi

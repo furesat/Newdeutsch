@@ -24,6 +24,13 @@ export function PwaPrompts() {
     }
   });
 
+  // "Çevrimdışı hazır" bilgi amaçlı: birkaç saniye sonra kendiliğinden kaybolsun.
+  useEffect(() => {
+    if (!offlineReady) return;
+    const t = setTimeout(() => setOfflineReady(false), 4000);
+    return () => clearTimeout(t);
+  }, [offlineReady, setOfflineReady]);
+
   useEffect(() => {
     if (isStandalone() || dismissed) return;
 
@@ -74,7 +81,7 @@ export function PwaPrompts() {
   const showIOS = !dismissed && showIOSHelp;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 px-3 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-4">
+    <div className="pwa-toasts pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 px-3 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-4">
       {/* Çevrimdışı kullanıma hazır */}
       {/* Uygulamada gereksiz: kabuk zaten "uygulama"; toast alt düğmeleri örtüyordu. */}
       {offlineReady && !isNativeApp() && (

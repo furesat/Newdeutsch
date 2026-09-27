@@ -28,7 +28,7 @@ export function NativeLabHero({
           onStart(minutes);
         }}
         aria-label={`${minutes} dakikalık oturumu başlat`}
-        className="glass grid h-[148px] w-[148px] place-items-center rounded-full shadow-[0_0_0_14px_rgba(255,255,255,0.06),0_0_0_30px_rgba(255,255,255,0.03)] transition-transform active:scale-95 disabled:opacity-60"
+        className="glass mic-breath grid h-[148px] w-[148px] place-items-center rounded-full shadow-[0_0_0_14px_rgba(255,255,255,0.06),0_0_0_30px_rgba(255,255,255,0.03)] transition-transform active:scale-95 disabled:opacity-60"
       >
         <Mic size={52} strokeWidth={1.8} aria-hidden />
       </button>

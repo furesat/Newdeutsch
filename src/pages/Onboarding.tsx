@@ -1,12 +1,65 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, GraduationCap, Sparkles, Timer } from 'lucide-react';
 import { Button } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { useCamUI } from '@/lib/camUI';
+import { ActivityRings, RING_COLORS } from '@/components/ui/ActivityRings';
 
 const GOALS = [10, 20, 30];
+
+/** Uygulama simgesiyle aynı marka işareti. */
+function BrandMark({ size = 96 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
+      <defs>
+        <linearGradient id="dw-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#E63946" />
+          <stop offset="1" stopColor="#C1293C" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#dw-g)" />
+      <circle cx="32" cy="32" r="19" fill="#fff" />
+      <path d="M22 38 L32 24 L42 38" fill="none" stroke="#2A9D8F" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Cam görünümde adım başına görsel (emoji yerine). */
+function CamHero({ step }: { step: number }) {
+  if (step === 0)
+    return (
+      <div className="mic-breath mx-auto mb-8 grid h-32 w-32 place-items-center rounded-[36px]">
+        <BrandMark size={112} />
+      </div>
+    );
+  if (step === 1)
+    return (
+      <div className="mb-6 flex flex-col items-center gap-3">
+        <ActivityRings values={{ review: 0.85, lesson: 0.6, speak: 0.4 }} size={132} label="Günlük üç halka" />
+        <div className="flex gap-3 text-[13px] font-semibold text-muted">
+          {[
+            ['Tekrar', RING_COLORS.review],
+            ['Ders', RING_COLORS.lesson],
+            ['Sprechen', RING_COLORS.speak],
+          ].map(([l, c]) => (
+            <span key={l} className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full" style={{ background: c }} aria-hidden />
+              {l}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  const Icon = step === 2 ? GraduationCap : Timer;
+  return (
+    <div className="glass mx-auto mb-6 grid h-20 w-20 place-items-center rounded-[26px]">
+      <Icon size={34} strokeWidth={1.8} aria-hidden />
+    </div>
+  );
+}
 
 export default function Onboarding() {
   const navigate = useNavigate();
@@ -15,6 +68,7 @@ export default function Onboarding() {
   const [stepIdx, setStepIdx] = useState(0);
   const [goal, setGoal] = useState(20);
   const [level, setLevel] = useState<'A1' | 'C1'>('A1');
+  const cam = useCamUI();
 
   const steps = [
     {
@@ -45,8 +99,8 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-gradient-to-b from-primary/10 to-bg px-6 pb-8 pt-12">
-      <div className="mx-auto mb-8 flex items-center gap-2">
+    <div className={cn('flex min-h-[100dvh] flex-col px-6 pb-8 pt-12', !cam && 'bg-gradient-to-b from-primary/10 to-bg')}>
+      <div className={cn('mx-auto mb-8 flex items-center gap-2', cam && 'invisible')}>
         <div className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-xl font-black text-white">DW</div>
         <span className="text-xl font-extrabold">DeutschWeg <span className="text-primary">A1</span></span>
       </div>
@@ -61,8 +115,8 @@ export default function Onboarding() {
               exit={{ opacity: 0, y: -20 }}
               className="text-center"
             >
-              <div className="mb-6 text-7xl">{steps[stepIdx].emoji}</div>
-              <h1 className="text-2xl font-extrabold">{steps[stepIdx].title}</h1>
+              {cam ? <CamHero step={stepIdx} /> : <div className="mb-6 text-7xl">{steps[stepIdx].emoji}</div>}
+              <h1 className={cn('font-extrabold', cam ? 'text-[30px] leading-9 tracking-tight' : 'text-2xl')}>{steps[stepIdx].title}</h1>
               <p className="mx-auto mt-3 max-w-sm text-muted">{steps[stepIdx].body}</p>
             </motion.div>
           ) : isLevelStep ? (
@@ -73,7 +127,7 @@ export default function Onboarding() {
               exit={{ opacity: 0, y: -20 }}
               className="w-full max-w-sm text-center"
             >
-              <div className="mb-4 text-6xl">🎯</div>
+              {cam ? <CamHero step={2} /> : <div className="mb-4 text-6xl">🎯</div>}
               <h1 className="text-2xl font-extrabold">Hangi seviyeden başlamak istersin?</h1>
               <p className="mt-2 text-muted">A1 bitirmen gerekmez — istersen doğrudan C1'e başlayabilirsin. Sonra ayarlardan değiştirebilirsin.</p>
               <div className="mt-6 space-y-3">
@@ -87,14 +141,18 @@ export default function Onboarding() {
                     onClick={() => setLevel(o.v)}
                     className={cn(
                       'flex w-full items-center justify-between rounded-2xl border px-5 py-4 text-left font-semibold transition-colors',
-                      level === o.v ? 'border-primary bg-primary-soft' : 'border-border bg-surface',
+                      cam
+                        ? cn('glass rounded-[22px]', level === o.v && 'ring-2 ring-text/70')
+                        : level === o.v
+                          ? 'border-primary bg-primary-soft'
+                          : 'border-border bg-surface',
                     )}
                   >
                     <span>
                       {o.t}
                       <span className="ml-2 block text-sm font-normal text-muted">{o.d}</span>
                     </span>
-                    {level === o.v && <Check size={20} className="text-primary" />}
+                    {level === o.v && <Check size={20} className={cam ? 'text-text' : 'text-primary'} />}
                   </button>
                 ))}
               </div>
@@ -107,7 +165,7 @@ export default function Onboarding() {
               exit={{ opacity: 0, y: -20 }}
               className="w-full max-w-sm text-center"
             >
-              <div className="mb-4 text-6xl">⏱️</div>
+              {cam ? <CamHero step={3} /> : <div className="mb-4 text-6xl">⏱️</div>}
               <h1 className="text-2xl font-extrabold">Günlük hedefin?</h1>
               <p className="mt-2 text-muted">İstediğin zaman değiştirebilirsin.</p>
               <div className="mt-6 space-y-3">
@@ -118,7 +176,11 @@ export default function Onboarding() {
                     onClick={() => setGoal(g)}
                     className={cn(
                       'flex w-full items-center justify-between rounded-2xl border px-5 py-4 text-left font-semibold transition-colors',
-                      goal === g ? 'border-primary bg-primary-soft' : 'border-border bg-surface',
+                      cam
+                        ? cn('glass rounded-[22px]', goal === g && 'ring-2 ring-text/70')
+                        : goal === g
+                          ? 'border-primary bg-primary-soft'
+                          : 'border-border bg-surface',
                     )}
                   >
                     <span>
@@ -127,7 +189,7 @@ export default function Onboarding() {
                         {g === 10 ? 'Hafif' : g === 20 ? 'Düzenli' : 'Yoğun'}
                       </span>
                     </span>
-                    {goal === g && <Check size={20} className="text-primary" />}
+                    {goal === g && <Check size={20} className={cam ? 'text-text' : 'text-primary'} />}
                   </button>
                 ))}
               </div>
@@ -150,7 +212,10 @@ export default function Onboarding() {
           {[...steps, 'level', 'goal'].map((_, i) => (
             <span
               key={i}
-              className={cn('h-1.5 rounded-full transition-all', i === stepIdx ? 'w-6 bg-primary' : 'w-1.5 bg-border')}
+              className={cn(
+                'h-1.5 rounded-full transition-all',
+                i === stepIdx ? cn('w-6', cam ? 'bg-text' : 'bg-primary') : 'w-1.5 bg-border',
+              )}
             />
           ))}
         </div>
