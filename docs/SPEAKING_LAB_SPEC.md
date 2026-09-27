@@ -1,6 +1,6 @@
 # DeutschWeg Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
 
-sürüm: 1.0 · 2026-09-26 · durum: faz 5–11 tamam (… + Work Replay + Gespräch Live + Diagnostic/adaptif karışım/errorStats + gizlilik/§14 "bu yanlış"); sıradaki: gerçek cihaz/API doğrulaması, Austrian Ear çeşitliliği
+sürüm: 1.0 · 2026-09-26 · durum: faz 5–12 tamam (… + Work Replay + Gespräch Live + Diagnostic/adaptif karışım/errorStats + gizlilik/§14 "bu yanlış"); sıradaki: gerçek cihaz/API doğrulaması, Austrian Ear çeşitliliği
 girdi: `docs/SPEAKING_COACH_PLAN.md` (v1 araştırma + v2 vizyon), kullanıcının ChatGPT araştırma belgesi
 okuyucu: kodu yazacak ajan. Belirsiz olan her şey `to verify` olarak işaretlidir; uydurma.
 
@@ -462,3 +462,10 @@ Her fazda: `npm run validate:vocabulary`, `npm test`, `npm run lint`, `npm run b
 - §13: ana ekranda Gizlilik kartı. "AI özellikleri" anahtarı cihaz tercihi (`localStorage deutschweg:lab-ai-off`); kapalıyken `getAccessStatus` AI/Live'ı yapılandırılmamış gösterir, AiFeedback gizlenir, Live/Work Replay açıklamalı boş durum gösterir; erişim çerezi (TTS) etkilenmez. Kayıt sayısı/boyutu + iki adımlı "tüm kayıtları sil" (aktif profil).
 - §14: AiFeedback'te "Bu düzeltme yanlış" → modele yazılan etiketler `forgetErrors` ile geri alınır; bu geri bildirimle **yeni** eklenen düzeltme kartı silinir (önceden var olan kart korunur).
 - Work Replay deposu yedek dışa/içe aktarımına eklendi (`replayByProfile`).
+
+## Uygulama notları (faz 12 — Konuşmacı kulağı)
+
+- `src/lib/speakerPool.ts`: 6 Azure sesi (de-AT Ingrid/Jonas, de-DE Katja/Conrad, de-CH Leni/Jan — de-CH adları to verify). Madde başına 3 farklı ses, ilki her zaman de-AT; hız 0,9–1,2, seviye 0,55–1 (sessiz misafir).
+- Akış (`SpeakerEar.tsx`): 1. ses → anlam seç (+ "Anlamadım") → yanlışsa 2. sesten → metin + üç sesi karşılaştır, sesli tekrar. Puan = ilk dinlemede doğru oranı → `austrian-variation`.
+- Oturumdaki `ear` bloğu artık bu alıştırmayı kullanır; `/api/tts` yoksa yerel Salzburg listesine (DialectList) düşer. Web Speech kullanılmaz (ses seçilemez).
+- Gerçek lehçe kayıtları hâlâ yok (lisanslı kaynak to verify).
