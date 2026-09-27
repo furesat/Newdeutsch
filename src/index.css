@@ -194,18 +194,18 @@ html.native.reduce-motion :is(a, button).card:active {
   transform: none;
 }
 
-/* ── "Cam" tasarımı: iOS uygulaması + koyu tema (html.native.dark) ─────────── */
-html.native.dark {
+/* ── "Cam" tasarımı: iOS uygulaması + mobil web, koyu tema (html.cam.dark) ─────────── */
+html.cam.dark {
   --bg: 10 15 31; /* #0A0F1F */
   --surface: 24 29 48;
   --surface-2: 33 39 62;
   --border: 58 64 92;
 }
-html.native.dark body {
+html.cam.dark body {
   background-color: #0a0f1f;
 }
 /* Renkli bulanık zemin (sabit; içerik üstünde kayar). */
-html.native.dark body::before {
+html.cam.dark body::before {
   content: '';
   position: fixed;
   inset: 0;
@@ -216,69 +216,69 @@ html.native.dark body::before {
     radial-gradient(circle at 95% 32%, rgba(52, 195, 176, 0.38), transparent 40%),
     radial-gradient(circle at 25% 88%, rgba(124, 92, 255, 0.4), transparent 45%);
 }
-html.native.dark .app-root {
+html.cam.dark .app-root {
   background-color: transparent;
 }
-html.native.dark .status-strip {
+html.cam.dark .status-strip {
   background-color: rgba(10, 15, 31, 0.55);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
 }
-html.native.dark :is(.glass, .card) {
+html.cam.dark :is(.glass, .card) {
   background-color: rgba(255, 255, 255, 0.09);
   border-color: rgba(255, 255, 255, 0.18);
   box-shadow: none;
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   backdrop-filter: blur(24px) saturate(160%);
 }
-html.native.dark nav.glass {
+html.cam.dark nav.glass {
   background-color: rgba(255, 255, 255, 0.13);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   backdrop-filter: blur(30px) saturate(180%);
 }
 /* Birincil düğme: Cam temasında beyaz hap (tasarım: "Tekrara başla"). */
-html.native.dark .btn-primary {
+html.cam.dark .btn-primary {
   background-color: #ffffff;
   color: #0a0f1f;
   border-radius: 9999px;
   box-shadow: none;
 }
-html.native.dark .btn-secondary {
+html.cam.dark .btn-secondary {
   background-color: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.22);
   border-radius: 9999px;
 }
 /* Tekrar kartı: daha büyük cam kart. 3B çevirmede backdrop-filter WebKit'te bozulabildiği için bulanıklık yok. */
-html.native.dark .review-card {
+html.cam.dark .review-card {
   height: min(52dvh, 26rem);
 }
-html.native.dark .review-face {
+html.cam.dark .review-face {
   background-color: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.22);
   border-radius: 34px;
   box-shadow: none;
 }
-html.native.dark .review-face-back {
+html.cam.dark .review-face-back {
   background-color: rgba(255, 255, 255, 0.14);
 }
-html.native.dark .review-rate {
+html.cam.dark .review-rate {
   height: 56px;
   border-radius: 9999px;
   border-color: rgba(255, 255, 255, 0.24);
   color: #ffffff;
   font-size: 15px;
 }
-html.native.dark .review-rate-again { background-color: rgba(229, 72, 77, 0.6); }
-html.native.dark .review-rate-hard { background-color: rgba(255, 181, 71, 0.45); }
-html.native.dark .review-rate-good { background-color: rgba(124, 92, 255, 0.55); }
-html.native.dark .review-rate-easy { background-color: rgba(52, 195, 176, 0.55); }
-html.native.dark [role='progressbar'] {
+html.cam.dark .review-rate-again { background-color: rgba(229, 72, 77, 0.6); }
+html.cam.dark .review-rate-hard { background-color: rgba(255, 181, 71, 0.45); }
+html.cam.dark .review-rate-good { background-color: rgba(124, 92, 255, 0.55); }
+html.cam.dark .review-rate-easy { background-color: rgba(52, 195, 176, 0.55); }
+html.cam.dark [role='progressbar'] {
   background-color: rgba(255, 255, 255, 0.16);
 }
-html.native.dark [role='progressbar'] > div {
+html.cam.dark [role='progressbar'] > div {
   background-color: #ffffff;
 }
-html.native.dark .curriculum-row {
+html.cam.dark .curriculum-row {
   background-color: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.16);
   border-radius: 22px;
@@ -292,36 +292,36 @@ html.native.dark .curriculum-row {
 .tab-active {
   background-color: rgb(var(--text) / 0.1);
 }
-html.native.dark .tab-active {
+html.cam.dark .tab-active {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Yapışkan başlıklar / alt oynatıcı: düz blok yerine buzlu cam. */
-html.native.dark :is(.bg-bg\/95, .bg-surface\/95) {
+html.cam.dark :is(.bg-bg\/95, .bg-surface\/95) {
   background-color: rgba(10, 15, 31, 0.55);
   border-color: rgba(255, 255, 255, 0.1);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   backdrop-filter: blur(24px) saturate(160%);
 }
 /* Alttan açılan sayfalar (kelime menüsü, profil düzenle): daha opak cam, yumuşak arka perde. */
-html.native.dark .sheet {
+html.cam.dark .sheet {
   background-color: rgba(28, 32, 54, 0.86);
   border-color: rgba(255, 255, 255, 0.16);
   border-radius: 28px;
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   backdrop-filter: blur(30px) saturate(180%);
 }
-html.native .sheet-backdrop {
+html.cam .sheet-backdrop {
   background-color: rgba(0, 0, 0, 0.35);
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
 
-/* ── "Cam" açık tema: iOS uygulaması + açık tema (html.native:not(.dark)) ── */
-html.native:not(.dark) {
+/* ── "Cam" açık tema: iOS uygulaması + açık tema (html.cam:not(.dark)) ── */
+html.cam:not(.dark) {
   --bg: 242 244 250; /* #F2F4FA */
 }
-html.native:not(.dark) body::before {
+html.cam:not(.dark) body::before {
   content: '';
   position: fixed;
   inset: 0;
@@ -332,80 +332,80 @@ html.native:not(.dark) body::before {
     radial-gradient(circle at 96% 30%, rgba(52, 195, 176, 0.2), transparent 40%),
     radial-gradient(circle at 20% 90%, rgba(124, 92, 255, 0.18), transparent 45%);
 }
-html.native:not(.dark) .app-root {
+html.cam:not(.dark) .app-root {
   background-color: transparent;
 }
-html.native:not(.dark) .status-strip {
+html.cam:not(.dark) .status-strip {
   background-color: rgba(242, 244, 250, 0.6);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
 }
-html.native:not(.dark) :is(.glass, .card) {
+html.cam:not(.dark) :is(.glass, .card) {
   background-color: rgba(255, 255, 255, 0.62);
   border-color: rgba(255, 255, 255, 0.85);
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -12px rgba(16, 24, 40, 0.12);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   backdrop-filter: blur(24px) saturate(160%);
 }
-html.native:not(.dark) nav.glass {
+html.cam:not(.dark) nav.glass {
   background-color: rgba(255, 255, 255, 0.72);
 }
-html.native:not(.dark) .btn-primary {
+html.cam:not(.dark) .btn-primary {
   background-color: #0a0f1f;
   color: #ffffff;
   border-radius: 9999px;
   box-shadow: none;
 }
-html.native:not(.dark) :is(.bg-bg\/95, .bg-surface\/95) {
+html.cam:not(.dark) :is(.bg-bg\/95, .bg-surface\/95) {
   background-color: rgba(242, 244, 250, 0.6);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   backdrop-filter: blur(24px) saturate(160%);
 }
-html.native:not(.dark) .sheet {
+html.cam:not(.dark) .sheet {
   background-color: rgba(255, 255, 255, 0.9);
   border-radius: 28px;
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   backdrop-filter: blur(30px) saturate(180%);
 }
-html.native:not(.dark) .curriculum-row {
+html.cam:not(.dark) .curriculum-row {
   background-color: rgba(255, 255, 255, 0.62);
   border-color: rgba(255, 255, 255, 0.85);
   border-radius: 22px;
 }
-html.native:not(.dark) .review-face {
+html.cam:not(.dark) .review-face {
   background-color: rgba(255, 255, 255, 0.75);
   border-color: rgba(255, 255, 255, 0.9);
   border-radius: 34px;
 }
-html.native:not(.dark) .review-card {
+html.cam:not(.dark) .review-card {
   height: min(52dvh, 26rem);
 }
-html.native:not(.dark) .review-rate {
+html.cam:not(.dark) .review-rate {
   height: 56px;
   border-radius: 9999px;
   color: #ffffff;
   border-color: transparent;
   font-size: 15px;
 }
-html.native:not(.dark) .review-rate-again { background-color: #c8323a; }
-html.native:not(.dark) .review-rate-hard { background-color: #a86200; }
-html.native:not(.dark) .review-rate-good { background-color: #6d5bff; }
-html.native:not(.dark) .review-rate-easy { background-color: #157a6c; }
+html.cam:not(.dark) .review-rate-again { background-color: #c8323a; }
+html.cam:not(.dark) .review-rate-hard { background-color: #a86200; }
+html.cam:not(.dark) .review-rate-good { background-color: #6d5bff; }
+html.cam:not(.dark) .review-rate-easy { background-color: #157a6c; }
 
 /* iOS büyük başlık + kaydırınca beliren küçük başlık çubuğu (yalnız uygulama). */
-html.native .page-title {
+html.cam .page-title {
   font-size: 34px;
   line-height: 41px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-html.native.dark .compact-title {
+html.cam.dark .compact-title {
   background-color: rgba(10, 15, 31, 0.6);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   backdrop-filter: blur(24px) saturate(160%);
 }
-html.native:not(.dark) .compact-title {
+html.cam:not(.dark) .compact-title {
   background-color: rgba(242, 244, 250, 0.7);
   border-bottom: 1px solid rgba(16, 24, 40, 0.06);
   -webkit-backdrop-filter: blur(24px) saturate(160%);

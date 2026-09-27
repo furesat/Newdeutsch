@@ -5,7 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "PR #54 (Cam 1–2) ve #55 (Cam 3–4) merged. Branch main'den yeniden başlatıldı. Cam faz 5: büyük başlık + küçük cam başlık çubuğu (CompactTitleBar), sayfa geçiş animasyonu. Kullanıcı: önce app bitsin, sonra web'e Cam uyarlaması konuşulacak."
+last: "PR #56 (büyük başlık + geçiş) merged. Web W1: Cam görünümü mobil web'e açıldı (html.cam, useCamUI: native VEYA <1024 px). Masaüstü web klasik görünümde."
 chg:
 - f: src/index.css, src/components/Layout.tsx
   a: add
@@ -30,6 +30,9 @@ chg:
 - f: src/features/native/CompactTitleBar.tsx, Layout (PageHeader, motion wrapper), NativeHome, index.css
   a: add
   n: faz 5; .page-title, .compact-title
+- f: src/lib/camUI.ts (+test), src/main.tsx, src/index.css, Layout, Dashboard, Speaking
+  a: add
+  n: W1; html.native→html.cam (görünüm), useCamUI
 
 vfy:
 - c: npm test
@@ -48,18 +51,18 @@ vfy:
 route: /more eklendi (app-internal, noindex, sitemap dışı)
 seo: değişmedi (web görünümü aynı)
 map: updated
-pr: #54, #55 merged; faz 5 branch'te (PR yok)
+pr: #54, #55, #56 merged; W1 branch'te (PR yok)
 next:
-- faz 5 için PR aç + merge (kullanıcı onayıyla)
-- kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi" (Mac/Xcode/iPhone) → geri bildirime göre düzelt
-- app kalan (cihaz/ücretli hesap gerektirir): widget + Siri kısayolu, Paylaş uzantısı, Explain It transkripti
-- sonra: Cam tasarımını web'e uyarlama (kullanıcı "önce app" dedi)
+- W1 için PR aç + merge (kullanıcı onayıyla; canlı web mobil görünümü değişir)
+- W2: masaüstü web Cam (yan menü + sağ panel cam, halkalı ana sayfa geniş düzen) — kullanıcıya sor
+- kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi" (Mac/Xcode/iPhone)
+- app kalan (cihaz/ücretli hesap): widget + Siri, Paylaş uzantısı, Explain It transkripti
 risk:
 - backdrop-filter çok kartta iOS'ta kaydırma performansı → cihazda kontrol
 - Swift değişiklikleri burada derlenmedi
 
 avoid:
-- Cam görünümünü html.native / isNativeApp() dışına taşıma (kullanıcı: yalnız uygulama)
+- uygulamaya özel davranışları (eklenti, titreşim, callout) html.native/isNativeApp dışına taşıma; görünüm html.cam
 - eklentileri statik import etme; hasNativePlugin ile kapıla
 - webDir gömülü moda geçip /api ve SameSite=Strict cookie'yi bozma
 - doğrulama komutlarını `;` ile commit'e zincirleme

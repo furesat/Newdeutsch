@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 import { Celebration } from './Celebration';
 import { PwaPrompts } from './PwaPrompts';
 import { isNativeApp } from '@/lib/pwa';
+import { useCamUI } from '@/lib/camUI';
 import { syncReminders, onReminderTap } from '@/lib/nativeReminders';
 import { haptic } from '@/lib/haptics';
 
@@ -28,7 +29,7 @@ const TABS = [
   { to: '/profile', label: 'Profil', icon: User, end: false },
 ];
 
-// iOS uygulaması: 5 sekmeli yüzen cam çubuk (web'deki 7 sekme değişmedi).
+// Cam (iOS uygulaması + mobil web): 5 sekmeli yüzen cam çubuk; masaüstü web yan menü kullanır.
 const NATIVE_TABS = [
   { to: '/', label: 'Bugün', icon: Home, match: (p: string) => p === '/' },
   { to: '/curriculum', label: 'Öğren', icon: BookOpen, match: (p: string) => /^\/(curriculum|module|lesson|c1)(\/|$)/.test(p) },
@@ -253,7 +254,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   useEffect(() => onReminderTap((route) => navigate(route)), [navigate]);
 
-  const native = isNativeApp();
+  const cam = useCamUI();
 
   return (
     <div className="app-root min-h-[calc(100dvh-env(safe-area-inset-top,0px))] bg-bg">
@@ -270,11 +271,11 @@ export function Layout({ children }: { children: ReactNode }) {
           <main
             className={cn(
               'flex-1',
-              !hideNav && (native ? 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))]' : 'pb-20 lg:pb-6'),
+              !hideNav && (cam ? 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))]' : 'pb-20 lg:pb-6'),
             )}
           >
-            {native ? (
-              // Uygulama: sayfa değişince hafif yukarı kayarak belirme (azaltılmış harekette kapalı).
+            {cam ? (
+              // Cam (uygulama + mobil web): sayfa değişince hafif yukarı kayarak belirme (azaltılmış harekette kapalı).
               <motion.div
                 key={pathname}
                 initial={{ opacity: 0, y: 10 }}
@@ -293,10 +294,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <RightPanel />
       </div>
 
-      {!hideNav && native && <NativeTabBar pathname={pathname} />}
+      {!hideNav && cam && <NativeTabBar pathname={pathname} />}
 
       {/* Mobile bottom nav — hidden on lg+ */}
-      {!hideNav && !native && (
+      {!hideNav && !cam && (
         <nav
           className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur safe-bottom"
           aria-label="Alt menü"
@@ -341,9 +342,10 @@ export function PageHeader({
   right?: ReactNode;
 }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const cam = useCamUI();
   return (
     <header className="flex items-end justify-between gap-3 px-4 pb-3 pt-6">
-      {isNativeApp() && <CompactTitleBar title={title} targetRef={titleRef} />}
+      {cam && <CompactTitleBar title={title} targetRef={titleRef} />}
       <div>
         <h1 ref={titleRef} className="page-title text-2xl font-extrabold tracking-tight">{title}</h1>
         {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
