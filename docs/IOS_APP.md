@@ -63,6 +63,6 @@ Vercel deploy sonrası uygulamada görünür.
 
 ## Sonraki fazlar
 
-1. ✅ Arka plan sesi + yerel bildirimler (SRS hatırlatma). Kilit ekranı kontrolleri (Media Session) henüz yok.
+1. ✅ Arka plan sesi + yerel bildirimler (SRS hatırlatma); bildirime dokununca `/review`; şarkılarda kilit ekranı/Denetim Merkezi kontrolleri (Media Session, web'de de çalışır).
 2. ✅ Apple Speech ile Almanca tanıma (telaffuz). Uzun kayıtların transkripti (Explain It) henüz yok.
 3. Paylaş menüsünden "Bugün takıldım" (App Groups gerekebilir → ücretli hesap).

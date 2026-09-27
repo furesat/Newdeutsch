@@ -100,7 +100,7 @@ export default function SongStudy() {
 
 function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
   const [tab, setTab] = useState<Tab>('lyrics');
-  const { ref, state, controls } = useAudioPlayer();
+  const { ref, state, controls } = useAudioPlayer({ title: song.title, artist: song.artist });
   const { items, loading } = useLyrics(song.lyricsTitle);
   const { translations } = useLyricTranslations(song.slug);
 

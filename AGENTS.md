@@ -139,6 +139,23 @@ vfy:
   r: pending; browser loopback preview blocked
 n: see docs/SPEAKING_LAB_REVIEW_2026-09-27.md; no production merge without explicit authorization
 
+## 2026-09-27 — iOS phase 4: reminder tap → /review, Media Session
+
+chg:
+- f: src/lib/nativeReminders.ts, src/components/Layout.tsx
+  a: edit
+  n: onReminderTap (own ids 9001–9003 only, route must start with /) → navigate
+- f: src/features/music/useAudioPlayer.ts, src/pages/SongStudy.tsx
+  a: edit
+  n: optional MediaMeta → navigator.mediaSession metadata + play/pause/seek handlers (lock screen, Control Center, headphones; web too); cleared on unmount
+vfy:
+- c: npm test
+  r: pass (243)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass
+
 ## 2026-09-27 — iOS phase 3: Apple speech recognition
 
 chg:

@@ -1,4 +1,4 @@
-import { NavLink, useLocation, Link } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useEffect, type ReactNode } from 'react';
 import {
   Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User,
@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 import { Celebration } from './Celebration';
 import { PwaPrompts } from './PwaPrompts';
 import { isNativeApp } from '@/lib/pwa';
-import { syncReminders } from '@/lib/nativeReminders';
+import { syncReminders, onReminderTap } from '@/lib/nativeReminders';
 
 const TABS = [
   { to: '/', label: 'Ana Sayfa', icon: Home, end: true },
@@ -198,6 +198,10 @@ export function Layout({ children }: { children: ReactNode }) {
     document.addEventListener('visibilitychange', onVis);
     return () => document.removeEventListener('visibilitychange', onVis);
   }, []);
+
+  // Hatırlatmaya dokunulunca doğrudan tekrar ekranı.
+  const navigate = useNavigate();
+  useEffect(() => onReminderTap((route) => navigate(route)), [navigate]);
 
   return (
     <div className="min-h-[100dvh] bg-bg">

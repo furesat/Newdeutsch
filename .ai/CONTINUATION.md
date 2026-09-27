@@ -5,39 +5,33 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "iOS faz 3: Apple konuşma tanıma (@capgo/capacitor-speech-recognition, SPM, lazy) tts.listenOnce/recognitionSupported içinde yalnız iOS kabuğunda; hasNativePlugin() kapısı (eski derleme → web davranışı)."
-
+last: "iOS faz 4: hatırlatmaya dokununca /review (onReminderTap, yalnız kendi id'leri) + şarkı oynatıcıda Media Session (kilit ekranı/Denetim Merkezi/kulaklık; web'de de). Yeni native eklenti yok → Xcode yeniden derleme gerekmez; merge + deploy yeter."
 chg:
-- f: src/lib/nativeSpeech.ts (+test), src/lib/tts.ts
-  a: add
-  n: partialResults + 1,5 sn sessizlik / 10 sn üst sınır; stop fn duyulanı teslim eder (web rec.stop gibi); izin reddi → onError
-- f: src/lib/pwa.ts, src/lib/nativeReminders.ts, src/pages/Settings.tsx
+- f: src/lib/nativeReminders.ts (+test), src/components/Layout.tsx
   a: edit
-  n: hasNativePlugin; Bildirimler bölümü yalnız LocalNotifications eklentisi varsa
-- f: ios/App/CapApp-SPM/Package.swift, package.json
-  a: cfg
-  n: cap sync ile 2 eklenti (local-notifications, capgo speech-recognition)
-- f: docs/IOS_APP.md, AGENTS.md, .ai/MAP.md
+  n: localNotificationActionPerformed → navigate(route); route yalnız "/" ile başlarsa
+- f: src/features/music/useAudioPlayer.ts (+test), src/pages/SongStudy.tsx
+  a: edit
+  n: useAudioPlayer(meta?) → mediaSession metadata + play/pause/seek; unmount temizler
+- f: docs/IOS_APP.md, AGENTS.md
   a: docs
-
+- önceki fazlar: 1 kabuk, 2 arka plan sesi + bildirim, 3 Apple Speech (bkz. AGENTS.md Recent Changes)
 vfy:
 - c: npm test
-  r: pass (240)
+  r: pass (243)
 - c: npm run lint
   r: pass
-- c: npm run validate:vocabulary
-  r: pass
 - c: npm run build
-  r: pass (eklentiler ayrı lazy chunk)
+  r: pass
 - c: Xcode derleme/cihaz
   r: skip (Mac gerekir)
-
 seo: değişmedi
 map: updated
 pr: branch claude/iphone-app-conversion-kjr5d9 main'e merge değil (PR yok); web kısmı canlıya merge + deploy ile gider
 next:
 - kullanıcı (Mac): git pull → npm install → npm run ios:sync → Xcode ▶ Run; doğrula: konuşma tanıma izni + ders telaffuz puanı (de-AT), eklenti sonrası ses çıkışının hoparlörde kalması (plugin playAndRecord ayarlıyor), bildirimler, kilit ekranı müzik
-- faz 4: Paylaş uzantısı → WorkReplay (App Groups; ücretli hesap gerekebilir) — ya da önce: bildirime dokununca /review, Media Session kilit ekranı kontrolleri, Explain It uzun kayıt transkripti
+- faz 5 (seçenek): Explain It uzun kayıt transkripti (Apple Speech, continuous) · Paylaş uzantısı → WorkReplay (Swift share extension + App Groups; ücretli hesap gerekebilir; burada derlenemez → riskli)
+- soğuk açılışta bildirim dokunuşunun (retain) cihazda /review'a gittiğini doğrula
 risk:
 - Swift/SPM derlemesi burada doğrulanmadı; capgo eklentisi MPL-2.0 lisans
 - Eklenti AVAudioSession'ı playAndRecord'a çeviriyor; tanıma sonrası oynatma yolu/ses seviyesi cihazda doğrulanmalı

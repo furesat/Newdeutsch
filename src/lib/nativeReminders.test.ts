@@ -1,5 +1,17 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { nextReminderTimes, reminderBody, loadReminderPref, updateReminderPref, syncReminders } from '@/lib/nativeReminders';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+
+let tapListener: ((e: unknown) => void) | undefined;
+const removeTap = vi.fn(async () => {});
+vi.mock('@capacitor/local-notifications', () => ({
+  LocalNotifications: {
+    addListener: vi.fn(async (_name: string, fn: (e: unknown) => void) => {
+      tapListener = fn;
+      return { remove: removeTap };
+    }),
+  },
+}));
+
+import { nextReminderTimes, reminderBody, loadReminderPref, updateReminderPref, syncReminders, onReminderTap } from '@/lib/nativeReminders';
 
 describe('nativeReminders', () => {
   beforeEach(() => localStorage.clear());
@@ -28,5 +40,27 @@ describe('nativeReminders', () => {
     expect(await updateReminderPref({ enabled: true, hour: 9, minute: 0 })).toBe(false);
     await expect(syncReminders()).resolves.toBeUndefined();
     expect(localStorage.getItem('deutschweg:ios-reminder')).toBeNull();
+  });
+});
+
+describe('onReminderTap', () => {
+  const w = window as Window & { Capacitor?: unknown };
+
+  it('yalnız kendi hatırlatmalarında rotaya gider; web\'de no-op', async () => {
+    const onTap = vi.fn();
+    onReminderTap(onTap)();
+    w.Capacitor = { isNativePlatform: () => true, isPluginAvailable: (n: string) => n === 'LocalNotifications' };
+    try {
+      const off = onReminderTap(onTap);
+      await vi.waitFor(() => expect(tapListener).toBeDefined());
+      tapListener!({ notification: { id: 42, extra: { route: '/review' } } });
+      expect(onTap).not.toHaveBeenCalled();
+      tapListener!({ notification: { id: 9002, extra: { route: 'https://evil.example' } } });
+      expect(onTap).toHaveBeenCalledWith('/review');
+      off();
+      expect(removeTap).toHaveBeenCalled();
+    } finally {
+      delete w.Capacitor;
+    }
   });
 });

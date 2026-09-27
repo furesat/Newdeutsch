@@ -6,6 +6,8 @@ import { hasNativePlugin } from '@/lib/pwa';
 const PREF_KEY = 'deutschweg:ios-reminder';
 /** Önümüzdeki günler için planlanan bildirim kimlikleri (uygulama açılmasa da birkaç gün hatırlatır). */
 const IDS = [9001, 9002, 9003];
+/** Bildirime dokununca açılacak sayfa. */
+export const REMINDER_ROUTE = '/review';
 
 /** Bu derlemede yerel bildirim eklentisi var mı? (Ayarlar bölümü buna göre görünür.) */
 export function remindersAvailable(): boolean {
@@ -78,6 +80,7 @@ export async function syncReminders(): Promise<void> {
         title: 'DeutschWeg',
         body: reminderBody(await countDue(at.getTime())),
         schedule: { at },
+        extra: { route: REMINDER_ROUTE },
       })),
     );
     await ln.schedule({ notifications });
@@ -104,4 +107,28 @@ export async function updateReminderPref(next: ReminderPref): Promise<boolean> {
   saveReminderPref(next);
   await syncReminders();
   return true;
+}
+
+/** Hatırlatmaya dokunulunca `onTap(route)` çağırır. Dönüş: aboneliği kaldır. */
+export function onReminderTap(onTap: (route: string) => void): () => void {
+  if (!remindersAvailable()) return () => {};
+  let off = false;
+  let remove: (() => void) | undefined;
+  void plugin()
+    .then((ln) =>
+      ln.addListener('localNotificationActionPerformed', (e) => {
+        if (!IDS.includes(e.notification.id)) return;
+        const route = (e.notification.extra as { route?: unknown } | undefined)?.route;
+        onTap(typeof route === 'string' && route.startsWith('/') ? route : REMINDER_ROUTE);
+      }),
+    )
+    .then((h) => {
+      if (off) void h.remove();
+      else remove = () => void h.remove();
+    })
+    .catch(() => {});
+  return () => {
+    off = true;
+    remove?.();
+  };
 }
