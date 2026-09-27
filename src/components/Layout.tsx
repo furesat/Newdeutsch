@@ -54,7 +54,7 @@ function NativeTabBar({ pathname }: { pathname: string }) {
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'mx-auto flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-[26px] text-[10px] font-semibold transition-colors',
-                  active ? 'bg-white/20 text-text' : 'text-muted',
+                  active ? 'tab-active text-text' : 'text-muted',
                 )}
               >
                 <t.icon size={22} strokeWidth={active ? 2.3 : 2} aria-hidden />

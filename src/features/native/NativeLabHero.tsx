@@ -46,7 +46,7 @@ export function NativeLabHero({
             }}
             className={cn(
               'h-[34px] rounded-full px-3.5 text-[14px] font-semibold transition-colors',
-              minutes === m ? 'bg-white text-[#07161A]' : 'glass',
+              minutes === m ? 'cta-pill' : 'glass',
             )}
           >
             {m} dk
