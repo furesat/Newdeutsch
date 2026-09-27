@@ -66,6 +66,8 @@ export interface LearnerModel {
   /** AI geri bildiriminden gelen hata etiketleri. */
   errorStats: Partial<Record<ErrorTag, ErrorStat>>;
   diagnostic: { partsDone: number; completedAt?: number };
+  /** Voluntary real-life practice, self-reported; never a skill score. */
+  transfer?: { taskId: string; plannedAt: number; outcome?: 'used' | 'difficult' };
 }
 
 export function defaultLearnerModel(): LearnerModel {
@@ -113,6 +115,15 @@ export function normalizeLearnerModel(raw: unknown): LearnerModel {
     partsDone: Number.isFinite(parts) ? clamp(Math.floor(parts), 0, 3) : 0,
     ...(Number.isFinite(r.diagnostic?.completedAt) ? { completedAt: r.diagnostic!.completedAt } : {}),
   };
+  const transfer = r.transfer;
+  if (transfer && typeof transfer.taskId === 'string' && transfer.taskId.startsWith('real-') && transfer.taskId.length <= 80
+    && Number.isFinite(transfer.plannedAt) && transfer.plannedAt > 0) {
+    base.transfer = {
+      taskId: transfer.taskId,
+      plannedAt: transfer.plannedAt,
+      ...(transfer.outcome === 'used' || transfer.outcome === 'difficult' ? { outcome: transfer.outcome } : {}),
+    };
+  }
   return base;
 }
 

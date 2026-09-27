@@ -33,7 +33,7 @@ describe('Gespräch Live', () => {
   it('senaryo → bağlan → canlı döküm → bitir → özet + AI geri bildirim düğmesi', async () => {
     render(<LiveConversationSession header={<h1>Live</h1>} />);
     const s = LIVE_SCENARIOS[0];
-    await screen.findByText(/Gemini bir misafiri/);
+    await screen.findByText(/Bir konuşma seç/);
     await act(async () => {
       fireEvent.click(await screen.findByText(s.title));
     });

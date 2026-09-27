@@ -120,6 +120,25 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-27 — Speaking Lab phase 13: calm real-life practice
+
+chg:
+- f: src/content/speaking/{realLife,realLifeChunks,practiceCopy,explainTasks,liveScenarios}.ts
+  a: extend
+  n: 8 shared real-life scenarios, 12 reusable chunks; TR/DE/EN; hotel du/ihr preserved
+- f: src/features/speaking/{Explain,TransferMission}.tsx, src/pages/Speaking.tsx, src/lib/{db,labModel}.ts
+  a: extend
+  n: optional calm rehearsal without speed grading; voluntary profile-scoped transfer task; existing backup, no migration
+- f: src/features/speaking/useTimedRecording.ts, src/lib/labFeedback.ts, src/features/speaking/AiFeedback.tsx
+  a: fix
+  n: microphone cleanup/start-stop races; uncertain AI corrections cannot become SRS cards
+vfy:
+- c: npm test; npm run lint; npm run validate:vocabulary; npm run build (run separately)
+  r: pass (230 tests, 46 files); existing bundle-size warning
+- c: real iPhone and live Gemini/Azure
+  r: pending; browser loopback preview blocked
+n: see docs/SPEAKING_LAB_REVIEW_2026-09-27.md; no production merge without explicit authorization
+
 ## 2026-09-27 — Speaking Lab phase 12: speaker-pool ear training
 
 chg:
@@ -1024,3 +1043,4 @@ Never finish without checking and reporting:
 * build/test/lint/typecheck possibility
 * project stability
 * next phase
+

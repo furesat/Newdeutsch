@@ -32,6 +32,9 @@ export function useTimedRecording() {
   const timers = useRef<number[]>([]);
   const onAuto = useRef<((r: TimedResult) => void) | null>(null);
   const stopping = useRef(false);
+  const operation = useRef(0);
+  const starting = useRef(false);
+  const pendingStop = useRef<Promise<TimedResult> | null>(null);
 
   const clearTimers = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
@@ -39,47 +42,61 @@ export function useTimedRecording() {
   };
 
   const release = useCallback(() => {
+    operation.current += 1;
+    starting.current = false;
     clearTimers();
+    onAuto.current = null;
     onFrame.current = () => {};
+    const active = recording.current;
+    recording.current = null;
+    if (active) void active.stop().catch(() => {});
     meter.current?.stop();
     meter.current = null;
   }, []);
 
   useEffect(() => release, [release]);
 
-  async function ensureMic(): Promise<boolean> {
+  async function ensureMic(op: number): Promise<boolean> {
     if (meter.current) return true;
-    if (!micSupported()) return false;
+    if (!micSupported()) { setMicError(true); return false; }
+    const m = new MicLevelMeter();
     try {
-      const m = new MicLevelMeter();
       await m.start((db) => onFrame.current(db));
+      // Permission may resolve after navigation/unmount. Never leave that mic open.
+      if (op !== operation.current) { m.stop(); return false; }
       meter.current = m;
       setHasMic(true);
       return true;
     } catch {
-      setMicError(true);
+      m.stop();
+      if (op === operation.current) setMicError(true);
       return false;
     }
   }
 
-  const stop = useCallback(async (): Promise<TimedResult> => {
+  const stop = useCallback((): Promise<TimedResult> => {
+    if (pendingStop.current) return pendingStop.current;
+    const op = operation.current;
     stopping.current = true;
     clearTimers();
     onFrame.current = () => {};
     setVoicedNow(false);
-    setStatus('idle');
     const durationMs = Date.now() - startedAt.current;
     const metrics = meter.current ? fluencyFromFrames(frames.current, threshold.current) : null;
-    let blob: Blob | null = null;
-    if (recording.current) {
-      blob = await recording.current.stop();
-      recording.current = null;
-      if (!blob.size) blob = null;
-    }
-    return { startedAt: startedAt.current, durationMs, metrics, blob };
+    const active = recording.current;
+    recording.current = null;
+    const startTime = startedAt.current;
+    pendingStop.current = (async () => {
+      const blob = active ? await active.stop().catch(() => null) : null;
+      if (op === operation.current) setStatus('idle');
+      return { startedAt: startTime, durationMs, metrics, blob: blob?.size ? blob : null };
+    })();
+    return pendingStop.current;
   }, []);
 
   function begin(limitS: number, record: boolean) {
+    const op = operation.current;
+    pendingStop.current = null;
     const stream = meter.current?.getStream();
     recording.current = null;
     if (record && stream && recorderSupported()) {
@@ -99,15 +116,22 @@ export function useTimedRecording() {
     setStatus('recording');
     timers.current.push(
       window.setTimeout(() => {
-        void stop().then((r) => onAuto.current?.(r));
+        if (op !== operation.current || stopping.current) return;
+        void stop().then((r) => { if (op === operation.current) onAuto.current?.(r); });
       }, limitS * 1000),
     );
   }
 
   /** Kaydı başlatır; süre dolunca onAutoStop sonuçla çağrılır. `record=false` yalnızca ölçer. */
   async function start(limitS: number, onAutoStop: (r: TimedResult) => void, record = true): Promise<void> {
+    if (starting.current || status === 'recording' || status === 'calibrating') return;
+    starting.current = true;
+    const op = ++operation.current;
+    setStatus('calibrating');
     onAuto.current = onAutoStop;
-    const mic = await ensureMic();
+    const mic = await ensureMic(op);
+    if (op !== operation.current) return;
+    starting.current = false;
     if (!mic) {
       begin(limitS, false);
       return;
@@ -117,6 +141,7 @@ export function useTimedRecording() {
     onFrame.current = (db) => noise.push(db);
     timers.current.push(
       window.setTimeout(() => {
+        if (op !== operation.current) return;
         threshold.current = calibrateThreshold(noise);
         begin(limitS, record);
       }, CALIBRATION_MS),
