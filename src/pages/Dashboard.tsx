@@ -11,7 +11,7 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { levelInfo } from '@/lib/gamification';
 import { countDue } from '@/lib/db';
 import { articleColor, cn } from '@/lib/utils';
-import { isNativeApp } from '@/lib/pwa';
+import { useCamUI } from '@/lib/camUI';
 import { NativeHome } from '@/features/native/NativeHome';
 
 export default function Dashboard() {
@@ -20,6 +20,7 @@ export default function Dashboard() {
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const profile = useStore((s) => s.settings.profiles.find((p) => p.id === s.settings.activeProfileId));
   const dueCount = useLiveQuery(() => countDue(), [activeProfileId], -1);
+  const cam = useCamUI();
 
   const romantic = isRomantic(profile);
   const isC1 = level === 'C1';
@@ -64,8 +65,8 @@ export default function Dashboard() {
 
   const lvl = levelInfo(progress.xp);
 
-  // iOS uygulaması: Cam tasarımı + Fitness halkaları (web görünümü aşağıda, değişmedi).
-  if (isNativeApp()) {
+  // Cam tasarımı + Fitness halkaları: iOS uygulaması ve mobil web (masaüstü görünümü aşağıda).
+  if (cam) {
     const line = romantic
       ? { de: phrase.de, tr: phrase.tr, label: 'Günün cümlesi' }
       : { de: word.de, tr: word.tr, label: 'Günün kelimesi' };

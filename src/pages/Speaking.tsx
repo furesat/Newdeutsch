@@ -28,7 +28,7 @@ import { cn } from '@/lib/utils';
 import { PRACTICE_COPY as copy } from '@/content/speaking/practiceCopy';
 import { TransferMission } from '@/features/speaking/TransferMission';
 import { NativeLabHero } from '@/features/native/NativeLabHero';
-import { isNativeApp } from '@/lib/pwa';
+import { useCamUI } from '@/lib/camUI';
 
 type Mode = 'home' | 'calm' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'live' | 'diagnostic' | 'noise' | 'chunks' | 'blitz' | 'dialect' | 'speakers';
 
@@ -41,6 +41,7 @@ export default function Speaking() {
   const [diagPart, setDiagPart] = useState(0);
   // Gizlilik kartında AI açılıp kapanınca erişim kartı yeniden okunur.
   const [aiKey, setAiKey] = useState(0);
+  const cam = useCamUI();
   const back = () => setMode('home');
 
   async function startSession(minutes: SessionMinutes) {
@@ -100,8 +101,8 @@ export default function Speaking() {
   ];
   const scrollToModules = () => document.getElementById('lab-modules')?.scrollIntoView({ behavior: 'smooth' });
 
-  // iOS uygulaması: Cam tasarımı (web düzeni aşağıda, değişmedi).
-  if (isNativeApp()) {
+  // Cam tasarımı: iOS uygulaması ve mobil web (masaüstü düzeni aşağıda).
+  if (cam) {
     return (
       <div className="space-y-4 px-4 pb-8 pt-2">
         <PageHeader title="Sprechen" subtitle={copy.subtitle.tr} />
