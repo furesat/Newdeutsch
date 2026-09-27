@@ -61,7 +61,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   ];
 
   return (
-    <div className="space-y-4 px-5 pb-6 pt-6">
+    <div className="space-y-4 px-5 pb-6 pt-6 lg:mx-auto lg:max-w-2xl">
       <CompactTitleBar title={greeting(now.getHours())} targetRef={titleRef} />
       <header className="flex items-center justify-between">
         <div>

@@ -411,3 +411,24 @@ html.cam:not(.dark) .compact-title {
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   backdrop-filter: blur(24px) saturate(160%);
 }
+
+/* Masaüstü (Cam): yan menü ve sağ panel buzlu cam. */
+html.cam .side-panel {
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+html.cam.dark .side-panel {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html.cam:not(.dark) .side-panel {
+  background-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+html.cam .side-panel nav a[aria-current='page'] {
+  background-color: rgb(var(--text) / 0.08);
+  color: rgb(var(--text));
+}
+html.cam.dark .side-panel nav a[aria-current='page'] {
+  background-color: rgba(255, 255, 255, 0.14);
+}

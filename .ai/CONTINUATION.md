@@ -5,7 +5,7 @@ keys: st=state, phase=current phase, last=last work, chg=changes, f=file, a=acti
 
 st: stable
 phase: split
-last: "PR #56 (büyük başlık + geçiş) merged. Web W1: Cam görünümü mobil web'e açıldı (html.cam, useCamUI: native VEYA <1024 px). Masaüstü web klasik görünümde."
+last: "PR #57 (Cam mobil web) merged. W2: Cam masaüstü web'de de açık (cam yan menü/sağ panel, ortalı halkalı ana sayfa); Ayarlar → \"Cam tasarımı\" anahtarı ile klasik görünüme dönüş (cihaz tercihi)."
 chg:
 - f: src/index.css, src/components/Layout.tsx
   a: add
@@ -33,6 +33,9 @@ chg:
 - f: src/lib/camUI.ts (+test), src/main.tsx, src/index.css, Layout, Dashboard, Speaking
   a: add
   n: W1; html.native→html.cam (görünüm), useCamUI
+- f: src/lib/camUI.ts, Settings, Layout (.side-panel), NativeHome, CompactTitleBar, Speaking, index.css
+  a: edit
+  n: W2; masaüstü Cam + klasik anahtarı
 
 vfy:
 - c: npm test
@@ -51,10 +54,10 @@ vfy:
 route: /more eklendi (app-internal, noindex, sitemap dışı)
 seo: değişmedi (web görünümü aynı)
 map: updated
-pr: #54, #55, #56 merged; W1 branch'te (PR yok)
+pr: #54–#57 merged; W2 branch'te (PR yok)
 next:
-- W1 için PR aç + merge (kullanıcı onayıyla; canlı web mobil görünümü değişir)
-- W2: masaüstü web Cam (yan menü + sağ panel cam, halkalı ana sayfa geniş düzen) — kullanıcıya sor
+- W2 için PR aç + merge (kullanıcı onayıyla; masaüstü web görünümü değişir)
+- W3 (isteğe bağlı): kalan klasik parçalar (sağ panel iç kartları, ders içi bloklar, sınav) cam cilası
 - kullanıcı: docs/IOS_APP.md "Yapılacaklar listesi" (Mac/Xcode/iPhone)
 - app kalan (cihaz/ücretli hesap): widget + Siri, Paylaş uzantısı, Explain It transkripti
 risk:
