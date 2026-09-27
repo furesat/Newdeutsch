@@ -18,7 +18,7 @@ export function CompactTitleBar({ title, targetRef }: { title: string; targetRef
     <div
       aria-hidden
       className={cn(
-        'compact-title pointer-events-none fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top,0px)] transition-opacity duration-200',
+        'compact-title pointer-events-none fixed inset-x-0 top-0 z-40 lg:hidden pt-[env(safe-area-inset-top,0px)] transition-opacity duration-200',
         shown ? 'opacity-100' : 'opacity-0',
       )}
     >

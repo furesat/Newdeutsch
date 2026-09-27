@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { RingValues } from '@/lib/dailyActivity';
 
 export const RING_COLORS = { review: '#FF5A5F', lesson: '#FFB547', speak: '#34C3B0' } as const;
@@ -5,6 +6,12 @@ export const RING_COLORS = { review: '#FF5A5F', lesson: '#FFB547', speak: '#34C3
 /** Apple Fitness tarzı iç içe üç halka (dıştan içe: Tekrar, Ders, Sprechen). Değerler 0–1. */
 export function ActivityRings({ values, size = 124, label }: { values: RingValues; size?: number; label: string }) {
   const stroke = size * 0.1;
+  // İlk açılışta boştan dolarak gelsin (Fitness hissi); sonraki değişimler de yumuşak geçer.
+  const [filled, setFilled] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setFilled(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
   const rings = [
     { key: 'review', v: values.review, color: RING_COLORS.review },
     { key: 'lesson', v: values.lesson, color: RING_COLORS.lesson },
@@ -27,9 +34,9 @@ export function ActivityRings({ values, size = 124, label }: { values: RingValue
               strokeWidth={stroke}
               strokeLinecap="round"
               strokeDasharray={c}
-              strokeDashoffset={c * (1 - r.v)}
+              strokeDashoffset={filled ? c * (1 - r.v) : c}
               transform={`rotate(-90 ${size / 2} ${size / 2})`}
-              style={{ transition: 'stroke-dashoffset 900ms cubic-bezier(.2,.8,.2,1)' }}
+              style={{ transition: `stroke-dashoffset 1100ms cubic-bezier(.2,.8,.2,1) ${i * 120}ms` }}
             />
           </g>
         );

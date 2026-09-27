@@ -94,7 +94,7 @@ function SidebarNav() {
   );
 
   return (
-    <aside className="hidden lg:flex w-[280px] shrink-0 flex-col sticky top-0 h-screen overflow-y-auto border-r border-border bg-surface z-30">
+    <aside className="side-panel hidden lg:flex w-[280px] shrink-0 flex-col sticky top-0 h-screen overflow-y-auto border-r border-border bg-surface z-30">
       {/* Logo */}
       <Link
         to="/"
@@ -177,7 +177,7 @@ function RightPanel() {
   const lvl = levelInfo(progress.xp);
 
   return (
-    <aside className="hidden xl:flex w-[340px] shrink-0 flex-col sticky top-0 h-screen overflow-y-auto border-l border-border bg-surface z-30 px-4 py-5 gap-4">
+    <aside className="side-panel hidden xl:flex w-[340px] shrink-0 flex-col sticky top-0 h-screen overflow-y-auto border-l border-border bg-surface z-30 px-4 py-5 gap-4">
       {/* SRS due card */}
       <NavLink
         to="/review"

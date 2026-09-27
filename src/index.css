@@ -411,3 +411,111 @@ html.cam:not(.dark) .compact-title {
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   backdrop-filter: blur(24px) saturate(160%);
 }
+
+/* Masaüstü (Cam): yan menü ve sağ panel buzlu cam. */
+html.cam .side-panel {
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+html.cam.dark .side-panel {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html.cam:not(.dark) .side-panel {
+  background-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+html.cam .side-panel nav a[aria-current='page'] {
+  background-color: rgb(var(--text) / 0.08);
+  color: rgb(var(--text));
+}
+html.cam.dark .side-panel nav a[aria-current='page'] {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ── Cam: hareket ve canlılık (azaltılmış harekette kapalı) ─────────────── */
+@keyframes cam-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-3%, 2%, 0) scale(1.08); }
+  100% { transform: translate3d(2%, -2%, 0) scale(1.04); }
+}
+@keyframes cam-rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mic-pulse {
+  from { transform: scale(1); opacity: 0.55; }
+  to { transform: scale(1.65); opacity: 0; }
+}
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.08) rotate(-4deg); }
+  60% { transform: scale(0.96) rotate(3deg); }
+}
+/* Zemin renkleri yavaşça süzülür. */
+html.cam body::before {
+  inset: -12%;
+  animation: cam-drift 40s ease-in-out infinite alternate;
+}
+/* Kartlar sayfa açılınca sırayla yükselir. */
+html.cam main :is(.glass, .card) {
+  animation: cam-rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html.cam main :is(.glass, .card):nth-child(2) { animation-delay: 50ms; }
+html.cam main :is(.glass, .card):nth-child(3) { animation-delay: 100ms; }
+html.cam main :is(.glass, .card):nth-child(4) { animation-delay: 150ms; }
+html.cam main :is(.glass, .card):nth-child(5) { animation-delay: 200ms; }
+html.cam main :is(.glass, .card):nth-child(6) { animation-delay: 250ms; }
+html.cam main :is(.glass, .card):nth-child(n + 7) { animation-delay: 300ms; }
+/* Mikrofon "nefes alır". */
+.mic-breath { position: relative; }
+html.cam .mic-breath::before,
+html.cam .mic-breath::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgb(var(--text) / 0.35);
+  animation: mic-pulse 3.2s ease-out infinite;
+  pointer-events: none;
+}
+html.cam .mic-breath::after { animation-delay: 1.6s; }
+html.cam .flame { animation: flame-flicker 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+/* Basınca hafif içeri çökme. */
+html.cam :is(.cta-pill, .btn-primary, .btn-secondary) { transition: transform 120ms ease, filter 120ms ease; }
+html.cam :is(.cta-pill, .btn-primary, .btn-secondary):active { transform: scale(0.97); }
+/* Masaüstü: fareyle üstüne gelince kart hafifçe kalkar. */
+@media (hover: hover) and (pointer: fine) {
+  html.cam :is(a, button):is(.glass, .card),
+  html.cam :is(a, button) > .card {
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  }
+  html.cam :is(a, button):is(.glass, .card):hover,
+  html.cam :is(a, button):hover > .card {
+    transform: translateY(-2px);
+    border-color: rgb(var(--text) / 0.28);
+    box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.45);
+  }
+  html.cam :is(.cta-pill, .btn-primary):hover { filter: brightness(1.06); }
+}
+/* PWA uyarıları Cam'da üstte (alttaki düğmeleri örtmesin). */
+html.cam .pwa-toasts {
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  bottom: auto;
+  padding-bottom: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cam body::before,
+  html.cam main :is(.glass, .card),
+  html.cam .mic-breath::before,
+  html.cam .mic-breath::after,
+  html.cam .flame {
+    animation: none;
+  }
+}
+html.cam.reduce-motion body::before,
+html.cam.reduce-motion .mic-breath::before,
+html.cam.reduce-motion .mic-breath::after,
+html.cam.reduce-motion .flame {
+  animation: none;
+}

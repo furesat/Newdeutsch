@@ -10,6 +10,7 @@ import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
 import { cn } from '@/lib/utils';
+import { useCamUI, setClassicPreferred } from '@/lib/camUI';
 import { remindersAvailable, loadReminderPref, updateReminderPref, type ReminderPref } from '@/lib/nativeReminders';
 
 const THEME_OPTIONS: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
@@ -60,6 +61,7 @@ export default function Settings() {
   const [lastSyncedAt, setLastSyncedAt] = useState(0);
 
   const native = remindersAvailable();
+  const cam = useCamUI();
   const [reminder, setReminder] = useState<ReminderPref>(loadReminderPref);
   const [reminderMsg, setReminderMsg] = useState<string | null>(null);
 
@@ -162,6 +164,9 @@ export default function Settings() {
         </Row>
         <Row label="Animasyonları azalt" desc="Hareketi sınırla">
           <Toggle on={settings.reduceMotion} onChange={(v) => setSettings({ reduceMotion: v })} />
+        </Row>
+        <Row label="Cam tasarımı" desc="Buzlu cam görünüm · kapalıysa klasik görünüm (bu cihazda)">
+          <Toggle on={cam} onChange={(v) => setClassicPreferred(!v)} />
         </Row>
       </Card>
 

@@ -104,7 +104,7 @@ export default function Speaking() {
   // Cam tasarımı: iOS uygulaması ve mobil web (masaüstü düzeni aşağıda).
   if (cam) {
     return (
-      <div className="space-y-4 px-4 pb-8 pt-2">
+      <div className="space-y-4 px-4 pb-8 pt-2 lg:mx-auto lg:max-w-2xl">
         <PageHeader title="Sprechen" subtitle={copy.subtitle.tr} />
         <NativeLabHero durations={DURATIONS} planning={planning} onStart={(m) => void startSession(m)} onFree={scrollToModules} />
         <div className="grid grid-cols-2 gap-3">
