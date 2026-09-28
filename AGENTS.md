@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Module + lesson screens (Cam)
+
+chg:
+- f: src/pages/ModuleDetail.tsx, src/index.css
+  a: edit
+  n: Cam module page — blurred topic-photo hero with sharp thumb, ~minutes, ProgressTrail %; goal card (Target icon, no emoji); lessons as glass path (next lesson glows + breathing dot, done = dusk check, connectors glow when done); test card with best score; quiz result gets ScoreGauge with pass tick (both looks)
+- f: src/pages/LessonPage.tsx, src/index.css
+  a: edit
+  n: Cam lesson — segmented step bar (done/now pulse), block-type label (Kelimeler/Dil bilgisi/…), horizontal soft slide; ✍️ → PencilLine; summary shows count-up +XP / words added to review / ~minutes
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (257)
+- c: Chromium 390px /module/m01, /lesson/m01-l1
+  r: pass (no page errors)
+
 ## 2026-09-28 — Music: persistent player + mini player
 
 chg:

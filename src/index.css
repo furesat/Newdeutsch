@@ -797,3 +797,38 @@ html.cam .rate-active {
 }
 .reduce-motion .np-backdrop { animation: none; }
 .mini-progress > div { background-image: linear-gradient(90deg, #e9719a, #b384f0, #7c9cf2); }
+
+/* ── Modül sayfası (Cam) ── */
+.module-hero { background: linear-gradient(160deg, #2a2350, #5b3f7a 55%, #c9738f); }
+.module-hero-img { filter: blur(14px) saturate(1.2) brightness(0.55); transform: scale(1.2); }
+.lesson-step { position: relative; }
+.lesson-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 33px;
+  top: 100%;
+  height: 10px;
+  width: 2px;
+  background: rgb(var(--text) / 0.18);
+}
+.lesson-step-done:not(:last-child)::after {
+  background: linear-gradient(180deg, #e9719a, #b384f0);
+  box-shadow: 0 0 6px rgba(233, 113, 154, 0.7);
+}
+.lesson-current {
+  border-color: rgba(233, 113, 154, 0.55) !important;
+  box-shadow: 0 0 0 1px rgba(233, 113, 154, 0.25), 0 10px 30px -12px rgba(233, 113, 154, 0.55);
+}
+.lesson-seg { transition: background-color 400ms ease; }
+.lesson-seg-done { background-image: linear-gradient(90deg, #e9719a, #b384f0); }
+.lesson-seg-now {
+  background-image: linear-gradient(90deg, #b384f0, #7c9cf2);
+  box-shadow: 0 0 8px rgba(179, 132, 240, 0.7);
+  animation: seg-pulse 1.8s ease-in-out infinite;
+}
+@keyframes seg-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .lesson-seg-now { animation: none; } }
+.reduce-motion .lesson-seg-now { animation: none; }
