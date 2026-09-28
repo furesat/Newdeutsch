@@ -65,14 +65,17 @@ export interface NowPlayingProps {
   state: AudioState;
   controls: AudioControls;
   line: { index: number; de: string; tr?: string; next?: string } | null;
-  repeating: number | null;
-  onToggleRepeat: () => void;
+  repeating?: number | null;
+  /** Yoksa satır tekrarı düğmesi gizlenir (mini çalardan açılınca). */
+  onToggleRepeat?: () => void;
   onPrev?: () => void;
   onNext?: () => void;
   onClose: () => void;
+  /** Varsa başlığa dokununca şarkı sayfası (sözler, kelimeler, alıştırmalar) açılır. */
+  onOpenSong?: () => void;
 }
 
-export function NowPlaying({ song, state, controls, line, repeating, onToggleRepeat, onPrev, onNext, onClose }: NowPlayingProps) {
+export function NowPlaying({ song, state, controls, line, repeating, onToggleRepeat, onPrev, onNext, onClose, onOpenSong }: NowPlayingProps) {
   const [a, b] = toneFor(song.id);
 
   useEffect(() => {
@@ -143,8 +146,17 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
         </div>
 
         <div className="mt-3">
-          <p className="truncate text-[22px] font-extrabold leading-tight">{song.title}</p>
-          <p className="truncate text-[15px] text-white/70">{song.artist}</p>
+          {onOpenSong ? (
+            <button type="button" onClick={onOpenSong} className="block max-w-full text-left" aria-label={`${song.title} sayfasını aç: sözler, kelimeler, alıştırmalar`}>
+              <span className="block truncate text-[22px] font-extrabold leading-tight">{song.title}</span>
+              <span className="block truncate text-[15px] text-white/70">{song.artist} · sözler ve kelimeler →</span>
+            </button>
+          ) : (
+            <>
+              <p className="truncate text-[22px] font-extrabold leading-tight">{song.title}</p>
+              <p className="truncate text-[15px] text-white/70">{song.artist}</p>
+            </>
+          )}
         </div>
 
         <div className="mt-4">
@@ -212,15 +224,19 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
           >
             <SkipForward size={30} fill="currentColor" aria-hidden />
           </button>
+          {onToggleRepeat ? (
           <button
             type="button"
             onClick={onToggleRepeat}
-            aria-pressed={repeating !== null}
+            aria-pressed={(repeating ?? null) !== null}
             aria-label="Satır tekrarı"
-            className={cn('grid h-10 min-w-[52px] place-items-center rounded-full px-3', repeating !== null ? 'bg-white text-[#1b1535]' : 'bg-white/10')}
+            className={cn('grid h-10 min-w-[52px] place-items-center rounded-full px-3', (repeating ?? null) !== null ? 'bg-white text-[#1b1535]' : 'bg-white/10')}
           >
-            {repeating !== null ? <Repeat1 size={18} aria-hidden /> : <Repeat size={18} aria-hidden />}
+            {(repeating ?? null) !== null ? <Repeat1 size={18} aria-hidden /> : <Repeat size={18} aria-hidden />}
           </button>
+          ) : (
+            <span className="w-[52px]" aria-hidden />
+          )}
         </div>
       </div>
     </motion.div>

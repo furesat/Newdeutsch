@@ -796,3 +796,4 @@ html.cam .rate-active {
   .np-backdrop { animation: none; }
 }
 .reduce-motion .np-backdrop { animation: none; }
+.mini-progress > div { background-image: linear-gradient(90deg, #e9719a, #b384f0, #7c9cf2); }

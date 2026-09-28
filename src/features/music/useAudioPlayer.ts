@@ -51,12 +51,18 @@ export function useAudioPlayer(meta?: MediaMeta): {
     const onPause = () => setState((s) => ({ ...s, playing: false }));
     const onEnd = () => setState((s) => ({ ...s, playing: false, currentTime: 0 }));
     const onErr = () => setState((s) => ({ ...s, error: true, ready: false }));
+    // Kaynak değişince (kalıcı çalarda yeni şarkı) süre/konum sıfırlanır; hız korunur.
+    const onLoadStart = () => {
+      el.playbackRate = el.defaultPlaybackRate;
+      setState((s) => ({ ...s, currentTime: 0, duration: 0, ready: false, error: false, playing: !el.paused }));
+    };
     el.addEventListener('timeupdate', onTime);
     el.addEventListener('loadedmetadata', onMeta);
     el.addEventListener('play', onPlay);
     el.addEventListener('pause', onPause);
     el.addEventListener('ended', onEnd);
     el.addEventListener('error', onErr);
+    el.addEventListener('loadstart', onLoadStart);
     // İlk bağlanmada hazır olabilir (cache'ten gelmiş).
     if (el.readyState >= 1) onMeta();
     return () => {
@@ -66,6 +72,7 @@ export function useAudioPlayer(meta?: MediaMeta): {
       el.removeEventListener('pause', onPause);
       el.removeEventListener('ended', onEnd);
       el.removeEventListener('error', onErr);
+      el.removeEventListener('loadstart', onLoadStart);
     };
   }, []);
 
@@ -124,7 +131,10 @@ export function useAudioPlayer(meta?: MediaMeta): {
   }, []);
   const setRate = useCallback((rate: number) => {
     const el = ref.current;
-    if (el) el.playbackRate = rate;
+    if (el) {
+      el.playbackRate = rate;
+      el.defaultPlaybackRate = rate;
+    }
     setState((s) => ({ ...s, rate }));
   }, []);
 

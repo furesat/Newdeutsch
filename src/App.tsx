@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { useStore } from '@/store/useStore';
 import { Layout } from '@/components/Layout';
+import { MusicPlayerProvider } from '@/features/music/MusicPlayer';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Skeleton } from '@/components/ui/primitives';
 import { applyAppearance } from '@/lib/theme';
@@ -107,6 +108,7 @@ export default function App() {
     <ErrorBoundary>
       <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
         <ScrollTop />
+        <MusicPlayerProvider>
         <Layout>
           <Suspense fallback={<PageFallback />}>
             <Routes>
@@ -138,6 +140,7 @@ export default function App() {
             </Routes>
           </Suspense>
         </Layout>
+        </MusicPlayerProvider>
       </MotionConfig>
     </ErrorBoundary>
   );

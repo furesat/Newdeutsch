@@ -26,8 +26,10 @@ import {
 } from 'lucide-react';
 import { SONGS, getSong, getSongGlossary, normalizeSongWord, type Song } from '@/content/songs';
 import { useAudioPlayer, fmtTime } from '@/features/music/useAudioPlayer';
+import { useMusicPlayer, useSongPlayer } from '@/features/music/MusicPlayer';
 import { useLyrics, useLyricTranslations, type LyricItem } from '@/features/music/lyrics';
 import { loadSync, saveSync, clearSync } from '@/features/music/songSync';
+import { activeLyricIdx, lyricBounds } from '@/features/music/lyricTiming';
 import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
 import { buildSongGlossaryPhrases, matchSongGlossaryPhrase } from '@/features/music/glossary';
 import { Button, Card, Chip, EmptyState, Skeleton } from '@/components/ui/primitives';
@@ -53,27 +55,6 @@ const TABS: { id: Tab; label: string; icon: typeof ListMusic }[] = [
 
 const RATES = [0.5, 0.75, 1, 1.25];
 
-// ── Zamanlama yardımcıları (kayıtlı damga varsa onu, yoksa tahmini) ────
-function activeLyricIdx(currentTime: number, count: number, duration: number, times: number[] | null): number {
-  if (times && times.length) {
-    let idx = 0;
-    for (let i = 0; i < times.length; i++) if (times[i] <= currentTime + 0.05) idx = i;
-    return Math.min(idx, count - 1);
-  }
-  if (!duration || count === 0) return -1;
-  return Math.min(count - 1, Math.floor((currentTime / duration) * count));
-}
-
-function lyricBounds(i: number, count: number, duration: number, times: number[] | null): [number, number] {
-  if (times && times.length) {
-    const start = times[i] ?? 0;
-    const end = times[i + 1] ?? (duration || start + 4);
-    return [start, end];
-  }
-  if (!duration || count === 0) return [0, 0];
-  const seg = duration / count;
-  return [i * seg, (i + 1) * seg];
-}
 
 export default function SongStudy() {
   const { id = '' } = useParams();
@@ -103,7 +84,8 @@ export default function SongStudy() {
 
 function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
   const [tab, setTab] = useState<Tab>('lyrics');
-  const { ref, state, controls } = useAudioPlayer({ title: song.title, artist: song.artist });
+  const player = useMusicPlayer();
+  const { state, controls } = useSongPlayer(song);
   const { items, loading } = useLyrics(song.lyricsTitle);
   const { translations } = useLyricTranslations(song.slug);
 
@@ -119,10 +101,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
   const fromPlayer = (location.state as { np?: boolean } | null)?.np === true;
   const [expanded, setExpanded] = useState(fromPlayer);
   const navigate = useNavigate();
-  // Tam ekrandan önceki/sonraki şarkıya geçince çalmaya devam et (tarayıcı engellerse sessizce bekler).
-  useEffect(() => {
-    if (fromPlayer) void ref.current?.play().catch(() => {});
-  }, [fromPlayer, ref]);
+
   const lyricCount = lyricLines.length;
 
   useEffect(() => {
@@ -144,6 +123,12 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
     controls.play();
   }
 
+  // Tam ekrandan önceki/sonraki: dokunma anında yükle + çal (iOS kuralı), sonra sayfaya geç.
+  function goSong(s: Song) {
+    player.load(s, { autoplay: true });
+    navigate(`/music/${s.slug}`, { state: { np: true } });
+  }
+
   const songIdx = SONGS.findIndex((x) => x.id === song.id);
   const prevSong = songIdx > 0 ? SONGS[songIdx - 1] : undefined;
   const nextSong = songIdx >= 0 && songIdx < SONGS.length - 1 ? SONGS[songIdx + 1] : undefined;
@@ -157,7 +142,6 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
 
   return (
     <div className="flex min-h-[100dvh] flex-col pb-40">
-      <audio ref={ref} src={song.audio} preload="metadata" />
 
       <header className="sticky top-[env(safe-area-inset-top,0px)] z-30 flex items-center gap-3 border-b border-border bg-bg/95 px-3 py-3 backdrop-blur">
         <button type="button" aria-label="Geri" onClick={onBack} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
@@ -234,8 +218,8 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
             line={npLine}
             repeating={repeatIndex}
             onToggleRepeat={toggleRepeat}
-            onPrev={prevSong ? () => navigate(`/music/${prevSong.slug}`, { state: { np: true } }) : undefined}
-            onNext={nextSong ? () => navigate(`/music/${nextSong.slug}`, { state: { np: true } }) : undefined}
+            onPrev={prevSong ? () => goSong(prevSong) : undefined}
+            onNext={nextSong ? () => goSong(nextSong) : undefined}
             onClose={() => setExpanded(false)}
           />
         )}

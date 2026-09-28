@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Music: persistent player + mini player
+
+chg:
+- f: src/features/music/{MusicPlayer,MiniPlayer,lyricTiming}.tsx/ts, src/App.tsx, src/components/Layout.tsx
+  a: add
+  n: MusicPlayerProvider owns one app-wide <audio> (song keeps playing across routes); useSongPlayer (song page binds without interrupting another playing song; first play/seek switches); MiniPlayer (glass bar above tab bar / bottom on lesson pages / right on desktop; tap → global Şimdi Çalıyor with lyrics, prev/next, "sözler ve kelimeler →"); lyric timing helpers shared
+- f: src/pages/SongStudy.tsx, src/features/music/{useAudioPlayer,NowPlaying}.ts(x), src/test/songs.test.tsx
+  a: edit
+  n: page uses provider; load+play inside tap (iOS autoplay rule); loadstart resets time/duration, rate kept via defaultPlaybackRate; repeat button optional
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (257)
+- c: Chromium 390px play on /music/mit-dir → back → home (mini player) → full screen
+  r: pass (audio continued, no page errors)
+
 ## 2026-09-28 — Music: "Şimdi Çalıyor" full-screen player
 
 chg:
