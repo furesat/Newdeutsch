@@ -10,6 +10,8 @@ import type { Song } from '@/content/songs';
 import type { AudioControls, AudioState } from '@/features/music/useAudioPlayer';
 import { fmtTime } from '@/features/music/useAudioPlayer';
 import { toneFor } from '@/components/ui/SongCover';
+import { useMusicPlayer } from '@/features/music/MusicPlayer';
+import { useEnergyFrames } from '@/features/music/songEnergy';
 import { haptic } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
 
@@ -21,42 +23,32 @@ function reducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion');
 }
 
-/** Çalarken dalgalanan çubuklar (DOM'a doğrudan yazar, yeniden render yok). */
-function Visualizer({ playing }: { playing: boolean }) {
+/** Çubuklar şarkının enerjisiyle dans eder: ortada bas, kenarlarda tiz (DOM'a doğrudan yazar, render yok). */
+function Visualizer({ slug, playing }: { slug: string; playing: boolean }) {
   const wrap = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  const { getTime } = useMusicPlayer();
+  const phase = useRef(Array.from({ length: BARS }, (_, i) => i * 0.7 + Math.sin(i * 3.1) * 2));
+  useEnergyFrames(slug, playing, getTime, (e, s) => {
     const el = wrap.current;
     if (!el) return;
-    const bars = Array.from(el.children) as HTMLElement[];
-    const rest = () => bars.forEach((b, i) => (b.style.transform = `scaleY(${0.12 + 0.06 * Math.sin(i)})`));
-    if (!playing || reducedMotion()) {
-      rest();
-      return;
+    const bars = el.children;
+    const has = e.low + e.mid + e.high > 0.02;
+    for (let i = 0; i < bars.length; i++) {
+      const p = Math.abs(i - (BARS - 1) / 2) / ((BARS - 1) / 2); // 0 merkez → 1 kenar
+      const wobble = 0.5 + 0.5 * Math.sin(s * 6 + phase.current[i]);
+      const band = p < 0.35 ? e.low : p < 0.7 ? e.mid : e.high;
+      const v = has
+        ? 0.1 + band * (0.75 + 0.25 * wobble) * (1 - p * 0.25)
+        : playing && !reducedMotion()
+          ? 0.18 + 0.35 * (1 - p) * wobble
+          : 0.12 + 0.06 * Math.sin(i);
+      (bars[i] as HTMLElement).style.transform = `scaleY(${Math.min(1, v).toFixed(3)})`;
     }
-    let raf = 0;
-    const phase = bars.map((_, i) => i * 0.7 + Math.sin(i * 3.1) * 2);
-    const step = (t: number) => {
-      const s = t / 1000;
-      bars.forEach((b, i) => {
-        const center = 1 - Math.abs(i - BARS / 2) / (BARS / 2);
-        const v =
-          0.18 +
-          0.42 * center * (0.5 + 0.5 * Math.sin(s * 3.2 + phase[i])) +
-          0.3 * (0.5 + 0.5 * Math.sin(s * 7.1 + phase[i] * 1.7)) * (0.4 + center * 0.6);
-        b.style.transform = `scaleY(${Math.min(1, v)})`;
-      });
-      raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => {
-      cancelAnimationFrame(raf);
-      rest();
-    };
-  }, [playing]);
+  });
   return (
     <div ref={wrap} className="np-viz flex h-10 items-center justify-center gap-[3px]" aria-hidden>
       {Array.from({ length: BARS }, (_, i) => (
-        <span key={i} className="h-full w-[3px] origin-center rounded-full transition-transform duration-100" />
+        <span key={i} className="h-full w-[3px] origin-center rounded-full" />
       ))}
     </div>
   );
@@ -163,7 +155,7 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
 
         <div className="flex flex-1 flex-col items-center justify-center gap-3 py-3">
           <RecordStage song={song} playing={state.playing} />
-          <Visualizer playing={state.playing} />
+          <Visualizer slug={song.slug} playing={state.playing} />
         </div>
 
         <div className="min-h-[84px]" aria-live="polite">

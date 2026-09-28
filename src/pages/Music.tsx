@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Music, Sparkles, ArrowRight, Mic2, Gauge, Repeat, Check, Play } from 'lucide-react';
 import { SONGS, type Song } from '@/content/songs';
@@ -10,6 +10,8 @@ import { useCamUI } from '@/lib/camUI';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { useT } from '@/i18n';
+import { useMusicPlayer } from '@/features/music/MusicPlayer';
+import { useEnergyFrames } from '@/features/music/songEnergy';
 
 const LEVELS = ['Tümü', 'A1', 'A2', 'B1'] as const;
 
@@ -108,15 +110,31 @@ export default function MusicLibrary() {
   );
 }
 
-/** Neon ses dalgası: iki dalga soldan sağa sonsuz akar (dekoratif). */
+/** Neon ses telleri: çalan şarkının enerjisine göre (bas/orta/tiz) dans eder; çalmıyorken sakin nefes alır. */
 function FlowingWave() {
-  const wave = (amp: number, len: number, y: number) => {
-    let d = `M0 ${y}`;
-    for (let x = 0; x <= 800; x += len) d += ` q ${len / 4} ${-amp} ${len / 2} 0 t ${len / 2} 0`;
+  const { song, state, getTime } = useMusicPlayer();
+  const refs = [useRef<SVGPathElement>(null), useRef<SVGPathElement>(null), useRef<SVGPathElement>(null)];
+  const W = 400;
+  const H = 80;
+  const wave = (amp: number, len: number, phase: number, yMid: number) => {
+    let d = '';
+    for (let x = 0; x <= W; x += 4) {
+      const y = yMid + Math.sin((x / len) * Math.PI * 2 + phase) * amp * Math.sin((x / W) * Math.PI);
+      d += `${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`;
+    }
     return d;
   };
+  useEnergyFrames(song?.slug, state.playing, getTime, (e, t) => {
+    const idle = 0.12 + 0.05 * Math.sin(t * 1.3);
+    const lines = [
+      { amp: 6 + 30 * Math.max(idle, e.low), len: 170, speed: 1.1 + e.low * 2.5 },
+      { amp: 4 + 22 * Math.max(idle * 0.8, e.mid), len: 110, speed: -1.6 - e.mid * 3 },
+      { amp: 2 + 14 * Math.max(idle * 0.6, e.high), len: 70, speed: 2.4 + e.high * 4 },
+    ];
+    lines.forEach((l, i) => refs[i].current?.setAttribute('d', wave(l.amp, l.len, t * l.speed, H / 2 + (i - 1) * 3)));
+  });
   return (
-    <svg viewBox="0 0 400 80" preserveAspectRatio="none" className="music-wave pointer-events-none absolute inset-x-0 bottom-3 h-20 w-full" aria-hidden>
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="music-wave pointer-events-none absolute inset-x-0 bottom-3 h-20 w-full" aria-hidden>
       <defs>
         <linearGradient id="mw" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#E9719A" />
@@ -124,12 +142,9 @@ function FlowingWave() {
           <stop offset="1" stopColor="#7C9CF2" />
         </linearGradient>
       </defs>
-      <g className="music-wave-a">
-        <path d={wave(22, 100, 40)} fill="none" stroke="url(#mw)" strokeWidth="2.4" className="trail-glow" />
-      </g>
-      <g className="music-wave-b">
-        <path d={wave(12, 50, 46)} fill="none" stroke="url(#mw)" strokeOpacity="0.45" strokeWidth="1.6" />
-      </g>
+      <path ref={refs[0]} fill="none" stroke="url(#mw)" strokeWidth="2.6" strokeLinecap="round" className="trail-glow" />
+      <path ref={refs[1]} fill="none" stroke="url(#mw)" strokeOpacity="0.55" strokeWidth="1.6" strokeLinecap="round" />
+      <path ref={refs[2]} fill="none" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="1" strokeLinecap="round" />
     </svg>
   );
 }

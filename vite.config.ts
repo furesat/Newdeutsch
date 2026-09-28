@@ -72,6 +72,11 @@ export default defineConfig({
         // Sahne fotoğrafları önceden indirilmez; ilk görüntülenişte önbelleğe alınır (çevrimdışı da görünür).
         runtimeCaching: [
           {
+            urlPattern: ({ url }) => url.pathname.startsWith('/songs/energy/') || url.pathname.startsWith('/songs/sync/'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'dw-song-meta', expiration: { maxEntries: 60 } },
+          },
+          {
             urlPattern: ({ url }) => url.pathname.startsWith('/images/'),
             handler: 'CacheFirst',
             options: {
