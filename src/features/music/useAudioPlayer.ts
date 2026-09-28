@@ -84,6 +84,7 @@ export function useAudioPlayer(meta?: MediaMeta): {
   const metaArtist = meta?.artist;
   const trackRef = useRef<{ prev?: () => void; next?: () => void }>({});
   trackRef.current = { prev: meta?.onPrev, next: meta?.onNext };
+  const tracks = !!(meta?.onPrev || meta?.onNext);
   useEffect(() => {
     const ms = typeof navigator !== 'undefined' ? navigator.mediaSession : undefined;
     const el = ref.current;
@@ -103,10 +104,13 @@ export function useAudioPlayer(meta?: MediaMeta): {
     };
     set('play', () => void el.play().catch(() => {}));
     set('pause', () => el.pause());
-    set('seekbackward', (d) => {
+    // iOS, ±10 sn sarma eylemleri kayıtlıysa kilit ekranında şarkı değiştirme yerine onları gösterir.
+    // Parça listesi varsa (müzik çalar) sarma kaydedilmez → ⏮ ⏭ görünür; konum çubuktan sürüklenir (seekto).
+    const hasTracks = !!(trackRef.current.prev || trackRef.current.next);
+    set('seekbackward', hasTracks ? null : (d) => {
       el.currentTime = Math.max(0, el.currentTime - (d.seekOffset ?? 5));
     });
-    set('seekforward', (d) => {
+    set('seekforward', hasTracks ? null : (d) => {
       el.currentTime = Math.min(el.duration || el.currentTime, el.currentTime + (d.seekOffset ?? 5));
     });
     set('seekto', (d) => {
@@ -139,7 +143,7 @@ export function useAudioPlayer(meta?: MediaMeta): {
       (['play', 'pause', 'seekbackward', 'seekforward', 'seekto', 'previoustrack', 'nexttrack'] as MediaSessionAction[]).forEach((a) => set(a, null));
       ms.metadata = null;
     };
-  }, [metaTitle, metaArtist]);
+  }, [metaTitle, metaArtist, tracks]);
 
   const play = useCallback(() => {
     void ref.current?.play().catch(() => setState((s) => ({ ...s, error: true })));

@@ -128,7 +128,7 @@ chg:
   n: long locked module row overflowed 28 px (missing min-w-0) → iOS Safari widened layout so every page/full-screen player looked shifted; rows min-w-0 + "önizle" shrink-0; html/body overflow-x: clip guard
 - f: src/features/music/{MusicPlayer,MiniPlayer}.tsx, src/pages/SongStudy.tsx, src/components/Layout.tsx
   a: edit
-  n: provider prev()/next(); mini player ⏮ ⏯ ⏭ ✕ (sits above raised mic); song page bar: rate cycle, ⏮, play, ⏭, repeat, expand (prev/next switch song + page without opening full screen)
+  n: lock screen shows ⏮ ⏭ (seekbackward/seekforward not registered when a track list exists; iOS otherwise shows ±10 s); provider prev()/next(); mini player ⏮ ⏯ ⏭ ✕ (sits above raised mic); song page bar: rate cycle, ⏮, play, ⏭, repeat, expand (prev/next switch song + page without opening full screen)
 vfy:
 - c: npm test / npm run lint / npm run build
   r: pass (262)
