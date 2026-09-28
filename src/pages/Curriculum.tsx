@@ -60,6 +60,7 @@ export default function Curriculum() {
 function A1List() {
   const progress = useStore((s) => s.progress);
   const cam = useCamUI();
+  const { t, lang } = useT();
   return (
     <div className="relative px-4">
       <div className={cn('absolute bottom-6 top-6 w-0.5 bg-border', cam ? 'left-[2.84rem]' : 'left-[2.65rem]')} aria-hidden />
@@ -72,7 +73,7 @@ function A1List() {
 
           return (
             <li key={m.id}>
-              <Link to={`/module/${m.id}`} aria-label={`${m.title} modülü`}>
+              <Link to={`/module/${m.id}`} aria-label={t('mod.aria', { t: lang === 'tr' ? m.title : m.titleDe })}>
                 <div className="flex items-center gap-3">
                   {cam && moduleThumb(m.id) ? (
                     <SceneImage
@@ -105,14 +106,14 @@ function A1List() {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold text-muted">Modül {m.order}</span>
-                        {complete && <span className="text-[10px] font-bold uppercase text-teal">tamam</span>}
+                        <span className="text-xs font-semibold text-muted">{t('mod.n', { n: m.order })}</span>
+                        {complete && <span className="text-[10px] font-bold uppercase text-teal">{t('mod.done')}</span>}
                       </div>
-                      <p className={cn('truncate font-bold', !unlocked && 'text-muted')}>{m.title}</p>
-                      <p className="truncate text-xs text-muted">{m.titleDe} · {m.lessons.length} ders</p>
+                      <p className={cn('truncate font-bold', !unlocked && 'text-muted')} lang={lang === 'tr' ? undefined : 'de'}>{lang === 'tr' ? m.title : m.titleDe}</p>
+                      <p className="truncate text-xs text-muted">{lang === 'tr' ? m.titleDe : m.title} · {t('mod.lessons', { n: m.lessons.length })}</p>
                       {unlocked && pct > 0 && <ProgressBar value={pct} className="mt-1.5 h-1.5" />}
                     </div>
-                    {!unlocked && <span className="shrink-0 text-xs text-muted">önizle</span>}
+                    {!unlocked && <span className="shrink-0 text-xs text-muted">{t('mod.preview')}</span>}
                   </div>
                 </div>
               </Link>
@@ -127,6 +128,7 @@ function A1List() {
 function C1List() {
   const { modules, loading } = useC1();
   const completed = useStore((s) => s.progress.completedLessons);
+  const { t } = useT();
 
   if (loading) {
     return (
@@ -138,7 +140,7 @@ function C1List() {
   if (modules.length === 0) {
     return (
       <div className="px-4">
-        <EmptyState icon="📄" title="C1 içeriği yüklenemedi" desc="public/c1/modules.md bulunamadı." />
+        <EmptyState icon="📄" title={t('mod.c1Missing')} desc="public/c1/modules.md bulunamadı." />
       </div>
     );
   }
@@ -152,7 +154,7 @@ function C1List() {
           const complete = m.lessons.length > 0 && done === m.lessons.length;
           return (
             <li key={m.id}>
-              <Link to={`/c1/module/${m.id}`} aria-label={`${m.title} modülü`}>
+              <Link to={`/c1/module/${m.id}`} aria-label={t('mod.aria', { t: m.title })}>
                 <div className="flex items-center gap-3">
                   <div
                     className={cn(
@@ -165,12 +167,12 @@ function C1List() {
                   <div className="curriculum-row flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-border bg-surface p-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold text-muted">C1 · Modül {m.num}</span>
-                        {complete && <span className="text-[10px] font-bold uppercase text-teal">tamam</span>}
+                        <span className="text-xs font-semibold text-muted">{t('mod.c1n', { n: m.num })}</span>
+                        {complete && <span className="text-[10px] font-bold uppercase text-teal">{t('mod.done')}</span>}
                       </div>
                       <p className="truncate font-bold">{m.title}</p>
                       <p className="truncate text-xs text-muted">
-                        {m.lessons.length} ders{done > 0 && ` · ${done}/${m.lessons.length} tamam`}
+                        {t('mod.lessons', { n: m.lessons.length })}{done > 0 && ` · ${t('mod.lessonsDone', { a: done, b: m.lessons.length })}`}
                       </p>
                     </div>
                     <ArrowRight size={18} className="shrink-0 text-muted" />

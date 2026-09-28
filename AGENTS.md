@@ -120,6 +120,18 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — UI language phase 2
+
+chg:
+- f: src/pages/{Curriculum,ModuleDetail,LessonPage,Review,Profile,Exam}.tsx, src/i18n/*
+  a: edit
+  n: chrome strings → t() (tr/de/en); when UI ≠ tr module titles show titleDe first (TR as subtitle), module test title generic; lesson block labels, exit dialog, summary, review card/ratings/empty/done, profile stats (1 Tag / 2 Tage), exam landing/result; percents via formatPct; lesson/exam task content stays Turkish
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (267)
+- c: Chromium 402px ?lang=de /curriculum /module/m01 /profile /exam
+  r: pass (no page errors)
+
 ## 2026-09-28 — "Resimli kelime" (Wort im Bild) card
 
 chg:
