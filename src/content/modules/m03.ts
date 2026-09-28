@@ -67,10 +67,10 @@ export const m03: Module = {
           situation: 'Aile fotoğrafı',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Ist das deine Familie?', tr: 'Bu senin ailen mi?' },
-            { speaker: 'B', de: 'Ja. Das ist meine Mutter und das ist mein Vater.', tr: 'Evet. Bu annem, bu da babam.' },
-            { speaker: 'A', de: 'Und das Mädchen?', tr: 'Ya kız?' },
-            { speaker: 'B', de: 'Das ist meine Schwester.', tr: 'O benim kız kardeşim.' },
+            { speaker: 'Quirin', de: 'Ist das deine Familie?', tr: 'Bu senin ailen mi?' },
+            { speaker: 'Liesl', de: 'Ja. Das ist meine Mutter und das ist mein Vater.', tr: 'Evet. Bu annem, bu da babam.' },
+            { speaker: 'Quirin', de: 'Und das Mädchen?', tr: 'Ya kız?' },
+            { speaker: 'Liesl', de: 'Das ist meine Schwester.', tr: 'O benim kız kardeşim.' },
           ],
         },
         {
@@ -164,9 +164,9 @@ export const m03: Module = {
           situation: 'Kardeşler',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Hast du Geschwister?', tr: 'Kardeşin var mı?' },
-            { speaker: 'B', de: 'Ja, ich habe einen Bruder und eine Schwester. Und du?', tr: 'Evet, bir erkek bir kız kardeşim var. Ya sen?' },
-            { speaker: 'A', de: 'Ich habe keine Geschwister. Ich bin Einzelkind.', tr: 'Kardeşim yok. Tek çocuğum.' },
+            { speaker: 'Burgi', de: 'Hast du Geschwister?', tr: 'Kardeşin var mı?' },
+            { speaker: 'Anselm', de: 'Ja, ich habe einen Bruder und eine Schwester. Und du?', tr: 'Evet, bir erkek bir kız kardeşim var. Ya sen?' },
+            { speaker: 'Burgi', de: 'Ich habe keine Geschwister. Ich bin Einzelkind.', tr: 'Kardeşim yok. Tek çocuğum.' },
           ],
         },
         {
@@ -251,10 +251,10 @@ export const m03: Module = {
           situation: 'Birini tanıtma',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wer ist das?', tr: 'Bu kim?' },
-            { speaker: 'B', de: 'Das ist meine Schwester, Aylin.', tr: 'Bu kız kardeşim Aylin.' },
-            { speaker: 'A', de: 'Was macht sie?', tr: 'O ne iş yapıyor?' },
-            { speaker: 'B', de: 'Sie ist Studentin. Sie ist sehr lustig und freundlich.', tr: 'O öğrenci. Çok komik ve cana yakın.' },
+            { speaker: 'Ottilie', de: 'Wer ist das?', tr: 'Bu kim?' },
+            { speaker: 'Mert', de: 'Das ist meine Schwester, Aylin.', tr: 'Bu kız kardeşim Aylin.' },
+            { speaker: 'Ottilie', de: 'Was macht sie?', tr: 'O ne iş yapıyor?' },
+            { speaker: 'Mert', de: 'Sie ist Studentin. Sie ist sehr lustig und freundlich.', tr: 'O öğrenci. Çok komik ve cana yakın.' },
           ],
         },
         {

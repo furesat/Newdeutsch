@@ -244,7 +244,7 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
               </span>
               <div className={cn('dialogue-bubble min-w-0 max-w-[85%] rounded-2xl border border-border bg-surface px-3.5 py-2.5', right ? 'dialogue-bubble-b rounded-br-md' : 'rounded-bl-md')}>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-muted">{l.speaker}</span>
+                  <span lang="de" className="text-[11px] font-bold uppercase tracking-wide text-muted">{l.speaker}</span>
                   <SpeakButton text={l.de} size={15} className="-my-1 -mr-1.5" />
                 </div>
                 <div lang="de" className="font-medium"><TappableText text={l.de} source={source} /></div>

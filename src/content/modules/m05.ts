@@ -60,9 +60,9 @@ export const m05: Module = {
           situation: 'İçecek siparişi',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Was möchtest du trinken?', tr: 'Ne içmek istersin?' },
-            { speaker: 'B', de: 'Ich möchte einen Kaffee. Und du?', tr: 'Bir kahve istiyorum. Ya sen?' },
-            { speaker: 'A', de: 'Ich nehme einen Tee und ein Wasser.', tr: 'Bir çay ve bir su alayım.' },
+            { speaker: 'Irmgard', de: 'Was möchtest du trinken?', tr: 'Ne içmek istersin?' },
+            { speaker: 'Ferdl', de: 'Ich möchte einen Kaffee. Und du?', tr: 'Bir kahve istiyorum. Ya sen?' },
+            { speaker: 'Irmgard', de: 'Ich nehme einen Tee und ein Wasser.', tr: 'Bir çay ve bir su alayım.' },
           ],
         },
         {
@@ -264,10 +264,10 @@ export const m05: Module = {
           situation: 'Sofrada',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Schmeckt es dir?', tr: 'Beğendin mi?' },
-            { speaker: 'B', de: 'Ja, sehr lecker! Magst du auch die Suppe?', tr: 'Evet, çok lezzetli! Çorbayı da sever misin?' },
-            { speaker: 'A', de: 'Ja, aber sie ist ein bisschen salzig.', tr: 'Evet, ama biraz tuzlu.' },
-            { speaker: 'B', de: 'Ich habe noch Hunger.', tr: 'Hâlâ açım.' },
+            { speaker: 'Wiebke', de: 'Schmeckt es dir?', tr: 'Beğendin mi?' },
+            { speaker: 'Rupert', de: 'Ja, sehr lecker! Magst du auch die Suppe?', tr: 'Evet, çok lezzetli! Çorbayı da sever misin?' },
+            { speaker: 'Wiebke', de: 'Ja, aber sie ist ein bisschen salzig.', tr: 'Evet, ama biraz tuzlu.' },
+            { speaker: 'Rupert', de: 'Ich habe noch Hunger.', tr: 'Hâlâ açım.' },
           ],
         },
         {

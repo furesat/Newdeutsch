@@ -120,6 +120,16 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Dialogue speaker names
+
+chg:
+- f: src/content/modules/m01–m13.ts, src/features/lesson/blocks.tsx
+  a: edit
+  n: A/B speakers → names consistent with dialogue text (Mert, Gülben, Jonas, Frau Yılmaz where named) + lesser-known German/Austrian names (Resi, Vinzenz, Korbinian, Quirin, Liesl, Burgi, Ottilie, Roswitha, Balthasar, Ferdl, Mirl, Gundula, Veit, Wastl, Kunigunde, Walburga, Loisl, Mirzl, Ottokar, Seppi, Fini, Engelbert, Sixtus, Rosl, Maxl…); role speakers (Sen/Garson/…) unchanged; speaker label lang=de
+vfy:
+- c: npm test / npm run validate:vocabulary / npm run lint / npm run build
+  r: pass
+
 ## 2026-09-28 — UI language DE/TR/EN, phase 1
 
 chg:

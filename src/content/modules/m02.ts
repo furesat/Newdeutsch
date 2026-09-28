@@ -66,10 +66,10 @@ export const m02: Module = {
           situation: 'Telefon numarası',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wie ist deine Handynummer?', tr: 'Cep numaran ne?' },
-            { speaker: 'B', de: 'Null sechs sechs vier – drei zwei eins – fünf fünf.', tr: '0664 321 55.' },
-            { speaker: 'A', de: 'Langsamer, bitte!', tr: 'Daha yavaş, lütfen!' },
-            { speaker: 'B', de: 'Klar: 0664 / 321 / 55.', tr: 'Tabii: 0664 / 321 / 55.' },
+            { speaker: 'Traudl', de: 'Wie ist deine Handynummer?', tr: 'Cep numaran ne?' },
+            { speaker: 'Korbinian', de: 'Null sechs sechs vier – drei zwei eins – fünf fünf.', tr: '0664 321 55.' },
+            { speaker: 'Traudl', de: 'Langsamer, bitte!', tr: 'Daha yavaş, lütfen!' },
+            { speaker: 'Korbinian', de: 'Klar: 0664 / 321 / 55.', tr: 'Tabii: 0664 / 321 / 55.' },
           ],
         },
         {
@@ -153,10 +153,10 @@ export const m02: Module = {
           situation: 'Yaş & meslek',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wie alt bist du, Gülben?', tr: 'Kaç yaşındasın, Gülben?' },
-            { speaker: 'B', de: 'Ich bin vierundzwanzig.', tr: '24 yaşındayım.' },
-            { speaker: 'A', de: 'Und was machst du beruflich?', tr: 'Ne iş yapıyorsun?' },
-            { speaker: 'B', de: 'Ich arbeite in der IT und ich bin Content Creatorin.', tr: 'BT’de çalışıyorum ve içerik üreticisiyim.' },
+            { speaker: 'Wendelin', de: 'Wie alt bist du, Gülben?', tr: 'Kaç yaşındasın, Gülben?' },
+            { speaker: 'Gülben', de: 'Ich bin vierundzwanzig.', tr: '24 yaşındayım.' },
+            { speaker: 'Wendelin', de: 'Und was machst du beruflich?', tr: 'Ne iş yapıyorsun?' },
+            { speaker: 'Gülben', de: 'Ich arbeite in der IT und ich bin Content Creatorin.', tr: 'BT’de çalışıyorum ve içerik üreticisiyim.' },
           ],
         },
         {

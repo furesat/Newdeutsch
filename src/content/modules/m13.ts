@@ -50,10 +50,10 @@ export const m13: Module = {
           situation: 'Tatil',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Was hast du im Urlaub gemacht?', tr: 'Tatilde ne yaptın?' },
-            { speaker: 'B', de: 'Ich habe ein Museum besucht und viele Fotos gemacht.', tr: 'Bir müze gezdim ve çok fotoğraf çektim.' },
-            { speaker: 'A', de: 'Und das Essen?', tr: 'Yemekler?' },
-            { speaker: 'B', de: 'Ich habe viel gegessen!', tr: 'Çok yedim!' },
+            { speaker: 'Rosl', de: 'Was hast du im Urlaub gemacht?', tr: 'Tatilde ne yaptın?' },
+            { speaker: 'Gülben', de: 'Ich habe ein Museum besucht und viele Fotos gemacht.', tr: 'Bir müze gezdim ve çok fotoğraf çektim.' },
+            { speaker: 'Rosl', de: 'Und das Essen?', tr: 'Yemekler?' },
+            { speaker: 'Gülben', de: 'Ich habe viel gegessen!', tr: 'Çok yedim!' },
           ],
         },
         {
@@ -149,10 +149,10 @@ export const m13: Module = {
           situation: 'Hafta sonu',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wo warst du am Wochenende?', tr: 'Hafta sonu neredeydin?' },
-            { speaker: 'B', de: 'Ich bin nach Salzburg gefahren.', tr: 'Salzburg’a gittim.' },
-            { speaker: 'A', de: 'Wie bist du gefahren?', tr: 'Nasıl gittin?' },
-            { speaker: 'B', de: 'Mit dem Zug. Ich bin am Sonntag zurückgekommen.', tr: 'Trenle. Pazar günü döndüm.' },
+            { speaker: 'Maxl', de: 'Wo warst du am Wochenende?', tr: 'Hafta sonu neredeydin?' },
+            { speaker: 'Gülben', de: 'Ich bin nach Salzburg gefahren.', tr: 'Salzburg’a gittim.' },
+            { speaker: 'Maxl', de: 'Wie bist du gefahren?', tr: 'Nasıl gittin?' },
+            { speaker: 'Gülben', de: 'Mit dem Zug. Ich bin am Sonntag zurückgekommen.', tr: 'Trenle. Pazar günü döndüm.' },
           ],
         },
         {

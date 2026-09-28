@@ -48,10 +48,10 @@ export const m07: Module = {
           situation: 'Yeni daire',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wie ist deine neue Wohnung?', tr: 'Yeni dairen nasıl?' },
-            { speaker: 'B', de: 'Sie ist schön! Es gibt zwei Zimmer und einen Balkon.', tr: 'Güzel! İki oda ve bir balkon var.' },
-            { speaker: 'A', de: 'Und eine Küche?', tr: 'Mutfak?' },
-            { speaker: 'B', de: 'Ja, eine Küche und ein Bad.', tr: 'Evet, bir mutfak ve bir banyo.' },
+            { speaker: 'Alois', de: 'Wie ist deine neue Wohnung?', tr: 'Yeni dairen nasıl?' },
+            { speaker: 'Mirl', de: 'Sie ist schön! Es gibt zwei Zimmer und einen Balkon.', tr: 'Güzel! İki oda ve bir balkon var.' },
+            { speaker: 'Alois', de: 'Und eine Küche?', tr: 'Mutfak?' },
+            { speaker: 'Mirl', de: 'Ja, eine Küche und ein Bad.', tr: 'Evet, bir mutfak ve bir banyo.' },
           ],
         },
         {
@@ -144,10 +144,10 @@ export const m07: Module = {
           situation: 'Eşyanın yeri',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wo ist der Fernseher?', tr: 'Televizyon nerede?' },
-            { speaker: 'B', de: 'Im Wohnzimmer, neben dem Sofa.', tr: 'Oturma odasında, kanepenin yanında.' },
-            { speaker: 'A', de: 'Und wo ist der Kühlschrank?', tr: 'Buzdolabı nerede?' },
-            { speaker: 'B', de: 'Natürlich in der Küche!', tr: 'Tabii ki mutfakta!' },
+            { speaker: 'Lorenz', de: 'Wo ist der Fernseher?', tr: 'Televizyon nerede?' },
+            { speaker: 'Gundula', de: 'Im Wohnzimmer, neben dem Sofa.', tr: 'Oturma odasında, kanepenin yanında.' },
+            { speaker: 'Lorenz', de: 'Und wo ist der Kühlschrank?', tr: 'Buzdolabı nerede?' },
+            { speaker: 'Gundula', de: 'Natürlich in der Küche!', tr: 'Tabii ki mutfakta!' },
           ],
         },
         {
