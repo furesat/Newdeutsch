@@ -18,5 +18,5 @@ vfy:
   r: pass
 - c: "npm run build"
   r: pass
-next: ["Explain It RoundBars not yet visually verified (needs mic flow)", "V2: Öğren/Curriculum photo tiles + lesson list thumbnails using public/images/learning-generated/*.avif (448px, thumbnails only)", "V3: Sprechen orb, vocab card photos, success/medal screen, onboarding splash photo (familie-lesen / markt-gasse)", "device test per docs/IOS_APP.md"]
+next: ["Explain It RoundBars not yet visually verified (needs mic flow)", "user: Xcode re-run for new app icon/splash", "lesson list thumbnails in ModuleDetail; C1 thumbnails need reviewed topic mapping", "V3: Sprechen orb, vocab card photos, success/medal screen, onboarding splash photo (familie-lesen / markt-gasse)", "device test per docs/IOS_APP.md"]
 avoid: ["do not use public/images/learning-generated/03-lernen-motivation.avif (lone woman; user request)", "no precaching of photos (size)", "keep classic look untouched (html.cam only)", "never Sie in Speaking Lab content"]
