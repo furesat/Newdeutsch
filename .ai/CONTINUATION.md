@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "new logo/icons + A1 Müfredat topic thumbnails; line-art across screens"
+last: "Music section (Cam): vinyl covers, wave hero, next-song card, animated player"
 chg:
 - f: src/features/native/NativeHome.tsx
   a: edit

@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
+import { SongCover } from '@/components/ui/SongCover';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -129,13 +130,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
 
       <div className="px-4 pt-4">
         <div className={cn('flex items-center gap-3 rounded-2xl bg-gradient-to-br p-4', song.gradient)}>
-          <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-bg/30 text-4xl" aria-hidden>
-            {song.coverImage ? (
-              <img src={song.coverImage} alt="" className="h-full w-full rounded-2xl object-cover" />
-            ) : (
-              song.emoji
-            )}
-          </div>
+          <SongCover songKey={song.id} title={song.title} coverImage={song.coverImage} spinning={state.playing} className="h-16 w-16" />
           <div className="flex flex-wrap gap-1.5">
             {song.themes.map((t) => (
               <Chip key={t} className="bg-bg/40 text-text">{t}</Chip>
@@ -1072,6 +1067,13 @@ function PlayerBar({
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md border-t border-border bg-surface/95 px-4 pb-3 pt-2 backdrop-blur safe-bottom sm:max-w-lg">
       <div className="flex items-center gap-2 text-[10px] font-semibold tabular-nums text-muted">
+        {state.playing && (
+          <span className="eq-bars flex h-3 items-end gap-[2px]" aria-hidden>
+            {[0.6, 1, 0.45, 0.8].map((h, i) => (
+              <span key={i} className="w-[2px] rounded-full bg-primary" style={{ height: `${h * 100}%`, animationDelay: `${i * 120}ms` }} />
+            ))}
+          </span>
+        )}
         <span>{fmtTime(state.currentTime)}</span>
         <input
           type="range"
@@ -1081,7 +1083,7 @@ function PlayerBar({
           value={Math.min(state.currentTime, state.duration || 0)}
           onChange={(e) => controls.seek(Number(e.target.value))}
           aria-label="Şarkıda ilerle"
-          className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-surface-2 accent-primary"
+          className="player-range h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-surface-2 accent-primary"
         />
         <span>{fmtTime(state.duration)}</span>
       </div>
@@ -1094,7 +1096,7 @@ function PlayerBar({
               onClick={() => controls.setRate(r)}
               className={cn(
                 'rounded-md px-1.5 py-1 text-[11px] font-bold',
-                state.rate === r ? 'bg-primary text-primary-fg' : 'bg-surface-2 text-muted',
+                state.rate === r ? 'rate-active bg-primary text-primary-fg' : 'bg-surface-2 text-muted',
               )}
             >
               {r}×
@@ -1105,7 +1107,7 @@ function PlayerBar({
         <button
           onClick={controls.toggle}
           aria-label={state.playing ? 'Duraklat' : 'Oynat'}
-          className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-fg shadow-soft active:scale-95"
+          className="player-play grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-fg shadow-soft active:scale-95"
         >
           {state.playing ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" className="ml-0.5" />}
         </button>

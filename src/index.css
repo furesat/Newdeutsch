@@ -701,3 +701,51 @@ html.cam.reduce-motion .cal-cell { animation: none; }
 .module-thumb-locked img {
   filter: grayscale(0.7) brightness(0.8);
 }
+
+/* ── Müzik (Cam) ── */
+.music-hero-img {
+  filter: blur(6px) saturate(1.2) brightness(0.7);
+  transform: scale(1.12);
+}
+.music-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 12, 31, 0.1), rgba(13, 12, 31, 0.55));
+}
+.music-hero > :not(img) { z-index: 1; }
+.music-hero [role='progressbar'] > div,
+html.cam .music-hero [role='progressbar'] > div {
+  background-image: linear-gradient(90deg, #e9719a, #c9a4f7, #7c9cf2);
+}
+.music-wave-a { animation: wave-flow 6s linear infinite; }
+.music-wave-b { animation: wave-flow 9s linear infinite reverse; }
+@keyframes wave-flow {
+  from { transform: translateX(0); }
+  to { transform: translateX(-200px); }
+}
+.vinyl { transform-box: fill-box; transform-origin: center; }
+.vinyl-spin { animation: vinyl-spin 7s linear infinite; }
+@keyframes vinyl-spin {
+  to { transform: rotate(360deg); }
+}
+.eq-bars > span {
+  animation: wave-bounce 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-wave-a, .music-wave-b, .vinyl-spin, .eq-bars > span { animation: none; }
+}
+.reduce-motion :is(.music-wave-a, .music-wave-b, .vinyl-spin, .eq-bars > span) { animation: none; }
+html.cam .player-play {
+  background-image: linear-gradient(120deg, #e9719a, #a77be8 60%, #7c8ff0);
+  color: #fff;
+  box-shadow: 0 8px 22px -8px rgba(167, 123, 232, 0.8);
+}
+html.cam .eq-bars > span { background-color: #c9a4f7; }
+html.cam .player-range { accent-color: #b384f0; }
+html.cam .rate-active {
+  background-image: linear-gradient(120deg, #e9719a, #a77be8);
+  color: #fff;
+}

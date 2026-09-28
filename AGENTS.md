@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Music comes alive (Cam)
+
+chg:
+- f: src/components/ui/SongCover.tsx
+  a: add
+  n: neon line-art vinyl cover (stable dusk tone per song, first letter) replaces emoji covers everywhere; real coverImage still wins; spins while playing
+- f: src/pages/Music.tsx, src/pages/SongStudy.tsx, src/index.css
+  a: edit
+  n: Cam /music — blurred music photo hero with done/total songs + glowing bar + flowing neon waves, "Sıradaki şarkı" card (spinning vinyl, dusk play), glass level pills, glass song rows with done badge; song page: spinning cover, EQ bars while playing, dusk play/rate/seek; classic list only swaps emoji for SongCover
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (256)
+- c: Chromium 390px /music, /music/tage-wie-diese
+  r: pass (no page errors)
+
 ## 2026-09-28 — New logo + Müfredat topic photos
 
 chg:
