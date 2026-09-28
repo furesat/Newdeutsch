@@ -125,7 +125,7 @@ vfy:
 chg:
 - f: public/images/scenes/tag-*.webp, src/lib/{scenes,useIsDark}.ts, src/features/native/NativeHome.tsx
   a: add
-  n: 10 user-supplied daytime photos; scene(key, dark) picks day variant in light theme (home = lake village day, goal = A1→C1 stairs, lesson = desk, speak = mic day, journey = station), dusk otherwise; useIsDark watches html.dark; module heroes m00 signposts, m03 family notebook, m04 planner, m06 market basket, m08 tram city, m13 station
+  n: 10 user-supplied daytime photos; scene(key, dark) picks day variant in light theme (home = lake village day, goal = A1→C1 stairs, lesson = desk, speak = mic day, journey = station), dusk otherwise; useIsDark watches html.dark; module heroes m00 signposts, m01 people notebook, m03 family, m04 breakfast, m05 restaurant terrace, m06 market basket, m08 tram city, m10 school, m12 sunny lake, m13 station, m14 planner+badge (m02, m07, m09, m11 still topic thumbs); hero blurred background fixed (was collapsed by class order) + tint for light theme
 - f: src/pages/{ModuleDetail,Curriculum}.tsx, src/i18n/*, src/index.css
   a: edit
   n: moduleHero(): hi-res heroes for m06 (market basket), m08 (signposts), m13 (station), else topic thumb; Cam curriculum banner (A1→C1 stairs) + curriculum header strings in tr/de/en

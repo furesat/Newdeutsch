@@ -58,11 +58,16 @@ export function moduleThumb(moduleId: string): string | undefined {
 /** Yüksek çözünürlüklü modül başlık görselleri (varsa); yoksa küçük konu görseli. */
 const MODULE_HERO: Record<string, string> = {
   m00: `${base}tag-wegweiser.webp`,
-  m03: `${base}tag-familie-heft.webp`,
-  m04: `${base}tag-planer.webp`,
+  m01: `${base}tag-familie-heft.webp`,
+  m03: `${base}tag-familie.webp`,
+  m04: `${base}tag-fruehstueck.webp`,
+  m05: `${base}tag-restaurant.webp`,
   m06: `${base}tag-markt-korb.webp`,
   m08: `${base}tag-stadt-tram.webp`,
+  m10: `${base}tag-schule.webp`,
+  m12: `${base}tag-sonne-see.webp`,
   m13: `${base}tag-bahnhof.webp`,
+  m14: `${base}tag-planer.webp`,
 };
 
 export function moduleHero(moduleId: string): string | undefined {

@@ -241,7 +241,12 @@ function CamModule({
       </button>
 
       <section className="module-hero relative overflow-hidden rounded-[30px] text-white">
-        {thumb && <SceneImage src={thumb} eager className="absolute inset-0" imgClassName="module-hero-img" />}
+        {thumb && (
+          <div className="absolute inset-0" aria-hidden>
+            <SceneImage src={thumb} eager className="h-full w-full" imgClassName="module-hero-img" />
+            <span className="absolute inset-0 bg-gradient-to-br from-[#0d0c1f]/25 via-[#0d0c1f]/35 to-[#0d0c1f]/55" />
+          </div>
+        )}
         <div className="relative z-[1] flex gap-4 p-5">
           {thumb && <SceneImage src={thumb} eager className="h-24 w-24 shrink-0 rounded-[22px] ring-1 ring-white/25" />}
           <div className="min-w-0">

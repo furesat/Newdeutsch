@@ -801,6 +801,7 @@ html.cam .rate-active {
 /* ── Modül sayfası (Cam) ── */
 .module-hero { background: linear-gradient(160deg, #2a2350, #5b3f7a 55%, #c9738f); }
 .module-hero-img { filter: blur(14px) saturate(1.2) brightness(0.55); transform: scale(1.2); }
+html:not(.dark) .module-hero-img { filter: blur(12px) saturate(1.15) brightness(0.8); }
 .lesson-step { position: relative; }
 .lesson-step:not(:last-child)::after {
   content: '';
@@ -967,3 +968,4 @@ html.cam .grammar-table tbody tr:nth-child(even) { background-color: rgb(var(--t
 .photo-tile-static > :not(img) { z-index: 1; }
 /* Aydınlık fotoğraf üstünde yazı okunaklığı. */
 .hero-scene :is(p, h1, span) { text-shadow: 0 1px 12px rgba(13, 12, 31, 0.45); }
+.module-hero :is(h1, p) { text-shadow: 0 1px 10px rgba(13, 12, 31, 0.4); }
