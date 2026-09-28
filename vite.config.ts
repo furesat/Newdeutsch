@@ -69,6 +69,17 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt,md}'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
+        // Sahne fotoğrafları önceden indirilmez; ilk görüntülenişte önbelleğe alınır (çevrimdışı da görünür).
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/images/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'dw-images',
+              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 60 },
+            },
+          },
+        ],
       },
     }),
   ],

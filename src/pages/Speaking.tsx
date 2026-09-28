@@ -88,16 +88,16 @@ export default function Speaking() {
     return <SpeakerEarSession header={<SubHeader title="Konuşmacı kulağı" onBack={back} />} onDone={saveAndBack} />;
 
   const modules: { mode: Mode; icon: typeof Phone; title: string; desc: string; tint: string }[] = [
-    { mode: 'live', icon: Phone, title: 'Gespräch Live', desc: copy.liveDesc.tr, tint: '#34C3B0' },
+    { mode: 'live', icon: Phone, title: 'Gespräch Live', desc: copy.liveDesc.tr, tint: '#6CC4B8' },
     { mode: 'reflex', icon: Zap, title: 'Reflex', desc: 'Durum ya da konuşma işlevi gör, 3 saniye içinde başla. Tepki süren ölçülür.', tint: '#9D8CFF' },
-    { mode: 'interrupt', icon: MessageSquareWarning, title: 'Söz kesme', desc: 'Sen anlatırken misafir araya girer; ne kadar hızlı toparladığın ölçülür.', tint: '#FF5A5F' },
-    { mode: 'explain', icon: Presentation, title: 'Explain It', desc: "Karmaşık bir olayı 120 → 90 → 60 sn'de anlat; akıcılığın ölçülür, kendini dinlersin.", tint: '#FFB547' },
+    { mode: 'interrupt', icon: MessageSquareWarning, title: 'Söz kesme', desc: 'Sen anlatırken misafir araya girer; ne kadar hızlı toparladığın ölçülür.', tint: '#F2789A' },
+    { mode: 'explain', icon: Presentation, title: 'Explain It', desc: "Karmaşık bir olayı 120 → 90 → 60 sn'de anlat; akıcılığın ölçülür, kendini dinlersin.", tint: '#F4A97A' },
     { mode: 'shadow', icon: AudioLines, title: 'Shadow & Rebuild', desc: 'Dinle, konuşmacıyla birlikte tekrar et, sonra aynı fikri kendi cümlelerinle kur.', tint: '#5AC8FA' },
     { mode: 'noise', icon: Headphones, title: 'Lobby Noise', desc: 'Resepsiyon uğultusunda misafiri anla. Gürültü seviyene göre ayarlanır.', tint: '#7C8CFF' },
-    { mode: 'chunks', icon: Repeat, title: 'Kalıp tekrarı', desc: 'Durumu gör, Almanca kalıbı sesli söyle, kontrol et.', tint: '#34C3B0' },
+    { mode: 'chunks', icon: Repeat, title: 'Kalıp tekrarı', desc: 'Durumu gör, Almanca kalıbı sesli söyle, kontrol et.', tint: '#6CC4B8' },
     { mode: 'blitz', icon: Timer, title: 'Blitz', desc: `${BLITZ_ROUND_SIZE} cümle · her biri ${BLITZ_SECONDS} saniye. Düşünmeden konuşma alıştırması.`, tint: '#FF8A5B' },
-    { mode: 'speakers', icon: Ear, title: 'Konuşmacı kulağı', desc: 'Aynı misafir cümlesi farklı seslerden (Avusturya, Almanya, İsviçre), farklı hız ve seviyede.', tint: '#FF5A5F' },
-    { mode: 'dialect', icon: Ear, title: 'Salzburg kulağı', desc: `${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`, tint: '#FFB547' },
+    { mode: 'speakers', icon: Ear, title: 'Konuşmacı kulağı', desc: 'Aynı misafir cümlesi farklı seslerden (Avusturya, Almanya, İsviçre), farklı hız ve seviyede.', tint: '#F2789A' },
+    { mode: 'dialect', icon: Ear, title: 'Salzburg kulağı', desc: `${DIALECT_ITEMS.length} Avusturya/lehçe ifadesi — sadece anlamak için.`, tint: '#F4A97A' },
   ];
   const scrollToModules = () => document.getElementById('lab-modules')?.scrollIntoView({ behavior: 'smooth' });
 
@@ -109,14 +109,14 @@ export default function Speaking() {
         <NativeLabHero durations={DURATIONS} planning={planning} onStart={(m) => void startSession(m)} onFree={scrollToModules} />
         <div className="grid grid-cols-2 gap-3">
           <button type="button" onClick={() => setMode('calm')} className="glass flex min-h-[104px] flex-col justify-between rounded-[24px] p-4 text-left">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FFB547]" aria-hidden />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F4A97A]" aria-hidden />
             <span>
               <span className="block text-[16px] font-semibold leading-tight">{copy.title.tr}</span>
               <span className="block text-[12px] text-muted">{copy.start.tr}</span>
             </span>
           </button>
           <button type="button" onClick={() => setMode('replay')} className="glass flex min-h-[104px] flex-col justify-between rounded-[24px] p-4 text-left">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5A5F]" aria-hidden />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F2789A]" aria-hidden />
             <span>
               <span className="block text-[16px] font-semibold leading-tight">Bugün takıldım</span>
               <span className="block text-[12px] text-muted">İşteki anı kalıba çevir</span>

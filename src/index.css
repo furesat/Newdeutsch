@@ -202,7 +202,7 @@ html.cam.dark {
   --border: 58 64 92;
 }
 html.cam.dark body {
-  background-color: #0a0f1f;
+  background-color: #0d0c1f;
 }
 /* Renkli bulanık zemin (sabit; içerik üstünde kayar). */
 html.cam.dark body::before {
@@ -212,9 +212,9 @@ html.cam.dark body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 10% 6%, rgba(229, 72, 77, 0.5), transparent 42%),
-    radial-gradient(circle at 95% 32%, rgba(52, 195, 176, 0.38), transparent 40%),
-    radial-gradient(circle at 25% 88%, rgba(124, 92, 255, 0.4), transparent 45%);
+    radial-gradient(circle at 10% 6%, rgba(242, 120, 154, 0.34), transparent 46%),
+    radial-gradient(circle at 95% 32%, rgba(124, 156, 242, 0.3), transparent 44%),
+    radial-gradient(circle at 25% 88%, rgba(179, 132, 240, 0.32), transparent 48%);
 }
 html.cam.dark .app-root {
   background-color: transparent;
@@ -328,9 +328,9 @@ html.cam:not(.dark) body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 8% 4%, rgba(255, 90, 95, 0.22), transparent 40%),
-    radial-gradient(circle at 96% 30%, rgba(52, 195, 176, 0.2), transparent 40%),
-    radial-gradient(circle at 20% 90%, rgba(124, 92, 255, 0.18), transparent 45%);
+    radial-gradient(circle at 8% 4%, rgba(242, 120, 154, 0.2), transparent 44%),
+    radial-gradient(circle at 96% 30%, rgba(124, 156, 242, 0.18), transparent 44%),
+    radial-gradient(circle at 20% 90%, rgba(179, 132, 240, 0.18), transparent 48%);
 }
 html.cam:not(.dark) .app-root {
   background-color: transparent;
@@ -522,7 +522,7 @@ html.cam.reduce-motion .flame {
 
 /* DACH simgeleri: neon parıltı + Cam'da çizilerek belirme. */
 .landmark-glow {
-  filter: drop-shadow(0 0 5px rgba(255, 90, 95, 0.35)) drop-shadow(0 0 9px rgba(52, 195, 176, 0.25));
+  filter: drop-shadow(0 0 5px rgba(242, 120, 154, 0.3)) drop-shadow(0 0 9px rgba(124, 156, 242, 0.22));
 }
 html:not(.dark) .landmark-glow {
   filter: drop-shadow(0 1px 3px rgba(16, 24, 40, 0.12));
@@ -539,3 +539,74 @@ html.cam .landmark :is(path, rect, circle) {
   html.cam .landmark :is(path, rect, circle) { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
 }
 html.cam.reduce-motion .landmark :is(path, rect, circle) { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+
+/* ── Sahne görselleri + yumuşak akşam gradyanı (Cam ana sayfa, alt çubuk) ── */
+.scene {
+  background: linear-gradient(160deg, #2a2350 0%, #5b3f7a 45%, #c9738f 100%);
+}
+/* Fotoğraf üstündeki yazı her temada okunur: alttan koyulaşan yumuşak perde. */
+.hero-scene::after,
+.photo-tile .scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 12, 31, 0) 30%, rgba(13, 12, 31, 0.35) 60%, rgba(13, 12, 31, 0.78) 100%);
+}
+.hero-scene > :not(img),
+.photo-tile .scene > :not(img) {
+  z-index: 1;
+}
+/* Hedef kartındaki patika görseli sola doğru kartın içine erir. */
+.goal-scene {
+  background: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0.8) 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0.8) 100%);
+  opacity: 0.55;
+}
+html:not(.dark) .goal-scene {
+  opacity: 0.3;
+}
+.hero-chip {
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.dusk-text {
+  background: linear-gradient(90deg, #f7a1bb, #c9a4f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dusk-cta {
+  background-image: linear-gradient(100deg, #e9719a 0%, #a77be8 60%, #7c8ff0 100%);
+  box-shadow: 0 10px 26px -12px rgba(167, 123, 232, 0.7);
+}
+.tab-mic {
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08), 0 10px 30px -6px rgba(233, 113, 154, 0.65);
+  transition: transform 160ms ease;
+}
+.tab-mic:active { transform: scale(0.94); }
+.tab-mic[aria-current='page'] {
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.16), 0 10px 34px -4px rgba(167, 123, 232, 0.85);
+}
+.photo-tile .scene img {
+  transition: transform 900ms cubic-bezier(0.25, 0.1, 0.25, 1), opacity 700ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .photo-tile:hover .scene img { transform: scale(1.04); }
+}
+.photo-tile:active .scene img { transform: scale(1.02); }
+@keyframes wave-bounce {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+html.cam .wave > span {
+  animation: wave-bounce 1.3s ease-in-out infinite;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cam .wave > span { animation: none; }
+}
+html.cam.reduce-motion .wave > span { animation: none; }

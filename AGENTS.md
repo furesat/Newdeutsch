@@ -120,6 +120,25 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Photo home V1 (Alpine dusk scenes, soft palette)
+
+chg:
+- f: public/images/scenes/*.webp, src/lib/scenes.ts, src/components/ui/SceneImage.tsx, vite.config.ts
+  a: add
+  n: 9 user-supplied scene photos (webp ≤1400w, ~1 MB total, not precached; runtime CacheFirst `dw-images`); SceneImage fades in, dusk-gradient fallback on error
+- f: src/features/native/NativeHome.tsx, src/components/ui/BrandMark.tsx, src/components/Layout.tsx, src/index.css
+  a: edit
+  n: Cam home per mockup — brand header, photo hero (greeting + first name, streak chip), goal card (rings + rows + gradient CTA with wave), photo tiles, line of the day, quick access, 3 mini tasks, journey card; tab bar raised centre mic; softer page transition
+- f: src/components/ui/{ActivityRings,Landmarks}.tsx, src/pages/{More,Speaking}.tsx
+  a: edit
+  n: softer palette (pink #F2789A · peach #F4A97A · lavender #9A8CF5 / blue #7C9CF2), softer Cam background blobs
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (254)
+- c: Chromium 390px dark/light + 1440px dark
+  r: pass (no page errors)
+n: public/images/learning-generated/*.avif (71, 448px) not wired yet — for thumbnails in next phases
+
 ## 2026-09-27 — Speaking Lab phase 13: calm real-life practice
 
 chg:

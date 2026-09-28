@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { RingValues } from '@/lib/dailyActivity';
 
-export const RING_COLORS = { review: '#FF5A5F', lesson: '#FFB547', speak: '#34C3B0' } as const;
+/** Yumuşak Alp akşamı tonları (pembe · şeftali · lavanta). */
+export const RING_COLORS = { review: '#F2789A', lesson: '#F4A97A', speak: '#9A8CF5' } as const;
 
 /** Apple Fitness tarzı iç içe üç halka (dıştan içe: Tekrar, Ders, Sprechen). Değerler 0–1. */
 export function ActivityRings({ values, size = 124, label }: { values: RingValues; size?: number; label: string }) {
@@ -36,7 +37,7 @@ export function ActivityRings({ values, size = 124, label }: { values: RingValue
               strokeDasharray={c}
               strokeDashoffset={filled ? c * (1 - r.v) : c}
               transform={`rotate(-90 ${size / 2} ${size / 2})`}
-              style={{ transition: `stroke-dashoffset 1100ms cubic-bezier(.2,.8,.2,1) ${i * 120}ms` }}
+              style={{ transition: `stroke-dashoffset 1400ms cubic-bezier(.25,.1,.25,1) ${i * 120}ms` }}
             />
           </g>
         );

@@ -49,6 +49,20 @@ function NativeTabBar({ pathname }: { pathname: string }) {
       <ul className="grid h-16 grid-cols-5 items-center px-1.5">
         {NATIVE_TABS.map((t) => {
           const active = t.match(pathname);
+          if (t.to === '/sprechen')
+            return (
+              <li key={t.to} className="relative flex justify-center">
+                <Link
+                  to={t.to}
+                  onClick={() => haptic('medium')}
+                  aria-current={active ? 'page' : undefined}
+                  aria-label={t.label}
+                  className="tab-mic dusk-cta -mt-7 grid h-[60px] w-[60px] place-items-center rounded-full text-white"
+                >
+                  <t.icon size={26} strokeWidth={2.2} aria-hidden />
+                </Link>
+              </li>
+            );
           return (
             <li key={t.to} className="relative">
               <Link
@@ -64,7 +78,7 @@ function NativeTabBar({ pathname }: { pathname: string }) {
                 {t.label}
               </Link>
               {t.to === '/review' && due > 0 && (
-                <span className="pointer-events-none absolute left-1/2 top-0.5 ml-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#FF5A5F] px-1 text-[11px] font-bold text-white">
+                <span className="pointer-events-none absolute left-1/2 top-0.5 ml-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#F2789A] px-1 text-[11px] font-bold text-white">
                   {due > 99 ? '99+' : due}
                 </span>
               )}
@@ -278,9 +292,9 @@ export function Layout({ children }: { children: ReactNode }) {
               // Cam (uygulama + mobil web): sayfa değişince hafif yukarı kayarak belirme (azaltılmış harekette kapalı).
               <motion.div
                 key={pathname}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+                transition={{ duration: 0.38, ease: [0.25, 0.1, 0.25, 1] }}
               >
                 {children}
               </motion.div>

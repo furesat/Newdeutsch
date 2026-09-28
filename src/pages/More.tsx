@@ -10,12 +10,12 @@ export default function More() {
     {
       title: 'Öğren',
       items: [
-        { to: '/music', label: 'Müzik ile Almanca', icon: Music, tint: '#FF5A5F' },
+        { to: '/music', label: 'Müzik ile Almanca', icon: Music, tint: '#F2789A' },
         level === 'C1'
           ? { to: '/c1', label: 'C1 Müfredatı', icon: GraduationCap, tint: '#7C8CFF' }
           : { to: '/exam', label: 'Sınav Provası', icon: GraduationCap, tint: '#7C8CFF' },
-        { to: '/vocabulary', label: 'Kelime Haznesi', icon: BookOpenCheck, tint: '#34C3B0' },
-        { to: '/dictionary', label: 'Sözlük', icon: BookOpen, tint: '#FFB547' },
+        { to: '/vocabulary', label: 'Kelime Haznesi', icon: BookOpenCheck, tint: '#6CC4B8' },
+        { to: '/dictionary', label: 'Sözlük', icon: BookOpen, tint: '#F4A97A' },
         { to: '/grammar', label: 'Dil Bilgisi', icon: Languages, tint: '#5AC8FA' },
       ],
     },

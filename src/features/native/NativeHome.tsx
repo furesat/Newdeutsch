@@ -1,15 +1,31 @@
-// iOS uygulamasının "Bugün" ekranı (Cam tasarımı + Fitness halkaları). Web Dashboard'u değişmez.
+// Cam "Bugün" ekranı: Alp akşamı sahneleri + Fitness halkaları. Klasik web Dashboard'u değişmez.
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpen, Flame, Mic } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  ChevronRight,
+  Flame,
+  GraduationCap,
+  Layers,
+  Mic,
+  Music,
+  Search,
+  Settings as SettingsIcon,
+} from 'lucide-react';
 import { ActivityRings, RING_COLORS } from '@/components/ui/ActivityRings';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { BrandMark } from '@/components/ui/BrandMark';
+import { DachSkyline } from '@/components/ui/Landmarks';
 import { getAttemptsSince } from '@/lib/db';
 import { ringValues, todayCounts, SPEAK_GOAL_MIN, LESSON_GOAL } from '@/lib/dailyActivity';
+import { SCENES } from '@/lib/scenes';
+import { cn } from '@/lib/utils';
 import { useStore } from '@/store/useStore';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
-import { DachSkyline } from '@/components/ui/Landmarks';
 
 export interface NativeHomeProps {
   dueCount: number; // -1 = yükleniyor
@@ -29,18 +45,44 @@ function startOfToday(): number {
   return d.getTime();
 }
 
+const QUICK = [
+  { to: '/curriculum', label: 'Dersler', icon: BookOpen, tint: '#F2789A' },
+  { to: '/review', label: 'Tekrar', icon: Layers, tint: '#B384F0' },
+  { to: '/sprechen', label: 'Sprechen', icon: Mic, tint: '#7C9CF2' },
+  { to: '/music', label: 'Müzik', icon: Music, tint: '#F4A97A' },
+  { to: '/dictionary', label: 'Sözlük', icon: Search, tint: '#6CC4B8' },
+  { to: '/exam', label: 'Sınav', icon: GraduationCap, tint: '#E59BC8' },
+];
+
+/** CTA'daki küçük ses dalgası (dekoratif). */
+function Wave() {
+  return (
+    <span className="wave flex h-5 items-center gap-[3px]" aria-hidden>
+      {[0.5, 0.9, 0.6, 1, 0.7, 0.4].map((h, i) => (
+        <span key={i} className="w-[3px] rounded-full bg-white/80" style={{ height: `${h * 100}%`, animationDelay: `${i * 110}ms` }} />
+      ))}
+    </span>
+  );
+}
+
 export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const progress = useStore((s) => s.progress);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const level = useStore((s) => s.settings.level);
+  const profiles = useStore((s) => s.settings.profiles);
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const speakMs = useLiveQuery(
     async () => (await getAttemptsSince(startOfToday())).reduce((sum, a) => sum + (a.durationMs || 0), 0),
     [activeProfileId],
     0,
   );
 
+  const profile = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
+  const firstName = profile?.name.trim().split(/\s+/)[0] ?? '';
   const now = new Date();
+  const hello = greeting(now.getHours());
   const { reviews, lessons } = todayCounts(progress.today, now);
+  const loading = dueCount === -1;
   const due = Math.max(0, dueCount);
   const speakMin = speakMs / 60_000;
   const rings = ringValues({ reviews, due, lessons, speakMin });
@@ -55,78 +97,195 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
           ? { to: next.to, label: 'Derse devam et' }
           : { to: '/curriculum', label: 'Müfredata göz at' };
 
-  const legend = [
-    { label: 'Tekrar', color: RING_COLORS.review, value: dueCount === -1 ? '…' : due + reviews === 0 ? 'Kart yok' : `${reviews} / ${reviews + due} kart` },
-    { label: 'Ders', color: RING_COLORS.lesson, value: `${Math.min(lessons, LESSON_GOAL)} / ${LESSON_GOAL}` },
-    { label: 'Sprechen', color: RING_COLORS.speak, value: `${Math.floor(speakMin)} / ${SPEAK_GOAL_MIN} dk` },
+  const rows = [
+    {
+      to: '/review',
+      label: 'Tekrar',
+      icon: Layers,
+      color: RING_COLORS.review,
+      value: loading ? '…' : due + reviews === 0 ? 'Kart yok' : `${reviews} / ${reviews + due} kart`,
+    },
+    { to: next?.to ?? '/curriculum', label: 'Ders', icon: BookOpen, color: RING_COLORS.lesson, value: `${Math.min(lessons, LESSON_GOAL)} / ${LESSON_GOAL}` },
+    { to: '/sprechen', label: 'Sprechen', icon: Mic, color: RING_COLORS.speak, value: `${Math.floor(speakMin)} / ${SPEAK_GOAL_MIN} dk` },
   ];
 
+  const tasks = [
+    { label: `${SPEAK_GOAL_MIN} dakika konuş`, done: speakMin >= SPEAK_GOAL_MIN, to: '/sprechen' },
+    { label: `${LESSON_GOAL} ders tamamla`, done: lessons >= LESSON_GOAL, to: next?.to ?? '/curriculum' },
+    { label: 'Vadesi gelen kartları bitir', done: !loading && due === 0, to: '/review' },
+  ];
+  const doneCount = tasks.filter((t) => t.done).length;
+
   return (
-    <div className="space-y-4 px-5 pb-6 pt-6 lg:mx-auto lg:max-w-2xl">
-      <CompactTitleBar title={greeting(now.getHours())} targetRef={titleRef} />
-      <header className="flex items-center justify-between">
-        <div>
-          <p className="text-[15px] capitalize text-muted">{date}</p>
-          <h1 ref={titleRef} className="text-[34px] font-bold leading-10 tracking-tight">{greeting(now.getHours())}</h1>
-        </div>
-        <span className="glass flex h-9 items-center gap-1.5 rounded-full px-3 text-[15px] font-semibold" aria-label={`${progress.streakDays} günlük seri`}>
-          <Flame size={15} className="flame text-warn" fill="currentColor" /> {progress.streakDays}
-        </span>
-      </header>
+    <div className="home-v2 space-y-4 px-4 pb-6 pt-4 lg:mx-auto lg:max-w-2xl">
+      <CompactTitleBar title={hello} targetRef={titleRef} />
 
-      <section className="glass rounded-[30px] p-5" aria-label="Bugünün halkaları">
-        <div className="flex items-center gap-5">
-          <ActivityRings
-            values={rings}
-            label={`Tekrar yüzde ${Math.round(rings.review * 100)}, ders yüzde ${Math.round(rings.lesson * 100)}, Sprechen yüzde ${Math.round(rings.speak * 100)}`}
-          />
-          <dl className="flex-1 space-y-2.5">
-            {legend.map((l) => (
-              <div key={l.label}>
-                <dt className="flex items-center gap-1.5 text-[13px] font-semibold text-muted">
-                  <span className="h-2 w-2 rounded-full" style={{ background: l.color }} aria-hidden />
-                  {l.label}
-                </dt>
-                <dd className="text-[17px] font-semibold">{l.value}</dd>
-              </div>
-            ))}
-          </dl>
+      <div className="flex items-center gap-3">
+        <BrandMark size={40} />
+        <div className="min-w-0 flex-1">
+          <p className="text-[17px] font-bold leading-tight">DeutschWeg {level}</p>
+          <p className="truncate text-[13px] text-muted">Sıfırdan Almanca, senin yolunda.</p>
         </div>
-        <Link
-          to={cta.to}
-          className="cta-pill mt-4 flex h-[50px] items-center justify-center rounded-full text-[17px] font-bold"
-        >
-          {cta.label}
-        </Link>
-      </section>
-
-      <div className="grid grid-cols-2 gap-3">
-        <Link to={next?.to ?? '/curriculum'} className="glass flex min-h-[112px] flex-col justify-between rounded-[26px] p-4">
-          <BookOpen size={24} aria-hidden />
-          <span>
-            <span className="block text-[13px] text-muted">{next ? 'Devam et' : 'Müfredat'}</span>
-            <span className="line-clamp-2 block text-[17px] font-semibold leading-tight">{next?.title ?? 'Tüm dersler bitti'}</span>
-          </span>
-        </Link>
-        <Link to="/sprechen" className="glass flex min-h-[112px] flex-col justify-between rounded-[26px] p-4">
-          <Mic size={24} aria-hidden />
-          <span>
-            <span className="block text-[13px] text-muted">Sprechen</span>
-            <span className="block text-[17px] font-semibold leading-tight">5 / 15 / 30 dk</span>
-          </span>
+        <Link to="/settings" aria-label="Ayarlar" className="glass grid h-10 w-10 place-items-center rounded-full">
+          <SettingsIcon size={19} aria-hidden />
         </Link>
       </div>
 
-      <section className="glass flex items-center gap-3.5 rounded-[26px] p-4">
-        <div className="min-w-0 flex-1">
-          <p className="text-[13px] text-muted">{line.label}</p>
-          <p className="text-[18px] font-semibold leading-snug">{line.de}</p>
-          <p className="text-[14px] text-muted">{line.tr}</p>
+      <SceneImage src={SCENES.home} eager className="hero-scene rounded-[30px]">
+        <div className="relative flex min-h-[300px] flex-col justify-end gap-1 p-5 text-white">
+          <p className="text-[14px] capitalize text-white/80">{date}</p>
+          <h1 ref={titleRef} className="text-[32px] font-bold leading-[1.1] tracking-tight">
+            {hello},
+            {firstName && (
+              <>
+                <br />
+                <span className="dusk-text">{firstName}</span>
+              </>
+            )}
+          </h1>
+          <div className="mt-2 flex items-end justify-between gap-3">
+            <p className="max-w-[60%] text-[14px] leading-snug text-white/85">Küçük adımlar, büyük sonuçlar getirir.</p>
+            <span className="hero-chip flex items-center gap-2 rounded-2xl px-3 py-2" aria-label={`${progress.streakDays} günlük seri`}>
+              <Flame size={18} className="flame text-[#F4A97A]" fill="currentColor" aria-hidden />
+              <span className="leading-tight">
+                <span className="block text-[17px] font-bold">{progress.streakDays}</span>
+                <span className="block text-[11px] text-white/80">Gün serisi</span>
+              </span>
+            </span>
+          </div>
         </div>
-        <SpeakButton text={line.de} size={22} />
+      </SceneImage>
+
+      <section className="glass relative overflow-hidden rounded-[30px] p-5" aria-labelledby="goal-title">
+        <SceneImage src={SCENES.goal} className="goal-scene pointer-events-none absolute inset-y-0 right-0 w-[46%]" />
+        <div className="relative">
+          <h2 id="goal-title" className="text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">
+            Bugünkü hedef
+          </h2>
+          <div className="mt-3 flex items-center gap-4">
+            <ActivityRings
+              values={rings}
+              size={112}
+              label={`Tekrar yüzde ${Math.round(rings.review * 100)}, ders yüzde ${Math.round(rings.lesson * 100)}, Sprechen yüzde ${Math.round(rings.speak * 100)}`}
+            />
+            <ul className="min-w-0 flex-1 space-y-1">
+              {rows.map((r) => (
+                <li key={r.label}>
+                  <Link to={r.to} className="flex items-center gap-2.5 rounded-2xl py-1 pr-1">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: `${r.color}33`, color: r.color }}>
+                      <r.icon size={16} aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1 leading-tight">
+                      <span className="block text-[12px] text-muted">{r.label}</span>
+                      <span className="block truncate text-[15px] font-semibold">{r.value}</span>
+                    </span>
+                    <ChevronRight size={16} className="text-muted" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Link to={cta.to} className="dusk-cta mt-4 flex h-[54px] items-center gap-3 rounded-full pl-5 pr-2 text-[17px] font-bold text-white">
+            <span className="flex-1">{cta.label}</span>
+            <Wave />
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-white/25">
+              <ArrowRight size={19} aria-hidden />
+            </span>
+          </Link>
+        </div>
       </section>
-      <footer className="flex flex-col items-center gap-1 pt-4" aria-label="Berlin, Wien, Zermatt">
-        <DachSkyline className="h-12 w-auto opacity-70" />
+
+      <div className="grid grid-cols-2 gap-3">
+        <Link to={next?.to ?? '/curriculum'} className="photo-tile block rounded-[26px]">
+          <SceneImage src={SCENES.lesson} className="h-[150px] rounded-[26px]">
+            <span className="relative flex h-full flex-col justify-end p-4 text-white">
+              <span className="text-[12px] text-white/80">{next ? 'Devam et' : 'Müfredat'}</span>
+              <span className="line-clamp-2 text-[16px] font-semibold leading-tight">{next?.title ?? 'Tüm dersler bitti'}</span>
+            </span>
+          </SceneImage>
+        </Link>
+        <Link to="/sprechen" className="photo-tile block rounded-[26px]">
+          <SceneImage src={SCENES.speak} className="h-[150px] rounded-[26px]">
+            <span className="relative flex h-full flex-col justify-end p-4 text-white">
+              <span className="text-[12px] text-white/80">Sprechen</span>
+              <span className="text-[16px] font-semibold leading-tight">5 / 15 / 30 dk</span>
+            </span>
+          </SceneImage>
+        </Link>
+      </div>
+
+      <section className="glass flex items-center gap-3.5 rounded-[26px] p-3" aria-label={line.label}>
+        <SceneImage src={SCENES.line} className="h-[84px] w-[84px] shrink-0 rounded-[20px]" />
+        <div className="min-w-0 flex-1">
+          <p className="text-[12px] font-semibold text-muted">{line.label}</p>
+          <p lang="de" className="text-[17px] font-semibold leading-snug">{line.de}</p>
+          <p className="text-[13px] text-muted">{line.tr}</p>
+        </div>
+        <SpeakButton text={line.de} size={20} className="dusk-cta h-11 w-11 text-white hover:bg-transparent" />
+      </section>
+
+      <section aria-labelledby="quick-title">
+        <div className="mb-2 flex items-center justify-between px-1">
+          <h2 id="quick-title" className="text-[17px] font-bold">Hızlı erişim</h2>
+          <Link to="/curriculum" className="flex items-center gap-0.5 text-[14px] font-semibold text-muted">
+            Tüm modüller <ChevronRight size={15} aria-hidden />
+          </Link>
+        </div>
+        <ul className="grid grid-cols-6 gap-2">
+          {QUICK.map((q) => (
+            <li key={q.to}>
+              <Link to={q.to} className="flex flex-col items-center gap-1.5">
+                <span className="glass grid h-12 w-12 place-items-center rounded-2xl" style={{ color: q.tint }}>
+                  <q.icon size={20} aria-hidden />
+                </span>
+                <span className="text-[11px] font-semibold text-muted">{q.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="glass rounded-[26px] p-4" aria-labelledby="tasks-title">
+        <div className="flex items-baseline justify-between">
+          <h2 id="tasks-title" className="text-[17px] font-bold">Bugünkü mini görevler</h2>
+          <span className="text-[13px] text-muted">{doneCount}/3 tamamlandı</span>
+        </div>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-text/10">
+          <div className="dusk-cta h-full rounded-full transition-[width] duration-700" style={{ width: `${(doneCount / 3) * 100}%` }} />
+        </div>
+        <ul className="mt-3 space-y-1">
+          {tasks.map((t) => (
+            <li key={t.label}>
+              <Link to={t.to} className="flex items-center gap-3 rounded-2xl py-1.5">
+                <span
+                  className={cn(
+                    'grid h-6 w-6 shrink-0 place-items-center rounded-full border',
+                    t.done ? 'dusk-cta border-transparent text-white' : 'border-text/25',
+                  )}
+                  aria-hidden
+                >
+                  {t.done && <Check size={14} strokeWidth={3} />}
+                </span>
+                <span className={cn('flex-1 text-[15px]', t.done && 'text-muted line-through')}>{t.label}</span>
+                <span className="sr-only">{t.done ? 'tamamlandı' : 'yapılacak'}</span>
+                <ChevronRight size={16} className="text-muted" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Link to="/curriculum" className="photo-tile block rounded-[26px]">
+        <SceneImage src={SCENES.journey} className="h-[150px] rounded-[26px]">
+          <span className="relative flex h-full flex-col justify-end p-5 text-white">
+            <span className="text-[19px] font-bold leading-tight">Her gün bir adım daha ileri</span>
+            <span className="text-[13px] text-white/80">Yolculuğun devam ediyor →</span>
+          </span>
+        </SceneImage>
+      </Link>
+
+      <footer className="flex flex-col items-center gap-1 pt-2" aria-label="Berlin, Wien, Zermatt">
+        <DachSkyline className="h-10 w-auto opacity-60" />
         <p lang="de" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Berlin · Wien · Zermatt</p>
       </footer>
     </div>

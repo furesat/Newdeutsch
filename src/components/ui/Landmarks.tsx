@@ -1,4 +1,4 @@
-// DACH simgeleri — dijital "neon çizgi" illüstrasyonlar, halka paletiyle (kırmızı → amber → turkuaz).
+// DACH simgeleri — dijital "neon çizgi" illüstrasyonlar, yumuşak akşam paletiyle (pembe → lavanta → mavi).
 // Brandenburg Kapısı (DE), Viyana Riesenrad (AT), Matterhorn (CH). Dekoratif: ekran okuyucudan gizli.
 import { useId } from 'react';
 import { cn } from '@/lib/utils';
@@ -9,9 +9,9 @@ function Gradient({ id }: { id: string }) {
   return (
     <defs>
       <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="90">
-        <stop offset="0" stopColor="#FF5A5F" />
-        <stop offset="0.5" stopColor="#FFB547" />
-        <stop offset="1" stopColor="#34C3B0" />
+        <stop offset="0" stopColor="#F2789A" />
+        <stop offset="0.5" stopColor="#B384F0" />
+        <stop offset="1" stopColor="#7C9CF2" />
       </linearGradient>
     </defs>
   );
@@ -112,9 +112,9 @@ export function DachSkyline({ className }: { className?: string }) {
         {/* userSpaceOnUse grubun yerel koordinatını kullanır: her simge ufuk gradyanının kendi dilimini alır. */}
         {[0, 1, 2].map((k) => (
           <linearGradient key={k} id={`s${id}${k}`} gradientUnits="userSpaceOnUse" x1={-120 * k} y1="0" x2={360 - 120 * k} y2="0">
-            <stop offset="0" stopColor="#FF5A5F" />
-            <stop offset="0.5" stopColor="#FFB547" />
-            <stop offset="1" stopColor="#34C3B0" />
+            <stop offset="0" stopColor="#F2789A" />
+            <stop offset="0.5" stopColor="#B384F0" />
+            <stop offset="1" stopColor="#7C9CF2" />
           </linearGradient>
         ))}
       </defs>

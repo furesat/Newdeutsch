@@ -10,6 +10,7 @@ config:   package.json; tsconfig*.json; vite.config.ts; tailwind.config.ts; post
 api:      api/tts.ts; api/lab-auth.ts + api/lab-feedback.ts + api/lab-replay.ts + api/lab-live-token.ts + api/_lab.ts (access cookie, Gemini feedback/replay, Live ephemeral token, quota); FRAGILE — Azure Speech secrets server-side only, client uses /api/tts fallback path
 content:  src/content/; src/content/speaking/ (reception + function chunks, SPEAKING_CHUNKS, dialect list); src/content/modules/; public/c1/; public/songs/; FRAGILE — typed A1 data, runtime C1 markdown, lyrics/translations stay in public runtime assets
 ui:       src/components/; src/features/speaking/ (Speaking Lab: Reflex, Interrupt, Explain, Shadow, LobbyNoise, WorkReplay, LiveConversation, Diagnostic, AiFeedback, LabPrivacyCard, SpeakerEar, AiAccessCard, drills, SessionPlayer, useTimedRecording); src/components/ui/; src/features/lesson/; src/features/exercise/; src/features/music/
+assets:   public/images/scenes/*.webp (home scene photos, src/lib/scenes.ts + SceneImage); public/images/learning-generated/*.avif (71 thumbnails, 448px, not wired yet)
 pages:    src/pages/; lazy-loaded route pages from src/App.tsx; /sprechen -> src/pages/Speaking.tsx (Sprechtrainer, noindex/personal)
 state:    src/store/useStore.ts; src/lib/db.ts; FRAGILE — hydration, active profile, global settings + profile learning settings/progress persistence
 tests:    src/test/; src/lib/*.test.ts; vitest/jsdom setup in src/test/setup.ts
