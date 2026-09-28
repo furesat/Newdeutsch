@@ -2,12 +2,13 @@
 // Aynı <audio> kontrollerini kullanır; aşağı kaydırınca ya da ⌄ ile kapanır.
 // Görselleştirici sesi analiz ETMEZ: çalarken ritmik animasyon (iOS arka plan sesini bozmamak için Web Audio yok).
 import { useEffect, useRef } from 'react';
+import { useDragControls } from 'framer-motion';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Pause, Play, Repeat, Repeat1, SkipBack, SkipForward } from 'lucide-react';
 import type { Song } from '@/content/songs';
 import type { AudioControls, AudioState } from '@/features/music/useAudioPlayer';
 import { fmtTime } from '@/features/music/useAudioPlayer';
-import { SongCover, toneFor } from '@/components/ui/SongCover';
+import { toneFor } from '@/components/ui/SongCover';
 import { haptic } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
 
@@ -52,10 +53,42 @@ function Visualizer({ playing }: { playing: boolean }) {
     };
   }, [playing]);
   return (
-    <div ref={wrap} className="np-viz flex h-16 items-end justify-center gap-[3px]" aria-hidden>
+    <div ref={wrap} className="np-viz flex h-10 items-center justify-center gap-[3px]" aria-hidden>
       {Array.from({ length: BARS }, (_, i) => (
-        <span key={i} className="h-full w-[5px] origin-bottom rounded-full transition-transform duration-100" />
+        <span key={i} className="h-full w-[3px] origin-center rounded-full transition-transform duration-100" />
       ))}
+    </div>
+  );
+}
+
+/** Albüm kılıfı + çalarken dışarı kayıp dönen plak. Kılıfta gerçek kapak varsa o, yoksa tipografik kapak. */
+function RecordStage({ song, playing }: { song: Song; playing: boolean }) {
+  return (
+    <div className={cn('np-stage relative', playing && 'np-stage-live')}>
+      <div className="np-vinyl" aria-hidden>
+        <div className="np-disc">
+          <div className="np-label">
+            <span className="np-label-title" lang="de">{song.title}</span>
+          </div>
+        </div>
+        <div className="np-sheen" />
+      </div>
+      <div className="np-sleeve" aria-hidden>
+        {song.coverImage ? (
+          <img src={song.coverImage} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        ) : (
+          <>
+            <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full opacity-40" preserveAspectRatio="none">
+              <path d="M-5 78 L20 52 L32 62 L52 30 L68 50 L80 40 L105 70" fill="none" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+              <path d="M-5 90 C 25 82, 60 92, 105 80" fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="0.8" strokeDasharray="0.1 3" strokeLinecap="round" />
+            </svg>
+            <span className="np-sleeve-meta" lang="de">
+              <span className="np-sleeve-title">{song.title}</span>
+              <span className="np-sleeve-artist">{song.artist}</span>
+            </span>
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -77,6 +110,7 @@ export interface NowPlayingProps {
 
 export function NowPlaying({ song, state, controls, line, repeating, onToggleRepeat, onPrev, onNext, onClose, onOpenSong }: NowPlayingProps) {
   const [a, b] = toneFor(song.id);
+  const drag = useDragControls();
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -97,13 +131,15 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
       role="dialog"
       aria-modal="true"
       aria-label={`Şimdi çalıyor: ${song.title}`}
-      className="now-playing fixed inset-0 z-[60] flex flex-col overflow-hidden text-white"
+      className="now-playing fixed inset-x-0 top-0 z-[60] flex h-[100dvh] flex-col overflow-hidden text-white"
       style={{ ['--np-a' as string]: a, ['--np-b' as string]: b }}
       initial={{ y: '100%' }}
       animate={{ y: 0 }}
       exit={{ y: '100%' }}
       transition={{ type: 'spring', damping: 32, stiffness: 280 }}
       drag="y"
+      dragControls={drag}
+      dragListener={false}
       dragConstraints={{ top: 0, bottom: 0 }}
       dragElastic={{ top: 0, bottom: 0.6 }}
       onDragEnd={(_, info) => {
@@ -111,23 +147,24 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
       }}
     >
       <div className="np-backdrop pointer-events-none absolute inset-0" aria-hidden />
-      <div className="relative mx-auto flex w-full max-w-md flex-1 flex-col px-6 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-[calc(env(safe-area-inset-top,0px)+10px)]">
-        <div className="flex items-center justify-between">
+      <div className="np-scroll relative mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-[calc(env(safe-area-inset-bottom,0px)+16px)] pt-[calc(env(safe-area-inset-top,0px)+8px)]">
+        <div className="flex touch-none items-center justify-between pb-1" onPointerDown={(e) => drag.start(e)}>
           <button type="button" onClick={onClose} aria-label="Kapat" className="grid h-10 w-10 place-items-center rounded-full bg-white/10">
             <ChevronDown size={24} aria-hidden />
           </button>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70">Şimdi çalıyor</p>
+          <span className="flex flex-col items-center gap-1">
+            <span className="h-1 w-9 rounded-full bg-white/30" aria-hidden />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">Şimdi çalıyor</span>
+          </span>
           <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold">{song.level}</span>
         </div>
 
-        <div className="flex flex-1 flex-col items-center justify-center gap-5 py-4">
-          <div className={cn('np-cover-glow relative rounded-[36px]', state.playing && 'np-cover-live')}>
-            <SongCover songKey={song.id} title={song.title} coverImage={song.coverImage} spinning={state.playing} className="h-[min(68vw,300px)] w-[min(68vw,300px)] rounded-[36px]" />
-          </div>
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 py-3">
+          <RecordStage song={song} playing={state.playing} />
           <Visualizer playing={state.playing} />
         </div>
 
-        <div className="min-h-[92px]" aria-live="polite">
+        <div className="min-h-[84px]" aria-live="polite">
           <AnimatePresence mode="wait">
             {line && (
               <motion.div
@@ -137,7 +174,7 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
                 exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
                 transition={{ duration: 0.35 }}
               >
-                <p lang="de" className="text-[22px] font-bold leading-snug">{line.de}</p>
+                <p lang="de" className="text-[20px] font-bold leading-snug">{line.de}</p>
                 {line.tr && <p className="mt-0.5 text-[15px] text-white/75">{line.tr}</p>}
                 {line.next && <p lang="de" className="mt-2 truncate text-[14px] text-white/40">{line.next}</p>}
               </motion.div>

@@ -120,6 +120,18 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Şimdi Çalıyor: fits Safari viewport, vinyl + sleeve
+
+chg:
+- f: src/features/music/NowPlaying.tsx, src/index.css
+  a: fix
+  n: height 100dvh (Safari toolbar no longer hides controls), body scrolls (overflow-y-auto), drag-to-close only from header handle (useDragControls); record stage = song-tone album sleeve (typographic cover, lang=de) + grooved vinyl that slides out and spins while playing with static sheen; mirrored slim visualizer; sizes from min(60vw, 30dvh)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (257)
+- c: Chromium 390×664 and 390×844 playing
+  r: pass (all controls visible)
+
 ## 2026-09-28 — Module + lesson screens (Cam)
 
 chg:
