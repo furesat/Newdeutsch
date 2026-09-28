@@ -19,6 +19,10 @@ export const WORD_IMAGES: WordImage[] = [
   { id: 'freundschaft', de: 'die Freundschaft', article: 'die', tr: 'dostluk, arkadaşlık', example: { de: 'Auf unsere Freundschaft!', tr: 'Dostluğumuza!' }, img: `${base}freundschaft.webp` },
   { id: 'sehnsucht', de: 'die Sehnsucht', article: 'die', tr: 'özlem', example: { de: 'Ich habe Sehnsucht nach meiner Familie.', tr: 'Ailemi özlüyorum.' }, img: `${base}sehnsucht.webp` },
   { id: 'entscheidung', de: 'die Entscheidung', article: 'die', tr: 'karar', example: { de: 'Das ist eine schwere Entscheidung.', tr: 'Bu zor bir karar.' }, img: `${base}entscheidung.webp` },
+  { id: 'fantasie', de: 'die Fantasie', article: 'die', tr: 'hayal gücü', example: { de: 'Kinder haben viel Fantasie.', tr: 'Çocukların hayal gücü çok geniştir.' }, img: `${base}fantasie.webp` },
+  { id: 'wahrheit', de: 'die Wahrheit', article: 'die', tr: 'gerçek, doğruluk', example: { de: 'Sag mir bitte die Wahrheit.', tr: 'Lütfen bana gerçeği söyle.' }, img: `${base}wahrheit.webp` },
+  { id: 'gemeinschaft', de: 'die Gemeinschaft', article: 'die', tr: 'topluluk, birliktelik', example: { de: 'Wir feiern als Gemeinschaft.', tr: 'Topluluk olarak kutluyoruz.' }, img: `${base}gemeinschaft.webp` },
+  { id: 'klarheit', de: 'die Klarheit', article: 'die', tr: 'netlik, açıklık', example: { de: 'Ich brauche Klarheit.', tr: 'Netliğe ihtiyacım var.' }, img: `${base}klarheit.webp` },
 ];
 
 /** Güne göre sabit kelime görseli. */
