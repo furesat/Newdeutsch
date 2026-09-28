@@ -24,6 +24,7 @@ import { getAttemptsSince } from '@/lib/db';
 import { dayProgress, ringValues, todayCounts, weekSpeakMinutes, SPEAK_GOAL_MIN, LESSON_GOAL } from '@/lib/dailyActivity';
 import { ProgressTrail } from '@/components/ui/LineArt';
 import { WeekSpeakCard } from '@/features/native/WeekSpeakCard';
+import { WordImageCard } from '@/features/native/WordImageCard';
 import { scene } from '@/lib/scenes';
 import { useIsDark } from '@/lib/useIsDark';
 import { cn } from '@/lib/utils';
@@ -231,6 +232,8 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         </div>
         <SpeakButton text={line.de} size={20} className="dusk-cta h-11 w-11 text-white hover:bg-transparent" />
       </section>
+
+      <WordImageCard />
 
       <section aria-labelledby="quick-title">
         <div className="mb-2 flex items-center justify-between px-1">

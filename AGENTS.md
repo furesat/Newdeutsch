@@ -120,6 +120,16 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — "Resimli kelime" (Wort im Bild) card
+
+chg:
+- f: src/content/wordImages.ts, public/images/words/*.webp, src/features/native/WordImageCard.tsx (+ src/test/word-images.test.ts)
+  a: add
+  n: 5 user-supplied abstract-word scenes (Geduld, Gerechtigkeit, Freundschaft, Sehnsucht, Entscheidung) with reviewed TR meaning + example; daily card on Cam home (speak, save to Wortschatz as B1 structured word); new words = add entry + webp
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (267)
+
 ## 2026-09-28 — Day scenes for light theme + module heroes
 
 chg:

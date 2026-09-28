@@ -117,4 +117,7 @@ export const en: Record<MessageKey, string> = {
   "curriculum.a1": "A1 curriculum",
   "curriculum.c1": "C1 (advanced)",
   "curriculum.banner": "From A1 to C1, step by step",
+  "home.wordImage": "Word in pictures",
+  "home.saveWord": "Save word",
+  "home.saved": "Saved",
 };

@@ -123,6 +123,9 @@ export const tr = {
   "curriculum.a1": "A1 Müfredatı",
   "curriculum.c1": "C1 (İleri)",
   "curriculum.banner": "A1'den C1'e, adım adım",
+  "home.wordImage": "Resimli kelime",
+  "home.saveWord": "Hazneye ekle",
+  "home.saved": "Haznende",
 } as const;
 
 export type MessageKey = keyof typeof tr;

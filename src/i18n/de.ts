@@ -117,4 +117,7 @@ export const de: Record<MessageKey, string> = {
   "curriculum.a1": "A1-Lehrplan",
   "curriculum.c1": "C1 (Fortgeschritten)",
   "curriculum.banner": "Von A1 bis C1 – Schritt für Schritt",
+  "home.wordImage": "Wort im Bild",
+  "home.saveWord": "Zum Wortschatz",
+  "home.saved": "Im Wortschatz",
 };
