@@ -40,6 +40,9 @@ const BLOCK_KIND: Record<Block['type'], { label: string; icon: LucideIcon }> = {
   exercise: { label: 'Alıştırma', icon: PencilLine },
 };
 
+/** Kendi sabit başlığı olan bloklarda tür etiketi tekrar edilmez. */
+const OWN_HEADING = new Set<Block['type']>(['dialogue', 'flashcards', 'speaking', 'task', 'culture']);
+
 function BlockView({ block, moduleId, source, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; source: string; onContinue: () => void }) {
   return (
     <div className="space-y-5">
@@ -133,7 +136,7 @@ export default function LessonPage() {
             animate={cam ? { opacity: 1, x: 0 } : { opacity: 1, y: 0 }}
             transition={{ duration: cam ? 0.4 : 0.25, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            {cam && (
+            {cam && !OWN_HEADING.has(current.type) && (
               <p className="mb-3 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">
                 {(() => {
                   const k = BLOCK_KIND[current.type];

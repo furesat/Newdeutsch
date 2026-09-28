@@ -120,6 +120,18 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Lesson blocks polish
+
+chg:
+- f: src/features/lesson/blocks.tsx, src/pages/LessonPage.tsx, src/index.css
+  a: edit
+  n: UI emojis → icons/marks (🟩/🟦 title emoji stripped at render + gradient accent bar, 💬 📖 🧠 → lucide, 🇦🇹 → drawn red-white-red flag, ⚠️ bullets → dots, 😍🙂🔁 → animated score ring + word label, 🎤/🔊 in copy → words); dialogue = chat bubbles (speakers alternate sides, gradient initials); Cam grammar tables (tinted header, zebra rows); block-type label hidden where block has its own heading; content files unchanged
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (262)
+- c: Chromium 390px /lesson/m01-l1 grammar + dialogue steps
+  r: pass (no page errors)
+
 ## 2026-09-28 — iPhone fit: no horizontal overflow + prev/next everywhere
 
 chg:
