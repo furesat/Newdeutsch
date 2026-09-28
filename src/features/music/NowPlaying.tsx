@@ -2,6 +2,7 @@
 // Aynı <audio> kontrollerini kullanır; aşağı kaydırınca ya da ⌄ ile kapanır.
 // Görselleştirici sesi analiz ETMEZ: çalarken ritmik animasyon (iOS arka plan sesini bozmamak için Web Audio yok).
 import { useEffect, useRef } from 'react';
+import { useT } from '@/i18n';
 import { useDragControls } from 'framer-motion';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Pause, Play, Repeat, Repeat1, SkipBack, SkipForward } from 'lucide-react';
@@ -110,6 +111,7 @@ export interface NowPlayingProps {
 
 export function NowPlaying({ song, state, controls, line, repeating, onToggleRepeat, onPrev, onNext, onClose, onOpenSong }: NowPlayingProps) {
   const [a, b] = toneFor(song.id);
+  const { t } = useT();
   const drag = useDragControls();
 
   useEffect(() => {
@@ -130,7 +132,7 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label={`Şimdi çalıyor: ${song.title}`}
+      aria-label={t('player.nowPlayingAria', { t: song.title })}
       className="now-playing fixed inset-x-0 top-0 z-[60] flex h-[100dvh] flex-col overflow-hidden text-white"
       style={{ ['--np-a' as string]: a, ['--np-b' as string]: b }}
       initial={{ y: '100%' }}
@@ -149,12 +151,12 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
       <div className="np-backdrop pointer-events-none absolute inset-0" aria-hidden />
       <div className="np-scroll relative mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-[calc(env(safe-area-inset-bottom,0px)+16px)] pt-[calc(env(safe-area-inset-top,0px)+8px)]">
         <div className="flex touch-none items-center justify-between pb-1" onPointerDown={(e) => drag.start(e)}>
-          <button type="button" onClick={onClose} aria-label="Kapat" className="grid h-10 w-10 place-items-center rounded-full bg-white/10">
+          <button type="button" onClick={onClose} aria-label={t('player.close')} className="grid h-10 w-10 place-items-center rounded-full bg-white/10">
             <ChevronDown size={24} aria-hidden />
           </button>
           <span className="flex flex-col items-center gap-1">
             <span className="h-1 w-9 rounded-full bg-white/30" aria-hidden />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">Şimdi çalıyor</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">{t('player.nowPlaying')}</span>
           </span>
           <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold">{song.level}</span>
         </div>
@@ -184,9 +186,9 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
 
         <div className="mt-3">
           {onOpenSong ? (
-            <button type="button" onClick={onOpenSong} className="block max-w-full text-left" aria-label={`${song.title} sayfasını aç: sözler, kelimeler, alıştırmalar`}>
+            <button type="button" onClick={onOpenSong} className="block max-w-full text-left" aria-label={t('player.openSong', { t: song.title })}>
               <span className="block truncate text-[22px] font-extrabold leading-tight">{song.title}</span>
-              <span className="block truncate text-[15px] text-white/70">{song.artist} · sözler ve kelimeler →</span>
+              <span className="block truncate text-[15px] text-white/70">{song.artist} · {t('player.lyricsLink')}</span>
             </button>
           ) : (
             <>
@@ -207,7 +209,7 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
               value={Math.min(state.currentTime, state.duration || 0)}
               onChange={(e) => controls.seek(Number(e.target.value))}
               onPointerDown={(e) => e.stopPropagation()}
-              aria-label="Şarkıda ilerle"
+              aria-label={t('player.seek')}
               className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             />
           </div>
@@ -221,7 +223,7 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
           <button
             type="button"
             onClick={() => controls.setRate(nextRate)}
-            aria-label={`Çalma hızı ${state.rate}×, değiştir`}
+            aria-label={t('player.rate', { r: state.rate })}
             className="h-10 min-w-[52px] rounded-full bg-white/10 px-3 text-[14px] font-bold"
           >
             {state.rate}×
@@ -233,7 +235,7 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
               if (state.currentTime > 3 || !onPrev) controls.seek(0);
               else onPrev();
             }}
-            aria-label="Önceki"
+            aria-label={t('player.prev')}
             className="grid h-12 w-12 place-items-center"
           >
             <SkipBack size={30} fill="currentColor" aria-hidden />
@@ -244,7 +246,7 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
               haptic('medium');
               controls.toggle();
             }}
-            aria-label={state.playing ? 'Duraklat' : 'Oynat'}
+            aria-label={state.playing ? t('player.pause') : t('player.play')}
             className="np-play grid h-[72px] w-[72px] place-items-center rounded-full"
           >
             {state.playing ? <Pause size={32} fill="currentColor" aria-hidden /> : <Play size={32} fill="currentColor" className="ml-1" aria-hidden />}
@@ -256,7 +258,7 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
               onNext?.();
             }}
             disabled={!onNext}
-            aria-label="Sonraki şarkı"
+            aria-label={t('player.next')}
             className="grid h-12 w-12 place-items-center disabled:opacity-40"
           >
             <SkipForward size={30} fill="currentColor" aria-hidden />
@@ -266,7 +268,7 @@ export function NowPlaying({ song, state, controls, line, repeating, onToggleRep
             type="button"
             onClick={onToggleRepeat}
             aria-pressed={(repeating ?? null) !== null}
-            aria-label="Satır tekrarı"
+            aria-label={t('player.repeat')}
             className={cn('grid h-10 min-w-[52px] place-items-center rounded-full px-3', (repeating ?? null) !== null ? 'bg-white text-[#1b1535]' : 'bg-white/10')}
           >
             {(repeating ?? null) !== null ? <Repeat1 size={18} aria-hidden /> : <Repeat size={18} aria-hidden />}

@@ -9,6 +9,7 @@ import { SceneImage } from '@/components/ui/SceneImage';
 import { useCamUI } from '@/lib/camUI';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { useT } from '@/i18n';
 
 const LEVELS = ['Tümü', 'A1', 'A2', 'B1'] as const;
 
@@ -144,28 +145,29 @@ function CamMusic({
   setLevel: (l: (typeof LEVELS)[number]) => void;
   completed: string[];
 }) {
+  const { t } = useT();
   const doneCount = SONGS.filter((s) => completed.includes(s.id)).length;
   const next = SONGS.find((s) => !completed.includes(s.id)) ?? SONGS[0];
   return (
     <div className="space-y-4 px-4 pb-8 pt-2 lg:mx-auto lg:max-w-2xl">
-      <PageHeader title="Müzik ile Almanca" subtitle="Şarkı sözleriyle, anlamlarıyla öğren" />
+      <PageHeader title={t('music.title')} subtitle={t('music.subtitle')} />
 
       <SceneImage src="/images/learning-generated/29-die-musik.avif" eager className="music-hero rounded-[30px]" imgClassName="music-hero-img">
         <div className="relative flex min-h-[210px] flex-col justify-between gap-3 p-5 pb-24 text-white">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/70">Yolculuğun</p>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/70">{t('music.journey')}</p>
               <p className="mt-1 text-[28px] font-bold leading-tight">
                 {doneCount} <span className="text-white/60">/ {SONGS.length}</span>
               </p>
-              <p className="text-[13px] text-white/80">şarkı tamamlandı</p>
+              <p className="text-[13px] text-white/80">{t('music.done')}</p>
             </div>
             <div className="flex gap-1.5">
-              <span className="hero-chip flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold"><Mic2 size={12} aria-hidden /> Karaoke</span>
-              <span className="hero-chip flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold"><Gauge size={12} aria-hidden /> Hız</span>
+              <span className="hero-chip flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold"><Mic2 size={12} aria-hidden /> {t('music.karaoke')}</span>
+              <span className="hero-chip flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold"><Gauge size={12} aria-hidden /> {t('music.speed')}</span>
             </div>
           </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuenow={Math.round((doneCount / SONGS.length) * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Tamamlanan şarkılar">
+          <div className="h-1.5 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuenow={Math.round((doneCount / SONGS.length) * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={t('music.doneAria')}>
             <div className="h-full rounded-full" style={{ width: `${(doneCount / SONGS.length) * 100}%` }} />
           </div>
         </div>
@@ -175,16 +177,16 @@ function CamMusic({
       <Link to={`/music/${next.slug}`} className="glass flex items-center gap-4 rounded-[26px] p-4">
         <SongCover songKey={next.id} title={next.title} coverImage={next.coverImage} spinning className="h-20 w-20" />
         <span className="min-w-0 flex-1">
-          <span className="block text-[12px] font-semibold text-muted">{completed.includes(next.id) ? 'Yeniden dinle' : 'Sıradaki şarkı'}</span>
+          <span className="block text-[12px] font-semibold text-muted">{completed.includes(next.id) ? t('music.again') : t('music.next')}</span>
           <span className="block truncate text-[18px] font-bold leading-tight">{next.title}</span>
-          <span className="block truncate text-[13px] text-muted">{next.artist} · {next.vocab.length} kelime</span>
+          <span className="block truncate text-[13px] text-muted">{next.artist} · {t('music.words', { n: next.vocab.length })}</span>
         </span>
         <span className="dusk-cta grid h-12 w-12 shrink-0 place-items-center rounded-full text-white">
           <Play size={20} fill="currentColor" className="ml-0.5" aria-hidden />
         </span>
       </Link>
 
-      <div role="radiogroup" aria-label="Seviye" className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+      <div role="radiogroup" aria-label={t('music.level')} className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
         {LEVELS.map((lv) => (
           <button
             key={lv}
@@ -194,7 +196,7 @@ function CamMusic({
             onClick={() => setLevel(lv)}
             className={cn('h-[34px] shrink-0 rounded-full px-4 text-[14px] font-semibold', level === lv ? 'dusk-cta text-white' : 'glass')}
           >
-            {lv}
+            {lv === 'Tümü' ? t('music.all') : lv}
           </button>
         ))}
       </div>
@@ -208,7 +210,7 @@ function CamMusic({
                 <span className="relative">
                   <SongCover songKey={song.id} title={song.title} coverImage={song.coverImage} className="h-16 w-16" />
                   {done && (
-                    <span className="dusk-cta absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full text-white" aria-label="tamamlandı">
+                    <span className="dusk-cta absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full text-white" aria-label={t('music.completed')}>
                       <Check size={12} strokeWidth={3} aria-hidden />
                     </span>
                   )}
@@ -218,7 +220,7 @@ function CamMusic({
                     <span className="truncate text-[16px] font-bold">{song.title}</span>
                     <span className="shrink-0 rounded-full bg-text/10 px-1.5 py-0.5 text-[10px] font-bold text-muted">{song.level}</span>
                   </span>
-                  <span className="block truncate text-[13px] text-muted">{song.artist} · {song.vocab.length} kelime</span>
+                  <span className="block truncate text-[13px] text-muted">{song.artist} · {t('music.words', { n: song.vocab.length })}</span>
                   <span className="mt-0.5 block truncate text-[11px] text-muted">{song.themes.slice(0, 3).join(' · ')}</span>
                 </span>
                 <ArrowRight size={18} className="shrink-0 text-muted" aria-hidden />
@@ -229,7 +231,7 @@ function CamMusic({
       </ul>
 
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted">
-        <Sparkles size={13} aria-hidden /> Melodi kelimeleri hafızana kazır · {SONGS.length} şarkı
+        <Sparkles size={13} aria-hidden /> {t('music.footer', { n: SONGS.length })}
       </p>
     </div>
   );

@@ -1,10 +1,17 @@
 // Neon çizgi grafikleri (Landmarks ile aynı dil): dolan patika + haftalık konuşma çizgisi.
 import { useEffect, useId, useRef, useState } from 'react';
+import { useT } from '@/i18n';
 import type { DaySpeak } from '@/lib/dailyActivity';
 import { SPEAK_GOAL_MIN } from '@/lib/dailyActivity';
 import { cn } from '@/lib/utils';
 
 const DUSK = ['#E9719A', '#B384F0', '#7C9CF2'] as const;
+
+/** YYYY-MM-DD → arayüz dilinde kısa gün adı. */
+function dayLabel(date: string, locale: string): string {
+  const [y, m, d] = date.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(locale, { weekday: 'short' });
+}
 
 function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return true;
@@ -90,6 +97,7 @@ export function ProgressTrail({ value, className }: { value: number; className?:
 export function WeekSpeakChart({ days }: { days: DaySpeak[] }) {
   const uid = useId().replace(/:/g, '');
   const [sel, setSel] = useState<number | null>(null);
+  const { t, locale } = useT();
   const W = 320;
   const top = 22;
   const bottom = 84;
@@ -118,7 +126,7 @@ export function WeekSpeakChart({ days }: { days: DaySpeak[] }) {
 
   return (
     <figure className="m-0">
-      <svg viewBox={`0 0 ${W} 104`} className="w-full" role="img" aria-label={`Son 7 gün konuşma: ${days.map((d) => `${d.label} ${fmt(d.min)} dakika`).join(', ')}`}>
+      <svg viewBox={`0 0 ${W} 104`} className="w-full" role="img" aria-label={t('week.aria', { list: days.map((d) => t('week.day', { d: dayLabel(d.date, locale), n: fmt(d.min) })).join(', ') })}>
         <defs>
           <DuskGradient id={`l${uid}`} x2={W} />
           <linearGradient id={`a${uid}`} x1="0" y1="0" x2="0" y2="1">
@@ -143,7 +151,7 @@ export function WeekSpeakChart({ days }: { days: DaySpeak[] }) {
               style={{ animationDelay: `${400 + i * 110}ms` }}
             />
             <text x={px} y={100} textAnchor="middle" fontSize="10" fill="currentColor" className={i === active ? 'font-semibold' : 'text-muted'}>
-              {days[i].label}
+              {dayLabel(days[i].date, locale)}
             </text>
             {/* Geniş dokunma alanı */}
             <rect
@@ -159,14 +167,14 @@ export function WeekSpeakChart({ days }: { days: DaySpeak[] }) {
           </g>
         ))}
         <text x={Math.min(right - 16, Math.max(left + 16, pts[active][0]))} y={Math.max(12, pts[active][1] - 10)} textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">
-          {fmt(days[active].min)} dk
+          {fmt(days[active].min)} {t('unit.min')}
         </text>
       </svg>
       <figcaption className="mt-1 flex items-center gap-1.5 text-[11px] text-muted">
         <svg width="18" height="4" aria-hidden>
           <line x1="0" x2="18" y1="2" y2="2" stroke="currentColor" strokeOpacity="0.5" strokeDasharray="3 3" />
         </svg>
-        günlük hedef {SPEAK_GOAL_MIN} dk · bir güne dokun
+        {t('week.caption', { n: SPEAK_GOAL_MIN })}
       </figcaption>
     </figure>
   );

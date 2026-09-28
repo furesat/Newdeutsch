@@ -1,5 +1,6 @@
 // Uygulama genelinde küçük çalar: şarkı sayfası dışındayken görünür; dokununca "Şimdi Çalıyor" açılır.
 import { useMemo, useState } from 'react';
+import { useT } from '@/i18n';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Pause, Play, SkipBack, SkipForward, X } from 'lucide-react';
@@ -47,6 +48,7 @@ export function MiniPlayer({ className }: { className?: string }) {
   const { song, state, controls, close, prev, next } = useMusicPlayer();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const { t } = useT();
   // Şarkının kendi sayfasında (kendi çubuğu var) ve hiç çalınmamışken gizli.
   const onOwnPage = song ? pathname === `/music/${song.slug}` : false;
   const started = state.playing || state.currentTime > 0;
@@ -66,14 +68,14 @@ export function MiniPlayer({ className }: { className?: string }) {
             className={cn('mini-player glass fixed inset-x-3 z-40 overflow-hidden rounded-[22px] lg:left-auto lg:right-6 lg:w-[380px]', className)}
           >
             <div className="flex items-center gap-3 p-2 pr-2.5">
-              <button type="button" onClick={() => setOpen(true)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={`Şimdi çalıyor: ${song.title}, tam ekran aç`}>
+              <button type="button" onClick={() => setOpen(true)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={t('player.openFull', { t: song.title })}>
                 <SongCover songKey={song.id} title={song.title} coverImage={song.coverImage} spinning={state.playing} className="h-11 w-11 rounded-xl" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[14px] font-semibold leading-tight">{song.title}</span>
                   <span className="block truncate text-[12px] text-muted">{song.artist}</span>
                 </span>
               </button>
-              <button type="button" onClick={() => { haptic('light'); prev(); }} aria-label="Önceki şarkı" className="grid h-10 w-9 place-items-center">
+              <button type="button" onClick={() => { haptic('light'); prev(); }} aria-label={t('player.prev')} className="grid h-10 w-9 place-items-center">
                 <SkipBack size={19} fill="currentColor" aria-hidden />
               </button>
               <button
@@ -82,15 +84,15 @@ export function MiniPlayer({ className }: { className?: string }) {
                   haptic('light');
                   controls.toggle();
                 }}
-                aria-label={state.playing ? 'Duraklat' : 'Oynat'}
+                aria-label={state.playing ? t('player.pause') : t('player.play')}
                 className="grid h-10 w-10 place-items-center rounded-full"
               >
                 {state.playing ? <Pause size={22} fill="currentColor" aria-hidden /> : <Play size={22} fill="currentColor" className="ml-0.5" aria-hidden />}
               </button>
-              <button type="button" onClick={() => { haptic('light'); next(); }} aria-label="Sonraki şarkı" className="grid h-10 w-9 place-items-center">
+              <button type="button" onClick={() => { haptic('light'); next(); }} aria-label={t('player.next')} className="grid h-10 w-9 place-items-center">
                 <SkipForward size={19} fill="currentColor" aria-hidden />
               </button>
-              <button type="button" onClick={close} aria-label="Çaları kapat" className="grid h-9 w-9 place-items-center rounded-full text-muted">
+              <button type="button" onClick={close} aria-label={t('player.closePlayer')} className="grid h-9 w-9 place-items-center rounded-full text-muted">
                 <X size={18} aria-hidden />
               </button>
             </div>

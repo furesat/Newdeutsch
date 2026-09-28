@@ -28,7 +28,7 @@ describe('Şimdi Çalıyor', () => {
     expect(onNext).toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: /Çalma hızı/ }));
     expect(controls.setRate).toHaveBeenCalledWith(1.25);
-    fireEvent.click(screen.getByRole('button', { name: 'Önceki' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Önceki şarkı' }));
     expect(controls.seek).toHaveBeenCalledWith(0);
     fireEvent.click(screen.getByRole('button', { name: 'Kapat' }));
     expect(onClose).toHaveBeenCalled();

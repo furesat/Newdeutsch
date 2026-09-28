@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { getLang, translate } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Flame, Zap, RefreshCw, GraduationCap, BookOpen, ArrowRight, Play, Music, Heart, Mic } from 'lucide-react';
@@ -68,8 +69,8 @@ export default function Dashboard() {
   // Cam tasarımı + Fitness halkaları: iOS uygulaması ve mobil web (masaüstü görünümü aşağıda).
   if (cam) {
     const line = romantic
-      ? { de: phrase.de, tr: phrase.tr, label: 'Günün cümlesi' }
-      : { de: word.de, tr: word.tr, label: 'Günün kelimesi' };
+      ? { de: phrase.de, tr: phrase.tr, label: translate(getLang(), 'home.lineOfDay') }
+      : { de: word.de, tr: word.tr, label: translate(getLang(), 'home.wordOfDay') };
     return <NativeHome dueCount={dueCount} next={next} line={line} />;
   }
 

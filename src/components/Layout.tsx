@@ -1,4 +1,5 @@
 import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
+import { useT, type MessageKey } from '@/i18n';
 import { MiniPlayer } from '@/features/music/MiniPlayer';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { BrandMark } from '@/components/ui/BrandMark';
@@ -23,31 +24,32 @@ import { syncReminders, onReminderTap } from '@/lib/nativeReminders';
 import { haptic } from '@/lib/haptics';
 
 const TABS = [
-  { to: '/', label: 'Ana Sayfa', icon: Home, end: true },
-  { to: '/curriculum', label: 'Müfredat', icon: Map, end: false },
-  { to: '/music', label: 'Müzik', icon: Music, end: false },
-  { to: '/review', label: 'Tekrar', icon: RefreshCw, end: false },
-  { to: '/exam', label: 'Sınav', icon: GraduationCap, end: false },
-  { to: '/vocabulary', label: 'Hazne', icon: BookOpenCheck, end: false },
-  { to: '/profile', label: 'Profil', icon: User, end: false },
+  { to: '/', label: 'nav.home' as MessageKey, icon: Home, end: true },
+  { to: '/curriculum', label: 'nav.curriculum' as MessageKey, icon: Map, end: false },
+  { to: '/music', label: 'nav.music' as MessageKey, icon: Music, end: false },
+  { to: '/review', label: 'nav.review' as MessageKey, icon: RefreshCw, end: false },
+  { to: '/exam', label: 'nav.exam' as MessageKey, icon: GraduationCap, end: false },
+  { to: '/vocabulary', label: 'nav.vocabulary' as MessageKey, icon: BookOpenCheck, end: false },
+  { to: '/profile', label: 'nav.profile' as MessageKey, icon: User, end: false },
 ];
 
 // Cam (iOS uygulaması + mobil web): 5 sekmeli yüzen cam çubuk; masaüstü web yan menü kullanır.
 const NATIVE_TABS = [
-  { to: '/', label: 'Bugün', icon: Home, match: (p: string) => p === '/' },
-  { to: '/curriculum', label: 'Öğren', icon: BookOpen, match: (p: string) => /^\/(curriculum|module|lesson|c1)(\/|$)/.test(p) },
-  { to: '/sprechen', label: 'Sprechen', icon: Mic, match: (p: string) => p.startsWith('/sprechen') },
-  { to: '/review', label: 'Tekrar', icon: RefreshCw, match: (p: string) => p.startsWith('/review') },
-  { to: '/more', label: 'Daha', icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings)(\/|$)/.test(p) },
+  { to: '/', label: 'nav.today' as MessageKey, icon: Home, match: (p: string) => p === '/' },
+  { to: '/curriculum', label: 'nav.learn' as MessageKey, icon: BookOpen, match: (p: string) => /^\/(curriculum|module|lesson|c1)(\/|$)/.test(p) },
+  { to: '/sprechen', label: 'nav.speak' as MessageKey, icon: Mic, match: (p: string) => p.startsWith('/sprechen') },
+  { to: '/review', label: 'nav.review' as MessageKey, icon: RefreshCw, match: (p: string) => p.startsWith('/review') },
+  { to: '/more', label: 'nav.more' as MessageKey, icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings)(\/|$)/.test(p) },
 ];
 
 function NativeTabBar({ pathname }: { pathname: string }) {
+  const T = useT().t;
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const due = useLiveQuery(() => countDue(), [activeProfileId], 0) ?? 0;
   return (
     <nav
       className="glass fixed inset-x-4 z-40 rounded-[32px] lg:hidden bottom-[calc(env(safe-area-inset-bottom,0px)+8px)]"
-      aria-label="Alt menü"
+      aria-label={T('nav.bottom')}
     >
       <ul className="grid h-16 grid-cols-5 items-center px-1.5">
         {NATIVE_TABS.map((t) => {
@@ -59,7 +61,7 @@ function NativeTabBar({ pathname }: { pathname: string }) {
                   to={t.to}
                   onClick={() => haptic('medium')}
                   aria-current={active ? 'page' : undefined}
-                  aria-label={t.label}
+                  aria-label={T(t.label)}
                   className="tab-mic dusk-cta -mt-7 grid h-[60px] w-[60px] place-items-center rounded-full text-white"
                 >
                   <t.icon size={26} strokeWidth={2.2} aria-hidden />
@@ -78,7 +80,7 @@ function NativeTabBar({ pathname }: { pathname: string }) {
                 )}
               >
                 <t.icon size={22} strokeWidth={active ? 2.3 : 2} aria-hidden />
-                {t.label}
+                {T(t.label)}
               </Link>
               {t.to === '/review' && due > 0 && (
                 <span className="pointer-events-none absolute left-1/2 top-0.5 ml-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#F2789A] px-1 text-[11px] font-bold text-white">
@@ -96,6 +98,7 @@ function NativeTabBar({ pathname }: { pathname: string }) {
 const HIDE_NAV = [/^\/lesson\//, /^\/onboarding/, /^\/music\/.+/];
 
 function SidebarNav() {
+  const T = useT().t;
   const progress = useStore((s) => s.progress);
   const level = useStore((s) => s.settings.level);
   const profiles = useStore((s) => s.settings.profiles);
@@ -106,7 +109,7 @@ function SidebarNav() {
 
   const tabs = TABS.map((t) =>
     t.to === '/exam' && level === 'C1'
-      ? { ...t, to: '/c1', label: 'C1 Müfredat', icon: GraduationCap }
+      ? { ...t, to: '/c1', label: 'nav.c1' as MessageKey, icon: GraduationCap }
       : t,
   );
 
@@ -121,13 +124,13 @@ function SidebarNav() {
         <div>
           <p className="font-extrabold text-sm leading-tight">DeutschWeg</p>
           <p className="text-[11px] text-muted leading-tight">
-            {level === 'C1' ? 'C1 İleri Almanca' : 'A1 Sıfırdan Almanca'}
+            {level === 'C1' ? T('side.tagC1') : T('side.tagA1')}
           </p>
         </div>
       </Link>
 
       {/* Nav items */}
-      <nav className="flex-1 px-3 py-3 space-y-0.5" aria-label="Ana menü">
+      <nav className="flex-1 px-3 py-3 space-y-0.5" aria-label={T('side.menu')}>
         {tabs.map((t) => (
           <NavLink
             key={t.to}
@@ -145,7 +148,7 @@ function SidebarNav() {
             {({ isActive }) => (
               <>
                 <t.icon size={19} strokeWidth={isActive ? 2.4 : 2} />
-                <span className="flex-1">{t.label}</span>
+                <span className="flex-1">{T(t.label)}</span>
                 {t.to === '/review' && dueCount > 0 && (
                   <span className="flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-white">
                     {dueCount}
@@ -161,7 +164,7 @@ function SidebarNav() {
       <div className="border-t border-border p-3 space-y-2">
         <div className="flex flex-wrap gap-1.5 px-1">
           <span className="chip bg-warn/15 text-warn">
-            <Flame size={13} /> {progress.streakDays} gün
+            <Flame size={13} /> {T('side.days', { n: progress.streakDays })}
           </span>
           <span className="chip bg-primary-soft text-primary">
             <Zap size={13} /> {progress.xp} XP
@@ -175,7 +178,7 @@ function SidebarNav() {
           {active && <Avatar profile={active} size={36} />}
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold">{active?.name ?? '…'}</p>
-            <p className="truncate text-xs text-muted">Profil & Rozetler</p>
+            <p className="truncate text-xs text-muted">{T('side.profile')}</p>
           </div>
           <Settings size={16} className="text-muted shrink-0" />
         </NavLink>
@@ -185,6 +188,7 @@ function SidebarNav() {
 }
 
 function RightPanel() {
+  const T = useT().t;
   const progress = useStore((s) => s.progress);
   const favorites = useStore((s) => s.settings.favorites);
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
@@ -198,17 +202,17 @@ function RightPanel() {
         to="/review"
         className="block rounded-2xl border border-border bg-surface-2 p-4 hover:border-primary/40 transition-colors"
       >
-        <p className="text-[11px] font-bold uppercase tracking-wide text-muted mb-1">Bugün Tekrar</p>
+        <p className="text-[11px] font-bold uppercase tracking-wide text-muted mb-1">{T('side.dueTitle')}</p>
         <p className="text-3xl font-extrabold text-primary leading-none">{dueCount}</p>
         <p className="text-xs text-muted mt-1.5">
-          {dueCount === 0 ? 'Harika! Bugün kart yok' : `kart seni bekliyor →`}
+          {dueCount === 0 ? T('side.dueNone') : T('side.dueSome')}
         </p>
       </NavLink>
 
       {/* XP & streak */}
       <div className="rounded-2xl border border-border bg-surface-2 p-4">
         <div className="flex items-center justify-between mb-2">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-muted">Seviye {lvl.level}</p>
+          <p className="text-[11px] font-bold uppercase tracking-wide text-muted">{T('side.level', { n: lvl.level })}</p>
           <span className="text-xs text-muted">{lvl.intoLevel}/{lvl.needed} XP</span>
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-surface">
@@ -219,7 +223,7 @@ function RightPanel() {
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
           <span className="chip bg-warn/15 text-warn">
-            <Flame size={13} /> {progress.streakDays} günlük seri
+            <Flame size={13} /> {T('side.streak', { n: progress.streakDays })}
           </span>
           <span className="chip bg-primary-soft text-primary">
             <Zap size={13} /> {progress.xp} XP
@@ -232,10 +236,10 @@ function RightPanel() {
         <div>
           <div className="flex items-center justify-between mb-2">
             <p className="text-[11px] font-bold uppercase tracking-wide text-muted flex items-center gap-1.5">
-              <BookOpen size={13} /> Kelime Haznem
+              <BookOpen size={13} /> {T('side.words')}
             </p>
             <NavLink to="/vocabulary" className="text-xs font-semibold text-primary">
-              {favorites.length} kelime →
+              {T('side.wordsCount', { n: favorites.length })}
             </NavLink>
           </div>
           <div className="space-y-1.5">
@@ -252,6 +256,7 @@ function RightPanel() {
 }
 
 export function Layout({ children }: { children: ReactNode }) {
+  const T = useT().t;
   const { pathname } = useLocation();
   const hideNav = HIDE_NAV.some((re) => re.test(pathname));
 
@@ -330,7 +335,7 @@ export function Layout({ children }: { children: ReactNode }) {
       {!hideNav && !cam && (
         <nav
           className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur safe-bottom"
-          aria-label="Alt menü"
+          aria-label={T('nav.bottom')}
         >
           <ul className="flex items-stretch justify-around">
             {TABS.map((t) => (
@@ -349,7 +354,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   {({ isActive }) => (
                     <>
                       <t.icon size={21} strokeWidth={isActive ? 2.4 : 2} />
-                      <span className="whitespace-nowrap">{t.label}</span>
+                      <span className="whitespace-nowrap">{T(t.label)}</span>
                     </>
                   )}
                 </NavLink>
