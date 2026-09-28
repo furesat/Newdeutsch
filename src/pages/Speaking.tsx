@@ -28,11 +28,21 @@ import { cn } from '@/lib/utils';
 import { PRACTICE_COPY as copy } from '@/content/speaking/practiceCopy';
 import { TransferMission } from '@/features/speaking/TransferMission';
 import { NativeLabHero } from '@/features/native/NativeLabHero';
+import { WeekSpeakCard } from '@/features/native/WeekSpeakCard';
+import { weekSpeakMinutes } from '@/lib/dailyActivity';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useCamUI } from '@/lib/camUI';
 
 type Mode = 'home' | 'calm' | 'session' | 'reflex' | 'interrupt' | 'explain' | 'shadow' | 'replay' | 'live' | 'diagnostic' | 'noise' | 'chunks' | 'blitz' | 'dialect' | 'speakers';
 
 const DURATIONS: SessionMinutes[] = [5, 15, 30];
+
+function startOfDayAgo(days: number): number {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - days);
+  return d.getTime();
+}
 
 export default function Speaking() {
   const [mode, setMode] = useState<Mode>('home');
@@ -42,6 +52,8 @@ export default function Speaking() {
   // Gizlilik kartında AI açılıp kapanınca erişim kartı yeniden okunur.
   const [aiKey, setAiKey] = useState(0);
   const cam = useCamUI();
+  const activeProfileId = useStore((s) => s.settings.activeProfileId);
+  const weekAttempts = useLiveQuery(() => getAttemptsSince(startOfDayAgo(6)), [activeProfileId], []);
   const back = () => setMode('home');
 
   async function startSession(minutes: SessionMinutes) {
@@ -123,6 +135,7 @@ export default function Speaking() {
             </span>
           </button>
         </div>
+        <WeekSpeakCard days={weekSpeakMinutes(weekAttempts)} />
         <TransferMission />
         <DiagnosticCard
           onStart={(part) => {

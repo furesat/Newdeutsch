@@ -171,3 +171,60 @@ export function WeekSpeakChart({ days }: { days: DaySpeak[] }) {
     </figure>
   );
 }
+
+/** 0 → hedef arasında yumuşak sayaç (hareketi azalt açıksa doğrudan hedef). */
+export function useCountUp(target: number, ms = 1300): number {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (prefersReducedMotion()) {
+      setN(target);
+      return;
+    }
+    const start = performance.now();
+    let raf = 0;
+    const step = (now: number) => {
+      const k = Math.min(1, (now - start) / ms);
+      setN(target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target, ms]);
+  return n;
+}
+
+/** Yarım daire neon gösterge: yay dolar, ortadaki yüzde sayarak yükselir; isteğe bağlı geçme çizgisi. */
+export function ScoreGauge({ value, caption, pass, className }: { value: number; caption: string; pass?: number; className?: string }) {
+  const uid = useId().replace(/:/g, '');
+  const v = Math.max(0, Math.min(1, value));
+  const shown = useCountUp(v);
+  const arc = 'M20 110 A 90 90 0 0 1 200 110';
+  const passPt = pass === undefined ? null : { a: Math.PI * (1 - pass) };
+  return (
+    <figure className={cn('m-0', className)}>
+      <svg viewBox="0 0 220 124" className="mx-auto w-full max-w-[260px]" role="img" aria-label={`${caption}: yüzde ${Math.round(v * 100)}`}>
+        <defs>
+          <DuskGradient id={`g${uid}`} x2={220} />
+        </defs>
+        <path d={arc} fill="none" stroke="currentColor" strokeOpacity="0.14" strokeWidth="12" strokeLinecap="round" />
+        <path d={arc} pathLength={1} fill="none" stroke={`url(#g${uid})`} strokeWidth="12" strokeLinecap="round" strokeDasharray="1" strokeDashoffset={1 - shown} className="trail-glow" />
+        {passPt && (
+          <line
+            x1={110 + Math.cos(passPt.a) * 76}
+            y1={110 - Math.sin(passPt.a) * 76}
+            x2={110 + Math.cos(passPt.a) * 104}
+            y2={110 - Math.sin(passPt.a) * 104}
+            stroke="currentColor"
+            strokeOpacity="0.55"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        )}
+        <text x="110" y="100" textAnchor="middle" fontSize="38" fontWeight="800" fill="currentColor" className="tabular-nums">
+          %{Math.round(shown * 100)}
+        </text>
+      </svg>
+      <figcaption className="-mt-1 text-[13px] font-semibold text-muted">{caption}</figcaption>
+    </figure>
+  );
+}

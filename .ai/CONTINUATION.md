@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "V1 photo home + line-art charts (ProgressTrail, WeekSpeakChart in src/components/ui/LineArt.tsx)"
+last: "line-art on home, Sprechen, review/exam/lesson completion; Cam progress bars glow"
 chg:
 - f: src/features/native/NativeHome.tsx
   a: edit
@@ -18,5 +18,5 @@ vfy:
   r: pass
 - c: "npm run build"
   r: pass
-next: ["reuse LineArt style elsewhere (review session progress, lesson completion, Sprechen stats, exam score)", "V2: Öğren/Curriculum photo tiles + lesson list thumbnails using public/images/learning-generated/*.avif (448px, thumbnails only)", "V3: Sprechen orb, vocab card photos, success/medal screen, onboarding splash photo (familie-lesen / markt-gasse)", "device test per docs/IOS_APP.md"]
+next: ["more LineArt: C1 test result, Explain It fluency rounds, profile/statistics screen", "V2: Öğren/Curriculum photo tiles + lesson list thumbnails using public/images/learning-generated/*.avif (448px, thumbnails only)", "V3: Sprechen orb, vocab card photos, success/medal screen, onboarding splash photo (familie-lesen / markt-gasse)", "device test per docs/IOS_APP.md"]
 avoid: ["do not use public/images/learning-generated/03-lernen-motivation.avif (lone woman; user request)", "no precaching of photos (size)", "keep classic look untouched (html.cam only)", "never Sie in Speaking Lab content"]

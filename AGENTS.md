@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Line-art across screens
+
+chg:
+- f: src/components/ui/LineArt.tsx, src/features/native/WeekSpeakCard.tsx
+  a: add
+  n: ScoreGauge (neon half-arc + count-up %, optional pass tick), useCountUp; shared WeekSpeakCard (home + Sprechen)
+- f: src/pages/{Review,Exam,LessonPage,Speaking}.tsx, src/index.css
+  a: edit
+  n: review done = recalled/reviewed gauge (non-"again" ratings); exam done = score gauge with pass line; lesson done = full ProgressTrail; Cam Sprechen weekly chart; Cam progress bars dusk gradient + glowing head
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (256)
+- c: Chromium 390px dark (review mid/done, sprechen)
+  r: pass (no page errors)
+
 ## 2026-09-28 — Line-art charts: progress trail + weekly Sprechen line
 
 chg:

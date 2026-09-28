@@ -24,6 +24,7 @@ import { savedWordFromVocabularyItem, vocabularyKey, type VocabularyItem } from 
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { upsertCards } from '@/lib/db';
 import { Landmark } from '@/components/ui/Landmarks';
+import { ProgressTrail } from '@/components/ui/LineArt';
 
 function BlockView({ block, moduleId, source, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; source: string; onContinue: () => void }) {
   return (
@@ -206,6 +207,7 @@ function LessonSummary({ moduleId, lessonTitle }: { moduleId: string; lessonTitl
           <h2 className="text-2xl font-extrabold">Ders tamamlandı!</h2>
           <p className="mt-1 text-muted">{lessonTitle}</p>
         </div>
+        <ProgressTrail value={1} className="mx-auto h-16 max-w-[300px] text-text" />
         <div className="flex items-center justify-center gap-2 rounded-2xl bg-surface-2 p-4 font-bold text-teal">
           +20 XP kazandın · Kelimeler tekrar havuzuna eklendi
         </div>

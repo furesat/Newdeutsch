@@ -22,7 +22,8 @@ import { BrandMark } from '@/components/ui/BrandMark';
 import { DachSkyline } from '@/components/ui/Landmarks';
 import { getAttemptsSince } from '@/lib/db';
 import { dayProgress, ringValues, todayCounts, weekSpeakMinutes, SPEAK_GOAL_MIN, LESSON_GOAL } from '@/lib/dailyActivity';
-import { ProgressTrail, WeekSpeakChart } from '@/components/ui/LineArt';
+import { ProgressTrail } from '@/components/ui/LineArt';
+import { WeekSpeakCard } from '@/features/native/WeekSpeakCard';
 import { SCENES } from '@/lib/scenes';
 import { cn } from '@/lib/utils';
 import { useStore } from '@/store/useStore';
@@ -75,7 +76,6 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const weekAttempts = useLiveQuery(() => getAttemptsSince(startOfDay(6)), [activeProfileId], []);
   const week = weekSpeakMinutes(weekAttempts);
-  const weekTotal = week.reduce((sum, d) => sum + d.min, 0);
 
   const profile = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
   const firstName = profile?.name.trim().split(/\s+/)[0] ?? '';
@@ -279,17 +279,14 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         </ul>
       </section>
 
-      <section className="glass rounded-[26px] p-4" aria-labelledby="week-title">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="week-title" className="text-[17px] font-bold">Bu hafta konuşma</h2>
+      <WeekSpeakCard
+        days={week}
+        action={(total) => (
           <Link to="/sprechen" className="text-[13px] text-muted">
-            <span className="text-[17px] font-bold text-text tabular-nums">{Math.round(weekTotal)}</span> dk toplam
+            {total} dk toplam
           </Link>
-        </div>
-        <div className="mt-2 text-text">
-          <WeekSpeakChart days={week} />
-        </div>
-      </section>
+        )}
+      />
 
       <Link to="/curriculum" className="photo-tile block rounded-[26px]">
         <SceneImage src={SCENES.journey} className="h-[150px] rounded-[26px]">

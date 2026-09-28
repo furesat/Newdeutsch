@@ -13,6 +13,7 @@ import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { haptic } from '@/lib/haptics';
 import { Landmark } from '@/components/ui/Landmarks';
+import { ScoreGauge } from '@/components/ui/LineArt';
 
 // `review-rate-<key>`: iOS Cam temasında dolu renkli düğme (index.css).
 const RATINGS: { key: SrsRating; label: string; cls: string }[] = [
@@ -27,6 +28,7 @@ export default function Review() {
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [reviewed, setReviewed] = useState(0);
+  const [recalled, setRecalled] = useState(0);
   const [totalCards, setTotalCards] = useState(0);
   const addXp = useStore((s) => s.addXp);
   const markActive = useStore((s) => s.markActiveToday);
@@ -38,6 +40,7 @@ export default function Review() {
     setIdx(0);
     setFlipped(false);
     setReviewed(0);
+    setRecalled(0);
     void (async () => {
       const [due, total] = await Promise.all([getDueCards(), countAllCards()]);
       setQueue(due);
@@ -84,11 +87,12 @@ export default function Review() {
     return (
       <div className="grid min-h-[70dvh] place-items-center px-4">
         <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="space-y-5 text-center">
-          <Landmark kind="wheel" className="mx-auto h-auto w-40" />
+          <Landmark kind="wheel" className="mx-auto h-auto w-28" />
           <div>
             <h2 className="text-2xl font-extrabold">Tekrar tamamlandı!</h2>
             <p className="mt-1 text-muted">{reviewed} kart gözden geçirdin · +{reviewed * 2} XP</p>
           </div>
+          {reviewed > 0 && <ScoreGauge value={recalled / reviewed} caption={`${recalled} / ${reviewed} kartı hatırladın`} />}
           <Link to="/" className="btn-primary btn-lg inline-flex">Ana sayfaya dön</Link>
         </motion.div>
       </div>
@@ -106,6 +110,7 @@ export default function Review() {
     if (reviewed === 0) markActive();
     addXp(2);
     setReviewed((r) => r + 1);
+    if (rating !== 'again') setRecalled((r) => r + 1);
     setFlipped(false);
     setIdx((i) => i + 1);
   }
