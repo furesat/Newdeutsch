@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Line-art charts: progress trail + weekly Sprechen line
+
+chg:
+- f: src/components/ui/LineArt.tsx, src/lib/dailyActivity.ts (+test)
+  a: add
+  n: ProgressTrail (neon mountain path fills to day % = mean of rings, glowing dot walks via rAF, summit flag glows at 100 %); WeekSpeakChart (last 7 days attempts minutes, draw-in line, fading area, goal dashed line, tap/hover day value); weekSpeakMinutes/dayProgress helpers
+- f: src/components/ui/ActivityRings.tsx, src/features/native/NativeHome.tsx, src/index.css
+  a: edit
+  n: thinner gradient rings; goal photo more visible; wrap-safe task header; reduce-motion off for all line animations
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (256)
+- c: Chromium 390px dark/light with seeded attempts
+  r: pass (no page errors)
+
 ## 2026-09-28 — Photo home V1 (Alpine dusk scenes, soft palette)
 
 chg:

@@ -21,7 +21,8 @@ import { SceneImage } from '@/components/ui/SceneImage';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { DachSkyline } from '@/components/ui/Landmarks';
 import { getAttemptsSince } from '@/lib/db';
-import { ringValues, todayCounts, SPEAK_GOAL_MIN, LESSON_GOAL } from '@/lib/dailyActivity';
+import { dayProgress, ringValues, todayCounts, weekSpeakMinutes, SPEAK_GOAL_MIN, LESSON_GOAL } from '@/lib/dailyActivity';
+import { ProgressTrail, WeekSpeakChart } from '@/components/ui/LineArt';
 import { SCENES } from '@/lib/scenes';
 import { cn } from '@/lib/utils';
 import { useStore } from '@/store/useStore';
@@ -39,9 +40,10 @@ function greeting(h: number): string {
   return 'Guten Abend';
 }
 
-function startOfToday(): number {
+function startOfDay(daysAgo = 0): number {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - daysAgo);
   return d.getTime();
 }
 
@@ -71,11 +73,9 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const profiles = useStore((s) => s.settings.profiles);
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const speakMs = useLiveQuery(
-    async () => (await getAttemptsSince(startOfToday())).reduce((sum, a) => sum + (a.durationMs || 0), 0),
-    [activeProfileId],
-    0,
-  );
+  const weekAttempts = useLiveQuery(() => getAttemptsSince(startOfDay(6)), [activeProfileId], []);
+  const week = weekSpeakMinutes(weekAttempts);
+  const weekTotal = week.reduce((sum, d) => sum + d.min, 0);
 
   const profile = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
   const firstName = profile?.name.trim().split(/\s+/)[0] ?? '';
@@ -84,7 +84,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const { reviews, lessons } = todayCounts(progress.today, now);
   const loading = dueCount === -1;
   const due = Math.max(0, dueCount);
-  const speakMin = speakMs / 60_000;
+  const speakMin = week[week.length - 1].min;
   const rings = ringValues({ reviews, due, lessons, speakMin });
   const date = now.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
 
@@ -185,7 +185,11 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
               ))}
             </ul>
           </div>
-          <Link to={cta.to} className="dusk-cta mt-4 flex h-[54px] items-center gap-3 rounded-full pl-5 pr-2 text-[17px] font-bold text-white">
+          <div className="mt-3 flex items-center gap-3">
+            <ProgressTrail value={dayProgress(rings)} className="h-14 flex-1 text-text" />
+            <span className="text-[13px] font-semibold tabular-nums text-muted">%{Math.round(dayProgress(rings) * 100)}</span>
+          </div>
+          <Link to={cta.to} className="dusk-cta mt-3 flex h-[54px] items-center gap-3 rounded-full pl-5 pr-2 text-[17px] font-bold text-white">
             <span className="flex-1">{cta.label}</span>
             <Wave />
             <span className="grid h-10 w-10 place-items-center rounded-full bg-white/25">
@@ -238,7 +242,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
                 <span className="glass grid h-12 w-12 place-items-center rounded-2xl" style={{ color: q.tint }}>
                   <q.icon size={20} aria-hidden />
                 </span>
-                <span className="text-[11px] font-semibold text-muted">{q.label}</span>
+                <span className="text-[12px] font-semibold text-muted">{q.label}</span>
               </Link>
             </li>
           ))}
@@ -246,7 +250,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       </section>
 
       <section className="glass rounded-[26px] p-4" aria-labelledby="tasks-title">
-        <div className="flex items-baseline justify-between">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <h2 id="tasks-title" className="text-[17px] font-bold">Bugünkü mini görevler</h2>
           <span className="text-[13px] text-muted">{doneCount}/3 tamamlandı</span>
         </div>
@@ -273,6 +277,18 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="glass rounded-[26px] p-4" aria-labelledby="week-title">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="week-title" className="text-[17px] font-bold">Bu hafta konuşma</h2>
+          <Link to="/sprechen" className="text-[13px] text-muted">
+            <span className="text-[17px] font-bold text-text tabular-nums">{Math.round(weekTotal)}</span> dk toplam
+          </Link>
+        </div>
+        <div className="mt-2 text-text">
+          <WeekSpeakChart days={week} />
+        </div>
       </section>
 
       <Link to="/curriculum" className="photo-tile block rounded-[26px]">
