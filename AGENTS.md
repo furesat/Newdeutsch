@@ -97,7 +97,7 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 - **Stack:** React + Vite PWA; TypeScript; npm (`package-lock.json`); Tailwind CSS utilities + repo UI primitives; Dexie/IndexedDB local data; optional Supabase backup/sync; Supabase client integration plus local multi-profile support; full user/password auth is not implemented in the documented flow; typed A1 content in `src/content/**`; runtime C1 markdown in `public/c1/modules.md` and `public/c1/reference.md`; song lyrics/translations in `public/songs/**`; Vercel target with Netlify alternative; Capacitor 8 iOS shell (`ios/`, `capacitor.config.ts`, remote URL mode → live site; docs/IOS_APP.md); Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Google Fonts, `vite-plugin-pwa`.
 - **Commands:** `npm install`; `npm run dev`; `npm run build` (`tsc -b && vite build`); `npm run preview`; `npm test`; `npm run test:watch`; `npm run lint` (`tsc -b`); `npm run validate:vocabulary` (`vitest run src/test/vocabulary-audit.test.ts`); `npm run ios:sync` (build + `cap sync ios`, Mac); `npm run ios:open` (Xcode). No separate ESLint script in `package.json`.
-- **Structure:** `api/` Vercel serverless functions (`tts.ts`, `lab-auth.ts`, `lab-feedback.ts`, `lab-replay.ts`, `lab-live-token.ts`; `_lab.ts` shared helper incl. Gemini call, not a route); `public/` static assets/PWA/C1/songs; `public/c1/` runtime C1 markdown; `public/songs/` MP3, lyrics, translations; `src/` React/TypeScript source; `src/components/` layout/global/UI; `src/components/ui/` primitives/markdown/TTS/tappable text; `src/content/` A1 course/dictionary/grammar/exam/songs metadata; `src/content/speaking/` Speaking Lab chunks (reception scenarios + 15-function bank `functions.ts`, de/tr/en, du/ihr) + receptive Austrian/Salzburg dialect list; `src/features/lesson/` lesson block renderers; `src/features/music/` lyrics/sync/glossary/music helpers; `src/lib/` SRS/IndexedDB/sync/TTS/vocabulary/cards/business helpers; `src/pages/` route pages; `src/store/` Zustand state; `src/test/` Vitest tests/setup; `src/types/` shared types; `supabase/migrations/` Supabase backup/sync migration; `AGENTS.md`; `.ai/CONTINUATION.md`.
+- **Structure:** `api/` Vercel serverless functions (`lyrics-sync.ts` lrclib LRC proxy, `tts.ts`, `lab-auth.ts`, `lab-feedback.ts`, `lab-replay.ts`, `lab-live-token.ts`; `_lab.ts` shared helper incl. Gemini call, not a route); `public/` static assets/PWA/C1/songs; `public/c1/` runtime C1 markdown; `public/songs/` MP3, lyrics, translations; `src/` React/TypeScript source; `src/components/` layout/global/UI; `src/components/ui/` primitives/markdown/TTS/tappable text; `src/content/` A1 course/dictionary/grammar/exam/songs metadata; `src/content/speaking/` Speaking Lab chunks (reception scenarios + 15-function bank `functions.ts`, de/tr/en, du/ihr) + receptive Austrian/Salzburg dialect list; `src/features/lesson/` lesson block renderers; `src/features/music/` lyrics/sync/glossary/music helpers; `src/lib/` SRS/IndexedDB/sync/TTS/vocabulary/cards/business helpers; `src/pages/` route pages; `src/store/` Zustand state; `src/test/` Vitest tests/setup; `src/types/` shared types; `supabase/migrations/` Supabase backup/sync migration; `AGENTS.md`; `.ai/CONTINUATION.md`.
 - **Routes:** `/ | dashboard after onboarding | app-internal`; `/onboarding | initial setup | app-internal, usually not sitemap`; `/curriculum | A1/C1 curriculum selector | app-internal`; `/module/:id | A1 module detail | dynamic app route`; `/lesson/:id | A1 lesson page | dynamic app route`; `/dictionary | structured A1/song/C1 dictionary | index decision deliberate`; `/vocabulary | saved vocabulary | noindex/user-progress`; `/review | SRS review | noindex/user-progress`; `/grammar | grammar reference | app learning route`; `/exam | exam practice | app learning route`; `/music | music library | app learning route`; `/music/:id | song study | dynamic app route, lyrics runtime-loaded`; `/c1 | C1 curriculum | app learning route`; `/c1/reference | C1 reference | app learning route, content from `public/c1/reference.md`; `/c1/module/:moduleId | C1 module | dynamic app route`; `/c1/lesson/:lessonId | C1 lesson | dynamic app route`; `/c1/test/:moduleId | C1 module test | dynamic app route`; `/sprechen | Speaking Lab (5/15/30 dk planned sessions, Reflex latency, interrupt/turn recovery, Explain It 120/90/60 + Shadow & Rebuild with local fluency metrics + on-device recordings, 3-part Speaking Diagnostic, adaptive mix, Gemini feedback, "Bugün takıldım" work replay, Gespräch Live (Gemini Live voice roleplay), Lobby Noise SNR staircase, Konuşmacı kulağı speaker pool (AT/DE/CH Azure voices), chunk SRS, Blitz, Salzburg dialect; spec docs/SPEAKING_LAB_SPEC.md) | noindex/user-progress, not in sitemap`; `/profile | profile settings | noindex/user-progress`; `/more | iOS 5th tab (links to music/exam/vocabulary/dictionary/grammar/profile/settings) | app-internal, noindex, not in sitemap`; `/settings | app settings/sync | noindex/settings`.
 - **SEO / sitemap:** SPA/PWA route-level dynamic metadata is limited. Base title, description, canonical, keywords, Open Graph, Twitter Card, theme, icon, and fonts live in `index.html`. PWA manifest metadata lives in `vite.config.ts` via `vite-plugin-pwa`. Canonical and OG URL point to `https://newdeutsch.vercel.app/`. Static `public/sitemap.xml` and `public/robots.txt` exist for the main public/app landing routes. No dedicated structured data, route-specific title/meta manager, multilingual/hreflang system, dynamic sitemap generator, sitemap package, or framework SEO/sitemap config found.
 - **Env:** Supabase placeholders accepted/injected by `vite.config.ts`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Server-side Azure Speech placeholders for `api/tts.ts`/Vercel: `MIC1`, `MIC2`, `REGION`, `ENDPUNKT`. Speaking Lab AI/access (server-only, Vercel): `GEMINI_API_KEY="your-gemini-key"`, `GEMINI_MODEL="model-name-from-google-docs"` (to verify current name), `LAB_ACCESS_CODE="choose-a-passphrase"` (when set, `/api/tts` + `/api/lab-feedback` require the HttpOnly `lab_access` cookie from `/api/lab-auth`), `LAB_DAILY_AI_CALLS="60"` (best-effort per-instance cap), `GEMINI_LIVE_MODEL="live-model-name-from-google-docs"` (Gespräch Live; to verify), `LAB_DAILY_LIVE_SESSIONS="4"` (best-effort). Never commit real values.
@@ -119,6 +119,110 @@ vfy:
 - c: command
   r: pass|fail|skip
 ```
+
+## 2026-09-28 — iPhone fit: no horizontal overflow + prev/next everywhere
+
+chg:
+- f: src/pages/Curriculum.tsx, src/index.css
+  a: fix
+  n: long locked module row overflowed 28 px (missing min-w-0) → iOS Safari widened layout so every page/full-screen player looked shifted; rows min-w-0 + "önizle" shrink-0; html/body overflow-x: clip guard
+- f: src/features/music/{MusicPlayer,MiniPlayer}.tsx, src/pages/SongStudy.tsx, src/components/Layout.tsx
+  a: edit
+  n: lock screen shows ⏮ ⏭ (seekbackward/seekforward not registered when a track list exists; iOS otherwise shows ±10 s); provider prev()/next(); mini player ⏮ ⏯ ⏭ ✕ (sits above raised mic); song page bar: rate cycle, ⏮, play, ⏭, repeat, expand (prev/next switch song + page without opening full screen)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (262)
+- c: Chromium 402×874 scrollWidth on /, /music, /music/:slug, /curriculum, /module/m01, /sprechen, /profile; Şimdi Çalıyor 402×700
+  r: pass (402 everywhere, controls visible)
+
+## 2026-09-28 — Music: auto-next, lock-screen tracks, lyric sync system
+
+chg:
+- f: src/features/music/{MusicPlayer.tsx,useAudioPlayer.ts}
+  a: edit
+  n: song end → next song autoplays (list wraps); Media Session previoustrack/nexttrack (lock screen, Control Center, headphones) + setPositionState; mini player lifts lesson content (pb) on hide-nav routes
+- f: api/lyrics-sync.ts, src/features/music/{lrc.ts,useSongTimes.ts} (+lrc.test.ts), public/songs/sync/, docs/SONG_SYNC.md
+  a: add
+  n: timing priority manual (device) > shared public/songs/sync/<slug>.lrc > lrclib.net via server proxy (CDN-cached, artist+title only) aligned to our lines (order-preserving DP, gap fill, ≥50 % hits) > estimate; ±0.5 s offset per song; "LRC kopyala" export; used by song page + global Şimdi Çalıyor
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (262)
+- c: Chromium: song end → next autoplays
+  r: pass
+- c: lrclib reachability / CORS-free proxy on Vercel; iOS lock-screen next/prev
+  r: skip (sandbox egress blocked; needs device) — to verify
+
+## 2026-09-28 — Şimdi Çalıyor: fits Safari viewport, vinyl + sleeve
+
+chg:
+- f: src/features/music/NowPlaying.tsx, src/index.css
+  a: fix
+  n: height 100dvh (Safari toolbar no longer hides controls), body scrolls (overflow-y-auto), drag-to-close only from header handle (useDragControls); record stage = song-tone album sleeve (typographic cover, lang=de) + grooved vinyl that slides out and spins while playing with static sheen; mirrored slim visualizer; sizes from min(60vw, 30dvh)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (257)
+- c: Chromium 390×664 and 390×844 playing
+  r: pass (all controls visible)
+
+## 2026-09-28 — Module + lesson screens (Cam)
+
+chg:
+- f: src/pages/ModuleDetail.tsx, src/index.css
+  a: edit
+  n: Cam module page — blurred topic-photo hero with sharp thumb, ~minutes, ProgressTrail %; goal card (Target icon, no emoji); lessons as glass path (next lesson glows + breathing dot, done = dusk check, connectors glow when done); test card with best score; quiz result gets ScoreGauge with pass tick (both looks)
+- f: src/pages/LessonPage.tsx, src/index.css
+  a: edit
+  n: Cam lesson — segmented step bar (done/now pulse), block-type label (Kelimeler/Dil bilgisi/…), horizontal soft slide; ✍️ → PencilLine; summary shows count-up +XP / words added to review / ~minutes
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (257)
+- c: Chromium 390px /module/m01, /lesson/m01-l1
+  r: pass (no page errors)
+
+## 2026-09-28 — Music: persistent player + mini player
+
+chg:
+- f: src/features/music/{MusicPlayer,MiniPlayer,lyricTiming}.tsx/ts, src/App.tsx, src/components/Layout.tsx
+  a: add
+  n: MusicPlayerProvider owns one app-wide <audio> (song keeps playing across routes); useSongPlayer (song page binds without interrupting another playing song; first play/seek switches); MiniPlayer (glass bar above tab bar / bottom on lesson pages / right on desktop; tap → global Şimdi Çalıyor with lyrics, prev/next, "sözler ve kelimeler →"); lyric timing helpers shared
+- f: src/pages/SongStudy.tsx, src/features/music/{useAudioPlayer,NowPlaying}.ts(x), src/test/songs.test.tsx
+  a: edit
+  n: page uses provider; load+play inside tap (iOS autoplay rule); loadstart resets time/duration, rate kept via defaultPlaybackRate; repeat button optional
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (257)
+- c: Chromium 390px play on /music/mit-dir → back → home (mini player) → full screen
+  r: pass (audio continued, no page errors)
+
+## 2026-09-28 — Music: "Şimdi Çalıyor" full-screen player
+
+chg:
+- f: src/features/music/NowPlaying.tsx (+ src/test/now-playing.test.tsx)
+  a: add
+  n: Spotify-style full-screen player — song-tone drifting backdrop, big spinning vinyl with glow while playing, rhythmic visualizer (animation only, no Web Audio analyser so iOS background audio stays intact), live karaoke line + TR + next line, glowing scrubber, rate cycle, prev (restart if >3 s)/next song, line repeat; swipe down / Esc / ⌄ closes
+- f: src/pages/SongStudy.tsx, src/components/ui/SongCover.tsx, src/index.css
+  a: edit
+  n: line-repeat state lifted from PlayerBar to page (shared); expand button + cover tap open player; prev/next navigate with state np → reopens + tries autoplay; SongStudyInner keyed by song id (per-song sync times reset); toneFor exported
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (257)
+- c: Chromium 390px /music/mit-dir → Şimdi Çalıyor, playing
+  r: pass (no page errors)
+
+## 2026-09-28 — Music comes alive (Cam)
+
+chg:
+- f: src/components/ui/SongCover.tsx
+  a: add
+  n: neon line-art vinyl cover (stable dusk tone per song, first letter) replaces emoji covers everywhere; real coverImage still wins; spins while playing
+- f: src/pages/Music.tsx, src/pages/SongStudy.tsx, src/index.css
+  a: edit
+  n: Cam /music — blurred music photo hero with done/total songs + glowing bar + flowing neon waves, "Sıradaki şarkı" card (spinning vinyl, dusk play), glass level pills, glass song rows with done badge; song page: spinning cover, EQ bars while playing, dusk play/rate/seek; classic list only swaps emoji for SongCover
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (256)
+- c: Chromium 390px /music, /music/tage-wie-diese
+  r: pass (no page errors)
 
 ## 2026-09-28 — New logo + Müfredat topic photos
 

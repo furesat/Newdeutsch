@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronLeft, Lock, Check, Play, ClipboardCheck, X, RotateCcw } from 'lucide-react';
+import { ChevronLeft, Lock, Check, Play, ClipboardCheck, X, RotateCcw, Target, Clock } from 'lucide-react';
 import { getModule, moduleProgressPct } from '@/content/course';
+import type { Module } from '@/types/content';
+import { useCamUI } from '@/lib/camUI';
+import { moduleThumb } from '@/lib/scenes';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { ProgressTrail, ScoreGauge } from '@/components/ui/LineArt';
 import { useStore } from '@/store/useStore';
 import { Button, Card, EmptyState, ProgressBar } from '@/components/ui/primitives';
 import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
@@ -18,6 +23,7 @@ export default function ModuleDetail() {
   const markActive = useStore((s) => s.markActiveToday);
   const [testMode, setTestMode] = useState(false);
   const [result, setResult] = useState<number | null>(null);
+  const cam = useCamUI();
 
   if (!module) {
     return (
@@ -54,6 +60,7 @@ export default function ModuleDetail() {
           <QuizResult
             score={result}
             passed={result >= module.test.passScore}
+            passScore={module.test.passScore}
             onRetry={() => {
               setResult(null);
               setTestMode(true);
@@ -65,6 +72,21 @@ export default function ModuleDetail() {
           />
         )}
       </div>
+    );
+  }
+
+  if (cam) {
+    return (
+      <CamModule
+        module={module}
+        unlocked={unlocked}
+        pct={pct}
+        allLessonsDone={allLessonsDone}
+        bestScore={bestScore}
+        completed={progress.completedLessons}
+        onBack={() => navigate('/curriculum')}
+        onTest={() => setTestMode(true)}
+      />
     );
   }
 
@@ -150,11 +172,13 @@ export default function ModuleDetail() {
 function QuizResult({
   score,
   passed,
+  passScore,
   onRetry,
   onClose,
 }: {
   score: number;
   passed: boolean;
+  passScore: number;
   onRetry: () => void;
   onClose: () => void;
 }) {
@@ -164,13 +188,12 @@ function QuizResult({
       animate={{ opacity: 1, scale: 1 }}
       className="mx-auto max-w-sm space-y-5 py-8 text-center"
     >
-      <Landmark kind={passed ? 'gate' : 'peak'} className={cn('mx-auto h-auto w-40', !passed && 'opacity-60')} />
+      <Landmark kind={passed ? 'gate' : 'peak'} className={cn('mx-auto h-auto w-28', !passed && 'opacity-60')} />
       <div>
         <h2 className="text-2xl font-extrabold">{passed ? 'Tebrikler, geçtin!' : 'Az kaldı!'}</h2>
-        <p className="mt-1 text-muted">
-          Puanın: <strong className="text-text">%{score}</strong>
-        </p>
+        <p className="sr-only">Puanın: %{score}</p>
       </div>
+      <ScoreGauge value={score / 100} pass={passScore / 100} caption={`Puanın · geçme sınırı %${passScore}`} />
       <div className={cn('rounded-2xl p-4 text-sm font-semibold', passed ? 'bg-teal/15 text-teal' : 'bg-warn/15 text-warn')}>
         {passed
           ? 'Bir sonraki modül açıldı. Harika gidiyorsun! +30 XP'
@@ -185,5 +208,139 @@ function QuizResult({
         </Button>
       </div>
     </motion.div>
+  );
+}
+
+/** Cam modül sayfası: konu görselli başlık, derslerin neon patikası, test kartı. */
+function CamModule({
+  module,
+  unlocked,
+  pct,
+  allLessonsDone,
+  bestScore,
+  completed,
+  onBack,
+  onTest,
+}: {
+  module: Module;
+  unlocked: boolean;
+  pct: number;
+  allLessonsDone: boolean;
+  bestScore: number | undefined;
+  completed: Record<string, boolean>;
+  onBack: () => void;
+  onTest: () => void;
+}) {
+  const thumb = moduleThumb(module.id);
+  const nextIdx = module.lessons.findIndex((l) => !completed[l.id]);
+  const minutes = module.lessons.reduce((n, l) => n + l.estMinutes, 0);
+  return (
+    <div className="space-y-4 px-4 pb-8 pt-4 lg:mx-auto lg:max-w-2xl">
+      <button type="button" onClick={onBack} className="flex items-center gap-1 text-[15px] font-semibold text-muted">
+        <ChevronLeft size={20} aria-hidden /> Müfredat
+      </button>
+
+      <section className="module-hero relative overflow-hidden rounded-[30px] text-white">
+        {thumb && <SceneImage src={thumb} eager className="absolute inset-0" imgClassName="module-hero-img" />}
+        <div className="relative z-[1] flex gap-4 p-5">
+          {thumb && <SceneImage src={thumb} eager className="h-24 w-24 shrink-0 rounded-[22px] ring-1 ring-white/25" />}
+          <div className="min-w-0">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/70">Modül {module.order}</p>
+            <h1 className="text-[26px] font-bold leading-tight">{module.title}</h1>
+            <p lang="de" className="text-[14px] text-white/80">{module.titleDe}</p>
+            <p className="mt-1 flex items-center gap-3 text-[12px] text-white/70">
+              <span>{module.lessons.length} ders</span>
+              <span className="flex items-center gap-1"><Clock size={12} aria-hidden /> ~{minutes} dk</span>
+            </p>
+          </div>
+        </div>
+        {unlocked && (
+          <div className="relative z-[1] flex items-center gap-3 px-5 pb-4">
+            <ProgressTrail value={pct / 100} className="h-12 flex-1 text-white" />
+            <span className="text-[13px] font-semibold tabular-nums text-white/80">%{Math.round(pct)}</span>
+          </div>
+        )}
+      </section>
+
+      <p className="glass flex items-start gap-2.5 rounded-[22px] p-4 text-[14px]">
+        <Target size={18} className="mt-0.5 shrink-0 text-[#F2789A]" aria-hidden />
+        <span>{module.goal}</span>
+      </p>
+
+      {!unlocked && (
+        <div className="flex items-center gap-2 rounded-[18px] border border-warn/40 bg-warn/10 p-3 text-sm text-warn">
+          <Lock size={16} aria-hidden /> Bu modül kilitli — önceki modülün testini geçerek aç. (Yine de göz atabilirsin.)
+        </div>
+      )}
+
+      <section aria-labelledby="lessons-title">
+        <h2 id="lessons-title" className="mb-2 px-1 text-[17px] font-bold">Dersler</h2>
+        <ol className="lesson-path relative space-y-2.5">
+          {module.lessons.map((l, i) => {
+            const done = !!completed[l.id];
+            const current = unlocked && i === nextIdx;
+            const node = (
+              <div className={cn('glass flex items-center gap-3 rounded-[22px] p-3', current && 'lesson-current', !unlocked && 'opacity-70')}>
+                <span
+                  className={cn(
+                    'relative z-[1] grid h-11 w-11 shrink-0 place-items-center rounded-full',
+                    done || current ? 'dusk-cta text-white' : 'bg-text/10 text-muted',
+                    current && 'mic-breath',
+                  )}
+                >
+                  {done ? <Check size={20} strokeWidth={3} aria-hidden /> : unlocked ? <Play size={17} fill="currentColor" className="ml-0.5" aria-hidden /> : <Lock size={16} aria-hidden />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[12px] font-semibold text-muted">
+                    Ders {i + 1}
+                    {current && ' · sıradaki'}
+                    {done && ' · tamam'}
+                  </span>
+                  <span className="block truncate text-[16px] font-semibold leading-tight">{l.title}</span>
+                  <span className="mt-0.5 flex items-center gap-1 truncate text-[12px] text-muted">
+                    <Target size={12} className="shrink-0" aria-hidden /> <span className="truncate">{l.canDo}</span>
+                  </span>
+                </span>
+                <span className="shrink-0 text-[12px] tabular-nums text-muted">{l.estMinutes} dk</span>
+              </div>
+            );
+            return (
+              <li key={l.id} className={cn('lesson-step', done && 'lesson-step-done')}>
+                {unlocked ? <Link to={`/lesson/${l.id}`}>{node}</Link> : node}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section className="glass space-y-3 rounded-[26px] p-4" aria-labelledby="test-title">
+        <div className="flex items-center gap-3">
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-text/10">
+            <ClipboardCheck size={20} aria-hidden />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 id="test-title" className="truncate text-[16px] font-bold">{module.test.title}</h2>
+            <p className="text-[12px] text-muted">
+              {module.test.items.length} soru · geçme %{module.test.passScore}
+            </p>
+          </div>
+          {bestScore !== undefined && (
+            <span className="text-right">
+              <span className="dusk-text block text-[22px] font-extrabold leading-none tabular-nums">%{bestScore}</span>
+              <span className="text-[11px] text-muted">en iyi</span>
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          disabled={!unlocked}
+          onClick={onTest}
+          className={cn('h-[50px] w-full rounded-full text-[16px] font-bold disabled:opacity-50', allLessonsDone ? 'dusk-cta text-white' : 'glass')}
+        >
+          {bestScore !== undefined ? 'Testi tekrar çöz' : 'Teste başla'}
+        </button>
+        {!allLessonsDone && unlocked && <p className="text-center text-[12px] text-muted">İpucu: Önce dersleri bitir, sonra testi çöz.</p>}
+      </section>
+    </div>
   );
 }

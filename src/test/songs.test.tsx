@@ -19,6 +19,7 @@ vi.mock('@/lib/db', () => ({
 
 import MusicLibrary from '@/pages/Music';
 import SongStudy from '@/pages/SongStudy';
+import { MusicPlayerProvider } from '@/features/music/MusicPlayer';
 import { SONGS, getSong, getSongGlossary } from '@/content/songs';
 import { parseLyrics, lyricsForTitle, parseLyricTranslations } from '@/features/music/lyrics';
 import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
@@ -176,9 +177,11 @@ describe('Müzik sayfaları render', () => {
   it('şarkı çalışma sayfası (oynatıcı + sekmeler) çökmeden render olur', () => {
     render(
       <MemoryRouter initialEntries={['/music/tage-wie-diese']}>
-        <Routes>
-          <Route path="/music/:id" element={<SongStudy />} />
-        </Routes>
+        <MusicPlayerProvider>
+          <Routes>
+            <Route path="/music/:id" element={<SongStudy />} />
+          </Routes>
+        </MusicPlayerProvider>
       </MemoryRouter>,
     );
     expect(screen.getByText('Tage wie diese')).toBeInTheDocument();

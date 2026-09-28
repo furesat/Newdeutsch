@@ -1,8 +1,14 @@
 import { forwardRef, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { SongCover } from '@/components/ui/SongCover';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { NowPlaying } from '@/features/music/NowPlaying';
 import {
   ArrowLeft,
+  SkipBack,
+  SkipForward,
+  Copy,
+  ChevronUp,
   Play,
   Pause,
   Repeat,
@@ -21,10 +27,20 @@ import {
   RotateCcw,
   Trophy,
 } from 'lucide-react';
-import { getSong, getSongGlossary, normalizeSongWord, type Song } from '@/content/songs';
+import { SONGS, getSong, getSongGlossary, normalizeSongWord, type Song } from '@/content/songs';
 import { useAudioPlayer, fmtTime } from '@/features/music/useAudioPlayer';
+import { useMusicPlayer, useSongPlayer } from '@/features/music/MusicPlayer';
 import { useLyrics, useLyricTranslations, type LyricItem } from '@/features/music/lyrics';
-import { loadSync, saveSync, clearSync } from '@/features/music/songSync';
+import { activeLyricIdx, lyricBounds } from '@/features/music/lyricTiming';
+import { useSongTimes, type TimesSource } from '@/features/music/useSongTimes';
+import { toLrc } from '@/features/music/lrc';
+
+const SOURCE_LABEL: Record<TimesSource, string> = {
+  manual: 'senin senkronun',
+  shared: 'hazır senkron',
+  auto: 'otomatik senkron',
+  estimate: 'tahmini',
+};
 import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
 import { buildSongGlossaryPhrases, matchSongGlossaryPhrase } from '@/features/music/glossary';
 import { Button, Card, Chip, EmptyState, Skeleton } from '@/components/ui/primitives';
@@ -50,27 +66,6 @@ const TABS: { id: Tab; label: string; icon: typeof ListMusic }[] = [
 
 const RATES = [0.5, 0.75, 1, 1.25];
 
-// ── Zamanlama yardımcıları (kayıtlı damga varsa onu, yoksa tahmini) ────
-function activeLyricIdx(currentTime: number, count: number, duration: number, times: number[] | null): number {
-  if (times && times.length) {
-    let idx = 0;
-    for (let i = 0; i < times.length; i++) if (times[i] <= currentTime + 0.05) idx = i;
-    return Math.min(idx, count - 1);
-  }
-  if (!duration || count === 0) return -1;
-  return Math.min(count - 1, Math.floor((currentTime / duration) * count));
-}
-
-function lyricBounds(i: number, count: number, duration: number, times: number[] | null): [number, number] {
-  if (times && times.length) {
-    const start = times[i] ?? 0;
-    const end = times[i + 1] ?? (duration || start + 4);
-    return [start, end];
-  }
-  if (!duration || count === 0) return [0, 0];
-  const seg = duration / count;
-  return [i * seg, (i + 1) * seg];
-}
 
 export default function SongStudy() {
   const { id = '' } = useParams();
@@ -95,12 +90,13 @@ export default function SongStudy() {
     );
   }
 
-  return <SongStudyInner song={song} onBack={() => navigate('/music')} />;
+  return <SongStudyInner key={song.id} song={song} onBack={() => navigate('/music')} />;
 }
 
 function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
   const [tab, setTab] = useState<Tab>('lyrics');
-  const { ref, state, controls } = useAudioPlayer({ title: song.title, artist: song.artist });
+  const player = useMusicPlayer();
+  const { state, controls } = useSongPlayer(song);
   const { items, loading } = useLyrics(song.lyricsTitle);
   const { translations } = useLyricTranslations(song.slug);
 
@@ -110,11 +106,56 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
     return items.map((i) => (i.section ? -1 : ++n));
   }, [items]);
 
-  const [times, setTimes] = useState<number[] | null>(() => loadSync(song.id));
+  const lineTexts = useMemo(() => lyricLines.map((l) => l.text), [lyricLines]);
+  const sync = useSongTimes(song, lineTexts, state.duration);
+  const times = sync.times;
+  const setTimes = sync.setManual;
+  const [repeatIndex, setRepeatIndex] = useState<number | null>(null);
+  const location = useLocation();
+  const fromPlayer = (location.state as { np?: boolean } | null)?.np === true;
+  const [expanded, setExpanded] = useState(fromPlayer);
+  const navigate = useNavigate();
+
+  const lyricCount = lyricLines.length;
+
+  useEffect(() => {
+    if (repeatIndex === null) return;
+    const [start, end] = lyricBounds(repeatIndex, lyricCount, state.duration, times);
+    if (end <= 0) return;
+    if (state.currentTime >= end || state.currentTime < start - 0.4) controls.seek(start);
+  }, [state.currentTime, state.duration, repeatIndex, lyricCount, times, controls]);
+
+  function toggleRepeat() {
+    if (repeatIndex !== null) {
+      setRepeatIndex(null);
+      return;
+    }
+    const i = Math.max(0, activeLyricIdx(state.currentTime, lyricCount, state.duration, times));
+    const [start] = lyricBounds(i, lyricCount, state.duration, times);
+    setRepeatIndex(i);
+    controls.seek(start);
+    controls.play();
+  }
+
+  // Tam ekrandan önceki/sonraki: dokunma anında yükle + çal (iOS kuralı), sonra sayfaya geç.
+  function goSong(s: Song, full = true) {
+    player.load(s, { autoplay: true });
+    navigate(`/music/${s.slug}`, { state: { np: full } });
+  }
+
+  const songIdx = SONGS.findIndex((x) => x.id === song.id);
+  const prevSong = songIdx > 0 ? SONGS[songIdx - 1] : undefined;
+  const nextSong = songIdx >= 0 ? SONGS[(songIdx + 1) % SONGS.length] : undefined;
+  const activeIdx = state.currentTime > 0 || state.playing ? activeLyricIdx(state.currentTime, lyricCount, state.duration, times) : -1;
+  const npLine =
+    activeIdx >= 0 && lyricLines[activeIdx]
+      ? { index: activeIdx, de: lyricLines[activeIdx].text, tr: translations[activeIdx], next: lyricLines[activeIdx + 1]?.text }
+      : lyricLines[0]
+        ? { index: 0, de: lyricLines[0].text, tr: translations[0], next: lyricLines[1]?.text }
+        : null;
 
   return (
     <div className="flex min-h-[100dvh] flex-col pb-40">
-      <audio ref={ref} src={song.audio} preload="metadata" />
 
       <header className="sticky top-[env(safe-area-inset-top,0px)] z-30 flex items-center gap-3 border-b border-border bg-bg/95 px-3 py-3 backdrop-blur">
         <button type="button" aria-label="Geri" onClick={onBack} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
@@ -129,13 +170,9 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
 
       <div className="px-4 pt-4">
         <div className={cn('flex items-center gap-3 rounded-2xl bg-gradient-to-br p-4', song.gradient)}>
-          <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-bg/30 text-4xl" aria-hidden>
-            {song.coverImage ? (
-              <img src={song.coverImage} alt="" className="h-full w-full rounded-2xl object-cover" />
-            ) : (
-              song.emoji
-            )}
-          </div>
+          <button type="button" onClick={() => setExpanded(true)} aria-label="Şimdi çalıyor ekranını aç" className="shrink-0 rounded-2xl">
+            <SongCover songKey={song.id} title={song.title} coverImage={song.coverImage} spinning={state.playing} className="h-16 w-16" />
+          </button>
           <div className="flex flex-wrap gap-1.5">
             {song.themes.map((t) => (
               <Chip key={t} className="bg-bg/40 text-text">{t}</Chip>
@@ -177,6 +214,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
             controls={controls}
             times={times}
             setTimes={setTimes}
+            sync={sync}
             translations={translations}
           />
         )}
@@ -185,7 +223,33 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
         {tab === 'exercise' && <ExerciseTab song={song} items={items} />}
       </div>
 
-      <PlayerBar state={state} controls={controls} lyricCount={lyricLines.length} times={times} />
+      <PlayerBar
+        state={state}
+        controls={controls}
+        repeatIndex={repeatIndex}
+        onToggleRepeat={toggleRepeat}
+        onExpand={() => setExpanded(true)}
+        onPrev={() => {
+          if (state.currentTime > 3 || !prevSong) controls.seek(0);
+          else goSong(prevSong, false);
+        }}
+        onNext={nextSong ? () => goSong(nextSong, false) : undefined}
+      />
+      <AnimatePresence>
+        {expanded && (
+          <NowPlaying
+            song={song}
+            state={state}
+            controls={controls}
+            line={npLine}
+            repeating={repeatIndex}
+            onToggleRepeat={toggleRepeat}
+            onPrev={prevSong ? () => goSong(prevSong) : undefined}
+            onNext={nextSong ? () => goSong(nextSong) : undefined}
+            onClose={() => setExpanded(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -201,6 +265,7 @@ function LyricsTab({
   controls,
   times,
   setTimes,
+  sync,
   translations,
 }: {
   song: Song;
@@ -212,6 +277,7 @@ function LyricsTab({
   controls: ReturnType<typeof useAudioPlayer>['controls'];
   times: number[] | null;
   setTimes: (t: number[] | null) => void;
+  sync: ReturnType<typeof useSongTimes>;
   translations: string[];
 }) {
   const [autoScroll, setAutoScroll] = useState(true);
@@ -223,6 +289,7 @@ function LyricsTab({
   const rowRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   const [syncing, setSyncing] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [syncTimes, setSyncTimes] = useState<number[]>([]);
 
   const count = lyricLines.length;
@@ -238,7 +305,6 @@ function LyricsTab({
     rowRefs.current[itemIdx]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }, [active, autoScroll, lyricIndexOf]);
 
-  const estimated = !times;
   const micOk = recognitionSupported();
 
   function startSync() {
@@ -250,7 +316,6 @@ function LyricsTab({
   function tapSync() {
     const next = [...syncTimes, state.currentTime];
     if (next.length >= count) {
-      saveSync(song.id, next);
       setTimes(next);
       setSyncing(false);
       setSyncTimes([]);
@@ -260,14 +325,12 @@ function LyricsTab({
   }
   function stopSync() {
     if (syncTimes.length) {
-      saveSync(song.id, syncTimes);
       setTimes(syncTimes);
     }
     setSyncing(false);
     setSyncTimes([]);
   }
   function resetSync() {
-    clearSync(song.id);
     setTimes(null);
   }
 
@@ -302,8 +365,7 @@ function LyricsTab({
           )}
         >
           {autoScroll ? '🎯 Takip açık' : 'Takip kapalı'}
-          {autoScroll && estimated && <span className="ml-1 opacity-70">(tahmini)</span>}
-          {autoScroll && !estimated && <span className="ml-1 opacity-70">(senkron)</span>}
+          {autoScroll && <span className="ml-1 opacity-70">({SOURCE_LABEL[sync.source]}{sync.loading ? '…' : ''})</span>}
         </button>
         <button
           onClick={() => setShowTranslations((v) => !v)}
@@ -330,6 +392,28 @@ function LyricsTab({
           </button>
         )}
         {times && !syncing && (
+          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-1 py-0.5 text-xs font-semibold text-muted" aria-label="Zamanlama ince ayarı">
+            <button type="button" onClick={() => sync.nudge(-0.5)} className="rounded-full px-2 py-1" aria-label="Sözleri 0,5 saniye erken göster">−0,5</button>
+            <span className="tabular-nums">{sync.offset > 0 ? '+' : ''}{sync.offset.toLocaleString('tr-TR')} sn</span>
+            <button type="button" onClick={() => sync.nudge(0.5)} className="rounded-full px-2 py-1" aria-label="Sözleri 0,5 saniye geç göster">+0,5</button>
+          </span>
+        )}
+        {times && !syncing && (
+          <button
+            type="button"
+            onClick={() => {
+              const text = toLrc(times, lyricLines.map((l) => l.text), { title: song.title, artist: song.artist });
+              void navigator.clipboard?.writeText(text).then(
+                () => setCopied(true),
+                () => setCopied(false),
+              );
+            }}
+            className="flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted"
+          >
+            <Copy size={14} /> {copied ? 'Kopyalandı' : 'LRC kopyala'}
+          </button>
+        )}
+        {sync.source === 'manual' && !syncing && (
           <button
             onClick={resetSync}
             className="flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted"
@@ -393,7 +477,7 @@ function LyricsTab({
       <p className="mt-4 rounded-xl bg-surface-2 p-3 text-xs text-muted">
         💡 <b>Kelimeye dokun</b> → anlamı; <b>çift dokun/uzun bas</b> → Kelime Haznesi’ne ekle. <b>Satır numarası</b> → şarkıyı oradan dinle. <b>Çeviri</b> düğmesiyle Türkçe satırları anında açıp kapat.{' '}
         {micOk && <><b>🎤</b> → satırı söyle, telaffuz puanı al. </>}
-        <b>Senkronize et</b> ile her satırın zamanını kaydedip gerçek karaoke takibi yapabilirsin.
+        Zamanlama önce hazır/otomatik senkrondan gelir; kaymışsa <b>−0,5 / +0,5</b> ile düzelt ya da <b>Senkronize et</b> ile kendin dokunarak kaydet.
       </p>
 
       {gloss && (
@@ -1040,38 +1124,30 @@ function TranslateItem({ tr, de, onResult }: { tr: string; de: string; onResult:
 function PlayerBar({
   state,
   controls,
-  lyricCount,
-  times,
+  repeatIndex,
+  onToggleRepeat,
+  onExpand,
+  onPrev,
+  onNext,
 }: {
   state: ReturnType<typeof useAudioPlayer>['state'];
   controls: ReturnType<typeof useAudioPlayer>['controls'];
-  lyricCount: number;
-  times: number[] | null;
+  repeatIndex: number | null;
+  onToggleRepeat: () => void;
+  onExpand: () => void;
+  onPrev: () => void;
+  onNext?: () => void;
 }) {
-  const [repeatIndex, setRepeatIndex] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (repeatIndex === null) return;
-    const [start, end] = lyricBounds(repeatIndex, lyricCount, state.duration, times);
-    if (end <= 0) return;
-    if (state.currentTime >= end || state.currentTime < start - 0.4) controls.seek(start);
-  }, [state.currentTime, state.duration, repeatIndex, lyricCount, times, controls]);
-
-  function toggleRepeat() {
-    if (repeatIndex !== null) {
-      setRepeatIndex(null);
-      return;
-    }
-    const i = Math.max(0, activeLyricIdx(state.currentTime, lyricCount, state.duration, times));
-    const [start] = lyricBounds(i, lyricCount, state.duration, times);
-    setRepeatIndex(i);
-    controls.seek(start);
-    controls.play();
-  }
-
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md border-t border-border bg-surface/95 px-4 pb-3 pt-2 backdrop-blur safe-bottom sm:max-w-lg">
       <div className="flex items-center gap-2 text-[10px] font-semibold tabular-nums text-muted">
+        {state.playing && (
+          <span className="eq-bars flex h-3 items-end gap-[2px]" aria-hidden>
+            {[0.6, 1, 0.45, 0.8].map((h, i) => (
+              <span key={i} className="w-[2px] rounded-full bg-primary" style={{ height: `${h * 100}%`, animationDelay: `${i * 120}ms` }} />
+            ))}
+          </span>
+        )}
         <span>{fmtTime(state.currentTime)}</span>
         <input
           type="range"
@@ -1081,46 +1157,52 @@ function PlayerBar({
           value={Math.min(state.currentTime, state.duration || 0)}
           onChange={(e) => controls.seek(Number(e.target.value))}
           aria-label="Şarkıda ilerle"
-          className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-surface-2 accent-primary"
+          className="player-range h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-surface-2 accent-primary"
         />
         <span>{fmtTime(state.duration)}</span>
       </div>
 
-      <div className="mt-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1">
-          {RATES.map((r) => (
-            <button
-              key={r}
-              onClick={() => controls.setRate(r)}
-              className={cn(
-                'rounded-md px-1.5 py-1 text-[11px] font-bold',
-                state.rate === r ? 'bg-primary text-primary-fg' : 'bg-surface-2 text-muted',
-              )}
-            >
-              {r}×
-            </button>
-          ))}
-        </div>
-
+      <div className="mt-2 flex items-center justify-between gap-1">
+        <button
+          type="button"
+          onClick={() => controls.setRate(RATES[(RATES.indexOf(state.rate) + 1) % RATES.length] ?? 1)}
+          aria-label={`Çalma hızı ${state.rate}×, değiştir`}
+          className={cn('h-9 min-w-[48px] rounded-full px-2 text-[12px] font-bold', state.rate !== 1 ? 'rate-active bg-primary text-primary-fg' : 'bg-surface-2 text-muted')}
+        >
+          {state.rate}×
+        </button>
+        <button type="button" onClick={onPrev} aria-label="Önceki şarkı" className="grid h-10 w-10 place-items-center">
+          <SkipBack size={22} fill="currentColor" aria-hidden />
+        </button>
         <button
           onClick={controls.toggle}
           aria-label={state.playing ? 'Duraklat' : 'Oynat'}
-          className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-fg shadow-soft active:scale-95"
+          className="player-play grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-fg shadow-soft active:scale-95"
         >
           {state.playing ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" className="ml-0.5" />}
         </button>
-
+        <button type="button" onClick={onNext} disabled={!onNext} aria-label="Sonraki şarkı" className="grid h-10 w-10 place-items-center disabled:opacity-40">
+          <SkipForward size={22} fill="currentColor" aria-hidden />
+        </button>
         <button
-          onClick={toggleRepeat}
+          onClick={onToggleRepeat}
           aria-pressed={repeatIndex !== null}
           aria-label="Satır tekrarı"
           className={cn(
-            'flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-bold',
+            'flex h-9 items-center gap-1 rounded-full px-2 text-[11px] font-bold',
             repeatIndex !== null ? 'bg-primary-soft text-primary' : 'bg-surface-2 text-muted',
           )}
         >
           {repeatIndex !== null ? <Repeat1 size={16} /> : <Repeat size={16} />}
-          {repeatIndex !== null ? `S.${repeatIndex + 1}` : 'Tekrar'}
+          {repeatIndex !== null ? `S.${repeatIndex + 1}` : ''}
+        </button>
+        <button
+          type="button"
+          onClick={onExpand}
+          aria-label="Şimdi çalıyor ekranını aç"
+          className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 text-muted"
+        >
+          <ChevronUp size={18} aria-hidden />
         </button>
       </div>
     </div>

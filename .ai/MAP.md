@@ -17,4 +17,4 @@ tests:    src/test/; src/lib/*.test.ts; vitest/jsdom setup in src/test/setup.ts
 assets:   public/; public/images/; public/songs/; PWA icons and static markdown/audio
 seo:      index.html; vite.config.ts PWA manifest; public/sitemap.xml; public/robots.txt; no dynamic sitemap generator
 ai:       AGENTS.md; .ai/CONTINUATION.md; .ai/MAP.md
-
+music:    src/features/music/MusicPlayer.tsx (app-wide <audio> provider in App.tsx), MiniPlayer (Layout), NowPlaying (full screen)

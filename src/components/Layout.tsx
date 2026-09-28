@@ -1,4 +1,6 @@
 import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
+import { MiniPlayer } from '@/features/music/MiniPlayer';
+import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
@@ -268,6 +270,9 @@ export function Layout({ children }: { children: ReactNode }) {
   useEffect(() => onReminderTap((route) => navigate(route)), [navigate]);
 
   const cam = useCamUI();
+  const music = useMusicPlayer();
+  const miniShown = !!music.song && (music.state.playing || music.state.currentTime > 0) && pathname !== `/music/${music.song.slug}`;
+  const miniLift = miniShown && !HIDE_NAV.some((re) => re.test(pathname));
 
   return (
     <div className="app-root min-h-[calc(100dvh-env(safe-area-inset-top,0px))] bg-bg">
@@ -285,6 +290,8 @@ export function Layout({ children }: { children: ReactNode }) {
             className={cn(
               'flex-1',
               !hideNav && (cam ? 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))]' : 'pb-20 lg:pb-6'),
+              miniLift && (cam ? 'pb-[calc(10rem+env(safe-area-inset-bottom,0px))]' : 'pb-36 lg:pb-24'),
+              miniShown && !miniLift && 'pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))]',
             )}
           >
             {cam ? (
@@ -308,6 +315,16 @@ export function Layout({ children }: { children: ReactNode }) {
       </div>
 
       {!hideNav && cam && <NativeTabBar pathname={pathname} />}
+      <MiniPlayer
+        className={cn(
+          'border border-border bg-surface/95 backdrop-blur',
+          hideNav
+            ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+12px)]'
+            : cam
+              ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+98px)] lg:bottom-6'
+              : 'bottom-[calc(env(safe-area-inset-bottom,0px)+64px)] lg:bottom-6',
+        )}
+      />
 
       {/* Mobile bottom nav — hidden on lg+ */}
       {!hideNav && !cam && (
