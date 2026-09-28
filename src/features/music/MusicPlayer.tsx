@@ -11,6 +11,10 @@ interface MusicPlayerCtx {
   /** Şarkıyı çalara yükler; autoplay dokunma anında çağrılmalı (iOS/Safari otomatik çalma kuralı). */
   load: (song: Song, opts?: { autoplay?: boolean; seek?: number }) => void;
   close: () => void;
+  /** Önceki şarkı (3 sn'den fazla çaldıysa baştan başlatır). */
+  prev: () => void;
+  /** Sıradaki şarkı (liste sonunda başa döner). */
+  next: () => void;
 }
 
 const Ctx = createContext<MusicPlayerCtx | null>(null);
@@ -79,7 +83,19 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     setSong(null);
   }, [ref]);
 
-  const value = useMemo(() => ({ song, state, controls, load, close }), [song, state, controls, load, close]);
+  const prev = useCallback(() => {
+    const el = ref.current;
+    if (el && (el.currentTime > 3 || !prevSong)) {
+      el.currentTime = 0;
+      return;
+    }
+    if (prevSong) load(prevSong, { autoplay: true });
+  }, [ref, prevSong, load]);
+  const next = useCallback(() => {
+    if (nextSong) load(nextSong, { autoplay: true });
+  }, [nextSong, load]);
+
+  const value = useMemo(() => ({ song, state, controls, load, close, prev, next }), [song, state, controls, load, close, prev, next]);
   return (
     <Ctx.Provider value={value}>
       {children}

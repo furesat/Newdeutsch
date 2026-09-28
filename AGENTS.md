@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — iPhone fit: no horizontal overflow + prev/next everywhere
+
+chg:
+- f: src/pages/Curriculum.tsx, src/index.css
+  a: fix
+  n: long locked module row overflowed 28 px (missing min-w-0) → iOS Safari widened layout so every page/full-screen player looked shifted; rows min-w-0 + "önizle" shrink-0; html/body overflow-x: clip guard
+- f: src/features/music/{MusicPlayer,MiniPlayer}.tsx, src/pages/SongStudy.tsx, src/components/Layout.tsx
+  a: edit
+  n: provider prev()/next(); mini player ⏮ ⏯ ⏭ ✕ (sits above raised mic); song page bar: rate cycle, ⏮, play, ⏭, repeat, expand (prev/next switch song + page without opening full screen)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (262)
+- c: Chromium 402×874 scrollWidth on /, /music, /music/:slug, /curriculum, /module/m01, /sprechen, /profile; Şimdi Çalıyor 402×700
+  r: pass (402 everywhere, controls visible)
+
 ## 2026-09-28 — Music: auto-next, lock-screen tracks, lyric sync system
 
 chg:

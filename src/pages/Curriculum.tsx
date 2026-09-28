@@ -86,7 +86,7 @@ function A1List() {
                   )}
                   <div
                     className={cn(
-                      'curriculum-row flex flex-1 items-center gap-3 rounded-2xl border p-3',
+                      'curriculum-row flex min-w-0 flex-1 items-center gap-3 rounded-2xl border p-3',
                       unlocked ? 'border-border bg-surface' : 'border-dashed border-border bg-surface/50',
                     )}
                   >
@@ -99,7 +99,7 @@ function A1List() {
                       <p className="truncate text-xs text-muted">{m.titleDe} · {m.lessons.length} ders</p>
                       {unlocked && pct > 0 && <ProgressBar value={pct} className="mt-1.5 h-1.5" />}
                     </div>
-                    {!unlocked && <span className="text-xs text-muted">önizle</span>}
+                    {!unlocked && <span className="shrink-0 text-xs text-muted">önizle</span>}
                   </div>
                 </div>
               </Link>
@@ -149,7 +149,7 @@ function C1List() {
                   >
                     {complete ? <Check size={24} /> : m.num}
                   </div>
-                  <div className="curriculum-row flex flex-1 items-center gap-3 rounded-2xl border border-border bg-surface p-3">
+                  <div className="curriculum-row flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-border bg-surface p-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-semibold text-muted">C1 · Modül {m.num}</span>

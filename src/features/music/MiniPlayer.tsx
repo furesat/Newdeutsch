@@ -2,8 +2,8 @@
 import { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Pause, Play, X } from 'lucide-react';
-import { SONGS, type Song } from '@/content/songs';
+import { Pause, Play, SkipBack, SkipForward, X } from 'lucide-react';
+import type { Song } from '@/content/songs';
 import { SongCover } from '@/components/ui/SongCover';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { NowPlaying } from '@/features/music/NowPlaying';
@@ -26,17 +26,14 @@ function GlobalNowPlaying({ song, onClose }: { song: Song; onClose: () => void }
   const line = lines[Math.max(0, idx)]
     ? { index: Math.max(0, idx), de: lines[Math.max(0, idx)].text, tr: translations[Math.max(0, idx)], next: lines[Math.max(0, idx) + 1]?.text }
     : null;
-  const i = SONGS.findIndex((x) => x.id === song.id);
-  const prev = i > 0 ? SONGS[i - 1] : undefined;
-  const next = i >= 0 && i < SONGS.length - 1 ? SONGS[i + 1] : undefined;
   return (
     <NowPlaying
       song={song}
       state={state}
       controls={player.controls}
       line={line}
-      onPrev={prev ? () => player.load(prev, { autoplay: true }) : undefined}
-      onNext={next ? () => player.load(next, { autoplay: true }) : undefined}
+      onPrev={player.prev}
+      onNext={player.next}
       onClose={onClose}
       onOpenSong={() => {
         onClose();
@@ -47,7 +44,7 @@ function GlobalNowPlaying({ song, onClose }: { song: Song; onClose: () => void }
 }
 
 export function MiniPlayer({ className }: { className?: string }) {
-  const { song, state, controls, close } = useMusicPlayer();
+  const { song, state, controls, close, prev, next } = useMusicPlayer();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   // Şarkının kendi sayfasında (kendi çubuğu var) ve hiç çalınmamışken gizli.
@@ -72,9 +69,12 @@ export function MiniPlayer({ className }: { className?: string }) {
               <button type="button" onClick={() => setOpen(true)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={`Şimdi çalıyor: ${song.title}, tam ekran aç`}>
                 <SongCover songKey={song.id} title={song.title} coverImage={song.coverImage} spinning={state.playing} className="h-11 w-11 rounded-xl" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[15px] font-semibold leading-tight">{song.title}</span>
+                  <span className="block truncate text-[14px] font-semibold leading-tight">{song.title}</span>
                   <span className="block truncate text-[12px] text-muted">{song.artist}</span>
                 </span>
+              </button>
+              <button type="button" onClick={() => { haptic('light'); prev(); }} aria-label="Önceki şarkı" className="grid h-10 w-9 place-items-center">
+                <SkipBack size={19} fill="currentColor" aria-hidden />
               </button>
               <button
                 type="button"
@@ -86,6 +86,9 @@ export function MiniPlayer({ className }: { className?: string }) {
                 className="grid h-10 w-10 place-items-center rounded-full"
               >
                 {state.playing ? <Pause size={22} fill="currentColor" aria-hidden /> : <Play size={22} fill="currentColor" className="ml-0.5" aria-hidden />}
+              </button>
+              <button type="button" onClick={() => { haptic('light'); next(); }} aria-label="Sonraki şarkı" className="grid h-10 w-9 place-items-center">
+                <SkipForward size={19} fill="currentColor" aria-hidden />
               </button>
               <button type="button" onClick={close} aria-label="Çaları kapat" className="grid h-9 w-9 place-items-center rounded-full text-muted">
                 <X size={18} aria-hidden />

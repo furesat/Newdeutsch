@@ -321,7 +321,7 @@ export function Layout({ children }: { children: ReactNode }) {
           hideNav
             ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+12px)]'
             : cam
-              ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] lg:bottom-6'
+              ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+98px)] lg:bottom-6'
               : 'bottom-[calc(env(safe-area-inset-bottom,0px)+64px)] lg:bottom-6',
         )}
       />

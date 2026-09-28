@@ -32,12 +32,15 @@
     /* iOS Safari: yatay/dikey kayma sıçramasını ve auto-zoom'u dengele. */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Hiçbir öğe sayfayı yana kaydıramasın (iOS Safari bir kez genişleyince tüm sayfalar kayık görünür). */
+    overflow-x: clip;
   }
 
   body {
     @apply bg-bg text-text font-sans antialiased;
     font-size: calc(16px * var(--font-scale, 1));
     overscroll-behavior-y: none;
+    overflow-x: clip;
     /* iOS uygulama kabuğu / çentik: içerik durum çubuğunun altından başlar. Tarayıcıda 0. */
     padding-top: env(safe-area-inset-top, 0px);
   }

@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { NowPlaying } from '@/features/music/NowPlaying';
 import {
   ArrowLeft,
+  SkipBack,
+  SkipForward,
   Copy,
   ChevronUp,
   Play,
@@ -136,14 +138,14 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
   }
 
   // Tam ekrandan önceki/sonraki: dokunma anında yükle + çal (iOS kuralı), sonra sayfaya geç.
-  function goSong(s: Song) {
+  function goSong(s: Song, full = true) {
     player.load(s, { autoplay: true });
-    navigate(`/music/${s.slug}`, { state: { np: true } });
+    navigate(`/music/${s.slug}`, { state: { np: full } });
   }
 
   const songIdx = SONGS.findIndex((x) => x.id === song.id);
   const prevSong = songIdx > 0 ? SONGS[songIdx - 1] : undefined;
-  const nextSong = songIdx >= 0 && songIdx < SONGS.length - 1 ? SONGS[songIdx + 1] : undefined;
+  const nextSong = songIdx >= 0 ? SONGS[(songIdx + 1) % SONGS.length] : undefined;
   const activeIdx = state.currentTime > 0 || state.playing ? activeLyricIdx(state.currentTime, lyricCount, state.duration, times) : -1;
   const npLine =
     activeIdx >= 0 && lyricLines[activeIdx]
@@ -221,7 +223,18 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
         {tab === 'exercise' && <ExerciseTab song={song} items={items} />}
       </div>
 
-      <PlayerBar state={state} controls={controls} repeatIndex={repeatIndex} onToggleRepeat={toggleRepeat} onExpand={() => setExpanded(true)} />
+      <PlayerBar
+        state={state}
+        controls={controls}
+        repeatIndex={repeatIndex}
+        onToggleRepeat={toggleRepeat}
+        onExpand={() => setExpanded(true)}
+        onPrev={() => {
+          if (state.currentTime > 3 || !prevSong) controls.seek(0);
+          else goSong(prevSong, false);
+        }}
+        onNext={nextSong ? () => goSong(nextSong, false) : undefined}
+      />
       <AnimatePresence>
         {expanded && (
           <NowPlaying
@@ -1114,12 +1127,16 @@ function PlayerBar({
   repeatIndex,
   onToggleRepeat,
   onExpand,
+  onPrev,
+  onNext,
 }: {
   state: ReturnType<typeof useAudioPlayer>['state'];
   controls: ReturnType<typeof useAudioPlayer>['controls'];
   repeatIndex: number | null;
   onToggleRepeat: () => void;
   onExpand: () => void;
+  onPrev: () => void;
+  onNext?: () => void;
 }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md border-t border-border bg-surface/95 px-4 pb-3 pt-2 backdrop-blur safe-bottom sm:max-w-lg">
@@ -1145,29 +1162,17 @@ function PlayerBar({
         <span>{fmtTime(state.duration)}</span>
       </div>
 
-      <div className="mt-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1">
-          {RATES.map((r) => (
-            <button
-              key={r}
-              onClick={() => controls.setRate(r)}
-              className={cn(
-                'rounded-md px-1.5 py-1 text-[11px] font-bold',
-                state.rate === r ? 'rate-active bg-primary text-primary-fg' : 'bg-surface-2 text-muted',
-              )}
-            >
-              {r}×
-            </button>
-          ))}
-        </div>
-
+      <div className="mt-2 flex items-center justify-between gap-1">
         <button
           type="button"
-          onClick={onExpand}
-          aria-label="Şimdi çalıyor ekranını aç"
-          className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 text-muted"
+          onClick={() => controls.setRate(RATES[(RATES.indexOf(state.rate) + 1) % RATES.length] ?? 1)}
+          aria-label={`Çalma hızı ${state.rate}×, değiştir`}
+          className={cn('h-9 min-w-[48px] rounded-full px-2 text-[12px] font-bold', state.rate !== 1 ? 'rate-active bg-primary text-primary-fg' : 'bg-surface-2 text-muted')}
         >
-          <ChevronUp size={18} aria-hidden />
+          {state.rate}×
+        </button>
+        <button type="button" onClick={onPrev} aria-label="Önceki şarkı" className="grid h-10 w-10 place-items-center">
+          <SkipBack size={22} fill="currentColor" aria-hidden />
         </button>
         <button
           onClick={controls.toggle}
@@ -1176,18 +1181,28 @@ function PlayerBar({
         >
           {state.playing ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" className="ml-0.5" />}
         </button>
-
+        <button type="button" onClick={onNext} disabled={!onNext} aria-label="Sonraki şarkı" className="grid h-10 w-10 place-items-center disabled:opacity-40">
+          <SkipForward size={22} fill="currentColor" aria-hidden />
+        </button>
         <button
           onClick={onToggleRepeat}
           aria-pressed={repeatIndex !== null}
           aria-label="Satır tekrarı"
           className={cn(
-            'flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-bold',
+            'flex h-9 items-center gap-1 rounded-full px-2 text-[11px] font-bold',
             repeatIndex !== null ? 'bg-primary-soft text-primary' : 'bg-surface-2 text-muted',
           )}
         >
           {repeatIndex !== null ? <Repeat1 size={16} /> : <Repeat size={16} />}
-          {repeatIndex !== null ? `S.${repeatIndex + 1}` : 'Tekrar'}
+          {repeatIndex !== null ? `S.${repeatIndex + 1}` : ''}
+        </button>
+        <button
+          type="button"
+          onClick={onExpand}
+          aria-label="Şimdi çalıyor ekranını aç"
+          className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 text-muted"
+        >
+          <ChevronUp size={18} aria-hidden />
         </button>
       </div>
     </div>

@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "Music auto-next + lock-screen tracks + lyric sync system (shared LRC / lrclib auto / offset / export)"
+last: "iPhone overflow fix (Curriculum row) + prev/next in mini player and song bar; music sync system"
 chg:
 - f: src/features/native/NativeHome.tsx
   a: edit
