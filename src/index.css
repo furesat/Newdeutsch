@@ -965,3 +965,5 @@ html.cam .grammar-table tbody tr:nth-child(even) { background-color: rgb(var(--t
   background: linear-gradient(180deg, rgba(13, 12, 31, 0) 45%, rgba(13, 12, 31, 0.5) 100%);
 }
 .photo-tile-static > :not(img) { z-index: 1; }
+/* Aydınlık fotoğraf üstünde yazı okunaklığı. */
+.hero-scene :is(p, h1, span) { text-shadow: 0 1px 12px rgba(13, 12, 31, 0.45); }

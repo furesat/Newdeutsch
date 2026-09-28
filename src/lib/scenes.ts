@@ -16,9 +16,10 @@ export const SCENES = {
 
 /** Açık tema için gündüz sahneleri (yoksa akşam sahnesi kullanılır). */
 export const SCENES_DAY: Partial<Record<keyof typeof SCENES, string>> = {
-  home: `${base}tag-wegweiser.webp`,
+  home: `${base}tag-see-dorf.webp`,
   goal: `${base}tag-stufen-a1-c1.webp`,
-  speak: `${base}tag-schreibtisch.webp`,
+  lesson: `${base}tag-schreibtisch.webp`,
+  speak: `${base}tag-mikro.webp`,
   journey: `${base}tag-bahnhof.webp`,
 };
 
@@ -56,8 +57,11 @@ export function moduleThumb(moduleId: string): string | undefined {
 
 /** Yüksek çözünürlüklü modül başlık görselleri (varsa); yoksa küçük konu görseli. */
 const MODULE_HERO: Record<string, string> = {
+  m00: `${base}tag-wegweiser.webp`,
+  m03: `${base}tag-familie-heft.webp`,
+  m04: `${base}tag-planer.webp`,
   m06: `${base}tag-markt-korb.webp`,
-  m08: `${base}tag-wegweiser.webp`,
+  m08: `${base}tag-stadt-tram.webp`,
   m13: `${base}tag-bahnhof.webp`,
 };
 
