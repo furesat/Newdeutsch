@@ -20,6 +20,7 @@ export const SCENES_DAY: Partial<Record<keyof typeof SCENES, string>> = {
   goal: `${base}tag-stufen-a1-c1.webp`,
   lesson: `${base}tag-schreibtisch.webp`,
   speak: `${base}tag-mikro.webp`,
+  line: `${base}tag-sonne-see.webp`,
   journey: `${base}tag-bahnhof.webp`,
 };
 
@@ -59,13 +60,17 @@ export function moduleThumb(moduleId: string): string | undefined {
 const MODULE_HERO: Record<string, string> = {
   m00: `${base}tag-wegweiser.webp`,
   m01: `${base}tag-familie-heft.webp`,
+  m02: `${base}tag-laptop.webp`,
   m03: `${base}tag-familie.webp`,
   m04: `${base}tag-fruehstueck.webp`,
   m05: `${base}tag-restaurant.webp`,
   m06: `${base}tag-markt-korb.webp`,
+  m07: `${base}tag-wohnung.webp`,
   m08: `${base}tag-stadt-tram.webp`,
+  m09: `${base}tag-fahrrad.webp`,
   m10: `${base}tag-schule.webp`,
-  m12: `${base}tag-sonne-see.webp`,
+  m11: `${base}tag-apotheke.webp`,
+  m12: `${base}tag-jacke.webp`,
   m13: `${base}tag-bahnhof.webp`,
   m14: `${base}tag-planer.webp`,
 };
