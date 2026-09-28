@@ -693,3 +693,11 @@ html.cam .cal-cell {
   html.cam .cal-cell { animation: none; }
 }
 html.cam.reduce-motion .cal-cell { animation: none; }
+
+/* Müfredat konu görselleri (Cam): kilitliyse soluk. */
+.module-thumb {
+  box-shadow: 0 6px 18px -8px rgba(13, 12, 31, 0.6);
+}
+.module-thumb-locked img {
+  filter: grayscale(0.7) brightness(0.8);
+}

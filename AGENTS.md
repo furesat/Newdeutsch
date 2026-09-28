@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — New logo + Müfredat topic photos
+
+chg:
+- f: src/components/ui/BrandMark.tsx, public/{favicon.svg,apple-touch-icon.png,pwa-192.png,pwa-512.png}, ios/App/App/Assets.xcassets/{AppIcon,Splash}.imageset
+  a: edit
+  n: new mark (night-blue squircle, neon dusk ridge + glowing summit dot + dotted Weg); PNG icons full-bleed RGB; splash #15151F + mark; sidebar "DW" tile → BrandMark; theme_color #15151F, light theme-color #F2F4FA (iOS icon needs Xcode re-run)
+- f: src/lib/scenes.ts, src/pages/Curriculum.tsx, src/index.css
+  a: edit
+  n: Cam A1 list shows topic thumbnails (learning-generated avif, m00–m14 mapping; lock/check overlay, locked greyed); C1 list unchanged (no topic mapping)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (256)
+- c: Chromium 390px dark/light /curriculum, /
+  r: pass (no page errors)
+
 ## 2026-09-28 — Line-art: Explain It rounds + Profile
 
 chg:

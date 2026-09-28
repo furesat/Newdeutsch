@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "line-art on home, Sprechen, review/exam/lesson, Explain It rounds, Cam profile"
+last: "new logo/icons + A1 Müfredat topic thumbnails; line-art across screens"
 chg:
 - f: src/features/native/NativeHome.tsx
   a: edit

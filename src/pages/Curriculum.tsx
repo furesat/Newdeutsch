@@ -7,6 +7,9 @@ import { PageHeader } from '@/components/Layout';
 import { ProgressBar, Skeleton, EmptyState } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/utils';
+import { useCamUI } from '@/lib/camUI';
+import { moduleThumb } from '@/lib/scenes';
+import { SceneImage } from '@/components/ui/SceneImage';
 
 export default function Curriculum() {
   const level = useStore((s) => s.settings.level);
@@ -43,9 +46,10 @@ export default function Curriculum() {
 
 function A1List() {
   const progress = useStore((s) => s.progress);
+  const cam = useCamUI();
   return (
     <div className="relative px-4">
-      <div className="absolute bottom-6 left-[2.65rem] top-6 w-0.5 bg-border" aria-hidden />
+      <div className={cn('absolute bottom-6 top-6 w-0.5 bg-border', cam ? 'left-[2.84rem]' : 'left-[2.65rem]')} aria-hidden />
       <ul className="space-y-3">
         {COURSE.modules.map((m) => {
           const unlocked = progress.unlockedModules.includes(m.id);
@@ -57,6 +61,18 @@ function A1List() {
             <li key={m.id}>
               <Link to={`/module/${m.id}`} aria-label={`${m.title} modülü`}>
                 <div className="flex items-center gap-3">
+                  {cam && moduleThumb(m.id) ? (
+                    <SceneImage
+                      src={moduleThumb(m.id)!}
+                      className={cn('module-thumb z-10 h-[3.75rem] w-[3.75rem] shrink-0 rounded-2xl', !unlocked && 'module-thumb-locked')}
+                    >
+                      {(!unlocked || complete) && (
+                        <span className="absolute inset-0 grid place-items-center bg-black/35 text-white">
+                          {!unlocked ? <Lock size={18} aria-hidden /> : <Check size={22} strokeWidth={3} aria-hidden />}
+                        </span>
+                      )}
+                    </SceneImage>
+                  ) : (
                   <div
                     className={cn(
                       'relative z-10 grid h-[3.25rem] w-[3.25rem] shrink-0 place-items-center rounded-2xl border-2 transition-colors',
@@ -67,6 +83,7 @@ function A1List() {
                   >
                     {!unlocked ? <Lock size={20} /> : complete ? <Check size={24} /> : <Icon name={m.icon} size={22} />}
                   </div>
+                  )}
                   <div
                     className={cn(
                       'curriculum-row flex flex-1 items-center gap-3 rounded-2xl border p-3',

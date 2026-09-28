@@ -35,7 +35,7 @@ export default defineConfig({
         name: 'DeutschWeg — Almanca Öğren',
         short_name: 'DeutschWeg',
         description: "Türkçe açıklamalı A1'den C1'e Almanca öğrenme uygulaması. Müzik, SRS tekrar, kelime haznesi.",
-        theme_color: '#E63946',
+        theme_color: '#15151F',
         background_color: '#15151F',
         display: 'standalone',
         display_override: ['window-controls-overlay', 'standalone', 'browser'],

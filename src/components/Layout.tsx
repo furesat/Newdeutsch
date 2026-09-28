@@ -1,4 +1,5 @@
 import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
+import { BrandMark } from '@/components/ui/BrandMark';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
@@ -114,9 +115,7 @@ function SidebarNav() {
         to="/"
         className="flex items-center gap-3 px-5 py-4 border-b border-border hover:bg-surface-2 transition-colors"
       >
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-white text-lg font-black select-none">
-          DW
-        </div>
+        <BrandMark size={40} className="shrink-0" />
         <div>
           <p className="font-extrabold text-sm leading-tight">DeutschWeg</p>
           <p className="text-[11px] text-muted leading-tight">
