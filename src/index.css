@@ -749,3 +749,50 @@ html.cam .rate-active {
   background-image: linear-gradient(120deg, #e9719a, #a77be8);
   color: #fff;
 }
+
+/* ── Şimdi Çalıyor (tam ekran oynatıcı) ── */
+.now-playing { background-color: #0d0c1f; touch-action: none; }
+.np-backdrop {
+  background:
+    radial-gradient(circle at 20% 12%, color-mix(in srgb, var(--np-a) 70%, transparent), transparent 55%),
+    radial-gradient(circle at 85% 45%, color-mix(in srgb, var(--np-b) 60%, transparent), transparent 55%),
+    radial-gradient(circle at 30% 95%, rgba(124, 156, 242, 0.35), transparent 55%);
+  animation: cam-drift 18s ease-in-out infinite alternate;
+  inset: -15%;
+}
+.np-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 12, 31, 0.1), rgba(13, 12, 31, 0.65) 70%);
+}
+.np-cover-glow { box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6); transition: box-shadow 600ms ease, transform 600ms ease; }
+.np-cover-live {
+  box-shadow: 0 0 60px -6px color-mix(in srgb, var(--np-a) 70%, transparent), 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  transform: scale(1.02);
+}
+.np-viz > span { background-image: linear-gradient(0deg, var(--np-b), var(--np-a) 60%, #fff); opacity: 0.9; }
+.np-fill { background-image: linear-gradient(90deg, var(--np-a), var(--np-b)); box-shadow: 0 0 10px color-mix(in srgb, var(--np-a) 70%, transparent); }
+.np-fill::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #fff;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--np-a) 80%, transparent);
+}
+.np-play {
+  background: #fff;
+  color: #1b1535;
+  box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--np-a) 80%, transparent);
+  transition: transform 140ms ease;
+}
+.np-play:active { transform: scale(0.94); }
+@media (prefers-reduced-motion: reduce) {
+  .np-backdrop { animation: none; }
+}
+.reduce-motion .np-backdrop { animation: none; }

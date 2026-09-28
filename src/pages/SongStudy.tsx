@@ -1,9 +1,11 @@
 import { forwardRef, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { SongCover } from '@/components/ui/SongCover';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { NowPlaying } from '@/features/music/NowPlaying';
 import {
   ArrowLeft,
+  ChevronUp,
   Play,
   Pause,
   Repeat,
@@ -22,7 +24,7 @@ import {
   RotateCcw,
   Trophy,
 } from 'lucide-react';
-import { getSong, getSongGlossary, normalizeSongWord, type Song } from '@/content/songs';
+import { SONGS, getSong, getSongGlossary, normalizeSongWord, type Song } from '@/content/songs';
 import { useAudioPlayer, fmtTime } from '@/features/music/useAudioPlayer';
 import { useLyrics, useLyricTranslations, type LyricItem } from '@/features/music/lyrics';
 import { loadSync, saveSync, clearSync } from '@/features/music/songSync';
@@ -96,7 +98,7 @@ export default function SongStudy() {
     );
   }
 
-  return <SongStudyInner song={song} onBack={() => navigate('/music')} />;
+  return <SongStudyInner key={song.id} song={song} onBack={() => navigate('/music')} />;
 }
 
 function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
@@ -112,6 +114,46 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
   }, [items]);
 
   const [times, setTimes] = useState<number[] | null>(() => loadSync(song.id));
+  const [repeatIndex, setRepeatIndex] = useState<number | null>(null);
+  const location = useLocation();
+  const fromPlayer = (location.state as { np?: boolean } | null)?.np === true;
+  const [expanded, setExpanded] = useState(fromPlayer);
+  const navigate = useNavigate();
+  // Tam ekrandan önceki/sonraki şarkıya geçince çalmaya devam et (tarayıcı engellerse sessizce bekler).
+  useEffect(() => {
+    if (fromPlayer) void ref.current?.play().catch(() => {});
+  }, [fromPlayer, ref]);
+  const lyricCount = lyricLines.length;
+
+  useEffect(() => {
+    if (repeatIndex === null) return;
+    const [start, end] = lyricBounds(repeatIndex, lyricCount, state.duration, times);
+    if (end <= 0) return;
+    if (state.currentTime >= end || state.currentTime < start - 0.4) controls.seek(start);
+  }, [state.currentTime, state.duration, repeatIndex, lyricCount, times, controls]);
+
+  function toggleRepeat() {
+    if (repeatIndex !== null) {
+      setRepeatIndex(null);
+      return;
+    }
+    const i = Math.max(0, activeLyricIdx(state.currentTime, lyricCount, state.duration, times));
+    const [start] = lyricBounds(i, lyricCount, state.duration, times);
+    setRepeatIndex(i);
+    controls.seek(start);
+    controls.play();
+  }
+
+  const songIdx = SONGS.findIndex((x) => x.id === song.id);
+  const prevSong = songIdx > 0 ? SONGS[songIdx - 1] : undefined;
+  const nextSong = songIdx >= 0 && songIdx < SONGS.length - 1 ? SONGS[songIdx + 1] : undefined;
+  const activeIdx = state.currentTime > 0 || state.playing ? activeLyricIdx(state.currentTime, lyricCount, state.duration, times) : -1;
+  const npLine =
+    activeIdx >= 0 && lyricLines[activeIdx]
+      ? { index: activeIdx, de: lyricLines[activeIdx].text, tr: translations[activeIdx], next: lyricLines[activeIdx + 1]?.text }
+      : lyricLines[0]
+        ? { index: 0, de: lyricLines[0].text, tr: translations[0], next: lyricLines[1]?.text }
+        : null;
 
   return (
     <div className="flex min-h-[100dvh] flex-col pb-40">
@@ -130,7 +172,9 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
 
       <div className="px-4 pt-4">
         <div className={cn('flex items-center gap-3 rounded-2xl bg-gradient-to-br p-4', song.gradient)}>
-          <SongCover songKey={song.id} title={song.title} coverImage={song.coverImage} spinning={state.playing} className="h-16 w-16" />
+          <button type="button" onClick={() => setExpanded(true)} aria-label="Şimdi çalıyor ekranını aç" className="shrink-0 rounded-2xl">
+            <SongCover songKey={song.id} title={song.title} coverImage={song.coverImage} spinning={state.playing} className="h-16 w-16" />
+          </button>
           <div className="flex flex-wrap gap-1.5">
             {song.themes.map((t) => (
               <Chip key={t} className="bg-bg/40 text-text">{t}</Chip>
@@ -180,7 +224,22 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
         {tab === 'exercise' && <ExerciseTab song={song} items={items} />}
       </div>
 
-      <PlayerBar state={state} controls={controls} lyricCount={lyricLines.length} times={times} />
+      <PlayerBar state={state} controls={controls} repeatIndex={repeatIndex} onToggleRepeat={toggleRepeat} onExpand={() => setExpanded(true)} />
+      <AnimatePresence>
+        {expanded && (
+          <NowPlaying
+            song={song}
+            state={state}
+            controls={controls}
+            line={npLine}
+            repeating={repeatIndex}
+            onToggleRepeat={toggleRepeat}
+            onPrev={prevSong ? () => navigate(`/music/${prevSong.slug}`, { state: { np: true } }) : undefined}
+            onNext={nextSong ? () => navigate(`/music/${nextSong.slug}`, { state: { np: true } }) : undefined}
+            onClose={() => setExpanded(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -1035,35 +1094,16 @@ function TranslateItem({ tr, de, onResult }: { tr: string; de: string; onResult:
 function PlayerBar({
   state,
   controls,
-  lyricCount,
-  times,
+  repeatIndex,
+  onToggleRepeat,
+  onExpand,
 }: {
   state: ReturnType<typeof useAudioPlayer>['state'];
   controls: ReturnType<typeof useAudioPlayer>['controls'];
-  lyricCount: number;
-  times: number[] | null;
+  repeatIndex: number | null;
+  onToggleRepeat: () => void;
+  onExpand: () => void;
 }) {
-  const [repeatIndex, setRepeatIndex] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (repeatIndex === null) return;
-    const [start, end] = lyricBounds(repeatIndex, lyricCount, state.duration, times);
-    if (end <= 0) return;
-    if (state.currentTime >= end || state.currentTime < start - 0.4) controls.seek(start);
-  }, [state.currentTime, state.duration, repeatIndex, lyricCount, times, controls]);
-
-  function toggleRepeat() {
-    if (repeatIndex !== null) {
-      setRepeatIndex(null);
-      return;
-    }
-    const i = Math.max(0, activeLyricIdx(state.currentTime, lyricCount, state.duration, times));
-    const [start] = lyricBounds(i, lyricCount, state.duration, times);
-    setRepeatIndex(i);
-    controls.seek(start);
-    controls.play();
-  }
-
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md border-t border-border bg-surface/95 px-4 pb-3 pt-2 backdrop-blur safe-bottom sm:max-w-lg">
       <div className="flex items-center gap-2 text-[10px] font-semibold tabular-nums text-muted">
@@ -1105,6 +1145,14 @@ function PlayerBar({
         </div>
 
         <button
+          type="button"
+          onClick={onExpand}
+          aria-label="Şimdi çalıyor ekranını aç"
+          className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 text-muted"
+        >
+          <ChevronUp size={18} aria-hidden />
+        </button>
+        <button
           onClick={controls.toggle}
           aria-label={state.playing ? 'Duraklat' : 'Oynat'}
           className="player-play grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-fg shadow-soft active:scale-95"
@@ -1113,7 +1161,7 @@ function PlayerBar({
         </button>
 
         <button
-          onClick={toggleRepeat}
+          onClick={onToggleRepeat}
           aria-pressed={repeatIndex !== null}
           aria-label="Satır tekrarı"
           className={cn(

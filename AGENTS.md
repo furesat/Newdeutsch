@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Music: "Şimdi Çalıyor" full-screen player
+
+chg:
+- f: src/features/music/NowPlaying.tsx (+ src/test/now-playing.test.tsx)
+  a: add
+  n: Spotify-style full-screen player — song-tone drifting backdrop, big spinning vinyl with glow while playing, rhythmic visualizer (animation only, no Web Audio analyser so iOS background audio stays intact), live karaoke line + TR + next line, glowing scrubber, rate cycle, prev (restart if >3 s)/next song, line repeat; swipe down / Esc / ⌄ closes
+- f: src/pages/SongStudy.tsx, src/components/ui/SongCover.tsx, src/index.css
+  a: edit
+  n: line-repeat state lifted from PlayerBar to page (shared); expand button + cover tap open player; prev/next navigate with state np → reopens + tries autoplay; SongStudyInner keyed by song id (per-song sync times reset); toneFor exported
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (257)
+- c: Chromium 390px /music/mit-dir → Şimdi Çalıyor, playing
+  r: pass (no page errors)
+
 ## 2026-09-28 — Music comes alive (Cam)
 
 chg:

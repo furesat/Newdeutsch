@@ -12,7 +12,8 @@ const TONES = [
   ['#7C9CF2', '#B384F0'],
 ] as const;
 
-function toneFor(key: string) {
+/** Şarkıya göre sabit iki renk (kapak + Şimdi Çalıyor zemini). */
+export function toneFor(key: string): readonly [string, string] {
   let h = 0;
   for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return TONES[h % TONES.length];
@@ -55,10 +56,10 @@ export function SongCover({
         <circle cx="32" cy="32" r="13" stroke={`url(#s${uid})`} strokeOpacity="0.35" strokeWidth="1" />
         <circle cx="32" cy="32" r="8" fill={`url(#s${uid})`} />
         <path d="M18 22 A 17 17 0 0 1 26 16" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.4" strokeLinecap="round" />
-        <text x="32" y="35.2" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fff">
-          {title.trim().charAt(0).toUpperCase()}
-        </text>
       </g>
+      <text x="32" y="35.2" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fff">
+        {title.trim().charAt(0).toUpperCase()}
+      </text>
     </svg>
   );
 }
