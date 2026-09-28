@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Line-art: Explain It rounds + Profile
+
+chg:
+- f: src/components/ui/LineArt.tsx
+  a: add
+  n: RoundBars (neon columns grow bottom-up, staggered, transform-based for WebKit), CountUp
+- f: src/features/speaking/Explain.tsx, src/pages/Profile.tsx, src/index.css
+  a: edit
+  n: Explain summary shows phonation ratio per round (not in calm mode); Cam profile: level = ProgressTrail, stats count up, calendar dusk cells pop in; classic unchanged; C1 test skipped (self-scored markdown, no score data)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (256)
+- c: Chromium 390px dark /profile
+  r: pass (no page errors)
+
 ## 2026-09-28 — Line-art across screens
 
 chg:

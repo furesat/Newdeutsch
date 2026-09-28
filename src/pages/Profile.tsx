@@ -5,6 +5,8 @@ import { useStore } from '@/store/useStore';
 import { COURSE } from '@/content/course';
 import { CAN_DO } from '@/content/cando';
 import { ACHIEVEMENTS, levelInfo } from '@/lib/gamification';
+import { useCamUI } from '@/lib/camUI';
+import { CountUp, ProgressTrail } from '@/components/ui/LineArt';
 import { PageHeader } from '@/components/Layout';
 import { Card } from '@/components/ui/primitives';
 import { Avatar } from '@/components/ui/Avatar';
@@ -22,6 +24,7 @@ export default function Profile() {
   const [editing, setEditing] = useState(false);
   const active = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
   const lvl = levelInfo(progress.xp);
+  const cam = useCamUI();
   const canDoDone = CAN_DO.filter((c) => progress.canDo[c.id]).length;
 
   const totalLessons = useMemo(() => COURSE.modules.reduce((n, m) => n + m.lessons.length, 0), []);
@@ -44,11 +47,11 @@ export default function Profile() {
   }, [progress.activeDates]);
 
   const stats = [
-    { icon: Flame, label: 'Seri', value: `${progress.streakDays} gün`, cls: 'text-warn' },
-    { icon: Zap, label: 'XP', value: String(progress.xp), cls: 'text-primary' },
-    { icon: BookMarked, label: 'Kelime', value: String(progress.wordsLearned), cls: 'text-info' },
-    { icon: CheckCircle2, label: 'Ders', value: `${doneLessons}/${totalLessons}`, cls: 'text-teal' },
-    { icon: Target, label: 'Doğruluk', value: `%${accuracy}`, cls: 'text-die' },
+    { icon: Flame, label: 'Seri', n: progress.streakDays, suffix: ' gün', cls: 'text-warn' },
+    { icon: Zap, label: 'XP', n: progress.xp, cls: 'text-primary' },
+    { icon: BookMarked, label: 'Kelime', n: progress.wordsLearned, cls: 'text-info' },
+    { icon: CheckCircle2, label: 'Ders', n: doneLessons, suffix: `/${totalLessons}`, cls: 'text-teal' },
+    { icon: Target, label: 'Doğruluk', n: accuracy, prefix: '%', cls: 'text-die' },
   ];
 
   return (
@@ -119,9 +122,13 @@ export default function Profile() {
           <span className="font-bold">Seviye {lvl.level}</span>
           <span className="text-sm text-muted">{lvl.intoLevel}/{lvl.needed} XP</span>
         </div>
-        <div className="h-2.5 w-full overflow-hidden rounded-full bg-surface-2">
-          <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${lvl.pct}%` }} />
-        </div>
+        {cam ? (
+          <ProgressTrail value={lvl.pct / 100} className="h-16 text-text" />
+        ) : (
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-surface-2">
+            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${lvl.pct}%` }} />
+          </div>
+        )}
       </Card>
 
       {/* Stats grid */}
@@ -129,7 +136,9 @@ export default function Profile() {
         {stats.map((s) => (
           <Card key={s.label} className="p-3 text-center">
             <s.icon size={20} className={cn('mx-auto', s.cls)} />
-            <p className="mt-1 text-lg font-extrabold">{s.value}</p>
+            <p className="mt-1 text-lg font-extrabold">
+              {cam ? <CountUp value={s.n} prefix={s.prefix} suffix={s.suffix} /> : `${s.prefix ?? ''}${s.n}${s.suffix ?? ''}`}
+            </p>
             <p className="text-xs text-muted">{s.label}</p>
           </Card>
         ))}
@@ -140,19 +149,20 @@ export default function Profile() {
         <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Çalışma Takvimi</h2>
         <Card>
           <div className="grid grid-cols-7 gap-1.5">
-            {calendar.map((d) => (
+            {calendar.map((d, i) => (
               <div
                 key={d.date}
                 title={d.date}
+                style={cam ? { animationDelay: `${i * 18}ms` } : undefined}
                 className={cn(
-                  'aspect-square rounded-md',
-                  d.active ? 'bg-teal' : 'bg-surface-2',
+                  'cal-cell aspect-square rounded-md',
+                  d.active ? 'cal-active bg-teal' : 'bg-surface-2',
                   d.isToday && 'ring-2 ring-primary',
                 )}
               />
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted">Son 5 hafta · yeşil = çalıştığın günler</p>
+          <p className="mt-2 text-xs text-muted">Son 5 hafta · {cam ? 'renkli' : 'yeşil'} = çalıştığın günler</p>
         </Card>
       </section>
 

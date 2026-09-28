@@ -228,3 +228,72 @@ export function ScoreGauge({ value, caption, pass, className }: { value: number;
     </figure>
   );
 }
+
+/** Sayarak yükselen sayı (tam sayı). */
+export function CountUp({ value, prefix = '', suffix = '' }: { value: number; prefix?: string; suffix?: string }) {
+  const n = useCountUp(value, 1100);
+  return (
+    <span className="tabular-nums">
+      {prefix}
+      {Math.round(n)}
+      {suffix}
+    </span>
+  );
+}
+
+/** Turlar arası karşılaştırma: neon sütunlar sırayla aşağıdan dolar (0–1). */
+export function RoundBars({ items, caption }: { items: { label: string; value: number | null; text: string }[]; caption: string }) {
+  const uid = useId().replace(/:/g, '');
+  const [grown, setGrown] = useState(prefersReducedMotion());
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setGrown(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  const H = 96;
+  const colW = 300 / items.length;
+  return (
+    <figure className="m-0">
+      <svg viewBox={`0 0 300 ${H + 34}`} className="w-full text-text" role="img" aria-label={`${caption}: ${items.map((i) => `${i.label} ${i.text}`).join(', ')}`}>
+        <defs>
+          <linearGradient id={`b${uid}`} x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stopColor={DUSK[2]} />
+            <stop offset="0.5" stopColor={DUSK[1]} />
+            <stop offset="1" stopColor={DUSK[0]} />
+          </linearGradient>
+        </defs>
+        {items.map((it, i) => {
+          const cx = colW * i + colW / 2;
+          const v = it.value === null ? 0 : Math.max(0.03, Math.min(1, it.value));
+          const h = (H - 14) * v;
+          return (
+            <g key={it.label}>
+              <rect x={cx - 14} y={14} width={28} height={H - 14} rx={14} fill="currentColor" fillOpacity="0.08" />
+              <rect
+                x={cx - 14}
+                width={28}
+                rx={14}
+                y={H - h}
+                height={h}
+                fill={`url(#b${uid})`}
+                className="trail-glow"
+                style={{
+                  transformBox: 'fill-box',
+                  transformOrigin: 'bottom',
+                  transform: grown ? 'scaleY(1)' : 'scaleY(0)',
+                  transition: `transform 1100ms cubic-bezier(.25,.1,.25,1) ${i * 180}ms`,
+                }}
+              />
+              <text x={cx} y={10} textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">
+                {it.text}
+              </text>
+              <text x={cx} y={H + 18} textAnchor="middle" fontSize="11" fill="currentColor" className="text-muted">
+                {it.label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption className="text-[12px] text-muted">{caption}</figcaption>
+    </figure>
+  );
+}
