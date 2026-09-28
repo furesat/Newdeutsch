@@ -120,6 +120,85 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — New logo + Müfredat topic photos
+
+chg:
+- f: src/components/ui/BrandMark.tsx, public/{favicon.svg,apple-touch-icon.png,pwa-192.png,pwa-512.png}, ios/App/App/Assets.xcassets/{AppIcon,Splash}.imageset
+  a: edit
+  n: new mark (night-blue squircle, neon dusk ridge + glowing summit dot + dotted Weg); PNG icons full-bleed RGB; splash #15151F + mark; sidebar "DW" tile → BrandMark; theme_color #15151F, light theme-color #F2F4FA (iOS icon needs Xcode re-run)
+- f: src/lib/scenes.ts, src/pages/Curriculum.tsx, src/index.css
+  a: edit
+  n: Cam A1 list shows topic thumbnails (learning-generated avif, m00–m14 mapping; lock/check overlay, locked greyed); C1 list unchanged (no topic mapping)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (256)
+- c: Chromium 390px dark/light /curriculum, /
+  r: pass (no page errors)
+
+## 2026-09-28 — Line-art: Explain It rounds + Profile
+
+chg:
+- f: src/components/ui/LineArt.tsx
+  a: add
+  n: RoundBars (neon columns grow bottom-up, staggered, transform-based for WebKit), CountUp
+- f: src/features/speaking/Explain.tsx, src/pages/Profile.tsx, src/index.css
+  a: edit
+  n: Explain summary shows phonation ratio per round (not in calm mode); Cam profile: level = ProgressTrail, stats count up, calendar dusk cells pop in; classic unchanged; C1 test skipped (self-scored markdown, no score data)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (256)
+- c: Chromium 390px dark /profile
+  r: pass (no page errors)
+
+## 2026-09-28 — Line-art across screens
+
+chg:
+- f: src/components/ui/LineArt.tsx, src/features/native/WeekSpeakCard.tsx
+  a: add
+  n: ScoreGauge (neon half-arc + count-up %, optional pass tick), useCountUp; shared WeekSpeakCard (home + Sprechen)
+- f: src/pages/{Review,Exam,LessonPage,Speaking}.tsx, src/index.css
+  a: edit
+  n: review done = recalled/reviewed gauge (non-"again" ratings); exam done = score gauge with pass line; lesson done = full ProgressTrail; Cam Sprechen weekly chart; Cam progress bars dusk gradient + glowing head
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (256)
+- c: Chromium 390px dark (review mid/done, sprechen)
+  r: pass (no page errors)
+
+## 2026-09-28 — Line-art charts: progress trail + weekly Sprechen line
+
+chg:
+- f: src/components/ui/LineArt.tsx, src/lib/dailyActivity.ts (+test)
+  a: add
+  n: ProgressTrail (neon mountain path fills to day % = mean of rings, glowing dot walks via rAF, summit flag glows at 100 %); WeekSpeakChart (last 7 days attempts minutes, draw-in line, fading area, goal dashed line, tap/hover day value); weekSpeakMinutes/dayProgress helpers
+- f: src/components/ui/ActivityRings.tsx, src/features/native/NativeHome.tsx, src/index.css
+  a: edit
+  n: thinner gradient rings; goal photo more visible; wrap-safe task header; reduce-motion off for all line animations
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (256)
+- c: Chromium 390px dark/light with seeded attempts
+  r: pass (no page errors)
+
+## 2026-09-28 — Photo home V1 (Alpine dusk scenes, soft palette)
+
+chg:
+- f: public/images/scenes/*.webp, src/lib/scenes.ts, src/components/ui/SceneImage.tsx, vite.config.ts
+  a: add
+  n: 9 user-supplied scene photos (webp ≤1400w, ~1 MB total, not precached; runtime CacheFirst `dw-images`); SceneImage fades in, dusk-gradient fallback on error
+- f: src/features/native/NativeHome.tsx, src/components/ui/BrandMark.tsx, src/components/Layout.tsx, src/index.css
+  a: edit
+  n: Cam home per mockup — brand header, photo hero (greeting + first name, streak chip), goal card (rings + rows + gradient CTA with wave), photo tiles, line of the day, quick access, 3 mini tasks, journey card; tab bar raised centre mic; softer page transition
+- f: src/components/ui/{ActivityRings,Landmarks}.tsx, src/pages/{More,Speaking}.tsx
+  a: edit
+  n: softer palette (pink #F2789A · peach #F4A97A · lavender #9A8CF5 / blue #7C9CF2), softer Cam background blobs
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (254)
+- c: Chromium 390px dark/light + 1440px dark
+  r: pass (no page errors)
+n: public/images/learning-generated/*.avif (71, 448px) not wired yet — for thumbnails in next phases
+
 ## 2026-09-27 — Speaking Lab phase 13: calm real-life practice
 
 chg:

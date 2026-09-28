@@ -35,7 +35,7 @@ export default defineConfig({
         name: 'DeutschWeg — Almanca Öğren',
         short_name: 'DeutschWeg',
         description: "Türkçe açıklamalı A1'den C1'e Almanca öğrenme uygulaması. Müzik, SRS tekrar, kelime haznesi.",
-        theme_color: '#E63946',
+        theme_color: '#15151F',
         background_color: '#15151F',
         display: 'standalone',
         display_override: ['window-controls-overlay', 'standalone', 'browser'],
@@ -69,6 +69,17 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt,md}'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
+        // Sahne fotoğrafları önceden indirilmez; ilk görüntülenişte önbelleğe alınır (çevrimdışı da görünür).
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/images/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'dw-images',
+              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 60 },
+            },
+          },
+        ],
       },
     }),
   ],

@@ -2,6 +2,7 @@
 // Çerçeve kalıpları yalnızca ilk turda görünür; model metin gösterilmez (ezber değil).
 // Metrikler telefonda VAD ile ölçülür; kayıt yalnızca cihazda saklanır.
 import { useEffect, useRef, useState } from 'react';
+import { RoundBars } from '@/components/ui/LineArt';
 import { Mic, MicOff, Square } from 'lucide-react';
 import { AUDIENCE_LABELS, EXPLAIN_TASKS, SPEAKING_CHUNKS, type ExplainTask } from '@/content/speaking';
 import { addAttempt, addRecording } from '@/lib/db';
@@ -201,6 +202,16 @@ export function ExplainSession({
         <Card className="space-y-3">
           <p className="text-lg font-extrabold">{calm ? copy.summary.tr : `${task.title}: 3 tur karşılaştırması`}</p>
           {calm && <p className="text-sm">{copy.reflection.tr}</p>}
+          {!calm && results.some((r) => r.metrics) && (
+            <RoundBars
+              caption="Konuşma oranı: sürenin ne kadarında konuştun (yüksek = daha akıcı)"
+              items={results.map((r) => ({
+                label: `${r.limitS} sn`,
+                value: r.metrics ? r.metrics.phonationRatio : null,
+                text: r.metrics ? pct(r.metrics.phonationRatio) : '—',
+              }))}
+            />
+          )}
           <details open={calm ? undefined : true}>
           <summary className="cursor-pointer text-sm font-semibold">{copy.details.tr}</summary>
           <div className="overflow-x-auto pt-2">

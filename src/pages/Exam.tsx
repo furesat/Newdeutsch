@@ -13,6 +13,7 @@ import { checkAnswer } from '@/lib/answer';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { Landmark } from '@/components/ui/Landmarks';
+import { ScoreGauge } from '@/components/ui/LineArt';
 
 interface Step {
   section: ExamSection;
@@ -95,11 +96,12 @@ export default function Exam() {
     return (
       <div className="grid min-h-[70dvh] place-items-center px-4">
         <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="max-w-sm space-y-5 text-center">
-          <Landmark kind="peak" className={cn('mx-auto h-auto w-40', !passed && 'opacity-60')} />
+          <Landmark kind="peak" className={cn('mx-auto h-auto w-28', !passed && 'opacity-60')} />
           <div>
             <h2 className="text-2xl font-extrabold">{passed ? 'Tebrikler!' : 'İyi deneme!'}</h2>
-            <p className="mt-1 text-muted">Genel puanın: <strong className="text-text">%{pct}</strong></p>
+            <p className="sr-only">Genel puanın: %{pct}</p>
           </div>
+          <ScoreGauge value={pct / 100} pass={EXAM.passScore / 100} caption={`Genel puan · geçme sınırı %${EXAM.passScore}`} />
           <div className={cn('rounded-2xl p-4 text-sm', passed ? 'bg-teal/15 text-teal' : 'bg-warn/15 text-warn')}>
             {passed
               ? 'A1 seviyesini provada geçtin! Gerçek sınava hazırsın. +30 XP'
