@@ -25,6 +25,9 @@ export interface AudioControls {
 export interface MediaMeta {
   title: string;
   artist?: string;
+  /** Kilit ekranı / Denetim Merkezi / kulaklık: önceki-sonraki parça. */
+  onPrev?: () => void;
+  onNext?: () => void;
 }
 
 export function useAudioPlayer(meta?: MediaMeta): {
@@ -79,6 +82,8 @@ export function useAudioPlayer(meta?: MediaMeta): {
   // Kilit ekranı / Denetim Merkezi / kulaklık tuşları (Media Session; iOS uygulaması + tarayıcılar).
   const metaTitle = meta?.title;
   const metaArtist = meta?.artist;
+  const trackRef = useRef<{ prev?: () => void; next?: () => void }>({});
+  trackRef.current = { prev: meta?.onPrev, next: meta?.onNext };
   useEffect(() => {
     const ms = typeof navigator !== 'undefined' ? navigator.mediaSession : undefined;
     const el = ref.current;
@@ -107,8 +112,31 @@ export function useAudioPlayer(meta?: MediaMeta): {
     set('seekto', (d) => {
       if (typeof d.seekTime === 'number') el.currentTime = d.seekTime;
     });
+    set('previoustrack', () => {
+      if (el.currentTime > 3 || !trackRef.current.prev) el.currentTime = 0;
+      else trackRef.current.prev();
+    });
+    set('nexttrack', () => trackRef.current.next?.());
+    // Kilit ekranındaki ilerleme çubuğu.
+    const syncPos = () => {
+      if (!el.duration || !Number.isFinite(el.duration) || !ms.setPositionState) return;
+      try {
+        ms.setPositionState({ duration: el.duration, position: Math.min(el.currentTime, el.duration), playbackRate: el.playbackRate || 1 });
+      } catch {
+        /* eski tarayıcı */
+      }
+    };
+    el.addEventListener('loadedmetadata', syncPos);
+    el.addEventListener('seeked', syncPos);
+    el.addEventListener('ratechange', syncPos);
+    el.addEventListener('play', syncPos);
+    syncPos();
     return () => {
-      (['play', 'pause', 'seekbackward', 'seekforward', 'seekto'] as MediaSessionAction[]).forEach((a) => set(a, null));
+      el.removeEventListener('loadedmetadata', syncPos);
+      el.removeEventListener('seeked', syncPos);
+      el.removeEventListener('ratechange', syncPos);
+      el.removeEventListener('play', syncPos);
+      (['play', 'pause', 'seekbackward', 'seekforward', 'seekto', 'previoustrack', 'nexttrack'] as MediaSessionAction[]).forEach((a) => set(a, null));
       ms.metadata = null;
     };
   }, [metaTitle, metaArtist]);

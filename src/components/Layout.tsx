@@ -291,6 +291,7 @@ export function Layout({ children }: { children: ReactNode }) {
               'flex-1',
               !hideNav && (cam ? 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))]' : 'pb-20 lg:pb-6'),
               miniLift && (cam ? 'pb-[calc(10rem+env(safe-area-inset-bottom,0px))]' : 'pb-36 lg:pb-24'),
+              miniShown && !miniLift && 'pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))]',
             )}
           >
             {cam ? (

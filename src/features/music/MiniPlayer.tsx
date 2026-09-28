@@ -8,7 +8,7 @@ import { SongCover } from '@/components/ui/SongCover';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { NowPlaying } from '@/features/music/NowPlaying';
 import { useLyrics, useLyricTranslations } from '@/features/music/lyrics';
-import { loadSync } from '@/features/music/songSync';
+import { useSongTimes } from '@/features/music/useSongTimes';
 import { activeLyricIdx } from '@/features/music/lyricTiming';
 import { haptic } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
@@ -19,8 +19,9 @@ function GlobalNowPlaying({ song, onClose }: { song: Song; onClose: () => void }
   const { items } = useLyrics(song.lyricsTitle);
   const { translations } = useLyricTranslations(song.slug);
   const lines = useMemo(() => items.filter((i) => !i.section), [items]);
-  const times = useMemo(() => loadSync(song.id), [song.id]);
+  const lineTexts = useMemo(() => lines.map((l) => l.text), [lines]);
   const { state } = player;
+  const { times } = useSongTimes(song, lineTexts, state.duration);
   const idx = state.currentTime > 0 || state.playing ? activeLyricIdx(state.currentTime, lines.length, state.duration, times) : 0;
   const line = lines[Math.max(0, idx)]
     ? { index: Math.max(0, idx), de: lines[Math.max(0, idx)].text, tr: translations[Math.max(0, idx)], next: lines[Math.max(0, idx) + 1]?.text }

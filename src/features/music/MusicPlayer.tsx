@@ -1,7 +1,7 @@
 // Kalıcı müzik çalar: tek <audio> uygulama genelinde yaşar → sayfa değişse de şarkı çalmaya devam eder.
 // Şarkı sayfası useSongPlayer ile bağlanır; başka sayfalarda MiniPlayer görünür.
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { Song } from '@/content/songs';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { SONGS, type Song } from '@/content/songs';
 import { useAudioPlayer, type AudioControls, type AudioState } from '@/features/music/useAudioPlayer';
 
 interface MusicPlayerCtx {
@@ -17,7 +17,20 @@ const Ctx = createContext<MusicPlayerCtx | null>(null);
 
 export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   const [song, setSong] = useState<Song | null>(null);
-  const { ref, state, controls } = useAudioPlayer(song ? { title: song.title, artist: song.artist } : undefined);
+  const idx = song ? SONGS.findIndex((x) => x.id === song.id) : -1;
+  const prevSong = idx > 0 ? SONGS[idx - 1] : undefined;
+  const nextSong = idx >= 0 ? SONGS[(idx + 1) % SONGS.length] : undefined;
+  const loadRef = useRef<(s: Song, o?: { autoplay?: boolean }) => void>(() => {});
+  const { ref, state, controls } = useAudioPlayer(
+    song
+      ? {
+          title: song.title,
+          artist: song.artist,
+          onPrev: prevSong ? () => loadRef.current(prevSong, { autoplay: true }) : undefined,
+          onNext: nextSong ? () => loadRef.current(nextSong, { autoplay: true }) : undefined,
+        }
+      : undefined,
+  );
 
   const load = useCallback(
     (s: Song, opts?: { autoplay?: boolean; seek?: number }) => {
@@ -38,6 +51,22 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     },
     [ref],
   );
+
+  loadRef.current = load;
+
+  // Şarkı bitince sıradakine geç (liste sonunda başa döner). Satır tekrarı açıkken 'ended' gelmez.
+  const nextRef = useRef(nextSong);
+  nextRef.current = nextSong;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onEnded = () => {
+      const n = nextRef.current;
+      if (n) loadRef.current(n, { autoplay: true });
+    };
+    el.addEventListener('ended', onEnded);
+    return () => el.removeEventListener('ended', onEnded);
+  }, [ref]);
 
   const close = useCallback(() => {
     const el = ref.current;

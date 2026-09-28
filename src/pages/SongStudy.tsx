@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { NowPlaying } from '@/features/music/NowPlaying';
 import {
   ArrowLeft,
+  Copy,
   ChevronUp,
   Play,
   Pause,
@@ -28,8 +29,16 @@ import { SONGS, getSong, getSongGlossary, normalizeSongWord, type Song } from '@
 import { useAudioPlayer, fmtTime } from '@/features/music/useAudioPlayer';
 import { useMusicPlayer, useSongPlayer } from '@/features/music/MusicPlayer';
 import { useLyrics, useLyricTranslations, type LyricItem } from '@/features/music/lyrics';
-import { loadSync, saveSync, clearSync } from '@/features/music/songSync';
 import { activeLyricIdx, lyricBounds } from '@/features/music/lyricTiming';
+import { useSongTimes, type TimesSource } from '@/features/music/useSongTimes';
+import { toLrc } from '@/features/music/lrc';
+
+const SOURCE_LABEL: Record<TimesSource, string> = {
+  manual: 'senin senkronun',
+  shared: 'hazır senkron',
+  auto: 'otomatik senkron',
+  estimate: 'tahmini',
+};
 import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
 import { buildSongGlossaryPhrases, matchSongGlossaryPhrase } from '@/features/music/glossary';
 import { Button, Card, Chip, EmptyState, Skeleton } from '@/components/ui/primitives';
@@ -95,7 +104,10 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
     return items.map((i) => (i.section ? -1 : ++n));
   }, [items]);
 
-  const [times, setTimes] = useState<number[] | null>(() => loadSync(song.id));
+  const lineTexts = useMemo(() => lyricLines.map((l) => l.text), [lyricLines]);
+  const sync = useSongTimes(song, lineTexts, state.duration);
+  const times = sync.times;
+  const setTimes = sync.setManual;
   const [repeatIndex, setRepeatIndex] = useState<number | null>(null);
   const location = useLocation();
   const fromPlayer = (location.state as { np?: boolean } | null)?.np === true;
@@ -200,6 +212,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
             controls={controls}
             times={times}
             setTimes={setTimes}
+            sync={sync}
             translations={translations}
           />
         )}
@@ -239,6 +252,7 @@ function LyricsTab({
   controls,
   times,
   setTimes,
+  sync,
   translations,
 }: {
   song: Song;
@@ -250,6 +264,7 @@ function LyricsTab({
   controls: ReturnType<typeof useAudioPlayer>['controls'];
   times: number[] | null;
   setTimes: (t: number[] | null) => void;
+  sync: ReturnType<typeof useSongTimes>;
   translations: string[];
 }) {
   const [autoScroll, setAutoScroll] = useState(true);
@@ -261,6 +276,7 @@ function LyricsTab({
   const rowRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   const [syncing, setSyncing] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [syncTimes, setSyncTimes] = useState<number[]>([]);
 
   const count = lyricLines.length;
@@ -276,7 +292,6 @@ function LyricsTab({
     rowRefs.current[itemIdx]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }, [active, autoScroll, lyricIndexOf]);
 
-  const estimated = !times;
   const micOk = recognitionSupported();
 
   function startSync() {
@@ -288,7 +303,6 @@ function LyricsTab({
   function tapSync() {
     const next = [...syncTimes, state.currentTime];
     if (next.length >= count) {
-      saveSync(song.id, next);
       setTimes(next);
       setSyncing(false);
       setSyncTimes([]);
@@ -298,14 +312,12 @@ function LyricsTab({
   }
   function stopSync() {
     if (syncTimes.length) {
-      saveSync(song.id, syncTimes);
       setTimes(syncTimes);
     }
     setSyncing(false);
     setSyncTimes([]);
   }
   function resetSync() {
-    clearSync(song.id);
     setTimes(null);
   }
 
@@ -340,8 +352,7 @@ function LyricsTab({
           )}
         >
           {autoScroll ? '🎯 Takip açık' : 'Takip kapalı'}
-          {autoScroll && estimated && <span className="ml-1 opacity-70">(tahmini)</span>}
-          {autoScroll && !estimated && <span className="ml-1 opacity-70">(senkron)</span>}
+          {autoScroll && <span className="ml-1 opacity-70">({SOURCE_LABEL[sync.source]}{sync.loading ? '…' : ''})</span>}
         </button>
         <button
           onClick={() => setShowTranslations((v) => !v)}
@@ -368,6 +379,28 @@ function LyricsTab({
           </button>
         )}
         {times && !syncing && (
+          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-1 py-0.5 text-xs font-semibold text-muted" aria-label="Zamanlama ince ayarı">
+            <button type="button" onClick={() => sync.nudge(-0.5)} className="rounded-full px-2 py-1" aria-label="Sözleri 0,5 saniye erken göster">−0,5</button>
+            <span className="tabular-nums">{sync.offset > 0 ? '+' : ''}{sync.offset.toLocaleString('tr-TR')} sn</span>
+            <button type="button" onClick={() => sync.nudge(0.5)} className="rounded-full px-2 py-1" aria-label="Sözleri 0,5 saniye geç göster">+0,5</button>
+          </span>
+        )}
+        {times && !syncing && (
+          <button
+            type="button"
+            onClick={() => {
+              const text = toLrc(times, lyricLines.map((l) => l.text), { title: song.title, artist: song.artist });
+              void navigator.clipboard?.writeText(text).then(
+                () => setCopied(true),
+                () => setCopied(false),
+              );
+            }}
+            className="flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted"
+          >
+            <Copy size={14} /> {copied ? 'Kopyalandı' : 'LRC kopyala'}
+          </button>
+        )}
+        {sync.source === 'manual' && !syncing && (
           <button
             onClick={resetSync}
             className="flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted"
@@ -431,7 +464,7 @@ function LyricsTab({
       <p className="mt-4 rounded-xl bg-surface-2 p-3 text-xs text-muted">
         💡 <b>Kelimeye dokun</b> → anlamı; <b>çift dokun/uzun bas</b> → Kelime Haznesi’ne ekle. <b>Satır numarası</b> → şarkıyı oradan dinle. <b>Çeviri</b> düğmesiyle Türkçe satırları anında açıp kapat.{' '}
         {micOk && <><b>🎤</b> → satırı söyle, telaffuz puanı al. </>}
-        <b>Senkronize et</b> ile her satırın zamanını kaydedip gerçek karaoke takibi yapabilirsin.
+        Zamanlama önce hazır/otomatik senkrondan gelir; kaymışsa <b>−0,5 / +0,5</b> ile düzelt ya da <b>Senkronize et</b> ile kendin dokunarak kaydet.
       </p>
 
       {gloss && (
