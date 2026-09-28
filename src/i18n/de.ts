@@ -112,4 +112,9 @@ export const de: Record<MessageKey, string> = {
   "side.streak": "{n}-Tage-Serie",
   "side.words": "Mein Wortschatz",
   "side.wordsCount": "{n} Wörter →",
+  "curriculum.subC1": "C1-Reise in 14 Modulen",
+  "curriculum.subA1": "A1-Reise in {n} Modulen",
+  "curriculum.a1": "A1-Lehrplan",
+  "curriculum.c1": "C1 (Fortgeschritten)",
+  "curriculum.banner": "Von A1 bis C1 – Schritt für Schritt",
 };

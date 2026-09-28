@@ -118,6 +118,11 @@ export const tr = {
   'side.streak': '{n} günlük seri',
   'side.words': 'Kelime Haznem',
   'side.wordsCount': '{n} kelime →',
+  "curriculum.subC1": "14 modüllük C1 yolculuğu",
+  "curriculum.subA1": "{n} modüllük A1 yolculuğu",
+  "curriculum.a1": "A1 Müfredatı",
+  "curriculum.c1": "C1 (İleri)",
+  "curriculum.banner": "A1'den C1'e, adım adım",
 } as const;
 
 export type MessageKey = keyof typeof tr;

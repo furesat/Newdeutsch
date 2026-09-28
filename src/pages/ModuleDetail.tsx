@@ -5,7 +5,7 @@ import { ChevronLeft, Lock, Check, Play, ClipboardCheck, X, RotateCcw, Target, C
 import { getModule, moduleProgressPct } from '@/content/course';
 import type { Module } from '@/types/content';
 import { useCamUI } from '@/lib/camUI';
-import { moduleThumb } from '@/lib/scenes';
+import { moduleHero } from '@/lib/scenes';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { ProgressTrail, ScoreGauge } from '@/components/ui/LineArt';
 import { useStore } from '@/store/useStore';
@@ -231,7 +231,7 @@ function CamModule({
   onBack: () => void;
   onTest: () => void;
 }) {
-  const thumb = moduleThumb(module.id);
+  const thumb = moduleHero(module.id);
   const nextIdx = module.lessons.findIndex((l) => !completed[l.id]);
   const minutes = module.lessons.reduce((n, l) => n + l.estMinutes, 0);
   return (

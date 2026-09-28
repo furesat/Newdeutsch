@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-09-28 — Day scenes for light theme + module heroes
+
+chg:
+- f: public/images/scenes/tag-*.webp, src/lib/{scenes,useIsDark}.ts, src/features/native/NativeHome.tsx
+  a: add
+  n: 5 user-supplied daytime photos; scene(key, dark) picks day variant in light theme (home = signposts, goal = A1→C1 stairs, speak = desk+mic, journey = station), dusk otherwise; useIsDark watches html.dark
+- f: src/pages/{ModuleDetail,Curriculum}.tsx, src/i18n/*, src/index.css
+  a: edit
+  n: moduleHero(): hi-res heroes for m06 (market basket), m08 (signposts), m13 (station), else topic thumb; Cam curriculum banner (A1→C1 stairs) + curriculum header strings in tr/de/en
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (265)
+- c: Chromium 402px light (/, /curriculum, /module/m06)
+  r: pass (no page errors)
+
 ## 2026-09-28 — Dialogue speaker names
 
 chg:

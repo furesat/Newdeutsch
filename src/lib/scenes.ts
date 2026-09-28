@@ -11,7 +11,21 @@ export const SCENES = {
   cafe: `${base}kaffee-see.webp`,
   family: `${base}familie-lesen.webp`,
   market: `${base}markt-gasse.webp`,
+  levels: `${base}tag-stufen-a1-c1.webp`,
 } as const;
+
+/** Açık tema için gündüz sahneleri (yoksa akşam sahnesi kullanılır). */
+export const SCENES_DAY: Partial<Record<keyof typeof SCENES, string>> = {
+  home: `${base}tag-wegweiser.webp`,
+  goal: `${base}tag-stufen-a1-c1.webp`,
+  speak: `${base}tag-schreibtisch.webp`,
+  journey: `${base}tag-bahnhof.webp`,
+};
+
+/** Temaya göre sahne. */
+export function scene(key: keyof typeof SCENES, dark: boolean): string {
+  return (!dark && SCENES_DAY[key]) || SCENES[key];
+}
 
 // Küçük konu görselleri (448 px, yalnızca küçük önizleme için): public/images/learning-generated/.
 // 03-lernen-motivation kullanıcı isteğiyle kullanılmaz.
@@ -38,4 +52,15 @@ const A1_MODULE_THUMBS: Record<string, string> = {
 export function moduleThumb(moduleId: string): string | undefined {
   const name = A1_MODULE_THUMBS[moduleId];
   return name ? `${thumbs}${name}.avif` : undefined;
+}
+
+/** Yüksek çözünürlüklü modül başlık görselleri (varsa); yoksa küçük konu görseli. */
+const MODULE_HERO: Record<string, string> = {
+  m06: `${base}tag-markt-korb.webp`,
+  m08: `${base}tag-wegweiser.webp`,
+  m13: `${base}tag-bahnhof.webp`,
+};
+
+export function moduleHero(moduleId: string): string | undefined {
+  return MODULE_HERO[moduleId] ?? moduleThumb(moduleId);
 }

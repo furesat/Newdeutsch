@@ -24,7 +24,8 @@ import { getAttemptsSince } from '@/lib/db';
 import { dayProgress, ringValues, todayCounts, weekSpeakMinutes, SPEAK_GOAL_MIN, LESSON_GOAL } from '@/lib/dailyActivity';
 import { ProgressTrail } from '@/components/ui/LineArt';
 import { WeekSpeakCard } from '@/features/native/WeekSpeakCard';
-import { SCENES } from '@/lib/scenes';
+import { scene } from '@/lib/scenes';
+import { useIsDark } from '@/lib/useIsDark';
 import { cn } from '@/lib/utils';
 import { formatPct, useT, type MessageKey } from '@/i18n';
 import { useStore } from '@/store/useStore';
@@ -76,6 +77,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const { t, locale, lang } = useT();
+  const dark = useIsDark();
   const weekAttempts = useLiveQuery(() => getAttemptsSince(startOfDay(6)), [activeProfileId], []);
   const week = weekSpeakMinutes(weekAttempts);
 
@@ -133,7 +135,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         </Link>
       </div>
 
-      <SceneImage src={SCENES.home} eager className="hero-scene rounded-[30px]">
+      <SceneImage src={scene('home', dark)} eager className="hero-scene rounded-[30px]">
         <div className="relative flex min-h-[300px] flex-col justify-end gap-1 p-5 text-white">
           <p className="text-[14px] capitalize text-white/80">{date}</p>
           <h1 ref={titleRef} className="text-[32px] font-bold leading-[1.1] tracking-tight">
@@ -159,7 +161,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       </SceneImage>
 
       <section className="glass relative overflow-hidden rounded-[30px] p-5" aria-labelledby="goal-title">
-        <SceneImage src={SCENES.goal} className="goal-scene pointer-events-none absolute inset-y-0 right-0 w-[46%]" />
+        <SceneImage src={scene('goal', dark)} className="goal-scene pointer-events-none absolute inset-y-0 right-0 w-[46%]" />
         <div className="relative">
           <h2 id="goal-title" className="text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">
             {t('home.goal')}
@@ -203,7 +205,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
 
       <div className="grid grid-cols-2 gap-3">
         <Link to={next?.to ?? '/curriculum'} className="photo-tile block rounded-[26px]">
-          <SceneImage src={SCENES.lesson} className="h-[150px] rounded-[26px]">
+          <SceneImage src={scene('lesson', dark)} className="h-[150px] rounded-[26px]">
             <span className="relative flex h-full flex-col justify-end p-4 text-white">
               <span className="text-[12px] text-white/80">{next ? t('home.continue') : t('home.curriculum')}</span>
               <span className="line-clamp-2 text-[16px] font-semibold leading-tight">{next?.title ?? t('home.allDone')}</span>
@@ -211,7 +213,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
           </SceneImage>
         </Link>
         <Link to="/sprechen" className="photo-tile block rounded-[26px]">
-          <SceneImage src={SCENES.speak} className="h-[150px] rounded-[26px]">
+          <SceneImage src={scene('speak', dark)} className="h-[150px] rounded-[26px]">
             <span className="relative flex h-full flex-col justify-end p-4 text-white">
               <span className="text-[12px] text-white/80">{t('nav.speak')}</span>
               <span className="text-[16px] font-semibold leading-tight">{t('home.sessions')}</span>
@@ -221,7 +223,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       </div>
 
       <section className="glass flex items-center gap-3.5 rounded-[26px] p-3" aria-label={line.label}>
-        <SceneImage src={SCENES.line} className="h-[84px] w-[84px] shrink-0 rounded-[20px]" />
+        <SceneImage src={scene('line', dark)} className="h-[84px] w-[84px] shrink-0 rounded-[20px]" />
         <div className="min-w-0 flex-1">
           <p className="text-[12px] font-semibold text-muted">{line.label}</p>
           <p lang="de" className="text-[17px] font-semibold leading-snug">{line.de}</p>
@@ -291,7 +293,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       />
 
       <Link to="/curriculum" className="photo-tile block rounded-[26px]">
-        <SceneImage src={SCENES.journey} className="h-[150px] rounded-[26px]">
+        <SceneImage src={scene('journey', dark)} className="h-[150px] rounded-[26px]">
           <span className="relative flex h-full flex-col justify-end p-5 text-white">
             <span className="text-[19px] font-bold leading-tight">{t('home.journey')}</span>
             <span className="text-[13px] text-white/80">{t('home.journeySub')}</span>

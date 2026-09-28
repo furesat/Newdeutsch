@@ -8,19 +8,32 @@ import { ProgressBar, Skeleton, EmptyState } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/utils';
 import { useCamUI } from '@/lib/camUI';
-import { moduleThumb } from '@/lib/scenes';
+import { SCENES, moduleThumb } from '@/lib/scenes';
+import { useT } from '@/i18n';
 import { SceneImage } from '@/components/ui/SceneImage';
 
 export default function Curriculum() {
   const level = useStore((s) => s.settings.level);
   const setSettings = useStore((s) => s.setSettings);
+  const { t } = useT();
+  const camTop = useCamUI();
 
   return (
     <div className="pb-4">
       <PageHeader
-        title="Müfredat"
-        subtitle={level === 'C1' ? '14 modüllük C1 yolculuğu' : `${COURSE.modules.length} modüllük A1 yolculuğu`}
+        title={t('nav.curriculum')}
+        subtitle={level === 'C1' ? t('curriculum.subC1') : t('curriculum.subA1', { n: COURSE.modules.length })}
       />
+
+      {camTop && (
+        <div className="mb-3 px-4">
+          <SceneImage src={SCENES.levels} eager className="photo-tile-static h-36 rounded-[26px]">
+            <span className="relative flex h-full items-end p-4 text-[17px] font-bold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
+              {t('curriculum.banner')}
+            </span>
+          </SceneImage>
+        </div>
+      )}
 
       {/* Seviye seçici — Müfredat tabı aktif seviyeye göre açılır */}
       <div className="mb-3 flex gap-2 px-4">
@@ -34,7 +47,7 @@ export default function Curriculum() {
               level === lv ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface text-muted hover:text-text',
             )}
           >
-            {lv === 'A1' ? 'A1 Müfredatı' : 'C1 (İleri)'}
+            {lv === 'A1' ? t('curriculum.a1') : t('curriculum.c1')}
           </button>
         ))}
       </div>
