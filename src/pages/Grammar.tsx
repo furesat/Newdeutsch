@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useT } from '@/i18n';
-import { Search, ChevronDown } from 'lucide-react';
+import { Search, ChevronDown, Shapes, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { GRAMMAR } from '@/content/grammar';
 import { GrammarBlockView } from '@/features/lesson/blocks';
 import { PageHeader } from '@/components/Layout';
@@ -24,6 +25,16 @@ export default function Grammar() {
   return (
     <div className="px-4 pb-4 pt-5">
       <PageHeader title={t('more.grammar')} subtitle={t('gram.subtitle')} />
+      <Link to="/artikel" className="card mb-3 flex items-center gap-3 p-3">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-der/15 text-der">
+          <Shapes size={20} aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold">{t('more.articles')}</span>
+          <span className="block text-xs text-muted">{t('art.sub')}</span>
+        </span>
+        <ChevronRight size={18} className="text-muted" aria-hidden />
+      </Link>
       <div className="relative mb-3">
         <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('gram.search')} className="input pl-10" aria-label={t('gram.searchAria')} />

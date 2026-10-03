@@ -55,6 +55,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: "Mein Fehlerheft | DeutschWeg", description: "Wiederhole deine falsch beantworteten Deutschfragen in Abständen, bis sie sitzen." },
     en: { title: "My mistake notebook | DeutschWeg", description: "Revisit the German questions you got wrong with spaced repetition until they stick." },
   },
+  '/artikel': {
+    noindex: true,
+    tr: { title: "Artikel antrenörü: der, die, das | DeutschWeg", description: "Derslerdeki Almanca isimlerin artikelini aralıklı tekrar kutularıyla hızlı ve kalıcı öğren." },
+    de: { title: "Artikel-Trainer: der, die, das | DeutschWeg", description: "Lerne die Artikel der Nomen aus deinen Lektionen schnell und dauerhaft mit Lernkarteifächern." },
+    en: { title: "Article trainer: der, die, das | DeutschWeg", description: "Learn the articles of the German nouns from your lessons quickly and for good with spaced boxes." },
+  },
   '/grammar': {
     tr: { title: "Almanca dil bilgisi | DeutschWeg", description: "A1 Almanca dil bilgisi konularını Türkçe açıklamalar ve örneklerle incele." },
     de: { title: "Deutsche Grammatik | DeutschWeg", description: "Entdecke die deutsche A1-Grammatik mit türkischen Erklärungen und Beispielen." },
