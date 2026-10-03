@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { UI_LANGS, setLang, translate, useT } from '@/i18n';
+import { UI_LANGS, getLang, setLang, translate, useT, type MessageKey } from '@/i18n';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Cloud, CloudOff, RefreshCw, Check } from 'lucide-react';
 import type { ThemeMode } from '@/lib/theme';
@@ -14,10 +14,10 @@ import { cn } from '@/lib/utils';
 import { useCamUI, setClassicPreferred } from '@/lib/camUI';
 import { remindersAvailable, loadReminderPref, updateReminderPref, type ReminderPref } from '@/lib/nativeReminders';
 
-const THEME_OPTIONS: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
-  { value: 'light', label: 'Açık', icon: Sun },
-  { value: 'dark', label: 'Koyu', icon: Moon },
-  { value: 'system', label: 'Sistem', icon: Monitor },
+const THEME_OPTIONS: { value: ThemeMode; label: MessageKey; icon: typeof Sun }[] = [
+  { value: 'light', label: 'set.light', icon: Sun },
+  { value: 'dark', label: 'set.dark', icon: Moon },
+  { value: 'system', label: 'set.system', icon: Monitor },
 ];
 
 function Row({ label, desc, children }: { label: string; desc?: string; children: React.ReactNode }) {
@@ -50,7 +50,7 @@ export default function Settings() {
   const navigate = useNavigate();
   const settings = useStore((s) => s.settings);
   const setSettings = useStore((s) => s.setSettings);
-  const { t, lang } = useT();
+  const { t, lang, locale } = useT();
   const setAccent = useStore((s) => s.setAccent);
   const activeProfile = settings.profiles.find((p) => p.id === settings.activeProfileId) ?? settings.profiles[0];
   const activeAccent = activeProfile?.accent ?? 'red';
@@ -95,16 +95,16 @@ export default function Settings() {
       await setLocalUpdatedAt(Date.now());
       await hydrate();
       triggerSync();
-      setMsg('Yedek başarıyla yüklendi ✓');
+      setMsg(translate(getLang(), 'set.importOk'));
     } catch {
-      setMsg('Geçersiz yedek dosyası ✗');
+      setMsg(translate(getLang(), 'set.importBad'));
     }
   }
 
   return (
     <div className="px-4 pb-4 pt-5">
       <button onClick={() => navigate(-1)} className="mb-3 flex items-center gap-1 text-sm font-semibold text-muted">
-        <ChevronLeft size={18} /> Geri
+        <ChevronLeft size={18} /> {t('set.back')}
       </button>
       <h1 className="mb-4 text-2xl font-extrabold">{t('more.settings')}</h1>
 
@@ -131,13 +131,13 @@ export default function Settings() {
         <p className="break-all text-xs text-muted">{t('settings.shareLink', { url: `${window.location.origin}/?lang=de` })}</p>
       </Card>
 
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Görünüm</h2>
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.appearance')}</h2>
       <Card className="mb-4 divide-y divide-border py-0">
-        <Row label="Çevirileri göster" desc="Diyalog/örneklerde Türkçe çeviri">
+        <Row label={t('set.showTr')} desc={t('set.showTrD')}>
           <Toggle on={settings.showTranslation} onChange={(v) => setSettings({ showTranslation: v })} />
         </Row>
         <div className="py-3">
-          <p className="mb-2 font-semibold">Tema</p>
+          <p className="mb-2 font-semibold">{t('set.theme')}</p>
           <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-surface-2 p-1">
             {THEME_OPTIONS.map((opt) => (
               <button
@@ -149,13 +149,13 @@ export default function Settings() {
                   settings.theme === opt.value ? 'bg-surface text-primary shadow-soft' : 'text-muted',
                 )}
               >
-                <opt.icon size={16} /> {opt.label}
+                <opt.icon size={16} /> {t(opt.label)}
               </button>
             ))}
           </div>
         </div>
         <div className="py-3">
-          <p className="mb-2 font-semibold">Renk teması</p>
+          <p className="mb-2 font-semibold">{t('set.accent')}</p>
           <div className="flex flex-wrap gap-2.5">
             {ACCENT_LIST.map((a) => (
               <button
@@ -173,9 +173,9 @@ export default function Settings() {
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted">Aktif profilin rengi · profil değişince güncellenir</p>
+          <p className="mt-2 text-xs text-muted">{t('set.accentD')}</p>
         </div>
-        <Row label="Yazı boyutu" desc={`${Math.round(settings.fontScale * 100)}%`}>
+        <Row label={t('set.font')} desc={`${Math.round(settings.fontScale * 100)}%`}>
           <input
             type="range"
             min={0.9}
@@ -184,29 +184,29 @@ export default function Settings() {
             value={settings.fontScale}
             onChange={(e) => setSettings({ fontScale: Number(e.target.value) })}
             className="w-28 accent-primary"
-            aria-label="Yazı boyutu"
+            aria-label={t('set.font')}
           />
         </Row>
-        <Row label="Animasyonları azalt" desc="Hareketi sınırla">
+        <Row label={t('set.motion')} desc={t('set.motionD')}>
           <Toggle on={settings.reduceMotion} onChange={(v) => setSettings({ reduceMotion: v })} />
         </Row>
-        <Row label="Cam tasarımı" desc="Buzlu cam görünüm · kapalıysa klasik görünüm (bu cihazda)">
+        <Row label={t('set.glass')} desc={t('set.glassD')}>
           <Toggle on={cam} onChange={(v) => setClassicPreferred(!v)} />
         </Row>
       </Card>
 
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Ses & Telaffuz</h2>
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.audio')}</h2>
       <Card className="mb-4 divide-y divide-border py-0">
-        <Row label="Doğal ses (Azure)" desc="Daha gerçekçi nöral ses · yoksa cihaz sesine düşer">
+        <Row label={t('set.azure')} desc={t('set.azureD')}>
           <Toggle on={settings.useAzureVoice} onChange={(v) => setSettings({ useAzureVoice: v })} />
         </Row>
-        <Row label="Avusturya sesi (de-AT)" desc="Yoksa otomatik Almanca sese düşer">
+        <Row label={t('set.at')} desc={t('set.atD')}>
           <Toggle
             on={settings.ttsAccent === 'de-AT'}
             onChange={(v) => setSettings({ ttsAccent: v ? 'de-AT' : 'de-DE' })}
           />
         </Row>
-        <Row label="Konuşma hızı" desc={`${settings.ttsRate.toFixed(1)}x`}>
+        <Row label={t('set.rate')} desc={`${settings.ttsRate.toFixed(1)}x`}>
           <input
             type="range"
             min={0.6}
@@ -215,24 +215,24 @@ export default function Settings() {
             value={settings.ttsRate}
             onChange={(e) => setSettings({ ttsRate: Number(e.target.value) })}
             className="w-28 accent-primary"
-            aria-label="Konuşma hızı"
+            aria-label={t('set.rate')}
           />
         </Row>
-        <Row label="Sesi dene" desc={ttsSupported() ? 'Grüß Gott aus Wien!' : 'Bu cihazda ses desteklenmiyor'}>
+        <Row label={t('set.try')} desc={ttsSupported() ? 'Grüß Gott aus Wien!' : t('set.noTts')}>
           {ttsSupported() ? <SpeakButton text="Grüß Gott! Willkommen in Wien." size={22} /> : <span className="text-xs text-muted">—</span>}
         </Row>
       </Card>
 
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Kurs Seviyesi</h2>
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.level')}</h2>
       <Card className="mb-4">
         <p className="mb-2 text-sm text-muted">
-          Hangi seviyeden çalışmak istersin? Seçtiğin seviye uygulamanın ana ekranını ve müfredatını belirler.
-          <b> A1 bitirmen gerekmez</b> — istersen doğrudan C1'e geçebilirsin.
+          {t('set.levelHint')}
+          <b>{t('set.levelB')}</b>{t('set.levelC')}
         </p>
         <div className="grid grid-cols-2 gap-2">
           {([
-            { v: 'A1', t: 'A1 — Sıfırdan', d: 'Temellerden başla' },
-            { v: 'C1', t: 'C1 — İleri', d: 'Üniversite & akademik' },
+            { v: 'A1', t: t('set.a1'), d: t('set.a1d') },
+            { v: 'C1', t: t('set.c1'), d: t('set.c1d') },
           ] as const).map((o) => (
             <button
               key={o.v}
@@ -253,9 +253,9 @@ export default function Settings() {
         </div>
       </Card>
 
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Öğrenme</h2>
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.learning')}</h2>
       <Card className="mb-4 divide-y divide-border py-0">
-        <Row label="Günlük hedef" desc="dakika / gün">
+        <Row label={t('set.daily')} desc={t('set.dailyD')}>
           <select
             value={settings.dailyGoalMinutes}
             onChange={(e) => setSettings({ dailyGoalMinutes: Number(e.target.value) })}
@@ -270,16 +270,16 @@ export default function Settings() {
 
       {native && (
         <>
-          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Bildirimler</h2>
+          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.notif')}</h2>
           <Card className="mb-4 divide-y divide-border py-0">
-            <Row label="Günlük tekrar hatırlatması" desc="Vadesi gelen kart sayısıyla, cihazda planlanır">
+            <Row label={t('set.reminder')} desc={t('set.reminderD')}>
               <Toggle on={reminder.enabled} onChange={(v) => void changeReminder({ ...reminder, enabled: v })} />
             </Row>
             {reminder.enabled && (
-              <Row label="Saat">
+              <Row label={t('set.time')}>
                 <input
                   type="time"
-                  aria-label="Hatırlatma saati"
+                  aria-label={t('set.timeAria')}
                   value={`${String(reminder.hour).padStart(2, '0')}:${String(reminder.minute).padStart(2, '0')}`}
                   onChange={(e) => {
                     const [h, m] = e.target.value.split(':').map(Number);
@@ -294,13 +294,13 @@ export default function Settings() {
         </>
       )}
 
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Kısayollar</h2>
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.shortcuts')}</h2>
       <div className="mb-4 grid grid-cols-2 gap-2">
-        <Link to="/dictionary"><Card className="flex items-center gap-2"><BookOpen size={18} className="text-info" /> Sözlük</Card></Link>
-        <Link to="/grammar"><Card className="flex items-center gap-2"><Languages size={18} className="text-teal" /> Dil Bilgisi</Card></Link>
+        <Link to="/dictionary"><Card className="flex items-center gap-2"><BookOpen size={18} className="text-info" /> {t('more.dictionary')}</Card></Link>
+        <Link to="/grammar"><Card className="flex items-center gap-2"><Languages size={18} className="text-teal" /> {t('more.grammar')}</Card></Link>
       </div>
 
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Bulut Yedekleme</h2>
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.cloud')}</h2>
       <Card className="mb-4 space-y-3">
         <div className="flex items-center gap-3">
           <div
@@ -313,16 +313,16 @@ export default function Settings() {
           </div>
           <div className="min-w-0 flex-1">
             <p className="font-semibold">
-              {supabaseEnabled ? 'Opsiyonel bulut yedekleme açık' : 'Bulut yedekleme kapalı'}
+              {supabaseEnabled ? t('set.cloudOn') : t('set.cloudOff')}
             </p>
             <p className="text-xs text-muted">
               {!supabaseEnabled
-                ? 'Supabase yapılandırılmamış; veriler yalnızca bu cihazda saklanıyor.'
+                ? t('set.cloudNone')
                 : syncStatus === 'syncing'
                   ? 'Senkronize ediliyor…'
                   : syncStatus === 'error'
-                    ? 'Son senkronizasyon başarısız (çevrimdışı olabilirsin).'
-                    : `Bulut yedekleme aktif. Her profil ayrı saklanır; ${activeProfile?.name ?? 'aktif profil'} profilindeki ilerleme sadece bu profile yazılır.`}
+                    ? t('set.cloudFail')
+                    : t('set.cloudActive', { p: activeProfile?.name ?? t('set.activeProfile') })}
             </p>
           </div>
         </div>
@@ -333,29 +333,29 @@ export default function Settings() {
               full
               disabled={syncStatus === 'syncing'}
               onClick={() => {
-                void syncNow().then((ok) => setMsg(ok ? 'Buluta yedeklendi ✓' : 'Yedekleme başarısız ✗'));
+                void syncNow().then((ok) => setMsg(ok ? t('set.synced') : t('set.syncFail')));
               }}
             >
-              <RefreshCw size={18} className={syncStatus === 'syncing' ? 'animate-spin' : ''} /> Şimdi yedekle
+              <RefreshCw size={18} className={syncStatus === 'syncing' ? 'animate-spin' : ''} /> {t('set.syncNow')}
             </Button>
             <p className="text-center text-[11px] text-muted">
               Aktif profil: <span className="font-semibold">{activeProfile?.name ?? 'Profil'}</span> · ID: <span className="font-mono">{settings.activeProfileId}</span>
             </p>
             <p className="text-center text-[11px] text-muted">
-              Son eşitleme: {lastSyncedAt ? new Date(lastSyncedAt).toLocaleString('tr-TR') : 'henüz yok'} · Cihaz: <span className="font-mono">{getDeviceId().slice(0, 8)}…</span>
+              {t('set.lastSync')} {lastSyncedAt ? new Date(lastSyncedAt).toLocaleString(locale) : t('set.never')} · {t('set.device')} <span className="font-mono">{getDeviceId().slice(0, 8)}…</span>
             </p>
           </>
         )}
       </Card>
 
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Veri</h2>
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.data')}</h2>
       {msg && <p className="mb-2 rounded-lg bg-surface-2 p-2 text-center text-sm">{msg}</p>}
       <div className="grid grid-cols-2 gap-2">
         <Button variant="secondary" onClick={doExport}>
-          <Download size={18} /> Yedekle
+          <Download size={18} /> {t('set.export')}
         </Button>
         <Button variant="secondary" onClick={() => fileRef.current?.click()}>
-          <Upload size={18} /> Geri yükle
+          <Upload size={18} /> {t('set.import')}
         </Button>
         <input
           ref={fileRef}
@@ -370,7 +370,7 @@ export default function Settings() {
         />
       </div>
       <Button variant="ghost" full className="mt-2 text-danger" onClick={() => setConfirmReset(true)}>
-        <Trash2 size={18} /> Tüm verileri sıfırla
+        <Trash2 size={18} /> {t('set.reset')}
       </Button>
 
       <p className="mt-6 text-center text-xs text-muted">DeutschWeg A1 · Viel Erfolg! Du schaffst das 🇦🇹</p>
@@ -378,10 +378,10 @@ export default function Settings() {
       {confirmReset && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-6" role="dialog" aria-modal="true">
           <div className="card w-full max-w-xs space-y-4 p-5 text-center">
-            <h3 className="text-lg font-bold">Emin misin?</h3>
-            <p className="text-sm text-muted">Tüm ilerleme, XP, rozet ve kartlar silinecek. Bu geri alınamaz.</p>
+            <h3 className="text-lg font-bold">{t('set.sure')}</h3>
+            <p className="text-sm text-muted">{t('set.resetD')}</p>
             <div className="grid grid-cols-2 gap-2">
-              <Button variant="secondary" onClick={() => setConfirmReset(false)}>Vazgeç</Button>
+              <Button variant="secondary" onClick={() => setConfirmReset(false)}>{t('set.cancel')}</Button>
               <Button
                 variant="danger"
                 onClick={async () => {
@@ -390,7 +390,7 @@ export default function Settings() {
                   navigate('/');
                 }}
               >
-                Sıfırla
+                {t('set.resetBtn')}
               </Button>
             </div>
           </div>
