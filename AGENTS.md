@@ -120,6 +120,18 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-10-03 — UI language phase 3a
+
+chg:
+- f: src/pages/{Settings,SongStudy,Vocabulary,Dictionary,Grammar,Speaking}.tsx, src/features/native/NativeLabHero.tsx, src/i18n/*
+  a: edit
+  n: chrome strings → t()/translate (tr/de/en); Sprechen uses PRACTICE_COPY[lang] + skill.* / lab.diag.* keys; dictionary module chips show titleDe when UI ≠ tr; saved-word `source` values stay Turkish (data); classic Lab "Frei" kept
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium 402px ?lang=de /music/mit-dir /dictionary /sprechen
+  r: pass (no page errors)
+
 ## 2026-10-03 — UI language phase 2b
 
 chg:
