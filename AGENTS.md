@@ -107,6 +107,20 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-03 — Metadata compatibility with lazy UI languages
+
+chg:
+- f: src/lib/pageMeta.ts, src/test/page-meta.test.ts
+  a: fix
+  n: OG locale and its two alternates follow the UI language; remove stale/duplicate alternates; metadata tests await language events and query initialization, compatible with PR #66 lazy dictionaries
+vfy:
+- c: npm test / npm run lint / npm run build (separate commands)
+  r: pass (302 tests)
+- c: page-meta tests with PR #66 i18n/index, dictionaries and setup overlaid in an isolated checkout
+  r: pass (33 tests; reproduced two failures before fix)
+- c: sitemap / robots / git diff --check / git checkout vite.config.d.ts
+  r: pass (no route changes)
+
 ## 2026-10-03 — Route metadata in TR/DE/EN
 
 chg:
@@ -1803,4 +1817,3 @@ Never finish without checking and reporting:
 * build/test/lint/typecheck possibility
 * project stability
 * next phase
-
