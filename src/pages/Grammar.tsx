@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useT } from '@/i18n';
 import { Search, ChevronDown } from 'lucide-react';
 import { GRAMMAR } from '@/content/grammar';
 import { GrammarBlockView } from '@/features/lesson/blocks';
@@ -8,6 +9,7 @@ import { normalizeLoose } from '@/lib/answer';
 import { cn } from '@/lib/utils';
 
 export default function Grammar() {
+  const { t } = useT();
   const [q, setQ] = useState('');
   const [openId, setOpenId] = useState<string | null>(GRAMMAR[0]?.id ?? null);
 
@@ -21,14 +23,14 @@ export default function Grammar() {
 
   return (
     <div className="px-4 pb-4 pt-5">
-      <PageHeader title="Dil Bilgisi" subtitle="A1 referansı (Bölüm 3)" />
+      <PageHeader title={t('more.grammar')} subtitle={t('gram.subtitle')} />
       <div className="relative mb-3">
         <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Konu ara…" className="input pl-10" aria-label="Dil bilgisi ara" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('gram.search')} className="input pl-10" aria-label={t('gram.searchAria')} />
       </div>
 
       {filtered.length === 0 ? (
-        <EmptyState icon="📐" title="Konu bulunamadı" desc="Farklı bir kelime dene." />
+        <EmptyState icon="📐" title={t('gram.none')} desc={t('gram.noneDesc')} />
       ) : (
         <ul className="space-y-2">
           {filtered.map((g) => {
