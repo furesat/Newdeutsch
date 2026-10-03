@@ -1,6 +1,7 @@
 // Reflex: durum görünür, cevap görünmez; konuşmaya başlama süresi yerelde ölçülür.
 // Mikrofon yoksa/izin verilmezse "Başladım" dokunuşuyla ölçülür (daha kaba, işaretlenir).
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { getLang, translate, type MessageKey } from '@/i18n';
 import { Mic, MicOff, PartyPopper } from 'lucide-react';
 import {
   CHUNK_CATEGORY_LABELS,
@@ -42,12 +43,14 @@ interface Result {
   latencyMs: number | null;
 }
 
-const RATINGS: { key: SrsRating; label: string; cls: string }[] = [
-  { key: 'again', label: 'Tekrar', cls: 'bg-danger/15 text-danger border-danger/40' },
-  { key: 'hard', label: 'Zor', cls: 'bg-warn/15 text-warn border-warn/40' },
-  { key: 'good', label: 'İyi', cls: 'bg-info/15 text-info border-info/40' },
-  { key: 'easy', label: 'Kolay', cls: 'bg-teal/15 text-teal border-teal/40' },
+const RATINGS: { key: SrsRating; label: MessageKey; cls: string }[] = [
+  { key: 'again', label: 'rate.again', cls: 'bg-danger/15 text-danger border-danger/40' },
+  { key: 'hard', label: 'rate.hard', cls: 'bg-warn/15 text-warn border-warn/40' },
+  { key: 'good', label: 'rate.good', cls: 'bg-info/15 text-info border-info/40' },
+  { key: 'easy', label: 'rate.easy', cls: 'bg-teal/15 text-teal border-teal/40' },
 ];
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
+
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
@@ -222,23 +225,22 @@ export function ReflexSession({
       <div className="space-y-4 px-4 pb-8 pt-2">
         {header}
         <Card className="space-y-2 text-sm">
-          <p className="font-bold">Nasıl çalışır?</p>
+          <p className="font-bold">{tt('rfx.how')}</p>
           <p className="text-muted">
-            Bir durum ya da konuşma işlevi (ör. „Zeit gewinnen") göreceksin, cevap gösterilmez. <strong>3 saniye içinde</strong> Almanca konuşmaya başla — mükemmel
-            olmak zorunda değil. Bitince sus; model cümle gelir, bir kez sesli tekrar et.
+            {tt('rfx.howText')}
           </p>
           <p className="text-xs text-muted">
-            Mikrofon yalnızca ses seviyesini ölçer; kayıt yapılmaz, hiçbir yere gönderilmez.
+            {tt('rfx.micNote')}
           </p>
         </Card>
         {fixedVariant !== 'function' && (
           <Button full size="lg" onClick={() => void start('situation')}>
-            <Mic size={18} className="mr-2" /> Başla: resepsiyon durumları
+            <Mic size={18} className="mr-2" /> {tt('rfx.startSit')}
           </Button>
         )}
         {fixedVariant !== 'situation' && (
           <Button full size="lg" variant={fixedVariant ? 'primary' : 'secondary'} onClick={() => void start('function')}>
-            <Mic size={18} className="mr-2" /> Başla: konuşma işlevleri
+            <Mic size={18} className="mr-2" /> {tt('rfx.startFn')}
           </Button>
         )}
       </div>
@@ -257,19 +259,19 @@ export function ReflexSession({
           <PartyPopper size={44} className="mx-auto text-primary" />
           <p className="text-2xl font-extrabold">{med !== null ? formatSeconds(med) : '—'}</p>
           <p className="text-sm text-muted">
-            ortanca tepki süresi · {inWindow} / {results.length} durumda 3 saniye içinde başladın
+            {tt('rfx.summary', { a: inWindow, b: results.length })}
           </p>
           <ul className="space-y-1 text-left text-sm">
             {results.map((r) => (
               <li key={r.chunk.id} className="flex justify-between gap-3">
                 <span className="truncate">{r.chunk.situation}</span>
                 <span className={cn('shrink-0 font-bold', r.latencyMs !== null && r.latencyMs <= REFLEX_WINDOW_MS ? 'text-teal' : 'text-warn')}>
-                  {r.latencyMs !== null ? formatSeconds(r.latencyMs) : 'yok'}
+                  {r.latencyMs !== null ? formatSeconds(r.latencyMs) : tt('rfx.none')}
                 </span>
               </li>
             ))}
           </ul>
-          {!useMic && <p className="text-xs text-muted">Süreler dokunmayla ölçüldü (mikrofon kullanılamadı).</p>}
+          {!useMic && <p className="text-xs text-muted">{tt('rfx.tapMeasured')}</p>}
           {onDone ? (
             <Button
               full
@@ -281,11 +283,11 @@ export function ReflexSession({
                 })
               }
             >
-              Devam
+              {tt('ex.continue')}
             </Button>
           ) : (
             <Button full onClick={restart}>
-              Yeni tur
+              {tt('drill.newRound')}
             </Button>
           )}
         </Card>
@@ -301,7 +303,7 @@ export function ReflexSession({
       <ProgressBar value={(idx / round.length) * 100} className="mb-4" />
       {micError && (
         <p className="mb-3 flex items-center gap-2 text-xs text-muted">
-          <MicOff size={14} /> Mikrofona erişilemedi; süreyi "Başladım" dokunuşuyla ölçüyoruz.
+          <MicOff size={14} /> {tt('rfx.micErr')}
         </p>
       )}
 
@@ -311,7 +313,7 @@ export function ReflexSession({
           <Chip>{REGISTER_LABELS[chunk.register]}</Chip>
         </div>
         {phase === 'calibrate' ? (
-          <p className="py-6 text-center text-lg font-bold text-muted">Hazırlan…</p>
+          <p className="py-6 text-center text-lg font-bold text-muted">{tt('rfx.ready')}</p>
         ) : variant === 'function' && chunk.fn ? (
           <div className="space-y-1">
             <p className="text-2xl font-extrabold" lang="de">
@@ -327,13 +329,13 @@ export function ReflexSession({
           <div className="space-y-1">
             <ProgressBar value={(remaining / REFLEX_WINDOW_MS) * 100} />
             <p className="text-xs text-muted" aria-live="polite">
-              {remaining > 0 ? 'Konuşmaya başla…' : 'Mükemmel olmak zorunda değil — sadece başla.'}
+              {remaining > 0 ? tt('rfx.go') : tt('rfx.justStart')}
             </p>
           </div>
         )}
         {phase === 'speaking' && (
           <p className="text-sm font-semibold text-teal" aria-live="polite">
-            {latency !== null ? `Başladın: ${formatSeconds(latency)}` : ''} · {useMic ? 'bitince sus' : 'bitince "Bitirdim"e dokun'}
+            {latency !== null ? tt('rfx.started', { s: formatSeconds(latency) }) : ''} · {useMic ? tt('rfx.stopMic') : tt('rfx.stopTap')}
           </p>
         )}
       </Card>
@@ -341,8 +343,7 @@ export function ReflexSession({
       {phase === 'review' && (
         <Card className="mt-4 space-y-2 border-primary/40 bg-primary-soft">
           <p className="text-xs font-semibold text-muted">
-            {latency !== null ? `Tepki süresi: ${formatSeconds(latency)}` : 'Konuşma algılanmadı'} · Modeli bir kez sesli
-            tekrar et
+            {latency !== null ? tt('rfx.latency', { s: formatSeconds(latency) }) : tt('rfx.noSpeech')} · {tt('rfx.repeat')}
           </p>
           <div className="flex items-start gap-2">
             <p className="flex-1 text-lg font-bold" lang="de">
@@ -353,7 +354,7 @@ export function ReflexSession({
           <p className="text-sm text-muted">{chunk.tr}</p>
           {chunk.focus && (
             <p className="rounded-lg bg-surface p-2 text-sm">
-              <span className="font-bold">Dikkat: </span>
+              <span className="font-bold">{tt('drill.note')}</span>
               {chunk.focus}
             </p>
           )}
@@ -370,17 +371,17 @@ export function ReflexSession({
                 onClick={() => void rate(r.key)}
                 className={cn('rounded-xl border py-3 text-sm font-bold transition-transform active:scale-95', r.cls)}
               >
-                {r.label}
+                {tt(r.label)}
               </button>
             ))}
           </div>
         ) : phase === 'prompt' && !useMic ? (
           <Button full size="lg" onClick={tapStarted}>
-            Başladım
+            {tt('rfx.startedBtn')}
           </Button>
         ) : phase === 'speaking' ? (
           <Button full size="lg" variant="secondary" onClick={() => toReview(latency)}>
-            Bitirdim
+            {tt('rfx.doneBtn')}
           </Button>
         ) : null}
       </div>
