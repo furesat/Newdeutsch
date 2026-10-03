@@ -6,7 +6,7 @@ import { ChevronLeft, Lock, Check, Play, ClipboardCheck, X, RotateCcw, Target, C
 import { getModule, moduleProgressPct } from '@/content/course';
 import type { Module } from '@/types/content';
 import { useCamUI } from '@/lib/camUI';
-import { moduleHero } from '@/lib/scenes';
+import { PORTRAIT_FOCUS, isPortrait, moduleHero } from '@/lib/scenes';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { ProgressTrail, ScoreGauge } from '@/components/ui/LineArt';
 import { useStore } from '@/store/useStore';
@@ -252,7 +252,7 @@ function CamModule({
           </div>
         )}
         <div className="relative z-[1] flex gap-4 p-5">
-          {thumb && <SceneImage src={thumb} eager className="h-24 w-24 shrink-0 rounded-[22px] ring-1 ring-white/25" />}
+          {thumb && <SceneImage src={thumb} eager className="h-24 w-24 shrink-0 rounded-[22px] ring-1 ring-white/25" imgClassName={isPortrait(thumb) ? PORTRAIT_FOCUS : undefined} />}
           <div className="min-w-0">
             <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/70">{t('mod.n', { n: module.order })}</p>
             <h1 className="text-[26px] font-bold leading-tight">{lang === 'tr' ? module.title : module.titleDe}</h1>

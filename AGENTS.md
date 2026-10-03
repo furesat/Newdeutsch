@@ -120,6 +120,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-10-03 — Portrait photo library (19) + wiring
+
+chg:
+- f: public/images/portraits/*.webp, src/lib/scenes.ts
+  a: add
+  n: 19 user-supplied portrait scenes (900×1600 webp, ~3.5 MB, not precached) named by content (terrasse-pasta, hund-see, seepromenade-spaziergang, weg-handykarte, bahnsteig-zug, schreibtisch-katze, aufwachen-fenster, wanderer-wegweiser, kaffee-balkon, milchstrasse-nacht, gulben-*: lernkarten, schal, arzt, laptop-terrasse, gitarre-picknick, sofa-katze, restaurant, notizbuch-ausweis, selfie-winken); PORTRAITS map + PORTRAIT_FOCUS crop
+- f: src/pages/{ModuleDetail,Onboarding,Review,LessonPage}.tsx, src/features/native/NativeHome.tsx
+  a: edit
+  n: module heroes m01/02/04/05/07/08/09/11/12/13 → portraits; Cam onboarding welcome photo ("Hallo!"); review empty banner; lesson summary hiker; dark home 21–05 h shows Milky Way
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium 402px onboarding, /module/m05, /review
+  r: pass (no page errors)
+
 ## 2026-10-03 — Collapsible dock + mini-player bubble
 
 chg:

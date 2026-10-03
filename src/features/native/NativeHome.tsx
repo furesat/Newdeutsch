@@ -25,7 +25,7 @@ import { dayProgress, ringValues, todayCounts, weekSpeakMinutes, SPEAK_GOAL_MIN,
 import { ProgressTrail } from '@/components/ui/LineArt';
 import { WeekSpeakCard } from '@/features/native/WeekSpeakCard';
 import { WordImageCard } from '@/features/native/WordImageCard';
-import { scene } from '@/lib/scenes';
+import { PORTRAITS, scene } from '@/lib/scenes';
 import { useIsDark } from '@/lib/useIsDark';
 import { cn } from '@/lib/utils';
 import { formatPct, useT, type MessageKey } from '@/i18n';
@@ -79,6 +79,9 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const { t, locale, lang } = useT();
   const dark = useIsDark();
+  // Gece (21:00–05:00) koyu temada Samanyolu.
+  const hour = new Date().getHours();
+  const night = dark && (hour >= 21 || hour < 5);
   const weekAttempts = useLiveQuery(() => getAttemptsSince(startOfDay(6)), [activeProfileId], []);
   const week = weekSpeakMinutes(weekAttempts);
 
@@ -136,7 +139,12 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         </Link>
       </div>
 
-      <SceneImage src={scene('home', dark)} eager className="hero-scene rounded-[30px]">
+      <SceneImage
+        src={night ? PORTRAITS.milchstrasse : scene('home', dark)}
+        eager
+        className="hero-scene rounded-[30px]"
+        imgClassName={night ? 'object-[50%_45%]' : undefined}
+      >
         <div className="relative flex min-h-[300px] flex-col justify-end gap-1 p-5 text-white">
           <p className="text-[14px] capitalize text-white/80">{date}</p>
           <h1 ref={titleRef} className="text-[32px] font-bold leading-[1.1] tracking-tight">

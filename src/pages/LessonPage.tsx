@@ -26,6 +26,8 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { upsertCards } from '@/lib/db';
 import { Landmark } from '@/components/ui/Landmarks';
 import { CountUp, ProgressTrail } from '@/components/ui/LineArt';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
 import { cn } from '@/lib/utils';
 
@@ -235,6 +237,7 @@ function LessonVocabularyPanel({ items }: { items: VocabularyItem[] }) {
 
 function LessonSummary({ moduleId, lessonTitle, words, minutes }: { moduleId: string; lessonTitle: string; words: number; minutes: number }) {
   const { t } = useT();
+  const cam = useCamUI();
   return (
     <div className="grid min-h-[100dvh] place-items-center p-6">
       <motion.div
@@ -255,6 +258,7 @@ function LessonSummary({ moduleId, lessonTitle, words, minutes }: { moduleId: st
           <h2 className="text-2xl font-extrabold">{t('lesson.done')}</h2>
           <p className="mt-1 text-muted">{lessonTitle}</p>
         </div>
+        {cam && <SceneImage src={PORTRAITS.wanderer} className="photo-tile-static mx-auto h-44 w-full rounded-[26px]" imgClassName="object-[50%_40%]" />}
         <ProgressTrail value={1} className="mx-auto h-16 max-w-[300px] text-text" />
         <dl className="grid grid-cols-3 gap-2">
           {[

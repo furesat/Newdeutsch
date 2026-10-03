@@ -15,6 +15,9 @@ import { cn } from '@/lib/utils';
 import { haptic } from '@/lib/haptics';
 import { Landmark } from '@/components/ui/Landmarks';
 import { ScoreGauge } from '@/components/ui/LineArt';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
+import { useCamUI } from '@/lib/camUI';
 
 // `review-rate-<key>`: iOS Cam temasında dolu renkli düğme (index.css).
 const RATINGS: { key: SrsRating; label: MessageKey; cls: string }[] = [
@@ -31,6 +34,7 @@ export default function Review() {
   const [reviewed, setReviewed] = useState(0);
   const [recalled, setRecalled] = useState(0);
   const { t } = useT();
+  const cam = useCamUI();
   const [totalCards, setTotalCards] = useState(0);
   const addXp = useStore((s) => s.addXp);
   const markActive = useStore((s) => s.markActiveToday);
@@ -64,6 +68,9 @@ export default function Review() {
     return (
       <div className="px-4 pt-7">
         <PageHeader title={t('review.title')} />
+        {cam && (
+          <SceneImage src={PORTRAITS.gLernkarten} className="photo-tile-static mt-2 h-56 rounded-[28px]" imgClassName={PORTRAIT_FOCUS} />
+        )}
         <div className="mt-6">
           <EmptyState
             icon={<Landmark kind="wheel" className="h-auto w-32" />}

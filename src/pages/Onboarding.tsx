@@ -9,6 +9,8 @@ import { useCamUI } from '@/lib/camUI';
 import { ActivityRings, RING_COLORS } from '@/components/ui/ActivityRings';
 import { DachSkyline } from '@/components/ui/Landmarks';
 import { BrandMark } from '@/components/ui/BrandMark';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
 
 const GOALS = [10, 20, 30];
 
@@ -16,11 +18,14 @@ const GOALS = [10, 20, 30];
 function CamHero({ step }: { step: number }) {
   if (step === 0)
     return (
-      <div className="mb-6 flex flex-col items-center gap-6">
-        <div className="mic-breath grid h-32 w-32 place-items-center rounded-[36px]">
-          <BrandMark size={112} />
-        </div>
-        <DachSkyline className="h-12 w-auto opacity-80" />
+      <div className="mb-6 flex flex-col items-center gap-5">
+        <SceneImage src={PORTRAITS.gSelfie} eager className="hero-scene h-64 w-full max-w-sm rounded-[30px]" imgClassName={PORTRAIT_FOCUS}>
+          <span className="relative flex h-full items-end justify-between p-4">
+            <span lang="de" className="text-[26px] font-bold text-white">Hallo!</span>
+            <BrandMark size={52} />
+          </span>
+        </SceneImage>
+        <DachSkyline className="h-10 w-auto opacity-80" />
       </div>
     );
   if (step === 1)
