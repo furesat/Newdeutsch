@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { AiAccessCard } from '@/features/speaking/AiAccessCard';
 import { LANG_NAMES, UI_LANGS, getLang, setLang, translate, useT, type MessageKey } from '@/i18n';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Cloud, CloudOff, RefreshCw, Check } from 'lucide-react';
@@ -222,6 +223,10 @@ export default function Settings() {
           {ttsSupported() ? <SpeakButton text="Grüß Gott! Willkommen in Wien." size={22} /> : <span className="text-xs text-muted">—</span>}
         </Row>
       </Card>
+      {/* Erişim kodu ayarlıysa doğal ses (Azure) bu cihazda ancak kod girildikten sonra çalışır. */}
+      <div className="mb-4">
+        <AiAccessCard />
+      </div>
 
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.level')}</h2>
       <Card className="mb-4">

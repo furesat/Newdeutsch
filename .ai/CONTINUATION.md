@@ -1,7 +1,7 @@
 st: stable
 phase: split
 pr: "#70 merged to main 2026-10-03; production /api/lab-auth 200 configured/ai/live true"
-last: "fix: Vercel functions crashed (ERR_MODULE_NOT_FOUND, ESM needs .js in relative imports) → all api imports + liveScenarios chain use .js, guard test src/test/api-esm-imports.test.ts; Supabase prod lacks device_profile_state (only 0001 v1 applied) → needs migration; feature 3 Yolda Almanca done (/unterwegs); earlier: 2 Artikel-Trainer (/artikel), Goethe A1 two mock tests, 1 Hata Defteri"
+last: "fix: robotic voice — azureSpeech marked Azure unavailable for the whole session after one failure (401 without access cookie / old 500s / autoplay block); now 30 s back-off, autoplay block not counted, reset after access code; access card also in Settings → Ses; earlier fix: Vercel functions crashed (ERR_MODULE_NOT_FOUND, ESM needs .js in relative imports) → all api imports + liveScenarios chain use .js, guard test src/test/api-esm-imports.test.ts; Supabase prod lacks device_profile_state (only 0001 v1 applied) → needs migration; feature 3 Yolda Almanca done (/unterwegs); earlier: 2 Artikel-Trainer (/artikel), Goethe A1 two mock tests, 1 Hata Defteri"
 chg:
 - f: src/lib/speechPlayer.ts, src/features/goethe/audio.ts
   a: edit
