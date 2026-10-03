@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { formatPct, getLang, translate, type MessageKey } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Mic, PartyPopper } from 'lucide-react';
-import { CHUNK_CATEGORY_LABELS, DIALECT_ITEMS, SPEAKING_CHUNKS, type SpeakingChunk } from '@/content/speaking';
+import { DIALECT_ITEMS, SPEAKING_CHUNKS, type SpeakingChunk } from '@/content/speaking';
 import { getCardsForModule, loadLabModel, loadReplayStore, updateCard, upsertCards } from '@/lib/db';
 import { topErrorTags } from '@/lib/labModel';
 import { scheduleCard, isDue, type SrsRating } from '@/lib/srs';
@@ -60,7 +60,7 @@ export function SubHeader({ title, subtitle, onBack }: { title: string; subtitle
 function ChunkMeta({ chunk }: { chunk: SpeakingChunk }) {
   return (
     <div className="flex flex-wrap gap-1.5">
-      <Chip>{CHUNK_CATEGORY_LABELS[chunk.category]}</Chip>
+      <Chip>{tt(`cat.${chunk.category}` as MessageKey)}</Chip>
       <Chip>{REGISTER_LABELS[chunk.register]}</Chip>
     </div>
   );
