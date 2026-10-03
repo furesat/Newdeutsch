@@ -135,6 +135,18 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-10-03 — Desktop Cam right panel
+
+chg:
+- f: src/features/native/CamRightPanel.tsx, src/components/Layout.tsx
+  a: add
+  n: xl+ Cam right panel reuses ActivityRings, ProgressTrail, WeekSpeakCard, WordImageCard; hides what the current page already shows (/ rings+word, /sprechen week chart); children shrink-0 so cards never squash; classic RightPanel untouched
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269)
+- c: Chromium 1440×900 /, /music, /sprechen
+  r: pass (no page errors)
+
 ## 2026-10-03 — Remaining portraits wired
 
 chg:
