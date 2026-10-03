@@ -60,6 +60,33 @@ export function ExamDocument({
     if (zoom) dialog.current?.showModal();
     else dialog.current?.close();
   }, [zoom]);
+  if (q.imageText && !q.image)
+    // Text-only advert pair (mock tests without printed advert images).
+    return (
+      <div lang="de" className="grid gap-3 sm:grid-cols-2">
+        {q.imageText.split('\n\n').map((ad, side) => {
+          const [head, ...lines] = ad.split('\n');
+          return (
+            <article
+              key={side}
+              className="goethe-paper rounded-xl border-2 border-slate-300 p-4 shadow-sm"
+            >
+              <h3 className="mb-2 border-b border-slate-300 pb-2 text-base font-extrabold tracking-wide">
+                {head}
+              </h3>
+              {lines.map((line, i) => (
+                <p
+                  key={i}
+                  className={i === 0 ? 'font-bold' : 'text-sm leading-relaxed'}
+                >
+                  {line}
+                </p>
+              ))}
+            </article>
+          );
+        })}
+      </div>
+    );
   if (q.image)
     return (
       <figure className="space-y-2">

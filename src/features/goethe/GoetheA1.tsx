@@ -18,15 +18,12 @@ import { useLang, LOCALES } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { Button, Card } from '@/components/ui/primitives';
 import {
-  FORM,
-  HEARING,
-  LETTER,
   LISTEN_EXAMPLES,
-  READING,
   READING_EXAMPLES,
-  SPEAKING,
   type GoetheQuestion,
 } from '@/content/goetheA1';
+import { GOETHE_TESTS, goetheTest, goetheTrack } from '@/content/goetheTests';
+import { recordMistake } from '@/features/mistakes/mistakeSource';
 import {
   advanceGoethe,
   canEditWritten,
@@ -39,6 +36,7 @@ import {
   remainingSeconds,
   safeDraft,
   wordCount,
+  wrongObjective,
   type GoetheAttempt,
 } from '@/lib/goetheA1';
 import {
@@ -78,6 +76,11 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
   );
   const [heard, setHeard] = useState(false);
   const [mode, setMode] = useState<'exam' | 'practice'>('exam');
+  const [testId, setTestId] = useState(() => {
+    // Default to the first mock test without a finished attempt.
+    const done = new Set(history.map((h) => h.testId ?? GOETHE_TESTS[0].id));
+    return (GOETHE_TESTS.find((t) => !done.has(t.id)) ?? GOETHE_TESTS[0]).id;
+  });
   const [busy, setBusy] = useState(false);
   const [audioError, setAudioError] = useState(false);
   const [retryAudio, setRetryAudio] = useState(0);
@@ -154,7 +157,11 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
     const tick = async () => {
       const a = latest.current;
       if (!a || ctrl.signal.aborted || failed) return;
-      const slot = listeningSlot(a.startedAt, Date.now());
+      const slot = listeningSlot(
+        a.startedAt,
+        Date.now(),
+        goetheTrack(goetheTest(a.testId)),
+      );
       if (!slot) return;
       if (currentId !== slot.question.id) {
         currentId = slot.question.id;
@@ -276,7 +283,7 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
             attempt.stage === 'written' &&
             Date.now() < attempt.startedAt + LISTEN_MS),
       });
-    else setAttempt(createGoetheAttempt(mode));
+    else setAttempt(createGoetheAttempt(mode, Date.now(), testId));
     setRunning(true);
   }
   function finish() {
@@ -291,6 +298,7 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
         history: [
           {
             id: attempt.id,
+            testId: attempt.testId,
             at: Date.now(),
             mode: attempt.mode,
             total: result.total,
@@ -302,6 +310,25 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
         ].slice(0, 10),
       });
       store.markActiveToday();
+      // Wrong Hören/Lesen answers go to the mistakes notebook (spaced re-asking).
+      const label = `Goethe A1 · ${c.mock.replace('{n}', String(goetheTest(attempt.testId).number))}`;
+      for (const q of wrongObjective(attempt)) {
+        const listening = !!q.audio;
+        const context = q.document ?? q.imageText;
+        recordMistake({
+          source: 'exam',
+          ref: attempt.id,
+          label: `${label} · ${listening ? 'Hören' : 'Lesen'} ${q.number}`,
+          audioText: q.audio,
+          item: {
+            kind: 'mc',
+            promptMd: context && !listening ? `${context}\n\n**${q.prompt}**` : q.prompt,
+            options: q.options,
+            correctIndex: q.answer,
+            explanation: q.explanation,
+          },
+        });
+      }
     }
     setAttempt({ ...attempt, stage: 'result' });
   }
@@ -400,6 +427,38 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
         ) : (
           <Card className="space-y-3">
             <fieldset className="space-y-1">
+              <legend className="mb-1 text-sm font-bold">{c.chooseTest}</legend>
+              <div className="flex flex-wrap gap-2">
+                {GOETHE_TESTS.map((t) => {
+                  const best = history
+                    .filter((h) => (h.testId ?? GOETHE_TESTS[0].id) === t.id)
+                    .reduce<number | null>(
+                      (m, h) => (m === null || h.total > m ? h.total : m),
+                      null,
+                    );
+                  return (
+                    <label
+                      key={t.id}
+                      className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm ${testId === t.id ? 'border-primary bg-primary/10 font-semibold' : 'border-border'}`}
+                    >
+                      <input
+                        type="radio"
+                        name="goethe-test"
+                        checked={testId === t.id}
+                        onChange={() => setTestId(t.id)}
+                      />
+                      {c.mock.replace('{n}', String(t.number))}
+                      {best !== null && (
+                        <span className="text-xs text-muted">
+                          · {c.best.replace('{n}', String(best))}
+                        </span>
+                      )}
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <fieldset className="space-y-1">
               {(['exam', 'practice'] as const).map((m) => (
                 <label key={m} className="flex min-h-11 items-center gap-3">
                   <input
@@ -435,6 +494,7 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
                     {new Intl.DateTimeFormat(LOCALES[lang], {
                       dateStyle: 'medium',
                     }).format(h.at)}{' '}
+                    · {c.mock.replace('{n}', String(goetheTest(h.testId).number))}{' '}
                     · {c[h.mode]}
                   </span>
                   <span className="font-bold">
@@ -460,7 +520,10 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
       <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-3 shadow-sm">
         <div>
           <h1 className="text-lg font-extrabold">{c.title}</h1>
-          <p className="text-xs text-muted">{c.subtitle}</p>
+          <p className="text-xs text-muted">
+            {c.mock.replace('{n}', String(goetheTest(attempt.testId).number))}{' '}
+            · {c.subtitle}
+          </p>
         </div>
         {['written', 'oral'].includes(attempt.stage) && (
           <div className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-sm font-bold">
@@ -606,20 +669,22 @@ function Written({
   play: (text: string, id?: string) => Promise<void>;
   stopAudio: () => void;
 }) {
+  const test = goetheTest(a.testId);
+  const { hearing, reading, form, letter } = test;
   const [section, setSection] = useState(0);
   const [selected, setSelected] = useState([0, 0]);
   const [sheet, setSheet] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const lockedToListening = a.mode === 'exam' && now < a.startedAt + LISTEN_MS;
-  const slot = listeningSlot(a.startedAt, now);
+  const slot = listeningSlot(a.startedAt, now, goetheTrack(test));
   const [showExample, setShowExample] = useState(false);
   useEffect(() => {
     if (!focusQuestion) return;
-    const i = HEARING.findIndex((q) => q.id === focusQuestion);
+    const i = hearing.findIndex((q) => q.id === focusQuestion);
     setShowExample(i === -1);
     if (i >= 0) setSelected((prev) => [i, prev[1]]);
-  }, [focusQuestion]);
-  const questions = section === 0 ? HEARING : READING;
+  }, [focusQuestion, hearing]);
+  const questions = section === 0 ? hearing : reading;
   const q = questions[selected[section] ?? 0];
   const visible = lockedToListening && showExample && slot ? slot.question : q;
   const edit = (patch: Partial<GoetheAttempt>) =>
@@ -684,7 +749,7 @@ function Written({
           {sheet && (
             <Card>
               <h3 className="mb-3 font-bold">{c.sheet}</h3>
-              {[HEARING, READING].map((qs, s) => (
+              {[hearing, reading].map((qs, s) => (
                 <fieldset
                   key={s}
                   disabled={lockedToListening && s > 0}
@@ -776,7 +841,12 @@ function Written({
                 onClick={() => void play(visible.audio!, visible.id)}
               >
                 <Volume2 size={18} />
-                {c.play} · {a.plays[visible.id] ?? 0} {c.heard}
+                {c.play}
+                {(a.plays[visible.id] ?? 0) > 0 && (
+                  <span className="text-xs font-normal opacity-80">
+                    · {c.played.replace('{n}', String(a.plays[visible.id]))}
+                  </span>
+                )}
               </Button>
             )}
           </Card>
@@ -803,21 +873,21 @@ function Written({
           <Card className="space-y-4">
             <h3 className="font-bold">{c.part} 1 · Formular</h3>
             <p lang="de" className="text-sm leading-relaxed">
-              {FORM.prompt}
+              {form.prompt}
             </p>
             <div className="goethe-paper space-y-3 rounded-xl border border-slate-300 p-4">
               <h4
                 lang="de"
                 className="border-b border-slate-300 pb-3 text-lg font-bold"
               >
-                Anmeldung zum Deutschkurs
+                {form.title}
               </h4>
-              {FORM.given.map(([label, value]) => (
+              {form.given.map(([label, value]) => (
                 <p key={label} lang="de" className="text-sm">
                   <span className="font-semibold">{label}:</span> {value}
                 </p>
               ))}
-              {FORM.fields.map((field, i) => (
+              {form.fields.map((field, i) => (
                 <label
                   key={field.label}
                   lang="de"
@@ -843,14 +913,14 @@ function Written({
           </Card>
           <Card className="space-y-3">
             <h3 className="font-bold">{c.part} 2 · Brief</h3>
-            <p lang="de">{LETTER.prompt}</p>
+            <p lang="de">{letter.prompt}</p>
             <ul lang="de" className="list-disc space-y-2 pl-5 text-sm">
-              {LETTER.points.map((point) => (
+              {letter.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
             <p lang="de" className="text-sm text-muted">
-              {LETTER.instruction}
+              {letter.instruction}
             </p>
             <label className="block text-sm font-semibold">
               {c.yourLetter}
@@ -975,7 +1045,8 @@ function Oral({
     ),
   );
   const rec = useTimedRecording();
-  const task = SPEAKING[index];
+  const speaking = goetheTest(a.testId).speaking;
+  const task = speaking[index];
   async function stopRecording() {
     const i = index;
     saveClip(await rec.stop(), i);
@@ -985,7 +1056,7 @@ function Oral({
   return (
     <div className="space-y-4">
       <nav className="grid grid-cols-5 gap-2" aria-label={c.oral}>
-        {SPEAKING.map((s, i) => (
+        {speaking.map((s, i) => (
           <button
             key={s.id}
             disabled={recording || busy}
@@ -1013,11 +1084,7 @@ function Oral({
           {task.part === 3 ? (
             <div
               role="img"
-              aria-label={
-                task.card === 'water'
-                  ? 'Ein Glas Wasser'
-                  : 'Ein offenes Fenster'
-              }
+              aria-label={task.cardLabel}
             >
               <Picture kind={task.card} />
             </div>
@@ -1028,11 +1095,11 @@ function Oral({
         <p lang="de" className="leading-relaxed">
           {task.instruction}
         </p>
-        {'reply' in task && (
+        {task.reply && (
           <Button
             variant="secondary"
             disabled={recording || busy || !eligible}
-            onClick={() => void play(task.reply)}
+            onClick={() => void play(task.reply!)}
           >
             <Volume2 size={18} />
             {c.partnerReply}
@@ -1164,12 +1231,13 @@ function Assessment({
   finish: () => void;
   clips: Record<number, string>;
 }) {
+  const test = goetheTest(a.testId);
   const criteria = [
-    ...LETTER.points,
+    ...test.letter.points,
     c.formStyle,
-    ...SPEAKING.map(
+    ...test.speaking.map(
       (s, i) =>
-        `Teil ${s.part} · ${i + 1}. ${s.part === 3 ? (s.card === 'water' ? 'Wasser' : 'Fenster') : s.card}`,
+        `Teil ${s.part} · ${i + 1}. ${s.part === 3 ? s.cardShort : s.card}`,
     ),
   ];
   return (
@@ -1185,7 +1253,7 @@ function Assessment({
       <details className="rounded-xl border border-border p-4">
         <summary className="cursor-pointer font-semibold">{c.model}</summary>
         <p lang="de" className="mt-3 whitespace-pre-wrap">
-          {LETTER.model}
+          {test.letter.model}
         </p>
       </details>
       <p className="text-sm text-muted">{c.speakingCriteria}</p>
@@ -1264,6 +1332,8 @@ function Result({
   restart: () => void;
 }) {
   const result = gradeGoethe(a);
+  const test = goetheTest(a.testId);
+  const mistakes = wrongObjective(a).length;
   return (
     <div className="space-y-4">
       <Card className="space-y-3 text-center">
@@ -1286,9 +1356,18 @@ function Result({
         </div>
         <p className="text-xs leading-relaxed text-muted">{c.scoreNote}</p>
       </Card>
+      {mistakes > 0 && (
+        <Link
+          to="/mistakes"
+          className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-primary/40 bg-primary/5 p-4 text-sm font-semibold"
+        >
+          <span>{c.toMistakes.replace('{n}', String(mistakes))}</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      )}
       <Card className="space-y-3">
         <h3 className="font-bold">Schreiben · Teil 1</h3>
-        {FORM.fields.map((f, i) => (
+        {test.form.fields.map((f, i) => (
           <p key={f.label} lang="de" className="text-sm">
             <b>{f.label}</b>
             <br />
@@ -1301,13 +1380,13 @@ function Result({
       <details className="rounded-xl border border-border p-4">
         <summary className="cursor-pointer font-bold">{c.review}</summary>
         <p className="mt-3 text-xs text-muted">{c.objective}</p>
-        {[...HEARING, ...READING].map((q) => (
+        {[...test.hearing, ...test.reading].map((q) => (
           <article
             key={q.id}
             className="mt-5 space-y-2 border-t border-border pt-3"
           >
             <h3 className="text-sm font-bold">
-              {q.id[0] === 'h' ? 'Hören' : 'Lesen'} {q.number} ·{' '}
+              {q.audio ? 'Hören' : 'Lesen'} {q.number} ·{' '}
               {a.answers[q.id] === q.answer ? '✓' : '✕'}
             </h3>
             <p lang="de" className="font-semibold">
@@ -1333,9 +1412,9 @@ function Result({
           {c.model} · Schreiben / Sprechen
         </summary>
         <p lang="de" className="mt-3 whitespace-pre-wrap text-sm">
-          {LETTER.model}
+          {test.letter.model}
         </p>
-        {SPEAKING.map((s) => (
+        {test.speaking.map((s) => (
           <p key={s.id} lang="de" className="mt-4 whitespace-pre-wrap text-sm">
             <b>{s.title}</b>
             <br />

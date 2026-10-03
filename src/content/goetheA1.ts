@@ -14,6 +14,42 @@ export interface GoetheQuestion {
   explanation: string;
 }
 
+export interface GoetheForm {
+  prompt: string;
+  title: string;
+  given: string[][];
+  fields: { label: string; answers: string[] }[];
+}
+export interface GoetheLetter {
+  prompt: string;
+  points: string[];
+  instruction: string;
+  model: string;
+}
+export interface SpeakingTask {
+  id: string;
+  part: 1 | 2 | 3;
+  title: string;
+  /** Teil 1/2: card text. Teil 3: picture kind (see Documents.Picture). */
+  card: string;
+  /** Teil 3 only: accessible picture description and short rating label. */
+  cardLabel?: string;
+  cardShort?: string;
+  instruction: string;
+  reply?: string;
+  partner: string;
+  model: string;
+}
+export interface GoetheTest {
+  id: string;
+  number: number;
+  hearing: GoetheQuestion[];
+  reading: GoetheQuestion[];
+  form: GoetheForm;
+  letter: GoetheLetter;
+  speaking: SpeakingTask[];
+}
+
 const tf = ['Richtig', 'Falsch'];
 export const HEARING: GoetheQuestion[] = [
   {
@@ -438,7 +474,8 @@ export const READING_EXAMPLES: GoetheQuestion[] = [
     explanation: 'Rauchen ist hier nicht erlaubt. Falsch.',
   },
 ];
-export const FORM = {
+export const FORM: GoetheForm = {
+  title: 'Anmeldung zum Deutschkurs',
   prompt:
     'Ihre Freundin Sofia Costa möchte sich für einen Deutschkurs anmelden. Sofia ist am 12. März 1994 in Porto geboren. Sie wohnt in der Gartenstraße 18 in Berlin. Ihre Postleitzahl ist 10115. Ihre Telefonnummer ist 030 555 0174. Sie möchte den Abendkurs besuchen. Helfen Sie Sofia und ergänzen Sie die fünf Angaben im Formular.',
   given: [
@@ -479,7 +516,7 @@ export const FORM = {
     },
   ],
 };
-export const LETTER = {
+export const LETTER: GoetheLetter = {
   prompt:
     'Sie möchten im November einen Deutschkurs in Berlin besuchen. Schreiben Sie an die Sprachschule.',
   points: [
@@ -493,7 +530,7 @@ export const LETTER = {
     'Sehr geehrte Damen und Herren,\n\nich möchte im November einen Deutschkurs in Berlin besuchen. Was kostet der Kurs? Haben Sie Informationen über eine Unterkunft?\n\nVielen Dank!\nMit freundlichen Grüßen\nAlex',
 };
 
-export const SPEAKING = [
+export const SPEAKING: SpeakingTask[] = [
   {
     id: 's1',
     part: 1,
@@ -537,6 +574,8 @@ export const SPEAKING = [
     part: 3,
     title: 'Bitten formulieren und darauf reagieren',
     card: 'water',
+    cardLabel: 'Ein Glas Wasser',
+    cardShort: 'Wasser',
     instruction:
       'Sehen Sie die Bildkarte an und bitten Sie Ihren Partner um etwas. Reagieren Sie danach auf seine Bitte.',
     reply: 'Ja, natürlich. Hier ist Ihr Wasser. Bitte schön.',
@@ -549,6 +588,8 @@ export const SPEAKING = [
     part: 3,
     title: 'Bitten formulieren und darauf reagieren',
     card: 'window',
+    cardLabel: 'Ein offenes Fenster',
+    cardShort: 'Fenster',
     instruction:
       'Sehen Sie die Bildkarte an und bitten Sie Ihren Partner um etwas. Reagieren Sie danach auf seine Bitte.',
     reply: 'Ja, gern. Ich mache das Fenster auf.',
@@ -556,15 +597,28 @@ export const SPEAKING = [
     model:
       'Bitte: Können Sie bitte das Fenster öffnen?\nReaktion: Ja, gern. Ich mache es auf.',
   },
-] as const;
+];
 
 /** Exact 20-minute playlist: three unscored examples + 6/4/5 tasks; repeats 2/1/2. */
-export const LISTEN_TRACK = [1, 2, 3].flatMap((part) =>
-  [LISTEN_EXAMPLES[part - 1], ...HEARING.filter((q) => q.part === part)].map(
-    (question) => ({
-      question,
-      seconds: part === 1 ? 70 : part === 2 ? 40 : 85,
-      repeats: part === 2 ? 1 : 2,
-    }),
-  ),
-);
+export function listenTrack(hearing: GoetheQuestion[]) {
+  return [1, 2, 3].flatMap((part) =>
+    [LISTEN_EXAMPLES[part - 1], ...hearing.filter((q) => q.part === part)].map(
+      (question) => ({
+        question,
+        seconds: part === 1 ? 70 : part === 2 ? 40 : 85,
+        repeats: part === 2 ? 1 : 2,
+      }),
+    ),
+  );
+}
+export const LISTEN_TRACK = listenTrack(HEARING);
+
+export const TEST_01: GoetheTest = {
+  id: 'a1-01',
+  number: 1,
+  hearing: HEARING,
+  reading: READING,
+  form: FORM,
+  letter: LETTER,
+  speaking: SPEAKING,
+};

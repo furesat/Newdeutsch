@@ -153,6 +153,21 @@ vfy:
 - c: sitemap / robots / git diff --check / git checkout vite.config.d.ts
   r: pass (no route changes)
 
+## 2026-10-03 — Goethe A1: second mock test + Hata Defteri link
+
+chg:
+- f: src/content/{goetheA1,goetheA1Test02,goetheTests}.ts, src/lib/goetheA1.ts
+  a: add
+  n: GoetheTest objects; original mock test 2; attempt/history testId (old drafts → test 1); per-test grading/replay/validation
+- f: src/features/goethe/{GoetheA1,Documents,copy}.tsx/ts
+  a: edit
+  n: test picker + best score; wrong Hören/Lesen answers saved as Hata Defteri mc items (audioText / document kept); text-only advert cards; replay count label
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (345)
+- c: Chromium 402px Goethe test 2 practice
+  r: pass (no page errors)
+
 ## 2026-10-03 — Route metadata in TR/DE/EN
 
 chg:

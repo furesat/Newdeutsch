@@ -29,6 +29,7 @@ vi.mock('@/lib/db', () => ({
   resetAll: vi.fn(),
   setActiveProfileId: vi.fn(),
   deleteProfileData: vi.fn(),
+  updateMistakes: vi.fn(async () => ({ items: [] })),
 }));
 vi.mock('@/lib/sync', () => ({
   triggerSync: vi.fn(),
@@ -266,6 +267,36 @@ describe('Goethe preparation user flow', () => {
     expect(useStore.getState().progress.xp).toBe(0);
     expect(useStore.getState().progress.perfectQuizCount).toBe(0);
     expect(screen.getByText(HEARING[0].audio!)).toBeInTheDocument();
+  });
+  it('sends wrong Hören/Lesen answers to the mistakes notebook once', async () => {
+    const { updateMistakes } = await import('@/lib/db');
+    vi.mocked(updateMistakes).mockClear();
+    const a = {
+      ...createGoetheAttempt('practice'),
+      stage: 'assessment' as const,
+      answers: {
+        ...Object.fromEntries(
+          [...HEARING, ...READING].map((q) => [q.id, q.answer]),
+        ),
+        [HEARING[0].id]: (HEARING[0].answer + 1) % 3,
+        [READING[0].id]: 1 - READING[0].answer,
+      },
+      form: FORM.fields.map((f) => f.answers[0]),
+      letter: LETTER.model,
+      spoken: Array(5).fill(true),
+    };
+    useStore.setState({
+      progress: { ...defaultProgress, goetheA1: { draft: a, history: [] } },
+    });
+    draw();
+    click('Kaldığın yerden devam et');
+    for (const radio of screen.getAllByRole('radio', { name: 'Tam' }))
+      fireEvent.click(radio);
+    click('Tahmini sonucu hesapla');
+    expect(updateMistakes).toHaveBeenCalledTimes(2);
+    expect(
+      screen.getByRole('link', { name: /Hata Defteri/ }),
+    ).toHaveAttribute('href', '/mistakes');
   });
   it('guards against a stale callback writing to a different active profile', () => {
     const store = useStore.getState();
