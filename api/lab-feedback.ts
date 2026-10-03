@@ -1,7 +1,7 @@
 // Speaking Lab AI geri bildirimi: kayıt (base64) + görev bağlamı → Gemini → doğrulanmış JSON.
 // Anahtar yalnızca sunucuda. Model adı ortamdan (GEMINI_MODEL; güncel ad Google dokümanından).
-import { AUDIO_TYPES, MAX_AUDIO_B64, callGeminiJson, dailyLimit, isAuthorized, safeJson, takeQuota } from './_lab';
-import { buildFeedbackPrompt, validateFeedback, type FeedbackTask } from '../src/lib/labFeedback';
+import { AUDIO_TYPES, MAX_AUDIO_B64, callGeminiJson, dailyLimit, isAuthorized, safeJson, takeQuota } from './_lab.js';
+import { buildFeedbackPrompt, validateFeedback, type FeedbackTask } from '../src/lib/labFeedback.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 

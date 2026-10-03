@@ -2,8 +2,8 @@
 // KISITLI ephemeral token. Model, sistem talimatı ve ses ayarları token içinde kilitli
 // (bidiGenerateContentSetup) — istemci değiştiremez. Ana anahtar sunucuda kalır.
 // Biçim @google/genai SDK'sının tokens.create eşlemesinden doğrulandı (v1alpha/auth_tokens).
-import { dailyLimit, isAuthorized, safeJson, takeQuota } from './_lab';
-import { LIVE_SCENARIOS, buildLiveInstruction } from '../src/content/speaking/liveScenarios';
+import { dailyLimit, isAuthorized, safeJson, takeQuota } from './_lab.js';
+import { LIVE_SCENARIOS, buildLiveInstruction } from '../src/content/speaking/liveScenarios.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 

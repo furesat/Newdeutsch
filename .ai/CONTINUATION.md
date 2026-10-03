@@ -1,24 +1,26 @@
 st: stable
 phase: split
-last: "feature 1 Hata Defteri done (/mistakes); next features 2 Artikel-Trainer, 3 dinleme modu, 5 yazma atölyesi, 4 konuşma arkadaşı; merged codex Goethe A1 simulation (/exam?mode=goethe-a1) + OG locale alignment"
+last: "fix: Vercel functions crashed (ERR_MODULE_NOT_FOUND, ESM needs .js in relative imports) → all api imports + liveScenarios chain use .js, guard test src/test/api-esm-imports.test.ts; Supabase prod lacks device_profile_state (only 0001 v1 applied) → needs migration; feature 3 Yolda Almanca done (/unterwegs); earlier: 2 Artikel-Trainer (/artikel), Goethe A1 two mock tests, 1 Hata Defteri"
 chg:
-- f: src/content/goetheA1.ts, src/lib/goetheA1.ts, src/features/goethe/
-  a: add
-  n: "15 hearing + 15 reading, form/letter, five oral rounds; 20-minute automatic track with 2/1/2 repetitions and examples; wall-clock expiry and validated resume; TR/DE/EN UI; synthetic DE speech via existing TTS proxy/device fallback; no solutions before submission; optional mic recording reused and cleaned up"
-- f: public/images/goethe-a1/, docs/GOETHE_A1.md, docs/goethe-a1-image-prompts.json
-  a: add
-  n: "five paired adverts, ten original newspaper-like ads, ~500 KB; mobile readable stacked cards + zoom, full German alt; native notices/emails/form/action cards; official format sources and reproduction prompts"
-- f: src/pages/Exam.tsx, src/store/useStore.ts, src/types/progress.ts
+- f: src/lib/speechPlayer.ts, src/features/goethe/audio.ts
   a: edit
-  n: "existing /exam?mode=goethe-a1 lazy feature; classic flow retained; draft and ten estimates inside existing profile progress; stale-profile guard; estimates do not affect curriculum quiz scores/XP/badges; text follows existing backup settings, recordings never uploaded/persisted"
-- f: src/test/goethe-a1.test.ts, src/test/goethe-a1-ui.test.tsx, src/test/goethe-audio.test.ts
+  n: "shared abortable speech player (Azure /api/tts by voice + device fallback by lang, bounded cache); playGoethe now a thin wrapper (same behaviour, tests unchanged)"
+- f: api/tts.ts
+  a: edit
+  n: "tr-TR voices get xml:lang tr-TR (Turkish meaning in listening); voice tr-TR-EmelNeural to verify"
+- f: src/lib/listening.ts (+test), src/pages/Listen.tsx, src/test/listen-page.test.tsx
   a: add
-  n: "29 new model/UI/audio tests"
+  n: "playlist from an unlocked module: vocab (DE→pause→TR→DE or TR→3 s recall→DE→DE) + dialogue lines; slow/normal; prev/next/pause/loop; Media Session metadata + play/pause/next/prev (lock screen, headphones); pauses music"
+- f: src/App.tsx, src/lib/pageMeta.ts, src/pages/More.tsx, src/i18n/*, AGENTS.md
+  a: add
+  n: "/unterwegs noindex route, More item, listen.* keys"
 vfy:
 - c: "npm test / npm run lint / npm run build"
-  r: pass (269)
-- c: "Chromium 402px /curriculum C1, /c1/module/c1-m3, /sprechen calm rehearsal"
-  r: pass (no page errors)
-next: ["FEATURE ROADMAP (proposed, user to pick): 1 Hata defteri — wrong exercise/test/song answers stored profile-scoped + spaced re-test session (recordExercise today stores only a boolean); 2 Artikel-Trainer der/die/das — 174 nouns with article in modules, rule hints, SRS per noun; 3 Eller-serbest dinleme modu — lesson vocab/dialogue audio playlist via /api/tts, background + lock screen; 4 A1 konuşma arkadaşı — module-bound AI chat with dialogue characters, new guarded endpoint; 5 Yazma atölyesi — AI-corrected writing A1 SMS → hotel guest email → C1 Stellungnahme (exam write = self-checklist today); errors from 4/5 feed 1", "C1 lesson section titles come from markdown (content, stays TR)", "use manifest alt texts (de/tr/en) if any generated image becomes informative", "user: Xcode re-run for new icon", "desktop: consider wider center column on xl for Cam pages"]
-avoid: ["Goethe A1: do not copy official exam questions/recordings or imply Goethe endorsement; writing/speaking results are self-assessed estimates", "never translate(lang) for a de/en dict that may not be loaded — use LANG_NAMES / loadLang first", "no @/i18n import in src/lib/labFeedback.ts, labReplay.ts, content/speaking/liveScenarios.ts (shared with api/ serverless)", "do not translate lesson/song/C1 content (Turkish course for Turkish speakers)", "every new UI string needs tr+de+en", "do not use public/images/learning-generated/03-lernen-motivation.avif", "no precaching of photos", "keep classic look untouched (html.cam only)", "never Sie in Speaking Lab content", "production merge only on explicit user instruction"]
+  r: pass (360)
+- c: "Chromium 402px /unterwegs (api/tts 503 → device voice) setup + playing"
+  r: pass (de/tr/de sequence, no page errors)
+- c: "iPhone lock screen / background continuation; Azure tr-TR voice"
+  r: skip (needs device / live Azure) — to verify
+next: ["next feature: 5 Yazma Atölyesi (AI-corrected writing; reuse Codex Goethe letter endpoint if merged, fixes → Hata Defteri FixItem source writing)", "then feature 4 A1 Konuşma Arkadaşı", "Yolda Almanca on device: verify background playback continues between items (timers in background WKWebView) and Media Session controls; music handlers are only re-registered on next song", "Goethe AI letter assessment: ASSIGNED TO ChatGPT/Codex by user — do not start here unless asked; more mock tests = new GoetheTest file + add to GOETHE_TESTS (unique question ids)", "FEATURE ROADMAP: 1 Hata defteri DONE; 2 DONE (/artikel); 2 Artikel-Trainer der/die/das — 174 nouns with article in modules, rule hints, SRS per noun; 3 Eller-serbest dinleme modu — lesson vocab/dialogue audio playlist via /api/tts, background + lock screen; 4 A1 konuşma arkadaşı — module-bound AI chat with dialogue characters, new guarded endpoint; 5 Yazma atölyesi — AI-corrected writing A1 SMS → hotel guest email → C1 Stellungnahme (exam write = self-checklist today); errors from 4/5 feed 1", "C1 lesson section titles come from markdown (content, stays TR)", "use manifest alt texts (de/tr/en) if any generated image becomes informative", "user: Xcode re-run for new icon", "desktop: consider wider center column on xl for Cam pages"]
+avoid: ["api/ runtime imports: relative paths must end in .js, no @/ aliases (Vercel native ESM)", "Goethe A1: do not copy official exam questions/recordings or imply Goethe endorsement; writing/speaking results are self-assessed estimates", "never translate(lang) for a de/en dict that may not be loaded — use LANG_NAMES / loadLang first", "no @/i18n import in src/lib/labFeedback.ts, labReplay.ts, content/speaking/liveScenarios.ts (shared with api/ serverless)", "do not translate lesson/song/C1 content (Turkish course for Turkish speakers)", "every new UI string needs tr+de+en", "do not use public/images/learning-generated/03-lernen-motivation.avif", "no precaching of photos", "keep classic look untouched (html.cam only)", "never Sie in Speaking Lab content", "production merge only on explicit user instruction"]
 risk: "Client-only metadata: non-JavaScript crawlers/share previews still read the static Turkish head; no SSR or prerender."

@@ -10,7 +10,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { accessConfigured, isAuthorized } from './_lab';
+import { accessConfigured, isAuthorized } from './_lab.js';
 
 function escapeXml(s: string): string {
   return s
@@ -51,7 +51,14 @@ export default async function handler(req: any, res: any): Promise<void> {
       return;
     }
 
-    const lang = voice.startsWith('de-AT') ? 'de-AT' : voice.startsWith('de-CH') ? 'de-CH' : 'de-DE';
+    // tr-TR: Yolda Almanca reads the Turkish meaning (voice name to verify in Azure voice list).
+    const lang = voice.startsWith('de-AT')
+      ? 'de-AT'
+      : voice.startsWith('de-CH')
+        ? 'de-CH'
+        : voice.startsWith('tr-TR')
+          ? 'tr-TR'
+          : 'de-DE';
     const ratePct = `${Math.round((rate - 1) * 100)}%`;
     const ssml =
       `<speak version='1.0' xml:lang='${lang}'>` +

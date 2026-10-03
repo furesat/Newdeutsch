@@ -41,3 +41,10 @@ Final assets: `public/images/goethe-a1/lesen-{06-kurse,07-arbeit,08-wohnung,09-f
 `docs/goethe-a1-image-prompts.json` records the exact prompt template and advertisement text. Question data and accessibility alternatives are in `src/content/goetheA1.ts`. UI chrome has complete TR/DE/EN copy in the isolated feature dictionary, following existing `useLang()` without editing the shared dictionaries. Exam tasks remain German.
 
 No new route was added: `/exam` already has route metadata and is in the sitemap. The query selects a lazy-loaded feature. Robots/sitemap were checked; no personal/noindex routes were added.
+
+## Mock tests and mistakes notebook
+
+- Two original mock tests (`src/content/goetheTests.ts` → `GOETHE_TESTS`). Test 1 = `TEST_01` in `goetheA1.ts`, test 2 = `goetheA1Test02.ts`. A new test is a new `GoetheTest` file added to `GOETHE_TESTS`; question ids must be unique across all tests.
+- Attempts and history store `testId`; older drafts without it load as test 1.
+- Reading Teil 2 adverts without an image file are shown as two HTML advert cards (`imageText`, blocks split by a blank line).
+- On finishing, wrongly answered Hören/Lesen questions are saved to the Hata Defteri (`/mistakes`) as multiple-choice items. Listening items keep the audio script for replay; reading items keep the text.

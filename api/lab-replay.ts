@@ -1,7 +1,7 @@
 // Work Replay: "Bugün takıldım" (ses ≤60 sn ve/veya yazı) → Gemini → kalıp + mini rol oyunu önerisi.
 // Öneriler kullanıcı onayından sonra istemcide karta dönüşür; sunucu hiçbir şey saklamaz.
-import { AUDIO_TYPES, MAX_AUDIO_B64, callGeminiJson, dailyLimit, isAuthorized, safeJson, takeQuota, type GeminiPart } from './_lab';
-import { REPLAY_TEXT_MAX, buildReplayPrompt, validateReplay } from '../src/lib/labReplay';
+import { AUDIO_TYPES, MAX_AUDIO_B64, callGeminiJson, dailyLimit, isAuthorized, safeJson, takeQuota, type GeminiPart } from './_lab.js';
+import { REPLAY_TEXT_MAX, buildReplayPrompt, validateReplay } from '../src/lib/labReplay.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 

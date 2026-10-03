@@ -1,6 +1,6 @@
 // Hata Defteri: yanlış cevaplanan sorular burada toplanır ve aralıklı olarak yeniden sorulur.
 import { useMemo, useState } from 'react';
-import { BookOpen, Check, GraduationCap, Headphones, ListChecks, MessagesSquare, Music, NotebookPen, PencilLine, Trash2, Volume2, X } from 'lucide-react';
+import { BookOpen, Check, Shapes, GraduationCap, Headphones, ListChecks, MessagesSquare, Music, NotebookPen, PencilLine, Trash2, Volume2, X } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, EmptyState, ProgressBar } from '@/components/ui/primitives';
 import { SceneImage } from '@/components/ui/SceneImage';
@@ -35,6 +35,7 @@ const SOURCE_ICON: Record<MistakeSource, typeof BookOpen> = {
   song: Music,
   writing: PencilLine,
   chat: MessagesSquare,
+  article: Shapes,
 };
 
 function dueLabel(dueAt: number, now: number, t: ReturnType<typeof useT>['t']): string {

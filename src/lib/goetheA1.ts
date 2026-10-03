@@ -1,16 +1,13 @@
-import {
-  FORM,
-  HEARING,
-  LISTEN_TRACK,
-  READING,
-  SPEAKING,
-} from '@/content/goetheA1';
+import type { GoetheQuestion } from '@/content/goetheA1';
+import { GOETHE_TESTS, goetheTest, goetheTrack } from '@/content/goetheTests';
 
 export type GoetheStage =
   'written' | 'oral-ready' | 'oral' | 'assessment' | 'result';
 export interface GoetheAttempt {
   version: 1;
   id: string;
+  /** Mock test id (content/goetheTests); missing in older drafts → test 1. */
+  testId?: string;
   mode: 'exam' | 'practice';
   stage: GoetheStage;
   startedAt: number;
@@ -26,6 +23,7 @@ export interface GoetheAttempt {
 }
 export interface GoetheHistory {
   id: string;
+  testId?: string;
   at: number;
   mode: GoetheAttempt['mode'];
   total: number;
@@ -44,10 +42,12 @@ export const ORAL_MS = 15 * 60_000;
 export function createGoetheAttempt(
   mode: GoetheAttempt['mode'],
   now = Date.now(),
+  testId: string = GOETHE_TESTS[0].id,
 ): GoetheAttempt {
   return {
     version: 1,
     id: `goethe-${now}-${Math.random().toString(36).slice(2, 8)}`,
+    testId,
     mode,
     stage: 'written',
     startedAt: now,
@@ -64,10 +64,14 @@ export function createGoetheAttempt(
 export function remainingSeconds(end: number, now: number): number {
   return Math.max(0, Math.ceil((end - now) / 1000));
 }
-export function listeningSlot(startedAt: number, now: number) {
+export function listeningSlot(
+  startedAt: number,
+  now: number,
+  track = goetheTrack(goetheTest()),
+) {
   let start = startedAt;
-  for (let index = 0; index < LISTEN_TRACK.length; index++) {
-    const item = LISTEN_TRACK[index];
+  for (let index = 0; index < track.length; index++) {
+    const item = track[index];
     const end = start + item.seconds * 1000;
     if (now < end) return { ...item, index, start, end };
     start = end;
@@ -93,7 +97,7 @@ export function canEditWritten(a: GoetheAttempt, now: number) {
   );
 }
 export function canReplay(a: GoetheAttempt, id: string) {
-  const q = HEARING.find((item) => item.id === id);
+  const q = goetheTest(a.testId).hearing.find((item) => item.id === id);
   return a.stage === 'written' && a.mode === 'practice' && !!q; // exam playback is exclusively the scheduled track
 }
 export function normalizeForm(s: string) {
@@ -108,11 +112,12 @@ export function wordCount(s: string) {
   return s.trim() ? s.trim().split(/\s+/u).length : 0;
 }
 export function gradeGoethe(a: GoetheAttempt) {
-  const objective = (qs: typeof HEARING) =>
+  const test = goetheTest(a.testId);
+  const objective = (qs: GoetheQuestion[]) =>
     qs.reduce((score, q) => score + (a.answers[q.id] === q.answer ? 1 : 0), 0);
-  const listening = objective(HEARING);
-  const reading = objective(READING);
-  const form = FORM.fields.reduce(
+  const listening = objective(test.hearing);
+  const reading = objective(test.reading);
+  const form = test.form.fields.reduce(
     (score, f, i) =>
       score +
       (f.answers.some(
@@ -131,7 +136,7 @@ export function gradeGoethe(a: GoetheAttempt) {
           .reduce<number>((sum, v, i) => sum + (v ?? 0) * (i < 3 ? 3 : 1), 0),
       )
     : 0;
-  const speaking = SPEAKING.reduce(
+  const speaking = test.speaking.reduce(
     (sum, _, i) => sum + (a.spoken[i] ? (a.ratings[4 + i] ?? 0) * 3 : 0),
     0,
   );
@@ -160,6 +165,7 @@ export function safeDraft(value: unknown): GoetheAttempt | undefined {
       a.stage,
     ) ||
     typeof a.id !== 'string' ||
+    (a.testId !== undefined && !GOETHE_TESTS.some((t) => t.id === a.testId)) ||
     !Number.isFinite(a.startedAt) ||
     !Number.isFinite(a.writtenEndsAt) ||
     (a.stage === 'oral' && !Number.isFinite(a.oralEndsAt))
@@ -185,7 +191,8 @@ export function safeDraft(value: unknown): GoetheAttempt | undefined {
     typeof a.plays !== 'object'
   )
     return undefined;
-  const questions = [...HEARING, ...READING];
+  const test = goetheTest(a.testId);
+  const questions = [...test.hearing, ...test.reading];
   if (
     !Object.entries(a.answers).every(([id, v]) => {
       const q = questions.find((q) => q.id === id);
@@ -196,4 +203,12 @@ export function safeDraft(value: unknown): GoetheAttempt | undefined {
   if (!Object.values(a.plays).every((v) => Number.isInteger(v) && v >= 0))
     return undefined;
   return a;
+}
+
+/** Wrong objective answers (Hören + Lesen) of a finished attempt, for the mistakes notebook. */
+export function wrongObjective(a: GoetheAttempt): GoetheQuestion[] {
+  const test = goetheTest(a.testId);
+  return [...test.hearing, ...test.reading].filter(
+    (q) => a.answers[q.id] !== undefined && a.answers[q.id] !== q.answer,
+  );
 }

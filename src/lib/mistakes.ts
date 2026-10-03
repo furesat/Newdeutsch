@@ -3,7 +3,7 @@
 // Yanlış → sayaç sıfırlanır, ertesi güne döner. Saf fonksiyonlar (Dexie kv: mistakes:<profileId>).
 import type { Exercise } from '@/types/content';
 
-export type MistakeSource = 'lesson' | 'quiz' | 'exam' | 'song' | 'writing' | 'chat';
+export type MistakeSource = 'lesson' | 'quiz' | 'exam' | 'song' | 'writing' | 'chat' | 'article';
 
 /** Yapay zekâ düzeltmesi: yanlış ifade → doğrusu (yazma / sohbet). */
 export interface FixItem {
