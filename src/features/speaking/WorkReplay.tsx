@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, Mic, Square } from 'lucide-react';
 import { FUNCTION_LABELS } from '@/content/speaking';
 import { loadReplayStore, saveReplayStore, upsertCards, type ReplayStore } from '@/lib/db';
-import { AI_DISABLED_TEXT, AI_ERROR_TEXT, getAccessStatus, requestReplay, type AccessStatus, type AiError } from '@/lib/labAi';
+import { aiDisabledText, aiErrorText, getAccessStatus, requestReplay, type AccessStatus, type AiError } from '@/lib/labAi';
 import type { ReplayChunk, ReplaySuggestion } from '@/lib/labReplay';
 import { REGISTER_LABELS, replayCard } from '@/lib/speaking';
 import { triggerSync } from '@/lib/sync';
@@ -13,6 +13,8 @@ import { Button, Card, Chip, EmptyState } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { useStore } from '@/store/useStore';
 import { useTimedRecording, type TimedResult } from './useTimedRecording';
+import { getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export const REPLAY_RECORD_SECONDS = 60;
 
@@ -114,15 +116,15 @@ export function WorkReplay({ header }: { header: React.ReactNode }) {
         {header}
         <EmptyState
           icon="🔑"
-          title="AI geri bildirimi gerekli"
+          title={tt('rep.needAi')}
           desc={
             !status
-              ? AI_ERROR_TEXT.offline
+              ? aiErrorText('offline')
               : status.disabled
-                ? AI_DISABLED_TEXT
+                ? aiDisabledText()
                 : !status.configured || !status.aiConfigured
-                  ? AI_ERROR_TEXT['not-configured']
-                  : AI_ERROR_TEXT.unauthorized
+                  ? aiErrorText('not-configured')
+                  : aiErrorText('unauthorized')
           }
         />
       </div>
@@ -138,79 +140,78 @@ export function WorkReplay({ header }: { header: React.ReactNode }) {
       {(stage === 'input' || stage === 'error') && (
         <Card className="space-y-3">
           <p className="text-sm text-muted">
-            Bugün işte hangi anda takıldın? Türkçe, Almanca ya da karışık anlat. Uygulama o anı yarın çalışacağın kalıplara ve kısa
-            bir rol oyununa çevirir.
+            {tt('rep.intro')}
           </p>
           <label className="block space-y-1 text-sm">
-            <span className="font-semibold">Yaz</span>
+            <span className="font-semibold">{tt('rep.write')}</span>
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={4}
               maxLength={2000}
               className="w-full rounded-xl border border-border bg-surface p-2"
-              placeholder="Örn: Bir misafire odadaki su sorununu anlatırken takıldım…"
+              placeholder={tt('rep.ph')}
             />
           </label>
           <div className="space-y-2">
-            <p className="text-sm font-semibold">ya da anlat ({REPLAY_RECORD_SECONDS} sn)</p>
+            <p className="text-sm font-semibold">{tt('rep.orTell', { n: REPLAY_RECORD_SECONDS })}</p>
             {rec.status === 'idle' && (
               <Button variant="secondary" full onClick={() => void rec.start(REPLAY_RECORD_SECONDS, onRecorded)}>
-                <Mic size={16} className="mr-2" /> {audio ? 'Yeniden kaydet' : 'Kaydı başlat'}
+                <Mic size={16} className="mr-2" /> {audio ? tt('rep.rerecord') : tt('rep.record')}
               </Button>
             )}
             {rec.status === 'calibrating' && (
               <Button variant="secondary" full disabled>
-                Hazırlan…
+                {tt('rfx.ready')}
               </Button>
             )}
             {recording && (
               <Button variant="secondary" full onClick={() => void rec.stop().then(onRecorded)}>
-                <Square size={14} className="mr-2" /> Bitirdim
+                <Square size={14} className="mr-2" /> {tt('rfx.doneBtn')}
               </Button>
             )}
-            {rec.micError && <p className="text-xs text-muted">Mikrofona erişilemedi; yazarak da anlatabilirsin.</p>}
+            {rec.micError && <p className="text-xs text-muted">{tt('rep.micErr')}</p>}
             {audio && !recording && <audio controls src={audio.url} className="w-full" />}
           </div>
           {stage === 'error' && error && (
             <p className="flex items-start gap-2 text-sm text-danger" role="alert">
-              <AlertCircle size={16} className="mt-0.5 shrink-0" /> {AI_ERROR_TEXT[error]}
+              <AlertCircle size={16} className="mt-0.5 shrink-0" /> {aiErrorText(error)}
             </p>
           )}
           <Button full size="lg" disabled={recording || (!text.trim() && !audio)} onClick={() => void send()}>
-            Öneri al
+            {tt('rep.ask')}
           </Button>
-          <p className="text-[11px] text-muted">Yazdığın metin ve kayıt öneri için Gemini'ye gönderilir.</p>
+          <p className="text-[11px] text-muted">{tt('rep.privacy')}</p>
         </Card>
       )}
 
-      {stage === 'loading' && <p className="text-sm text-muted" aria-live="polite">Gemini düşünüyor…</p>}
+      {stage === 'loading' && <p className="text-sm text-muted" aria-live="polite">{tt('rep.thinking')}</p>}
 
       {stage === 'review' && suggestion && (
         <>
           <Card className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Olay</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('rep.event')}</p>
             <p className="text-sm">{suggestion.summaryTr}</p>
           </Card>
-          <p className="text-sm font-semibold">Kalıpları kontrol et: istediğini düzelt, istemediğinin işaretini kaldır.</p>
+          <p className="text-sm font-semibold">{tt('rep.check')}</p>
           <ul className="space-y-2">
             {drafts.map((d, i) => (
               <li key={i}>
                 <Card className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-semibold">
                     <input type="checkbox" checked={d.keep} onChange={(e) => edit(i, { keep: e.target.checked })} />
-                    Ekle
+                    {tt('rep.add')}
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {d.fn && <Chip>{FUNCTION_LABELS[d.fn].de}</Chip>}
                     <Chip>{REGISTER_LABELS[d.register]}</Chip>
                   </div>
                   <label className="block text-xs">
-                    <span className="text-muted">Durum (TR)</span>
+                    <span className="text-muted">{tt('rep.sit')}</span>
                     <input value={d.situation} onChange={(e) => edit(i, { situation: e.target.value })} className="mt-0.5 w-full rounded-lg border border-border bg-surface p-1.5 text-sm" />
                   </label>
                   <label className="block text-xs">
-                    <span className="text-muted">Almanca</span>
+                    <span className="text-muted">{tt('rep.de')}</span>
                     <div className="flex items-center gap-1">
                       <input
                         lang="de"
@@ -222,35 +223,35 @@ export function WorkReplay({ header }: { header: React.ReactNode }) {
                     </div>
                   </label>
                   <label className="block text-xs">
-                    <span className="text-muted">Türkçe</span>
+                    <span className="text-muted">{tt('rep.tr')}</span>
                     <input value={d.tr} onChange={(e) => edit(i, { tr: e.target.value })} className="mt-0.5 w-full rounded-lg border border-border bg-surface p-1.5 text-sm" />
                   </label>
-                  {d.focus && <p className="text-xs text-muted">Dikkat: {d.focus}</p>}
+                  {d.focus && <p className="text-xs text-muted">{tt('rep.note', { s: d.focus })}</p>}
                 </Card>
               </li>
             ))}
           </ul>
           {suggestion.roleplay && (
             <Card className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Mini rol oyunu (kaydedilir)</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('rep.roleplay')}</p>
               <p className="text-sm">{suggestion.roleplay.goalTr}</p>
             </Card>
           )}
           <div className="grid grid-cols-2 gap-2">
             <Button variant="secondary" onClick={reset}>
-              Vazgeç
+              {tt('priv.cancel')}
             </Button>
-            <Button onClick={() => void save()}>Onayla ve ekle</Button>
+            <Button onClick={() => void save()}>{tt('rep.confirm')}</Button>
           </div>
         </>
       )}
 
       {stage === 'saved' && (
         <Card className="space-y-2 text-center">
-          <p className="text-lg font-bold">Kaydedildi</p>
-          <p className="text-sm text-muted">Onayladığın kalıplar yarın "Kalıp tekrarı"nda karşına çıkacak.</p>
+          <p className="text-lg font-bold">{tt('rep.saved')}</p>
+          <p className="text-sm text-muted">{tt('rep.savedDesc')}</p>
           <Button full onClick={reset}>
-            Yeni olay
+            {tt('exp.newTask')}
           </Button>
         </Card>
       )}
@@ -258,7 +259,7 @@ export function WorkReplay({ header }: { header: React.ReactNode }) {
       {store && store.roleplays.length > 0 && (stage === 'input' || stage === 'saved' || stage === 'error') && (
         <section className="space-y-2" aria-labelledby="replay-roleplays">
           <h2 id="replay-roleplays" className="text-sm font-bold uppercase tracking-wide text-muted">
-            Mini rol oyunların
+            {tt('rep.roleplays')}
           </h2>
           {store.roleplays.slice(0, 5).map((r) => (
             <Card key={r.id} className="space-y-2">
@@ -283,7 +284,7 @@ export function WorkReplay({ header }: { header: React.ReactNode }) {
                 </div>
               ) : (
                 <Button variant="secondary" full onClick={() => setShowReply((m) => ({ ...m, [r.id]: true }))}>
-                  Önce sesli cevap ver, sonra örneği göster
+                  {tt('rep.replyFirst')}
                 </Button>
               )}
             </Card>

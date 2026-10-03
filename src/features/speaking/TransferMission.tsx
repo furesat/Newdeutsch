@@ -5,9 +5,11 @@ import { loadLabModel, saveLabTransfer } from '@/lib/db';
 import type { LearnerModel } from '@/lib/labModel';
 import { useStore } from '@/store/useStore';
 import { Button, Card } from '@/components/ui/primitives';
+import { useT } from '@/i18n';
 
 export function TransferMission({ taskId }: { taskId?: string }) {
   const profileId = useStore((s) => s.settings.activeProfileId);
+  const { lang } = useT();
   const activeProfile = useRef(profileId);
   activeProfile.current = profileId;
   const [loaded, setLoaded] = useState<{ profileId: string; mission: LearnerModel['transfer'] } | null>(null);
@@ -41,18 +43,18 @@ export function TransferMission({ taskId }: { taskId?: string }) {
   }
 
   return <Card className="space-y-3 border-teal/40 text-left">
-    <h2 className="font-bold">{copy.plan.tr}</h2>
+    <h2 className="font-bold">{copy.plan[lang]}</h2>
     <p className="text-sm">{scenario.transfer.tr}</p>
     {selected ? <>
       <p className="text-sm text-muted" role="status">
-        {mission?.outcome === 'used' ? copy.success.tr : mission?.outcome === 'difficult' ? copy.retryMessage.tr : copy.saved.tr}
+        {mission?.outcome === 'used' ? copy.success[lang] : mission?.outcome === 'difficult' ? copy.retryMessage[lang] : copy.saved[lang]}
       </p>
       {!mission?.outcome && <div className="flex flex-wrap gap-2">
-        <Button disabled={saving} onClick={() => void save({ ...mission!, outcome: 'used' })}>{copy.used.tr}</Button>
-        <Button variant="secondary" disabled={saving} onClick={() => void save({ ...mission!, outcome: 'difficult' })}>{copy.difficult.tr}</Button>
+        <Button disabled={saving} onClick={() => void save({ ...mission!, outcome: 'used' })}>{copy.used[lang]}</Button>
+        <Button variant="secondary" disabled={saving} onClick={() => void save({ ...mission!, outcome: 'difficult' })}>{copy.difficult[lang]}</Button>
       </div>}
-      <Button variant="ghost" disabled={saving} onClick={() => void save(undefined)}>{copy.later.tr}</Button>
-    </> : <Button full disabled={saving} onClick={() => void save({ taskId: scenario.id, plannedAt: Date.now() })}>{copy.save.tr}</Button>}
-    {error && <p role="alert" className="text-sm text-danger">{copy.saveError.tr}</p>}
+      <Button variant="ghost" disabled={saving} onClick={() => void save(undefined)}>{copy.later[lang]}</Button>
+    </> : <Button full disabled={saving} onClick={() => void save({ taskId: scenario.id, plannedAt: Date.now() })}>{copy.save[lang]}</Button>}
+    {error && <p role="alert" className="text-sm text-danger">{copy.saveError[lang]}</p>}
   </Card>;
 }

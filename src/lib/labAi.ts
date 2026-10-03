@@ -1,5 +1,6 @@
 // İstemci: Speaking Lab AI uç noktaları. Anahtar istemcide yok; erişim HttpOnly çerezle.
-import { validateFeedback, type FeedbackTask, type LabFeedback } from './labFeedback';
+import { validateFeedback, type ErrorTag, type FeedbackTask, type LabFeedback } from './labFeedback';
+import { getLang, translate, type MessageKey } from '@/i18n';
 import { validateReplay, type ReplaySuggestion } from './labReplay';
 
 export interface AccessStatus {
@@ -33,6 +34,18 @@ export function setAiDisabled(off: boolean): void {
 export const AI_DISABLED_TEXT = 'AI özellikleri bu cihazda kapalı. Speaking Lab ana ekranındaki "Gizlilik" kartından açabilirsin.';
 
 export type AiError = 'unauthorized' | 'not-configured' | 'quota' | 'too-large' | 'offline' | 'failed';
+
+/** Arayüz dilinde AI hata metni. */
+export function aiErrorText(e: AiError): string {
+  return translate(getLang(), `ai.err.${e}` as MessageKey);
+}
+/** Hata etiketi adı (arayüz dilinde). labFeedback sunucuyla paylaşıldığı için burada. */
+export function errorTagLabel(tag: ErrorTag): string {
+  return translate(getLang(), `errtag.${tag}` as MessageKey);
+}
+export function aiDisabledText(): string {
+  return translate(getLang(), 'ai.disabled');
+}
 
 export const AI_ERROR_TEXT: Record<AiError, string> = {
   unauthorized: 'Erişim kodu gerekli. Speaking Lab ana ekranındaki "AI geri bildirimi" kartından kodunu gir.',

@@ -120,6 +120,18 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-10-03 — UI language phase 3b (Speaking Lab)
+
+chg:
+- f: src/features/speaking/*.tsx, src/lib/{labAi,speaking}.ts, src/pages/Speaking.tsx, src/i18n/*
+  a: edit
+  n: every Lab drill/session/feedback/privacy/access screen in tr/de/en; blockLabel(kind), errorTagLabel/aiErrorText/aiDisabledText (labAi, client-only — labFeedback stays server-shared without @/i18n), role.*/aud.*/accent.*/skill.* keys, PRACTICE_COPY[lang]; formatSeconds follows UI locale (sn/s); task/chunk/scenario content stays Turkish
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium 402px ?lang=de /sprechen Reflex, Lobby Noise, Explain It, privacy card
+  r: pass (no page errors)
+
 ## 2026-10-03 — UI language phase 3a
 
 chg:

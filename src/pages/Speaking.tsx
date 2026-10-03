@@ -6,7 +6,7 @@ import { isDue } from '@/lib/srs';
 import { BLITZ_ROUND_SIZE, BLITZ_SECONDS, formatSeconds, latencyTrend, pickNewChunks } from '@/lib/speaking';
 import { applyBlockResult, planSession, type BlockResult, type PlanBlock, type SessionMinutes } from '@/lib/labPlanner';
 import { SKILL_IDS, topErrorTags, type LearnerModel } from '@/lib/labModel';
-import { ERROR_TAG_LABELS } from '@/lib/labFeedback';
+import { errorTagLabel } from '@/lib/labAi';
 import { DIAGNOSTIC_PARTS, DIAGNOSTIC_REPEAT_MS, diagnosticMinutes } from '@/lib/labDiagnostic';
 import { DiagnosticSession } from '@/features/speaking/Diagnostic';
 import { ReflexSession } from '@/features/speaking/Reflex';
@@ -317,7 +317,7 @@ function FocusCard() {
       {weakest && <p className="text-xs text-muted">{t('lab.focus', { s: skill(weakest) })}</p>}
       {errors.length > 0 && (
         <p className="text-xs text-muted">
-          {t('lab.errors', { list: errors.map((e) => `${ERROR_TAG_LABELS[e]} ×${model.errorStats[e]?.count ?? 0}`).join(' · ') })}
+          {t('lab.errors', { list: errors.map((e) => `${errorTagLabel(e)} ×${model.errorStats[e]?.count ?? 0}`).join(' · ') })}
         </p>
       )}
     </Card>

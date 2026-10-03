@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { PRACTICE_COPY } from '@/content/speaking/practiceCopy';
 import { AlertCircle, Mic, PhoneOff } from 'lucide-react';
-import { LIVE_ROLE_LABELS, LIVE_SCENARIOS, type LiveScenario } from '@/content/speaking';
-import { AI_DISABLED_TEXT, AI_ERROR_TEXT, getAccessStatus, requestLiveToken, type AccessStatus, type AiError } from '@/lib/labAi';
+import { LIVE_SCENARIOS, type LiveScenario } from '@/content/speaking';
+import { aiDisabledText, aiErrorText, getAccessStatus, requestLiveToken, type AccessStatus, type AiError } from '@/lib/labAi';
 import type { LiveEvent } from '@/lib/liveAudio';
 import { LiveConversation as LiveClient, liveSupported } from '@/lib/liveClient';
 import { Button, Card, Chip, EmptyState } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { AiFeedback } from './AiFeedback';
+import { getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 type Stage = 'pick' | 'connecting' | 'live' | 'done' | 'error';
 
@@ -125,17 +127,17 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
         {header}
         <EmptyState
           icon="🎙️"
-          title="Canlı konuşma kullanılamıyor"
+          title={tt('live.unavail')}
           desc={
             !liveSupported()
-              ? 'Bu tarayıcı canlı ses bağlantısını desteklemiyor.'
+              ? tt('live.noBrowser')
               : !status
-                ? AI_ERROR_TEXT.offline
+                ? aiErrorText('offline')
                 : status.disabled
-                  ? AI_DISABLED_TEXT
+                  ? aiDisabledText()
                   : !status.configured || !status.liveConfigured
-                    ? 'Sunucuda canlı konuşma ayarlı değil (GEMINI_API_KEY / GEMINI_LIVE_MODEL).'
-                    : AI_ERROR_TEXT.unauthorized
+                    ? tt('live.noServer')
+                    : aiErrorText('unauthorized')
           }
         />
       </div>
@@ -147,16 +149,16 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
       <div className="space-y-3 px-4 pb-8 pt-2">
         {header}
         <p className="text-sm text-muted">
-          {PRACTICE_COPY.liveIntro.tr}
+          {PRACTICE_COPY.liveIntro[getLang()]}
         </p>
         {error && (
           <p className="flex items-start gap-2 text-sm text-danger" role="alert">
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
             {error === 'mic'
-              ? 'Mikrofona erişilemedi.'
+              ? tt('live.mic')
               : error === 'connection'
-                ? 'Canlı bağlantı kurulamadı. Biraz sonra tekrar dene.'
-                : AI_ERROR_TEXT[error]}
+                ? tt('live.conn')
+                : aiErrorText(error)}
           </p>
         )}
         <ul className="space-y-2">
@@ -166,7 +168,7 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
                 <Card className="space-y-1 transition-transform hover:-translate-y-0.5">
                   <div className="flex items-center gap-2">
                     <p className="flex-1 font-bold">{s.title}</p>
-                    <Chip>{LIVE_ROLE_LABELS[s.role]}</Chip>
+                    <Chip>{tt(`role.${s.role}` as MessageKey)}</Chip>
                   </div>
                   <p className="text-xs text-muted">{s.briefTr}</p>
                 </Card>
@@ -174,7 +176,7 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
             </li>
           ))}
         </ul>
-        <p className="text-[11px] text-muted">Konuşman canlı olarak Gemini'ye gönderilir; cihazda kayıt tutulmaz.</p>
+        <p className="text-[11px] text-muted">{tt('live.privacy')}</p>
       </div>
     );
   }
@@ -185,18 +187,18 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
       <div className="space-y-4 px-4 pb-8 pt-2">
         {header}
         <Card className="space-y-2">
-          <p className="text-lg font-bold">Konuşma bitti</p>
-          <p className="text-sm text-muted">Hedef: {scenario.goalTr}</p>
+          <p className="text-lg font-bold">{tt('live.ended')}</p>
+          <p className="text-sm text-muted">{tt('live.goal', { g: scenario.goalTr })}</p>
           {turns.length > 0 ? (
             <ul className="max-h-72 space-y-1 overflow-y-auto text-sm" lang="de">
               {turns.map((t, i) => (
                 <li key={i} className={cn(t.who === 'me' ? 'text-text' : 'text-muted')}>
-                  <span className="font-semibold">{t.who === 'me' ? 'Sen' : LIVE_ROLE_LABELS[scenario.role]}:</span> {t.text}
+                  <span className="font-semibold">{t.who === 'me' ? tt('live.you') : tt(`role.${scenario.role}` as MessageKey)}:</span> {t.text}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted">Döküm alınamadı.</p>
+            <p className="text-sm text-muted">{tt('live.noTranscript')}</p>
           )}
           {turns.some((t) => t.who === 'me') && (
             <AiFeedback
@@ -206,7 +208,7 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
           )}
         </Card>
         <Button full onClick={() => setStage('pick')}>
-          Yeni konuşma
+          {tt('live.new')}
         </Button>
       </div>
     );
@@ -219,21 +221,21 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
         <Card className="space-y-1">
           <div className="flex items-center gap-2">
             <p className="flex-1 font-bold">{scenario.title}</p>
-            <Chip>{LIVE_ROLE_LABELS[scenario.role]}</Chip>
+            <Chip>{tt(`role.${scenario.role}` as MessageKey)}</Chip>
           </div>
           <p className="text-xs text-muted">{scenario.briefTr}</p>
-          <p className="text-xs font-semibold">Hedef: {scenario.goalTr}</p>
+          <p className="text-xs font-semibold">{tt('live.goal', { g: scenario.goalTr })}</p>
         </Card>
       )}
 
       <div className="flex flex-1 flex-col items-center justify-center gap-3 py-6 text-center">
         <Mic size={44} className={cn(stage === 'live' ? 'text-teal' : 'text-muted')} />
         <p className="font-semibold" aria-live="polite">
-          {stage === 'connecting' ? 'Bağlanıyor…' : 'Konuş — sen başlayabilirsin ya da karşındakini bekle.'}
+          {stage === 'connecting' ? tt('live.connecting') : tt('live.speak')}
         </p>
         {stage === 'live' && (
           <p className="tabular-nums text-sm text-muted">
-            Kalan: {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}
+            {tt('live.left', { t: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` })}
           </p>
         )}
       </div>
@@ -242,7 +244,7 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
         <ul className="mb-3 max-h-48 space-y-1 overflow-y-auto rounded-xl bg-surface-2 p-2 text-sm" lang="de">
           {turns.slice(-6).map((t, i) => (
             <li key={i} className={t.who === 'me' ? '' : 'text-muted'}>
-              <span className="font-semibold">{t.who === 'me' ? 'Sen' : 'Gemini'}:</span> {t.text}
+              <span className="font-semibold">{t.who === 'me' ? tt('live.you') : 'Gemini'}:</span> {t.text}
             </li>
           ))}
         </ul>
@@ -250,10 +252,10 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
 
       <div className="space-y-2 pb-6">
         <button type="button" className="w-full text-center text-xs font-semibold text-primary" onClick={() => setShowText((v) => !v)} aria-pressed={showText}>
-          {showText ? 'Metni gizle (dinleme için daha iyi)' : 'Metni göster'}
+          {showText ? tt('live.hideText') : tt('live.showText')}
         </button>
         <Button full size="lg" variant="danger" onClick={end}>
-          <PhoneOff size={18} className="mr-2" /> Bitir
+          <PhoneOff size={18} className="mr-2" /> {tt('lab.finish')}
         </Button>
       </div>
     </div>
