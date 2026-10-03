@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { createElement, type ReactNode } from 'react';
-import { act, cleanup, renderHook } from '@testing-library/react';
+import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { initLang, setLang, UI_LANGS } from '@/i18n';
+import { initLang, LOCALES, setLang, UI_LANGS } from '@/i18n';
 import { getPageMeta, PAGE_META, updatePageMeta, usePageMeta } from '@/lib/pageMeta';
 
 const routes = Object.keys(PAGE_META);
@@ -61,31 +61,42 @@ describe('localized page metadata', () => {
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://newdeutsch.vercel.app/');
   });
 
-  it('reacts to navigation and same-page language changes, clearing noindex on exit', () => {
+  it('reacts to navigation and same-page language changes, clearing noindex on exit', async () => {
     const wrapper = ({ children }: { children: ReactNode }) => createElement(MemoryRouter, { initialEntries: ['/review'] }, children);
     const hook = renderHook(() => { usePageMeta(); return useNavigate(); }, { wrapper });
     expect(content('meta[name="robots"]')).toBe('noindex, follow');
-    act(() => setLang('de'));
-    expect(document.title).toBe(PAGE_META['/review'].de.title);
+    await act(async () => { setLang('de'); });
+    await waitFor(() => expect(document.title).toBe(PAGE_META['/review'].de.title));
     act(() => hook.result.current('/music/mit-dir'));
     expect(document.title).toBe(PAGE_META['/music/:id'].de.title);
     expect(content('meta[name="robots"]')).toBeUndefined();
-    act(() => setLang('en'));
-    expect(content('meta[property="og:title"]')).toBe(PAGE_META['/music/:id'].en.title);
+    await act(async () => { setLang('en'); });
+    await waitFor(() => expect(content('meta[property="og:title"]')).toBe(PAGE_META['/music/:id'].en.title));
     expect(document.documentElement.lang).toBe('en');
   });
 
-  it('uses the existing query language and reacts to storage changes', () => {
+  it('uses the existing query language and reacts to storage changes', async () => {
     window.history.replaceState(null, '', '/?lang=de');
-    initLang();
+    await initLang();
     const wrapper = ({ children }: { children: ReactNode }) => createElement(MemoryRouter, { initialEntries: ['/grammar'] }, children);
     renderHook(() => usePageMeta(), { wrapper });
     expect(document.title).toBe(PAGE_META['/grammar'].de.title);
-    act(() => {
+    await act(async () => {
       localStorage.setItem('deutschweg:ui-lang', 'en');
       window.dispatchEvent(new StorageEvent('storage', { key: 'deutschweg:ui-lang', newValue: 'en' }));
     });
-    expect(document.title).toBe(PAGE_META['/grammar'].en.title);
+    await waitFor(() => expect(document.title).toBe(PAGE_META['/grammar'].en.title));
+  });
+
+  it('keeps OG locales aligned through repeated language changes without stale alternates', () => {
+    document.head.insertAdjacentHTML('beforeend', '<meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="de_DE">');
+    for (const lang of ['de', 'en', 'tr', 'en', 'de', 'tr'] as const) {
+      updatePageMeta('/grammar', lang);
+      expect(content('meta[property="og:locale"]')).toBe(LOCALES[lang].replace('-', '_'));
+      expect(document.head.querySelectorAll('meta[property="og:locale"]')).toHaveLength(1);
+      const alternates = [...document.head.querySelectorAll<HTMLMetaElement>('meta[property="og:locale:alternate"]')].map((tag) => tag.content);
+      expect(alternates.sort()).toEqual(UI_LANGS.filter((value) => value !== lang).map((value) => LOCALES[value].replace('-', '_')).sort());
+    }
   });
 
   it('keeps documented noindex routes out of the sitemap and allows crawling', () => {

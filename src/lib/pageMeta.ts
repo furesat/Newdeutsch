@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { matchPath, useLocation } from 'react-router-dom';
-import { useLang, type UiLang } from '@/i18n';
+import { LOCALES, UI_LANGS, useLang, type UiLang } from '@/i18n';
 
 type PageMeta = { title: string; description: string };
 type RouteMeta = Record<UiLang, PageMeta> & { noindex?: boolean };
@@ -144,6 +144,15 @@ export function updatePageMeta(pathname: string, lang: UiLang): void {
   setMeta('name', 'description', meta.description);
   setMeta('property', 'og:title', meta.title);
   setMeta('property', 'og:description', meta.description);
+  setMeta('property', 'og:locale', LOCALES[lang].replace('-', '_'));
+  // The active locale is never its own alternate; discard stale/duplicate tags.
+  document.head.querySelectorAll('meta[property="og:locale:alternate"]').forEach((tag) => tag.remove());
+  for (const alternate of UI_LANGS.filter((value) => value !== lang)) {
+    const tag = document.createElement('meta');
+    tag.setAttribute('property', 'og:locale:alternate');
+    tag.content = LOCALES[alternate].replace('-', '_');
+    document.head.appendChild(tag);
+  }
   setMeta('name', 'twitter:title', meta.title);
   setMeta('name', 'twitter:description', meta.description);
   if (meta.noindex) setMeta('name', 'robots', 'noindex, follow');
