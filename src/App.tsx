@@ -8,6 +8,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Skeleton } from '@/components/ui/primitives';
 import { applyAppearance } from '@/lib/theme';
 import { setAzureVoice } from '@/lib/tts';
+import { usePageMeta } from '@/lib/pageMeta';
 
 const Onboarding = lazy(() => import('@/pages/Onboarding'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
@@ -82,6 +83,7 @@ export default function App() {
   const useAzure = useStore((s) => s.settings.useAzureVoice);
 
   useTheme();
+  usePageMeta();
 
   useEffect(() => {
     void hydrate();

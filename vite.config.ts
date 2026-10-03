@@ -34,7 +34,7 @@ export default defineConfig({
         id: '/',
         name: 'DeutschWeg — Almanca Öğren',
         short_name: 'DeutschWeg',
-        description: "Türkçe açıklamalı A1'den C1'e Almanca öğrenme uygulaması. Müzik, SRS tekrar, kelime haznesi.",
+        description: 'Deutsch lernen · Almanca öğren · Learn German',
         theme_color: '#15151F',
         background_color: '#15151F',
         display: 'standalone',
