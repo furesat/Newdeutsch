@@ -44,8 +44,13 @@ export function setLang(lang: UiLang): void {
     /* özel mod */
   }
   document.documentElement.lang = lang;
-  // Sözlük gelince arayüzü yenile (önce gelmişse anında).
-  void loadLang(lang).then(() => window.dispatchEvent(new Event(EVENT)));
+  // Sözlük hazırsa anında, değilse yüklenince arayüzü yenile.
+  whenLoaded(lang, () => window.dispatchEvent(new Event(EVENT)));
+}
+
+function whenLoaded(lang: UiLang, cb: () => void): void {
+  if (DICTS[lang]) cb();
+  else void loadLang(lang).then(cb, cb);
 }
 
 /** Açılışta: ?lang= parametresi varsa kaydet, <html lang> ayarla, seçili sözlüğü yükle. */
@@ -65,7 +70,7 @@ export function initLang(): Promise<void> {
 
 function subscribe(cb: () => void) {
   // Başka sekmede dil değişirse önce sözlüğü yükle, sonra yenile.
-  const onStorage = () => void loadLang(getLang()).then(cb, cb);
+  const onStorage = () => whenLoaded(getLang(), cb);
   window.addEventListener(EVENT, cb);
   window.addEventListener('storage', onStorage);
   return () => {
