@@ -11,12 +11,13 @@ import { initLang } from '@/i18n';
 if (isNativeApp()) document.documentElement.classList.add('native');
 // Cam tasarımı: uygulamada her zaman, web'de dar ekranda (html.cam).
 syncCamClass();
-initLang();
-
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>,
-);
+// Seçili dil sözlüğü (de/en) gelmeden çizme: Türkçe metin bir an görünmesin.
+void initLang().then(() => {
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </React.StrictMode>,
+  );
+});

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { UI_LANGS, getLang, setLang, translate, useT, type MessageKey } from '@/i18n';
+import { LANG_NAMES, UI_LANGS, getLang, setLang, translate, useT, type MessageKey } from '@/i18n';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Cloud, CloudOff, RefreshCw, Check } from 'lucide-react';
 import type { ThemeMode } from '@/lib/theme';
@@ -123,7 +123,7 @@ export default function Settings() {
                 lang === l ? 'bg-surface text-primary shadow-soft' : 'text-muted',
               )}
             >
-              {translate(l, 'lang.name')}
+              {LANG_NAMES[l]}
             </button>
           ))}
         </div>
