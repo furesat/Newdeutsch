@@ -44,9 +44,13 @@ export default async function handler(req: any, res: any): Promise<void> {
       return;
     }
 
-    const key = process.env.MIC1 || process.env.MIC2;
-    const region = process.env.REGION || regionFrom(process.env.ENDPUNKT);
-    if (!key || !region) {
+    // Copy-pasted env values often carry spaces/quotes → Azure 401. Try every key × region pair.
+    const clean = (v?: string) => (v ?? '').trim().replace(/^['"]|['"]$/g, '').trim();
+    const keys = [...new Set([clean(process.env.MIC1), clean(process.env.MIC2)].filter(Boolean))];
+    const regions = [
+      ...new Set([clean(process.env.REGION).toLowerCase().replace(/\s+/g, ''), regionFrom(clean(process.env.ENDPUNKT)) ?? ''].filter(Boolean)),
+    ];
+    if (!keys.length || !regions.length) {
       res.status(503).json({ error: 'azure not configured' });
       return;
     }
@@ -66,23 +70,32 @@ export default async function handler(req: any, res: any): Promise<void> {
       `<prosody rate='${ratePct}'>${escapeXml(text)}</prosody>` +
       `</voice></speak>`;
 
-    const url = `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`;
-    const azure = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Ocp-Apim-Subscription-Key': key,
-        'Content-Type': 'application/ssml+xml',
-        'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
-        'User-Agent': 'deutschweg',
-      },
-      body: ssml,
-    });
+    let azure: Response | undefined;
+    let used = '';
+    attempts: for (const [ki, key] of keys.entries())
+      for (const region of regions) {
+        azure = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+          method: 'POST',
+          headers: {
+            'Ocp-Apim-Subscription-Key': key,
+            'Content-Type': 'application/ssml+xml',
+            'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+            'User-Agent': 'deutschweg',
+          },
+          body: ssml,
+        });
+        used = `key=MIC${ki + 1} region=${region}`;
+        // Only auth errors are worth retrying with another key/region.
+        if (azure.ok || (azure.status !== 401 && azure.status !== 403)) break attempts;
+        await logUpstream('azure tts', azure, `${used} voice=${voice}`);
+      }
 
-    if (!azure.ok) {
-      await logUpstream('azure tts', azure, `region=${region} voice=${voice}`);
-      res.status(502).json({ error: 'azure tts failed', status: azure.status });
+    if (!azure || !azure.ok) {
+      if (azure && azure.status !== 401 && azure.status !== 403) await logUpstream('azure tts', azure, `${used} voice=${voice}`);
+      res.status(502).json({ error: 'azure tts failed', status: azure?.status ?? 0 });
       return;
     }
+    if (used !== `key=MIC1 region=${regions[0]}`) console.warn(`[azure] fallback worked: ${used}`);
 
     const buf = Buffer.from(await azure.arrayBuffer());
     res.setHeader('Content-Type', 'audio/mpeg');
