@@ -4,6 +4,8 @@ import { Icon } from '@/components/ui/Icon';
 import { useStore } from '@/store/useStore';
 import { ACHIEVEMENTS } from '@/lib/gamification';
 import { haptic } from '@/lib/haptics';
+import { getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 const COLORS = ['#E63946', '#2A9D8F', '#F4A261', '#457B9D', '#E76F8E'];
 
@@ -69,7 +71,7 @@ export function Celebration() {
                 <Icon name={ach.icon} size={22} />
               </span>
               <span className="text-left">
-                <span className="block text-xs font-semibold text-primary">Rozet kazanıldı!</span>
+                <span className="block text-xs font-semibold text-primary">{tt('cel.badge')}</span>
                 <span className="block font-bold">{ach.title}</span>
                 <span className="block text-xs text-muted">{ach.desc}</span>
               </span>

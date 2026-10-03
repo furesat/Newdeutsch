@@ -98,14 +98,60 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 - **Stack:** React + Vite PWA; TypeScript; npm (`package-lock.json`); Tailwind CSS utilities + repo UI primitives; Dexie/IndexedDB local data; optional Supabase backup/sync; Supabase client integration plus local multi-profile support; full user/password auth is not implemented in the documented flow; typed A1 content in `src/content/**`; runtime C1 markdown in `public/c1/modules.md` and `public/c1/reference.md`; song lyrics/translations in `public/songs/**`; Vercel target with Netlify alternative; Capacitor 8 iOS shell (`ios/`, `capacitor.config.ts`, remote URL mode → live site; docs/IOS_APP.md); Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Google Fonts, `vite-plugin-pwa`.
 - **Commands:** `npm install`; `npm run dev`; `npm run build` (`tsc -b && vite build`); `npm run preview`; `npm test`; `npm run test:watch`; `npm run lint` (`tsc -b`); `npm run validate:vocabulary` (`vitest run src/test/vocabulary-audit.test.ts`); `npm run ios:sync` (build + `cap sync ios`, Mac); `npm run ios:open` (Xcode); song energy envelopes: `node scripts/song-energy.mjs` with `npx vite preview --port 4173` running (needs playwright-core resolvable). No separate ESLint script in `package.json`.
 - **Structure:** `api/` Vercel serverless functions (`lyrics-sync.ts` lrclib LRC proxy, `tts.ts`, `lab-auth.ts`, `lab-feedback.ts`, `lab-replay.ts`, `lab-live-token.ts`; `_lab.ts` shared helper incl. Gemini call, not a route); `public/` static assets/PWA/C1/songs; `public/c1/` runtime C1 markdown; `public/songs/` MP3, lyrics, translations; `src/` React/TypeScript source; `src/components/` layout/global/UI; `src/components/ui/` primitives/markdown/TTS/tappable text; `src/content/` A1 course/dictionary/grammar/exam/songs metadata; `src/content/speaking/` Speaking Lab chunks (reception scenarios + 15-function bank `functions.ts`, de/tr/en, du/ihr) + receptive Austrian/Salzburg dialect list; `src/features/lesson/` lesson block renderers; `src/features/music/` lyrics/sync/glossary/music helpers; `src/lib/` SRS/IndexedDB/sync/TTS/vocabulary/cards/business helpers; `src/pages/` route pages; `src/store/` Zustand state; `src/test/` Vitest tests/setup; `src/types/` shared types; `supabase/migrations/` Supabase backup/sync migration; `AGENTS.md`; `.ai/CONTINUATION.md`.
-- **Routes:** `/ | dashboard after onboarding | app-internal`; `/onboarding | initial setup | app-internal, usually not sitemap`; `/curriculum | A1/C1 curriculum selector | app-internal`; `/module/:id | A1 module detail | dynamic app route`; `/lesson/:id | A1 lesson page | dynamic app route`; `/dictionary | structured A1/song/C1 dictionary | index decision deliberate`; `/vocabulary | saved vocabulary | noindex/user-progress`; `/review | SRS review | noindex/user-progress`; `/grammar | grammar reference | app learning route`; `/exam | exam practice | app learning route`; `/music | music library | app learning route`; `/music/:id | song study | dynamic app route, lyrics runtime-loaded`; `/c1 | C1 curriculum | app learning route`; `/c1/reference | C1 reference | app learning route, content from `public/c1/reference.md`; `/c1/module/:moduleId | C1 module | dynamic app route`; `/c1/lesson/:lessonId | C1 lesson | dynamic app route`; `/c1/test/:moduleId | C1 module test | dynamic app route`; `/sprechen | Speaking Lab (5/15/30 dk planned sessions, Reflex latency, interrupt/turn recovery, Explain It 120/90/60 + Shadow & Rebuild with local fluency metrics + on-device recordings, 3-part Speaking Diagnostic, adaptive mix, Gemini feedback, "Bugün takıldım" work replay, Gespräch Live (Gemini Live voice roleplay), Lobby Noise SNR staircase, Konuşmacı kulağı speaker pool (AT/DE/CH Azure voices), chunk SRS, Blitz, Salzburg dialect; spec docs/SPEAKING_LAB_SPEC.md) | noindex/user-progress, not in sitemap`; `/profile | profile settings | noindex/user-progress`; `/more | iOS 5th tab (links to music/exam/vocabulary/dictionary/grammar/profile/settings) | app-internal, noindex, not in sitemap`; `/settings | app settings/sync | noindex/settings`.
+- **Routes:** `/ | dashboard after onboarding | app-internal`; `/onboarding | initial setup | app-internal, usually not sitemap`; `/curriculum | A1/C1 curriculum selector | app-internal`; `/module/:id | A1 module detail | dynamic app route`; `/lesson/:id | A1 lesson page | dynamic app route`; `/dictionary | structured A1/song/C1 dictionary | index decision deliberate`; `/vocabulary | saved vocabulary | noindex/user-progress`; `/review | SRS review | noindex/user-progress`; `/mistakes | Hata Defteri: wrong exercise answers re-asked with spacing | noindex/user-progress, not in sitemap`; `/grammar | grammar reference | app learning route`; `/exam | classic exam and Goethe A1 simulation (?mode=goethe-a1) | app learning route`; `/music | music library | app learning route`; `/music/:id | song study | dynamic app route, lyrics runtime-loaded`; `/c1 | C1 curriculum | app learning route`; `/c1/reference | C1 reference | app learning route, content from `public/c1/reference.md`; `/c1/module/:moduleId | C1 module | dynamic app route`; `/c1/lesson/:lessonId | C1 lesson | dynamic app route`; `/c1/test/:moduleId | C1 module test | dynamic app route`; `/sprechen | Speaking Lab (5/15/30 dk planned sessions, Reflex latency, interrupt/turn recovery, Explain It 120/90/60 + Shadow & Rebuild with local fluency metrics + on-device recordings, 3-part Speaking Diagnostic, adaptive mix, Gemini feedback, "Bugün takıldım" work replay, Gespräch Live (Gemini Live voice roleplay), Lobby Noise SNR staircase, Konuşmacı kulağı speaker pool (AT/DE/CH Azure voices), chunk SRS, Blitz, Salzburg dialect; spec docs/SPEAKING_LAB_SPEC.md) | noindex/user-progress, not in sitemap`; `/profile | profile settings | noindex/user-progress`; `/more | iOS 5th tab (links to music/exam/vocabulary/dictionary/grammar/profile/settings) | app-internal, noindex, not in sitemap`; `/settings | app settings/sync | noindex/settings`.
 - **SEO / sitemap:** Client-side TR/DE/EN route metadata lives in `src/lib/pageMeta.ts`; `usePageMeta()` in `src/App.tsx` follows React Router pathname and the existing `useLang()` preference. It updates title, description, OG/Twitter text, html lang and noindex for `/vocabulary`, `/review`, `/sprechen`, `/profile`, `/more`, `/settings`; leaving these routes removes noindex. Base title, description, canonical, keywords, Open Graph, Twitter Card, theme, icon, and fonts live in `index.html`. PWA manifest metadata lives in `vite.config.ts` via `vite-plugin-pwa`. Canonical and OG URL point to `https://newdeutsch.vercel.app/`. Static `public/sitemap.xml` and `public/robots.txt` exist for the main public/app landing routes. The static head remains Turkish with OG locale alternates de_DE/en_GB; the single manifest uses a short three-language description (lang tr, dir ltr). Non-JavaScript crawlers still see static metadata. No dedicated structured data, hreflang system, dynamic sitemap generator, sitemap package, or framework SEO/sitemap config found.
 - **Env:** Supabase placeholders accepted/injected by `vite.config.ts`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Server-side Azure Speech placeholders for `api/tts.ts`/Vercel: `MIC1`, `MIC2`, `REGION`, `ENDPUNKT`. Speaking Lab AI/access (server-only, Vercel): `GEMINI_API_KEY="your-gemini-key"`, `GEMINI_MODEL="model-name-from-google-docs"` (to verify current name), `LAB_ACCESS_CODE="choose-a-passphrase"` (when set, `/api/tts` + `/api/lab-feedback` require the HttpOnly `lab_access` cookie from `/api/lab-auth`), `LAB_DAILY_AI_CALLS="60"` (best-effort per-instance cap), `GEMINI_LIVE_MODEL="live-model-name-from-google-docs"` (Gespräch Live; to verify), `LAB_DAILY_LIVE_SESSIONS="4"` (best-effort). Never commit real values.
 - **Conventions / UI:** use existing Tailwind tokens/classes and repo UI primitives; reuse `Card`, `Button`, `EmptyState`, `PageHeader`, `SpeakButton`, tappable text, and layout patterns; keep Turkish user-facing messages; functional React components; preserve mobile-first touch and desktop right-click behavior; semantic buttons/labels and accessible aria text for icon-only controls; no new visual style unless requested; `@/` imports where consistent; no try/catch around imports; prefer small typed helpers in `src/lib/`; validate data at boundaries; avoid noisy debug logs.
-- **Business logic (must not break):** Dexie DB name `deutschweg-a1`; stores include `cards`, `kv`, (v4) `attempts` (Speaking Lab measurements, profile-scoped, local only) and (v5) `recordings` (voice blobs, device-only, never in backup/cloud, auto-pruned 30 days / 200 MB); Speaking Lab learner model in kv `lab:<profileId>` (skills EWMA, adaptive `mix` weak/retrieval/new/surprise clamped 5–60 %, `errorStats` from AI error tags → prioritizes matching new chunks, `diagnostic.partsDone`; in local backup export, not in Supabase profile rows); work replay meta/roleplays in kv `replay:<profileId>` (user-approved only; in local backup export as `replayByProfile`); device pref `deutschweg:lab-ai-off` (localStorage) hides all Gemini surfaces; device pref `deutschweg:ios-reminder` (localStorage, iOS shell only) daily reminder time; `progress.today` (optional `{date, reviews, lessons}`) feeds the iOS activity rings (bumped by `recordReview`/`completeLesson`); Sprechen ring = today's attempts durationMs / 5 min; native-only behaviour (plugins, haptics, touch-callout) stays behind `isNativeApp()`/`hasNativePlugin()` (`html.native`); the Cam look (`html.cam`, `useCamUI()` in src/lib/camUI.ts) is on in the iOS app and in every browser that supports backdrop-filter; device pref `deutschweg:ui-classic` (Settings → "Cam tasarımı" off) restores the classic look; UI language device pref `deutschweg:ui-lang` (tr default | de | en, `?lang=` link) via src/i18n (every new UI string needs tr+de+en keys; course content stays Turkish); browsers without backdrop-filter stay classic; "Bu düzeltme yanlış" undoes errorStats + removes the fix card it added; practice cards modules `speak` (bank), `speak-fix` (AI corrections), `speak-replay` (approved work-day chunks, due +12 h); progress is profile-scoped via `progress:<profileId>`; profile learning settings are scoped via `profileSettings:<profileId>` and include saved words/favorites/active level; global settings keep profiles/display/app preferences; SRS cards are active-profile namespaced; Supabase migration `supabase/migrations/0001_device_state.sql` supports legacy `device_state` plus profile-scoped `device_profile_state` backup/sync keyed by `(device_id, profile_id)`; vocabulary saving must use structured vocabulary data, not raw selected/visible text; only valid German vocabulary with non-empty Turkish translations may be saved; Turkish translations/explanations/paragraph text/grammar explanation text must not be saved as vocabulary; missing Turkish translation copy: `Bu kelime için henüz Türkçe anlam eklenmemiş.`; duplicates prevented by stable id and fallback German key; invalid legacy saved vocabulary entries filtered out of normal review/listing; SRS cards must not be created from missing German/Turkish fields; long full sentences stay out of addable vocabulary unless deliberately reviewed as fixed phrases; do not auto-split arbitrary prose into vocabulary; music lyrics load from `public/songs/lyrics.txt`; full lyrics are not embedded in source; song translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted/unquoted slug keys; C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source; Azure Speech secrets stay server-side, client calls `/api/tts` and falls back to Web Speech (Lobby Noise needs `/api/tts` audio buffers — no Web Speech fallback, shows unavailable state); Speaking Lab content addresses hotel guests with du/ihr (never Sie — user's hotel culture).
-- **Known issues / next steps:** SEO metadata is client-side only (no SSR/prerender); sitemap/robots are static and should be manually updated when public indexable routes change; existing tests may emit React Router future flag warnings and jsdom async `act(...)` warnings but suite is expected to pass; some legacy favorites may lack structured vocabulary metadata; vocabulary type metadata not fully populated across all A1/song content; Supabase sync documents anonymous device/profile-state backup behavior, auth/RLS hardening remains future work; build may report a large main-bundle chunk warning; product backlog includes manually reviewing remaining C1 prose/examples before making any addable.
+- **Business logic (must not break):** Dexie DB name `deutschweg-a1`; stores include `cards`, `kv`, (v4) `attempts` (Speaking Lab measurements, profile-scoped, local only) and (v5) `recordings` (voice blobs, device-only, never in backup/cloud, auto-pruned 30 days / 200 MB); Speaking Lab learner model in kv `lab:<profileId>` (skills EWMA, adaptive `mix` weak/retrieval/new/surprise clamped 5–60 %, `errorStats` from AI error tags → prioritizes matching new chunks, `diagnostic.partsDone`; in local backup export, not in Supabase profile rows); work replay meta/roleplays in kv `replay:<profileId>` (user-approved only; in local backup export as `replayByProfile`); device pref `deutschweg:lab-ai-off` (localStorage) hides all Gemini surfaces; device pref `deutschweg:ios-reminder` (localStorage, iOS shell only) daily reminder time; `progress.today` (optional `{date, reviews, lessons}`) feeds the iOS activity rings (bumped by `recordReview`/`completeLesson`); Sprechen ring = today's attempts durationMs / 5 min; native-only behaviour (plugins, haptics, touch-callout) stays behind `isNativeApp()`/`hasNativePlugin()` (`html.native`); the Cam look (`html.cam`, `useCamUI()` in src/lib/camUI.ts) is on in the iOS app and in every browser that supports backdrop-filter; device pref `deutschweg:ui-classic` (Settings → "Cam tasarımı" off) restores the classic look; UI language device pref `deutschweg:ui-lang` (tr default | de | en, `?lang=` link) via src/i18n (tr bundled; de/en lazy chunks loaded by initLang before first render / setLang; use LANG_NAMES for language labels, never translate(otherLang) for an unloaded dict; every new UI string needs tr+de+en keys; course content stays Turkish); browsers without backdrop-filter stay classic; "Bu düzeltme yanlış" undoes errorStats + removes the fix card it added; practice cards modules `speak` (bank), `speak-fix` (AI corrections), `speak-replay` (approved work-day chunks, due +12 h); progress is profile-scoped via `progress:<profileId>`; profile learning settings are scoped via `profileSettings:<profileId>` and include saved words/favorites/active level; global settings keep profiles/display/app preferences; SRS cards are active-profile namespaced; Supabase migration `supabase/migrations/0001_device_state.sql` supports legacy `device_state` plus profile-scoped `device_profile_state` backup/sync keyed by `(device_id, profile_id)`; vocabulary saving must use structured vocabulary data, not raw selected/visible text; only valid German vocabulary with non-empty Turkish translations may be saved; Turkish translations/explanations/paragraph text/grammar explanation text must not be saved as vocabulary; missing Turkish translation copy: `Bu kelime için henüz Türkçe anlam eklenmemiş.`; duplicates prevented by stable id and fallback German key; invalid legacy saved vocabulary entries filtered out of normal review/listing; SRS cards must not be created from missing German/Turkish fields; long full sentences stay out of addable vocabulary unless deliberately reviewed as fixed phrases; do not auto-split arbitrary prose into vocabulary; music lyrics load from `public/songs/lyrics.txt`; full lyrics are not embedded in source; song translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted/unquoted slug keys; C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source; Azure Speech secrets stay server-side, client calls `/api/tts` and falls back to Web Speech (Lobby Noise needs `/api/tts` audio buffers — no Web Speech fallback, shows unavailable state); Speaking Lab content addresses hotel guests with du/ihr (never Sie — user's hotel culture).
+- **Known issues / next steps:** SEO metadata is client-side only (no SSR/prerender); sitemap/robots are static and should be manually updated when public indexable routes change; existing tests may emit React Router future flag warnings and jsdom async `act(...)` warnings but suite is expected to pass; some legacy favorites may lack structured vocabulary metadata; vocabulary type metadata not fully populated across all A1/song content; Supabase sync documents anonymous device/profile-state backup behavior, auth/RLS hardening remains future work; entry chunk ~436 KB (A1 course content stays eager because useStore unlock/migration logic reads COURSE/getDictionary synchronously); product backlog includes manually reviewing remaining C1 prose/examples before making any addable.
 
 ## Recent Changes
+
+## 2026-10-03 — Original Goethe A1 exam simulation
+
+chg:
+- f: src/content/goetheA1.ts, src/lib/goetheA1.ts, src/features/goethe/
+  a: add
+  n: adult Start Deutsch 1 original full model; 15 listening + 15 reading, five form fields, 30-word letter, introduction + two question/answer + two picture-request rounds; timed 65-minute written/15-minute oral and untimed practice; automatic 20-minute 2/1/2 listening track; answer sheet, submission locks, wall-clock deadlines, validated draft restore; exact raw-point conversion and labelled writing/speaking self-assessment
+- f: public/images/goethe-a1/, docs/GOETHE_A1.md, docs/goethe-a1-image-prompts.json
+  a: add
+  n: five generated paired adverts (ten individual ads, ~500 KB WebP), exact German alt text, mobile stacked cards and zoom; native email/notices/form/picture cards; official 2024 model/2025 rules linked; original independent material and synthetic audio clearly labelled
+- f: src/pages/Exam.tsx, src/types/progress.ts, src/store/useStore.ts
+  a: edit
+  n: small entry card and lazy query-mode wrapper; existing classic exam kept; existing profile progress stores draft/last ten estimates and uses its normal backup/reset/delete lifecycle; stale-profile save guard; estimates do not grant curriculum quiz XP/badges; optional recordings remain in the open session and reuse useTimedRecording
+- f: src/test/goethe-a1.test.ts, src/test/goethe-a1-ui.test.tsx, src/test/goethe-audio.test.ts
+  a: add
+  n: 29 tests: real task/replay counts, assets/languages, score/rounding/pass boundaries, expiry/restore, answer revision and locks, sound gating, profile isolation, complete result/history, proxy fallback/cache/URL cleanup/abort/interrupted audio
+- f: public/sitemap.xml, public/robots.txt
+  a: verify
+  n: reused existing /exam route; no new route or noindex entry; no edits needed
+vfy:
+- c: npm test
+  r: pass (330 tests, 62 files)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass (existing large-chunk warning)
+- c: git checkout vite.config.d.ts
+  r: pass
+- c: real Chromium mobile 390px / desktop 1440px
+  r: pass (TR/DE/EN, full practice flow, advert loading, zoom/Escape, no horizontal overflow/page errors; audio mocked)
+- c: generated advertisement text/number inspection and WebP conversion
+  r: pass
+
+## 2026-10-03 — Metadata compatibility with lazy UI languages
+
+chg:
+- f: src/lib/pageMeta.ts, src/test/page-meta.test.ts
+  a: fix
+  n: OG locale and its two alternates follow the UI language; remove stale/duplicate alternates; metadata tests await language events and query initialization, compatible with PR #66 lazy dictionaries
+vfy:
+- c: npm test / npm run lint / npm run build (separate commands)
+  r: pass (302 tests)
+- c: page-meta tests with PR #66 i18n/index, dictionaries and setup overlaid in an isolated checkout
+  r: pass (33 tests; reproduced two failures before fix)
+- c: sitemap / robots / git diff --check / git checkout vite.config.d.ts
+  r: pass (no route changes)
 
 ## 2026-10-03 — Route metadata in TR/DE/EN
 
@@ -160,6 +206,78 @@ vfy:
 - c: command
   r: pass|fail|skip
 ```
+
+## 2026-10-03 — Hata Defteri (mistake notebook)
+
+chg:
+- f: src/lib/mistakes.ts (+test), src/lib/db.ts
+  a: add
+  n: kv `mistakes:<profileId>` (local + backup export `mistakesByProfile`, not cloud); wrong → due next local midnight; correct → +3 days; 2 correct in a row → resolved; wrong in review → back to +1 day; dedupe by content hash; cap 400
+- f: src/features/mistakes/{mistakeSource,useMistakes}.tsx, src/features/exercise/ExerciseItem.tsx, src/pages/{LessonPage,ModuleDetail,Exam,SongStudy}.tsx
+  a: add
+  n: MistakeSourceProvider tags exercises (lesson/quiz/exam/song); Shell records on wrong submit; notebook session renders without provider (no re-record); FixItem kind for AI corrections (writing/chat later)
+- f: src/pages/Mistakes.tsx, src/App.tsx, src/lib/pageMeta.ts, src/pages/{Review,Dashboard,More}.tsx, src/features/native/NativeHome.tsx, src/i18n/*
+  a: add
+  n: /mistakes (noindex) list + due session + summary; banners on Review/classic home, More item, Cam home 4th task when due
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (309)
+- c: Chromium 402px seeded store → /mistakes list, session (fill, mc, fix) → done
+  r: pass (no page errors)
+
+## 2026-10-03 — Smaller entry bundle
+
+chg:
+- f: src/lib/supabase.ts, src/lib/sync.ts
+  a: edit
+  n: getSupabase() async, @supabase/supabase-js dynamic import (only when cloud sync runs)
+- f: src/i18n/index.ts, src/main.tsx, src/test/setup.ts, src/pages/Settings.tsx
+  a: edit
+  n: de/en dictionaries lazy (loadLang); main awaits initLang before render (no Turkish flash); storage-event loads dict first; LANG_NAMES for the switch; tests preload de/en
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269); entry 729 → 436 KB, no >500 KB warning
+- c: Chromium /curriculum tr, ?lang=de, Settings → English live
+  r: pass (no page errors)
+
+## 2026-10-03 — Desktop Cam right panel
+
+chg:
+- f: src/features/native/CamRightPanel.tsx, src/components/Layout.tsx
+  a: add
+  n: xl+ Cam right panel reuses ActivityRings, ProgressTrail, WeekSpeakCard, WordImageCard; hides what the current page already shows (/ rings+word, /sprechen week chart); children shrink-0 so cards never squash; classic RightPanel untouched
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269)
+- c: Chromium 1440×900 /, /music, /sprechen
+  r: pass (no page errors)
+
+## 2026-10-03 — Remaining portraits wired
+
+chg:
+- f: src/lib/scenes.ts, src/pages/{Profile,More,Exam,Vocabulary}.tsx, src/features/speaking/{SessionPlayer,WorkReplay}.tsx
+  a: edit
+  n: Cam only banners — Profile (kaffee-balkon), More (hund-see), Exam landing (gulben-laptop-terrasse), empty Wortschatz (schreibtisch-katze), Lab session done (seepromenade), Bugün takıldım (terrasse-pasta); PORTRAIT_BANNER_FOCUS keeps each subject in a wide crop; Profile settings aria translated
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269)
+- c: Chromium 402px /profile /more /exam /vocabulary
+  r: pass (no page errors)
+
+## 2026-10-03 — UI language phase 3c
+
+chg:
+- f: src/pages/{C1Curriculum,C1ModulePage,C1LessonPage,C1Reference,C1TestPage,Dashboard,Music}.tsx, src/components/{ProfileEditor,WordActionMenu,Celebration,ErrorBoundary}.tsx, src/features/lesson/blocks.tsx, src/i18n/*
+  a: edit
+  n: remaining UI chrome in tr/de/en (c1.*, dash.*, pe.*, color.*, wam.*, blk.*, err.*); missing-TR copy unchanged in tr; C1 markdown content stays Turkish
+- f: src/components/Layout.tsx, src/pages/C1Curriculum.tsx
+  a: fix
+  n: /c1/lesson/* hides the tab dock (it covered the lesson's own Weiter bar); Cam /c1 list shows module thumbs
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269)
+- c: Chromium 402px ?lang=de /c1, /c1/module/c1-m2, /c1/lesson/c1-2-2-1
+  r: pass (no page errors)
 
 ## 2026-10-03 — Generated image pack wired
 
@@ -1731,4 +1849,3 @@ Never finish without checking and reporting:
 * build/test/lint/typecheck possibility
 * project stability
 * next phase
-

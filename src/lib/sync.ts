@@ -159,7 +159,7 @@ function isMissingProfileTable(error: unknown): boolean {
 }
 
 async function pullProfileRemote(): Promise<RemoteState | null> {
-  const sb = getSupabase();
+  const sb = await getSupabase();
   if (!sb) return null;
   const { data, error } = await sb
     .from(PROFILE_TABLE)
@@ -173,7 +173,7 @@ async function pullProfileRemote(): Promise<RemoteState | null> {
 }
 
 async function pullLegacyRemote(): Promise<RemoteState | null> {
-  const sb = getSupabase();
+  const sb = await getSupabase();
   if (!sb) return null;
   const { data, error } = await sb
     .from(LEGACY_TABLE)
@@ -194,7 +194,7 @@ export async function pullRemote(): Promise<RemoteState | null> {
 }
 
 export async function pushRemote(): Promise<boolean> {
-  const sb = getSupabase();
+  const sb = await getSupabase();
   if (!sb) return false;
   const bundle = await exportData();
   const nowStr = new Date().toISOString();

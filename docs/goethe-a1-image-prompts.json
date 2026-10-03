@@ -1,0 +1,27 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "transparent_background": false,
+  "promptTemplate": "Use case: scientific-educational. Asset type: German A1 reading exam, paired newspaper advertisements. Create a finished, highly legible flat scan of TWO ORIGINAL printed advertisements, side by side, labeled a and b. Wide landscape page, white paper, subtle newsprint texture, crisp dark German type, generous whitespace, thin border around each ad. Simple restrained red/blue accents, very small appropriate decorative picture; text dominates. NOT a webpage screenshot, no perspective, no watermark, no official Goethe logo. Render ALL the following text exactly, keeping each ad separated, correct umlauts and numerals. Both boxes identical size. Use these exact German words only:\\n{adText}",
+  "assets": [
+    {
+      "file": "lesen-06-kurse.webp",
+      "text": "a\nSPRACHHAUS WEST\nDeutsch am Abend\nMontag und Mittwoch · 18–20 Uhr\nKursbeginn: 6. November\nAnmeldung: sprachhaus-west.example\n\nb\nSPRACHEN AM PARK\nDeutsch am Morgen\nDienstag und Donnerstag · 9–11 Uhr\nKursbeginn: 7. November\nAnmeldung: sprachen-park.example"
+    },
+    {
+      "file": "lesen-07-arbeit.webp",
+      "text": "a\nCAFÉ SONNENPLATZ\nService gesucht\nMontag bis Freitag · 8–14 Uhr\nErfahrung im Service nötig\nKontakt: cafe-sonnenplatz.example\n\nb\nBÄCKEREI MORGENROT\nHilfe am Wochenende gesucht\nSamstag und Sonntag · 7–12 Uhr\nKeine Erfahrung nötig\nKontakt: baeckerei-morgenrot.example"
+    },
+    {
+      "file": "lesen-08-wohnung.webp",
+      "text": "a\nWOHNEN IN DER STADT\nMöbliertes Zimmer\nAb 1. Dezember · 420 € pro Monat\nKüche und Bad gemeinsam\nTelefon: 030 555 0142\n\nb\nFERIENWOHNUNG AM SEE\nZwei Zimmer mit Balkon\nBuchung ab zwei Nächten\n85 € pro Nacht\nTelefon: 030 555 0183"
+    },
+    {
+      "file": "lesen-09-fahrt.webp",
+      "text": "a\nSTADTBUS 24\nVom Bahnhof zum Flughafen\nTäglich · alle 30 Minuten\nErste Fahrt: 5.30 Uhr\nFahrzeit: 40 Minuten\n\nb\nSTADTRUNDFAHRT\nBerlin entdecken\nStart am Bahnhof · täglich 10 Uhr\nDauer: zwei Stunden\nTickets: 18 €"
+    },
+    {
+      "file": "lesen-10-musik.webp",
+      "text": "a\nKINDER IM MUSEUM\nSamstag · 14 Uhr\nMalen und basteln\nFür Kinder ab 6 Jahren\nEintritt: 5 €\n\nb\nMUSIK IM PARK\nSonntag · 16 Uhr\nKonzert für die ganze Familie\nEintritt frei\nBei Regen in der Sporthalle"
+    }
+  ]
+}

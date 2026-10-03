@@ -24,6 +24,8 @@ import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { TappableText } from '@/components/ui/TappableText';
 import { safeVocabularyId } from '@/lib/vocabulary';
+import { formatPct, getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 /** Başlık başındaki dekoratif emoji (🟦, 🟩 …) yerine tasarımın renk çubuğu kullanılır. */
 function stripLeadingEmoji(s: string): string {
@@ -40,7 +42,7 @@ function TranslationText({ children }: { children: string }) {
       onClick={() => setReveal((r) => !r)}
       className="text-left text-sm text-muted underline decoration-dotted underline-offset-4"
     >
-      {reveal ? children : 'çeviriyi göster'}
+      {reveal ? children : tt('blk.showTr')}
     </button>
   );
 }
@@ -123,11 +125,11 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
                     {it.example.de} — {it.example.tr}
                   </div>
                 )}
-                {it.plural && <div className="text-xs text-muted">çoğul: {it.plural}</div>}
+                {it.plural && <div className="text-xs text-muted">{tt('blk.plural', { p: it.plural })}</div>}
               </div>
               <button
                 type="button"
-                aria-label={fav ? 'Favoriden çıkar' : 'Favoriye ekle'}
+                aria-label={fav ? tt('song.favRemove') : tt('song.favAdd')}
                 onClick={() => saveWord(it.de, fav)}
                 className={cn('p-1 transition-colors', fav ? 'text-warn' : 'text-muted hover:text-warn')}
               >
@@ -198,7 +200,7 @@ export function GrammarBlockView({ block, source }: { block: GrammarBlock; sourc
       {block.pitfalls && block.pitfalls.length > 0 && (
         <div className="rounded-xl border border-warn/40 bg-warn/10 p-3">
           <div className="mb-1 flex items-center gap-1.5 font-bold text-warn">
-            <AlertTriangle size={16} /> Sık Hatalar
+            <AlertTriangle size={16} /> {tt('blk.pitfalls')}
           </div>
           <ul className="space-y-1 text-sm">
             {block.pitfalls.map((p, i) => (
@@ -226,7 +228,7 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
           <Chip className="bg-surface-2">{block.situation}</Chip>
           {block.register && (
             <Chip className={block.register === 'formell' ? 'bg-info/15 text-info' : 'bg-teal/15 text-teal'}>
-              {block.register === 'formell' ? 'resmî' : 'samimi'}
+              {block.register === 'formell' ? tt('blk.formal') : tt('blk.informal')}
             </Chip>
           )}
         </div>
@@ -262,7 +264,7 @@ export function ReadingBlockView({ block, source }: { block: ReadingBlock; sourc
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold">
-        <BookOpen size={20} className="text-muted" aria-hidden /> {block.title ?? 'Okuma'}
+        <BookOpen size={20} className="text-muted" aria-hidden /> {block.title ?? tt('blk.reading')}
       </h3>
       <Card className="space-y-2">
         <div className="flex items-start gap-2">
@@ -287,12 +289,12 @@ export function CultureNoteView({ block }: { block: CultureNote }) {
   return (
     <section className="overflow-hidden rounded-2xl border border-info/30 bg-info/10">
       <div className="flex items-center gap-2 bg-info/15 px-4 py-2">
-        <span className="flex h-4 w-6 shrink-0 flex-col overflow-hidden rounded-[3px] ring-1 ring-black/10" role="img" aria-label="Avusturya">
+        <span className="flex h-4 w-6 shrink-0 flex-col overflow-hidden rounded-[3px] ring-1 ring-black/10" role="img" aria-label={tt('blk.austria')}>
           <span className="flex-1 bg-[#C8102E]" />
           <span className="flex-1 bg-white" />
           <span className="flex-1 bg-[#C8102E]" />
         </span>
-        <span className="font-bold text-info">Avusturya Notu · {block.title}</span>
+        <span className="font-bold text-info">{tt('blk.austriaNote', { t: block.title })}</span>
       </div>
       <div className="p-4">
         <MarkdownLite text={block.bodyMd} className="text-sm" />
@@ -305,7 +307,7 @@ export function FlashcardBlockView({ block }: { block: FlashcardBlock }) {
   return (
     <section className="space-y-2">
       <h3 className="flex items-center gap-2 text-lg font-bold">
-        <Layers size={20} className="text-muted" aria-hidden /> Hatırlatma Kartları
+        <Layers size={20} className="text-muted" aria-hidden /> {tt('blk.cards')}
       </h3>
       <div className="grid gap-2">
         {block.cards.map((c, i) => (
@@ -347,7 +349,7 @@ export function TaskBlockView({ block }: { block: TaskBlock }) {
   return (
     <section className="rounded-2xl border border-primary/30 bg-primary-soft p-4">
       <div className="mb-1 flex items-center gap-2 font-bold text-primary">
-        <Target size={18} /> Mini Görev
+        <Target size={18} /> {tt('blk.task')}
       </div>
       <p className="text-sm">{block.instruction}</p>
     </section>
@@ -359,13 +361,13 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold text-teal">
-        <MessageSquareQuote size={20} /> Konuşma Alıştırması
+        <MessageSquareQuote size={20} /> {tt('blk.speaking')}
       </h3>
       <Card className="space-y-3 border-teal/30 bg-teal/5">
         <p className="text-[15px]">{block.prompt}</p>
         <div className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Örnek cümleler{supported && ' · mikrofona dokun, söyle, telaffuz puanı al'}
+            {tt('blk.examples')}{supported && tt('blk.micHint')}
           </p>
           {block.modelPhrases.map((p, i) => {
             const eq = p.indexOf(' = ');
@@ -376,7 +378,7 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
         </div>
         {!supported && (
           <p className="text-xs text-muted">
-            Telaffuz puanı için Chrome, Edge veya Android tarayıcısını kullan. Yine de hoparlör düğmesiyle model sesi dinleyebilirsin.
+            {tt('blk.noMic')}
           </p>
         )}
       </Card>
@@ -468,7 +470,7 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
         {supported && (
           <button
             type="button"
-            aria-label={listening ? 'Dinleniyor' : 'Söyle ve puan al'}
+            aria-label={listening ? tt('blk.listening') : tt('song.sayScore')}
             onClick={practice}
             className={cn('mt-0.5 shrink-0 p-1', listening ? 'animate-pulse text-danger' : 'text-muted hover:text-teal')}
           >
@@ -484,10 +486,10 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
               score >= 80 ? 'bg-success/15 text-success' : score >= 50 ? 'bg-warn/15 text-warn' : 'bg-danger/15 text-danger',
             )}
           >
-            <ScoreRing value={score} /> Telaffuz: %{score} · {score >= 80 ? 'harika' : score >= 50 ? 'iyi' : 'tekrar dene'}
+            <ScoreRing value={score} /> {tt('song.pron', { p: formatPct(score, getLang()) })} · {score >= 80 ? tt('blk.great') : score >= 50 ? tt('blk.good') : tt('blk.again')}
           </span>
           {score < 100 && result && result.words.some((w) => !w.matched) && (
-            <p className="text-xs text-muted">Kırmızı kelimeleri dinleyip tekrar dene.</p>
+            <p className="text-xs text-muted">{tt('blk.redWords')}</p>
           )}
         </div>
       )}

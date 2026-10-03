@@ -10,6 +10,9 @@ import { articleColor, cn } from '@/lib/utils';
 import type { SavedWord } from '@/types/progress';
 import { isValidSavedWord } from '@/lib/vocabulary';
 import { getLang, translate, type MessageKey } from '@/i18n';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
+import { useCamUI } from '@/lib/camUI';
 
 const SOURCE_FILTERS: { key: string; label: MessageKey }[] = [
   { key: '', label: 'voc.all' },
@@ -78,6 +81,7 @@ function WordCard({ w, onRemove }: { w: SavedWord; onRemove: () => void }) {
 }
 
 export default function Vocabulary() {
+  const cam = useCamUI();
   const savedWords = useStore((s) => s.settings.savedWords);
   const removeWord = useStore((s) => s.removeWord);
 
@@ -195,6 +199,7 @@ export default function Vocabulary() {
 
       {words.length === 0 ? (
         <div className="mt-6">
+          {cam && <SceneImage src={PORTRAITS.schreibtischKatze} className="photo-tile-static mb-4 h-52 rounded-[28px]" imgClassName={PORTRAIT_BANNER_FOCUS.schreibtischKatze} />}
           <EmptyState
             icon="⭐"
             title={tt('voc.empty')}

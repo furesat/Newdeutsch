@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { getLang, translate, type MessageKey } from '@/i18n';
 import { Mic, MicOff, PartyPopper } from 'lucide-react';
 import {
-  CHUNK_CATEGORY_LABELS,
   FUNCTION_CHUNKS,
   FUNCTION_LABELS,
   RECEPTION_CHUNKS,
@@ -309,7 +308,7 @@ export function ReflexSession({
 
       <Card className="space-y-3">
         <div className="flex flex-wrap gap-1.5">
-          <Chip>{CHUNK_CATEGORY_LABELS[chunk.category]}</Chip>
+          <Chip>{tt(`cat.${chunk.category}` as MessageKey)}</Chip>
           <Chip>{REGISTER_LABELS[chunk.register]}</Chip>
         </div>
         {phase === 'calibrate' ? (
@@ -319,7 +318,9 @@ export function ReflexSession({
             <p className="text-2xl font-extrabold" lang="de">
               {FUNCTION_LABELS[chunk.fn].de}
             </p>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{FUNCTION_LABELS[chunk.fn].tr}</p>
+            {getLang() !== 'de' && (
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt(`fn.${chunk.fn}` as MessageKey)}</p>
+            )}
             <p className="text-base font-semibold">{chunk.situation}</p>
           </div>
         ) : (

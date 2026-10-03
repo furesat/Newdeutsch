@@ -20,6 +20,7 @@ import { todayStr, daysBetween } from '@/lib/utils';
 import { COURSE, getDictionary } from '@/content/course';
 import { isValidSavedWord, safeVocabularyId } from '@/lib/vocabulary';
 import { bumpToday } from '@/lib/dailyActivity';
+import type { GoetheProgress } from '@/lib/goetheA1';
 
 interface StoreState {
   progress: Progress;
@@ -36,6 +37,7 @@ interface StoreState {
   /** SRS kartı puanlandı (bugünün tekrar sayacı). */
   recordReview: () => void;
   recordQuiz: (quizId: string, score: number) => void;
+  saveGoethe: (profileId: string, value: GoetheProgress) => void;
   completeSong: (songId: string) => void;
   unlockModule: (moduleId: string) => void;
   setSettings: (patch: Partial<Settings>) => void;
@@ -190,6 +192,14 @@ export const useStore = create<StoreState>((set, get) => ({
       exercisesCorrect: progress.exercisesCorrect + (correct ? 1 : 0),
       xp: progress.xp + (correct ? 2 : 0),
     };
+    set({ progress: next });
+    persist(next);
+  },
+
+  saveGoethe: (profileId, value) => {
+    // A delayed recording / unmount must never write into the next profile.
+    if (get().settings.activeProfileId !== profileId) return;
+    const next = { ...get().progress, goetheA1: value };
     set({ progress: next });
     persist(next);
   },

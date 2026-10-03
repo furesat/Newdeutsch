@@ -6,6 +6,7 @@ import { BrandMark } from '@/components/ui/BrandMark';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
+import { CamRightPanel } from '@/features/native/CamRightPanel';
 import {
   Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User,
   Flame, Zap, Settings, BookOpen, Mic, Ellipsis,
@@ -146,7 +147,7 @@ function NativeTabBar({ pathname, collapsed, onExpand, onCollapse }: { pathname:
   );
 }
 
-const HIDE_NAV = [/^\/lesson\//, /^\/onboarding/, /^\/music\/.+/];
+const HIDE_NAV = [/^\/lesson\//, /^\/c1\/lesson\//, /^\/onboarding/, /^\/music\/.+/];
 
 function SidebarNav() {
   const T = useT().t;
@@ -373,7 +374,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
 
         {/* Right panel — wide desktop only */}
-        <RightPanel />
+        {cam ? <CamRightPanel /> : <RightPanel />}
       </div>
 
       {!hideNav && cam && (

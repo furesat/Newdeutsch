@@ -35,6 +35,8 @@ import { activeLyricIdx, lyricBounds } from '@/features/music/lyricTiming';
 import { useSongTimes, type TimesSource } from '@/features/music/useSongTimes';
 import { toLrc } from '@/features/music/lrc';
 import { LOCALES, formatPct, getLang, translate, type MessageKey } from '@/i18n';
+import { recordMistake } from '@/features/mistakes/mistakeSource';
+import type { Exercise } from '@/types/content';
 
 const SOURCE_LABEL: Record<TimesSource, MessageKey> = {
   manual: 'song.src.manual',
@@ -881,6 +883,22 @@ function ExerciseTab({ song, items }: { song: Song; items: LyricItem[] }) {
   );
 }
 
+// Hata Defteri: şarkı alıştırmasındaki yanlışlar standart alıştırma olarak saklanır.
+function clozeExercise(line: string, answer: string): Exercise {
+  const idx = line.indexOf(answer);
+  const promptMd = idx >= 0 ? `${line.slice(0, idx)}___${line.slice(idx + answer.length)}` : `${line} ___`;
+  return { kind: 'fill', promptMd, blanks: [{ answer }], audioText: line };
+}
+
+function translateExercise(tr: string, de: string): Exercise {
+  const bare = de.replace(/^(der|die|das)\s/, '');
+  return { kind: 'translate', direction: 'tr-de', prompt: tr, answer: de, alts: bare !== de ? [bare] : undefined };
+}
+
+function recordSongMistake(song: Song, item: Exercise) {
+  recordMistake({ source: 'song', ref: song.slug, label: song.title, item });
+}
+
 function ClozeMode({
   song,
   items,
@@ -921,6 +939,7 @@ function ClozeMode({
           onResult={(correct) => {
             onRecord(correct);
             if (correct) setOkCount((n) => n + 1);
+            else recordSongMistake(song, clozeExercise(c.line, c.answer));
           }}
         />
       ))}
@@ -1078,6 +1097,7 @@ function TranslateMode({ song, onRecord, onDone }: { song: Song; onRecord: (c: b
           onResult={(correct) => {
             onRecord(correct);
             if (correct) setOkCount((n) => n + 1);
+            else recordSongMistake(song, translateExercise(v.tr, v.de));
           }}
         />
       ))}

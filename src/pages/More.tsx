@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom';
 import { useT } from '@/i18n';
-import { ChevronRight, Music, GraduationCap, BookOpenCheck, BookOpen, Languages, User, Settings } from 'lucide-react';
+import { ChevronRight, Music, GraduationCap, BookOpenCheck, BookOpen, Languages, NotebookPen, User, Settings } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { useStore } from '@/store/useStore';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
+import { useCamUI } from '@/lib/camUI';
 
 // iOS uygulamasının 5. sekmesi: alt çubuğa sığmayan bölümler (web'de de erişilebilir, noindex).
 export default function More() {
+  const cam = useCamUI();
   const level = useStore((s) => s.settings.level);
   const { t } = useT();
   const groups = [
@@ -17,6 +21,7 @@ export default function More() {
         level === 'C1'
           ? { to: '/c1', label: t('more.c1'), icon: GraduationCap, tint: '#7C8CFF' }
           : { to: '/exam', label: t('more.exam'), icon: GraduationCap, tint: '#7C8CFF' },
+        { to: '/mistakes', label: t('more.mistakes'), icon: NotebookPen, tint: '#E9719A' },
         { to: '/vocabulary', label: t('more.vocabulary'), icon: BookOpenCheck, tint: '#6CC4B8' },
         { to: '/dictionary', label: t('more.dictionary'), icon: BookOpen, tint: '#F4A97A' },
         { to: '/grammar', label: t('more.grammar'), icon: Languages, tint: '#5AC8FA' },
@@ -36,6 +41,7 @@ export default function More() {
     <div className="pb-6">
       <PageHeader title={t('more.title')} />
       <div className="space-y-6 px-4">
+        {cam && <SceneImage src={PORTRAITS.hundSee} className="photo-tile-static h-48 rounded-[28px]" imgClassName={PORTRAIT_BANNER_FOCUS.hundSee} />}
         {groups.map((g) => (
           <section key={g.id} aria-labelledby={`more-${g.id}`}>
             <h2 id={`more-${g.id}`} className="mb-2 px-1 text-[13px] font-semibold uppercase tracking-wide text-muted">

@@ -31,6 +31,7 @@ import { cn } from '@/lib/utils';
 import { formatPct, useT, type MessageKey } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
+import { useDueMistakeCount } from '@/features/mistakes/useMistakes';
 
 export interface NativeHomeProps {
   dueCount: number; // -1 = yükleniyor
@@ -83,6 +84,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const hour = new Date().getHours();
   const night = dark && (hour >= 21 || hour < 5);
   const weekAttempts = useLiveQuery(() => getAttemptsSince(startOfDay(6)), [activeProfileId], []);
+  const dueMistakes = useDueMistakeCount();
   const week = weekSpeakMinutes(weekAttempts);
 
   const profile = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
@@ -121,6 +123,8 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
     { label: t('home.task.speak', { n: SPEAK_GOAL_MIN }), done: speakMin >= SPEAK_GOAL_MIN, to: '/sprechen' },
     { label: t('home.task.lesson', { n: LESSON_GOAL }), done: lessons >= LESSON_GOAL, to: next?.to ?? '/curriculum' },
     { label: t('home.task.review'), done: !loading && due === 0, to: '/review' },
+    // Hata Defteri: yalnızca bugün tekrar bekleyen hata varsa görünür.
+    ...(dueMistakes > 0 ? [{ label: t('mist.task', { n: dueMistakes }), done: false, to: '/mistakes' }] : []),
   ];
   const doneCount = tasks.filter((t) => t.done).length;
 
@@ -267,10 +271,10 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       <section className="glass rounded-[26px] p-4" aria-labelledby="tasks-title">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <h2 id="tasks-title" className="text-[17px] font-bold">{t('home.tasks')}</h2>
-          <span className="text-[13px] text-muted">{t('home.tasksDone', { n: doneCount })}</span>
+          <span className="text-[13px] text-muted">{t('home.tasksOf', { n: doneCount, t: tasks.length })}</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-text/10">
-          <div className="dusk-cta h-full rounded-full transition-[width] duration-700" style={{ width: `${(doneCount / 3) * 100}%` }} />
+          <div className="dusk-cta h-full rounded-full transition-[width] duration-700" style={{ width: `${(doneCount / tasks.length) * 100}%` }} />
         </div>
         <ul className="mt-3 space-y-1">
           {tasks.map((task) => (

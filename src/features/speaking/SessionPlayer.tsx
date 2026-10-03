@@ -16,6 +16,9 @@ import { EXPLAIN_TASKS } from '@/content/speaking';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from './drills';
 import { SpeakerEarSession } from './SpeakerEar';
 import { getLang, translate, useT, type MessageKey } from '@/i18n';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
+import { useCamUI } from '@/lib/camUI';
 
 /** Blok adı + açıklaması (arayüz dilinde). */
 export function blockLabel(kind: BlockKind): { title: string; desc: string } {
@@ -137,6 +140,7 @@ export function SessionPlayer({
 
 function SessionSummary({ results, onExit }: { results: BlockResult[]; onExit: () => void }) {
   const { t, locale } = useT();
+  const cam = useCamUI();
   const latencies = results.flatMap((r) => r.latencies ?? []).sort((a, b) => a - b);
   const median = latencies.length ? latencies[Math.floor(latencies.length / 2)] : null;
   const noise = results.find((r) => r.kind === 'noise' && typeof r.thresholdDb === 'number');
@@ -146,8 +150,8 @@ function SessionSummary({ results, onExit }: { results: BlockResult[]; onExit: (
   const cards = results.reduce((a, r) => a + (r.ratings?.length ?? 0), 0);
   return (
     <div className="grid min-h-[70dvh] place-items-center px-4">
-      <Card className="w-full max-w-sm space-y-3 text-center">
-        <PartyPopper size={44} className="mx-auto text-primary" />
+      <Card className="w-full max-w-sm space-y-3 overflow-hidden text-center">
+        {cam ? <SceneImage src={PORTRAITS.spaziergang} className="photo-tile-static -mx-4 -mt-4 mb-1 h-48" imgClassName={PORTRAIT_BANNER_FOCUS.spaziergang} /> : <PartyPopper size={44} className="mx-auto text-primary" />}
         <h2 className="text-2xl font-extrabold">{t('sess.done')}</h2>
         <ul className="space-y-1 text-sm">
           <li>{t('sess.blocks', { n: results.length })}</li>

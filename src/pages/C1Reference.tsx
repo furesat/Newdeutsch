@@ -6,6 +6,8 @@ import { C1Markdown } from '@/components/ui/C1Markdown';
 import { Card, Skeleton, EmptyState } from '@/components/ui/primitives';
 import { normalizeLoose } from '@/lib/answer';
 import { cn } from '@/lib/utils';
+import { getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export default function C1Reference() {
   const { reference, loading } = useC1Reference();
@@ -25,21 +27,20 @@ export default function C1Reference() {
   return (
     <div className="px-4 pb-6 pt-5">
       <header className="mb-3 flex items-center gap-3">
-        <Link to="/c1" aria-label="Geri" className="rounded-full p-1.5 text-muted hover:bg-surface-2">
+        <Link to="/c1" aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
           <ArrowLeft size={22} />
         </Link>
         <div className="flex-1">
-          <h1 className="text-2xl font-extrabold tracking-tight">C1 Referans</h1>
-          <p className="text-sm text-muted">Dil bilgisi · kelime · Redemittel · sınav</p>
+          <h1 className="text-2xl font-extrabold tracking-tight">{tt('c1.ref')}</h1>
+          <p className="text-sm text-muted">{tt('c1.refSub')}</p>
         </div>
         <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">C1</span>
       </header>
 
       <Card className="mb-4 bg-gradient-to-br from-primary/10 to-surface">
-        <div className="flex items-center gap-2 font-bold"><BookText size={18} className="text-primary" /> C1 başvuru kitabı</div>
+        <div className="flex items-center gap-2 font-bold"><BookText size={18} className="text-primary" /> {tt('c1.refBook')}</div>
         <p className="mt-1 text-sm text-muted">
-          Eksiksiz C1 dil bilgisi, akademik kelime/Redemittel listeleri ve sınav hazırlığı. Almanca örneklerde 🔊
-          ile telaffuzu dinleyebilir, kelimelere dokunarak hazneye ekleyebilirsin.
+          {tt('c1.refBookDesc')}
         </p>
       </Card>
 
@@ -48,9 +49,9 @@ export default function C1Reference() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Konu, kelime veya kalıp ara…"
+          placeholder={tt('c1.refSearch')}
           className="input pl-10"
-          aria-label="C1 referansında ara"
+          aria-label={tt('c1.refSearchAria')}
         />
       </div>
 
@@ -61,11 +62,11 @@ export default function C1Reference() {
       ) : sections.length === 0 ? (
         <EmptyState
           icon="📄"
-          title="C1 referansı yüklenemedi"
-          desc="public/c1/reference.md dosyası bulunamadı veya boş."
+          title={tt('c1.refMissing')}
+          desc={tt('c1.refMissingDesc')}
         />
       ) : filtered.length === 0 ? (
-        <EmptyState icon="🔍" title="Sonuç bulunamadı" desc="Farklı bir kelime dene." />
+        <EmptyState icon="🔍" title={tt('c1.noResult')} desc={tt('gram.noneDesc')} />
       ) : (
         <ul className="space-y-2">
           {filtered.map((s) => {
