@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { getLang, translate, type MessageKey } from '@/i18n';
 
 /** Alıştırma arayüz metni (dil değişince sayfa yeniden açıldığında güncellenir). */
@@ -15,6 +15,10 @@ import { speak } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
 import { cn, shuffle } from '@/lib/utils';
 import { haptic } from '@/lib/haptics';
+import { recordMistake, useMistakeSource } from '@/features/mistakes/mistakeSource';
+
+/** Şu an gösterilen alıştırma (yanlışsa Hata Defteri'ne yazmak için). */
+const CurrentItem = createContext<Exercise | null>(null);
 
 interface ItemProps {
   item: Exercise;
@@ -68,12 +72,15 @@ function Shell({
 }) {
   const [result, setResult] = useState<EvalResult | null>(null);
   const record = useStore((s) => s.recordExercise);
+  const item = useContext(CurrentItem);
+  const mistakeSource = useMistakeSource();
 
   function submit() {
     const r = evaluate();
     setResult(r);
     record(r.correct);
     haptic(r.correct ? 'success' : 'error');
+    if (!r.correct && item && mistakeSource) recordMistake({ ...mistakeSource, item });
   }
 
   return (
@@ -507,6 +514,14 @@ function DialogueCompleteItem({ item, onDone }: { item: DialogueComplete; onDone
 }
 
 export function ExerciseItemView({ item, onDone }: ItemProps) {
+  return (
+    <CurrentItem.Provider value={item}>
+      <ExerciseSwitch item={item} onDone={onDone} />
+    </CurrentItem.Provider>
+  );
+}
+
+function ExerciseSwitch({ item, onDone }: ItemProps) {
   switch (item.kind) {
     case 'fill':
       return <FillItem item={item} onDone={onDone} />;

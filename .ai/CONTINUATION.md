@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "entry bundle 729→436 KB: supabase client dynamic import, de/en dictionaries lazy (initLang awaited before render, LANG_NAMES for switch)"
+last: "feature 1 Hata Defteri done (/mistakes); next features 2 Artikel-Trainer, 3 dinleme modu, 5 yazma atölyesi, 4 konuşma arkadaşı"
 chg:
 - f: src/lib/pageMeta.ts, src/App.tsx
   a: add

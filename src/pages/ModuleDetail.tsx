@@ -14,6 +14,7 @@ import { Button, Card, EmptyState, ProgressBar } from '@/components/ui/primitive
 import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
 import { cn } from '@/lib/utils';
 import { Landmark } from '@/components/ui/Landmarks';
+import { MistakeSourceProvider } from '@/features/mistakes/mistakeSource';
 
 export default function ModuleDetail() {
   const { id = '' } = useParams();
@@ -50,14 +51,16 @@ export default function ModuleDetail() {
           <h1 className="text-lg font-bold">{lang === 'tr' ? module.test.title : t('mod.testN', { n: module.order })}</h1>
         </header>
         {result === null ? (
-          <ExercisePlayer
-            items={module.test.items}
-            onComplete={(score) => {
-              markActive();
-              recordQuiz(module.test.id, score);
-              setResult(score);
-            }}
-          />
+          <MistakeSourceProvider value={{ source: 'quiz', ref: module.id, label: module.test.title }}>
+            <ExercisePlayer
+              items={module.test.items}
+              onComplete={(score) => {
+                markActive();
+                recordQuiz(module.test.id, score);
+                setResult(score);
+              }}
+            />
+          </MistakeSourceProvider>
         ) : (
           <QuizResult
             score={result}

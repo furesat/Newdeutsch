@@ -14,6 +14,7 @@ import { countDue } from '@/lib/db';
 import { articleColor, cn } from '@/lib/utils';
 import { useCamUI } from '@/lib/camUI';
 import { NativeHome } from '@/features/native/NativeHome';
+import { MistakesBanner } from '@/features/mistakes/useMistakes';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export default function Dashboard() {
@@ -148,6 +149,8 @@ export default function Dashboard() {
           <p className="mt-1 text-sm text-muted">{tt('dash.repeatAny')}</p>
         </Card>
       )}
+
+      <MistakesBanner />
 
       <Link to="/sprechen" className="block">
         <Card className="flex items-center gap-3 bg-gradient-to-br from-teal/10 to-surface transition-transform hover:-translate-y-0.5">

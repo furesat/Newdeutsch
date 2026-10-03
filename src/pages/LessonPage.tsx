@@ -30,6 +30,7 @@ import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
 import { cn } from '@/lib/utils';
+import { MistakeSourceProvider } from '@/features/mistakes/mistakeSource';
 
 const BLOCK_KIND: Record<Block['type'], { label: MessageKey; icon: LucideIcon }> = {
   vocab: { label: 'block.vocab', icon: BookA },
@@ -156,7 +157,9 @@ export default function LessonPage() {
             {current.type === 'exercise' ? (
               <div className="space-y-4">
                 {current.title && <h3 className="flex items-center gap-2 text-lg font-bold"><PencilLine size={18} className="shrink-0 text-muted" aria-hidden /> {current.title}</h3>}
-                <ExercisePlayer items={current.items} onComplete={next} />
+                <MistakeSourceProvider value={{ source: 'lesson', ref: lesson.id, label: lesson.title }}>
+                  <ExercisePlayer items={current.items} onComplete={next} />
+                </MistakeSourceProvider>
               </div>
             ) : (
               <BlockView block={current} moduleId={module.id} source={`${module.title} · Eğitim ifadeleri`} onContinue={next} />

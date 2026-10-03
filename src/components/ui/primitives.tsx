@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { FileText, KeyRound, Mic, Music, Ruler, Search, Sparkles, Star, Volume2, type LucideIcon } from 'lucide-react';
+import { FileText, KeyRound, Mic, Music, NotebookPen, Ruler, Search, Sparkles, Star, Volume2, type LucideIcon } from 'lucide-react';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type Size = 'lg' | 'md' | 'sm';
@@ -125,6 +125,7 @@ const EMOJI_GLYPHS: Record<string, LucideIcon> = {
   '🔈': Volume2,
   '🔑': KeyRound,
   '📐': Ruler,
+  '📒': NotebookPen,
 };
 
 function EmptyGlyph({ icon }: { icon: ReactNode }) {

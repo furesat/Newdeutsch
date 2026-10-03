@@ -49,6 +49,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: "Wörter wiederholen | DeutschWeg", description: "Übe deine persönlichen Wortkarten mit verteilten Wiederholungen und festige das Gelernte." },
     en: { title: "Vocabulary review | DeutschWeg", description: "Review your personal vocabulary cards with spaced repetition to remember what you have learned." },
   },
+  '/mistakes': {
+    noindex: true,
+    tr: { title: "Hata defterim | DeutschWeg", description: "Yanlış cevapladığın Almanca soruları aralıklı tekrarla yeniden çöz ve kalıcı olarak öğren." },
+    de: { title: "Mein Fehlerheft | DeutschWeg", description: "Wiederhole deine falsch beantworteten Deutschfragen in Abständen, bis sie sitzen." },
+    en: { title: "My mistake notebook | DeutschWeg", description: "Revisit the German questions you got wrong with spaced repetition until they stick." },
+  },
   '/grammar': {
     tr: { title: "Almanca dil bilgisi | DeutschWeg", description: "A1 Almanca dil bilgisi konularını Türkçe açıklamalar ve örneklerle incele." },
     de: { title: "Deutsche Grammatik | DeutschWeg", description: "Entdecke die deutsche A1-Grammatik mit türkischen Erklärungen und Beispielen." },

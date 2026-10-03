@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie';
+import { normalizeMistakeStore, type MistakeStore } from './mistakes';
 import type { SrsCard, Progress, Settings, ProfileLearningSettings } from '@/types/progress';
 import type { LabAttempt, LabRecording } from '@/types/lab';
 import { normalizeLearnerModel, type LearnerModel } from './labModel';
@@ -202,6 +203,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.kv.delete(`lab:${profileId}`),
     db.recordings.where('profileId').equals(profileId).delete(),
     db.kv.delete(`replay:${profileId}`),
+    db.kv.delete(`mistakes:${profileId}`),
   ]);
 }
 
@@ -295,6 +297,26 @@ export async function saveReplayStore(store: ReplayStore, profileId: string = ac
   await db.kv.put({ key: `replay:${profileId}`, value: { meta: store.meta, roleplays: store.roleplays.slice(0, REPLAY_KEEP) } });
 }
 
+// ── Hata Defteri (kv mistakes:<profileId>): yalnız cihazda + yerel yedekte ──
+export const mistakesKey = (profileId: string = activeProfileId) => `mistakes:${profileId}`;
+
+export async function loadMistakes(profileId: string = activeProfileId): Promise<MistakeStore> {
+  const row = await db.kv.get(mistakesKey(profileId));
+  return normalizeMistakeStore(row?.value);
+}
+
+/** Yükle → değiştir → kaydet (tek işlemde; eşzamanlı kayıtlar birbirini ezmez). */
+export async function updateMistakes(
+  fn: (store: MistakeStore) => MistakeStore,
+  profileId: string = activeProfileId,
+): Promise<MistakeStore> {
+  return db.transaction('rw', db.kv, async () => {
+    const next = fn(await loadMistakes(profileId));
+    await db.kv.put({ key: mistakesKey(profileId), value: next });
+    return next;
+  });
+}
+
 export async function loadLabModel(profileId: string = activeProfileId): Promise<LearnerModel> {
   const row = await db.kv.get(`lab:${profileId}`);
   return normalizeLearnerModel(row?.value);
@@ -326,10 +348,11 @@ export interface BackupBundle {
   attempts?: LabAttempt[];
   labByProfile?: Record<string, LearnerModel>;
   replayByProfile?: Record<string, ReplayStore>;
+  mistakesByProfile?: Record<string, MistakeStore>;
 }
 
 export async function exportData(): Promise<BackupBundle> {
-  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows, replayRows] = await Promise.all([
+  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows, replayRows, mistakeRows] = await Promise.all([
     loadSettings(),
     db.cards.toArray(),
     db.kv.where('key').startsWith('progress:').toArray(),
@@ -337,7 +360,10 @@ export async function exportData(): Promise<BackupBundle> {
     db.attempts.toArray(),
     db.kv.where('key').startsWith('lab:').toArray(),
     db.kv.where('key').startsWith('replay:').toArray(),
+    db.kv.where('key').startsWith('mistakes:').toArray(),
   ]);
+  const mistakesByProfile: Record<string, MistakeStore> = {};
+  for (const row of mistakeRows) mistakesByProfile[row.key.slice('mistakes:'.length)] = normalizeMistakeStore(row.value);
   const replayByProfile: Record<string, ReplayStore> = {};
   for (const row of replayRows) replayByProfile[row.key.slice('replay:'.length)] = normalizeReplayStore(row.value);
   const labByProfile: Record<string, LearnerModel> = {};
@@ -369,6 +395,7 @@ export async function exportData(): Promise<BackupBundle> {
     attempts,
     labByProfile,
     replayByProfile,
+    mistakesByProfile,
   };
 }
 
@@ -398,6 +425,11 @@ export async function importData(bundle: BackupBundle): Promise<void> {
   if (bundle.replayByProfile) {
     for (const [id, store] of Object.entries(bundle.replayByProfile)) {
       tasks.push(db.kv.put({ key: `replay:${id}`, value: normalizeReplayStore(store) }));
+    }
+  }
+  if (bundle.mistakesByProfile) {
+    for (const [id, store] of Object.entries(bundle.mistakesByProfile)) {
+      tasks.push(db.kv.put({ key: `mistakes:${id}`, value: normalizeMistakeStore(store) }));
     }
   }
   await Promise.all(tasks);

@@ -20,6 +20,7 @@ import { ScoreGauge } from '@/components/ui/LineArt';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
+import { MistakeSourceProvider } from '@/features/mistakes/mistakeSource';
 
 interface Step {
   section: ExamSection;
@@ -182,13 +183,19 @@ function ExamItemView({
           </button>
           <p className="text-xs text-muted">{tx('exam.listenAgainHint')}</p>
         </Card>
-        <ExerciseItemView item={item.question} onDone={(c) => onScore(c ? 1 : 0)} />
+        <MistakeSourceProvider value={{ source: 'exam', ref: 'exam', audioText: item.audioText }}>
+          <ExerciseItemView item={item.question} onDone={(c) => onScore(c ? 1 : 0)} />
+        </MistakeSourceProvider>
       </div>
     );
   }
 
   if (item.kind === 'exercise') {
-    return <ExerciseItemView item={item.item} onDone={(c) => onScore(c ? 1 : 0)} />;
+    return (
+      <MistakeSourceProvider value={{ source: 'exam', ref: 'exam' }}>
+        <ExerciseItemView item={item.item} onDone={(c) => onScore(c ? 1 : 0)} />
+      </MistakeSourceProvider>
+    );
   }
 
   if (item.kind === 'write') {

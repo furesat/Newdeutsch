@@ -18,6 +18,7 @@ import { ScoreGauge } from '@/components/ui/LineArt';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
+import { MistakesBanner } from '@/features/mistakes/useMistakes';
 
 // `review-rate-<key>`: iOS Cam temasında dolu renkli düğme (index.css).
 const RATINGS: { key: SrsRating; label: MessageKey; cls: string }[] = [
@@ -68,6 +69,7 @@ export default function Review() {
     return (
       <div className="px-4 pt-7">
         <PageHeader title={t('review.title')} />
+        <MistakesBanner className="mb-3" />
         {cam && (
           <SceneImage src={PORTRAITS.gLernkarten} className="photo-tile-static mt-2 h-56 rounded-[28px]" imgClassName={PORTRAIT_FOCUS} />
         )}
@@ -129,6 +131,7 @@ export default function Review() {
   return (
     <div className="flex min-h-[calc(100dvh-5rem)] flex-col px-4 pt-7">
       <PageHeader title={t('review.title')} subtitle={t('review.cards', { a: idx + 1, b: queue.length })} />
+      {idx === 0 && <MistakesBanner className="mb-3" />}
       <ProgressBar value={progress} className="mb-5" />
 
       <div className="flex flex-1 flex-col justify-center">
