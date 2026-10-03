@@ -10,7 +10,7 @@ export default async function handler(req: any, res: any): Promise<void> {
   const liveConfigured = !!(process.env.GEMINI_API_KEY && process.env.GEMINI_LIVE_MODEL);
 
   if (req.method === 'GET') {
-    res.status(200).json({ configured, aiConfigured, liveConfigured, authorized: isAuthorized(req) });
+    res.status(200).json({ configured, open: !configured, aiConfigured, liveConfigured, authorized: isAuthorized(req) });
     return;
   }
   if (req.method === 'DELETE') {

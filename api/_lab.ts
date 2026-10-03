@@ -32,10 +32,14 @@ export function accessConfigured(env: NodeJS.ProcessEnv = process.env): boolean 
   return !!env.LAB_ACCESS_CODE;
 }
 
-/** Çerezdeki token, ortamdaki koddan türetilenle eşleşiyor mu. Kod ayarlı değilse false. */
+/**
+ * Çerezdeki token, ortamdaki koddan türetilenle eşleşiyor mu.
+ * LAB_ACCESS_CODE ayarlı değilse açık mod: herkes yetkili (kişisel kullanım; günlük AI/canlı kotaları yine geçerli).
+ * Uygulama herkese açılınca LAB_ACCESS_CODE tekrar ayarlanmalı.
+ */
 export function isAuthorized(req: any, env: NodeJS.ProcessEnv = process.env): boolean {
   const code = env.LAB_ACCESS_CODE;
-  if (!code) return false;
+  if (!code) return true;
   const token = parseCookies(req.headers?.cookie)[ACCESS_COOKIE];
   return !!token && safeEqual(token, accessToken(code));
 }
