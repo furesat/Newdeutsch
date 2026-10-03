@@ -1,0 +1,1294 @@
+{
+  "version": 1,
+  "generator": "built-in image_gen",
+  "created": "2026-10-03",
+  "assets": [
+    {
+      "id": "c1-01-register",
+      "group": "c1",
+      "titleDe": "Register und Stil",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-01-register-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 92756,
+          "sha256": "a53ba269e64576b0e1088b1d073d621bc7e0ea8bdccb943c93ac415370652227"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-01-register-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 36572,
+          "sha256": "ae546315a046f237b1a838c0ea5a79b0f9f9d07e926131708dfc5dc2c321d18d"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-01-register-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 14792,
+          "sha256": "da032cdf876611d6211ba0a7cf07b2908c306bd2789ea84ef9818f05180a737c"
+        }
+      },
+      "alt": {
+        "de": "Schreibmaterialien für verschiedene Sprachregister",
+        "tr": "Farklı dil üslupları için yazı malzemeleri",
+        "en": "Writing materials for different language registers"
+      }
+    },
+    {
+      "id": "c1-02-satzbau",
+      "group": "c1",
+      "titleDe": "Komplexer Satzbau",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-02-satzbau-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 118922,
+          "sha256": "9a7dff257d817a3566491902477c26e97d9ae1089e8db84d7f40848d76bec85d"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-02-satzbau-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 46996,
+          "sha256": "361e1e879423d993229742358b81363d5ff88f62386c7ac2d1ea586d99071f08"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-02-satzbau-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 18788,
+          "sha256": "ea77a66627c5ca7f3271f78ae852e706ca319430b4cc6857d63ae11d7405ca2f"
+        }
+      },
+      "alt": {
+        "de": "Brückenmodell als Bild für komplexen Satzbau",
+        "tr": "Karmaşık cümle yapısını temsil eden köprü maketi",
+        "en": "Bridge model representing complex sentence structure"
+      }
+    },
+    {
+      "id": "c1-03-argumentation",
+      "group": "c1",
+      "titleDe": "Argumentation",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-03-argumentation-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 148802,
+          "sha256": "3f27a790788b4df175cddf73a1e961ce1ffd6cd246a790cc64c27a8d47ea3603"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-03-argumentation-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 58618,
+          "sha256": "87190f3975c4ed1d2f112b28f92357ed47b95c254a7bece7ba5d4c0206083ace"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-03-argumentation-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 23340,
+          "sha256": "5774e7e27cfb1d2782d470dfa2b4a4dbc478e564f84d4ad43cd80d493c106e99"
+        }
+      },
+      "alt": {
+        "de": "Zwei Erwachsene diskutieren in einem Café",
+        "tr": "Kafede fikir alışverişi yapan iki yetişkin",
+        "en": "Two adults discussing ideas in a cafe"
+      }
+    },
+    {
+      "id": "c1-04-textanalyse",
+      "group": "c1",
+      "titleDe": "Lesen und Textanalyse",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-04-textanalyse-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 90140,
+          "sha256": "d98a4789698380178aab80edd021a28429701483054703678d30079998a1ea31"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-04-textanalyse-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 35914,
+          "sha256": "0036bc0d79016ca2aa91a6fca9f67cc99d1ce80836268827584433cc739a7de7"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-04-textanalyse-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 12242,
+          "sha256": "46d60885b41951cae03cd1297040f140cddbbc9c04bf574fe3591bfb7d431d67"
+        }
+      },
+      "alt": {
+        "de": "Offenes Buch mit Lesebrille und Seitenmarkierungen",
+        "tr": "Okuma gözlüğü ve sayfa ayraçlarıyla açık kitap",
+        "en": "Open book with reading glasses and page tabs"
+      }
+    },
+    {
+      "id": "c1-05-hoeren",
+      "group": "c1",
+      "titleDe": "Akademisches Hören",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-05-hoeren-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 57162,
+          "sha256": "7d14fe9cc61c3c5a5bffd476da8e84827a501b6389b6e87d2c94c7d01cad5642"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-05-hoeren-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 25254,
+          "sha256": "003ffcb02e1904e2f7064be625f637242471b360916e68d7ef6dd0535cb7ed63"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-05-hoeren-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 11184,
+          "sha256": "33127b403fb82daadfa25c2be907965bd99ad03664dd4eedd6ac9e5ba0b455a7"
+        }
+      },
+      "alt": {
+        "de": "Kopfhörer und Notizbuch im Hörsaal",
+        "tr": "Ders salonunda kulaklık ve not defteri",
+        "en": "Headphones and notebook in a lecture hall"
+      }
+    },
+    {
+      "id": "c1-06-schreiben",
+      "group": "c1",
+      "titleDe": "Schreiben auf C1",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-06-schreiben-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 98216,
+          "sha256": "b3c6dd460dac564fcbe613333a8f5421b4173ae113fc83bac26ad94ee5b4c4a9"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-06-schreiben-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 37486,
+          "sha256": "c30edd1bd7a8b90569092d8564684ccb0cb89a226c0f38f77fc8837521704ef2"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-06-schreiben-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 18324,
+          "sha256": "410fe224993060ad50d03204022cf2e1aae86a8f7fb613d9d51990bb8be6e0f6"
+        }
+      },
+      "alt": {
+        "de": "Eine Frau schreibt in der Bibliothek",
+        "tr": "Kütüphanede yazı yazan kadın",
+        "en": "Woman writing in a library"
+      }
+    },
+    {
+      "id": "c1-07-sprechen",
+      "group": "c1",
+      "titleDe": "Präsentation und Diskussion",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-07-sprechen-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 58396,
+          "sha256": "c7ff4062a7a62c40e12265db9138bdc9d0f9c2df0b78db70cc1ce91131ab0b14"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-07-sprechen-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 24260,
+          "sha256": "480985e3dcf9c56a4447b917e6a2fae2dec6ca2b48ab9164cbec50c680c1b44b"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-07-sprechen-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 13016,
+          "sha256": "6ff2ec3cc91d27e048309265d14fd6fe9c0feaeb6afbaec96aaa13305f6a39ba"
+        }
+      },
+      "alt": {
+        "de": "Ein Mann hält eine kurze Präsentation",
+        "tr": "Kısa sunum yapan erkek",
+        "en": "Man giving a short presentation"
+      }
+    },
+    {
+      "id": "c1-08-kohaerenz",
+      "group": "c1",
+      "titleDe": "Redemittel und Kohärenz",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-08-kohaerenz-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 92374,
+          "sha256": "075a82fbac475cfbefca7e2344682d4dfb0a63610569f3f3e7059e5a0e309ec7"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-08-kohaerenz-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 37904,
+          "sha256": "3aae306b7c7ac0f7e74868bc062f9eaba91f0cda0474349f45358395a78dcc45"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-08-kohaerenz-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 15766,
+          "sha256": "027dc48c5a5500460e6e68ae5864f136f082d9c6ef76c90a15547fe6e40fd5e5"
+        }
+      },
+      "alt": {
+        "de": "Verbundene Glassteine als Bild für Kohärenz",
+        "tr": "Anlam bütünlüğünü temsil eden bağlantılı cam taşlar",
+        "en": "Connected glass stones representing coherence"
+      }
+    },
+    {
+      "id": "c1-09-konjunktiv",
+      "group": "c1",
+      "titleDe": "Konjunktiv und indirekte Rede",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-09-konjunktiv-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 115544,
+          "sha256": "aad3747722cc2b5ac97d95c6b8bb3551c1a1620e64b5103ab19366ebc565ff0e"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-09-konjunktiv-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 44786,
+          "sha256": "5d1b4385a6e24ab7488d95e17796d76ce40397e53839b17e87316fc8e7cf1b14"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-09-konjunktiv-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 18840,
+          "sha256": "983c0030161ca85417b10f6408d7675467ad18160044b02f242114a374452aa6"
+        }
+      },
+      "alt": {
+        "de": "Gläserne Sprechblase mit Spiegelbild",
+        "tr": "Aynadaki yansımasıyla cam konuşma balonu",
+        "en": "Glass speech bubble with a reflection"
+      }
+    },
+    {
+      "id": "c1-10-akademischer-stil",
+      "group": "c1",
+      "titleDe": "Nominalstil und Passiv",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-10-akademischer-stil-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 93122,
+          "sha256": "dfbbc6eb4dfe104a863f198bad0c67eb22102b9aff3a7e7ab6c0d39e69d1dfd7"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-10-akademischer-stil-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 37594,
+          "sha256": "89993f6ed692c7714437a37fa2e0b1fe1270ea7b481b18bf72831def630d4c22"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-10-akademischer-stil-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 17704,
+          "sha256": "bce04fec2a59ab378b8b25b45068d2e86c697ccdb60c30cb776e3626ca2812e0"
+        }
+      },
+      "alt": {
+        "de": "Geordneter Schreibtisch für akademisches Schreiben",
+        "tr": "Akademik yazı için düzenli çalışma masası",
+        "en": "Organized desk for academic writing"
+      }
+    },
+    {
+      "id": "c1-11-behoerden",
+      "group": "c1",
+      "titleDe": "Studium und Behörden",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-11-behoerden-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 115304,
+          "sha256": "b176524767bcfe4a736421fed5ab0d1b6ba7d056d3915a08215f83276a393427"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-11-behoerden-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 43708,
+          "sha256": "07b320196c38ec9dbb33ace2b2f58cd3a1ac9023b0c227e49ba6ca4923433ff0"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-11-behoerden-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 18512,
+          "sha256": "f4aaa09fcd2926cbc7e417968fb694a28666dbb18596be25053df267374cbe7e"
+        }
+      },
+      "alt": {
+        "de": "Dokumentenmappe in einer Universitätsverwaltung",
+        "tr": "Üniversite idaresinde evrak dosyası",
+        "en": "Document folder in a university administration office"
+      }
+    },
+    {
+      "id": "c1-12-medien-ki",
+      "group": "c1",
+      "titleDe": "Medien und KI",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-12-medien-ki-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 89512,
+          "sha256": "29921a4c6b06d928c47aa53343ce192c27f92133459751c6966d9f7acb10df2b"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-12-medien-ki-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 36438,
+          "sha256": "cc12a46bd980170007b6e81adb562bb2789b5325bc567a1f4cbf51c2a32ac3b5"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-12-medien-ki-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 15884,
+          "sha256": "474006cde7f77b2f2bcac013d9afa6d399abe5e55132def2ff171438f195c08c"
+        }
+      },
+      "alt": {
+        "de": "Laptop und Glasskulptur für Medien und KI",
+        "tr": "Medya ve yapay zekâyı temsil eden bilgisayar ve cam heykel",
+        "en": "Laptop and glass sculpture representing media and AI"
+      }
+    },
+    {
+      "id": "c1-13-gesellschaft",
+      "group": "c1",
+      "titleDe": "Gesellschaft und Ethik",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-13-gesellschaft-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 173792,
+          "sha256": "3ab6270b682adfb2996178b40cd3228428e6b07b56e0c4f37901987b7285768c"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-13-gesellschaft-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 82282,
+          "sha256": "7985c1a017d8bc10e76376e25d97c4d62e52a9703a1250317ccc78b82e68a40f"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-13-gesellschaft-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 35216,
+          "sha256": "529507d12d37842d795afd12dada440a72eea113d124985169c2d07c3a61daf3"
+        }
+      },
+      "alt": {
+        "de": "Österreichischer Stadtplatz mit gemeinsamer Sitzbank",
+        "tr": "Ortak oturma alanı bulunan Avusturya şehir meydanı",
+        "en": "Austrian city square with shared seating"
+      }
+    },
+    {
+      "id": "c1-14-pruefung",
+      "group": "c1",
+      "titleDe": "Prüfungstraining",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/c1/c1-14-pruefung-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 97522,
+          "sha256": "e7c252ed70436184822121b37e4296e92c2b97f46592e10e200984c61847f523"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/c1/c1-14-pruefung-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 40012,
+          "sha256": "263cff93f6c90356edd9794cfbdcabe7a6966237cbf74d3cdcffac300cb13159"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/c1/c1-14-pruefung-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 17408,
+          "sha256": "d24afea84c5bffab42df77328e514daf260dc08d4b4bae2a2919e6c140ba623b"
+        }
+      },
+      "alt": {
+        "de": "Ruhiger Arbeitsplatz für die Prüfungsvorbereitung",
+        "tr": "Sınava hazırlık için sakin çalışma alanı",
+        "en": "Calm desk for exam preparation"
+      }
+    },
+    {
+      "id": "real-it-interview",
+      "group": "speaking",
+      "titleDe": "IT-Gespräch",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/speaking/real-it-interview-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 113034,
+          "sha256": "71326730c4e827e12ad7f88d9c5a8908a55460a8e43eb076e075137f774ce209"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/speaking/real-it-interview-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 41538,
+          "sha256": "f28200a5f5eabe1c358c388f45e841c9f38d97d8f6f99879f3b111e2d24396c3"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/speaking/real-it-interview-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 17944,
+          "sha256": "767b416e292c9cc023e2638611aadb126062cb07eb4ceb89d21adb18d43f043f"
+        }
+      },
+      "alt": {
+        "de": "Freundliches IT-Bewerbungsgespräch",
+        "tr": "Samimi bir IT iş görüşmesi",
+        "en": "Friendly IT job interview"
+      }
+    },
+    {
+      "id": "real-wifi",
+      "group": "speaking",
+      "titleDe": "WLAN erklären",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/speaking/real-wifi-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 114316,
+          "sha256": "bf2c00fe7a1d55a5f8fe8037d72ec034ec029c2fcbde0af65f7d57a19d61224b"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/speaking/real-wifi-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 43008,
+          "sha256": "d9d126ee20ffa6cbad8c978dddcb196d1fa57e68d6c60f58e83ec23be3341d5a"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/speaking/real-wifi-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 17738,
+          "sha256": "85e565c8b5f4b9545a8c3c8435c8415d3ae353fd637a415a7e4478199ad97a7a"
+        }
+      },
+      "alt": {
+        "de": "Zwei Erwachsene prüfen Laptop und WLAN-Router",
+        "tr": "Bilgisayarı ve Wi-Fi cihazını kontrol eden iki yetişkin",
+        "en": "Two adults checking a laptop and Wi-Fi router"
+      }
+    },
+    {
+      "id": "real-priorities",
+      "group": "speaking",
+      "titleDe": "Prioritäten klären",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/speaking/real-priorities-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 116802,
+          "sha256": "89978b885043f1e5a30653e71424ffb6c3efb5b348f12348441de30a1aa652e2"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/speaking/real-priorities-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 46076,
+          "sha256": "e5b96723ab016c629cc13bf1248748a2fa32dd3a4015c2669d373a581e7bf3df"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/speaking/real-priorities-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 18756,
+          "sha256": "b9249da99f3e773e9c75ad5e8701f3f0d79ca33eca8fb424e91e8c55a7c33bde"
+        }
+      },
+      "alt": {
+        "de": "Arbeitskarten und Uhr an der Hotelrezeption",
+        "tr": "Otel resepsiyonunda görev kartları ve saat",
+        "en": "Task cards and clock at hotel reception"
+      }
+    },
+    {
+      "id": "real-housing",
+      "group": "speaking",
+      "titleDe": "Wohnmöglichkeiten vergleichen",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/speaking/real-housing-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 100820,
+          "sha256": "3eded805bd7c1c2494101ef91cc2193e81df07db088dc33d5fbb96c949fc2e29"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/speaking/real-housing-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 34902,
+          "sha256": "15c552a41a2ce3560ef98d0fbfed5fd3326b341e85f3eb11bd69feb96356f796"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/speaking/real-housing-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 14752,
+          "sha256": "670aefab9373a9437000a89f110f226acd94e3f40d372b555374bf533d746a26"
+        }
+      },
+      "alt": {
+        "de": "Zwei Erwachsene besichtigen eine Wohnung",
+        "tr": "Ev ziyareti yapan iki yetişkin",
+        "en": "Two adults viewing an apartment"
+      }
+    },
+    {
+      "id": "real-train",
+      "group": "speaking",
+      "titleDe": "Planänderung beim Zug",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/speaking/real-train-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 91214,
+          "sha256": "ab316a2bfc708fa5e6e4a75f318f4ea029b1c8651d67e4458dbedb438368f8ab"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/speaking/real-train-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 32644,
+          "sha256": "984def4ae314bece22f704e248c8836aac1d45cc2006ec20f1650adc6490e2a6"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/speaking/real-train-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 14570,
+          "sha256": "5d80ec00669c66e9f7aad74be84b25bc79ad7c7df0d0f497dd34655bb6d958f7"
+        }
+      },
+      "alt": {
+        "de": "Ein Reisender prüft sein Telefon am Bahnsteig",
+        "tr": "Peronda telefonunu kontrol eden yolcu",
+        "en": "Traveler checking his phone on a railway platform"
+      }
+    },
+    {
+      "id": "real-nature",
+      "group": "speaking",
+      "titleDe": "Von einer Wanderung erzählen",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/speaking/real-nature-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 169238,
+          "sha256": "78c37cc5309801155f2b01779b0f424f78510f520be2d86c61a4a2af779ab4dd"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/speaking/real-nature-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 80936,
+          "sha256": "9f613e59d4a90f8e310111b6a491ba23ad1c1501c4141d07b267d17df6dbef65"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/speaking/real-nature-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 33520,
+          "sha256": "362063f2b369f2ba711b89a600804ba133b704350cca1acedfdd508956108df0"
+        }
+      },
+      "alt": {
+        "de": "Zwei Erwachsene beobachten Pflanzen im Wald",
+        "tr": "Ormanda bitkileri inceleyen iki yetişkin",
+        "en": "Two adults observing plants in a forest"
+      }
+    },
+    {
+      "id": "real-ai",
+      "group": "speaking",
+      "titleDe": "KI im Hotel abwägen",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/speaking/real-ai-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 143824,
+          "sha256": "3dea67881606752e5ec2782089767a48533915efa4eb70b9a7b270446edb6d8a"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/speaking/real-ai-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 55854,
+          "sha256": "3f2bc1bfca1d405ef437198f8354cc0e7e06bdad06683ecd723bfe78771ea136"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/speaking/real-ai-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 22514,
+          "sha256": "e8385c0a2153e9f95d2adae3a0584592c05207a03365b2009be20fd8b2291de7"
+        }
+      },
+      "alt": {
+        "de": "Laptop und Notizbuch an der Hotelrezeption",
+        "tr": "Otel resepsiyonunda bilgisayar ve not defteri",
+        "en": "Laptop and notebook at hotel reception"
+      }
+    },
+    {
+      "id": "real-repair",
+      "group": "speaking",
+      "titleDe": "Nachfragen und bestätigen",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/speaking/real-repair-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 112174,
+          "sha256": "6a123b93cd33b38ba61cb6a78d7805fd2c1f15a56016738d90b41e77267096ad"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/speaking/real-repair-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 44488,
+          "sha256": "5269de7598e4295a8cff99ec3fd3a3efe2ed1e9ed07f86f17f83e1adca941682"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/speaking/real-repair-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 19878,
+          "sha256": "0aab10452432a7d098105510c7942cea91cbda691f0658d1bf4358ce5c3e7cdd"
+        }
+      },
+      "alt": {
+        "de": "Kollegen klären eine Aufgabe anhand einer Checkliste",
+        "tr": "Kontrol listesiyle bir görevi netleştiren meslektaşlar",
+        "en": "Colleagues clarifying a task using a checklist"
+      }
+    },
+    {
+      "id": "wort-zeit",
+      "group": "words",
+      "titleDe": "die Zeit",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-zeit-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 104852,
+          "sha256": "4b8091c52910c13f8be6298ef376ef42ab3c8bc0211166f65403eacf9c0b9e0d"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-zeit-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 43404,
+          "sha256": "fcb98da1cc4ef6f11f0f2b32a1c42ed1503732f8001e405ce6af6ca27842270d"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-zeit-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 17182,
+          "sha256": "6e4cc03bd5f320edca02f38233244202a9fb1e27611f97adaed77866711412df"
+        }
+      },
+      "alt": {
+        "de": "Uhr und Sanduhr als Bild für die Zeit",
+        "tr": "Zamanı temsil eden saat ve kum saati",
+        "en": "Clock and hourglass representing time"
+      }
+    },
+    {
+      "id": "wort-liebe",
+      "group": "words",
+      "titleDe": "die Liebe",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-liebe-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 158196,
+          "sha256": "8118e8ffa00c1153eccd48b8de572c147db7736f6ab3230fb80b382d1b110329"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-liebe-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 57922,
+          "sha256": "ac201558e1f1d27fae8e99a5ce4b5d69c307b93f78a6c080a8b7a5a04d28a7e2"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-liebe-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 23082,
+          "sha256": "231f178cfc716bf773e52664b9b7ca5a3acf2c870955070b95801ffb82400574"
+        }
+      },
+      "alt": {
+        "de": "Ein Paar sitzt vertraut auf einer Parkbank",
+        "tr": "Park bankında yakın oturan çift",
+        "en": "Couple sitting affectionately on a park bench"
+      }
+    },
+    {
+      "id": "wort-hoffnung",
+      "group": "words",
+      "titleDe": "die Hoffnung",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-hoffnung-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 95128,
+          "sha256": "c71c3bfda9d33e8f4b5c9d69fdbcf5d73a6ad994348a7738ffdf643b7a2d6902"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-hoffnung-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 38556,
+          "sha256": "0ad450768730fa28f5f7987777e7426ec5179ad19a4e8ae6ad15bb4f3569f24e"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-hoffnung-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 16382,
+          "sha256": "faec2e8fb1f904d107b6bb563176fda158912007cf6948ff6fa1e0e7cbbdf126"
+        }
+      },
+      "alt": {
+        "de": "Ein Keimling im Morgenlicht als Bild für Hoffnung",
+        "tr": "Umudu temsil eden sabah ışığındaki filiz",
+        "en": "Seedling in morning light representing hope"
+      }
+    },
+    {
+      "id": "wort-freiheit",
+      "group": "words",
+      "titleDe": "die Freiheit",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-freiheit-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 146680,
+          "sha256": "6a853f2b8787ac9783a1227d480d16589340c7f46bdfee500026373138122b4f"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-freiheit-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 55670,
+          "sha256": "a8845a62cec14d4e8eebba823c185038a41b9718485d3103ff0c30f685277dc3"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-freiheit-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 25458,
+          "sha256": "f90b7baf6a4363fa6a239530fc1e0f32d62e2e25170f220316c423aa8ec066cb"
+        }
+      },
+      "alt": {
+        "de": "Offene Balkontür als Bild für Freiheit",
+        "tr": "Özgürlüğü temsil eden açık balkon kapısı",
+        "en": "Open balcony door representing freedom"
+      }
+    },
+    {
+      "id": "wort-mut",
+      "group": "words",
+      "titleDe": "der Mut",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-mut-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 180356,
+          "sha256": "5139390aca3c106a6a22d0833d8ff1d9047a892d9fc5c6158a72afa68f110153"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-mut-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 95434,
+          "sha256": "04ccf7d1876cdbda78c321d0394bdc37194c0968632035e5c19a75f5f8ddd243"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-mut-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 36036,
+          "sha256": "4cb6bda5aa7670b8e2a1058ad680b7865975cacc40ef71ed3c3924e045b44000"
+        }
+      },
+      "alt": {
+        "de": "Eine sichere kleine Brücke als Bild für Mut",
+        "tr": "Cesareti temsil eden güvenli küçük köprü",
+        "en": "Safe small bridge representing courage"
+      }
+    },
+    {
+      "id": "wort-ruhe",
+      "group": "words",
+      "titleDe": "die Ruhe",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-ruhe-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 173602,
+          "sha256": "345ddc7c739d1ca3aa16535d5802aac3e7e2d617294b31de274079d536f3fd4a"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-ruhe-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 58794,
+          "sha256": "2bd47e3ce73a7c151e65ec79ed7ccd5883f760a2bf72c860645adf6d57177be6"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-ruhe-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 19438,
+          "sha256": "83db3be00507a18e38540a884b2a327a9ece83a19484b73ea298e0bf5544f45c"
+        }
+      },
+      "alt": {
+        "de": "Stiller See mit Bank als Bild für Ruhe",
+        "tr": "Sakinliği temsil eden durgun göl ve bank",
+        "en": "Still lake and bench representing calm"
+      }
+    },
+    {
+      "id": "wort-zukunft",
+      "group": "words",
+      "titleDe": "die Zukunft",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": true,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-zukunft-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 140252,
+          "sha256": "2f9fe1cc0ab21d158d5048ca7b1d93c2f5227f8d1166f1a7c0936560a9320839"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-zukunft-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 52368,
+          "sha256": "629d3d522d5682894b81a485ade03dec3ea53274242c8e880333de713d407bff"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-zukunft-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 21796,
+          "sha256": "352c500c8404428355f5060a720dd9c0d954e869bf62f26016db9e0678349efd"
+        }
+      },
+      "alt": {
+        "de": "Künstlich gealtertes Paar blickt von einem Balkon in die Zukunft",
+        "tr": "Geleceğe bakan, yapay zekâyla yaşlandırılmış çift",
+        "en": "AI-aged couple looking toward the future from a balcony"
+      }
+    },
+    {
+      "id": "wort-erinnerung",
+      "group": "words",
+      "titleDe": "die Erinnerung",
+      "usesReferencePeople": true,
+      "syntheticAgeProgression": true,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-erinnerung-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 123508,
+          "sha256": "8407cbd685782e4ebfcaabbd17641a302a21a7035643f570d4718d1dfefd96f9"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-erinnerung-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 47882,
+          "sha256": "4a3f6211ac1847dcb8fa97929bdb277c4a9a949112c5c5b34d2c202958d7c590"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-erinnerung-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 20596,
+          "sha256": "2a46d807384cb583dabfcfbc532f8473ebd60fcb3329825c67166e5d15514e09"
+        }
+      },
+      "alt": {
+        "de": "Künstlich gealtertes Paar betrachtet ein Erinnerungsalbum",
+        "tr": "Hatıra albümüne bakan, yapay zekâyla yaşlandırılmış çift",
+        "en": "AI-aged couple looking through a memory album"
+      }
+    },
+    {
+      "id": "wort-glueck",
+      "group": "words",
+      "titleDe": "das Glück",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-glueck-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 192552,
+          "sha256": "741b014befaa5e95887cd31fa7c06c7b1949a8863da8ffe8fd1f0651d7e3f699"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-glueck-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 104032,
+          "sha256": "734976f148d2f9a22ff5d73f6e6e06dfdcf3f8f7f733d62a5b1bc0f7b5cff58d"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-glueck-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 40030,
+          "sha256": "e1e203ea0363b451652484637d967bddba263cdd7a81422b91464d3916e38b6e"
+        }
+      },
+      "alt": {
+        "de": "Sonnenlicht nach Regen als Bild für Glück",
+        "tr": "Mutluluğu temsil eden yağmur sonrası güneş ışığı",
+        "en": "Sunlight after rain representing happiness"
+      }
+    },
+    {
+      "id": "wort-traum",
+      "group": "words",
+      "titleDe": "der Traum",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-traum-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 71170,
+          "sha256": "be97f84a8b9642c73dac4f7f121e1d8637e9a50aebaac99c39cf76217e0db01a"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-traum-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 30136,
+          "sha256": "49e8bd532295a19be08e84c9a49e8bf429dfce7674f87c74429b35ab90fa8b08"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-traum-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 13792,
+          "sha256": "4e8310653a6fcd945ed940c75d2381d6bd91a7f2fd6abfe4d5193120947076b8"
+        }
+      },
+      "alt": {
+        "de": "Papierboot unter dem Abendhimmel als Bild für einen Traum",
+        "tr": "Hayali temsil eden akşam göğü altındaki kâğıt tekne",
+        "en": "Paper boat beneath the evening sky representing a dream"
+      }
+    },
+    {
+      "id": "wort-dankbarkeit",
+      "group": "words",
+      "titleDe": "die Dankbarkeit",
+      "usesReferencePeople": false,
+      "syntheticAgeProgression": false,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "variants": {
+        "hero": {
+          "src": "/images/generated-2026-10/words/wort-dankbarkeit-hero.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 89230,
+          "sha256": "3eaf0ec008e21769e949add1db0826df64770a2a78934528a2fa55d1846be95e"
+        },
+        "card": {
+          "src": "/images/generated-2026-10/words/wort-dankbarkeit-card.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 34888,
+          "sha256": "300a0deb7b743c8696a168d5057851be68abeafdca1914b4d0ba287fa05d550e"
+        },
+        "thumb": {
+          "src": "/images/generated-2026-10/words/wort-dankbarkeit-thumb.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 15006,
+          "sha256": "dedc7d2f6657dab28b3884fc525384cbc378d3e9f3e75c11e2cf21360b3e8d16"
+        }
+      },
+      "alt": {
+        "de": "Hände schenken eine Blume als Bild für Dankbarkeit",
+        "tr": "Minnettarlığı temsil eden çiçek hediye eden eller",
+        "en": "Hands giving a flower representing gratitude"
+      }
+    }
+  ]
+}
