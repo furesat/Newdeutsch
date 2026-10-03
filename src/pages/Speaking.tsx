@@ -13,7 +13,8 @@ import { ReflexSession } from '@/features/speaking/Reflex';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from '@/features/speaking/drills';
 import { SessionPlayer } from '@/features/speaking/SessionPlayer';
 import { AiAccessCard } from '@/features/speaking/AiAccessCard';
-import { SpeakerEarSession } from '@/features/speaking/SpeakerEar';
+import { SpeakerEarSession, SpeakerEarSetup } from '@/features/speaking/SpeakerEar';
+import type { EarOptions } from '@/lib/earTrainer';
 import { LabPrivacyCard } from '@/features/speaking/LabPrivacyCard';
 import { LobbyNoiseSession } from '@/features/speaking/LobbyNoise';
 import { InterruptSession } from '@/features/speaking/Interrupt';
@@ -56,7 +57,11 @@ export default function Speaking() {
   const { t, lang } = useT();
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const weekAttempts = useLiveQuery(() => getAttemptsSince(startOfDayAgo(6)), [activeProfileId], []);
-  const back = () => setMode('home');
+  const [earRun, setEarRun] = useState<{ opts: EarOptions; count: number } | null>(null);
+  const back = () => {
+    setEarRun(null);
+    setMode('home');
+  };
 
   async function startSession(minutes: SessionMinutes) {
     setPlanning(true);
@@ -99,7 +104,19 @@ export default function Speaking() {
   if (mode === 'blitz') return <BlitzSession onBack={back} />;
   if (mode === 'dialect') return <DialectList onBack={back} />;
   if (mode === 'speakers')
-    return <SpeakerEarSession header={<SubHeader title={t('lab.ear')} onBack={back} />} onDone={saveAndBack} />;
+    return earRun ? (
+      <SpeakerEarSession
+        header={<SubHeader title={t('lab.ear')} onBack={back} />}
+        options={earRun.opts}
+        count={earRun.count}
+        onDone={(r) => {
+          setEarRun(null);
+          saveAndBack(r);
+        }}
+      />
+    ) : (
+      <SpeakerEarSetup header={<SubHeader title={t('lab.ear')} onBack={back} />} onStart={(opts, count) => setEarRun({ opts, count })} />
+    );
 
   const modules: { mode: Mode; icon: typeof Phone; title: string; desc: string; tint: string }[] = [
     { mode: 'live', icon: Phone, title: 'Gespräch Live', desc: copy.liveDesc[lang], tint: '#6CC4B8' },

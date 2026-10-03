@@ -28,6 +28,9 @@ export interface LabAttempt {
   selfRating?: 'again' | 'hard' | 'good' | 'easy';
   /** Anlama görevlerinde ilk cevap doğru mu. */
   correct?: boolean;
+  /** Konuşmacı kulağı: ilk dinlenen sesin aksanı ve görev türü (uyarlanan zorluk için). */
+  accent?: 'de-AT' | 'de-DE' | 'de-CH';
+  earTask?: 'meaning' | 'detail' | 'accent';
 }
 
 /** Cihazda saklanan konuşma kaydı (buluta/yedeğe gitmez; 30 gün / 200 MB sınırı). */
