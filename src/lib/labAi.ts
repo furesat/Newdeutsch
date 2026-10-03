@@ -1,5 +1,6 @@
 // İstemci: Speaking Lab AI uç noktaları. Anahtar istemcide yok; erişim HttpOnly çerezle.
 import { validateFeedback, type ErrorTag, type FeedbackTask, type LabFeedback } from './labFeedback';
+import { resetAzureAvailability } from './azureSpeech';
 import { getLang, translate, type MessageKey } from '@/i18n';
 import { validateReplay, type ReplaySuggestion } from './labReplay';
 
@@ -77,7 +78,10 @@ export async function submitAccessCode(code: string): Promise<'ok' | 'wrong' | '
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code }),
     });
-    if (r.ok) return 'ok';
+    if (r.ok) {
+      resetAzureAvailability();
+      return 'ok';
+    }
     return r.status === 401 ? 'wrong' : 'failed';
   } catch {
     return 'failed';

@@ -17,12 +17,19 @@ export function azureTtsUrl(text: string, accent: 'de-AT' | 'de-DE', rate = 1): 
   return `/api/tts?${params.toString()}`;
 }
 
-// Azure'un kullanılabilirliği: null = bilinmiyor, true/false = denendi.
-let _available: boolean | null = null;
+// Azure başarısız olursa kısa bir süre denenmez (her kelimede boşuna istek atılmasın), sonra yeniden denenir.
+// Eskiden tek bir hata (ör. erişim kodu girilmeden 401) oturum boyunca doğal sesi kapatıyordu.
+const RETRY_AFTER_MS = 30_000;
+let _unavailableUntil = 0;
 let _current: HTMLAudioElement | null = null;
 
-export function azureKnownUnavailable(): boolean {
-  return _available === false;
+export function azureKnownUnavailable(now: number = Date.now()): boolean {
+  return now < _unavailableUntil;
+}
+
+/** Erişim kodu girildiğinde vb. hemen yeniden denensin. */
+export function resetAzureAvailability(): void {
+  _unavailableUntil = 0;
 }
 
 export function stopAzure(): void {
@@ -50,7 +57,7 @@ export function speakAzure(
     let started = false;
     audio.onplaying = () => {
       started = true;
-      _available = true;
+      _unavailableUntil = 0;
       resolve();
     };
     audio.onended = () => {
@@ -58,12 +65,12 @@ export function speakAzure(
       opts.onEnd?.();
     };
     audio.onerror = () => {
-      _available = false;
+      _unavailableUntil = Date.now() + RETRY_AFTER_MS;
       if (_current === audio) _current = null;
       if (!started) reject(new Error('azure-failed'));
     };
+    // play() reddi genelde tarayıcının otomatik oynatma kuralıdır, Azure hatası değil: işaretleme.
     audio.play().catch(() => {
-      _available = false;
       if (!started) reject(new Error('azure-blocked'));
     });
   });
