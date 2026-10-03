@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { RoundBars } from '@/components/ui/LineArt';
 import { Mic, MicOff, Square } from 'lucide-react';
-import { AUDIENCE_LABELS, EXPLAIN_TASKS, SPEAKING_CHUNKS, type ExplainTask } from '@/content/speaking';
+import { EXPLAIN_TASKS, SPEAKING_CHUNKS, type ExplainTask } from '@/content/speaking';
 import { addAttempt, addRecording } from '@/lib/db';
 import { explainScore, type FluencyMetrics } from '@/lib/fluency';
 import type { BlockResult } from '@/lib/labPlanner';
@@ -16,6 +16,7 @@ import { useTimedRecording, type TimedResult } from './useTimedRecording';
 import { AiFeedback } from './AiFeedback';
 import { PRACTICE_COPY as copy } from '@/content/speaking/practiceCopy';
 import { TransferMission } from './TransferMission';
+import { formatPct, getLang, useT, type MessageKey } from '@/i18n';
 
 export const EXPLAIN_ROUNDS_S = [120, 90, 60];
 
@@ -32,7 +33,7 @@ interface RoundResult {
 
 const CHUNK_BY_ID = new Map(SPEAKING_CHUNKS.map((c) => [c.id, c]));
 
-const pct = (v: number) => `%${Math.round(v * 100)}`;
+const pct = (v: number) => formatPct(Math.round(v * 100), getLang());
 
 export function ExplainSession({
   header,
@@ -45,6 +46,8 @@ export function ExplainSession({
   onDone?: (r: BlockResult) => void;
   practiceMode?: 'calm' | 'timed';
 }) {
+  const { t: tt, lang, locale } = useT();
+  const aud = (a: string) => tt(`aud.${a}` as MessageKey);
   const calm = practiceMode === 'calm';
   const rounds = calm ? [120, 120] : EXPLAIN_ROUNDS_S;
   const markActive = useStore((s) => s.markActiveToday);
@@ -170,7 +173,7 @@ export function ExplainSession({
       <div className="space-y-3 px-4 pb-8 pt-2">
         {header}
         <p className="text-sm text-muted">
-          {calm ? copy.choose.tr : copy.timedChoice.tr}
+          {calm ? copy.choose[lang] : copy.timedChoice[lang]}
         </p>
         <ul className="space-y-2">
           {EXPLAIN_TASKS.filter((t) => !calm || t.transfer).map((t) => (
@@ -185,7 +188,7 @@ export function ExplainSession({
               >
                 <Card className="space-y-1 transition-transform hover:-translate-y-0.5">
                   <p className="font-bold">{t.title}</p>
-                  <p className="text-xs text-muted">{AUDIENCE_LABELS[t.audience]}</p>
+                  <p className="text-xs text-muted">{aud(t.audience)}</p>
                 </Card>
               </button>
             </li>
@@ -200,59 +203,59 @@ export function ExplainSession({
       <div className="space-y-4 px-4 pb-8 pt-2">
         {header}
         <Card className="space-y-3">
-          <p className="text-lg font-extrabold">{calm ? copy.summary.tr : `${task.title}: 3 tur karşılaştırması`}</p>
-          {calm && <p className="text-sm">{copy.reflection.tr}</p>}
+          <p className="text-lg font-extrabold">{calm ? copy.summary[lang] : tt('exp.compare', { t: task.title })}</p>
+          {calm && <p className="text-sm">{copy.reflection[lang]}</p>}
           {!calm && results.some((r) => r.metrics) && (
             <RoundBars
-              caption="Konuşma oranı: sürenin ne kadarında konuştun (yüksek = daha akıcı)"
+              caption={tt('exp.ratioCaption')}
               items={results.map((r) => ({
-                label: `${r.limitS} sn`,
+                label: tt('unit.sec', { n: r.limitS }),
                 value: r.metrics ? r.metrics.phonationRatio : null,
                 text: r.metrics ? pct(r.metrics.phonationRatio) : '—',
               }))}
             />
           )}
           <details open={calm ? undefined : true}>
-          <summary className="cursor-pointer text-sm font-semibold">{copy.details.tr}</summary>
+          <summary className="cursor-pointer text-sm font-semibold">{copy.details[lang]}</summary>
           <div className="overflow-x-auto pt-2">
             <table className="w-full text-left text-sm">
-              <caption className="sr-only">Tur bazında akıcılık metrikleri</caption>
+              <caption className="sr-only">{tt('exp.metricsCaption')}</caption>
               <thead className="text-xs text-muted">
                 <tr>
-                  <th scope="col" className="py-1 pr-2">Ölçü</th>
+                  <th scope="col" className="py-1 pr-2">{tt('exp.measure')}</th>
                   {results.map((r, i) => (
                     <th key={i} scope="col" className="py-1 pr-2">
-                      {calm ? `${i + 1}. ${copy.round.tr}` : `${r.limitS} sn`}
+                      {calm ? `${i + 1}. ${copy.round[lang]}` : tt('unit.sec', { n: r.limitS })}
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody className="tabular-nums">
-                <Row label="Konuşma süresi" values={results.map((r) => (r.metrics ? formatSeconds(r.metrics.spanMs) : '—'))} />
-                <Row label="Konuşma oranı" values={results.map((r) => (r.metrics ? pct(r.metrics.phonationRatio) : '—'))} />
+                <Row label={tt('exp.span')} values={results.map((r) => (r.metrics ? formatSeconds(r.metrics.spanMs) : '—'))} />
+                <Row label={tt('exp.ratio')} values={results.map((r) => (r.metrics ? pct(r.metrics.phonationRatio) : '—'))} />
                 <Row
-                  label="Duraksama / dk"
-                  values={results.map((r) => (r.metrics ? r.metrics.pausesPerMin.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) : '—'))}
+                  label={tt('exp.pauses')}
+                  values={results.map((r) => (r.metrics ? r.metrics.pausesPerMin.toLocaleString(locale, { maximumFractionDigits: 1 }) : '—'))}
                 />
-                <Row label="Ort. kesintisiz akış" values={results.map((r) => (r.metrics ? formatSeconds(r.metrics.meanRunMs) : '—'))} />
-                <Row label="En uzun sessizlik" values={results.map((r) => (r.metrics ? formatSeconds(r.metrics.longestPauseMs) : '—'))} />
+                <Row label={tt('exp.run')} values={results.map((r) => (r.metrics ? formatSeconds(r.metrics.meanRunMs) : '—'))} />
+                <Row label={tt('exp.longest')} values={results.map((r) => (r.metrics ? formatSeconds(r.metrics.longestPauseMs) : '—'))} />
                 <Row
-                  label="Kapsanan nokta"
+                  label={tt('exp.covered')}
                   values={results.map((r) => `${r.covered.filter(Boolean).length}/${r.covered.length}`)}
                 />
               </tbody>
             </table>
           </div>
-          <p className="pt-2 text-sm text-muted">{copy.measures.tr}</p>
+          <p className="pt-2 text-sm text-muted">{copy.measures[lang]}</p>
           </details>
           {task.transfer && <TransferMission taskId={task.id} />}
           {onDone ? (
             <Button full onClick={done}>
-              Devam
+              {tt('ex.continue')}
             </Button>
           ) : (
             <Button full onClick={restart}>
-              Yeni olay
+              {tt('exp.newTask')}
             </Button>
           )}
         </Card>
@@ -268,21 +271,21 @@ export function ExplainSession({
       <ProgressBar value={(round / rounds.length) * 100} className="mb-4" />
       {rec.micError && (
         <p className="mb-3 flex items-center gap-2 text-xs text-muted">
-          <MicOff size={14} /> Mikrofona erişilemedi; süre tutulur ama ölçüm ve kayıt yapılamaz.
+          <MicOff size={14} /> {tt('exp.micErr')}
         </p>
       )}
 
       <Card className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-          Tur {round + 1} / {rounds.length} · {calm ? copy.title.tr : `${limitS} sn`} · {AUDIENCE_LABELS[task.audience]}
+          {tt('exp.round', { a: round + 1, b: rounds.length })} · {calm ? copy.title[lang] : tt('unit.sec', { n: limitS })} · {aud(task.audience)}
         </p>
         <p className="text-lg font-bold">{task.title}</p>
         <p className="text-sm">{task.situation}</p>
-        {calm && <p className="text-sm text-muted">{copy.goal.tr}</p>}
+        {calm && <p className="text-sm text-muted">{copy.goal[lang]}</p>}
         {phase === 'ready' && rec.status !== 'recording' && (
           <>
-            {calm && <p className="text-sm text-primary">{copy.prepare.tr}</p>}
-            <p className="pt-1 text-xs font-semibold text-muted">Anlatman gerekenler</p>
+            {calm && <p className="text-sm text-primary">{copy.prepare[lang]}</p>}
+            <p className="pt-1 text-xs font-semibold text-muted">{tt('exp.points')}</p>
             <ul className="list-disc space-y-0.5 pl-5 text-sm">
               {task.points.map((p) => (
                 <li key={p}>{p}</li>
@@ -290,7 +293,7 @@ export function ExplainSession({
             </ul>
             {round === 0 || calm ? (
               <>
-                <p className="pt-1 text-xs font-semibold text-muted">{calm ? copy.frames.tr : 'Yardımcı çerçeveler (sadece ilk tur)'}</p>
+                <p className="pt-1 text-xs font-semibold text-muted">{calm ? copy.frames[lang] : tt('exp.framesFirst')}</p>
                 <ul className="space-y-0.5 text-sm" lang="de">
                   {task.frameIds.map((id) => {
                     const c = CHUNK_BY_ID.get(id);
@@ -299,7 +302,7 @@ export function ExplainSession({
                 </ul>
               </>
             ) : (
-              <p className="text-xs text-muted">Bu tur çerçeve yok: aynı anlamı daha kısa ve düzenli anlat.</p>
+              <p className="text-xs text-muted">{tt('exp.noFrames')}</p>
             )}
           </>
         )}
@@ -307,13 +310,13 @@ export function ExplainSession({
 
       {recording && (
         <Card className="mt-4 space-y-2 text-center">
-          {calm ? <p className="text-base">{copy.speaking.tr}</p> : <p className="text-4xl font-black tabular-nums text-primary" aria-live="off">
+          {calm ? <p className="text-base">{copy.speaking[lang]}</p> : <p className="text-4xl font-black tabular-nums text-primary" aria-live="off">
             {Math.max(0, Math.ceil(limitS - elapsed / 1000))}
           </p>}
-          {calm && <p className="text-sm text-muted">{copy.cap.tr}</p>}
+          {calm && <p className="text-sm text-muted">{copy.cap[lang]}</p>}
           {!calm &&
           <p className={cn('text-sm font-semibold', rec.voicedNow ? 'text-teal' : 'text-muted')}>
-            {rec.hasMic ? (rec.voicedNow ? '● konuşuyorsun' : '○ sessiz') : 'Süre tutuluyor'}
+            {rec.hasMic ? (rec.voicedNow ? tt('exp.speakingNow') : tt('exp.silent')) : tt('exp.timing')}
           </p>}
         </Card>
       )}
@@ -323,33 +326,33 @@ export function ExplainSession({
           {!calm && (last.metrics ? (
             <ul className="grid grid-cols-2 gap-2 text-sm tabular-nums">
               <li>
-                <span className="block text-xs text-muted">Konuşma oranı</span>
+                <span className="block text-xs text-muted">{tt('exp.ratio')}</span>
                 {pct(last.metrics.phonationRatio)}
               </li>
               <li>
-                <span className="block text-xs text-muted">Duraksama / dk</span>
-                {last.metrics.pausesPerMin.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}
+                <span className="block text-xs text-muted">{tt('exp.pauses')}</span>
+                {last.metrics.pausesPerMin.toLocaleString(locale, { maximumFractionDigits: 1 })}
               </li>
               <li>
-                <span className="block text-xs text-muted">Ort. kesintisiz akış</span>
+                <span className="block text-xs text-muted">{tt('exp.run')}</span>
                 {formatSeconds(last.metrics.meanRunMs)}
               </li>
               <li>
-                <span className="block text-xs text-muted">En uzun sessizlik</span>
+                <span className="block text-xs text-muted">{tt('exp.longest')}</span>
                 {formatSeconds(last.metrics.longestPauseMs)}
               </li>
             </ul>
           ) : (
-            <p className="text-sm text-muted">Bu turda ölçüm yapılamadı.</p>
+            <p className="text-sm text-muted">{tt('exp.noMetrics')}</p>
           ))}
           {last.audioUrl && (
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-muted">Kendini dinle</p>
+              <p className="text-xs font-semibold text-muted">{tt('exp.listenSelf')}</p>
               <audio controls src={last.audioUrl} className="w-full" />
             </div>
           )}
           <fieldset className="space-y-1">
-            <legend className="text-xs font-semibold text-muted">Hangi noktaları anlattın?</legend>
+            <legend className="text-xs font-semibold text-muted">{tt('exp.whichPoints')}</legend>
             {task.points.map((p, i) => (
               <label key={p} className="flex items-start gap-2 text-sm">
                 <input type="checkbox" className="mt-1" checked={!!last.covered[i]} onChange={() => toggleCovered(i)} />
@@ -369,25 +372,25 @@ export function ExplainSession({
       )}
 
       <div className="mt-auto pb-6 pt-5">
-        {calm && phase === 'ready' && <p className="mb-3 text-sm text-muted">{copy.cap.tr}</p>}
+        {calm && phase === 'ready' && <p className="mb-3 text-sm text-muted">{copy.cap[lang]}</p>}
         {rec.status === 'calibrating' ? (
           <Button full size="lg" disabled>
-            Hazırlan…
+            {tt('rfx.ready')}
           </Button>
         ) : recording ? (
           <Button full size="lg" variant="secondary" onClick={() => void stopRound()}>
-            <Square size={16} className="mr-2" /> Bitirdim
+            <Square size={16} className="mr-2" /> {tt('rfx.doneBtn')}
           </Button>
         ) : phase === 'ready' ? (
           <Button full size="lg" onClick={() => void startRound()}>
-            <Mic size={18} className="mr-2" /> Kaydı başlat ({limitS} sn)
+            <Mic size={18} className="mr-2" /> {tt('exp.record', { n: limitS })}
           </Button>
         ) : phase === 'result' ? (
           <Button full size="lg" onClick={() => finishRound()}>
-            {round + 1 >= rounds.length ? (calm ? copy.finish.tr : 'Karşılaştırmayı gör') : (calm ? copy.retry.tr : `Sonraki tur (${rounds[round + 1]} sn)`)}
+            {round + 1 >= rounds.length ? (calm ? copy.finish[lang] : tt('exp.seeCompare')) : (calm ? copy.retry[lang] : tt('exp.nextRound', { n: rounds[round + 1] }))}
           </Button>
         ) : null}
-        {calm && phase === 'result' && round + 1 < rounds.length && <Button full variant="ghost" className="mt-2" onClick={() => finishRound(true)}>{copy.finish.tr}</Button>}
+        {calm && phase === 'result' && round + 1 < rounds.length && <Button full variant="ghost" className="mt-2" onClick={() => finishRound(true)}>{copy.finish[lang]}</Button>}
       </div>
     </div>
   );
