@@ -2,16 +2,14 @@ st: stable
 phase: split
 last: "i18n phase 3b (all features/speaking chrome, AI error texts, error tags, roles, audiences)"
 chg:
-- f: src/i18n/*
+- f: public/images/generated-2026-10/
   a: add
-  n: typed tr/de/en dictionaries, useT, formatPct, ?lang param
-- f: src/components/Layout.tsx, src/features/native/*, src/pages/{More,Music,Dashboard,Settings}.tsx, src/features/music/{NowPlaying,MiniPlayer}.tsx
-  a: edit
-  n: strings → t()
+  n: "C1 14 topics, realLife 8 exact IDs, words 11; manifest with DE/TR/EN alt, dimensions, hashes; prompts, README, preview"
+- f: AGENTS.md
+  a: docs
+  n: "asset pack usage and verification"
 vfy:
-- c: "npm test"
-  r: pass (265)
-- c: "npm run lint"
+- c: "WebP decoding, dimensions, SHA-256, sizes and visual crop review"
   r: pass
 - c: "npm run build"
   r: pass

@@ -107,6 +107,21 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-03 — New C1, real-life speaking and word image pack
+
+chg:
+- f: public/images/generated-2026-10/
+  a: add
+  n: 33 generated scenes × hero/card/thumb WebP (99 files, 6.03 MB); 14 verified C1 topics, 8 exact real-life scenario IDs, 11 missing large abstract-word scenes; user-approved face references and 2 synthetic elderly scenes; manifest with DE/TR/EN alt, sizes and hashes, prompt set and preview. Asset delivery only, not wired into UI.
+vfy:
+- c: WebP decoding, dimensions, file sizes, SHA-256 and visual crop inspection
+  r: pass
+- c: npm test / npm run lint / npm run build
+  r: skip (static assets and docs only; source checkout and dependencies not materialized)
+- c: robots.txt / sitemap.xml inspection
+  r: pass (no route changes; no new sitemap entries)
+
+
 Log **only** meaningful changes: architecture · db · auth/security · deploy · SEO/sitemap · major feature · major refactor · AI protocol. Skip tiny fixes.
 
 ```md
@@ -1675,4 +1690,5 @@ Never finish without checking and reporting:
 * build/test/lint/typecheck possibility
 * project stability
 * next phase
+
 
