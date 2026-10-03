@@ -1,9 +1,9 @@
 // Uygulama genelinde küçük çalar: şarkı sayfası dışındayken görünür; dokununca "Şimdi Çalıyor" açılır.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useT } from '@/i18n';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Pause, Play, SkipBack, SkipForward, X } from 'lucide-react';
+import { ChevronLeft, Pause, Play, SkipBack, SkipForward, X } from 'lucide-react';
 import type { Song } from '@/content/songs';
 import { SongCover } from '@/components/ui/SongCover';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
@@ -44,10 +44,12 @@ function GlobalNowPlaying({ song, onClose }: { song: Song; onClose: () => void }
   );
 }
 
-export function MiniPlayer({ className }: { className?: string }) {
+export function MiniPlayer({ className, compact = false, bubbleClassName, bubbleHidden = false }: { className?: string; compact?: boolean; bubbleClassName?: string; bubbleHidden?: boolean }) {
   const { song, state, controls, close, prev, next } = useMusicPlayer();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => setExpanded(false), [pathname]);
   const { t } = useT();
   // Şarkının kendi sayfasında (kendi çubuğu var) ve hiç çalınmamışken gizli.
   const onOwnPage = song ? pathname === `/music/${song.slug}` : false;
@@ -58,14 +60,42 @@ export function MiniPlayer({ className }: { className?: string }) {
   return (
     <>
       <AnimatePresence>
+        {visible && song && compact && !expanded && !bubbleHidden && (
+          <motion.button
+            key="bubble"
+            type="button"
+            onClick={() => {
+              haptic('light');
+              setExpanded(true);
+            }}
+            initial={{ x: -40, opacity: 0, scale: 0.7 }}
+            animate={{ x: 0, opacity: 1, scale: 1 }}
+            exit={{ x: -40, opacity: 0, scale: 0.7 }}
+            transition={{ type: 'spring', damping: 26, stiffness: 320 }}
+            aria-label={t('player.openFull', { t: song.title })}
+            className={cn('mini-bubble glass fixed left-4 z-40 grid h-16 w-16 place-items-center rounded-full lg:hidden', bubbleClassName)}
+          >
+            <svg viewBox="0 0 64 64" className="absolute inset-0 -rotate-90" aria-hidden>
+              <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="3" />
+              <circle cx="32" cy="32" r="30" fill="none" stroke="url(#mbg)" strokeWidth="3" strokeLinecap="round" strokeDasharray={188.5} strokeDashoffset={188.5 * (1 - pct / 100)} />
+              <defs>
+                <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#E9719A" />
+                  <stop offset="1" stopColor="#7C9CF2" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <SongCover songKey={song.id} title={song.title} coverImage={song.coverImage} spinning={state.playing} className="h-12 w-12 rounded-full" />
+          </motion.button>
+        )}
         {visible && song && (
           <motion.div
             key="mini"
-            initial={{ y: 24, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 24, opacity: 0 }}
+            initial={compact ? { x: -30, opacity: 0 } : { y: 24, opacity: 0 }}
+            animate={{ x: 0, y: 0, opacity: 1 }}
+            exit={compact ? { x: -30, opacity: 0 } : { y: 24, opacity: 0 }}
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-            className={cn('mini-player glass fixed inset-x-3 z-40 overflow-hidden rounded-[22px] lg:left-auto lg:right-6 lg:w-[380px]', className)}
+            className={cn('mini-player glass fixed inset-x-3 z-40 overflow-hidden rounded-[22px] lg:left-auto lg:right-6 lg:w-[380px]', className, compact && !expanded && 'max-lg:hidden')}
           >
             <div className="flex items-center gap-3 p-2 pr-2.5">
               <button type="button" onClick={() => setOpen(true)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={t('player.openFull', { t: song.title })}>
@@ -92,6 +122,11 @@ export function MiniPlayer({ className }: { className?: string }) {
               <button type="button" onClick={() => { haptic('light'); next(); }} aria-label={t('player.next')} className="grid h-10 w-9 place-items-center">
                 <SkipForward size={19} fill="currentColor" aria-hidden />
               </button>
+              {compact && (
+                <button type="button" onClick={() => setExpanded(false)} aria-label={t('player.minimize')} className="grid h-9 w-8 place-items-center rounded-full text-muted lg:hidden">
+                  <ChevronLeft size={18} aria-hidden />
+                </button>
+              )}
               <button type="button" onClick={close} aria-label={t('player.closePlayer')} className="grid h-9 w-9 place-items-center rounded-full text-muted">
                 <X size={18} aria-hidden />
               </button>

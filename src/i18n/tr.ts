@@ -236,6 +236,7 @@ export const tr = {
   "mod.testN": "Modül {n} Testi",
   "prof.addEmail": "E-posta ekle",
   "prof.day": " gün",
+  "player.minimize": "Küçült",
 } as const;
 
 export type MessageKey = keyof typeof tr;

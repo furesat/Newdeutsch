@@ -120,6 +120,18 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-10-03 — Collapsible dock + mini-player bubble
+
+chg:
+- f: src/components/Layout.tsx, src/features/music/MiniPlayer.tsx, src/i18n/*
+  a: edit
+  n: Cam: outside home the 5-tab bar springs to a round button bottom-right (current tab icon, due dot); tap → expands, any tab/outside tap or route change collapses; mini player becomes a spinning-vinyl bubble with progress ring bottom-left, tap → bar (⏮ ⏯ ⏭ ‹ ✕), hidden while dock is open; home + desktop unchanged
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium 402px /music → dock open → /review → bubble expand
+  r: pass (no page errors)
+
 ## 2026-09-28 — Music visuals follow the song (precomputed energy)
 
 chg:

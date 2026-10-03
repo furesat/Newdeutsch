@@ -230,4 +230,5 @@ export const de: Record<MessageKey, string> = {
   "mod.testN": "Modultest {n}",
   "prof.addEmail": "E-Mail hinzufügen",
   "prof.day": " Tag",
+  "player.minimize": "Verkleinern",
 };

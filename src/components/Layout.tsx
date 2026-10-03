@@ -3,8 +3,8 @@ import { useT, type MessageKey } from '@/i18n';
 import { MiniPlayer } from '@/features/music/MiniPlayer';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { BrandMark } from '@/components/ui/BrandMark';
-import { useEffect, useRef, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
 import {
   Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User,
@@ -42,16 +42,58 @@ const NATIVE_TABS = [
   { to: '/more', label: 'nav.more' as MessageKey, icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings)(\/|$)/.test(p) },
 ];
 
-function NativeTabBar({ pathname }: { pathname: string }) {
+function NativeTabBar({ pathname, collapsed, onExpand, onCollapse }: { pathname: string; collapsed: boolean; onExpand: () => void; onCollapse: () => void }) {
   const T = useT().t;
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const due = useLiveQuery(() => countDue(), [activeProfileId], 0) ?? 0;
+  const current = NATIVE_TABS.find((x) => x.match(pathname)) ?? NATIVE_TABS[0];
   return (
-    <nav
-      className="glass fixed inset-x-4 z-40 rounded-[32px] lg:hidden bottom-[calc(env(safe-area-inset-bottom,0px)+8px)]"
-      aria-label={T('nav.bottom')}
-    >
-      <ul className="grid h-16 grid-cols-5 items-center px-1.5">
+    <>
+      {/* Açıkken dışarı dokununca geri kapanır (ana sayfa hariç). */}
+      {!collapsed && pathname !== '/' && <div className="fixed inset-0 z-30 lg:hidden" aria-hidden onClick={onCollapse} />}
+      <motion.nav
+        layout
+        transition={{ type: 'spring', damping: 30, stiffness: 320 }}
+        className={cn(
+          'glass fixed z-40 overflow-visible lg:hidden bottom-[calc(env(safe-area-inset-bottom,0px)+8px)]',
+          collapsed ? 'right-4 h-16 w-16 rounded-full' : 'inset-x-4 rounded-[32px]',
+        )}
+        style={{ borderRadius: collapsed ? 32 : 32 }}
+        aria-label={T('nav.bottom')}
+      >
+        <AnimatePresence initial={false} mode="popLayout">
+        {collapsed ? (
+          <motion.button
+            key="dock"
+            type="button"
+            onClick={() => {
+              haptic('light');
+              onExpand();
+            }}
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.6 }}
+            aria-expanded={false}
+            aria-label={`${T('nav.bottom')}: ${T(current.label)}`}
+            className="relative grid h-16 w-16 place-items-center rounded-full"
+          >
+            <current.icon size={24} strokeWidth={2.2} aria-hidden />
+            {current.to !== '/more' && <span className="absolute bottom-2.5 flex gap-[3px]" aria-hidden>
+              {[0, 1, 2].map((i) => (
+                <span key={i} className="h-[3px] w-[3px] rounded-full bg-current opacity-60" />
+              ))}
+            </span>}
+            {due > 0 && <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-[#F2789A]" aria-hidden />}
+          </motion.button>
+        ) : (
+      <motion.ul
+        key="tabs"
+        initial={{ opacity: 0, x: 40 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={{ opacity: 0, x: 40 }}
+        transition={{ duration: 0.22 }}
+        className="grid h-16 grid-cols-5 items-center px-1.5"
+      >
         {NATIVE_TABS.map((t) => {
           const active = t.match(pathname);
           if (t.to === '/sprechen')
@@ -59,7 +101,10 @@ function NativeTabBar({ pathname }: { pathname: string }) {
               <li key={t.to} className="relative flex justify-center">
                 <Link
                   to={t.to}
-                  onClick={() => haptic('medium')}
+                  onClick={() => {
+                    haptic('medium');
+                    onCollapse();
+                  }}
                   aria-current={active ? 'page' : undefined}
                   aria-label={T(t.label)}
                   className="tab-mic dusk-cta -mt-7 grid h-[60px] w-[60px] place-items-center rounded-full text-white"
@@ -72,7 +117,10 @@ function NativeTabBar({ pathname }: { pathname: string }) {
             <li key={t.to} className="relative">
               <Link
                 to={t.to}
-                onClick={() => haptic('selection')}
+                onClick={() => {
+                  haptic('selection');
+                  onCollapse();
+                }}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'mx-auto flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-[26px] text-[10px] font-semibold transition-colors',
@@ -90,8 +138,11 @@ function NativeTabBar({ pathname }: { pathname: string }) {
             </li>
           );
         })}
-      </ul>
-    </nav>
+      </motion.ul>
+        )}
+        </AnimatePresence>
+      </motion.nav>
+    </>
   );
 }
 
@@ -276,8 +327,14 @@ export function Layout({ children }: { children: ReactNode }) {
 
   const cam = useCamUI();
   const music = useMusicPlayer();
+  // Ana sayfa dışında alt menü sağa kayıp yuvarlak düğmeye dönüşür; dokununca açılır, sayfa değişince kapanır.
+  const [dockOpen, setDockOpen] = useState(false);
+  useEffect(() => setDockOpen(false), [pathname]);
+  const dockCollapsed = pathname !== '/' && !dockOpen;
+  // Aynı mantık mini çalar için: ana sayfa dışında dönen plak baloncuğu (dokununca açılır).
+  const miniCompact = cam && pathname !== '/';
   const miniShown = !!music.song && (music.state.playing || music.state.currentTime > 0) && pathname !== `/music/${music.song.slug}`;
-  const miniLift = miniShown && !HIDE_NAV.some((re) => re.test(pathname));
+  const miniLift = miniShown && !HIDE_NAV.some((re) => re.test(pathname)) && !(cam && pathname !== '/');
 
   return (
     <div className="app-root min-h-[calc(100dvh-env(safe-area-inset-top,0px))] bg-bg">
@@ -296,7 +353,7 @@ export function Layout({ children }: { children: ReactNode }) {
               'flex-1',
               !hideNav && (cam ? 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))]' : 'pb-20 lg:pb-6'),
               miniLift && (cam ? 'pb-[calc(10rem+env(safe-area-inset-bottom,0px))]' : 'pb-36 lg:pb-24'),
-              miniShown && !miniLift && 'pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))]',
+              miniShown && hideNav && 'pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))]',
             )}
           >
             {cam ? (
@@ -319,16 +376,23 @@ export function Layout({ children }: { children: ReactNode }) {
         <RightPanel />
       </div>
 
-      {!hideNav && cam && <NativeTabBar pathname={pathname} />}
+      {!hideNav && cam && (
+        <NativeTabBar pathname={pathname} collapsed={dockCollapsed} onExpand={() => setDockOpen(true)} onCollapse={() => setDockOpen(false)} />
+      )}
       <MiniPlayer
+        compact={miniCompact}
+        bubbleHidden={dockOpen}
         className={cn(
           'border border-border bg-surface/95 backdrop-blur',
           hideNav
             ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+12px)]'
-            : cam
-              ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+98px)] lg:bottom-6'
-              : 'bottom-[calc(env(safe-area-inset-bottom,0px)+64px)] lg:bottom-6',
+            : miniCompact
+              ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+8px)] right-[88px] lg:right-6 lg:bottom-6'
+              : cam
+                ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+98px)] lg:bottom-6'
+                : 'bottom-[calc(env(safe-area-inset-bottom,0px)+64px)] lg:bottom-6',
         )}
+        bubbleClassName={hideNav ? 'bottom-[calc(env(safe-area-inset-bottom,0px)+12px)]' : 'bottom-[calc(env(safe-area-inset-bottom,0px)+8px)]'}
       />
 
       {/* Mobile bottom nav — hidden on lg+ */}
