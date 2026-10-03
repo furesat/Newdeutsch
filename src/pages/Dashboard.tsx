@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { getLang, translate } from '@/i18n';
+import { formatPct, getLang, translate, type MessageKey } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Flame, Zap, RefreshCw, GraduationCap, BookOpen, ArrowRight, Play, Music, Heart, Mic } from 'lucide-react';
@@ -14,6 +14,7 @@ import { countDue } from '@/lib/db';
 import { articleColor, cn } from '@/lib/utils';
 import { useCamUI } from '@/lib/camUI';
 import { NativeHome } from '@/features/native/NativeHome';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export default function Dashboard() {
   const progress = useStore((s) => s.progress);
@@ -47,7 +48,7 @@ export default function Dashboard() {
   const c1Next = useMemo(() => {
     for (const m of c1Modules) {
       const lesson = m.lessons.find((l) => !progress.completedLessons[l.id]);
-      if (lesson) return { title: lesson.title, sub: `Modül ${m.num} · Lektion ${lesson.code}`, to: `/c1/lesson/${lesson.id}` };
+      if (lesson) return { title: lesson.title, sub: translate(getLang(), 'dash.modLesson', { m: m.num, l: lesson.code }), to: `/c1/lesson/${lesson.id}` };
     }
     return undefined;
   }, [c1Modules, progress]);
@@ -78,9 +79,9 @@ export default function Dashboard() {
     <div className="space-y-5 px-4 pb-4 pt-7">
       <header className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-muted">{romantic ? greetingOfTheDay() : 'Hoş geldin 👋'}</p>
+          <p className="text-sm text-muted">{romantic ? greetingOfTheDay() : tt('dash.welcome')}</p>
           <h1 className="flex items-center gap-1.5 text-2xl font-extrabold tracking-tight">
-            {romantic ? 'Birlikte öğrenelim' : 'Hadi Almanca öğrenelim'}
+            {romantic ? tt('dash.together') : tt('dash.letsGo')}
             {romantic && <Heart size={20} className="text-rose-400" fill="currentColor" />}
           </h1>
         </div>
@@ -101,7 +102,7 @@ export default function Dashboard() {
             <Heart size={20} fill="currentColor" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-rose-400">💌 Günün romantik cümlesi</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-rose-400">{tt('dash.romantic')}</p>
             <p className="truncate font-bold">{phrase.de}</p>
             <p className="truncate text-xs text-muted">{phrase.tr}</p>
           </div>
@@ -112,16 +113,16 @@ export default function Dashboard() {
       {/* Journey ring (aktif seviye) */}
       <Card className="flex items-center gap-5 bg-gradient-to-br from-primary/10 to-surface">
         <ProgressRing value={pct} size={104}>
-          <span className="text-2xl font-extrabold">{pct}%</span>
-          <span className="text-[10px] font-semibold text-muted">{isC1 ? 'C1 yolu' : 'A1 yolu'}</span>
+          <span className="text-2xl font-extrabold">{formatPct(pct, getLang())}</span>
+          <span className="text-[10px] font-semibold text-muted">{isC1 ? tt('dash.pathC1') : tt('dash.pathA1')}</span>
         </ProgressRing>
         <div className="flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Seviye {lvl.level} · {level}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('dash.level', { n: lvl.level, l: level })}</p>
           <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-surface-2">
             <div className="h-full rounded-full bg-teal transition-all" style={{ width: `${lvl.pct}%` }} />
           </div>
           <p className="mt-1.5 text-sm text-muted">
-            {doneCount}/{totalCount || '…'} ders tamamlandı
+            {tt('dash.lessonsDone', { a: doneCount, b: totalCount || '…' })}
           </p>
         </div>
       </Card>
@@ -134,7 +135,7 @@ export default function Dashboard() {
               <Play size={22} fill="currentColor" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-primary">Kaldığın yerden devam et</p>
+              <p className="text-xs font-semibold text-primary">{tt('dash.continue')}</p>
               <p className="truncate font-bold">{next.title}</p>
               <p className="truncate text-xs text-muted">{next.sub}</p>
             </div>
@@ -143,8 +144,8 @@ export default function Dashboard() {
         </Link>
       ) : (
         <Card className="text-center">
-          <p className="text-lg font-bold">{isC1 ? 'Tüm C1 derslerini bitirdin! 🏆' : 'Tüm dersleri bitirdin! 🏆'}</p>
-          <p className="mt-1 text-sm text-muted">Müfredattan istediğin modülü tekrar edebilirsin.</p>
+          <p className="text-lg font-bold">{isC1 ? tt('dash.allC1') : tt('dash.all')}</p>
+          <p className="mt-1 text-sm text-muted">{tt('dash.repeatAny')}</p>
         </Card>
       )}
 
@@ -155,7 +156,7 @@ export default function Dashboard() {
           </div>
           <div className="flex-1">
             <p className="font-bold">Speaking Lab</p>
-            <p className="text-xs text-muted">5 / 15 / 30 dk oturum · Reflex · kalıplar · Blitz</p>
+            <p className="text-xs text-muted">{tt('dash.labDesc')}</p>
           </div>
           <ArrowRight size={18} className="text-muted" />
         </Card>
@@ -166,9 +167,9 @@ export default function Dashboard() {
         <Link to="/review">
           <Card className="h-full transition-transform hover:-translate-y-0.5">
             <RefreshCw size={22} className="text-teal" />
-            <p className="mt-2 font-bold">Kelime Tekrarı</p>
+            <p className="mt-2 font-bold">{tt('dash.review')}</p>
             <p className="text-xs text-muted">
-              {dueCount === -1 ? '…' : dueCount > 0 ? `Bugün ${dueCount} kart` : 'Bugün kart yok'}
+              {dueCount === -1 ? '…' : dueCount > 0 ? tt('dash.dueN', { n: dueCount }) : tt('dash.dueNone')}
             </p>
           </Card>
         </Link>
@@ -176,16 +177,16 @@ export default function Dashboard() {
           <Link to="/c1">
             <Card className="h-full transition-transform hover:-translate-y-0.5">
               <GraduationCap size={22} className="text-info" />
-              <p className="mt-2 font-bold">C1 Müfredatı</p>
-              <p className="text-xs text-muted">14 modül · modül testleri</p>
+              <p className="mt-2 font-bold">{tt('more.c1')}</p>
+              <p className="text-xs text-muted">{tt('dash.c1Meta')}</p>
             </Card>
           </Link>
         ) : (
           <Link to="/exam">
             <Card className="h-full transition-transform hover:-translate-y-0.5">
               <GraduationCap size={22} className="text-info" />
-              <p className="mt-2 font-bold">Sınav Provası</p>
-              <p className="text-xs text-muted">A1 simülasyonu (4 bölüm)</p>
+              <p className="mt-2 font-bold">{tt('dash.exam')}</p>
+              <p className="text-xs text-muted">{tt('dash.examMeta')}</p>
             </Card>
           </Link>
         )}
@@ -195,7 +196,7 @@ export default function Dashboard() {
       {!isC1 && (
         <section>
           <h2 className="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-muted">
-            <BookOpen size={15} /> Günün Kelimesi
+            <BookOpen size={15} /> {tt('home.wordOfDay')}
           </h2>
           <Card className="flex items-center gap-3">
             <SpeakButton text={word.example?.de ?? word.de} size={22} />
@@ -207,7 +208,7 @@ export default function Dashboard() {
               </div>
               <p className="text-sm text-muted">{word.tr}</p>
             </div>
-            <Link to="/dictionary" className="text-xs font-semibold text-primary">Sözlük →</Link>
+            <Link to="/dictionary" className="text-xs font-semibold text-primary">{tt('dash.toDict')}</Link>
           </Card>
         </section>
       )}
@@ -218,8 +219,8 @@ export default function Dashboard() {
             <Music size={20} />
           </div>
           <div className="flex-1">
-            <p className="font-bold">🎵 Müzik ile Almanca</p>
-            <p className="text-xs text-muted">Şarkı sözleriyle, anlamlarıyla öğren</p>
+            <p className="font-bold">🎵 {tt('music.title')}</p>
+            <p className="text-xs text-muted">{tt('music.subtitle')}</p>
           </div>
           <ArrowRight size={18} className="text-muted" />
         </Card>
@@ -232,9 +233,9 @@ export default function Dashboard() {
             <GraduationCap size={20} />
           </div>
           <div className="flex-1">
-            <p className="font-bold">{isC1 ? '🅰️ A1 Almanca (Temel)' : '🎓 C1 Almanca (İleri)'}</p>
+            <p className="font-bold">{isC1 ? tt('dash.toA1') : tt('dash.toC1')}</p>
             <p className="text-xs text-muted">
-              {isC1 ? 'Temel seviyeye göz at' : '14 modüllük C1 müfredatı · üniversite & akademik'}
+              {isC1 ? tt('dash.toA1Desc') : tt('dash.toC1Desc')}
             </p>
           </div>
           <ArrowRight size={18} className="text-muted" />
@@ -243,7 +244,7 @@ export default function Dashboard() {
 
       <Link to="/grammar" className="block">
         <Card className="flex items-center justify-between">
-          <span className="font-semibold">📐 Dil Bilgisi Referansı</span>
+          <span className="font-semibold">{tt('dash.grammarRef')}</span>
           <ArrowRight size={18} className="text-muted" />
         </Card>
       </Link>

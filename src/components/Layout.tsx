@@ -146,7 +146,7 @@ function NativeTabBar({ pathname, collapsed, onExpand, onCollapse }: { pathname:
   );
 }
 
-const HIDE_NAV = [/^\/lesson\//, /^\/onboarding/, /^\/music\/.+/];
+const HIDE_NAV = [/^\/lesson\//, /^\/c1\/lesson\//, /^\/onboarding/, /^\/music\/.+/];
 
 function SidebarNav() {
   const T = useT().t;

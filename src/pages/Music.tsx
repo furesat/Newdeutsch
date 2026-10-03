@@ -23,28 +23,27 @@ export default function MusicLibrary() {
     [level],
   );
   const cam = useCamUI();
+  const { t } = useT();
   const completed = useStore((s) => s.progress.songsCompleted);
 
   if (cam) return <CamMusic songs={songs} level={level} setLevel={setLevel} completed={completed} />;
 
   return (
     <div className="px-4 pb-6 pt-5">
-      <PageHeader title="Müzik ile Almanca" subtitle="Şarkı sözleriyle, anlamlarıyla öğren" />
+      <PageHeader title={t('music.title')} subtitle={t('music.subtitle')} />
 
       {/* Nasıl çalışır? */}
       <Card className="mb-4 bg-gradient-to-br from-primary/10 to-surface">
         <div className="flex items-center gap-2 font-bold">
-          <Sparkles size={18} className="text-primary" /> Şarkıyla öğrenmek neden işe yarar?
+          <Sparkles size={18} className="text-primary" /> {t('music.why')}
         </div>
         <p className="mt-1.5 text-sm text-muted">
-          Melodi, kelimeleri ve cümle kalıplarını hafızana kazır. Her şarkıda satır satır
-          Almanca + Türkçe sözler, dokununca çeviri, kelime kartları, dil bilgisi notları ve
-          sözlerden üretilmiş alıştırmalar var.
+          {t('music.whyDesc')}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Chip className="bg-surface-2 text-muted"><Mic2 size={13} /> Karaoke sözler</Chip>
-          <Chip className="bg-surface-2 text-muted"><Gauge size={13} /> Hız ayarı</Chip>
-          <Chip className="bg-surface-2 text-muted"><Repeat size={13} /> Satır tekrarı</Chip>
+          <Chip className="bg-surface-2 text-muted"><Mic2 size={13} /> {t('music.chipKaraoke')}</Chip>
+          <Chip className="bg-surface-2 text-muted"><Gauge size={13} /> {t('music.chipRate')}</Chip>
+          <Chip className="bg-surface-2 text-muted"><Repeat size={13} /> {t('music.chipRepeat')}</Chip>
         </div>
       </Card>
 

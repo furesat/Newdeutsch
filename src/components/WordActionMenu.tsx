@@ -4,6 +4,8 @@ import { speak, ttsSupported } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { isValidSavedWord, safeVocabularyId } from '@/lib/vocabulary';
+import { getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export interface WordActionMenuState {
   id?: string;
@@ -39,7 +41,7 @@ export function WordActionMenu({
     level: word.level || 'A1',
     addedAt: Date.now(),
   });
-  const addMessage = canAdd ? undefined : 'Bu kelime için henüz Türkçe anlam eklenmemiş.';
+  const addMessage = canAdd ? undefined : tt('wam.noTr');
   const isDesktopPopover = !!word.position;
   const desktopStyle = word.position
     ? {
@@ -62,7 +64,7 @@ export function WordActionMenu({
       {/* Backdrop */}
       <button
         type="button"
-        aria-label="Kelime menüsünü kapat"
+        aria-label={tt('wam.close')}
         className="sheet-backdrop fixed inset-0 -z-10 bg-black/25"
         onClick={onClose}
       />
@@ -90,7 +92,7 @@ export function WordActionMenu({
             {word.tr ? (
               <p className="mt-0.5 text-sm text-muted">{word.tr}</p>
             ) : (
-              <p className="mt-0.5 text-sm font-medium text-warn">Bu kelime için henüz Türkçe anlam eklenmemiş.</p>
+              <p className="mt-0.5 text-sm font-medium text-warn">{tt('wam.noTr')}</p>
             )}
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {word.level && (
@@ -114,7 +116,7 @@ export function WordActionMenu({
             type="button"
             className="rounded-full p-2 text-muted hover:bg-surface-2"
             onClick={onClose}
-            aria-label="Kapat"
+            aria-label={tt('player.close')}
           >
             <X size={18} />
           </button>
@@ -136,7 +138,7 @@ export function WordActionMenu({
               onClick={() => speak(word.de, { rate: ttsRate, accent: ttsAccent })}
               className="btn-md flex w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 font-semibold text-primary"
             >
-              <Volume2 size={18} /> Dinle
+              <Volume2 size={18} /> {tt('wam.listen')}
             </button>
           )}
           <button
@@ -144,7 +146,7 @@ export function WordActionMenu({
             onClick={() => copyWord(word.de)}
             className="btn-md flex w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 font-semibold text-text"
           >
-            <Copy size={18} /> Kopyala
+            <Copy size={18} /> {tt('wam.copy')}
           </button>
           <button
             type="button"
@@ -161,7 +163,7 @@ export function WordActionMenu({
             )}
           >
             {word.isFavorite ? <Star size={18} fill="currentColor" /> : <Plus size={18} />}
-            {!canAdd ? 'Anlam eksik' : word.isFavorite ? 'Kelime haznende' : 'Hazneye ekle'}
+            {!canAdd ? tt('wam.missing') : word.isFavorite ? tt('lesson.inVocab') : tt('lesson.addVocab')}
           </button>
         </div>
       </div>

@@ -9,6 +9,8 @@ import { Button, Card, ProgressBar, Skeleton, EmptyState } from '@/components/ui
 import { C1Markdown } from '@/components/ui/C1Markdown';
 import { LessonNotes } from '@/components/ui/LessonNotes';
 import { Landmark } from '@/components/ui/Landmarks';
+import { getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export default function C1LessonPage() {
   const { lessonId = '' } = useParams();
@@ -28,7 +30,7 @@ export default function C1LessonPage() {
   if (!found) {
     return (
       <div className="p-4 pt-10">
-        <EmptyState icon="🔍" title="Ders bulunamadı" desc="Bu C1 dersi mevcut değil." action={<Link to="/c1" className="btn-primary btn-md">C1'e dön</Link>} />
+        <EmptyState icon="🔍" title={tt('lesson.notFound')} desc={tt('c1.lessonNotFoundDesc')} action={<Link to="/c1" className="btn-primary btn-md">{tt('c1.back')}</Link>} />
       </div>
     );
   }
@@ -69,11 +71,11 @@ function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson 
   return (
     <div className="flex min-h-[100dvh] flex-col">
       <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 flex items-center gap-3 border-b border-border bg-bg/95 px-3 py-3 backdrop-blur">
-        <Link to={`/c1/module/${module.id}`} aria-label="Geri" className="rounded-full p-1.5 text-muted hover:bg-surface-2">
+        <Link to={`/c1/module/${module.id}`} aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
           <ArrowLeft size={22} />
         </Link>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted">C1 · Modül {module.num} · Lektion {lesson.code}</p>
+          <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted">{tt('c1.lessonHead', { m: module.num, l: lesson.code })}</p>
           <p className="truncate text-sm font-bold leading-tight">{lesson.title}</p>
         </div>
         <span className="shrink-0 text-xs font-semibold text-muted">{Math.min(step + 1, total)}/{total}</span>
@@ -92,10 +94,10 @@ function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson 
 
       <div className="sticky bottom-0 z-20 grid grid-cols-[auto_1fr] gap-2 border-t border-border bg-bg/95 px-4 py-3 backdrop-blur safe-bottom">
         <Button variant="secondary" disabled={step === 0} onClick={() => { setStep((s) => Math.max(0, s - 1)); window.scrollTo({ top: 0 }); }}>
-          <ArrowLeft size={16} /> Geri
+          <ArrowLeft size={16} /> {tt('c1.prev')}
         </Button>
         <Button onClick={advance}>
-          {atEnd ? (done ? 'Tekrar tamamla' : 'Dersi tamamla (+20 XP)') : 'Devam'} {atEnd ? <Check size={16} /> : <ArrowRight size={16} />}
+          {atEnd ? (done ? tt('c1.redo') : tt('c1.finish')) : tt('lesson.continue')} {atEnd ? <Check size={16} /> : <ArrowRight size={16} />}
         </Button>
       </div>
     </div>
@@ -151,12 +153,12 @@ function RevealSection({ md, source }: { md: string; source: string }) {
       {answer && (
         show ? (
           <div className="rounded-2xl border border-success/30 bg-success/10 p-3">
-            <p className="mb-1 text-xs font-bold uppercase tracking-wide text-success">Cevap anahtarı</p>
+            <p className="mb-1 text-xs font-bold uppercase tracking-wide text-success">{tt('c1.key')}</p>
             <C1Markdown text={answer} source={source} />
           </div>
         ) : (
           <Button variant="secondary" full onClick={() => setShow(true)}>
-            <Eye size={16} /> Cevapları göster
+            <Eye size={16} /> {tt('c1.showAnswers')}
           </Button>
         )
       )}
@@ -171,7 +173,7 @@ function CardsSection({ md }: { md: string }) {
   }
   return (
     <div className="space-y-2">
-      <p className="text-sm text-muted">Karta dokun → Almancasını gör.</p>
+      <p className="text-sm text-muted">{tt('c1.tapCard')}</p>
       {cards.map((c, i) => <FlipCard key={i} front={c.front} back={c.back} />)}
     </div>
   );
@@ -187,7 +189,7 @@ function FlipCard({ front, back }: { front: string; back: string }) {
     >
       <span className="font-semibold">{flipped ? back : front}</span>
       <span className={`shrink-0 text-xs font-bold ${flipped ? 'text-teal' : 'text-muted'}`}>
-        {flipped ? '🇩🇪 Almanca' : 'TR → ?'}
+        {flipped ? tt('c1.german') : 'TR → ?'}
       </span>
     </button>
   );
@@ -199,19 +201,19 @@ function DoneScreen({ module, lesson, next, onRestart }: { module: C1Module; les
       <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 240, damping: 20 }} className="w-full max-w-sm space-y-5 text-center">
         <Landmark kind="gate" className="mx-auto h-auto w-40" />
         <div>
-          <h2 className="text-2xl font-extrabold">Ders tamamlandı!</h2>
+          <h2 className="text-2xl font-extrabold">{tt('lesson.done')}</h2>
           <p className="mt-1 text-muted">{lesson.title}</p>
           <p className="mt-1 text-sm font-semibold text-teal">+20 XP</p>
         </div>
         <div className="grid gap-2">
           {next ? (
-            <Link to={`/c1/lesson/${next.id}`} className="btn-primary btn-lg w-full">Sonraki ders <ArrowRight size={18} /></Link>
+            <Link to={`/c1/lesson/${next.id}`} className="btn-primary btn-lg w-full">{tt('c1.nextLesson')} <ArrowRight size={18} /></Link>
           ) : (
-            <Link to={`/c1/test/${module.id}`} className="btn-primary btn-lg w-full">Modül testi <ArrowRight size={18} /></Link>
+            <Link to={`/c1/test/${module.id}`} className="btn-primary btn-lg w-full">{tt('c1.modTest')} <ArrowRight size={18} /></Link>
           )}
-          <Link to={`/c1/module/${module.id}`} className="btn-secondary btn-lg w-full">Modüle dön</Link>
+          <Link to={`/c1/module/${module.id}`} className="btn-secondary btn-lg w-full">{tt('c1.backMod')}</Link>
           <button onClick={onRestart} className="flex items-center justify-center gap-1 py-1 text-sm font-semibold text-muted">
-            <RotateCcw size={14} /> Dersi baştan oku
+            <RotateCcw size={14} /> {tt('c1.restart')}
           </button>
         </div>
       </motion.div>

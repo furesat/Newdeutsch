@@ -135,6 +135,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-10-03 — UI language phase 3c
+
+chg:
+- f: src/pages/{C1Curriculum,C1ModulePage,C1LessonPage,C1Reference,C1TestPage,Dashboard,Music}.tsx, src/components/{ProfileEditor,WordActionMenu,Celebration,ErrorBoundary}.tsx, src/features/lesson/blocks.tsx, src/i18n/*
+  a: edit
+  n: remaining UI chrome in tr/de/en (c1.*, dash.*, pe.*, color.*, wam.*, blk.*, err.*); missing-TR copy unchanged in tr; C1 markdown content stays Turkish
+- f: src/components/Layout.tsx, src/pages/C1Curriculum.tsx
+  a: fix
+  n: /c1/lesson/* hides the tab dock (it covered the lesson's own Weiter bar); Cam /c1 list shows module thumbs
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269)
+- c: Chromium 402px ?lang=de /c1, /c1/module/c1-m2, /c1/lesson/c1-2-2-1
+  r: pass (no page errors)
+
 ## 2026-10-03 — Generated image pack wired
 
 chg:

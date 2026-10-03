@@ -6,6 +6,8 @@ import { Card, Skeleton, EmptyState } from '@/components/ui/primitives';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { useCamUI } from '@/lib/camUI';
 import { c1Image } from '@/lib/scenes';
+import { getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export default function C1ModulePage() {
   const { moduleId = '' } = useParams();
@@ -26,7 +28,7 @@ export default function C1ModulePage() {
   if (!mod) {
     return (
       <div className="p-4 pt-10">
-        <EmptyState icon="🔍" title="Modül bulunamadı" desc="Bu C1 modülü mevcut değil." action={<Link to="/c1" className="btn-primary btn-md">C1'e dön</Link>} />
+        <EmptyState icon="🔍" title={tt('mod.notFound')} desc={tt('c1.modNotFoundDesc')} action={<Link to="/c1" className="btn-primary btn-md">{tt('c1.back')}</Link>} />
       </div>
     );
   }
@@ -34,11 +36,11 @@ export default function C1ModulePage() {
   return (
     <div className="px-4 pb-6 pt-5">
       <header className="mb-3 flex items-center gap-3">
-        <Link to="/c1" aria-label="Geri" className="rounded-full p-1.5 text-muted hover:bg-surface-2">
+        <Link to="/c1" aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
           <ArrowLeft size={22} />
         </Link>
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">C1 · Modül {mod.num}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{tt('mod.c1n', { n: mod.num })}</p>
           <h1 className="text-xl font-extrabold leading-tight">{mod.title}</h1>
         </div>
       </header>
@@ -49,7 +51,7 @@ export default function C1ModulePage() {
 
       {mod.goal && (
         <Card className="mb-4 bg-gradient-to-br from-primary/10 to-surface">
-          <p className="text-sm"><span className="font-bold">🎯 Hedef: </span>{mod.goal}</p>
+          <p className="text-sm"><span className="font-bold">🎯 {tt('c1.goal')}</span>{mod.goal}</p>
         </Card>
       )}
 
@@ -64,7 +66,7 @@ export default function C1ModulePage() {
                     {done ? <Check size={18} /> : l.code}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-semibold text-muted">Lektion {l.code}</p>
+                    <p className="text-[11px] font-semibold text-muted">{tt('c1.lessonN', { n: l.code })}</p>
                     <p className="truncate font-semibold">{l.title}</p>
                   </div>
                   <ArrowRight size={18} className="shrink-0 text-muted" />
@@ -82,8 +84,8 @@ export default function C1ModulePage() {
                   <ClipboardCheck size={18} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-semibold text-muted">Değerlendirme</p>
-                  <p className="font-semibold">Modül {mod.num} Testi</p>
+                  <p className="text-[11px] font-semibold text-muted">{tt('c1.assessment')}</p>
+                  <p className="font-semibold">{tt('mod.testN', { n: mod.num })}</p>
                 </div>
                 <ArrowRight size={18} className="shrink-0 text-muted" />
               </Card>

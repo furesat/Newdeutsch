@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "i18n phase 3b (Speaking Lab) + generated-2026-10 pack wired (11 Wort-im-Bild words, C1 list thumbs + module hero, real-life scenario images in calm rehearsal + transfer mission)"
+last: "i18n phase 3c (C1 pages, classic Dashboard/Music, ProfileEditor, WordActionMenu, lesson block chrome, Celebration, ErrorBoundary) + C1 thumbs on /c1 + C1 lesson hides dock"
 chg:
 - f: src/lib/scenes.ts
   a: add
@@ -16,5 +16,5 @@ vfy:
   r: pass (269)
 - c: "Chromium 402px /curriculum C1, /c1/module/c1-m3, /sprechen calm rehearsal"
   r: pass (no page errors)
-next: ["i18n phase 3c: C1 pages, classic Dashboard/Music, ProfileEditor, WordActionMenu, CHUNK_CATEGORY/REGISTER/FUNCTION chips (decide)", "i18n phase 4: PWA manifest/index.html meta per language (decide)", "use manifest alt texts (de/tr/en) if any generated image becomes informative", "unused portraits: terrasse-pasta, hund-see, seepromenade-spaziergang, schreibtisch-katze, kaffee-balkon, gulben-laptop-terrasse", "user: Xcode re-run for new icon", "desktop right panel restyle"]
+next: ["i18n leftovers (decide): CHUNK_CATEGORY/REGISTER/FUNCTION chips, C1 lesson section titles come from markdown (content, stays TR)", "i18n phase 4: PWA manifest/index.html meta per language (decide)", "use manifest alt texts (de/tr/en) if any generated image becomes informative", "unused portraits: terrasse-pasta, hund-see, seepromenade-spaziergang, schreibtisch-katze, kaffee-balkon, gulben-laptop-terrasse", "user: Xcode re-run for new icon", "desktop right panel restyle"]
 avoid: ["no @/i18n import in src/lib/labFeedback.ts, labReplay.ts, content/speaking/liveScenarios.ts (shared with api/ serverless)", "do not translate lesson/song/C1 content (Turkish course for Turkish speakers)", "every new UI string needs tr+de+en", "do not use public/images/learning-generated/03-lernen-motivation.avif", "no precaching of photos", "keep classic look untouched (html.cam only)", "never Sie in Speaking Lab content", "production merge only on explicit user instruction"]
