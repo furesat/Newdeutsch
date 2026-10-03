@@ -34,6 +34,23 @@ export interface LabAttempt {
 }
 
 /** Cihazda saklanan konuşma kaydı (buluta/yedeğe gitmez; 30 gün / 200 MB sınırı). */
+/** Konuşmacı kulağı: iş arkadaşının gerçek sesi (yalnızca cihazda; yedeğe/buluta girmez, otomatik silinmez). */
+export interface HumanVoice {
+  id: string;
+  profileId: string;
+  /** EarLine / GuestLine kimliği. */
+  lineId: string;
+  /** Kullanıcının verdiği kısa ad (ör. "Resi · Salzburg"). */
+  speaker: string;
+  accent: 'de-AT' | 'de-DE' | 'de-CH';
+  /** Kişi bu cihazda kullanılmasına izin verdi (kayıttan önce zorunlu). */
+  consent: true;
+  createdAt: number;
+  mimeType: string;
+  durationMs: number;
+  blob: Blob;
+}
+
 export interface LabRecording {
   id: string;
   profileId: string;

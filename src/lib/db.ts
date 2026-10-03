@@ -2,7 +2,7 @@ import Dexie, { type Table } from 'dexie';
 import { normalizeMistakeStore, type MistakeStore } from './mistakes';
 import { normalizeArticleStore, type ArticleStore } from './articles';
 import type { SrsCard, Progress, Settings, ProfileLearningSettings } from '@/types/progress';
-import type { LabAttempt, LabRecording } from '@/types/lab';
+import type { HumanVoice, LabAttempt, LabRecording } from '@/types/lab';
 import { normalizeLearnerModel, type LearnerModel } from './labModel';
 import { defaultProgress, defaultSettings, defaultProfileLearningSettings, DEFAULT_PROFILE_ID } from '@/types/progress';
 
@@ -16,6 +16,7 @@ export class DeutschWegDB extends Dexie {
   kv!: Table<KV, string>;
   attempts!: Table<LabAttempt, string>;
   recordings!: Table<LabRecording, string>;
+  voices!: Table<HumanVoice, string>;
 
   constructor() {
     super('deutschweg-a1');
@@ -70,6 +71,14 @@ export class DeutschWegDB extends Dexie {
       kv: 'key',
       attempts: 'id, profileId, startedAt, [profileId+startedAt]',
       recordings: 'id, profileId, createdAt, taskId',
+    });
+    // v6: Konuşmacı kulağı gerçek sesleri (yalnızca cihazda; yedeğe/buluta girmez, otomatik silinmez).
+    this.version(6).stores({
+      cards: 'id, dueAt, moduleId, profileId, [profileId+dueAt]',
+      kv: 'key',
+      attempts: 'id, profileId, startedAt, [profileId+startedAt]',
+      recordings: 'id, profileId, createdAt, taskId',
+      voices: 'id, profileId, lineId, createdAt, [profileId+lineId]',
     });
   }
 }
@@ -203,6 +212,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.attempts.where('profileId').equals(profileId).delete(),
     db.kv.delete(`lab:${profileId}`),
     db.recordings.where('profileId').equals(profileId).delete(),
+    db.voices.where('profileId').equals(profileId).delete(),
     db.kv.delete(`replay:${profileId}`),
     db.kv.delete(`mistakes:${profileId}`),
     db.kv.delete(`articles:${profileId}`),
@@ -240,6 +250,34 @@ export async function addRecording(r: Omit<LabRecording, 'profileId'>): Promise<
 }
 
 /** Eski kayıtları siler: 30 günden eski olanlar, sonra toplam boyut sınırı aşılırsa en eskiden. */
+// ── Konuşmacı kulağı gerçek sesleri ──────────────────────────────────
+export const MAX_VOICES = 300;
+
+export async function addVoice(v: Omit<HumanVoice, 'profileId'>): Promise<void> {
+  await db.voices.put({ ...v, profileId: activeProfileId });
+  const all = await db.voices.where('profileId').equals(activeProfileId).sortBy('createdAt');
+  if (all.length > MAX_VOICES) await db.voices.bulkDelete(all.slice(0, all.length - MAX_VOICES).map((x) => x.id));
+}
+
+export function listVoices(): Promise<HumanVoice[]> {
+  return db.voices.where('profileId').equals(activeProfileId).reverse().sortBy('createdAt');
+}
+
+export async function voicesForLines(lineIds: string[]): Promise<Map<string, HumanVoice[]>> {
+  const rows = await db.voices.where('[profileId+lineId]').anyOf(lineIds.map((id) => [activeProfileId, id])).toArray();
+  const out = new Map<string, HumanVoice[]>();
+  for (const r of rows) out.set(r.lineId, [...(out.get(r.lineId) ?? []), r]);
+  return out;
+}
+
+export async function deleteVoice(id: string): Promise<void> {
+  await db.voices.delete(id);
+}
+
+export async function deleteAllVoices(): Promise<number> {
+  return db.voices.where('profileId').equals(activeProfileId).delete();
+}
+
 export async function pruneRecordings(now: number = Date.now()): Promise<number> {
   let removed = await db.recordings.where('createdAt').below(now - RECORDING_MAX_AGE_MS).delete();
   const all = await db.recordings.orderBy('createdAt').toArray();
@@ -485,4 +523,5 @@ export async function resetAll(): Promise<void> {
   await db.kv.clear();
   await db.attempts.clear();
   await db.recordings.clear();
+  await db.voices.clear();
 }

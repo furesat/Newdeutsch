@@ -14,6 +14,7 @@ import { BlitzSession, ChunkSession, DialectList, SubHeader } from '@/features/s
 import { SessionPlayer } from '@/features/speaking/SessionPlayer';
 import { AiAccessCard } from '@/features/speaking/AiAccessCard';
 import { SpeakerEarSession, SpeakerEarSetup } from '@/features/speaking/SpeakerEar';
+import { VoiceStation } from '@/features/speaking/VoiceStation';
 import type { EarOptions } from '@/lib/earTrainer';
 import { LabPrivacyCard } from '@/features/speaking/LabPrivacyCard';
 import { LobbyNoiseSession } from '@/features/speaking/LobbyNoise';
@@ -57,9 +58,11 @@ export default function Speaking() {
   const { t, lang } = useT();
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const weekAttempts = useLiveQuery(() => getAttemptsSince(startOfDayAgo(6)), [activeProfileId], []);
-  const [earRun, setEarRun] = useState<{ opts: EarOptions; count: number } | null>(null);
+  const [earRun, setEarRun] = useState<{ opts: EarOptions; count: number; prefer: string[] } | null>(null);
+  const [earStation, setEarStation] = useState(false);
   const back = () => {
     setEarRun(null);
+    setEarStation(false);
     setMode('home');
   };
 
@@ -103,19 +106,24 @@ export default function Speaking() {
   if (mode === 'chunks') return <ChunkSession onBack={back} />;
   if (mode === 'blitz') return <BlitzSession onBack={back} />;
   if (mode === 'dialect') return <DialectList onBack={back} />;
+  if (mode === 'speakers' && earStation)
+    return <VoiceStation header={<SubHeader title={t('vs.title')} onBack={() => setEarStation(false)} />} />;
   if (mode === 'speakers')
     return earRun ? (
       <SpeakerEarSession
         header={<SubHeader title={t('lab.ear')} onBack={back} />}
         options={earRun.opts}
         count={earRun.count}
+        prefer={earRun.prefer}
         onDone={(r) => {
           setEarRun(null);
           saveAndBack(r);
         }}
       />
     ) : (
-      <SpeakerEarSetup header={<SubHeader title={t('lab.ear')} onBack={back} />} onStart={(opts, count) => setEarRun({ opts, count })} />
+      <SpeakerEarSetup header={<SubHeader title={t('lab.ear')} onBack={back} />} onStart={(opts, count, prefer) => setEarRun({ opts, count, prefer })}
+        onStation={() => setEarStation(true)}
+      />
     );
 
   const modules: { mode: Mode; icon: typeof Phone; title: string; desc: string; tint: string }[] = [

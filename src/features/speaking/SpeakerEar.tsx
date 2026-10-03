@@ -3,9 +3,10 @@
 // Lehçeye yakın satırlar yalnızca Avusturya sesleriyle okunur ve her zaman standart Almancasıyla gösterilir.
 // Telefon cümleleri cihazda telefon hattı filtresinden geçer. Zayıf aksan daha sık gelir.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Ear, Phone, Play } from 'lucide-react';
+import { Ear, Mic, Phone, Play, UserRound } from 'lucide-react';
 import type { EarLine } from '@/content/speaking';
-import { addAttempt, getAttemptsSince } from '@/lib/db';
+import { addAttempt, getAttemptsSince, listVoices, voicesForLines } from '@/lib/db';
+import type { HumanVoice } from '@/types/lab';
 import type { BlockResult } from '@/lib/labPlanner';
 import { fetchSpeech, pickVolume, SPEAKER_POOL, type Speaker, type SpeakerAccent } from '@/lib/speakerPool';
 import {
@@ -35,6 +36,20 @@ interface Take extends Speaker {
   rate: number;
   volume: number;
   url: string;
+  /** Gerçek ses (kayıt istasyonu): kişinin adı. */
+  human?: string;
+}
+
+function humanTake(v: HumanVoice): Take {
+  return { voice: `human:${v.id}`, accent: v.accent, rate: 1, volume: 1, url: URL.createObjectURL(v.blob), human: v.speaker };
+}
+
+async function loadVoices(ids: string[]): Promise<Map<string, HumanVoice[]>> {
+  try {
+    return await voicesForLines(ids);
+  } catch {
+    return new Map();
+  }
 }
 
 const NOT_UNDERSTOOD = 'Anlamadım';
@@ -75,19 +90,29 @@ export function SpeakerEarSession({
   header,
   count = 5,
   options = DEFAULT_OPTS,
+  prefer = [],
   onDone,
   fallback,
 }: {
   header: React.ReactNode;
   count?: number;
   options?: EarOptions;
+  /** Gerçek sesi olan cümle kimlikleri: tura önce bunlar girer. */
+  prefer?: string[];
   onDone: (r: BlockResult) => void;
   /** Ses servisi yoksa (oturum içinde) gösterilecek yerel alternatif. */
   fallback?: React.ReactNode;
 }) {
   const markActive = useStore((s) => s.markActiveToday);
   const addXp = useStore((s) => s.addXp);
-  const [round] = useState(() => shuffle(earPool(options)).slice(0, count));
+  const [round] = useState(() => {
+    const pool = shuffle(earPool(options));
+    const pref = new Set(prefer);
+    // Gerçek sesli cümleler en fazla turun yarısı kadar öne alınır; tur yine karışık sıralanır.
+    const recorded = pool.filter((l) => pref.has(l.id)).slice(0, Math.ceil(count / 2));
+    const rest = pool.filter((l) => !recorded.includes(l));
+    return shuffle([...recorded, ...rest.slice(0, count - recorded.length)]);
+  });
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
   const [takes, setTakes] = useState<Take[]>([]);
@@ -97,6 +122,7 @@ export function SpeakerEarSession({
   const [firstCorrect, setFirstCorrect] = useState<boolean | null>(null);
   const [knew, setKnew] = useState(0);
   const stats = useRef<Promise<AccentStats> | null>(null);
+  const voices = useRef<Promise<Map<string, HumanVoice[]>> | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const urls = useRef<string[]>([]);
   const itemStart = useRef(Date.now());
@@ -121,8 +147,11 @@ export function SpeakerEarSession({
     setQuestion(null);
     itemStart.current = Date.now();
     stats.current ??= loadStats();
-    void stats.current
-      .then(async (st) => {
+    voices.current ??= loadVoices(round.map((r) => r.id));
+    void Promise.all([stats.current, voices.current])
+      .then(async ([st, humans]) => {
+        const own = humans.get(l.id) ?? [];
+        const human = own.length ? own[Math.floor(Math.random() * own.length)] : undefined;
         const band = rateBand(st);
         // Aksan görevinde her aksandan bir ses; çalınan hedef zayıf aksana ağırlıklı.
         const speakers =
@@ -145,6 +174,13 @@ export function SpeakerEarSession({
             return { ...s, rate, volume: pickVolume(), url: URL.createObjectURL(blob) };
           }),
         );
+        // Gerçek ses varsa ilk dinleme o olur (aksan görevinde hedef olarak), sentetikler karşılaştırma için kalır.
+        if (human) {
+          const h = humanTake(human);
+          if (options.task === 'accent') t.splice(t.findIndex((x) => x.accent === h.accent), 1);
+          else t.pop();
+          t.unshift(h);
+        }
         urls.current.push(...t.map((x) => x.url));
         if (!alive) return;
         setTakes(t);
@@ -320,9 +356,20 @@ export function SpeakerEarSession({
                 aria-label={tt('ear.speakerAria', { n: i + 1, a: accentLabel(t.accent) })}
               >
                 <Play size={16} className="shrink-0 text-primary" />
-                <span className="flex-1 font-semibold">{tt('ear.speaker', { n: i + 1 })}</span>
-                <Chip>{accentLabel(t.accent)}</Chip>
-                <span className="tabular-nums text-xs text-muted">{t.rate.toLocaleString(LOCALES[getLang()], { minimumFractionDigits: 2, maximumFractionDigits: 2 })}×</span>
+                <span className="flex-1 font-semibold">
+                  {t.human ? (
+                    <>
+                      <UserRound size={14} className="mr-1 inline text-primary" aria-hidden />
+                      {t.human}
+                    </>
+                  ) : (
+                    tt('ear.speaker', { n: i + 1 })
+                  )}
+                </span>
+                <Chip>{t.human ? tt('ear.real') : accentLabel(t.accent)}</Chip>
+                {!t.human && (
+                  <span className="tabular-nums text-xs text-muted">{t.rate.toLocaleString(LOCALES[getLang()], { minimumFractionDigits: 2, maximumFractionDigits: 2 })}×</span>
+                )}
               </button>
             ))}
           </div>
@@ -349,17 +396,24 @@ export function SpeakerEarSession({
 export function SpeakerEarSetup({
   header,
   onStart,
+  onStation,
 }: {
   header: React.ReactNode;
-  onStart: (opts: EarOptions, count: number) => void;
+  onStart: (opts: EarOptions, count: number, prefer: string[]) => void;
+  onStation: () => void;
 }) {
   const { t } = useT();
   const [opts, setOpts] = useState<EarOptions>({ task: 'meaning', dialect: true, phone: false });
   const [count, setCount] = useState(5);
   const [stats, setStats] = useState<AccentStats | null>(null);
+  const [recorded, setRecorded] = useState<string[]>([]);
   useEffect(() => {
     let alive = true;
     void loadStats().then((s) => alive && setStats(s));
+    void Promise.resolve()
+      .then(() => listVoices())
+      .then((v) => alive && setRecorded([...new Set(v.map((x) => x.lineId))]))
+      .catch(() => {});
     return () => {
       alive = false;
     };
@@ -432,9 +486,19 @@ export function SpeakerEarSetup({
         </Card>
       )}
 
-      <Button full size="lg" disabled={!poolSize} onClick={() => onStart(opts, Math.min(count, poolSize))}>
+      <Button full size="lg" disabled={!poolSize} onClick={() => onStart(opts, Math.min(count, poolSize), recorded)}>
         {t('ear.start')}
       </Button>
+
+      <button type="button" onClick={onStation} className="card flex w-full items-center gap-3 p-3 text-left">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+          <Mic size={20} aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold">{t('vs.title')}</span>
+          <span className="block text-xs text-muted">{recorded.length ? t('vs.entryN', { n: recorded.length }) : t('vs.entry')}</span>
+        </span>
+      </button>
     </div>
   );
 }
