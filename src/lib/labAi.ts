@@ -6,6 +6,8 @@ import { validateReplay, type ReplaySuggestion } from './labReplay';
 
 export interface AccessStatus {
   configured: boolean;
+  /** Sunucuda erişim kodu yok: herkes yetkili, kod kartı gizli. */
+  open?: boolean;
   aiConfigured: boolean;
   liveConfigured?: boolean;
   authorized: boolean;
@@ -62,7 +64,15 @@ export async function getAccessStatus(): Promise<AccessStatus | null> {
     const r = await fetch('/api/lab-auth', { credentials: 'same-origin' });
     if (!r.ok) return null;
     const j = (await r.json()) as Partial<AccessStatus>;
-    const s: AccessStatus = { configured: !!j.configured, aiConfigured: !!j.aiConfigured, liveConfigured: !!j.liveConfigured, authorized: !!j.authorized };
+    // Açık mod (sunucuda erişim kodu yok): kod sorulmaz, her şey yetkili sayılır.
+    const open = !!j.open;
+    const s: AccessStatus = {
+      configured: open || !!j.configured,
+      open,
+      aiConfigured: !!j.aiConfigured,
+      liveConfigured: !!j.liveConfigured,
+      authorized: open || !!j.authorized,
+    };
     // Kapalıysa AI yüzeyleri gizlenir; erişim kodu (TTS için de gerekli) etkilenmez.
     return isAiDisabled() ? { ...s, aiConfigured: false, liveConfigured: false, disabled: true } : s;
   } catch {

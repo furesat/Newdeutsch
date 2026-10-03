@@ -104,6 +104,18 @@ describe('/api/tts koruması', () => {
   });
 });
 
+describe('open mode (no LAB_ACCESS_CODE)', () => {
+  it('lets requests through without a cookie and reports open in the status', async () => {
+    delete process.env.LAB_ACCESS_CODE;
+    const st = mockRes();
+    await authHandler({ method: 'GET', headers: {} }, st);
+    expect(st.body).toMatchObject({ configured: false, open: true, authorized: true });
+    const r = mockRes();
+    await feedbackHandler({ method: 'POST', body: {}, headers: {} }, r);
+    expect(r.statusCode).toBe(400); // past the auth gate, rejected only for the empty body
+  });
+});
+
 describe('/api/lab-replay', () => {
   it('çerezsiz 401, boş istek 400; Gemini önerisini doğrulayıp döner', async () => {
     const r1 = mockRes();

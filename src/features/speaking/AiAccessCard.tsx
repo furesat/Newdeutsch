@@ -22,7 +22,8 @@ export function AiAccessCard() {
   }, []);
 
   // Sunucu yoksa (yerel geliştirme/çevrimdışı) ya da koruma ayarlı değilse kart gizli.
-  if (!status || !status.configured) return null;
+  // Açık modda (erişim kodu yok) kart gereksiz; AI kapatma anahtarı Gizlilik kartında.
+  if (!status || !status.configured || status.open) return null;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
