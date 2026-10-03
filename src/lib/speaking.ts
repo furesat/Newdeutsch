@@ -1,6 +1,7 @@
 // Sprechtrainer yardımcıları: kalıp → sesli üretim SRS kartı, günlük yeni kart
 // dozu ve Blitz turu seçimi. Mevcut SRS (srs.ts) ve Dexie `cards` tablosunu kullanır.
 import type { SpeakingChunk } from '@/content/speaking';
+import { LOCALES, getLang } from '@/i18n';
 import type { SrsCard } from '@/types/progress';
 import { isDue, newCard } from './srs';
 
@@ -169,5 +170,6 @@ function median(values: number[]): number | null {
 
 /** Saniye biçimi (TR ondalık virgül): 1840 → "1,8 sn". */
 export function formatSeconds(ms: number): string {
-  return `${(ms / 1000).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} sn`;
+  const lang = getLang();
+  return `${(ms / 1000).toLocaleString(LOCALES[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${lang === 'tr' ? 'sn' : 's'}`;
 }

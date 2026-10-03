@@ -15,24 +15,19 @@ import { ShadowSession } from './Shadow';
 import { EXPLAIN_TASKS } from '@/content/speaking';
 import { BlitzSession, ChunkSession, DialectList, SubHeader } from './drills';
 import { SpeakerEarSession } from './SpeakerEar';
+import { getLang, translate, useT, type MessageKey } from '@/i18n';
 
-export const BLOCK_LABELS: Record<BlockKind, { title: string; desc: string }> = {
-  'reflex-situation': { title: 'Reflex · durumlar', desc: 'Resepsiyon durumu gör, 3 saniye içinde başla.' },
-  'reflex-function': { title: 'Reflex · işlevler', desc: 'Konuşma işlevi gör („Zeit gewinnen"), kalıpla başla.' },
-  'reflex-interrupt': { title: 'Söz kesme', desc: 'Anlatırken misafir araya girer; hemen toparla.' },
-  'chunk-srs': { title: 'Kalıp tekrarı', desc: 'Vadesi gelen kalıpları sesli söyle.' },
-  'chunk-blitz': { title: 'Blitz', desc: 'Türkçeyi gör, 5 saniyede Almancasını söyle.' },
-  ear: { title: 'Salzburg kulağı', desc: 'Avusturya/lehçe ifadelerini tanı.' },
-  shadow: { title: 'Shadow & Rebuild', desc: 'Dinle, birlikte konuş, sonra kendi cümlenle kur.' },
-  explain: { title: 'Explain It', desc: 'Bir olayı 120 → 90 → 60 sn’de anlat.' },
-  noise: { title: 'Lobby Noise', desc: 'Resepsiyon uğultusunda misafiri anla.' },
-};
+/** Blok adı + açıklaması (arayüz dilinde). */
+export function blockLabel(kind: BlockKind): { title: string; desc: string } {
+  const lang = getLang();
+  return { title: translate(lang, `blk.${kind}.t` as MessageKey), desc: translate(lang, `blk.${kind}.d` as MessageKey) };
+}
 
 export function SessionPlayer({
   plan,
   onExit,
   onComplete,
-  title = 'Bugünkü oturum',
+  title,
 }: {
   plan: PlanBlock[];
   onExit: () => void;
@@ -40,6 +35,7 @@ export function SessionPlayer({
   onComplete?: (results: BlockResult[]) => void | Promise<void>;
   title?: string;
 }) {
+  const { t } = useT();
   const [idx, setIdx] = useState(0);
   const [running, setRunning] = useState(false);
   const [results, setResults] = useState<BlockResult[]>([]);
@@ -67,27 +63,27 @@ export function SessionPlayer({
   if (idx >= plan.length) return <SessionSummary results={results} onExit={onExit} />;
 
   const block = plan[idx];
-  const label = BLOCK_LABELS[block.kind];
-  const header = <SubHeader title={label.title} subtitle={`Blok ${idx + 1} / ${plan.length}`} onBack={onExit} />;
+  const label = blockLabel(block.kind);
+  const header = <SubHeader title={label.title} subtitle={t('sess.block', { a: idx + 1, b: plan.length })} onBack={onExit} />;
 
   if (!running) {
     return (
       <div className="space-y-4 px-4 pb-8 pt-2">
-        <SubHeader title={title} subtitle={`Blok ${idx + 1} / ${plan.length}`} onBack={onExit} />
+        <SubHeader title={title ?? t('sess.today')} subtitle={t('sess.block', { a: idx + 1, b: plan.length })} onBack={onExit} />
         <ProgressBar value={(idx / plan.length) * 100} />
         <Card className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Sıradaki</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('sess.next')}</p>
           <p className="text-xl font-bold">{label.title}</p>
           <p className="text-sm text-muted">{label.desc}</p>
-          <p className="text-xs text-muted">yaklaşık {Math.round(block.estSeconds / 60) || 1} dk</p>
+          <p className="text-xs text-muted">{t('sess.approx', { n: Math.round(block.estSeconds / 60) || 1 })}</p>
         </Card>
         <Button full size="lg" onClick={() => setRunning(true)}>
-          Başla
+          {t('lab.start')}
         </Button>
         <ol className="space-y-1 text-sm text-muted">
           {plan.map((b, i) => (
             <li key={i} className={i === idx ? 'font-bold text-text' : i < idx ? 'line-through' : ''}>
-              {i + 1}. {BLOCK_LABELS[b.kind].title}
+              {i + 1}. {blockLabel(b.kind).title}
             </li>
           ))}
         </ol>
@@ -140,6 +136,7 @@ export function SessionPlayer({
 }
 
 function SessionSummary({ results, onExit }: { results: BlockResult[]; onExit: () => void }) {
+  const { t, locale } = useT();
   const latencies = results.flatMap((r) => r.latencies ?? []).sort((a, b) => a - b);
   const median = latencies.length ? latencies[Math.floor(latencies.length / 2)] : null;
   const noise = results.find((r) => r.kind === 'noise' && typeof r.thresholdDb === 'number');
@@ -151,21 +148,21 @@ function SessionSummary({ results, onExit }: { results: BlockResult[]; onExit: (
     <div className="grid min-h-[70dvh] place-items-center px-4">
       <Card className="w-full max-w-sm space-y-3 text-center">
         <PartyPopper size={44} className="mx-auto text-primary" />
-        <h2 className="text-2xl font-extrabold">Oturum tamamlandı!</h2>
+        <h2 className="text-2xl font-extrabold">{t('sess.done')}</h2>
         <ul className="space-y-1 text-sm">
-          <li>{results.length} blok</li>
-          {median !== null && <li>Ortanca tepki süresi: {formatSeconds(median)}</li>}
+          <li>{t('sess.blocks', { n: results.length })}</li>
+          {median !== null && <li>{t('sess.median', { s: formatSeconds(median) })}</li>}
           {total > 0 && (
             <li>
-              Blitz: {knew} / {total}
+              {t('sess.blitz', { a: knew, b: total })}
             </li>
           )}
-          {cards > 0 && <li>{cards} kalıp tekrar edildi</li>}
-          {noise && <li>Gürültü eşiği: {noise.thresholdDb!.toLocaleString('tr-TR')} dB</li>}
+          {cards > 0 && <li>{t('sess.cards', { n: cards })}</li>}
+          {noise && <li>{t('sess.noise', { n: noise.thresholdDb!.toLocaleString(locale) })}</li>}
         </ul>
-        <p className="text-xs text-muted">Kısa gün de sayılır. Yarın aynı saatte görüşürüz.</p>
+        <p className="text-xs text-muted">{t('sess.bye')}</p>
         <Button full onClick={onExit}>
-          Menüye dön
+          {t('sess.menu')}
         </Button>
       </Card>
     </div>

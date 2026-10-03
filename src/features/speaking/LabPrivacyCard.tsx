@@ -1,5 +1,6 @@
 // Speaking Lab gizlilik (SPEAKING_LAB_SPEC §13): AI özelliklerini kapat, cihazdaki kayıtları sil.
 import { useEffect, useState } from 'react';
+import { useT } from '@/i18n';
 import { ShieldCheck } from 'lucide-react';
 import { deleteAllRecordings, getRecordingStats } from '@/lib/db';
 import { isAiDisabled, setAiDisabled } from '@/lib/labAi';
@@ -12,6 +13,7 @@ export function formatBytes(n: number): string {
 }
 
 export function LabPrivacyCard({ onAiChange }: { onAiChange?: (off: boolean) => void }) {
+  const { t } = useT();
   const [aiOff, setAiOff] = useState(isAiDisabled);
   const [stats, setStats] = useState<{ count: number; bytes: number } | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -39,24 +41,24 @@ export function LabPrivacyCard({ onAiChange }: { onAiChange?: (off: boolean) => 
     try {
       const n = await deleteAllRecordings();
       setStats({ count: 0, bytes: 0 });
-      setMsg(`${n} kayıt silindi.`);
+      setMsg(t('priv.deleted', { n }));
     } catch {
-      setMsg('Kayıtlar silinemedi; tekrar dene.');
+      setMsg(t('priv.deleteFail'));
     }
   }
 
   return (
     <Card className="space-y-3 text-sm">
       <p className="flex items-center gap-2 font-bold">
-        <ShieldCheck size={18} className="text-teal" /> Gizlilik
+        <ShieldCheck size={18} className="text-teal" /> {t('priv.title')}
       </p>
 
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p id="lab-ai-toggle-label" className="font-semibold">
-            AI özellikleri
+            {t('priv.ai')}
           </p>
-          <p className="text-xs text-muted">Kapalıyken hiçbir kayıt ya da döküm Gemini'ye gönderilmez. Yerel egzersizler çalışır.</p>
+          <p className="text-xs text-muted">{t('priv.aiDesc')}</p>
         </div>
         <button
           type="button"
@@ -75,21 +77,21 @@ export function LabPrivacyCard({ onAiChange }: { onAiChange?: (off: boolean) => 
 
       <div className="space-y-2">
         <p className="text-xs text-muted">
-          Ses kayıtları yalnızca bu cihazda tutulur, 30 gün sonra kendiliğinden silinir.
-          {stats && ` Şu an: ${stats.count} kayıt, ${formatBytes(stats.bytes)}.`}
+          {t('priv.local')}
+          {stats && t('priv.now', { n: stats.count, s: formatBytes(stats.bytes) })}
         </p>
         {confirming ? (
           <div className="flex gap-2">
             <Button variant="danger" onClick={() => void removeAll()}>
-              Evet, hepsini sil
+              {t('priv.confirm')}
             </Button>
             <Button variant="secondary" onClick={() => setConfirming(false)}>
-              Vazgeç
+              {t('priv.cancel')}
             </Button>
           </div>
         ) : (
           <Button variant="secondary" disabled={!stats || stats.count === 0} onClick={() => setConfirming(true)}>
-            Tüm kayıtları sil
+            {t('priv.deleteAll')}
           </Button>
         )}
         {msg && (
