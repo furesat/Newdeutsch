@@ -1,7 +1,7 @@
 // Gespräch Live senaryoları (SPEAKING_LAB_SPEC §5.6). Persona talimatı sunucuda kurulur;
 // istemci yalnızca senaryo id'si gönderir. Hitap du/ihr; olay ayrıntıları dil örneğidir.
-import { REAL_LIFE_SCENARIOS } from './realLife';
-import { PRACTICE_COPY } from './practiceCopy';
+import { REAL_LIFE_SCENARIOS } from './realLife.js';
+import { PRACTICE_COPY } from './practiceCopy.js';
 
 export type LiveRole = 'guest' | 'manager' | 'colleague' | 'friend' | 'interviewer';
 

@@ -1,5 +1,5 @@
 // Speaking Lab erişim kodu: GET durum, POST {code} doğrula + çerez, DELETE çıkış.
-import { accessConfigured, accessCookie, clearedCookie, isAuthorized, safeEqual } from './_lab';
+import { accessConfigured, accessCookie, clearedCookie, isAuthorized, safeEqual } from './_lab.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 

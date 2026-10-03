@@ -1,4 +1,4 @@
-import { localText as t } from './realLife';
+import { localText as t } from './realLife.js';
 
 // The app currently renders Turkish UI. Keep reviewed DE/EN alongside new copy.
 export const PRACTICE_COPY = {

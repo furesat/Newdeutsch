@@ -10,7 +10,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { accessConfigured, isAuthorized } from './_lab';
+import { accessConfigured, isAuthorized } from './_lab.js';
 
 function escapeXml(s: string): string {
   return s
