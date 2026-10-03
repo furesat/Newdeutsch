@@ -1,6 +1,7 @@
 import type { ThemeMode, AccentKey } from '@/lib/theme';
 import type { Article } from '@/types/content';
 import type { DailyActivity } from '@/lib/dailyActivity';
+import type { GoetheProgress } from '@/lib/goetheA1';
 
 /** Kelime haznesine kaydedilen zengin kelime kaydı (her yerden eklenebilir). */
 export interface SavedWord {
@@ -52,6 +53,8 @@ export interface Progress {
   lessonNotes: Record<string, string>; // 📝 ders id'sine göre kişisel notlar
   /** Bugünün sayaçları (halkalar); eski kayıtlarda yok. */
   today?: DailyActivity;
+  /** Original Goethe A1 simulation: profile-scoped draft and self-assessed history. */
+  goetheA1?: GoetheProgress;
 }
 
 /** Bir kullanıcı kimliği: ad, e-posta, avatar ve kişisel renk teması. */
