@@ -57,10 +57,10 @@ export const m04: Module = {
           situation: 'Saat sorma',
           register: 'formell',
           lines: [
-            { speaker: 'A', de: 'Entschuldigung, wie spät ist es?', tr: 'Affedersiniz, saat kaç?' },
-            { speaker: 'B', de: 'Es ist halb sechs.', tr: '5:30.' },
-            { speaker: 'A', de: 'Oh, danke! Und wann beginnt der Film?', tr: 'Teşekkürler! Film ne zaman başlıyor?' },
-            { speaker: 'B', de: 'Um Viertel vor sieben.', tr: '6:45’te.' },
+            { speaker: 'Leopold', de: 'Entschuldigung, wie spät ist es?', tr: 'Affedersiniz, saat kaç?' },
+            { speaker: 'Hedi', de: 'Es ist halb sechs.', tr: '5:30.' },
+            { speaker: 'Leopold', de: 'Oh, danke! Und wann beginnt der Film?', tr: 'Teşekkürler! Film ne zaman başlıyor?' },
+            { speaker: 'Hedi', de: 'Um Viertel vor sieben.', tr: '6:45’te.' },
           ],
         },
         {
@@ -156,10 +156,10 @@ export const m04: Module = {
           situation: 'Günlük program',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Was machst du am Morgen?', tr: 'Sabah ne yaparsın?' },
-            { speaker: 'B', de: 'Ich stehe um sechs auf und ich frühstücke.', tr: '6’da kalkarım ve kahvaltı yaparım.' },
-            { speaker: 'A', de: 'Und am Abend?', tr: 'Akşam?' },
-            { speaker: 'B', de: 'Ich koche und dann sehe ich fern.', tr: 'Yemek yaparım, sonra TV izlerim.' },
+            { speaker: 'Kilian', de: 'Was machst du am Morgen?', tr: 'Sabah ne yaparsın?' },
+            { speaker: 'Roswitha', de: 'Ich stehe um sechs auf und ich frühstücke.', tr: '6’da kalkarım ve kahvaltı yaparım.' },
+            { speaker: 'Kilian', de: 'Und am Abend?', tr: 'Akşam?' },
+            { speaker: 'Roswitha', de: 'Ich koche und dann sehe ich fern.', tr: 'Yemek yaparım, sonra TV izlerim.' },
           ],
         },
         {
@@ -246,10 +246,10 @@ export const m04: Module = {
           situation: 'Sıklık',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wann machst du Sport?', tr: 'Ne zaman spor yaparsın?' },
-            { speaker: 'B', de: 'Am Nachmittag. Ich mache oft Sport.', tr: 'Öğleden sonra. Sık sık spor yaparım.' },
-            { speaker: 'A', de: 'Und am Morgen?', tr: 'Sabah?' },
-            { speaker: 'B', de: 'Am Morgen trinke ich nur Kaffee. Ich frühstücke selten.', tr: 'Sabah sadece kahve içerim. Nadiren kahvaltı yaparım.' },
+            { speaker: 'Vroni', de: 'Wann machst du Sport?', tr: 'Ne zaman spor yaparsın?' },
+            { speaker: 'Balthasar', de: 'Am Nachmittag. Ich mache oft Sport.', tr: 'Öğleden sonra. Sık sık spor yaparım.' },
+            { speaker: 'Vroni', de: 'Und am Morgen?', tr: 'Sabah?' },
+            { speaker: 'Balthasar', de: 'Am Morgen trinke ich nur Kaffee. Ich frühstücke selten.', tr: 'Sabah sadece kahve içerim. Nadiren kahvaltı yaparım.' },
           ],
         },
         {

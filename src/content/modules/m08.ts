@@ -48,10 +48,10 @@ export const m08: Module = {
           situation: 'Yakındaki yerler',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Gibt es hier eine Apotheke?', tr: 'Burada eczane var mı?' },
-            { speaker: 'B', de: 'Ja, in der Nähe. Da vorne rechts.', tr: 'Evet, yakında. Şurada ileride sağda.' },
-            { speaker: 'A', de: 'Und ein Supermarkt?', tr: 'Süpermarket?' },
-            { speaker: 'B', de: 'Ja, gleich neben der Bank.', tr: 'Evet, hemen bankanın yanında.' },
+            { speaker: 'Frieda', de: 'Gibt es hier eine Apotheke?', tr: 'Burada eczane var mı?' },
+            { speaker: 'Veit', de: 'Ja, in der Nähe. Da vorne rechts.', tr: 'Evet, yakında. Şurada ileride sağda.' },
+            { speaker: 'Frieda', de: 'Und ein Supermarkt?', tr: 'Süpermarket?' },
+            { speaker: 'Veit', de: 'Ja, gleich neben der Bank.', tr: 'Evet, hemen bankanın yanında.' },
           ],
         },
         {
@@ -145,11 +145,11 @@ export const m08: Module = {
           situation: 'Üniversiteye gidiş',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wie kommst du zur Uni?', tr: 'Üniversiteye nasıl gidiyorsun?' },
-            { speaker: 'B', de: 'Ich fahre mit der U-Bahn. Und du?', tr: 'Metroyla gidiyorum. Ya sen?' },
-            { speaker: 'A', de: 'Ich fahre mit dem Bus, dann steige ich um.', tr: 'Otobüsle gidiyorum, sonra aktarma yapıyorum.' },
-            { speaker: 'B', de: 'Wie lange dauert die Fahrt?', tr: 'Yolculuk ne kadar sürüyor?' },
-            { speaker: 'A', de: 'Etwa zwanzig Minuten.', tr: 'Yaklaşık 20 dakika.' },
+            { speaker: 'Hartmut', de: 'Wie kommst du zur Uni?', tr: 'Üniversiteye nasıl gidiyorsun?' },
+            { speaker: 'Theres', de: 'Ich fahre mit der U-Bahn. Und du?', tr: 'Metroyla gidiyorum. Ya sen?' },
+            { speaker: 'Hartmut', de: 'Ich fahre mit dem Bus, dann steige ich um.', tr: 'Otobüsle gidiyorum, sonra aktarma yapıyorum.' },
+            { speaker: 'Theres', de: 'Wie lange dauert die Fahrt?', tr: 'Yolculuk ne kadar sürüyor?' },
+            { speaker: 'Hartmut', de: 'Etwa zwanzig Minuten.', tr: 'Yaklaşık 20 dakika.' },
           ],
         },
         {

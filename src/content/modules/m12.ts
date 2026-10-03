@@ -47,10 +47,10 @@ export const m12: Module = {
           situation: 'Hava',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wie ist das Wetter heute?', tr: 'Bugün hava nasıl?' },
-            { speaker: 'B', de: 'Es ist kalt und es regnet.', tr: 'Soğuk ve yağmur yağıyor.' },
-            { speaker: 'A', de: 'Und morgen?', tr: 'Yarın?' },
-            { speaker: 'B', de: 'Morgen wird es sonnig, aber kühl.', tr: 'Yarın güneşli ama serin olacak.' },
+            { speaker: 'Seppi', de: 'Wie ist das Wetter heute?', tr: 'Bugün hava nasıl?' },
+            { speaker: 'Fini', de: 'Es ist kalt und es regnet.', tr: 'Soğuk ve yağmur yağıyor.' },
+            { speaker: 'Seppi', de: 'Und morgen?', tr: 'Yarın?' },
+            { speaker: 'Fini', de: 'Morgen wird es sonnig, aber kühl.', tr: 'Yarın güneşli ama serin olacak.' },
           ],
         },
         {
@@ -142,10 +142,10 @@ export const m12: Module = {
           situation: 'Mevsimler',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Welche Jahreszeit magst du?', tr: 'Hangi mevsimi seversin?' },
-            { speaker: 'B', de: 'Ich mag den Sommer. Im Sommer ist es warm und sonnig.', tr: 'Yazı severim. Yazın ılık ve güneşli.' },
-            { speaker: 'A', de: 'Und den Winter?', tr: 'Kışı?' },
-            { speaker: 'B', de: 'Nicht so gern, im Winter ist es zu kalt.', tr: 'Pek sevmem, kışın çok soğuk.' },
+            { speaker: 'Gretl', de: 'Welche Jahreszeit magst du?', tr: 'Hangi mevsimi seversin?' },
+            { speaker: 'Engelbert', de: 'Ich mag den Sommer. Im Sommer ist es warm und sonnig.', tr: 'Yazı severim. Yazın ılık ve güneşli.' },
+            { speaker: 'Gretl', de: 'Und den Winter?', tr: 'Kışı?' },
+            { speaker: 'Engelbert', de: 'Nicht so gern, im Winter ist es zu kalt.', tr: 'Pek sevmem, kışın çok soğuk.' },
           ],
         },
         {
@@ -237,10 +237,10 @@ export const m12: Module = {
           situation: 'Ne giyiyorsun?',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Es ist heute kalt. Was ziehst du an?', tr: 'Bugün soğuk. Ne giyiyorsun?' },
-            { speaker: 'B', de: 'Ich ziehe einen Mantel und eine Mütze an.', tr: 'Bir palto ve bir bere giyiyorum.' },
-            { speaker: 'A', de: 'Brauchst du auch einen Schal?', tr: 'Atkıya da ihtiyacın var mı?' },
-            { speaker: 'B', de: 'Ja, und Handschuhe!', tr: 'Evet, bir de eldiven!' },
+            { speaker: 'Kathi', de: 'Es ist heute kalt. Was ziehst du an?', tr: 'Bugün soğuk. Ne giyiyorsun?' },
+            { speaker: 'Sixtus', de: 'Ich ziehe einen Mantel und eine Mütze an.', tr: 'Bir palto ve bir bere giyiyorum.' },
+            { speaker: 'Kathi', de: 'Brauchst du auch einen Schal?', tr: 'Atkıya da ihtiyacın var mı?' },
+            { speaker: 'Sixtus', de: 'Ja, und Handschuhe!', tr: 'Evet, bir de eldiven!' },
           ],
         },
         {

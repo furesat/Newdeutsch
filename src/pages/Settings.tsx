@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { UI_LANGS, setLang, translate, useT } from '@/i18n';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Cloud, CloudOff, RefreshCw, Check } from 'lucide-react';
 import type { ThemeMode } from '@/lib/theme';
@@ -49,6 +50,7 @@ export default function Settings() {
   const navigate = useNavigate();
   const settings = useStore((s) => s.settings);
   const setSettings = useStore((s) => s.setSettings);
+  const { t, lang } = useT();
   const setAccent = useStore((s) => s.setAccent);
   const activeProfile = settings.profiles.find((p) => p.id === settings.activeProfileId) ?? settings.profiles[0];
   const activeAccent = activeProfile?.accent ?? 'red';
@@ -104,7 +106,30 @@ export default function Settings() {
       <button onClick={() => navigate(-1)} className="mb-3 flex items-center gap-1 text-sm font-semibold text-muted">
         <ChevronLeft size={18} /> Geri
       </button>
-      <h1 className="mb-4 text-2xl font-extrabold">Ayarlar</h1>
+      <h1 className="mb-4 text-2xl font-extrabold">{t('more.settings')}</h1>
+
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('settings.language')}</h2>
+      <Card className="mb-4 space-y-2">
+        <div role="radiogroup" aria-label={t('settings.language')} className="grid grid-cols-3 gap-1.5 rounded-xl bg-surface-2 p-1">
+          {UI_LANGS.map((l) => (
+            <button
+              key={l}
+              type="button"
+              role="radio"
+              aria-checked={lang === l}
+              onClick={() => setLang(l)}
+              className={cn(
+                'rounded-lg py-2 text-sm font-semibold transition-colors',
+                lang === l ? 'bg-surface text-primary shadow-soft' : 'text-muted',
+              )}
+            >
+              {translate(l, 'lang.name')}
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-muted">{t('settings.languageHint')}</p>
+        <p className="break-all text-xs text-muted">{t('settings.shareLink', { url: `${window.location.origin}/?lang=de` })}</p>
+      </Card>
 
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Görünüm</h2>
       <Card className="mb-4 divide-y divide-border py-0">

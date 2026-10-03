@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useT, type MessageKey } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
@@ -14,13 +15,16 @@ import { cn } from '@/lib/utils';
 import { haptic } from '@/lib/haptics';
 import { Landmark } from '@/components/ui/Landmarks';
 import { ScoreGauge } from '@/components/ui/LineArt';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
+import { useCamUI } from '@/lib/camUI';
 
 // `review-rate-<key>`: iOS Cam temasında dolu renkli düğme (index.css).
-const RATINGS: { key: SrsRating; label: string; cls: string }[] = [
-  { key: 'again', label: 'Tekrar', cls: 'bg-danger/15 text-danger border-danger/40' },
-  { key: 'hard', label: 'Zor', cls: 'bg-warn/15 text-warn border-warn/40' },
-  { key: 'good', label: 'İyi', cls: 'bg-info/15 text-info border-info/40' },
-  { key: 'easy', label: 'Kolay', cls: 'bg-teal/15 text-teal border-teal/40' },
+const RATINGS: { key: SrsRating; label: MessageKey; cls: string }[] = [
+  { key: 'again', label: 'rate.again', cls: 'bg-danger/15 text-danger border-danger/40' },
+  { key: 'hard', label: 'rate.hard', cls: 'bg-warn/15 text-warn border-warn/40' },
+  { key: 'good', label: 'rate.good', cls: 'bg-info/15 text-info border-info/40' },
+  { key: 'easy', label: 'rate.easy', cls: 'bg-teal/15 text-teal border-teal/40' },
 ];
 
 export default function Review() {
@@ -29,6 +33,8 @@ export default function Review() {
   const [flipped, setFlipped] = useState(false);
   const [reviewed, setReviewed] = useState(0);
   const [recalled, setRecalled] = useState(0);
+  const { t } = useT();
+  const cam = useCamUI();
   const [totalCards, setTotalCards] = useState(0);
   const addXp = useStore((s) => s.addXp);
   const markActive = useStore((s) => s.markActiveToday);
@@ -51,7 +57,7 @@ export default function Review() {
   if (queue === null) {
     return (
       <div className="space-y-4 px-4 pt-7">
-        <PageHeader title="Kelime Tekrarı" />
+        <PageHeader title={t('review.title')} />
         <Skeleton className="h-56 w-full" />
         <Skeleton className="h-12 w-full" />
       </div>
@@ -61,19 +67,22 @@ export default function Review() {
   if (queue.length === 0) {
     return (
       <div className="px-4 pt-7">
-        <PageHeader title="Kelime Tekrarı" />
+        <PageHeader title={t('review.title')} />
+        {cam && (
+          <SceneImage src={PORTRAITS.gLernkarten} className="photo-tile-static mt-2 h-56 rounded-[28px]" imgClassName={PORTRAIT_FOCUS} />
+        )}
         <div className="mt-6">
           <EmptyState
             icon={<Landmark kind="wheel" className="h-auto w-32" />}
-            title="Bugün tekrar edilecek kart yok"
+            title={t('review.none')}
             desc={
               totalCards === 0
-                ? 'Bir ders tamamla; öğrendiğin kelimeler otomatik olarak tekrar havuzuna eklenir.'
-                : 'Harika! Tüm kartların güncel. Yarın yeni kartlar seni bekliyor.'
+                ? t('review.noneNew')
+                : t('review.noneDone')
             }
             action={
               <Link to={totalCards === 0 ? '/curriculum' : '/'} className="btn-primary btn-md">
-                {totalCards === 0 ? 'Derslere başla' : 'Ana sayfaya dön'}
+                {totalCards === 0 ? t('review.startLessons') : t('review.home')}
               </Link>
             }
           />
@@ -89,11 +98,11 @@ export default function Review() {
         <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="space-y-5 text-center">
           <Landmark kind="wheel" className="mx-auto h-auto w-28" />
           <div>
-            <h2 className="text-2xl font-extrabold">Tekrar tamamlandı!</h2>
-            <p className="mt-1 text-muted">{reviewed} kart gözden geçirdin · +{reviewed * 2} XP</p>
+            <h2 className="text-2xl font-extrabold">{t('review.done')}</h2>
+            <p className="mt-1 text-muted">{t('review.summary', { n: reviewed, x: reviewed * 2 })}</p>
           </div>
-          {reviewed > 0 && <ScoreGauge value={recalled / reviewed} caption={`${recalled} / ${reviewed} kartı hatırladın`} />}
-          <Link to="/" className="btn-primary btn-lg inline-flex">Ana sayfaya dön</Link>
+          {reviewed > 0 && <ScoreGauge value={recalled / reviewed} caption={t('review.recalled', { a: recalled, b: reviewed })} />}
+          <Link to="/" className="btn-primary btn-lg inline-flex">{t('review.home')}</Link>
         </motion.div>
       </div>
     );
@@ -119,7 +128,7 @@ export default function Review() {
 
   return (
     <div className="flex min-h-[calc(100dvh-5rem)] flex-col px-4 pt-7">
-      <PageHeader title="Kelime Tekrarı" subtitle={`${idx + 1} / ${queue.length} kart`} />
+      <PageHeader title={t('review.title')} subtitle={t('review.cards', { a: idx + 1, b: queue.length })} />
       <ProgressBar value={progress} className="mb-5" />
 
       <div className="flex flex-1 flex-col justify-center">
@@ -127,7 +136,7 @@ export default function Review() {
           type="button"
           onClick={() => setFlipped((f) => !f)}
           className="review-card relative mx-auto h-64 w-full max-w-sm [perspective:1200px]"
-          aria-label="Kartı çevir"
+          aria-label={t('review.flip')}
         >
           <motion.div
             className="relative h-full w-full [transform-style:preserve-3d]"
@@ -135,14 +144,14 @@ export default function Review() {
             transition={{ duration: 0.45 }}
           >
             <div className="review-face absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-surface p-6 text-center shadow-soft [backface-visibility:hidden]">
-              <span className="text-xs font-semibold uppercase tracking-wide text-muted">Türkçe</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted">{t('review.front')}</span>
               <span className="text-2xl font-bold">{card.front}</span>
               <span className="mt-2 flex items-center gap-1 text-xs text-muted">
-                <RotateCcw size={13} /> Cevabı görmek için dokun
+                <RotateCcw size={13} /> {t('review.tapHint')}
               </span>
             </div>
             <div className="review-face review-face-back absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-primary/40 bg-primary-soft p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
-              <span className="text-xs font-semibold uppercase tracking-wide text-primary">Almanca</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-primary">{t('review.back')}</span>
               <span className="text-2xl font-bold">{card.back}</span>
               {card.pron && <span className="text-sm text-muted">[{card.pron}]</span>}
               <SpeakButton text={card.back.replace(/\[.*?\]/g, '')} size={26} />
@@ -168,13 +177,13 @@ export default function Review() {
                   onClick={() => rate(r.key)}
                   className={cn('review-rate rounded-xl border py-3 text-sm font-bold transition-transform active:scale-95', `review-rate-${r.key}`, r.cls)}
                 >
-                  {r.label}
+                  {t(r.label)}
                 </button>
               ))}
             </motion.div>
           ) : (
             <Button key="show" full size="lg" onClick={() => setFlipped(true)}>
-              Cevabı göster
+              {t('review.show')}
             </Button>
           )}
         </AnimatePresence>

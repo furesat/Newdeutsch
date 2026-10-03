@@ -1,4 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from 'react';
+import { formatPct, useT } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Volume2, Mic, X, ArrowRight, Check } from 'lucide-react';
@@ -27,6 +28,7 @@ export default function Exam() {
   const recordQuiz = useStore((s) => s.recordQuiz);
   const markActive = useStore((s) => s.markActiveToday);
   const bestScore = useStore((s) => s.progress.quizScores[EXAM.id]);
+  const { t, lang } = useT();
 
   const [started, setStarted] = useState(false);
   const [stepIdx, setStepIdx] = useState(0);
@@ -60,13 +62,12 @@ export default function Exam() {
   if (!started) {
     return (
       <div className="px-4 pb-4 pt-5">
-        <PageHeader title="Sınav Provası" subtitle="ÖSD / Goethe A1 simülasyonu" />
+        <PageHeader title={t('exam.title')} subtitle={t('exam.sub')} />
         <Card className="mb-4 space-y-1 bg-gradient-to-br from-info/10 to-surface">
           <p className="text-sm">
-            Gerçek A1 sınavı 4 bölümden oluşur. Bu prova her bölümden örnek görevler içerir. Geçme barajı{' '}
-            <strong>%{EXAM.passScore}</strong>.
+            {t('exam.intro', { p: formatPct(EXAM.passScore, lang) })}
           </p>
-          {bestScore !== undefined && <p className="text-sm font-semibold text-teal">En iyi puanın: %{bestScore}</p>}
+          {bestScore !== undefined && <p className="text-sm font-semibold text-teal">{t('exam.best', { p: formatPct(bestScore, lang) })}</p>}
         </Card>
         <div className="space-y-2">
           {EXAM.sections.map((s) => (
@@ -78,13 +79,13 @@ export default function Exam() {
                 <p className="font-bold">
                   {s.title} <span className="text-sm font-normal text-muted">· {s.titleDe}</span>
                 </p>
-                <p className="text-xs text-muted">{s.items.length} görev</p>
+                <p className="text-xs text-muted">{t('exam.tasks', { n: s.items.length })}</p>
               </div>
             </Card>
           ))}
         </div>
         <Button full size="lg" className="mt-5" onClick={() => setStarted(true)}>
-          Provaya başla <ArrowRight size={18} />
+          {t('exam.start')} <ArrowRight size={18} />
         </Button>
       </div>
     );
@@ -98,20 +99,20 @@ export default function Exam() {
         <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="max-w-sm space-y-5 text-center">
           <Landmark kind="peak" className={cn('mx-auto h-auto w-28', !passed && 'opacity-60')} />
           <div>
-            <h2 className="text-2xl font-extrabold">{passed ? 'Tebrikler!' : 'İyi deneme!'}</h2>
-            <p className="sr-only">Genel puanın: %{pct}</p>
+            <h2 className="text-2xl font-extrabold">{passed ? t('exam.pass') : t('exam.try')}</h2>
+            <p className="sr-only">{t('exam.score', { p: formatPct(pct, lang) })}</p>
           </div>
-          <ScoreGauge value={pct / 100} pass={EXAM.passScore / 100} caption={`Genel puan · geçme sınırı %${EXAM.passScore}`} />
+          <ScoreGauge value={pct / 100} pass={EXAM.passScore / 100} caption={t('exam.caption', { p: formatPct(EXAM.passScore, lang) })} />
           <div className={cn('rounded-2xl p-4 text-sm', passed ? 'bg-teal/15 text-teal' : 'bg-warn/15 text-warn')}>
             {passed
-              ? 'A1 seviyesini provada geçtin! Gerçek sınava hazırsın. +30 XP'
-              : 'Zayıf bölümlerin modüllerine dönüp tekrar et, sonra yeniden dene.'}
+              ? t('exam.passMsg')
+              : t('exam.failMsg')}
           </div>
           <div className="grid gap-2">
             <Button full onClick={() => { setStarted(false); setDone(false); setStepIdx(0); setScores([]); }}>
-              Tekrar dene
+              {t('exam.retry')}
             </Button>
-            <Link to="/curriculum" className="btn-secondary btn-lg w-full">Modüllere git</Link>
+            <Link to="/curriculum" className="btn-secondary btn-lg w-full">{t('exam.modules')}</Link>
           </div>
         </motion.div>
       </div>

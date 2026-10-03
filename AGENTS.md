@@ -96,13 +96,13 @@ Omit empty sections. No secrets, no history, no prose reports.
 Fill from **verified repo files only**. Keep current. Don't bloat.
 
 - **Stack:** React + Vite PWA; TypeScript; npm (`package-lock.json`); Tailwind CSS utilities + repo UI primitives; Dexie/IndexedDB local data; optional Supabase backup/sync; Supabase client integration plus local multi-profile support; full user/password auth is not implemented in the documented flow; typed A1 content in `src/content/**`; runtime C1 markdown in `public/c1/modules.md` and `public/c1/reference.md`; song lyrics/translations in `public/songs/**`; Vercel target with Netlify alternative; Capacitor 8 iOS shell (`ios/`, `capacitor.config.ts`, remote URL mode → live site; docs/IOS_APP.md); Azure Speech serverless TTS (`api/tts.ts`), Web Speech API fallback, Google Fonts, `vite-plugin-pwa`.
-- **Commands:** `npm install`; `npm run dev`; `npm run build` (`tsc -b && vite build`); `npm run preview`; `npm test`; `npm run test:watch`; `npm run lint` (`tsc -b`); `npm run validate:vocabulary` (`vitest run src/test/vocabulary-audit.test.ts`); `npm run ios:sync` (build + `cap sync ios`, Mac); `npm run ios:open` (Xcode). No separate ESLint script in `package.json`.
+- **Commands:** `npm install`; `npm run dev`; `npm run build` (`tsc -b && vite build`); `npm run preview`; `npm test`; `npm run test:watch`; `npm run lint` (`tsc -b`); `npm run validate:vocabulary` (`vitest run src/test/vocabulary-audit.test.ts`); `npm run ios:sync` (build + `cap sync ios`, Mac); `npm run ios:open` (Xcode); song energy envelopes: `node scripts/song-energy.mjs` with `npx vite preview --port 4173` running (needs playwright-core resolvable). No separate ESLint script in `package.json`.
 - **Structure:** `api/` Vercel serverless functions (`lyrics-sync.ts` lrclib LRC proxy, `tts.ts`, `lab-auth.ts`, `lab-feedback.ts`, `lab-replay.ts`, `lab-live-token.ts`; `_lab.ts` shared helper incl. Gemini call, not a route); `public/` static assets/PWA/C1/songs; `public/c1/` runtime C1 markdown; `public/songs/` MP3, lyrics, translations; `src/` React/TypeScript source; `src/components/` layout/global/UI; `src/components/ui/` primitives/markdown/TTS/tappable text; `src/content/` A1 course/dictionary/grammar/exam/songs metadata; `src/content/speaking/` Speaking Lab chunks (reception scenarios + 15-function bank `functions.ts`, de/tr/en, du/ihr) + receptive Austrian/Salzburg dialect list; `src/features/lesson/` lesson block renderers; `src/features/music/` lyrics/sync/glossary/music helpers; `src/lib/` SRS/IndexedDB/sync/TTS/vocabulary/cards/business helpers; `src/pages/` route pages; `src/store/` Zustand state; `src/test/` Vitest tests/setup; `src/types/` shared types; `supabase/migrations/` Supabase backup/sync migration; `AGENTS.md`; `.ai/CONTINUATION.md`.
 - **Routes:** `/ | dashboard after onboarding | app-internal`; `/onboarding | initial setup | app-internal, usually not sitemap`; `/curriculum | A1/C1 curriculum selector | app-internal`; `/module/:id | A1 module detail | dynamic app route`; `/lesson/:id | A1 lesson page | dynamic app route`; `/dictionary | structured A1/song/C1 dictionary | index decision deliberate`; `/vocabulary | saved vocabulary | noindex/user-progress`; `/review | SRS review | noindex/user-progress`; `/grammar | grammar reference | app learning route`; `/exam | exam practice | app learning route`; `/music | music library | app learning route`; `/music/:id | song study | dynamic app route, lyrics runtime-loaded`; `/c1 | C1 curriculum | app learning route`; `/c1/reference | C1 reference | app learning route, content from `public/c1/reference.md`; `/c1/module/:moduleId | C1 module | dynamic app route`; `/c1/lesson/:lessonId | C1 lesson | dynamic app route`; `/c1/test/:moduleId | C1 module test | dynamic app route`; `/sprechen | Speaking Lab (5/15/30 dk planned sessions, Reflex latency, interrupt/turn recovery, Explain It 120/90/60 + Shadow & Rebuild with local fluency metrics + on-device recordings, 3-part Speaking Diagnostic, adaptive mix, Gemini feedback, "Bugün takıldım" work replay, Gespräch Live (Gemini Live voice roleplay), Lobby Noise SNR staircase, Konuşmacı kulağı speaker pool (AT/DE/CH Azure voices), chunk SRS, Blitz, Salzburg dialect; spec docs/SPEAKING_LAB_SPEC.md) | noindex/user-progress, not in sitemap`; `/profile | profile settings | noindex/user-progress`; `/more | iOS 5th tab (links to music/exam/vocabulary/dictionary/grammar/profile/settings) | app-internal, noindex, not in sitemap`; `/settings | app settings/sync | noindex/settings`.
 - **SEO / sitemap:** SPA/PWA route-level dynamic metadata is limited. Base title, description, canonical, keywords, Open Graph, Twitter Card, theme, icon, and fonts live in `index.html`. PWA manifest metadata lives in `vite.config.ts` via `vite-plugin-pwa`. Canonical and OG URL point to `https://newdeutsch.vercel.app/`. Static `public/sitemap.xml` and `public/robots.txt` exist for the main public/app landing routes. No dedicated structured data, route-specific title/meta manager, multilingual/hreflang system, dynamic sitemap generator, sitemap package, or framework SEO/sitemap config found.
 - **Env:** Supabase placeholders accepted/injected by `vite.config.ts`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Server-side Azure Speech placeholders for `api/tts.ts`/Vercel: `MIC1`, `MIC2`, `REGION`, `ENDPUNKT`. Speaking Lab AI/access (server-only, Vercel): `GEMINI_API_KEY="your-gemini-key"`, `GEMINI_MODEL="model-name-from-google-docs"` (to verify current name), `LAB_ACCESS_CODE="choose-a-passphrase"` (when set, `/api/tts` + `/api/lab-feedback` require the HttpOnly `lab_access` cookie from `/api/lab-auth`), `LAB_DAILY_AI_CALLS="60"` (best-effort per-instance cap), `GEMINI_LIVE_MODEL="live-model-name-from-google-docs"` (Gespräch Live; to verify), `LAB_DAILY_LIVE_SESSIONS="4"` (best-effort). Never commit real values.
 - **Conventions / UI:** use existing Tailwind tokens/classes and repo UI primitives; reuse `Card`, `Button`, `EmptyState`, `PageHeader`, `SpeakButton`, tappable text, and layout patterns; keep Turkish user-facing messages; functional React components; preserve mobile-first touch and desktop right-click behavior; semantic buttons/labels and accessible aria text for icon-only controls; no new visual style unless requested; `@/` imports where consistent; no try/catch around imports; prefer small typed helpers in `src/lib/`; validate data at boundaries; avoid noisy debug logs.
-- **Business logic (must not break):** Dexie DB name `deutschweg-a1`; stores include `cards`, `kv`, (v4) `attempts` (Speaking Lab measurements, profile-scoped, local only) and (v5) `recordings` (voice blobs, device-only, never in backup/cloud, auto-pruned 30 days / 200 MB); Speaking Lab learner model in kv `lab:<profileId>` (skills EWMA, adaptive `mix` weak/retrieval/new/surprise clamped 5–60 %, `errorStats` from AI error tags → prioritizes matching new chunks, `diagnostic.partsDone`; in local backup export, not in Supabase profile rows); work replay meta/roleplays in kv `replay:<profileId>` (user-approved only; in local backup export as `replayByProfile`); device pref `deutschweg:lab-ai-off` (localStorage) hides all Gemini surfaces; device pref `deutschweg:ios-reminder` (localStorage, iOS shell only) daily reminder time; `progress.today` (optional `{date, reviews, lessons}`) feeds the iOS activity rings (bumped by `recordReview`/`completeLesson`); Sprechen ring = today's attempts durationMs / 5 min; native-only behaviour (plugins, haptics, touch-callout) stays behind `isNativeApp()`/`hasNativePlugin()` (`html.native`); the Cam look (`html.cam`, `useCamUI()` in src/lib/camUI.ts) is on in the iOS app and in every browser that supports backdrop-filter; device pref `deutschweg:ui-classic` (Settings → "Cam tasarımı" off) restores the classic look; browsers without backdrop-filter stay classic; "Bu düzeltme yanlış" undoes errorStats + removes the fix card it added; practice cards modules `speak` (bank), `speak-fix` (AI corrections), `speak-replay` (approved work-day chunks, due +12 h); progress is profile-scoped via `progress:<profileId>`; profile learning settings are scoped via `profileSettings:<profileId>` and include saved words/favorites/active level; global settings keep profiles/display/app preferences; SRS cards are active-profile namespaced; Supabase migration `supabase/migrations/0001_device_state.sql` supports legacy `device_state` plus profile-scoped `device_profile_state` backup/sync keyed by `(device_id, profile_id)`; vocabulary saving must use structured vocabulary data, not raw selected/visible text; only valid German vocabulary with non-empty Turkish translations may be saved; Turkish translations/explanations/paragraph text/grammar explanation text must not be saved as vocabulary; missing Turkish translation copy: `Bu kelime için henüz Türkçe anlam eklenmemiş.`; duplicates prevented by stable id and fallback German key; invalid legacy saved vocabulary entries filtered out of normal review/listing; SRS cards must not be created from missing German/Turkish fields; long full sentences stay out of addable vocabulary unless deliberately reviewed as fixed phrases; do not auto-split arbitrary prose into vocabulary; music lyrics load from `public/songs/lyrics.txt`; full lyrics are not embedded in source; song translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted/unquoted slug keys; C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source; Azure Speech secrets stay server-side, client calls `/api/tts` and falls back to Web Speech (Lobby Noise needs `/api/tts` audio buffers — no Web Speech fallback, shows unavailable state); Speaking Lab content addresses hotel guests with du/ihr (never Sie — user's hotel culture).
+- **Business logic (must not break):** Dexie DB name `deutschweg-a1`; stores include `cards`, `kv`, (v4) `attempts` (Speaking Lab measurements, profile-scoped, local only) and (v5) `recordings` (voice blobs, device-only, never in backup/cloud, auto-pruned 30 days / 200 MB); Speaking Lab learner model in kv `lab:<profileId>` (skills EWMA, adaptive `mix` weak/retrieval/new/surprise clamped 5–60 %, `errorStats` from AI error tags → prioritizes matching new chunks, `diagnostic.partsDone`; in local backup export, not in Supabase profile rows); work replay meta/roleplays in kv `replay:<profileId>` (user-approved only; in local backup export as `replayByProfile`); device pref `deutschweg:lab-ai-off` (localStorage) hides all Gemini surfaces; device pref `deutschweg:ios-reminder` (localStorage, iOS shell only) daily reminder time; `progress.today` (optional `{date, reviews, lessons}`) feeds the iOS activity rings (bumped by `recordReview`/`completeLesson`); Sprechen ring = today's attempts durationMs / 5 min; native-only behaviour (plugins, haptics, touch-callout) stays behind `isNativeApp()`/`hasNativePlugin()` (`html.native`); the Cam look (`html.cam`, `useCamUI()` in src/lib/camUI.ts) is on in the iOS app and in every browser that supports backdrop-filter; device pref `deutschweg:ui-classic` (Settings → "Cam tasarımı" off) restores the classic look; UI language device pref `deutschweg:ui-lang` (tr default | de | en, `?lang=` link) via src/i18n (every new UI string needs tr+de+en keys; course content stays Turkish); browsers without backdrop-filter stay classic; "Bu düzeltme yanlış" undoes errorStats + removes the fix card it added; practice cards modules `speak` (bank), `speak-fix` (AI corrections), `speak-replay` (approved work-day chunks, due +12 h); progress is profile-scoped via `progress:<profileId>`; profile learning settings are scoped via `profileSettings:<profileId>` and include saved words/favorites/active level; global settings keep profiles/display/app preferences; SRS cards are active-profile namespaced; Supabase migration `supabase/migrations/0001_device_state.sql` supports legacy `device_state` plus profile-scoped `device_profile_state` backup/sync keyed by `(device_id, profile_id)`; vocabulary saving must use structured vocabulary data, not raw selected/visible text; only valid German vocabulary with non-empty Turkish translations may be saved; Turkish translations/explanations/paragraph text/grammar explanation text must not be saved as vocabulary; missing Turkish translation copy: `Bu kelime için henüz Türkçe anlam eklenmemiş.`; duplicates prevented by stable id and fallback German key; invalid legacy saved vocabulary entries filtered out of normal review/listing; SRS cards must not be created from missing German/Turkish fields; long full sentences stay out of addable vocabulary unless deliberately reviewed as fixed phrases; do not auto-split arbitrary prose into vocabulary; music lyrics load from `public/songs/lyrics.txt`; full lyrics are not embedded in source; song translations live in `public/songs/translate`; `parseLyricTranslations` supports quoted/unquoted slug keys; C1 curriculum content remains in `public/c1/modules.md` and `public/c1/reference.md`; do not embed full C1 content in source; Azure Speech secrets stay server-side, client calls `/api/tts` and falls back to Web Speech (Lobby Noise needs `/api/tts` audio buffers — no Web Speech fallback, shows unavailable state); Speaking Lab content addresses hotel guests with du/ihr (never Sie — user's hotel culture).
 - **Known issues / next steps:** SPA route-level SEO metadata is minimal; sitemap/robots are static and should be manually updated when public indexable routes change; existing tests may emit React Router future flag warnings and jsdom async `act(...)` warnings but suite is expected to pass; some legacy favorites may lack structured vocabulary metadata; vocabulary type metadata not fully populated across all A1/song content; Supabase sync documents anonymous device/profile-state backup behavior, auth/RLS hardening remains future work; build may report a large main-bundle chunk warning; product backlog includes manually reviewing remaining C1 prose/examples before making any addable.
 
 ## Recent Changes
@@ -119,6 +119,122 @@ vfy:
 - c: command
   r: pass|fail|skip
 ```
+
+## 2026-10-03 — Portrait photo library (19) + wiring
+
+chg:
+- f: public/images/portraits/*.webp, src/lib/scenes.ts
+  a: add
+  n: 19 user-supplied portrait scenes (900×1600 webp, ~3.5 MB, not precached) named by content (terrasse-pasta, hund-see, seepromenade-spaziergang, weg-handykarte, bahnsteig-zug, schreibtisch-katze, aufwachen-fenster, wanderer-wegweiser, kaffee-balkon, milchstrasse-nacht, gulben-*: lernkarten, schal, arzt, laptop-terrasse, gitarre-picknick, sofa-katze, restaurant, notizbuch-ausweis, selfie-winken); PORTRAITS map + PORTRAIT_FOCUS crop
+- f: src/pages/{ModuleDetail,Onboarding,Review,LessonPage}.tsx, src/features/native/NativeHome.tsx
+  a: edit
+  n: module heroes m01/02/04/05/07/08/09/11/12/13 → portraits; Cam onboarding welcome photo ("Hallo!"); review empty banner; lesson summary hiker; dark home 21–05 h shows Milky Way
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium 402px onboarding, /module/m05, /review
+  r: pass (no page errors)
+
+## 2026-10-03 — Collapsible dock + mini-player bubble
+
+chg:
+- f: src/components/Layout.tsx, src/features/music/MiniPlayer.tsx, src/i18n/*
+  a: edit
+  n: Cam: outside home the 5-tab bar springs to a round button bottom-right (current tab icon, due dot); tap → expands, any tab/outside tap or route change collapses; mini player becomes a spinning-vinyl bubble with progress ring bottom-left, tap → bar (⏮ ⏯ ⏭ ‹ ✕), hidden while dock is open; home + desktop unchanged
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium 402px /music → dock open → /review → bubble expand
+  r: pass (no page errors)
+
+## 2026-09-28 — Music visuals follow the song (precomputed energy)
+
+chg:
+- f: scripts/song-energy.mjs, public/songs/energy/*.json
+  a: add
+  n: offline 3-band (low <180 Hz, mid ~1.2 kHz, high >4 kHz) RMS envelopes, 20 fps, p95-normalised, base64 bytes (~13–24 KB/song); run with vite preview + playwright-core (Chromium OfflineAudioContext); re-run when an mp3 is added
+- f: src/features/music/songEnergy.ts, src/features/music/MusicPlayer.tsx, src/pages/Music.tsx, src/features/music/NowPlaying.tsx, vite.config.ts
+  a: add
+  n: useEnergyFrames samples envelope at audio.currentTime per rAF (no Web Audio on playback → iOS lock-screen audio intact); music hero strings = 3 JS-drawn sine waves driven by bass/mid/treble, calm breathing when paused; Şimdi Çalıyor bars: centre bass → edges treble; provider getTime(); SW caches /songs/energy + /songs/sync
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium playing tage-wie-diese @60 s
+  r: pass (wave amplitude 32–60 while playing, ~17 paused)
+
+## 2026-09-28 — UI language phase 2
+
+chg:
+- f: src/pages/{Curriculum,ModuleDetail,LessonPage,Review,Profile,Exam}.tsx, src/i18n/*
+  a: edit
+  n: chrome strings → t() (tr/de/en); when UI ≠ tr module titles show titleDe first (TR as subtitle), module test title generic; lesson block labels, exit dialog, summary, review card/ratings/empty/done, profile stats (1 Tag / 2 Tage), exam landing/result; percents via formatPct; lesson/exam task content stays Turkish
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (267)
+- c: Chromium 402px ?lang=de /curriculum /module/m01 /profile /exam
+  r: pass (no page errors)
+
+## 2026-09-28 — "Resimli kelime" (Wort im Bild) card
+
+chg:
+- f: src/content/wordImages.ts, public/images/words/*.webp, src/features/native/WordImageCard.tsx (+ src/test/word-images.test.ts)
+  a: add
+  n: 9 user-supplied abstract-word scenes (Geduld, Gerechtigkeit, Freundschaft, Sehnsucht, Entscheidung, Fantasie, Wahrheit, Gemeinschaft, Klarheit) with reviewed TR meaning + example; daily card on Cam home (speak, save to Wortschatz as B1 structured word); new words = add entry + webp
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (267)
+
+## 2026-09-28 — Day scenes for light theme + module heroes
+
+chg:
+- f: public/images/scenes/tag-*.webp, src/lib/{scenes,useIsDark}.ts, src/features/native/NativeHome.tsx
+  a: add
+  n: 10 user-supplied daytime photos; scene(key, dark) picks day variant in light theme (home = lake village day, goal = A1→C1 stairs, lesson = desk, speak = mic day, journey = station), dusk otherwise; useIsDark watches html.dark; module heroes m00 signposts, m01 people notebook, m03 family, m04 breakfast, m05 restaurant terrace, m06 market basket, m08 tram city, m10 school, m02 laptop desk, m07 living room, m09 bicycle, m11 Apotheke, m12 jacket, m13 station, m14 planner+badge (all A1 modules covered; sunny lake = day line-of-day); hero blurred background fixed (was collapsed by class order) + tint for light theme
+- f: src/pages/{ModuleDetail,Curriculum}.tsx, src/i18n/*, src/index.css
+  a: edit
+  n: moduleHero(): hi-res heroes for m06 (market basket), m08 (signposts), m13 (station), else topic thumb; Cam curriculum banner (A1→C1 stairs) + curriculum header strings in tr/de/en
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (265)
+- c: Chromium 402px light (/, /curriculum, /module/m06)
+  r: pass (no page errors)
+
+## 2026-09-28 — Dialogue speaker names
+
+chg:
+- f: src/content/modules/m01–m13.ts, src/features/lesson/blocks.tsx
+  a: edit
+  n: A/B speakers → names consistent with dialogue text (Mert, Gülben, Jonas, Frau Yılmaz where named) + lesser-known German/Austrian names (Resi, Vinzenz, Korbinian, Quirin, Liesl, Burgi, Ottilie, Roswitha, Balthasar, Ferdl, Mirl, Gundula, Veit, Wastl, Kunigunde, Walburga, Loisl, Mirzl, Ottokar, Seppi, Fini, Engelbert, Sixtus, Rosl, Maxl…); role speakers (Sen/Garson/…) unchanged; speaker label lang=de
+vfy:
+- c: npm test / npm run validate:vocabulary / npm run lint / npm run build
+  r: pass
+
+## 2026-09-28 — UI language DE/TR/EN, phase 1
+
+chg:
+- f: src/i18n/{index,tr,de,en}.ts (+ src/test/i18n.test.ts), src/main.tsx
+  a: add
+  n: typed dictionaries (de/en must cover every tr key), useT() {t, lang, locale}, translate(), formatPct(); device pref localStorage `deutschweg:ui-lang` (default tr); `?lang=de|en|tr` link saves pref; <html lang> follows
+- f: src/components/Layout.tsx, src/features/native/{NativeHome,WeekSpeakCard}.tsx, src/components/ui/LineArt.tsx, src/pages/{More,Music,Dashboard,Settings}.tsx, src/features/music/{NowPlaying,MiniPlayer}.tsx
+  a: edit
+  n: nav/sidebars/right panel, Cam home, weekly chart (locale weekdays), More, Cam music, players translated; Settings → "Arayüz dili" switch + demo link; lesson/song content stays Turkish (course is for Turkish speakers)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (265)
+- c: Chromium 390px /?lang=de home + music
+  r: pass (no page errors)
+
+## 2026-09-28 — Lesson blocks polish
+
+chg:
+- f: src/features/lesson/blocks.tsx, src/pages/LessonPage.tsx, src/index.css
+  a: edit
+  n: UI emojis → icons/marks (🟩/🟦 title emoji stripped at render + gradient accent bar, 💬 📖 🧠 → lucide, 🇦🇹 → drawn red-white-red flag, ⚠️ bullets → dots, 😍🙂🔁 → animated score ring + word label, 🎤/🔊 in copy → words); dialogue = chat bubbles (speakers alternate sides, gradient initials); Cam grammar tables (tinted header, zebra rows); block-type label hidden where block has its own heading; content files unchanged
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (262)
+- c: Chromium 390px /lesson/m01-l1 grammar + dialogue steps
+  r: pass (no page errors)
 
 ## 2026-09-28 — iPhone fit: no horizontal overflow + prev/next everywhere
 

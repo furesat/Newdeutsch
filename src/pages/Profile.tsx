@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useT } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { Settings as SettingsIcon, Flame, Zap, BookMarked, CheckCircle2, Target, Check, Pencil, Plus, Mail } from 'lucide-react';
 import { useStore } from '@/store/useStore';
@@ -16,6 +17,7 @@ import { todayStr, cn } from '@/lib/utils';
 
 export default function Profile() {
   const progress = useStore((s) => s.progress);
+  const { t, lang } = useT();
   const toggleCanDo = useStore((s) => s.toggleCanDo);
   const profiles = useStore((s) => s.settings.profiles);
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
@@ -47,18 +49,18 @@ export default function Profile() {
   }, [progress.activeDates]);
 
   const stats = [
-    { icon: Flame, label: 'Seri', n: progress.streakDays, suffix: ' gün', cls: 'text-warn' },
+    { icon: Flame, label: t('prof.streak'), n: progress.streakDays, suffix: progress.streakDays === 1 ? t('prof.day') : t('prof.days'), cls: 'text-warn' },
     { icon: Zap, label: 'XP', n: progress.xp, cls: 'text-primary' },
-    { icon: BookMarked, label: 'Kelime', n: progress.wordsLearned, cls: 'text-info' },
-    { icon: CheckCircle2, label: 'Ders', n: doneLessons, suffix: `/${totalLessons}`, cls: 'text-teal' },
-    { icon: Target, label: 'Doğruluk', n: accuracy, prefix: '%', cls: 'text-die' },
+    { icon: BookMarked, label: t('prof.words'), n: progress.wordsLearned, cls: 'text-info' },
+    { icon: CheckCircle2, label: t('prof.lessons'), n: doneLessons, suffix: `/${totalLessons}`, cls: 'text-teal' },
+    { icon: Target, label: t('prof.accuracy'), n: accuracy, prefix: lang === 'tr' ? '%' : undefined, suffix: lang === 'de' ? ' %' : lang === 'en' ? '%' : undefined, cls: 'text-die' },
   ];
 
   return (
     <div className="px-4 pb-4 pt-5">
       <PageHeader
-        title="Profil"
-        subtitle={`Seviye ${lvl.level} · Avusturya yolculuğu`}
+        title={t('nav.profile')}
+        subtitle={t('prof.sub', { n: lvl.level })}
         right={
           <Link to="/settings" aria-label="Ayarlar" className="rounded-full p-2 text-muted hover:bg-surface-2">
             <SettingsIcon size={22} />
@@ -76,13 +78,13 @@ export default function Profile() {
               <Mail size={13} /> {active.email}
             </p>
           ) : (
-            <p className="text-sm text-muted">E-posta ekle</p>
+            <p className="text-sm text-muted">{t('prof.addEmail')}</p>
           )}
           {active.bio && <p className="mt-0.5 truncate text-xs text-muted">{active.bio}</p>}
         </div>
         <button
           onClick={() => setEditing(true)}
-          aria-label="Profili düzenle"
+          aria-label={t('prof.edit')}
           className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-muted hover:text-text"
         >
           <Pencil size={18} />
@@ -119,7 +121,7 @@ export default function Profile() {
       {/* Level card */}
       <Card className="mb-4 bg-gradient-to-br from-primary/10 to-surface">
         <div className="mb-2 flex items-center justify-between">
-          <span className="font-bold">Seviye {lvl.level}</span>
+          <span className="font-bold">{t('prof.level', { n: lvl.level })}</span>
           <span className="text-sm text-muted">{lvl.intoLevel}/{lvl.needed} XP</span>
         </div>
         {cam ? (
@@ -146,7 +148,7 @@ export default function Profile() {
 
       {/* Streak calendar */}
       <section className="mb-5">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">Çalışma Takvimi</h2>
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('prof.calendar')}</h2>
         <Card>
           <div className="grid grid-cols-7 gap-1.5">
             {calendar.map((d, i) => (
@@ -162,16 +164,16 @@ export default function Profile() {
               />
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted">Son 5 hafta · {cam ? 'renkli' : 'yeşil'} = çalıştığın günler</p>
+          <p className="mt-2 text-xs text-muted">{t('prof.calHint', { c: cam ? t('prof.colored') : t('prof.green') })}</p>
         </Card>
       </section>
 
       {/* Achievements */}
       <section>
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-bold uppercase tracking-wide text-muted">Rozetler</h2>
+          <h2 className="text-sm font-bold uppercase tracking-wide text-muted">{t('prof.badges')}</h2>
           <span className="text-xs font-semibold text-muted">
-            {progress.achievements.length}/{ACHIEVEMENTS.length} kazanıldı
+            {t('prof.badgesN', { a: progress.achievements.length, b: ACHIEVEMENTS.length })}
           </span>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -201,7 +203,7 @@ export default function Profile() {
                 </div>
                 {earned && (
                   <span className="rounded-full bg-teal/15 px-2 py-0.5 text-[10px] font-bold text-teal">
-                    Kazanıldı ✓
+                    {t('prof.earned')}
                   </span>
                 )}
               </Card>
@@ -213,12 +215,12 @@ export default function Profile() {
       {/* A1 Can-Do checklist */}
       <section className="mt-5">
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-bold uppercase tracking-wide text-muted">⭐ A1 Bitirme — Can-Do</h2>
+          <h2 className="text-sm font-bold uppercase tracking-wide text-muted">{t('prof.cando')}</h2>
           <span className="text-xs font-semibold text-muted">{canDoDone}/{CAN_DO.length}</span>
         </div>
         <Card className="space-y-1.5 p-3">
           <p className="px-1 pb-1 text-xs text-muted">
-            Yapabildiklerini işaretle. Hepsini tamamlayınca A1’i bitirdin demektir! 🎉
+            {t('prof.candoHint')}
           </p>
           {CAN_DO.map((c) => {
             const done = !!progress.canDo[c.id];

@@ -50,10 +50,10 @@ export const m11: Module = {
           situation: 'Rahatsızlık',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Was ist los?', tr: 'Ne oldu?' },
-            { speaker: 'B', de: 'Mein Kopf und mein Hals tun weh.', tr: 'Başım ve boğazım ağrıyor.' },
-            { speaker: 'A', de: 'Oje! Hast du auch Fieber?', tr: 'Olamaz! Ateşin de var mı?' },
-            { speaker: 'B', de: 'Ja, ein bisschen.', tr: 'Evet, biraz.' },
+            { speaker: 'Loisl', de: 'Was ist los?', tr: 'Ne oldu?' },
+            { speaker: 'Mirzl', de: 'Mein Kopf und mein Hals tun weh.', tr: 'Başım ve boğazım ağrıyor.' },
+            { speaker: 'Loisl', de: 'Oje! Hast du auch Fieber?', tr: 'Olamaz! Ateşin de var mı?' },
+            { speaker: 'Mirzl', de: 'Ja, ein bisschen.', tr: 'Evet, biraz.' },
           ],
         },
         {
@@ -147,10 +147,10 @@ export const m11: Module = {
           situation: 'Hasta',
           register: 'informell',
           lines: [
-            { speaker: 'A', de: 'Wie geht es dir? Du siehst müde aus.', tr: 'Nasılsın? Yorgun görünüyorsun.' },
-            { speaker: 'B', de: 'Ich bin krank. Ich habe Fieber und Halsschmerzen.', tr: 'Hastayım. Ateşim ve boğaz ağrım var.' },
-            { speaker: 'A', de: 'Hast du Tabletten genommen?', tr: 'Hap aldın mı?' },
-            { speaker: 'B', de: 'Ja, und ich ruhe mich aus.', tr: 'Evet, ve dinleniyorum.' },
+            { speaker: 'Ottokar', de: 'Wie geht es dir? Du siehst müde aus.', tr: 'Nasılsın? Yorgun görünüyorsun.' },
+            { speaker: 'Hedwig', de: 'Ich bin krank. Ich habe Fieber und Halsschmerzen.', tr: 'Hastayım. Ateşim ve boğaz ağrım var.' },
+            { speaker: 'Ottokar', de: 'Hast du Tabletten genommen?', tr: 'Hap aldın mı?' },
+            { speaker: 'Hedwig', de: 'Ja, und ich ruhe mich aus.', tr: 'Evet, ve dinleniyorum.' },
           ],
         },
         {

@@ -15,6 +15,8 @@ interface MusicPlayerCtx {
   prev: () => void;
   /** Sıradaki şarkı (liste sonunda başa döner). */
   next: () => void;
+  /** Ses öğesinin o anki saniyesi (görselleştirici için, render gerektirmez). */
+  getTime: () => number;
 }
 
 const Ctx = createContext<MusicPlayerCtx | null>(null);
@@ -95,7 +97,9 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     if (nextSong) load(nextSong, { autoplay: true });
   }, [nextSong, load]);
 
-  const value = useMemo(() => ({ song, state, controls, load, close, prev, next }), [song, state, controls, load, close, prev, next]);
+  const getTime = useCallback(() => ref.current?.currentTime ?? 0, [ref]);
+
+  const value = useMemo(() => ({ song, state, controls, load, close, prev, next, getTime }), [song, state, controls, load, close, prev, next, getTime]);
   return (
     <Ctx.Provider value={value}>
       {children}

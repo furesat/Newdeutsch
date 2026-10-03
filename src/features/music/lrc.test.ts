@@ -31,3 +31,13 @@ describe('LRC', () => {
     expect(toLrc([1.5, 62], ['A', 'B'], { title: 'T', artist: 'X' })).toBe('[ar:X]\n[ti:T]\n[00:01.50]A\n[01:02.00]B\n');
   });
 });
+
+import { sampleEnergy } from '@/features/music/songEnergy';
+describe('şarkı enerjisi', () => {
+  it('kareler arası doğrusal örnekler, sınır dışını kırpar', () => {
+    const e = { fps: 10, low: new Uint8Array([0, 255]), mid: new Uint8Array([255, 255]), high: new Uint8Array() };
+    expect(sampleEnergy(e, 0.05).low).toBeCloseTo(0.5, 2);
+    expect(sampleEnergy(e, 99).low).toBe(1);
+    expect(sampleEnergy(e, 0).high).toBe(0);
+  });
+});

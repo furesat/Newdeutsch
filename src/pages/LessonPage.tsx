@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useT, type MessageKey } from '@/i18n';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { X, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
@@ -25,22 +26,28 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { upsertCards } from '@/lib/db';
 import { Landmark } from '@/components/ui/Landmarks';
 import { CountUp, ProgressTrail } from '@/components/ui/LineArt';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
 import { cn } from '@/lib/utils';
 
-const BLOCK_KIND: Record<Block['type'], { label: string; icon: LucideIcon }> = {
-  vocab: { label: 'Kelimeler', icon: BookA },
-  grammar: { label: 'Dil bilgisi', icon: GraduationCap },
-  dialogue: { label: 'Diyalog', icon: MessagesSquare },
-  reading: { label: 'Okuma', icon: BookOpen },
-  culture: { label: 'Kültür notu', icon: Globe2 },
-  flashcards: { label: 'Kartlar', icon: Layers },
-  speaking: { label: 'Konuşma', icon: Mic },
-  task: { label: 'Görev', icon: ListChecks },
-  exercise: { label: 'Alıştırma', icon: PencilLine },
+const BLOCK_KIND: Record<Block['type'], { label: MessageKey; icon: LucideIcon }> = {
+  vocab: { label: 'block.vocab', icon: BookA },
+  grammar: { label: 'block.grammar', icon: GraduationCap },
+  dialogue: { label: 'block.dialogue', icon: MessagesSquare },
+  reading: { label: 'block.reading', icon: BookOpen },
+  culture: { label: 'block.culture', icon: Globe2 },
+  flashcards: { label: 'block.flashcards', icon: Layers },
+  speaking: { label: 'block.speaking', icon: Mic },
+  task: { label: 'block.task', icon: ListChecks },
+  exercise: { label: 'block.exercise', icon: PencilLine },
 };
 
+/** Kendi sabit başlığı olan bloklarda tür etiketi tekrar edilmez. */
+const OWN_HEADING = new Set<Block['type']>(['dialogue', 'flashcards', 'speaking', 'task', 'culture']);
+
 function BlockView({ block, moduleId, source, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; source: string; onContinue: () => void }) {
+  const { t } = useT();
   return (
     <div className="space-y-5">
       {block.type === 'vocab' && <VocabBlockView block={block} moduleId={moduleId} />}
@@ -52,7 +59,7 @@ function BlockView({ block, moduleId, source, onContinue }: { block: Exclude<Blo
       {block.type === 'speaking' && <SpeakingBlockView block={block} />}
       {block.type === 'task' && <TaskBlockView block={block} />}
       <Button full size="lg" onClick={onContinue}>
-        Devam <ArrowRight size={18} />
+        {t('lesson.continue')} <ArrowRight size={18} />
       </Button>
     </div>
   );
@@ -65,6 +72,7 @@ export default function LessonPage() {
   const [step, setStep] = useState(0);
   const [finished, setFinished] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
+  const { t } = useT();
 
   const completeLesson = useStore((s) => s.completeLesson);
   const cam = useCamUI();
@@ -74,7 +82,7 @@ export default function LessonPage() {
   if (!found) {
     return (
       <div className="p-4 pt-10">
-        <EmptyState title="Ders bulunamadı" desc="Bu ders mevcut değil." action={<Link to="/curriculum" className="btn-primary btn-md">Müfredata dön</Link>} />
+        <EmptyState title={t('lesson.notFound')} desc={t('lesson.notFoundDesc')} action={<Link to="/curriculum" className="btn-primary btn-md">{t('mod.backCurr')}</Link>} />
       </div>
     );
   }
@@ -107,14 +115,14 @@ export default function LessonPage() {
       <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 flex items-center gap-3 border-b border-border bg-bg/95 px-3 py-3 backdrop-blur">
         <button
           type="button"
-          aria-label="Dersten çık"
+          aria-label={t('lesson.exit')}
           onClick={() => setConfirmExit(true)}
           className="rounded-full p-1.5 text-muted hover:bg-surface-2"
         >
           <X size={22} />
         </button>
         {cam ? (
-          <div className="flex flex-1 gap-1" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100} aria-label="Ders ilerlemesi">
+          <div className="flex flex-1 gap-1" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100} aria-label={t('lesson.progress')}>
             {blocks.map((_, i) => (
               <span key={i} className={cn('lesson-seg h-1.5 flex-1 rounded-full', i < step ? 'lesson-seg-done' : i === step ? 'lesson-seg-now' : 'bg-text/15')} />
             ))}
@@ -133,13 +141,13 @@ export default function LessonPage() {
             animate={cam ? { opacity: 1, x: 0 } : { opacity: 1, y: 0 }}
             transition={{ duration: cam ? 0.4 : 0.25, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            {cam && (
+            {cam && !OWN_HEADING.has(current.type) && (
               <p className="mb-3 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">
                 {(() => {
                   const k = BLOCK_KIND[current.type];
                   return (
                     <>
-                      <k.icon size={14} aria-hidden /> {k.label}
+                      <k.icon size={14} aria-hidden /> {t(k.label)}
                     </>
                   );
                 })()}
@@ -162,11 +170,11 @@ export default function LessonPage() {
       {confirmExit && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-6" role="dialog" aria-modal="true">
           <div className="card w-full max-w-xs space-y-4 p-5 text-center">
-            <h3 className="text-lg font-bold">Dersten çıkılsın mı?</h3>
-            <p className="text-sm text-muted">İlerlemen bu ders için kaydedilmeyecek.</p>
+            <h3 className="text-lg font-bold">{t('lesson.exitQ')}</h3>
+            <p className="text-sm text-muted">{t('lesson.exitDesc')}</p>
             <div className="grid grid-cols-2 gap-2">
-              <Button variant="secondary" onClick={() => setConfirmExit(false)}>Kal</Button>
-              <Button variant="danger" onClick={() => navigate(`/module/${module.id}`)}>Çık</Button>
+              <Button variant="secondary" onClick={() => setConfirmExit(false)}>{t('lesson.stay')}</Button>
+              <Button variant="danger" onClick={() => navigate(`/module/${module.id}`)}>{t('lesson.leave')}</Button>
             </div>
           </div>
         </div>
@@ -179,16 +187,17 @@ function LessonVocabularyPanel({ items }: { items: VocabularyItem[] }) {
   const saveWord = useStore((s) => s.saveWord);
   const savedWords = useStore((s) => s.settings.savedWords);
   const savedKeys = useMemo(() => new Set(savedWords.flatMap((word) => [word.id, word.de.trim().toLowerCase()])), [savedWords]);
+  const { t } = useT();
 
   return (
-    <aside className="hidden lg:block" aria-label="Ders kelime listesi">
+    <aside className="hidden lg:block" aria-label={t('lesson.words')}>
       <div className="sticky top-20 space-y-3">
         <div>
-          <h2 className="text-sm font-extrabold uppercase tracking-wide text-muted">Ders kelimeleri</h2>
-          <p className="text-xs text-muted">Bu dersten eklenebilir Almanca kelimeler</p>
+          <h2 className="text-sm font-extrabold uppercase tracking-wide text-muted">{t('lesson.words')}</h2>
+          <p className="text-xs text-muted">{t('lesson.wordsSub')}</p>
         </div>
         {items.length === 0 ? (
-          <Card className="p-3 text-sm text-muted">Bu ders için henüz kelime listesi hazırlanmadı.</Card>
+          <Card className="p-3 text-sm text-muted">{t('lesson.noWords')}</Card>
         ) : (
           <div className="space-y-2">
             {items.map((item) => {
@@ -214,7 +223,7 @@ function LessonVocabularyPanel({ items }: { items: VocabularyItem[] }) {
                     className={isSaved ? 'mt-2 flex items-center gap-1 text-xs font-semibold text-teal' : 'mt-2 flex items-center gap-1 text-xs font-semibold text-primary'}
                   >
                     <Star size={14} fill={isSaved ? 'currentColor' : 'none'} />
-                    {isSaved ? 'Kelime haznende' : 'Hazneye ekle'}
+                    {isSaved ? t('lesson.inVocab') : t('lesson.addVocab')}
                   </button>
                 </Card>
               );
@@ -227,6 +236,8 @@ function LessonVocabularyPanel({ items }: { items: VocabularyItem[] }) {
 }
 
 function LessonSummary({ moduleId, lessonTitle, words, minutes }: { moduleId: string; lessonTitle: string; words: number; minutes: number }) {
+  const { t } = useT();
+  const cam = useCamUI();
   return (
     <div className="grid min-h-[100dvh] place-items-center p-6">
       <motion.div
@@ -244,15 +255,16 @@ function LessonSummary({ moduleId, lessonTitle, words, minutes }: { moduleId: st
           <Landmark kind="gate" className="h-auto w-full" />
         </motion.div>
         <div>
-          <h2 className="text-2xl font-extrabold">Ders tamamlandı!</h2>
+          <h2 className="text-2xl font-extrabold">{t('lesson.done')}</h2>
           <p className="mt-1 text-muted">{lessonTitle}</p>
         </div>
+        {cam && <SceneImage src={PORTRAITS.wanderer} className="photo-tile-static mx-auto h-44 w-full rounded-[26px]" imgClassName="object-[50%_40%]" />}
         <ProgressTrail value={1} className="mx-auto h-16 max-w-[300px] text-text" />
         <dl className="grid grid-cols-3 gap-2">
           {[
             { label: 'XP', n: 20, prefix: '+' },
-            { label: 'kelime tekrarda', n: words },
-            { label: 'dakika', n: minutes, prefix: '~' },
+            { label: t('lesson.inReview'), n: words },
+            { label: t('lesson.minutes'), n: minutes, prefix: '~' },
           ].map((x) => (
             <div key={x.label} className="card rounded-2xl p-3">
               <dd className="dusk-text text-[24px] font-extrabold leading-none">
@@ -263,8 +275,8 @@ function LessonSummary({ moduleId, lessonTitle, words, minutes }: { moduleId: st
           ))}
         </dl>
         <div className="grid gap-2">
-          <Link to={`/module/${moduleId}`} className="btn-primary btn-lg w-full">Modüle dön</Link>
-          <Link to="/review" className="btn-secondary btn-lg w-full">Kelime tekrarı yap</Link>
+          <Link to={`/module/${moduleId}`} className="btn-primary btn-lg w-full">{t('quiz.backModule')}</Link>
+          <Link to="/review" className="btn-secondary btn-lg w-full">{t('lesson.review')}</Link>
         </div>
       </motion.div>
     </div>

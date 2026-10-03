@@ -24,8 +24,11 @@ import { getAttemptsSince } from '@/lib/db';
 import { dayProgress, ringValues, todayCounts, weekSpeakMinutes, SPEAK_GOAL_MIN, LESSON_GOAL } from '@/lib/dailyActivity';
 import { ProgressTrail } from '@/components/ui/LineArt';
 import { WeekSpeakCard } from '@/features/native/WeekSpeakCard';
-import { SCENES } from '@/lib/scenes';
+import { WordImageCard } from '@/features/native/WordImageCard';
+import { PORTRAITS, scene } from '@/lib/scenes';
+import { useIsDark } from '@/lib/useIsDark';
 import { cn } from '@/lib/utils';
+import { formatPct, useT, type MessageKey } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
 
@@ -48,13 +51,13 @@ function startOfDay(daysAgo = 0): number {
   return d.getTime();
 }
 
-const QUICK = [
-  { to: '/curriculum', label: 'Dersler', icon: BookOpen, tint: '#F2789A' },
-  { to: '/review', label: 'Tekrar', icon: Layers, tint: '#B384F0' },
-  { to: '/sprechen', label: 'Sprechen', icon: Mic, tint: '#7C9CF2' },
-  { to: '/music', label: 'Müzik', icon: Music, tint: '#F4A97A' },
-  { to: '/dictionary', label: 'Sözlük', icon: Search, tint: '#6CC4B8' },
-  { to: '/exam', label: 'Sınav', icon: GraduationCap, tint: '#E59BC8' },
+const QUICK: { to: string; label: MessageKey; icon: typeof BookOpen; tint: string }[] = [
+  { to: '/curriculum', label: 'home.q.lessons', icon: BookOpen, tint: '#F2789A' },
+  { to: '/review', label: 'home.q.review', icon: Layers, tint: '#B384F0' },
+  { to: '/sprechen', label: 'nav.speak', icon: Mic, tint: '#7C9CF2' },
+  { to: '/music', label: 'home.q.music', icon: Music, tint: '#F4A97A' },
+  { to: '/dictionary', label: 'home.q.dictionary', icon: Search, tint: '#6CC4B8' },
+  { to: '/exam', label: 'home.q.exam', icon: GraduationCap, tint: '#E59BC8' },
 ];
 
 /** CTA'daki küçük ses dalgası (dekoratif). */
@@ -74,6 +77,11 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const profiles = useStore((s) => s.settings.profiles);
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const { t, locale, lang } = useT();
+  const dark = useIsDark();
+  // Gece (21:00–05:00) koyu temada Samanyolu.
+  const hour = new Date().getHours();
+  const night = dark && (hour >= 21 || hour < 5);
   const weekAttempts = useLiveQuery(() => getAttemptsSince(startOfDay(6)), [activeProfileId], []);
   const week = weekSpeakMinutes(weekAttempts);
 
@@ -86,33 +94,33 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const due = Math.max(0, dueCount);
   const speakMin = week[week.length - 1].min;
   const rings = ringValues({ reviews, due, lessons, speakMin });
-  const date = now.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const date = now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
 
   const cta =
     due > 0
-      ? { to: '/review', label: `${due} kartı tekrarla` }
+      ? { to: '/review', label: t('home.cta.review', { n: due }) }
       : speakMin < SPEAK_GOAL_MIN
-        ? { to: '/sprechen', label: 'Sprechen’e başla' }
+        ? { to: '/sprechen', label: t('home.cta.speak') }
         : next
-          ? { to: next.to, label: 'Derse devam et' }
-          : { to: '/curriculum', label: 'Müfredata göz at' };
+          ? { to: next.to, label: t('home.cta.lesson') }
+          : { to: '/curriculum', label: t('home.cta.browse') };
 
   const rows = [
     {
       to: '/review',
-      label: 'Tekrar',
+      label: t('home.review'),
       icon: Layers,
       color: RING_COLORS.review,
-      value: loading ? '…' : due + reviews === 0 ? 'Kart yok' : `${reviews} / ${reviews + due} kart`,
+      value: loading ? '…' : due + reviews === 0 ? t('home.noCards') : t('home.cards', { a: reviews, b: reviews + due }),
     },
-    { to: next?.to ?? '/curriculum', label: 'Ders', icon: BookOpen, color: RING_COLORS.lesson, value: `${Math.min(lessons, LESSON_GOAL)} / ${LESSON_GOAL}` },
-    { to: '/sprechen', label: 'Sprechen', icon: Mic, color: RING_COLORS.speak, value: `${Math.floor(speakMin)} / ${SPEAK_GOAL_MIN} dk` },
+    { to: next?.to ?? '/curriculum', label: t('home.lesson'), icon: BookOpen, color: RING_COLORS.lesson, value: `${Math.min(lessons, LESSON_GOAL)} / ${LESSON_GOAL}` },
+    { to: '/sprechen', label: t('nav.speak'), icon: Mic, color: RING_COLORS.speak, value: t('home.minutes', { a: Math.floor(speakMin), b: SPEAK_GOAL_MIN }) },
   ];
 
   const tasks = [
-    { label: `${SPEAK_GOAL_MIN} dakika konuş`, done: speakMin >= SPEAK_GOAL_MIN, to: '/sprechen' },
-    { label: `${LESSON_GOAL} ders tamamla`, done: lessons >= LESSON_GOAL, to: next?.to ?? '/curriculum' },
-    { label: 'Vadesi gelen kartları bitir', done: !loading && due === 0, to: '/review' },
+    { label: t('home.task.speak', { n: SPEAK_GOAL_MIN }), done: speakMin >= SPEAK_GOAL_MIN, to: '/sprechen' },
+    { label: t('home.task.lesson', { n: LESSON_GOAL }), done: lessons >= LESSON_GOAL, to: next?.to ?? '/curriculum' },
+    { label: t('home.task.review'), done: !loading && due === 0, to: '/review' },
   ];
   const doneCount = tasks.filter((t) => t.done).length;
 
@@ -124,14 +132,19 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         <BrandMark size={40} />
         <div className="min-w-0 flex-1">
           <p className="text-[17px] font-bold leading-tight">DeutschWeg {level}</p>
-          <p className="truncate text-[13px] text-muted">Sıfırdan Almanca, senin yolunda.</p>
+          <p className="truncate text-[13px] text-muted">{t('home.tagline')}</p>
         </div>
-        <Link to="/settings" aria-label="Ayarlar" className="glass grid h-10 w-10 place-items-center rounded-full">
+        <Link to="/settings" aria-label={t('home.settings')} className="glass grid h-10 w-10 place-items-center rounded-full">
           <SettingsIcon size={19} aria-hidden />
         </Link>
       </div>
 
-      <SceneImage src={SCENES.home} eager className="hero-scene rounded-[30px]">
+      <SceneImage
+        src={night ? PORTRAITS.milchstrasse : scene('home', dark)}
+        eager
+        className="hero-scene rounded-[30px]"
+        imgClassName={night ? 'object-[50%_45%]' : undefined}
+      >
         <div className="relative flex min-h-[300px] flex-col justify-end gap-1 p-5 text-white">
           <p className="text-[14px] capitalize text-white/80">{date}</p>
           <h1 ref={titleRef} className="text-[32px] font-bold leading-[1.1] tracking-tight">
@@ -144,12 +157,12 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
             )}
           </h1>
           <div className="mt-2 flex items-end justify-between gap-3">
-            <p className="max-w-[60%] text-[14px] leading-snug text-white/85">Küçük adımlar, büyük sonuçlar getirir.</p>
-            <span className="hero-chip flex items-center gap-2 rounded-2xl px-3 py-2" aria-label={`${progress.streakDays} günlük seri`}>
+            <p className="max-w-[60%] text-[14px] leading-snug text-white/85">{t('home.quote')}</p>
+            <span className="hero-chip flex items-center gap-2 rounded-2xl px-3 py-2" aria-label={t('home.streakAria', { n: progress.streakDays })}>
               <Flame size={18} className="flame text-[#F4A97A]" fill="currentColor" aria-hidden />
               <span className="leading-tight">
                 <span className="block text-[17px] font-bold">{progress.streakDays}</span>
-                <span className="block text-[11px] text-white/80">Gün serisi</span>
+                <span className="block text-[11px] text-white/80">{t('home.streak')}</span>
               </span>
             </span>
           </div>
@@ -157,16 +170,16 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       </SceneImage>
 
       <section className="glass relative overflow-hidden rounded-[30px] p-5" aria-labelledby="goal-title">
-        <SceneImage src={SCENES.goal} className="goal-scene pointer-events-none absolute inset-y-0 right-0 w-[46%]" />
+        <SceneImage src={scene('goal', dark)} className="goal-scene pointer-events-none absolute inset-y-0 right-0 w-[46%]" />
         <div className="relative">
           <h2 id="goal-title" className="text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">
-            Bugünkü hedef
+            {t('home.goal')}
           </h2>
           <div className="mt-3 flex items-center gap-4">
             <ActivityRings
               values={rings}
               size={112}
-              label={`Tekrar yüzde ${Math.round(rings.review * 100)}, ders yüzde ${Math.round(rings.lesson * 100)}, Sprechen yüzde ${Math.round(rings.speak * 100)}`}
+              label={t('home.ringsAria', { a: Math.round(rings.review * 100), b: Math.round(rings.lesson * 100), c: Math.round(rings.speak * 100) })}
             />
             <ul className="min-w-0 flex-1 space-y-1">
               {rows.map((r) => (
@@ -187,7 +200,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
           </div>
           <div className="mt-3 flex items-center gap-3">
             <ProgressTrail value={dayProgress(rings)} className="h-14 flex-1 text-text" />
-            <span className="text-[13px] font-semibold tabular-nums text-muted">%{Math.round(dayProgress(rings) * 100)}</span>
+            <span className="text-[13px] font-semibold tabular-nums text-muted">{formatPct(dayProgress(rings) * 100, lang)}</span>
           </div>
           <Link to={cta.to} className="dusk-cta mt-3 flex h-[54px] items-center gap-3 rounded-full pl-5 pr-2 text-[17px] font-bold text-white">
             <span className="flex-1">{cta.label}</span>
@@ -201,25 +214,25 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
 
       <div className="grid grid-cols-2 gap-3">
         <Link to={next?.to ?? '/curriculum'} className="photo-tile block rounded-[26px]">
-          <SceneImage src={SCENES.lesson} className="h-[150px] rounded-[26px]">
+          <SceneImage src={scene('lesson', dark)} className="h-[150px] rounded-[26px]">
             <span className="relative flex h-full flex-col justify-end p-4 text-white">
-              <span className="text-[12px] text-white/80">{next ? 'Devam et' : 'Müfredat'}</span>
-              <span className="line-clamp-2 text-[16px] font-semibold leading-tight">{next?.title ?? 'Tüm dersler bitti'}</span>
+              <span className="text-[12px] text-white/80">{next ? t('home.continue') : t('home.curriculum')}</span>
+              <span className="line-clamp-2 text-[16px] font-semibold leading-tight">{next?.title ?? t('home.allDone')}</span>
             </span>
           </SceneImage>
         </Link>
         <Link to="/sprechen" className="photo-tile block rounded-[26px]">
-          <SceneImage src={SCENES.speak} className="h-[150px] rounded-[26px]">
+          <SceneImage src={scene('speak', dark)} className="h-[150px] rounded-[26px]">
             <span className="relative flex h-full flex-col justify-end p-4 text-white">
-              <span className="text-[12px] text-white/80">Sprechen</span>
-              <span className="text-[16px] font-semibold leading-tight">5 / 15 / 30 dk</span>
+              <span className="text-[12px] text-white/80">{t('nav.speak')}</span>
+              <span className="text-[16px] font-semibold leading-tight">{t('home.sessions')}</span>
             </span>
           </SceneImage>
         </Link>
       </div>
 
       <section className="glass flex items-center gap-3.5 rounded-[26px] p-3" aria-label={line.label}>
-        <SceneImage src={SCENES.line} className="h-[84px] w-[84px] shrink-0 rounded-[20px]" />
+        <SceneImage src={scene('line', dark)} className="h-[84px] w-[84px] shrink-0 rounded-[20px]" />
         <div className="min-w-0 flex-1">
           <p className="text-[12px] font-semibold text-muted">{line.label}</p>
           <p lang="de" className="text-[17px] font-semibold leading-snug">{line.de}</p>
@@ -228,11 +241,13 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         <SpeakButton text={line.de} size={20} className="dusk-cta h-11 w-11 text-white hover:bg-transparent" />
       </section>
 
+      <WordImageCard />
+
       <section aria-labelledby="quick-title">
         <div className="mb-2 flex items-center justify-between px-1">
-          <h2 id="quick-title" className="text-[17px] font-bold">Hızlı erişim</h2>
+          <h2 id="quick-title" className="text-[17px] font-bold">{t('home.quick')}</h2>
           <Link to="/curriculum" className="flex items-center gap-0.5 text-[14px] font-semibold text-muted">
-            Tüm modüller <ChevronRight size={15} aria-hidden />
+            {t('home.allModules')} <ChevronRight size={15} aria-hidden />
           </Link>
         </div>
         <ul className="grid grid-cols-6 gap-2">
@@ -242,7 +257,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
                 <span className="glass grid h-12 w-12 place-items-center rounded-2xl" style={{ color: q.tint }}>
                   <q.icon size={20} aria-hidden />
                 </span>
-                <span className="text-[12px] font-semibold text-muted">{q.label}</span>
+                <span className="w-full truncate text-center text-[12px] font-semibold text-muted">{t(q.label)}</span>
               </Link>
             </li>
           ))}
@@ -251,27 +266,27 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
 
       <section className="glass rounded-[26px] p-4" aria-labelledby="tasks-title">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <h2 id="tasks-title" className="text-[17px] font-bold">Bugünkü mini görevler</h2>
-          <span className="text-[13px] text-muted">{doneCount}/3 tamamlandı</span>
+          <h2 id="tasks-title" className="text-[17px] font-bold">{t('home.tasks')}</h2>
+          <span className="text-[13px] text-muted">{t('home.tasksDone', { n: doneCount })}</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-text/10">
           <div className="dusk-cta h-full rounded-full transition-[width] duration-700" style={{ width: `${(doneCount / 3) * 100}%` }} />
         </div>
         <ul className="mt-3 space-y-1">
-          {tasks.map((t) => (
-            <li key={t.label}>
-              <Link to={t.to} className="flex items-center gap-3 rounded-2xl py-1.5">
+          {tasks.map((task) => (
+            <li key={task.label}>
+              <Link to={task.to} className="flex items-center gap-3 rounded-2xl py-1.5">
                 <span
                   className={cn(
                     'grid h-6 w-6 shrink-0 place-items-center rounded-full border',
-                    t.done ? 'dusk-cta border-transparent text-white' : 'border-text/25',
+                    task.done ? 'dusk-cta border-transparent text-white' : 'border-text/25',
                   )}
                   aria-hidden
                 >
-                  {t.done && <Check size={14} strokeWidth={3} />}
+                  {task.done && <Check size={14} strokeWidth={3} />}
                 </span>
-                <span className={cn('flex-1 text-[15px]', t.done && 'text-muted line-through')}>{t.label}</span>
-                <span className="sr-only">{t.done ? 'tamamlandı' : 'yapılacak'}</span>
+                <span className={cn('flex-1 text-[15px]', task.done && 'text-muted line-through')}>{task.label}</span>
+                <span className="sr-only">{task.done ? t('home.task.done') : t('home.task.todo')}</span>
                 <ChevronRight size={16} className="text-muted" aria-hidden />
               </Link>
             </li>
@@ -283,16 +298,16 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         days={week}
         action={(total) => (
           <Link to="/sprechen" className="text-[13px] text-muted">
-            {total} dk toplam
+            {total} {t('week.totalSuffix')}
           </Link>
         )}
       />
 
       <Link to="/curriculum" className="photo-tile block rounded-[26px]">
-        <SceneImage src={SCENES.journey} className="h-[150px] rounded-[26px]">
+        <SceneImage src={scene('journey', dark)} className="h-[150px] rounded-[26px]">
           <span className="relative flex h-full flex-col justify-end p-5 text-white">
-            <span className="text-[19px] font-bold leading-tight">Her gün bir adım daha ileri</span>
-            <span className="text-[13px] text-white/80">Yolculuğun devam ediyor →</span>
+            <span className="text-[19px] font-bold leading-tight">{t('home.journey')}</span>
+            <span className="text-[13px] text-white/80">{t('home.journeySub')}</span>
           </span>
         </SceneImage>
       </Link>

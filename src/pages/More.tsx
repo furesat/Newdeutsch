@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useT } from '@/i18n';
 import { ChevronRight, Music, GraduationCap, BookOpenCheck, BookOpen, Languages, User, Settings } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { useStore } from '@/store/useStore';
@@ -6,35 +7,38 @@ import { useStore } from '@/store/useStore';
 // iOS uygulamasının 5. sekmesi: alt çubuğa sığmayan bölümler (web'de de erişilebilir, noindex).
 export default function More() {
   const level = useStore((s) => s.settings.level);
+  const { t } = useT();
   const groups = [
     {
-      title: 'Öğren',
+      id: 'learn',
+      title: t('more.learn'),
       items: [
-        { to: '/music', label: 'Müzik ile Almanca', icon: Music, tint: '#F2789A' },
+        { to: '/music', label: t('more.music'), icon: Music, tint: '#F2789A' },
         level === 'C1'
-          ? { to: '/c1', label: 'C1 Müfredatı', icon: GraduationCap, tint: '#7C8CFF' }
-          : { to: '/exam', label: 'Sınav Provası', icon: GraduationCap, tint: '#7C8CFF' },
-        { to: '/vocabulary', label: 'Kelime Haznesi', icon: BookOpenCheck, tint: '#6CC4B8' },
-        { to: '/dictionary', label: 'Sözlük', icon: BookOpen, tint: '#F4A97A' },
-        { to: '/grammar', label: 'Dil Bilgisi', icon: Languages, tint: '#5AC8FA' },
+          ? { to: '/c1', label: t('more.c1'), icon: GraduationCap, tint: '#7C8CFF' }
+          : { to: '/exam', label: t('more.exam'), icon: GraduationCap, tint: '#7C8CFF' },
+        { to: '/vocabulary', label: t('more.vocabulary'), icon: BookOpenCheck, tint: '#6CC4B8' },
+        { to: '/dictionary', label: t('more.dictionary'), icon: BookOpen, tint: '#F4A97A' },
+        { to: '/grammar', label: t('more.grammar'), icon: Languages, tint: '#5AC8FA' },
       ],
     },
     {
-      title: 'Hesap',
+      id: 'account',
+      title: t('more.account'),
       items: [
-        { to: '/profile', label: 'Profil', icon: User, tint: '#9D8CFF' },
-        { to: '/settings', label: 'Ayarlar', icon: Settings, tint: '#8E8E96' },
+        { to: '/profile', label: t('nav.profile'), icon: User, tint: '#9D8CFF' },
+        { to: '/settings', label: t('more.settings'), icon: Settings, tint: '#8E8E96' },
       ],
     },
   ];
 
   return (
     <div className="pb-6">
-      <PageHeader title="Daha fazla" />
+      <PageHeader title={t('more.title')} />
       <div className="space-y-6 px-4">
         {groups.map((g) => (
-          <section key={g.title} aria-labelledby={`more-${g.title}`}>
-            <h2 id={`more-${g.title}`} className="mb-2 px-1 text-[13px] font-semibold uppercase tracking-wide text-muted">
+          <section key={g.id} aria-labelledby={`more-${g.id}`}>
+            <h2 id={`more-${g.id}`} className="mb-2 px-1 text-[13px] font-semibold uppercase tracking-wide text-muted">
               {g.title}
             </h2>
             <ul className="card divide-y divide-border overflow-hidden p-0">

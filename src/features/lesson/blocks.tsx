@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Star, AlertTriangle, RotateCcw, Target, Mic, MessageSquareQuote } from 'lucide-react';
+import { Star, AlertTriangle, RotateCcw, Target, Mic, MessageSquareQuote, MessagesSquare, BookOpen, Layers } from 'lucide-react';
 import type {
   VocabBlock,
   GrammarBlock,
@@ -24,6 +24,11 @@ import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { TappableText } from '@/components/ui/TappableText';
 import { safeVocabularyId } from '@/lib/vocabulary';
+
+/** Başlık başındaki dekoratif emoji (🟦, 🟩 …) yerine tasarımın renk çubuğu kullanılır. */
+function stripLeadingEmoji(s: string): string {
+  return s.replace(/^(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|[\u{1F7E0}-\u{1F7EB}\u2B1B\u2B1C\uFE0F\u200D])+\s*/u, '');
+}
 
 function TranslationText({ children }: { children: string }) {
   const show = useStore((s) => s.settings.showTranslation);
@@ -74,7 +79,11 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
 
   return (
     <section>
-      {block.title && <h3 className="mb-2 flex items-center gap-2 text-lg font-bold">🟩 {block.title}</h3>}
+      {block.title && (
+        <h3 className="mb-2 flex items-center gap-2 text-lg font-bold">
+          <span className="block-accent h-5 w-1.5 rounded-full bg-primary" aria-hidden /> {stripLeadingEmoji(block.title)}
+        </h3>
+      )}
       <ul className="space-y-2">
         {block.items.map((it) => {
           const fav = favorites.some((f) => f.trim().toLowerCase() === it.de.trim().toLowerCase());
@@ -142,7 +151,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
 
 function TableView({ table }: { table: GrammarTable }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border">
+    <div className="grammar-table overflow-x-auto rounded-xl border border-border">
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="bg-surface-2">
@@ -168,7 +177,9 @@ function TableView({ table }: { table: GrammarTable }) {
 export function GrammarBlockView({ block, source }: { block: GrammarBlock; source?: string }) {
   return (
     <section className="space-y-3">
-      <h3 className="text-lg font-bold text-info">{block.title}</h3>
+      <h3 className="flex items-center gap-2 text-lg font-bold text-info">
+        <span className="block-accent h-5 w-1.5 shrink-0 rounded-full bg-info" aria-hidden /> {stripLeadingEmoji(block.title)}
+      </h3>
       <MarkdownLite text={block.explanationMd} className="text-[15px]" />
       {block.tables?.map((t, i) => <TableView key={i} table={t} />)}
       {block.examples.length > 0 && (
@@ -191,7 +202,10 @@ export function GrammarBlockView({ block, source }: { block: GrammarBlock; sourc
           </div>
           <ul className="space-y-1 text-sm">
             {block.pitfalls.map((p, i) => (
-              <li key={i}>⚠️ {p}</li>
+              <li key={i} className="flex gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-warn" aria-hidden />
+                <span>{p}</span>
+              </li>
             ))}
           </ul>
         </div>
@@ -201,9 +215,12 @@ export function GrammarBlockView({ block, source }: { block: GrammarBlock; sourc
 }
 
 export function DialogueBlockView({ block, source }: { block: DialogueBlock; source?: string }) {
+  const speakers = [...new Set(block.lines.map((l) => l.speaker))];
   return (
     <section className="space-y-2">
-      <h3 className="flex items-center gap-2 text-lg font-bold">💬 Diyalog</h3>
+      <h3 className="flex items-center gap-2 text-lg font-bold">
+        <MessagesSquare size={20} className="text-muted" aria-hidden /> Diyalog
+      </h3>
       {block.situation && (
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
           <Chip className="bg-surface-2">{block.situation}</Chip>
@@ -214,18 +231,29 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
           )}
         </div>
       )}
-      <Card className="space-y-3">
-        {block.lines.map((l, i) => (
-          <div key={i} className="flex items-start gap-2">
-            <SpeakButton text={l.de} size={16} />
-            <div className="min-w-0">
-              <div className="text-xs font-bold uppercase tracking-wide text-primary">{l.speaker}</div>
-              <div className="font-medium"><TappableText text={l.de} source={source} /></div>
-              <TranslationText>{l.tr}</TranslationText>
-            </div>
-          </div>
-        ))}
-      </Card>
+      <ol className="space-y-2.5 pt-1">
+        {block.lines.map((l, i) => {
+          const right = speakers.indexOf(l.speaker) % 2 === 1;
+          return (
+            <li key={i} className={cn('flex items-end gap-2', right && 'flex-row-reverse')}>
+              <span
+                className={cn('dialogue-avatar grid h-8 w-8 shrink-0 place-items-center rounded-full text-[12px] font-bold text-white', right ? 'dialogue-avatar-b' : 'dialogue-avatar-a')}
+                aria-hidden
+              >
+                {l.speaker.trim().charAt(0).toUpperCase()}
+              </span>
+              <div className={cn('dialogue-bubble min-w-0 max-w-[85%] rounded-2xl border border-border bg-surface px-3.5 py-2.5', right ? 'dialogue-bubble-b rounded-br-md' : 'rounded-bl-md')}>
+                <div className="flex items-center justify-between gap-2">
+                  <span lang="de" className="text-[11px] font-bold uppercase tracking-wide text-muted">{l.speaker}</span>
+                  <SpeakButton text={l.de} size={15} className="-my-1 -mr-1.5" />
+                </div>
+                <div lang="de" className="font-medium"><TappableText text={l.de} source={source} /></div>
+                <TranslationText>{l.tr}</TranslationText>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }
@@ -233,7 +261,9 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
 export function ReadingBlockView({ block, source }: { block: ReadingBlock; source?: string }) {
   return (
     <section className="space-y-3">
-      <h3 className="flex items-center gap-2 text-lg font-bold">📖 {block.title ?? 'Okuma'}</h3>
+      <h3 className="flex items-center gap-2 text-lg font-bold">
+        <BookOpen size={20} className="text-muted" aria-hidden /> {block.title ?? 'Okuma'}
+      </h3>
       <Card className="space-y-2">
         <div className="flex items-start gap-2">
           <SpeakButton text={block.textDe} size={16} />
@@ -257,7 +287,11 @@ export function CultureNoteView({ block }: { block: CultureNote }) {
   return (
     <section className="overflow-hidden rounded-2xl border border-info/30 bg-info/10">
       <div className="flex items-center gap-2 bg-info/15 px-4 py-2">
-        <span className="text-lg">🇦🇹</span>
+        <span className="flex h-4 w-6 shrink-0 flex-col overflow-hidden rounded-[3px] ring-1 ring-black/10" role="img" aria-label="Avusturya">
+          <span className="flex-1 bg-[#C8102E]" />
+          <span className="flex-1 bg-white" />
+          <span className="flex-1 bg-[#C8102E]" />
+        </span>
         <span className="font-bold text-info">Avusturya Notu · {block.title}</span>
       </div>
       <div className="p-4">
@@ -270,7 +304,9 @@ export function CultureNoteView({ block }: { block: CultureNote }) {
 export function FlashcardBlockView({ block }: { block: FlashcardBlock }) {
   return (
     <section className="space-y-2">
-      <h3 className="flex items-center gap-2 text-lg font-bold">🧠 Hatırlatma Kartları</h3>
+      <h3 className="flex items-center gap-2 text-lg font-bold">
+        <Layers size={20} className="text-muted" aria-hidden /> Hatırlatma Kartları
+      </h3>
       <div className="grid gap-2">
         {block.cards.map((c, i) => (
           <FlipCard key={i} front={c.front} back={c.back} />
@@ -329,7 +365,7 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
         <p className="text-[15px]">{block.prompt}</p>
         <div className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Örnek cümleler{supported && ' · 🎤 söyle, telaffuz puanı al'}
+            Örnek cümleler{supported && ' · mikrofona dokun, söyle, telaffuz puanı al'}
           </p>
           {block.modelPhrases.map((p, i) => {
             const eq = p.indexOf(' = ');
@@ -340,11 +376,39 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
         </div>
         {!supported && (
           <p className="text-xs text-muted">
-            🎤 Telaffuz puanı için Chrome, Edge veya Android tarayıcısını kullan. Yine de 🔊 ile model sesi dinleyebilirsin.
+            Telaffuz puanı için Chrome, Edge veya Android tarayıcısını kullan. Yine de hoparlör düğmesiyle model sesi dinleyebilirsin.
           </p>
         )}
       </Card>
     </section>
+  );
+}
+
+/** Küçük dolan halka (0–100), puan rengini taşır. */
+function ScoreRing({ value }: { value: number }) {
+  const r = 8;
+  const c = 2 * Math.PI * r;
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setShown(value));
+    return () => cancelAnimationFrame(id);
+  }, [value]);
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden className="-rotate-90">
+      <circle cx="10" cy="10" r={r} fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="3" />
+      <circle
+        cx="10"
+        cy="10"
+        r={r}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeDasharray={c}
+        strokeDashoffset={c * (1 - shown / 100)}
+        style={{ transition: 'stroke-dashoffset 900ms cubic-bezier(.25,.1,.25,1)' }}
+      />
+    </svg>
   );
 }
 
@@ -416,14 +480,14 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
         <div className="ml-8 mt-1.5 space-y-1">
           <span
             className={cn(
-              'inline-block rounded-lg px-2 py-0.5 text-xs font-bold',
+              'inline-flex items-center gap-1.5 rounded-full py-0.5 pl-0.5 pr-2.5 text-xs font-bold',
               score >= 80 ? 'bg-success/15 text-success' : score >= 50 ? 'bg-warn/15 text-warn' : 'bg-danger/15 text-danger',
             )}
           >
-            {score >= 80 ? '😍' : score >= 50 ? '🙂' : '🔁'} Telaffuz: %{score}
+            <ScoreRing value={score} /> Telaffuz: %{score} · {score >= 80 ? 'harika' : score >= 50 ? 'iyi' : 'tekrar dene'}
           </span>
           {score < 100 && result && result.words.some((w) => !w.matched) && (
-            <p className="text-xs text-muted">Kırmızı kelimeleri 🔊 dinleyip tekrar dene.</p>
+            <p className="text-xs text-muted">Kırmızı kelimeleri dinleyip tekrar dene.</p>
           )}
         </div>
       )}
