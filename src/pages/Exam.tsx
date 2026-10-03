@@ -1,5 +1,7 @@
 import { useMemo, useState, useRef, useEffect } from 'react';
-import { formatPct, useT } from '@/i18n';
+import { formatPct, getLang, translate, useT, type MessageKey } from '@/i18n';
+
+const tx = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Volume2, Mic, X, ArrowRight, Check } from 'lucide-react';
@@ -124,14 +126,14 @@ export default function Exam() {
   return (
     <div className="min-h-[100dvh] px-4 py-5">
       <header className="mb-3 flex items-center gap-3">
-        <Link to="/exam" onClick={() => { setStarted(false); setStepIdx(0); setScores([]); }} aria-label="Çık" className="rounded-full p-1.5 hover:bg-surface-2">
+        <Link to="/exam" onClick={() => { setStarted(false); setStepIdx(0); setScores([]); }} aria-label={tx('exam.exit')} className="rounded-full p-1.5 hover:bg-surface-2">
           <X size={22} />
         </Link>
         <div className="flex-1">
           <p className="text-xs font-semibold uppercase tracking-wide text-info">
             {step.section.title} · {step.section.titleDe}
           </p>
-          <p className="text-xs text-muted">Görev {step.indexInSection + 1} / {step.sectionSize}</p>
+          <p className="text-xs text-muted">{tx('exam.taskN', { a: step.indexInSection + 1, b: step.sectionSize })}</p>
         </div>
         <span className="text-xs font-semibold text-muted">{stepIdx + 1}/{steps.length}</span>
       </header>
@@ -171,9 +173,9 @@ function ExamItemView({
             onClick={() => speak(item.audioText, { rate: ttsRate, accent })}
             className="flex items-center gap-2 rounded-2xl bg-primary px-6 py-3 font-bold text-white shadow-soft active:scale-95"
           >
-            <Volume2 size={22} /> Dinle 🔊
+            <Volume2 size={22} /> {tx('ex.listen')}
           </button>
-          <p className="text-xs text-muted">İstediğin kadar tekrar dinleyebilirsin.</p>
+          <p className="text-xs text-muted">{tx('exam.listenAgainHint')}</p>
         </Card>
         <ExerciseItemView item={item.question} onDone={(c) => onScore(c ? 1 : 0)} />
       </div>
@@ -216,12 +218,12 @@ function WriteItem({
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={6}
-          placeholder="Mesajını buraya yaz…"
+          placeholder={tx('exam.writeHere')}
           className="input resize-none"
         />
         <p className="text-xs text-muted">{wordCount} kelime · en az {item.minWords}</p>
         <Button full size="lg" disabled={wordCount < 5} onClick={() => setSubmitted(true)}>
-          Gönder & öz-değerlendir
+          {tx('exam.submitSelf')}
         </Button>
       </div>
     );
@@ -232,18 +234,18 @@ function WriteItem({
   return (
     <div className="space-y-3">
       <Card className="bg-surface-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Senin yazın</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tx('exam.yourText')}</p>
         <p className="mt-1 whitespace-pre-wrap text-sm">{text}</p>
       </Card>
       <Card className="border-teal/40 bg-teal/10">
         <div className="mb-1 flex items-center justify-between">
-          <p className="text-xs font-semibold uppercase tracking-wide text-teal">Model cevap</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-teal">{tx('exam.model')}</p>
           <SpeakButton text={item.model.replace(/\n/g, ' ')} />
         </div>
         <p className="whitespace-pre-wrap text-sm">{item.model}</p>
       </Card>
       <div>
-        <p className="mb-2 text-sm font-semibold">Kontrol listesi — yazında hangileri var?</p>
+        <p className="mb-2 text-sm font-semibold">{tx('exam.checklist')}</p>
         <div className="space-y-2">
           {item.points.map((p, i) => (
             <button
@@ -320,18 +322,18 @@ function SpeakItem({
               listening ? 'animate-pulse bg-danger' : 'bg-primary',
             )}
           >
-            <Mic size={22} /> {listening ? 'Dinleniyor…' : 'Konuş'}
+            <Mic size={22} /> {listening ? tx('exam.listening') : tx('exam.speak')}
           </button>
           {heard && (
             <p className="text-center text-sm">
-              Duyduğum: <em>“{heard}”</em>{' '}
-              {matched ? <span className="font-bold text-teal">✓ çok iyi!</span> : <span className="text-warn">≈ tekrar dene</span>}
+              {tx('exam.heard')} <em>“{heard}”</em>{' '}
+              {matched ? <span className="font-bold text-teal">{tx('exam.great')}</span> : <span className="text-warn">{tx('exam.tryAgain')}</span>}
             </p>
           )}
         </Card>
       ) : (
         <Card className="bg-surface-2 text-sm text-muted">
-          Mikrofon bu cihazda desteklenmiyor — modeli sesli olarak yüksek sesle tekrar et.
+          {tx('exam.noMic')}
         </Card>
       )}
 
@@ -340,7 +342,7 @@ function SpeakItem({
         onClick={() => setRevealed((r) => !r)}
         className="flex w-full items-center justify-between rounded-xl border border-border bg-surface px-4 py-3 text-left font-medium"
       >
-        <span>Model cümle</span>
+        <span>{tx('exam.modelSentence')}</span>
         <SpeakButton text={item.model} />
       </button>
       {revealed && (

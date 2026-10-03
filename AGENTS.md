@@ -135,6 +135,57 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-10-03 — Generated image pack wired
+
+chg:
+- f: src/lib/scenes.ts, src/content/wordImages.ts, src/test/word-images.test.ts
+  a: edit
+  n: c1Image/realLifeImage/genWordImage helpers over public/images/generated-2026-10; Wort im Bild +11 authored words (Zeit, Liebe, Hoffnung, Freiheit, Mut, Ruhe, Zukunft, Erinnerung, Glück, Traum, Dankbarkeit); test asserts files exist
+- f: src/pages/{Curriculum,C1ModulePage}.tsx, src/features/speaking/{Explain,TransferMission}.tsx
+  a: edit
+  n: Cam only — C1 list thumbs (number overlay), C1 module hero, real-life scenario thumbs (calm rehearsal list) + cards (ready phase, transfer mission); classic unchanged
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269)
+- c: Chromium 402px C1 list, C1 module, calm rehearsal
+  r: pass (no page errors)
+
+## 2026-10-03 — UI language phase 3b (Speaking Lab)
+
+chg:
+- f: src/features/speaking/*.tsx, src/lib/{labAi,speaking}.ts, src/pages/Speaking.tsx, src/i18n/*
+  a: edit
+  n: every Lab drill/session/feedback/privacy/access screen in tr/de/en; blockLabel(kind), errorTagLabel/aiErrorText/aiDisabledText (labAi, client-only — labFeedback stays server-shared without @/i18n), role.*/aud.*/accent.*/skill.* keys, PRACTICE_COPY[lang]; formatSeconds follows UI locale (sn/s); task/chunk/scenario content stays Turkish
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium 402px ?lang=de /sprechen Reflex, Lobby Noise, Explain It, privacy card
+  r: pass (no page errors)
+
+## 2026-10-03 — UI language phase 3a
+
+chg:
+- f: src/pages/{Settings,SongStudy,Vocabulary,Dictionary,Grammar,Speaking}.tsx, src/features/native/NativeLabHero.tsx, src/i18n/*
+  a: edit
+  n: chrome strings → t()/translate (tr/de/en); Sprechen uses PRACTICE_COPY[lang] + skill.* / lab.diag.* keys; dictionary module chips show titleDe when UI ≠ tr; saved-word `source` values stay Turkish (data); classic Lab "Frei" kept
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium 402px ?lang=de /music/mit-dir /dictionary /sprechen
+  r: pass (no page errors)
+
+## 2026-10-03 — UI language phase 2b
+
+chg:
+- f: src/pages/{Onboarding,Exam}.tsx, src/features/exercise/{ExerciseItem,ExercisePlayer}.tsx, src/components/ui/LessonNotes.tsx, src/components/PwaPrompts.tsx, src/i18n/*
+  a: edit
+  n: onboarding steps/options/buttons, exercise chrome (check/continue/feedback/hints/placeholders/dictation/translate direction/question counter), exam in-task chrome, lesson notes, PWA toasts (incl. iOS add-to-home hint) in tr/de/en; non-hook components use translate(getLang(), key)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium 402px ?lang=de onboarding level step + lesson exercise
+  r: pass (no page errors)
+
 ## 2026-10-03 — Portrait photo library (19) + wiring
 
 chg:

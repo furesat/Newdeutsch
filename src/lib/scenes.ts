@@ -109,3 +109,31 @@ export function isPortrait(src: string | undefined): boolean {
 
 /** Portre görsellerde kırpma odağı (yüz/konu üstte). */
 export const PORTRAIT_FOCUS = 'object-[50%_32%]';
+
+// Görsel paketi Ekim 2026 — public/images/generated-2026-10/ (manifest.json: boyutlar, alt metinler).
+// Her sahne üç boyutta: hero 1440×960 · card 768×512 · thumb 384×384.
+const gen = '/images/generated-2026-10/';
+export type GenVariant = 'hero' | 'card' | 'thumb';
+
+// C1 modül numarası (public/c1/modules.md) → dosya adı.
+const C1_IMAGES = [
+  'c1-01-register', 'c1-02-satzbau', 'c1-03-argumentation', 'c1-04-textanalyse', 'c1-05-hoeren',
+  'c1-06-schreiben', 'c1-07-sprechen', 'c1-08-kohaerenz', 'c1-09-konjunktiv', 'c1-10-akademischer-stil',
+  'c1-11-behoerden', 'c1-12-medien-ki', 'c1-13-gesellschaft', 'c1-14-pruefung',
+];
+
+export function c1Image(num: number, variant: GenVariant): string | undefined {
+  const id = C1_IMAGES[num - 1];
+  return id ? `${gen}c1/${id}-${variant}.webp` : undefined;
+}
+
+// Gerçek hayat senaryoları (src/content/speaking/realLife.ts kimlikleriyle birebir).
+const REAL_LIFE_IMAGES = new Set(['real-it-interview', 'real-wifi', 'real-priorities', 'real-housing', 'real-train', 'real-nature', 'real-ai', 'real-repair']);
+
+export function realLifeImage(id: string, variant: GenVariant): string | undefined {
+  return REAL_LIFE_IMAGES.has(id) ? `${gen}speaking/${id}-${variant}.webp` : undefined;
+}
+
+export function genWordImage(slug: string, variant: GenVariant = 'card'): string {
+  return `${gen}words/wort-${slug}-${variant}.webp`;
+}

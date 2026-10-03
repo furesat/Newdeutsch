@@ -5,13 +5,15 @@ import { useEffect, useState } from 'react';
 import { AlertCircle, Sparkles } from 'lucide-react';
 import { deleteCard, hasCard, loadLabModel, saveLabModel, upsertCards } from '@/lib/db';
 import { forgetErrors, recordErrors } from '@/lib/labModel';
-import { AI_ERROR_TEXT, getAccessStatus, requestFeedback, requestTranscriptFeedback, type AccessStatus, type AiError } from '@/lib/labAi';
-import { ERROR_TAG_LABELS, type ErrorTag, type FeedbackTask, type LabFeedback } from '@/lib/labFeedback';
+import { aiErrorText, errorTagLabel, getAccessStatus, requestFeedback, requestTranscriptFeedback, type AccessStatus, type AiError } from '@/lib/labAi';
+import { type ErrorTag, type FeedbackTask, type LabFeedback } from '@/lib/labFeedback';
 import { fixCard } from '@/lib/speaking';
 import { triggerSync } from '@/lib/sync';
 import { Button, Card, Chip } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { PRACTICE_COPY as copy } from '@/content/speaking/practiceCopy';
+import { getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 type Stage = 'idle' | 'loading' | 'prompt' | 'reveal' | 'none' | 'error' | 'rejected';
 
@@ -99,44 +101,44 @@ export function AiFeedback({
   }
 
   if (!status.authorized) {
-    return <p className="text-xs text-muted">{AI_ERROR_TEXT.unauthorized}</p>;
+    return <p className="text-xs text-muted">{aiErrorText('unauthorized')}</p>;
   }
 
   return (
     <div className="space-y-2">
       {stage === 'idle' && (
         <Button variant="secondary" full onClick={() => void ask()}>
-          <Sparkles size={16} className="mr-2" /> AI geri bildirim al
+          <Sparkles size={16} className="mr-2" /> {tt('fb.ask')}
         </Button>
       )}
       {stage === 'idle' && (
-        <p className="text-[11px] text-muted">{blob ? 'Bu kayıt' : 'Bu konuşma dökümü'} geri bildirim için Gemini'ye gönderilir.</p>
+        <p className="text-[11px] text-muted">{blob ? tt('fb.sendRec') : tt('fb.sendTr')}</p>
       )}
-      {stage === 'loading' && <p className="text-sm text-muted" aria-live="polite">Gemini dinliyor…</p>}
+      {stage === 'loading' && <p className="text-sm text-muted" aria-live="polite">{tt('fb.listening')}</p>}
       {stage === 'error' && error && (
         <p className="flex items-start gap-2 text-sm text-danger" role="alert">
-          <AlertCircle size={16} className="mt-0.5 shrink-0" /> {AI_ERROR_TEXT[error]}
+          <AlertCircle size={16} className="mt-0.5 shrink-0" /> {aiErrorText(error)}
         </p>
       )}
 
       {stage === 'rejected' && (
         <p className="text-sm text-muted" role="status">
-          Tamam, bu düzeltme sayılmadı ve tekrar kartlarından çıkarıldı.
+          {tt('fb.rejected')}
         </p>
       )}
 
       {fb && (stage === 'prompt' || stage === 'reveal' || stage === 'none') && (
         <Card className="space-y-2 border-info/40">
-          {!fb.confident && <p className="text-xs text-muted">AI bu kayıtta emin değil; öneri olarak gör.</p>}
-          {stage === 'none' && <p className="text-sm font-semibold text-teal">{fb.confident ? copy.aiNoError.tr : copy.aiUncertain.tr}</p>}
+          {!fb.confident && <p className="text-xs text-muted">{tt('fb.unsure')}</p>}
+          {stage === 'none' && <p className="text-sm font-semibold text-teal">{fb.confident ? copy.aiNoError[getLang()] : copy.aiUncertain[getLang()]}</p>}
           {fb.mainError && (
             <>
               <div className="flex flex-wrap gap-1.5">
-                <Chip>{ERROR_TAG_LABELS[fb.mainError.tag]}</Chip>
-                {fb.mainError.severity === 'critical' && <Chip className="bg-danger/15 text-danger">önemli</Chip>}
+                <Chip>{errorTagLabel(fb.mainError.tag)}</Chip>
+                {fb.mainError.severity === 'critical' && <Chip className="bg-danger/15 text-danger">{tt('fb.critical')}</Chip>}
               </div>
               <p className="text-sm">
-                <span className="text-muted">Söylediğin: </span>
+                <span className="text-muted">{tt('fb.said')}</span>
                 <span className="font-semibold" lang="de">„{fb.mainError.excerpt}"</span>
               </p>
               <p className="text-sm font-bold" lang="de">
@@ -147,7 +149,7 @@ export function AiFeedback({
           )}
           {stage === 'prompt' && (
             <Button full onClick={reveal}>
-              Sesli yeniden kurdum — doğrusunu göster
+              {tt('fb.reveal')}
             </Button>
           )}
           {stage === 'reveal' && fb.mainError && (
@@ -158,14 +160,14 @@ export function AiFeedback({
                 </p>
                 <SpeakButton text={fb.mainError.correction} size={20} />
               </div>
-              <p className="text-xs text-muted">Bir kez sesli söyle. Bu düzeltme tekrar kartlarına eklendi.</p>
+              <p className="text-xs text-muted">{tt('fb.sayOnce')}</p>
             </div>
           )}
           {(stage === 'reveal' || stage === 'none') && (
             <>
               {fb.naturalAlternative && (
                 <div className="space-y-0.5">
-                  <p className="text-xs font-semibold text-muted">Daha doğal</p>
+                  <p className="text-xs font-semibold text-muted">{tt('fb.natural')}</p>
                   <div className="flex items-start gap-2">
                     <p className="flex-1 text-sm font-semibold" lang="de">
                       {fb.naturalAlternative.de}
@@ -180,13 +182,13 @@ export function AiFeedback({
                   {fb.secondary.map((s) => (
                     <li key={s.excerpt}>
                       <span lang="de">„{s.excerpt}"</span> → <span lang="de" className="font-semibold">„{s.correction}"</span>{' '}
-                      <span className="text-muted">({ERROR_TAG_LABELS[s.tag]})</span>
+                      <span className="text-muted">({errorTagLabel(s.tag)})</span>
                     </li>
                   ))}
                 </ul>
               )}
               <button type="button" className="text-xs font-semibold text-primary" onClick={() => setShowTranscript((v) => !v)} aria-expanded={showTranscript}>
-                {showTranscript ? 'Dökümü gizle' : 'Kelimesi kelimesine dökümü göster'}
+                {showTranscript ? tt('fb.hideTr') : tt('fb.showTr')}
               </button>
               {showTranscript && (
                 <p className="rounded-lg bg-surface-2 p-2 text-xs" lang="de">
@@ -197,7 +199,7 @@ export function AiFeedback({
           )}
           {fb.mainError && (stage === 'prompt' || stage === 'reveal') && (
             <button type="button" className="block text-xs font-semibold text-muted underline" onClick={reject}>
-              Bu düzeltme yanlış
+              {tt('fb.wrong')}
             </button>
           )}
         </Card>

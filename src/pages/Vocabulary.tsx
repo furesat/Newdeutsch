@@ -9,14 +9,16 @@ import { normalizeLoose } from '@/lib/answer';
 import { articleColor, cn } from '@/lib/utils';
 import type { SavedWord } from '@/types/progress';
 import { isValidSavedWord } from '@/lib/vocabulary';
+import { getLang, translate, type MessageKey } from '@/i18n';
 
-const SOURCE_FILTERS = [
-  { key: '', label: 'Tümü' },
-  { key: 'Sözlük', label: 'Sözlük' },
-  { key: 'C1', label: 'C1 Dersi' },
-  { key: 'Şarkı', label: 'Şarkı' },
-  { key: 'A1', label: 'A1 Dersi' },
-] as const;
+const SOURCE_FILTERS: { key: string; label: MessageKey }[] = [
+  { key: '', label: 'voc.all' },
+  { key: 'Sözlük', label: 'voc.src.dict' },
+  { key: 'C1', label: 'voc.src.c1' },
+  { key: 'Şarkı', label: 'voc.src.song' },
+  { key: 'A1', label: 'voc.src.a1' },
+];
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 const LEVEL_COLORS: Record<string, string> = {
   A1: 'bg-teal/15 text-teal',
@@ -65,7 +67,7 @@ function WordCard({ w, onRemove }: { w: SavedWord; onRemove: () => void }) {
       </div>
       <button
         type="button"
-        aria-label="Hazneden çıkar"
+        aria-label={tt('voc.remove')}
         onClick={onRemove}
         className="p-1 text-muted hover:text-danger"
       >
@@ -117,8 +119,8 @@ export default function Vocabulary() {
   return (
     <div className="px-4 pb-4 pt-5">
       <PageHeader
-        title="Kelime Haznesi"
-        subtitle={`${words.length} kayıtlı kelime · yalnızca Türkçe anlamı tamamlanmış Almanca kelimeler`}
+        title={tt('more.vocabulary')}
+        subtitle={tt('voc.subtitle', { n: words.length })}
         right={<BookOpenCheck className="text-primary" />}
       />
 
@@ -130,9 +132,9 @@ export default function Vocabulary() {
             <input
               value={q}
               onChange={(e) => { setQ(e.target.value); setIdx(0); setFlipped(false); }}
-              placeholder="Ara…"
+              placeholder={tt('voc.search')}
               className="input pl-10"
-              aria-label="Kelime haznesinde ara"
+              aria-label={tt('voc.searchAria')}
             />
             {q && (
               <button type="button" onClick={() => setQ('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted">
@@ -143,7 +145,7 @@ export default function Vocabulary() {
           <button
             type="button"
             onClick={() => setShowFilters((v) => !v)}
-            aria-label="Filtreler"
+            aria-label={tt('voc.filters')}
             className={cn(
               'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors',
               hasActiveFilter ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface text-muted',
@@ -167,7 +169,7 @@ export default function Vocabulary() {
                     : 'border-border bg-surface text-muted',
                 )}
               >
-                {f.label}
+                {tt(f.label)}
               </button>
             ))}
           </div>
@@ -179,14 +181,14 @@ export default function Vocabulary() {
             onClick={() => setMode('list')}
             className={cn('rounded-xl border px-3 py-2 text-sm font-bold', mode === 'list' ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface')}
           >
-            Detaylı liste
+            {tt('voc.list')}
           </button>
           <button
             type="button"
             onClick={() => setMode('cards')}
             className={cn('rounded-xl border px-3 py-2 text-sm font-bold', mode === 'cards' ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface')}
           >
-            Kelime kartı
+            {tt('voc.cards')}
           </button>
         </div>
       </div>
@@ -195,9 +197,9 @@ export default function Vocabulary() {
         <div className="mt-6">
           <EmptyState
             icon="⭐"
-            title="Kelime haznen boş"
-            desc="Sözlükte, derslerde, C1'de veya şarkı sözlerinde herhangi bir Almanca kelimeye dokun → 'Hazneye Ekle'. Tüm eklediğin kelimeler burada toplanır."
-            action={<Link to="/dictionary" className="btn-primary btn-md">Sözlüğe git</Link>}
+            title={tt('voc.empty')}
+            desc={tt('voc.emptyDesc')}
+            action={<Link to="/dictionary" className="btn-primary btn-md">{tt('voc.toDict')}</Link>}
           />
         </div>
       ) : mode === 'cards' ? (
@@ -208,7 +210,7 @@ export default function Vocabulary() {
                 type="button"
                 onClick={() => setFlipped((f) => !f)}
                 className="relative mx-auto h-72 w-full max-w-sm [perspective:1200px]"
-                aria-label="Kelime kartını çevir"
+                aria-label={tt('voc.flip')}
               >
                 <div
                   className={cn(
@@ -217,14 +219,14 @@ export default function Vocabulary() {
                   )}
                 >
                   <Card className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center [backface-visibility:hidden]">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-muted">Türkçe anlam</span>
+                    <span className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('voc.trMeaning')}</span>
                     <span className="text-3xl font-extrabold">{current.tr ?? '—'}</span>
                     <span className="mt-2 flex items-center gap-1 text-xs text-muted">
-                      <RotateCcw size={13} /> Almancasını görmek için dokun
+                      <RotateCcw size={13} /> {tt('voc.tapDe')}
                     </span>
                   </Card>
                   <Card className="absolute inset-0 flex flex-col items-center justify-center gap-3 border-primary/40 bg-primary-soft p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-primary">Almanca</span>
+                    <span className="text-xs font-semibold uppercase tracking-wide text-primary">{tt('voc.german')}</span>
                     <div className="flex items-baseline gap-2">
                       {current.article && (
                         <span className={cn('text-lg font-bold', articleColor(current.article))}>{current.article}</span>
@@ -244,17 +246,17 @@ export default function Vocabulary() {
               </button>
               <div className="flex items-center justify-between text-sm text-muted">
                 <span>{Math.min(idx, cardWords.length - 1) + 1} / {cardWords.length}</span>
-                {current.source && <span>Kaynak: {current.source}</span>}
+                {current.source && <span>{tt('voc.source', { s: current.source })}</span>}
               </div>
-              <Button full size="lg" onClick={nextCard}>Sonraki kart</Button>
+              <Button full size="lg" onClick={nextCard}>{tt('voc.next')}</Button>
             </>
           ) : (
-            <EmptyState icon="🔍" title="Sonuç yok" desc="Farklı bir arama dene." />
+            <EmptyState icon="🔍" title={tt('voc.noResult')} desc={tt('voc.noResultCards')} />
           )}
         </div>
       ) : filtered.length === 0 ? (
         <div className="mt-6">
-          <EmptyState icon="🔍" title="Sonuç yok" desc="Farklı bir kelime ara veya filtre kaldır." />
+          <EmptyState icon="🔍" title={tt('voc.noResult')} desc={tt('voc.noResultList')} />
         </div>
       ) : (
         <ul className="mt-3 space-y-2">
@@ -269,9 +271,9 @@ export default function Vocabulary() {
       {words.length > 0 && (
         <div className="mt-4 rounded-2xl border border-info/30 bg-info/10 p-3 text-sm text-info">
           <div className="mb-1 flex items-center gap-2 font-bold">
-            <Layers size={16} /> Ezber İpucu
+            <Layers size={16} /> {tt('voc.tipTitle')}
           </div>
-          Kelime kartı modunda Türkçeden Almancayı hatırla, sonra sesi dinle ve örnek cümleyi yüksek sesle tekrarla.
+          {tt('voc.tip')}
         </div>
       )}
     </div>

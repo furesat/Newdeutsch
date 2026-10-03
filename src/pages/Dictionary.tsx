@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { useT } from '@/i18n';
 import { CheckCircle2, Search, Star } from 'lucide-react';
 import { getDictionary, COURSE } from '@/content/course';
 import { PageHeader } from '@/components/Layout';
@@ -12,6 +13,7 @@ import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 
 export default function Dictionary() {
+  const { t, lang } = useT();
   const dict = useMemo(() => getDictionary(), []);
   const favorites = useStore((s) => s.settings.favorites);
   const saveToVocabulary = useStore((s) => s.saveWord);
@@ -77,7 +79,7 @@ export default function Dictionary() {
 
   return (
     <div className="px-4 pb-4 pt-5">
-      <PageHeader title="Sözlük" subtitle={`${dict.length} kelime`} />
+      <PageHeader title={t('more.dictionary')} subtitle={t('dict.count', { n: dict.length })} />
 
       <div className="sticky top-[env(safe-area-inset-top,0px)] z-10 -mx-4 space-y-2 bg-bg/95 px-4 pb-2 pt-1 backdrop-blur">
         <div className="relative">
@@ -85,9 +87,9 @@ export default function Dictionary() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Almanca veya Türkçe ara…"
+            placeholder={t('dict.search')}
             className="input pl-10"
-            aria-label="Kelime ara"
+            aria-label={t('dict.searchAria')}
           />
         </div>
         <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
@@ -98,7 +100,7 @@ export default function Dictionary() {
               allAdded ? 'border-success/40 bg-success/10 text-success' : 'border-primary bg-primary-soft text-primary',
             )}
           >
-            <CheckCircle2 size={14} /> Tüm Almanca kelimeleri ekle
+            <CheckCircle2 size={14} /> {t('dict.addAll')}
           </button>
           <button
             onClick={() => setFavOnly((f) => !f)}
@@ -107,7 +109,7 @@ export default function Dictionary() {
               favOnly ? 'border-warn bg-warn/15 text-warn' : 'border-border bg-surface',
             )}
           >
-            ★ Favoriler
+            ★ {t('dict.favs')}
           </button>
           <button
             onClick={() => setModuleId('all')}
@@ -116,7 +118,7 @@ export default function Dictionary() {
               moduleId === 'all' ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface',
             )}
           >
-            Tümü
+            {t('voc.all')}
           </button>
           {COURSE.modules.map((m) => (
             <button
@@ -127,7 +129,7 @@ export default function Dictionary() {
                 moduleId === m.id ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface',
               )}
             >
-              {m.title}
+              {lang === 'tr' ? m.title : m.titleDe}
             </button>
           ))}
         </div>
@@ -135,7 +137,7 @@ export default function Dictionary() {
 
       {filtered.length === 0 ? (
         <div className="mt-6">
-          <EmptyState icon="🔍" title="Sonuç yok" desc="Farklı bir kelime veya filtre dene." />
+          <EmptyState icon="🔍" title={t('voc.noResult')} desc={t('dict.noneDesc')} />
         </div>
       ) : (
         <ul className="mt-2 space-y-2">
@@ -172,7 +174,7 @@ export default function Dictionary() {
                 </div>
                 <button
                   type="button"
-                  aria-label={fav ? 'Favoriden çıkar' : 'Favoriye ekle'}
+                  aria-label={fav ? t('song.favRemove') : t('song.favAdd')}
                   onClick={() => saveWord(d, fav)}
                   className={cn('p-1', fav ? 'text-warn' : 'text-muted')}
                 >

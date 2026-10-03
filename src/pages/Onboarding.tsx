@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getLang, translate, useT } from '@/i18n';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, GraduationCap, Sparkles, Timer } from 'lucide-react';
@@ -31,7 +32,7 @@ function CamHero({ step }: { step: number }) {
   if (step === 1)
     return (
       <div className="mb-6 flex flex-col items-center gap-3">
-        <ActivityRings values={{ review: 0.85, lesson: 0.6, speak: 0.4 }} size={132} label="Günlük üç halka" />
+        <ActivityRings values={{ review: 0.85, lesson: 0.6, speak: 0.4 }} size={132} label={translate(getLang(), 'onb.rings')} />
         <div className="flex gap-3 text-[13px] font-semibold text-muted">
           {[
             ['Tekrar', RING_COLORS.review],
@@ -62,17 +63,18 @@ export default function Onboarding() {
   const [goal, setGoal] = useState(20);
   const [level, setLevel] = useState<'A1' | 'C1'>('A1');
   const cam = useCamUI();
+  const { t } = useT();
 
   const steps = [
     {
       emoji: '🇦🇹',
-      title: 'DeutschWeg’e hoş geldin!',
-      body: 'Avusturya’ya giden yolda sıfırdan A1’e, Türkçe anlatımlı Almanca öğreneceksin. Hadi başlayalım!',
+      title: t('onb.welcome'),
+      body: t('onb.welcomeBody'),
     },
     {
       emoji: '🎯',
-      title: 'Hedefin net',
-      body: 'A1 → A2 → B1 → B2: Avusturya’da üniversite ve yeni bir hayat. Her gün küçük adımlarla oraya yaklaşacaksın.',
+      title: t('onb.goalTitle'),
+      body: t('onb.goalBody'),
     },
   ];
 
@@ -121,12 +123,12 @@ export default function Onboarding() {
               className="w-full max-w-sm text-center"
             >
               {cam ? <CamHero step={2} /> : <div className="mb-4 text-6xl">🎯</div>}
-              <h1 className="text-2xl font-extrabold">Hangi seviyeden başlamak istersin?</h1>
-              <p className="mt-2 text-muted">A1 bitirmen gerekmez — istersen doğrudan C1'e başlayabilirsin. Sonra ayarlardan değiştirebilirsin.</p>
+              <h1 className="text-2xl font-extrabold">{t('onb.levelQ')}</h1>
+              <p className="mt-2 text-muted">{t('onb.levelHint')}</p>
               <div className="mt-6 space-y-3">
                 {([
-                  { v: 'A1', t: 'A1 — Sıfırdan', d: 'Temellerden adım adım' },
-                  { v: 'C1', t: 'C1 — İleri seviye', d: 'Üniversite & akademik ifade' },
+                  { v: 'A1', t: t('onb.a1'), d: t('onb.a1d') },
+                  { v: 'C1', t: t('onb.c1'), d: t('onb.c1d') },
                 ] as const).map((o) => (
                   <button
                     key={o.v}
@@ -159,8 +161,8 @@ export default function Onboarding() {
               className="w-full max-w-sm text-center"
             >
               {cam ? <CamHero step={3} /> : <div className="mb-4 text-6xl">⏱️</div>}
-              <h1 className="text-2xl font-extrabold">Günlük hedefin?</h1>
-              <p className="mt-2 text-muted">İstediğin zaman değiştirebilirsin.</p>
+              <h1 className="text-2xl font-extrabold">{t('onb.dailyQ')}</h1>
+              <p className="mt-2 text-muted">{t('onb.dailyHint')}</p>
               <div className="mt-6 space-y-3">
                 {GOALS.map((g) => (
                   <button
@@ -177,9 +179,9 @@ export default function Onboarding() {
                     )}
                   >
                     <span>
-                      {g} dakika / gün
+                      {t('onb.perDay', { n: g })}
                       <span className="ml-2 text-sm font-normal text-muted">
-                        {g === 10 ? 'Hafif' : g === 20 ? 'Düzenli' : 'Yoğun'}
+                        {g === 10 ? t('onb.light') : g === 20 ? t('onb.regular') : t('onb.intense')}
                       </span>
                     </span>
                     {goal === g && <Check size={20} className={cam ? 'text-text' : 'text-primary'} />}
@@ -194,11 +196,11 @@ export default function Onboarding() {
       <div className="mx-auto w-full max-w-sm">
         {!isGoalStep ? (
           <Button full size="lg" onClick={nextStep}>
-            Devam <ArrowRight size={18} />
+            {t('ex.continue')} <ArrowRight size={18} />
           </Button>
         ) : (
           <Button full size="lg" onClick={start}>
-            <Sparkles size={18} /> Yolculuğun başlıyor
+            <Sparkles size={18} /> {t('onb.start')}
           </Button>
         )}
         <div className="mt-4 flex justify-center gap-1.5">

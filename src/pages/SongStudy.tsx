@@ -34,13 +34,15 @@ import { useLyrics, useLyricTranslations, type LyricItem } from '@/features/musi
 import { activeLyricIdx, lyricBounds } from '@/features/music/lyricTiming';
 import { useSongTimes, type TimesSource } from '@/features/music/useSongTimes';
 import { toLrc } from '@/features/music/lrc';
+import { LOCALES, formatPct, getLang, translate, type MessageKey } from '@/i18n';
 
-const SOURCE_LABEL: Record<TimesSource, string> = {
-  manual: 'senin senkronun',
-  shared: 'hazır senkron',
-  auto: 'otomatik senkron',
-  estimate: 'tahmini',
+const SOURCE_LABEL: Record<TimesSource, MessageKey> = {
+  manual: 'song.src.manual',
+  shared: 'song.src.shared',
+  auto: 'song.src.auto',
+  estimate: 'song.src.estimate',
 };
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
 import { buildSongGlossaryPhrases, matchSongGlossaryPhrase } from '@/features/music/glossary';
 import { Button, Card, Chip, EmptyState, Skeleton } from '@/components/ui/primitives';
@@ -57,11 +59,11 @@ import { safeVocabularyId } from '@/lib/vocabulary';
 
 type Tab = 'lyrics' | 'vocab' | 'grammar' | 'exercise';
 
-const TABS: { id: Tab; label: string; icon: typeof ListMusic }[] = [
-  { id: 'lyrics', label: 'Sözler', icon: ListMusic },
-  { id: 'vocab', label: 'Kelimeler', icon: BookOpen },
-  { id: 'grammar', label: 'Dil Bilgisi', icon: GraduationCap },
-  { id: 'exercise', label: 'Alıştırma', icon: PencilLine },
+const TABS: { id: Tab; label: MessageKey; icon: typeof ListMusic }[] = [
+  { id: 'lyrics', label: 'song.tab.lyrics', icon: ListMusic },
+  { id: 'vocab', label: 'song.tab.vocab', icon: BookOpen },
+  { id: 'grammar', label: 'more.grammar', icon: GraduationCap },
+  { id: 'exercise', label: 'song.tab.exercise', icon: PencilLine },
 ];
 
 const RATES = [0.5, 0.75, 1, 1.25];
@@ -82,9 +84,9 @@ export default function SongStudy() {
       <div className="p-4 pt-10">
         <EmptyState
           icon="🎵"
-          title="Şarkı bulunamadı"
-          desc="Bu şarkı mevcut değil."
-          action={<Link to="/music" className="btn-primary btn-md">Müziğe dön</Link>}
+          title={tt('song.notFound')}
+          desc={tt('song.notFoundDesc')}
+          action={<Link to="/music" className="btn-primary btn-md">{tt('song.back')}</Link>}
         />
       </div>
     );
@@ -158,7 +160,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
     <div className="flex min-h-[100dvh] flex-col pb-40">
 
       <header className="sticky top-[env(safe-area-inset-top,0px)] z-30 flex items-center gap-3 border-b border-border bg-bg/95 px-3 py-3 backdrop-blur">
-        <button type="button" aria-label="Geri" onClick={onBack} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
+        <button type="button" aria-label={tt('song.backAria')} onClick={onBack} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
           <ArrowLeft size={22} />
         </button>
         <div className="min-w-0 flex-1">
@@ -170,7 +172,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
 
       <div className="px-4 pt-4">
         <div className={cn('flex items-center gap-3 rounded-2xl bg-gradient-to-br p-4', song.gradient)}>
-          <button type="button" onClick={() => setExpanded(true)} aria-label="Şimdi çalıyor ekranını aç" className="shrink-0 rounded-2xl">
+          <button type="button" onClick={() => setExpanded(true)} aria-label={tt('song.openNp')} className="shrink-0 rounded-2xl">
             <SongCover songKey={song.id} title={song.title} coverImage={song.coverImage} spinning={state.playing} className="h-16 w-16" />
           </button>
           <div className="flex flex-wrap gap-1.5">
@@ -192,7 +194,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
             )}
           >
             <t.icon size={18} />
-            {t.label}
+            {tt(t.label)}
           </button>
         ))}
       </div>
@@ -200,7 +202,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
       <div className="flex-1 px-4 py-4">
         {state.error && (
           <div className="mb-3 flex items-center gap-2 rounded-xl border border-warn/40 bg-warn/10 p-3 text-xs text-warn">
-            <AlertCircle size={16} /> Ses dosyası yüklenemedi — sözler ve alıştırmalar yine de çalışır.
+            <AlertCircle size={16} /> {tt('song.audioError')}
           </div>
         )}
         {tab === 'lyrics' && (
@@ -348,8 +350,8 @@ function LyricsTab({
     return (
       <EmptyState
         icon="📄"
-        title="Sözler bulunamadı"
-        desc={`"${song.lyricsTitle}" başlığı public/songs/lyrics.txt içinde bulunamadı.`}
+        title={tt('song.noLyrics')}
+        desc={tt('song.noLyricsDesc', { t: song.lyricsTitle })}
       />
     );
   }
@@ -364,8 +366,8 @@ function LyricsTab({
             autoScroll ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface text-muted',
           )}
         >
-          {autoScroll ? '🎯 Takip açık' : 'Takip kapalı'}
-          {autoScroll && <span className="ml-1 opacity-70">({SOURCE_LABEL[sync.source]}{sync.loading ? '…' : ''})</span>}
+          {autoScroll ? `🎯 ${tt('song.followOn')}` : tt('song.followOff')}
+          {autoScroll && <span className="ml-1 opacity-70">({tt(SOURCE_LABEL[sync.source])}{sync.loading ? '…' : ''})</span>}
         </button>
         <button
           onClick={() => setShowTranslations((v) => !v)}
@@ -374,28 +376,28 @@ function LyricsTab({
             showTranslations ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface text-muted',
           )}
         >
-          {showTranslations ? '🇹🇷 Çeviri açık' : '🇹🇷 Çeviri kapalı'}
+          🇹🇷 {showTranslations ? tt('song.trOn') : tt('song.trOff')}
         </button>
         {!syncing ? (
           <button
             onClick={startSync}
             className="flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted"
           >
-            <Timer size={14} /> Senkronize et
+            <Timer size={14} /> {tt('song.sync')}
           </button>
         ) : (
           <button
             onClick={stopSync}
             className="flex items-center gap-1 rounded-full border border-danger/50 bg-danger/10 px-3 py-1.5 text-xs font-semibold text-danger"
           >
-            <Check size={14} /> Bitir & kaydet
+            <Check size={14} /> {tt('song.syncSave')}
           </button>
         )}
         {times && !syncing && (
-          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-1 py-0.5 text-xs font-semibold text-muted" aria-label="Zamanlama ince ayarı">
-            <button type="button" onClick={() => sync.nudge(-0.5)} className="rounded-full px-2 py-1" aria-label="Sözleri 0,5 saniye erken göster">−0,5</button>
-            <span className="tabular-nums">{sync.offset > 0 ? '+' : ''}{sync.offset.toLocaleString('tr-TR')} sn</span>
-            <button type="button" onClick={() => sync.nudge(0.5)} className="rounded-full px-2 py-1" aria-label="Sözleri 0,5 saniye geç göster">+0,5</button>
+          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-1 py-0.5 text-xs font-semibold text-muted" aria-label={tt('song.fineTune')}>
+            <button type="button" onClick={() => sync.nudge(-0.5)} className="rounded-full px-2 py-1" aria-label={tt('song.earlier')}>{(-0.5).toLocaleString(LOCALES[getLang()])}</button>
+            <span className="tabular-nums">{sync.offset > 0 ? '+' : ''}{sync.offset.toLocaleString(LOCALES[getLang()])} {tt('song.sec')}</span>
+            <button type="button" onClick={() => sync.nudge(0.5)} className="rounded-full px-2 py-1" aria-label={tt('song.later')}>+{(0.5).toLocaleString(LOCALES[getLang()])}</button>
           </span>
         )}
         {times && !syncing && (
@@ -410,7 +412,7 @@ function LyricsTab({
             }}
             className="flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted"
           >
-            <Copy size={14} /> {copied ? 'Kopyalandı' : 'LRC kopyala'}
+            <Copy size={14} /> {copied ? tt('song.copied') : tt('song.copyLrc')}
           </button>
         )}
         {sync.source === 'manual' && !syncing && (
@@ -418,19 +420,19 @@ function LyricsTab({
             onClick={resetSync}
             className="flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted"
           >
-            <RotateCcw size={14} /> Senkronu sıfırla
+            <RotateCcw size={14} /> {tt('song.resetSync')}
           </button>
         )}
       </div>
 
       {syncing && (
         <div className="mb-3 rounded-xl border border-primary/40 bg-primary-soft/60 p-3">
-          <p className="text-sm font-semibold text-primary">🎧 Senkronize modu</p>
+          <p className="text-sm font-semibold text-primary">🎧 {tt('song.syncMode')}</p>
           <p className="mt-0.5 text-xs text-muted">
-            Şarkı çalıyor. Her satır söylenmeye <b>başladığı anda</b> butona dokun. ({syncTimes.length}/{count})
+            {tt('song.syncHint', { a: syncTimes.length, b: count })}
           </p>
           <Button full className="mt-2" onClick={tapSync}>
-            ▶︎ Şimdi — sıradaki satır ({Math.min(syncTimes.length + 1, count)}/{count})
+            ▶︎ {tt('song.syncTap', { a: Math.min(syncTimes.length + 1, count), b: count })}
           </Button>
         </div>
       )}
@@ -475,9 +477,9 @@ function LyricsTab({
       </ul>
 
       <p className="mt-4 rounded-xl bg-surface-2 p-3 text-xs text-muted">
-        💡 <b>Kelimeye dokun</b> → anlamı; <b>çift dokun/uzun bas</b> → Kelime Haznesi’ne ekle. <b>Satır numarası</b> → şarkıyı oradan dinle. <b>Çeviri</b> düğmesiyle Türkçe satırları anında açıp kapat.{' '}
-        {micOk && <><b>🎤</b> → satırı söyle, telaffuz puanı al. </>}
-        Zamanlama önce hazır/otomatik senkrondan gelir; kaymışsa <b>−0,5 / +0,5</b> ile düzelt ya da <b>Senkronize et</b> ile kendin dokunarak kaydet.
+        💡 {tt('song.hint1')}{' '}
+        {micOk && <>{tt('song.hintMic')} </>}
+        {tt('song.hint2')}
       </p>
 
       {gloss && (
@@ -491,9 +493,9 @@ function LyricsTab({
             <div className="min-w-0 flex-1">
               <p className="truncate font-bold">{gloss.de}</p>
               <p className="truncate text-sm text-muted">{gloss.tr}</p>
-              <p className="text-[11px] text-muted/80">Çift dokun veya uzun bas: Kelime Haznesi’ne ekle</p>
+              <p className="text-[11px] text-muted/80">{tt('song.glossHint')}</p>
             </div>
-            <button onClick={() => setGloss(null)} aria-label="Kapat" className="p-1 text-muted">
+            <button onClick={() => setGloss(null)} aria-label={tt('player.close')} className="p-1 text-muted">
               <X size={18} />
             </button>
           </div>
@@ -546,7 +548,7 @@ const LyricRow = forwardRef<
       <div className="flex items-start gap-2">
         <button
           type="button"
-          aria-label="Bu satıra git"
+          aria-label={tt('song.goLine')}
           onClick={onSeek}
           className={cn(
             'mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-bold',
@@ -561,7 +563,7 @@ const LyricRow = forwardRef<
         {micOk && (
           <button
             type="button"
-            aria-label="Söyle ve puan al"
+            aria-label={tt('song.sayScore')}
             onClick={practice}
             className={cn('mt-0.5 p-1', listening ? 'animate-pulse text-danger' : 'text-muted hover:text-primary')}
           >
@@ -580,7 +582,7 @@ const LyricRow = forwardRef<
             score >= 80 ? 'bg-success/15 text-success' : score >= 50 ? 'bg-warn/15 text-warn' : 'bg-danger/15 text-danger',
           )}
         >
-          {score >= 80 ? '😍' : score >= 50 ? '🙂' : '🔁'} Telaffuz: %{score}
+          {score >= 80 ? '😍' : score >= 50 ? '🙂' : '🔁'} {tt('song.pron', { p: formatPct(score, getLang()) })}
         </div>
       )}
     </li>
@@ -654,7 +656,7 @@ function TappableLine({
           onPointerUp={cancelLongPress}
           onPointerCancel={cancelLongPress}
           onPointerLeave={cancelLongPress}
-          title="Çift tıkla veya uzun bas: Kelime Haznesi’ne ekle"
+          title={tt('song.glossTitle')}
           className={cn(
             'learning-no-select rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
             saved && 'bg-success/10 text-success decoration-success/60',
@@ -697,7 +699,7 @@ function TappableLine({
         onPointerUp={cancelLongPress}
         onPointerCancel={cancelLongPress}
         onPointerLeave={cancelLongPress}
-        title="Çift tıkla veya uzun bas: Kelime Haznesi’ne ekle"
+        title={tt('song.glossTitle')}
         className={cn(
           'learning-no-select rounded underline decoration-primary/40 decoration-dotted underline-offset-4 hover:bg-primary-soft hover:decoration-primary',
           saved && 'bg-success/10 text-success decoration-success/60',
@@ -765,9 +767,9 @@ function VocabTab({ song }: { song: Song }) {
         )}
       >
         {added ? (
-          <><Check size={16} /> Tekrar destesine eklendi (+5 XP)</>
+          <><Check size={16} /> {tt('song.deckAdded')}</>
         ) : (
-          <><Plus size={16} /> Kelimeleri tekrar destesine ekle</>
+          <><Plus size={16} /> {tt('song.deckAdd')}</>
         )}
       </button>
 
@@ -789,7 +791,7 @@ function VocabTab({ song }: { song: Song }) {
               </div>
               <button
                 type="button"
-                aria-label={fav ? 'Favoriden çıkar' : 'Favoriye ekle'}
+                aria-label={fav ? tt('song.favRemove') : tt('song.favAdd')}
                 onClick={() => fav && matchedFav ? removeWord(matchedFav) : saveToVocabulary({ id: safeVocabularyId(song.level, song.id, v.de), de: v.de, tr: v.tr, pron: v.pron, article: v.article, source: `Şarkı: ${song.title}`, level: song.level, example: v.example })}
                 className={cn('p-1', fav ? 'text-warn' : 'text-muted')}
               >
@@ -808,7 +810,7 @@ function GrammarTab({ song }: { song: Song }) {
   return (
     <div className="space-y-4">
       <Card className="bg-gradient-to-br from-info/10 to-surface">
-        <p className="mb-1 font-bold">Bu şarkı hakkında</p>
+        <p className="mb-1 font-bold">{tt('song.about')}</p>
         <MarkdownLite text={song.about} className="text-sm text-muted" />
       </Card>
       {song.grammar.map((g, i) => (
@@ -844,9 +846,9 @@ function ExerciseTab({ song, items }: { song: Song; items: LyricItem[] }) {
   }
 
   const MODES: { id: ExMode; label: string }[] = [
-    { id: 'cloze', label: 'Boşluk' },
-    { id: 'match', label: 'Eşleştirme' },
-    { id: 'translate', label: 'Çeviri' },
+    { id: 'cloze', label: tt('song.mode.cloze') },
+    { id: 'match', label: tt('song.mode.match') },
+    { id: 'translate', label: tt('song.mode.translate') },
   ];
 
   return (
@@ -868,7 +870,7 @@ function ExerciseTab({ song, items }: { song: Song; items: LyricItem[] }) {
 
       {done && (
         <div className="mb-3 flex items-center gap-2 rounded-xl border border-success/40 bg-success/10 p-2.5 text-xs font-semibold text-success">
-          <Trophy size={15} /> Bu şarkıyı tamamladın! 🎵
+          <Trophy size={15} /> {tt('song.done')}
         </div>
       )}
 
@@ -902,15 +904,15 @@ function ClozeMode({
     return (
       <EmptyState
         icon="✍️"
-        title="Boşluk üretilemedi"
-        desc="Sözler henüz yüklenmedi ya da yeterli sözlük kelimesi yok. Eşleştirme veya çeviriyi dene."
+        title={tt('song.noCloze')}
+        desc={tt('song.noClozeDesc')}
       />
     );
   }
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted">Şarkıyı dinle ve eksik kelimeyi yaz. 🎧 ({okCount}/{cloze.length})</p>
+      <p className="text-sm text-muted">{tt('song.clozeIntro', { a: okCount, b: cloze.length })}</p>
       {cloze.map((c, i) => (
         <ClozeItem
           key={i}
@@ -951,7 +953,7 @@ function ClozeItem({ line, answer, onResult }: { line: string; answer: string; o
           onKeyDown={(e) => e.key === 'Enter' && check()}
           disabled={status === 'ok'}
           placeholder="…"
-          aria-label="Eksik kelime"
+          aria-label={tt('song.missing')}
           className="w-28 rounded-lg border border-border bg-surface-2 px-2 py-1 text-center focus:border-primary focus:outline-none"
         />
         <span>{after}</span>
@@ -959,15 +961,15 @@ function ClozeItem({ line, answer, onResult }: { line: string; answer: string; o
       </div>
       <div className="mt-1.5 flex items-center justify-end gap-2">
         {status === 'ok' ? (
-          <span className="flex items-center gap-1 text-xs font-bold text-success"><Check size={14} /> Doğru</span>
+          <span className="flex items-center gap-1 text-xs font-bold text-success"><Check size={14} /> {tt('song.correct')}</span>
         ) : status === 'no' ? (
-          <button onClick={check} className="flex items-center gap-1 text-xs font-bold text-danger"><X size={14} /> Tekrar dene</button>
+          <button onClick={check} className="flex items-center gap-1 text-xs font-bold text-danger"><X size={14} /> {tt('quiz.retry')}</button>
         ) : (
-          <Button size="sm" onClick={check}>Kontrol et</Button>
+          <Button size="sm" onClick={check}>{tt('ex.check')}</Button>
         )}
       </div>
       {status === 'no' && (
-        <p className="mt-1 text-xs text-muted">İpucu: {answer.length} harf, „{answer[0]}…" ile başlar.</p>
+        <p className="mt-1 text-xs text-muted">{tt('song.hint', { n: answer.length, c: answer[0] })}</p>
       )}
     </Card>
   );
@@ -1001,11 +1003,11 @@ function MatchMode({ song, onRecord, onDone }: { song: Song; onRecord: (c: boole
     }
   }
 
-  if (!pairs.length) return <EmptyState icon="🔗" title="Eşleştirme yok" desc="Bu şarkı için yeterli kelime yok." />;
+  if (!pairs.length) return <EmptyState icon="🔗" title={tt('song.noMatch')} desc={tt('song.noMatchDesc')} />;
 
   return (
     <div>
-      <p className="mb-3 text-sm text-muted">Almanca kelimeyi Türkçe karşılığıyla eşleştir. ({matched.size}/{pairs.length})</p>
+      <p className="mb-3 text-sm text-muted">{tt('song.matchIntro', { a: matched.size, b: pairs.length })}</p>
       <div className="grid grid-cols-2 gap-2">
         <div className="space-y-2">
           {des.map((de) => {
@@ -1067,7 +1069,7 @@ function TranslateMode({ song, onRecord, onDone }: { song: Song; onRecord: (c: b
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted">Türkçe verilen kelimenin Almancasını yaz. ({okCount}/{picks.length})</p>
+      <p className="text-sm text-muted">{tt('song.trIntro', { a: okCount, b: picks.length })}</p>
       {picks.map((v, i) => (
         <TranslateItem
           key={i}
@@ -1104,18 +1106,18 @@ function TranslateItem({ tr, de, onResult }: { tr: string; de: string; onResult:
           onChange={(e) => setVal(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && check()}
           disabled={status === 'ok'}
-          placeholder="Almanca…"
-          aria-label="Almanca cevap"
+          placeholder={tt('song.dePh')}
+          aria-label={tt('song.deAria')}
           className="input flex-1 py-2"
         />
         {status === 'ok' ? (
           <span className="flex items-center gap-1 text-xs font-bold text-success"><Check size={14} /></span>
         ) : (
-          <Button size="sm" onClick={check}>Bak</Button>
+          <Button size="sm" onClick={check}>{tt('song.peek')}</Button>
         )}
       </div>
       {status === 'ok' && <p className="mt-1 text-xs font-semibold text-success">{de}</p>}
-      {status === 'no' && <p className="mt-1 text-xs text-danger">Tekrar dene — ipucu: {bare.length} harf.</p>}
+      {status === 'no' && <p className="mt-1 text-xs text-danger">{tt('song.retryHint', { n: bare.length })}</p>}
     </Card>
   );
 }
@@ -1156,7 +1158,7 @@ function PlayerBar({
           step={0.1}
           value={Math.min(state.currentTime, state.duration || 0)}
           onChange={(e) => controls.seek(Number(e.target.value))}
-          aria-label="Şarkıda ilerle"
+          aria-label={tt('player.seek')}
           className="player-range h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-surface-2 accent-primary"
         />
         <span>{fmtTime(state.duration)}</span>
@@ -1166,28 +1168,28 @@ function PlayerBar({
         <button
           type="button"
           onClick={() => controls.setRate(RATES[(RATES.indexOf(state.rate) + 1) % RATES.length] ?? 1)}
-          aria-label={`Çalma hızı ${state.rate}×, değiştir`}
+          aria-label={tt('player.rate', { r: state.rate })}
           className={cn('h-9 min-w-[48px] rounded-full px-2 text-[12px] font-bold', state.rate !== 1 ? 'rate-active bg-primary text-primary-fg' : 'bg-surface-2 text-muted')}
         >
           {state.rate}×
         </button>
-        <button type="button" onClick={onPrev} aria-label="Önceki şarkı" className="grid h-10 w-10 place-items-center">
+        <button type="button" onClick={onPrev} aria-label={tt('player.prev')} className="grid h-10 w-10 place-items-center">
           <SkipBack size={22} fill="currentColor" aria-hidden />
         </button>
         <button
           onClick={controls.toggle}
-          aria-label={state.playing ? 'Duraklat' : 'Oynat'}
+          aria-label={state.playing ? tt('player.pause') : tt('player.play')}
           className="player-play grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-fg shadow-soft active:scale-95"
         >
           {state.playing ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" className="ml-0.5" />}
         </button>
-        <button type="button" onClick={onNext} disabled={!onNext} aria-label="Sonraki şarkı" className="grid h-10 w-10 place-items-center disabled:opacity-40">
+        <button type="button" onClick={onNext} disabled={!onNext} aria-label={tt('player.next')} className="grid h-10 w-10 place-items-center disabled:opacity-40">
           <SkipForward size={22} fill="currentColor" aria-hidden />
         </button>
         <button
           onClick={onToggleRepeat}
           aria-pressed={repeatIndex !== null}
-          aria-label="Satır tekrarı"
+          aria-label={tt('player.repeat')}
           className={cn(
             'flex h-9 items-center gap-1 rounded-full px-2 text-[11px] font-bold',
             repeatIndex !== null ? 'bg-primary-soft text-primary' : 'bg-surface-2 text-muted',
@@ -1199,7 +1201,7 @@ function PlayerBar({
         <button
           type="button"
           onClick={onExpand}
-          aria-label="Şimdi çalıyor ekranını aç"
+          aria-label={tt('song.openNp')}
           className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 text-muted"
         >
           <ChevronUp size={18} aria-hidden />

@@ -3,12 +3,16 @@ import { ArrowLeft, ArrowRight, Check, ClipboardCheck } from 'lucide-react';
 import { useC1, findC1Module } from '@/content/c1';
 import { useStore } from '@/store/useStore';
 import { Card, Skeleton, EmptyState } from '@/components/ui/primitives';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { useCamUI } from '@/lib/camUI';
+import { c1Image } from '@/lib/scenes';
 
 export default function C1ModulePage() {
   const { moduleId = '' } = useParams();
   const { modules, loading } = useC1();
   const completed = useStore((s) => s.progress.completedLessons);
   const mod = findC1Module(modules, moduleId);
+  const cam = useCamUI();
 
   if (loading) {
     return (
@@ -38,6 +42,10 @@ export default function C1ModulePage() {
           <h1 className="text-xl font-extrabold leading-tight">{mod.title}</h1>
         </div>
       </header>
+
+      {cam && c1Image(mod.num, 'card') && (
+        <SceneImage src={c1Image(mod.num, 'card')!} eager className="mb-4 aspect-[3/2] w-full rounded-3xl" />
+      )}
 
       {mod.goal && (
         <Card className="mb-4 bg-gradient-to-br from-primary/10 to-surface">

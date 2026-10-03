@@ -6,10 +6,12 @@ import { Ear, Play } from 'lucide-react';
 import { GUEST_LINES, type GuestLine } from '@/content/speaking';
 import { addAttempt } from '@/lib/db';
 import type { BlockResult } from '@/lib/labPlanner';
-import { ACCENT_LABELS, fetchSpeech, pickRate, pickSpeakers, pickVolume, type Speaker } from '@/lib/speakerPool';
+import { fetchSpeech, pickRate, pickSpeakers, pickVolume, type Speaker } from '@/lib/speakerPool';
 import { Button, Card, Chip, EmptyState, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { LOCALES, getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 type Phase = 'loading' | 'unavailable' | 'listening' | 'answer' | 'reveal' | 'done';
 
@@ -155,11 +157,11 @@ export function SpeakerEarSession({
         {header}
         <EmptyState
           icon="🔈"
-          title="Ses servisi gerekli"
-          desc="Farklı konuşmacılar için Azure sesi gerekiyor. Sunucu ayarlı değilse ya da erişim kodu girilmediyse bu alıştırma çalışmaz."
+          title={tt('ear.need')}
+          desc={tt('ear.needDesc')}
         />
         <Button full variant="secondary" className="mt-4" onClick={() => onDone({ kind: 'ear', knew: 0, total: 0 })}>
-          Geç
+          {tt('ear.skip')}
         </Button>
       </div>
     );
@@ -170,13 +172,13 @@ export function SpeakerEarSession({
       <div className="space-y-4 px-4 pb-8 pt-2">
         {header}
         <Card className="space-y-2 text-center">
-          <p className="text-lg font-bold">Kulak turu bitti</p>
+          <p className="text-lg font-bold">{tt('ear.done')}</p>
           <p className="text-3xl font-extrabold text-teal">
             {knew}/{round.length}
           </p>
-          <p className="text-sm text-muted">İlk dinlemede anlaşılan cümle</p>
+          <p className="text-sm text-muted">{tt('ear.firstListen')}</p>
           <Button full onClick={() => onDone({ kind: 'ear', knew, total: round.length })}>
-            Devam
+            {tt('ex.continue')}
           </Button>
         </Card>
       </div>
@@ -189,15 +191,15 @@ export function SpeakerEarSession({
       <ProgressBar value={(idx / round.length) * 100} className="mb-4" />
 
       <Card className="space-y-3">
-        {phase === 'loading' && <p className="py-6 text-center font-bold text-muted">Konuşmacılar hazırlanıyor…</p>}
+        {phase === 'loading' && <p className="py-6 text-center font-bold text-muted">{tt('ear.loading')}</p>}
         {phase === 'listening' && (
           <p className="py-6 text-center text-lg font-bold" aria-live="polite">
-            <Ear size={20} className="mr-2 inline" /> Dinle… {heard > 1 && <span className="text-sm text-muted">(başka bir ses)</span>}
+            <Ear size={20} className="mr-2 inline" /> {tt('lab.listen')} {heard > 1 && <span className="text-sm text-muted">{tt('ear.other')}</span>}
           </p>
         )}
         {(phase === 'answer' || phase === 'reveal') && (
           <>
-            <p className="text-lg font-bold">{heard > 1 && phase === 'answer' ? 'Başka biri söyledi — şimdi ne anladın?' : 'Was hast du verstanden?'}</p>
+            <p className="text-lg font-bold">{heard > 1 && phase === 'answer' ? tt('ear.again') : 'Was hast du verstanden?'}</p>
             <div className="grid gap-2">
               {options.map((o) => {
                 const isRight = line && o === line.tr;
@@ -230,19 +232,19 @@ export function SpeakerEarSession({
           </p>
           <p className="text-sm text-muted">{line.tr}</p>
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold text-muted">Üç sesi karşılaştır, sonra kendin sesli tekrar et:</p>
+            <p className="text-xs font-semibold text-muted">{tt('ear.compare')}</p>
             {takes.map((t, i) => (
               <button
                 key={t.voice}
                 type="button"
                 onClick={() => play(t, 'reveal')}
                 className="flex w-full items-center gap-2 rounded-lg bg-surface px-3 py-2 text-left text-sm"
-                aria-label={`${i + 1}. konuşmacıyı dinle (${ACCENT_LABELS[t.accent]})`}
+                aria-label={tt('ear.speakerAria', { n: i + 1, a: tt(`accent.${t.accent}` as MessageKey) })}
               >
                 <Play size={16} className="shrink-0 text-primary" />
-                <span className="flex-1 font-semibold">{i + 1}. konuşmacı</span>
-                <Chip>{ACCENT_LABELS[t.accent]}</Chip>
-                <span className="tabular-nums text-xs text-muted">{t.rate.toFixed(2).replace('.', ',')}×</span>
+                <span className="flex-1 font-semibold">{tt('ear.speaker', { n: i + 1 })}</span>
+                <Chip>{tt(`accent.${t.accent}` as MessageKey)}</Chip>
+                <span className="tabular-nums text-xs text-muted">{t.rate.toLocaleString(LOCALES[getLang()], { minimumFractionDigits: 2, maximumFractionDigits: 2 })}×</span>
               </button>
             ))}
           </div>
@@ -252,12 +254,12 @@ export function SpeakerEarSession({
       <div className="mt-auto pb-6 pt-5">
         {phase === 'answer' && heard > 1 && takes[1] && (
           <Button full size="lg" variant="secondary" onClick={() => play(takes[1])}>
-            Tekrar dinle
+            {tt('lab.listenAgain')}
           </Button>
         )}
         {phase === 'reveal' && (
           <Button full size="lg" onClick={next}>
-            {idx + 1 >= round.length ? 'Bitir' : 'Sonraki'}
+            {idx + 1 >= round.length ? tt('lab.finish') : tt('lab.nextItem')}
           </Button>
         )}
       </div>

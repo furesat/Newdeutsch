@@ -1,6 +1,7 @@
 // Speaking Lab alıştırma bileşenleri: kalıp tekrarı, Blitz, Salzburg kulağı.
 // Tek başına (menüden) ya da oturum oynatıcısında (limit + onDone) çalışır.
 import { useEffect, useState } from 'react';
+import { formatPct, getLang, translate, type MessageKey } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Mic, PartyPopper } from 'lucide-react';
 import { CHUNK_CATEGORY_LABELS, DIALECT_ITEMS, SPEAKING_CHUNKS, type SpeakingChunk } from '@/content/speaking';
@@ -31,12 +32,14 @@ import { cn } from '@/lib/utils';
 
 const CHUNK_BY_ID = new Map(SPEAKING_CHUNKS.map((c) => [c.id, c]));
 
-export const RATINGS: { key: SrsRating; label: string; cls: string }[] = [
-  { key: 'again', label: 'Tekrar', cls: 'bg-danger/15 text-danger border-danger/40' },
-  { key: 'hard', label: 'Zor', cls: 'bg-warn/15 text-warn border-warn/40' },
-  { key: 'good', label: 'İyi', cls: 'bg-info/15 text-info border-info/40' },
-  { key: 'easy', label: 'Kolay', cls: 'bg-teal/15 text-teal border-teal/40' },
+export const RATINGS: { key: SrsRating; label: MessageKey; cls: string }[] = [
+  { key: 'again', label: 'rate.again', cls: 'bg-danger/15 text-danger border-danger/40' },
+  { key: 'hard', label: 'rate.hard', cls: 'bg-warn/15 text-warn border-warn/40' },
+  { key: 'good', label: 'rate.good', cls: 'bg-info/15 text-info border-info/40' },
+  { key: 'easy', label: 'rate.easy', cls: 'bg-teal/15 text-teal border-teal/40' },
 ];
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
+
 
 type DrillProps = { onBack: () => void; limit?: number; onDone?: (r: BlockResult) => void };
 
@@ -46,7 +49,7 @@ export function SubHeader({ title, subtitle, onBack }: { title: string; subtitle
       title={title}
       subtitle={subtitle}
       right={
-        <button type="button" onClick={onBack} className="btn-ghost btn-md" aria-label="Speaking Lab menüsüne dön">
+        <button type="button" onClick={onBack} className="btn-ghost btn-md" aria-label={tt('drill.back')}>
           <ArrowLeft size={18} />
         </button>
       }
@@ -89,12 +92,12 @@ function SayCheck({ target }: { target: string }) {
     <div className="space-y-2">
       <Button variant="secondary" full onClick={start} disabled={listening}>
         <Mic size={18} className="mr-2" />
-        {listening ? 'Dinliyorum…' : 'Söyle ve kontrol et'}
+        {listening ? tt('drill.listening') : tt('drill.sayCheck')}
       </Button>
-      {failed && <p className="text-xs text-muted">Ses algılanamadı; tekrar dene ya da cevabı göster.</p>}
+      {failed && <p className="text-xs text-muted">{tt('drill.noVoice')}</p>}
       {result && (
         <div className="rounded-xl border border-border p-3 text-sm">
-          <p className="font-bold">Eşleşme: %{result.score}</p>
+          <p className="font-bold">{tt('drill.match', { p: formatPct(result.score, getLang()) })}</p>
           <p className="mt-1 flex flex-wrap gap-1">
             {result.words.map((w, i) => (
               <span key={i} className={w.matched ? 'text-teal' : 'text-danger underline'}>
@@ -102,7 +105,7 @@ function SayCheck({ target }: { target: string }) {
               </span>
             ))}
           </p>
-          <p className="mt-1 text-xs text-muted">Duyulan: {result.heard || '—'}</p>
+          <p className="mt-1 text-xs text-muted">{tt('drill.heard', { s: result.heard || '—' })}</p>
         </div>
       )}
     </div>
@@ -165,7 +168,7 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
   if (queue === null) {
     return (
       <div className="space-y-4 px-4 pt-2">
-        <SubHeader title="Kalıp tekrarı" onBack={onBack} />
+        <SubHeader title={tt('lab.chunks')} onBack={onBack} />
         <Skeleton className="h-56 w-full" />
       </div>
     );
@@ -174,12 +177,12 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
   if (queue.length === 0) {
     return (
       <div className="px-4 pt-2">
-        <SubHeader title="Kalıp tekrarı" onBack={onBack} />
+        <SubHeader title={tt('lab.chunks')} onBack={onBack} />
         <EmptyState
           icon="🎉"
-          title="Bugünlük kalıp kalmadı"
-          desc="Tüm kalıpların güncel. Blitz ile hızını çalıştırabilirsin."
-          action={<Button onClick={finish}>{onDone ? 'Devam' : 'Menüye dön'}</Button>}
+          title={tt('drill.noneDue')}
+          desc={tt('drill.noneDueDesc')}
+          action={<Button onClick={finish}>{onDone ? tt('ex.continue') : tt('sess.menu')}</Button>}
         />
       </div>
     );
@@ -190,9 +193,9 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
       <div className="grid min-h-[70dvh] place-items-center px-4">
         <div className="space-y-4 text-center">
           <PartyPopper size={52} className="mx-auto text-primary" />
-          <h2 className="text-2xl font-extrabold">Tekrar tamamlandı!</h2>
+          <h2 className="text-2xl font-extrabold">{tt('drill.reviewDone')}</h2>
           <p className="text-muted">{reviewed} kalıbı sesli çalıştın · +{reviewed * 2} XP</p>
-          <Button onClick={finish}>{onDone ? 'Devam' : 'Menüye dön'}</Button>
+          <Button onClick={finish}>{onDone ? tt('ex.continue') : tt('sess.menu')}</Button>
         </div>
       </div>
     );
@@ -216,14 +219,14 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
 
   return (
     <div className="flex min-h-[calc(100dvh-5rem)] flex-col px-4 pt-2">
-      <SubHeader title="Kalıp tekrarı" subtitle={`${idx + 1} / ${queue.length}`} onBack={onBack} />
+      <SubHeader title={tt('lab.chunks')} subtitle={`${idx + 1} / ${queue.length}`} onBack={onBack} />
       <ProgressBar value={(idx / queue.length) * 100} className="mb-4" />
 
       <Card className="space-y-3">
         {chunk && <ChunkMeta chunk={chunk} />}
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Durum</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('drill.situation')}</p>
         <p className="text-xl font-bold">{card.front}</p>
-        {!revealed && <p className="text-sm text-muted">Almancasını yüksek sesle söyle, sonra kontrol et.</p>}
+        {!revealed && <p className="text-sm text-muted">{tt('drill.sayAloud')}</p>}
       </Card>
 
       {!revealed && (
@@ -244,13 +247,13 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
           {extraMeta && <p className="text-sm text-muted">{extraMeta.tr}</p>}
           {extraMeta?.focus && (
             <p className="rounded-lg bg-surface p-2 text-sm">
-              <span className="font-bold">Dikkat: </span>
+              <span className="font-bold">{tt('drill.note')}</span>
               {extraMeta.focus}
             </p>
           )}
           {chunk?.focus && (
             <p className="rounded-lg bg-surface p-2 text-sm">
-              <span className="font-bold">Dikkat: </span>
+              <span className="font-bold">{tt('drill.note')}</span>
               {chunk.focus}
             </p>
           )}
@@ -267,13 +270,13 @@ export function ChunkSession({ onBack, limit = 20, onDone }: DrillProps) {
                 onClick={() => void rate(r.key)}
                 className={cn('rounded-xl border py-3 text-sm font-bold transition-transform active:scale-95', r.cls)}
               >
-                {r.label}
+                {tt(r.label)}
               </button>
             ))}
           </div>
         ) : (
           <Button full size="lg" onClick={() => setRevealed(true)}>
-            Cevabı göster
+            {tt('drill.show')}
           </Button>
         )}
       </div>
@@ -343,8 +346,8 @@ export function BlitzSession({ onBack, limit = BLITZ_ROUND_SIZE, onDone }: Drill
           </p>
           <p className="text-sm text-muted">
             {missed.length
-              ? 'Zorlandığın kalıplar kalıp tekrarına eklendi.'
-              : 'Hepsini süre içinde söyledin. Harika!'}
+              ? tt('drill.blitzMissed')
+              : tt('drill.blitzAll')}
           </p>
           {missed.length > 0 && (
             <ul className="space-y-1 text-left text-sm">
@@ -357,14 +360,14 @@ export function BlitzSession({ onBack, limit = BLITZ_ROUND_SIZE, onDone }: Drill
           )}
           {onDone ? (
             <Button full onClick={() => onDone({ kind: 'chunk-blitz', knew: round.length - missed.length, total: round.length })}>
-              Devam
+              {tt('ex.continue')}
             </Button>
           ) : (
             <div className="grid grid-cols-2 gap-2">
               <Button variant="secondary" onClick={onBack}>
-                Menü
+                {tt('drill.menu')}
               </Button>
-              <Button onClick={restart}>Yeni tur</Button>
+              <Button onClick={restart}>{tt('drill.newRound')}</Button>
             </div>
           )}
         </Card>
@@ -378,10 +381,10 @@ export function BlitzSession({ onBack, limit = BLITZ_ROUND_SIZE, onDone }: Drill
       <ProgressBar value={(idx / round.length) * 100} className="mb-4" />
 
       <Card className="space-y-3 text-center">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Almanca söyle</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('drill.sayDe')}</p>
         <p className="text-xl font-bold">{chunk.tr}</p>
         {!revealed && (
-          <p className="text-4xl font-black tabular-nums text-primary" aria-live="polite" aria-label={`${left} saniye`}>
+          <p className="text-4xl font-black tabular-nums text-primary" aria-live="polite" aria-label={tt('drill.seconds', { n: left })}>
             {left}
           </p>
         )}
@@ -403,15 +406,15 @@ export function BlitzSession({ onBack, limit = BLITZ_ROUND_SIZE, onDone }: Drill
         {revealed ? (
           <div className="grid grid-cols-2 gap-2">
             <Button variant="secondary" size="lg" onClick={() => next(false)}>
-              Bilemedim
+              {tt('drill.didnt')}
             </Button>
             <Button size="lg" onClick={() => next(true)}>
-              Söyledim
+              {tt('drill.did')}
             </Button>
           </div>
         ) : (
           <Button full size="lg" onClick={() => setRevealed(true)}>
-            Cevabı göster
+            {tt('drill.show')}
           </Button>
         )}
       </div>
@@ -426,7 +429,7 @@ export function DialectList({ onBack, limit, onDone }: DrillProps) {
   );
   return (
     <div className="space-y-3 px-4 pb-8 pt-2">
-      <SubHeader title="Salzburg kulağı" subtitle="Duyduğunu tahmin et, sonra dokun" onBack={onBack} />
+      <SubHeader title={tt('lab.dialect')} subtitle={tt('drill.dialectSub')} onBack={onBack} />
       <ul className="space-y-2">
         {items.map((d) => {
           const isOpen = !!open[d.id];
@@ -450,7 +453,7 @@ export function DialectList({ onBack, limit, onDone }: DrillProps) {
                       <p className="text-sm text-muted">{d.tr}</p>
                     </>
                   ) : (
-                    <p className="text-xs text-muted">Anlamı için dokun</p>
+                    <p className="text-xs text-muted">{tt('drill.tapMeaning')}</p>
                   )}
                 </Card>
               </button>
@@ -460,7 +463,7 @@ export function DialectList({ onBack, limit, onDone }: DrillProps) {
       </ul>
       {onDone ? (
         <Button full onClick={() => onDone({ kind: 'ear', total: items.length })}>
-          Devam
+          {tt('ex.continue')}
         </Button>
       ) : (
         <Link to="/dictionary" className="block text-center text-xs font-semibold text-primary">

@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { getLang, translate, type MessageKey } from '@/i18n';
+
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 import { NotebookPen, ChevronDown, ChevronUp } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
@@ -41,10 +44,10 @@ export function LessonNotes({ lessonId }: { lessonId: string }) {
       >
         <span className="flex items-center gap-2 text-sm font-bold">
           <NotebookPen size={16} className="text-primary" />
-          Ders Notum
+          {tt('notes.title')}
           {note.trim() && (
             <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold text-primary">
-              {note.trim().split('\n').length} satır
+              {tt('notes.lines', { n: note.trim().split('\n').length })}
             </span>
           )}
         </span>
@@ -57,10 +60,10 @@ export function LessonNotes({ lessonId }: { lessonId: string }) {
             ref={textareaRef}
             value={draft}
             onChange={(e) => handleChange(e.target.value)}
-            placeholder="Bu ders için notlarını buraya yaz… (otomatik kaydedilir)"
+            placeholder={tt('notes.placeholder')}
             rows={5}
             className="input resize-none text-sm leading-relaxed"
-            aria-label="Ders notu"
+            aria-label={tt('notes.aria')}
           />
           <p className="mt-1 text-right text-[11px] text-muted">Otomatik kaydedilir</p>
         </div>

@@ -13,6 +13,8 @@ import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { useTimedRecording, type TimedResult } from './useTimedRecording';
 import { AiFeedback } from './AiFeedback';
+import { formatPct, getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export const REBUILD_SECONDS = 30;
 
@@ -176,12 +178,12 @@ export function ShadowSession({
       <div className="space-y-4 px-4 pb-8 pt-2">
         {header}
         <Card className="space-y-3 text-center">
-          <p className="text-sm text-muted">Yeniden kurma puanı</p>
+          <p className="text-sm text-muted">{tt('sh.score')}</p>
           <p className="text-3xl font-extrabold">{avg}</p>
-          <p className="text-xs text-muted">Ana fikirleri kapsama + konuşma oranı. Ezberlemek değil, anlamı kendi cümlenle taşımak hedef.</p>
+          <p className="text-xs text-muted">{tt('sh.scoreDesc')}</p>
           {onDone ? (
             <Button full onClick={() => onDone({ kind: 'shadow', explainScore: avg, total: results.length })}>
-              Devam
+              {tt('ex.continue')}
             </Button>
           ) : (
             <Button
@@ -193,7 +195,7 @@ export function ShadowSession({
                 setPhase('listen');
               }}
             >
-              Yeni tur
+              {tt('drill.newRound')}
             </Button>
           )}
         </Card>
@@ -211,12 +213,12 @@ export function ShadowSession({
       <ProgressBar value={(idx / round.length) * 100} className="mb-4" />
       {rec.micError && (
         <p className="mb-3 flex items-center gap-2 text-xs text-muted">
-          <MicOff size={14} /> Mikrofona erişilemedi; süre tutulur ama ölçüm ve kayıt yapılamaz.
+          <MicOff size={14} /> {tt('exp.micErr')}
         </p>
       )}
 
-      <ol className="mb-3 flex gap-2 text-xs font-semibold" aria-label="Adımlar">
-        {['1 Dinle', '2 Shadow', '3 Kendi cümlen'].map((l, i) => (
+      <ol className="mb-3 flex gap-2 text-xs font-semibold" aria-label={tt('sh.steps')}>
+        {[tt('sh.s1'), tt('sh.s2'), tt('sh.s3')].map((l, i) => (
           <li key={l} className={cn('rounded-full px-2 py-1', step === i + 1 ? 'bg-primary text-white' : 'bg-surface-2 text-muted')}>
             {l}
           </li>
@@ -225,12 +227,12 @@ export function ShadowSession({
 
       <Card className="space-y-2">
         <p className="text-lg font-bold">{text.title}</p>
-        {phase === 'listen' && <p className="text-sm text-muted">Önce sadece dinle; metin gizli. Ana fikirleri yakalamaya çalış.</p>}
-        {phase === 'listening' && <p className="text-sm font-semibold text-teal" aria-live="polite">Dinle…</p>}
+        {phase === 'listen' && <p className="text-sm text-muted">{tt('sh.listenFirst')}</p>}
+        {phase === 'listening' && <p className="text-sm font-semibold text-teal" aria-live="polite">{tt('lab.listen')}</p>}
         {phase === 'shadow' && (
-          <p className="text-sm text-muted">Şimdi metni görerek, konuşmacıyla neredeyse aynı anda sesli tekrar et. Ritmi ve bağlamayı yakala.</p>
+          <p className="text-sm text-muted">{tt('sh.shadowNow')}</p>
         )}
-        {phase === 'shadowing' && <p className="text-sm font-semibold text-teal" aria-live="polite">Birlikte konuş…</p>}
+        {phase === 'shadowing' && <p className="text-sm font-semibold text-teal" aria-live="polite">{tt('sh.together')}</p>}
         {showText && (
           <p className="rounded-lg bg-surface-2 p-2 text-sm leading-relaxed" lang="de">
             {text.de}
@@ -239,10 +241,9 @@ export function ShadowSession({
         {phase === 'rebuild' && (
           <>
             <p className="text-sm text-muted">
-              Ses ve metin kapandı. Aynı fikri <strong>kendi Almancanla</strong> {REBUILD_SECONDS} saniyede anlat. Kelimesi kelimesine
-              olması gerekmez.
+              {tt('sh.rebuild', { n: REBUILD_SECONDS })}
             </p>
-            <p className="text-xs font-semibold text-muted">Ana fikirler</p>
+            <p className="text-xs font-semibold text-muted">{tt('sh.ideas')}</p>
             <ul className="list-disc space-y-0.5 pl-5 text-sm">
               {text.keyIdeas.map((k) => (
                 <li key={k}>{k}</li>
@@ -256,7 +257,7 @@ export function ShadowSession({
         <Card className="mt-4 space-y-1 text-center">
           <p className="text-4xl font-black tabular-nums text-primary">{Math.max(0, Math.ceil(REBUILD_SECONDS - elapsed / 1000))}</p>
           <p className={cn('text-sm font-semibold', rec.voicedNow ? 'text-teal' : 'text-muted')}>
-            {rec.hasMic ? (rec.voicedNow ? '● konuşuyorsun' : '○ sessiz') : 'Süre tutuluyor'}
+            {rec.hasMic ? (rec.voicedNow ? tt('exp.speakingNow') : tt('exp.silent')) : tt('exp.timing')}
           </p>
         </Card>
       )}
@@ -265,15 +266,14 @@ export function ShadowSession({
         <Card className="mt-4 space-y-3">
           {last.metrics ? (
             <p className="text-sm tabular-nums">
-              Konuşma oranı %{Math.round(last.metrics.phonationRatio * 100)} · En uzun sessizlik{' '}
-              {formatSeconds(last.metrics.longestPauseMs)}
+              {tt('sh.ratioLine', { p: formatPct(Math.round(last.metrics.phonationRatio * 100), getLang()), s: formatSeconds(last.metrics.longestPauseMs) })}
             </p>
           ) : (
-            <p className="text-sm text-muted">Bu turda ölçüm yapılamadı.</p>
+            <p className="text-sm text-muted">{tt('exp.noMetrics')}</p>
           )}
           {last.audioUrl && <audio controls src={last.audioUrl} className="w-full" />}
           <fieldset className="space-y-1">
-            <legend className="text-xs font-semibold text-muted">Hangi fikirleri aktardın?</legend>
+            <legend className="text-xs font-semibold text-muted">{tt('sh.whichIdeas')}</legend>
             {text.keyIdeas.map((k, i) => (
               <label key={k} className="flex items-start gap-2 text-sm">
                 <input type="checkbox" className="mt-1" checked={!!last.covered[i]} onChange={() => toggle(i)} />
@@ -296,27 +296,27 @@ export function ShadowSession({
       <div className="mt-auto pb-6 pt-5">
         {phase === 'listen' ? (
           <Button full size="lg" onClick={listen}>
-            <Play size={18} className="mr-2" /> Dinle
+            <Play size={18} className="mr-2" /> {tt('sh.listen')}
           </Button>
         ) : phase === 'shadow' ? (
           <Button full size="lg" onClick={shadow}>
-            <Play size={18} className="mr-2" /> Shadow başlat
+            <Play size={18} className="mr-2" /> {tt('sh.start')}
           </Button>
         ) : phase === 'rebuild' && rec.status === 'idle' ? (
           <Button full size="lg" onClick={() => void rebuild()}>
-            <Mic size={18} className="mr-2" /> Kendi cümlelerinle anlat ({REBUILD_SECONDS} sn)
+            <Mic size={18} className="mr-2" /> {tt('sh.tell', { n: REBUILD_SECONDS })}
           </Button>
         ) : rec.status === 'calibrating' ? (
           <Button full size="lg" disabled>
-            Hazırlan…
+            {tt('rfx.ready')}
           </Button>
         ) : recording ? (
           <Button full size="lg" variant="secondary" onClick={() => void rec.stop().then(onRebuildEnd)}>
-            <Square size={16} className="mr-2" /> Bitirdim
+            <Square size={16} className="mr-2" /> {tt('rfx.doneBtn')}
           </Button>
         ) : phase === 'result' ? (
           <Button full size="lg" onClick={next}>
-            {idx + 1 >= round.length ? 'Bitir' : 'Sonraki metin'}
+            {idx + 1 >= round.length ? tt('lab.finish') : tt('sh.nextText')}
           </Button>
         ) : null}
       </div>

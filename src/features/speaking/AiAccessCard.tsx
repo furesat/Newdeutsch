@@ -1,11 +1,13 @@
 // Speaking Lab ana ekranı: AI geri bildirimi erişim kodu (kod sunucuda LAB_ACCESS_CODE).
 // Kod cihazda saklanmaz; sunucu doğrulayınca HttpOnly çerez bırakır.
 import { useEffect, useState, type FormEvent } from 'react';
+import { useT } from '@/i18n';
 import { KeyRound, Sparkles } from 'lucide-react';
 import { getAccessStatus, signOutAccess, submitAccessCode, type AccessStatus } from '@/lib/labAi';
 import { Button, Card } from '@/components/ui/primitives';
 
 export function AiAccessCard() {
+  const { t } = useT();
   const [status, setStatus] = useState<AccessStatus | null | undefined>(undefined);
   const [code, setCode] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
@@ -33,7 +35,7 @@ export function AiAccessCard() {
       setMsg(null);
       setStatus(await getAccessStatus());
     } else {
-      setMsg(r === 'wrong' ? 'Kod yanlış.' : 'Şu an doğrulanamadı; tekrar dene.');
+      setMsg(r === 'wrong' ? t('acc.wrong') : t('acc.fail'));
     }
   }
 
@@ -42,13 +44,13 @@ export function AiAccessCard() {
       <Card className="flex items-center gap-3 text-sm">
         <Sparkles size={20} className="shrink-0 text-info" />
         <div className="min-w-0 flex-1">
-          <p className="font-bold">{status.disabled ? 'Cihaz yetkili · AI kapalı' : 'AI geri bildirimi açık'}</p>
+          <p className="font-bold">{status.disabled ? t('acc.authOff') : t('acc.on')}</p>
           <p className="text-xs text-muted">
             {status.disabled
-              ? 'Ses servisi çalışır; AI özelliklerini Gizlilik kartından açabilirsin.'
+              ? t('acc.offDesc')
               : status.aiConfigured
-                ? 'Explain It ve Shadow sonrası Gemini geri bildirimi alabilirsin.'
-                : 'Sunucuda Gemini henüz ayarlı değil.'}
+                ? t('acc.onDesc')
+                : t('acc.noServer')}
           </p>
         </div>
         <button
@@ -56,7 +58,7 @@ export function AiAccessCard() {
           className="text-xs font-semibold text-muted underline"
           onClick={() => void signOutAccess().then(getAccessStatus).then(setStatus)}
         >
-          Çıkış
+          {t('acc.signOut')}
         </button>
       </Card>
     );
@@ -65,12 +67,12 @@ export function AiAccessCard() {
   return (
     <Card className="space-y-2 text-sm">
       <p className="flex items-center gap-2 font-bold">
-        <KeyRound size={18} className="text-info" /> AI geri bildirimi ve ses servisi
+        <KeyRound size={18} className="text-info" /> {t('acc.title')}
       </p>
-      <p className="text-xs text-muted">Bu cihazı yetkilendirmek için erişim kodunu bir kez gir.</p>
+      <p className="text-xs text-muted">{t('acc.hint')}</p>
       <form onSubmit={(e) => void submit(e)} className="flex gap-2">
         <label htmlFor="lab-access-code" className="sr-only">
-          Erişim kodu
+          {t('acc.code')}
         </label>
         <input
           id="lab-access-code"
@@ -79,10 +81,10 @@ export function AiAccessCard() {
           value={code}
           onChange={(e) => setCode(e.target.value)}
           className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 py-2"
-          placeholder="Erişim kodu"
+          placeholder={t('acc.code')}
         />
         <Button type="submit" disabled={busy || !code.trim()}>
-          Kaydet
+          {t('acc.save')}
         </Button>
       </form>
       {msg && (

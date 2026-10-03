@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import { getLang, translate, type MessageKey } from '@/i18n';
+
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { Download, X, RefreshCw, Share, Plus, CheckCircle2 } from 'lucide-react';
 import { isStandalone, isIOSSafari, isNativeApp } from '@/lib/pwa';
@@ -87,7 +90,7 @@ export function PwaPrompts() {
       {offlineReady && !isNativeApp() && (
         <Toast onClose={() => setOfflineReady(false)}>
           <CheckCircle2 size={18} className="shrink-0 text-success" />
-          <span className="flex-1 text-sm">Uygulama çevrimdışı kullanıma hazır.</span>
+          <span className="flex-1 text-sm">{tt('pwa.offline')}</span>
         </Toast>
       )}
 
@@ -95,13 +98,13 @@ export function PwaPrompts() {
       {needRefresh && (
         <Toast onClose={() => setNeedRefresh(false)}>
           <RefreshCw size={18} className="shrink-0 text-primary" />
-          <span className="flex-1 text-sm">Yeni sürüm hazır.</span>
+          <span className="flex-1 text-sm">{tt('pwa.update')}</span>
           <button
             type="button"
             onClick={() => updateServiceWorker(true)}
             className="shrink-0 rounded-lg bg-primary px-3 py-1.5 text-sm font-bold text-white"
           >
-            Güncelle
+            {tt('pwa.updateBtn')}
           </button>
         </Toast>
       )}
@@ -110,13 +113,13 @@ export function PwaPrompts() {
       {showInstall && (
         <Toast onClose={dismissInstall}>
           <Download size={18} className="shrink-0 text-primary" />
-          <span className="flex-1 text-sm">DeutschWeg'i ana ekrana ekle, çevrimdışı çalışsın.</span>
+          <span className="flex-1 text-sm">{tt('pwa.install')}</span>
           <button
             type="button"
             onClick={install}
             className="shrink-0 rounded-lg bg-primary px-3 py-1.5 text-sm font-bold text-white"
           >
-            Yükle
+            {tt('pwa.installBtn')}
           </button>
         </Toast>
       )}
@@ -126,11 +129,11 @@ export function PwaPrompts() {
         <Toast onClose={dismissInstall}>
           <Share size={18} className="mt-0.5 shrink-0 text-primary" />
           <span className="flex-1 text-sm leading-snug">
-            Ana ekrana eklemek için <strong>Paylaş</strong> menüsünü aç, ardından{' '}
+            {tt('pwa.ios1')} <strong>{tt('pwa.share')}</strong> {tt('pwa.ios2')}{' '}
             <span className="inline-flex items-center gap-0.5 font-semibold">
-              <Plus size={14} /> Ana Ekrana Ekle
+              <Plus size={14} /> {tt('pwa.add')}
             </span>
-            'ye dokun.
+            {tt('pwa.ios3')}
           </span>
         </Toast>
       )}
@@ -145,7 +148,7 @@ function Toast({ children, onClose }: { children: React.ReactNode; onClose: () =
       <button
         type="button"
         onClick={onClose}
-        aria-label="Kapat"
+        aria-label={tt('pwa.close')}
         className="shrink-0 rounded-full p-1 text-muted hover:bg-surface-2"
       >
         <X size={16} />
