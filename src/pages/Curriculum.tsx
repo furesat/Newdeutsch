@@ -8,7 +8,7 @@ import { ProgressBar, Skeleton, EmptyState } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/utils';
 import { useCamUI } from '@/lib/camUI';
-import { SCENES, moduleThumb } from '@/lib/scenes';
+import { SCENES, c1Image, moduleThumb } from '@/lib/scenes';
 import { useT } from '@/i18n';
 import { SceneImage } from '@/components/ui/SceneImage';
 
@@ -129,6 +129,7 @@ function C1List() {
   const { modules, loading } = useC1();
   const completed = useStore((s) => s.progress.completedLessons);
   const { t } = useT();
+  const cam = useCamUI();
 
   if (loading) {
     return (
@@ -147,15 +148,28 @@ function C1List() {
 
   return (
     <div className="relative px-4">
-      <div className="absolute bottom-6 left-[2.65rem] top-6 w-0.5 bg-border" aria-hidden />
+      <div className={cn('absolute bottom-6 top-6 w-0.5 bg-border', cam ? 'left-[2.84rem]' : 'left-[2.65rem]')} aria-hidden />
       <ul className="space-y-3">
         {modules.map((m) => {
           const done = m.lessons.filter((l) => completed[l.id]).length;
           const complete = m.lessons.length > 0 && done === m.lessons.length;
+          const thumb = cam ? c1Image(m.num, 'thumb') : undefined;
           return (
             <li key={m.id}>
               <Link to={`/c1/module/${m.id}`} aria-label={t('mod.aria', { t: m.title })}>
                 <div className="flex items-center gap-3">
+                  {thumb ? (
+                    <SceneImage src={thumb} className="module-thumb z-10 h-[3.75rem] w-[3.75rem] shrink-0 rounded-2xl">
+                      <span
+                        className={cn(
+                          'absolute inset-0 grid place-items-center text-white',
+                          complete ? 'bg-black/35' : 'items-end justify-start bg-gradient-to-t from-black/55 to-transparent p-1.5 text-[13px] font-extrabold',
+                        )}
+                      >
+                        {complete ? <Check size={22} strokeWidth={3} aria-hidden /> : m.num}
+                      </span>
+                    </SceneImage>
+                  ) : (
                   <div
                     className={cn(
                       'relative z-10 grid h-[3.25rem] w-[3.25rem] shrink-0 place-items-center rounded-2xl border-2 text-sm font-extrabold transition-colors',
@@ -164,6 +178,7 @@ function C1List() {
                   >
                     {complete ? <Check size={24} /> : m.num}
                   </div>
+                  )}
                   <div className="curriculum-row flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-border bg-surface p-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">

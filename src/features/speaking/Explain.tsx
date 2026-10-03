@@ -17,6 +17,9 @@ import { AiFeedback } from './AiFeedback';
 import { PRACTICE_COPY as copy } from '@/content/speaking/practiceCopy';
 import { TransferMission } from './TransferMission';
 import { formatPct, getLang, useT, type MessageKey } from '@/i18n';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { useCamUI } from '@/lib/camUI';
+import { realLifeImage } from '@/lib/scenes';
 
 export const EXPLAIN_ROUNDS_S = [120, 90, 60];
 
@@ -49,6 +52,7 @@ export function ExplainSession({
   const { t: tt, lang, locale } = useT();
   const aud = (a: string) => tt(`aud.${a}` as MessageKey);
   const calm = practiceMode === 'calm';
+  const cam = useCamUI();
   const rounds = calm ? [120, 120] : EXPLAIN_ROUNDS_S;
   const markActive = useStore((s) => s.markActiveToday);
   const addXp = useStore((s) => s.addXp);
@@ -186,9 +190,14 @@ export function ExplainSession({
                   setPhase('ready');
                 }}
               >
-                <Card className="space-y-1 transition-transform hover:-translate-y-0.5">
-                  <p className="font-bold">{t.title}</p>
-                  <p className="text-xs text-muted">{aud(t.audience)}</p>
+                <Card className="flex items-center gap-3 transition-transform hover:-translate-y-0.5">
+                  {cam && realLifeImage(t.id, 'thumb') && (
+                    <SceneImage src={realLifeImage(t.id, 'thumb')!} className="h-14 w-14 shrink-0 rounded-xl" />
+                  )}
+                  <span className="min-w-0 flex-1 space-y-1">
+                    <span className="block font-bold">{t.title}</span>
+                    <span className="block text-xs text-muted">{aud(t.audience)}</span>
+                  </span>
                 </Card>
               </button>
             </li>
@@ -275,7 +284,10 @@ export function ExplainSession({
         </p>
       )}
 
-      <Card className="space-y-2">
+      <Card className="space-y-2 overflow-hidden">
+        {cam && phase === 'ready' && realLifeImage(task.id, 'card') && (
+          <SceneImage src={realLifeImage(task.id, 'card')!} className="-mx-4 -mt-4 mb-1 aspect-[2/1]" />
+        )}
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">
           {tt('exp.round', { a: round + 1, b: rounds.length })} · {calm ? copy.title[lang] : tt('unit.sec', { n: limitS })} · {aud(task.audience)}
         </p>

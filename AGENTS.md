@@ -135,6 +135,21 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-10-03 — Generated image pack wired
+
+chg:
+- f: src/lib/scenes.ts, src/content/wordImages.ts, src/test/word-images.test.ts
+  a: edit
+  n: c1Image/realLifeImage/genWordImage helpers over public/images/generated-2026-10; Wort im Bild +11 authored words (Zeit, Liebe, Hoffnung, Freiheit, Mut, Ruhe, Zukunft, Erinnerung, Glück, Traum, Dankbarkeit); test asserts files exist
+- f: src/pages/{Curriculum,C1ModulePage}.tsx, src/features/speaking/{Explain,TransferMission}.tsx
+  a: edit
+  n: Cam only — C1 list thumbs (number overlay), C1 module hero, real-life scenario thumbs (calm rehearsal list) + cards (ready phase, transfer mission); classic unchanged
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269)
+- c: Chromium 402px C1 list, C1 module, calm rehearsal
+  r: pass (no page errors)
+
 ## 2026-10-03 — UI language phase 3b (Speaking Lab)
 
 chg:

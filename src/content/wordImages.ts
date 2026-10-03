@@ -1,6 +1,7 @@
 // "Wort im Bild": soyut kelimeler + kullanıcının hazırladığı akşam şehir görselleri (public/images/words/).
 // Günün kelime görseli kartında gösterilir; Türkçe anlamlar elle gözden geçirildi.
 import type { Article } from '@/types/content';
+import { genWordImage } from '@/lib/scenes';
 
 export interface WordImage {
   id: string;
@@ -23,6 +24,18 @@ export const WORD_IMAGES: WordImage[] = [
   { id: 'wahrheit', de: 'die Wahrheit', article: 'die', tr: 'gerçek, doğruluk', example: { de: 'Sag mir bitte die Wahrheit.', tr: 'Lütfen bana gerçeği söyle.' }, img: `${base}wahrheit.webp` },
   { id: 'gemeinschaft', de: 'die Gemeinschaft', article: 'die', tr: 'topluluk, birliktelik', example: { de: 'Wir feiern als Gemeinschaft.', tr: 'Topluluk olarak kutluyoruz.' }, img: `${base}gemeinschaft.webp` },
   { id: 'klarheit', de: 'die Klarheit', article: 'die', tr: 'netlik, açıklık', example: { de: 'Ich brauche Klarheit.', tr: 'Netliğe ihtiyacım var.' }, img: `${base}klarheit.webp` },
+  // Görsel paketi Ekim 2026 (public/images/generated-2026-10/words/).
+  { id: 'zeit', de: 'die Zeit', article: 'die', tr: 'zaman', example: { de: 'Hast du heute Zeit?', tr: 'Bugün vaktin var mı?' }, img: genWordImage('zeit') },
+  { id: 'liebe', de: 'die Liebe', article: 'die', tr: 'aşk, sevgi', example: { de: 'Liebe braucht Zeit.', tr: 'Sevgi zaman ister.' }, img: genWordImage('liebe') },
+  { id: 'hoffnung', de: 'die Hoffnung', article: 'die', tr: 'umut', example: { de: 'Ich habe noch Hoffnung.', tr: 'Hâlâ umudum var.' }, img: genWordImage('hoffnung') },
+  { id: 'freiheit', de: 'die Freiheit', article: 'die', tr: 'özgürlük', example: { de: 'Reisen bedeutet für mich Freiheit.', tr: 'Seyahat benim için özgürlük demek.' }, img: genWordImage('freiheit') },
+  { id: 'mut', de: 'der Mut', article: 'der', tr: 'cesaret', example: { de: 'Du brauchst nur ein bisschen Mut.', tr: 'Sadece biraz cesarete ihtiyacın var.' }, img: genWordImage('mut') },
+  { id: 'ruhe', de: 'die Ruhe', article: 'die', tr: 'sakinlik, huzur', example: { de: 'Am See finde ich Ruhe.', tr: 'Gölün kıyısında huzur bulurum.' }, img: genWordImage('ruhe') },
+  { id: 'zukunft', de: 'die Zukunft', article: 'die', tr: 'gelecek', example: { de: 'Wir planen unsere Zukunft zusammen.', tr: 'Geleceğimizi birlikte planlıyoruz.' }, img: genWordImage('zukunft') },
+  { id: 'erinnerung', de: 'die Erinnerung', article: 'die', tr: 'hatıra, anı', example: { de: 'Das ist eine schöne Erinnerung.', tr: 'Bu güzel bir anı.' }, img: genWordImage('erinnerung') },
+  { id: 'glueck', de: 'das Glück', article: 'das', tr: 'mutluluk; şans', example: { de: 'Viel Glück bei der Prüfung!', tr: 'Sınavda bol şans!' }, img: genWordImage('glueck') },
+  { id: 'traum', de: 'der Traum', article: 'der', tr: 'rüya; hayal', example: { de: 'Mein Traum ist ein Haus am See.', tr: 'Hayalim göl kenarında bir ev.' }, img: genWordImage('traum') },
+  { id: 'dankbarkeit', de: 'die Dankbarkeit', article: 'die', tr: 'minnettarlık, şükran', example: { de: 'Ich spüre große Dankbarkeit.', tr: 'Büyük bir minnettarlık hissediyorum.' }, img: genWordImage('dankbarkeit') },
 ];
 
 /** Güne göre sabit kelime görseli. */

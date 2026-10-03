@@ -6,10 +6,14 @@ import type { LearnerModel } from '@/lib/labModel';
 import { useStore } from '@/store/useStore';
 import { Button, Card } from '@/components/ui/primitives';
 import { useT } from '@/i18n';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { useCamUI } from '@/lib/camUI';
+import { realLifeImage } from '@/lib/scenes';
 
 export function TransferMission({ taskId }: { taskId?: string }) {
   const profileId = useStore((s) => s.settings.activeProfileId);
   const { lang } = useT();
+  const cam = useCamUI();
   const activeProfile = useRef(profileId);
   activeProfile.current = profileId;
   const [loaded, setLoaded] = useState<{ profileId: string; mission: LearnerModel['transfer'] } | null>(null);
@@ -42,7 +46,9 @@ export function TransferMission({ taskId }: { taskId?: string }) {
     finally { if (activeProfile.current === profileId) setSaving(false); }
   }
 
-  return <Card className="space-y-3 border-teal/40 text-left">
+  const img = cam ? realLifeImage(scenario.id, 'card') : undefined;
+  return <Card className="space-y-3 overflow-hidden border-teal/40 text-left">
+    {img && <SceneImage src={img} className="-mx-4 -mt-4 aspect-[2/1]" />}
     <h2 className="font-bold">{copy.plan[lang]}</h2>
     <p className="text-sm">{scenario.transfer.tr}</p>
     {selected ? <>
