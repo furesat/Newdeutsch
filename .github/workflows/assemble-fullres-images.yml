@@ -1,0 +1,65 @@
+name: Assemble full resolution learning images
+on:
+  push:
+    branches: [assets/fullres-learning-images]
+    paths:
+      - 'tmp/fullres-upload/DONE'
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: assets/fullres-learning-images
+          fetch-depth: 0
+      - name: Decode archive and commit images in batches of 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/fullres
+          cat tmp/fullres-upload/chunk-* > /tmp/fullres.b64
+          base64 -d /tmp/fullres.b64 > /tmp/fullres.tar.gz
+          tar -xzf /tmp/fullres.tar.gz -C /tmp/fullres
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          mkdir -p public/images/learning-generated
+
+          count=0
+          batch=1
+          while IFS= read -r file; do
+            name="$(basename "$file")"
+            dest="public/images/learning-generated/$name"
+            cp "$file" "$dest"
+
+            if git diff --quiet -- "$dest" && git ls-files --error-unmatch "$dest" >/dev/null 2>&1; then
+              continue
+            fi
+
+            git add "$dest"
+            count=$((count+1))
+
+            if [ "$count" -eq 10 ]; then
+              git commit -m "Add full-resolution learning images batch $batch"
+              git push origin HEAD:assets/fullres-learning-images
+              count=0
+              batch=$((batch+1))
+            fi
+          done < <(find /tmp/fullres -type f -name '*.jpg' | sort)
+
+          if [ "$count" -gt 0 ]; then
+            git commit -m "Add full-resolution learning images batch $batch"
+            git push origin HEAD:assets/fullres-learning-images
+          fi
+
+          rm -rf tmp/fullres-upload
+          rm -f .github/workflows/assemble-fullres-images.yml
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Clean temporary full-resolution upload files"
+            git push origin HEAD:assets/fullres-learning-images
+          fi
