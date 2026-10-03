@@ -69,6 +69,17 @@ export function resetQuota(): void {
   usage.clear();
 }
 
+/** Upstream failure → Vercel runtime log (status + short provider message; never keys or user text). */
+export async function logUpstream(label: string, r: Response, detail = ''): Promise<void> {
+  let msg = '';
+  try {
+    msg = (await r.text()).replace(/\s+/g, ' ').slice(0, 300);
+  } catch {
+    // body not readable
+  }
+  console.error(`[upstream] ${label} ${r.status}${detail ? ` (${detail})` : ''}: ${msg}`);
+}
+
 export function dailyLimit(env: NodeJS.ProcessEnv = process.env): number {
   const n = Number(env.LAB_DAILY_AI_CALLS);
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : 60;
@@ -91,7 +102,10 @@ export async function callGeminiJson(
       generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
     }),
   });
-  if (!r.ok) return { ok: false, status: r.status };
+  if (!r.ok) {
+    await logUpstream('gemini generateContent', r, model);
+    return { ok: false, status: r.status };
+  }
   const data: any = await r.json();
   const text: string = data?.candidates?.[0]?.content?.parts?.map((p: any) => p?.text ?? '').join('') ?? '';
   try {
