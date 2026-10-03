@@ -1,0 +1,27 @@
+.goethe-exam .goethe-paper {
+  background: #fffefb;
+  color: #18212f;
+}
+.goethe-exam .goethe-paper input {
+  background: white;
+  color: #18212f;
+  border-color: #64748b;
+}
+.goethe-zoom {
+  width: min(96vw, 1400px);
+  max-height: 92dvh;
+}
+.goethe-exam input[type='radio'],
+.goethe-exam input[type='checkbox'] {
+  accent-color: rgb(var(--primary));
+}
+.goethe-exam :where(button, a, input, textarea, summary):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+@media print {
+  .goethe-exam nav,
+  .goethe-exam button {
+    display: none;
+  }
+}

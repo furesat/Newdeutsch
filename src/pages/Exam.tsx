@@ -2,7 +2,9 @@ import { useMemo, useState, useRef, useEffect } from 'react';
 import { formatPct, getLang, translate, useT, type MessageKey } from '@/i18n';
 
 const tx = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { GOETHE_COPY } from '@/features/goethe/copy';
 import { motion } from 'framer-motion';
 import { Volume2, Mic, X, ArrowRight, Check } from 'lucide-react';
 import { EXAM, type ExamSection, type ExamItem } from '@/content/exam';
@@ -29,7 +31,18 @@ interface Step {
   sectionSize: number;
 }
 
+const GoetheA1 = lazy(() => import('@/features/goethe/GoetheA1'));
+
 export default function Exam() {
+  const [params] = useSearchParams();
+  const profileId = useStore((s) => s.settings.activeProfileId);
+  const { lang } = useT();
+  return params.get('mode') === 'goethe-a1'
+    ? <Suspense fallback={<p role="status" className="p-5">{GOETHE_COPY[lang].loading}</p>}><GoetheA1 key={profileId} profileId={profileId} /></Suspense>
+    : <ClassicExam />;
+}
+
+function ClassicExam() {
   const cam = useCamUI();
   const settings = useStore((s) => s.settings);
   const recordQuiz = useStore((s) => s.recordQuiz);
@@ -71,6 +84,12 @@ export default function Exam() {
       <div className="px-4 pb-4 pt-5">
         <PageHeader title={t('exam.title')} subtitle={t('exam.sub')} />
         {cam && <SceneImage src={PORTRAITS.gLaptop} className="photo-tile-static mb-4 h-48 rounded-[28px]" imgClassName={PORTRAIT_BANNER_FOCUS.gLaptop} />}
+        <Link to="/exam?mode=goethe-a1" className="mb-5 block rounded-2xl border border-primary/40 bg-primary/10 p-5">
+          <p className="text-xs font-bold uppercase tracking-wider text-primary">{GOETHE_COPY[lang].badge}</p>
+          <h2 className="mt-1 text-xl font-extrabold">Goethe-Zertifikat A1</h2>
+          <p className="mt-2 text-sm text-muted">{GOETHE_COPY[lang].entry}</p>
+          <span className="mt-3 inline-flex items-center gap-2 font-bold text-primary">{GOETHE_COPY[lang].open} <ArrowRight size={18} /></span>
+        </Link>
         <Card className="mb-4 space-y-1 bg-gradient-to-br from-info/10 to-surface">
           <p className="text-sm">
             {t('exam.intro', { p: formatPct(EXAM.passScore, lang) })}
