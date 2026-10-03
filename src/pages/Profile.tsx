@@ -14,6 +14,8 @@ import { Avatar } from '@/components/ui/Avatar';
 import { ProfileEditor } from '@/components/ProfileEditor';
 import { Icon } from '@/components/ui/Icon';
 import { todayStr, cn } from '@/lib/utils';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
 
 export default function Profile() {
   const progress = useStore((s) => s.progress);
@@ -62,11 +64,13 @@ export default function Profile() {
         title={t('nav.profile')}
         subtitle={t('prof.sub', { n: lvl.level })}
         right={
-          <Link to="/settings" aria-label="Ayarlar" className="rounded-full p-2 text-muted hover:bg-surface-2">
+          <Link to="/settings" aria-label={t('more.settings')} className="rounded-full p-2 text-muted hover:bg-surface-2">
             <SettingsIcon size={22} />
           </Link>
         }
       />
+
+      {cam && <SceneImage src={PORTRAITS.kaffeeBalkon} className="photo-tile-static mb-3 h-48 rounded-[28px]" imgClassName={PORTRAIT_BANNER_FOCUS.kaffeeBalkon} />}
 
       {/* Identity card */}
       <Card className="mb-3 flex items-center gap-3">

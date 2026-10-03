@@ -137,3 +137,13 @@ export function realLifeImage(id: string, variant: GenVariant): string | undefin
 export function genWordImage(slug: string, variant: GenVariant = 'card'): string {
   return `${gen}words/wort-${slug}-${variant}.webp`;
 }
+
+/** Geniş şerit kırpımında konuyu ortada tutan odak (portre başına; Tailwind sınıfları literal kalmalı). */
+export const PORTRAIT_BANNER_FOCUS: Partial<Record<keyof typeof PORTRAITS, string>> = {
+  hundSee: 'object-[50%_48%]',
+  kaffeeBalkon: 'object-[50%_68%]',
+  schreibtischKatze: 'object-[50%_55%]',
+  terrassePasta: 'object-[50%_42%]',
+  spaziergang: 'object-[50%_38%]',
+  gLaptop: 'object-[50%_32%]',
+};

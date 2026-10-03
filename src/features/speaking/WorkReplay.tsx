@@ -14,6 +14,9 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { useStore } from '@/store/useStore';
 import { useTimedRecording, type TimedResult } from './useTimedRecording';
 import { getLang, translate, type MessageKey } from '@/i18n';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
+import { useCamUI } from '@/lib/camUI';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export const REPLAY_RECORD_SECONDS = 60;
@@ -25,6 +28,7 @@ interface Draft extends ReplayChunk {
 }
 
 export function WorkReplay({ header }: { header: React.ReactNode }) {
+  const cam = useCamUI();
   const markActive = useStore((s) => s.markActiveToday);
   const addXp = useStore((s) => s.addXp);
   const [status, setStatus] = useState<AccessStatus | null | undefined>(undefined);
@@ -138,7 +142,8 @@ export function WorkReplay({ header }: { header: React.ReactNode }) {
       {header}
 
       {(stage === 'input' || stage === 'error') && (
-        <Card className="space-y-3">
+        <Card className="space-y-3 overflow-hidden">
+          {cam && <SceneImage src={PORTRAITS.terrassePasta} className="photo-tile-static -mx-4 -mt-4 h-48" imgClassName={PORTRAIT_BANNER_FOCUS.terrassePasta} />}
           <p className="text-sm text-muted">
             {tt('rep.intro')}
           </p>

@@ -135,6 +135,18 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-10-03 — Remaining portraits wired
+
+chg:
+- f: src/lib/scenes.ts, src/pages/{Profile,More,Exam,Vocabulary}.tsx, src/features/speaking/{SessionPlayer,WorkReplay}.tsx
+  a: edit
+  n: Cam only banners — Profile (kaffee-balkon), More (hund-see), Exam landing (gulben-laptop-terrasse), empty Wortschatz (schreibtisch-katze), Lab session done (seepromenade), Bugün takıldım (terrasse-pasta); PORTRAIT_BANNER_FOCUS keeps each subject in a wide crop; Profile settings aria translated
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269)
+- c: Chromium 402px /profile /more /exam /vocabulary
+  r: pass (no page errors)
+
 ## 2026-10-03 — UI language phase 3c
 
 chg:

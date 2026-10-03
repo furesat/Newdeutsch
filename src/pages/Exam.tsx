@@ -17,6 +17,9 @@ import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { Landmark } from '@/components/ui/Landmarks';
 import { ScoreGauge } from '@/components/ui/LineArt';
+import { SceneImage } from '@/components/ui/SceneImage';
+import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
+import { useCamUI } from '@/lib/camUI';
 
 interface Step {
   section: ExamSection;
@@ -26,6 +29,7 @@ interface Step {
 }
 
 export default function Exam() {
+  const cam = useCamUI();
   const settings = useStore((s) => s.settings);
   const recordQuiz = useStore((s) => s.recordQuiz);
   const markActive = useStore((s) => s.markActiveToday);
@@ -65,6 +69,7 @@ export default function Exam() {
     return (
       <div className="px-4 pb-4 pt-5">
         <PageHeader title={t('exam.title')} subtitle={t('exam.sub')} />
+        {cam && <SceneImage src={PORTRAITS.gLaptop} className="photo-tile-static mb-4 h-48 rounded-[28px]" imgClassName={PORTRAIT_BANNER_FOCUS.gLaptop} />}
         <Card className="mb-4 space-y-1 bg-gradient-to-br from-info/10 to-surface">
           <p className="text-sm">
             {t('exam.intro', { p: formatPct(EXAM.passScore, lang) })}
