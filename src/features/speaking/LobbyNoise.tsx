@@ -12,6 +12,8 @@ import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { LOCALES, getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 type Phase = 'setup' | 'loading' | 'unavailable' | 'listening' | 'answer' | 'reveal' | 'done';
 
@@ -144,15 +146,14 @@ export function LobbyNoiseSession({
         <Card className="space-y-2 text-sm">
           <p className="font-bold">Lobby Noise</p>
           <p className="text-muted">
-            Misafir cümlesi resepsiyon uğultusu içinde çalınır. Anlamını seç; anlamazsan bir kez daha dinlersin, sonra metni
-            görürsün. Doğru bildikçe gürültü artar, zorlandıkça azalır.
+            {tt('noise.text')}
           </p>
           <p className="flex items-center gap-2 text-xs text-muted">
-            <Headphones size={14} /> Kulaklıkla daha iyi olur. Ses servisi (Azure) gerekir.
+            <Headphones size={14} /> {tt('noise.headphones')}
           </p>
         </Card>
         <Button full size="lg" onClick={() => void start()}>
-          <Ear size={18} className="mr-2" /> Başla ({round.length} cümle)
+          <Ear size={18} className="mr-2" /> {tt('noise.start', { n: round.length })}
         </Button>
       </div>
     );
@@ -164,13 +165,12 @@ export function LobbyNoiseSession({
         {header}
         <Card className="space-y-2 text-center">
           <VolumeX size={36} className="mx-auto text-muted" />
-          <p className="font-bold">Ses servisi şu an kullanılamıyor</p>
+          <p className="font-bold">{tt('noise.unavail')}</p>
           <p className="text-sm text-muted">
-            Gürültü eğitimi için sesin sunucudan (Azure) gelmesi gerekir; cihazın kendi sesiyle gürültü seviyesi ölçülemez.
-            İnternet bağlantını kontrol et; sunucuda erişim kodu açıksa önce Speaking Lab ana ekranından kodunu gir.
+            {tt('noise.unavailDesc')}
           </p>
           <Button full onClick={() => onDone({ kind: 'noise', total: 0 })}>
-            Devam
+            {tt('ex.continue')}
           </Button>
         </Card>
       </div>
@@ -183,14 +183,14 @@ export function LobbyNoiseSession({
       <div className="space-y-4 px-4 pb-8 pt-2">
         {header}
         <Card className="space-y-3 text-center">
-          <p className="text-sm text-muted">Gürültü eşiğin</p>
-          <p className="text-3xl font-extrabold">{threshold.toLocaleString('tr-TR')} dB</p>
+          <p className="text-sm text-muted">{tt('noise.threshold')}</p>
+          <p className="text-3xl font-extrabold">{threshold.toLocaleString(LOCALES[getLang()])} dB</p>
           <p className="text-sm text-muted">
-            İlk dinlemede {knew} / {round.length} doğru. Eşik ne kadar düşükse o kadar gürültülü ortamda anlıyorsun.
+            {tt('noise.result', { a: knew, b: round.length })}
           </p>
-          {noiseKind === 'pink' && <p className="text-xs text-muted">Bu turda uğultu yerine düz gürültü kullanıldı.</p>}
+          {noiseKind === 'pink' && <p className="text-xs text-muted">{tt('noise.pink')}</p>}
           <Button full onClick={() => onDone({ kind: 'noise', thresholdDb: threshold, knew, total: round.length })}>
-            Devam
+            {tt('ex.continue')}
           </Button>
         </Card>
       </div>
@@ -201,19 +201,19 @@ export function LobbyNoiseSession({
     <div className="flex min-h-[calc(100dvh-5rem)] flex-col px-4 pt-2">
       {header}
       <ProgressBar value={(idx / round.length) * 100} className="mb-2" />
-      <p className="mb-4 text-xs text-muted">Seviye: {stair.snrDb > 0 ? '+' : ''}{stair.snrDb} dB SNR</p>
+      <p className="mb-4 text-xs text-muted">{tt('noise.level', { n: `${stair.snrDb > 0 ? '+' : ''}${stair.snrDb}` })}</p>
 
       <Card className="space-y-3">
-        {phase === 'loading' && <p className="py-6 text-center font-bold text-muted">Hazırlanıyor…</p>}
+        {phase === 'loading' && <p className="py-6 text-center font-bold text-muted">{tt('lab.preparing')}</p>}
         {phase === 'listening' && (
           <p className="py-6 text-center text-lg font-bold" aria-live="polite">
-            <Ear size={20} className="mr-2 inline" /> Dinle…
+            <Ear size={20} className="mr-2 inline" /> {tt('lab.listen')}
           </p>
         )}
         {(phase === 'answer' || phase === 'reveal') && (
           <>
             <p className="text-lg font-bold">
-              {firstCorrect === false && phase === 'answer' ? 'Bir kez daha dinle — ne istedi?' : 'Was hast du verstanden?'}
+              {firstCorrect === false && phase === 'answer' ? tt('noise.again') : 'Was hast du verstanden?'}
             </p>
             <div className="grid gap-2">
               {options.map((o) => {
@@ -251,7 +251,7 @@ export function LobbyNoiseSession({
           <p className="text-sm text-muted">{line.tr}</p>
           {firstCorrect === false && REPAIR && (
             <p className="rounded-lg bg-surface p-2 text-sm">
-              <span className="font-bold">İşte anlamadığında: </span>
+              <span className="font-bold">{tt('noise.repair')}</span>
               <span lang="de">{REPAIR.de}</span>
             </p>
           )}
@@ -261,15 +261,15 @@ export function LobbyNoiseSession({
       <div className="mt-auto pb-6 pt-5">
         {phase === 'answer' && firstCorrect === false && listens < 2 ? (
           <Button full size="lg" variant="secondary" onClick={play}>
-            Tekrar dinle
+            {tt('lab.listenAgain')}
           </Button>
         ) : phase === 'answer' && firstCorrect === false ? (
           <Button full size="lg" variant="secondary" onClick={() => setPhase('reveal')}>
-            Metni göster
+            {tt('noise.showText')}
           </Button>
         ) : phase === 'reveal' ? (
           <Button full size="lg" onClick={next}>
-            {idx + 1 >= round.length ? 'Bitir' : 'Sonraki'}
+            {idx + 1 >= round.length ? tt('lab.finish') : tt('lab.nextItem')}
           </Button>
         ) : null}
       </div>

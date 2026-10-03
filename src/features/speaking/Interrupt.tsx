@@ -13,6 +13,8 @@ import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { getLang, translate, type MessageKey } from '@/i18n';
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 /** Anlatmaya başladıktan sonra araya girme gecikmesi. */
 export const INTERRUPT_AFTER_MS = 3500;
@@ -217,15 +219,14 @@ export function InterruptSession({
       <div className="space-y-4 px-4 pb-8 pt-2">
         {header}
         <Card className="space-y-2 text-sm">
-          <p className="font-bold">Söz kesme</p>
+          <p className="font-bold">{tt('lab.interrupt')}</p>
           <p className="text-muted">
-            Bir konuyu anlatmaya başla. Birkaç saniye sonra misafir araya girecek. Sözü bitince{' '}
-            <strong>hemen cevap ver</strong> — ne kadar çabuk toparladığın ölçülür.
+            {tt('int.text')}
           </p>
-          <p className="text-xs text-muted">Mikrofon yalnızca ses seviyesini ölçer; kayıt yapılmaz.</p>
+          <p className="text-xs text-muted">{tt('lab.micOnly')}</p>
         </Card>
         <Button full size="lg" onClick={() => void start()}>
-          <Mic size={18} className="mr-2" /> Başla ({round.length} durum)
+          <Mic size={18} className="mr-2" /> {tt('int.start', { n: round.length })}
         </Button>
       </div>
     );
@@ -240,7 +241,7 @@ export function InterruptSession({
         <Card className="space-y-3 text-center">
           <PartyPopper size={44} className="mx-auto text-primary" />
           <p className="text-2xl font-extrabold">{med !== null ? formatSeconds(med) : '—'}</p>
-          <p className="text-sm text-muted">ortanca toparlanma süresi (söz kesildikten sonra)</p>
+          <p className="text-sm text-muted">{tt('int.median')}</p>
           {onDone ? (
             <Button
               full
@@ -248,7 +249,7 @@ export function InterruptSession({
                 onDone({ kind: 'reflex-interrupt', latencies: measured, timeouts: results.length - measured.length })
               }
             >
-              Devam
+              {tt('ex.continue')}
             </Button>
           ) : (
             <Button
@@ -260,7 +261,7 @@ export function InterruptSession({
                 setPhase('setup');
               }}
             >
-              Yeni tur
+              {tt('drill.newRound')}
             </Button>
           )}
         </Card>
@@ -276,22 +277,22 @@ export function InterruptSession({
       <ProgressBar value={(idx / round.length) * 100} className="mb-4" />
       {micError && (
         <p className="mb-3 flex items-center gap-2 text-xs text-muted">
-          <MicOff size={14} /> Mikrofona erişilemedi; süreyi dokunuşla ölçüyoruz.
+          <MicOff size={14} /> {tt('lab.micTap')}
         </p>
       )}
 
       <Card className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Anlat</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('int.tell')}</p>
         <p className="text-lg font-bold">{item.setup}</p>
-        {phase === 'calibrate' && <p className="text-sm text-muted">Hazırlan…</p>}
-        {phase === 'start' && <p className="text-sm text-muted">Almanca anlatmaya başla…</p>}
-        {phase === 'talking' && <p className="text-sm font-semibold text-teal">Devam et…</p>}
+        {phase === 'calibrate' && <p className="text-sm text-muted">{tt('rfx.ready')}</p>}
+        {phase === 'start' && <p className="text-sm text-muted">{tt('int.beginDe')}</p>}
+        {phase === 'talking' && <p className="text-sm font-semibold text-teal">{tt('int.keepGoing')}</p>}
       </Card>
 
       {(phase === 'interrupting' || phase === 'recover' || phase === 'responding' || phase === 'review') && (
         <Card className={cn('mt-4 space-y-1', phase === 'interrupting' && 'border-warn/60')}>
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-warn">
-            <MessageSquareWarning size={14} /> Araya girdi
+            <MessageSquareWarning size={14} /> {tt('int.cut')}
           </p>
           <p className="font-bold" lang="de">
             {item.interruption}
@@ -299,11 +300,11 @@ export function InterruptSession({
           {phase === 'review' && <p className="text-sm text-muted">{item.interruptionTr}</p>}
           {phase === 'recover' && (
             <p className="text-sm font-semibold" aria-live="polite">
-              {remaining > 0 ? 'Hemen cevap ver!' : 'Sadece başla — mükemmel olmak zorunda değil.'}
+              {remaining > 0 ? tt('int.answerNow') : tt('rfx.justStart')}
             </p>
           )}
           {phase === 'responding' && recovery !== null && (
-            <p className="text-sm font-semibold text-teal">Toparladın: {formatSeconds(recovery)}</p>
+            <p className="text-sm font-semibold text-teal">{tt('int.recovered', { s: formatSeconds(recovery) })}</p>
           )}
         </Card>
       )}
@@ -311,7 +312,7 @@ export function InterruptSession({
       {phase === 'review' && (
         <Card className="mt-4 space-y-2 border-primary/40 bg-primary-soft">
           <p className="text-xs font-semibold text-muted">
-            {recovery !== null ? `Toparlanma süresi: ${formatSeconds(recovery)}` : 'Cevap algılanmadı'} · Örnek cevap
+            {recovery !== null ? tt('int.recovery', { s: formatSeconds(recovery) }) : tt('int.noAnswer')} · {tt('int.sample')}
           </p>
           <div className="flex items-start gap-2">
             <p className="flex-1 font-bold" lang="de">
@@ -326,19 +327,19 @@ export function InterruptSession({
       <div className="mt-auto pb-6 pt-5">
         {phase === 'review' ? (
           <Button full size="lg" onClick={next}>
-            {idx + 1 >= round.length ? 'Bitir' : 'Sonraki'}
+            {idx + 1 >= round.length ? tt('lab.finish') : tt('lab.nextItem')}
           </Button>
         ) : phase === 'start' && !useMic ? (
           <Button full size="lg" onClick={tapStartedTalking}>
-            Anlatmaya başladım
+            {tt('int.tapTalk')}
           </Button>
         ) : phase === 'recover' && !useMic ? (
           <Button full size="lg" onClick={tapRecovered}>
-            Cevaba başladım
+            {tt('int.tapAnswer')}
           </Button>
         ) : phase === 'responding' ? (
           <Button full size="lg" variant="secondary" onClick={() => toReview(recovery)}>
-            Bitirdim
+            {tt('rfx.doneBtn')}
           </Button>
         ) : null}
       </div>
