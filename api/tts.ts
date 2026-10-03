@@ -10,7 +10,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { accessConfigured, isAuthorized } from './_lab.js';
+import { accessConfigured, isAuthorized, logUpstream } from './_lab.js';
 
 function escapeXml(s: string): string {
   return s
@@ -79,6 +79,7 @@ export default async function handler(req: any, res: any): Promise<void> {
     });
 
     if (!azure.ok) {
+      await logUpstream('azure tts', azure, `region=${region} voice=${voice}`);
       res.status(502).json({ error: 'azure tts failed', status: azure.status });
       return;
     }
