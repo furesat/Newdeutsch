@@ -120,6 +120,18 @@ vfy:
   r: pass|fail|skip
 ```
 
+## 2026-10-03 — UI language phase 2b
+
+chg:
+- f: src/pages/{Onboarding,Exam}.tsx, src/features/exercise/{ExerciseItem,ExercisePlayer}.tsx, src/components/ui/LessonNotes.tsx, src/components/PwaPrompts.tsx, src/i18n/*
+  a: edit
+  n: onboarding steps/options/buttons, exercise chrome (check/continue/feedback/hints/placeholders/dictation/translate direction/question counter), exam in-task chrome, lesson notes, PWA toasts (incl. iOS add-to-home hint) in tr/de/en; non-hook components use translate(getLang(), key)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (268)
+- c: Chromium 402px ?lang=de onboarding level step + lesson exercise
+  r: pass (no page errors)
+
 ## 2026-10-03 — Portrait photo library (19) + wiring
 
 chg:

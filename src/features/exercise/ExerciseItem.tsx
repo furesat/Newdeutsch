@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { getLang, translate, type MessageKey } from '@/i18n';
+
+/** Alıştırma arayüz metni (dil değişince sayfa yeniden açıldığında güncellenir). */
+const tt = (key: MessageKey) => translate(getLang(), key);
 import { motion } from 'framer-motion';
 import { Check, X, Volume2, Lightbulb, Turtle } from 'lucide-react';
 import type { Exercise, DialogueComplete } from '@/types/content';
@@ -34,11 +38,11 @@ function Feedback({ result, explanation }: { result: EvalResult; explanation?: s
     >
       <div className="flex items-center gap-2 font-bold">
         {result.correct ? <Check size={18} /> : <X size={18} />}
-        {result.correct ? 'Harika, doğru!' : 'Yanlış — sorun değil, öğreniyoruz!'}
+        {result.correct ? tt('ex.correct') : tt('ex.wrong')}
       </div>
       {!result.correct && result.correctText && (
         <div className="mt-1">
-          Doğru cevap: <strong className="text-text">{result.correctText}</strong>
+          {tt('ex.answer')} <strong className="text-text">{result.correctText}</strong>
         </div>
       )}
       {explanation && <div className="mt-1 text-muted">{explanation}</div>}
@@ -80,11 +84,11 @@ function Shell({
       {result && <Feedback result={result} explanation={explanation} />}
       {result ? (
         <Button full size="lg" onClick={() => onDone(result.correct)}>
-          Devam
+          {tt('ex.continue')}
         </Button>
       ) : (
         <Button full size="lg" disabled={!canSubmit} onClick={submit}>
-          Kontrol et
+          {tt('ex.check')}
         </Button>
       )}
     </div>
@@ -92,7 +96,7 @@ function Shell({
 }
 
 // ── Sesli dinleme kontrolleri (dikte + boşluklu dinleme) ──────────────
-function AudioPrompt({ text, label = 'Dinle' }: { text: string; label?: string }) {
+function AudioPrompt({ text, label = tt('ex.listen') }: { text: string; label?: string }) {
   const settings = useStore((s) => s.settings);
   const played = useRef(false);
   useEffect(() => {
@@ -112,11 +116,11 @@ function AudioPrompt({ text, label = 'Dinle' }: { text: string; label?: string }
       </button>
       <button
         type="button"
-        aria-label="Yavaş dinle"
+        aria-label={tt('ex.slowAria')}
         onClick={() => speak(text, { rate: 0.6, accent: settings.ttsAccent })}
         className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 font-medium text-muted"
       >
-        <Turtle size={18} /> Yavaş
+        <Turtle size={18} /> {tt('ex.slow')}
       </button>
     </div>
   );
@@ -157,7 +161,7 @@ function FillItem({ item, onDone }: { item: Extract<Exercise, { kind: 'fill' }>;
           </div>
           {item.hint && (
             <p className="flex items-center gap-1 text-xs text-muted">
-              <Lightbulb size={13} /> İpucu: {item.hint}
+              <Lightbulb size={13} /> {tt('ex.hint')} {item.hint}
             </p>
           )}
         </div>
@@ -227,7 +231,7 @@ function TFItem({ item, onDone }: { item: Extract<Exercise, { kind: 'tf' }>; onD
     <Shell
       canSubmit={sel !== null}
       explanation={item.explanation}
-      evaluate={() => ({ correct: sel === item.answer, correctText: item.answer ? 'Richtig (Doğru)' : 'Falsch (Yanlış)' })}
+      evaluate={() => ({ correct: sel === item.answer, correctText: item.answer ? tt('ex.trueTr') : tt('ex.falseTr') })}
       onDone={onDone}
     >
       {(submitted) => (
@@ -254,7 +258,7 @@ function TFItem({ item, onDone }: { item: Extract<Exercise, { kind: 'tf' }>; onD
                   submitted && sel === val && val !== item.answer && 'border-danger bg-danger/15 text-danger',
                 )}
               >
-                {val ? 'Doğru (Richtig)' : 'Yanlış (Falsch)'}
+                {val ? tt('ex.trueTr') : tt('ex.falseTr')}
               </button>
             ))}
           </div>
@@ -292,20 +296,20 @@ function TextInputItem({
       {(submitted) => (
         <div className="space-y-2">
           {prompt}
-          {audioText && <AudioPrompt text={audioText} label="Tekrar dinle" />}
+          {audioText && <AudioPrompt text={audioText} label={tt('ex.listenAgain')} />}
           <input
             value={val}
             disabled={submitted}
             autoComplete="off"
             autoCapitalize="off"
             onChange={(e) => setVal(e.target.value)}
-            placeholder="Cevabını yaz…"
+            placeholder={tt('ex.typeAnswer')}
             className="input"
-            aria-label="Cevap"
+            aria-label={tt('ex.answerAria')}
           />
           {hint && (
             <p className="flex items-center gap-1 text-xs text-muted">
-              <Lightbulb size={13} /> İpucu: {hint}
+              <Lightbulb size={13} /> {tt('ex.hint')} {hint}
             </p>
           )}
           {submitted && tr && (
@@ -346,7 +350,7 @@ function MatchItem({ item, onDone }: { item: Extract<Exercise, { kind: 'match' }
       {(submitted) => (
         <div className="space-y-2">
           {item.promptMd && <MarkdownLite text={item.promptMd} className="text-sm font-medium" />}
-          <p className="text-xs text-muted">Soldan bir kelime, sonra sağdan karşılığını seç.</p>
+          <p className="text-xs text-muted">{tt('ex.matchHint')}</p>
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-2">
               {item.pairs.map((p) => {
@@ -477,9 +481,9 @@ function DialogueCompleteItem({ item, onDone }: { item: DialogueComplete; onDone
                       value={vals[bi]}
                       disabled={submitted}
                       onChange={(e) => setVals((v) => v.map((x, j) => (j === bi ? e.target.value : x)))}
-                      placeholder="Cevabını yaz…"
+                      placeholder={tt('ex.typeAnswer')}
                       className="input py-2"
-                      aria-label="Diyalog cevabı"
+                      aria-label={tt('ex.dialogAria')}
                     />
                     {l.tr && <p className="text-xs text-muted">({l.tr})</p>}
                   </div>
@@ -522,7 +526,7 @@ export function ExerciseItemView({ item, onDone }: ItemProps) {
           prompt={
             <div className="space-y-1">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-                {item.direction === 'tr-de' ? 'Almancaya çevir' : 'Türkçeye çevir'}
+                {item.direction === 'tr-de' ? tt('ex.toDe') : tt('ex.toTr')}
               </p>
               <p className="text-lg font-semibold">{item.prompt}</p>
             </div>
@@ -538,7 +542,7 @@ export function ExerciseItemView({ item, onDone }: ItemProps) {
         <TextInputItem
           prompt={
             <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">🎧 Dikte — duyduğunu yaz</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('ex.dictation')}</p>
             </div>
           }
           answer={item.answer}

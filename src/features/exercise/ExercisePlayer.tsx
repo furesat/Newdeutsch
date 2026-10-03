@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { getLang, translate } from '@/i18n';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { Exercise } from '@/types/content';
 import { ExerciseItemView } from './ExerciseItem';
@@ -63,8 +64,8 @@ export function ExercisePlayer({
     <div className="space-y-4">
       <div className="space-y-1">
         <div className="flex items-center justify-between text-xs font-semibold text-muted">
-          <span>{current?.isRetry ? '🔁 Tekrar sorusu' : `Soru ${Math.min(pos + 1, total)} / ${total}`}</span>
-          <span>{correctFirstTry.size} doğru</span>
+          <span>{current?.isRetry ? translate(getLang(), 'ex.retryQ') : translate(getLang(), 'ex.qn', { a: Math.min(pos + 1, total), b: total })}</span>
+          <span>{translate(getLang(), 'ex.nCorrect', { n: correctFirstTry.size })}</span>
         </div>
         <ProgressBar value={shownProgress} />
       </div>
