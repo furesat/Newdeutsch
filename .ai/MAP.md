@@ -15,6 +15,6 @@ pages:    src/pages/; lazy-loaded route pages from src/App.tsx; /sprechen -> src
 state:    src/store/useStore.ts; src/lib/db.ts; FRAGILE — hydration, active profile, global settings + profile learning settings/progress persistence
 tests:    src/test/; src/lib/*.test.ts; vitest/jsdom setup in src/test/setup.ts
 assets:   public/; public/images/; public/songs/; PWA icons and static markdown/audio
-seo:      index.html; vite.config.ts PWA manifest; public/sitemap.xml; public/robots.txt; no dynamic sitemap generator
+seo:      src/lib/pageMeta.ts (TR/DE/EN route table; usePageMeta in App; existing useLang; title/description/OG/Twitter/html lang + personal-route noindex); index.html (static Turkish fallback + OG locale alternates); vite.config.ts single PWA manifest; public/sitemap.xml; public/robots.txt; client-side only, no dynamic sitemap generator
 ai:       AGENTS.md; .ai/CONTINUATION.md; .ai/MAP.md
 music:    src/features/music/MusicPlayer.tsx (app-wide <audio> provider in App.tsx), MiniPlayer (Layout), NowPlaying (full screen)
