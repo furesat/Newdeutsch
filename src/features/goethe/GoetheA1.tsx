@@ -126,7 +126,7 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
   }, [attempt, profileId]);
 
   useEffect(() => {
-    if (!running) return;
+    if (!running || attempt?.mode !== 'exam') return;
     const tick = () => {
       const n = Date.now();
       setNow(n);
@@ -141,7 +141,7 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
       window.removeEventListener('focus', tick);
       document.removeEventListener('visibilitychange', tick);
     };
-  }, [running]);
+  }, [running, attempt?.mode]);
 
   const stage = attempt?.stage;
   const attemptId = attempt?.id;
@@ -322,7 +322,10 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
           audioText: q.audio,
           item: {
             kind: 'mc',
-            promptMd: context && !listening ? `${context}\n\n**${q.prompt}**` : q.prompt,
+            promptMd:
+              context && !listening
+                ? `${context}\n\n**${q.prompt}**`
+                : q.prompt,
             options: q.options,
             correctIndex: q.answer,
             explanation: q.explanation,
@@ -494,7 +497,8 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
                     {new Intl.DateTimeFormat(LOCALES[lang], {
                       dateStyle: 'medium',
                     }).format(h.at)}{' '}
-                    · {c.mock.replace('{n}', String(goetheTest(h.testId).number))}{' '}
+                    ·{' '}
+                    {c.mock.replace('{n}', String(goetheTest(h.testId).number))}{' '}
                     · {c[h.mode]}
                   </span>
                   <span className="font-bold">
@@ -521,8 +525,8 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
         <div>
           <h1 className="text-lg font-extrabold">{c.title}</h1>
           <p className="text-xs text-muted">
-            {c.mock.replace('{n}', String(goetheTest(attempt.testId).number))}{' '}
-            · {c.subtitle}
+            {c.mock.replace('{n}', String(goetheTest(attempt.testId).number))} ·{' '}
+            {c.subtitle}
           </p>
         </div>
         {['written', 'oral'].includes(attempt.stage) && (
@@ -577,6 +581,8 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
           busy={busy}
           play={play}
           stopAudio={stopAudio}
+          clips={clips}
+          saveClip={saveClip}
         />
       )}
       {attempt.stage === 'oral-ready' && (
@@ -659,6 +665,8 @@ function Written({
   busy,
   play,
   stopAudio,
+  clips,
+  saveClip,
 }: {
   attempt: GoetheAttempt;
   setAttempt: Setter;
@@ -668,6 +676,8 @@ function Written({
   busy: boolean;
   play: (text: string, id?: string) => Promise<void>;
   stopAudio: () => void;
+  clips: Record<number, string>;
+  saveClip: (r: TimedResult, i: number) => void;
 }) {
   const test = goetheTest(a.testId);
   const { hearing, reading, form, letter } = test;
@@ -698,6 +708,7 @@ function Written({
         : prev,
     );
   function selectQuestion(s: number, i: number) {
+    if (a.mode === 'practice') stopAudio();
     setSection(s);
     setSelected((prev) => prev.map((v, j) => (j === s ? i : v)));
     setSheet(false);
@@ -705,13 +716,23 @@ function Written({
   }
   return (
     <div className="space-y-4">
-      <nav aria-label={c.written} className="grid grid-cols-3 gap-2">
-        {c.sections.slice(0, 3).map((title, i) => (
+      {a.mode === 'practice' && (
+        <p className="text-sm text-muted">{c.practiceHint}</p>
+      )}
+      <nav
+        aria-label={a.mode === 'practice' ? c.practice : c.written}
+        className={`grid gap-2 ${a.mode === 'practice' ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}
+      >
+        {c.sections.slice(0, a.mode === 'practice' ? 4 : 3).map((title, i) => (
           <button
             key={title}
             type="button"
             disabled={lockedToListening && i > 0}
-            onClick={() => setSection(i)}
+            onClick={() => {
+              if (a.mode === 'practice') stopAudio();
+              setSection(i);
+              setConfirm(false);
+            }}
             aria-current={section === i ? 'step' : undefined}
             className={`min-h-12 rounded-xl border p-2 text-xs font-bold ${section === i ? 'border-primary bg-primary/10 text-primary' : 'border-border bg-surface disabled:opacity-40'}`}
           >
@@ -734,6 +755,25 @@ function Written({
       )}
       {section < 2 ? (
         <>
+          {a.mode === 'practice' && (
+            <label className="block text-sm font-semibold">
+              {c.jumpToTask}
+              <select
+                className="input mt-2 w-full"
+                value={selected[section]}
+                onChange={(e) =>
+                  selectQuestion(section, Number(e.target.value))
+                }
+              >
+                {questions.map((item, i) => (
+                  <option key={item.id} value={i}>
+                    {c.part} {item.part} · {c.task} {item.number} ·{' '}
+                    {a.answers[item.id] === undefined ? c.blank : c.answered}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-bold">
               {c.sections[section]} · {c.part} {visible.part}
@@ -867,6 +907,18 @@ function Written({
             </Button>
           </div>
         </>
+      ) : section === 3 ? (
+        <Oral
+          attempt={a}
+          setAttempt={setAttempt}
+          copy={c}
+          play={play}
+          stopAudio={stopAudio}
+          busy={busy}
+          clips={clips}
+          saveClip={saveClip}
+          embedded
+        />
       ) : (
         <div className="space-y-5">
           <h2 className="text-lg font-bold">{c.sections[2]}</h2>
@@ -946,12 +998,17 @@ function Written({
         <div className="rounded-xl border border-border p-4">
           {confirm ? (
             <div className="space-y-3">
-              <p>{c.submitHint}</p>
+              <p>
+                {a.mode === 'practice' ? c.finishPracticeHint : c.submitHint}
+              </p>
               <div className="flex flex-wrap gap-2">
                 <Button
                   onClick={() => {
                     stopAudio();
-                    edit({ stage: 'oral-ready' });
+                    edit({
+                      stage:
+                        a.mode === 'practice' ? 'assessment' : 'oral-ready',
+                    });
                   }}
                 >
                   {c.confirm}
@@ -963,7 +1020,7 @@ function Written({
             </div>
           ) : (
             <Button full onClick={() => setConfirm(true)}>
-              {c.submitWritten}
+              {a.mode === 'practice' ? c.finishPractice : c.submitWritten}
             </Button>
           )}
         </div>
@@ -1028,6 +1085,7 @@ function Oral({
   busy,
   clips,
   saveClip,
+  embedded = false,
 }: {
   attempt: GoetheAttempt;
   setAttempt: Setter;
@@ -1037,6 +1095,7 @@ function Oral({
   busy: boolean;
   clips: Record<number, string>;
   saveClip: (r: TimedResult, i: number) => void;
+  embedded?: boolean;
 }) {
   const [index, setIndex] = useState(() =>
     Math.max(
@@ -1051,6 +1110,14 @@ function Oral({
     const i = index;
     saveClip(await rec.stop(), i);
   }
+  async function selectTask(i: number) {
+    stopAudio();
+    if (recording) {
+      await stopRecording();
+      rec.release();
+    }
+    setIndex(i);
+  }
   const recording = rec.status !== 'idle';
   const eligible = a.mode === 'practice' || Date.now() < a.oralEndsAt!;
   return (
@@ -1059,12 +1126,9 @@ function Oral({
         {speaking.map((s, i) => (
           <button
             key={s.id}
-            disabled={recording || busy}
+            disabled={a.mode === 'exam' && (recording || busy)}
             type="button"
-            onClick={() => {
-              stopAudio();
-              setIndex(i);
-            }}
+            onClick={() => void selectTask(i)}
             aria-current={i === index ? 'step' : undefined}
             className={`min-h-11 rounded-xl border p-2 font-bold ${i === index ? 'border-primary bg-primary/10' : 'border-border'}`}
           >
@@ -1082,10 +1146,7 @@ function Oral({
           className="goethe-paper mx-auto grid min-h-44 max-w-sm place-items-center rounded-lg border-2 border-slate-600 p-6 text-center font-bold"
         >
           {task.part === 3 ? (
-            <div
-              role="img"
-              aria-label={task.cardLabel}
-            >
+            <div role="img" aria-label={task.cardLabel}>
               <Picture kind={task.card} />
             </div>
           ) : (
@@ -1170,7 +1231,8 @@ function Oral({
               const checked = e.target.checked;
               setAttempt((prev) =>
                 prev &&
-                prev.stage === 'oral' &&
+                (prev.stage === 'oral' ||
+                  (prev.mode === 'practice' && prev.stage === 'written')) &&
                 (prev.mode === 'practice' || Date.now() < prev.oralEndsAt!)
                   ? {
                       ...prev,
@@ -1188,19 +1250,19 @@ function Oral({
       <div className="flex justify-between gap-2">
         <Button
           variant="secondary"
-          disabled={index === 0 || recording || busy}
-          onClick={() => setIndex(index - 1)}
+          disabled={index === 0 || (a.mode === 'exam' && (recording || busy))}
+          onClick={() => void selectTask(index - 1)}
         >
           {c.previous}
         </Button>
         {index < 4 ? (
           <Button
-            disabled={recording || busy}
-            onClick={() => setIndex(index + 1)}
+            disabled={a.mode === 'exam' && (recording || busy)}
+            onClick={() => void selectTask(index + 1)}
           >
             {c.next}
           </Button>
-        ) : (
+        ) : !embedded ? (
           <Button
             disabled={recording || busy}
             onClick={() => {
@@ -1212,7 +1274,7 @@ function Oral({
           >
             {c.finishOral}
           </Button>
-        )}
+        ) : null}
       </div>
     </div>
   );

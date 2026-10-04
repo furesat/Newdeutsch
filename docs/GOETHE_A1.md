@@ -22,9 +22,9 @@ Written time is 65 minutes without a pause, with the first 20 assigned to listen
 
 - Timed mode: a fixed 20-minute listening track, unscored examples, reading pauses, automatic 2/1/2 repetitions, no manual extra replay. Audio starts after a ten-second question-reading window. Each slot has a deadline; slow/failed audio cannot extend it. Reloading or returning after leaving the page marks interrupted listening; consumed play counts persist. Keep the tab open.
 - Synthetic German audio uses the existing `/api/tts` proxy with device German speech fallback. No new backend endpoint, service key, dependency or speech upload. The audio check must be completed and acknowledged before starting timed listening. A failed track does not earn a consumed play until playback starts.
-- Practice mode: no timer and unrestricted replay; solution keys and scored transcripts still stay hidden until submission/results. Unscored example solutions are available.
+- Practice mode: no timer or automatic expiry, unrestricted replay. All four sections are available immediately; Hören/Lesen have direct 15-question selectors, Sprechen has five direct card buttons, and both writing tasks are open together. Answers remain editable when moving between sections; no written submission is needed before speaking. A single confirmed finish opens self-assessment. Legacy oral-ready/oral practice drafts reopen in this free-navigation mode. Solution keys and scored transcripts stay hidden until finishing/results; unscored example solutions are available.
 - The answer sheet shows answered/blank tasks and supports revising answers before written submission. A confirmation explains that submission locks them. Wall-clock deadlines survive reloads/background tabs; expired input events cannot change answers.
-- Five pairs of generated adverts are displayed as two readable cards, stacked on phones, with full German text alternatives and a native zoom dialog. Emails, public notices, the form and speaking cards use legible native document layouts. No glossary/translation controls appear in the exam.
+- Twenty-five pairs of generated adverts (test 1 and tests 3–6) are displayed as two readable cards, stacked on phones, with full German text alternatives and a native zoom dialog. Test 2 uses its existing text adverts. Emails, public notices, the form and speaking cards use legible native document layouts; additional request cards reuse line icons/clear object SVGs. No glossary/translation controls appear in the exam.
 - Optional recordings reuse `useTimedRecording`. Playback remains available through self-assessment in the open session. Recordings are not persisted or sent to a server; unmount/profile change/restart releases microphone and object URLs.
 - Drafts and ten recent estimates live inside existing profile `Progress.goetheA1`; existing JSON/cloud backup settings therefore apply to text answers. Existing profile reset/deletion handles the same progress namespace. Old drafts are validated before restoration; delayed callbacks cannot write to another profile. Estimates are kept separate from curriculum quiz scores and do not award module-test badges or quiz XP.
 
@@ -36,7 +36,7 @@ Writing and speaking replace examiner assessment with an explicitly labelled **s
 
 ## Assets and maintenance
 
-Final assets: `public/images/goethe-a1/lesen-{06-kurse,07-arbeit,08-wohnung,09-fahrt,10-musik}.webp` (about 500 KB total). Generated with the built-in imagegen tool, inspected for text/number accuracy, then format-converted to WebP at quality 88 without resizing or rewriting the images. No human likeness was needed.
+Final assets: `public/images/goethe-a1/lesen-{06-kurse,07-arbeit,08-wohnung,09-fahrt,10-musik}.webp` (about 500 KB total) plus 20 pairs `test-0{3,4,5,6}-*.webp` (about 1.6 MB together). Only reading Teil 2 requires new raster assets. Generated with the built-in imagegen tool, inspected for text/number accuracy, then format-converted to WebP at quality 88 without resizing or rewriting the images. No human likeness was needed.
 
 `docs/goethe-a1-image-prompts.json` records the exact prompt template and advertisement text. Question data and accessibility alternatives are in `src/content/goetheA1.ts`. UI chrome has complete TR/DE/EN copy in the isolated feature dictionary, following existing `useLang()` without editing the shared dictionaries. Exam tasks remain German.
 
@@ -44,7 +44,7 @@ No new route was added: `/exam` already has route metadata and is in the sitemap
 
 ## Mock tests and mistakes notebook
 
-- Two original mock tests (`src/content/goetheTests.ts` → `GOETHE_TESTS`). Test 1 = `TEST_01` in `goetheA1.ts`, test 2 = `goetheA1Test02.ts`. A new test is a new `GoetheTest` file added to `GOETHE_TESTS`; question ids must be unique across all tests.
+- Six original mock tests (`src/content/goetheTests.ts` → `GOETHE_TESTS`). Test 1 = `TEST_01` in `goetheA1.ts`; tests 2–6 = `goetheA1Test0{2,3,4,5,6}.ts`. Four additional models follow the adult Start Deutsch 1 structure: 6/4/5 hearing, 5/5/5 reading, five form fields, a three-point letter, and 1/2/2 oral rounds. New model question ids use c/d/e/f prefixes and never collide. A new test is a new `GoetheTest` file added to `GOETHE_TESTS`.
 - Attempts and history store `testId`; older drafts without it load as test 1.
 - Reading Teil 2 adverts without an image file are shown as two HTML advert cards (`imageText`, blocks split by a blank line).
 - On finishing, wrongly answered Hören/Lesen questions are saved to the Hata Defteri (`/mistakes`) as multiple-choice items. Listening items keep the audio script for replay; reading items keep the text.

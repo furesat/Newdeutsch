@@ -22,6 +22,86 @@
     {
       "file": "lesen-10-musik.webp",
       "text": "a\nKINDER IM MUSEUM\nSamstag · 14 Uhr\nMalen und basteln\nFür Kinder ab 6 Jahren\nEintritt: 5 €\n\nb\nMUSIK IM PARK\nSonntag · 16 Uhr\nKonzert für die ganze Familie\nEintritt frei\nBei Regen in der Sporthalle"
+    },
+    {
+      "file": "test-03-06-kurs.webp",
+      "text": "a\nLERNPUNKT MITTE\nDeutsch am Samstag\nJeden Samstag · 10–13 Uhr\nFür Anfänger\nKontakt: lernpunkt-mitte.example\n\nb\nSPRACHEN AM FLUSS\nFranzösisch am Abend\nDienstag und Donnerstag · 18–20 Uhr\nFür Anfänger\nKontakt: sprachen-fluss.example"
+    },
+    {
+      "file": "test-03-07-fahrt.webp",
+      "text": "a\nFLUGHAFEN-EXPRESS\nVom Hauptbahnhof zum Flughafen\nTäglich · 5–23 Uhr\nAlle 20 Minuten · Fahrt: 35 Minuten\nTicket: 9 €\n\nb\nBUS ZUM SEE\nVom Hauptbahnhof zum Badesee\nSamstag und Sonntag · 9–18 Uhr\nAlle 60 Minuten · Fahrt: 50 Minuten\nTicket: 6 €"
+    },
+    {
+      "file": "test-03-08-arbeit.webp",
+      "text": "a\nHOTEL AM MARKT\nFrühstücksservice gesucht\nMontag bis Freitag · 6–10 Uhr\nErfahrung nötig\nKontakt: hotel-markt.example\n\nb\nCAFÉ AM TOR\nHilfe für Samstag gesucht\nSamstag · 10–16 Uhr\nAuch ohne Erfahrung\nKontakt: cafe-tor.example"
+    },
+    {
+      "file": "test-03-09-moebel.webp",
+      "text": "a\nMÖBELHAUS NORD\nNeue Tische und Stühle\nMontag–Samstag · 9–18 Uhr\nLieferung gegen Aufpreis\nKontakt: moebel-nord.example\n\nb\nZU VERSCHENKEN\nKleiner Küchentisch mit zwei Stühlen\nKostenlos · gebraucht\nNur Selbstabholung am Sonntag\nKontakt: tisch-abholung.example"
+    },
+    {
+      "file": "test-03-10-arzt.webp",
+      "text": "a\nZAHNARZT DR. NEUMANN\nTermine auch am Samstag\nSamstag · 9–12 Uhr\nNur nach Anmeldung\nTelefon: 030 555 0201\n\nb\nHAUSARZT DR. LANGE\nMontag–Freitag · 8–16 Uhr\nSamstag geschlossen\nOhne Termin: 8–9 Uhr\nTelefon: 030 555 0202"
+    },
+    {
+      "file": "test-04-06-einkauf.webp",
+      "text": "a\nFRISCH ZU HAUSE\nObst und Gemüse bestellen\nLieferung Montag–Freitag · 17–20 Uhr\nWir bringen Ihren Einkauf nach Hause.\nKontakt: frisch-zuhause.example\n\nb\nMARKT AM PLATZ\nFrisches Obst und Gemüse\nSamstag · 7–13 Uhr\nNur Verkauf am Markt · keine Lieferung\nKontakt: markt-platz.example"
+    },
+    {
+      "file": "test-04-07-fahrrad.webp",
+      "text": "a\nRADWERKSTATT OST\nFahrrad kaputt?\nWir reparieren Ihr Fahrrad.\nMontag–Freitag · 9–18 Uhr\nKontakt: radwerkstatt-ost.example\n\nb\nFAHRRADLADEN WEST\nNeue Fahrräder für Erwachsene\nMontag–Samstag · 10–19 Uhr\nVerkauf · keine Reparaturen\nKontakt: fahrrad-west.example"
+    },
+    {
+      "file": "test-04-08-schwimmen.webp",
+      "text": "a\nSCHWIMMSCHULE BLAU\nSchwimmen für Kinder\nFür Kinder von 6 bis 10 Jahren\nSamstag · 10–11 Uhr\nAnmeldung: schwimmschule-blau.example\n\nb\nSCHWIMMEN AM ABEND\nAnfängerkurs für Erwachsene\nMittwoch · 19–20 Uhr\nKleine Gruppen\nAnmeldung: schwimmen-abend.example"
+    },
+    {
+      "file": "test-04-09-hilfe.webp",
+      "text": "a\nBABYSITTERIN LISA\nIch betreue Ihre Kinder.\nAbends ab 18 Uhr\nAuch am Wochenende\nKontakt: lisa-kinder.example\n\nb\nHUNDEBETREUUNG TOM\nSpaziergänge mit Ihrem Hund\nTäglich · 8–17 Uhr\nAuch am Wochenende\nKontakt: tom-hunde.example"
+    },
+    {
+      "file": "test-04-10-konzert.webp",
+      "text": "a\nJAZZ IM HOF\nFreitag · 20 Uhr\nKonzert unter freiem Himmel\nEintritt: 12 €\nKarten an der Abendkasse\n\nb\nMUSIK AM SONNTAG\nSonntag · 11 Uhr\nKonzert für die ganze Familie\nEintritt frei\nIm Stadtpark"
+    },
+    {
+      "file": "test-05-06-zimmer.webp",
+      "text": "a\nZIMMER AM PARK\nMöbliertes Zimmer zu vermieten\nAb 1. Januar · mindestens drei Monate\n480 € pro Monat\nKontakt: zimmer-park.example\n\nb\nHOTEL ROSENHOF\nEinzelzimmer mit Frühstück\nBuchung ab einer Nacht\n72 € pro Nacht\nKontakt: hotel-rosenhof.example"
+    },
+    {
+      "file": "test-05-07-job.webp",
+      "text": "a\nSUPERMARKT AM RING\nHilfe an der Kasse gesucht\nMontag–Freitag · 8–14 Uhr\nDeutschkenntnisse erforderlich\nKontakt: supermarkt-ring.example\n\nb\nLAGER SONNENWEG\nHilfe beim Packen gesucht\nSamstag und Sonntag · 14–18 Uhr\nKeine Erfahrung nötig\nKontakt: lager-sonnenweg.example"
+    },
+    {
+      "file": "test-05-08-kurs.webp",
+      "text": "a\nCOMPUTERKURS START\nFür Anfänger\nDienstag · 18–20 Uhr\nE-Mail und Internet lernen\nAnmeldung: computer-start.example\n\nb\nCOMPUTERKURS PLUS\nFür Fortgeschrittene\nFreitag · 9–12 Uhr\nProgramme schreiben lernen\nAnmeldung: computer-plus.example"
+    },
+    {
+      "file": "test-05-09-paket.webp",
+      "text": "a\nPAKETSHOP AM BAHNHOF\nPakete abholen und verschicken\nMontag–Freitag · 8–18 Uhr\nSamstag · 8–12 Uhr\nBahnhofstraße 4\n\nb\nPOST AM MARKT\nPakete abholen und verschicken\nMontag–Freitag · 9–17 Uhr\nSamstag geschlossen\nMarktstraße 12"
+    },
+    {
+      "file": "test-05-10-computer.webp",
+      "text": "a\nCOMPUTERSERVICE KLEIN\nIhr Computer funktioniert nicht?\nWir reparieren Computer und Laptops.\nMontag–Freitag · 10–18 Uhr\nKontakt: computerservice-klein.example\n\nb\nDRUCK UND KOPIE\nTexte und Fotos drucken\nMontag–Samstag · 9–19 Uhr\nKeine Computerreparaturen\nKontakt: druck-kopie.example"
+    },
+    {
+      "file": "test-06-06-berg.webp",
+      "text": "a\nBERGWANDERUNG AM SONNTAG\nGemeinsam zu Fuß auf den Berg\nStart: 9 Uhr am Bahnhof\nDauer: vier Stunden\nBitte feste Schuhe mitbringen.\n\nb\nBERGBAHN PANORAMA\nMit der Bahn auf den Berg\nTäglich · 8–17 Uhr\nFahrt: zehn Minuten\nTicket hin und zurück: 22 €"
+    },
+    {
+      "file": "test-06-07-reise.webp",
+      "text": "a\nNACHTBUS NACH MÜNCHEN\nFreitag · Abfahrt 22 Uhr\nAb Hauptbahnhof Berlin\nTicket: 29 €\nBuchung: nachtbus-reise.example\n\nb\nZUG NACH MÜNCHEN\nFreitag · Abfahrt 9 Uhr\nAb Hauptbahnhof Berlin\nTicket: 59 €\nBuchung: zug-reise.example"
+    },
+    {
+      "file": "test-06-08-kochen.webp",
+      "text": "a\nKOCHKURS GRÜN\nKochen ohne Fleisch\nDienstag · 18–21 Uhr\nGemüse, Reis und frische Kräuter\nAnmeldung: kochkurs-gruen.example\n\nb\nGRILLKURS AM SEE\nFleisch und Fisch vom Grill\nSamstag · 15–18 Uhr\nKurs im Garten\nAnmeldung: grillkurs-see.example"
+    },
+    {
+      "file": "test-06-09-sport.webp",
+      "text": "a\nFITNESS FRÜH\nMontag–Freitag · 6–14 Uhr\nSamstag · 8–12 Uhr\nTraining vor der Arbeit\nKontakt: fitness-frueh.example\n\nb\nSPORT AM ABEND\nMontag–Freitag · 16–23 Uhr\nSamstag · 16–20 Uhr\nTraining nach der Arbeit\nKontakt: sport-abend.example"
+    },
+    {
+      "file": "test-06-10-museum.webp",
+      "text": "a\nSTADTMUSEUM\nDienstag–Sonntag · 10–18 Uhr\nErwachsene: 8 €\nStudierende: 4 € mit Ausweis\nMontag geschlossen\n\nb\nKINO AM PARK\nTäglich · ab 14 Uhr\nAlle Tickets: 10 €\nKeine Ermäßigung für Studierende\nKontakt: kino-park.example"
     }
   ]
 }
