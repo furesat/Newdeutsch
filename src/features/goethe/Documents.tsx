@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
+  Armchair,
+  Pencil,
+  Phone,
+  ShoppingBag,
   Bus,
   Coffee,
   Footprints,
@@ -29,6 +33,25 @@ export function Picture({ kind }: { kind: string }) {
   if (kind === 'train') return <TrainFront {...props} />;
   if (kind === 'bus') return <Bus {...props} />;
   if (kind === 'walk') return <Footprints {...props} />;
+  if (kind === 'book') return <BookOpen {...props} />;
+  if (kind === 'pen') return <Pencil {...props} />;
+  if (kind === 'phone') return <Phone {...props} />;
+  if (kind === 'bag') return <ShoppingBag {...props} />;
+  if (kind === 'bread')
+    return (
+      <svg
+        width="80"
+        height="60"
+        viewBox="0 0 80 60"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        aria-hidden="true"
+      >
+        <path d="M8 38c0-18 12-26 32-26s32 8 32 26v9H8zM24 19l-6 13M42 15l-6 15M60 19l-6 13M8 40h64" />
+      </svg>
+    );
+  if (kind === 'chair') return <Armchair {...props} />;
   // A clear, unlabeled action card matching the existing line-art visual language.
   return (
     <svg
