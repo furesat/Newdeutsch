@@ -1068,6 +1068,13 @@ export const tr = {
   "vs.deleteAllConfirm": "Emin misin? Hepsini sil",
   "vs.delete": "Sil",
   "vs.privacy": "Sesler yalnızca bu cihazda saklanır; yedeğe ve buluta girmez. İstediğin zaman silebilirsin.",
+  "ear.optGemini": "Yapay zekâ aksanı (deneysel)",
+  "ear.optGemini.d": "Bir dinlemeyi Gemini bölge tarzında okur. Aksan kalitesi değişken olabilir; günlük kotadan yer.",
+  "ear.gemini.off": "Kapalı",
+  "ear.gemini.salzburg": "Gemini · Salzburg tarzı",
+  "ear.gemini.wien": "Gemini · Viyana tarzı",
+  "ear.gemini.tirol": "Gemini · Tirol tarzı",
+  "ear.aiChip": "YZ",
 } as const;
 
 export type MessageKey = keyof typeof tr;

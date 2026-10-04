@@ -1062,4 +1062,11 @@ export const de: Record<MessageKey, string> = {
   "vs.deleteAllConfirm": "Sicher? Alle löschen",
   "vs.delete": "Löschen",
   "vs.privacy": "Die Stimmen bleiben nur auf diesem Gerät, nicht im Backup und nicht in der Cloud. Du kannst sie jederzeit löschen.",
+  "ear.optGemini": "KI-Akzent (experimentell)",
+  "ear.optGemini.d": "Ein Hördurchgang wird von Gemini im regionalen Stil gesprochen. Die Akzentqualität kann schwanken; zählt zum Tageslimit.",
+  "ear.gemini.off": "Aus",
+  "ear.gemini.salzburg": "Gemini · Salzburger Art",
+  "ear.gemini.wien": "Gemini · Wiener Art",
+  "ear.gemini.tirol": "Gemini · Tiroler Art",
+  "ear.aiChip": "KI",
 };

@@ -102,4 +102,16 @@ describe('Konuşmacı kulağı', () => {
     expect(attempts[0]).toMatchObject({ earTask: 'detail', correct: true });
     expect(await screen.findByText(line.de)).toBeInTheDocument();
   });
+
+  it('deneysel Gemini aksanı ikinci dinleme olarak eklenir; başarısız olursa Azure ile devam', async () => {
+    render(<SpeakerEarSession header={null} count={1} options={{ task: 'meaning', dialect: false, phone: false, gemini: 'salzburg' }} onDone={() => {}} />);
+    expect(await screen.findByText('Was hast du verstanden?')).toBeInTheDocument();
+    expect(requested.filter((u) => u.includes('/api/lab-tts'))).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Anlamadım' }));
+    expect(await screen.findByText(/Başka biri söyledi/)).toBeInTheDocument();
+    const line = ALL_EAR_LINES.find((l) => [l.tr, ...l.distractors].every((t) => screen.queryByRole('button', { name: t })))!;
+    fireEvent.click(await screen.findByRole('button', { name: line.tr }));
+    expect(await screen.findByText('Gemini · Salzburg tarzı')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /konuşmacıyı dinle/ })).toHaveLength(3);
+  });
 });

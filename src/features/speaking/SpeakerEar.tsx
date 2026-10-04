@@ -3,10 +3,11 @@
 // Lehçeye yakın satırlar yalnızca Avusturya sesleriyle okunur ve her zaman standart Almancasıyla gösterilir.
 // Telefon cümleleri cihazda telefon hattı filtresinden geçer. Zayıf aksan daha sık gelir.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Ear, Mic, Phone, Play, UserRound } from 'lucide-react';
+import { Ear, Mic, Phone, Play, Sparkles, UserRound } from 'lucide-react';
 import type { EarLine } from '@/content/speaking';
 import { addAttempt, getAttemptsSince, listVoices, voicesForLines } from '@/lib/db';
 import type { HumanVoice } from '@/types/lab';
+import { fetchGeminiSpeech, getAccessStatus } from '@/lib/labAi';
 import type { BlockResult } from '@/lib/labPlanner';
 import { fetchSpeech, pickVolume, SPEAKER_POOL, type Speaker, type SpeakerAccent } from '@/lib/speakerPool';
 import {
@@ -38,6 +39,8 @@ interface Take extends Speaker {
   url: string;
   /** Gerçek ses (kayıt istasyonu): kişinin adı. */
   human?: string;
+  /** Deneysel Gemini sesi: bölge tarzı. */
+  ai?: 'salzburg' | 'wien' | 'tirol';
 }
 
 function humanTake(v: HumanVoice): Take {
@@ -166,7 +169,7 @@ export function SpeakerEarSession({
               })()
             : pickEarSpeakers(l, st);
         const usePhone = isPhoneLine(l, options);
-        const t = await Promise.all(
+        const t: Take[] = await Promise.all(
           speakers.map(async (s) => {
             const rate = pickRateIn(band);
             let blob = await fetchSpeech(l.de, s.voice, rate);
@@ -175,11 +178,23 @@ export function SpeakerEarSession({
           }),
         );
         // Gerçek ses varsa ilk dinleme o olur (aksan görevinde hedef olarak), sentetikler karşılaştırma için kalır.
+        const drop = (x: Take | undefined) => x && URL.revokeObjectURL(x.url);
         if (human) {
           const h = humanTake(human);
-          if (options.task === 'accent') t.splice(t.findIndex((x) => x.accent === h.accent), 1);
-          else t.pop();
+          if (options.task === 'accent') drop(t.splice(t.findIndex((x) => x.accent === h.accent), 1)[0]);
+          else drop(t.pop());
           t.unshift(h);
+        }
+        // Deneysel Gemini "bölge tarzı" ikinci dinleme olur; başarısızsa Azure sesleriyle devam.
+        if (options.gemini && options.task !== 'accent') {
+          try {
+            let g = await fetchGeminiSpeech(l.de, options.gemini);
+            if (usePhone) g = await phoneFilter(g);
+            drop(t.pop());
+            t.splice(1, 0, { voice: `gemini:${options.gemini}`, accent: 'de-AT', rate: 1, volume: 1, url: URL.createObjectURL(g), ai: options.gemini });
+          } catch {
+            // yoksay
+          }
         }
         urls.current.push(...t.map((x) => x.url));
         if (!alive) return;
@@ -362,12 +377,17 @@ export function SpeakerEarSession({
                       <UserRound size={14} className="mr-1 inline text-primary" aria-hidden />
                       {t.human}
                     </>
+                  ) : t.ai ? (
+                    <>
+                      <Sparkles size={14} className="mr-1 inline text-primary" aria-hidden />
+                      {tt(`ear.gemini.${t.ai}` as MessageKey)}
+                    </>
                   ) : (
                     tt('ear.speaker', { n: i + 1 })
                   )}
                 </span>
-                <Chip>{t.human ? tt('ear.real') : accentLabel(t.accent)}</Chip>
-                {!t.human && (
+                <Chip>{t.human ? tt('ear.real') : t.ai ? tt('ear.aiChip') : accentLabel(t.accent)}</Chip>
+                {!t.human && !t.ai && (
                   <span className="tabular-nums text-xs text-muted">{t.rate.toLocaleString(LOCALES[getLang()], { minimumFractionDigits: 2, maximumFractionDigits: 2 })}×</span>
                 )}
               </button>
@@ -403,13 +423,18 @@ export function SpeakerEarSetup({
   onStation: () => void;
 }) {
   const { t } = useT();
-  const [opts, setOpts] = useState<EarOptions>({ task: 'meaning', dialect: true, phone: false });
+  const [opts, setOpts] = useState<EarOptions>({ task: 'meaning', dialect: true, phone: false, gemini: null });
+  const [speechOk, setSpeechOk] = useState(false);
   const [count, setCount] = useState(5);
   const [stats, setStats] = useState<AccentStats | null>(null);
   const [recorded, setRecorded] = useState<string[]>([]);
   useEffect(() => {
     let alive = true;
     void loadStats().then((s) => alive && setStats(s));
+    void Promise.resolve()
+      .then(() => getAccessStatus())
+      .then((s) => alive && setSpeechOk(!!(s?.speechConfigured && s.authorized)))
+      .catch(() => {});
     void Promise.resolve()
       .then(() => listVoices())
       .then((v) => alive && setRecorded([...new Set(v.map((x) => x.lineId))]))
@@ -451,6 +476,25 @@ export function SpeakerEarSetup({
             <span className="block text-xs text-muted">{t('ear.optPhone.d')}</span>
           </span>
         </label>
+        {speechOk && (
+          <label className={cn('block text-sm', opts.task === 'accent' && 'opacity-50')}>
+            <span className="block font-medium">{t('ear.optGemini')}</span>
+            <span className="block text-xs text-muted">{t('ear.optGemini.d')}</span>
+            <select
+              className="input mt-1"
+              disabled={opts.task === 'accent'}
+              value={opts.gemini ?? ''}
+              onChange={(e) => setOpts((o) => ({ ...o, gemini: (e.target.value || null) as EarOptions['gemini'] }))}
+            >
+              <option value="">{t('ear.gemini.off')}</option>
+              {(['salzburg', 'wien', 'tirol'] as const).map((s) => (
+                <option key={s} value={s}>
+                  {t(`ear.gemini.${s}` as MessageKey)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <div className="flex items-center gap-2">
           <span className="text-sm font-semibold">{t('ear.count')}</span>
           {[5, 10].map((n) => (

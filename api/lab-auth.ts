@@ -8,9 +8,10 @@ export default async function handler(req: any, res: any): Promise<void> {
   const configured = accessConfigured();
   const aiConfigured = !!(process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL);
   const liveConfigured = !!(process.env.GEMINI_API_KEY && process.env.GEMINI_LIVE_MODEL);
+  const speechConfigured = !!(process.env.GEMINI_API_KEY && process.env.GEMINI_TTS_MODEL);
 
   if (req.method === 'GET') {
-    res.status(200).json({ configured, open: !configured, aiConfigured, liveConfigured, authorized: isAuthorized(req) });
+    res.status(200).json({ configured, open: !configured, aiConfigured, liveConfigured, speechConfigured, authorized: isAuthorized(req) });
     return;
   }
   if (req.method === 'DELETE') {

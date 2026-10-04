@@ -18,6 +18,8 @@ export interface EarOptions {
   dialect: boolean;
   /** Her cümleyi telefon hattından çal (telefon cümleleri zaten öyle). */
   phone: boolean;
+  /** Deneysel: bir dinlemeyi Gemini ile bölge tarzında seslendir (sunucuda GEMINI_TTS_MODEL gerekir). */
+  gemini?: 'salzburg' | 'wien' | 'tirol' | null;
 }
 
 export function earPool(opts: Pick<EarOptions, 'task' | 'dialect'>, lines: EarLine[] = ALL_EAR_LINES): EarLine[] {

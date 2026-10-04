@@ -1062,4 +1062,11 @@ export const en: Record<MessageKey, string> = {
   "vs.deleteAllConfirm": "Sure? Delete all",
   "vs.delete": "Delete",
   "vs.privacy": "Voices stay on this device only; they are not in backups or the cloud. You can delete them any time.",
+  "ear.optGemini": "AI accent (experimental)",
+  "ear.optGemini.d": "One listening is spoken by Gemini in a regional style. Accent quality may vary; counts toward the daily limit.",
+  "ear.gemini.off": "Off",
+  "ear.gemini.salzburg": "Gemini · Salzburg style",
+  "ear.gemini.wien": "Gemini · Vienna style",
+  "ear.gemini.tirol": "Gemini · Tyrol style",
+  "ear.aiChip": "AI",
 };

@@ -34,7 +34,7 @@ describe('Speaking Lab gizlilik', () => {
     expect(sw).toHaveAttribute('aria-checked', 'false');
     expect(isAiDisabled()).toBe(true);
     expect(onAiChange).toHaveBeenCalledWith(true);
-    expect(await getAccessStatus()).toEqual({ configured: true, open: false, aiConfigured: false, liveConfigured: false, authorized: true, disabled: true });
+    expect(await getAccessStatus()).toEqual({ configured: true, open: false, aiConfigured: false, liveConfigured: false, speechConfigured: false, authorized: true, disabled: true });
   });
 
   it('kayıt özetini gösterir; iki adımlı onayla hepsini siler', async () => {
