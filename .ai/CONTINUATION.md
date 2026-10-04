@@ -1,6 +1,6 @@
 st: stable
 phase: done
-pr: "codex/goethe-a1-four-more → main; PR body done; do not merge without explicit instruction"
+pr: "#76 https://github.com/furesat/Newdeutsch/pull/76 — open, mergeable; codex/goethe-a1-four-more → main; body done; not merged"
 last: "Verified PR #69 merged; current main bbaa48c already had TEST_02. Added four original adult A1 models (3–6), now six total. Practice has no deadline/clock interval and free navigation across Hören/Lesen/Schreiben/Sprechen before submission; existing drafts/results/mistakes stay per model. Earlier main features preserved: Konuşmacı kulağı v2 / recording station / Gemini regional style; Yolda Almanca, Artikel-Trainer, Hata Defteri, lazy UI languages; shared speechPlayer and open-mode auth unchanged."
 chg:
 - f: src/content/goetheA1Test0{3,4,5,6}.ts, src/content/goetheTests.ts
@@ -9,7 +9,7 @@ chg:
 - f: src/features/goethe/{GoetheA1,Documents,copy}.tsx/ts, src/lib/goetheA1.ts
   a: fix
   n: "practice: 4 sections immediately, direct 15-question selectors and five oral cards, no forced written delivery before speaking; one confirmed finish; legacy oral-ready/oral practice drafts reopen as written; answer navigation does not abort timed exam track; native object pictures; new copy TR/DE/EN"
-- f: public/images/goethe-a1/test-*.webp, docs/{GOETHE_A1.md,goethe-a1-image-prompts.json}, src/test/goethe-a1{,-tests,-ui}.test.ts/tsx
+- f: public/images/goethe-a1/test-*.webp, docs/{GOETHE_A1.md,goethe-a1-image-prompts.json}, src/test/goethe-a1-tests.test.ts, src/test/goethe-a1-ui.test.tsx
   a: add
   n: "20 paired reading-ad assets (~1.6 MB), only necessary raster visuals, imagegen → WebP q88, full German alternatives and zoom; test structure/assets/independent grading/legacy drafts/arbitrary practice navigation/timed track regression"
 vfy:
