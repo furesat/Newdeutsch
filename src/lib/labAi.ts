@@ -10,6 +10,8 @@ export interface AccessStatus {
   open?: boolean;
   aiConfigured: boolean;
   liveConfigured?: boolean;
+  /** Gemini TTS (Konuşmacı kulağı Avusturya tarzı, deneysel). */
+  speechConfigured?: boolean;
   authorized: boolean;
   /** Kullanıcı bu cihazda AI özelliklerini kapattı (SPEAKING_LAB_SPEC §13). */
   disabled?: boolean;
@@ -71,10 +73,11 @@ export async function getAccessStatus(): Promise<AccessStatus | null> {
       open,
       aiConfigured: !!j.aiConfigured,
       liveConfigured: !!j.liveConfigured,
+      speechConfigured: !!j.speechConfigured,
       authorized: open || !!j.authorized,
     };
     // Kapalıysa AI yüzeyleri gizlenir; erişim kodu (TTS için de gerekli) etkilenmez.
-    return isAiDisabled() ? { ...s, aiConfigured: false, liveConfigured: false, disabled: true } : s;
+    return isAiDisabled() ? { ...s, aiConfigured: false, liveConfigured: false, speechConfigured: false, disabled: true } : s;
   } catch {
     return null;
   }
@@ -175,4 +178,20 @@ export async function requestReplay(input: { text?: string; blob?: Blob | null }
     body.mimeType = input.blob.type || 'audio/webm';
   }
   return postJson('/api/lab-replay', body, validateReplay);
+}
+
+export type GeminiSpeechStyle = 'salzburg' | 'wien' | 'tirol';
+
+/** Gemini TTS ile bölge tarzında seslendirme (deneysel). Başarısızsa hata fırlatır; çağıran Azure ile devam eder. */
+export async function fetchGeminiSpeech(text: string, style: GeminiSpeechStyle, voice?: string): Promise<Blob> {
+  const r = await fetch('/api/lab-tts', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, style, voice }),
+  });
+  if (!r.ok) throw new Error(`lab-tts ${r.status}`);
+  const blob = await r.blob();
+  if (!blob.size) throw new Error('empty audio');
+  return blob;
 }
