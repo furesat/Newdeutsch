@@ -43,7 +43,6 @@ export function ExercisePlayer({
 
   const current = queue[pos];
   const total = items.length;
-  const firstPassDone = answeredFirst.size;
 
   function handleDone(correct: boolean) {
     const entry = queue[pos];
