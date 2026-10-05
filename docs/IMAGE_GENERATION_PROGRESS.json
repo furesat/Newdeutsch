@@ -6,12 +6,12 @@
     "section": 1,
     "rows": [
       1,
-      20
+      30
     ]
   },
   "next": {
     "section": 1,
-    "row": 21
+    "row": 31
   },
   "assets": [
     {
@@ -279,6 +279,146 @@
       "bytes": 1052399,
       "sha256": "b93928b1ce40b5659565e274951454211e7dce6f113277d1c6309a69149277a1",
       "blobSha": "98f79ed706f8e3e55ccf7c3a9e45db7bc014bb22"
+    },
+    {
+      "number": 21,
+      "path": "vocab/brot.png",
+      "de": "das Brot",
+      "tr": "ekmek",
+      "subject": "a loaf of bread",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nVocabulary card subject: one whole loaf of bread, centred alone on a plain neutral surface. No sliced bread, knife, plate, basket, cloth, ingredients or other objects; no people. Soft uncluttered backdrop. Square 1024×1024.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1569984,
+      "sha256": "2f456867f8b8105e8b84d6ba5ce47ea7f307d2c808608f45da1b85109119b811",
+      "blobSha": "d53940c5b17f0f14e690ecf355544290a7d30561"
+    },
+    {
+      "number": 22,
+      "path": "vocab/kaese.png",
+      "de": "der Käse",
+      "tr": "peynir",
+      "subject": "a piece of cheese",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nVocabulary card subject: one piece of pale yellow cheese, a single recognisable wedge centred alone on a plain neutral surface. No knife, plate, bread, wrapper or other objects. No people. Soft uncluttered backdrop. Square 1024×1024.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1128431,
+      "sha256": "2c4ccf94018ef21deb376be33cafa55311d3338d88013a602fb5512facf8538b",
+      "blobSha": "8dfa8138cf0a1f07efd479650cfe0024a8aaf4ab"
+    },
+    {
+      "number": 23,
+      "path": "vocab/ei.png",
+      "de": "das Ei",
+      "tr": "yumurta",
+      "subject": "one single egg",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nVocabulary card subject: exactly one single intact unmarked chicken egg, centred alone on a plain neutral surface. No stamp or printing on shell, no cracked shell, egg cup, bowl, nest, feathers or other objects. No people. Soft uncluttered backdrop. Square 1024×1024.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1169457,
+      "sha256": "d2323a45396a67cf76c139c36d6b675470ff74384ae0d5999ea86ec4559b418d",
+      "blobSha": "6b4f3107304a53c3ded47641d82c2be92acae8f6"
+    },
+    {
+      "number": 24,
+      "path": "vocab/suppe.png",
+      "de": "die Suppe",
+      "tr": "çorba",
+      "subject": "a bowl of soup",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nVocabulary card subject: one plain ceramic bowl filled with warm soup, centred alone on a plain neutral surface. Clearly visible liquid soup from a slightly elevated three-quarter angle. No spoon, bread, plate, napkin or additional props, no people. Soft uncluttered backdrop. Square 1024×1024.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1323473,
+      "sha256": "f7e3df59733a1f1de3daf36a2e835d65cdd1369f973fd0dbb713571d7fe08820",
+      "blobSha": "302a42376e48583c995af997f9d60a046d473c92"
+    },
+    {
+      "number": 25,
+      "path": "vocab/salat.png",
+      "de": "der Salat",
+      "tr": "salata",
+      "subject": "a bowl of green salad",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nVocabulary card subject: one plain ceramic bowl of fresh green leafy salad, centred alone on a plain neutral surface. Green lettuce leaves clearly visible. No fork, bottle, bread, loose vegetables, napkin or other props. No people. Soft uncluttered backdrop. Square 1024×1024.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1515165,
+      "sha256": "9743301c2651625b10029c9fe6742cfd69e408a777c999c45ff076b64d3441f4",
+      "blobSha": "e4ed35d5a2795c1a598571dd9e8b9d20fe6d6e2b"
+    },
+    {
+      "number": 26,
+      "path": "vocab/fleisch.png",
+      "de": "das Fleisch",
+      "tr": "et",
+      "subject": "raw meat on a cutting board",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nVocabulary card subject: one fresh raw cut of meat resting on a plain wooden cutting board, centred. Clean food photography. Only meat and the required cutting board. No knife, herbs, salt, packaging, plate or other props; no people. Soft uncluttered backdrop. Square 1024×1024.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1513912,
+      "sha256": "d3e9b96ea4518fdf3bdefbe41601ee0d1e4bde43b5099e8ba45651e7ee7cc99e",
+      "blobSha": "b903358897ab99c3ba679cc39bf192fcda777831"
+    },
+    {
+      "number": 27,
+      "path": "vocab/fisch.png",
+      "de": "der Fisch",
+      "tr": "balık",
+      "subject": "a whole fish on a plate",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nVocabulary card subject: one whole fish on a single plain white plate, centred. Complete recognisable fish with head, tail and fins visible, clean food photography. Only the fish and required plate. No lemon, herbs, cutlery, vegetables or other props; no people. Soft uncluttered backdrop. Square 1024×1024.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1341112,
+      "sha256": "db36abcbb694b6f3e2d2c2f7acefb1e6c268ca660a453c75224f2be12522d913",
+      "blobSha": "82f9aa2a2741ac76785c3c5361403d8c3a9fec73"
+    },
+    {
+      "number": 28,
+      "path": "vocab/apfel.png",
+      "de": "der Apfel",
+      "tr": "elma",
+      "subject": "a red apple",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nVocabulary card subject: exactly one red apple with a natural short stem, centred alone on a plain neutral surface. No label or sticker, no leaf, sliced fruit, basket, plate or other objects; no people. Soft uncluttered backdrop. Square 1024×1024.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1328201,
+      "sha256": "707ee4b95ec5e7cb90b2c3b5e311405d8231445b6e5efaa5a17dbebb5910f212",
+      "blobSha": "3dedd0067abbd585e555a88df95ab0278cbc36b5"
+    },
+    {
+      "number": 29,
+      "path": "vocab/speisekarte.png",
+      "de": "die Speisekarte",
+      "tr": "menü",
+      "subject": "a closed restaurant menu folder, no readable text",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nVocabulary card subject: one closed restaurant menu folder, dark navy textured cover with completely blank unmarked surface, centred alone on a plain restaurant table. Show its thickness and bound edges so it reads as a menu folder. No writing, letters, numbers, logos or symbols anywhere. No cutlery, plates, drinks or other objects; no people. Soft uncluttered backdrop. Square 1024×1024.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1414919,
+      "sha256": "4bce3aaf6f5fe974a9c064c805de3be188880fbe083fcdb65919569c415f380e",
+      "blobSha": "3b2f04ebbd1c9953fbebbfd1761dcf94c8811d03"
+    },
+    {
+      "number": 30,
+      "path": "vocab/rechnung.png",
+      "de": "die Rechnung",
+      "tr": "hesap",
+      "subject": "a restaurant bill on a small tray, no readable text",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nVocabulary card subject: a restaurant bill represented by one narrow completely blank white receipt slip on a small plain dark payment tray, centred on a plain table. Paper surface entirely blank: absolutely no writing, letters, digits, logos, printed marks or barcode. Only receipt and required small tray. No money, credit card, pen, cutlery or additional objects; no people. Soft uncluttered backdrop. Square 1024×1024.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1258920,
+      "sha256": "6dd050021b320831170747d2fd8d29727c1cff38b068c89ff7e76a5439f9894a",
+      "blobSha": "b56419bb65c1b408c61ddb772750edf122969acc"
     }
   ],
   "referenceBatches": [
