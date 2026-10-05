@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Star, AlertTriangle, RotateCcw, Target, Mic, MessageSquareQuote, MessagesSquare, BookOpen, Layers } from 'lucide-react';
+import { Star, AlertTriangle, RotateCcw, Target, MessageSquareQuote, MessagesSquare, BookOpen, Layers } from 'lucide-react';
 import type {
   VocabBlock,
   GrammarBlock,
@@ -16,22 +16,21 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { MarkdownLite } from '@/components/ui/MarkdownLite';
 import { Card, Chip } from '@/components/ui/primitives';
 import { articleColor, cn } from '@/lib/utils';
-import { listenOnce, recognitionSupported } from '@/lib/tts';
-import { scorePronunciation, type PronResult } from '@/lib/pronunciation';
+import { recognitionSupported } from '@/lib/tts';
+import { azurePronunciationSupported } from '@/lib/azurePronunciation';
 import {
-  assessAzurePronunciation,
-  azurePronunciationSupported,
-  startPronunciationRecording,
-  type AzurePronunciationResult,
-  type PronunciationRecording,
-} from '@/lib/azurePronunciation';
+  PronunciationFeedback,
+  PronunciationMicButton,
+  PronunciationPractice,
+  usePronunciationPractice,
+} from '@/components/ui/PronunciationPractice';
 import { useStore } from '@/store/useStore';
 import { cardFromVocabItem } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { TappableText } from '@/components/ui/TappableText';
 import { safeVocabularyId } from '@/lib/vocabulary';
-import { formatPct, getLang, translate, type MessageKey } from '@/i18n';
+import { getLang, translate, type MessageKey } from '@/i18n';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 /** Başlık başındaki dekoratif emoji (🟦, 🟩 …) yerine tasarımın renk çubuğu kullanılır. */
@@ -99,7 +98,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
           return (
             <Card
               key={it.de}
-              className="flex items-center gap-3 p-3"
+              className="flex flex-wrap items-center gap-3 p-3"
               onContextMenu={(e) => {
                 e.preventDefault();
                 cancelLongPress();
@@ -142,6 +141,13 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
               >
                 <Star size={18} fill={fav ? 'currentColor' : 'none'} />
               </button>
+              <PronunciationPractice
+                text={it.example?.de ?? it.de}
+                className="contents"
+                buttonClassName="h-9 w-9"
+                feedbackClassName="ml-9 basis-full"
+                size={18}
+              />
             </Card>
           );
         })}
@@ -194,12 +200,19 @@ export function GrammarBlockView({ block, source }: { block: GrammarBlock; sourc
       {block.examples.length > 0 && (
         <Card className="space-y-2 bg-surface-2">
           {block.examples.map((ex, i) => (
-            <div key={i} className="flex items-start gap-2">
+            <div key={i} className="flex flex-wrap items-start gap-2">
               <SpeakButton text={ex.de} size={16} />
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="font-medium"><TappableText text={ex.de} source={source} /></div>
                 <TranslationText>{ex.tr}</TranslationText>
               </div>
+              <PronunciationPractice
+                text={ex.de}
+                className="contents"
+                buttonClassName="h-8 w-8"
+                feedbackClassName="ml-8 basis-full"
+                size={16}
+              />
             </div>
           ))}
         </Card>
@@ -328,10 +341,17 @@ export function FlashcardBlockView({ block }: { block: FlashcardBlock }) {
 function FlipCard({ front, back }: { front: string; back: string }) {
   const [flipped, setFlipped] = useState(false);
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       onClick={() => setFlipped((f) => !f)}
-      className="relative h-24 w-full text-left [perspective:1000px]"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setFlipped((f) => !f);
+        }
+      }}
+      className="relative h-28 w-full cursor-pointer text-left [perspective:1000px]"
       aria-label={`Kart: ${front}`}
     >
       <motion.div
@@ -343,12 +363,19 @@ function FlipCard({ front, back }: { front: string; back: string }) {
           <span className="font-semibold">{front}</span>
           <RotateCcw size={16} className="text-muted" />
         </div>
-        <div className="absolute inset-0 flex items-center gap-2 rounded-2xl border border-primary/40 bg-primary-soft p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+        <div className="absolute inset-0 flex flex-wrap items-center gap-2 rounded-2xl border border-primary/40 bg-primary-soft p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <SpeakButton text={back.replace(/\[.*?\]/g, '')} size={16} />
-          <span className="font-medium">{back}</span>
+          <span className="min-w-0 flex-1 font-medium">{back}</span>
+          <PronunciationPractice
+            text={back}
+            className="contents"
+            buttonClassName="h-8 w-8"
+            feedbackClassName="basis-full"
+            size={16}
+          />
         </div>
       </motion.div>
-    </button>
+    </div>
   );
 }
 
@@ -393,243 +420,19 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
   );
 }
 
-/** Küçük dolan halka (0–100), puan rengini taşır. */
-function ScoreRing({ value }: { value: number }) {
-  const r = 8;
-  const c = 2 * Math.PI * r;
-  const [shown, setShown] = useState(0);
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setShown(value));
-    return () => cancelAnimationFrame(id);
-  }, [value]);
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden className="-rotate-90">
-      <circle cx="10" cy="10" r={r} fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="3" />
-      <circle
-        cx="10"
-        cy="10"
-        r={r}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeDasharray={c}
-        strokeDashoffset={c * (1 - shown / 100)}
-        style={{ transition: 'stroke-dashoffset 900ms cubic-bezier(.25,.1,.25,1)' }}
-      />
-    </svg>
-  );
-}
-
 function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; supported: boolean }) {
-  const accent = useStore((s) => s.settings.ttsAccent);
-  const [listening, setListening] = useState(false);
-  const [analyzing, setAnalyzing] = useState(false);
-  const [result, setResult] = useState<PronResult | null>(null);
-  const [azureResult, setAzureResult] = useState<AzurePronunciationResult | null>(null);
-  const [azureError, setAzureError] = useState(false);
-  const stopRecRef = useRef<(() => void) | null>(null);
-  const azureRecRef = useRef<PronunciationRecording | null>(null);
-  const azureTimerRef = useRef<number | null>(null);
-
-  function clearAzureTimer() {
-    if (azureTimerRef.current !== null) window.clearTimeout(azureTimerRef.current);
-    azureTimerRef.current = null;
-  }
-
-  async function finishAzureRecording() {
-    const active = azureRecRef.current;
-    if (!active) return;
-    azureRecRef.current = null;
-    clearAzureTimer();
-    setListening(false);
-    setAnalyzing(true);
-    try {
-      const blob = await active.stop();
-      if (blob.size < 1000) throw new Error('empty audio');
-      const assessed = await assessAzurePronunciation(de, blob);
-      setAzureResult(assessed);
-      setAzureError(false);
-    } catch {
-      setAzureError(true);
-    } finally {
-      setAnalyzing(false);
-    }
-  }
-
-  // Tanımayı/kaydı bileşen kalkınca veya ders değişince durdur.
-  useEffect(() => () => {
-    stopRecRef.current?.();
-    clearAzureTimer();
-    const active = azureRecRef.current;
-    azureRecRef.current = null;
-    if (active) void active.stop().catch(() => {});
-  }, []);
-
-  async function practice() {
-    if (analyzing) return;
-
-    if (azureRecRef.current) {
-      await finishAzureRecording();
-      return;
-    }
-
-    setResult(null);
-    setAzureResult(null);
-    setAzureError(false);
-
-    if (azurePronunciationSupported()) {
-      try {
-        const recording = await startPronunciationRecording();
-        azureRecRef.current = recording;
-        setListening(true);
-        azureTimerRef.current = window.setTimeout(() => void finishAzureRecording(), 7000);
-        return;
-      } catch {
-        setAzureError(true);
-      }
-    }
-
-    if (listening) return;
-    stopRecRef.current?.();
-    setListening(true);
-    stopRecRef.current = listenOnce(
-      (said) => {
-        setResult(scorePronunciation(said, de));
-        setListening(false);
-        stopRecRef.current = null;
-      },
-      () => {
-        setListening(false);
-        stopRecRef.current = null;
-      },
-      accent,
-    );
-  }
-
-  const score = azureResult?.pronunciationScore ?? result?.score ?? null;
+  const state = usePronunciationPractice(de);
   return (
     <div className="rounded-xl bg-surface p-2.5">
       <div className="flex items-start gap-2">
         <SpeakButton text={de} size={16} />
         <span className="min-w-0 flex-1">
-          <span className="font-medium">
-            {azureResult?.words?.length ? (
-              azureResult.words.map((w, i) => {
-                const ok = (w.accuracyScore ?? 0) >= 70 && w.errorType !== 'Mispronunciation';
-                return (
-                  <span
-                    key={`${w.word}-${i}`}
-                    title={w.accuracyScore === null ? undefined : `${w.accuracyScore}/100`}
-                    className={cn(
-                      ok ? 'text-text' : 'text-danger underline decoration-wavy underline-offset-2',
-                    )}
-                  >
-                    {w.word}
-                    {i < azureResult.words.length - 1 ? ' ' : ''}
-                  </span>
-                );
-              })
-            ) : result ? (
-              result.words.map((w, i) => (
-                <span
-                  key={i}
-                  className={cn(
-                    w.matched ? 'text-text' : 'text-danger underline decoration-wavy underline-offset-2',
-                  )}
-                >
-                  {w.word}
-                  {i < result.words.length - 1 ? ' ' : ''}
-                </span>
-              ))
-            ) : (
-              de
-            )}
-          </span>
+          <span className="font-medium">{de}</span>
           {tr && <span className="block text-sm text-muted">{tr}</span>}
         </span>
-        {supported && (
-          <button
-            type="button"
-            aria-label={analyzing ? 'Analysiere Aussprache' : listening ? 'Aufnahme beenden' : tt('song.sayScore')}
-            onClick={practice}
-            className={cn(
-              'mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border shadow-sm transition-all',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/50',
-              listening
-                ? 'animate-pulse border-danger/50 bg-danger/15 text-danger'
-                : analyzing
-                  ? 'border-info/50 bg-info/15 text-info'
-                  : 'border-teal/45 bg-teal/12 text-teal hover:scale-105 hover:bg-teal/20',
-            )}
-          >
-            <Mic size={20} strokeWidth={2.2} />
-          </button>
-        )}
+        {supported && <PronunciationMicButton state={state} />}
       </div>
-      {(score !== null || listening || analyzing || azureError) && (
-        <div className="ml-8 mt-2 space-y-1.5">
-          {listening && (
-            <div className="rounded-lg border border-teal/25 bg-teal/10 px-3 py-2 text-xs leading-relaxed text-text">
-              <span className="font-semibold text-teal">{tt('blk.micListeningTitle')}</span>
-              <span className="ml-1">{tt('blk.micListeningHint')}</span>
-            </div>
-          )}
-          {analyzing && <p className="text-xs text-muted">{tt('blk.micAnalyzing')}</p>}
-          {score !== null && (
-            <span
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-full py-0.5 pl-0.5 pr-2.5 text-xs font-bold',
-                score >= 80 ? 'bg-success/15 text-success' : score >= 60 ? 'bg-warn/15 text-warn' : 'bg-danger/15 text-danger',
-              )}
-            >
-              <ScoreRing value={score} /> {tt('song.pron', { p: formatPct(score, getLang()) })} · {score >= 80 ? tt('blk.great') : score >= 60 ? tt('blk.good') : tt('blk.again')}
-            </span>
-          )}
-          {azureResult && (
-            <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
-              {azureResult.accuracyScore !== null && <span>Doğruluk {Math.round(azureResult.accuracyScore)}%</span>}
-              {azureResult.fluencyScore !== null && <span>Akıcılık {Math.round(azureResult.fluencyScore)}%</span>}
-              {azureResult.completenessScore !== null && <span>Tamamlama {Math.round(azureResult.completenessScore)}%</span>}
-              <span className="font-medium text-teal">Azure fonem analizi</span>
-            </div>
-          )}
-          {azureResult?.words.some((w) => (w.accuracyScore ?? 100) < 70 || w.errorType === 'Mispronunciation') && (
-            <div className="space-y-1">
-              <p className="text-xs text-muted">Altı çizili kelimelere tekrar odaklan. Zayıf sesler aşağıda görünür.</p>
-              {azureResult.words
-                .filter((w) => (w.accuracyScore ?? 100) < 70 || w.errorType === 'Mispronunciation')
-                .map((w, wi) => (
-                  <div key={`${w.word}-weak-${wi}`} className="rounded-lg bg-surface-2 px-2.5 py-2 text-[11px]">
-                    <span className="font-semibold">{w.word}</span>
-                    {w.accuracyScore !== null && <span className="ml-1 text-muted">{Math.round(w.accuracyScore)}%</span>}
-                    {w.phonemes.length > 0 && (
-                      <div className="mt-1 flex flex-wrap gap-1">
-                        {w.phonemes.map((p, pi) => (
-                          <span
-                            key={`${p.phoneme}-${pi}`}
-                            className={cn(
-                              'rounded px-1.5 py-0.5 font-mono',
-                              (p.accuracyScore ?? 100) < 70 ? 'bg-danger/10 text-danger' : 'bg-success/10 text-success',
-                            )}
-                          >
-                            {p.phoneme}{p.accuracyScore !== null ? ` ${Math.round(p.accuracyScore)}` : ''}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-            </div>
-          )}
-          {!azureResult && score !== null && result && score < 100 && result.words.some((w) => !w.matched) && (
-            <p className="text-xs text-muted">{tt('blk.redWords')}</p>
-          )}
-          {azureError && !azureResult && (
-            <p className="text-[11px] text-muted">Gerçek ses analizi kullanılamadı. Mikrofonu tekrar dene; desteklenmezse eski tanıma motoru devreye girer.</p>
-          )}
-        </div>
-      )}
+      <PronunciationFeedback state={state} className="ml-8 mt-2" />
     </div>
   );
 }
