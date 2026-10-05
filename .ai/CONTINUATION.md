@@ -1,23 +1,22 @@
 st: stable
 phase: done
-last: "Section-specific animated neon icon strips added under main page headers; home keeps its existing Berlin/Wien/Zermatt footer interactions."
+last: "Second landmark pass: footer-style animated icon strips cover menu/study routes that did not have the new header strips."
 chg:
 - f: src/components/ui/SectionLandmarks.tsx
-  a: add
-  n: "7 route themes, 3 interactive line-art icons each, same pink/lavender/blue palette; tap/click/keyboard micro-animations"
+  a: edit
+  n: "footer variant added; new learn set = Münchner Frauenkirche / Heidelberger Brücke / Alpengondel; new music set = Violine / Klavier / Elbphilharmonie"
 - f: src/components/Layout.tsx
   a: edit
-  n: "PageHeader automatically shows the matching icon strip under the title for curriculum, review, speaking, music, exam, vocabulary, dictionary, grammar, profile, more and other PageHeader screens"
-- f: src/pages/Settings.tsx, src/pages/C1Curriculum.tsx, src/pages/C1Reference.tsx
-  a: edit
-  n: "custom headers also receive matching strips"
+  n: "footer strip rendered at bottom of /module/:id, /c1/module/:moduleId and /music/:id; active lesson/test/onboarding flows stay uncluttered"
 - f: src/index.css
   a: edit
-  n: "glow/spin/sway/hop/slide/breathe/float/tilt animations + reduced-motion support"
+  n: "footer spacing/entry animation; existing tap animations and reduced-motion rules reused"
 vfy:
-- c: "GitHub diff / route mapping review"
+- c: "GitHub source/diff review"
   r: pass
+- c: "Vercel preview build"
+  r: pending
 - c: "npm test / npm run lint / npm run build"
   r: skip — GitHub connector has no local checkout runtime
-next: ["review preview and merge PR only on explicit user instruction"]
-avoid: ["production merge only on explicit user instruction", "do not add strips inside distraction-sensitive active lesson/exam step headers unless requested"]
+next: ["review preview; merge only on explicit user instruction"]
+avoid: ["production merge only on explicit user instruction", "do not decorate active lesson or exam flows unless explicitly requested"]
