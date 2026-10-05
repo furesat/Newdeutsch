@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { getLang, translate } from '@/i18n';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { Exercise } from '@/types/content';
+import type { ExerciseResumeState } from '@/types/progress';
 import { ExerciseItemView } from './ExerciseItem';
 import { ProgressBar } from '@/components/ui/primitives';
 
@@ -15,19 +16,30 @@ export function ExercisePlayer({
   items,
   onComplete,
   onProgress,
+  initialResume,
+  onResumeChange,
 }: {
   items: Exercise[];
   onComplete: (scorePct: number) => void;
   onProgress?: (done: number, total: number) => void;
+  initialResume?: ExerciseResumeState;
+  onResumeChange?: (value: ExerciseResumeState) => void;
 }) {
-  const initialQueue = useMemo<QueueEntry[]>(
-    () => items.map((item, i) => ({ item, origIndex: i, isRetry: false })),
-    [items],
-  );
+  const initialQueue = useMemo<QueueEntry[]>(() => {
+    const base = items.map((item, i) => ({ item, origIndex: i, isRetry: false }));
+    const retries = (initialResume?.retryOrigIndexes ?? [])
+      .filter((i) => i >= 0 && i < items.length)
+      .map((i) => ({ item: items[i], origIndex: i, isRetry: true }));
+    return [...base, ...retries];
+  }, [items, initialResume]);
   const [queue, setQueue] = useState<QueueEntry[]>(initialQueue);
-  const [pos, setPos] = useState(0);
-  const [correctFirstTry, setCorrectFirstTry] = useState<Set<number>>(new Set());
-  const [answeredFirst, setAnsweredFirst] = useState<Set<number>>(new Set());
+  const [pos, setPos] = useState(() => Math.min(Math.max(0, initialResume?.pos ?? 0), Math.max(0, initialQueue.length - 1)));
+  const [correctFirstTry, setCorrectFirstTry] = useState<Set<number>>(
+    () => new Set((initialResume?.correctFirstTry ?? []).filter((i) => i >= 0 && i < items.length)),
+  );
+  const [answeredFirst, setAnsweredFirst] = useState<Set<number>>(
+    () => new Set((initialResume?.answeredFirst ?? []).filter((i) => i >= 0 && i < items.length)),
+  );
 
   const current = queue[pos];
   const total = items.length;
@@ -35,9 +47,16 @@ export function ExercisePlayer({
 
   function handleDone(correct: boolean) {
     const entry = queue[pos];
+    if (!entry) return;
+
+    const nextAnswered = new Set(answeredFirst);
+    const nextCorrect = new Set(correctFirstTry);
+
     if (!entry.isRetry) {
-      setAnsweredFirst((s) => new Set(s).add(entry.origIndex));
-      if (correct) setCorrectFirstTry((s) => new Set(s).add(entry.origIndex));
+      nextAnswered.add(entry.origIndex);
+      if (correct) nextCorrect.add(entry.origIndex);
+      setAnsweredFirst(nextAnswered);
+      setCorrectFirstTry(nextCorrect);
     }
 
     let nextQueue = queue;
@@ -48,13 +67,20 @@ export function ExercisePlayer({
     }
 
     const nextPos = pos + 1;
-    onProgress?.(Math.min(firstPassDone + (entry.isRetry ? 0 : 1), total), total);
+    onProgress?.(Math.min(nextAnswered.size, total), total);
 
     if (nextPos >= nextQueue.length) {
-      const score = Math.round((correctFirstTry.size + (correct && !entry.isRetry ? 1 : 0)) / total * 100);
+      const score = Math.round((nextCorrect.size / total) * 100);
       onComplete(score);
       return;
     }
+
+    onResumeChange?.({
+      pos: nextPos,
+      correctFirstTry: [...nextCorrect],
+      answeredFirst: [...nextAnswered],
+      retryOrigIndexes: nextQueue.slice(items.length).map((q) => q.origIndex),
+    });
     setPos(nextPos);
   }
 
