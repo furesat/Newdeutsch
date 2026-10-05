@@ -2,9 +2,10 @@ import { useMemo, useState } from 'react';
 import { BackLink } from '@/components/ui/BackLink';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Check, Eye, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react';
 import { useC1, findC1Lesson, type C1Lesson, type C1Module } from '@/content/c1';
-import { parseLessonSections, splitAnswers, parseCards, type C1Section } from '@/content/c1sections';
+import { parseLessonSections, parseCards, type C1Section } from '@/content/c1sections';
+import { RevealSection } from '@/components/ui/C1Reveal';
 import { useStore } from '@/store/useStore';
 import { Button, Card, ProgressBar, Skeleton, EmptyState } from '@/components/ui/primitives';
 import { C1Markdown } from '@/components/ui/C1Markdown';
@@ -142,28 +143,6 @@ function SectionView({ section, source }: { section: C1Section; source: string }
         </Card>
       )}
     </div>
-  );
-}
-
-function RevealSection({ md, source }: { md: string; source: string }) {
-  const { question, answer } = useMemo(() => splitAnswers(md), [md]);
-  const [show, setShow] = useState(false);
-  return (
-    <Card className="space-y-3">
-      <C1Markdown text={question} source={source} />
-      {answer && (
-        show ? (
-          <div className="rounded-2xl border border-success/30 bg-success/10 p-3">
-            <p className="mb-1 text-xs font-bold uppercase tracking-wide text-success">{tt('c1.key')}</p>
-            <C1Markdown text={answer} source={source} />
-          </div>
-        ) : (
-          <Button variant="secondary" full onClick={() => setShow(true)}>
-            <Eye size={16} /> {tt('c1.showAnswers')}
-          </Button>
-        )
-      )}
-    </Card>
   );
 }
 

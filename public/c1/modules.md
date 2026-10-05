@@ -496,49 +496,53 @@ C1 argüman zinciri: Tez → gerekçe → örnek → sonuç. Örnek: *Ich vertre
 - Her paragrafı yeni fikirle doldurup ana çizgiyi kaybetmek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Ich vertrete die Auffassung, dass Bildung digitaler werden muss.
+> – Für die Debatte morgen brauche ich eine klare These zum Homeoffice. = Yarınki münazara için evden çalışma hakkında net bir teze ihtiyacım var.
+> – Dann sag doch: Ich vertrete die Auffassung, dass Homeoffice langfristig sinnvoll ist. = O zaman şöyle de: Evden çalışmanın uzun vadede mantıklı olduğu görüşünü savunuyorum.
+> – Und wie begründe ich das, ohne nur meine Meinung zu wiederholen? = Peki bunu sadece fikrimi tekrarlamadan nasıl gerekçelendiririm?
+> – Ein zentrales Argument lautet, dass Pendelzeiten wegfallen. Dies lässt sich daran erkennen, dass viele Beschäftigte am Land täglich über eine Stunde unterwegs sind. = Temel bir argüman, işe gidip gelme sürelerinin ortadan kalkmasıdır. Bu, kırsalda yaşayan birçok çalışanın her gün bir saatten fazla yolda olmasından anlaşılır.
 
 📖 **OKUMA METNİ**
-> *Tez Cümlesi ve Argüman Zinciri ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Ich vertrete die Auffassung, dass das österreichische Klimaticket ein sinnvolles Instrument der Verkehrspolitik ist. Ein zentrales Argument lautet, dass ein einziges Ticket für alle öffentlichen Verkehrsmittel den Umstieg vom Auto erleichtert. Dies lässt sich daran erkennen, dass Pendlerinnen und Pendler nicht mehr mehrere Tarife vergleichen müssen. Ein Beispiel: Wer in Salzburg wohnt und in Linz arbeitet, braucht für Zug und Stadtbus nur noch eine Karte. Daraus ergibt sich, dass der öffentliche Verkehr vor allem für Vielfahrende attraktiver wird.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Metnin tezi hangi cümlede? → ______
+2. Gerekçe nedir? → ______
+3. Örnek ne gösteriyor? → ______
+4. Sonuç hangi kalıpla bağlanıyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) İlk cümle: *Ich vertrete die Auffassung, dass ...*
+2) Tek bir biletin arabadan toplu taşımaya geçişi kolaylaştırması.
+3) Salzburg–Linz arasında gidip gelen biri tren ve şehir otobüsü için tek kart kullanır; gerekçe somutlaşır.
+4) *Daraus ergibt sich, dass ...*
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Ich vertrete die Auffassung, dass ...
-2. Cümleyi Türkçeye çevir: *Ich vertrete die Auffassung, dass Bildung digitaler werden muss.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Zinciri sırala: (A) *Dies zeigt sich etwa an …* (B) *Ich vertrete die Auffassung, dass …* (C) *Daraus ergibt sich …* (D) *Ein zentrales Argument lautet …*
+2. Bu cümleyi teze çevir: *Ich finde Online-Kurse gut.*
+3. Tez için bir gerekçe yaz: *Ich vertrete die Auffassung, dass Mehrsprachigkeit im Beruf ein Vorteil ist.*
+4. Gerekçeyi *Dies lässt sich daran erkennen, dass ...* ile örnekle destekle.
+5. Eksik halkayı bul: *Ich bin für längere Öffnungszeiten der Bibliothek. Daraus ergibt sich, dass mehr Personal nötig ist.*
+6. Almancaya çevir: “Bundan, şehirlerin daha fazla bisiklet yoluna ihtiyacı olduğu sonucu çıkar.”
+7. Zayıf örneği güçlendir: *Viele Leute machen das.*
+8. 4 cümlelik bir zincir yaz: tez → gerekçe → örnek → sonuç (konu: üniversitede yoklama zorunluluğu).
 
 **CEVAP ANAHTARI**
-1) Şu görüşü savunuyorum: ...
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) B → D → A → C
+2) *Ich vertrete die Auffassung, dass Online-Kurse eine sinnvolle Ergänzung zum Präsenzunterricht sind.*
+3) Örnek: *Ein zentrales Argument lautet, dass internationale Unternehmen Kundinnen und Kunden in mehreren Sprachen betreuen.*
+4) Örnek: *Dies lässt sich daran erkennen, dass viele Stellenanzeigen ausdrücklich Englisch- und Deutschkenntnisse verlangen.*
+5) Gerekçe ve örnek eksik: tezden doğrudan sonuca atlanıyor. Örnek ara halka: *Ein zentrales Argument lautet, dass viele Studierende tagsüber arbeiten.*
+6) *Daraus ergibt sich, dass die Städte mehr Radwege brauchen.*
+7) *Zahlreiche Studierende berichten, dass sie dieses Angebot regelmäßig nutzen.* — kim, ne kadar, nerede sorularına cevap ver; gerçek bir veri varsa kaynağıyla birlikte kullan, rakam uydurma.
+8) Öğrenci cevabı. Kontrol: dört halka sırayla var mı, her cümle bir öncekine bağlanıyor mu?
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Tez Cümlesi ve Argüman Zinciri neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Toplu taşıma ücretsiz olmalı mı?” Önce tezini söyle, sonra bir gerekçe ve bir örnek ver, *Daraus ergibt sich* ile bitir.
 
-🧠 **KARTLAR:** [Şu görüşü savunuyorum: ...] → *Ich vertrete die Auffassung, dass ...* · [bu şundan anlaşılır: ...] → *dies lässt sich daran erkennen, dass ...* · [temel bir argüman şudur] → *ein zentrales Argument lautet ...*
+🧠 **KARTLAR:** [Şu görüşü savunuyorum] → *Ich vertrete die Auffassung, dass ...* · [temel bir argüman şudur] → *Ein zentrales Argument lautet ...* · [buradan şu sonuç çıkar] → *Daraus ergibt sich ...*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da kamusal tartışmalarda (ör. *Klimaticket*, *Pendlerpauschale*, kırsal–kent ulaşımı) Viyana ile eyaletler arasındaki fark sık kullanılan bir gerekçedir. Örnek verirken somut bir bölge adı (Salzburg, Tirol, Waldviertel) argümanı inandırıcı yapar.
 
-🎯 **MİNİ GÖREV:** Tez Cümlesi ve Argüman Zinciri konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** “Üniversitede yoklama zorunluluğu kaldırılmalı mı?” sorusuna 100 kelimelik bir paragraf yaz. Tam olarak dört halka kullan ve her halkanın kalıbının altını çiz.
 
 ---
 ## 📗 Lektion 3.2 — Karşı Argüman ve Çürütme
@@ -560,49 +564,51 @@ C1’de karşı argümanı zayıf göstermeden aktarmak gerekir. Formül: *Zwar 
 - Kendi fikrine dönmeyi unutmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Dem lässt sich entgegenhalten, dass nicht alle Zugang haben.
+> – Das Klimaticket ist doch für alle ein Gewinn. = Klimaticket herkes için bir kazanç, değil mi?
+> – Zwar ist es für Pendler in der Stadt günstig, jedoch fährt auf dem Land oft nur zweimal am Tag ein Bus. = Gerçi şehirdeki işe gidip gelenler için uygun, ancak kırsalda otobüs çoğu zaman günde yalnız iki kez geçiyor.
+> – Dieses Argument überzeugt nur teilweise. Das Angebot wird ja laufend ausgebaut. = Bu argüman sadece kısmen ikna edici. Hizmet sürekli genişletiliyor sonuçta.
+> – Mag sein, aber man darf die Menschen ohne Busanschluss nicht außer Acht lassen. = Olabilir, ama otobüs bağlantısı olmayan insanları göz ardı etmemek gerekir.
 
 📖 **OKUMA METNİ**
-> *Karşı Argüman ve Çürütme ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Befürworter des Homeoffice betonen die gewonnene Zeit. Dem lässt sich entgegenhalten, dass der informelle Austausch im Büro verloren geht. Zwar können Videokonferenzen viele Besprechungen ersetzen, jedoch entstehen spontane Ideen häufig im persönlichen Gespräch. Dieses Argument überzeugt allerdings nur teilweise: Viele Teams treffen sich inzwischen gezielt an festen Bürotagen. Wer die Debatte fair führen will, darf daher weder die Vorteile noch die Nachteile außer Acht lassen.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Karşı argüman nedir? → ______
+2. Yazar karşı argümana nasıl cevap veriyor? → ______
+3. Son cümlenin işlevi ne? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Ofisteki gayriresmî fikir alışverişinin kaybolması.
+2) Kısmen kabul ediyor, sonra sabit ofis günleriyle bu kaybın azaltılabildiğini söylüyor.
+3) Adil bir tartışma için iki tarafın da dikkate alınması gerektiği sonucunu veriyor.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Dem lässt sich entgegenhalten, dass ...
-2. Cümleyi Türkçeye çevir: *Dem lässt sich entgegenhalten, dass nicht alle Zugang haben.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. *Zwar ... jedoch* ile birleştir: *Die Wohnung ist günstig. Sie liegt weit vom Zentrum.*
+2. Karşı argümanı *Dem lässt sich entgegenhalten, dass ...* ile başlat: “Online sınavlarda kopya çekmek kolaydır.”
+3. Karikatür karşı argümanı adil yap: *Die Gegner wollen einfach nichts ändern.*
+4. *aber* yerine daha C1 bir bağlantı kur: *Das Projekt ist teuer, aber nützlich.*
+5. Çürütme cümlesi yaz: karşı argüman “Kurse am Abend sind zu anstrengend.”
+6. *nicht außer Acht lassen* ile cümle kur (konu: kira maliyetleri).
+7. Doğru sırayı bul: (A) kendi pozisyona dönüş (B) karşı argüman (C) karşı argümanın sınırı
+8. Almancaya çevir: “Bu argüman sadece kısmen ikna edici, çünkü maliyetleri dikkate almıyor.”
 
 **CEVAP ANAHTARI**
-1) Buna karşı şu söylenebilir: ...
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Zwar ist die Wohnung günstig, jedoch liegt sie weit vom Zentrum.* — *jedoch*'tan sonra fiil önce gelebilir.
+2) *Dem lässt sich entgegenhalten, dass es bei Online-Prüfungen leichter ist zu schummeln.*
+3) *Kritiker befürchten, dass schnelle Veränderungen bewährte Strukturen gefährden.*
+4) *Zwar ist das Projekt teuer, langfristig erweist es sich jedoch als nützlich.*
+5) Örnek: *Dieses Argument überzeugt nur teilweise, denn kürzere Einheiten und Pausen können die Belastung deutlich senken.*
+6) *Bei der Wohnungssuche sollte man die Nebenkosten nicht außer Acht lassen.*
+7) B → C → A
+8) *Dieses Argument überzeugt nur teilweise, weil es die Kosten nicht berücksichtigt.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Karşı Argüman ve Çürütme neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Evden çalışma herkese hak olarak verilmeli mi?” Karşı görüşü *Dem lässt sich entgegenhalten* ile adilce aktar, *Zwar … jedoch* ile sınırla, kendi pozisyonuna dön.
 
-🧠 **KARTLAR:** [Buna karşı şu söylenebilir: ...] → *Dem lässt sich entgegenhalten, dass ...* · [Gerçi ..., ancak ...] → *Zwar ..., jedoch ...* · [Bu argüman sadece kısmen ikna edici] → *Dieses Argument überzeugt nur teilweise*
+🧠 **KARTLAR:** [Buna karşı şu söylenebilir] → *Dem lässt sich entgegenhalten, dass ...* · [Gerçi ..., ancak ...] → *Zwar ..., jedoch ...* · [göz ardı etmemek] → *nicht außer Acht lassen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya iş ve üniversite kültüründe doğrudan “Das ist falsch.” demek sert algılanabilir. *Da muss ich leider widersprechen* ya da *Das sehe ich etwas anders* gibi yumuşak girişler, ardından gelen net karşı argümanı daha kabul edilebilir kılar.
 
-🎯 **MİNİ GÖREV:** Karşı Argüman ve Çürütme konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Bir gazete yorumuna 100 kelimelik cevap yaz: önce yazarın argümanını adilce özetle, sonra *Zwar … jedoch* ile sınırla ve kendi pozisyonunu gerekçelendir.
 
 ---
 ## 📗 Lektion 3.3 — Sonuç, Sentez ve Tavsiye
@@ -624,67 +630,74 @@ C1 sonuç paragrafı: sadece “bu yüzden katılıyorum” değildir. Kısa sen
 - Öneriyi çok genel bırakmak: *Man muss etwas machen.* zayıftır.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Zusammenfassend lässt sich sagen, dass ...
+> – Wie schließe ich meine Präsentation über Handyverbote an Schulen ab? = Okullarda telefon yasağı sunumumu nasıl bitireyim?
+> – Fass kurz zusammen und gib dann eine klare Empfehlung. = Kısaca özetle, sonra net bir öneri ver.
+> – Also: Zusammenfassend lässt sich sagen, dass beide Seiten gute Gründe haben? = Yani: Özetle iki tarafın da iyi gerekçeleri olduğu söylenebilir mi?
+> – Das ist zu vage. Besser: Unter Abwägung der Argumente erscheint ein Verbot im Unterricht sinnvoll, in den Pausen jedoch nicht. = Bu çok belirsiz. Daha iyisi: Argümanlar tartıldığında derste yasak mantıklı görünüyor, teneffüste ise değil.
 
 📖 **OKUMA METNİ**
-> *Sonuç, Sentez ve Tavsiye ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Zusammenfassend lässt sich sagen, dass digitale Geräte im Unterricht sowohl Chancen als auch Risiken bieten. Unter Abwägung der Argumente erscheint ein generelles Verbot jedoch wenig zielführend, da Schülerinnen und Schüler den verantwortungsvollen Umgang ohnehin lernen müssen. Es wäre empfehlenswert, klare Regeln für einzelne Unterrichtsphasen festzulegen und Lehrkräfte entsprechend zu schulen. Langfristig betrachtet stärkt ein solcher Ansatz die Medienkompetenz mehr als ein bloßes Verbot.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Paragraf hangi iki tarafı tartıyor? → ______
+2. Yazarın vardığı pozisyon nedir? → ______
+3. Öneri ne kadar somut? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Dijital cihazların fırsatları ve riskleri.
+2) Genel bir yasak pek amaca uygun değil.
+3) Somut: ders aşamaları için net kurallar + öğretmenlerin eğitimi.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: zusammenfassend lässt sich sagen
-2. Cümleyi Türkçeye çevir: *Zusammenfassend lässt sich sagen, dass ...*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Zayıf sonucu güçlendir: *Deshalb finde ich das gut.*
+2. *Unter Abwägung der Argumente* ile bir sonuç cümlesi yaz (konu: dört günlük çalışma haftası).
+3. Genel öneriyi somutlaştır: *Man muss etwas machen.*
+4. *Es wäre empfehlenswert, ...* ile öneri yaz (konu: yeni öğrencilere destek).
+5. Sonuçtaki hatayı bul: *Zusammenfassend lässt sich sagen, dass außerdem die Mieten steigen.*
+6. *Langfristig betrachtet* ile bir değerlendirme cümlesi kur.
+7. Sırala: (A) öneri (B) kısa sentez (C) ana pozisyon
+8. Almancaya çevir: “Argümanlar tartıldığında, bu önlem uzun vadede mantıklı görünüyor.”
 
 **CEVAP ANAHTARI**
-1) özetle söylenebilir ki
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Unter Abwägung der Argumente halte ich diesen Ansatz für sinnvoll, sofern er schrittweise umgesetzt wird.*
+2) *Unter Abwägung der Argumente erscheint die Vier-Tage-Woche vor allem in Branchen mit hoher Belastung sinnvoll.*
+3) *Die Universität sollte ein Mentoringprogramm für Erstsemestrige einrichten.*
+4) *Es wäre empfehlenswert, für neue Studierende eine Orientierungswoche anzubieten.*
+5) Sonuca yeni, tartışılmamış bir argüman (*außerdem die Mieten*) eklenmiş; sonuç yalnız tartışılanı toparlamalı.
+6) *Langfristig betrachtet überwiegen die Vorteile, auch wenn die Umstellung zunächst Kosten verursacht.*
+7) B → C → A
+8) *Unter Abwägung der Argumente erscheint diese Maßnahme langfristig sinnvoll.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Sonuç, Sentez ve Tavsiye neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyelik bir kapanış konuşması yap (konu: okullarda telefon kuralları): kısa sentez → pozisyon → somut öneri. *Zusammenfassend*, *Unter Abwägung der Argumente* ve *Es wäre empfehlenswert* kullan.
 
 🧠 **KARTLAR:** [özetle söylenebilir ki] → *zusammenfassend lässt sich sagen* · [argümanlar tartıldığında] → *unter Abwägung der Argumente* · [tavsiye edilir] → *es wäre empfehlenswert*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da sınav ve üniversite metinlerinde öneri genellikle Konjunktiv II ile yumuşatılır: *Es wäre sinnvoll ...*, *Man sollte überlegen, ob ...*. Emir gibi duran *Man muss ...* resmi metinde fazla sert kalır.
 
-🎯 **MİNİ GÖREV:** Sonuç, Sentez ve Tavsiye konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Modül 3'te yazdığın paragraflardan birine 70 kelimelik bir sonuç paragrafı ekle: sentez + pozisyon + en az bir somut öneri. Yeni argüman ekleme.
 
 ---
 ## 📝 MODÜL 3 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) Argüman zincirinin dört halkasını sırayla yaz ve her biri için bir kalıp ver.
+2. (10) Teze çevir: *Ich finde das Klimaticket super.*
+3. (10) Şu teze bir gerekçe ve *Dies lässt sich daran erkennen, dass ...* ile bir örnek yaz: *Ich vertrete die Auffassung, dass Sprachkurse am Arbeitsplatz gefördert werden sollten.*
+4. (10) *Zwar ... jedoch* ile birleştir: *Das Studium im Ausland ist teuer. Es eröffnet neue berufliche Chancen.*
+5. (10) Karşı argümanı adil biçimde yaz (*Dem lässt sich entgegenhalten, dass ...*): konu “dört günlük çalışma haftası”.
+6. (15) 80–100 kelimelik bir Stellungnahme yaz (konu: üniversitede yoklama zorunluluğu): tez, gerekçe, örnek, karşı argüman, sonuç.
+7. (15) Zayıf sonuç paragrafını yeniden yaz: *Also, das ist ein schwieriges Thema. Man muss etwas machen. Ich finde es gut.*
+8. (10) Hatayı bul ve açıkla: *Zusammenfassend lässt sich sagen, dass außerdem die Umwelt profitiert.*
+9. (10) Avusturya'daki tartışma kültürüne uygun, yumuşak bir itiraz girişi ve ardından net bir karşı argüman yaz.
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) Tez (*Ich vertrete die Auffassung, dass ...*) → gerekçe (*Ein zentrales Argument lautet ...*) → örnek (*Dies lässt sich daran erkennen, dass ...*) → sonuç (*Daraus ergibt sich ...*).
+2) *Ich vertrete die Auffassung, dass das Klimaticket ein sinnvolles Angebot für Pendlerinnen und Pendler ist.*
+3) Kontrol: gerekçe tezi destekliyor (5), örnek somut ve uydurma rakam içermiyor (5).
+4) *Zwar ist das Studium im Ausland teuer, jedoch eröffnet es neue berufliche Chancen.*
+5) Örnek: *Dem lässt sich entgegenhalten, dass nicht jede Branche die Arbeitszeit ohne Personalmangel verkürzen kann.*
+6) Kontrol: beş unsurun her biri 3 puan; bağlantı kalıpları ve fiil sırası doğru olmalı.
+7) Örnek: *Zusammenfassend lässt sich sagen, dass die Maßnahme Vor- und Nachteile hat. Unter Abwägung der Argumente erscheint sie jedoch sinnvoll. Es wäre empfehlenswert, sie zunächst ein Jahr lang zu testen.*
+8) Sonuçta yeni, daha önce tartışılmamış bir argüman veriliyor; sonuç yalnız tartışılanları toparlamalı.
+9) Örnek: *Da muss ich leider widersprechen: Die Kosten werden in dieser Rechnung nicht berücksichtigt.*
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---
