@@ -65,6 +65,11 @@ export function parseC1Reference(md: string): C1Reference {
   return { title: title || 'C1 Referansı', introMd: clean(intro), sections };
 }
 
+/** Dokümanın uygulama sahibi / yapay zekâ için yazılmış bölümleri (kullanım kılavuzu, üretim şablonları) öğrenciye gösterilmez. */
+export function isAuthorOnlySection(title: string): boolean {
+  return /yapay\s+zek[aâ]\s+[iİı][çÇc][iİı]n/i.test(title);
+}
+
 // ── Tek seferlik yükleme + önbellek ───────────────────────────────────
 let _cache: C1Reference | null = null;
 let _pending: Promise<C1Reference> | null = null;

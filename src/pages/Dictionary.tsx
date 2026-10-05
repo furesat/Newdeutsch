@@ -176,7 +176,7 @@ export default function Dictionary() {
                   type="button"
                   aria-label={fav ? t('song.favRemove') : t('song.favAdd')}
                   onClick={() => saveWord(d, fav)}
-                  className={cn('p-1', fav ? 'text-warn' : 'text-muted')}
+                  className={cn('-m-1.5 p-2.5', fav ? 'text-warn' : 'text-muted')}
                 >
                   <Star size={18} fill={fav ? 'currentColor' : 'none'} />
                 </button>

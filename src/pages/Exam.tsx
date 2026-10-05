@@ -104,7 +104,13 @@ function ClassicExam() {
               </div>
               <div className="flex-1">
                 <p className="font-bold">
-                  {s.title} <span className="text-sm font-normal text-muted">· {s.titleDe}</span>
+                  {lang === 'tr' ? (
+                    <>
+                      {s.title} <span className="text-sm font-normal text-muted">· {s.titleDe}</span>
+                    </>
+                  ) : (
+                    <span lang="de">{s.titleDe}</span>
+                  )}
                 </p>
                 <p className="text-xs text-muted">{t('exam.tasks', { n: s.items.length })}</p>
               </div>
@@ -156,7 +162,7 @@ function ClassicExam() {
         </Link>
         <div className="flex-1">
           <p className="text-xs font-semibold uppercase tracking-wide text-info">
-            {step.section.title} · {step.section.titleDe}
+            {lang === 'tr' ? `${step.section.title} · ${step.section.titleDe}` : step.section.titleDe}
           </p>
           <p className="text-xs text-muted">{tx('exam.taskN', { a: step.indexInSection + 1, b: step.sectionSize })}</p>
         </div>

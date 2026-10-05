@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { BackLink } from '@/components/ui/BackLink';
 
 import { ArrowLeft, Search, ChevronDown, BookText } from 'lucide-react';
-import { useC1Reference } from '@/content/c1reference';
+import { isAuthorOnlySection, useC1Reference } from '@/content/c1reference';
 import { C1Markdown } from '@/components/ui/C1Markdown';
 import { Card, Skeleton, EmptyState } from '@/components/ui/primitives';
 import { normalizeLoose } from '@/lib/answer';
@@ -15,7 +15,7 @@ export default function C1Reference() {
   const [q, setQ] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
 
-  const sections = reference?.sections ?? [];
+  const sections = useMemo(() => (reference?.sections ?? []).filter((s) => !isAuthorOnlySection(s.title)), [reference]);
 
   const filtered = useMemo(() => {
     const nq = normalizeLoose(q);

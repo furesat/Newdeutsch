@@ -208,6 +208,7 @@ function MCItem({ item, onDone }: { item: Extract<Exercise, { kind: 'mc' }>; onD
                   key={i}
                   type="button"
                   disabled={submitted}
+                  aria-pressed={chosen}
                   onClick={() => setSel(i)}
                   className={cn(
                     'flex items-center justify-between rounded-xl border px-4 py-3 text-left font-medium transition-colors',
@@ -256,6 +257,7 @@ function TFItem({ item, onDone }: { item: Extract<Exercise, { kind: 'tf' }>; onD
                 key={String(val)}
                 type="button"
                 disabled={submitted}
+                aria-pressed={sel === val}
                 onClick={() => setSel(val)}
                 className={cn(
                   'rounded-xl border px-4 py-3 font-semibold transition-colors',
@@ -369,6 +371,7 @@ function MatchItem({ item, onDone }: { item: Extract<Exercise, { kind: 'match' }
                     key={p.left}
                     type="button"
                     disabled={submitted}
+                    aria-pressed={selLeft === p.left}
                     onClick={() => setSelLeft(p.left)}
                     className={cn(
                       'flex w-full items-center justify-between gap-1 rounded-xl border px-3 py-2.5 text-left text-sm font-medium transition-colors',

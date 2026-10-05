@@ -131,7 +131,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
                 type="button"
                 aria-label={fav ? tt('song.favRemove') : tt('song.favAdd')}
                 onClick={() => saveWord(it.de, fav)}
-                className={cn('p-1 transition-colors', fav ? 'text-warn' : 'text-muted hover:text-warn')}
+                className={cn('-m-1.5 p-2.5 transition-colors', fav ? 'text-warn' : 'text-muted hover:text-warn')}
               >
                 <Star size={18} fill={fav ? 'currentColor' : 'none'} />
               </button>
