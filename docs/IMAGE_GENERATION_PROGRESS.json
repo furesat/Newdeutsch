@@ -6,12 +6,12 @@
     "section": 1,
     "rows": [
       1,
-      60
+      70
     ]
   },
   "next": {
     "section": 1,
-    "row": 61
+    "row": 71
   },
   "assets": [
     {
@@ -821,6 +821,196 @@
       "width": 1024,
       "height": 1024,
       "sha": "ca7c68f0978f102460ddffe6163c3628756370ff"
+    },
+    {
+      "number": 61,
+      "path": "vocab/lampe.png",
+      "de": "die Lampe",
+      "tr": "lamba",
+      "subject": "a lamp",
+      "sha": "301bc3ea6fc668204d0f529179a5dfc9c874ad08",
+      "bytes": 1496287,
+      "width": 1024,
+      "height": 1024,
+      "promptSpecification": {
+        "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+        "photographyPrompt": "docs/IMAGE_PHOTOGRAPHY_PROMPT.md (verbatim master and negative)",
+        "lens": "A",
+        "exposure": "F",
+        "composition": "Square, subject centred in middle 60%, no people, text, alcohol, logos. Text-free packaging; black TV screen; banking ATM; postal parcels; red pharmacy emblem; red medical cross; red cinema seating.",
+        "corrections": null
+      }
+    },
+    {
+      "number": 62,
+      "path": "vocab/fernseher.png",
+      "de": "der Fernseher",
+      "tr": "televizyon",
+      "subject": "a television with black screen",
+      "sha": "294352c91e6c1c4b015e16b8e6807101811691d0",
+      "bytes": 1190325,
+      "width": 1024,
+      "height": 1024,
+      "promptSpecification": {
+        "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+        "photographyPrompt": "docs/IMAGE_PHOTOGRAPHY_PROMPT.md (verbatim master and negative)",
+        "lens": "A",
+        "exposure": "F",
+        "composition": "Square, subject centred in middle 60%, no people, text, alcohol, logos. Text-free packaging; black TV screen; banking ATM; postal parcels; red pharmacy emblem; red medical cross; red cinema seating.",
+        "corrections": "Removed device/packaging/vehicle writing and branding with built-in imagegen."
+      }
+    },
+    {
+      "number": 63,
+      "path": "vocab/kuehlschrank.png",
+      "de": "der Kühlschrank",
+      "tr": "buzdolabı",
+      "subject": "a fridge",
+      "sha": "cf867bf5417a507a568d1b6285030ca2a5dc9cc5",
+      "bytes": 1191725,
+      "width": 1024,
+      "height": 1024,
+      "promptSpecification": {
+        "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+        "photographyPrompt": "docs/IMAGE_PHOTOGRAPHY_PROMPT.md (verbatim master and negative)",
+        "lens": "A",
+        "exposure": "F",
+        "composition": "Square, subject centred in middle 60%, no people, text, alcohol, logos. Text-free packaging; black TV screen; banking ATM; postal parcels; red pharmacy emblem; red medical cross; red cinema seating.",
+        "corrections": null
+      }
+    },
+    {
+      "number": 64,
+      "path": "vocab/bank.png",
+      "de": "die Bank",
+      "tr": "banka",
+      "subject": "a bank building entrance (financial bank, NOT a bench)",
+      "sha": "f97ed375469f74c7374280f550ce28d094706268",
+      "bytes": 1835366,
+      "width": 1024,
+      "height": 1024,
+      "promptSpecification": {
+        "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+        "photographyPrompt": "docs/IMAGE_PHOTOGRAPHY_PROMPT.md (verbatim master and negative)",
+        "lens": "F",
+        "exposure": "G",
+        "composition": "Square, subject centred in middle 60%, no people, text, alcohol, logos. Text-free packaging; black TV screen; banking ATM; postal parcels; red pharmacy emblem; red medical cross; red cinema seating.",
+        "corrections": null
+      }
+    },
+    {
+      "number": 65,
+      "path": "vocab/post.png",
+      "de": "die Post",
+      "tr": "postane",
+      "subject": "a post office counter with parcels (no logos)",
+      "sha": "3da79f17de2ba2f3f95dc1293f3dae19e58ce112",
+      "bytes": 1433302,
+      "width": 1024,
+      "height": 1024,
+      "promptSpecification": {
+        "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+        "photographyPrompt": "docs/IMAGE_PHOTOGRAPHY_PROMPT.md (verbatim master and negative)",
+        "lens": "F",
+        "exposure": "H",
+        "composition": "Square, subject centred in middle 60%, no people, text, alcohol, logos. Text-free packaging; black TV screen; banking ATM; postal parcels; red pharmacy emblem; red medical cross; red cinema seating.",
+        "corrections": null
+      }
+    },
+    {
+      "number": 66,
+      "path": "vocab/apotheke.png",
+      "de": "die Apotheke",
+      "tr": "eczane",
+      "subject": "a pharmacy with a red A pharmacy symbol shape only",
+      "sha": "c1daa125e23e3ce55d5a3d32f78ca3f1d7a9912c",
+      "bytes": 1432203,
+      "width": 1024,
+      "height": 1024,
+      "promptSpecification": {
+        "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+        "photographyPrompt": "docs/IMAGE_PHOTOGRAPHY_PROMPT.md (verbatim master and negative)",
+        "lens": "F",
+        "exposure": "H",
+        "composition": "Square, subject centred in middle 60%, no people, text, alcohol, logos. Text-free packaging; black TV screen; banking ATM; postal parcels; red pharmacy emblem; red medical cross; red cinema seating.",
+        "corrections": "Removed device/packaging/vehicle writing and branding with built-in imagegen."
+      }
+    },
+    {
+      "number": 67,
+      "path": "vocab/krankenhaus.png",
+      "de": "das Krankenhaus",
+      "tr": "hastane",
+      "subject": "a hospital building",
+      "sha": "f30625030cb2f5bf5f32321d8b63ca77039a18ac",
+      "bytes": 1467225,
+      "width": 1024,
+      "height": 1024,
+      "promptSpecification": {
+        "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+        "photographyPrompt": "docs/IMAGE_PHOTOGRAPHY_PROMPT.md (verbatim master and negative)",
+        "lens": "F",
+        "exposure": "G",
+        "composition": "Square, subject centred in middle 60%, no people, text, alcohol, logos. Text-free packaging; black TV screen; banking ATM; postal parcels; red pharmacy emblem; red medical cross; red cinema seating.",
+        "corrections": "Removed device/packaging/vehicle writing and branding with built-in imagegen."
+      }
+    },
+    {
+      "number": 68,
+      "path": "vocab/restaurant.png",
+      "de": "das Restaurant",
+      "tr": "restoran",
+      "subject": "a restaurant dining room",
+      "sha": "23c96acd16d17e45c9768457460c0454ad24e43a",
+      "bytes": 1515718,
+      "width": 1024,
+      "height": 1024,
+      "promptSpecification": {
+        "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+        "photographyPrompt": "docs/IMAGE_PHOTOGRAPHY_PROMPT.md (verbatim master and negative)",
+        "lens": "F",
+        "exposure": "H",
+        "composition": "Square, subject centred in middle 60%, no people, text, alcohol, logos. Text-free packaging; black TV screen; banking ATM; postal parcels; red pharmacy emblem; red medical cross; red cinema seating.",
+        "corrections": null
+      }
+    },
+    {
+      "number": 69,
+      "path": "vocab/kino.png",
+      "de": "das Kino",
+      "tr": "sinema",
+      "subject": "a cinema auditorium with red seats",
+      "sha": "bf613e496946268e507b4aea3ed1a54339899b6d",
+      "bytes": 1153734,
+      "width": 1024,
+      "height": 1024,
+      "promptSpecification": {
+        "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+        "photographyPrompt": "docs/IMAGE_PHOTOGRAPHY_PROMPT.md (verbatim master and negative)",
+        "lens": "F",
+        "exposure": "H",
+        "composition": "Square, subject centred in middle 60%, no people, text, alcohol, logos. Text-free packaging; black TV screen; banking ATM; postal parcels; red pharmacy emblem; red medical cross; red cinema seating.",
+        "corrections": null
+      }
+    },
+    {
+      "number": 70,
+      "path": "vocab/museum.png",
+      "de": "das Museum",
+      "tr": "müze",
+      "subject": "a museum hall with paintings",
+      "sha": "e1dd3b19e738e55e6848dfd6cd0d115fce3941c5",
+      "bytes": 1432738,
+      "width": 1024,
+      "height": 1024,
+      "promptSpecification": {
+        "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+        "photographyPrompt": "docs/IMAGE_PHOTOGRAPHY_PROMPT.md (verbatim master and negative)",
+        "lens": "F",
+        "exposure": "H",
+        "composition": "Square, subject centred in middle 60%, no people, text, alcohol, logos. Text-free packaging; black TV screen; banking ATM; postal parcels; red pharmacy emblem; red medical cross; red cinema seating.",
+        "corrections": null
+      }
     }
   ],
   "referenceBatches": [

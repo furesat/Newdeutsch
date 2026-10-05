@@ -2144,3 +2144,7 @@ Never finish without checking and reporting:
 ## 2026-10-05: vocabulary image production 1–60
 
 Rows 51–60 generated with built-in image_gen and exact Leica prompt blocks. PNG 1024×1024 and blob hashes verified. Identity references remain outside public; named people centred. Images only, no runtime changes. SEO/sitemap/robots inspected, no route change. Build/lint/tests skipped: no code changed. Resume row 61; import new cards via existing scripts/import-vocab-images.mjs before runtime use.
+
+## 2026-10-05: vocabulary images 61–70
+
+Built-in imagegen with Leica master and scene lens/exposure settings; 1024×1024 PNG; visual and blob hash checks passed. Previous image PR #107 merged as user instructed. Next row 71. No runtime changes; SEO/sitemap unchanged. Build/tests/lint skipped for asset-only task. Runtime importer still needed for newly produced PNGs.
