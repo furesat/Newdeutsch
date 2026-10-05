@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Star, AlertTriangle, RotateCcw, Target, Mic, MessageSquareQuote, MessagesSquare, BookOpen, Layers } from 'lucide-react';
+import { Star, AlertTriangle, RotateCcw, Target, MessageSquareQuote, MessagesSquare, BookOpen, Layers } from 'lucide-react';
 import type {
   VocabBlock,
   GrammarBlock,
@@ -16,15 +16,21 @@ import { SpeakButton } from '@/components/ui/SpeakButton';
 import { MarkdownLite } from '@/components/ui/MarkdownLite';
 import { Card, Chip } from '@/components/ui/primitives';
 import { articleColor, cn } from '@/lib/utils';
-import { listenOnce, recognitionSupported } from '@/lib/tts';
-import { scorePronunciation, type PronResult } from '@/lib/pronunciation';
+import { recognitionSupported } from '@/lib/tts';
+import { azurePronunciationSupported } from '@/lib/azurePronunciation';
+import {
+  PronunciationFeedback,
+  PronunciationMicButton,
+  PronunciationPractice,
+  usePronunciationPractice,
+} from '@/components/ui/PronunciationPractice';
 import { useStore } from '@/store/useStore';
 import { cardFromVocabItem } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { TappableText } from '@/components/ui/TappableText';
 import { safeVocabularyId } from '@/lib/vocabulary';
-import { formatPct, getLang, translate, type MessageKey } from '@/i18n';
+import { getLang, translate, type MessageKey } from '@/i18n';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 /** Başlık başındaki dekoratif emoji (🟦, 🟩 …) yerine tasarımın renk çubuğu kullanılır. */
@@ -92,7 +98,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
           return (
             <Card
               key={it.de}
-              className="flex items-center gap-3 p-3"
+              className="flex flex-wrap items-center gap-3 p-3"
               onContextMenu={(e) => {
                 e.preventDefault();
                 cancelLongPress();
@@ -135,6 +141,13 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
               >
                 <Star size={18} fill={fav ? 'currentColor' : 'none'} />
               </button>
+              <PronunciationPractice
+                text={it.example?.de ?? it.de}
+                className="contents"
+                buttonClassName="h-9 w-9"
+                feedbackClassName="ml-9 basis-full"
+                size={18}
+              />
             </Card>
           );
         })}
@@ -187,12 +200,19 @@ export function GrammarBlockView({ block, source }: { block: GrammarBlock; sourc
       {block.examples.length > 0 && (
         <Card className="space-y-2 bg-surface-2">
           {block.examples.map((ex, i) => (
-            <div key={i} className="flex items-start gap-2">
+            <div key={i} className="flex flex-wrap items-start gap-2">
               <SpeakButton text={ex.de} size={16} />
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="font-medium"><TappableText text={ex.de} source={source} /></div>
                 <TranslationText>{ex.tr}</TranslationText>
               </div>
+              <PronunciationPractice
+                text={ex.de}
+                className="contents"
+                buttonClassName="h-8 w-8"
+                feedbackClassName="ml-8 basis-full"
+                size={16}
+              />
             </div>
           ))}
         </Card>
@@ -251,6 +271,12 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
                 </div>
                 <div lang="de" className="font-medium"><TappableText text={l.de} source={source} /></div>
                 <TranslationText>{l.tr}</TranslationText>
+                <PronunciationPractice
+                  text={l.de}
+                  buttonClassName="mt-1 h-8 w-8"
+                  feedbackClassName="mt-1"
+                  size={16}
+                />
               </div>
             </li>
           );
@@ -272,6 +298,14 @@ export function ReadingBlockView({ block, source }: { block: ReadingBlock; sourc
           <p className="font-medium leading-relaxed"><TappableText text={block.textDe} source={source} /></p>
         </div>
         {block.textTr && <TranslationText>{block.textTr}</TranslationText>}
+        {block.textDe.length <= 180 && (
+          <PronunciationPractice
+            text={block.textDe}
+            buttonClassName="mt-1 h-8 w-8"
+            feedbackClassName="mt-1"
+            size={16}
+          />
+        )}
       </Card>
       <div className="space-y-2">
         {block.questions.map((q, i) => (
@@ -321,10 +355,17 @@ export function FlashcardBlockView({ block }: { block: FlashcardBlock }) {
 function FlipCard({ front, back }: { front: string; back: string }) {
   const [flipped, setFlipped] = useState(false);
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       onClick={() => setFlipped((f) => !f)}
-      className="relative h-24 w-full text-left [perspective:1000px]"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setFlipped((f) => !f);
+        }
+      }}
+      className="relative h-28 w-full cursor-pointer text-left [perspective:1000px]"
       aria-label={`Kart: ${front}`}
     >
       <motion.div
@@ -336,12 +377,19 @@ function FlipCard({ front, back }: { front: string; back: string }) {
           <span className="font-semibold">{front}</span>
           <RotateCcw size={16} className="text-muted" />
         </div>
-        <div className="absolute inset-0 flex items-center gap-2 rounded-2xl border border-primary/40 bg-primary-soft p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+        <div className="absolute inset-0 flex flex-wrap items-center gap-2 rounded-2xl border border-primary/40 bg-primary-soft p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <SpeakButton text={back.replace(/\[.*?\]/g, '')} size={16} />
-          <span className="font-medium">{back}</span>
+          <span className="min-w-0 flex-1 font-medium">{back}</span>
+          <PronunciationPractice
+            text={back}
+            className="contents"
+            buttonClassName="h-8 w-8"
+            feedbackClassName="basis-full"
+            size={16}
+          />
         </div>
       </motion.div>
-    </button>
+    </div>
   );
 }
 
@@ -357,7 +405,7 @@ export function TaskBlockView({ block }: { block: TaskBlock }) {
 }
 
 export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
-  const supported = recognitionSupported();
+  const supported = recognitionSupported() || azurePronunciationSupported();
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold text-teal">
@@ -386,113 +434,19 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
   );
 }
 
-/** Küçük dolan halka (0–100), puan rengini taşır. */
-function ScoreRing({ value }: { value: number }) {
-  const r = 8;
-  const c = 2 * Math.PI * r;
-  const [shown, setShown] = useState(0);
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setShown(value));
-    return () => cancelAnimationFrame(id);
-  }, [value]);
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden className="-rotate-90">
-      <circle cx="10" cy="10" r={r} fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="3" />
-      <circle
-        cx="10"
-        cy="10"
-        r={r}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeDasharray={c}
-        strokeDashoffset={c * (1 - shown / 100)}
-        style={{ transition: 'stroke-dashoffset 900ms cubic-bezier(.25,.1,.25,1)' }}
-      />
-    </svg>
-  );
-}
-
 function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; supported: boolean }) {
-  const accent = useStore((s) => s.settings.ttsAccent);
-  const [listening, setListening] = useState(false);
-  const [result, setResult] = useState<PronResult | null>(null);
-  const stopRecRef = useRef<(() => void) | null>(null);
-
-  // Tanımayı bileşen kalkınca / ders değişince durdur.
-  useEffect(() => () => stopRecRef.current?.(), []);
-
-  function practice() {
-    if (listening) return;
-    stopRecRef.current?.();
-    setResult(null);
-    setListening(true);
-    stopRecRef.current = listenOnce(
-      (said) => {
-        setResult(scorePronunciation(said, de));
-        setListening(false);
-        stopRecRef.current = null;
-      },
-      () => {
-        setListening(false);
-        stopRecRef.current = null;
-      },
-      accent,
-    );
-  }
-
-  const score = result?.score ?? null;
+  const state = usePronunciationPractice(de);
   return (
     <div className="rounded-xl bg-surface p-2.5">
       <div className="flex items-start gap-2">
         <SpeakButton text={de} size={16} />
         <span className="min-w-0 flex-1">
-          <span className="font-medium">
-            {result ? (
-              result.words.map((w, i) => (
-                <span
-                  key={i}
-                  className={cn(
-                    w.matched ? 'text-text' : 'text-danger underline decoration-wavy underline-offset-2',
-                  )}
-                >
-                  {w.word}
-                  {i < result.words.length - 1 ? ' ' : ''}
-                </span>
-              ))
-            ) : (
-              de
-            )}
-          </span>
+          <span className="font-medium">{de}</span>
           {tr && <span className="block text-sm text-muted">{tr}</span>}
         </span>
-        {supported && (
-          <button
-            type="button"
-            aria-label={listening ? tt('blk.listening') : tt('song.sayScore')}
-            onClick={practice}
-            className={cn('mt-0.5 shrink-0 p-1', listening ? 'animate-pulse text-danger' : 'text-muted hover:text-teal')}
-          >
-            <Mic size={16} />
-          </button>
-        )}
+        {supported && <PronunciationMicButton state={state} />}
       </div>
-      {score !== null && (
-        <div className="ml-8 mt-1.5 space-y-1">
-          <span
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-full py-0.5 pl-0.5 pr-2.5 text-xs font-bold',
-              score >= 80 ? 'bg-success/15 text-success' : score >= 50 ? 'bg-warn/15 text-warn' : 'bg-danger/15 text-danger',
-            )}
-          >
-            <ScoreRing value={score} /> {tt('song.pron', { p: formatPct(score, getLang()) })} · {score >= 80 ? tt('blk.great') : score >= 50 ? tt('blk.good') : tt('blk.again')}
-          </span>
-          {score < 100 && result && result.words.some((w) => !w.matched) && (
-            <p className="text-xs text-muted">{tt('blk.redWords')}</p>
-          )}
-        </div>
-      )}
+      <PronunciationFeedback state={state} className="ml-8 mt-2" />
     </div>
   );
 }

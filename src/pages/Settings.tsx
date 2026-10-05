@@ -8,6 +8,7 @@ import { ACCENT_LIST } from '@/lib/theme';
 import { useStore } from '@/store/useStore';
 import { Card, Button } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { SectionLandmarks } from '@/components/ui/SectionLandmarks';
 import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/lib/db';
 import { leaveGuest, signOut, useAuth } from '@/lib/auth';
 import { useGoBack } from '@/lib/navHistory';
@@ -111,7 +112,10 @@ export default function Settings() {
       <button onClick={() => goBack()} className="-my-2 mb-1 flex items-center gap-1 py-2 text-sm font-semibold text-muted">
         <ChevronLeft size={18} /> {t('set.back')}
       </button>
-      <h1 className="mb-4 text-2xl font-extrabold">{t('more.settings')}</h1>
+      <h1 className="text-2xl font-extrabold">{t('more.settings')}</h1>
+      <div className="mb-4 mt-2 flex justify-center">
+        <SectionLandmarks pathname="/settings" className="h-[54px] opacity-70" />
+      </div>
 
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('settings.language')}</h2>
       <Card className="mb-4 space-y-2">

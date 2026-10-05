@@ -555,15 +555,92 @@ html:not(.dark) .landmark-glow {
 @keyframes landmark-draw {
   to { stroke-dashoffset: 0; }
 }
-html.cam .landmark :is(path, rect, circle) {
+html.cam .landmark :is(path, rect, circle):not(.landmark-hitbox):not(.landmark-effect) {
   stroke-dasharray: 420;
   stroke-dashoffset: 420;
   animation: landmark-draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards;
 }
 @media (prefers-reduced-motion: reduce) {
-  html.cam .landmark :is(path, rect, circle) { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+  html.cam .landmark :is(path, rect, circle):not(.landmark-hitbox):not(.landmark-effect) { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
 }
-html.cam.reduce-motion .landmark :is(path, rect, circle) { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+html.cam.reduce-motion .landmark :is(path, rect, circle):not(.landmark-hitbox):not(.landmark-effect) { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+
+
+/* Ana sayfa DACH mikro etkileşimleri: Berlin ışığı, Wien dönüşü, Zermatt karı. */
+.landmark-interactive .landmark-tap-target {
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+.landmark-interactive .landmark-tap-target:focus-visible {
+  filter: drop-shadow(0 0 5px rgba(242, 120, 154, 0.45)) drop-shadow(0 0 9px rgba(124, 156, 242, 0.35));
+}
+.landmark-hitbox {
+  pointer-events: all;
+}
+.landmark-gate-sweep {
+  opacity: 0;
+  stroke-width: 4.5;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes landmark-gate-glow-a {
+  0% { opacity: 0; transform: scale(0.98); }
+  32% { opacity: 0.95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.035); }
+}
+@keyframes landmark-gate-glow-b {
+  0% { opacity: 0; transform: scale(0.98); }
+  32% { opacity: 0.95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.035); }
+}
+.landmark-gate-sweep.dach-gate-a { animation: landmark-gate-glow-a 900ms ease-out; }
+.landmark-gate-sweep.dach-gate-b { animation: landmark-gate-glow-b 900ms ease-out; }
+
+.landmark-wheel-motion {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes landmark-wheel-spin-a { to { transform: rotate(360deg); } }
+@keyframes landmark-wheel-spin-b { to { transform: rotate(360deg); } }
+.landmark-wheel-motion.dach-wheel-a { animation: landmark-wheel-spin-a 1050ms cubic-bezier(0.2, 0.75, 0.2, 1); }
+.landmark-wheel-motion.dach-wheel-b { animation: landmark-wheel-spin-b 1050ms cubic-bezier(0.2, 0.75, 0.2, 1); }
+
+.landmark-snowflake {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes landmark-snow-fall-a {
+  0% { opacity: 0; transform: translateY(-7px); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: translateY(24px); }
+}
+@keyframes landmark-snow-fall-b {
+  0% { opacity: 0; transform: translateY(-7px); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: translateY(24px); }
+}
+.dach-snow-a .landmark-snowflake { animation: landmark-snow-fall-a 1100ms ease-in; }
+.dach-snow-b .landmark-snowflake { animation: landmark-snow-fall-b 1100ms ease-in; }
+.landmark-snowflake:nth-child(2) { animation-delay: 70ms; }
+.landmark-snowflake:nth-child(3) { animation-delay: 140ms; }
+.landmark-snowflake:nth-child(4) { animation-delay: 210ms; }
+.landmark-snowflake:nth-child(5) { animation-delay: 280ms; }
+.landmark-snowflake:nth-child(6) { animation-delay: 350ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .landmark-gate-sweep,
+  .landmark-wheel-motion,
+  .landmark-snowflake {
+    animation: none !important;
+  }
+}
+html.cam.reduce-motion .landmark-gate-sweep,
+html.cam.reduce-motion .landmark-wheel-motion,
+html.cam.reduce-motion .landmark-snowflake {
+  animation: none !important;
+}
 
 /* ── Sahne görselleri + yumuşak akşam gradyanı (Cam ana sayfa, alt çubuk) ── */
 .scene {
@@ -1039,3 +1116,261 @@ html.cam.cam-calm.dark .btn-secondary { background-color: #232535; border-color:
 /* Berrak Cam: açık zeminde ikincil yazı okunur kalsın; cam biraz daha koyu tonlu (kontrast). */
 html.cam.cam-clear.dark { --muted: 240 232 248; }
 html.cam.cam-clear.dark :is(.glass, .card) { background-color: rgba(30, 18, 60, 0.22); }
+
+
+/* Bölüm başlıkları altındaki DACH/Avrupa çizgi ikonları. Her ikon dokununca kendi mikro hareketini oynatır. */
+.section-landmarks {
+  overflow: visible;
+}
+.section-landmark-hit {
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+.section-landmark-hit:focus-visible .section-landmark-art {
+  filter: drop-shadow(0 0 5px rgba(242, 120, 154, 0.45)) drop-shadow(0 0 9px rgba(124, 156, 242, 0.35));
+}
+.section-landmark-hitbox {
+  pointer-events: all;
+}
+.section-landmark-art {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity, filter;
+}
+
+/* Anlam-temelli mikro etkileşimler: hareket ikonun kendisinden gelir. */
+.section-landmark-base,
+.section-landmark-effect {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.section-landmark-effect {
+  opacity: 0;
+  pointer-events: none;
+}
+.section-landmark-art.section-idle .section-landmark-base {
+  animation: section-idle-breathe 720ms ease-out;
+}
+@keyframes section-idle-breathe {
+  45% { opacity: .86; filter: drop-shadow(0 0 4px rgba(179, 132, 240, .28)); }
+}
+
+/* Mimari: pencere ışıkları ve zarif sinyal/parıltı. */
+@keyframes section-window-lights {
+  0%, 100% { opacity: 0; }
+  24% { opacity: .25; }
+  48% { opacity: .95; }
+  74% { opacity: .45; }
+}
+.section-action-cathedralLights.section-pulse .effect-windows,
+.section-action-frauenkircheLights.section-pulse .effect-windows,
+.section-action-operaLights.section-pulse .effect-windows,
+.section-action-fortressSignal.section-pulse .effect-windows,
+.section-action-castleFlag.section-pulse .effect-windows {
+  animation: section-window-lights 920ms ease-out;
+  stroke-width: 3.2;
+}
+@keyframes section-signal {
+  0% { opacity: 0; transform: scale(.78); }
+  35% { opacity: .85; }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+.section-action-fortressSignal.section-pulse .effect-signal {
+  animation: section-signal 900ms ease-out;
+}
+@keyframes section-roof-sweep {
+  0% { opacity: 0; stroke-dasharray: 16 100; stroke-dashoffset: 70; }
+  35% { opacity: .95; }
+  100% { opacity: 0; stroke-dasharray: 16 100; stroke-dashoffset: -30; }
+}
+.section-action-concertHallLights.section-pulse .effect-hall-lights {
+  animation: section-window-lights 940ms ease-out;
+  stroke-width: 2.8;
+}
+.section-action-concertHallLights.section-pulse .effect-roof-sweep {
+  animation: section-roof-sweep 980ms ease-out;
+  stroke-width: 3;
+}
+
+/* Kitap: sayfa açılma hissi. */
+@keyframes section-page-flip {
+  0% { opacity: 0; transform: scaleX(.25) rotateY(55deg); }
+  35% { opacity: .9; transform: scaleX(1) rotateY(0); }
+  100% { opacity: 0; transform: scaleX(.9) rotateY(-28deg); }
+}
+.section-action-bookFlip.section-pulse .effect-page {
+  animation: section-page-flip 820ms ease-in-out;
+  transform-origin: 55px 25px;
+}
+
+/* TV kulesi: anten sinyali. */
+@keyframes section-beacon {
+  0% { opacity: 0; transform: scale(.55); }
+  32% { opacity: .85; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+.section-action-towerBeacon.section-pulse .effect-beacon-1 { animation: section-beacon 760ms ease-out; }
+.section-action-towerBeacon.section-pulse .effect-beacon-2 { animation: section-beacon 760ms ease-out 110ms; }
+
+/* Saat: tam tur yerine mekanik tik. */
+.effect-clock-minute,
+.effect-clock-hour {
+  transform-origin: 55px 31px;
+  transform-box: view-box;
+}
+@keyframes section-clock-minute { 35% { opacity: 1; transform: rotate(38deg); } 70% { opacity: 1; transform: rotate(31deg); } }
+@keyframes section-clock-hour { 35% { opacity: .8; transform: rotate(9deg); } 70% { opacity: .8; transform: rotate(6deg); } }
+.section-action-clockTick.section-pulse .effect-clock-minute { animation: section-clock-minute 820ms cubic-bezier(.2,.8,.2,1); opacity: 0; }
+.section-action-clockTick.section-pulse .effect-clock-hour { animation: section-clock-hour 820ms cubic-bezier(.2,.8,.2,1); opacity: 0; }
+
+/* Kartlar: masada karıştırma. */
+@keyframes section-cards-shuffle {
+  0%,100% { transform: translateX(0) rotate(0); }
+  30% { transform: translateX(-5px) rotate(-3deg); }
+  58% { transform: translateX(6px) rotate(3deg); }
+}
+.section-action-cardsShuffle.section-pulse .section-landmark-base { animation: section-cards-shuffle 760ms ease-in-out; }
+.section-action-cardsShuffle.section-pulse .effect-card-glint { animation: section-window-lights 760ms ease-out; stroke-width: 3; }
+
+/* Kum saati: ince kum akışı. */
+@keyframes section-sand-stream {
+  0% { opacity: 0; stroke-dasharray: 1 18; stroke-dashoffset: 12; }
+  25%,75% { opacity: .9; }
+  100% { opacity: 0; stroke-dasharray: 1 18; stroke-dashoffset: -14; }
+}
+@keyframes section-sand-pile { 0%,20% { opacity: 0; transform: scaleY(.2); } 70% { opacity: .8; transform: scaleY(1); } 100% { opacity: 0; } }
+.section-action-hourglassSand.section-pulse .effect-sand-stream { animation: section-sand-stream 980ms linear; stroke-width: 2.8; }
+.section-action-hourglassSand.section-pulse .effect-sand-pile { animation: section-sand-pile 980ms ease-out; transform-origin: 55px 45px; }
+
+/* Mikrofon: ses dalgaları. */
+@keyframes section-mic-wave {
+  0% { opacity: 0; transform: scale(.82); }
+  28% { opacity: .9; }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+.section-action-micWave.section-pulse .effect-mic-wave-1,
+.section-action-micWave.section-pulse .effect-mic-wave-2 { animation: section-mic-wave 760ms ease-out; }
+.section-action-micWave.section-pulse .effect-mic-wave-3 { animation: section-mic-wave 900ms ease-out 90ms; }
+
+/* Kahve: üç ince buhar kıvrımı. */
+@keyframes section-steam {
+  0% { opacity: 0; transform: translateY(5px) scaleY(.75); }
+  30% { opacity: .8; }
+  100% { opacity: 0; transform: translateY(-7px) scaleY(1.08); }
+}
+.section-action-coffeeSteam.section-pulse .effect-steam { animation: section-steam 900ms ease-out; }
+.section-action-coffeeSteam.section-pulse .effect-steam-2 { animation-delay: 90ms; }
+.section-action-coffeeSteam.section-pulse .effect-steam-3 { animation-delay: 180ms; }
+
+/* Plak ve notalar. */
+@keyframes section-vinyl-spin { to { transform: rotate(360deg); } }
+@keyframes section-note-rise { 0% { opacity: 0; transform: translateY(4px); } 28% { opacity: .9; } 100% { opacity: 0; transform: translateY(-9px) rotate(5deg); } }
+.section-action-vinylSpin.section-pulse .section-landmark-base { animation: section-vinyl-spin 980ms cubic-bezier(.2,.75,.2,1); }
+.section-action-vinylSpin.section-pulse .effect-vinyl-note { animation: section-note-rise 900ms ease-out 120ms; }
+.section-action-notesFloat.section-pulse .section-landmark-base { animation: section-note-rise 900ms ease-out; }
+.section-action-notesFloat.section-pulse .effect-note-spark { animation: section-note-rise 900ms ease-out 130ms; }
+
+/* Kale bayrağı ve defne. */
+@keyframes section-flag-wave { 0%,100% { opacity: .2; transform: rotate(0); } 40% { opacity: 1; transform: rotate(7deg); } 70% { opacity: .8; transform: rotate(-4deg); } }
+.section-action-castleFlag.section-pulse .effect-castle-flag { animation: section-flag-wave 820ms ease-in-out; transform-origin: 56px 12px; }
+@keyframes section-laurel-sway { 30% { transform: rotate(-3deg) scale(1.02); } 65% { transform: rotate(3deg) scale(1.02); } }
+.section-action-laurelSway.section-pulse .section-landmark-base { animation: section-laurel-sway 820ms ease-in-out; }
+.section-action-laurelSway.section-pulse .effect-laurel-shine { animation: section-window-lights 820ms ease-out; stroke-width: 3; }
+
+/* Zirve: kısa kar yağışı. */
+@keyframes section-snow-fall { 0% { opacity: 0; transform: translateY(-5px); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(22px); } }
+.section-action-summitSnow.section-pulse .effect-snow { animation: section-snow-fall 980ms ease-in; }
+.section-action-summitSnow.section-pulse .effect-snow-2 { animation-delay: 70ms; }
+.section-action-summitSnow.section-pulse .effect-snow-3 { animation-delay: 140ms; }
+.section-action-summitSnow.section-pulse .effect-snow-4 { animation-delay: 210ms; }
+
+/* Tren: ileri yuvarlanma ve teker parıltısı. */
+@keyframes section-train-roll { 0%,100% { transform: translateX(0); } 45% { transform: translateX(7px); } }
+@keyframes section-wheel-turn { to { transform: rotate(360deg); } }
+.section-action-trainRoll.section-pulse .section-landmark-base { animation: section-train-roll 900ms cubic-bezier(.2,.75,.2,1); }
+.section-action-trainRoll.section-pulse .effect-wheel { opacity: .85; animation: section-wheel-turn 900ms linear; }
+.section-action-trainRoll.section-pulse .effect-wheel-left { transform-origin: 36px 43px; }
+.section-action-trainRoll.section-pulse .effect-wheel-right { transform-origin: 74px 43px; }
+.section-action-trainRoll.section-pulse .effect-train-glint { animation: section-roof-sweep 780ms ease-out; }
+
+/* Tünel: içerden geçen ışık. */
+@keyframes section-tunnel-sweep { 0% { opacity: 0; transform: translateX(-14px) scaleX(.5); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateX(18px) scaleX(1.25); } }
+.section-action-tunnelSweep.section-pulse .effect-tunnel-light { animation: section-tunnel-sweep 850ms ease-in-out; stroke-width: 4; }
+
+/* Pasaport: damga basılır. */
+@keyframes section-stamp { 0% { opacity: 0; transform: scale(1.7) rotate(-12deg); } 42% { opacity: .95; transform: scale(.92) rotate(-12deg); } 65% { transform: scale(1.04) rotate(-12deg); } 100% { opacity: 0; transform: scale(1) rotate(-12deg); } }
+.section-action-passportStamp.section-pulse .effect-passport-stamp,
+.section-action-passportStamp.section-pulse .effect-passport-check { animation: section-stamp 820ms ease-out; transform-origin: 58px 34px; }
+
+/* Pusula: ibre arar, sonra kuzeye oturur. */
+@keyframes section-compass-seek { 0% { opacity: 0; transform: rotate(-35deg); } 20% { opacity: 1; } 48% { transform: rotate(28deg); } 72% { transform: rotate(-9deg); } 100% { opacity: 0; transform: rotate(0); } }
+.section-action-compassNeedle.section-pulse .effect-compass-needle { animation: section-compass-seek 980ms cubic-bezier(.2,.8,.2,1); transform-origin: 55px 31px; }
+
+/* Bavul: kulp ve etiket ayrı hareket eder. */
+@keyframes section-handle-hop { 45% { opacity: 1; transform: translateY(-4px); } 100% { opacity: 0; } }
+@keyframes section-tag-swing { 0% { opacity: 0; transform: rotate(-12deg); } 30% { opacity: .9; } 65% { transform: rotate(10deg); } 100% { opacity: 0; transform: rotate(0); } }
+.section-action-suitcaseTag.section-pulse .effect-suitcase-handle { animation: section-handle-hop 720ms ease-out; }
+.section-action-suitcaseTag.section-pulse .effect-suitcase-tag { animation: section-tag-swing 820ms ease-in-out; transform-origin: 77px 27px; }
+
+/* Köprü: altta su akışı. */
+@keyframes section-water-flow { 0% { opacity: 0; transform: translateX(-8px); } 25% { opacity: .7; } 100% { opacity: 0; transform: translateX(9px); } }
+.section-action-bridgeWater.section-pulse .effect-water { animation: section-water-flow 980ms ease-in-out; }
+.section-action-bridgeWater.section-pulse .effect-water-2 { animation-delay: 120ms; }
+
+/* Gondol: kabin hat üzerinde kısa kayar. */
+@keyframes section-gondola-slide { 0% { opacity: 0; transform: translateX(-5px); } 25% { opacity: .9; } 70% { transform: translateX(6px); } 100% { opacity: 0; transform: translateX(2px); } }
+.section-action-gondolaSlide.section-pulse .effect-gondola-cabin { animation: section-gondola-slide 920ms ease-in-out; stroke-width: 2.8; }
+
+/* Keman: yay çekilir, teller ince titreşir. */
+@keyframes section-violin-bow { 0% { opacity: 0; transform: translate(-5px,5px); } 25% { opacity: .95; } 70% { opacity: .9; transform: translate(7px,-5px); } 100% { opacity: 0; transform: translate(3px,-2px); } }
+@keyframes section-string-vibrate { 0%,100% { opacity: 0; transform: translateX(0); } 35% { opacity: .7; transform: translateX(1.2px); } 60% { opacity: .7; transform: translateX(-1.2px); } }
+.section-action-violinBow.section-pulse .effect-violin-bow { animation: section-violin-bow 900ms ease-in-out; stroke-width: 2.8; }
+.section-action-violinBow.section-pulse .effect-violin-string { animation: section-string-vibrate 760ms linear 110ms; }
+
+/* Piyano: üç tuş ardışık basılır. */
+@keyframes section-piano-key { 0%,100% { opacity: 0; transform: translateY(0); } 24%,58% { opacity: .9; transform: translateY(4px); } }
+.section-action-pianoKeys.section-pulse .effect-piano-key { animation: section-piano-key 620ms ease-in-out; }
+.section-action-pianoKeys.section-pulse .effect-piano-key-2 { animation-delay: 100ms; }
+.section-action-pianoKeys.section-pulse .effect-piano-key-3 { animation-delay: 200ms; }
+
+html.cam .section-landmarks {
+  animation: section-landmarks-enter 520ms ease-out both;
+}
+@keyframes section-landmarks-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: .7; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-landmark-art,
+  .section-landmark-art *,
+  html.cam .section-landmarks { animation: none !important; }
+}
+html.cam.reduce-motion .section-landmark-art,
+html.cam.reduce-motion .section-landmark-art *,
+html.cam.reduce-motion .section-landmarks { animation: none !important; }
+
+
+/* İkinci tur: özel başlıklı/sekme tabanlı sayfalarda en altta sakin, footer-benzeri yeni simge seti. */
+.section-landmark-footer-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 10px 16px 4px;
+  margin-top: 10px;
+  opacity: .9;
+}
+.section-landmarks-footer {
+  max-width: 330px;
+}
+html.cam .section-landmark-footer-wrap {
+  animation: section-footer-enter 560ms ease-out both;
+}
+@keyframes section-footer-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: .9; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cam .section-landmark-footer-wrap { animation: none !important; }
+}
+html.cam.reduce-motion .section-landmark-footer-wrap { animation: none !important; }

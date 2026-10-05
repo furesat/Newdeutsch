@@ -7,6 +7,7 @@ import { C1Markdown } from '@/components/ui/C1Markdown';
 import { Card, Skeleton, EmptyState } from '@/components/ui/primitives';
 import { normalizeLoose } from '@/lib/answer';
 import { cn } from '@/lib/utils';
+import { SectionLandmarks } from '@/components/ui/SectionLandmarks';
 import { getLang, translate, type MessageKey } from '@/i18n';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
@@ -37,6 +38,9 @@ export default function C1Reference() {
         </div>
         <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">C1</span>
       </header>
+      <div className="-mt-1 mb-3 flex justify-center">
+        <SectionLandmarks pathname="/c1/reference" className="h-[54px] opacity-70" />
+      </div>
 
       <Card className="mb-4 bg-gradient-to-br from-primary/10 to-surface">
         <div className="flex items-center gap-2 font-bold"><BookText size={18} className="text-primary" /> {tt('c1.refBook')}</div>

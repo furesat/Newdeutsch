@@ -10,6 +10,7 @@ import { triggerSync } from '@/lib/sync';
 import { PageHeader } from '@/components/Layout';
 import { Button, EmptyState, ProgressBar, Skeleton } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { haptic } from '@/lib/haptics';
@@ -135,10 +136,17 @@ export default function Review() {
       <ProgressBar value={progress} className="mb-5" />
 
       <div className="flex flex-1 flex-col justify-center">
-        <button
-          type="button"
+        <div
+          role="button"
+          tabIndex={0}
           onClick={() => setFlipped((f) => !f)}
-          className="review-card relative mx-auto h-64 w-full max-w-sm [perspective:1200px]"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setFlipped((f) => !f);
+            }
+          }}
+          className="review-card relative mx-auto h-80 w-full max-w-sm cursor-pointer [perspective:1200px]"
           aria-label={t('review.flip')}
         >
           <motion.div
@@ -158,9 +166,15 @@ export default function Review() {
               <span className="text-2xl font-bold">{card.back}</span>
               {card.pron && <span className="text-sm text-muted">[{card.pron}]</span>}
               <SpeakButton text={card.back.replace(/\[.*?\]/g, '')} size={26} />
+              <PronunciationPractice
+                text={card.back}
+                buttonClassName="mx-auto h-11 w-11"
+                feedbackClassName="max-h-28 overflow-y-auto text-left"
+                size={21}
+              />
             </div>
           </motion.div>
-        </button>
+        </div>
       </div>
 
       <div className="pb-6 pt-5">

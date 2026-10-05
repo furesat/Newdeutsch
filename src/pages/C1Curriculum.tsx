@@ -9,6 +9,7 @@ import { SceneImage } from '@/components/ui/SceneImage';
 import { useCamUI } from '@/lib/camUI';
 import { c1Image } from '@/lib/scenes';
 import { cn } from '@/lib/utils';
+import { SectionLandmarks } from '@/components/ui/SectionLandmarks';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export default function C1Curriculum() {
@@ -28,6 +29,9 @@ export default function C1Curriculum() {
         </div>
         <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">C1</span>
       </header>
+      <div className="-mt-1 mb-3 flex justify-center">
+        <SectionLandmarks pathname="/c1" className="h-[54px] opacity-70" />
+      </div>
 
       <Card className="mb-3 bg-gradient-to-br from-primary/10 to-surface">
         <div className="flex items-center gap-2 font-bold"><BookText size={18} className="text-primary" /> {tt('c1.bank')}</div>

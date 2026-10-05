@@ -5,6 +5,7 @@ import { getDictionary, COURSE } from '@/content/course';
 import { PageHeader } from '@/components/Layout';
 import { Card, EmptyState } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { useStore } from '@/store/useStore';
 import { normalizeLoose } from '@/lib/answer';
 import { articleColor, cn } from '@/lib/utils';
@@ -146,7 +147,7 @@ export default function Dictionary() {
             return (
               <Card
                 key={d.de}
-                className="flex items-center gap-3 p-3"
+                className="flex flex-wrap items-center gap-3 p-3"
                 onContextMenu={(e) => {
                   e.preventDefault();
                   openWordMenu({ de: d.de, tr: d.tr, pron: d.pron, article: d.article, source: d.moduleTitle, example: d.example, level: d.level ?? 'A1', isFavorite: fav });
@@ -180,6 +181,13 @@ export default function Dictionary() {
                 >
                   <Star size={18} fill={fav ? 'currentColor' : 'none'} />
                 </button>
+                <PronunciationPractice
+                  text={d.example?.de ?? d.de}
+                  className="contents"
+                  buttonClassName="h-9 w-9"
+                  feedbackClassName="ml-9 basis-full"
+                  size={18}
+                />
               </Card>
             );
           })}

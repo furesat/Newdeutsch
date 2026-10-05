@@ -1,9 +1,9 @@
 import { useGoBack } from '@/lib/navHistory';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useT, type MessageKey } from '@/i18n';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { X, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
+import { X, ArrowLeft, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
 import { getLesson } from '@/content/course';
 import type { Block } from '@/types/content';
 import {
@@ -24,6 +24,7 @@ import { cardsFromLesson, vocabCountOfLesson } from '@/lib/cards';
 import { getLessonVocabularyItems } from '@/lib/lessonVocabulary';
 import { savedWordFromVocabularyItem, vocabularyKey, type VocabularyItem } from '@/lib/vocabulary';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { upsertCards } from '@/lib/db';
 import { Landmark } from '@/components/ui/Landmarks';
 import { CountUp, ProgressTrail } from '@/components/ui/LineArt';
@@ -72,16 +73,38 @@ export default function LessonPage() {
   const goBack = useGoBack();
   const found = useMemo(() => getLesson(id), [id]);
   const [step, setStep] = useState(0);
-  const [finished, setFinished] = useState(false);
+  const [finishedLessonId, setFinishedLessonId] = useState<string | null>(null);
   const [confirmExit, setConfirmExit] = useState(false);
   const { t } = useT();
 
+  const hydrated = useStore((s) => s.hydrated);
+  const resume = useStore((s) => s.progress.lessonResume?.[id]);
   const completeLesson = useStore((s) => s.completeLesson);
+  const setLessonStep = useStore((s) => s.setLessonStep);
+  const setLessonExerciseResume = useStore((s) => s.setLessonExerciseResume);
   const cam = useCamUI();
   const markActive = useStore((s) => s.markActiveToday);
   const lessonVocabulary = useMemo(() => (found ? getLessonVocabularyItems(found.module, found.lesson) : []), [found]);
+  const module = found?.module;
+  const lesson = found?.lesson;
+  const blocks = lesson?.blocks ?? [];
+  const total = blocks.length;
+  const lessonIndex = module && lesson ? module.lessons.findIndex((item) => item.id === lesson.id) : -1;
+  const nextLesson = module && lessonIndex >= 0 ? module.lessons[lessonIndex + 1] : undefined;
 
-  if (!found) {
+  const finished = finishedLessonId === id;
+
+  useEffect(() => {
+    setConfirmExit(false);
+  }, [id]);
+
+  useEffect(() => {
+    if (!hydrated || finished || !lesson) return;
+    const saved = resume?.step ?? 0;
+    setStep(Math.min(Math.max(0, saved), Math.max(0, total - 1)));
+  }, [hydrated, id, resume?.step, total, finished, lesson]);
+
+  if (!found || !module || !lesson) {
     return (
       <div className="p-4 pt-10">
         <EmptyState title={t('lesson.notFound')} desc={t('lesson.notFoundDesc')} action={<Link to="/curriculum" className="btn-primary btn-md">{t('mod.backCurr')}</Link>} />
@@ -89,24 +112,47 @@ export default function LessonPage() {
     );
   }
 
-  const { module, lesson } = found;
-  const blocks = lesson.blocks;
-  const total = blocks.length;
+  const activeLesson = lesson;
+  const activeModule = module;
+
+  function goToStep(nextStep: number) {
+    const safe = Math.min(Math.max(0, nextStep), Math.max(0, total - 1));
+    setStep(safe);
+    setLessonStep(activeLesson.id, safe);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   function finish() {
     markActive();
-    completeLesson(lesson.id, vocabCountOfLesson(lesson));
-    void upsertCards(cardsFromLesson(lesson, module.id));
-    setFinished(true);
+    completeLesson(activeLesson.id, vocabCountOfLesson(activeLesson));
+    void upsertCards(cardsFromLesson(activeLesson, activeModule.id));
+    setFinishedLessonId(activeLesson.id);
   }
 
   function next() {
     if (step + 1 >= total) finish();
-    else setStep((s) => s + 1);
+    else goToStep(step + 1);
+  }
+
+  // Serbest gezinme dersi tamamlanmış saymaz; yalnızca konumu kaydeder.
+  function browsePrev() {
+    goToStep(step - 1);
+  }
+
+  function browseNext() {
+    goToStep(step + 1);
   }
 
   if (finished) {
-    return <LessonSummary moduleId={module.id} lessonTitle={lesson.title} words={vocabCountOfLesson(lesson)} minutes={lesson.estMinutes} />;
+    return (
+      <LessonSummary
+        moduleId={activeModule.id}
+        lessonTitle={activeLesson.title}
+        words={vocabCountOfLesson(activeLesson)}
+        minutes={activeLesson.estMinutes}
+        nextLesson={nextLesson ? { id: nextLesson.id, title: nextLesson.title } : undefined}
+      />
+    );
   }
 
   const current = blocks[step];
@@ -136,7 +182,7 @@ export default function LessonPage() {
         <h1 className="sr-only">{lesson.title}</h1>
       </header>
 
-      <div className="grid flex-1 gap-4 px-4 py-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid flex-1 gap-4 px-4 py-5 pb-24 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <main className="min-w-0">
           <motion.div
             key={step}
@@ -159,18 +205,58 @@ export default function LessonPage() {
             {current.type === 'exercise' ? (
               <div className="space-y-4">
                 {current.title && <h3 className="flex items-center gap-2 text-lg font-bold"><PencilLine size={18} className="shrink-0 text-muted" aria-hidden /> {current.title}</h3>}
-                <MistakeSourceProvider value={{ source: 'lesson', ref: lesson.id, label: lesson.title }}>
-                  <ExercisePlayer items={current.items} onComplete={next} />
+                <MistakeSourceProvider value={{ source: 'lesson', ref: activeLesson.id, label: activeLesson.title }}>
+                  <ExercisePlayer
+                    key={`${activeLesson.id}:${step}`}
+                    items={current.items}
+                    initialResume={resume?.exercises?.[String(step)]}
+                    onResumeChange={(value) => setLessonExerciseResume(activeLesson.id, step, value)}
+                    onComplete={next}
+                  />
                 </MistakeSourceProvider>
               </div>
             ) : (
-              <BlockView block={current} moduleId={module.id} source={`${module.title} · Eğitim ifadeleri`} onContinue={next} />
+              <BlockView block={current} moduleId={activeModule.id} source={`${activeModule.title} · Eğitim ifadeleri`} onContinue={next} />
             )}
           </motion.div>
-          <LessonNotes lessonId={lesson.id} />
+          <LessonNotes lessonId={activeLesson.id} />
         </main>
         <LessonVocabularyPanel items={lessonVocabulary} />
       </div>
+
+      <nav
+        className="sticky bottom-0 z-20 border-t border-border bg-bg/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur"
+        aria-label={t('lesson.stepNav')}
+      >
+        <div className="mx-auto flex w-full max-w-3xl items-center gap-3">
+          <Button
+            variant="secondary"
+            onClick={browsePrev}
+            disabled={step === 0}
+            className="min-w-0 flex-1"
+          >
+            <ArrowLeft size={18} />
+            {t('lesson.prevStep')}
+          </Button>
+
+          <span className="shrink-0 text-xs font-semibold tabular-nums text-muted" aria-hidden>
+            {step + 1}/{total}
+          </span>
+
+          <Button
+            variant="secondary"
+            onClick={browseNext}
+            disabled={step + 1 >= total}
+            className="min-w-0 flex-1"
+          >
+            {t('lesson.nextStep')}
+            <ArrowRight size={18} />
+          </Button>
+        </div>
+        <p className="mx-auto mt-1.5 max-w-3xl text-center text-[11px] text-muted">
+          {t('lesson.browseHint')}
+        </p>
+      </nav>
 
       {confirmExit && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-6" role="dialog" aria-modal="true">
@@ -221,6 +307,12 @@ function LessonVocabularyPanel({ items }: { items: VocabularyItem[] }) {
                       <p className="text-sm text-muted">{item.turkish}</p>
                     </div>
                   </div>
+                  <PronunciationPractice
+                    text={item.exampleDe ?? item.german}
+                    buttonClassName="mt-2 h-8 w-8"
+                    feedbackClassName="mt-1"
+                    size={16}
+                  />
                   <button
                     type="button"
                     disabled={isSaved}
@@ -240,7 +332,19 @@ function LessonVocabularyPanel({ items }: { items: VocabularyItem[] }) {
   );
 }
 
-function LessonSummary({ moduleId, lessonTitle, words, minutes }: { moduleId: string; lessonTitle: string; words: number; minutes: number }) {
+function LessonSummary({
+  moduleId,
+  lessonTitle,
+  words,
+  minutes,
+  nextLesson,
+}: {
+  moduleId: string;
+  lessonTitle: string;
+  words: number;
+  minutes: number;
+  nextLesson?: { id: string; title: string };
+}) {
   const { t } = useT();
   const cam = useCamUI();
   return (
@@ -280,7 +384,16 @@ function LessonSummary({ moduleId, lessonTitle, words, minutes }: { moduleId: st
           ))}
         </dl>
         <div className="grid gap-2">
-          <Link to={`/module/${moduleId}`} className="btn-primary btn-lg w-full">{t('quiz.backModule')}</Link>
+          {nextLesson ? (
+            <Link to={`/lesson/${nextLesson.id}`} className="btn-primary btn-lg w-full">
+              {t('lesson.nextLesson')} <ArrowRight size={18} />
+            </Link>
+          ) : (
+            <Link to={`/module/${moduleId}`} className="btn-primary btn-lg w-full">{t('quiz.backModule')}</Link>
+          )}
+          {nextLesson && (
+            <Link to={`/module/${moduleId}`} className="btn-secondary btn-lg w-full">{t('quiz.backModule')}</Link>
+          )}
           <Link to="/review" className="btn-secondary btn-lg w-full">{t('lesson.review')}</Link>
         </div>
       </motion.div>

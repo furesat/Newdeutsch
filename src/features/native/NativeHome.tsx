@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { ActivityRings, RING_COLORS } from '@/components/ui/ActivityRings';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { DachSkyline } from '@/components/ui/Landmarks';
@@ -235,7 +236,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         </Link>
       </div>
 
-      <section className="glass flex items-center gap-3.5 rounded-[26px] p-3" aria-label={line.label}>
+      <section className="glass flex flex-wrap items-center gap-3.5 rounded-[26px] p-3" aria-label={line.label}>
         <SceneImage src={scene('line', dark)} className="h-[84px] w-[84px] shrink-0 rounded-[20px]" />
         <div className="min-w-0 flex-1">
           <p className="text-[12px] font-semibold text-muted">{line.label}</p>
@@ -243,6 +244,13 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
           <p className="text-[13px] text-muted">{line.tr}</p>
         </div>
         <SpeakButton text={line.de} size={20} className="dusk-cta h-11 w-11 text-white hover:bg-transparent" />
+        <PronunciationPractice
+          text={line.de}
+          className="contents"
+          buttonClassName="h-11 w-11"
+          feedbackClassName="basis-full"
+          size={20}
+        />
       </section>
 
       <WordImageCard />
@@ -317,7 +325,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       </Link>
 
       <footer className="flex flex-col items-center gap-1 pt-2" aria-label="Berlin, Wien, Zermatt">
-        <DachSkyline className="h-10 w-auto opacity-60" />
+        <DachSkyline interactive className="h-10 w-auto opacity-60" />
         <p lang="de" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Berlin · Wien · Zermatt</p>
       </footer>
     </div>

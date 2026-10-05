@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { Progress, Settings, Profile, SavedWord } from '@/types/progress';
+import type { Progress, Settings, Profile, SavedWord, ExerciseResumeState } from '@/types/progress';
 import { defaultProgress, defaultSettings } from '@/types/progress';
 import type { AccentKey } from '@/lib/theme';
 import {
@@ -33,6 +33,9 @@ interface StoreState {
   markActiveToday: () => void;
   addXp: (amount: number) => void;
   completeLesson: (lessonId: string, vocabCount: number) => void;
+  setLessonStep: (lessonId: string, step: number) => void;
+  setLessonExerciseResume: (lessonId: string, blockIndex: number, value: ExerciseResumeState) => void;
+  clearLessonResume: (lessonId: string) => void;
   recordExercise: (correct: boolean) => void;
   /** SRS kartı puanlandı (bugünün tekrar sayacı). */
   recordReview: () => void;
@@ -171,9 +174,12 @@ export const useStore = create<StoreState>((set, get) => ({
   completeLesson: (lessonId, vocabCount) => {
     const { progress } = get();
     const already = progress.completedLessons[lessonId];
+    const lessonResume = { ...(progress.lessonResume ?? {}) };
+    delete lessonResume[lessonId];
     const next: Progress = {
       ...progress,
       completedLessons: { ...progress.completedLessons, [lessonId]: true },
+      lessonResume,
       today: already ? progress.today : bumpToday(progress.today, 'lessons'),
       wordsLearned: already ? progress.wordsLearned : progress.wordsLearned + vocabCount,
       xp: progress.xp + (already ? 5 : 20),
@@ -181,6 +187,53 @@ export const useStore = create<StoreState>((set, get) => ({
     const earned = newlyEarned(next);
     next.achievements = [...next.achievements, ...earned];
     set((s) => ({ progress: next, celebrations: [...s.celebrations, ...earned] }));
+    persist(next);
+  },
+
+  setLessonStep: (lessonId, step) => {
+    const { progress } = get();
+    const current = progress.lessonResume?.[lessonId];
+    const next: Progress = {
+      ...progress,
+      lessonResume: {
+        ...(progress.lessonResume ?? {}),
+        [lessonId]: {
+          step: Math.max(0, Math.floor(step)),
+          exercises: current?.exercises ?? {},
+        },
+      },
+    };
+    set({ progress: next });
+    persist(next);
+  },
+
+  setLessonExerciseResume: (lessonId, blockIndex, value) => {
+    const { progress } = get();
+    const current = progress.lessonResume?.[lessonId];
+    const next: Progress = {
+      ...progress,
+      lessonResume: {
+        ...(progress.lessonResume ?? {}),
+        [lessonId]: {
+          step: current?.step ?? blockIndex,
+          exercises: {
+            ...(current?.exercises ?? {}),
+            [String(blockIndex)]: value,
+          },
+        },
+      },
+    };
+    set({ progress: next });
+    persist(next);
+  },
+
+  clearLessonResume: (lessonId) => {
+    const { progress } = get();
+    if (!progress.lessonResume?.[lessonId]) return;
+    const lessonResume = { ...progress.lessonResume };
+    delete lessonResume[lessonId];
+    const next: Progress = { ...progress, lessonResume };
+    set({ progress: next });
     persist(next);
   },
 
