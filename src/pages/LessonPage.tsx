@@ -85,21 +85,12 @@ export default function LessonPage() {
   const cam = useCamUI();
   const markActive = useStore((s) => s.markActiveToday);
   const lessonVocabulary = useMemo(() => (found ? getLessonVocabularyItems(found.module, found.lesson) : []), [found]);
-
-  if (!found) {
-    return (
-      <div className="p-4 pt-10">
-        <EmptyState title={t('lesson.notFound')} desc={t('lesson.notFoundDesc')} action={<Link to="/curriculum" className="btn-primary btn-md">{t('mod.backCurr')}</Link>} />
-      </div>
-    );
-  }
-
-  const { module, lesson } = found;
-  const blocks = lesson.blocks;
+  const module = found?.module;
+  const lesson = found?.lesson;
+  const blocks = lesson?.blocks ?? [];
   const total = blocks.length;
-
-  const lessonIndex = module.lessons.findIndex((item) => item.id === lesson.id);
-  const nextLesson = lessonIndex >= 0 ? module.lessons[lessonIndex + 1] : undefined;
+  const lessonIndex = module && lesson ? module.lessons.findIndex((item) => item.id === lesson.id) : -1;
+  const nextLesson = module && lessonIndex >= 0 ? module.lessons[lessonIndex + 1] : undefined;
 
   useEffect(() => {
     setFinished(false);
@@ -107,10 +98,18 @@ export default function LessonPage() {
   }, [id]);
 
   useEffect(() => {
-    if (!hydrated || finished) return;
+    if (!hydrated || finished || !lesson) return;
     const saved = resume?.step ?? 0;
     setStep(Math.min(Math.max(0, saved), Math.max(0, total - 1)));
-  }, [hydrated, id, resume?.step, total, finished]);
+  }, [hydrated, id, resume?.step, total, finished, lesson]);
+
+  if (!found || !module || !lesson) {
+    return (
+      <div className="p-4 pt-10">
+        <EmptyState title={t('lesson.notFound')} desc={t('lesson.notFoundDesc')} action={<Link to="/curriculum" className="btn-primary btn-md">{t('mod.backCurr')}</Link>} />
+      </div>
+    );
+  }
 
   function goToStep(nextStep: number) {
     const safe = Math.min(Math.max(0, nextStep), Math.max(0, total - 1));
