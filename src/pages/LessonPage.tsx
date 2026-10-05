@@ -112,18 +112,21 @@ export default function LessonPage() {
     );
   }
 
+  const activeLesson = lesson;
+  const activeModule = module;
+
   function goToStep(nextStep: number) {
     const safe = Math.min(Math.max(0, nextStep), Math.max(0, total - 1));
     setStep(safe);
-    setLessonStep(lesson.id, safe);
+    setLessonStep(activeLesson.id, safe);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function finish() {
     markActive();
-    completeLesson(lesson.id, vocabCountOfLesson(lesson));
-    void upsertCards(cardsFromLesson(lesson, module.id));
-    setFinishedLessonId(lesson.id);
+    completeLesson(activeLesson.id, vocabCountOfLesson(activeLesson));
+    void upsertCards(cardsFromLesson(activeLesson, activeModule.id));
+    setFinishedLessonId(activeLesson.id);
   }
 
   function next() {
@@ -143,10 +146,10 @@ export default function LessonPage() {
   if (finished) {
     return (
       <LessonSummary
-        moduleId={module.id}
-        lessonTitle={lesson.title}
-        words={vocabCountOfLesson(lesson)}
-        minutes={lesson.estMinutes}
+        moduleId={activeModule.id}
+        lessonTitle={activeLesson.title}
+        words={vocabCountOfLesson(activeLesson)}
+        minutes={activeLesson.estMinutes}
         nextLesson={nextLesson ? { id: nextLesson.id, title: nextLesson.title } : undefined}
       />
     );
@@ -201,21 +204,21 @@ export default function LessonPage() {
             {current.type === 'exercise' ? (
               <div className="space-y-4">
                 {current.title && <h3 className="flex items-center gap-2 text-lg font-bold"><PencilLine size={18} className="shrink-0 text-muted" aria-hidden /> {current.title}</h3>}
-                <MistakeSourceProvider value={{ source: 'lesson', ref: lesson.id, label: lesson.title }}>
+                <MistakeSourceProvider value={{ source: 'lesson', ref: activeLesson.id, label: activeLesson.title }}>
                   <ExercisePlayer
-                    key={`${lesson.id}:${step}`}
+                    key={`${activeLesson.id}:${step}`}
                     items={current.items}
                     initialResume={resume?.exercises?.[String(step)]}
-                    onResumeChange={(value) => setLessonExerciseResume(lesson.id, step, value)}
+                    onResumeChange={(value) => setLessonExerciseResume(activeLesson.id, step, value)}
                     onComplete={next}
                   />
                 </MistakeSourceProvider>
               </div>
             ) : (
-              <BlockView block={current} moduleId={module.id} source={`${module.title} · Eğitim ifadeleri`} onContinue={next} />
+              <BlockView block={current} moduleId={activeModule.id} source={`${activeModule.title} · Eğitim ifadeleri`} onContinue={next} />
             )}
           </motion.div>
-          <LessonNotes lessonId={lesson.id} />
+          <LessonNotes lessonId={activeLesson.id} />
         </main>
         <LessonVocabularyPanel items={lessonVocabulary} />
       </div>
