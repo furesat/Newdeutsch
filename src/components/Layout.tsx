@@ -3,6 +3,7 @@ import { useT, type MessageKey } from '@/i18n';
 import { MiniPlayer } from '@/features/music/MiniPlayer';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { BrandMark } from '@/components/ui/BrandMark';
+import { SectionLandmarks } from '@/components/ui/SectionLandmarks';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
@@ -443,14 +444,20 @@ export function PageHeader({
 }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const cam = useCamUI();
+  const { pathname } = useLocation();
   return (
-    <header className="flex items-end justify-between gap-3 px-4 pb-3 pt-6">
+    <header className="px-4 pb-3 pt-6">
       {cam && <CompactTitleBar title={title} targetRef={titleRef} />}
-      <div>
-        <h1 ref={titleRef} className="page-title text-2xl font-extrabold tracking-tight">{title}</h1>
-        {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <h1 ref={titleRef} className="page-title text-2xl font-extrabold tracking-tight">{title}</h1>
+          {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
+        </div>
+        {right}
       </div>
-      {right}
+      <div className="mt-2 flex justify-center" aria-hidden={false}>
+        <SectionLandmarks pathname={pathname} className="h-[54px] opacity-70" />
+      </div>
     </header>
   );
 }
