@@ -67,6 +67,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt,md}'],
+        // /images altındaki fotoğraflar (kelime kartı PNG/WebP vb.) önceden indirilmez — runtime CacheFirst.
+        globIgnores: ['images/**'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         // Sahne fotoğrafları önceden indirilmez; ilk görüntülenişte önbelleğe alınır (çevrimdışı da görünür).

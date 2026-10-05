@@ -162,7 +162,8 @@ export function C1Markdown({ text, className, source }: { text: string; classNam
             const tr = eq === -1 ? '' : q.slice(eq + 3).trim();
             // Paragraf etiketi "(Einleitung)" gibi baştaki parantez okunmaz.
             const spoken = de.replace(/^[–-]\s*/, '').replace(/\*/g, '').replace(/^\([^)]*\)\s*/, '');
-            const german = isLikelyGermanText(de);
+            // "DE = TR" satırında sol taraf her zaman Almancadır (kısa "Und am Ende?" dahil).
+            const german = eq !== -1 || isLikelyGermanText(de);
             return (
               <div key={qi} className="flex flex-wrap items-start gap-1.5">
                 {german ? <SpeakButton text={spoken} size={14} className="mt-0.5 shrink-0" /> : <span className="w-[26px] shrink-0" aria-hidden />}

@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { WORD_IMAGES, wordImageOfDay } from '@/content/wordImages';
@@ -38,7 +38,7 @@ describe('A1 kelime kartı görselleri', () => {
       expect(existsSync(resolve('public' + src))).toBe(true);
     }
     expect(vocabImage('die Mutter')).toBe('/images/vocab/mutter.webp');
-    expect(vocabImage('der Tisch')).toBeUndefined();
+    expect(vocabImage('der Quadratmeter')).toBeUndefined();
   });
 });
 
@@ -47,5 +47,12 @@ describe('vocabImage parçalı kelimeler', () => {
     const { vocabImage } = await import('@/content/vocabImages');
     expect(vocabImage('das Kind → die Kinder')).toBe('/images/vocab/kind.webp');
     expect(vocabImage('das Obst / die Kasse')).toBe('/images/vocab/kasse.webp');
+  });
+});
+
+describe('PWA önbelleği', () => {
+  it('/images altındaki fotoğraflar önceden indirilmez (precache dışı)', () => {
+    const cfg = readFileSync(resolve('vite.config.ts'), 'utf8');
+    expect(cfg).toMatch(/globIgnores:\s*\[\s*'images\/\*\*'\s*\]/);
   });
 });
