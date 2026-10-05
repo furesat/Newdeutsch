@@ -267,49 +267,51 @@ Yan cümlede çekimli fiil sona gider: *Ich lerne täglich, weil ich C1 erreiche
 - *während* kelimesinin hem “iken” hem “oysa” anlamını unutmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Obwohl die Maßnahme teuer ist, bleibt sie notwendig.
+> – Ich überlege, mich für den Master in Graz zu bewerben, obwohl ich derzeit Vollzeit arbeite. = Şu an tam zamanlı çalışmama rağmen Graz'da yüksek lisansa başvurmayı düşünüyorum.
+> – Das ist machbar, indem Sie die Pflichtlehrveranstaltungen auf mehrere Semester verteilen. = Zorunlu dersleri birkaç döneme yayarak bu yapılabilir.
+> – Während meine Kollegin Abendkurse besucht, bräuchte ich eher Blockveranstaltungen. = Meslektaşım akşam derslerine giderken ben daha çok blok derslere ihtiyaç duyarım.
+> – Dann klären Sie das am besten früh mit dem Institut, sodass Sie rechtzeitig planen können. = O zaman bunu enstitüyle erkenden netleştirin, böylece zamanında plan yapabilirsiniz.
 
 📖 **OKUMA METNİ**
-> *Nebensatz Kontrolü: weil, obwohl, während, indem ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Viele internationale Studierende in Österreich arbeiten neben dem Studium, weil die Lebenshaltungskosten in den Städten gestiegen sind. Obwohl die Arbeit finanzielle Sicherheit bietet, verlängert sie häufig die Studiendauer. Während manche Hochschulen flexible Abendkurse anbieten, setzen andere weiterhin auf Anwesenheitspflicht. Studierende können die Belastung jedoch verringern, indem sie ihre Prüfungen gezielt planen. Viele nutzen außerdem Beratungsangebote, sodass sie Fristen und Stipendien nicht übersehen.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Öğrenciler neden çalışıyor? → ______
+2. Çalışmanın olumsuz etkisi nedir? → ______
+3. Öğrenciler yükü nasıl azaltabilir? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Şehirlerde yaşam maliyetleri arttığı için (*weil*).
+2) Öğrenim süresini çoğu zaman uzatır (*obwohl* cümlesinin ana cümlesi).
+3) Sınavlarını hedefli planlayarak (*indem*).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: obwohl
-2. Cümleyi Türkçeye çevir: *Obwohl die Maßnahme teuer ist, bleibt sie notwendig.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Doğru bağlacı seç (*weil* / *obwohl*): ___ es regnet, gehen wir spazieren.
+2. *indem* ile birleştir: *Man lernt Vokabeln. Man schreibt sie täglich auf.*
+3. Fiil sırasını düzelt: *Ich bleibe zu Hause, weil ich bin krank.*
+4. Bu cümlede *während* hangi anlamda? *Während die Mieten steigen, sinken die Reallöhne.*
+5. *sodass* ile birleştir: *Die Bibliothek war geschlossen. Ich habe zu Hause gelernt.*
+6. Almancaya çevir: “Kurs pahalı olmasına rağmen birçok kişi kaydoldu.”
+7. Yan cümleyle başlat: *Ich habe keine Zeit, weil ich arbeite.*
+8. *da* ile *weil* arasındaki kullanım farkını bir örnekle açıkla.
 
 **CEVAP ANAHTARI**
-1) -e rağmen
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Obwohl es regnet, gehen wir spazieren.*
+2) *Man lernt Vokabeln, indem man sie täglich aufschreibt.*
+3) *Ich bleibe zu Hause, weil ich krank bin.*
+4) Zıtlık (“oysa / buna karşın”); iki durum karşılaştırılıyor.
+5) *Die Bibliothek war geschlossen, sodass ich zu Hause gelernt habe.*
+6) *Obwohl der Kurs teuer war, haben sich viele angemeldet.*
+7) *Weil ich arbeite, habe ich keine Zeit.* — yan cümle başa gelince ana cümle fiille başlar.
+8) *da* bilinen ya da beklenen bir sebebi verir ve çoğu zaman cümle başında, resmi metinde kullanılır: *Da die Frist morgen endet, bitte ich um eine rasche Antwort.* *weil* yeni bilgi olan sebebi vurgular ve “Warum?” sorusuna cevaptır.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Nebensatz Kontrolü: weil, obwohl, während, indem neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Çalışırken okumak — avantajlar ve dezavantajlar.” *weil, obwohl, während* ve *indem* bağlaçlarını en az birer kez kullan.
 
 🧠 **KARTLAR:** [-e rağmen] → *obwohl* · [iken / buna karşın] → *während* · [-erek / yoluyla] → *indem*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da kurumlara yazarken sebebi *da* ile başlatmak resmi ve nazik durur. *ersuchen um* (rica etmek) Avusturya resmi dilinde çok yaygındır: *Da ich berufstätig bin, ersuche ich um einen Prüfungstermin am Nachmittag.*
 
-🎯 **MİNİ GÖREV:** Nebensatz Kontrolü: weil, obwohl, während, indem konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Üniversitenin öğrenci işlerine (Studienservice) 80 kelimelik bir e-posta yaz ve bir sınav tarihinin değiştirilmesini rica et. *da, obwohl, indem* ve *sodass* kullan.
 
 ---
 ## 📗 Lektion 2.2 — Relative Cümleler ve Prepositional Relative
@@ -331,49 +333,51 @@ Relative cümle ismi açar: *Die Studie, die 2024 veröffentlicht wurde, zeigt .
 - Edatı cümlenin sonunda bırakmak: İngilizce mantığı Almancada çalışmaz.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Die Maßnahme, die gestern beschlossen wurde, ist umstritten.
+> – Ist das die Studie, von der du gestern gesprochen hast? = Dün bahsettiğin çalışma bu mu?
+> – Genau, die Studie, deren Ergebnisse gerade so heftig diskutiert werden. = Evet, sonuçları şu sıralar bu kadar hararetle tartışılan çalışma.
+> – Und worauf stützt sich die Kritik? = Peki eleştiri neye dayanıyor?
+> – Auf die Stichprobe, mit der gearbeitet wurde. Sie war sehr klein, was viele Fachleute bemängeln. = Üzerinde çalışılan örnekleme. Çok küçüktü; birçok uzman da bunu eleştiriyor.
 
 📖 **OKUMA METNİ**
-> *Relative Cümleler ve Prepositional Relative ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Universitätsbibliotheken, deren Lesesäle bis spät abends geöffnet sind, gehören für viele Studierende zum Alltag. Der Lesesaal ist oft der einzige Ort, an dem man wirklich ungestört arbeiten kann. Besonders in der Prüfungszeit sind die Plätze knapp, was regelmäßig zu Diskussionen führt. Manche Universitäten haben daher ein Reservierungssystem eingeführt, mit dem man sich einen Platz im Voraus sichern kann. Worüber sich viele dennoch beschweren, ist die Lautstärke in den Pausenräumen.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Okuma salonu öğrenciler için neden önemli? → ______
+2. Rezervasyon sistemi ne işe yarar? → ______
+3. *was regelmäßig zu Diskussionen führt* — buradaki *was* neyi işaret ediyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Çoğu zaman gerçekten rahatsız edilmeden çalışılabilen tek yer olduğu için (*an dem*).
+2) Önceden yer ayırtmaya (*mit dem*).
+3) Tek bir ismi değil, önceki cümlenin tamamını: sınav döneminde yerlerin az olması durumunu.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: die Maßnahme, die ...
-2. Cümleyi Türkçeye çevir: *Die Maßnahme, die gestern beschlossen wurde, ist umstritten.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Relative zamiri yaz: *Der Professor, ___ ich geschrieben habe, antwortet nicht.*
+2. Relative zamiri yaz: *Das Buch, ___ ich dir empfohlen habe, ist ausverkauft.*
+3. Edatlı relative: *Das ist das Projekt, ___ ich seit Monaten arbeite.* (arbeiten an)
+4. Genitiv relative: *Die Studentin, ___ Antrag abgelehnt wurde, legt Einspruch ein.*
+5. *was* mı, *das* mı? *Er hat die Prüfung bestanden, ___ alle überrascht hat.*
+6. *wo(r)-* yapısı: *Es gibt etwas, ___ ich mich sehr freue.* (sich freuen auf)
+7. Birleştir: *Die Wohnung liegt in Graz. Ich habe sie gemietet.*
+8. Hatayı düzelt: *Das ist die Frau, die ich mit gesprochen habe.*
 
 **CEVAP ANAHTARI**
-1) ... olan önlem
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *dem* — *jemandem schreiben* Dativ ister.
+2) *das*
+3) *an dem* (konuşma dilinde *woran* de duyulur; yazıda *an dem* tercih edilir)
+4) *deren*
+5) *was* — önceki cümlenin tamamını işaret ediyor.
+6) *worauf*
+7) *Die Wohnung, die ich gemietet habe, liegt in Graz.*
+8) *Das ist die Frau, mit der ich gesprochen habe.* — edat relative zamirin önüne gelir.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Relative Cümleler ve Prepositional Relative neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: Yaşadığın şehirde sevdiğin bir yeri anlat. En az 3 relative cümle kur: biri edatlı (*in dem, mit dem* …), biri *deren/dessen* ile, biri *was* ile.
 
 🧠 **KARTLAR:** [... olan önlem] → *die Maßnahme, die ...* · [neye / buna] → *worauf* · [... ile] → *mit dem / mit der*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki kurum yazışmalarında önceki bir yazıya atıf çoğunlukla relative cümleyle yapılır: *Ich beziehe mich auf Ihr Schreiben vom 3. März, in dem Sie um weitere Unterlagen ersucht haben.* Uzun isim tamlaması yerine relative cümle metni okunur kılar.
 
-🎯 **MİNİ GÖREV:** Relative Cümleler ve Prepositional Relative konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Bir öğrenci yurdu (Wohnheim) için 80 kelimelik başvuru yaz. Aradığın odayı ve kendini en az 4 relative cümleyle tarif et (en az biri edatlı, biri *dessen/deren* ile).
 
 ---
 ## 📗 Lektion 2.3 — Satzklammer ve Bilgi Akışı
@@ -395,67 +399,74 @@ Almanca cümlede çekimli fiil 2. yerde, diğer fiil/fiil parçası sonda olabil
 - *je desto* yapısında fiil sırasını bozmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Zum einen spart man Zeit, zum anderen entstehen neue Risiken.
+> – Wie soll ich die Folie zur Umfrage aufbauen? = Anket slaytını nasıl kurayım?
+> – Zum einen solltest du die wichtigsten Zahlen zeigen, zum anderen kurz die Methode erklären. = Bir yandan en önemli rakamları göstermeli, diğer yandan yöntemi kısaca açıklamalısın.
+> – Und wenn die Zeit knapp wird? = Peki zaman daralırsa?
+> – Je kürzer der Vortrag, desto klarer muss die Botschaft sein. Dann stehen weder Details noch Fachbegriffe im Vordergrund. = Sunum ne kadar kısaysa mesaj o kadar net olmalı. O zaman ne ayrıntılar ne de terimler ön planda olur.
 
 📖 **OKUMA METNİ**
-> *Satzklammer ve Bilgi Akışı ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *In Österreich wird seit einigen Jahren über die Vier-Tage-Woche diskutiert. Diese Diskussion hat nicht nur die Arbeitgeber, sondern auch die Gewerkschaften erreicht. Zum einen erhoffen sich Beschäftigte mehr Erholung, zum anderen befürchten Unternehmen höhere Kosten. Je genauer man die vorliegenden Studien betrachtet, desto deutlicher zeigt sich, dass die Ergebnisse stark von der Branche abhängen. Eine einfache Lösung wird es daher weder kurzfristig noch für alle Betriebe geben.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Çalışanlar dört günlük haftadan ne umuyor? → ______
+2. Şirketler neden çekiniyor? → ______
+3. Metne göre sonuçlar neye bağlı? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Daha fazla dinlenme.
+2) Daha yüksek maliyetlerden korkuyorlar.
+3) Büyük ölçüde sektöre (*von der Branche*).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: zum einen ... zum anderen
-2. Cümleyi Türkçeye çevir: *Zum einen spart man Zeit, zum anderen entstehen neue Risiken.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Cümle parantezini kur: *Ich (haben) gestern den Antrag (abschicken).*
+2. Modal fiille kur: *Wir (müssen) die Unterlagen bis Freitag (einreichen).*
+3. *je ... desto* ile birleştir: *Man liest viel. Der Wortschatz wird groß.*
+4. *nicht nur ... sondern auch* ile birleştir: *Der Kurs ist teuer. Er ist zeitaufwendig.*
+5. *weder ... noch* ile yeniden yaz: *Er hat nicht angerufen und keine E-Mail geschrieben.*
+6. İki sebebi *zum einen ... zum anderen* ile ver: zaman yok / kurs çok pahalı.
+7. Önceki cümle: *Die Uni hat eine neue Regel eingeführt.* Hangisi daha doğal devam eder? a) *Diese Regel betrifft alle Erstsemestrigen.* b) *Alle Erstsemestrigen betrifft diese Regel.*
+8. Okunur hale getir: *Ich habe gestern, weil die Bibliothek geschlossen war und ich keinen Platz gefunden habe, zu Hause gelernt.*
 
 **CEVAP ANAHTARI**
-1) bir yandan ... diğer yandan
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Ich habe gestern den Antrag abgeschickt.*
+2) *Wir müssen die Unterlagen bis Freitag einreichen.*
+3) *Je mehr man liest, desto größer wird der Wortschatz.* — *desto*'dan sonra fiil hemen gelir.
+4) *Der Kurs ist nicht nur teuer, sondern auch zeitaufwendig.*
+5) *Er hat weder angerufen noch eine E-Mail geschrieben.*
+6) *Zum einen fehlt mir die Zeit, zum anderen ist der Kurs zu teuer.*
+7) a) — bilinen bilgi (*diese Regel*) önce, yeni bilgi (*alle Erstsemestrigen*) sonra gelir.
+8) *Weil die Bibliothek geschlossen war und ich keinen Platz gefunden habe, habe ich gestern zu Hause gelernt.* — uzun yan cümleyi parantezin içinden çıkarıp başa almak okumayı kolaylaştırır.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Satzklammer ve Bilgi Akışı neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Dört günlük çalışma haftası hakkında ne düşünüyorsun?” *zum einen ... zum anderen, nicht nur ... sondern auch* ve *je ... desto* kullan.
 
 🧠 **KARTLAR:** [bir yandan ... diğer yandan] → *zum einen ... zum anderen* · [sadece ... değil, aynı zamanda] → *nicht nur ... sondern auch* · [ne kadar ... o kadar] → *je ... desto*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya üniversitelerinde bazı terimler Almanya'dan farklıdır: *Erstsemestrige* (DE: *Erstsemester*, birinci sınıf öğrencileri), *Inskription* (günlük dilde kayıt yaptırma; resmi adı *Zulassung*), *Lehrveranstaltung* (LV, ders). Yazarken metnin muhatabına uygun terimi seç.
 
-🎯 **MİNİ GÖREV:** Satzklammer ve Bilgi Akışı konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** “Dört günlük çalışma haftası” hakkında 120 kelimelik bir görüş paragrafı yaz. Her cümleye bilinen bilgiyle başla, yeni bilgiyi sona koy. En az bir *je ... desto* ve bir *weder ... noch* kullan.
 
 ---
 ## 📝 MODÜL 2 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) Doğru bağlacı yaz: a) ___ er krank war, kam er zur Arbeit. b) Sie verbessert ihr Deutsch, ___ sie täglich Podcasts hört.
+2. (10) Fiil sırasını düzelt: a) *Ich weiß nicht, ob kann ich morgen kommen.* b) *Weil ich hatte keine Zeit, ich habe nicht angerufen.*
+3. (10) Relative zamiri yaz: a) *Die Kollegin, ___ ich geholfen habe, ...* b) *Das Thema, ___ wir diskutieren, ...* (diskutieren über)
+4. (10) *dessen* / *deren*: a) *Der Student, ___ Arbeit prämiert wurde, ...* b) *Die Firma, ___ Gründerin aus Linz stammt, ...*
+5. (10) Dönüştür: a) *Man übt oft. Man spricht flüssig.* (je ... desto) b) *Sie hat keine Zeit und kein Geld.* (weder ... noch)
+6. (15) Birleştir: a) *obwohl*: Die Miete ist hoch. Viele ziehen nach Wien. b) *indem*: Man spart Geld. Man kocht selbst. c) *sodass*: Der Zug hatte Verspätung. Ich habe den Termin verpasst.
+7. (15) “Çalışarak okumak” konusunda 80–100 kelimelik paragraf yaz: en az 2 yan cümle, 2 relative cümle ve 1 *je ... desto*.
+8. (10) Doğal sıraya koy: (A) *Diese Regel gilt ab dem Wintersemester.* (B) *Die Universität hat eine neue Anwesenheitsregel beschlossen.* (C) *Betroffen sind vor allem Erstsemestrige.*
+9. (10) Almanya'daki karşılığını ve Türkçesini yaz: a) *Erstsemestrige* b) *Inskription*
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) a) *Obwohl* b) *indem* — her biri 5 puan.
+2) a) *Ich weiß nicht, ob ich morgen kommen kann.* b) *Weil ich keine Zeit hatte, habe ich nicht angerufen.*
+3) a) *der* (*helfen* + Dativ) b) *über das*
+4) a) *dessen* b) *deren*
+5) a) *Je öfter man übt, desto flüssiger spricht man.* b) *Sie hat weder Zeit noch Geld.*
+6) a) *Obwohl die Miete hoch ist, ziehen viele nach Wien.* b) *Man spart Geld, indem man selbst kocht.* c) *Der Zug hatte Verspätung, sodass ich den Termin verpasst habe.* — her biri 5 puan.
+7) Kontrol: fiil yan cümlede sonda (4), relative zamir doğru cins/halde (4), *je ... desto* sırası doğru (3), paragraf giriş–gerekçe–sonuç akışı (4).
+8) B → A → C (bilinen bilgi önce, yeni bilgi sonra).
+9) a) *Erstsemester* — birinci sınıf öğrencileri b) *Immatrikulation* — üniversiteye kayıt.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---
