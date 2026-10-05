@@ -317,7 +317,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       </Link>
 
       <footer className="flex flex-col items-center gap-1 pt-2" aria-label="Berlin, Wien, Zermatt">
-        <DachSkyline className="h-10 w-auto opacity-60" />
+        <DachSkyline interactive className="h-10 w-auto opacity-60" />
         <p lang="de" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Berlin · Wien · Zermatt</p>
       </footer>
     </div>
