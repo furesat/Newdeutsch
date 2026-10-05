@@ -46,13 +46,14 @@ export function pickVolume(random: () => number = Math.random): number {
   return Math.round((0.55 + random() * 0.45) * 100) / 100;
 }
 
-export function ttsUrl(text: string, voice: string, rate: number): string {
-  return `/api/tts?${new URLSearchParams({ text, voice, rate: String(rate) })}`;
+/** Sunucu her cümleyi normal hızda verir (tek arşiv dosyası); hız çalarken `playbackRate` ile uygulanır. */
+export function ttsUrl(text: string, voice: string): string {
+  return `/api/tts?${new URLSearchParams({ text, voice })}`;
 }
 
 /** Azure sesini indirir; servis yoksa/yetki yoksa hata fırlatır (Web Speech ile ses değiştirilemez). */
-export async function fetchSpeech(text: string, voice: string, rate: number): Promise<Blob> {
-  const r = await fetch(ttsUrl(text, voice, rate), { credentials: 'same-origin' });
+export async function fetchSpeech(text: string, voice: string): Promise<Blob> {
+  const r = await fetch(ttsUrl(text, voice), { credentials: 'same-origin' });
   if (!r.ok) throw new Error(`tts ${r.status}`);
   const blob = await r.blob();
   if (!blob.size) throw new Error('empty audio');

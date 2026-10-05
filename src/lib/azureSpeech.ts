@@ -12,8 +12,9 @@ export function azureVoiceFor(accent: 'de-AT' | 'de-DE'): string {
   return VOICES[accent] ?? VOICES['de-DE'];
 }
 
-export function azureTtsUrl(text: string, accent: 'de-AT' | 'de-DE', rate = 1): string {
-  const params = new URLSearchParams({ text, voice: azureVoiceFor(accent), rate: String(rate) });
+/** Ses dosyası hızdan bağımsızdır (sunucuda tek arşiv kaydı); hız çalarken uygulanır. */
+export function azureTtsUrl(text: string, accent: 'de-AT' | 'de-DE'): string {
+  const params = new URLSearchParams({ text, voice: azureVoiceFor(accent) });
   return `/api/tts?${params.toString()}`;
 }
 
@@ -50,9 +51,10 @@ export function speakAzure(
   return new Promise((resolve, reject) => {
     if (typeof window === 'undefined' || !text) return reject(new Error('no-window'));
     const accent = opts.accent ?? 'de-AT';
-    const url = azureTtsUrl(text, accent, opts.rate ?? 1);
+    const url = azureTtsUrl(text, accent);
     stopAzure();
     const audio = new Audio(url);
+    audio.defaultPlaybackRate = audio.playbackRate = opts.rate ?? 1;
     _current = audio;
     let started = false;
     audio.onplaying = () => {

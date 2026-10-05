@@ -12,7 +12,7 @@ const NOISE_TAIL_S = 0.6;
 const NOISE_SECONDS = 8;
 
 function ttsUrl(text: string, voice: string): string {
-  const params = new URLSearchParams({ text, voice, rate: '1' });
+  const params = new URLSearchParams({ text, voice });
   return `/api/tts?${params.toString()}`;
 }
 

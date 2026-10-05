@@ -25,10 +25,10 @@ export async function playSpeech(
   if (signal.aborted) throw abortError();
   if (opts.useAzure) {
     try {
-      const key = `${opts.voice}|${rate}|${text}`;
+      const key = `${opts.voice}|${text}`;
       let pending = cache.get(key);
       if (!pending) {
-        pending = fetchSpeech(text, opts.voice, rate);
+        pending = fetchSpeech(text, opts.voice);
         cache.set(key, pending);
         pending.catch(() => cache.delete(key));
         // Keep the in-memory cache bounded for long playlists.
@@ -38,7 +38,7 @@ export async function playSpeech(
       if (signal.aborted) throw abortError();
       const url = URL.createObjectURL(blob);
       try {
-        await playAudio(url, signal, onStart);
+        await playAudio(url, signal, onStart, rate);
         return;
       } finally {
         URL.revokeObjectURL(url);
@@ -88,9 +88,10 @@ function speechBlob(pending: Promise<Blob>, signal: AbortSignal) {
   });
 }
 
-function playAudio(url: string, signal: AbortSignal, onStart: () => void) {
+function playAudio(url: string, signal: AbortSignal, onStart: () => void, rate = 1) {
   return new Promise<void>((resolve, reject) => {
     const audio = new Audio(url);
+    audio.defaultPlaybackRate = audio.playbackRate = rate;
     let started = false;
     const finish = (error?: Error) => {
       clearTimeout(timeout);

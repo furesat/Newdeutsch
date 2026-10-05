@@ -39,7 +39,8 @@ export default async function handler(req: any, res: any): Promise<void> {
     const q = req.query ?? {};
     const text = String(q.text ?? '').slice(0, 600).trim();
     const voice = String(q.voice ?? 'de-AT-IngridNeural');
-    const rate = Math.max(0.5, Math.min(1.5, Number(q.rate) || 1));
+    // Hız sunucuda uygulanmaz: her cümle tek dosya (normal hız) olarak okunur/arşivlenir,
+    // istemci çalarken playbackRate ile yavaşlatır/hızlandırır (eski istemcilerin `rate` parametresi yok sayılır).
     if (!text) {
       res.status(400).json({ error: 'text required' });
       return;
@@ -49,7 +50,7 @@ export default async function handler(req: any, res: any): Promise<void> {
     const cacheControl = accessConfigured() ? 'private, max-age=2592000, immutable' : 'public, max-age=2592000, immutable';
 
     // Daha önce okunduysa kalıcı arşivden ver (Azure'a hiç gitmeden).
-    const storePath = ttsStorePath(voice, rate, text);
+    const storePath = ttsStorePath(voice, text);
     const stored = await readStoredSpeech(storePath);
     if (stored) {
       res.setHeader('Content-Type', 'audio/mpeg');
@@ -78,11 +79,10 @@ export default async function handler(req: any, res: any): Promise<void> {
         : voice.startsWith('tr-TR')
           ? 'tr-TR'
           : 'de-DE';
-    const ratePct = `${Math.round((rate - 1) * 100)}%`;
     const ssml =
       `<speak version='1.0' xml:lang='${lang}'>` +
       `<voice xml:lang='${lang}' name='${escapeXml(voice)}'>` +
-      `<prosody rate='${ratePct}'>${escapeXml(text)}</prosody>` +
+      `${escapeXml(text)}` +
       `</voice></speak>`;
 
     let azure: Response | undefined;

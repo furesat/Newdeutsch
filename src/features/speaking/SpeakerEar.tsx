@@ -172,7 +172,7 @@ export function SpeakerEarSession({
         const t: Take[] = await Promise.all(
           speakers.map(async (s) => {
             const rate = pickRateIn(band);
-            let blob = await fetchSpeech(l.de, s.voice, rate);
+            let blob = await fetchSpeech(l.de, s.voice);
             if (usePhone) blob = await phoneFilter(blob);
             return { ...s, rate, volume: pickVolume(), url: URL.createObjectURL(blob) };
           }),
@@ -215,6 +215,7 @@ export function SpeakerEarSession({
     audio.current?.pause();
     const a = new Audio(t.url);
     a.volume = t.volume;
+    a.playbackRate = t.rate;
     audio.current = a;
     setPhase((p) => (p === 'reveal' ? p : 'listening'));
     const done = () => setPhase((p) => (p === 'listening' ? then : p));

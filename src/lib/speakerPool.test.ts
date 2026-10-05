@@ -29,6 +29,6 @@ describe('konuşmacı havuzu', () => {
   });
 
   it('TTS adresi metni ve sesi kodlar', () => {
-    expect(ttsUrl('Grüß Gott & so', 'de-AT-JonasNeural', 1.1)).toBe('/api/tts?text=Gr%C3%BC%C3%9F+Gott+%26+so&voice=de-AT-JonasNeural&rate=1.1');
+    expect(ttsUrl('Grüß Gott & so', 'de-AT-JonasNeural')).toBe('/api/tts?text=Gr%C3%BC%C3%9F+Gott+%26+so&voice=de-AT-JonasNeural');
   });
 });
