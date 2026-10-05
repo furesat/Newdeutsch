@@ -727,49 +727,55 @@ Skimming = metni hızlıca genel fikir için okumak. Scanning = belirli bilgi ar
 - Paragraf işlevini görmeden cümle çevirmek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Die Kernaussage des Textes ist klar.
+> – Ich schaffe die Lesetexte in der Prüfung nie rechtzeitig. = Sınavda okuma metinlerini hiçbir zaman zamanında bitiremiyorum.
+> – Liest du jedes Wort? Überfliege zuerst die Überschriften, die Einleitung und den Schluss. = Her kelimeyi mi okuyorsun? Önce başlıkları, girişi ve sonucu gözden geçir.
+> – Und wenn nach einer Jahreszahl gefragt wird? = Peki bir yıl sorulursa?
+> – Dann suchst du gezielt nach Zahlen – den Rest des Abschnitts musst du dafür nicht verstehen. = O zaman hedefli olarak rakam ararsın; bunun için paragrafın geri kalanını anlaman gerekmez.
 
 📖 **OKUMA METNİ**
-> *Skimming, Scanning ve Ana Fikir ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Lesen im digitalen Zeitalter*
+>
+> *Viele Menschen lesen heute mehr als je zuvor – allerdings vor allem kurze Texte auf dem Bildschirm. Forschende unterscheiden dabei zwischen oberflächlichem Überfliegen und vertieftem Lesen. Beim Überfliegen erfasst man rasch die Kernaussage, übersieht jedoch leicht Einschränkungen und Gegenargumente. Vertieftes Lesen hingegen erfordert Zeit und Konzentration, ermöglicht aber ein kritisches Urteil. Für Studierende bedeutet das: Beide Techniken haben ihren Platz. Wer einen Fachartikel zunächst überfliegt, um seine Struktur zu erkennen, und erst danach gezielt einzelne Abschnitte genau liest, arbeitet effizienter als jemand, der von der ersten bis zur letzten Zeile gleich langsam liest.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Metnin ana fikri (Kernaussage) nedir? → ______
+2. Hızlı göz gezdirmenin riski nedir? → ______
+3. Yazar öğrencilere hangi sırayı öneriyor? → ______
+4. Scanning sorusu: Metinde bir rakam veya yıl var mı? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Hızlı okuma ve derin okumanın ikisinin de yeri var; doğru sırayla birleştirmek en verimlisi.
+2) Kısıtlamaları ve karşı argümanları gözden kaçırmak.
+3) Önce yapıyı görmek için göz gezdirmek, sonra seçili bölümleri dikkatle okumak.
+4) Hayır — bu yüzden bu soruyu bütün metni okumadan, hızlı tarayarak cevaplayabilirsin.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: die Kernaussage
-2. Cümleyi Türkçeye çevir: *Die Kernaussage des Textes ist klar.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Skimming mi, scanning mi? “Toplantı hangi gün?”
+2. Skimming mi, scanning mi? “Bu makale hangi konuyu tartışıyor?”
+3. Metnin hangi üç yerine ilk bakarsın?
+4. Bu cümlenin paragraftaki işlevi nedir? *Vertieftes Lesen hingegen erfordert Zeit ...*
+5. Almancaya çevir: “Önce başlıklara göz gezdiriyorum.”
+6. *die Kernaussage* ile metnin ana fikrini bir cümlede yaz.
+7. Detay mı, ana fikir mi? *Beim Überfliegen übersieht man leicht Einschränkungen.*
+8. Bilinmeyen kelimeyi bağlamdan tahmin et: *... ermöglicht aber ein kritisches **Urteil**.*
 
 **CEVAP ANAHTARI**
-1) ana ifade
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) Scanning — belirli bir bilgi aranıyor.
+2) Skimming — genel konu soruluyor.
+3) Başlık, giriş ve sonuç (ve bağlaçlar).
+4) Karşıtlık: *hingegen* önceki cümleyle zıtlık kuruyor.
+5) *Ich überfliege zuerst die Überschriften.*
+6) *Die Kernaussage des Textes lautet, dass schnelles und vertieftes Lesen kombiniert werden sollten.*
+7) Detay — ana fikri destekleyen bir bilgi.
+8) *das Urteil* = yargı, değerlendirme (*kritisch* ve “düşünme” bağlamından).
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Skimming, Scanning ve Ana Fikir neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye: Okuma metnini hiç bakmadan özetle. *Die Kernaussage lautet ...*, *Im ersten Abschnitt ...*, *Abschließend ...* kullan.
 
 🧠 **KARTLAR:** [ana ifade] → *die Kernaussage* · [gözden geçirmek] → *überfliegen* · [hedefli aramak] → *gezielt suchen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** ÖSD C1 sınavının okuma bölümünde metinler çoğu zaman Avusturya gazetelerinin üslubuna benzer; *Bundesland, Gemeinde, Matura* gibi Avusturya'ya özgü kelimeler çıkabilir. Bunları bilmesen de bağlamdan anlam çıkarmak puan kaybettirmez.
 
-🎯 **MİNİ GÖREV:** Skimming, Scanning ve Ana Fikir konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Avusturya'da yayımlanan bir haber sitesinden kısa bir makale seç. 2 dakikada göz gezdir ve ana fikri tek cümlede yaz; sonra metni dikkatle oku ve cümleni düzelt.
 
 ---
 ## 📗 Lektion 4.2 — Yazar Tavrı ve Değerlendirme Dili
@@ -791,49 +797,53 @@ Yazar her zaman “Ich finde” demez. Tavır; sıfat, bağlaç ve seçilen fiil
 - *jedoch/allerdings* sonrası gelen dönüşü önemsememek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Der Autor steht der Reform kritisch gegenüber.
+> – Ist die Autorin nun für oder gegen die Reform? = Yazar şimdi reformdan yana mı, karşı mı?
+> – Am Anfang lobt sie die Idee, aber nach dem „allerdings“ wird es kritisch. = Başta fikri övüyor ama „allerdings“ten sonra eleştirel oluyor.
+> – Also steht sie der Reform kritisch gegenüber? = Yani reforma karşı eleştirel mi?
+> – Eher ambivalent: Sie befürwortet das Ziel, stellt aber die Umsetzung infrage. = Daha çok ikircikli: Hedefi destekliyor ama uygulamayı sorguluyor.
 
 📖 **OKUMA METNİ**
-> *Yazar Tavrı ve Değerlendirme Dili ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Die geplante Digitalisierung der Behördenwege ist grundsätzlich begrüßenswert. Wer einmal stundenlang auf einem Amt gewartet hat, weiß, wie viel Zeit sich dadurch sparen ließe. Allerdings erscheint es fraglich, ob ältere Menschen ohne Internetzugang ausreichend berücksichtigt werden. Bedenklich ist zudem, dass der Zeitplan äußerst knapp bemessen ist. Überzeugend wäre die Reform erst dann, wenn parallel weiterhin persönliche Beratung angeboten würde.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Yazarın genel tavrı nedir? → ______
+2. Hangi kelimeler olumlu değerlendirme gösteriyor? → ______
+3. Hangi kelimeler eleştiri gösteriyor? → ______
+4. Yazar hangi şartla reformu ikna edici bulur? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) İkircikli (ambivalent): hedefi destekliyor, uygulamayı eleştiriyor.
+2) *begrüßenswert*, (şartlı) *überzeugend*.
+3) *fraglich*, *bedenklich*, *äußerst knapp*.
+4) Yüz yüze danışmanlık da sunulmaya devam ederse (*wenn ... angeboten würde*).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: kritisch gegenüber + Dat.
-2. Cümleyi Türkçeye çevir: *Der Autor steht der Reform kritisch gegenüber.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Olumlu mu, olumsuz mu? *problematisch · begrüßenswert · fraglich · überzeugend · bedenklich*
+2. Dönüm noktası olan bağlacı bul: *Das Konzept klingt gut. Allerdings fehlen konkrete Zahlen.*
+3. *kritisch gegenüberstehen* ile cümle kur: Bakan / yeni yasa.
+4. *infrage stellen* ile cümle kur: çalışma / önceki sonuçlar.
+5. Yazarın tavrını adlandır: *Einerseits begrüßt der Autor die Maßnahme, andererseits warnt er vor Nebenwirkungen.*
+6. Bu cümlede yazar mı konuşuyor, başkasının görüşü mü aktarılıyor? *Befürworter argumentieren, dass ...*
+7. Almancaya çevir: “Yazar daha sıkı kuralları destekliyor.”
+8. Nötr cümleyi eleştirel yap: *Die Regierung plant eine neue Steuer.*
 
 **CEVAP ANAHTARI**
-1) ... karşı eleştirel
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) Olumlu: *begrüßenswert, überzeugend* · Olumsuz: *problematisch, fraglich, bedenklich*
+2) *Allerdings*
+3) *Der Minister steht dem neuen Gesetz kritisch gegenüber.*
+4) *Die Studie stellt frühere Ergebnisse infrage.*
+5) İkircikli (*ambivalent*).
+6) Başkasının görüşü aktarılıyor; yazarın kendi pozisyonu olmayabilir.
+7) *Der Autor befürwortet strengere Regeln.*
+8) *Die Regierung plant eine neue Steuer, deren soziale Folgen bislang kaum bedacht wurden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Yazar Tavrı ve Değerlendirme Dili neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye: Okuma metnindeki yazarın tavrını anlat ve gerekçelendir. *Die Autorin steht ... gegenüber*, *Sie stellt ... infrage*, *Ihre Haltung ist eher ambivalent, weil ...* kullan.
 
 🧠 **KARTLAR:** [... karşı eleştirel] → *kritisch gegenüber + Dat.* · [desteklemek] → *befürworten* · [sorgulamak] → *infrage stellen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya basınında yorumlar (*Kommentar*, *Gastkommentar*) haberlerden ayrı işaretlenir. Sınavda da metnin haber mi yoksa yorum mu olduğunu ayırt etmek, yazar tavrı sorularını doğru cevaplamanın ilk adımıdır.
 
-🎯 **MİNİ GÖREV:** Yazar Tavrı ve Değerlendirme Dili konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Bir gazete yorumundan değerlendirme kelimelerini (*fraglich, begrüßenswert, bedenklich* …) topla, olumlu/olumsuz diye iki listeye ayır ve yazarın tavrını 3 cümleyle özetle.
 
 ---
 ## 📗 Lektion 4.3 — Metin Haritası Çıkarma
@@ -855,67 +865,80 @@ Metin haritası şu sorularla çıkarılır: Yazar ne iddia ediyor? Hangi gerek�
 - Yazarın sonucunu kendi sonucuyla değiştirmek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Die These steht meist am Anfang.
+> – Ich habe den Artikel gelesen, aber ich könnte ihn nicht zusammenfassen. = Makaleyi okudum ama özetleyemem.
+> – Mach eine Textkarte: Was ist die These, welche Belege gibt es, welcher Einwand wird genannt? = Bir metin haritası çıkar: Tez ne, hangi kanıtlar var, hangi itiraz dile getiriliyor?
+> – Und die Schlussfolgerung? = Peki çıkarım?
+> – Die steht meist im letzten Abschnitt. Achte nur darauf, sie nicht mit deiner eigenen Meinung zu verwechseln. = O genellikle son paragrafta olur. Sadece onu kendi fikrinle karıştırmamaya dikkat et.
 
 📖 **OKUMA METNİ**
-> *Metin Haritası Çıkarma ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Mehrsprachigkeit als Ressource*
+>
+> *(1) Mehrsprachige Kinder werden in der Schule oft als Problemfall betrachtet. Diese Sichtweise greift jedoch zu kurz. (2) Zahlreiche Untersuchungen belegen, dass das frühe Wechseln zwischen Sprachen die Aufmerksamkeit und das flexible Denken fördern kann. (3) So berichten Lehrkräfte, dass mehrsprachige Schülerinnen und Schüler Grammatikregeln oft schneller vergleichen und benennen. (4) Ein häufiger Einwand lautet, dass die Bildungssprache Deutsch dadurch zu kurz komme. (5) Dieser Einwand ist ernst zu nehmen; er spricht aber eher für gezielte Sprachförderung als gegen die Erstsprache. (6) Daraus folgt, dass Schulen Mehrsprachigkeit als Ressource nutzen und zugleich die Bildungssprache systematisch fördern sollten.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Tez hangi cümlede? → ______
+2. Kanıt (Beleg) ve örnek hangi cümlelerde? → ______
+3. İtiraz (Einwand) nedir ve yazar ona nasıl cevap veriyor? → ______
+4. Çıkarım (Schlussfolgerung) nedir? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) (1): Çok dilli çocukları sorun olarak görmek yetersiz bir bakış.
+2) Kanıt (2) araştırmalar; örnek (3) öğretmenlerin gözlemi.
+3) (4) Almanca eğitim dilinin geri kalması; (5) bunun ana dile karşı değil, hedefli dil desteği lehine bir argüman olduğunu söylüyor.
+4) (6) Okullar çok dilliliği kaynak olarak kullanmalı ve eğitim dilini sistematik olarak desteklemeli.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: These
-2. Cümleyi Türkçeye çevir: *Die These steht meist am Anfang.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Metin haritasının beş sorusunu sırayla yaz.
+2. Bu cümle hangi işlevde? *So berichten Lehrkräfte, dass ...* (tez / kanıt / örnek / itiraz)
+3. Bu cümle hangi işlevde? *Ein häufiger Einwand lautet, dass ...*
+4. Metnin tezini *Der Text vertritt die These, dass ...* ile yaz.
+5. Örnek ile ana fikri ayır: *Mehrsprachigkeit fördert flexibles Denken.* / *Ein Schüler vergleicht türkische und deutsche Zeitformen.*
+6. Kötü özeti düzelt: *Der Text ist über Kinder und Sprachen und Schule und Deutsch.*
+7. Yazarın çıkarımını kendi fikrinden ayır: “Bence okullarda Türkçe ders de olmalı.” — bu metinde var mı?
+8. Metni 40 kelimelik bir özet olarak yaz (tez + kanıt + itiraz + sonuç).
 
 **CEVAP ANAHTARI**
-1) tez
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) Tez? → Gerekçe? → Örnek/kanıt? → Karşı görüş? → Sonuç?
+2) Örnek.
+3) İtiraz (karşı görüş).
+4) *Der Text vertritt die These, dass Mehrsprachigkeit keine Schwäche, sondern eine Ressource ist.*
+5) Birinci cümle ana fikir, ikincisi örnek.
+6) *Der Text argumentiert, dass Schulen Mehrsprachigkeit als Ressource nutzen und gleichzeitig Deutsch gezielt fördern sollten.*
+7) Hayır — metin Türkçe ders önermiyor; bu okuyucunun kendi çıkarımı.
+8) Örnek: *Der Autor betrachtet Mehrsprachigkeit als Ressource, da sie das flexible Denken fördert. Den Einwand, Deutsch komme zu kurz, beantwortet er mit gezielter Sprachförderung. Schulen sollten daher beides verbinden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Metin Haritası Çıkarma neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 2 dakika: Okuma metnini metin haritasıyla sözlü özetle. *Die These lautet ...*, *Als Beleg führt der Autor ... an*, *Ein möglicher Einwand ist ...*, *Der Autor kommt zu dem Schluss, dass ...*
 
-🧠 **KARTLAR:** [tez] → *These* · [kanıt] → *Beleg* · [itiraz] → *Einwand*
+🧠 **KARTLAR:** [tez] → *die These* · [kanıt] → *der Beleg* · [itiraz] → *der Einwand*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da Türkçe, *Muttersprachlicher Unterricht* adıyla bazı okullarda isteğe bağlı ders olarak sunulabilir; ayrıntılar okula ve eyalete göre değişir; güncel bilgi için okulun ya da eyaletin sitesine bak. Böyle bir konuda metin okurken bilgiyi kendi deneyiminden değil metinden almaya dikkat et.
 
-🎯 **MİNİ GÖREV:** Metin Haritası Çıkarma konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Okuduğun bir Almanca makale için bir metin haritası tablosu çiz (These · Beleg · Beispiel · Einwand · Schlussfolgerung) ve 60 kelimelik özetini yaz.
 
 ---
 ## 📝 MODÜL 4 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+> *Immer mehr Hochschulen setzen auf hybride Lehrveranstaltungen. Befürworter verweisen auf die größere Flexibilität für berufstätige Studierende. Allerdings zeigen erste Erfahrungen, dass Diskussionen online oft weniger lebendig verlaufen. Zudem erscheint fraglich, ob alle Studierenden über eine stabile Internetverbindung verfügen. Die Autorin plädiert daher für ein ausgewogenes Modell: Vorlesungen online, Seminare vor Ort.*
+
+1. (10) Metnin ana fikrini (Kernaussage) bir Almanca cümleyle yaz.
+2. (10) Scanning: Metinde destekçilerin gerekçesi nedir?
+3. (10) Dönüm noktası bağlacını bul ve işlevini açıkla.
+4. (10) Yazarın eleştirisini gösteren iki kelime/ifade yaz.
+5. (10) Yazarın tavrı nedir: destekliyor, karşı, ikircikli? Gerekçelendir.
+6. (15) Metin haritası çıkar: These, Beleg/Argument, Einwand, Schlussfolgerung.
+7. (15) Metni 40–50 kelimelik Almanca bir özet olarak yaz.
+8. (10) Bu cümle metinde var mı? *Hybride Lehre sollte verboten werden.* Açıkla.
+9. (10) *Lehrveranstaltung* ve *Seminar* kelimelerini Türkçe açıkla; Avusturya üniversitelerinde *LV* kısaltmasının ne anlama geldiğini yaz.
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) *Die Autorin spricht sich für ein ausgewogenes hybrides Modell aus.*
+2) Çalışan öğrenciler için daha fazla esneklik.
+3) *Allerdings* — olumlu görüşten eleştiriye geçiş.
+4) *weniger lebendig*, *erscheint fraglich*.
+5) İkircikli/dengeli: avantajı kabul ediyor, sorunları belirtiyor, orta yol öneriyor.
+6) These: dengeli model gerekli · Argument: esneklik · Einwand: daha az canlı tartışma, internet erişimi · Schlussfolgerung: ders anlatımları çevrimiçi, seminerler yüz yüze. (Her biri 3–4 puan)
+7) Kontrol: ana fikir + bir gerekçe + bir itiraz + sonuç; kendi fikrini ekleme.
+8) Hayır — yazar yasak değil, karma model öneriyor; bu bir yanlış çıkarım.
+9) *Lehrveranstaltung* = ders (genel ad), *Seminar* = küçük gruplu tartışmalı ders; *LV* = *Lehrveranstaltung* kısaltması.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---
