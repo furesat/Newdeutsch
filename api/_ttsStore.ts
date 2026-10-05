@@ -1,10 +1,11 @@
 // Kalıcı ses arşivi (Vercel Blob): her cümle Azure'da bir kez okunur, MP3 saklanır, sonra hep arşivden gelir.
-// BLOB_READ_WRITE_TOKEN yoksa (Blob deposu bağlı değil) hiçbir şey yapmaz → eski davranış.
+// Blob deposu bağlı değilse (BLOB_READ_WRITE_TOKEN veya OIDC için BLOB_STORE_ID yok) hiçbir şey yapmaz → eski davranış.
+// Yeni Vercel depoları token yerine OIDC + BLOB_STORE_ID verir; @vercel/blob ikisini de kendisi çözer.
 // Depo "Private" oluşturulmalı; arşiv hatası sesi asla engellemez (yalnızca loglanır).
 import { createHash } from 'node:crypto';
 
 export function ttsStoreEnabled(): boolean {
-  return !!process.env.BLOB_READ_WRITE_TOKEN?.trim();
+  return !!(process.env.BLOB_READ_WRITE_TOKEN?.trim() || process.env.BLOB_STORE_ID?.trim());
 }
 
 /** Aynı ses + hız + metin → aynı dosya. v1: Azure SSML/format değişirse sürüm artırılır. */
