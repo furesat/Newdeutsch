@@ -1230,49 +1230,61 @@ Stellungnahme yapısı: 1) Konuyu tanıt, 2) pozisyonunu belirt, 3) iki gerekçe
 - Sonuçta yeni konu açmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Einleitend lässt sich sagen, dass ...
+> – In der Prüfung soll ich eine Stellungnahme zu Sprachkursen am Arbeitsplatz schreiben. Wo fange ich an? = Sınavda iş yerinde dil kursları hakkında bir görüş yazısı yazmam gerekiyor. Nereden başlayayım?
+> – Einleitend stellst du kurz das Thema vor, ohne gleich deine Meinung zu sagen. = Girişte hemen fikrini söylemeden konuyu kısaca tanıtırsın.
+> – Und dann meines Erachtens …? = Sonra da “bana göre” mi?
+> – Genau, dann zwei Gründe, ein Gegenargument und abschließend dein Fazit – jeweils ein eigener Absatz. = Aynen, sonra iki gerekçe, bir karşı argüman ve sonunda vardığın sonuç; her biri ayrı paragraf.
 
 📖 **OKUMA METNİ**
-> *Stellungnahme Yazma ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Örnek metin (Mustertext) — paragraf işlevlerine dikkat et:*
+
+> *(Einleitung) Immer mehr Unternehmen in Österreich beschäftigen Mitarbeitende, deren Erstsprache nicht Deutsch ist. Einleitend lässt sich daher fragen, ob Arbeitgeber Sprachkurse während der Arbeitszeit anbieten sollten.*
+>
+> *(Position + Gründe) Meines Erachtens sprechen gute Gründe dafür. Dafür spricht vor allem, dass bessere Sprachkenntnisse Missverständnisse im Arbeitsalltag verringern. Darüber hinaus fühlen sich Beschäftigte stärker eingebunden, was ihre Motivation erhöht.*
+>
+> *(Gegenargument) Zwar entstehen dem Unternehmen zunächst Kosten, jedoch dürften sich diese langfristig durch weniger Fehler auszahlen.*
+>
+> *(Schluss) Abschließend möchte ich betonen, dass Sprachkurse am Arbeitsplatz eine Investition in Zusammenarbeit und Qualität sind.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Yazar pozisyonunu hangi paragrafta ve hangi kalıpla veriyor? → ______
+2. İki gerekçe nedir? → ______
+3. Karşı argüman nasıl sınırlandırılıyor? → ______
+4. Sonuç paragrafında yeni bir argüman var mı? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) İkinci paragraf: *Meines Erachtens sprechen gute Gründe dafür.*
+2) Daha az yanlış anlaşılma; daha fazla aidiyet ve motivasyon.
+3) *Zwar ... jedoch* ile: maliyet var ama uzun vadede karşılığını verir.
+4) Hayır — sadece pozisyon güçlü bir cümleyle toparlanıyor.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: einleitend
-2. Cümleyi Türkçeye çevir: *Einleitend lässt sich sagen, dass ...*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Stellungnahme'nin beş adımını sırala.
+2. Bu girişi daha nötr yap: *Sprachkurse am Arbeitsplatz sind absolut notwendig!*
+3. *Dafür spricht vor allem, dass ...* ile bir gerekçe yaz (konu: üniversitede ücretsiz psikolojik danışmanlık).
+4. *Meines Erachtens* ile pozisyon cümlesi kur (aynı konu).
+5. Gerekçe ile örneği birleştir: *Stress ist bei Studierenden verbreitet. In Prüfungszeiten sind die Beratungsstellen voll.*
+6. Karşı argümanı *Zwar ... jedoch* ile sınırla: Kosten / Entlastung des Gesundheitssystems.
+7. Sonuçtaki hatayı düzelt: *Abschließend möchte ich noch sagen, dass auch die Mensa billiger werden sollte.*
+8. Paragraf bağlantısı yaz: 2. gerekçeye geçiş.
 
 **CEVAP ANAHTARI**
-1) giriş olarak
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) Konuyu tanıt → pozisyon → iki gerekçe → karşı görüş → sonuç.
+2) *Einleitend stellt sich die Frage, ob Unternehmen Sprachkurse am Arbeitsplatz anbieten sollten.*
+3) *Dafür spricht vor allem, dass viele Studierende unter Prüfungsstress leiden.*
+4) *Meines Erachtens sollten Universitäten kostenlose psychologische Beratung anbieten.*
+5) *Stress ist unter Studierenden weit verbreitet, was sich daran zeigt, dass die Beratungsstellen in Prüfungszeiten ausgelastet sind.*
+6) *Zwar verursacht das Angebot Kosten, jedoch entlastet es langfristig das Gesundheitssystem.*
+7) Sonuçta yeni konu (*Mensa*) açılmış; sil ve pozisyonu toparla: *Abschließend möchte ich betonen, dass kostenlose Beratung eine sinnvolle Investition ist.*
+8) *Darüber hinaus ist zu berücksichtigen, dass ...* / *Ein weiterer Grund besteht darin, dass ...*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Stellungnahme Yazma neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** Yazmadan önce 60 saniye sesli plan yap: “Einleitend … Meines Erachtens … Dafür spricht … Zwar … jedoch … Abschließend …”. Sonra yaz.
 
 🧠 **KARTLAR:** [giriş olarak] → *einleitend* · [bana göre] → *meines Erachtens* · [bunun lehine şu var] → *dafür spricht*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki ÖSD C1 yazma bölümünde metin türü (Stellungnahme, Beschwerde, Leserbrief) ve okuyucu net verilir; puanlamada içerik, metin yapısı ve dil doğruluğu gibi ölçütlere bakılır; güncel ölçütleri ÖSD'nin resmî model sınavından kontrol et. Bu yüzden her paragrafın işlevi açıkça görünmeli.
 
-🎯 **MİNİ GÖREV:** Stellungnahme Yazma konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** “Üniversiteler ücretsiz psikolojik danışmanlık sunmalı mı?” konusunda 180–200 kelimelik bir Stellungnahme yaz. Beş adımı ayrı paragraflarla göster.
 
 ---
 ## 📗 Lektion 6.2 — Erörterung: Pro-Contra ve Tartma
@@ -1294,49 +1306,61 @@ Erörterung’da amaç “liste” değil tartmadır. Her pro/contra maddesi aç
 - Aynı bağlacı sürekli kullanmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Einerseits ist es praktisch, andererseits entstehen Risiken.
+> – Bei der Erörterung habe ich einfach eine Pro- und eine Contra-Liste geschrieben. = Erörterung'da sadece artı ve eksi listesi yazdım.
+> – Das reicht auf C1 nicht. Du musst die Argumente gewichten. = C1'de bu yetmez. Argümanları tartman gerekiyor.
+> – Also sagen, was überwiegt? = Yani hangisinin ağır bastığını söylemek mi?
+> – Genau – und begründen, warum. Unter Berücksichtigung aller Punkte kommst du zu einem differenzierten Urteil. = Aynen, ve nedenini gerekçelendirmek. Tüm noktaları dikkate alarak nüanslı bir yargıya varırsın.
 
 📖 **OKUMA METNİ**
-> *Erörterung: Pro-Contra ve Tartma ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Örnek metin — “Sollen Prüfungen an Universitäten online stattfinden?”*
+
+> *Die Frage, ob Prüfungen online stattfinden sollen, wird seit einigen Jahren kontrovers diskutiert und muss differenziert betrachtet werden.*
+>
+> *Einerseits sparen Studierende Zeit und Kosten für die Anreise, was besonders Berufstätigen und Studierenden mit Kindern zugutekommt. Zudem lassen sich Online-Prüfungen flexibler organisieren.*
+>
+> *Andererseits ist die Gefahr von Täuschungsversuchen größer, und nicht alle verfügen über eine stabile Internetverbindung oder einen ruhigen Arbeitsplatz. Dadurch können ungleiche Bedingungen entstehen.*
+>
+> *Unter Berücksichtigung dieser Punkte überwiegen meines Erachtens die Vorteile bei schriftlichen Hausarbeiten und offenen Aufgaben, während bei klassischen Wissensprüfungen die Präsenzform fairer bleibt.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Giriş cümlesi neden tartışmayı “differenziert” sunuyor? → ______
+2. Pro tarafında iki argüman nedir? → ______
+3. Contra tarafında iki argüman nedir? → ______
+4. Sonuç tek taraflı mı? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Soruya basit evet/hayır cevabı olmadığını, tartılması gerektiğini gösteriyor.
+2) Zaman ve maliyet tasarrufu; daha esnek organizasyon.
+3) Kopya riski; eşit olmayan teknik ve ortam koşulları.
+4) Hayır — sınav türüne göre ayrım yapıyor: ödev ve açık uçlu görevlerde online, klasik bilgi sınavlarında yüz yüze.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: einerseits ... andererseits
-2. Cümleyi Türkçeye çevir: *Einerseits ist es praktisch, andererseits entstehen Risiken.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. *einerseits ... andererseits* ile bir cümle kur: Smartphone im Unterricht.
+2. Bu “liste”yi tartmaya çevir: *Pro: billig. Contra: unpersönlich.*
+3. *überwiegen* ile sonuç cümlesi yaz.
+4. *Unter Berücksichtigung* ile başlayan bir cümle kur (konu: kira desteği).
+5. Bağlaç çeşitliliği: *Außerdem ... Außerdem ... Außerdem ...* yerine üç farklı bağlantı yaz.
+6. *differenziert betrachten* ile giriş cümlesi kur (konu: yapay zekâ ile ödev yazmak).
+7. Kendi pozisyonunu saklayan sonucu düzelt: *Es gibt Vor- und Nachteile. Jeder muss selbst entscheiden.*
+8. Almancaya çevir: “Tüm noktalar dikkate alındığında avantajlar ağır basıyor.”
 
 **CEVAP ANAHTARI**
-1) bir yandan ... diğer yandan
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Einerseits kann das Smartphone den Unterricht bereichern, andererseits lenkt es leicht ab.*
+2) *Zwar ist die Lösung kostengünstig, sie wirkt jedoch unpersönlich, was für viele Nutzer entscheidend ist.*
+3) *Insgesamt überwiegen meines Erachtens die Vorteile.*
+4) *Unter Berücksichtigung der hohen Mieten erscheint ein Wohnzuschuss für Studierende sinnvoll.*
+5) *Darüber hinaus ... / Hinzu kommt, dass ... / Nicht zuletzt ...*
+6) *Die Frage, ob Studierende KI beim Schreiben nutzen dürfen, muss differenziert betrachtet werden.*
+7) *Unter Abwägung der Argumente überwiegen die Nachteile, sofern keine klaren Regeln bestehen.*
+8) *Unter Berücksichtigung aller Punkte überwiegen die Vorteile.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Erörterung: Pro-Contra ve Tartma neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 2 dakika: “Online sınavlar” konusunda sesli Erörterung yap: giriş → *einerseits* → *andererseits* → *Unter Berücksichtigung ... überwiegen ...*
 
 🧠 **KARTLAR:** [bir yandan ... diğer yandan] → *einerseits ... andererseits* · [ağır basmak] → *überwiegen* · [dikkate alındığında] → *unter Berücksichtigung*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki lise bitirme sınavında (*Matura*) da Erörterung tipi metinler yazılır; bu yüzden Avusturyalı okurlar bu yapıya çok alışkındır. Dengeli tartma ve net bir sonuç beklenir.
 
-🎯 **MİNİ GÖREV:** Erörterung: Pro-Contra ve Tartma konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** “Öğrenciler ödevlerde yapay zekâ kullanabilmeli mi?” konusunda 200 kelimelik bir Erörterung yaz. En az iki pro, iki contra ve gerekçeli bir sonuç olsun.
 
 ---
 ## 📗 Lektion 6.3 — Leserbrief ve Resmi Şikâyet
@@ -1358,67 +1382,85 @@ Leserbrief yapısı: hitap → makaleye referans → ana görüş → gerekçele
 - Hitap ve kapanış unutmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Hiermit möchte ich mich über ... beschweren.
+> – Ich habe mich so über den Artikel zur Wohnungsnot geärgert! = Konut sıkıntısıyla ilgili makaleye çok sinirlendim!
+> – Dann schreib einen Leserbrief – aber sachlich, sonst nimmt dich niemand ernst. = O zaman bir okuyucu mektubu yaz, ama nesnel; yoksa kimse seni ciddiye almaz.
+> – Wie fange ich an? = Nasıl başlayayım?
+> – Mit großem Interesse habe ich Ihren Artikel gelesen … Dann deine Sicht, deine Gründe und am Ende eine klare Bitte. = “Makalenizi büyük ilgiyle okudum” ile … Sonra kendi bakışın, gerekçelerin ve en sonda net bir rica.
 
 📖 **OKUMA METNİ**
-> *Leserbrief ve Resmi Şikâyet ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Örnek resmî şikâyet (Beschwerde):*
+
+> *Sehr geehrte Damen und Herren,*
+>
+> *hiermit möchte ich mich über die wiederholten Ausfälle der Heizung in meiner Wohnung (Top 7) beschweren. Seit dem 3. November funktioniert die Heizung nur unregelmäßig, obwohl ich die Hausverwaltung bereits zweimal telefonisch informiert habe.*
+>
+> *Ich möchte darauf hinweisen, dass die Temperatur in der Wohnung inzwischen nachts unter 16 Grad fällt. Ich ersuche Sie daher, die Reparatur bis spätestens Ende dieser Woche zu veranlassen, und bitte um eine schriftliche Stellungnahme zum weiteren Vorgehen.*
+>
+> *Mit freundlichen Grüßen*
+> *Ayşe Demir*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Şikâyet konusu nedir? → ______
+2. Hangi somut bilgiler veriliyor? → ______
+3. Yazar ne talep ediyor? → ______
+4. Ton nasıl: duygusal mı, nesnel mi? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Dairedeki kaloriferin tekrar tekrar arızalanması.
+2) Tarih (3 Kasım), iki telefon bildirimi, gece sıcaklığının 16 derecenin altına düşmesi.
+3) Hafta sonuna kadar onarım ve yazılı açıklama.
+4) Nesnel — olay, kanıt ve net talep.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: hiermit möchte ich ...
-2. Cümleyi Türkçeye çevir: *Hiermit möchte ich mich über ... beschweren.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Leserbrief yapısını sırala: kapanış · makaleye referans · hitap · gerekçeler · ana görüş · talep
+2. Bu cümleyi nesnel yap: *Das ist eine absolute Frechheit, ich bin total sauer!*
+3. *Hiermit möchte ich mich über ... beschweren* ile cümle kur: verspätete Lieferung.
+4. *Ich möchte darauf hinweisen, dass ...* ile somut bir bilgi ekle.
+5. Belirsiz talebi netleştir: *Bitte machen Sie etwas.*
+6. Bir okuyucu mektubunun ilk cümlesini yaz: makale “Wohnungsnot in Graz”.
+7. Uygun kapanışı seç: a) *Liebe Grüße* b) *Mit freundlichen Grüßen* c) *Tschüss*
+8. *Ich bitte um eine Stellungnahme* hangi durumda kullanılır?
 
 **CEVAP ANAHTARI**
-1) bu yazıyla ...
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) Hitap → makaleye referans → ana görüş → gerekçeler → talep → kapanış.
+2) *Ich bin über diesen Vorfall sehr verärgert und halte das Vorgehen für nicht akzeptabel.*
+3) *Hiermit möchte ich mich über die verspätete Lieferung meiner Bestellung beschweren.*
+4) *Ich möchte darauf hinweisen, dass die Lieferung bereits zwei Wochen überfällig ist.*
+5) *Ich ersuche Sie, mir den bezahlten Betrag bis zum 15. dieses Monats zurückzuerstatten.*
+6) *Mit großem Interesse habe ich Ihren Artikel „Wohnungsnot in Graz“ gelesen.*
+7) b)
+8) Bir kurumdan ya da gazeteden resmî açıklama/cevap beklendiğinde.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Leserbrief ve Resmi Şikâyet neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** Telefonla şikâyet rol oyunu: 60 saniyede sorunu, tarihi ve talebini nesnel bir tonla anlat. *Ich rufe an, weil ...*, *Ich möchte darauf hinweisen, dass ...*, *Ich ersuche Sie, ...*
 
-🧠 **KARTLAR:** [bu yazıyla ...] → *hiermit möchte ich ...* · [büyük ilgiyle okudum] → *mit großem Interesse habe ich gelesen* · [şuna dikkat çekmek istiyorum] → *ich möchte darauf hinweisen*
+🧠 **KARTLAR:** [bu yazıyla ...] → *hiermit möchte ich ...* · [büyük ilgiyle okudum] → *mit großem Interesse habe ich gelesen* · [açıklama rica ediyorum] → *ich bitte um Stellungnahme*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da apartman dairesi numarası genellikle *Top* ile belirtilir (*Stiege 2, Top 7*). Resmî yazışmada *ersuchen* (rica etmek) Almanya'dakinden daha sık kullanılır; kiracı sorunlarında muhatap çoğu zaman *Hausverwaltung*'dur.
 
-🎯 **MİNİ GÖREV:** Leserbrief ve Resmi Şikâyet konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Ya bir gazete makalesine Leserbrief ya da kiracı olarak Hausverwaltung'a resmî şikâyet yaz (150–180 kelime). Hitap, somut bilgi, net talep ve kapanış olsun.
 
 ---
 ## 📝 MODÜL 6 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) Stellungnahme'nin beş adımını yaz ve her adım için bir kalıp ver.
+2. (10) Bu girişi nötr ve C1'e uygun yap: *Homeoffice ist super und alle sollten es machen!*
+3. (10) *Dafür spricht vor allem, dass ...* ve *Darüber hinaus ...* ile iki gerekçe yaz (konu: Homeoffice).
+4. (10) *einerseits ... andererseits* ve *überwiegen* kullanarak üç cümlelik bir tartma paragrafı yaz (konu: Studiengebühren).
+5. (10) Bu sonuçtaki iki hatayı bul: *Abschließend: Es gibt Vor- und Nachteile. Außerdem ist das Wetter wichtig.*
+6. (15) 150–180 kelimelik bir Stellungnahme yaz: “Sollten Supermärkte am Sonntag öffnen dürfen?”
+7. (15) Hausverwaltung'a 120 kelimelik resmî şikâyet yaz (konu: asansör üç haftadır arızalı).
+8. (10) Duygusal cümleyi nesnelleştir: *Ihr Service ist eine Katastrophe!*
+9. (10) Avusturya'da *Top 7* ve *ersuchen* ne anlama gelir?
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) Giriş (*Einleitend ...*) → pozisyon (*Meines Erachtens ...*) → gerekçeler (*Dafür spricht ...*) → karşı görüş (*Zwar ... jedoch ...*) → sonuç (*Abschließend ...*).
+2) *Einleitend stellt sich die Frage, ob Homeoffice für alle Beschäftigten ermöglicht werden sollte.*
+3) Örnek: *Dafür spricht vor allem, dass Pendelzeiten entfallen. Darüber hinaus können viele konzentrierter arbeiten.*
+4) Kontrol: iki taraf + gerekçeli ağırlık (*Insgesamt überwiegen ...*).
+5) Pozisyon yok (sadece “avantaj ve dezavantaj var”); yeni ve alakasız konu (*Wetter*).
+6) Kontrol: beş adım (her biri 3 puan); paragraf yapısı; bağlaç çeşitliliği.
+7) Kontrol: hitap, olay + tarih, etkisi, net talep + süre, kapanış; nesnel ton.
+8) *Mit Ihrem Service bin ich leider sehr unzufrieden.*
+9) *Top 7* = 7 numaralı daire; *ersuchen* = (resmî) rica etmek.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---
