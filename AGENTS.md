@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-05 — A1 phase 2: listening + comprehension
+
+chg:
+- f: src/content/modules/m01–m13.ts, src/types/content.ts, src/features/exercise/ExerciseItem.tsx, src/test/a1-exercise-variety.test.ts
+  a: add
+  n: +1 listening mc (MultipleChoice.audioText) and +1 tf mini-text per lesson; translate share < 50 %; vocab images rows 11–30 wired
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (428)
+
 ## 2026-10-05 — Different TTS voices
 
 chg:

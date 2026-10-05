@@ -90,6 +90,8 @@ export const m05: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Et yemiyorum."', answer: 'Ich esse kein Fleisch' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Käse', right: 'peynir' }, { left: 'das Ei', right: 'yumurta' }, { left: 'die Suppe', right: 'çorba' }, { left: 'das Fleisch', right: 'et' }, { left: 'der Apfel', right: 'elma' }] },
             { kind: 'order', promptMd: '„Ne içmek istersin?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'möchtest', 'du', 'trinken?'], answer: 'Was möchtest du trinken?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Ne istiyor?', audioText: 'Ich möchte einen Tee und ein Brot mit Käse.', options: ['Çay ve peynirli ekmek', 'Kahve ve peynirli ekmek', 'Çay ve yumurta'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Mert nimmt einen Kaffee und ein Wasser.', statement: 'Mert trinkt Milch.', answer: false, explanation: 'Kaffee ve Wasser alıyor, süt değil → falsch.' },
           ],
         },
         {
@@ -198,6 +200,8 @@ export const m05: Module = {
             },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Speisekarte', right: 'menü' }, { left: 'die Rechnung', right: 'hesap' }, { left: 'das Trinkgeld', right: 'bahşiş' }, { left: 'bestellen', right: 'sipariş etmek' }, { left: 'bezahlen', right: 'ödemek' }] },
             { kind: 'order', promptMd: '„Ne sipariş etmek istersiniz?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'möchten', 'Sie', 'bestellen?'], answer: 'Was möchten Sie bestellen?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Ne yapıyor?', audioText: 'Zusammen, bitte. Und das ist Trinkgeld.', options: ['Ayrı ayrı ödüyor', 'Birlikte ödüyor ve bahşiş bırakıyor', 'Menüyü istiyor'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Ich möchte eine Suppe als Vorspeise und dann Fisch.', statement: 'Die Person isst zuerst die Suppe.', answer: true, explanation: 'Vorspeise = başlangıç, önce çorba → richtig.' },
           ],
         },
         {
@@ -297,6 +301,8 @@ export const m05: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich bin Hunger.', answer: 'Ich habe Hunger' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'lecker', right: 'lezzetli' }, { left: 'salzig', right: 'tuzlu' }, { left: 'scharf', right: 'acı' }, { left: 'satt', right: 'tok' }, { left: 'das Frühstück', right: 'kahvaltı' }] },
             { kind: 'order', promptMd: '„Çorbayı beğendin mi?“ — kelimeleri doğru sıraya diz.', words: ['Schmeckt', 'dir', 'die', 'Suppe?'], answer: 'Schmeckt dir die Suppe?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Çorba nasıl?', audioText: 'Die Suppe ist sehr scharf, aber lecker.', options: ['Tuzlu ve soğuk', 'Tatlı ama lezzetsiz', 'Acı ama lezzetli'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Ich habe Durst. Ich möchte ein Wasser.', statement: 'Die Person hat Hunger.', answer: false, explanation: 'Durst = susuzluk, Hunger = açlık → falsch.' },
           ],
         },
         {

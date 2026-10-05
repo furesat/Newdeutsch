@@ -82,6 +82,8 @@ export const m06: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Süte ihtiyacım var."', answer: 'Ich brauche Milch' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'billig', right: 'ucuz' }, { left: 'teuer', right: 'pahalı' }, { left: 'der Preis', right: 'fiyat' }, { left: 'das Obst', right: 'meyve' }, { left: 'das Gemüse', right: 'sebze' }] },
             { kind: 'order', promptMd: '„Ekmek ne kadar?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'kostet', 'das', 'Brot?'], answer: 'Was kostet das Brot?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Elmalar kaç para?', audioText: 'Die Äpfel kosten zwei Euro fünfzig.', options: ['2,50 €', '2,15 €', '5,20 €'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Heute ist der Käse im Sonderangebot. Er ist billig.', statement: 'Der Käse ist heute teuer.', answer: false, explanation: 'billig = ucuz → falsch.' },
           ],
         },
         {
@@ -180,6 +182,8 @@ export const m06: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Bir poşet, lütfen." (🇦🇹)', answer: 'Ein Sackerl, bitte', alts: ['Ein Sackerl bitte'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Flasche', right: 'şişe' }, { left: 'die Packung', right: 'paket' }, { left: 'die Kasse', right: 'kasa' }, { left: 'das Sackerl', right: 'poşet (🇦🇹)' }, { left: 'brauchen', right: 'ihtiyaç duymak' }] },
             { kind: 'order', promptMd: '„Ne kadar tutuyor?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'viel', 'macht', 'das?'], answer: 'Wie viel macht das?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Kaç şişe süt istiyor?', audioText: 'Ein Kilo Äpfel und zwei Flaschen Milch, bitte.', options: ['Bir', 'İki', 'Üç'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Ich zahle bar, nicht mit Karte.', statement: 'Die Person zahlt mit Karte.', answer: false, explanation: 'bar = nakit → falsch.' },
           ],
         },
         {
@@ -280,6 +284,8 @@ export const m06: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Ceket kırmızı."', answer: 'Die Jacke ist rot' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Hose', right: 'pantolon' }, { left: 'das Kleid', right: 'elbise' }, { left: 'der Pullover', right: 'kazak' }, { left: 'die Größe', right: 'beden' }, { left: 'die Farbe', right: 'renk' }] },
             { kind: 'order', promptMd: '„Bunu deneyebilir miyim?“ — kelimeleri doğru sıraya diz.', words: ['Kann', 'ich', 'das', 'anprobieren?'], answer: 'Kann ich das anprobieren?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Ne arıyor?', audioText: 'Haben Sie die Hose in Blau, Größe M?', options: ['Siyah ceket, M beden', 'Mavi elbise, S beden', 'Mavi pantolon, M beden'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Das Kleid ist schön, aber es passt nicht.', statement: 'Das Kleid passt gut.', answer: false, explanation: 'es passt nicht = uymuyor → falsch.' },
           ],
         },
         {

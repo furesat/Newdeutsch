@@ -13,7 +13,15 @@ describe('A1 alıştırma çeşitliliği', () => {
       const kinds = exercisesOf(l).map((e) => e.kind);
       expect(kinds, l.id).toContain('match');
       expect(kinds, l.id).toContain('order');
+      expect(kinds, l.id).toContain('tf');
+      expect(exercisesOf(l).some((e) => e.kind === 'mc' && !!e.audioText), l.id).toBe(true);
     }
+  });
+  it('çoktan seçmeli doğru cevap hep aynı şıkta değil', () => {
+    const idx = lessons.flatMap(exercisesOf).flatMap((e) => (e.kind === 'mc' ? [e.correctIndex] : []));
+    expect(new Set(idx).size).toBeGreaterThan(2);
+    for (const l of lessons)
+      for (const e of exercisesOf(l)) if (e.kind === 'mc') expect(e.options[e.correctIndex], l.id).toBeTruthy();
   });
   it('eşleştirme çiftleri benzersiz, cümle dizme kelimeleri cevabı verir', () => {
     for (const l of lessons)
@@ -29,6 +37,6 @@ describe('A1 alıştırma çeşitliliği', () => {
   it('çeviri payı yarının biraz üstünü geçmez', () => {
     const all = lessons.flatMap(exercisesOf);
     const share = all.filter((e) => e.kind === 'translate').length / all.length;
-    expect(share).toBeLessThan(0.6);
+    expect(share).toBeLessThan(0.5);
   });
 });

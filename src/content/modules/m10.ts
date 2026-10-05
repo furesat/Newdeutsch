@@ -79,6 +79,8 @@ export const m10: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Bir e-posta yazmam gerek."', answer: 'Ich muss eine E-Mail schreiben' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Firma', right: 'şirket' }, { left: 'das Büro', right: 'ofis' }, { left: 'die Kollegin', right: 'iş arkadaşı (kadın)' }, { left: 'die Besprechung', right: 'toplantı' }, { left: 'selbstständig', right: 'serbest çalışan' }] },
             { kind: 'order', promptMd: '„Ofiste mi çalışıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Arbeitest', 'du', 'im', 'Büro?'], answer: 'Arbeitest du im Büro?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Evden kaç gün çalışıyor?', audioText: 'Ich arbeite drei Tage im Büro und zwei Tage im Homeoffice.', options: ['İki', 'Üç', 'Beş'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Heute um zehn Uhr haben wir eine Besprechung.', statement: 'Die Besprechung ist um zehn Uhr.', answer: true, explanation: 'um zehn Uhr = saat onda → richtig.' },
           ],
         },
         {
@@ -180,6 +182,8 @@ export const m10: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Kütüphanede çalışıyorum."', answer: 'Ich lerne in der Bibliothek' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Vorlesung', right: 'ders (anlatım)' }, { left: 'die Prüfung', right: 'sınav' }, { left: 'die Note', right: 'not' }, { left: 'die Bibliothek', right: 'kütüphane' }, { left: 'studieren', right: '(üniversitede) okumak' }] },
             { kind: 'order', promptMd: '„Hangi bölümü okuyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Welches', 'Fach', 'studierst', 'du?'], answer: 'Welches Fach studierst du?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Hangi bölümü okuyor?', audioText: 'Ich studiere Informatik an der Universität Wien.', options: ['Medya tasarımı', 'Bilgisayar bilimi', 'Tıp'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Morgen habe ich eine Prüfung. Heute lerne ich in der Bibliothek.', statement: 'Die Prüfung ist heute.', answer: false, explanation: 'Prüfung morgen = sınav yarın → falsch.' },
           ],
         },
         {
@@ -278,6 +282,8 @@ export const m10: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Sıfırdan başlıyorum."', answer: 'Ich fange bei null an' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'das Ziel', right: 'hedef' }, { left: 'die Bewerbung', right: 'başvuru' }, { left: 'das Zeugnis', right: 'diploma/karne' }, { left: 'der Sprachkurs', right: 'dil kursu' }, { left: 'bestehen', right: 'sınavı geçmek' }] },
             { kind: 'order', promptMd: '„Gelecek için planların neler?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'sind', 'deine', 'Pläne', 'für', 'die', 'Zukunft?'], answer: 'Was sind deine Pläne für die Zukunft?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Hedefi ne?', audioText: 'Mein Ziel ist B2. Dann bewerbe ich mich an der Uni.', options: ['A2 seviyesi', 'Yeni bir iş', 'B2 seviyesi'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Ich mache einen Sprachkurs und lerne jeden Tag.', statement: 'Die Person lernt nur am Wochenende.', answer: false, explanation: 'jeden Tag = her gün → falsch.' },
           ],
         },
         {

@@ -78,6 +78,8 @@ export const m12: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Es ist Regen.', answer: 'Es regnet', alts: ['Es gibt Regen'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Regen', right: 'yağmur' }, { left: 'der Schnee', right: 'kar' }, { left: 'die Wolke', right: 'bulut' }, { left: 'der Wind', right: 'rüzgâr' }, { left: 'sonnig', right: 'güneşli' }] },
             { kind: 'order', promptMd: '„Hava nasıl?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'das', 'Wetter?'], answer: 'Wie ist das Wetter?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Bugün hava nasıl?', audioText: 'Heute ist es kalt und es schneit.', options: ['Soğuk ve karlı', 'Sıcak ve güneşli', 'Serin ve yağmurlu'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Morgen wird es sonnig und warm.', statement: 'Morgen regnet es.', answer: false, explanation: 'sonnig = güneşli → falsch.' },
           ],
         },
         {
@@ -173,6 +175,8 @@ export const m12: Module = {
             { kind: 'mc', promptMd: '🇦🇹 "Ocak" Avusturya’da nasıl denir?', options: ['Jänner', 'Juli', 'Feber'], correctIndex: 0 },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Frühling', right: 'ilkbahar' }, { left: 'der Sommer', right: 'yaz' }, { left: 'der Herbst', right: 'sonbahar' }, { left: 'der Winter', right: 'kış' }, { left: 'Jänner', right: 'Ocak (🇦🇹)' }] },
             { kind: 'order', promptMd: '„Hangi mevsimi seversin?“ — kelimeleri doğru sıraya diz.', words: ['Welche', 'Jahreszeit', 'magst', 'du?'], answer: 'Welche Jahreszeit magst du?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Doğum günü hangi ayda?', audioText: 'Mein Geburtstag ist im Mai, im Frühling.', options: ['Mart', 'Mayıs', 'Ağustos'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Im Herbst gibt es oft Wind und Regen.', statement: 'Im Herbst ist es immer sonnig.', answer: false, explanation: 'oft Wind und Regen = sık rüzgâr ve yağmur → falsch.' },
           ],
         },
         {
@@ -270,6 +274,8 @@ export const m12: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Yağmur yağarsa şemsiye alıyorum."', answer: 'Wenn es regnet, nehme ich einen Regenschirm', alts: ['Wenn es regnet nehme ich einen Regenschirm'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Mantel', right: 'palto' }, { left: 'die Mütze', right: 'bere' }, { left: 'der Schal', right: 'atkı' }, { left: 'die Handschuhe', right: 'eldivenler' }, { left: 'der Regenschirm', right: 'şemsiye' }] },
             { kind: 'order', promptMd: '„Ne giyiyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'ziehst', 'du', 'an?'], answer: 'Was ziehst du an?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Ne almasını söylüyor?', audioText: 'Nimm einen Regenschirm, es regnet!', options: ['Atkı', 'Bere', 'Şemsiye'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Im Winter trage ich einen Mantel und Handschuhe.', statement: 'Im Winter trägt die Person Shorts.', answer: false, explanation: 'Mantel und Handschuhe = palto ve eldiven → falsch.' },
           ],
         },
         {

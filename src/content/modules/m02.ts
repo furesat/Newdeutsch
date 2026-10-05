@@ -87,6 +87,8 @@ export const m02: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → "zwanzigfünf"', answer: 'fünfundzwanzig', alts: ['fuenfundzwanzig'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'sechzehn', right: 'on altı' }, { left: 'siebzehn', right: 'on yedi' }, { left: 'zwanzig', right: 'yirmi' }, { left: 'acht', right: 'sekiz' }, { left: 'null', right: 'sıfır' }] },
             { kind: 'order', promptMd: '„Cep telefonu numaran ne?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'deine', 'Handynummer?'], answer: 'Wie ist deine Handynummer?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Hangi numarayı duydun?', audioText: 'Meine Nummer ist null sechs sechs vier, drei zwei eins.', options: ['0664 321', '0646 321', '0664 312'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Die Hausnummer ist siebzehn.', statement: 'Die Hausnummer ist 70.', answer: false, explanation: 'siebzehn = 17, siebzig = 70 → falsch.' },
           ],
         },
         {
@@ -183,6 +185,8 @@ export const m02: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Bir şirkette çalışıyorum."', answer: 'Ich arbeite bei einer Firma' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Lehrer', right: 'öğretmen' }, { left: 'die Ärztin', right: 'doktor (kadın)' }, { left: 'der Ingenieur', right: 'mühendis' }, { left: 'die Verkäuferin', right: 'satıcı (kadın)' }, { left: 'der Student', right: 'öğrenci (erkek)' }] },
             { kind: 'order', promptMd: '„Mesleğin ne?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'machst', 'du', 'beruflich?'], answer: 'Was machst du beruflich?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Kişinin mesleği ne?', audioText: 'Ich bin dreiundzwanzig und ich arbeite als Lehrerin.', options: ['Doktor', 'Öğretmen', 'Satıcı'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Jonas ist Arzt. Er ist vierzig Jahre alt.', statement: 'Jonas ist vierzehn.', answer: false, explanation: 'vierzig = 40, vierzehn = 14 → falsch.' },
           ],
         },
         {
@@ -270,6 +274,8 @@ export const m02: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Telefon numaranız ne?" (resmî)', answer: 'Wie ist Ihre Telefonnummer', alts: ['Wie ist Ihre Telefonnummer?'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'das Geburtsdatum', right: 'doğum tarihi' }, { left: 'die Staatsangehörigkeit', right: 'uyruk' }, { left: 'die Unterschrift', right: 'imza' }, { left: 'die Postleitzahl', right: 'posta kodu' }, { left: 'verheiratet', right: 'evli' }] },
             { kind: 'order', promptMd: '„Soyadınız nedir?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'Ihr', 'Nachname?'], answer: 'Wie ist Ihr Nachname?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Soyadı hangisi?', audioText: 'Mein Nachname ist Demir. D – E – M – I – R.', options: ['Damir', 'Demirel', 'Demir'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Ich bin ledig und wohne in der Hauptstraße 5.', statement: 'Die Person ist verheiratet.', answer: false, explanation: 'ledig = bekâr → falsch.' },
           ],
         },
         {
