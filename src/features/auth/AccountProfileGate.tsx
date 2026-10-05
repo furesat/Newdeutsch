@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Plus } from 'lucide-react';
 import { useStore } from '@/store/useStore';
-import { useAuth } from '@/lib/auth';
-import { defaultProfileName, unclaimedProfiles, visibleProfiles } from '@/lib/profileOwner';
+import { isAdmin, useAuth } from '@/lib/auth';
+import { defaultProfileName, ownProfiles, unclaimedProfiles, visibleProfiles } from '@/lib/profileOwner';
 import { Avatar } from '@/components/ui/Avatar';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { Card } from '@/components/ui/primitives';
@@ -19,7 +19,10 @@ export function AccountProfileGate({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const working = useRef(false);
 
-  const visible = visibleProfiles(profiles, auth);
+  // Geliştirici de önce kendi profiline sahip olur; sonra başka profilleri görüntüleyebilir.
+  const admin = isAdmin(auth);
+  const own = ownProfiles(profiles, auth);
+  const visible = admin && own.length === 0 ? own : visibleProfiles(profiles, auth);
   const activeOk = visible.some((p) => p.id === activeId);
   const unclaimed = auth.status === 'signedIn' ? unclaimedProfiles(profiles) : [];
   const needsChoice = !activeOk && visible.length === 0 && unclaimed.length > 0;

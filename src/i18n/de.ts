@@ -1112,4 +1112,5 @@ export const de: Record<MessageKey, string> = {
   "auth.claimThis": "Das ist mein Profil",
   "auth.claimNew": "Neues Profil starten: {n}",
   "auth.claimNote": "Das gewählte Profil öffnet sich nur mit diesem Konto; andere Konten sehen es nicht.",
+  "auth.devViewing": "Entwickleransicht: Du siehst das Profil von {n}. Was du hier übst, wird in diesem Profil gespeichert.",
 };
