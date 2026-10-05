@@ -11,6 +11,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { accessConfigured, isAuthorized, logUpstream } from './_lab.js';
+import { readStoredSpeech, saveStoredSpeech, ttsStorePath } from './_ttsStore.js';
 
 function escapeXml(s: string): string {
   return s
@@ -41,6 +42,20 @@ export default async function handler(req: any, res: any): Promise<void> {
     const rate = Math.max(0.5, Math.min(1.5, Number(q.rate) || 1));
     if (!text) {
       res.status(400).json({ error: 'text required' });
+      return;
+    }
+
+    // Erişim kodu açıkken CDN'de paylaşılan önbellek olmaz (şifresiz istek önbellekten ses almasın).
+    const cacheControl = accessConfigured() ? 'private, max-age=2592000, immutable' : 'public, max-age=2592000, immutable';
+
+    // Daha önce okunduysa kalıcı arşivden ver (Azure'a hiç gitmeden).
+    const storePath = ttsStorePath(voice, rate, text);
+    const stored = await readStoredSpeech(storePath);
+    if (stored) {
+      res.setHeader('Content-Type', 'audio/mpeg');
+      res.setHeader('Cache-Control', cacheControl);
+      res.setHeader('X-TTS-Source', 'archive');
+      res.status(200).send(stored);
       return;
     }
 
@@ -98,9 +113,11 @@ export default async function handler(req: any, res: any): Promise<void> {
     if (used !== `key=MIC1 region=${regions[0]}`) console.warn(`[azure] fallback worked: ${used}`);
 
     const buf = Buffer.from(await azure.arrayBuffer());
+    // Önce arşive yaz (yanıt sonrası sunucusuz işlev donabilir); hata sesi engellemez.
+    await saveStoredSpeech(storePath, buf);
     res.setHeader('Content-Type', 'audio/mpeg');
-    // Erişim kodu açıkken CDN'de paylaşılan önbellek olmaz (şifresiz istek önbellekten ses almasın).
-    res.setHeader('Cache-Control', accessConfigured() ? 'private, max-age=2592000, immutable' : 'public, max-age=2592000, immutable');
+    res.setHeader('Cache-Control', cacheControl);
+    res.setHeader('X-TTS-Source', 'azure');
     res.status(200).send(buf);
   } catch {
     res.status(500).json({ error: 'tts error' });
