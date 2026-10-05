@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mic } from 'lucide-react';
+import { Mic, Star } from 'lucide-react';
 import { listenOnce, recognitionSupported } from '@/lib/tts';
 import { scorePronunciation, type PronResult } from '@/lib/pronunciation';
 import {
@@ -120,6 +120,22 @@ export function usePronunciationPractice(text: string): PronunciationPracticeSta
     );
   }
 
+  const azureComponentScores = [
+    azureResult?.accuracyScore,
+    azureResult?.fluencyScore,
+    azureResult?.completenessScore,
+  ].filter((value): value is number => value !== null && value !== undefined);
+
+  const wordScores = (azureResult?.words ?? [])
+    .map((word) => word.accuracyScore)
+    .filter((value): value is number => value !== null);
+
+  const fallbackAzureScore = azureComponentScores.length
+    ? azureComponentScores.reduce((sum, value) => sum + value, 0) / azureComponentScores.length
+    : wordScores.length
+      ? wordScores.reduce((sum, value) => sum + value, 0) / wordScores.length
+      : null;
+
   return {
     supported,
     listening,
@@ -127,7 +143,7 @@ export function usePronunciationPractice(text: string): PronunciationPracticeSta
     result,
     azureResult,
     azureError,
-    score: azureResult?.pronunciationScore ?? result?.score ?? null,
+    score: azureResult?.pronunciationScore ?? fallbackAzureScore ?? result?.score ?? null,
     practice,
   };
 }
@@ -202,6 +218,43 @@ export function PronunciationMicButton({
   );
 }
 
+function starCountForScore(score: number): number {
+  if (score >= 90) return 5;
+  if (score >= 80) return 4;
+  if (score >= 65) return 3;
+  if (score >= 45) return 2;
+  return 1;
+}
+
+function verdictKeyForScore(score: number): MessageKey {
+  if (score >= 90) return 'pron.verdict.excellent';
+  if (score >= 80) return 'pron.verdict.veryGood';
+  if (score >= 65) return 'pron.verdict.good';
+  if (score >= 45) return 'pron.verdict.keepTrying';
+  return 'pron.verdict.repeat';
+}
+
+function StarRating({ score }: { score: number }) {
+  const stars = starCountForScore(score);
+  return (
+    <div
+      className="flex items-center justify-center gap-1"
+      role="img"
+      aria-label={tt('pron.starsAria', { n: stars })}
+    >
+      {Array.from({ length: 5 }, (_, i) => (
+        <Star
+          key={i}
+          size={22}
+          strokeWidth={2}
+          fill={i < stars ? 'currentColor' : 'none'}
+          className={i < stars ? 'text-warn' : 'text-muted/35'}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function PronunciationFeedback({
   state,
   className,
@@ -210,7 +263,7 @@ export function PronunciationFeedback({
   className?: string;
 }) {
   const { score, result, azureResult, listening, analyzing, azureError } = state;
-  if (score === null && !listening && !analyzing && !azureError) return null;
+  if (score === null && !azureResult && !listening && !analyzing && !azureError) return null;
 
   return (
     <div className={cn('space-y-1.5', className)}>
@@ -223,15 +276,24 @@ export function PronunciationFeedback({
       {analyzing && <p className="text-xs text-muted">{tt('blk.micAnalyzing')}</p>}
 
       {score !== null && (
-        <span
+        <div
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-full py-0.5 pl-0.5 pr-2.5 text-xs font-bold',
-            score >= 80 ? 'bg-success/15 text-success' : score >= 60 ? 'bg-warn/15 text-warn' : 'bg-danger/15 text-danger',
+            'rounded-xl border px-3 py-3 text-center',
+            score >= 80
+              ? 'border-success/30 bg-success/10'
+              : score >= 60
+                ? 'border-warn/30 bg-warn/10'
+                : 'border-danger/30 bg-danger/10',
           )}
+          aria-live="polite"
         >
-          <ScoreRing value={score} />
-          {tt('song.pron', { p: formatPct(score, getLang()) })} · {score >= 80 ? tt('blk.great') : score >= 60 ? tt('blk.good') : tt('blk.again')}
-        </span>
+          <StarRating score={score} />
+          <div className="mt-1.5 flex items-center justify-center gap-1.5">
+            <ScoreRing value={score} />
+            <span className="text-sm font-extrabold">{tt('song.pron', { p: formatPct(score, getLang()) })}</span>
+          </div>
+          <p className="mt-1 text-xs font-semibold">{tt(verdictKeyForScore(score))}</p>
+        </div>
       )}
 
       {azureResult && (
@@ -277,7 +339,10 @@ export function PronunciationFeedback({
       )}
 
       {azureError && !azureResult && (
-        <p className="text-[11px] text-muted">{tt('pron.error')}</p>
+        <div className="rounded-lg border border-danger/25 bg-danger/10 px-3 py-2 text-xs leading-relaxed text-danger">
+          <span className="font-bold">{tt('pron.noScoreTitle')}</span>
+          <span className="ml-1">{tt('pron.error')}</span>
+        </div>
       )}
     </div>
   );
