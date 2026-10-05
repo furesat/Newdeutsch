@@ -8,8 +8,11 @@ export function SpeakButton({
   className,
   label,
   size = 18,
+  voice,
 }: {
   text: string;
+  /** Diyalog konuşmacısının Azure sesi. */
+  voice?: string;
   className?: string;
   label?: string;
   size?: number;
@@ -21,7 +24,7 @@ export function SpeakButton({
       type="button"
       onClick={(e) => {
         e.stopPropagation();
-        speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent });
+        speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent, voice, vary: settings.ttsVariety !== false });
       }}
       aria-label={label ?? `Dinle: ${text}`}
       className={cn(

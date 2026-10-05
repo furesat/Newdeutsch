@@ -100,6 +100,7 @@ export interface Settings {
   ttsRate: number; // 0.6 - 1.2
   ttsAccent: 'de-AT' | 'de-DE';
   useAzureVoice: boolean; // 🔊 doğal Azure sesi (kapalıysa Web Speech)
+  ttsVariety?: boolean; // farklı konuşmacı sesleri (yoksa açık)
   dailyGoalMinutes: number;
   onboarded: boolean;
   favorites: string[]; // vocab "de" strings (geriye dönük; sözlük yıldızı)
