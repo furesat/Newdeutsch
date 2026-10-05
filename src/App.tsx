@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/primitives';
 import { applyAppearance } from '@/lib/theme';
 import { setAzureVoice } from '@/lib/tts';
 import { usePageMeta } from '@/lib/pageMeta';
+import { useTrackNavHistory } from '@/lib/navHistory';
 import { startAuth, useAuth } from '@/lib/auth';
 import { LoginScreen } from '@/features/auth/LoginScreen';
 import { GuestGuard } from '@/features/auth/GuestGuard';
@@ -93,6 +94,7 @@ export default function App() {
 
   useTheme();
   usePageMeta();
+  useTrackNavHistory();
 
   useEffect(() => {
     startAuth();

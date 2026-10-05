@@ -1,6 +1,7 @@
+import { useGoBack } from '@/lib/navHistory';
 import { useMemo, useState } from 'react';
 import { useT, type MessageKey } from '@/i18n';
-import { useNavigate, useParams, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { X, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
 import { getLesson } from '@/content/course';
@@ -68,7 +69,7 @@ function BlockView({ block, moduleId, source, onContinue }: { block: Exclude<Blo
 
 export default function LessonPage() {
   const { id = '' } = useParams();
-  const navigate = useNavigate();
+  const goBack = useGoBack();
   const found = useMemo(() => getLesson(id), [id]);
   const [step, setStep] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -177,7 +178,7 @@ export default function LessonPage() {
             <p className="text-sm text-muted">{t('lesson.exitDesc')}</p>
             <div className="grid grid-cols-2 gap-2">
               <Button variant="secondary" onClick={() => setConfirmExit(false)}>{t('lesson.stay')}</Button>
-              <Button variant="danger" onClick={() => navigate(`/module/${module.id}`)}>{t('lesson.leave')}</Button>
+              <Button variant="danger" onClick={() => goBack(`/module/${module.id}`)}>{t('lesson.leave')}</Button>
             </div>
           </div>
         </div>

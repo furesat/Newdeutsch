@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { BackLink } from '@/components/ui/BackLink';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, Eye, RotateCcw } from 'lucide-react';
@@ -71,9 +72,9 @@ function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson 
   return (
     <div className="flex min-h-[100dvh] flex-col">
       <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 flex items-center gap-3 border-b border-border bg-bg/95 px-3 py-3 backdrop-blur">
-        <Link to={`/c1/module/${module.id}`} aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
+        <BackLink to={`/c1/module/${module.id}`} aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
           <ArrowLeft size={22} />
-        </Link>
+        </BackLink>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted">{tt('c1.lessonHead', { m: module.num, l: lesson.code })}</p>
           <p className="truncate text-sm font-bold leading-tight">{lesson.title}</p>

@@ -1,3 +1,4 @@
+import { BackLink } from '@/components/ui/BackLink';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, ClipboardCheck } from 'lucide-react';
 import { useC1, findC1Module } from '@/content/c1';
@@ -36,9 +37,9 @@ export default function C1ModulePage() {
   return (
     <div className="px-4 pb-6 pt-5">
       <header className="mb-3 flex items-center gap-3">
-        <Link to="/c1" aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
+        <BackLink to="/c1" aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
           <ArrowLeft size={22} />
-        </Link>
+        </BackLink>
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{tt('mod.c1n', { n: mod.num })}</p>
           <h1 className="text-xl font-extrabold leading-tight">{mod.title}</h1>

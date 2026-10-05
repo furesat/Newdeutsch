@@ -1,6 +1,7 @@
+import { useGoBack } from '@/lib/navHistory';
 import { useState } from 'react';
 import { formatPct, useT } from '@/i18n';
-import { Link, useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, Lock, Check, Play, ClipboardCheck, X, RotateCcw, Target, Clock } from 'lucide-react';
 import { getModule, moduleProgressPct } from '@/content/course';
@@ -18,7 +19,7 @@ import { MistakeSourceProvider } from '@/features/mistakes/mistakeSource';
 
 export default function ModuleDetail() {
   const { id = '' } = useParams();
-  const navigate = useNavigate();
+  const goBack = useGoBack();
   const module = getModule(id);
   const progress = useStore((s) => s.progress);
   const recordQuiz = useStore((s) => s.recordQuiz);
@@ -89,7 +90,7 @@ export default function ModuleDetail() {
         allLessonsDone={allLessonsDone}
         bestScore={bestScore}
         completed={progress.completedLessons}
-        onBack={() => navigate('/curriculum')}
+        onBack={() => goBack('/curriculum')}
         onTest={() => setTestMode(true)}
       />
     );
@@ -97,7 +98,7 @@ export default function ModuleDetail() {
 
   return (
     <div className="px-4 pb-4 pt-5">
-      <button onClick={() => navigate('/curriculum')} className="mb-3 flex items-center gap-1 text-sm font-semibold text-muted">
+      <button onClick={() => goBack('/curriculum')} className="mb-3 flex items-center gap-1 text-sm font-semibold text-muted">
         <ChevronLeft size={18} /> {t('nav.curriculum')}
       </button>
 

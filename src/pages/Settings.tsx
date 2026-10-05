@@ -10,6 +10,7 @@ import { Card, Button } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/lib/db';
 import { leaveGuest, signOut, useAuth } from '@/lib/auth';
+import { useGoBack } from '@/lib/navHistory';
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
 import { cn } from '@/lib/utils';
@@ -53,6 +54,7 @@ export default function Settings() {
   const settings = useStore((s) => s.settings);
   const setSettings = useStore((s) => s.setSettings);
   const { t, lang, locale } = useT();
+  const goBack = useGoBack();
   const setAccent = useStore((s) => s.setAccent);
   const activeProfile = settings.profiles.find((p) => p.id === settings.activeProfileId) ?? settings.profiles[0];
   const activeAccent = activeProfile?.accent ?? 'red';
@@ -105,7 +107,7 @@ export default function Settings() {
 
   return (
     <div className="px-4 pb-4 pt-5">
-      <button onClick={() => navigate(-1)} className="mb-3 flex items-center gap-1 text-sm font-semibold text-muted">
+      <button onClick={() => goBack()} className="mb-3 flex items-center gap-1 text-sm font-semibold text-muted">
         <ChevronLeft size={18} /> {t('set.back')}
       </button>
       <h1 className="mb-4 text-2xl font-extrabold">{t('more.settings')}</h1>
