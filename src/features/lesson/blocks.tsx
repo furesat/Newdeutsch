@@ -23,6 +23,7 @@ import {
   azurePronunciationSupported,
   startPronunciationRecording,
   type AzurePronunciationResult,
+  type PronunciationCaptureError,
   type PronunciationRecording,
 } from '@/lib/azurePronunciation';
 import { useStore } from '@/store/useStore';
@@ -422,26 +423,22 @@ function ScoreRing({ value }: { value: number }) {
 }
 
 function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; supported: boolean }) {
-  const accent = useStore((s) => s.settings.ttsAccent);
+  const accent = useStore((st) => st.settings.ttsAccent);
   const [listening, setListening] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
   const [result, setResult] = useState<PronResult | null>(null);
   const [azureResult, setAzureResult] = useState<AzurePronunciationResult | null>(null);
-  const [azureError, setAzureError] = useState(false);
+  const [captureError, setCaptureError] = useState<PronunciationCaptureError['code'] | 'azure' | null>(null);
   const stopRecRef = useRef<(() => void) | null>(null);
   const azureRecRef = useRef<PronunciationRecording | null>(null);
-  const azureTimerRef = useRef<number | null>(null);
-
-  function clearAzureTimer() {
-    if (azureTimerRef.current !== null) window.clearTimeout(azureTimerRef.current);
-    azureTimerRef.current = null;
-  }
+  const azureUnavailableRef = useRef(false);
+  const finishRunningRef = useRef(false);
 
   async function finishAzureRecording() {
     const active = azureRecRef.current;
-    if (!active) return;
+    if (!active || finishRunningRef.current) return;
+    finishRunningRef.current = true;
     azureRecRef.current = null;
-    clearAzureTimer();
     setListening(false);
     setAnalyzing(true);
     try {
@@ -449,22 +446,43 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
       if (blob.size < 1000) throw new Error('empty audio');
       const assessed = await assessAzurePronunciation(de, blob);
       setAzureResult(assessed);
-      setAzureError(false);
+      setCaptureError(null);
     } catch {
-      setAzureError(true);
+      // If the server/Azure path fails, keep the lesson usable. The next tap
+      // uses the existing device/Web Speech text-match scorer instead.
+      azureUnavailableRef.current = true;
+      setCaptureError('azure');
     } finally {
+      finishRunningRef.current = false;
       setAnalyzing(false);
     }
   }
 
-  // Tanımayı/kaydı bileşen kalkınca veya ders değişince durdur.
   useEffect(() => () => {
     stopRecRef.current?.();
-    clearAzureTimer();
     const active = azureRecRef.current;
     azureRecRef.current = null;
     if (active) void active.stop().catch(() => {});
   }, []);
+
+  function startFallbackRecognition() {
+    stopRecRef.current?.();
+    setListening(true);
+    stopRecRef.current = listenOnce(
+      (said) => {
+        setResult(scorePronunciation(said, de));
+        setCaptureError(null);
+        setListening(false);
+        stopRecRef.current = null;
+      },
+      () => {
+        setCaptureError('unsupported');
+        setListening(false);
+        stopRecRef.current = null;
+      },
+      accent,
+    );
+  }
 
   async function practice() {
     if (analyzing) return;
@@ -476,41 +494,42 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
 
     setResult(null);
     setAzureResult(null);
-    setAzureError(false);
+    setCaptureError(null);
 
-    if (azurePronunciationSupported()) {
+    if (azurePronunciationSupported() && !azureUnavailableRef.current) {
       try {
-        const recording = await startPronunciationRecording();
+        const recording = await startPronunciationRecording({
+          maxMs: 8_000,
+          onAutoStop: () => void finishAzureRecording(),
+        });
         azureRecRef.current = recording;
         setListening(true);
-        azureTimerRef.current = window.setTimeout(() => void finishAzureRecording(), 7000);
         return;
-      } catch {
-        setAzureError(true);
+      } catch (error) {
+        const code = (error as PronunciationCaptureError | null)?.code;
+        setCaptureError(code ?? 'unsupported');
+        if (code === 'permission-denied' || code === 'no-device' || code === 'device-busy') return;
+        azureUnavailableRef.current = true;
       }
     }
 
-    if (listening) return;
-    stopRecRef.current?.();
-    setListening(true);
-    stopRecRef.current = listenOnce(
-      (said) => {
-        setResult(scorePronunciation(said, de));
-        setListening(false);
-        stopRecRef.current = null;
-      },
-      () => {
-        setListening(false);
-        stopRecRef.current = null;
-      },
-      accent,
-    );
+    if (recognitionSupported()) {
+      startFallbackRecognition();
+    } else {
+      setCaptureError('unsupported');
+    }
   }
 
   const score = azureResult?.pronunciationScore ?? result?.score ?? null;
+  const micLabel = analyzing
+    ? tt('blk.pronAnalyzing')
+    : listening
+      ? tt('blk.pronStop')
+      : tt('song.sayScore');
+
   return (
-    <div className="rounded-xl bg-surface p-2.5">
-      <div className="flex items-start gap-2">
+    <div className="rounded-xl bg-surface p-2.5 md:p-3">
+      <div className="flex items-start gap-2.5">
         <SpeakButton text={de} size={16} />
         <span className="min-w-0 flex-1">
           <span className="font-medium">
@@ -548,21 +567,34 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
           </span>
           {tr && <span className="block text-sm text-muted">{tr}</span>}
         </span>
+
         {supported && (
           <button
             type="button"
-            aria-label={analyzing ? 'Analysiere Aussprache' : listening ? 'Aufnahme beenden' : tt('song.sayScore')}
+            aria-label={micLabel}
+            title={micLabel}
             onClick={practice}
-            className={cn('mt-0.5 shrink-0 p-1', listening ? 'animate-pulse text-danger' : analyzing ? 'animate-pulse text-info' : 'text-muted hover:text-teal')}
+            disabled={analyzing}
+            className={cn(
+              'grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border transition-colors',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/50',
+              listening
+                ? 'animate-pulse border-danger/40 bg-danger/10 text-danger'
+                : analyzing
+                  ? 'cursor-wait border-info/40 bg-info/10 text-info'
+                  : 'bg-surface-2 text-muted hover:border-teal/40 hover:bg-teal/10 hover:text-teal',
+            )}
           >
-            <Mic size={16} />
+            <Mic size={18} />
           </button>
         )}
       </div>
-      {(score !== null || analyzing || azureError) && (
-        <div className="ml-8 mt-1.5 space-y-1.5">
-          {listening && <p className="text-xs text-muted">Kayıt açık. Cümleyi söyle, bitince mikrofona tekrar dokun. En geç 7 saniyede otomatik biter.</p>}
-          {analyzing && <p className="text-xs text-muted">Azure sesi analiz ediyor…</p>}
+
+      {(score !== null || listening || analyzing || captureError) && (
+        <div className="ml-8 mt-2 space-y-2 md:ml-9">
+          {listening && <p className="text-xs text-muted">{tt('blk.pronRecording')}</p>}
+          {analyzing && <p className="text-xs text-muted">{tt('blk.pronAnalyzing')}</p>}
+
           {score !== null && (
             <span
               className={cn(
@@ -573,21 +605,23 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
               <ScoreRing value={score} /> {tt('song.pron', { p: formatPct(score, getLang()) })} · {score >= 80 ? tt('blk.great') : score >= 60 ? tt('blk.good') : tt('blk.again')}
             </span>
           )}
+
           {azureResult && (
-            <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
-              {azureResult.accuracyScore !== null && <span>Doğruluk {Math.round(azureResult.accuracyScore)}%</span>}
-              {azureResult.fluencyScore !== null && <span>Akıcılık {Math.round(azureResult.fluencyScore)}%</span>}
-              {azureResult.completenessScore !== null && <span>Tamamlama {Math.round(azureResult.completenessScore)}%</span>}
-              <span className="font-medium text-teal">Azure fonem analizi</span>
+            <div className="grid grid-cols-2 gap-1.5 text-[11px] text-muted sm:flex sm:flex-wrap sm:gap-x-3 sm:gap-y-1">
+              {azureResult.accuracyScore !== null && <span>{tt('blk.pronAccuracy')} {Math.round(azureResult.accuracyScore)}%</span>}
+              {azureResult.fluencyScore !== null && <span>{tt('blk.pronFluency')} {Math.round(azureResult.fluencyScore)}%</span>}
+              {azureResult.completenessScore !== null && <span>{tt('blk.pronCompleteness')} {Math.round(azureResult.completenessScore)}%</span>}
+              <span className="font-medium text-teal">{tt('blk.pronPhoneme')}</span>
             </div>
           )}
+
           {azureResult?.words.some((w) => (w.accuracyScore ?? 100) < 70 || w.errorType === 'Mispronunciation') && (
             <div className="space-y-1">
-              <p className="text-xs text-muted">Altı çizili kelimelere tekrar odaklan. Zayıf sesler aşağıda görünür.</p>
+              <p className="text-xs text-muted">{tt('blk.pronWeakHint')}</p>
               {azureResult.words
                 .filter((w) => (w.accuracyScore ?? 100) < 70 || w.errorType === 'Mispronunciation')
                 .map((w, wi) => (
-                  <div key={`${w.word}-weak-${wi}`} className="rounded-lg bg-surface-2 px-2.5 py-2 text-[11px]">
+                  <div key={`${w.word}-weak-${wi}`} className="rounded-lg bg-surface-2 px-2.5 py-2 text-[11px] md:max-w-xl">
                     <span className="font-semibold">{w.word}</span>
                     {w.accuracyScore !== null && <span className="ml-1 text-muted">{Math.round(w.accuracyScore)}%</span>}
                     {w.phonemes.length > 0 && (
@@ -609,11 +643,25 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
                 ))}
             </div>
           )}
+
           {!azureResult && score !== null && result && score < 100 && result.words.some((w) => !w.matched) && (
             <p className="text-xs text-muted">{tt('blk.redWords')}</p>
           )}
-          {azureError && !azureResult && (
-            <p className="text-[11px] text-muted">Gerçek ses analizi kullanılamadı. Mikrofonu tekrar dene; desteklenmezse eski tanıma motoru devreye girer.</p>
+
+          {captureError === 'permission-denied' && (
+            <p className="text-xs text-danger">{tt('blk.pronPermission')}</p>
+          )}
+          {captureError === 'no-device' && (
+            <p className="text-xs text-danger">{tt('blk.pronNoDevice')}</p>
+          )}
+          {captureError === 'device-busy' && (
+            <p className="text-xs text-warn">{tt('blk.pronBusy')}</p>
+          )}
+          {captureError === 'azure' && (
+            <p className="text-xs text-muted">{tt('blk.pronFallback')}</p>
+          )}
+          {captureError === 'unsupported' && !result && (
+            <p className="text-xs text-muted">{tt('blk.noMic')}</p>
           )}
         </div>
       )}
