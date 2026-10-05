@@ -10,6 +10,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { defaultProgress, defaultSettings } from '@/types/progress';
 import { FORM, HEARING, LETTER, READING } from '@/content/goetheA1';
+import { GOETHE_TESTS } from '@/content/goetheTests';
 import {
   createGoetheAttempt,
   LISTEN_MS,
@@ -100,6 +101,103 @@ afterEach(() => {
 });
 
 describe('Goethe preparation user flow', () => {
+  it.each(GOETHE_TESTS.slice(2))(
+    'lets model $number practice jump between all sections and questions before any submission',
+    async (test) => {
+      const attempt = createGoetheAttempt(
+        'practice',
+        Date.now() - 30 * 24 * 60 * 60 * 1000,
+        test.id,
+      );
+      useStore.setState({
+        progress: {
+          ...defaultProgress,
+          goetheA1: { draft: attempt, history: [] },
+        },
+      });
+      draw();
+      click('Kaldığın yerden devam et');
+      expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+      expect(screen.getByText('Süre sınırı yok')).toBeInTheDocument();
+      expect(
+        screen
+          .getByRole('combobox', { name: 'Soruyu seç' })
+          .querySelectorAll('option'),
+      ).toHaveLength(15);
+      fireEvent.change(screen.getByRole('combobox', { name: 'Soruyu seç' }), {
+        target: { value: '14' },
+      });
+      const hearing = test.hearing[14];
+      fireEvent.click(
+        screen.getByRole('radio', {
+          name: `Soru 15: ${hearing.options[hearing.answer]}`,
+        }),
+      );
+      click('Lesen · Okuma');
+      fireEvent.change(screen.getByRole('combobox', { name: 'Soruyu seç' }), {
+        target: { value: '5' },
+      });
+      expect(
+        screen
+          .getAllByRole('img')
+          .some(
+            (img) =>
+              img.getAttribute('src') ===
+              `/images/goethe-a1/${test.reading[5].image}`,
+          ),
+      ).toBe(true);
+      const reading = test.reading[5];
+      fireEvent.click(
+        screen.getByRole('radio', {
+          name: `Soru 6: ${reading.options[reading.answer]}`,
+        }),
+      );
+      click('Sprechen · Konuşma');
+      await act(async () => click('5'));
+      expect(
+        screen.getByRole('img', { name: test.speaking[4].cardLabel }),
+      ).toBeInTheDocument();
+      fireEvent.click(
+        screen.getByRole('checkbox', { name: 'Bu görevi sesli tamamladım' }),
+      );
+      click('Schreiben · Yazma');
+      fireEvent.change(
+        screen.getByLabelText(`1. ${test.form.fields[0].label}`),
+        { target: { value: test.form.fields[0].answers[0] } },
+      );
+      fireEvent.change(screen.getByLabelText('Yazdığın metin'), {
+        target: { value: 'Guten Tag, ich möchte kommen.' },
+      });
+      click('Hören · Dinleme');
+      expect(
+        screen.getByRole('radio', {
+          name: `Soru 15: ${hearing.options[hearing.answer]}`,
+        }),
+      ).toBeChecked();
+      click('Lesen · Okuma');
+      expect(
+        screen.getByRole('radio', {
+          name: `Soru 6: ${reading.options[reading.answer]}`,
+        }),
+      ).toBeChecked();
+      click('Sprechen · Konuşma');
+      await act(async () => click('5'));
+      expect(
+        screen.getByRole('checkbox', { name: 'Bu görevi sesli tamamladım' }),
+      ).toBeChecked();
+      const saved = useStore.getState().progress.goetheA1?.draft;
+      expect(saved?.stage).toBe('written');
+      expect(saved?.testId).toBe(test.id);
+      expect(saved?.form[0]).toBe(test.form.fields[0].answers[0]);
+      expect(saved?.letter).toBe('Guten Tag, ich möchte kommen.');
+      expect(saved?.spoken[4]).toBe(true);
+      click('Alıştırmayı bitir ve değerlendir');
+      click('Vazgeç');
+      expect(useStore.getState().progress.goetheA1?.draft?.stage).toBe(
+        'written',
+      );
+    },
+  );
   it('requires the sound check for the timed test and leaves untimed practice available', async () => {
     draw();
     expect(screen.getByRole('button', { name: 'Sınava başla' })).toBeDisabled();
@@ -162,17 +260,15 @@ describe('Goethe preparation user flow', () => {
     expect(
       screen.getByText('7 kelime · hedef yaklaşık 30'),
     ).toBeInTheDocument();
-    click('Yazılı bölümü teslim et');
-    expect(screen.getByText(/Teslimden sonra/)).toBeInTheDocument();
+    click('Alıştırmayı bitir ve değerlendir');
+    expect(screen.getByText(/Alıştırmayı bitirince/)).toBeInTheDocument();
     click('Teslimi onayla');
     expect(screen.queryByLabelText('Yazdığın metin')).not.toBeInTheDocument();
     expect(useStore.getState().progress.goetheA1?.draft?.stage).toBe(
-      'oral-ready',
+      'assessment',
     );
-    expect(screen.queryByText('Thema: Freizeit')).not.toBeInTheDocument();
-    click('Konuşma alıştırmasını başlat');
     expect(
-      screen.getByRole('checkbox', { name: 'Bu görevi sesli tamamladım' }),
+      screen.getByRole('heading', { name: 'Yazma ve konuşmayı değerlendir' }),
     ).toBeInTheDocument();
   });
   it('expires according to wall-clock time across an inactive tab and preserves the saved answers', async () => {
@@ -234,6 +330,13 @@ describe('Goethe preparation user flow', () => {
     expect(
       screen.queryByRole('button', { name: /^Dinle ·/ }),
     ).not.toBeInTheDocument();
+    // Navigating the answer sheet must not abort the scheduled exam track.
+    click('Hören · Dinleme');
+    click('Sonraki');
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(50_000);
+    });
+    expect(useStore.getState().progress.goetheA1?.draft?.plays.h1).toBe(2);
   });
   it('computes and stores one result only after all self-assessment criteria are selected', () => {
     const a = {
@@ -294,9 +397,10 @@ describe('Goethe preparation user flow', () => {
       fireEvent.click(radio);
     click('Tahmini sonucu hesapla');
     expect(updateMistakes).toHaveBeenCalledTimes(2);
-    expect(
-      screen.getByRole('link', { name: /Hata Defteri/ }),
-    ).toHaveAttribute('href', '/mistakes');
+    expect(screen.getByRole('link', { name: /Hata Defteri/ })).toHaveAttribute(
+      'href',
+      '/mistakes',
+    );
   });
   it('guards against a stale callback writing to a different active profile', () => {
     const store = useStore.getState();

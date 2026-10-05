@@ -202,7 +202,10 @@ export function safeDraft(value: unknown): GoetheAttempt | undefined {
     return undefined;
   if (!Object.values(a.plays).every((v) => Number.isInteger(v) && v >= 0))
     return undefined;
-  return a;
+  // Legacy practice drafts used a linear written → oral flow. Reopen all sections.
+  return a.mode === 'practice' && ['oral-ready', 'oral'].includes(a.stage)
+    ? { ...a, stage: 'written' }
+    : a;
 }
 
 /** Wrong objective answers (Hören + Lesen) of a finished attempt, for the mistakes notebook. */

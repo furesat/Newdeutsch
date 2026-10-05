@@ -36,6 +36,12 @@ const tr = {
     'Ses oynatılamadı. Cihazın Almanca seslerini ve internet bağlantısını kontrol et; tekrar dene.',
   exam: 'Süreli sınav simülasyonu',
   practice: 'Süresiz alıştırma',
+  practiceHint:
+    'Süre sınırı yok. Dört bölüm ve tüm sorular arasında serbestçe geçebilirsin; önceki bölümü teslim etmek gerekmez.',
+  jumpToTask: 'Soruyu seç',
+  finishPractice: 'Alıştırmayı bitir ve değerlendir',
+  finishPracticeHint:
+    'Alıştırmayı bitirince cevaplar kilitlenir. Boş görevler sıfır puan alır. Çalışmaya devam etmek için Vazgeç’i seç.',
   start: 'Sınava başla',
   startPractice: 'Alıştırmaya başla',
   resume: 'Kaldığın yerden devam et',
@@ -69,7 +75,7 @@ const tr = {
   mock: 'Deneme {n}',
   chooseTest: 'Deneme sınavı seç',
   best: 'en iyi {n}',
-  toMistakes: '{n} yanlış Hören/Lesen sorusu Hata Defteri\'ne eklendi',
+  toMistakes: "{n} yanlış Hören/Lesen sorusu Hata Defteri'ne eklendi",
   next: 'Sonraki',
   previous: 'Önceki',
   review: 'Çözümleri incele',
@@ -157,6 +163,12 @@ const de: GoetheCopy = {
     'Ton konnte nicht abgespielt werden. Prüfen Sie die deutschen Gerätestimmen und die Internetverbindung und versuchen Sie es erneut.',
   exam: 'Prüfungssimulation mit Zeitlimit',
   practice: 'Übung ohne Zeitlimit',
+  practiceHint:
+    'Ohne Zeitlimit. Wechseln Sie frei zwischen allen vier Bereichen und Aufgaben, ohne vorher einen Bereich abzugeben.',
+  jumpToTask: 'Aufgabe wählen',
+  finishPractice: 'Übung beenden und bewerten',
+  finishPracticeHint:
+    'Nach dem Beenden sind die Antworten gesperrt. Offene Aufgaben zählen null Punkte. Wählen Sie Abbrechen, um weiterzuüben.',
   start: 'Prüfung starten',
   startPractice: 'Übung starten',
   resume: 'Fortsetzen',
@@ -281,6 +293,12 @@ const en: GoetheCopy = {
     'Audio could not play. Check your device’s German voices and internet connection, then try again.',
   exam: 'Timed exam simulation',
   practice: 'Untimed practice',
+  practiceHint:
+    'No time limit. Move freely between all four sections and any question without submitting an earlier section.',
+  jumpToTask: 'Choose a question',
+  finishPractice: 'Finish practice and assess',
+  finishPracticeHint:
+    'Finishing locks your answers. Unanswered tasks score zero. Choose Cancel to keep practising.',
   start: 'Start exam',
   startPractice: 'Start practice',
   resume: 'Resume attempt',
@@ -314,7 +332,8 @@ const en: GoetheCopy = {
   mock: 'Mock test {n}',
   chooseTest: 'Choose a mock test',
   best: 'best {n}',
-  toMistakes: '{n} wrong Hören/Lesen answers were added to your mistakes notebook',
+  toMistakes:
+    '{n} wrong Hören/Lesen answers were added to your mistakes notebook',
   next: 'Next',
   previous: 'Previous',
   review: 'Review solutions',

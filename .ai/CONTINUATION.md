@@ -1,6 +1,6 @@
 st: stable
 phase: split
-pr: "#70 merged to main 2026-10-03; production /api/lab-auth 200 configured/ai/live true"
+pr: "#77 TTS archive → main; main also has PR #76 (Codex: Goethe A1 models 3–6, free untimed practice)"
 last: "Permanent TTS archive: /api/tts stores every Azure MP3 in a private Vercel Blob store (api/_ttsStore.ts, @vercel/blob) and serves repeats from it; inactive until BLOB_READ_WRITE_TOKEN exists. Before: Konuşmacı kulağı v2 (PR #75 merged), open mode, Azure resource recreated"
 chg:
 - f: api/_ttsStore.ts, api/tts.ts, package.json

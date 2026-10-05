@@ -125,6 +125,24 @@ vfy:
 - c: live Vercel Blob store
   r: skip — to verify after user connects a Private Blob store
 
+## 2026-10-04 — Four more Goethe A1 models + free untimed practice
+
+chg:
+- f: src/content/goetheA1Test0{3,4,5,6}.ts, src/content/goetheTests.ts
+  a: add
+  n: main already had two models; now six original adult Start Deutsch 1 models, unique c/d/e/f ids, independent grading/drafts/history, no copied official questions
+- f: src/features/goethe/{GoetheA1,Documents,copy}.tsx/ts, src/lib/goetheA1.ts
+  a: fix
+  n: practice has all four sections from the start, direct question/card navigation, no expiry/clock interval, one confirmed finish; legacy oral practice drafts reopen; timed hearing track remains automatic while navigating answers; TR/DE/EN copy
+- f: public/images/goethe-a1/test-*.webp, docs/{GOETHE_A1.md,goethe-a1-image-prompts.json}
+  a: add
+  n: only 20 necessary paired reading adverts (40 ads), built-in imagegen → WebP q88 (~1.6 MB), exact German alternatives + zoom; speaking uses native object cards
+vfy:
+- c: npm test / npm run lint / npm run build (separately); git checkout vite.config.d.ts after build
+  r: pass (395 tests)
+- c: Chromium 390px/1440px, models 3–6, all 20 new advert pairs/zoom, arbitrary section and question navigation, draft reload/results, TR/DE/EN
+  r: pass; speech mocked, physical microphone/live Azure not tested
+
 ## 2026-10-04 — Konuşmacı kulağı v2 (accents, phone, real voices, AI accent)
 
 chg:
