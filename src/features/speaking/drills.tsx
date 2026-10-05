@@ -1,7 +1,7 @@
 // Speaking Lab alıştırma bileşenleri: kalıp tekrarı, Blitz, Salzburg kulağı.
 // Tek başına (menüden) ya da oturum oynatıcısında (limit + onDone) çalışır.
 import { useEffect, useState } from 'react';
-import { formatPct, getLang, translate, type MessageKey } from '@/i18n';
+import { getLang, translate, type MessageKey } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, PartyPopper } from 'lucide-react';
 import { DIALECT_ITEMS, SPEAKING_CHUNKS, type SpeakingChunk } from '@/content/speaking';
