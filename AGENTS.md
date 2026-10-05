@@ -191,12 +191,12 @@ vfy:
 - c: npm test / npm run lint / npm run build
   r: pass (419)
 
-## 2026-10-05 — C1 modules 2–6 real content
+## 2026-10-05 — C1 modules 2–7 real content
 
 chg:
 - f: public/c1/modules.md
   a: edit
-  n: lessons 2.1–6.3 + module 2–6 tests replaced generic template (39/42 lessons + 14 tests were identical); remaining modules 7–14 follow one per run; test page hides the answer key (src/components/ui/C1Reveal.tsx)
+  n: lessons 2.1–7.3 + module 2–7 tests replaced generic template (39/42 lessons + 14 tests were identical); remaining modules 8–14 follow one per run; test page hides the answer key (src/components/ui/C1Reveal.tsx)
 - f: src/components/ui/C1Markdown.tsx
   a: fix
   n: dialogue `DE = TR` lines speak German only, Turkish shown muted

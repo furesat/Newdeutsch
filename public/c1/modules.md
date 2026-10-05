@@ -1490,49 +1490,63 @@ Sunum şablonu: Konu → neden önemli → 2 ana nokta → örnek → sonuç. C1
 - Sürekli “ähm” ve “also” kullanmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Ich möchte über digitale Bildung sprechen.
+> – Morgen soll ich im Seminar drei Minuten über Homeoffice sprechen. Ich weiß nicht, wie ich anfangen soll. = Yarın seminerde üç dakika evden çalışma hakkında konuşmam gerekiyor. Nasıl başlayacağımı bilmiyorum.
+> – Fang mit dem Thema an: „Ich möchte heute über Homeoffice sprechen.“ Dann sagst du, warum es wichtig ist. = Konuyla başla: “Bugün evden çalışma hakkında konuşmak istiyorum.” Sonra neden önemli olduğunu söylersin.
+> – Und danach einfach alles, was mir einfällt? = Sonra da aklıma gelen her şeyi mi?
+> – Lieber nicht. Kündige zwei Punkte an: „Zunächst gehe ich auf die Vorteile ein, anschließend auf die Risiken.“ = Hayır, iki nokta duyur: “Önce avantajlara, ardından risklere değineceğim.”
+> – Und am Ende? = Ya sonunda?
+> – „Zum Schluss ziehe ich ein kurzes Fazit.“ So wissen alle, wo du gerade bist. = “Son olarak kısa bir sonuç çıkaracağım.” Böylece herkes nerede olduğunu bilir.
 
 📖 **OKUMA METNİ**
-> *Kısa Sunum Yapısı ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Örnek kısa sunum (yaklaşık 2 dakika) — yapıya dikkat et:*
+
+> *(Einstieg) Ich möchte heute über das Homeoffice sprechen – ein Thema, das seit einigen Jahren fast alle Beschäftigten im Büro betrifft.*
+>
+> *(Gliederung) Zunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Risiken, und zum Schluss ziehe ich ein kurzes Fazit.*
+>
+> *(Punkt 1) Ein klarer Vorteil ist die gewonnene Zeit: Wer nicht pendeln muss, spart in größeren Städten oft eine Stunde pro Tag.*
+>
+> *(Punkt 2) Ein Risiko sehe ich dagegen in der Isolation. Wenn Teams sich kaum noch treffen, leidet häufig der informelle Austausch.*
+>
+> *(Fazit) Zusammenfassend würde ich sagen: Eine Mischung aus Büro- und Homeoffice-Tagen verbindet die Vorteile beider Modelle.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Konuşmacı ana noktalarını nerede duyuruyor? → ______
+2. Birinci nokta hangi örnekle destekleniyor? → ______
+3. Sonuçta yeni bir argüman var mı? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) İkinci cümlede: *Zunächst gehe ich auf … ein, anschließend …, zum Schluss …*
+2) İşe gidip gelme süresinden kazanılan zaman (büyük şehirlerde günde yaklaşık bir saat).
+3) Hayır; iki noktayı toparlayan bir öneri var (karma model).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Ich möchte über ... sprechen
-2. Cümleyi Türkçeye çevir: *Ich möchte über digitale Bildung sprechen.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Sunum şablonunu sırala: Fazit · Einstieg · Punkt 2 · Gliederung · Punkt 1
+2. Konu cümlesi kur: *über das Rauchverbot in Lokalen*
+3. Gliederung yaz: avantajlar → dezavantajlar → kişisel görüş.
+4. Bir örneği ana noktaya bağla: *Ein Vorteil ist … – Das zeigt sich zum Beispiel daran, dass …*
+5. *ähm, also, ja …* yerine kısa bir duraklama + geçiş ifadesi yaz.
+6. Sonuç cümlesi yaz (Homeoffice).
+7. Bu girişin sorunu ne? *Ja, also, Homeoffice, das ist halt so ein Thema …*
+8. Dinleyiciyi yeniden yakalayan bir cümle yaz (ikinci noktaya geçerken).
 
 **CEVAP ANAHTARI**
-1) ... hakkında konuşmak istiyorum
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) Einstieg → Gliederung → Punkt 1 → Punkt 2 → Fazit
+2) *Ich möchte heute über das Rauchverbot in Lokalen sprechen.*
+3) *Zunächst gehe ich auf die Vorteile ein, anschließend auf die Nachteile, und zum Schluss sage ich, wie ich selbst dazu stehe.*
+4) *Ein Vorteil ist die bessere Luft. Das zeigt sich zum Beispiel daran, dass mehr Familien abends ausgehen.* (örnek)
+5) *(kurze Pause) Damit komme ich zum zweiten Punkt.*
+6) *Zusammenfassend würde ich sagen, dass Homeoffice vor allem in Kombination mit Bürotagen sinnvoll ist.*
+7) Konu net değil, dolgu kelimeler (*ja, also, halt*) var, Gliederung yok.
+8) *Damit komme ich zu einem Punkt, der oft übersehen wird: …*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Kısa Sunum Yapısı neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** Telefonda kronometre aç ve 2 dakikalık bir sunum yap: “Sollte es in Österreich mehr autofreie Innenstädte geben?” Einstieg, Gliederung, iki nokta ve Fazit'i duyulur şekilde kullan; kaydet ve dolgu kelimelerini say.
 
-🧠 **KARTLAR:** [... hakkında konuşmak istiyorum] → *Ich möchte über ... sprechen* · [önce ... değineceğim] → *zunächst gehe ich auf ... ein* · [ardından] → *anschließend*
+🧠 **KARTLAR:** [... hakkında konuşmak istiyorum] → *Ich möchte über ... sprechen* · [önce ... değineceğim] → *Zunächst gehe ich auf ... ein* · [son olarak bir sonuç çıkarıyorum] → *Zum Schluss ziehe ich ein Fazit*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki üniversite seminerlerinde kısa sunum (*Referat*) çok yaygındır; C1 sözlü sınavlarında da genellikle bir sunum (monolog) bölümü bulunur. Süre ve görev biçimi sınava göre değişir; güncel formatı ilgili kurumun resmî model sınavından kontrol et.
 
-🎯 **MİNİ GÖREV:** Kısa Sunum Yapısı konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** “Sollte Deutsch schon im Kindergarten verpflichtend gefördert werden?” konusunda 2 dakikalık sunumun konuşma notlarını yaz: 5 başlık, her birine tek bir anahtar cümle.
 
 ---
 ## 📗 Lektion 7.2 — Tartışmada Karşı Çıkma
@@ -1554,49 +1568,63 @@ C1 tartışma dili sert değildir. Önce karşı tarafın noktasını tanı, son
 - İtirazı gerekçesiz bırakmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Ich sehe das etwas anders, weil ...
+> – Ich finde, Handys sollten in Schulen komplett verboten werden. = Bence okullarda cep telefonları tamamen yasaklanmalı.
+> – Ihr Punkt ist nachvollziehbar, allerdings sehe ich das etwas anders. = Noktanız anlaşılır, ancak ben bunu biraz farklı görüyorum.
+> – Inwiefern? = Ne bakımdan?
+> – Man darf nicht vergessen, dass viele Schulen digitale Lernmaterialien einsetzen. Ein komplettes Verbot wäre da schwierig. = Birçok okulun dijital ders materyali kullandığını unutmamak gerekir. Tam yasak orada zor olur.
+> – Das stimmt, aber in den Pausen? = Doğru, peki teneffüslerde?
+> – Da bin ich nur teilweise einverstanden. In den Pausen ja, im Unterricht nur mit klaren Regeln. = Buna sadece kısmen katılıyorum. Teneffüste evet, derste sadece net kurallarla.
 
 📖 **OKUMA METNİ**
-> *Tartışmada Karşı Çıkma ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Bir tartışma programından kısa bir bölüm:*
+
+> *Moderatorin: Frau Huber, Sie fordern ein generelles Handyverbot an Schulen. Warum?*
+>
+> *Huber: Weil die Kinder sich nicht mehr konzentrieren können. Das ist doch offensichtlich.*
+>
+> *Lindner: Ich verstehe Ihre Sorge, allerdings sehe ich das etwas anders. Ein Verbot löst das Problem nicht, es verschiebt es nur nach Hause.*
+>
+> *Huber: Aber irgendwo muss man doch anfangen!*
+>
+> *Lindner: Da bin ich ganz bei Ihnen. Man darf nur nicht vergessen, dass Medienkompetenz ebenfalls gelernt werden muss – und zwar am besten in der Schule.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Lindner itirazına nasıl başlıyor? → ______
+2. Lindner'in ana karşı argümanı nedir? → ______
+3. Lindner nerede karşı tarafa kısmen hak veriyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Önce endişeyi kabul ediyor: *Ich verstehe Ihre Sorge, allerdings sehe ich das etwas anders.*
+2) Yasak sorunu çözmez, eve kaydırır; ayrıca medya yetkinliği okulda öğrenilmeli.
+3) *Da bin ich ganz bei Ihnen.* — bir yerden başlamak gerektiği konusunda.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Ich sehe das etwas anders
-2. Cümleyi Türkçeye çevir: *Ich sehe das etwas anders, weil ...*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Bu itirazı yumuşat: *Nein, das ist völlig falsch.*
+2. *Ihr Punkt ist nachvollziehbar, allerdings …* ile itiraz et: *Öffentliche Verkehrsmittel sollten gratis sein.*
+3. *Man darf nicht vergessen, dass …* ile bir karşı gerekçe ekle (aynı konu).
+4. Kısmi onay cümlesi yaz: hız sınırları konusunda.
+5. Karşı tarafa netleştirici soru sor: “Ne bakımdan?” / “Bunu biraz açar mısınız?”
+6. Sözü nazikçe al: karşı taraf uzun konuşuyor.
+7. Sözünü kesildiğinde devam et: *Lassen Sie mich bitte …*
+8. Tartışmayı toparlayan bir uzlaşma cümlesi yaz.
 
 **CEVAP ANAHTARI**
-1) Bunu biraz farklı görüyorum
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Da bin ich anderer Meinung.* / *Das sehe ich etwas anders.*
+2) *Ihr Punkt ist nachvollziehbar, allerdings müsste das jemand finanzieren.*
+3) *Man darf nicht vergessen, dass der Ausbau des Netzes ebenfalls Geld kostet.*
+4) *Da bin ich nur teilweise einverstanden: In der Stadt ja, auf der Autobahn eher nicht.*
+5) *Inwiefern?* / *Könnten Sie das etwas genauer erklären?*
+6) *Darf ich kurz einhaken?*
+7) *Lassen Sie mich bitte kurz ausreden.*
+8) *Vielleicht können wir uns darauf einigen, dass klare Regeln wichtiger sind als ein totales Verbot.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Tartışmada Karşı Çıkma neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** Sesli oyna: Biri “Homeoffice sollte für alle Pflicht werden” diyor. 60 saniyede kibar ama net itiraz et: önce kabul (*nachvollziehbar*), sonra *allerdings*, sonra *Man darf nicht vergessen …*, sonunda uzlaşma önerisi.
 
-🧠 **KARTLAR:** [Bunu biraz farklı görüyorum] → *Ich sehe das etwas anders* · [Buna sadece kısmen katılıyorum] → *Da bin ich nur teilweise einverstanden* · [Unutmamak gerekir ki] → *Man darf nicht vergessen, dass ...*
+🧠 **KARTLAR:** [Bunu biraz farklı görüyorum] → *Ich sehe das etwas anders* · [Buna sadece kısmen katılıyorum] → *Da bin ich nur teilweise einverstanden* · [Kısaca araya girebilir miyim?] → *Darf ich kurz einhaken?*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da tartışma üslubu genelde dolaylı ve kibardır; *Da muss ich leider widersprechen* veya *Ich würde das ein bisschen anders sehen* gibi yumuşatılmış ifadeler doğrudan *Das stimmt nicht*'ten daha iyi karşılanır. Resmî ortamda karşı tarafa *Frau/Herr + soyadı* ile hitap edilir.
 
-🎯 **MİNİ GÖREV:** Tartışmada Karşı Çıkma konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Sınıf arkadaşın “Für alle Studierenden sollte es eine Anwesenheitspflicht geben” diyor. Ona yazılı olarak 6–8 cümlelik kibar bir karşı görüş yaz: kabul → itiraz → gerekçe → örnek → uzlaşma.
 
 ---
 ## 📗 Lektion 7.3 — Spontane Cevap ve Zaman Kazanma
@@ -1618,67 +1646,84 @@ C1’de hemen mükemmel cevap vermek zorunda değilsin. Önce soruyu çerçevele
 - “Keine Ahnung” demek yerine zaman kazanma kalıplarını kullanmamak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Das ist eine interessante Frage.
+> – Glauben Sie, dass künstliche Intelligenz Lehrkräfte ersetzen kann? = Yapay zekânın öğretmenlerin yerini alabileceğine inanıyor musunuz?
+> – Das ist eine interessante Frage. Wenn ich es richtig verstanden habe, geht es um die Schule, nicht um die Universität? = Bu ilginç bir soru. Doğru anladıysam, üniversite değil okul söz konusu, değil mi?
+> – Genau, um die Schule. = Aynen, okul.
+> – Spontan würde ich sagen: ersetzen nein, unterstützen ja. = Spontan olarak şöyle derdim: yerine geçmek hayır, desteklemek evet.
+> – Und warum? = Peki neden?
+> – Ich müsste darüber genauer nachdenken, aber ein Punkt ist sicher: Kinder brauchen eine Beziehung zu einem Menschen. = Bunu daha detaylı düşünmem gerekir ama bir nokta kesin: Çocukların bir insanla ilişkiye ihtiyacı var.
 
 📖 **OKUMA METNİ**
-> *Spontane Cevap ve Zaman Kazanma ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Spontan cevap için dört adımlık bir yöntem:*
+
+> *Erstens: Die Frage aufnehmen. Wer die Frage kurz wiederholt oder einordnet („Wenn ich es richtig verstanden habe …“), gewinnt Zeit und zeigt, dass er zugehört hat.*
+>
+> *Zweitens: Eine vorläufige Position nennen. „Spontan würde ich sagen …“ signalisiert, dass man sich festlegt, aber offen bleibt.*
+>
+> *Drittens: Einen Grund und ein Beispiel liefern. Eine einzige gut erklärte Begründung wirkt überzeugender als fünf halbe.*
+>
+> *Viertens: Den Bogen zurückschlagen – etwa mit „Deshalb würde ich sagen …“. So endet die Antwort klar statt zu verpuffen.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Soruyu tekrar etmenin iki faydası nedir? → ______
+2. *Spontan würde ich sagen* neyi işaret eder? → ______
+3. Metne göre kaç gerekçe yeterli? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Zaman kazandırır ve dinlediğini gösterir.
+2) Bir pozisyon aldığını ama fikrini değiştirmeye açık olduğunu.
+3) İyi açıklanmış tek bir gerekçe, birçok yarım gerekçeden daha ikna edicidir.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Das ist eine interessante Frage
-2. Cümleyi Türkçeye çevir: *Das ist eine interessante Frage.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Zaman kazanma ifadesi yaz (3 farklı).
+2. Soruyu yeniden çerçevele: *Was halten Sie von einer Vier-Tage-Woche?*
+3. *Spontan würde ich sagen …* ile geçici pozisyon al (aynı soru).
+4. Bir gerekçe + örnek ekle.
+5. Cevabı toparla: *Deshalb …*
+6. Soruyu anlamadığında ne dersin? (2 kalıp)
+7. *Keine Ahnung.* yerine C1 düzeyinde bir ifade yaz.
+8. Dört adımı birleştirerek 4–5 cümlelik tam bir cevap yaz: *Sollten Supermärkte sonntags öffnen dürfen?*
 
 **CEVAP ANAHTARI**
-1) Bu ilginç bir soru
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Das ist eine interessante Frage.* · *Gute Frage – lassen Sie mich kurz überlegen.* · *Darüber habe ich ehrlich gesagt noch nicht nachgedacht, aber …*
+2) *Wenn ich es richtig verstanden habe, geht es darum, ob man bei gleichem Lohn nur vier Tage arbeiten sollte.*
+3) *Spontan würde ich sagen, dass eine Vier-Tage-Woche für viele Berufe sinnvoll wäre.*
+4) *Ausgeruhte Mitarbeitende arbeiten oft konzentrierter – das berichten zum Beispiel Firmen, die das Modell getestet haben.*
+5) *Deshalb würde ich das Modell zumindest ausprobieren.*
+6) *Könnten Sie die Frage bitte noch einmal wiederholen?* · *Meinen Sie damit …?*
+7) *Da bin ich mir ehrlich gesagt nicht sicher, aber ich vermute, dass …*
+8) Kontrol: çerçeve → geçici pozisyon → gerekçe + örnek → *Deshalb …* ile kapanış.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Spontane Cevap ve Zaman Kazanma neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** Aşağıdaki soruları rastgele seç, 5 saniye düşün, sonra 45 saniye cevap ver: *Sollte man Plastiksackerl verbieten?* · *Ist Social Media gut für die Demokratie?* · *Sollten Kinder ab 16 wählen dürfen?* Dört adımı kullan.
 
-🧠 **KARTLAR:** [Bu ilginç bir soru] → *Das ist eine interessante Frage* · [spontan olarak derdim ki] → *spontan würde ich sagen* · [Bunu daha detaylı düşünmem gerekir] → *ich müsste darüber genauer nachdenken*
+🧠 **KARTLAR:** [Bu ilginç bir soru] → *Das ist eine interessante Frage* · [doğru anladıysam] → *Wenn ich es richtig verstanden habe* · [spontan olarak derdim ki] → *Spontan würde ich sagen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da 16 yaşındakiler genel seçimlerde oy kullanabilir; bu yüzden *Wählen mit 16* konusu tartışma sorularında sık geçer. Sözlü sınavda sınav görevlisi bilerek beklenmedik bir soru sorabilir — sessiz kalmak yerine zaman kazanma kalıplarını kullanmak olumlu değerlendirilir.
 
-🎯 **MİNİ GÖREV:** Spontane Cevap ve Zaman Kazanma konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Kendine 5 beklenmedik soru yaz (iş, şehir, eğitim, çevre, teknoloji). Her birine dört adımlı 30 saniyelik cevap ver ve kendini kaydet.
 
 ---
 ## 📝 MODÜL 7 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) Kısa sunumun beş bölümünü sırala ve her biri için birer Almanca kalıp ver.
+2. (10) Gliederung cümlesi yaz: *Digitalisierung in der Verwaltung* — avantajlar, riskler, sonuç.
+3. (10) Bu girişi düzelt: *Ja, also, ähm, ich rede jetzt halt über Tourismus.*
+4. (10) Bu itirazı kibar hale getir: *Das ist Unsinn, Sie haben keine Ahnung.*
+5. (10) *Ihr Punkt ist nachvollziehbar, allerdings …* ile itiraz et: *Alle Geschäfte sollten um 18 Uhr schließen.*
+6. (10) Sözün kesildiğinde ne dersin? Sen birinin sözünü nazikçe nasıl alırsın? (iki cümle)
+7. (15) Spontan soruya dört adımlı cevap yaz: *Sollten Hausaufgaben abgeschafft werden?*
+8. (15) “Sollte Wien mehr Fußgängerzonen bekommen?” konusunda 80–100 kelimelik konuşma metni yaz (Einstieg → Gliederung → 2 nokta → Fazit).
+9. (10) *Keine Ahnung* ve *Das stimmt nicht* yerine C1 düzeyinde iki alternatif yaz.
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) Einstieg (*Ich möchte heute über … sprechen*) → Gliederung (*Zunächst … anschließend … zum Schluss …*) → Punkt 1 (*Ein Vorteil ist …*) → Punkt 2 (*Ein Risiko sehe ich …*) → Fazit (*Zusammenfassend würde ich sagen …*).
+2) *Zunächst gehe ich auf die Vorteile der digitalen Verwaltung ein, anschließend auf mögliche Risiken, und zum Schluss ziehe ich ein Fazit.*
+3) *Ich möchte heute über den Tourismus in Österreich sprechen.*
+4) *Da muss ich leider widersprechen.* / *Ich sehe das etwas anders.*
+5) *Ihr Punkt ist nachvollziehbar, allerdings brauchen viele Berufstätige längere Öffnungszeiten.*
+6) *Lassen Sie mich bitte kurz ausreden.* · *Darf ich kurz einhaken?*
+7) Kontrol: soruyu çerçeveleme → geçici pozisyon (*Spontan würde ich sagen …*) → gerekçe + örnek → *Deshalb …*
+8) Kontrol: beş bölüm duyulur; geçiş ifadeleri; dolgu kelime yok; net sonuç.
+9) *Da bin ich mir nicht sicher, aber ich vermute …* · *Das sehe ich etwas anders.*
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---

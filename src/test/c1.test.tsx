@@ -83,7 +83,7 @@ describe('C1 markdown paragraf etiketi', () => {
 });
 
 describe('C1 modül testleri', () => {
-  it('modül 2–6 testleri genel şablon değil, kendi sorularını içerir', () => {
+  it('modül 2–7 testleri genel şablon değil, kendi sorularını içerir', () => {
     const md = readFileSync('public/c1/modules.md', 'utf8');
     const test = (n: number) => md.split(`## 📝 MODÜL ${n} TESTİ`)[1].split('\n---')[0];
     expect(test(2)).not.toBe(test(1));
@@ -96,6 +96,8 @@ describe('C1 modül testleri', () => {
     expect(test(5)).toContain('Leitner');
     expect(test(6)).not.toBe(test(1));
     expect(test(6)).toContain('Hausverwaltung');
+    expect(test(7)).not.toBe(test(1));
+    expect(test(7)).toContain('Gliederung');
   });
 });
 
@@ -125,5 +127,13 @@ describe('TappableText dictionary integration', () => {
     expect(screen.getByText('bir ölçüde')).toBeInTheDocument();
     expect(screen.getByText('C1')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'ölçüde' })).not.toBeInTheDocument();
+  });
+});
+
+describe('C1 kısa diyalog satırı', () => {
+  it('"DE = TR" satırının kısa Almanca tarafı da dinlenebilir', () => {
+    Object.defineProperty(window, 'speechSynthesis', { value: { cancel() {}, speak() {}, getVoices: () => [] }, configurable: true });
+    const { container } = render(<C1Markdown text={'> – Und am Ende? = Ya sonunda?'} />);
+    expect(container.querySelector('button[aria-label^="Dinle"]')).not.toBeNull();
   });
 });
