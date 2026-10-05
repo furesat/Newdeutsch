@@ -23,7 +23,6 @@ import {
   Check,
   X,
   AlertCircle,
-  Mic,
   Timer,
   RotateCcw,
   Trophy,
@@ -46,16 +45,18 @@ const SOURCE_LABEL: Record<TimesSource, MessageKey> = {
   estimate: 'song.src.estimate',
 };
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
-import { buildCloze, buildPairs, pronScore } from '@/features/music/exercises';
+import { buildCloze, buildPairs } from '@/features/music/exercises';
 import { buildSongGlossaryPhrases, matchSongGlossaryPhrase } from '@/features/music/glossary';
 import { Button, Card, Chip, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { MarkdownLite } from '@/components/ui/MarkdownLite';
 import { useStore } from '@/store/useStore';
 import { checkAnswer } from '@/lib/answer';
 import { upsertCards } from '@/lib/db';
 import { newCard } from '@/lib/srs';
-import { recognitionSupported, listenOnce } from '@/lib/tts';
+import { recognitionSupported } from '@/lib/tts';
+import { azurePronunciationSupported } from '@/lib/azurePronunciation';
 import { articleColor, cn, shuffle } from '@/lib/utils';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { safeVocabularyId } from '@/lib/vocabulary';
@@ -310,7 +311,7 @@ function LyricsTab({
     rowRefs.current[itemIdx]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }, [active, autoScroll, lyricIndexOf]);
 
-  const micOk = recognitionSupported();
+  const micOk = recognitionSupported() || azurePronunciationSupported();
 
   function startSync() {
     setSyncTimes([]);
@@ -467,7 +468,6 @@ function LyricsTab({
                 if (!tr) return;
                 saveWord({ id: safeVocabularyId(song.level, song.id, de), de, tr, source: `Şarkı: ${song.title}`, level: song.level });
               }}
-              micOk={micOk}
               translation={showTranslations ? translations[li] : undefined}
               onSeek={() => {
                 const [start] = lyricBounds(li, count, state.duration, times);
@@ -491,7 +491,7 @@ function LyricsTab({
           animate={{ opacity: 1, y: 0 }}
           className="fixed inset-x-0 bottom-32 z-30 mx-auto flex max-w-md items-center gap-3 px-4 sm:max-w-lg"
         >
-          <div className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface p-3 shadow-lift">
+          <div className="flex w-full flex-wrap items-center gap-3 rounded-xl border border-border bg-surface p-3 shadow-lift">
             <SpeakButton text={gloss.de} />
             <div className="min-w-0 flex-1">
               <p className="truncate font-bold">{gloss.de}</p>
@@ -501,6 +501,13 @@ function LyricsTab({
             <button onClick={() => setGloss(null)} aria-label={tt('player.close')} className="p-1 text-muted">
               <X size={18} />
             </button>
+            <PronunciationPractice
+              text={gloss.de}
+              className="contents"
+              buttonClassName="h-9 w-9"
+              feedbackClassName="ml-9 basis-full"
+              size={18}
+            />
           </div>
         </motion.div>
       )}
@@ -519,27 +526,10 @@ const LyricRow = forwardRef<
     songLevel: string;
     onWord: (g: { de: string; tr: string }) => void;
     onAddWord: (de: string) => void;
-    micOk: boolean;
     translation?: string;
     onSeek: () => void;
   }
->(function LyricRow({ text, lineNo, isActive, glossary, favorites, songLevel, onWord, onAddWord, micOk, onSeek, translation }, ref) {
-  const [score, setScore] = useState<number | null>(null);
-  const [listening, setListening] = useState(false);
-
-  function practice() {
-    if (listening) return;
-    setScore(null);
-    setListening(true);
-    listenOnce(
-      (said) => {
-        setScore(pronScore(said, text));
-        setListening(false);
-      },
-      () => setListening(false),
-    );
-  }
-
+>(function LyricRow({ text, lineNo, isActive, glossary, favorites, songLevel, onWord, onAddWord, onSeek, translation }, ref) {
   return (
     <li
       ref={ref}
@@ -548,7 +538,7 @@ const LyricRow = forwardRef<
         isActive ? 'border-primary/40 bg-primary-soft/60' : 'border-transparent hover:bg-surface-2',
       )}
     >
-      <div className="flex items-start gap-2">
+      <div className="flex flex-wrap items-start gap-2">
         <button
           type="button"
           aria-label={tt('song.goLine')}
@@ -563,31 +553,19 @@ const LyricRow = forwardRef<
         <p className="learning-no-select min-w-0 flex-1 font-semibold leading-snug">
           <TappableLine line={text} glossary={glossary} favorites={favorites} songLevel={songLevel} onWord={onWord} onAddWord={onAddWord} />
         </p>
-        {micOk && (
-          <button
-            type="button"
-            aria-label={tt('song.sayScore')}
-            onClick={practice}
-            className={cn('mt-0.5 p-1', listening ? 'animate-pulse text-danger' : 'text-muted hover:text-primary')}
-          >
-            <Mic size={16} />
-          </button>
-        )}
+        <PronunciationPractice
+          text={text}
+          className="contents"
+          buttonClassName="mt-0.5 h-8 w-8"
+          feedbackClassName="ml-8 basis-full"
+          size={16}
+        />
         <SpeakButton text={text} className="mt-0.5" />
       </div>
       {translation && (
         <p className="ml-8 mt-1 text-sm leading-snug text-muted">{translation}</p>
       )}
-      {score !== null && (
-        <div
-          className={cn(
-            'ml-8 mt-1 inline-block rounded-lg px-2 py-0.5 text-xs font-bold',
-            score >= 80 ? 'bg-success/15 text-success' : score >= 50 ? 'bg-warn/15 text-warn' : 'bg-danger/15 text-danger',
-          )}
-        >
-          {score >= 80 ? '😍' : score >= 50 ? '🙂' : '🔁'} {tt('song.pron', { p: formatPct(score, getLang()) })}
-        </div>
-      )}
+
     </li>
   );
 });
@@ -781,7 +759,7 @@ function VocabTab({ song }: { song: Song }) {
           const matchedFav = favorites.find((f) => normalizeSongWord(f) === normalizeSongWord(v.de));
           const fav = !!matchedFav;
           return (
-            <Card key={v.de} className="flex items-center gap-3 p-3">
+            <Card key={v.de} className="flex flex-wrap items-center gap-3 p-3">
               <SpeakButton text={v.example?.de ?? v.de} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-2">
@@ -800,6 +778,13 @@ function VocabTab({ song }: { song: Song }) {
               >
                 <Star size={18} fill={fav ? 'currentColor' : 'none'} />
               </button>
+              <PronunciationPractice
+                text={v.example?.de ?? v.de}
+                className="contents"
+                buttonClassName="h-9 w-9"
+                feedbackClassName="ml-9 basis-full"
+                size={18}
+              />
             </Card>
           );
         })}
