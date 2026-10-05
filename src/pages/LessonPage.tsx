@@ -73,7 +73,7 @@ export default function LessonPage() {
   const goBack = useGoBack();
   const found = useMemo(() => getLesson(id), [id]);
   const [step, setStep] = useState(0);
-  const [finished, setFinished] = useState(false);
+  const [finishedLessonId, setFinishedLessonId] = useState<string | null>(null);
   const [confirmExit, setConfirmExit] = useState(false);
   const { t } = useT();
 
@@ -92,8 +92,9 @@ export default function LessonPage() {
   const lessonIndex = module && lesson ? module.lessons.findIndex((item) => item.id === lesson.id) : -1;
   const nextLesson = module && lessonIndex >= 0 ? module.lessons[lessonIndex + 1] : undefined;
 
+  const finished = finishedLessonId === id;
+
   useEffect(() => {
-    setFinished(false);
     setConfirmExit(false);
   }, [id]);
 
@@ -122,7 +123,7 @@ export default function LessonPage() {
     markActive();
     completeLesson(lesson.id, vocabCountOfLesson(lesson));
     void upsertCards(cardsFromLesson(lesson, module.id));
-    setFinished(true);
+    setFinishedLessonId(lesson.id);
   }
 
   function next() {
