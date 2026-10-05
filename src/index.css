@@ -1116,3 +1116,82 @@ html.cam.cam-calm.dark .btn-secondary { background-color: #232535; border-color:
 /* Berrak Cam: açık zeminde ikincil yazı okunur kalsın; cam biraz daha koyu tonlu (kontrast). */
 html.cam.cam-clear.dark { --muted: 240 232 248; }
 html.cam.cam-clear.dark :is(.glass, .card) { background-color: rgba(30, 18, 60, 0.22); }
+
+
+/* Bölüm başlıkları altındaki DACH/Avrupa çizgi ikonları. Her ikon dokununca kendi mikro hareketini oynatır. */
+.section-landmarks {
+  overflow: visible;
+}
+.section-landmark-hit {
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+.section-landmark-hit:focus-visible .section-landmark-art {
+  filter: drop-shadow(0 0 5px rgba(242, 120, 154, 0.45)) drop-shadow(0 0 9px rgba(124, 156, 242, 0.35));
+}
+.section-landmark-hitbox {
+  pointer-events: all;
+}
+.section-landmark-art {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes section-glow-a {
+  0% { opacity: 1; filter: none; }
+  45% { opacity: 1; filter: drop-shadow(0 0 6px rgba(242, 120, 154, .7)) drop-shadow(0 0 11px rgba(124, 156, 242, .55)); }
+  100% { opacity: 1; filter: none; }
+}
+@keyframes section-glow-b {
+  0% { opacity: 1; filter: none; }
+  45% { opacity: 1; filter: drop-shadow(0 0 6px rgba(242, 120, 154, .7)) drop-shadow(0 0 11px rgba(124, 156, 242, .55)); }
+  100% { opacity: 1; filter: none; }
+}
+@keyframes section-spin-a { to { transform: rotate(360deg); } }
+@keyframes section-spin-b { to { transform: rotate(360deg); } }
+@keyframes section-sway-a { 35% { transform: rotate(-4deg); } 70% { transform: rotate(4deg); } }
+@keyframes section-sway-b { 35% { transform: rotate(4deg); } 70% { transform: rotate(-4deg); } }
+@keyframes section-hop-a { 45% { transform: translateY(-7px); } }
+@keyframes section-hop-b { 45% { transform: translateY(-7px); } }
+@keyframes section-slide-a { 45% { transform: translateX(8px); } }
+@keyframes section-slide-b { 45% { transform: translateX(-8px); } }
+@keyframes section-breathe-a { 45% { transform: scale(1.09); } }
+@keyframes section-breathe-b { 45% { transform: scale(1.09); } }
+@keyframes section-float-a { 45% { transform: translateY(-5px) rotate(2deg); } }
+@keyframes section-float-b { 45% { transform: translateY(-5px) rotate(-2deg); } }
+@keyframes section-tilt-a { 45% { transform: rotate(12deg); } }
+@keyframes section-tilt-b { 45% { transform: rotate(-12deg); } }
+
+.section-motion-glow.section-pulse-a { animation: section-glow-a 850ms ease-out; }
+.section-motion-glow.section-pulse-b { animation: section-glow-b 850ms ease-out; }
+.section-motion-spin.section-pulse-a { animation: section-spin-a 950ms cubic-bezier(.2,.75,.2,1); }
+.section-motion-spin.section-pulse-b { animation: section-spin-b 950ms cubic-bezier(.2,.75,.2,1); }
+.section-motion-sway.section-pulse-a { animation: section-sway-a 800ms ease-in-out; }
+.section-motion-sway.section-pulse-b { animation: section-sway-b 800ms ease-in-out; }
+.section-motion-hop.section-pulse-a { animation: section-hop-a 650ms ease-out; }
+.section-motion-hop.section-pulse-b { animation: section-hop-b 650ms ease-out; }
+.section-motion-slide.section-pulse-a { animation: section-slide-a 720ms ease-in-out; }
+.section-motion-slide.section-pulse-b { animation: section-slide-b 720ms ease-in-out; }
+.section-motion-breathe.section-pulse-a { animation: section-breathe-a 760ms ease-out; }
+.section-motion-breathe.section-pulse-b { animation: section-breathe-b 760ms ease-out; }
+.section-motion-float.section-pulse-a { animation: section-float-a 820ms ease-in-out; }
+.section-motion-float.section-pulse-b { animation: section-float-b 820ms ease-in-out; }
+.section-motion-tilt.section-pulse-a { animation: section-tilt-a 800ms ease-in-out; }
+.section-motion-tilt.section-pulse-b { animation: section-tilt-b 800ms ease-in-out; }
+
+html.cam .section-landmarks {
+  animation: section-landmarks-enter 520ms ease-out both;
+}
+@keyframes section-landmarks-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: .7; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-landmark-art,
+  html.cam .section-landmarks { animation: none !important; }
+}
+html.cam.reduce-motion .section-landmark-art,
+html.cam.reduce-motion .section-landmarks { animation: none !important; }
