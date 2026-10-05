@@ -322,6 +322,10 @@ export const m12: Module = {
       { kind: 'translate', direction: 'tr-de', prompt: '"Kışın bir palto ve bereye ihtiyacım var."', answer: 'Im Winter brauche ich einen Mantel und eine Mütze', alts: ['Im Winter brauche ich einen Mantel und eine Muetze'] },
       { kind: 'fill', promptMd: 'anziehen: Ich ___ eine Jacke ___ .', blanks: [{ answer: 'ziehe' }, { answer: 'an' }] },
       { kind: 'mc', promptMd: '🇦🇹 "Ocak" ve "Şubat":', options: ['Jänner / Feber', 'Juli / August', 'Mai / Juni'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Yazın hava nasıl?', audioText: 'Im Sommer ist es heiß und sonnig.', options: ['Soğuk ve karlı', 'Serin ve rüzgârlı', 'Sıcak ve güneşli'], correctIndex: 2 },
+      { kind: 'tf', textDe: 'Es ist kalt. Ich ziehe einen Mantel und eine Mütze an.', statement: 'Die Person zieht ein T-Shirt an.', answer: false, explanation: 'Mantel und Mütze = palto ve bere → falsch.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Schnee', right: 'kar' }, { left: 'die Sonne', right: 'güneş' }, { left: 'der Schal', right: 'atkı' }, { left: 'der Winter', right: 'kış' }, { left: 'der Geburtstag', right: 'doğum günü' }] },
+      { kind: 'order', promptMd: '„Bugün ne giyiyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'ziehst', 'du', 'heute', 'an?'], answer: 'Was ziehst du heute an?' },
     ],
   },
 };

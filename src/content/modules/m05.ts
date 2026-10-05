@@ -359,6 +359,10 @@ export const m05: Module = {
         { left: 'Semmel', right: 'Brötchen' },
         { left: 'Marille', right: 'Aprikose' },
       ] },
+      { kind: 'mc', promptMd: '🎧 Dinle: Nasıl ödüyorlar?', audioText: 'Getrennt, bitte. Ich zahle den Salat.', options: ['Birlikte', 'Ayrı ayrı', 'Hiç ödemiyorlar'], correctIndex: 1 },
+      { kind: 'tf', textDe: 'Zum Frühstück esse ich ein Ei und Brot mit Butter.', statement: 'Die Person isst zum Frühstück Fisch.', answer: false, explanation: 'Ei und Brot mit Butter = yumurta ve tereyağlı ekmek → falsch.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Saft', right: 'meyve suyu' }, { left: 'die Butter', right: 'tereyağı' }, { left: 'lecker', right: 'lezzetli' }, { left: 'der Kellner', right: 'garson' }, { left: 'satt', right: 'tok' }] },
+      { kind: 'order', promptMd: '„Ne yemek istersin?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'möchtest', 'du', 'essen?'], answer: 'Was möchtest du essen?' },
     ],
   },
 };

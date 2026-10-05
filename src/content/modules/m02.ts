@@ -337,6 +337,10 @@ export const m02: Module = {
       { kind: 'translate', direction: 'tr-de', prompt: '"Mesleğin ne?"', answer: 'Was bist du von Beruf', alts: ['Was bist du von Beruf?', 'Was machst du beruflich', 'Was machst du beruflich?'] },
       { kind: 'translate', direction: 'tr-de', prompt: '"Adresin ne?"', answer: 'Wie ist deine Adresse', alts: ['Wie ist deine Adresse?'] },
       { kind: 'mc', promptMd: '🇦🇹 Yeni adres kaydı belgesi:', options: ['der Meldezettel', 'die e-card', 'das Sackerl'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Kaç yaşında?', audioText: 'Ich bin sechsundzwanzig Jahre alt.', options: ['62', '26', '16'], correctIndex: 1 },
+      { kind: 'tf', textDe: 'Name: Demir. Vorname: Elif. Staatsangehörigkeit: türkisch.', statement: 'Der Vorname ist Demir.', answer: false, explanation: 'Vorname = ad (Elif), Nachname = soyad (Demir) → falsch.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'dreißig', right: 'otuz' }, { left: 'hundert', right: 'yüz' }, { left: 'der Beruf', right: 'meslek' }, { left: 'ledig', right: 'bekâr' }, { left: 'die Adresse', right: 'adres' }] },
+      { kind: 'order', promptMd: '„Telefon numaranız nedir?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'Ihre', 'Telefonnummer?'], answer: 'Wie ist Ihre Telefonnummer?' },
     ],
   },
 };

@@ -333,6 +333,10 @@ export const m08: Module = {
       { kind: 'translate', direction: 'tr-de', prompt: '"Düz gidin."', answer: 'Gehen Sie geradeaus' },
       { kind: 'translate', direction: 'tr-de', prompt: '"Sağa dönün." (abbiegen)', answer: 'Biegen Sie rechts ab' },
       { kind: 'mc', promptMd: '🇦🇹 Biletsiz binmenin adı:', options: ['Schwarzfahren', 'Klimaticket', 'umsteigen'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Otobüs ne zaman kalkıyor?', audioText: 'Der Bus fährt in fünf Minuten ab.', options: ['15 dakika sonra', '5 dakika sonra', '50 dakika sonra'], correctIndex: 1 },
+      { kind: 'tf', textDe: 'Das Krankenhaus ist gegenüber vom Park.', statement: 'Das Krankenhaus ist neben dem Park.', answer: false, explanation: 'gegenüber = karşısında, neben = yanında → falsch.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Zug', right: 'tren' }, { left: 'das Auto', right: 'araba' }, { left: 'rechts', right: 'sağ' }, { left: 'die Schule', right: 'okul' }, { left: 'der Flughafen', right: 'havalimanı' }] },
+      { kind: 'order', promptMd: '„Durak nerede?“ — kelimeleri doğru sıraya diz.', words: ['Wo', 'ist', 'die', 'Haltestelle?'], answer: 'Wo ist die Haltestelle?' },
     ],
   },
 };

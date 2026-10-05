@@ -333,6 +333,10 @@ export const m06: Module = {
       { kind: 'translate', direction: 'tr-de', prompt: '"Bunu deneyebilir miyim?"', answer: 'Kann ich das anprobieren', alts: ['Kann ich das anprobieren?'] },
       { kind: 'fill', promptMd: 'anprobieren: Ich ___ die Hose ___ .', blanks: [{ answer: 'probiere' }, { answer: 'an' }] },
       { kind: 'mc', promptMd: '🇦🇹 Poşet kelimesi:', options: ['das Sackerl', 'die Tüte', 'der Beutel'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Toplam ne kadar?', audioText: 'Das kostet zusammen neun Euro achtzig.', options: ['8,90 €', '19,80 €', '9,80 €'], correctIndex: 2 },
+      { kind: 'tf', textDe: 'Ich brauche ein Kilo Äpfel und eine Packung Milch.', statement: 'Die Person braucht Äpfel.', answer: true, explanation: 'ein Kilo Äpfel = bir kilo elma → richtig.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Jacke', right: 'ceket' }, { left: 'die Schuhe', right: 'ayakkabılar' }, { left: 'kaufen', right: 'satın almak' }, { left: 'weiß', right: 'beyaz' }, { left: 'die Tüte', right: 'poşet' }] },
+      { kind: 'order', promptMd: '„Ceket ne kadar?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'kostet', 'die', 'Jacke?'], answer: 'Was kostet die Jacke?' },
     ],
   },
 };

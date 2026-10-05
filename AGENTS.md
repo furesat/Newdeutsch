@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-05 — A1 phase 4: mixed module tests
+
+chg:
+- f: src/content/modules/m01–m14.ts, src/test/a1-exercise-variety.test.ts
+  a: add
+  n: each module test gets listening mc, tf, match, order (m14 final +6); +58 items
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (431)
+
 ## 2026-10-05 — A1 phase 3: core vocabulary + image import script
 
 chg:

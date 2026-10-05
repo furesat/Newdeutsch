@@ -405,6 +405,10 @@ export const m01: Module = {
       { kind: 'translate', direction: 'tr-de', prompt: '"Hangi dilleri konuşuyorsun?"', answer: 'Welche Sprachen sprichst du', alts: ['Welche Sprachen sprichst du?'] },
       { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich komme aus Türkei.', answer: 'Ich komme aus der Türkei', alts: ['Ich komme aus der Tuerkei'] },
       { kind: 'mc', promptMd: '🇦🇹 Hem merhaba hem hoşça kal olan samimi kelime:', options: ['Servus', 'Tschüss', 'Guten Tag'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Jonas nereli?', audioText: 'Grüß Gott! Ich heiße Jonas und komme aus Österreich.', options: ['Avusturya', 'Almanya', 'İsviçre'], correctIndex: 0 },
+      { kind: 'tf', textDe: 'Aylin wohnt in Wien. Sie spricht Türkisch und Englisch.', statement: 'Aylin spricht Deutsch und Englisch.', answer: false, explanation: 'Türkisch und Englisch = Türkçe ve İngilizce → falsch.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'Guten Tag', right: 'iyi günler' }, { left: 'Auf Wiedersehen', right: 'görüşmek üzere (resmî)' }, { left: 'Bitte', right: 'rica ederim' }, { left: 'Deutschland', right: 'Almanya' }, { left: 'Deutsch', right: 'Almanca' }] },
+      { kind: 'order', promptMd: '„Şimdi nerede oturuyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wo', 'wohnst', 'du', 'jetzt?'], answer: 'Wo wohnst du jetzt?' },
     ],
   },
 };

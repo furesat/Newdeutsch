@@ -338,6 +338,10 @@ export const m04: Module = {
       { kind: 'fill', promptMd: 'Doğru edat: ___ Abend / ___ Nacht.', blanks: [{ answer: 'am' }, { answer: 'in der' }] },
       { kind: 'translate', direction: 'tr-de', prompt: '"Her gün Almanca öğreniyorum."', answer: 'Jeden Tag lerne ich Deutsch', alts: ['Ich lerne jeden Tag Deutsch'] },
       { kind: 'mc', promptMd: '"halb acht" kaçtır?', options: ['8:30', '7:30', '7:00'], correctIndex: 1 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Kurs saat kaçta başlıyor?', audioText: 'Der Kurs beginnt um halb zehn.', options: ['9:30', '10:30', '10:00'], correctIndex: 0 },
+      { kind: 'tf', textDe: 'Ich stehe jeden Tag um sechs auf. Am Abend sehe ich fern.', statement: 'Die Person sieht am Morgen fern.', answer: false, explanation: 'am Abend = akşam → falsch.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'aufstehen', right: 'kalkmak' }, { left: 'schlafen', right: 'uyumak' }, { left: 'die Woche', right: 'hafta' }, { left: 'oft', right: 'sık sık' }, { left: 'jetzt', right: 'şimdi' }] },
+      { kind: 'order', promptMd: '„Saat kaç?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'spät', 'ist', 'es?'], answer: 'Wie spät ist es?' },
     ],
   },
 };

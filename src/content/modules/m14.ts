@@ -137,6 +137,12 @@ export const m14: Module = {
       { kind: 'translate', direction: 'tr-de', prompt: '(sağlık) "Hastayım, ateşim var."', answer: 'Ich bin krank, ich habe Fieber', alts: ['Ich bin krank ich habe Fieber'] },
       { kind: 'translate', direction: 'tr-de', prompt: '(randevu) "Bir randevu ayarlamak istiyorum."', answer: 'Ich möchte einen Termin vereinbaren', alts: ['Ich moechte einen Termin vereinbaren'] },
       { kind: 'mc', promptMd: '🇦🇹 "Ocak / merhaba (günlük) / poşet":', options: ['Jänner / Servus / das Sackerl', 'Januar / Hallo / die Tüte', 'Feber / Grüß Gott / der Beutel'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Elif şimdi nerede oturuyor?', audioText: 'Ich heiße Elif, ich komme aus Ankara und wohne jetzt in Linz.', options: ['Ankara', 'Linz', 'Viyana'], correctIndex: 1 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Randevu ne zaman?', audioText: 'Ich möchte einen Termin am Dienstag um halb drei.', options: ['Salı 15:30', 'Perşembe 14:30', 'Salı 14:30'], correctIndex: 2 },
+      { kind: 'tf', textDe: 'Gestern bin ich zum Arzt gegangen. Ich habe eine Erkältung.', statement: 'Die Person war gestern beim Arzt.', answer: true, explanation: 'Gestern … zum Arzt gegangen = dün doktora gitti → richtig.' },
+      { kind: 'tf', textDe: 'Die Wohnung hat zwei Zimmer und kostet 650 Euro pro Monat.', statement: 'Die Wohnung hat drei Zimmer.', answer: false, explanation: 'zwei Zimmer = iki oda → falsch.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Rechnung', right: 'hesap' }, { left: 'die Haltestelle', right: 'durak' }, { left: 'der Termin', right: 'randevu' }, { left: 'die Miete', right: 'kira' }, { left: 'das Wetter', right: 'hava durumu' }] },
+      { kind: 'order', promptMd: '„Almanca kursu ne zaman başlıyor?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'beginnt', 'der', 'Deutschkurs?'], answer: 'Wann beginnt der Deutschkurs?' },
     ],
   },
 };
