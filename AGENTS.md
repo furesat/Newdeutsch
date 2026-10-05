@@ -108,12 +108,12 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
-## 2026-10-05 — C1 modules 2–4 real content
+## 2026-10-05 — C1 modules 2–5 real content
 
 chg:
 - f: public/c1/modules.md
   a: edit
-  n: lessons 2.1–4.3 + module 2–4 tests replaced generic template (39/42 lessons + 14 tests were identical); remaining modules 5–14 follow one per run; test page hides the answer key (src/components/ui/C1Reveal.tsx)
+  n: lessons 2.1–5.3 + module 2–5 tests replaced generic template (39/42 lessons + 14 tests were identical); remaining modules 6–14 follow one per run; test page hides the answer key (src/components/ui/C1Reveal.tsx)
 - f: src/components/ui/C1Markdown.tsx
   a: fix
   n: dialogue `DE = TR` lines speak German only, Turkish shown muted
