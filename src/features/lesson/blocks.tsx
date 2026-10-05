@@ -364,7 +364,7 @@ export function TaskBlockView({ block }: { block: TaskBlock }) {
 }
 
 export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
-  const supported = recognitionSupported();
+  const supported = recognitionSupported() || azurePronunciationSupported();
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold text-teal">
@@ -561,6 +561,7 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
       </div>
       {(score !== null || analyzing || azureError) && (
         <div className="ml-8 mt-1.5 space-y-1.5">
+          {listening && <p className="text-xs text-muted">Kayıt açık. Cümleyi söyle, bitince mikrofona tekrar dokun. En geç 7 saniyede otomatik biter.</p>}
           {analyzing && <p className="text-xs text-muted">Azure sesi analiz ediyor…</p>}
           {score !== null && (
             <span
@@ -581,7 +582,32 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
             </div>
           )}
           {azureResult?.words.some((w) => (w.accuracyScore ?? 100) < 70 || w.errorType === 'Mispronunciation') && (
-            <p className="text-xs text-muted">Altı çizili kelimelere tekrar odaklan. Kelimenin üstünde puanını görebilirsin.</p>
+            <div className="space-y-1">
+              <p className="text-xs text-muted">Altı çizili kelimelere tekrar odaklan. Zayıf sesler aşağıda görünür.</p>
+              {azureResult.words
+                .filter((w) => (w.accuracyScore ?? 100) < 70 || w.errorType === 'Mispronunciation')
+                .map((w, wi) => (
+                  <div key={`${w.word}-weak-${wi}`} className="rounded-lg bg-surface-2 px-2.5 py-2 text-[11px]">
+                    <span className="font-semibold">{w.word}</span>
+                    {w.accuracyScore !== null && <span className="ml-1 text-muted">{Math.round(w.accuracyScore)}%</span>}
+                    {w.phonemes.length > 0 && (
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {w.phonemes.map((p, pi) => (
+                          <span
+                            key={`${p.phoneme}-${pi}`}
+                            className={cn(
+                              'rounded px-1.5 py-0.5 font-mono',
+                              (p.accuracyScore ?? 100) < 70 ? 'bg-danger/10 text-danger' : 'bg-success/10 text-success',
+                            )}
+                          >
+                            {p.phoneme}{p.accuracyScore !== null ? ` ${Math.round(p.accuracyScore)}` : ''}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+            </div>
           )}
           {!azureResult && score !== null && result && score < 100 && result.words.some((w) => !w.matched) && (
             <p className="text-xs text-muted">{tt('blk.redWords')}</p>
