@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { SpeakButton } from './SpeakButton';
+import { PronunciationPractice } from './PronunciationPractice';
 import { TappableText } from './TappableText';
 import { cn } from '@/lib/utils';
 
@@ -49,11 +50,18 @@ function ExampleCell({ text, keyBase, source }: { text: string; keyBase: string;
   const de = text.slice(0, eq).trim();
   const tr = text.slice(eq + 3).trim();
   return (
-    <span className="inline-flex flex-wrap items-baseline gap-1">
+    <div className="flex flex-wrap items-baseline gap-1">
       <SpeakButton text={de} size={14} className="translate-y-0.5" />
       <span className="font-medium text-text">{source ? <TappableText text={de} source={source} /> : inline(de, `${keyBase}-de`)}</span>
       <span className="text-muted">— {inline(tr, `${keyBase}-tr`)}</span>
-    </span>
+      <PronunciationPractice
+        text={de}
+        className="contents"
+        buttonClassName="h-7 w-7 translate-y-0.5"
+        feedbackClassName="basis-full"
+        size={14}
+      />
+    </div>
   );
 }
 
@@ -78,12 +86,21 @@ function Table({ rows, keyBase, source }: { rows: string[][]; keyBase: string; s
               {cells.map((c, ci) => (
                 <td key={ci} className="border-b border-border/60 px-2 py-1.5">
                   {ci === 0 ? (
-                    <span className="inline-flex items-baseline gap-1">
+                    <div className="flex flex-wrap items-baseline gap-1">
                       <SpeakButton text={c.replace(/\*/g, '')} size={14} className="translate-y-0.5" />
                       <span className="font-semibold text-text">
                         {source && isLikelyGermanText(c) ? <TappableText text={c.replace(/\*/g, '')} source={source} /> : inline(c, `${keyBase}-${r}-${ci}`)}
                       </span>
-                    </span>
+                      {isLikelyGermanText(c) && (
+                        <PronunciationPractice
+                          text={c.replace(/\*/g, '')}
+                          className="contents"
+                          buttonClassName="h-7 w-7 translate-y-0.5"
+                          feedbackClassName="basis-full"
+                          size={14}
+                        />
+                      )}
+                    </div>
                   ) : c.includes(' = ') ? (
                     <ExampleCell text={c} keyBase={`${keyBase}-${r}-${ci}`} source={source} />
                   ) : (
@@ -139,9 +156,18 @@ export function C1Markdown({ text, className, source }: { text: string; classNam
       blocks.push(
         <blockquote key={`q${i}`} className="my-2 space-y-1 rounded-xl border-l-4 border-primary/40 bg-surface-2 px-3 py-2 text-sm">
           {quote.filter(Boolean).map((q, qi) => (
-            <div key={qi} className="flex items-start gap-1.5">
+            <div key={qi} className="flex flex-wrap items-start gap-1.5">
               <SpeakButton text={q.replace(/[–-]\s*/g, '').replace(/\*/g, '')} size={14} className="mt-0.5 shrink-0" />
-              <span>{renderText(q, `q${i}-${qi}`, source)}</span>
+              <span className="min-w-0 flex-1">{renderText(q, `q${i}-${qi}`, source)}</span>
+              {isLikelyGermanText(q) && (
+                <PronunciationPractice
+                  text={q.replace(/\*/g, '')}
+                  className="contents"
+                  buttonClassName="h-7 w-7"
+                  feedbackClassName="basis-full"
+                  size={14}
+                />
+              )}
             </div>
           ))}
         </blockquote>,

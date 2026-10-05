@@ -6,6 +6,7 @@ import { Check, Lightbulb, X } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { COURSE } from '@/content/course';
 import {
   answerArticle,
@@ -243,13 +244,20 @@ function ArticleSession({ items, nouns, onExit }: { items: ArticleNoun[]; nouns:
             <p className="flex items-center gap-2 font-bold">
               {correct ? <Check size={18} /> : <X size={18} />} {correct ? t('ex.correct') : t('ex.wrong')}
             </p>
-            <p className="mt-1 flex items-center gap-2 text-text" lang="de">
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-text" lang="de">
               <strong>
                 {item.article} {item.noun}
               </strong>
               {item.plural && <span className="text-muted">· {item.plural}</span>}
               <SpeakButton text={`${item.article} ${item.noun}`} size={16} />
-            </p>
+              <PronunciationPractice
+                text={`${item.article} ${item.noun}`}
+                className="contents"
+                buttonClassName="h-8 w-8"
+                feedbackClassName="basis-full"
+                size={16}
+              />
+            </div>
           </div>
           {hint && (
             <p className="flex items-start gap-2 rounded-xl bg-surface-2 p-3 text-sm">

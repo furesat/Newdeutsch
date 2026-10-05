@@ -9,6 +9,7 @@ import { isRomantic, greetingOfTheDay, phraseOfTheDay } from '@/content/romantic
 import { useStore } from '@/store/useStore';
 import { Card, ProgressRing, Chip } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { levelInfo } from '@/lib/gamification';
 import { countDue } from '@/lib/db';
 import { articleColor, cn } from '@/lib/utils';
@@ -98,7 +99,7 @@ export default function Dashboard() {
 
       {/* 💌 Romantik dokunuş — yalnızca Gülben profili için */}
       {romantic && (
-        <Card className="flex items-center gap-3 border-rose-400/30 bg-gradient-to-br from-rose-500/15 to-surface">
+        <Card className="flex flex-wrap items-center gap-3 border-rose-400/30 bg-gradient-to-br from-rose-500/15 to-surface">
           <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-rose-500 text-white">
             <Heart size={20} fill="currentColor" />
           </div>
@@ -108,6 +109,13 @@ export default function Dashboard() {
             <p className="truncate text-xs text-muted">{phrase.tr}</p>
           </div>
           <SpeakButton text={phrase.de} size={20} />
+          <PronunciationPractice
+            text={phrase.de}
+            className="contents"
+            buttonClassName="h-10 w-10"
+            feedbackClassName="basis-full"
+            size={18}
+          />
         </Card>
       )}
 
@@ -201,7 +209,7 @@ export default function Dashboard() {
           <h2 className="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-muted">
             <BookOpen size={15} /> {tt('home.wordOfDay')}
           </h2>
-          <Card className="flex items-center gap-3">
+          <Card className="flex flex-wrap items-center gap-3">
             <SpeakButton text={word.example?.de ?? word.de} size={22} />
             <div className="flex-1">
               <div className="flex items-baseline gap-2">
@@ -212,6 +220,13 @@ export default function Dashboard() {
               <p className="text-sm text-muted">{word.tr}</p>
             </div>
             <Link to="/dictionary" className="text-xs font-semibold text-primary">{tt('dash.toDict')}</Link>
+            <PronunciationPractice
+              text={word.example?.de ?? word.de}
+              className="contents"
+              buttonClassName="h-10 w-10"
+              feedbackClassName="basis-full"
+              size={18}
+            />
           </Card>
         </section>
       )}
