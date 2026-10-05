@@ -920,6 +920,7 @@ export const de: Record<MessageKey, string> = {
   "pron.verdict.keepTrying": "Verständlich, aber die Aussprache kann noch klarer werden.",
   "pron.verdict.repeat": "Noch einmal versuchen und die Modellstimme erneut anhören.",
   "pron.noScoreTitle": "Keine Bewertung möglich.",
+  "pron.noScoreHint": "Azure hat die Sprache erkannt, aber keine akustische Bewertung geliefert. Versuch es erneut und sprich das Wort möglichst klar einzeln aus.",
   "blk.listening": "Hört zu",
   "blk.great": "super",
   "blk.good": "gut",
