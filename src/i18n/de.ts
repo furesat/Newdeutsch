@@ -896,7 +896,7 @@ export const de: Record<MessageKey, string> = {
   "blk.speaking": "Sprechübung",
   "blk.examples": "Beispielsätze",
   "blk.micHint": " · Mikrofon antippen, sprechen, Aussprache-Punkte bekommen",
-  "blk.noMic": "Für die Aussprachebewertung Chrome, Edge oder einen Android-Browser nutzen. Die Modellstimme hörst du trotzdem über den Lautsprecher-Button.",
+  "blk.noMic": "Auf diesem Gerät ist kein sicherer Mikrofonzugriff verfügbar. Die Modellstimme hörst du trotzdem über den Lautsprecher-Button.",
   "blk.pronRecording": "Aufnahme läuft. Sprich den Satz; nach dem Sprechen stoppt sie automatisch.",
   "blk.pronAnalyzing": "Aussprache wird analysiert…",
   "blk.pronStop": "Aufnahme beenden",
