@@ -1,0 +1,60 @@
+{
+  "kind": "generation-reference-only",
+  "directAppUse": false,
+  "batch": 3,
+  "newFiles": [
+    {
+      "number": 21,
+      "path": "docs/image-references/people/batch-03/reference-021.jpeg",
+      "originalFile": "IMG_20260216_143817_Original.jpeg",
+      "bytes": 808356,
+      "sha": "18dc14f213792ca1140d0f69a0fdf911daab9603",
+      "sha256": "ab70685e55245df996f5dd6116ee76ef8b740e5d0245dde5bb3075fe89b8fd77",
+      "width": 1152,
+      "height": 1536,
+      "kind": "photo"
+    }
+  ],
+  "duplicateUploads": [
+    {
+      "originalFile": "IMG_2412_Original(1).jpeg",
+      "existingPath": "docs/image-references/people/batch-02/reference-011.jpeg",
+      "sha256": "2e03ad86ef5bad014034dcd5862541335d0153e8b08b22c172f96589349c4d78"
+    },
+    {
+      "originalFile": "IMG_2346_Original(1).jpeg",
+      "existingPath": "docs/image-references/people/batch-02/reference-012.jpeg",
+      "sha256": "85cbb331a1ec72e6ad0592df593246fe9113ab2deb854a4ee9ab9b9b54e35d06"
+    },
+    {
+      "originalFile": "IMG_2297_Original(1).jpeg",
+      "existingPath": "docs/image-references/people/batch-02/reference-013.jpeg",
+      "sha256": "a369e7bbf02865985de8f6c5b6ff6ba6f0205905a6d24b98da15642f123382bd"
+    },
+    {
+      "originalFile": "IMG_9527_Original(3).jpeg",
+      "existingPath": "docs/image-references/people/batch-01/reference-004.jpeg",
+      "sha256": "ef7820afb238190b0bc24a890a2c3bdd064cbdf30e74ac6d478af90a4d01bfdd"
+    },
+    {
+      "originalFile": "IMG_20251129_194017_Original(1).jpeg",
+      "existingPath": "docs/image-references/people/batch-02/reference-017.jpeg",
+      "sha256": "8c6bb56d86613b3f4f3ae18e7d057c0af5d06dc97eeb73f321536499aadfdd7f"
+    },
+    {
+      "originalFile": "IMG_20251129_194037_Original(1).jpeg",
+      "existingPath": "docs/image-references/people/batch-02/reference-019.jpeg",
+      "sha256": "dde68ea5397dc98f88fe654d5b2916479cd65c09fd1766f9167eff2585f36595"
+    },
+    {
+      "originalFile": "IMG_20251214_201613_Original(1).jpeg",
+      "existingPath": "docs/image-references/people/batch-02/reference-020.jpeg",
+      "sha256": "d08f43444d30018989a4c6741039f8cc8697995221833e04350d0cd2d4f804ee"
+    },
+    {
+      "originalFile": "IMG_20251218_205053_Original(2).jpeg",
+      "existingPath": "docs/image-references/people/batch-02/reference-018.jpeg",
+      "sha256": "e733e968f5a4e61f4bf40b47f3db8ae39919d7a96fb266abffe0c4ad4d4803c3"
+    }
+  ]
+}

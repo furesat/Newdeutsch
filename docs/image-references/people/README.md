@@ -12,4 +12,4 @@ User instructions (2026-10-05):
 - Inspect each selected photo before using it in image_gen; pass its local path as a reference. Do not infer relationships or names from the photos.
 - No automatic rewrite of the already completed images 1–10.
 
-Batch 01 contains 10 original JPEG files with unchanged bytes. Filename mapping, sizes and hashes: `batch-01/manifest.json`. A second batch of 10 photos is expected before resuming image generation at A1 row 11. Rows 11–13 generated during interrupted work are drafts and are not uploaded as final assets.
+Batch 01 contains 10 original JPEG files with unchanged bytes. Filename mapping, sizes and hashes: `batch-01/manifest.json`. Batch 02 contains 9 original JPEGs and 1 original MP4 (2.93 seconds); batch 03 adds one new JPEG and records 8 exact duplicate reuploads as aliases. Total: 20 unique photos and 1 video. Both planned reference batches have arrived; image generation can resume at A1 row 11. Extract and inspect a still frame before using the video as an image-generation reference. Rows 11–13 generated during interrupted work are drafts and are not uploaded as final assets.

@@ -1,0 +1,136 @@
+{
+  "kind": "generation-reference-only",
+  "directAppUse": false,
+  "batch": 2,
+  "count": 10,
+  "photos": 9,
+  "videos": 1,
+  "files": [
+    {
+      "number": 11,
+      "path": "docs/image-references/people/batch-02/reference-011.jpeg",
+      "originalFile": "IMG_2412_Original.jpeg",
+      "bytes": 279677,
+      "sha": "dc1722b656c9c10aeccbec73423d820599dc0f33",
+      "sha256": "2e03ad86ef5bad014034dcd5862541335d0153e8b08b22c172f96589349c4d78",
+      "width": 864,
+      "height": 1536,
+      "kind": "photo"
+    },
+    {
+      "number": 12,
+      "path": "docs/image-references/people/batch-02/reference-012.jpeg",
+      "originalFile": "IMG_2346_Original.jpeg",
+      "bytes": 312315,
+      "sha": "2a33bb02721d0eb81b67ce0cbf658395c7330145",
+      "sha256": "85cbb331a1ec72e6ad0592df593246fe9113ab2deb854a4ee9ab9b9b54e35d06",
+      "width": 864,
+      "height": 1536,
+      "kind": "photo"
+    },
+    {
+      "number": 13,
+      "path": "docs/image-references/people/batch-02/reference-013.jpeg",
+      "originalFile": "IMG_2297_Original.jpeg",
+      "bytes": 110723,
+      "sha": "d9ca6c67d918e17d61ec1ab192bbe33ff038f2a9",
+      "sha256": "a369e7bbf02865985de8f6c5b6ff6ba6f0205905a6d24b98da15642f123382bd",
+      "width": 992,
+      "height": 1008,
+      "kind": "photo"
+    },
+    {
+      "number": 14,
+      "path": "docs/image-references/people/batch-02/reference-014.jpeg",
+      "originalFile": "IMG_2379_Original.jpeg",
+      "bytes": 272317,
+      "sha": "934ca902c1b0a6ebd9fd6a190f7118e87d5e1fbe",
+      "sha256": "a74bb5f73b9189932534e8b43fd1e7c97570b09ed98330239aa013cf19184f0a",
+      "width": 1536,
+      "height": 864,
+      "kind": "photo"
+    },
+    {
+      "number": 15,
+      "path": "docs/image-references/people/batch-02/reference-015.jpeg",
+      "originalFile": "IMG_2435_Original.jpeg",
+      "bytes": 394940,
+      "sha": "2a131628790cceee192e7151e1b3be2baedb735c",
+      "sha256": "7249816994afae7717da2732bb9f7c33b5a69468cdbd7ac38e186163aeed8325",
+      "width": 864,
+      "height": 1536,
+      "kind": "photo"
+    },
+    {
+      "number": 16,
+      "path": "docs/image-references/people/batch-02/reference-016.mp4",
+      "originalFile": "IMG_2437.mp4",
+      "bytes": 1853808,
+      "sha": "d460cf459824b8f7fc73d1700cf1ef694ffab784",
+      "sha256": "786e29024a2738987dbbbfa38bd8623cbbda016b8c770cb4b8bcce0b84102913",
+      "kind": "video",
+      "media": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          },
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 512,
+            "height": 910
+          }
+        ],
+        "format": {
+          "duration": "2.933333"
+        }
+      }
+    },
+    {
+      "number": 17,
+      "path": "docs/image-references/people/batch-02/reference-017.jpeg",
+      "originalFile": "IMG_20251129_194017_Original.jpeg",
+      "bytes": 329390,
+      "sha": "bf34f0dec328eee9b5d65dfc7e38b55ab30f8356",
+      "sha256": "8c6bb56d86613b3f4f3ae18e7d057c0af5d06dc97eeb73f321536499aadfdd7f",
+      "width": 1536,
+      "height": 691,
+      "kind": "photo"
+    },
+    {
+      "number": 18,
+      "path": "docs/image-references/people/batch-02/reference-018.jpeg",
+      "originalFile": "IMG_20251218_205053_Original.jpeg",
+      "bytes": 163523,
+      "sha": "24890f3b01367d16f32b773273a40d4f6e22abd2",
+      "sha256": "e733e968f5a4e61f4bf40b47f3db8ae39919d7a96fb266abffe0c4ad4d4803c3",
+      "width": 692,
+      "height": 1536,
+      "kind": "photo"
+    },
+    {
+      "number": 19,
+      "path": "docs/image-references/people/batch-02/reference-019.jpeg",
+      "originalFile": "IMG_20251129_194037_Original.jpeg",
+      "bytes": 453563,
+      "sha": "679432297f1923bfa548a7c422179086cad16099",
+      "sha256": "dde68ea5397dc98f88fe654d5b2916479cd65c09fd1766f9167eff2585f36595",
+      "width": 1536,
+      "height": 691,
+      "kind": "photo"
+    },
+    {
+      "number": 20,
+      "path": "docs/image-references/people/batch-02/reference-020.jpeg",
+      "originalFile": "IMG_20251214_201613_Original.jpeg",
+      "bytes": 248141,
+      "sha": "457317ebb60ed24bf8f712582709bb84f15f4199",
+      "sha256": "d08f43444d30018989a4c6741039f8cc8697995221833e04350d0cd2d4f804ee",
+      "width": 1536,
+      "height": 691,
+      "kind": "photo"
+    }
+  ]
+}

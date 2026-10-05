@@ -108,12 +108,26 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-05 — Complete reference uploads, batches 02–03
+
+chg:
+- f: docs/image-references/people/batch-02/, batch-03/
+  a: add
+  n: 9 original JPEGs + 1 MP4 in batch 02; 1 new JPEG + 8 duplicate aliases in batch 03. Total 20 unique photos + 1 video, reference-only outside public. Next image generation: A1 row 11.
+vfy:
+- c: JPEG decode / ffprobe / SHA-256 duplicate comparison / original bytes / uploaded Git blob SHA
+  r: pass
+- c: npm test / npm run lint / npm run build
+  r: skip — reference files/docs only; no runtime changes
+
+
+
 ## 2026-10-05 — People reference photos, batch 01
 
 chg:
 - f: docs/image-references/people/
   a: add
-  n: 10 original user-supplied JPEG identity references with manifest; NEVER public assets or direct app imports. User requests happy faces, Europe/modern Istanbul settings, Cyprus/Aegean holidays. Await second batch; next final generation is A1 row 11.
+  n: 10 original user-supplied JPEG identity references with manifest; NEVER public assets or direct app imports. User requests happy faces, Europe/modern Istanbul settings, Cyprus/Aegean holidays. Second batch received; next final generation is A1 row 11.
 vfy:
 - c: JPEG decode / dimensions / byte preservation / local Git blob SHA against uploaded SHA
   r: pass (10)
