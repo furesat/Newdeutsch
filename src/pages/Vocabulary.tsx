@@ -4,6 +4,7 @@ import { BookOpenCheck, Layers, Search, RotateCcw, Trash2, Filter, X } from 'luc
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, EmptyState } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { useStore } from '@/store/useStore';
 import { normalizeLoose } from '@/lib/answer';
 import { articleColor, cn } from '@/lib/utils';
@@ -33,7 +34,7 @@ const LEVEL_COLORS: Record<string, string> = {
 
 function WordCard({ w, onRemove }: { w: SavedWord; onRemove: () => void }) {
   return (
-    <Card className="flex items-start gap-3 p-3">
+    <Card className="flex flex-wrap items-start gap-3 p-3">
       <SpeakButton text={w.de} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -76,6 +77,13 @@ function WordCard({ w, onRemove }: { w: SavedWord; onRemove: () => void }) {
       >
         <Trash2 size={16} />
       </button>
+      <PronunciationPractice
+        text={w.example?.de ?? w.de}
+        className="contents"
+        buttonClassName="h-9 w-9"
+        feedbackClassName="ml-9 basis-full"
+        size={18}
+      />
     </Card>
   );
 }
@@ -211,10 +219,17 @@ export default function Vocabulary() {
         <div className="mt-5 space-y-4">
           {current ? (
             <>
-              <button
-                type="button"
+              <div
+                role="button"
+                tabIndex={0}
                 onClick={() => setFlipped((f) => !f)}
-                className="relative mx-auto h-72 w-full max-w-sm [perspective:1200px]"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setFlipped((f) => !f);
+                  }
+                }}
+                className="relative mx-auto h-80 w-full max-w-sm cursor-pointer [perspective:1200px]"
                 aria-label={tt('voc.flip')}
               >
                 <div
@@ -240,6 +255,12 @@ export default function Vocabulary() {
                     </div>
                     {current.pron && <span className="text-sm text-muted">[{current.pron}]</span>}
                     <SpeakButton text={current.de} size={28} />
+                    <PronunciationPractice
+                      text={current.example?.de ?? current.de}
+                      buttonClassName="mx-auto h-11 w-11"
+                      feedbackClassName="max-h-24 overflow-y-auto text-left"
+                      size={21}
+                    />
                     {current.example && (
                       <p className="mt-1 text-xs text-muted leading-relaxed">
                         {current.example.de}
@@ -248,7 +269,7 @@ export default function Vocabulary() {
                     )}
                   </Card>
                 </div>
-              </button>
+              </div>
               <div className="flex items-center justify-between text-sm text-muted">
                 <span>{Math.min(idx, cardWords.length - 1) + 1} / {cardWords.length}</span>
                 {current.source && <span>{tt('voc.source', { s: current.source })}</span>}
