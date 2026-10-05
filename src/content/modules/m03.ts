@@ -337,6 +337,10 @@ export const m03: Module = {
       { kind: 'fill', promptMd: 'Das ist mein Opa. ___ ist nett. (zamir)', blanks: [{ answer: 'Er' }] },
       { kind: 'translate', direction: 'tr-de', prompt: '"Bu kim?"', answer: 'Wer ist das', alts: ['Wer ist das?'] },
       { kind: 'mc', promptMd: '🇦🇹 "Tanıştırabilir miyim?" kalıbı:', options: ['Darf ich vorstellen?', 'Wie geht es Ihnen?', 'Schönen Tag noch!'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Kız kardeşi nasıl biri?', audioText: 'Meine Schwester ist jung und sehr freundlich.', options: ['Yaşlı ve sakin', 'Küçük ve komik', 'Genç ve cana yakın'], correctIndex: 2 },
+      { kind: 'tf', textDe: 'Ich habe zwei Kinder: einen Sohn und eine Tochter.', statement: 'Die Person hat zwei Töchter.', answer: false, explanation: 'einen Sohn und eine Tochter = bir oğul ve bir kız → falsch.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Mutter', right: 'anne' }, { left: 'der Vater', right: 'baba' }, { left: 'die Familie', right: 'aile' }, { left: 'freundlich', right: 'cana yakın' }, { left: 'groß', right: 'uzun, büyük' }] },
+      { kind: 'order', promptMd: '„Kardeşin var mı?“ — kelimeleri doğru sıraya diz.', words: ['Hast', 'du', 'Geschwister?'], answer: 'Hast du Geschwister?' },
     ],
   },
 };

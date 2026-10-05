@@ -335,6 +335,10 @@ export const m09: Module = {
       { kind: 'translate', direction: 'tr-de', prompt: '"Sinemaya gitmek ister misin?"', answer: 'Möchtest du ins Kino gehen', alts: ['Möchtest du ins Kino gehen?', 'Moechtest du ins Kino gehen'] },
       { kind: 'translate', direction: 'tr-de', prompt: '"Cumartesi vaktin var mı?"', answer: 'Hast du am Samstag Zeit', alts: ['Hast du am Samstag Zeit?'] },
       { kind: 'mc', promptMd: '🇦🇹 "Bu yıl" anlamına gelen kelime:', options: ['heuer', 'immer', 'gestern'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Pazar günü ne yapmayı sever?', audioText: 'Am Sonntag gehe ich gern wandern.', options: ['Yüzmek', 'Dans etmek', 'Doğa yürüyüşü'], correctIndex: 2 },
+      { kind: 'tf', textDe: 'Möchtest du am Samstag ins Kino gehen? – Gern!', statement: 'Die Person hat keine Lust.', answer: false, explanation: 'Gern! = memnuniyetle → falsch.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'lesen', right: 'okumak' }, { left: 'singen', right: 'şarkı söylemek' }, { left: 'das Hobby', right: 'hobi' }, { left: 'können', right: '-ebilmek' }, { left: 'zusammen', right: 'birlikte' }] },
+      { kind: 'order', promptMd: '„Hafta sonu ne yapıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'machst', 'du', 'am', 'Wochenende?'], answer: 'Was machst du am Wochenende?' },
     ],
   },
 };

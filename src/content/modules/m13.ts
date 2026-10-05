@@ -327,6 +327,10 @@ export const m13: Module = {
       { kind: 'fill', promptMd: 'am/um/im: ___ Montag / ___ 9 Uhr / ___ Mai.', blanks: [{ answer: 'am' }, { answer: 'um' }, { answer: 'im' }] },
       { kind: 'translate', direction: 'tr-de', prompt: '"Bir randevu ayarlamak istiyorum."', answer: 'Ich möchte einen Termin vereinbaren', alts: ['Ich moechte einen Termin vereinbaren'] },
       { kind: 'translate', direction: 'tr-de', prompt: '🇦🇹 "Salzburg’daydım." (war ile)', answer: 'Ich war in Salzburg' },
+      { kind: 'mc', promptMd: '🎧 Dinle: Tren saat kaçta varıyor?', audioText: 'Der Zug fährt um acht Uhr ab und kommt um zehn an.', options: ['10:00', '8:00', '18:00'], correctIndex: 0 },
+      { kind: 'tf', textDe: 'Wir sind nach Graz gefahren und haben ein Museum besucht.', statement: 'Sie haben ein Museum besucht.', answer: true, explanation: 'ein Museum besucht = bir müze ziyaret ettiler → richtig.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Koffer', right: 'bavul' }, { left: 'das Hotel', right: 'otel' }, { left: 'gestern', right: 'dün' }, { left: 'pünktlich', right: 'dakik' }, { left: 'absagen', right: 'iptal etmek' }] },
+      { kind: 'order', promptMd: '„Ne zaman geri döndün?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'bist', 'du', 'zurückgekommen?'], answer: 'Wann bist du zurückgekommen?' },
     ],
   },
 };

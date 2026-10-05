@@ -328,6 +328,10 @@ export const m11: Module = {
       { kind: 'translate', direction: 'tr-de', prompt: '"Bir randevuya ihtiyacım var."', answer: 'Ich brauche einen Termin' },
       { kind: 'translate', direction: 'tr-de', prompt: '"Geçmiş olsun!"', answer: 'Gute Besserung', alts: ['Gute Besserung!'] },
       { kind: 'mc', promptMd: '🇦🇹 Sigorta kartının adı:', options: ['die e-card', 'der Termin', 'das Rezept'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Nesi var?', audioText: 'Ich habe Halsschmerzen und Husten.', options: ['Baş ağrısı ve ateş', 'Boğaz ağrısı ve öksürük', 'Karın ağrısı ve nezle'], correctIndex: 1 },
+      { kind: 'tf', textDe: 'Ich brauche einen Termin beim Arzt.', statement: 'Die Person braucht einen Termin.', answer: true, explanation: 'einen Termin brauchen = randevuya ihtiyacı olmak → richtig.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Kopf', right: 'baş' }, { left: 'die Hand', right: 'el' }, { left: 'der Fuß', right: 'ayak' }, { left: 'krank', right: 'hasta' }, { left: 'das Rezept', right: 'reçete' }] },
+      { kind: 'order', promptMd: '„Ateşin var mı?“ — kelimeleri doğru sıraya diz.', words: ['Hast', 'du', 'Fieber?'], answer: 'Hast du Fieber?' },
     ],
   },
 };

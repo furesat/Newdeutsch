@@ -330,6 +330,10 @@ export const m10: Module = {
       { kind: 'translate', direction: 'tr-de', prompt: '"Avusturya’da okumak istiyorum."', answer: 'Ich möchte in Österreich studieren', alts: ['Ich moechte in Oesterreich studieren'] },
       { kind: 'translate', direction: 'tr-de', prompt: 'denn ile: "Çok çalışıyorum, çünkü okumak istiyorum."', answer: 'Ich lerne viel, denn ich möchte studieren', alts: ['Ich lerne viel denn ich möchte studieren'] },
       { kind: 'mc', promptMd: '🇦🇹 Üniversite öncesi dil hazırlık programı:', options: ['Vorstudienlehrgang (VWU)', 'AMS', 'Matura'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Nasıl çalışıyor?', audioText: 'Ich arbeite Teilzeit, von neun bis eins.', options: ['Yarı zamanlı', 'Tam zamanlı', 'Hiç çalışmıyor'], correctIndex: 0 },
+      { kind: 'tf', textDe: 'Ich lerne Deutsch, denn ich möchte in Wien studieren.', statement: 'Die Person möchte in Wien studieren.', answer: true, explanation: 'in Wien studieren = Viyana\'da okumak → richtig.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Firma', right: 'şirket' }, { left: 'das Büro', right: 'ofis' }, { left: 'die Prüfung', right: 'sınav' }, { left: 'die Bibliothek', right: 'kütüphane' }, { left: 'das Ziel', right: 'hedef' }] },
+      { kind: 'order', promptMd: '„Nerede çalışıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wo', 'arbeitest', 'du?'], answer: 'Wo arbeitest du?' },
     ],
   },
 };

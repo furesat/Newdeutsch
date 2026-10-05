@@ -48,3 +48,16 @@ describe('A1 kelime kapsamı', () => {
     for (const i of items) expect(i.tr.trim(), i.de).not.toBe('');
   });
 });
+
+describe('A1 modül testleri', () => {
+  it('m01–m14 testlerinde dinleme, doğru/yanlış, eşleştirme ve cümle dizme var', () => {
+    for (const m of COURSE.modules.filter((x) => x.id !== 'm00')) {
+      const items = m.test.items;
+      const kinds = items.map((e) => e.kind);
+      for (const k of ['tf', 'match', 'order'] as const) expect(kinds, m.id).toContain(k);
+      expect(items.some((e) => e.kind === 'mc' && !!e.audioText), m.id).toBe(true);
+      for (const e of items) if (e.kind === 'order') expect(sameSentence(e.words.join(' '), e.answer), m.id).toBe(true);
+      expect(items.filter((e) => e.kind === 'translate').length / items.length, m.id).toBeLessThan(0.75);
+    }
+  });
+});

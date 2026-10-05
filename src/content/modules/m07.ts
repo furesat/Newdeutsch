@@ -328,6 +328,10 @@ export const m07: Module = {
       { kind: 'translate', direction: 'tr-de', prompt: '"Kira ne kadar?"', answer: 'Wie hoch ist die Miete', alts: ['Wie hoch ist die Miete?'] },
       { kind: 'fill', promptMd: 'Artikel: ___ Tisch, ___ Bett, ___ Lampe.', blanks: [{ answer: 'der' }, { answer: 'das' }, { answer: 'die' }] },
       { kind: 'mc', promptMd: '🇦🇹 Yeni adres kaydı belgesi:', options: ['der Meldezettel', 'die Kaution', 'das Inserat'], correctIndex: 0 },
+      { kind: 'mc', promptMd: '🎧 Dinle: Dairede ne var?', audioText: 'Die Wohnung hat einen Balkon, aber keinen Garten.', options: ['Balkon', 'Bahçe', 'Asansör'], correctIndex: 0 },
+      { kind: 'tf', textDe: 'Im Schlafzimmer stehen ein Bett und ein Schrank.', statement: 'Im Schlafzimmer gibt es ein Sofa.', answer: false, explanation: 'Bett und Schrank = yatak ve dolap → falsch.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Lampe', right: 'lamba' }, { left: 'das Sofa', right: 'kanepe' }, { left: 'die Miete', right: 'kira' }, { left: 'das Haus', right: 'ev' }, { left: 'die Treppe', right: 'merdiven' }] },
+      { kind: 'order', promptMd: '„Banyo nerede?“ — kelimeleri doğru sıraya diz.', words: ['Wo', 'ist', 'das', 'Badezimmer?'], answer: 'Wo ist das Badezimmer?' },
     ],
   },
 };
