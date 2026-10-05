@@ -546,6 +546,126 @@ export const GRAMMAR: GrammarTopic[] = [
       pitfalls: ['halb + sonraki saat: "halb vier" = 3:30, "halb zwölf" = 11:30. Başta kafa karıştırır, bol pratik yap.'],
     },
   },
+  {
+    id: '3.22',
+    title: 'Dativ (temel)',
+    block: {
+      type: 'grammar',
+      title: 'Dativ — mit, zu, bei, aus, von, nach sonrası',
+      explanationMd:
+        'Bazı edatlardan sonra isim her zaman **Dativ** olur: **mit, zu, bei, aus, von, nach** (ve seit). A1’de bunları hazır kalıp olarak öğren: *mit dem Bus, zum Arzt, beim Arzt, aus der Türkei*. Artikel değişir: der/das → **dem**, die → **der**, çoğul die → **den** (+ isme -n).',
+      tables: [
+        {
+          headers: ['', 'Nominativ', 'Dativ', 'Örnek'],
+          rows: [
+            ['eril', 'der / ein', 'dem / einem', 'mit dem Bus'],
+            ['dişil', 'die / eine', 'der / einer', 'mit der U-Bahn'],
+            ['nötr', 'das / ein', 'dem / einem', 'mit dem Fahrrad'],
+            ['çoğul', 'die', 'den (+n)', 'mit den Kindern'],
+          ],
+        },
+        {
+          headers: ['Kısaltma', 'Açılımı', 'Örnek'],
+          rows: [
+            ['zum', 'zu dem', 'Ich gehe zum Arzt.'],
+            ['zur', 'zu der', 'Ich gehe zur Apotheke.'],
+            ['beim', 'bei dem', 'Ich bin beim Arzt.'],
+            ['vom', 'von dem', 'Ich komme vom Bahnhof.'],
+          ],
+        },
+      ],
+      examples: [
+        { de: 'Ich fahre mit der Straßenbahn zur Arbeit.', tr: 'Tramvayla işe gidiyorum.' },
+        { de: 'Ich wohne bei meiner Tante.', tr: 'Teyzemin yanında kalıyorum.' },
+      ],
+      pitfalls: ['"mit den Bus" değil → **mit dem Bus**. mit her zaman Dativ ister.'],
+    },
+  },
+  {
+    id: '3.23',
+    title: 'Yer edatları + Dativ (Wo?)',
+    block: {
+      type: 'grammar',
+      title: 'Wo? — in, auf, an, neben, unter, vor, hinter + Dativ',
+      explanationMd:
+        '"Nerede?" (**Wo?**) sorusuna cevap verirken bu edatlardan sonra **Dativ** gelir. Kısaltmalar: **im** = in dem, **am** = an dem.',
+      tables: [
+        {
+          headers: ['Edat', 'Anlam', 'Örnek'],
+          rows: [
+            ['in', 'içinde', 'Der Fernseher ist im Wohnzimmer.'],
+            ['auf', 'üstünde (yüzeyde)', 'Das Handy liegt auf dem Tisch.'],
+            ['an', 'yanında / kenarında (dikey yüzey)', 'Das Bild hängt an der Wand.'],
+            ['neben', 'yanında', 'Die Lampe steht neben dem Sofa.'],
+            ['unter', 'altında', 'Die Katze ist unter dem Bett.'],
+            ['vor / hinter', 'önünde / arkasında', 'Das Auto steht vor dem Haus.'],
+          ],
+        },
+      ],
+      examples: [
+        { de: 'Wo ist die Apotheke? – Neben der Bank.', tr: 'Eczane nerede? – Bankanın yanında.' },
+        { de: 'Wir treffen uns am Bahnhof.', tr: 'Garda buluşuyoruz.' },
+      ],
+      pitfalls: ['Yön ("Wohin?" — nereye?) sorusunda bu edatlar Akkusativ alır (*Ich gehe in die Küche*); A1’de önce "Wo? + Dativ" kalıplarını otur.'],
+    },
+  },
+  {
+    id: '3.24',
+    title: 'Dativ zamirleri (mir, dir …)',
+    block: {
+      type: 'grammar',
+      title: 'Dativ zamirleri — mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen',
+      explanationMd:
+        'Bazı fiiller kişiyi **Dativ** ile ister: *gefallen, schmecken, helfen, gehören, danken*, ayrıca *Wie geht es dir?* ve *Mir ist kalt.* kalıpları.',
+      tables: [
+        {
+          headers: ['Nominativ', 'Dativ', 'Örnek'],
+          rows: [
+            ['ich', 'mir', 'Das gefällt mir. (Hoşuma gidiyor.)'],
+            ['du', 'dir', 'Wie geht es dir?'],
+            ['er / es', 'ihm', 'Das Essen schmeckt ihm.'],
+            ['sie', 'ihr', 'Ich helfe ihr.'],
+            ['wir', 'uns', 'Das Haus gehört uns.'],
+            ['ihr', 'euch', 'Wie geht es euch?'],
+            ['sie / Sie', 'ihnen / Ihnen', 'Wie geht es Ihnen?'],
+          ],
+        },
+      ],
+      examples: [
+        { de: 'Schmeckt dir die Suppe?', tr: 'Çorbayı beğendin mi?' },
+        { de: 'Kannst du mir helfen?', tr: 'Bana yardım edebilir misin?' },
+      ],
+      pitfalls: ['"Ich helfe dich" değil → **Ich helfe dir**. helfen Dativ ister.'],
+    },
+  },
+  {
+    id: '3.25',
+    title: 'war & hatte (Präteritum)',
+    block: {
+      type: 'grammar',
+      title: 'sein ve haben geçmişte: war & hatte',
+      explanationMd:
+        'Konuşmada geçmiş zaman için genelde **Perfekt** kullanılır; ama **sein** ve **haben** için kısa geçmiş biçimi daha yaygındır: **war** (idi), **hatte** (vardı / sahipti).',
+      tables: [
+        {
+          headers: ['', 'sein → war', 'haben → hatte'],
+          rows: [
+            ['ich', 'war', 'hatte'],
+            ['du', 'warst', 'hattest'],
+            ['er/sie/es', 'war', 'hatte'],
+            ['wir', 'waren', 'hatten'],
+            ['ihr', 'wart', 'hattet'],
+            ['sie/Sie', 'waren', 'hatten'],
+          ],
+        },
+      ],
+      examples: [
+        { de: 'Gestern war ich krank.', tr: 'Dün hastaydım.' },
+        { de: 'Wir hatten keine Zeit.', tr: 'Vaktimiz yoktu.' },
+        { de: 'Wo warst du am Wochenende?', tr: 'Hafta sonu neredeydin?' },
+      ],
+    },
+  },
 ];
 
 export function grammarById(id: string): GrammarBlock | undefined {
