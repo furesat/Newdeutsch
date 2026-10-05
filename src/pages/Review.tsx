@@ -146,7 +146,7 @@ export default function Review() {
               setFlipped((f) => !f);
             }
           }}
-          className="review-card relative mx-auto h-80 w-full max-w-sm cursor-pointer [perspective:1200px]"
+          className="review-card relative mx-auto h-[25rem] w-full max-w-sm cursor-pointer [perspective:1200px]"
           aria-label={t('review.flip')}
         >
           <motion.div
@@ -169,7 +169,7 @@ export default function Review() {
               <PronunciationPractice
                 text={card.back}
                 buttonClassName="mx-auto h-11 w-11"
-                feedbackClassName="max-h-28 overflow-y-auto text-left"
+                feedbackClassName="max-h-44 w-full overflow-y-auto text-left"
                 size={21}
               />
             </div>
