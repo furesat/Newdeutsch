@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import handler from '../../api/tts';
-import { ttsStorePath } from '../../api/_ttsStore';
+import { ttsStoreEnabled, ttsStorePath } from '../../api/_ttsStore';
 
 const blob = vi.hoisted(() => ({ store: new Map<string, ArrayBuffer>(), puts: 0 }));
 vi.mock('@vercel/blob', () => ({
@@ -94,11 +94,17 @@ describe('/api/tts permanent archive (Vercel Blob)', () => {
     vi.stubEnv('REGION', 'westeurope');
     vi.stubEnv('LAB_ACCESS_CODE', '');
     vi.stubEnv('BLOB_READ_WRITE_TOKEN', '');
+    vi.stubEnv('BLOB_STORE_ID', '');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(new Uint8Array([1]), { status: 200 })));
     const res = mockRes();
     await handler({ query: { text: 'Hallo' }, headers: {} }, res);
     expect(res.code).toBe(200);
     expect(blob.puts).toBe(0);
+  });
+  it('is enabled by an OIDC store id alone (new Vercel Blob stores have no RW token)', async () => {
+    vi.stubEnv('BLOB_READ_WRITE_TOKEN', '');
+    vi.stubEnv('BLOB_STORE_ID', 'store_test');
+    expect(ttsStoreEnabled()).toBe(true);
   });
   it('keys by voice, rounded rate and text', () => {
     const a = ttsStorePath('de-AT-IngridNeural', 0.9, 'Hallo');
