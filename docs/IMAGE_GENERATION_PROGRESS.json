@@ -1,0 +1,138 @@
+{
+  "source": "docs/IMAGE_REQUESTS.md",
+  "tool": "built-in image_gen",
+  "stylePrefix": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.",
+  "completed": {
+    "section": 1,
+    "rows": [
+      1,
+      10
+    ]
+  },
+  "next": {
+    "section": 1,
+    "row": 11
+  },
+  "assets": [
+    {
+      "number": 1,
+      "path": "vocab/unterschrift.png",
+      "de": "die Unterschrift",
+      "tr": "imza",
+      "subject": "a hand signing a document with a pen (squiggle, no letters)",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a hand signing a document with a pen (squiggle, no letters). Plain softly blurred background. Square 1024×1024 PNG. Tight close-up of the signing hand, pen and otherwise completely blank sheet only. The signature is an abstract looping ink squiggle, absolutely no identifiable characters. No other objects. Requested filename: vocab/unterschrift.png",
+      "sha": "e698d3d67d2cf948125d5b36544819b4c057d43e",
+      "bytes": 1131598,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "number": 2,
+      "path": "vocab/mutter.png",
+      "de": "die Mutter",
+      "tr": "anne",
+      "subject": "a mother (adult woman) smiling",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a mother (adult woman) smiling. Plain softly blurred background. Square 1024×1024 PNG. One fictional adult woman only, centred waist-up portrait, natural warm smile, modest unbranded clothing. No child, no props, no other objects or people. Requested filename: vocab/mutter.png",
+      "sha": "a02c7a388b19174d9cb5e1fc1ded2a456384e013",
+      "bytes": 1502864,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "number": 3,
+      "path": "vocab/vater.png",
+      "de": "der Vater",
+      "tr": "baba",
+      "subject": "a father (adult man) smiling",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a father (adult man) smiling. Plain softly blurred background. Square 1024×1024 PNG. One fictional adult man only, centred waist-up portrait, warm natural smile, modest unbranded charcoal navy clothing. No child, no props, no other objects or people. Requested filename: vocab/vater.png",
+      "sha": "176c30eaecd44dba1189ce1fa1e8204956d36563",
+      "bytes": 1399264,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "number": 4,
+      "path": "vocab/eltern.png",
+      "de": "die Eltern",
+      "tr": "ebeveynler",
+      "subject": "a mother and father standing together, adults",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a mother and father standing together, adults. Plain softly blurred background. Square 1024×1024 PNG. Exactly two fictional adults, one mother and one father standing shoulder-to-shoulder as a couple, centred waist-up portrait, natural warm smiles, modest unbranded clothing. The pair is the single subject. No children, no props, no other objects or people. Requested filename: vocab/eltern.png",
+      "sha": "da6be599dab340903e1cb07fb3f59e0c2da392bc",
+      "bytes": 1654421,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "number": 5,
+      "path": "vocab/kind.png",
+      "de": "das Kind",
+      "tr": "çocuk",
+      "subject": "one child playing",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: one child playing. Plain softly blurred background. Square 1024×1024 PNG. Exactly one fictional child, fully and modestly dressed in plain unbranded casual clothing, happily playing through a simple hopping movement, arms naturally out for balance. No toy, no ball, no props, no other people. Centre the child's face and body, show natural anatomy and believable playful movement. Requested filename: vocab/kind.png",
+      "sha": "fce78ecf361ac7ac07c6e5e286842b2f0f651809",
+      "bytes": 1302083,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "number": 6,
+      "path": "vocab/schwester.png",
+      "de": "die Schwester",
+      "tr": "kız kardeş",
+      "subject": "a sister, young woman",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a sister, young woman. Plain softly blurred background. Square 1024×1024 PNG. Exactly one fictional young adult woman, centred waist-up portrait, warm natural expression, modest unbranded muted lavender clothing. No sibling added, no props, no other objects or people. Requested filename: vocab/schwester.png",
+      "sha": "dd02da63f493652d005f0da265e9cfef283bdc23",
+      "bytes": 1564737,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "number": 7,
+      "path": "vocab/bruder.png",
+      "de": "der Bruder",
+      "tr": "erkek kardeş",
+      "subject": "a brother, young man",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a brother, young man. Plain softly blurred background. Square 1024×1024 PNG. Exactly one fictional young adult man, centred waist-up portrait, natural friendly expression, modest unbranded charcoal navy clothing. No sibling added, no props, no other objects or people. Requested filename: vocab/bruder.png",
+      "sha": "4b14967169cfd72e842ed29e83629fa6bde79b5a",
+      "bytes": 1375950,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "number": 8,
+      "path": "vocab/oma.png",
+      "de": "die Oma",
+      "tr": "anneanne/babaanne",
+      "subject": "a grandmother",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a grandmother. Plain softly blurred background. Square 1024×1024 PNG. Exactly one fictional elderly woman, grandmother, centred waist-up portrait, naturally silver-grey hair and age lines, gentle warm smile, modest plain dusty pink cardigan. No props, no other people or objects. Requested filename: vocab/oma.png",
+      "sha": "172671d3f11a32ba1392d0f5ff88c045f4af6c6d",
+      "bytes": 1625788,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "number": 9,
+      "path": "vocab/opa.png",
+      "de": "der Opa",
+      "tr": "dede",
+      "subject": "a grandfather",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a grandfather. Plain softly blurred background. Square 1024×1024 PNG. Exactly one fictional elderly man, grandfather, centred waist-up portrait, naturally grey hair and age lines, gentle warm smile, modest plain charcoal navy cardigan. No props, no other people or objects. Requested filename: vocab/opa.png",
+      "sha": "466a87f28aa28f0e47344662efbf8d01812ecb08",
+      "bytes": 1507307,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "number": 10,
+      "path": "vocab/tochter.png",
+      "de": "die Tochter",
+      "tr": "kız evlat",
+      "subject": "a daughter (girl) with her parent",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a daughter (girl) with her parent. Plain softly blurred background. Square 1024×1024 PNG. Exactly one fictional young daughter, a girl fully and modestly dressed in plain dusty pink clothing, standing closely with one adult parent. The daughter is the main foreground subject with her face centred, the parent beside her at a slightly higher level, warm natural familial expressions. Only this daughter-parent relationship, no props and no other objects or people. Requested filename: vocab/tochter.png",
+      "sha": "ccbd3457c4905d56efdbcdb1164da4aa1457e7b3",
+      "bytes": 1472690,
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}

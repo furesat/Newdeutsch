@@ -108,6 +108,20 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-05 — Educational image generation, A1 rows 1–10
+
+chg:
+- f: public/images/vocab/*.png
+  a: add
+  n: 10 original square vocabulary PNGs, exact 1024×1024, docs/IMAGE_REQUESTS.md rows 1–10; no runtime wiring; progress and exact prompts in docs/IMAGE_GENERATION_PROGRESS.json
+vfy:
+- c: PNG decode / dimensions / filename / local Git blob SHA against uploaded SHA / visual inspection
+  r: pass
+- c: npm test / npm run lint / npm run build
+  r: skip — image assets and handoff only; authenticated git clone unavailable, app code unchanged
+next: A1 image rows 11–20 only on user devam; eventually optimise and wire with SceneImage per existing handoff. SEO/routes/sitemap unchanged.
+
+
 ## 2026-10-05 — C1 modules 2–6 real content
 
 chg:
