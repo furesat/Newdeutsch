@@ -110,13 +110,13 @@ function AudioPrompt({ text, label = tt('ex.listen') }: { text: string; label?: 
     // Yalnızca ilk montajda bir kez otomatik oynat (tarayıcı izin verirse).
     if (played.current) return;
     played.current = true;
-    speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent });
+    speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent, vary: settings.ttsVariety !== false });
   }, [text, settings.ttsRate, settings.ttsAccent]);
   return (
     <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
-        onClick={() => speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent })}
+        onClick={() => speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent, vary: settings.ttsVariety !== false })}
         className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 font-medium"
       >
         <Volume2 size={18} className="text-primary" /> {label}
@@ -124,7 +124,7 @@ function AudioPrompt({ text, label = tt('ex.listen') }: { text: string; label?: 
       <button
         type="button"
         aria-label={tt('ex.slowAria')}
-        onClick={() => speak(text, { rate: 0.6, accent: settings.ttsAccent })}
+        onClick={() => speak(text, { rate: 0.6, accent: settings.ttsAccent, vary: settings.ttsVariety !== false })}
         className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 font-medium text-muted"
       >
         <Turtle size={18} /> {tt('ex.slow')}

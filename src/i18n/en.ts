@@ -329,6 +329,8 @@ export const en: Record<MessageKey, string> = {
   "set.azureD": "More realistic neural voice · falls back to device voice",
   "set.at": "Austrian voice (de-AT)",
   "set.atD": "Otherwise falls back to a German voice",
+  "set.voices": "Different voices",
+  "set.voicesD": "Words and sentences are read by different female and male voices; in dialogues each person has their own voice",
   "set.rate": "Speech rate",
   "set.try": "Try the voice",
   "set.noTts": "Not supported on this device",

@@ -32,6 +32,7 @@ export function WordActionMenu({
 }) {
   const ttsRate = useStore((s) => s.settings.ttsRate);
   const ttsAccent = useStore((s) => s.settings.ttsAccent);
+  const ttsVary = useStore((s) => s.settings.ttsVariety !== false);
   if (!word) return null;
 
   const canAdd = isValidSavedWord({
@@ -135,7 +136,7 @@ export function WordActionMenu({
           {ttsSupported() && (
             <button
               type="button"
-              onClick={() => speak(word.de, { rate: ttsRate, accent: ttsAccent })}
+              onClick={() => speak(word.de, { rate: ttsRate, accent: ttsAccent, vary: ttsVary })}
               className="btn-md flex w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2 font-semibold text-primary"
             >
               <Volume2 size={18} /> {tt('wam.listen')}

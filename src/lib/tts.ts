@@ -1,6 +1,6 @@
 // Almanca telaffuz (TTS): önce Azure Speech (doğal nöral ses, /api/tts vekili),
 // olmazsa Web Speech API'ye düşer. Ayrıca opsiyonel konuşma tanıma.
-import { speakAzure, stopAzure, azureKnownUnavailable } from './azureSpeech';
+import { speakAzure, stopAzure, azureKnownUnavailable, variedVoice } from './azureSpeech';
 import { nativeRecognitionAvailable, nativeListenOnce } from './nativeSpeech';
 
 // Azure tercihi (Ayarlar'dan açılıp kapanır; varsayılan açık).
@@ -41,6 +41,10 @@ function pickVoice(preferred: 'de-AT' | 'de-DE'): SpeechSynthesisVoice | undefin
 export interface SpeakOpts {
   rate?: number;
   accent?: 'de-AT' | 'de-DE';
+  /** Belirli Azure sesi (diyalog konuşmacısı). */
+  voice?: string;
+  /** true: metne göre değişen ses; false: aksanın tek varsayılan sesi. */
+  vary?: boolean;
   onEnd?: () => void;
 }
 
@@ -70,7 +74,9 @@ export function speak(text: string, opts: SpeakOpts = {}): void {
   if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
   // Azure tercih ediliyorsa ve daha önce başarısız olmadıysa önce onu dene.
   if (preferAzure && !azureKnownUnavailable()) {
-    speakAzure(text, { accent: opts.accent ?? 'de-AT', rate: opts.rate ?? 0.9, onEnd: opts.onEnd }).catch(() =>
+    const accent = opts.accent ?? 'de-AT';
+    const voice = opts.voice ?? (opts.vary ? variedVoice(text, accent) : undefined);
+    speakAzure(text, { accent, voice, rate: opts.rate ?? 0.9, onEnd: opts.onEnd }).catch(() =>
       speakWeb(text, opts),
     );
     return;

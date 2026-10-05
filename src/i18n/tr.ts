@@ -335,6 +335,8 @@ export const tr = {
   "set.azureD": "Daha gerçekçi nöral ses · yoksa cihaz sesine düşer",
   "set.at": "Avusturya sesi (de-AT)",
   "set.atD": "Yoksa otomatik Almanca sese düşer",
+  "set.voices": "Farklı sesler",
+  "set.voicesD": "Kelime ve cümleleri farklı kadın ve erkek sesleri okur; diyaloglarda her kişinin kendi sesi olur",
   "set.rate": "Konuşma hızı",
   "set.try": "Sesi dene",
   "set.noTts": "Bu cihazda ses desteklenmiyor",

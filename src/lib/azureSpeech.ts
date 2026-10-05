@@ -12,9 +12,68 @@ export function azureVoiceFor(accent: 'de-AT' | 'de-DE'): string {
   return VOICES[accent] ?? VOICES['de-DE'];
 }
 
+// Farklı konuşmacılar (hepsi canlıda /api/tts ile denendi, 2026-10-05). İlk ikisi Avusturya aksanı.
+const FEMALE: Record<'de-AT' | 'de-DE', string[]> = {
+  'de-AT': ['de-AT-IngridNeural', 'de-DE-KatjaNeural', 'de-DE-LouisaNeural', 'de-DE-AmalaNeural', 'de-DE-TanjaNeural'],
+  'de-DE': ['de-DE-KatjaNeural', 'de-DE-LouisaNeural', 'de-DE-AmalaNeural', 'de-DE-TanjaNeural'],
+};
+const MALE: Record<'de-AT' | 'de-DE', string[]> = {
+  'de-AT': ['de-AT-JonasNeural', 'de-DE-ConradNeural', 'de-DE-KillianNeural', 'de-DE-ChristophNeural', 'de-DE-RalfNeural'],
+  'de-DE': ['de-DE-ConradNeural', 'de-DE-KillianNeural', 'de-DE-ChristophNeural', 'de-DE-RalfNeural'],
+};
+// Tek kelime/cümle: Avusturya aksanı seçiliyken Avusturyalı sesler daha sık gelir.
+const MIXED: Record<'de-AT' | 'de-DE', string[]> = {
+  'de-AT': [
+    'de-AT-IngridNeural', 'de-AT-JonasNeural', 'de-AT-IngridNeural', 'de-AT-JonasNeural',
+    'de-DE-KatjaNeural', 'de-DE-ConradNeural', 'de-DE-LouisaNeural', 'de-DE-KillianNeural', 'de-DE-AmalaNeural', 'de-DE-ChristophNeural',
+  ],
+  'de-DE': [
+    'de-DE-KatjaNeural', 'de-DE-ConradNeural', 'de-DE-LouisaNeural', 'de-DE-KillianNeural',
+    'de-DE-AmalaNeural', 'de-DE-ChristophNeural', 'de-DE-TanjaNeural', 'de-DE-RalfNeural',
+  ],
+};
+
+export const AZURE_VOICE_NAMES = [...new Set([...Object.values(FEMALE), ...Object.values(MALE)].flat())];
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+/** Aynı metin hep aynı sesle (arşivde tek dosya), farklı metinler farklı seslerle. */
+export function variedVoice(text: string, accent: 'de-AT' | 'de-DE'): string {
+  const pool = MIXED[accent] ?? MIXED['de-DE'];
+  return pool[hash(text.trim().toLowerCase()) % pool.length];
+}
+
+export type SpeakerGender = 'f' | 'm' | undefined;
+
+/**
+ * Diyalogda her konuşmacıya ayrı ses: kadın adlarına kadın, erkek adlarına erkek sesi;
+ * rol adları (Garson, Satıcı…) sırayla iki cinsiyete dağıtılır. Başlangıç sesi diyalogdan diyaloğa değişir.
+ */
+export function dialogueVoices(
+  speakers: string[],
+  accent: 'de-AT' | 'de-DE',
+  genderOf: (speaker: string) => SpeakerGender,
+): Record<string, string> {
+  const unique = [...new Set(speakers)];
+  const offset = hash(unique.join('|'));
+  const used = { f: 0, m: 0 };
+  const out: Record<string, string> = {};
+  for (const sp of unique) {
+    const g = genderOf(sp) ?? (used.f <= used.m ? 'f' : 'm');
+    const pool = (g === 'f' ? FEMALE : MALE)[accent] ?? (g === 'f' ? FEMALE : MALE)['de-DE'];
+    out[sp] = pool[(offset + used[g]) % pool.length];
+    used[g]++;
+  }
+  return out;
+}
+
 /** Ses dosyası hızdan bağımsızdır (sunucuda tek arşiv kaydı); hız çalarken uygulanır. */
-export function azureTtsUrl(text: string, accent: 'de-AT' | 'de-DE'): string {
-  const params = new URLSearchParams({ text, voice: azureVoiceFor(accent) });
+export function azureTtsUrl(text: string, accent: 'de-AT' | 'de-DE', voice?: string): string {
+  const params = new URLSearchParams({ text, voice: voice ?? azureVoiceFor(accent) });
   return `/api/tts?${params.toString()}`;
 }
 
@@ -46,12 +105,12 @@ export function stopAzure(): void {
  */
 export function speakAzure(
   text: string,
-  opts: { accent?: 'de-AT' | 'de-DE'; rate?: number; onEnd?: () => void } = {},
+  opts: { accent?: 'de-AT' | 'de-DE'; voice?: string; rate?: number; onEnd?: () => void } = {},
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     if (typeof window === 'undefined' || !text) return reject(new Error('no-window'));
     const accent = opts.accent ?? 'de-AT';
-    const url = azureTtsUrl(text, accent);
+    const url = azureTtsUrl(text, accent, opts.voice);
     stopAzure();
     const audio = new Audio(url);
     audio.defaultPlaybackRate = audio.playbackRate = opts.rate ?? 1;
