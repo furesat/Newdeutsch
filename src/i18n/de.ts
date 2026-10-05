@@ -1107,4 +1107,9 @@ export const de: Record<MessageKey, string> = {
   "auth.guestMode": "Du nutzt den Gastmodus; dein Fortschritt bleibt nur auf diesem Gerät.",
   "auth.guestUpgrade": "Anmelden oder Konto erstellen",
   "auth.guestBadge": "Gast",
+  "auth.claimTitle": "Wähle dein Profil",
+  "auth.claimText": "Das Konto {e} wird auf diesem Gerät zum ersten Mal geöffnet. Gehört dir eines der Profile hier, wähle es – sein Fortschritt wird mit deinem Konto verknüpft. Sonst starte ein neues Profil.",
+  "auth.claimThis": "Das ist mein Profil",
+  "auth.claimNew": "Neues Profil starten: {n}",
+  "auth.claimNote": "Das gewählte Profil öffnet sich nur mit diesem Konto; andere Konten sehen es nicht.",
 };

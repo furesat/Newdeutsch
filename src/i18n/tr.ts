@@ -1113,6 +1113,11 @@ export const tr = {
   "auth.guestMode": "Misafir modundasın; ilerlemen yalnızca bu cihazda.",
   "auth.guestUpgrade": "Giriş yap veya hesap oluştur",
   "auth.guestBadge": "Misafir",
+  "auth.claimTitle": "Profilini seç",
+  "auth.claimText": "{e} hesabı bu cihazda ilk kez açılıyor. Buradaki profillerden biri seninse onu seç; ilerlemesi hesabına bağlanır. Değilse yeni profil başlat.",
+  "auth.claimThis": "Bu profil benim",
+  "auth.claimNew": "Yeni profil başlat: {n}",
+  "auth.claimNote": "Seçtiğin profil yalnızca bu hesapla açılır; başka hesaplar onu göremez.",
 } as const;
 
 export type MessageKey = keyof typeof tr;

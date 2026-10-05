@@ -1107,4 +1107,9 @@ export const en: Record<MessageKey, string> = {
   "auth.guestMode": "You're in guest mode; your progress stays on this device.",
   "auth.guestUpgrade": "Sign in or create an account",
   "auth.guestBadge": "Guest",
+  "auth.claimTitle": "Choose your profile",
+  "auth.claimText": "The account {e} is opening on this device for the first time. If one of these profiles is yours, pick it — its progress gets linked to your account. Otherwise start a new profile.",
+  "auth.claimThis": "This profile is mine",
+  "auth.claimNew": "Start a new profile: {n}",
+  "auth.claimNote": "The chosen profile opens only with this account; other accounts can't see it.",
 };

@@ -16,4 +16,6 @@ interface WindowEventMap {
 interface ImportMetaEnv {
   /** Comma list of Supabase OAuth providers enabled in the Supabase dashboard, e.g. "google,apple". */
   readonly VITE_AUTH_PROVIDERS?: string;
+  /** Public Google OAuth web client id (Google Identity Services button). */
+  readonly VITE_GOOGLE_CLIENT_ID?: string;
 }

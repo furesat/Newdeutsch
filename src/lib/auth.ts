@@ -12,6 +12,8 @@ export interface AuthState {
   status: AuthStatus;
   email?: string;
   userId?: string;
+  /** Google vb. sağlayıcıdan gelen ad (varsa). */
+  name?: string;
 }
 
 const GUEST_KEY = 'deutschweg:auth-mode';
@@ -51,8 +53,16 @@ export function isGuest(): boolean {
   return state.status === 'guest' || (state.status === 'loading' && readGuest());
 }
 
-function fromSession(session: { user: { id: string; email?: string } } | null): AuthState {
-  if (session) return { status: 'signedIn', userId: session.user.id, email: session.user.email };
+type SessionLike = { user: { id: string; email?: string; user_metadata?: Record<string, unknown> } } | null;
+
+function fromSession(session: SessionLike): AuthState {
+  if (session) {
+    const meta = session.user.user_metadata ?? {};
+    const name = [meta.full_name, meta.name].find((v): v is string => typeof v === 'string' && !!v.trim());
+    // Aynı kullanıcı için durumu yeniden yaratma (jeton yenilemesi gereksiz yeniden çizim yapmasın).
+    if (state.status === 'signedIn' && state.userId === session.user.id) return state;
+    return { status: 'signedIn', userId: session.user.id, email: session.user.email, name: name?.trim() };
+  }
   return { status: readGuest() ? 'guest' : 'signedOut' };
 }
 

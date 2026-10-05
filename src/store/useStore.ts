@@ -409,6 +409,7 @@ export const useStore = create<StoreState>((set, get) => ({
       avatarDataUrl: partial.avatarDataUrl,
       accent: partial.accent ?? 'teal',
       bio: partial.bio,
+      ownerId: partial.ownerId,
       createdAt: Date.now(),
     };
     const next = { ...get().settings, profiles: [...get().settings.profiles, profile] };
