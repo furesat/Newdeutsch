@@ -1,21 +1,23 @@
 st: stable
-phase: split
-pr: "#77 TTS archive → main; main also has PR #76 (Codex: Goethe A1 models 3–6, free untimed practice)"
-last: "TTS archive is rate-independent: one MP3 per voice+text (tts/v2/<voice>/<hash>.mp3, normal speed); clients set playbackRate. Before: navigation fix, Goethe draft discard, Cam styles, login phase 1"
+phase: done
+pr: "#88 Animate Berlin, Wien and Zermatt landmarks"
+last: "Home footer DACH icons are interactive: Berlin light pulse, Wien wheel spin, Zermatt snowfall; all reuse the existing pink/lavender/blue palette."
 chg:
-- f: src/lib/profileOwner.ts, src/features/auth/AccountProfileGate.tsx, src/pages/Profile.tsx, src/types/progress.ts
-  a: auth
-  n: "profiles bound to Supabase user id; data of other profiles stays on device (hidden, not deleted)"
-- f: src/lib/googleIdentity.ts, src/features/auth/LoginScreen.tsx
-  a: add
-  n: "GIS popup + nonce → signInWithIdToken; redirect fallback"
+- f: src/components/ui/Landmarks.tsx
+  a: edit
+  n: "DachSkyline gets optional interactive mode with touch/click + keyboard activation; standalone Landmark remains unchanged"
+- f: src/features/native/NativeHome.tsx
+  a: edit
+  n: "interactive mode enabled only for the home footer skyline"
+- f: src/index.css
+  a: edit
+  n: "micro-animations + reduced-motion handling; existing draw-in excludes hitboxes/effect paths"
 vfy:
-- c: "npm test / npm run lint / npm run build"
-  r: pass (411)
-- c: "Chromium fake session claim flow; GIS blocked fallback"
+- c: "PR #88 diff review"
   r: pass
-- c: "live GIS popup"
-  r: skip — to verify (needs https://newdeutsch.vercel.app in Google client Authorized JavaScript origins)
-next: ["USER: old tts/v1/ folder in Vercel Blob (tts-sesler) can be deleted — no longer read", "Speaking Lab (/sprechen) inner screens are component state, browser back leaves the page — consider ?mode= query sync (same for Exam classic flow)", VITE_ADMIN_EMAILS developer view is client-only: phase 2 cloud rows must NOT trust it — use server-side RLS/role for any admin access", USER: Google client → Authorized JavaScript origins add https://newdeutsch.vercel.app", "cross-device profiles need LOGIN PHASE 2 (per-user cloud rows); today profile↔account binding is per device", USER: Supabase → Authentication → URL Configuration: Site URL https://newdeutsch.vercel.app (+ redirect URL same); optional Providers Google/Apple then Vercel VITE_AUTH_PROVIDERS=google,apple + redeploy", "LOGIN PHASE 2 (on devam): per-user cloud rows — new table user_state(user_id uuid pk references auth.users, data jsonb, updated_at) with RLS auth.uid()=user_id; sync.ts uses it when signed in; first sign-in uploads/merges device data; then remove anon policies from device_* tables", "LOGIN PHASE 3: iOS shell native Sign in with Apple / Google (ASWebAuthenticationSession plugin); App Store requires Apple sign-in when Google offered", "LOGIN PHASE 4: /api/lab-* + /api/tts accept Supabase JWT (verified server-side) instead of LAB_ACCESS_CODE; per-user AI quotas; ChatGPT/OpenAI login is not a Supabase provider — to verify", Blob store connected via OIDC (BLOB_STORE_ID, no RW token) → archive now enabled by either env; verify X-TTS-Source archive on 2nd play after deploy", "Supabase moved to project lgdwdovhjdjloswrydvv (org neodeutsch, not reachable by Supabase MCP): Vercel VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY (publishable) added, override old integration vars; USER must run supabase/migrations/0001_device_state.sql in its SQL Editor", "USER: GEMINI_MODEL → Flash-Lite, GEMINI_LIVE_MODEL → Flash Live (names from AI Studio); EU has no free Gemini tier → 25 € prepay, auto-recharge off", USER: optionally set GEMINI_TTS_MODEL in Vercel (TTS model name from AI Studio) to enable Konuşmacı kulağı AI accent; verify accent quality", "old Supabase project replaced; see new-project SQL step above", "next feature: 5 Yazma Atölyesi (AI-corrected writing; reuse Codex Goethe letter endpoint if merged, fixes → Hata Defteri FixItem source writing)", "then feature 4 A1 Konuşma Arkadaşı", "Yolda Almanca on device: verify background playback continues between items (timers in background WKWebView) and Media Session controls; music handlers are only re-registered on next song", "Goethe AI letter assessment: ASSIGNED TO ChatGPT/Codex by user — do not start here unless asked; more mock tests = new GoetheTest file + add to GOETHE_TESTS (unique question ids)", "FEATURE ROADMAP: 1 Hata defteri DONE; 2 DONE (/artikel); 2 Artikel-Trainer der/die/das — 174 nouns with article in modules, rule hints, SRS per noun; 3 Eller-serbest dinleme modu — lesson vocab/dialogue audio playlist via /api/tts, background + lock screen; 4 A1 konuşma arkadaşı — module-bound AI chat with dialogue characters, new guarded endpoint; 5 Yazma atölyesi — AI-corrected writing A1 SMS → hotel guest email → C1 Stellungnahme (exam write = self-checklist today); errors from 4/5 feed 1", "C1 lesson section titles come from markdown (content, stays TR)", "use manifest alt texts (de/tr/en) if any generated image becomes informative", "user: Xcode re-run for new icon", "desktop: consider wider center column on xl for Cam pages"]
-avoid: ["no liquid-glass lens layer on chips/tabs (tried + reverted 2026-10-05: user found it ugly and slow — extra backdrop-filters)", before public launch: set LAB_ACCESS_CODE again (open mode exposes Azure/Gemini quota)", "api/ runtime imports: relative paths must end in .js, no @/ aliases (Vercel native ESM)", "Goethe A1: do not copy official exam questions/recordings or imply Goethe endorsement; writing/speaking results are self-assessed estimates", "never translate(lang) for a de/en dict that may not be loaded — use LANG_NAMES / loadLang first", "no @/i18n import in src/lib/labFeedback.ts, labReplay.ts, content/speaking/liveScenarios.ts (shared with api/ serverless)", "do not translate lesson/song/C1 content (Turkish course for Turkish speakers)", "every new UI string needs tr+de+en", "do not use public/images/learning-generated/03-lernen-motivation.avif", "no precaching of photos", "keep classic look untouched (html.cam only)", "never Sie in Speaking Lab content", "production merge only on explicit user instruction"]
-risk: "Client-only metadata: non-JavaScript crawlers/share previews still read the static Turkish head; no SSR or prerender."
+- c: "Vercel preview for code head 7f46c41a08964ffac5897cc69ca6f6216a4dba49"
+  r: skip — pending when checked
+- c: "npm test / npm run lint / npm run build"
+  r: skip — repository not available in a local runtime through the GitHub connector
+next: ["USER: review PR #88; merge only on explicit instruction"]
+avoid: ["production merge only on explicit user instruction", "keep classic/onboarding skyline non-interactive unless requested"]
