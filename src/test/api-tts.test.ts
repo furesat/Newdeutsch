@@ -1,5 +1,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import handler from '../../api/tts';
+import { ttsStorePath } from '../../api/_ttsStore';
+
+const blob = vi.hoisted(() => ({ store: new Map<string, ArrayBuffer>(), puts: 0 }));
+vi.mock('@vercel/blob', () => ({
+  get: vi.fn(async (path: string) => {
+    const b = blob.store.get(path);
+    return b ? { statusCode: 200, stream: new Response(b).body } : null;
+  }),
+  put: vi.fn(async (path: string, body: Uint8Array) => {
+    blob.puts++;
+    blob.store.set(path, new Uint8Array(body).buffer as ArrayBuffer);
+    return { url: `https://store/${path}` };
+  }),
+}));
 
 function mockRes() {
   const res: { code?: number; body?: unknown; headers: Record<string, string> } & Record<string, unknown> = { headers: {} };
@@ -11,6 +25,8 @@ function mockRes() {
 }
 
 afterEach(() => {
+  blob.store.clear();
+  blob.puts = 0;
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
@@ -49,5 +65,46 @@ describe('/api/tts Azure credentials', () => {
     await handler({ query: { text: 'Hallo' }, headers: {} }, res);
     expect(res.code).toBe(502);
     expect(res.body).toMatchObject({ status: 401 });
+  });
+});
+
+describe('/api/tts permanent archive (Vercel Blob)', () => {
+  it('reads Azure once, then serves the stored MP3 without calling Azure', async () => {
+    vi.stubEnv('MIC1', 'k1');
+    vi.stubEnv('REGION', 'westeurope');
+    vi.stubEnv('LAB_ACCESS_CODE', '');
+    vi.stubEnv('BLOB_READ_WRITE_TOKEN', 'vercel_blob_rw_test');
+    const azure = vi.fn(async () => new Response(new Uint8Array([7, 8, 9]), { status: 200 }));
+    vi.stubGlobal('fetch', azure);
+    const q = { query: { text: 'Grüß Gott', voice: 'de-AT-IngridNeural', rate: '0.9' }, headers: {} };
+    const first = mockRes();
+    await handler(q, first);
+    expect(first.code).toBe(200);
+    expect(first.headers['X-TTS-Source']).toBe('azure');
+    expect(blob.puts).toBe(1);
+    const second = mockRes();
+    await handler(q, second);
+    expect(second.code).toBe(200);
+    expect(second.headers['X-TTS-Source']).toBe('archive');
+    expect([...(second.body as Buffer)]).toEqual([7, 8, 9]);
+    expect(azure).toHaveBeenCalledTimes(1);
+  });
+  it('without a Blob token behaves as before (no archive)', async () => {
+    vi.stubEnv('MIC1', 'k1');
+    vi.stubEnv('REGION', 'westeurope');
+    vi.stubEnv('LAB_ACCESS_CODE', '');
+    vi.stubEnv('BLOB_READ_WRITE_TOKEN', '');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(new Uint8Array([1]), { status: 200 })));
+    const res = mockRes();
+    await handler({ query: { text: 'Hallo' }, headers: {} }, res);
+    expect(res.code).toBe(200);
+    expect(blob.puts).toBe(0);
+  });
+  it('keys by voice, rounded rate and text', () => {
+    const a = ttsStorePath('de-AT-IngridNeural', 0.9, 'Hallo');
+    expect(a).toMatch(/^tts\/v1\/de-AT-IngridNeural\/0\.90\/[0-9a-f]{64}\.mp3$/);
+    expect(ttsStorePath('de-AT-IngridNeural', 0.9000001, 'Hallo')).toBe(a);
+    expect(ttsStorePath('de-DE-KatjaNeural', 0.9, 'Hallo')).not.toBe(a);
+    expect(ttsStorePath('de-AT-IngridNeural', 1, 'Hallo')).not.toBe(a);
   });
 });
