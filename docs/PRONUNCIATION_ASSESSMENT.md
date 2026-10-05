@@ -45,3 +45,22 @@ Speaking lesson phrases prefer Azure real-audio assessment and show:
 - phoneme-level scores for weak words
 
 If real assessment cannot start, the existing Web Speech / native recognition text-match scorer remains available as fallback.
+
+
+## Platform behavior
+
+| Platform | Real Azure score | Notes |
+| --- | --- | --- |
+| Android Chrome / installed PWA | Yes | Uses secure `getUserMedia` + WebAudio capture. Browser microphone permission is required. |
+| Windows Chrome / Edge / Firefox | Yes | Uses the system default input device. If the microphone is busy or blocked, the UI shows a specific error. |
+| macOS Chrome / Edge / Firefox | Yes | Same web capture path as Windows. |
+| iPhone/iPad Safari | Yes | Uses the same PCM capture path when secure microphone access is available. |
+| Capacitor iOS shell | Yes | Remote HTTPS page uses the same capture path; native speech recognition remains available as fallback. |
+
+Recording stops automatically after speech followed by about 0.9 s of silence, or at the hard safety limit. The microphone button remains manually stoppable.
+
+If Azure/server scoring fails during a session, the app marks the cloud scorer unavailable for that lesson row and the next attempt falls back to the existing device/Web Speech recognition scorer.
+
+### Native Android shell
+
+The current repository ships an iOS Capacitor shell and a web/PWA build. Android Chrome/PWA needs no native project. If a native Android Capacitor shell is added later, add `android.permission.RECORD_AUDIO` to the Android manifest because the speech-recognition plugin requires microphone permission on Android.
