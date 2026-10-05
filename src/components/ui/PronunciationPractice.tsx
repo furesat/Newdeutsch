@@ -69,13 +69,22 @@ export function usePronunciationPractice(text: string): PronunciationPracticeSta
     }
   }
 
-  useEffect(() => () => {
-    stopRecRef.current?.();
-    clearAzureTimer();
-    const active = azureRecRef.current;
-    azureRecRef.current = null;
-    if (active) void active.stop().catch(() => {});
-  }, []);
+  useEffect(() => {
+    setResult(null);
+    setAzureResult(null);
+    setAzureError(false);
+    setListening(false);
+    setAnalyzing(false);
+
+    return () => {
+      stopRecRef.current?.();
+      stopRecRef.current = null;
+      clearAzureTimer();
+      const active = azureRecRef.current;
+      azureRecRef.current = null;
+      if (active) void active.stop().catch(() => {});
+    };
+  }, [target]);
 
   async function practice() {
     if (!target || analyzing) return;
