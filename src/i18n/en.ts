@@ -896,7 +896,7 @@ export const en: Record<MessageKey, string> = {
   "blk.speaking": "Speaking practice",
   "blk.examples": "Example sentences",
   "blk.micHint": " · tap the mic, speak, get a pronunciation score",
-  "blk.noMic": "For pronunciation scoring use Chrome, Edge or an Android browser. You can still hear the model voice with the speaker button.",
+  "blk.noMic": "Secure microphone access is not available on this device. You can still hear the model voice with the speaker button.",
   "blk.pronRecording": "Recording. Say the sentence; it stops automatically after you finish speaking.",
   "blk.pronAnalyzing": "Analysing pronunciation…",
   "blk.pronStop": "Stop recording",
