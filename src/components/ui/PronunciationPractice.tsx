@@ -136,6 +136,10 @@ export function usePronunciationPractice(text: string): PronunciationPracticeSta
       ? wordScores.reduce((sum, value) => sum + value, 0) / wordScores.length
       : null;
 
+  const recognizedTextScore = azureResult?.text.trim()
+    ? scorePronunciation(azureResult.text, target).score
+    : null;
+
   return {
     supported,
     listening,
@@ -143,7 +147,12 @@ export function usePronunciationPractice(text: string): PronunciationPracticeSta
     result,
     azureResult,
     azureError,
-    score: azureResult?.pronunciationScore ?? fallbackAzureScore ?? result?.score ?? null,
+    score:
+      azureResult?.pronunciationScore ??
+      fallbackAzureScore ??
+      recognizedTextScore ??
+      result?.score ??
+      null,
     practice,
   };
 }
@@ -301,7 +310,16 @@ export function PronunciationFeedback({
           {azureResult.accuracyScore !== null && <span>{tt('pron.accuracy')} {Math.round(azureResult.accuracyScore)}%</span>}
           {azureResult.fluencyScore !== null && <span>{tt('pron.fluency')} {Math.round(azureResult.fluencyScore)}%</span>}
           {azureResult.completenessScore !== null && <span>{tt('pron.completeness')} {Math.round(azureResult.completenessScore)}%</span>}
-          <span className="font-medium text-teal">{tt('pron.phoneme')}</span>
+          {azureResult.words.some((word) => word.phonemes.length > 0) && (
+            <span className="font-medium text-teal">{tt('pron.phoneme')}</span>
+          )}
+        </div>
+      )}
+
+      {azureResult && score === null && !analyzing && (
+        <div className="rounded-lg border border-danger/25 bg-danger/10 px-3 py-2 text-xs leading-relaxed text-danger">
+          <span className="font-bold">{tt('pron.noScoreTitle')}</span>
+          <span className="ml-1">{tt('pron.noScoreHint')}</span>
         </div>
       )}
 
