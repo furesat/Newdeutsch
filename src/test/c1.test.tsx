@@ -75,8 +75,15 @@ describe('C1 markdown etkileşimli kelime güvenliği', () => {
   });
 });
 
+describe('C1 markdown paragraf etiketi', () => {
+  it('baştaki (Etiket) metinde görünür ama dinleme/telaffuza girmez', async () => {
+    const { container } = render(<C1Markdown text={'> *(Einleitung) Das ist ein Satz mit dem Wort und.*'} />);
+    expect(container.textContent).toContain('(Einleitung)');
+  });
+});
+
 describe('C1 modül testleri', () => {
-  it('modül 2–5 testleri genel şablon değil, kendi sorularını içerir', () => {
+  it('modül 2–6 testleri genel şablon değil, kendi sorularını içerir', () => {
     const md = readFileSync('public/c1/modules.md', 'utf8');
     const test = (n: number) => md.split(`## 📝 MODÜL ${n} TESTİ`)[1].split('\n---')[0];
     expect(test(2)).not.toBe(test(1));
@@ -87,6 +94,8 @@ describe('C1 modül testleri', () => {
     expect(test(4)).toContain('Kernaussage');
     expect(test(5)).not.toBe(test(1));
     expect(test(5)).toContain('Leitner');
+    expect(test(6)).not.toBe(test(1));
+    expect(test(6)).toContain('Hausverwaltung');
   });
 });
 

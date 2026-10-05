@@ -160,7 +160,8 @@ export function C1Markdown({ text, className, source }: { text: string; classNam
             const eq = q.indexOf(' = ');
             const de = eq === -1 ? q : q.slice(0, eq).trim();
             const tr = eq === -1 ? '' : q.slice(eq + 3).trim();
-            const spoken = de.replace(/^[–-]\s*/, '').replace(/\*/g, '');
+            // Paragraf etiketi "(Einleitung)" gibi baştaki parantez okunmaz.
+            const spoken = de.replace(/^[–-]\s*/, '').replace(/\*/g, '').replace(/^\([^)]*\)\s*/, '');
             const german = isLikelyGermanText(de);
             return (
               <div key={qi} className="flex flex-wrap items-start gap-1.5">
