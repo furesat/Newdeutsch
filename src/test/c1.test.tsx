@@ -67,6 +67,21 @@ describe('C1 markdown etkileşimli kelime güvenliği', () => {
     expect(screen.getByRole('button', { name: 'präzise' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'nüanslı' })).not.toBeInTheDocument();
   });
+
+  it('diyalog satırında yalnız Almanca kısmı seslendirir, Türkçeyi ayrı gösterir', () => {
+    const { container } = render(<C1Markdown text={'> – Das ist machbar, indem Sie planen. = Planlayarak bu yapılabilir.'} />);
+    expect(screen.getByText('Planlayarak bu yapılabilir.')).toBeInTheDocument();
+    expect(container.textContent).not.toContain(' = ');
+  });
+});
+
+describe('C1 modül testleri', () => {
+  it('modül 2 testi genel şablon değil, kendi sorularını içerir', () => {
+    const md = readFileSync('public/c1/modules.md', 'utf8');
+    const test = (n: number) => md.split(`## 📝 MODÜL ${n} TESTİ`)[1].split('\n---')[0];
+    expect(test(2)).not.toBe(test(1));
+    expect(test(2)).toContain('dessen');
+  });
 });
 
 describe('TappableText dictionary integration', () => {

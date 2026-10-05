@@ -155,21 +155,32 @@ export function C1Markdown({ text, className, source }: { text: string; classNam
       }
       blocks.push(
         <blockquote key={`q${i}`} className="my-2 space-y-1 rounded-xl border-l-4 border-primary/40 bg-surface-2 px-3 py-2 text-sm">
-          {quote.filter(Boolean).map((q, qi) => (
-            <div key={qi} className="flex flex-wrap items-start gap-1.5">
-              <SpeakButton text={q.replace(/[–-]\s*/g, '').replace(/\*/g, '')} size={14} className="mt-0.5 shrink-0" />
-              <span className="min-w-0 flex-1">{renderText(q, `q${i}-${qi}`, source)}</span>
-              {isLikelyGermanText(q) && (
-                <PronunciationPractice
-                  text={q.replace(/\*/g, '')}
-                  className="contents"
-                  buttonClassName="h-7 w-7"
-                  feedbackClassName="basis-full"
-                  size={14}
-                />
-              )}
-            </div>
-          ))}
+          {quote.filter(Boolean).map((q, qi) => {
+            // "– Almanca = Türkçe" satırı: yalnız Almanca kısım okunur / telaffuz edilir, çeviri soluk gösterilir.
+            const eq = q.indexOf(' = ');
+            const de = eq === -1 ? q : q.slice(0, eq).trim();
+            const tr = eq === -1 ? '' : q.slice(eq + 3).trim();
+            const spoken = de.replace(/^[–-]\s*/, '').replace(/\*/g, '');
+            const german = isLikelyGermanText(de);
+            return (
+              <div key={qi} className="flex flex-wrap items-start gap-1.5">
+                {german ? <SpeakButton text={spoken} size={14} className="mt-0.5 shrink-0" /> : <span className="w-[26px] shrink-0" aria-hidden />}
+                <span className="min-w-0 flex-1">
+                  {renderText(de, `q${i}-${qi}`, source)}
+                  {tr && <span className="mt-0.5 block text-muted">{inline(tr, `q${i}-${qi}-tr`)}</span>}
+                </span>
+                {german && (
+                  <PronunciationPractice
+                    text={spoken}
+                    className="contents"
+                    buttonClassName="h-7 w-7"
+                    feedbackClassName="basis-full"
+                    size={14}
+                  />
+                )}
+              </div>
+            );
+          })}
         </blockquote>,
       );
       continue;
