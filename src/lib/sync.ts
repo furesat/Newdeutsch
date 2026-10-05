@@ -3,6 +3,7 @@
 // backup/mirror. Profile learning state is stored in one row per stable profile
 // id so switching profiles cannot overwrite another profile's progress/cards.
 import { getSupabase, supabaseEnabled } from './supabase';
+import { isGuest } from './auth';
 import {
   exportData,
   importData,
@@ -257,7 +258,8 @@ let inFlight = false;
 let hasPending = false;
 
 export async function syncNow(): Promise<boolean> {
-  if (!supabaseEnabled) return false;
+  // Misafir verisi yalnızca cihazda kalır.
+  if (!supabaseEnabled || isGuest()) return false;
   // Cancel any pending debounced push so we don't fire a duplicate request
   // right after a manual/explicit sync.
   if (timer) {
@@ -292,7 +294,7 @@ export async function syncNow(): Promise<boolean> {
 /** Mark local data dirty (bump timestamp) and schedule a debounced push. */
 export function triggerSync(delay = 3000): void {
   void setLocalUpdatedAt(Date.now());
-  if (!supabaseEnabled) return;
+  if (!supabaseEnabled || isGuest()) return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(() => {
     void syncNow();
@@ -305,7 +307,7 @@ export function triggerSync(delay = 3000): void {
  * store can reload state), else null.
  */
 export async function reconcileOnStartup(): Promise<BackupBundle | null> {
-  if (!supabaseEnabled) return null;
+  if (!supabaseEnabled || isGuest()) return null;
   try {
     const remote = await pullRemote();
     const localUpdated = await getLocalUpdatedAt();

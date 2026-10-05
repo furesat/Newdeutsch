@@ -1,0 +1,169 @@
+// Giriş sistemi (Supabase Auth): e-posta + şifre, isteğe bağlı Google / Apple (VITE_AUTH_PROVIDERS),
+// misafir modu. Oturum supabase-js tarafından tarayıcıda saklanır ve kendini yeniler → sonraki açılışta
+// tekrar giriş gerekmez. Supabase yapılandırılmamışsa (yerel geliştirme, testler) giriş kapısı kapalıdır.
+import { useSyncExternalStore } from 'react';
+import { getSupabase, supabaseEnabled } from './supabase';
+import { isNativeApp } from './pwa';
+
+export type AuthStatus = 'disabled' | 'loading' | 'signedOut' | 'guest' | 'signedIn';
+export type OAuthProvider = 'google' | 'apple';
+
+export interface AuthState {
+  status: AuthStatus;
+  email?: string;
+  userId?: string;
+}
+
+const GUEST_KEY = 'deutschweg:auth-mode';
+const OAUTH: OAuthProvider[] = ['google', 'apple'];
+
+function readGuest(): boolean {
+  try {
+    return localStorage.getItem(GUEST_KEY) === 'guest';
+  } catch {
+    return false;
+  }
+}
+
+function writeGuest(on: boolean): void {
+  try {
+    if (on) localStorage.setItem(GUEST_KEY, 'guest');
+    else localStorage.removeItem(GUEST_KEY);
+  } catch {
+    /* özel mod: yalnızca bu oturum */
+  }
+}
+
+let state: AuthState = { status: supabaseEnabled ? 'loading' : 'disabled' };
+const listeners = new Set<() => void>();
+
+function set(next: AuthState): void {
+  state = next;
+  listeners.forEach((l) => l());
+}
+
+export function getAuthState(): AuthState {
+  return state;
+}
+
+/** Misafir: ders ilerlemesi yalnızca bu cihazda kalır (bulut eşitleme yok). Oturum okunurken de kayıtlı tercihe bakar. */
+export function isGuest(): boolean {
+  return state.status === 'guest' || (state.status === 'loading' && readGuest());
+}
+
+function fromSession(session: { user: { id: string; email?: string } } | null): AuthState {
+  if (session) return { status: 'signedIn', userId: session.user.id, email: session.user.email };
+  return { status: readGuest() ? 'guest' : 'signedOut' };
+}
+
+let started = false;
+/** Açılışta bir kez: kayıtlı oturumu okur (OAuth/e-posta onay dönüşü dahil) ve değişiklikleri dinler. */
+export function startAuth(): void {
+  if (started || !supabaseEnabled) return;
+  started = true;
+  void getSupabase().then(async (sb) => {
+    if (!sb) return set({ status: 'disabled' });
+    sb.auth.onAuthStateChange((_event, session) => {
+      if (session) writeGuest(false);
+      set(fromSession(session));
+    });
+    try {
+      const { data } = await sb.auth.getSession();
+      set(fromSession(data.session));
+    } catch {
+      set(fromSession(null));
+    }
+  });
+}
+
+export function useAuth(): AuthState {
+  return useSyncExternalStore(
+    (cb) => {
+      listeners.add(cb);
+      return () => listeners.delete(cb);
+    },
+    () => state,
+    () => state,
+  );
+}
+
+/** Ayarlı sağlayıcılar (Supabase panelinde açılmış olmalı). iOS kabuğunda web OAuth açılmaz → gizli. */
+export function oauthProviders(): OAuthProvider[] {
+  if (isNativeApp()) return [];
+  const raw = String(import.meta.env.VITE_AUTH_PROVIDERS ?? '');
+  const wanted = raw.split(',').map((s) => s.trim().toLowerCase());
+  return OAUTH.filter((p) => wanted.includes(p));
+}
+
+export type AuthError = 'invalid' | 'exists' | 'weak' | 'email' | 'confirm' | 'network' | 'unknown';
+
+/** Supabase hata mesajını arayüzde çevrilebilir bir koda indirger (ham metin gösterilmez). */
+export function authErrorCode(e: unknown): AuthError {
+  const msg = (e instanceof Error ? e.message : String((e as { message?: unknown })?.message ?? e)).toLowerCase();
+  if (msg.includes('invalid login') || msg.includes('invalid credentials')) return 'invalid';
+  if (msg.includes('already registered') || msg.includes('already exists')) return 'exists';
+  if (msg.includes('password')) return 'weak';
+  if (msg.includes('not confirmed')) return 'confirm';
+  if (msg.includes('email')) return 'email';
+  if (msg.includes('fetch') || msg.includes('network')) return 'network';
+  return 'unknown';
+}
+
+const redirectTo = () => (typeof window !== 'undefined' ? window.location.origin : undefined);
+
+async function client() {
+  const sb = await getSupabase();
+  if (!sb) throw new Error('auth disabled');
+  return sb;
+}
+
+export async function signInWithEmail(email: string, password: string): Promise<void> {
+  const { error } = await (await client()).auth.signInWithPassword({ email: email.trim(), password });
+  if (error) throw error;
+}
+
+/** Kayıt. Supabase e-posta onayı istiyorsa oturum açılmaz → `needsConfirm` true döner. */
+export async function signUpWithEmail(email: string, password: string): Promise<{ needsConfirm: boolean }> {
+  const { data, error } = await (await client()).auth.signUp({
+    email: email.trim(),
+    password,
+    options: { emailRedirectTo: redirectTo() },
+  });
+  if (error) throw error;
+  return { needsConfirm: !data.session };
+}
+
+export async function sendPasswordReset(email: string): Promise<void> {
+  const { error } = await (await client()).auth.resetPasswordForEmail(email.trim(), { redirectTo: redirectTo() });
+  if (error) throw error;
+}
+
+export async function signInWithProvider(provider: OAuthProvider): Promise<void> {
+  const { error } = await (await client()).auth.signInWithOAuth({ provider, options: { redirectTo: redirectTo() } });
+  if (error) throw error;
+}
+
+export async function signOut(): Promise<void> {
+  writeGuest(false);
+  try {
+    await (await client()).auth.signOut();
+  } finally {
+    set({ status: 'signedOut' });
+  }
+}
+
+export function continueAsGuest(): void {
+  writeGuest(true);
+  set({ status: 'guest' });
+}
+
+/** Misafirden giriş ekranına (yerel ilerleme cihazda kalır). */
+export function leaveGuest(): void {
+  writeGuest(false);
+  set({ status: 'signedOut' });
+}
+
+/** Testler için. */
+export function __setAuthState(next: AuthState): void {
+  set(next);
+}

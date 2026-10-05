@@ -15,9 +15,11 @@ let client: Promise<SupabaseClient> | null = null;
 // İstemci paketi yalnızca senkron gerçekten çalışınca yüklenir (giriş paketini küçük tutar).
 export function getSupabase(): Promise<SupabaseClient | null> {
   if (!supabaseEnabled) return Promise.resolve(null);
-  // No auth yet: anonymous access keyed by a random device id (see sync.ts).
+  // Oturum tarayıcıda saklanır ve yenilenir (src/lib/auth.ts); OAuth/e-posta onay dönüşü URL'den okunur.
   client ??= import('@supabase/supabase-js').then(({ createClient }) =>
-    createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } }),
+    createClient(url, anonKey, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' },
+    }),
   );
   return client;
 }
