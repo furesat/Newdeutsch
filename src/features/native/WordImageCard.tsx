@@ -1,6 +1,7 @@
 // Günün resimli kelimesi: büyük akşam görseli + kelime, anlam, örnek; hazneye eklenebilir.
 import { Star } from 'lucide-react';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { wordImageOfDay } from '@/content/wordImages';
 import { safeVocabularyId } from '@/lib/vocabulary';
@@ -21,7 +22,7 @@ export function WordImageCard() {
           <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/75">{t('home.wordImage')}</span>
         </span>
       </SceneImage>
-      <div className="flex items-start gap-3 p-4">
+      <div className="flex flex-wrap items-start gap-3 p-4">
         <div className="min-w-0 flex-1">
           <p lang="de" className="text-[20px] font-bold leading-tight">
             <span className="text-[#F2789A]">{w.article}</span> {noun}
@@ -44,6 +45,13 @@ export function WordImageCard() {
             <Star size={20} fill={saved ? 'currentColor' : 'none'} aria-hidden />
           </button>
         </div>
+        <PronunciationPractice
+          text={w.example.de || w.de}
+          className="contents"
+          buttonClassName="h-11 w-11"
+          feedbackClassName="basis-full"
+          size={20}
+        />
       </div>
     </section>
   );
