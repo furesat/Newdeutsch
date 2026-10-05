@@ -968,49 +968,59 @@ Dinlerken her kelimeyi değil, sinyal kelimelerini yakala: *erstens, außerdem, 
 - Vurgu kelimelerini kaçırmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Zunächst wird der Begriff definiert.
+> – Hast du in der Vorlesung alles mitgeschrieben? = Derste her şeyi not aldın mı?
+> – Nein, nur Stichpunkte. Zunächst hat die Professorin den Begriff definiert. = Hayır, sadece madde notlar. Önce profesör kavramı tanımladı.
+> – Und was hat sie besonders hervorgehoben? = Peki özellikle neyi vurguladı?
+> – Die Kosten. Im weiteren Verlauf kamen dann Beispiele aus Wien und Graz. = Maliyetleri. İlerleyen kısımda da Viyana ve Graz'dan örnekler geldi.
 
 📖 **OKUMA METNİ**
-> *Akademik Ders Dinleme ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Dinleme ipucu: Önce ekrana bakmadan her satırın 🔊 düğmesine bas ve dinle; soruları cevapladıktan sonra metni oku.*
+
+> *Guten Morgen. Unser Thema heute ist die sogenannte Gentrifizierung.*
+> *Zunächst möchte ich den Begriff klären: Gemeint ist die Aufwertung eines Stadtviertels, durch die ärmere Bewohnerinnen und Bewohner verdrängt werden.*
+> *Ich möchte dabei vor allem eines hervorheben: Der Prozess verläuft meist schleichend und wird oft erst bemerkt, wenn die Mieten bereits stark gestiegen sind.*
+> *Im weiteren Verlauf schauen wir uns zwei Beispiele an – ein ehemaliges Arbeiterviertel und ein neues Stadtentwicklungsgebiet.*
+> *Zusammenfassend lässt sich schon jetzt sagen: Gentrifizierung hat Gewinner und Verlierer, und die Stadtpolitik kann den Prozess zumindest steuern.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Dersin konusu nedir? → ______
+2. Kavram nasıl tanımlanıyor? → ______
+3. Öğretim üyesi neyi özellikle vurguluyor? → ______
+4. Hangi sinyal kelimeleri dersin yapısını gösteriyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Gentrifikasyon (soylulaştırma).
+2) Bir semtin değer kazanması ve bunun sonucunda yoksul sakinlerin yerinden edilmesi.
+3) Sürecin yavaş ilerlediğini ve çoğu zaman kiralar çok artınca fark edildiğini.
+4) *Zunächst*, *vor allem ... hervorheben*, *Im weiteren Verlauf*, *Zusammenfassend*.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: zunächst
-2. Cümleyi Türkçeye çevir: *Zunächst wird der Begriff definiert.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Sinyal kelimeyi işleviyle eşleştir: *zunächst · außerdem · jedoch · zusammenfassend* → giriş / ekleme / karşıtlık / özet
+2. Bu cümleyi not hâline getir (en fazla 5 kelime): *Der Prozess verläuft meist schleichend und wird oft erst spät bemerkt.*
+3. Not sembollerini kullan: “Kiralar artıyor → eski sakinler taşınıyor.”
+4. Ana fikir mi, örnek mi? *ein ehemaliges Arbeiterviertel*
+5. *hervorheben* ile cümle kur: Professor / Bedeutung der Bildung.
+6. Almancaya çevir: “İlerleyen kısımda iki örneğe bakacağız.”
+7. Notlarından tam cümle kur: *Gentrif. = Aufwertung → Verdrängung*
+8. Dersin sonundaki ana mesajı *Zusammenfassend ...* ile kendi cümlenle yaz.
 
 **CEVAP ANAHTARI**
-1) öncelikle
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) zunächst = giriş · außerdem = ekleme · jedoch = karşıtlık · zusammenfassend = özet
+2) *Prozess schleichend → spät bemerkt*
+3) *Mieten ↑ → alte Bewohner ziehen weg*
+4) Örnek.
+5) *Der Professor hebt die Bedeutung der Bildung hervor.*
+6) *Im weiteren Verlauf schauen wir uns zwei Beispiele an.*
+7) *Gentrifizierung bedeutet die Aufwertung eines Viertels, die zur Verdrängung ärmerer Bewohner führt.*
+8) *Zusammenfassend hat Gentrifizierung Gewinner und Verlierer, kann aber politisch gesteuert werden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Akademik Ders Dinleme neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** Dersi bir kez dinle, sadece 5 madde not al, sonra 60 saniyede notlarından anlat. *Zunächst ...*, *Hervorgehoben wurde ...*, *Zusammenfassend ...* kullan.
 
 🧠 **KARTLAR:** [öncelikle] → *zunächst* · [ilerleyen kısımda] → *im weiteren Verlauf* · [vurgulamak] → *hervorheben*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya üniversitelerinde ders anlatımı (*Vorlesung*, VO) çoğu zaman kayıt altına alınır ve ders platformuna yüklenir; ayrıntılar üniversiteye göre değişir. Hocalar dinleyiciye sık sık *Sie* ile hitap eder; ders dili Standart Almanca'dır ama örnekler ve espriler Avusturya ağzıyla gelebilir.
 
-🎯 **MİNİ GÖREV:** Akademik Ders Dinleme konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Almanca bir podcast ya da ders kaydından 3 dakika dinle. Konu → 3 ana nokta → örnek → sonuç şablonuyla not al ve 60 kelimelik özet yaz.
 
 ---
 ## 📗 Lektion 5.2 — Tartışma ve Görüş Ayrılığı Dinleme
@@ -1032,49 +1042,60 @@ C1 dinlemede konuşmacı bazen doğrudan karşı çıkmaz: *Das mag stimmen, all
 - Tonlamayı dikkate almamak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Er stimmt der Expertin teilweise zu.
+> – Hat der Experte dem Moderator nun zugestimmt? = Uzman moderatöre katıldı mı şimdi?
+> – Nur teilweise. Er hat eingeräumt, dass es Risiken gibt, aber widersprochen, dass man deshalb warten sollte. = Sadece kısmen. Riskler olduğunu kabul etti ama bu yüzden beklenmesi gerektiğine itiraz etti.
+> – Und die Politikerin? = Ya politikacı?
+> – Sie hat ihre frühere Aussage relativiert: Nicht „sofort“, sondern „schrittweise“. = Önceki ifadesini yumuşattı: “hemen” değil, “adım adım”.
 
 📖 **OKUMA METNİ**
-> *Tartışma ve Görüş Ayrılığı Dinleme ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Dinleme ipucu: Önce ekrana bakmadan her satırın 🔊 düğmesine bas ve dinle; soruları cevapladıktan sonra metni oku.*
+
+> *Moderator: Frau Berger, brauchen wir ein Tempolimit von 100 auf der Autobahn?*
+> *Berger: Ganz klar ja. Weniger Tempo heißt weniger Emissionen und weniger Unfälle.*
+> *Moderator: Herr Novak, Sie sind skeptisch?*
+> *Novak: Das mag für die Emissionen stimmen, allerdings ist der Effekt kleiner, als oft behauptet wird.*
+> *Berger: Ich räume ein, dass ein Tempolimit allein nicht reicht. Es wäre aber ein schneller erster Schritt.*
+> *Novak: Da widerspreche ich nicht grundsätzlich – nur sollte man zuerst den öffentlichen Verkehr ausbauen.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Berger'in pozisyonu nedir? → ______
+2. Novak hangi noktada kısmen katılıyor? → ______
+3. Berger neyi kabul ediyor (*einräumen*)? → ______
+4. Novak'ın son cümlesi tam itiraz mı? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Otoyolda 100 km/s hız sınırını destekliyor.
+2) Emisyonların azalacağını kabul ediyor (*Das mag ... stimmen*), ama etkinin abartıldığını söylüyor.
+3) Hız sınırının tek başına yetmeyeceğini.
+4) Hayır — ilkesel olarak itiraz etmiyor, sadece öncelik sırası konusunda farklı düşünüyor.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: zustimmen
-2. Cümleyi Türkçeye çevir: *Er stimmt der Expertin teilweise zu.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Tam katılım mı, kısmi katılım mı, itiraz mı? *Das mag stimmen, allerdings ...*
+2. Aynı soru: *Da bin ich ganz Ihrer Meinung.*
+3. Aynı soru: *Das sehe ich völlig anders.*
+4. *einräumen* ile cümle kur: Ministerin / Fehler gemacht.
+5. *relativieren* ile cümle kur: Sprecher / seine Kritik.
+6. Ton işareti: Konuşmacı *„Na ja ...“* diye başlıyorsa genelde ne demektir?
+7. Konuşmacıların pozisyonlarını bir tabloya koy: Berger / Novak → für / dagegen / teilweise.
+8. Almancaya çevir: “Ona kısmen katılıyorum ama sonuçlarına itiraz ediyorum.”
 
 **CEVAP ANAHTARI**
-1) katılmak
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) Kısmi katılım (+ itiraz).
+2) Tam katılım.
+3) İtiraz.
+4) *Die Ministerin räumt ein, Fehler gemacht zu haben.*
+5) *Der Sprecher relativiert seine Kritik.*
+6) Tereddüt / kısmi itiraz; ardından genelde bir “aber” gelir.
+7) Berger: für · Novak: teilweise (Emissionen ja, Priorität öffentlicher Verkehr).
+8) *Ich stimme ihm teilweise zu, widerspreche aber seinen Schlussfolgerungen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Tartışma ve Görüş Ayrılığı Dinleme neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** Tartışmayı dinle ve 90 saniyede iki konuşmacının pozisyonunu aktar: *Frau Berger ist der Meinung, dass ...*, *Herr Novak räumt ein, dass ..., widerspricht aber ...*
 
 🧠 **KARTLAR:** [katılmak] → *zustimmen* · [itiraz etmek] → *widersprechen* · [kabul etmek] → *einräumen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da otoyolda genel hız sınırı 130 km/s'dir; 100 km/s önerisi zaman zaman kamuoyunda tartışılır. Radyo tartışmalarında (*Diskussionssendung*) konuşmacılar çoğunlukla nazik ve dolaylı itiraz eder; *Das mag sein, aber ...* kalıbını yakalamak, tutumu doğru anlamanın anahtarıdır.
 
-🎯 **MİNİ GÖREV:** Tartışma ve Görüş Ayrılığı Dinleme konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Almanca bir tartışma programından 5 dakika dinle. Her konuşmacı için bir satır yaz: pozisyon + en güçlü argüman + kısmi kabul (varsa).
 
 ---
 ## 📗 Lektion 5.3 — Not Alma ve Cevap Üretme
@@ -1096,67 +1117,90 @@ Not alma şablonu: Konu → 3 ana nokta → örnek → sonuç. Sınavda cevap ya
 - Notu cevap yerine aynen bırakmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Ich notiere nur Stichpunkte.
+> – Im Hörverstehen soll ich nach dem Hören eine Frage beantworten. Wie mache ich das? = Dinlemede dinledikten sonra bir soruyu cevaplamam gerekiyor. Bunu nasıl yaparım?
+> – Notiere nur Stichpunkte – auf Deutsch, nicht auf Türkisch. = Sadece madde notlar al; Almanca, Türkçe değil.
+> – Und dann? = Sonra?
+> – Dann formulierst du ganze Sätze: Die Sprecherin betont, dass ... Ein Beispiel hierfür ist ... = Sonra tam cümle kurarsın: Konuşmacı şunu vurguluyor ... Buna bir örnek ...
 
 📖 **OKUMA METNİ**
-> *Not Alma ve Cevap Üretme ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Dinleme ipucu: Önce ekrana bakmadan her satırın 🔊 düğmesine bas ve dinle; soruları cevapladıktan sonra metni oku.*
+
+> *Viele denken, Ehrenamt sei vor allem etwas für Pensionistinnen und Pensionisten.*
+> *Tatsächlich engagieren sich in Österreich Menschen jeden Alters freiwillig – bei der Feuerwehr, im Rettungsdienst oder in Sportvereinen.*
+> *Die Kernaussage meines Beitrags lautet: Ehrenamt ist kein Hobby am Rand, sondern eine tragende Säule der Gesellschaft.*
+> *Ein Beispiel hierfür sind die freiwilligen Feuerwehren, die in vielen Gemeinden den Brandschutz sichern.*
+> *Daraus folgt, dass der Staat Freiwillige besser unterstützen sollte – etwa durch Weiterbildung und Versicherungsschutz.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Konuşmacı hangi yaygın düşünceyi düzeltiyor? → ______
+2. Ana mesaj (Kernaussage) nedir? → ______
+3. Verilen örnek nedir? → ______
+4. Konuşmacı hangi sonucu çıkarıyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Gönüllülüğün sadece emekliler için olduğu düşüncesini.
+2) Gönüllülük toplumun taşıyıcı bir direği.
+3) Birçok belediyede yangından korunmayı sağlayan gönüllü itfaiyeler.
+4) Devlet gönüllüleri eğitim ve sigorta ile daha iyi desteklemeli.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Stichpunkte
-2. Cümleyi Türkçeye çevir: *Ich notiere nur Stichpunkte.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Not şablonunu doldur: Konu → 3 ana nokta → örnek → sonuç.
+2. Notu tam cümleye çevir: *Ehrenamt ≠ nur Pensionisten*
+3. *Die Sprecherin betont, dass ...* ile ana mesajı yaz.
+4. *Ein Beispiel hierfür ist ...* ile örneği yaz.
+5. Zamir hatasını düzelt: (konuşmacı kadın) *Er sagt, dass sein Beitrag ...*
+6. *Daraus folgt, dass ...* ile sonucu yaz.
+7. Sınav sorusu: “Warum sollte der Staat Freiwillige unterstützen?” — 2 cümleyle cevap ver.
+8. Hangi not daha iyi? a) *Viele Menschen engagieren sich in Österreich ehrenamtlich bei der Feuerwehr.* b) *Ehrenamt: alle Alter → FW, Rettung, Sport*
 
 **CEVAP ANAHTARI**
-1) madde notlar
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) Ehrenamt → (1) alle Altersgruppen (2) tragende Säule (3) bessere Unterstützung · Beispiel: freiwillige Feuerwehr · Ergebnis: Weiterbildung + Versicherung.
+2) *Ehrenamt ist nicht nur etwas für Pensionistinnen und Pensionisten.*
+3) *Die Sprecherin betont, dass das Ehrenamt eine tragende Säule der Gesellschaft ist.*
+4) *Ein Beispiel hierfür sind die freiwilligen Feuerwehren.*
+5) *Sie sagt, dass ihr Beitrag ...*
+6) *Daraus folgt, dass der Staat Freiwillige besser unterstützen sollte.*
+7) *Weil viele wichtige Aufgaben wie der Brandschutz von Freiwilligen getragen werden. Deshalb sollten sie Weiterbildung und Versicherungsschutz erhalten.*
+8) b) — kısa, anahtar kelimeli, oklu; a) cümle yazmak zaman kaybettirir.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Not Alma ve Cevap Üretme neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** Metni dinle, sadece Almanca madde not al, sonra notlarına bakarak 60 saniyede cevap ver: “Was ist die Kernaussage und welches Beispiel nennt die Sprecherin?”
 
-🧠 **KARTLAR:** [madde notlar] → *Stichpunkte* · [ana mesaj] → *Kernaussage* · [buna örnek] → *Beispiel hierfür*
+🧠 **KARTLAR:** [madde notlar] → *Stichpunkte* · [ana mesaj] → *Kernaussage* · [buradan çıkar] → *daraus folgt*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da emekliye *Pensionist/Pensionistin* denir (Almanya'da daha çok *Rentner/Rentnerin*). Gönüllü itfaiye (*Freiwillige Feuerwehr*) birçok küçük yerleşimde toplum hayatının merkezindedir; dinleme metinlerinde sık geçer.
 
-🎯 **MİNİ GÖREV:** Not Alma ve Cevap Üretme konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Bir Almanca radyo haberini dinle, 6 Almanca madde not al ve notlarından 80 kelimelik bir özet yaz. Kişi zamirlerinin konuşmacıyla uyumunu kontrol et.
 
 ---
 ## 📝 MODÜL 5 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+*Önce her satırı 🔊 ile dinle, sonra soruları cevapla.*
+
+> *Moderatorin: Herr Leitner, Sie forschen zu Homeoffice. Wie fällt Ihre Bilanz aus?*
+> *Leitner: Zunächst einmal überwiegend positiv. Die Beschäftigten sparen Wegzeit und arbeiten oft konzentrierter.*
+> *Moderatorin: Kritiker sagen, die Teams wachsen auseinander.*
+> *Leitner: Das mag stimmen, allerdings vor allem dort, wo es keine festen Bürotage gibt.*
+> *Leitner: Zusammenfassend würde ich sagen: Homeoffice funktioniert, wenn klare Regeln vereinbart werden.*
+
+1. (10) Konuşmanın konusu nedir?
+2. (10) Leitner'in genel değerlendirmesi nedir?
+3. (10) İki olumlu etki yaz.
+4. (10) *Das mag stimmen, allerdings ...* — Leitner eleştiriye katılıyor mu? Açıkla.
+5. (10) Hangi sinyal kelimeleri yapıyı gösteriyor? İki tane yaz.
+6. (15) Konuşmayı 5 Almanca madde not hâline getir.
+7. (15) Notlarından 50–60 kelimelik bir Almanca özet yaz (*Der Experte betont, dass ...*).
+8. (10) *einräumen* veya *relativieren* ile Leitner'in tutumunu anlatan bir cümle kur.
+9. (10) Avusturya'da emekliye ne denir, Almanya'da hangi kelime daha yaygındır?
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) Evden çalışma (Homeoffice) araştırmasının sonuçları.
+2) Çoğunlukla olumlu.
+3) Yol süresinden tasarruf, daha yoğunlaşarak çalışma.
+4) Kısmen: eleştiriyi kabul ediyor ama sadece sabit ofis günü olmayan yerler için geçerli olduğunu söylüyor.
+5) *Zunächst*, *allerdings*, *Zusammenfassend*.
+6) Örnek: *Homeoffice-Bilanz: positiv · Wegzeit ↓ · Konzentration ↑ · Kritik: Teams entfremden → v. a. ohne Bürotage · Fazit: klare Regeln*
+7) Kontrol: konu + değerlendirme + iki etki + kısmi itiraz + sonuç; zamirler doğru.
+8) Örnek: *Leitner räumt ein, dass Teams auseinanderwachsen können, relativiert die Kritik aber.*
+9) *Pensionist/Pensionistin* — Almanya'da *Rentner/Rentnerin*.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---
