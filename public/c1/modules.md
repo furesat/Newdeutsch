@@ -2236,49 +2236,57 @@ Verbalstil: *Wenn man neue Regeln einführt, entstehen Kosten.* Nominalstil: *Di
 - Fiili tamamen kaybedip anlamı bulanıklaştırmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Die Durchführung der Studie dauerte sechs Monate.
+> – Ich muss einen Bericht für die Geschäftsleitung schreiben, aber mein Text klingt wie eine WhatsApp-Nachricht. = Yönetim için bir rapor yazmam gerekiyor ama metnim WhatsApp mesajı gibi duruyor.
+> – Zeig mal. „Weil die Kosten gestiegen sind, haben wir beschlossen, dass wir die Abläufe überprüfen.“ = Göster bakalım. “Maliyetler arttığı için süreçleri gözden geçirmeye karar verdik.”
+> – Und wie wäre es besser? = Peki nasıl daha iyi olur?
+> – „Aufgrund der gestiegenen Kosten wurde eine Überprüfung der Abläufe beschlossen.“ = “Artan maliyetler nedeniyle süreçlerin gözden geçirilmesine karar verildi.”
+> – Klingt professionell. Soll ich dann alles so schreiben? = Profesyonel duruyor. O zaman her şeyi böyle mi yazayım?
+> – Nein, nur dort, wo es Sinn ergibt. Drei Substantive hintereinander liest niemand gern. = Hayır, sadece mantıklı olduğu yerde. Art arda üç ismi kimse okumak istemez.
 
 📖 **OKUMA METNİ**
-> *Nominalstil: Fiilden İsme ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Aynı bilgi önce fiil ağırlıklı, sonra isim ağırlıklı:*
+
+> *(Verbalstil) Wenn ein Unternehmen neue Arbeitszeiten einführt, muss es die Mitarbeitenden rechtzeitig informieren. Nachdem man die Pläne vorgestellt hatte, wurden viele Fragen gestellt. Um die Akzeptanz zu erhöhen, beschloss die Firma, das Modell zunächst zu testen.*
+>
+> *(Nominalstil) Bei der Einführung neuer Arbeitszeiten ist eine rechtzeitige Information der Mitarbeitenden erforderlich. Nach der Vorstellung der Pläne wurden viele Fragen gestellt. Zur Erhöhung der Akzeptanz beschloss die Firma eine Testphase.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. *wenn*, *nachdem* ve *um … zu* ikinci versiyonda hangi edatlara dönüştü? → ______
+2. Hangi versiyon konuşmaya, hangisi rapora daha uygun? → ______
+3. *einführen* fiilinin isim hâli nedir ve hangi artikeli alır? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) *wenn* → *bei*, *nachdem* → *nach*, *um … zu* → *zur*.
+2) Fiil ağırlıklı versiyon konuşmaya, isim ağırlıklı versiyon rapor ve resmî metne uygundur.
+3) *die Einführung* (*-ung* ile biten isimler her zaman *die* alır).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: die Durchführung
-2. Cümleyi Türkçeye çevir: *Die Durchführung der Studie dauerte sechs Monate.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. İsimleştir (artikeliyle): *einführen, verbessern, berücksichtigen, entscheiden, untersuchen*
+2. *wenn* → *bei*: *Wenn man die Daten analysiert, fallen Fehler auf.*
+3. *weil* → *aufgrund*: *Weil die Preise gestiegen sind, sinkt der Konsum.*
+4. *um … zu* → *zur/zum*: *Um die Qualität zu verbessern, werden Schulungen angeboten.*
+5. *nachdem* → *nach*: *Nachdem das Projekt abgeschlossen war, gab es eine Feier.*
+6. *obwohl* → *trotz*: *Obwohl es Kritik gab, wurde der Plan umgesetzt.*
+7. Fiil ağırlıklıya geri çevir: *Die Durchführung der Befragung erfolgte im Frühjahr.*
+8. Genitiv zincirini sadeleştir: *die Überprüfung der Einhaltung der Vorschriften der Behörde*
 
 **CEVAP ANAHTARI**
-1) uygulama/gerçekleştirme
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *die Einführung, die Verbesserung, die Berücksichtigung, die Entscheidung, die Untersuchung*
+2) *Bei der Analyse der Daten fallen Fehler auf.*
+3) *Aufgrund der gestiegenen Preise sinkt der Konsum.*
+4) *Zur Verbesserung der Qualität werden Schulungen angeboten.*
+5) *Nach (dem) Abschluss des Projekts gab es eine Feier.*
+6) *Trotz der Kritik wurde der Plan umgesetzt.*
+7) *Die Befragung wurde im Frühjahr durchgeführt.*
+8) *Es wird überprüft, ob die Vorschriften der Behörde eingehalten werden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Nominalstil: Fiilden İsme neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede işyerinde son zamanlarda değişen bir şeyi anlat — konuşurken fiil ağırlıklı (*weil, wenn, damit*). Sonra aynı içeriği iki cümlelik rapor diliyle tekrar et (*aufgrund, bei, zur*).
 
-🧠 **KARTLAR:** [uygulama/gerçekleştirme] → *die Durchführung* · [iyileştirme] → *die Verbesserung* · [yürürlüğe koyma/tanıtma] → *die Einführung*
+🧠 **KARTLAR:** [… sırasında / -dığında] → *bei + Dat.* · [… için (amaç)] → *zur/zum + isim* · [… rağmen] → *trotz + Gen.*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya resmî dili (*Amtsdeutsch*) isim ağırlıklıdır ve kendine özgü kelimeleri vardır: başvuru için *das Ansuchen* (*ein Ansuchen um Förderung einbringen*) — Almanya'da daha çok *der Antrag* (*einen Antrag auf Förderung stellen*). Belediye ve resmî daireden gelen yazılarda bu yapıları tanıman gerekir.
 
-🎯 **MİNİ GÖREV:** Nominalstil: Fiilden İsme konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Ekibinde yapılan bir değişikliği önce 120 kelimelik gündelik bir e-postayla anlat, sonra aynı içeriği yönetime gidecek kısa bir rapor paragrafına (*Nominalstil*) dönüştür. En az dört isimleştirme kullan.
 
 ---
 ## 📗 Lektion 10.2 — Passiv: Süreç ve Sonuç
@@ -2300,49 +2308,53 @@ Vorgangspassiv: *Die Regel wird geändert* = süreç. Zustandspassiv: *Die Regel
 - Vorgang ve Zustand farkını kaçırmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Die Studie wird durchgeführt.
+> – Wer hat eigentlich entschieden, dass der Wellnessbereich renoviert wird? = Wellness alanının yenilenmesine aslında kim karar verdi?
+> – Keine Ahnung. In der Mail steht nur: „Die Renovierung wurde beschlossen.“ = Hiçbir fikrim yok. E-postada sadece “Yenileme kararlaştırıldı.” yazıyor.
+> – Typisch Passiv: Man erfährt, was passiert, aber nicht, wer es macht. = Tipik Passiv: Ne olduğunu öğreniyorsun ama kimin yaptığını değil.
+> – Und ab wann ist er geschlossen? = Peki ne zamandan itibaren kapalı?
+> – Ab Montag. Und am Montag um sieben wird alles abgesperrt. = Pazartesiden itibaren. Pazartesi saat yedide de her yer kapatılıyor.
+> – Also „ist geschlossen“ ist der Zustand und „wird abgesperrt“ ist der Vorgang. = Yani “kapalı” durum, “kapatılıyor” süreç.
 
 📖 **OKUMA METNİ**
-> *Passiv: Süreç ve Sonuç ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Wie entsteht in Österreich ein Bundesgesetz? Zunächst wird ein Gesetzesentwurf im Nationalrat eingebracht und in einem Ausschuss beraten. Danach wird im Plenum darüber abgestimmt. Anschließend befasst sich der Bundesrat mit dem Beschluss. Schließlich wird das Gesetz vom Bundespräsidenten beurkundet und im Bundesgesetzblatt kundgemacht. Ist das Gesetz kundgemacht, ist das Verfahren abgeschlossen.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Metinde neden neredeyse hiç kişi öznesi yok? → ______
+2. *wird … kundgemacht* ile *ist … kundgemacht* arasındaki fark ne? → ______
+3. *vom Bundespräsidenten* neden *von* ile? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Çünkü süreç anlatılıyor; kimin yaptığı ikinci plandadır — Passiv'in tipik kullanımı.
+2) *wird kundgemacht* = süreç (Vorgangspassiv), *ist kundgemacht* = sonuç/durum (Zustandspassiv).
+3) İşi yapan bir kişi/kurum belirtiliyor → *von + Dativ*.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: wird durchgeführt
-2. Cümleyi Türkçeye çevir: *Die Studie wird durchgeführt.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Passiv (Präsens): *Die Firma testet das neue System.*
+2. Passiv (Präteritum): *Man renovierte das Gebäude 2019.*
+3. Passiv (Perfekt): *Man hat die Entscheidung verschoben.*
+4. Modal fiil ile: *Man muss die Formulare bis Freitag einreichen.*
+5. Farkı açıkla: *Das Fenster wird geöffnet.* / *Das Fenster ist geöffnet.*
+6. *von* mu *durch* mu? *Das Dach wurde ___ einen Sturm beschädigt und ___ dem Nachbarn repariert.*
+7. Öznesiz Passiv: *Hier raucht man nicht.*
+8. Passiv yerine geçen yapı: *Das Problem kann gelöst werden.*
 
 **CEVAP ANAHTARI**
-1) yapılıyor
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Das neue System wird (von der Firma) getestet.*
+2) *Das Gebäude wurde 2019 renoviert.*
+3) *Die Entscheidung ist verschoben worden.* (Passiv'de *worden*, *geworden* değil)
+4) *Die Formulare müssen bis Freitag eingereicht werden.*
+5) Birincisi süreç (biri şu an açıyor), ikincisi durum (pencere açık duruyor).
+6) *durch einen Sturm* (sebep/araç) · *von dem / vom Nachbarn* (kişi)
+7) *Hier wird nicht geraucht.*
+8) *Das Problem lässt sich lösen.* / *Das Problem ist lösbar.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Passiv: Süreç ve Sonuç neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir yemeğin nasıl yapıldığını Passiv ile anlat. Örnek: *Für ein Wiener Schnitzel wird das Fleisch dünn geklopft, gesalzen, in Mehl, Ei und Bröseln gewendet und in Fett herausgebacken.*
 
-🧠 **KARTLAR:** [yapılıyor] → *wird durchgeführt* · [kararlaştırıldı] → *wurde beschlossen* · [tamamlanmış durumda] → *ist abgeschlossen*
+🧠 **KARTLAR:** [… tarafından (kişi)] → *von + Dat.* · [… yoluyla / sebebiyle] → *durch + Akk.* · [… yapılabilir] → *lässt sich … / ist …bar*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da resmî olarak yayımlamak *kundmachen*, duyuru *die Kundmachung* denir (Almanya'da daha çok *bekanntmachen / die Bekanntmachung*). Belediye panolarında ve apartman girişlerinde *Kundmachung* başlıklı duyurular sık görülür ve genelde Passiv ile yazılır: *Die Wasserversorgung wird am Dienstag unterbrochen.*
 
-🎯 **MİNİ GÖREV:** Passiv: Süreç ve Sonuç konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** İşyerindeki bir süreci (ör. bir şikâyetin işlenmesi, check-in, sipariş) 120 kelimeyle Passiv kullanarak adım adım anlat; en az bir Zustandspassiv ve bir modal Passiv kullan.
 
 ---
 ## 📗 Lektion 10.3 — Partizipialkonstruktionen
@@ -2364,67 +2376,76 @@ Partizipial yapı relative cümleyi yoğunlaştırır: *Die Studie, die 2025 ver
 - Anlam belirsizleştiğinde relative cümleye dönmemek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Die im Jahr 2025 veröffentlichte Studie zeigt ...
+> – Ich verstehe diesen Satz nicht: „Die von der Stadt im Frühjahr beschlossenen Maßnahmen …“ = Bu cümleyi anlamıyorum: “Şehrin ilkbaharda kararlaştırdığı önlemler …”
+> – Trick: Such den Artikel und dann das passende Nomen. „Die … Maßnahmen.“ = Hile: Artikeli bul, sonra ona uyan ismi. “Die … Maßnahmen.”
+> – Und alles dazwischen? = Peki aradaki her şey?
+> – Das ist ein versteckter Relativsatz: „die Maßnahmen, die von der Stadt im Frühjahr beschlossen wurden“. = O gizli bir yan cümle: “ilkbaharda şehir tarafından kararlaştırılan önlemler”.
+> – Muss ich das beim Sprechen auch so machen? = Konuşurken de böyle mi yapmalıyım?
+> – Lieber nicht. Beim Sprechen nimmst du den Relativsatz. Beim Lesen musst du die Konstruktion aber schnell auflösen können. = Pek değil. Konuşurken yan cümleyi kullan. Ama okurken bu yapıyı hızla çözebilmelisin.
 
 📖 **OKUMA METNİ**
-> *Partizipialkonstruktionen ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Eine kürzlich veröffentlichte Untersuchung einer österreichischen Hochschule zeigt, dass die seit Jahren steigenden Mieten vor allem die in Ballungsräumen lebenden Studierenden belasten. Die bisher ergriffenen Maßnahmen gelten als unzureichend. Die Autorinnen und Autoren nennen mehrere zu berücksichtigende Faktoren, darunter die Zahl der verfügbaren Wohnheimplätze.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. *die seit Jahren steigenden Mieten* yan cümleyle nasıl söylenir? → ______
+2. *die in Ballungsräumen lebenden Studierenden* yan cümleyle nasıl söylenir? → ______
+3. *zu berücksichtigende Faktoren* ne anlama gelir? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) *die Mieten, die seit Jahren steigen*
+2) *die Studierenden, die in Ballungsräumen leben*
+3) Dikkate alınması gereken faktörler (*Faktoren, die berücksichtigt werden müssen*).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: die im Jahr 2025 veröffentlichte Studie
-2. Cümleyi Türkçeye çevir: *Die im Jahr 2025 veröffentlichte Studie zeigt ...*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Doğru Partizip'i yaz: *die (steigen) Preise* / *das (veröffentlichen) Buch*
+2. Yan cümle → Partizip: *die Kinder, die im Garten spielen*
+3. Yan cümle → Partizip: *der Bericht, der gestern vorgelegt wurde*
+4. Partizip → yan cümle: *die seit Jahren sinkende Geburtenrate*
+5. *zu* + Partizip I: *die Aufgaben, die erledigt werden müssen*
+6. Hatayı düzelt: *die in Wien gewohnten Studierenden*
+7. Fazla uzun yapıyı böl: *Die von der im letzten Jahr gegründeten Initiative organisierte Veranstaltung war ein Erfolg.*
+8. Bir Partizip I ve bir Partizip II içeren kendi cümleni yaz (konu: toplu taşıma).
 
 **CEVAP ANAHTARI**
-1) 2025’te yayımlanan çalışma
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *die steigenden Preise* · *das veröffentlichte Buch*
+2) *die im Garten spielenden Kinder*
+3) *der gestern vorgelegte Bericht*
+4) *die Geburtenrate, die seit Jahren sinkt*
+5) *die zu erledigenden Aufgaben*
+6) *die in Wien wohnenden Studierenden* (aktif, süren eylem → Partizip I; *gewohnt* = “alışkın”)
+7) *Die Veranstaltung wurde von einer Initiative organisiert, die im letzten Jahr gegründet wurde. Sie war ein Erfolg.*
+8) Örnek: *Die ständig wachsende Zahl der Fahrgäste überlastet die vor Jahrzehnten gebauten Linien.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Partizipialkonstruktionen neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** Okuma metnini yüksek sesle oku, sonra her Partizip yapısını yan cümleye çevirerek aynı içeriği 60 saniyede kendi sözlerinle anlat.
 
-🧠 **KARTLAR:** [2025’te yayımlanan çalışma] → *die im Jahr 2025 veröffentlichte Studie* · [artan talep] → *die steigende Nachfrage* · [etkilenen kişiler] → *die betroffenen Personen*
+🧠 **KARTLAR:** [-an/-en (eşzamanlı, aktif)] → *Partizip I: steigend* · [-ılmış (tamamlanmış, pasif)] → *Partizip II: veröffentlicht* · [-ılması gereken] → *zu + Partizip I: die zu lösenden Probleme*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya haberlerinde yasa değişikliği için sık sık *die Novelle* kelimesi geçer ve genelde Partizip yapısıyla gelir: *die vom Nationalrat beschlossene Novelle* (= Ulusal Meclis'in kabul ettiği değişiklik). Bu tür başlıkları okurken artikel → isim hilesini kullan.
 
-🎯 **MİNİ GÖREV:** Partizipialkonstruktionen konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Okuduğun bir haberi 120 kelimeyle özetle: en az üç Partizip yapısı kullan, ama hiçbiri artikel ile isim arasında beş kelimeden uzun olmasın.
 
 ---
 ## 📝 MODÜL 10 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) İsimleştir: *Wenn man die Ergebnisse vergleicht, …* / *Weil die Nachfrage gesunken ist, …*
+2. (10) *zur/zum* ile yaz: *Um Kosten zu sparen, wird das Licht automatisch ausgeschaltet.*
+3. (10) Passiv Präteritum ve Perfekt: *Man eröffnete das Museum im Jahr 2014.*
+4. (10) Modal Passiv: *Man kann den Antrag online stellen.*
+5. (10) *wird* mi *ist* mi? *Das Geschäft ___ jeden Abend um 18 Uhr geschlossen.* (süreç) / *Am Sonntag ___ das Geschäft geschlossen.* (durum)
+6. (10) Partizip yap: *die Studie, die im Mai veröffentlicht wurde* / *die Probleme, die gelöst werden müssen*
+7. (10) Yan cümleye çevir: *die in Österreich lebenden Studierenden*
+8. (20) 100–120 kelimelik kısa bir rapor yaz: “Einführung einer Vier-Tage-Woche in einem Betrieb” — en az iki isimleştirme, iki Passiv, bir Partizip yapısı; ama metin okunabilir kalsın.
+9. (10) *das Ansuchen* ve *die Kundmachung* ne demektir? Almanya'da hangi kelimeler daha yaygındır?
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) *Beim Vergleich der Ergebnisse …* / *Aufgrund der gesunkenen Nachfrage …*
+2) *Zur Einsparung von Kosten wird das Licht automatisch ausgeschaltet.*
+3) *Das Museum wurde im Jahr 2014 eröffnet.* / *Das Museum ist im Jahr 2014 eröffnet worden.*
+4) *Der Antrag kann online gestellt werden.*
+5) *wird* (süreç) / *ist* (durum)
+6) *die im Mai veröffentlichte Studie* / *die zu lösenden Probleme*
+7) *die Studierenden, die in Österreich leben*
+8) Kontrol: isimleştirme ve Passiv doğru çekimli, Partizip yapısı kısa; art arda üç Genitiv yok; yapan kişi gerekiyorsa *von* ile verilmiş.
+9) *das Ansuchen* = başvuru (Almanya: *der Antrag*); *die Kundmachung* = resmî duyuru/ilan (Almanya: *die Bekanntmachung*).
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---

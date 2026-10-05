@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-05 — C1 module 10 (Nominalstil, Passiv, Partizip)
+
+chg:
+- f: public/c1/modules.md
+  a: edit
+  n: module 10 lessons 10.1–10.3 + test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (435)
+
 ## 2026-10-05 — C1 module 9 + vocab PNG originals out of public
 
 chg:
