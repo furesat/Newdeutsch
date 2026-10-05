@@ -2,8 +2,8 @@ import { BackLink } from '@/components/ui/BackLink';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Info } from 'lucide-react';
 import { useC1, findC1Module } from '@/content/c1';
-import { Card, Skeleton, EmptyState } from '@/components/ui/primitives';
-import { C1Markdown } from '@/components/ui/C1Markdown';
+import { Skeleton, EmptyState } from '@/components/ui/primitives';
+import { RevealSection } from '@/components/ui/C1Reveal';
 import { getLang, translate, type MessageKey } from '@/i18n';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
@@ -46,9 +46,7 @@ export default function C1TestPage() {
         <span>{tt('c1.selfTest')}</span>
       </div>
 
-      <Card className="p-4">
-        <C1Markdown text={mod.testMd} />
-      </Card>
+      <RevealSection md={mod.testMd} />
     </div>
   );
 }

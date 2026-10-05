@@ -51,6 +51,12 @@ describe('splitAnswers', () => {
     expect(answer).toContain('Cevap bir');
   });
 
+  it('test başlığı "CEVAP ANAHTARI / DEĞERLENDİRME" temiz ayrılır (yarım ** kalmaz)', () => {
+    const { question, answer } = splitAnswers('1. Soru\n\n**CEVAP ANAHTARI / DEĞERLENDİRME**\n1) Cevap');
+    expect(question).toBe('1. Soru');
+    expect(answer).toBe('1) Cevap');
+  });
+
   it('cevap yoksa answer undefined', () => {
     const { question, answer } = splitAnswers('Sadece soru.');
     expect(question).toBe('Sadece soru.');

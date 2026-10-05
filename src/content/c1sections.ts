@@ -107,7 +107,7 @@ export function parseLessonSections(body: string): C1Section[] {
 
 /** Okuma/alıştırma bölümünü soru ve cevap-anahtarı olarak ikiye böler. */
 export function splitAnswers(md: string): { question: string; answer?: string } {
-  const markers = [/\*\*CEVAP ANAHTARI\*\*/i, /\*\*Cevap:\*\*/, /\bCEVAP ANAHTARI\b/];
+  const markers = [/\*\*CEVAP ANAHTARI[^*\n]*\*\*/i, /\*\*Cevap:\*\*/, /\bCEVAP ANAHTARI\b/];
   for (const re of markers) {
     const m = md.match(re);
     if (m && m.index != null) {
