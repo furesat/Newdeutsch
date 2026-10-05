@@ -902,7 +902,7 @@ export const tr = {
   "blk.speaking": "Konuşma Alıştırması",
   "blk.examples": "Örnek cümleler",
   "blk.micHint": " · mikrofona dokun, söyle, telaffuz puanı al",
-  "blk.noMic": "Telaffuz puanı için Chrome, Edge veya Android tarayıcısını kullan. Yine de hoparlör düğmesiyle model sesi dinleyebilirsin.",
+  "blk.noMic": "Bu cihazda güvenli mikrofon erişimi kullanılamıyor. Yine de hoparlör düğmesiyle model sesi dinleyebilirsin.",
   "blk.pronRecording": "Kayıt açık. Cümleyi söyle; konuşma bitince otomatik durur.",
   "blk.pronAnalyzing": "Telaffuz analiz ediliyor…",
   "blk.pronStop": "Kaydı bitir",
