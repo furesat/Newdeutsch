@@ -24,7 +24,13 @@ type IconKey =
   | 'station'
   | 'passport'
   | 'compass'
-  | 'suitcase';
+  | 'suitcase'
+  | 'frauenkirche'
+  | 'bridge'
+  | 'gondola'
+  | 'violin'
+  | 'piano'
+  | 'concertHall';
 
 type Item = { icon: IconKey; label: string; motion: Motion };
 
@@ -63,6 +69,20 @@ const SETS: Record<SectionTheme, Item[]> = {
     { icon: 'passport', label: 'Reisepass', motion: 'breathe' },
     { icon: 'compass', label: 'Kompass', motion: 'spin' },
     { icon: 'suitcase', label: 'Reisekoffer', motion: 'hop' },
+  ],
+};
+
+
+const FOOTER_SETS: Partial<Record<SectionTheme, Item[]>> = {
+  learn: [
+    { icon: 'frauenkirche', label: 'Münchner Frauenkirche', motion: 'glow' },
+    { icon: 'bridge', label: 'Heidelberger Brücke', motion: 'breathe' },
+    { icon: 'gondola', label: 'Alpengondel', motion: 'sway' },
+  ],
+  music: [
+    { icon: 'violin', label: 'Violine', motion: 'sway' },
+    { icon: 'piano', label: 'Klavier', motion: 'hop' },
+    { icon: 'concertHall', label: 'Elbphilharmonie', motion: 'glow' },
   ],
 };
 
@@ -241,12 +261,68 @@ function Art({ icon }: { icon: IconKey }) {
           <circle cx="72" cy="56" r="2.5" />
         </>
       );
+    case 'frauenkirche':
+      return (
+        <>
+          <path d="M17 55H93M27 55V25H42V55M68 55V25H83V55M42 55V34H68V55" />
+          <path d="M27 25C27 15 31 10 35 8C39 10 42 15 42 25M68 25C68 15 72 10 76 8C80 10 83 15 83 25" />
+          <path d="M51 43H59M51 49H59" opacity=".65" />
+        </>
+      );
+    case 'bridge':
+      return (
+        <>
+          <path d="M10 49H100M16 44C27 31 38 31 49 44C60 31 71 31 82 44C89 37 95 37 100 44" />
+          <path d="M20 49V39M38 49V39M56 49V39M74 49V39M92 49V39" opacity=".7" />
+          <path d="M14 31H96" opacity=".45" />
+        </>
+      );
+    case 'gondola':
+      return (
+        <>
+          <path d="M18 12L92 12M36 12L47 27M74 12L63 27" />
+          <rect x="39" y="27" width="32" height="21" rx="5" />
+          <path d="M46 34H54M57 34H65M55 48V55" opacity=".7" />
+        </>
+      );
+    case 'violin':
+      return (
+        <>
+          <path d="M61 8L52 27M52 27C43 22 35 28 39 36C42 41 48 40 51 43C54 46 53 52 59 54C68 57 74 47 69 39C66 34 60 33 56 31L65 11" />
+          <path d="M65 11L72 7M57 32L66 41M46 34L61 49" opacity=".65" />
+        </>
+      );
+    case 'piano':
+      return (
+        <>
+          <path d="M17 20H93V52H17Z" />
+          <path d="M27 20V52M37 20V52M47 20V52M57 20V52M67 20V52M77 20V52M87 20V52" opacity=".55" />
+          <path d="M32 20V37M42 20V37M62 20V37M72 20V37M82 20V37" strokeWidth="4" />
+        </>
+      );
+    case 'concertHall':
+      return (
+        <>
+          <path d="M12 55H98M18 55V31L28 27L37 31L47 25L57 31L67 23L77 29L88 26V55" />
+          <path d="M22 38H84M22 44H84M22 50H84" opacity=".55" />
+          <path d="M18 31C28 20 38 21 47 25C57 15 68 18 77 29C84 24 89 25 92 31" opacity=".7" />
+        </>
+      );
   }
 }
 
-export function SectionLandmarks({ pathname, className }: { pathname: string; className?: string }) {
+export function SectionLandmarks({
+  pathname,
+  className,
+  variant = 'header',
+}: {
+  pathname: string;
+  className?: string;
+  variant?: 'header' | 'footer';
+}) {
   const id = useId().replace(/:/g, '');
-  const items = SETS[themeFor(pathname)];
+  const theme = themeFor(pathname);
+  const items = variant === 'footer' ? (FOOTER_SETS[theme] ?? SETS[theme]) : SETS[theme];
   const [pulse, setPulse] = useState([0, 0, 0]);
 
   const trigger = (index: number) => {
@@ -262,7 +338,7 @@ export function SectionLandmarks({ pathname, className }: { pathname: string; cl
   return (
     <svg
       viewBox="0 0 330 62"
-      className={cn('section-landmarks landmark-glow w-full max-w-[360px]', className)}
+      className={cn('section-landmarks landmark-glow w-full max-w-[360px]', variant === 'footer' && 'section-landmarks-footer', className)}
       fill="none"
       strokeWidth="1.8"
       strokeLinecap="round"
