@@ -98,6 +98,8 @@ export const m03: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → mein Schwester', answer: 'meine Schwester' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Sohn', right: 'oğul' }, { left: 'die Tochter', right: 'kız evlat' }, { left: 'die Tante', right: 'teyze/hala' }, { left: 'der Onkel', right: 'dayı/amca' }, { left: 'die Eltern', right: 'ebeveynler' }] },
             { kind: 'order', promptMd: '„Bu senin ailen mi?“ — kelimeleri doğru sıraya diz.', words: ['Ist', 'das', 'deine', 'Familie?'], answer: 'Ist das deine Familie?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Kimleri tanıtıyor?', audioText: 'Das ist mein Vater und das ist meine Oma.', options: ['Babasını ve büyükannesini', 'Annesini ve dedesini', 'Erkek kardeşini ve teyzesini'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Das ist meine Mutter. Sie heißt Hatice.', statement: 'Hatice ist die Oma.', answer: false, explanation: 'Mutter = anne, Oma = büyükanne → falsch.' },
           ],
         },
         {
@@ -193,6 +195,8 @@ export const m03: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich habe ein Schwester.', answer: 'Ich habe eine Schwester' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Geschwister', right: 'kardeşler' }, { left: 'das Einzelkind', right: 'tek çocuk' }, { left: 'die Brüder', right: 'erkek kardeşler' }, { left: 'die Töchter', right: 'kız evlatlar' }, { left: 'die Söhne', right: 'oğullar' }] },
             { kind: 'order', promptMd: '„Kaç kardeşin var?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'viele', 'Geschwister', 'hast', 'du?'], answer: 'Wie viele Geschwister hast du?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Kaç erkek kardeşi var?', audioText: 'Ich habe zwei Brüder und eine Schwester.', options: ['Bir', 'İki', 'Üç'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Ich habe keine Geschwister. Ich bin Einzelkind.', statement: 'Die Person hat einen Bruder.', answer: false, explanation: 'keine Geschwister = hiç kardeşi yok → falsch.' },
           ],
         },
         {
@@ -283,6 +287,8 @@ export const m03: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Onu seviyoruz." (erkek)', answer: 'Wir lieben ihn' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'nett', right: 'kibar' }, { left: 'lustig', right: 'komik' }, { left: 'ruhig', right: 'sakin' }, { left: 'jung', right: 'genç' }, { left: 'alt', right: 'yaşlı' }] },
             { kind: 'order', promptMd: '„Fotoğraftaki kim?“ — kelimeleri doğru sıraya diz.', words: ['Wer', 'ist', 'das', 'auf', 'dem', 'Foto?'], answer: 'Wer ist das auf dem Foto?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Dedesi nasıl biri?', audioText: 'Mein Opa ist alt, aber sehr lustig.', options: ['Genç ve sakin', 'Uzun ve kibar', 'Yaşlı ve komik'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Jonas ist groß und sehr ruhig.', statement: 'Jonas ist klein.', answer: false, explanation: 'groß = uzun → falsch.' },
           ],
         },
         {

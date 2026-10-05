@@ -81,6 +81,8 @@ export const m11: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Gözlerle görürüz."', answer: 'Mit den Augen sehen wir' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'das Auge', right: 'göz' }, { left: 'das Ohr', right: 'kulak' }, { left: 'die Nase', right: 'burun' }, { left: 'das Bein', right: 'bacak' }, { left: 'der Rücken', right: 'sırt' }] },
             { kind: 'order', promptMd: '„Ne oldu?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'ist', 'los?'], answer: 'Was ist los?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Neresi ağrıyor?', audioText: 'Mein Rücken und mein Bein tun weh.', options: ['Sırtı ve bacağı', 'Başı ve boğazı', 'Kolu ve eli'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Ich habe Kopfschmerzen, aber kein Fieber.', statement: 'Die Person hat Fieber.', answer: false, explanation: 'kein Fieber = ateşi yok → falsch.' },
           ],
         },
         {
@@ -178,6 +180,8 @@ export const m11: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Meine Beine tut weh.', answer: 'Meine Beine tun weh' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Husten', right: 'öksürük' }, { left: 'der Schnupfen', right: 'nezle' }, { left: 'die Erkältung', right: 'soğuk algınlığı' }, { left: 'die Tablette', right: 'hap' }, { left: 'müde', right: 'yorgun' }] },
             { kind: 'order', promptMd: '„Hap aldın mı?“ — kelimeleri doğru sıraya diz.', words: ['Hast', 'du', 'Tabletten', 'genommen?'], answer: 'Hast du Tabletten genommen?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Hangisi onda yok?', audioText: 'Ich habe Husten und Schnupfen, aber ich bin nicht müde.', options: ['Öksürük', 'Yorgunluk', 'Nezle'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Ich habe die Grippe. Ich bleibe heute zu Hause.', statement: 'Die Person geht heute arbeiten.', answer: false, explanation: 'zu Hause bleiben = evde kalmak → falsch.' },
           ],
         },
         {
@@ -276,6 +280,8 @@ export const m11: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"İlacı eczaneden alıyorum."', answer: 'Ich hole das Medikament in der Apotheke' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Termin', right: 'randevu' }, { left: 'das Rezept', right: 'reçete' }, { left: 'das Medikament', right: 'ilaç' }, { left: 'die Praxis', right: 'muayenehane' }, { left: 'Gute Besserung', right: 'geçmiş olsun' }] },
             { kind: 'order', promptMd: '„Bugün saat 15\'te gelebilir misiniz?“ — kelimeleri doğru sıraya diz.', words: ['Können', 'Sie', 'heute', 'um', '15', 'Uhr', 'kommen?'], answer: 'Können Sie heute um 15 Uhr kommen?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Randevu ne zaman?', audioText: 'Ihr Termin ist am Montag um neun Uhr.', options: ['Pazartesi saat 19', 'Salı saat 9', 'Pazartesi saat 9'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Die Ärztin schreibt ein Rezept für Tabletten.', statement: 'Die Person bekommt ein Rezept.', answer: true, explanation: 'Rezept = reçete, doktor reçete yazıyor → richtig.' },
           ],
         },
         {

@@ -197,6 +197,7 @@ function MCItem({ item, onDone }: { item: Extract<Exercise, { kind: 'mc' }>; onD
     >
       {(submitted) => (
         <div className="space-y-2">
+          {item.audioText && <AudioPrompt text={item.audioText} />}
           <MarkdownLite text={item.promptMd} className="text-[15px] font-medium" />
           <div className="grid gap-2">
             {item.options.map((opt, i) => {

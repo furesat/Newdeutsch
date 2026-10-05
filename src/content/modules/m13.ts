@@ -81,6 +81,8 @@ export const m13: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich habe gemacht ein Foto.', answer: 'Ich habe ein Foto gemacht' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Koffer', right: 'bavul' }, { left: 'der Urlaub', right: 'tatil' }, { left: 'besuchen', right: 'ziyaret etmek' }, { left: 'buchen', right: 'rezervasyon yapmak' }, { left: 'packen', right: 'bavul hazırlamak' }] },
             { kind: 'order', promptMd: '„Tatilde ne yaptın?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'hast', 'du', 'im', 'Urlaub', 'gemacht?'], answer: 'Was hast du im Urlaub gemacht?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Ne yapmışlar?', audioText: 'Wir haben ein Hotel in Salzburg gebucht.', options: ['Otel rezervasyonu yapmışlar', 'Bavul hazırlamışlar', 'Müze ziyaret etmişler'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Ich habe im Urlaub viele Fotos gemacht.', statement: 'Die Person hat keine Fotos gemacht.', answer: false, explanation: 'viele Fotos = çok fotoğraf → falsch.' },
           ],
         },
         {
@@ -180,6 +182,8 @@ export const m13: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich habe nach Wien gefahren.', answer: 'Ich bin nach Wien gefahren' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'fliegen', right: 'uçmak' }, { left: 'bleiben', right: 'kalmak' }, { left: 'ankommen', right: 'varmak' }, { left: 'abfahren', right: 'hareket etmek' }, { left: 'zurückkommen', right: 'geri dönmek' }] },
             { kind: 'order', promptMd: '„Ne zaman vardın?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'bist', 'du', 'angekommen?'], answer: 'Wann bist du angekommen?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Nasıl geri dönmüş?', audioText: 'Ich bin nach Wien geflogen und mit dem Zug zurückgekommen.', options: ['Uçakla', 'Trenle', 'Arabayla'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Wir sind am Freitag angekommen und drei Tage geblieben.', statement: 'Sie sind eine Woche geblieben.', answer: false, explanation: 'drei Tage = üç gün → falsch.' },
           ],
         },
         {
@@ -276,6 +280,8 @@ export const m13: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Cuma 14’te bana uyar."', answer: 'Freitag um 14 Uhr passt mir' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'pünktlich', right: 'dakik' }, { left: 'absagen', right: 'iptal etmek' }, { left: 'verschieben', right: 'ertelemek' }, { left: 'gestern', right: 'dün' }, { left: 'morgen', right: 'yarın' }] },
             { kind: 'order', promptMd: '„Size ne zaman uyar?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'passt', 'es', 'Ihnen?'], answer: 'Wann passt es Ihnen?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Ne istiyor?', audioText: 'Können wir den Termin auf Donnerstag verschieben?', options: ['Randevuyu iptal etmek', 'Cuma için yeni randevu', 'Randevuyu perşembeye ertelemek'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Ich muss den Termin leider absagen.', statement: 'Die Person kommt zum Termin.', answer: false, explanation: 'absagen = iptal etmek → falsch.' },
           ],
         },
         {

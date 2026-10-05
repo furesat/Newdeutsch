@@ -82,6 +82,8 @@ export const m09: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Seyahat etmeyi çok severim."', answer: 'Ich reise sehr gern' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'schwimmen', right: 'yüzmek' }, { left: 'tanzen', right: 'dans etmek' }, { left: 'malen', right: 'resim yapmak' }, { left: 'reisen', right: 'seyahat etmek' }, { left: 'lesen', right: 'okumak' }] },
             { kind: 'order', promptMd: '„Boş zamanında ne yapmayı seversin?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'machst', 'du', 'gern', 'in', 'der', 'Freizeit?'], answer: 'Was machst du gern in der Freizeit?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Neyi sevmiyor?', audioText: 'Ich tanze gern, aber ich schwimme nicht gern.', options: ['Yüzmeyi', 'Dans etmeyi', 'Okumayı'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Gülben macht gern Videos und reist sehr gern.', statement: 'Gülben reist nicht gern.', answer: false, explanation: 'reist sehr gern = seyahat etmeyi çok sever → falsch.' },
           ],
         },
         {
@@ -178,6 +180,8 @@ export const m09: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Hafta sonu sık sık yemek yaparım."', answer: 'Am Wochenende koche ich oft' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'einmal pro Woche', right: 'haftada bir kez' }, { left: 'am Wochenende', right: 'hafta sonu' }, { left: 'normalerweise', right: 'genelde' }, { left: 'manchmal', right: 'bazen' }, { left: 'nie', right: 'asla' }] },
             { kind: 'order', promptMd: '„Ne sıklıkla spor yapıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'oft', 'machst', 'du', 'Sport?'], answer: 'Wie oft machst du Sport?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Ne sıklıkla yüzüyor?', audioText: 'Ich gehe zweimal pro Woche schwimmen.', options: ['Haftada bir kez', 'Haftada iki kez', 'Her gün'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Am Wochenende schlafe ich normalerweise lange.', statement: 'Am Wochenende steht die Person normalerweise früh auf.', answer: false, explanation: 'lange schlafen = geç saate kadar uyumak → falsch.' },
           ],
         },
         {
@@ -276,6 +280,8 @@ export const m09: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Ne zaman buluşalım?"', answer: 'Wann treffen wir uns', alts: ['Wann treffen wir uns?'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'Lust haben', right: 'canı istemek' }, { left: 'Zeit haben', right: 'vakti olmak' }, { left: 'zusammen', right: 'birlikte' }, { left: 'vielleicht', right: 'belki' }, { left: 'treffen', right: 'buluşmak' }] },
             { kind: 'order', promptMd: '„Ne zaman buluşuyoruz?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'treffen', 'wir', 'uns?'], answer: 'Wann treffen wir uns?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Sinema hangi gün?', audioText: 'Hast du am Freitag Zeit? Wir gehen ins Kino.', options: ['Cumartesi', 'Perşembe', 'Cuma'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Ich habe leider keine Zeit, ich muss arbeiten.', statement: 'Die Person kommt mit ins Kino.', answer: false, explanation: 'keine Zeit = vakti yok → falsch.' },
           ],
         },
         {

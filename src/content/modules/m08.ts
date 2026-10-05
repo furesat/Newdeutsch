@@ -78,6 +78,8 @@ export const m08: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Park yakında."', answer: 'Der Park ist in der Nähe', alts: ['Der Park ist in der Naehe'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Apotheke', right: 'eczane' }, { left: 'das Krankenhaus', right: 'hastane' }, { left: 'die Post', right: 'postane' }, { left: 'der Bahnhof', right: 'tren garı' }, { left: 'das Kino', right: 'sinema' }] },
             { kind: 'order', promptMd: '„Burada eczane var mı?“ — kelimeleri doğru sıraya diz.', words: ['Gibt', 'es', 'hier', 'eine', 'Apotheke?'], answer: 'Gibt es hier eine Apotheke?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Eczane nerede?', audioText: 'Die Apotheke ist gleich neben der Post.', options: ['Postanenin yanında', 'Bankanın yanında', 'Garın yanında'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Es gibt hier keine Bank, aber eine Post.', statement: 'Es gibt hier eine Bank.', answer: false, explanation: 'keine Bank = banka yok → falsch.' },
           ],
         },
         {
@@ -177,6 +179,8 @@ export const m08: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich fahre mit Fuß.', answer: 'Ich gehe zu Fuß', alts: ['Ich gehe zu Fuss'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Straßenbahn', right: 'tramvay' }, { left: 'die U-Bahn', right: 'metro' }, { left: 'die Haltestelle', right: 'durak' }, { left: 'das Fahrrad', right: 'bisiklet' }, { left: 'umsteigen', right: 'aktarma yapmak' }] },
             { kind: 'order', promptMd: '„Üniversiteye nasıl gidiyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'kommst', 'du', 'zur', 'Uni?'], answer: 'Wie kommst du zur Uni?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Neye aktarma yapıyor?', audioText: 'Ich fahre mit der Straßenbahn und steige dann in die U-Bahn um.', options: ['Otobüse', 'Metroya', 'Trene'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Ich gehe zu Fuß zur Arbeit. Das dauert zehn Minuten.', statement: 'Die Person fährt mit dem Bus.', answer: false, explanation: 'zu Fuß = yürüyerek → falsch.' },
           ],
         },
         {
@@ -274,6 +278,8 @@ export const m08: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Eczane marketin karşısında."', answer: 'Die Apotheke ist gegenüber dem Supermarkt', alts: ['Die Apotheke ist gegenueber dem Supermarkt'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'geradeaus', right: 'düz' }, { left: 'die Ecke', right: 'köşe' }, { left: 'die Kreuzung', right: 'kavşak' }, { left: 'die Ampel', right: 'trafik ışığı' }, { left: 'gegenüber', right: 'karşısında' }] },
             { kind: 'order', promptMd: '„Tren garına nasıl giderim?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'komme', 'ich', 'zum', 'Bahnhof?'], answer: 'Wie komme ich zum Bahnhof?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Yol tarifi ne?', audioText: 'Gehen Sie geradeaus und dann links.', options: ['Düz git, sonra sağa', 'Sağa dön, sonra düz git', 'Düz git, sonra sola'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Die Bank ist an der Ecke, gegenüber vom Park.', statement: 'Die Bank ist neben dem Park.', answer: false, explanation: 'gegenüber = karşısında, neben = yanında → falsch.' },
           ],
         },
         {

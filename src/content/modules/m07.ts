@@ -78,6 +78,8 @@ export const m07: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Bahçe yok."', answer: 'Es gibt keinen Garten' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Küche', right: 'mutfak' }, { left: 'das Schlafzimmer', right: 'yatak odası' }, { left: 'das Wohnzimmer', right: 'oturma odası' }, { left: 'der Garten', right: 'bahçe' }, { left: 'das Bad', right: 'banyo' }] },
             { kind: 'order', promptMd: '„Yeni dairen nasıl?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'deine', 'neue', 'Wohnung?'], answer: 'Wie ist deine neue Wohnung?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Dairede kaç oda var?', audioText: 'Die Wohnung hat drei Zimmer, eine Küche und einen Balkon.', options: ['Üç', 'İki', 'Dört'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Wir haben keinen Garten, aber einen Balkon.', statement: 'Es gibt einen Garten.', answer: false, explanation: 'keinen Garten = bahçe yok → falsch.' },
           ],
         },
         {
@@ -175,6 +177,8 @@ export const m07: Module = {
             { kind: 'fill', promptMd: 'Artikel: ___ Tisch, ___ Bett, ___ Lampe.', blanks: [{ answer: 'der' }, { answer: 'das' }, { answer: 'die' }] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Stuhl', right: 'sandalye' }, { left: 'das Bett', right: 'yatak' }, { left: 'der Schrank', right: 'dolap' }, { left: 'das Regal', right: 'raf' }, { left: 'der Kühlschrank', right: 'buzdolabı' }] },
             { kind: 'order', promptMd: '„Buzdolabı nerede?“ — kelimeleri doğru sıraya diz.', words: ['Wo', 'ist', 'der', 'Kühlschrank?'], answer: 'Wo ist der Kühlschrank?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Yatak nerede?', audioText: 'Das Bett steht neben dem Fenster.', options: ['Kapının yanında', 'Pencerenin yanında', 'Kanepenin yanında'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Der Fernseher ist im Wohnzimmer.', statement: 'Der Fernseher ist in der Küche.', answer: false, explanation: 'Wohnzimmer = oturma odası → falsch.' },
           ],
         },
         {
@@ -273,6 +277,8 @@ export const m07: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Daireyi ne zaman görebilirim?"', answer: 'Wann kann ich die Wohnung sehen', alts: ['Wann kann ich die Wohnung sehen?'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Miete', right: 'kira' }, { left: 'die Kaution', right: 'depozito' }, { left: 'die Anzeige', right: 'ilan' }, { left: 'möbliert', right: 'mobilyalı' }, { left: 'die Lage', right: 'konum' }] },
             { kind: 'order', promptMd: '„Kira ne kadar?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'hoch', 'ist', 'die', 'Miete?'], answer: 'Wie hoch ist die Miete?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Kira ne kadar?', audioText: 'Die Miete ist 800 Euro pro Monat, und die Wohnung ist möbliert.', options: ['Aylık 750 €', 'Aylık 900 €', 'Aylık 800 €'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Die Wohnung ist zentral, aber nicht ruhig.', statement: 'Die Wohnung ist sehr ruhig.', answer: false, explanation: 'nicht ruhig = sakin değil → falsch.' },
           ],
         },
         {

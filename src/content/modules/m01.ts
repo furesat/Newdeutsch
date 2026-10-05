@@ -127,6 +127,8 @@ export const m01: Module = {
             { kind: 'tf', textDe: 'Es ist 8 Uhr. Lena sagt „Guten Morgen".', statement: 'Es ist Abend.', answer: false, explanation: 'Saat 8, sabah → falsch.' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'Guten Morgen', right: 'günaydın' }, { left: 'Gute Nacht', right: 'iyi geceler' }, { left: 'Tschüss', right: 'hoşça kal' }, { left: 'Bis morgen', right: 'yarın görüşürüz' }, { left: 'Entschuldigung', right: 'affedersiniz' }] },
             { kind: 'order', promptMd: '„Nasılsınız? (resmî)“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'geht', 'es', 'Ihnen?'], answer: 'Wie geht es Ihnen?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Günün hangi saatinde selamlaşıyorlar?', audioText: 'Guten Abend, Frau Yılmaz!', options: ['Akşam', 'Sabah', 'Gece yatarken'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Mert sagt: „Tschüss, bis morgen!“', statement: 'Mert sieht die Person morgen wieder.', answer: true, explanation: 'bis morgen = yarın görüşürüz → richtig.' },
           ],
         },
         {
@@ -240,6 +242,8 @@ export const m01: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Wie heißt Sie? (resmî kastediliyor)', answer: 'Wie heißen Sie', alts: ['Wie heißen Sie?'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Vorname', right: 'ad' }, { left: 'der Nachname', right: 'soyad' }, { left: 'Freut mich', right: 'memnun oldum' }, { left: 'buchstabieren', right: 'hecelemek' }, { left: 'heißen', right: 'adı … olmak' }] },
             { kind: 'order', promptMd: '„Adın ne?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'dein', 'Name?'], answer: 'Wie ist dein Name?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Konuşan kişinin adı ne?', audioText: 'Hallo! Ich heiße Aylin. Und wie heißt du?', options: ['Gülben', 'Aylin', 'Jonas'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Ich bin Jonas. Das ist meine Freundin Aylin.', statement: 'Aylin ist die Freundin von Jonas.', answer: true, explanation: 'meine Freundin Aylin = (kız) arkadaşım Aylin → richtig.' },
           ],
         },
         {
@@ -343,6 +347,8 @@ export const m01: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich komme aus Türkei.', answer: 'Ich komme aus der Türkei', alts: ['Ich komme aus der Tuerkei'] },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'Österreich', right: 'Avusturya' }, { left: 'die Türkei', right: 'Türkiye' }, { left: 'die Schweiz', right: 'İsviçre' }, { left: 'Türkisch', right: 'Türkçe' }, { left: 'Englisch', right: 'İngilizce' }] },
             { kind: 'order', promptMd: '„Hangi dilleri konuşuyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Welche', 'Sprachen', 'sprichst', 'du?'], answer: 'Welche Sprachen sprichst du?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Kişi şu an nerede oturuyor?', audioText: 'Ich komme aus Österreich, aber ich wohne in Berlin.', options: ['Avusturya', 'İzmir', 'Berlin'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Gülben kommt aus der Türkei. Sie spricht Türkisch und ein bisschen Deutsch.', statement: 'Gülben spricht sehr gut Deutsch.', answer: false, explanation: 'ein bisschen = biraz → falsch.' },
           ],
         },
         {

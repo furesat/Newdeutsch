@@ -88,6 +88,8 @@ export const m04: Module = {
             { kind: 'mc', promptMd: '"halb vier" saat kaçtır?', options: ['4:30', '3:30', '4:00'], correctIndex: 1, explanation: 'halb + sonraki saat → 3:30.' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Minute', right: 'dakika' }, { left: 'die Stunde', right: 'saat (süre)' }, { left: 'Viertel', right: 'çeyrek' }, { left: 'halb', right: 'yarım' }, { left: 'Wie spät ist es?', right: 'saat kaç?' }] },
             { kind: 'order', promptMd: '„Film ne zaman başlıyor?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'beginnt', 'der', 'Film?'], answer: 'Wann beginnt der Film?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Saat kaç?', audioText: 'Es ist Viertel nach acht.', options: ['8:15', '7:45', '8:30'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Der Film beginnt um halb sieben.', statement: 'Der Film beginnt um 6:30.', answer: true, explanation: 'halb sieben = yediye yarım var = 6:30 → richtig.' },
           ],
         },
         {
@@ -187,6 +189,8 @@ export const m04: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich stehe um 7 Uhr.', answer: 'Ich stehe um 7 Uhr auf' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'aufstehen', right: 'kalkmak' }, { left: 'einkaufen', right: 'alışveriş yapmak' }, { left: 'anrufen', right: 'telefon etmek' }, { left: 'fernsehen', right: 'TV izlemek' }, { left: 'aufräumen', right: 'toparlamak' }] },
             { kind: 'order', promptMd: '„Sabah ne zaman kalkıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'stehst', 'du', 'am', 'Morgen', 'auf?'], answer: 'Wann stehst du am Morgen auf?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Akşam ne yapıyor?', audioText: 'Am Abend rufe ich meine Mutter an.', options: ['Alışveriş yapıyor', 'Annesine telefon ediyor', 'Televizyon izliyor'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Ich stehe um sieben auf und frühstücke um halb acht.', statement: 'Die Person steht um acht auf.', answer: false, explanation: 'um sieben = saat yedide → falsch.' },
           ],
         },
         {
@@ -279,6 +283,8 @@ export const m04: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Öğleden sonra bazen video çekerim."', answer: 'Am Nachmittag mache ich manchmal Videos' },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'immer', right: 'her zaman' }, { left: 'oft', right: 'sık sık' }, { left: 'manchmal', right: 'bazen' }, { left: 'selten', right: 'nadiren' }, { left: 'nie', right: 'asla' }] },
             { kind: 'order', promptMd: '„Ne zaman spor yapıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'machst', 'du', 'Sport?'], answer: 'Wann machst du Sport?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Akşam kahve içiyor mu?', audioText: 'Am Abend trinke ich nie Kaffee.', options: ['Bazen içiyor', 'Her zaman içiyor', 'Asla içmiyor'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Am Nachmittag mache ich oft Sport.', statement: 'Die Person macht selten Sport.', answer: false, explanation: 'oft = sık sık, selten = nadiren → falsch.' },
           ],
         },
         {
