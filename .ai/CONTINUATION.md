@@ -1,23 +1,23 @@
 st: stable
 phase: done
-pr: "#88 Animate Berlin, Wien and Zermatt landmarks"
-last: "Home footer DACH icons are interactive: Berlin light pulse, Wien wheel spin, Zermatt snowfall; all reuse the existing pink/lavender/blue palette."
+last: "Section-specific animated neon icon strips added under main page headers; home keeps its existing Berlin/Wien/Zermatt footer interactions."
 chg:
-- f: src/components/ui/Landmarks.tsx
+- f: src/components/ui/SectionLandmarks.tsx
+  a: add
+  n: "7 route themes, 3 interactive line-art icons each, same pink/lavender/blue palette; tap/click/keyboard micro-animations"
+- f: src/components/Layout.tsx
   a: edit
-  n: "DachSkyline gets optional interactive mode with touch/click + keyboard activation; standalone Landmark remains unchanged"
-- f: src/features/native/NativeHome.tsx
+  n: "PageHeader automatically shows the matching icon strip under the title for curriculum, review, speaking, music, exam, vocabulary, dictionary, grammar, profile, more and other PageHeader screens"
+- f: src/pages/Settings.tsx, src/pages/C1Curriculum.tsx, src/pages/C1Reference.tsx
   a: edit
-  n: "interactive mode enabled only for the home footer skyline"
+  n: "custom headers also receive matching strips"
 - f: src/index.css
   a: edit
-  n: "micro-animations + reduced-motion handling; existing draw-in excludes hitboxes/effect paths"
+  n: "glow/spin/sway/hop/slide/breathe/float/tilt animations + reduced-motion support"
 vfy:
-- c: "PR #88 diff review"
+- c: "GitHub diff / route mapping review"
   r: pass
-- c: "Vercel preview for code head 7f46c41a08964ffac5897cc69ca6f6216a4dba49"
-  r: skip — pending when checked
 - c: "npm test / npm run lint / npm run build"
-  r: skip — repository not available in a local runtime through the GitHub connector
-next: ["USER: review PR #88; merge only on explicit instruction"]
-avoid: ["production merge only on explicit user instruction", "keep classic/onboarding skyline non-interactive unless requested"]
+  r: skip — GitHub connector has no local checkout runtime
+next: ["review preview and merge PR only on explicit user instruction"]
+avoid: ["production merge only on explicit user instruction", "do not add strips inside distraction-sensitive active lesson/exam step headers unless requested"]
