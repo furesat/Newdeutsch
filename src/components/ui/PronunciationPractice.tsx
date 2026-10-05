@@ -40,20 +40,12 @@ export function usePronunciationPractice(text: string): PronunciationPracticeSta
   const [azureError, setAzureError] = useState(false);
   const stopRecRef = useRef<(() => void) | null>(null);
   const azureRecRef = useRef<PronunciationRecording | null>(null);
-  const azureTimerRef = useRef<number | null>(null);
-
   const supported = Boolean(target) && (recognitionSupported() || azurePronunciationSupported());
-
-  function clearAzureTimer() {
-    if (azureTimerRef.current !== null) window.clearTimeout(azureTimerRef.current);
-    azureTimerRef.current = null;
-  }
 
   async function finishAzureRecording() {
     const active = azureRecRef.current;
     if (!active) return;
     azureRecRef.current = null;
-    clearAzureTimer();
     setListening(false);
     setAnalyzing(true);
     try {
@@ -79,7 +71,6 @@ export function usePronunciationPractice(text: string): PronunciationPracticeSta
     return () => {
       stopRecRef.current?.();
       stopRecRef.current = null;
-      clearAzureTimer();
       const active = azureRecRef.current;
       azureRecRef.current = null;
       if (active) void active.stop().catch(() => {});
@@ -100,10 +91,12 @@ export function usePronunciationPractice(text: string): PronunciationPracticeSta
 
     if (azurePronunciationSupported()) {
       try {
-        const recording = await startPronunciationRecording();
+        const recording = await startPronunciationRecording({
+          maxMs: 8_000,
+          onAutoStop: () => void finishAzureRecording(),
+        });
         azureRecRef.current = recording;
         setListening(true);
-        azureTimerRef.current = window.setTimeout(() => void finishAzureRecording(), 7000);
         return;
       } catch {
         setAzureError(true);
