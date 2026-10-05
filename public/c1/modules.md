@@ -1753,49 +1753,57 @@ C1 metin okurun elinden tutar. Bağlaçlar sadece süs değil, düşünce yönle
 - Sonuç kalıbını girişte kullanmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Im Folgenden wird gezeigt, dass ...
+> – Kannst du dir meinen Absatz anschauen? Irgendwie wirkt er abgehackt. = Paragrafıma bakabilir misin? Bir şekilde kopuk duruyor.
+> – Klar. Du reihst nur Sätze aneinander. Es fehlen Signale für den Leser. = Tabii. Sadece cümleleri art arda diziyorsun. Okur için işaretler eksik.
+> – Was für Signale? = Ne tür işaretler?
+> – Am Anfang zum Beispiel „Im Folgenden …“, für den zweiten Punkt „Darüber hinaus …“ und am Ende „Abschließend lässt sich festhalten, dass …“. = Örneğin başta “Bundan sonra …”, ikinci nokta için “Bunun ötesinde …” ve sonda “Sonuç olarak şunu tespit edebiliriz …”.
+> – Und wenn ich eine andere Position zeige? = Peki başka bir pozisyon gösterirsem?
+> – Dann „Im Gegensatz dazu …“. Aber Achtung: Nach diesen Ausdrücken steht das Verb direkt dahinter. = O zaman “Buna karşılık …”. Ama dikkat: Bu ifadelerden sonra fiil hemen arkasından gelir.
 
 📖 **OKUMA METNİ**
-> *Yapı Kurucu Redemittel ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Önce bağlaçsız, sonra bağlaçlı aynı paragraf:*
+
+> *(ohne Signale) Viele Städte führen Leihfahrräder ein. Sie sind günstig. Die Wartung ist teuer. Manche Städte haben die Systeme wieder abgeschafft.*
+>
+> *(mit Signalen) Im Folgenden geht es um Leihfahrräder, die viele Städte inzwischen anbieten. Für Nutzerinnen und Nutzer sind sie vor allem günstig. Darüber hinaus entlasten sie den öffentlichen Verkehr zu Stoßzeiten. Im Gegensatz dazu stehen die hohen Wartungskosten, die einige Städte dazu bewogen haben, ihre Systeme wieder abzuschaffen. Abschließend lässt sich festhalten, dass Leihfahrräder nur mit solider Finanzierung langfristig funktionieren.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. İkinci versiyonda kaç tane yapı kurucu ifade var? Hangileri? → ______
+2. *Im Gegensatz dazu* hangi iki fikri karşılaştırıyor? → ______
+3. Hangi cümle tamamen yeni bir bilgi ekliyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Dört: *Im Folgenden, Darüber hinaus, Im Gegensatz dazu, Abschließend*.
+2) Kullanıcı için avantajlar ↔ şehirler için yüksek bakım maliyeti.
+3) *Darüber hinaus entlasten sie den öffentlichen Verkehr zu Stoßzeiten.*
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: im Folgenden
-2. Cümleyi Türkçeye çevir: *Im Folgenden wird gezeigt, dass ...*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Fiil sırasını düzelt: *Darüber hinaus die Finanzierung spielt eine Rolle.*
+2. Paragrafa giriş cümlesi yaz: *Im Folgenden …* (konu: dört günlük çalışma haftası).
+3. İki cümleyi *darüber hinaus* ile bağla: *Homeoffice spart Zeit. Es senkt die Bürokosten.*
+4. İki pozisyonu *im Gegensatz dazu* ile karşılaştır: şehirde araba / köyde araba.
+5. Sonuç cümlesi yaz: *Abschließend lässt sich festhalten, dass …*
+6. Bu sırayı düzelt: *Abschließend möchte ich zuerst sagen, worum es geht.*
+7. *Außerdem* tekrarını gider: *Außerdem ist es billig. Außerdem ist es schnell. Außerdem ist es bequem.*
+8. Bir ara geçiş ifadesi yaz (bir sonraki noktaya geçiş).
 
 **CEVAP ANAHTARI**
-1) aşağıda / bundan sonra
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Darüber hinaus spielt die Finanzierung eine Rolle.*
+2) *Im Folgenden wird erläutert, welche Vor- und Nachteile eine Vier-Tage-Woche hat.*
+3) *Homeoffice spart Zeit. Darüber hinaus senkt es die Bürokosten.*
+4) *In der Stadt ist ein Auto oft verzichtbar. Im Gegensatz dazu sind viele Menschen auf dem Land darauf angewiesen.*
+5) *Abschließend lässt sich festhalten, dass … (pozisyonu yeni argüman eklemeden toparla).*
+6) *Abschließend* sona aittir; giriş için *Im Folgenden* veya *Zunächst* kullan.
+7) *Es ist billig und schnell. Darüber hinaus ist es bequem.* (veya *zudem*, *ferner*)
+8) *Damit komme ich zum nächsten Punkt.* / *Ein weiterer Aspekt ist …*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Yapı Kurucu Redemittel neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: “Leihfahrräder in meiner Stadt – sinnvoll oder nicht?” *Im Folgenden – Darüber hinaus – Im Gegensatz dazu – Abschließend* sırasıyla dört işareti duyulur şekilde kullan.
 
-🧠 **KARTLAR:** [aşağıda / bundan sonra] → *im Folgenden* · [bunun ötesinde] → *darüber hinaus* · [buna karşılık] → *im Gegensatz dazu*
+🧠 **KARTLAR:** [bundan sonra] → *im Folgenden* · [bunun ötesinde] → *darüber hinaus* · [buna karşılık] → *im Gegensatz dazu*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki üniversite ve resmî metinlerde *zudem, ferner, darüber hinaus* gibi bağlaçlar sık görülür; gündelik konuşmada ise *außerdem* ve *und dann* daha doğaldır. Sınav metninde aynı bağlacı üst üste kullanmamak önemlidir.
 
-🎯 **MİNİ GÖREV:** Yapı Kurucu Redemittel konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** “Sollten Museen einmal pro Monat gratis sein?” konusunda 6 cümlelik bir paragraf yaz; en az dört farklı yapı kurucu ifade kullan ve altını çiz.
 
 ---
 ## 📗 Lektion 8.2 — Sebep, Sonuç, Amaç ve Koşul
@@ -1817,49 +1825,55 @@ Bağlaç sistemi C1’de neden-sonuç zincirini görünür yapar: *Aufgrund ... 
 - Koşul cümlesinde fiil sırasını bozmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Aufgrund der hohen Kosten ...
+> – Warum sind die Mieten in Wien eigentlich so gestiegen? = Viyana'da kiralar aslında neden bu kadar arttı?
+> – Aufgrund der hohen Nachfrage. Viele Menschen ziehen in die Stadt. = Yüksek talep nedeniyle. Birçok insan şehre taşınıyor.
+> – Und infolgedessen finden Familien kaum noch etwas Leistbares? = Ve bunun sonucunda aileler neredeyse uygun fiyatlı bir şey bulamıyor mu?
+> – Genau. Die Stadt baut deshalb Gemeindewohnungen, damit auch Menschen mit kleinem Einkommen in der Stadt wohnen können. = Aynen. Şehir bu yüzden belediye konutları inşa ediyor, böylece düşük gelirliler de şehirde yaşayabilsin.
+> – Funktioniert das? = İşe yarıyor mu?
+> – Vorausgesetzt, dass genug gebaut wird, ja. = Yeterince inşa edilmesi şartıyla, evet.
 
 📖 **OKUMA METNİ**
-> *Sebep, Sonuç, Amaç ve Koşul ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Bir neden-sonuç zinciri:*
+
+> *Aufgrund der steigenden Energiepreise haben viele Haushalte im vergangenen Winter weniger geheizt. Infolgedessen ist der Gasverbrauch deutlich zurückgegangen. Damit diese Entwicklung nicht auf Kosten der Gesundheit geht, fordern Fachleute gezielte Unterstützung für einkommensschwache Haushalte. Vorausgesetzt, dass diese Hilfe schnell ankommt, könnte der Staat Energie sparen und zugleich soziale Härten abfedern.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Neden (Ursache) hangisi, sonuç (Folge) hangisi? → ______
+2. *damit* cümlesi neyi ifade ediyor? → ______
+3. Son cümledeki koşul nedir? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Neden: artan enerji fiyatları. Sonuç: daha az ısınma → gaz tüketiminin düşmesi.
+2) Amacı: gelişmenin sağlık pahasına olmaması.
+3) Yardımın hızlı ulaşması.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: aufgrund + Gen.
-2. Cümleyi Türkçeye çevir: *Aufgrund der hohen Kosten ...*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. *weil* yerine *aufgrund + Genitiv* kullan: *Weil das Wetter schlecht war, fiel das Konzert aus.*
+2. *infolgedessen* ile sonuç cümlesi kur: *Die Mieten steigen.* → ?
+3. Amaç mı sonuç mu? *Ich lerne viel, damit ich die Prüfung bestehe.* / *Ich habe viel gelernt, sodass ich die Prüfung bestanden habe.*
+4. *damit* ile birleştir: *Die Stadt baut Radwege. Mehr Menschen fahren mit dem Rad.*
+5. *vorausgesetzt, dass* ile koşul cümlesi kur (konu: Homeoffice).
+6. Fiil sırasını düzelt: *Infolgedessen die Preise steigen.*
+7. *um … zu* ve *damit* farkı: hangisi doğru? *Ich spare Geld, damit ich ein Auto kaufe.* / *Ich spare Geld, um ein Auto zu kaufen.*
+8. Dört halkalı bir zincir yaz: neden → sonuç → amaç → koşul.
 
 **CEVAP ANAHTARI**
-1) nedeniyle
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Aufgrund des schlechten Wetters fiel das Konzert aus.*
+2) *Infolgedessen können sich viele Familien keine Wohnung im Zentrum mehr leisten.*
+3) Birincisi amaç (*damit*), ikincisi sonuç (*sodass*).
+4) *Die Stadt baut Radwege, damit mehr Menschen mit dem Rad fahren.*
+5) *Homeoffice ist sinnvoll, vorausgesetzt, dass die technische Ausstattung stimmt.*
+6) *Infolgedessen steigen die Preise.*
+7) Özne aynıysa *um … zu* daha doğaldır: *Ich spare Geld, um ein Auto zu kaufen.* (*damit* de dilbilgisel olarak mümkün ama hantal.)
+8) Örnek: *Aufgrund des Personalmangels … Infolgedessen … Damit … Vorausgesetzt, dass …*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Sebep, Sonuç, Amaç ve Koşul neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir sorunu zincir hâlinde anlat (örnek: toplu taşımada gecikmeler): *Aufgrund … – Infolgedessen … – Damit … – Vorausgesetzt, dass …*
 
-🧠 **KARTLAR:** [nedeniyle] → *aufgrund + Gen.* · [bunun sonucunda] → *infolgedessen* · [böylece / amacıyla] → *damit*
+🧠 **KARTLAR:** [nedeniyle] → *aufgrund + Gen.* · [bunun sonucunda] → *infolgedessen* · [şartıyla] → *vorausgesetzt, dass*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da *leistbar* (uygun fiyatlı, karşılanabilir) kelimesi konut tartışmalarında çok yaygındır; Almanya'da daha çok *bezahlbar* denir. Viyana belediye konutları (*Gemeindebau*) da bu tartışmaların klasik örneğidir.
 
-🎯 **MİNİ GÖREV:** Sebep, Sonuç, Amaç ve Koşul konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** “Warum ziehen viele junge Menschen in die Stadt?” sorusuna 120 kelimelik bir paragrafla cevap ver; dört bağlaç türünü (neden, sonuç, amaç, koşul) en az birer kez kullan.
 
 ---
 ## 📗 Lektion 8.3 — Zıtlık, Sınırlama ve Vurgu
@@ -1881,67 +1895,78 @@ Zıtlık bağlaçları metne derinlik verir. *aber* yerine bağlama göre *jedoc
 - Vurguyu abartmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Die Kosten sind hoch. Dennoch lohnt sich das Projekt.
+> – Das Projekt ist teuer, aber es ist gut. Klingt das zu einfach? = Proje pahalı ama iyi. Bu çok mu basit duruyor?
+> – Ein bisschen. Probier es mit „dennoch“: „Das Projekt ist teuer. Dennoch lohnt es sich.“ = Biraz. “dennoch” ile dene: “Proje pahalı. Yine de buna değer.”
+> – Und wenn ich ein Problem nur kurz einschränken will? = Peki bir sorunu sadece kısaca sınırlamak istersem?
+> – Dann „allerdings“: „Allerdings gibt es praktische Probleme.“ = O zaman “allerdings”: “Ancak pratik sorunlar var.”
+> – Und um etwas besonders hervorzuheben? = Peki bir şeyi özellikle vurgulamak için?
+> – „Insbesondere“. Aber nicht in jedem Satz, sonst verliert es seine Wirkung. = “Insbesondere”. Ama her cümlede değil, yoksa etkisini kaybeder.
 
 📖 **OKUMA METNİ**
-> *Zıtlık, Sınırlama ve Vurgu ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Bir görüş yazısından (Kommentar) alıntı:*
+
+> *Die Einführung einer Citymaut ist zweifellos unpopulär. Dennoch spricht vieles dafür. Insbesondere in Innenstädten, die unter Lärm und Abgasen leiden, könnte sie den Verkehr spürbar verringern. Allerdings müsste das Geld konsequent in den öffentlichen Verkehr fließen. Während Befürworter auf Städte wie Stockholm verweisen, warnen Gegner hingegen vor sozialer Ungleichheit. Nichtsdestotrotz bleibt die Maut ein Instrument, über das ernsthaft diskutiert werden sollte.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Yazar hangi kalıpla karşı görüşe rağmen pozisyonunu koruyor? → ______
+2. *Allerdings* ne tür bir sınırlama getiriyor? → ______
+3. *hingegen* hangi iki grubu karşılaştırıyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) *Dennoch spricht vieles dafür* ve sonda *Nichtsdestotrotz bleibt …*
+2) Bir koşul: paranın toplu taşımaya aktarılması gerekir.
+3) Destekçiler ↔ karşı çıkanlar.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: dennoch
-2. Cümleyi Türkçeye çevir: *Die Kosten sind hoch. Dennoch lohnt sich das Projekt.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. *aber* yerine *dennoch* kullan: *Es regnet, aber wir gehen spazieren.*
+2. Fiil sırasını düzelt: *Dennoch das Projekt bleibt wichtig.*
+3. *allerdings* ile sınırla: *Die App ist praktisch.* + veri koruma sorunu.
+4. *hingegen* ile karşılaştır: *Ältere Menschen lesen Zeitung. Jüngere informieren sich online.*
+5. *insbesondere* ile vurgula: *Viele profitieren von günstigen Tickets.* (öğrenciler)
+6. *zwar … aber* ile yeniden yaz: *Das Hotel ist teuer, aber die Lage ist ideal.*
+7. *nichtsdestotrotz* ile güçlü bir kapanış cümlesi yaz.
+8. Abartılı vurguyu dengele: *Das ist absolut und total das wichtigste Problem überhaupt.*
 
 **CEVAP ANAHTARI**
-1) yine de
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Es regnet. Dennoch gehen wir spazieren.*
+2) *Dennoch bleibt das Projekt wichtig.*
+3) *Die App ist praktisch. Allerdings gibt es Bedenken beim Datenschutz.*
+4) *Ältere Menschen lesen eher Zeitung, jüngere informieren sich hingegen online.*
+5) *Viele, insbesondere Studierende, profitieren von günstigen Tickets.*
+6) *Das Hotel ist zwar teuer, aber die Lage ist ideal.*
+7) *Nichtsdestotrotz bleibt das Thema für die Zukunft der Stadt zentral.*
+8) *Das ist eines der wichtigsten Probleme.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Zıtlık, Sınırlama ve Vurgu neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: “Sollte in Innenstädten eine Citymaut eingeführt werden?” Kullan: *zwar … aber, allerdings, hingegen, dennoch, insbesondere.*
 
-🧠 **KARTLAR:** [yine de] → *dennoch* · [ancak] → *allerdings* · [buna rağmen] → *nichtsdestotrotz*
+🧠 **KARTLAR:** [yine de] → *dennoch* · [ancak (sınırlama)] → *allerdings* · [buna karşın / öte yandan] → *hingegen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya basınındaki yorum yazılarında (*Kommentar*, *Gastkommentar*) bu karşıtlık bağlaçları çok sık geçer; gazete yorumlarını okumak bu yapıları bağlam içinde görmenin iyi bir yoludur.
 
-🎯 **MİNİ GÖREV:** Zıtlık, Sınırlama ve Vurgu konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Kısa bir görüş yazısı yaz (120 kelime): “Sollten Supermärkte am Sonntag öffnen dürfen?” En az bir *zwar … aber*, bir *allerdings*, bir *dennoch* ve bir *insbesondere* kullan.
 
 ---
 ## 📝 MODÜL 8 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) Fiil sırasını düzelt: *Darüber hinaus die Kosten sind gestiegen.* / *Dennoch wir bleiben optimistisch.*
+2. (10) *im Folgenden – darüber hinaus – im Gegensatz dazu – abschließend*: her biri için bir örnek cümle yaz.
+3. (10) *weil* yerine *aufgrund + Genitiv*: *Weil die Nachfrage hoch ist, steigen die Preise.*
+4. (10) Amaç (*damit*) mı sonuç (*sodass*) mı? Boşluğu doldur: *Die Stadt baut mehr Radwege, ___ weniger Menschen mit dem Auto fahren.* (amaç)
+5. (10) *vorausgesetzt, dass* ile koşul cümlesi kur (konu: dört günlük çalışma haftası).
+6. (10) *aber* tekrarını gider: *Das Angebot ist gut, aber teuer, aber beliebt.*
+7. (15) Neden → sonuç → amaç → koşul zinciriyle 5–6 cümlelik bir paragraf yaz: “Personalmangel in der Pflege”.
+8. (15) 100 kelimelik görüş paragrafı yaz: “Sollten Kurzstreckenflüge verboten werden?” — en az iki zıtlık bağlacı + bir vurgu bağlacı.
+9. (10) *bezahlbar* ve *leistbar* arasındaki farkı açıkla.
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) *Darüber hinaus sind die Kosten gestiegen.* / *Dennoch bleiben wir optimistisch.*
+2) Kontrol: her ifadeden sonra çekimli fiil hemen ikinci pozisyonda; *abschließend* sonda.
+3) *Aufgrund der hohen Nachfrage steigen die Preise.*
+4) *damit*
+5) *Eine Vier-Tage-Woche kann funktionieren, vorausgesetzt, dass die Arbeit gut organisiert ist.*
+6) *Das Angebot ist zwar teuer, dennoch ist es beliebt.* (veya *allerdings*)
+7) Kontrol: *aufgrund / infolgedessen / damit / vorausgesetzt, dass* doğru fiil sırasıyla.
+8) Kontrol: *zwar … aber / allerdings / hingegen / dennoch* + *insbesondere*; net pozisyon ve sonuç.
+9) İkisi de “uygun fiyatlı, karşılanabilir” demektir; *leistbar* Avusturya'da, *bezahlbar* Almanya'da daha yaygındır.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---
