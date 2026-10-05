@@ -28,6 +28,6 @@ Batch 01 contains 10 original JPEG files with unchanged bytes. Filename mapping,
 - Object cards: no people; only a hand if required.
 - European settings; Austrian city/transport subjects in Austria. Modern Istanbul/Turkey when appropriate; Cyprus/Aegean for suitable holidays.
 - Use the exact common English prefix from IMAGE_REQUESTS.md. For named-family scenes replace its last sentence, “Fictional educational illustration; do not depict real identifiable people.” with exactly: “Use the attached reference photos as exact identity references for the named people: same face, facial features, age, hair and headscarf where present. Happy, natural expressions.” For fictional/object cards keep the original prefix.
-- First 10 cards were already complete and were not regenerated. Final rows 11–40 are now uploaded; row 11 uses Gülben with a fictional boy, rows 12–15 fictional people, rows 16–20 no people. Resume at row 41. Max 10 per user message, then wait for “devam”. Never guess an ambiguous row.
+- First 10 cards were already complete and were not regenerated. Final rows 11–50 are now uploaded; row 11 uses Gülben with a fictional boy, rows 12–15 fictional people, rows 16–20 no people. Resume at row 51. Max 10 per user message, then wait for “devam”. Never guess an ambiguous row.
 
 From vocabulary row 31 onward, also use the exact Leica master, appropriate lens/exposure block and negative prompt from `docs/IMAGE_PHOTOGRAPHY_PROMPT.md`; preserve all identity and role rules above.

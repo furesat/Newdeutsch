@@ -2121,3 +2121,7 @@ A1 rows 21–30 generated as person-free object cards, exact 1024×1024 PNG. Pro
 
 ## Image batch 31–40 (2026-10-05)
 Completed/uploaded 10 person-free cards at exact 1024×1024. Exact common prefix + user Leica M11-P master/lens/exposure/negative blocks used; complete reusable blocks in docs/IMAGE_PHOTOGRAPHY_PROMPT.md. User clarified row 33 as schnitzel/potatoes. Next row 41 (41–50 max ten). Dimensions and Git hashes verified; no application code/route/SEO change, code tests not applicable. Original family reference photos remain outside public and are not wired into runtime.
+
+
+## Image batch 41–50 (2026-10-05)
+Completed/uploaded 10 person-free vocabulary cards at exact 1024×1024, using the exact common prefix + Leica master/lens/exposure/negative blocks. Progress and prompts/hashes recorded. Next row 51, max ten (51–60) per user message. Dimensions and Git blob hashes verified; assets/docs only, no runtime wiring or routes/SEO changes; code tests not applicable.
