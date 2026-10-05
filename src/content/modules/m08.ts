@@ -76,6 +76,8 @@ export const m08: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Burada banka var mı?"', answer: 'Gibt es hier eine Bank', alts: ['Gibt es hier eine Bank?'] },
             { kind: 'fill', promptMd: 'Artikel: ___ Bahnhof, ___ Apotheke, ___ Kino.', blanks: [{ answer: 'der' }, { answer: 'die' }, { answer: 'das' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Park yakında."', answer: 'Der Park ist in der Nähe', alts: ['Der Park ist in der Naehe'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Apotheke', right: 'eczane' }, { left: 'das Krankenhaus', right: 'hastane' }, { left: 'die Post', right: 'postane' }, { left: 'der Bahnhof', right: 'tren garı' }, { left: 'das Kino', right: 'sinema' }] },
+            { kind: 'order', promptMd: '„Burada eczane var mı?“ — kelimeleri doğru sıraya diz.', words: ['Gibt', 'es', 'hier', 'eine', 'Apotheke?'], answer: 'Gibt es hier eine Apotheke?' },
           ],
         },
         {
@@ -173,6 +175,8 @@ export const m08: Module = {
             { kind: 'fill', promptMd: 'fahren: du ___ , er ___ .', blanks: [{ answer: 'fährst', alts: ['faehrst'] }, { answer: 'fährt', alts: ['faehrt'] }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Yürüyerek gidiyorum."', answer: 'Ich gehe zu Fuß', alts: ['Ich gehe zu Fuss'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich fahre mit Fuß.', answer: 'Ich gehe zu Fuß', alts: ['Ich gehe zu Fuss'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Straßenbahn', right: 'tramvay' }, { left: 'die U-Bahn', right: 'metro' }, { left: 'die Haltestelle', right: 'durak' }, { left: 'das Fahrrad', right: 'bisiklet' }, { left: 'umsteigen', right: 'aktarma yapmak' }] },
+            { kind: 'order', promptMd: '„Üniversiteye nasıl gidiyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'kommst', 'du', 'zur', 'Uni?'], answer: 'Wie kommst du zur Uni?' },
           ],
         },
         {
@@ -268,6 +272,8 @@ export const m08: Module = {
             { kind: 'fill', promptMd: 'zum/zur: ___ Bahnhof / ___ Apotheke.', blanks: [{ answer: 'zum' }, { answer: 'zur' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Işığa kadar düz gidin."', answer: 'Gehen Sie geradeaus bis zur Ampel' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Eczane marketin karşısında."', answer: 'Die Apotheke ist gegenüber dem Supermarkt', alts: ['Die Apotheke ist gegenueber dem Supermarkt'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'geradeaus', right: 'düz' }, { left: 'die Ecke', right: 'köşe' }, { left: 'die Kreuzung', right: 'kavşak' }, { left: 'die Ampel', right: 'trafik ışığı' }, { left: 'gegenüber', right: 'karşısında' }] },
+            { kind: 'order', promptMd: '„Tren garına nasıl giderim?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'komme', 'ich', 'zum', 'Bahnhof?'], answer: 'Wie komme ich zum Bahnhof?' },
           ],
         },
         {

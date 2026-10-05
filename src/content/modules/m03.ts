@@ -96,6 +96,8 @@ export const m03: Module = {
             { kind: 'fill', promptMd: '___ Bruder heißt Can. (benim)', blanks: [{ answer: 'Mein' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bu senin ailen mi?"', answer: 'Ist das deine Familie', alts: ['Ist das deine Familie?'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → mein Schwester', answer: 'meine Schwester' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Sohn', right: 'oğul' }, { left: 'die Tochter', right: 'kız evlat' }, { left: 'die Tante', right: 'teyze/hala' }, { left: 'der Onkel', right: 'dayı/amca' }, { left: 'die Eltern', right: 'ebeveynler' }] },
+            { kind: 'order', promptMd: '„Bu senin ailen mi?“ — kelimeleri doğru sıraya diz.', words: ['Ist', 'das', 'deine', 'Familie?'], answer: 'Ist das deine Familie?' },
           ],
         },
         {
@@ -189,6 +191,8 @@ export const m03: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Çocuğum yok."', answer: 'Ich habe keine Kinder' },
             { kind: 'translate', direction: 'tr-de', prompt: '"İki erkek kardeşim var."', answer: 'Ich habe zwei Brüder', alts: ['Ich habe zwei Brueder'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich habe ein Schwester.', answer: 'Ich habe eine Schwester' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Geschwister', right: 'kardeşler' }, { left: 'das Einzelkind', right: 'tek çocuk' }, { left: 'die Brüder', right: 'erkek kardeşler' }, { left: 'die Töchter', right: 'kız evlatlar' }, { left: 'die Söhne', right: 'oğullar' }] },
+            { kind: 'order', promptMd: '„Kaç kardeşin var?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'viele', 'Geschwister', 'hast', 'du?'], answer: 'Wie viele Geschwister hast du?' },
           ],
         },
         {
@@ -277,6 +281,8 @@ export const m03: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'und ile birleştir → "Sie ist jung." + "Sie ist lustig."', answer: 'Sie ist jung und lustig' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bu kim?"', answer: 'Wer ist das', alts: ['Wer ist das?'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Onu seviyoruz." (erkek)', answer: 'Wir lieben ihn' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'nett', right: 'kibar' }, { left: 'lustig', right: 'komik' }, { left: 'ruhig', right: 'sakin' }, { left: 'jung', right: 'genç' }, { left: 'alt', right: 'yaşlı' }] },
+            { kind: 'order', promptMd: '„Fotoğraftaki kim?“ — kelimeleri doğru sıraya diz.', words: ['Wer', 'ist', 'das', 'auf', 'dem', 'Foto?'], answer: 'Wer ist das auf dem Foto?' },
           ],
         },
         {

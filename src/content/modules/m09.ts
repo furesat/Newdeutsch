@@ -80,6 +80,8 @@ export const m09: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Ne yapmayı seversin?"', answer: 'Was machst du gern', alts: ['Was machst du gern?'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich gern lese.', answer: 'Ich lese gern' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Seyahat etmeyi çok severim."', answer: 'Ich reise sehr gern' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'schwimmen', right: 'yüzmek' }, { left: 'tanzen', right: 'dans etmek' }, { left: 'malen', right: 'resim yapmak' }, { left: 'reisen', right: 'seyahat etmek' }, { left: 'lesen', right: 'okumak' }] },
+            { kind: 'order', promptMd: '„Boş zamanında ne yapmayı seversin?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'machst', 'du', 'gern', 'in', 'der', 'Freizeit?'], answer: 'Was machst du gern in der Freizeit?' },
           ],
         },
         {
@@ -174,6 +176,8 @@ export const m09: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Her gün Almanca öğreniyorum."', answer: 'Ich lerne jeden Tag Deutsch' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich mache Sport ein Mal pro Woche.', answer: 'Ich mache einmal pro Woche Sport' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Hafta sonu sık sık yemek yaparım."', answer: 'Am Wochenende koche ich oft' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'einmal pro Woche', right: 'haftada bir kez' }, { left: 'am Wochenende', right: 'hafta sonu' }, { left: 'normalerweise', right: 'genelde' }, { left: 'manchmal', right: 'bazen' }, { left: 'nie', right: 'asla' }] },
+            { kind: 'order', promptMd: '„Ne sıklıkla spor yapıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'oft', 'machst', 'du', 'Sport?'], answer: 'Wie oft machst du Sport?' },
           ],
         },
         {
@@ -270,6 +274,8 @@ export const m09: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Olumlu davet cevabı yaz', answer: 'Ja, gern', alts: ['Ja gern', 'Klar', 'Gern'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Kibar ret: "Maalesef olmaz, vaktim yok."', answer: 'Nein, leider nicht. Ich habe keine Zeit', alts: ['Nein leider nicht. Ich habe keine Zeit'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Ne zaman buluşalım?"', answer: 'Wann treffen wir uns', alts: ['Wann treffen wir uns?'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'Lust haben', right: 'canı istemek' }, { left: 'Zeit haben', right: 'vakti olmak' }, { left: 'zusammen', right: 'birlikte' }, { left: 'vielleicht', right: 'belki' }, { left: 'treffen', right: 'buluşmak' }] },
+            { kind: 'order', promptMd: '„Ne zaman buluşuyoruz?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'treffen', 'wir', 'uns?'], answer: 'Wann treffen wir uns?' },
           ],
         },
         {

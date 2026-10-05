@@ -1,0 +1,34 @@
+import { describe, it, expect } from 'vitest';
+import { COURSE } from '@/content/course';
+import type { Exercise } from '@/types/content';
+import { sameSentence } from '@/lib/answer';
+
+const lessons = COURSE.modules.filter((m) => m.id !== 'm00' && m.id !== 'm14').flatMap((m) => m.lessons);
+const exercisesOf = (l: (typeof lessons)[number]): Exercise[] =>
+  l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items : []));
+
+describe('A1 alıştırma çeşitliliği', () => {
+  it('m01–m13 her derste eşleştirme ve cümle dizme var', () => {
+    for (const l of lessons) {
+      const kinds = exercisesOf(l).map((e) => e.kind);
+      expect(kinds, l.id).toContain('match');
+      expect(kinds, l.id).toContain('order');
+    }
+  });
+  it('eşleştirme çiftleri benzersiz, cümle dizme kelimeleri cevabı verir', () => {
+    for (const l of lessons)
+      for (const e of exercisesOf(l)) {
+        if (e.kind === 'match') {
+          expect(new Set(e.pairs.map((p) => p.left)).size, l.id).toBe(e.pairs.length);
+          expect(new Set(e.pairs.map((p) => p.right)).size, l.id).toBe(e.pairs.length);
+          for (const p of e.pairs) expect(p.left.trim() && p.right.trim(), l.id).toBeTruthy();
+        }
+        if (e.kind === 'order') expect(sameSentence(e.words.join(' '), e.answer), l.id).toBe(true);
+      }
+  });
+  it('çeviri payı yarının biraz üstünü geçmez', () => {
+    const all = lessons.flatMap(exercisesOf);
+    const share = all.filter((e) => e.kind === 'translate').length / all.length;
+    expect(share).toBeLessThan(0.6);
+  });
+});

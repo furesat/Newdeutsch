@@ -252,6 +252,7 @@ export const de: Record<MessageKey, string> = {
   "ex.answerAria": "Antwort",
   "ex.dialogAria": "Antwort im Dialog",
   "ex.matchHint": "Wähle links ein Wort, dann rechts die Bedeutung.",
+  "ex.orderHint": "Tippe auf die Wörter …",
   "ex.toDe": "Ins Deutsche übersetzen",
   "ex.toTr": "Ins Türkische übersetzen",
   "ex.dictation": "Diktat – schreib, was du hörst",

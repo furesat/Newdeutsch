@@ -76,6 +76,8 @@ export const m07: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Kaç odası var?"', answer: 'Wie viele Zimmer hat die Wohnung', alts: ['Wie viele Zimmer hat die Wohnung?'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'das Zimmer → çoğul', answer: 'die Zimmer' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bahçe yok."', answer: 'Es gibt keinen Garten' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Küche', right: 'mutfak' }, { left: 'das Schlafzimmer', right: 'yatak odası' }, { left: 'das Wohnzimmer', right: 'oturma odası' }, { left: 'der Garten', right: 'bahçe' }, { left: 'das Bad', right: 'banyo' }] },
+            { kind: 'order', promptMd: '„Yeni dairen nasıl?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'deine', 'neue', 'Wohnung?'], answer: 'Wie ist deine neue Wohnung?' },
           ],
         },
         {
@@ -171,6 +173,8 @@ export const m07: Module = {
             { kind: 'fill', promptMd: 'im/in der: ___ Schlafzimmer / ___ Küche.', blanks: [{ answer: 'im' }, { answer: 'in der' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Kanepe büyük ve rahat."', answer: 'Das Sofa ist groß und bequem', alts: ['Das Sofa ist gross und bequem'] },
             { kind: 'fill', promptMd: 'Artikel: ___ Tisch, ___ Bett, ___ Lampe.', blanks: [{ answer: 'der' }, { answer: 'das' }, { answer: 'die' }] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Stuhl', right: 'sandalye' }, { left: 'das Bett', right: 'yatak' }, { left: 'der Schrank', right: 'dolap' }, { left: 'das Regal', right: 'raf' }, { left: 'der Kühlschrank', right: 'buzdolabı' }] },
+            { kind: 'order', promptMd: '„Buzdolabı nerede?“ — kelimeleri doğru sıraya diz.', words: ['Wo', 'ist', 'der', 'Kühlschrank?'], answer: 'Wo ist der Kühlschrank?' },
           ],
         },
         {
@@ -267,6 +271,8 @@ export const m07: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Kira aylık 700 euro."', answer: 'Die Miete ist 700 Euro pro Monat' },
             { kind: 'mc', promptMd: 'Kaltmiete ile Warmmiete farkı:', options: ['Kaltmiete sadece kira; Warmmiete giderler dahil', 'Aynı şey', 'Warmmiete daha ucuz'], correctIndex: 0 },
             { kind: 'translate', direction: 'tr-de', prompt: '"Daireyi ne zaman görebilirim?"', answer: 'Wann kann ich die Wohnung sehen', alts: ['Wann kann ich die Wohnung sehen?'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Miete', right: 'kira' }, { left: 'die Kaution', right: 'depozito' }, { left: 'die Anzeige', right: 'ilan' }, { left: 'möbliert', right: 'mobilyalı' }, { left: 'die Lage', right: 'konum' }] },
+            { kind: 'order', promptMd: '„Kira ne kadar?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'hoch', 'ist', 'die', 'Miete?'], answer: 'Wie hoch ist die Miete?' },
           ],
         },
         {

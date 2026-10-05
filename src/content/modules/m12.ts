@@ -76,6 +76,8 @@ export const m12: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Bugün hava nasıl?"', answer: 'Wie ist das Wetter heute', alts: ['Wie ist das Wetter heute?'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"10 derece."', answer: 'Es sind 10 Grad' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Es ist Regen.', answer: 'Es regnet', alts: ['Es gibt Regen'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Regen', right: 'yağmur' }, { left: 'der Schnee', right: 'kar' }, { left: 'die Wolke', right: 'bulut' }, { left: 'der Wind', right: 'rüzgâr' }, { left: 'sonnig', right: 'güneşli' }] },
+            { kind: 'order', promptMd: '„Hava nasıl?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'das', 'Wetter?'], answer: 'Wie ist das Wetter?' },
           ],
         },
         {
@@ -169,6 +171,8 @@ export const m12: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Doğum günün ne zaman?"', answer: 'Wann hast du Geburtstag', alts: ['Wann hast du Geburtstag?'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Hangi mevsimi seversin?"', answer: 'Welche Jahreszeit magst du', alts: ['Welche Jahreszeit magst du?'] },
             { kind: 'mc', promptMd: '🇦🇹 "Ocak" Avusturya’da nasıl denir?', options: ['Jänner', 'Juli', 'Feber'], correctIndex: 0 },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Frühling', right: 'ilkbahar' }, { left: 'der Sommer', right: 'yaz' }, { left: 'der Herbst', right: 'sonbahar' }, { left: 'der Winter', right: 'kış' }, { left: 'Jänner', right: 'Ocak (🇦🇹)' }] },
+            { kind: 'order', promptMd: '„Hangi mevsimi seversin?“ — kelimeleri doğru sıraya diz.', words: ['Welche', 'Jahreszeit', 'magst', 'du?'], answer: 'Welche Jahreszeit magst du?' },
           ],
         },
         {
@@ -264,6 +268,8 @@ export const m12: Module = {
             { kind: 'fill', promptMd: 'Akkusativ: Ich brauche ___ Mantel (eril) und ___ Mütze (dişil).', blanks: [{ answer: 'einen' }, { answer: 'eine' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Soğuk, bu yüzden bir cekete ihtiyacım var."', answer: 'Es ist kalt, also brauche ich eine Jacke', alts: ['Es ist kalt also brauche ich eine Jacke'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Yağmur yağarsa şemsiye alıyorum."', answer: 'Wenn es regnet, nehme ich einen Regenschirm', alts: ['Wenn es regnet nehme ich einen Regenschirm'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Mantel', right: 'palto' }, { left: 'die Mütze', right: 'bere' }, { left: 'der Schal', right: 'atkı' }, { left: 'die Handschuhe', right: 'eldivenler' }, { left: 'der Regenschirm', right: 'şemsiye' }] },
+            { kind: 'order', promptMd: '„Ne giyiyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'ziehst', 'du', 'an?'], answer: 'Was ziehst du an?' },
           ],
         },
         {

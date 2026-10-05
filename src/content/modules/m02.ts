@@ -85,6 +85,8 @@ export const m02: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '100', answer: 'hundert', alts: ['einhundert'] },
             { kind: 'translate', direction: 'tr-de', prompt: '365', answer: 'dreihundertfünfundsechzig', alts: ['dreihundertfuenfundsechzig'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → "zwanzigfünf"', answer: 'fünfundzwanzig', alts: ['fuenfundzwanzig'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'sechzehn', right: 'on altı' }, { left: 'siebzehn', right: 'on yedi' }, { left: 'zwanzig', right: 'yirmi' }, { left: 'acht', right: 'sekiz' }, { left: 'null', right: 'sıfır' }] },
+            { kind: 'order', promptMd: '„Cep telefonu numaran ne?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'deine', 'Handynummer?'], answer: 'Wie ist deine Handynummer?' },
           ],
         },
         {
@@ -179,6 +181,8 @@ export const m02: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Mesleğin ne?"', answer: 'Was bist du von Beruf', alts: ['Was bist du von Beruf?', 'Was machst du beruflich', 'Was machst du beruflich?'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich bin eine Lehrerin.', answer: 'Ich bin Lehrerin' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bir şirkette çalışıyorum."', answer: 'Ich arbeite bei einer Firma' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Lehrer', right: 'öğretmen' }, { left: 'die Ärztin', right: 'doktor (kadın)' }, { left: 'der Ingenieur', right: 'mühendis' }, { left: 'die Verkäuferin', right: 'satıcı (kadın)' }, { left: 'der Student', right: 'öğrenci (erkek)' }] },
+            { kind: 'order', promptMd: '„Mesleğin ne?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'machst', 'du', 'beruflich?'], answer: 'Was machst du beruflich?' },
           ],
         },
         {
@@ -264,6 +268,8 @@ export const m02: Module = {
             { kind: 'mc', promptMd: 'E-postada **.** nasıl okunur?', options: ['Komma', 'Punkt', 'Strich'], correctIndex: 1 },
             { kind: 'translate', direction: 'tr-de', prompt: '"1010 Viyana’da oturuyorum."', answer: 'Ich wohne in Wien, 1010', alts: ['Ich wohne in 1010 Wien', 'Ich wohne in Wien 1010'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Telefon numaranız ne?" (resmî)', answer: 'Wie ist Ihre Telefonnummer', alts: ['Wie ist Ihre Telefonnummer?'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'das Geburtsdatum', right: 'doğum tarihi' }, { left: 'die Staatsangehörigkeit', right: 'uyruk' }, { left: 'die Unterschrift', right: 'imza' }, { left: 'die Postleitzahl', right: 'posta kodu' }, { left: 'verheiratet', right: 'evli' }] },
+            { kind: 'order', promptMd: '„Soyadınız nedir?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'Ihr', 'Nachname?'], answer: 'Wie ist Ihr Nachname?' },
           ],
         },
         {
