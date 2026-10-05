@@ -2158,3 +2158,7 @@ Rows 51–60 generated with built-in image_gen and exact Leica prompt blocks. PN
 ## 2026-10-05: vocabulary images 61–70
 
 Generated via built-in imagegen and Leica prompt blocks. PNG 1024×1024, visual inspection and Git blob hash verification passed. Resume row 71; do not recreate uploaded assets. No runtime/routes changed, SEO and sitemap unchanged. Build/lint/tests skipped for asset-only additions.
+
+## 2026-10-06: vocabulary images 71–80
+
+Built-in imagegen, exact Leica blocks, 1024×1024 PNG. Visual and blob hash checks passed. Full prompts in IMAGE_GENERATION_PROGRESS.json. Next row 81. No runtime/route changes, SEO and sitemap unchanged; tests/build/lint skipped for image-only task. Do not merge without user instruction.
