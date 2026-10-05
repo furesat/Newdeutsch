@@ -113,7 +113,7 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 chg:
 - f: src/index.css
   a: edit
-  n: html.cam "liquid glass" layer on selected tab/segment/nav item, pressed chips, .liquid utility, secondary buttons + nav glass rim (top light, pink/blue refraction rim, inner depth, press-to-magnify); light-theme variant; segmented radiogroups pill-shaped; existing background colours kept
+  n: html.cam soft liquid-glass fill on selected tab/segment/nav item, pressed chips, .liquid utility (light gradient, blur, soft shadow, press-to-magnify, no borders/rims — user found rims ugly); segmented radiogroups pill-shaped; existing background colours kept
 vfy:
 - c: npm test / npm run build
   r: pass (410)
