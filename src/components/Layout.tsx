@@ -150,6 +150,11 @@ function NativeTabBar({ pathname, collapsed, onExpand, onCollapse }: { pathname:
 
 const HIDE_NAV = [/^\/lesson\//, /^\/c1\/lesson\//, /^\/onboarding/, /^\/music\/.+/];
 
+function hasFooterLandmarks(pathname: string) {
+  return /^\/module\/[^/]+$/.test(pathname) || /^\/c1\/module\/[^/]+$/.test(pathname) || /^\/music\/[^/]+$/.test(pathname);
+}
+
+
 function SidebarNav() {
   const T = useT().t;
   const progress = useStore((s) => s.progress);
@@ -370,6 +375,11 @@ export function Layout({ children }: { children: ReactNode }) {
               </motion.div>
             ) : (
               children
+            )}
+            {hasFooterLandmarks(pathname) && (
+              <footer className="section-landmark-footer-wrap" aria-label="DeutschWeg">
+                <SectionLandmarks pathname={pathname} variant="footer" className="h-[58px] opacity-65" />
+              </footer>
             )}
           </main>
         </div>
