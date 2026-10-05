@@ -62,6 +62,16 @@ const VOCAB_IMAGE_SLUGS: Record<string, string> = {
   wohnzimmer: 'wohnzimmer',
   zimmer: 'zimmer',
   küche: 'kueche',
+  apotheke: 'apotheke',
+  bank: 'bank',
+  fernseher: 'fernseher',
+  kino: 'kino',
+  krankenhaus: 'krankenhaus',
+  lampe: 'lampe',
+  museum: 'museum',
+  post: 'post',
+  restaurant: 'restaurant',
+  kühlschrank: 'kuehlschrank',
 };
 
 export const VOCAB_IMAGE_KEYS = Object.keys(VOCAB_IMAGE_SLUGS);
