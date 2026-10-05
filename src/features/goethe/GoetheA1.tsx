@@ -24,6 +24,7 @@ import {
 } from '@/content/goetheA1';
 import { GOETHE_TESTS, goetheTest, goetheTrack } from '@/content/goetheTests';
 import { useAuth } from '@/lib/auth';
+import { BackLink } from '@/components/ui/BackLink';
 import { GUEST_GOETHE_TEST } from '@/lib/guestAccess';
 import { recordMistake } from '@/features/mistakes/mistakeSource';
 import {
@@ -87,6 +88,7 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
     return (tests.find((t) => !done.has(t.id)) ?? tests[0]).id;
   });
   const [busy, setBusy] = useState(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [audioError, setAudioError] = useState(false);
   const [retryAudio, setRetryAudio] = useState(0);
   const [focusQuestion, setFocusQuestion] = useState<string>();
@@ -274,6 +276,22 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
       if (!ctrl.signal.aborted) setSound('error');
     }
   }
+  /** Yarım/biten denemeyi bırakır; sınav seçim ekranına dönülür (geçmiş korunur). */
+  function discardDraft() {
+    stopAudio();
+    clipUrls.current.forEach((url) => URL.revokeObjectURL(url));
+    clipUrls.current.clear();
+    setClips({});
+    setRunning(false);
+    setAttempt(undefined);
+    setConfirmDiscard(false);
+    setHeard(false);
+    setSound('idle');
+    const store = useStore.getState();
+    store.saveGoethe(profileId, {
+      history: store.progress.goetheA1?.history ?? [],
+    });
+  }
   function begin(resume = false) {
     music.controls.pause();
     stopSpeaking();
@@ -371,13 +389,13 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
   if (!running || !attempt)
     return (
       <div className="goethe-exam mx-auto max-w-3xl space-y-5 px-4 py-5">
-        <Link
+        <BackLink
           to="/exam"
           className="inline-flex min-h-11 items-center gap-2 text-sm text-muted"
         >
           <ArrowLeft size={18} />
           {c.back}
-        </Link>
+        </BackLink>
         <header>
           <p className="text-xs font-bold uppercase tracking-widest text-primary">
             {c.badge}
@@ -424,14 +442,37 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
           )}
         </Card>
         {canResume ? (
-          <Button
-            full
-            size="lg"
-            disabled={needsSound && !heard}
-            onClick={() => begin(true)}
-          >
-            {c.resume}
-          </Button>
+          <Card className="space-y-3">
+            <p className="text-sm font-semibold">
+              {c.mock.replace('{n}', String(goetheTest(attempt.testId).number))} ·{' '}
+              {attempt.mode === 'practice' ? c.untimed : c.timer}
+            </p>
+            <Button
+              full
+              size="lg"
+              disabled={needsSound && !heard}
+              onClick={() => begin(true)}
+            >
+              {c.resume}
+            </Button>
+            {confirmDiscard ? (
+              <div className="space-y-2 rounded-xl bg-danger/10 p-3">
+                <p className="text-sm">{c.discardWarn}</p>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button variant="secondary" onClick={() => setConfirmDiscard(false)}>
+                    {c.discardCancel}
+                  </Button>
+                  <Button variant="danger" onClick={discardDraft}>
+                    {c.discardYes}
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <Button variant="ghost" full onClick={() => setConfirmDiscard(true)}>
+                {c.discard}
+              </Button>
+            )}
+          </Card>
         ) : (
           <Card className="space-y-3">
             <fieldset className="space-y-1">
@@ -551,9 +592,9 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
             </span>
           </div>
         )}
-        <Link to="/exam" className="min-h-11 content-center text-xs text-muted">
+        <BackLink to="/exam" className="min-h-11 content-center text-xs text-muted">
           {c.back}
-        </Link>
+        </BackLink>
       </header>
       {audioError && (
         <div role="alert" className="rounded-xl bg-danger/10 p-3 text-sm">
@@ -637,18 +678,7 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
           attempt={attempt}
           copy={c}
           restart={() => {
-            stopAudio();
-            clipUrls.current.forEach((url) => URL.revokeObjectURL(url));
-            clipUrls.current.clear();
-            setClips({});
-            setRunning(false);
-            setAttempt(undefined);
-            setHeard(false);
-            setSound('idle');
-            const store = useStore.getState();
-            store.saveGoethe(profileId, {
-              history: store.progress.goetheA1?.history ?? [],
-            });
+            discardDraft();
           }}
         />
       )}

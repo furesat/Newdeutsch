@@ -16,7 +16,7 @@ export function WordImageCard() {
   const noun = w.de.replace(/^(der|die|das)\s/, '');
   return (
     <section className="glass overflow-hidden rounded-[26px]" aria-label={t('home.wordImage')}>
-      <SceneImage src={w.img} className="photo-tile-static h-52" alt="">
+      <SceneImage src={w.img} className="photo-tile-static aspect-[3/2] max-h-[26rem] w-full" alt="">
         <span className="relative flex h-full flex-col justify-end p-4 text-white">
           <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/75">{t('home.wordImage')}</span>
         </span>

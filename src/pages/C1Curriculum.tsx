@@ -1,3 +1,4 @@
+import { BackLink } from '@/components/ui/BackLink';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookText, Check, Mic } from 'lucide-react';
 import { useC1 } from '@/content/c1';
@@ -18,9 +19,9 @@ export default function C1Curriculum() {
   return (
     <div className="px-4 pb-6 pt-5">
       <header className="mb-3 flex items-center gap-3">
-        <Link to="/curriculum" aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
+        <BackLink to="/curriculum" aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
           <ArrowLeft size={22} />
-        </Link>
+        </BackLink>
         <div className="flex-1">
           <h1 className="text-2xl font-extrabold tracking-tight">{tt('c1.title')}</h1>
           <p className="text-sm text-muted">{tt('c1.sub', { n: modules.length || 14 })}</p>

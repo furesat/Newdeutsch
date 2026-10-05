@@ -46,6 +46,10 @@ const tr = {
   startPractice: 'Alıştırmaya başla',
   resume: 'Kaldığın yerden devam et',
   restart: 'Yeni deneme',
+  discard: 'Bu denemeyi bırak, başka sınav seç',
+  discardWarn: 'Yarım kalan bu denemenin cevapları silinir. Önceki sonuçların korunur.',
+  discardYes: 'Bırak',
+  discardCancel: 'Vazgeç',
   saved:
     'Cevaplar bu profilin ilerlemesine kaydedilir. Mevcut yedekleme ayarların geçerlidir. Ses kayıtları yalnızca açık oturumda tutulur; cihazından gönderilmez.',
   history: 'Son denemeler',
@@ -173,6 +177,10 @@ const de: GoetheCopy = {
   startPractice: 'Übung starten',
   resume: 'Fortsetzen',
   restart: 'Neuer Versuch',
+  discard: 'Diesen Versuch beenden, andere Prüfung wählen',
+  discardWarn: 'Die Antworten dieses offenen Versuchs werden gelöscht. Frühere Ergebnisse bleiben.',
+  discardYes: 'Beenden',
+  discardCancel: 'Abbrechen',
   saved:
     'Antworten werden im Fortschritt dieses Profils gespeichert. Ihre bestehenden Backup-Einstellungen gelten. Aufnahmen bleiben nur in der geöffneten Sitzung und werden nicht hochgeladen.',
   history: 'Letzte Versuche',
@@ -303,6 +311,10 @@ const en: GoetheCopy = {
   startPractice: 'Start practice',
   resume: 'Resume attempt',
   restart: 'New attempt',
+  discard: 'Leave this attempt, choose another exam',
+  discardWarn: 'The answers of this unfinished attempt will be deleted. Earlier results stay.',
+  discardYes: 'Leave',
+  discardCancel: 'Cancel',
   saved:
     'Answers are saved in this profile’s progress. Your existing backup settings apply. Recordings stay only in the open session and are not uploaded.',
   history: 'Recent attempts',

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { BackLink } from '@/components/ui/BackLink';
+
 import { ArrowLeft, Search, ChevronDown, BookText } from 'lucide-react';
 import { useC1Reference } from '@/content/c1reference';
 import { C1Markdown } from '@/components/ui/C1Markdown';
@@ -27,9 +28,9 @@ export default function C1Reference() {
   return (
     <div className="px-4 pb-6 pt-5">
       <header className="mb-3 flex items-center gap-3">
-        <Link to="/c1" aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
+        <BackLink to="/c1" aria-label={tt('song.backAria')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
           <ArrowLeft size={22} />
-        </Link>
+        </BackLink>
         <div className="flex-1">
           <h1 className="text-2xl font-extrabold tracking-tight">{tt('c1.ref')}</h1>
           <p className="text-sm text-muted">{tt('c1.refSub')}</p>

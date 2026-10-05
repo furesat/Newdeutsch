@@ -1,3 +1,4 @@
+import { useGoBack } from '@/lib/navHistory';
 import { forwardRef, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { SongCover } from '@/components/ui/SongCover';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -73,7 +74,7 @@ const RATES = [0.5, 0.75, 1, 1.25];
 
 export default function SongStudy() {
   const { id = '' } = useParams();
-  const navigate = useNavigate();
+  const goBack = useGoBack();
   const song = useMemo(() => getSong(id), [id]);
   const markActive = useStore((s) => s.markActiveToday);
 
@@ -94,7 +95,7 @@ export default function SongStudy() {
     );
   }
 
-  return <SongStudyInner key={song.id} song={song} onBack={() => navigate('/music')} />;
+  return <SongStudyInner key={song.id} song={song} onBack={() => goBack('/music')} />;
 }
 
 function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
