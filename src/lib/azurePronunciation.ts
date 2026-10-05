@@ -164,7 +164,7 @@ export async function assessAzurePronunciation(
   const response = await fetch(`/api/pronunciation?reference=${encodeURIComponent(referenceText)}`, {
     method: 'POST',
     credentials: 'same-origin',
-    headers: { 'Content-Type': 'audio/wav' },
+    headers: { 'Content-Type': 'application/octet-stream' },
     body: audio,
     signal,
   });
