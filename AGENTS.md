@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-05 — A1 vocab card images (first 10)
+
+chg:
+- f: src/content/vocabImages.ts, public/images/vocab/*.webp, src/features/lesson/blocks.tsx, src/pages/Review.tsx
+  a: add
+  n: ChatGPT A1 vocab images 1–10 as 480px WebP; lesson vocab rows thumb, review card front picture cue; new image = webp + VOCAB_IMAGE_SLUGS line
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (419)
+
 ## 2026-10-05 — C1 modules 2–6 real content
 
 chg:

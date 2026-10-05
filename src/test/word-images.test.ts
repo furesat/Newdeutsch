@@ -23,3 +23,21 @@ describe('Wort im Bild', () => {
     expect(wordImageOfDay(d)).toBe(wordImageOfDay(new Date(2026, 8, 28, 22)));
   });
 });
+
+describe('A1 kelime kartı görselleri', () => {
+  it('her eşleme bir dosyaya ve bir A1 kelimesine karşılık gelir', async () => {
+    const { VOCAB_IMAGE_KEYS, vocabImage } = await import('@/content/vocabImages');
+    const { COURSE } = await import('@/content/course');
+    const words = new Set<string>();
+    for (const m of COURSE.modules)
+      for (const l of m.lessons)
+        for (const b of l.blocks) if (b.type === 'vocab') for (const it of b.items) words.add(it.de.replace(/^(der|die|das)\s+/, '').toLowerCase());
+    for (const k of VOCAB_IMAGE_KEYS) {
+      expect(words.has(k)).toBe(true);
+      const src = vocabImage(k)!;
+      expect(existsSync(resolve('public' + src))).toBe(true);
+    }
+    expect(vocabImage('die Mutter')).toBe('/images/vocab/mutter.webp');
+    expect(vocabImage('der Tisch')).toBeUndefined();
+  });
+});
