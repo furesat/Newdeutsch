@@ -1,5 +1,5 @@
 // A1 resimli kelime kartları (docs/IMAGE_REQUESTS.md bölüm 1) → public/images/vocab/<slug>.webp (480 px).
-// Yeni görsel = webp dosyası + buraya artikelsiz Almanca kelime → dosya adı satırı.
+// Yeni görseller: node scripts/import-vocab-images.mjs (Codex dalındaki PNG → WebP + eklenecek satırlar).
 
 const VOCAB_IMAGE_SLUGS: Record<string, string> = {
   unterschrift: 'unterschrift',
@@ -32,6 +32,16 @@ const VOCAB_IMAGE_SLUGS: Record<string, string> = {
   apfel: 'apfel',
   speisekarte: 'speisekarte',
   rechnung: 'rechnung',
+  abendessen: 'abendessen',
+  eier: 'eier',
+  flasche: 'flasche',
+  frühstück: 'fruehstueck',
+  geschäft: 'geschaeft',
+  kasse: 'kasse',
+  mittagessen: 'mittagessen',
+  packung: 'packung',
+  supermarkt: 'supermarkt',
+  trinkgeld: 'trinkgeld',
 };
 
 export const VOCAB_IMAGE_KEYS = Object.keys(VOCAB_IMAGE_SLUGS);
@@ -44,9 +54,13 @@ function key(de: string): string {
     .toLowerCase();
 }
 
-/** "die Mutter" → /images/vocab/mutter.webp; görseli olmayan kelime → undefined. */
+/** "die Mutter" → /images/vocab/mutter.webp; "das Kind → die Kinder" / "A / B" → ilk eşleşen parça; yoksa undefined. */
 export function vocabImage(de: string | undefined): string | undefined {
   if (!de) return undefined;
-  const slug = VOCAB_IMAGE_SLUGS[key(de)];
-  return slug ? `/images/vocab/${slug}.webp` : undefined;
+  const parts = [de, ...de.split(/\s*(?:\/|→)\s*/)];
+  for (const part of parts) {
+    const slug = VOCAB_IMAGE_SLUGS[key(part)];
+    if (slug) return `/images/vocab/${slug}.webp`;
+  }
+  return undefined;
 }

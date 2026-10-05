@@ -29,6 +29,10 @@ export const m10: Module = {
             { de: 'der Computer / der Laptop', tr: 'bilgisayar', pron: 'kompyuta / leptop' },
             { de: 'selbstständig', tr: 'serbest çalışan', pron: 'zelpşt-iştendih' },
             { de: 'das Homeoffice', tr: 'evden çalışma', pron: 'hom-ofis', article: 'das' },
+            { de: 'die Pause', tr: 'mola', pron: 'pauze', article: 'die', plural: 'die Pausen' },
+            { de: 'der Feierabend', tr: 'mesai bitişi', pron: 'fayır-aabınt', article: 'der' },
+            { de: 'Teilzeit / Vollzeit', tr: 'yarı zamanlı / tam zamanlı', pron: 'tayl-tsayt / fol-tsayt' },
+            { de: 'verdienen', tr: '(para) kazanmak', pron: 'fer-diinın' },
           ],
         },
         {

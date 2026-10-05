@@ -41,3 +41,11 @@ describe('A1 kelime kartı görselleri', () => {
     expect(vocabImage('der Tisch')).toBeUndefined();
   });
 });
+
+describe('vocabImage parçalı kelimeler', () => {
+  it('"A / B" ve "→" biçimlerinde ilk eşleşeni bulur', async () => {
+    const { vocabImage } = await import('@/content/vocabImages');
+    expect(vocabImage('das Kind → die Kinder')).toBe('/images/vocab/kind.webp');
+    expect(vocabImage('das Obst / die Kasse')).toBe('/images/vocab/kasse.webp');
+  });
+});

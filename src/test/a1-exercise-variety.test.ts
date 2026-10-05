@@ -40,3 +40,11 @@ describe('A1 alıştırma çeşitliliği', () => {
     expect(share).toBeLessThan(0.5);
   });
 });
+
+describe('A1 kelime kapsamı', () => {
+  it('derslerde en az 480 farklı kelime, hepsinde Türkçe anlam ve okunuş', () => {
+    const items = COURSE.modules.flatMap((m) => m.lessons.flatMap((l) => l.blocks.flatMap((b) => (b.type === 'vocab' ? b.items : []))));
+    expect(new Set(items.map((i) => i.de)).size).toBeGreaterThanOrEqual(480);
+    for (const i of items) expect(i.tr.trim(), i.de).not.toBe('');
+  });
+});

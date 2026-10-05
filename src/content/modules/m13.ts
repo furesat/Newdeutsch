@@ -231,6 +231,9 @@ export const m13: Module = {
             { de: 'nächste / letzte Woche', tr: 'gelecek / geçen hafta', pron: 'nehste / letste voohe' },
             { de: 'pünktlich', tr: 'dakik', pron: 'pünktlih' },
             { de: 'absagen / verschieben', tr: 'iptal etmek / ertelemek', pron: 'ap-zaagın / fer-şiibın' },
+            { de: 'das Datum', tr: 'tarih', pron: 'daatum', article: 'das' },
+            { de: 'der erste / der zweite', tr: 'birinci / ikinci (tarihte)', pron: 'eerste / tsvayte' },
+            { de: 'frei / besetzt', tr: 'boş / dolu', pron: 'fray / bızetst' },
           ],
         },
         {

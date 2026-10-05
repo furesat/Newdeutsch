@@ -132,6 +132,10 @@ export const m11: Module = {
             { de: 'die Grippe', tr: 'grip', pron: 'gripe', article: 'die' },
             { de: 'die Tablette', tr: 'hap', pron: 'tablete', article: 'die' },
             { de: 'sich ausruhen', tr: 'dinlenmek', pron: 'zih aus-ruuın' },
+            { de: 'weh tun', tr: 'ağrımak', pron: 'vee tuun' },
+            { de: 'die Kopfschmerzen', tr: 'baş ağrısı', pron: 'kopf-şmertsın', article: 'die' },
+            { de: 'die Bauchschmerzen', tr: 'karın ağrısı', pron: 'bauh-şmertsın', article: 'die' },
+            { de: 'die Halsschmerzen', tr: 'boğaz ağrısı', pron: 'hals-şmertsın', article: 'die' },
           ],
         },
         {

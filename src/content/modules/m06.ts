@@ -234,6 +234,11 @@ export const m06: Module = {
             { de: 'anprobieren', tr: 'denemek (ayrılabilen)', pron: 'an-probiirın' },
             { de: 'passen', tr: 'uymak/yakışmak', pron: 'pasın' },
             { de: 'rot / blau / grün / schwarz', tr: 'kırmızı / mavi / yeşil / siyah', pron: 'rot / blau / grün / şvarts' },
+            { de: 'gelb', tr: 'sarı', pron: 'gelp' },
+            { de: 'weiß', tr: 'beyaz', pron: 'vays' },
+            { de: 'grau', tr: 'gri', pron: 'grau' },
+            { de: 'braun', tr: 'kahverengi', pron: 'braun' },
+            { de: 'orange', tr: 'turuncu', pron: 'oranj' },
           ],
         },
         {
