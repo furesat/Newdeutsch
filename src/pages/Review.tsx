@@ -19,6 +19,7 @@ import { ScoreGauge } from '@/components/ui/LineArt';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
+import { vocabImage } from '@/content/vocabImages';
 import { MistakesBanner } from '@/features/mistakes/useMistakes';
 
 // `review-rate-<key>`: iOS Cam temasında dolu renkli düğme (index.css).
@@ -156,6 +157,17 @@ export default function Review() {
           >
             <div className="review-face absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-surface p-6 text-center shadow-soft [backface-visibility:hidden]">
               <span className="text-xs font-semibold uppercase tracking-wide text-muted">{t('review.front')}</span>
+              {vocabImage(card.back) && (
+                <img
+                  src={vocabImage(card.back)}
+                  alt=""
+                  aria-hidden
+                  decoding="async"
+                  width={128}
+                  height={128}
+                  className="h-32 w-32 rounded-2xl object-cover"
+                />
+              )}
               <span className="text-2xl font-bold">{card.front}</span>
               <span className="mt-2 flex items-center gap-1 text-xs text-muted">
                 <RotateCcw size={13} /> {t('review.tapHint')}

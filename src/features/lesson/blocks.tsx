@@ -30,6 +30,7 @@ import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { TappableText } from '@/components/ui/TappableText';
 import { safeVocabularyId } from '@/lib/vocabulary';
+import { vocabImage } from '@/content/vocabImages';
 import { getLang, translate, type MessageKey } from '@/i18n';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
@@ -117,6 +118,18 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
               onPointerLeave={cancelLongPress}
             >
               <SpeakButton text={it.example?.de ?? it.de} />
+              {vocabImage(it.de) && (
+                <img
+                  src={vocabImage(it.de)}
+                  alt=""
+                  aria-hidden
+                  loading="lazy"
+                  decoding="async"
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 shrink-0 rounded-xl object-cover"
+                />
+              )}
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline gap-x-2">
                   {it.article && (
