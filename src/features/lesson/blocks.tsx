@@ -271,6 +271,12 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
                 </div>
                 <div lang="de" className="font-medium"><TappableText text={l.de} source={source} /></div>
                 <TranslationText>{l.tr}</TranslationText>
+                <PronunciationPractice
+                  text={l.de}
+                  buttonClassName="mt-1 h-8 w-8"
+                  feedbackClassName="mt-1"
+                  size={16}
+                />
               </div>
             </li>
           );
@@ -292,6 +298,14 @@ export function ReadingBlockView({ block, source }: { block: ReadingBlock; sourc
           <p className="font-medium leading-relaxed"><TappableText text={block.textDe} source={source} /></p>
         </div>
         {block.textTr && <TranslationText>{block.textTr}</TranslationText>}
+        {block.textDe.length <= 180 && (
+          <PronunciationPractice
+            text={block.textDe}
+            buttonClassName="mt-1 h-8 w-8"
+            feedbackClassName="mt-1"
+            size={16}
+          />
+        )}
       </Card>
       <div className="space-y-2">
         {block.questions.map((q, i) => (
