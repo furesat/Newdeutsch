@@ -108,6 +108,19 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-05 — C1 module 9 + vocab PNG originals out of public
+
+chg:
+- f: docs/image-originals/vocab/*.png, src/test/word-images.test.ts
+  a: cfg
+  n: 60 PNG originals (~82 MB) moved out of public; site ships only 480px WebP; guard test
+- f: public/c1/modules.md
+  a: edit
+  n: module 9 lessons 9.1–9.3 + test (Konjunktiv II, indirekte Rede, Quellenangaben)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (435)
+
 ## 2026-10-05 — PWA: never precache photos
 
 chg:

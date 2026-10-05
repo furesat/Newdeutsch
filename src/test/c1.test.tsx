@@ -100,6 +100,8 @@ describe('C1 modül testleri', () => {
     expect(test(7)).toContain('Gliederung');
     expect(test(8)).not.toBe(test(1));
     expect(test(8)).toContain('leistbar');
+    expect(test(9)).not.toBe(test(1));
+    expect(test(9)).toContain('dabeihätte');
   });
 });
 
