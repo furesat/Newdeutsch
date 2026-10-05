@@ -8,11 +8,10 @@ export function ttsStoreEnabled(): boolean {
   return !!(process.env.BLOB_READ_WRITE_TOKEN?.trim() || process.env.BLOB_STORE_ID?.trim());
 }
 
-/** Aynı ses + hız + metin → aynı dosya. v1: Azure SSML/format değişirse sürüm artırılır. */
-export function ttsStorePath(voice: string, rate: number, text: string): string {
-  const r = (Math.round(rate * 100) / 100).toFixed(2);
-  const hash = createHash('sha256').update(`${voice}\n${r}\n${text}`).digest('hex');
-  return `tts/v1/${voice.replace(/[^A-Za-z0-9-]/g, '')}/${r}/${hash}.mp3`;
+/** Aynı ses + metin → tek dosya (normal hızda; hızı istemci çalarken uygular). v2: Azure SSML/format değişirse sürüm artırılır. */
+export function ttsStorePath(voice: string, text: string): string {
+  const hash = createHash('sha256').update(`${voice}\n${text}`).digest('hex');
+  return `tts/v2/${voice.replace(/[^A-Za-z0-9-]/g, '')}/${hash}.mp3`;
 }
 
 export async function readStoredSpeech(path: string): Promise<Buffer | null> {

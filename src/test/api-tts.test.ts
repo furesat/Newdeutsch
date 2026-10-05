@@ -87,7 +87,12 @@ describe('/api/tts permanent archive (Vercel Blob)', () => {
     expect(second.code).toBe(200);
     expect(second.headers['X-TTS-Source']).toBe('archive');
     expect([...(second.body as Buffer)]).toEqual([7, 8, 9]);
+    // Eski istemcinin farklı `rate` değeri de aynı arşiv dosyasını kullanır.
+    const third = mockRes();
+    await handler({ ...q, query: { ...q.query, rate: '1.2' } }, third);
+    expect(third.headers['X-TTS-Source']).toBe('archive');
     expect(azure).toHaveBeenCalledTimes(1);
+    expect(String((azure.mock.calls[0] as unknown[])[1] && JSON.stringify((azure.mock.calls[0] as unknown[])[1]))).not.toContain('prosody');
   });
   it('without a Blob token behaves as before (no archive)', async () => {
     vi.stubEnv('MIC1', 'k1');
@@ -106,11 +111,11 @@ describe('/api/tts permanent archive (Vercel Blob)', () => {
     vi.stubEnv('BLOB_STORE_ID', 'store_test');
     expect(ttsStoreEnabled()).toBe(true);
   });
-  it('keys by voice, rounded rate and text', () => {
-    const a = ttsStorePath('de-AT-IngridNeural', 0.9, 'Hallo');
-    expect(a).toMatch(/^tts\/v1\/de-AT-IngridNeural\/0\.90\/[0-9a-f]{64}\.mp3$/);
-    expect(ttsStorePath('de-AT-IngridNeural', 0.9000001, 'Hallo')).toBe(a);
-    expect(ttsStorePath('de-DE-KatjaNeural', 0.9, 'Hallo')).not.toBe(a);
-    expect(ttsStorePath('de-AT-IngridNeural', 1, 'Hallo')).not.toBe(a);
+  it('keys by voice and text only — one file per sentence, speed applied on the client', () => {
+    const a = ttsStorePath('de-AT-IngridNeural', 'Hallo');
+    expect(a).toMatch(/^tts\/v2\/de-AT-IngridNeural\/[0-9a-f]{64}\.mp3$/);
+    expect(ttsStorePath('de-AT-IngridNeural', 'Hallo')).toBe(a);
+    expect(ttsStorePath('de-DE-KatjaNeural', 'Hallo')).not.toBe(a);
+    expect(ttsStorePath('de-AT-IngridNeural', 'Hallo!')).not.toBe(a);
   });
 });
