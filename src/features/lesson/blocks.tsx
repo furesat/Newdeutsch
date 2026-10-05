@@ -18,6 +18,13 @@ import { Card, Chip } from '@/components/ui/primitives';
 import { articleColor, cn } from '@/lib/utils';
 import { listenOnce, recognitionSupported } from '@/lib/tts';
 import { scorePronunciation, type PronResult } from '@/lib/pronunciation';
+import {
+  assessAzurePronunciation,
+  azurePronunciationSupported,
+  startPronunciationRecording,
+  type AzurePronunciationResult,
+  type PronunciationRecording,
+} from '@/lib/azurePronunciation';
 import { useStore } from '@/store/useStore';
 import { cardFromVocabItem } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
@@ -357,7 +364,7 @@ export function TaskBlockView({ block }: { block: TaskBlock }) {
 }
 
 export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
-  const supported = recognitionSupported();
+  const supported = recognitionSupported() || azurePronunciationSupported();
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold text-teal">
@@ -417,16 +424,74 @@ function ScoreRing({ value }: { value: number }) {
 function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; supported: boolean }) {
   const accent = useStore((s) => s.settings.ttsAccent);
   const [listening, setListening] = useState(false);
+  const [analyzing, setAnalyzing] = useState(false);
   const [result, setResult] = useState<PronResult | null>(null);
+  const [azureResult, setAzureResult] = useState<AzurePronunciationResult | null>(null);
+  const [azureError, setAzureError] = useState(false);
   const stopRecRef = useRef<(() => void) | null>(null);
+  const azureRecRef = useRef<PronunciationRecording | null>(null);
+  const azureTimerRef = useRef<number | null>(null);
 
-  // Tanımayı bileşen kalkınca / ders değişince durdur.
-  useEffect(() => () => stopRecRef.current?.(), []);
+  function clearAzureTimer() {
+    if (azureTimerRef.current !== null) window.clearTimeout(azureTimerRef.current);
+    azureTimerRef.current = null;
+  }
 
-  function practice() {
+  async function finishAzureRecording() {
+    const active = azureRecRef.current;
+    if (!active) return;
+    azureRecRef.current = null;
+    clearAzureTimer();
+    setListening(false);
+    setAnalyzing(true);
+    try {
+      const blob = await active.stop();
+      if (blob.size < 1000) throw new Error('empty audio');
+      const assessed = await assessAzurePronunciation(de, blob);
+      setAzureResult(assessed);
+      setAzureError(false);
+    } catch {
+      setAzureError(true);
+    } finally {
+      setAnalyzing(false);
+    }
+  }
+
+  // Tanımayı/kaydı bileşen kalkınca veya ders değişince durdur.
+  useEffect(() => () => {
+    stopRecRef.current?.();
+    clearAzureTimer();
+    const active = azureRecRef.current;
+    azureRecRef.current = null;
+    if (active) void active.stop().catch(() => {});
+  }, []);
+
+  async function practice() {
+    if (analyzing) return;
+
+    if (azureRecRef.current) {
+      await finishAzureRecording();
+      return;
+    }
+
+    setResult(null);
+    setAzureResult(null);
+    setAzureError(false);
+
+    if (azurePronunciationSupported()) {
+      try {
+        const recording = await startPronunciationRecording();
+        azureRecRef.current = recording;
+        setListening(true);
+        azureTimerRef.current = window.setTimeout(() => void finishAzureRecording(), 7000);
+        return;
+      } catch {
+        setAzureError(true);
+      }
+    }
+
     if (listening) return;
     stopRecRef.current?.();
-    setResult(null);
     setListening(true);
     stopRecRef.current = listenOnce(
       (said) => {
@@ -442,14 +507,30 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
     );
   }
 
-  const score = result?.score ?? null;
+  const score = azureResult?.pronunciationScore ?? result?.score ?? null;
   return (
     <div className="rounded-xl bg-surface p-2.5">
       <div className="flex items-start gap-2">
         <SpeakButton text={de} size={16} />
         <span className="min-w-0 flex-1">
           <span className="font-medium">
-            {result ? (
+            {azureResult?.words?.length ? (
+              azureResult.words.map((w, i) => {
+                const ok = (w.accuracyScore ?? 0) >= 70 && w.errorType !== 'Mispronunciation';
+                return (
+                  <span
+                    key={`${w.word}-${i}`}
+                    title={w.accuracyScore === null ? undefined : `${w.accuracyScore}/100`}
+                    className={cn(
+                      ok ? 'text-text' : 'text-danger underline decoration-wavy underline-offset-2',
+                    )}
+                  >
+                    {w.word}
+                    {i < azureResult.words.length - 1 ? ' ' : ''}
+                  </span>
+                );
+              })
+            ) : result ? (
               result.words.map((w, i) => (
                 <span
                   key={i}
@@ -470,26 +551,69 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
         {supported && (
           <button
             type="button"
-            aria-label={listening ? tt('blk.listening') : tt('song.sayScore')}
+            aria-label={analyzing ? 'Analysiere Aussprache' : listening ? 'Aufnahme beenden' : tt('song.sayScore')}
             onClick={practice}
-            className={cn('mt-0.5 shrink-0 p-1', listening ? 'animate-pulse text-danger' : 'text-muted hover:text-teal')}
+            className={cn('mt-0.5 shrink-0 p-1', listening ? 'animate-pulse text-danger' : analyzing ? 'animate-pulse text-info' : 'text-muted hover:text-teal')}
           >
             <Mic size={16} />
           </button>
         )}
       </div>
-      {score !== null && (
-        <div className="ml-8 mt-1.5 space-y-1">
-          <span
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-full py-0.5 pl-0.5 pr-2.5 text-xs font-bold',
-              score >= 80 ? 'bg-success/15 text-success' : score >= 50 ? 'bg-warn/15 text-warn' : 'bg-danger/15 text-danger',
-            )}
-          >
-            <ScoreRing value={score} /> {tt('song.pron', { p: formatPct(score, getLang()) })} · {score >= 80 ? tt('blk.great') : score >= 50 ? tt('blk.good') : tt('blk.again')}
-          </span>
-          {score < 100 && result && result.words.some((w) => !w.matched) && (
+      {(score !== null || analyzing || azureError) && (
+        <div className="ml-8 mt-1.5 space-y-1.5">
+          {listening && <p className="text-xs text-muted">Kayıt açık. Cümleyi söyle, bitince mikrofona tekrar dokun. En geç 7 saniyede otomatik biter.</p>}
+          {analyzing && <p className="text-xs text-muted">Azure sesi analiz ediyor…</p>}
+          {score !== null && (
+            <span
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-full py-0.5 pl-0.5 pr-2.5 text-xs font-bold',
+                score >= 80 ? 'bg-success/15 text-success' : score >= 60 ? 'bg-warn/15 text-warn' : 'bg-danger/15 text-danger',
+              )}
+            >
+              <ScoreRing value={score} /> {tt('song.pron', { p: formatPct(score, getLang()) })} · {score >= 80 ? tt('blk.great') : score >= 60 ? tt('blk.good') : tt('blk.again')}
+            </span>
+          )}
+          {azureResult && (
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
+              {azureResult.accuracyScore !== null && <span>Doğruluk {Math.round(azureResult.accuracyScore)}%</span>}
+              {azureResult.fluencyScore !== null && <span>Akıcılık {Math.round(azureResult.fluencyScore)}%</span>}
+              {azureResult.completenessScore !== null && <span>Tamamlama {Math.round(azureResult.completenessScore)}%</span>}
+              <span className="font-medium text-teal">Azure fonem analizi</span>
+            </div>
+          )}
+          {azureResult?.words.some((w) => (w.accuracyScore ?? 100) < 70 || w.errorType === 'Mispronunciation') && (
+            <div className="space-y-1">
+              <p className="text-xs text-muted">Altı çizili kelimelere tekrar odaklan. Zayıf sesler aşağıda görünür.</p>
+              {azureResult.words
+                .filter((w) => (w.accuracyScore ?? 100) < 70 || w.errorType === 'Mispronunciation')
+                .map((w, wi) => (
+                  <div key={`${w.word}-weak-${wi}`} className="rounded-lg bg-surface-2 px-2.5 py-2 text-[11px]">
+                    <span className="font-semibold">{w.word}</span>
+                    {w.accuracyScore !== null && <span className="ml-1 text-muted">{Math.round(w.accuracyScore)}%</span>}
+                    {w.phonemes.length > 0 && (
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {w.phonemes.map((p, pi) => (
+                          <span
+                            key={`${p.phoneme}-${pi}`}
+                            className={cn(
+                              'rounded px-1.5 py-0.5 font-mono',
+                              (p.accuracyScore ?? 100) < 70 ? 'bg-danger/10 text-danger' : 'bg-success/10 text-success',
+                            )}
+                          >
+                            {p.phoneme}{p.accuracyScore !== null ? ` ${Math.round(p.accuracyScore)}` : ''}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+            </div>
+          )}
+          {!azureResult && score !== null && result && score < 100 && result.words.some((w) => !w.matched) && (
             <p className="text-xs text-muted">{tt('blk.redWords')}</p>
+          )}
+          {azureError && !azureResult && (
+            <p className="text-[11px] text-muted">Gerçek ses analizi kullanılamadı. Mikrofonu tekrar dene; desteklenmezse eski tanıma motoru devreye girer.</p>
           )}
         </div>
       )}
