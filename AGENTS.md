@@ -2117,3 +2117,7 @@ A1 vocabulary rows 11–20 generated/uploaded with built-in image_gen, normalize
 
 ## Image batch update
 A1 rows 21–30 generated as person-free object cards, exact 1024×1024 PNG. Prompts/hash metadata saved. Next row 31. User now requests Leica M11-P master/lens/exposure/negative prompt for subsequent images, retaining original common prefix and role rules. Assets/docs-only change, dimensions and blob hashes verified; no routes/SEO changes.
+
+
+## Image batch 31–40 (2026-10-05)
+Completed/uploaded 10 person-free cards at exact 1024×1024. Exact common prefix + user Leica M11-P master/lens/exposure/negative blocks used; complete reusable blocks in docs/IMAGE_PHOTOGRAPHY_PROMPT.md. User clarified row 33 as schnitzel/potatoes. Next row 41 (41–50 max ten). Dimensions and Git hashes verified; no application code/route/SEO change, code tests not applicable. Original family reference photos remain outside public and are not wired into runtime.
