@@ -553,16 +553,29 @@ function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; 
             type="button"
             aria-label={analyzing ? 'Analysiere Aussprache' : listening ? 'Aufnahme beenden' : tt('song.sayScore')}
             onClick={practice}
-            className={cn('mt-0.5 shrink-0 p-1', listening ? 'animate-pulse text-danger' : analyzing ? 'animate-pulse text-info' : 'text-muted hover:text-teal')}
+            className={cn(
+              'mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border shadow-sm transition-all',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/50',
+              listening
+                ? 'animate-pulse border-danger/50 bg-danger/15 text-danger'
+                : analyzing
+                  ? 'border-info/50 bg-info/15 text-info'
+                  : 'border-teal/45 bg-teal/12 text-teal hover:scale-105 hover:bg-teal/20',
+            )}
           >
-            <Mic size={16} />
+            <Mic size={20} strokeWidth={2.2} />
           </button>
         )}
       </div>
-      {(score !== null || analyzing || azureError) && (
-        <div className="ml-8 mt-1.5 space-y-1.5">
-          {listening && <p className="text-xs text-muted">Kayıt açık. Cümleyi söyle, bitince mikrofona tekrar dokun. En geç 7 saniyede otomatik biter.</p>}
-          {analyzing && <p className="text-xs text-muted">Azure sesi analiz ediyor…</p>}
+      {(score !== null || listening || analyzing || azureError) && (
+        <div className="ml-8 mt-2 space-y-1.5">
+          {listening && (
+            <div className="rounded-lg border border-teal/25 bg-teal/10 px-3 py-2 text-xs leading-relaxed text-text">
+              <span className="font-semibold text-teal">{tt('blk.micListeningTitle')}</span>
+              <span className="ml-1">{tt('blk.micListeningHint')}</span>
+            </div>
+          )}
+          {analyzing && <p className="text-xs text-muted">{tt('blk.micAnalyzing')}</p>}
           {score !== null && (
             <span
               className={cn(
