@@ -48,6 +48,17 @@ export function getAuthState(): AuthState {
   return state;
 }
 
+/** Geliştirici hesabı (VITE_ADMIN_EMAILS): bu cihazdaki tüm profilleri açabilir (kullanıcı gözünden bakmak için).
+ *  Yalnızca cihazdaki yerel profilleri gösterir; sunucu verisine erişim vermez. */
+export function isAdmin(s: AuthState = state): boolean {
+  if (s.status !== 'signedIn' || !s.email) return false;
+  const list = String(import.meta.env.VITE_ADMIN_EMAILS ?? '')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  return list.includes(s.email.toLowerCase());
+}
+
 /** Misafir: ders ilerlemesi yalnızca bu cihazda kalır (bulut eşitleme yok). Oturum okunurken de kayıtlı tercihe bakar. */
 export function isGuest(): boolean {
   return state.status === 'guest' || (state.status === 'loading' && readGuest());

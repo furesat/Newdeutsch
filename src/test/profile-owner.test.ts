@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { defaultProfileName, unclaimedProfiles, visibleProfiles } from '@/lib/profileOwner';
 import type { Profile } from '@/types/progress';
 
@@ -18,5 +18,15 @@ describe('account ↔ profile', () => {
     expect(defaultProfileName({ status: 'signedIn', name: 'Gülben Eser' })).toBe('Gülben Eser');
     expect(defaultProfileName({ status: 'signedIn', email: 'esergulben@gmail.com' })).toBe('Esergulben');
     expect(defaultProfileName({ status: 'signedIn', email: 'furkan.yonat@x.de' })).toBe('Furkan Yonat');
+  });
+});
+
+describe('developer view', () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it('admin emails see every profile on the device, others do not', () => {
+    vi.stubEnv('VITE_ADMIN_EMAILS', 'Dev@Example.com, x@y.z');
+    expect(visibleProfiles(all, { status: 'signedIn', userId: 'u-furkan', email: 'dev@example.com' })).toHaveLength(3);
+    expect(visibleProfiles(all, { status: 'signedIn', userId: 'u-furkan', email: 'other@example.com' }).map((x) => x.id)).toEqual(['furkan']);
+    expect(visibleProfiles(all, { status: 'guest' }).map((x) => x.id)).toEqual(['old']);
   });
 });

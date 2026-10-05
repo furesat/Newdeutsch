@@ -100,6 +100,12 @@ export default function Profile() {
         </button>
       </Card>
 
+      {auth.status === 'signedIn' && active?.ownerId !== auth.userId && (
+        <p role="status" className="mb-3 rounded-xl bg-primary/10 p-3 text-sm">
+          {t('auth.devViewing', { n: active?.name ?? '' })}
+        </p>
+      )}
+
       {/* Profile switcher */}
       <div className="mb-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
         {profiles.map((p) => (

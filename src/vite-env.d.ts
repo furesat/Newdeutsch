@@ -18,4 +18,6 @@ interface ImportMetaEnv {
   readonly VITE_AUTH_PROVIDERS?: string;
   /** Public Google OAuth web client id (Google Identity Services button). */
   readonly VITE_GOOGLE_CLIENT_ID?: string;
+  /** Comma list of developer emails that may open every local profile on a device. */
+  readonly VITE_ADMIN_EMAILS?: string;
 }

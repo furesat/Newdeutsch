@@ -1118,6 +1118,7 @@ export const tr = {
   "auth.claimThis": "Bu profil benim",
   "auth.claimNew": "Yeni profil başlat: {n}",
   "auth.claimNote": "Seçtiğin profil yalnızca bu hesapla açılır; başka hesaplar onu göremez.",
+  "auth.devViewing": "Geliştirici görünümü: {n} profilini görüyorsun. Burada yaptığın çalışmalar bu profile kaydedilir.",
 } as const;
 
 export type MessageKey = keyof typeof tr;
