@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { WORD_IMAGES, wordImageOfDay } from '@/content/wordImages';
@@ -54,5 +54,12 @@ describe('PWA önbelleği', () => {
   it('/images altındaki fotoğraflar önceden indirilmez (precache dışı)', () => {
     const cfg = readFileSync(resolve('vite.config.ts'), 'utf8');
     expect(cfg).toMatch(/globIgnores:\s*\[\s*'images\/\*\*'\s*\]/);
+  });
+});
+
+describe('Yayınlanan kelime görselleri', () => {
+  it('public/images/vocab yalnız küçültülmüş WebP içerir (1024 px PNG orijinaller docs/image-originals altında)', () => {
+    const files = readdirSync(resolve('public/images/vocab'));
+    expect(files.filter((f) => !f.endsWith('.webp'))).toEqual([]);
   });
 });

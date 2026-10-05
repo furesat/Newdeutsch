@@ -1996,49 +1996,53 @@ Konjunktiv II kibar ve varsayımsal dilin temelidir. *Ich will* serttir, *Ich w�
 - Varsayım ile gerçek durumu karıştırmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Könnten Sie mir bitte helfen?
+> – Ich muss der Hausverwaltung schreiben. Mein Entwurf: „Ich will, dass Sie die Heizung reparieren.“ = Ev yönetimine yazmam lazım. Taslağım: “Kaloriferi tamir etmenizi istiyorum.”
+> – Das klingt wie ein Befehl. Schreib lieber: „Könnten Sie die Heizung bitte zeitnah reparieren lassen?“ = Bu emir gibi duruyor. Şöyle yaz: “Kaloriferi lütfen kısa süre içinde tamir ettirebilir misiniz?”
+> – Und wenn sie wieder nicht reagieren? = Peki yine cevap vermezlerse?
+> – Dann: „Ich wäre Ihnen dankbar, wenn Sie mir bis Freitag einen Termin nennen könnten.“ = O zaman: “Bana cuma gününe kadar bir tarih bildirebilirseniz minnettar olurum.”
+> – Wenn ich das früher gewusst hätte, hätte ich nicht drei Wochen gefroren. = Bunu daha önce bilseydim üç hafta üşümezdim.
+> – An deiner Stelle würde ich noch ein Foto vom Thermostat mitschicken. = Senin yerinde olsam termostatın fotoğrafını da eklerdim.
 
 📖 **OKUMA METNİ**
-> *Konjunktiv II: Nazik Talep ve Varsayım ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Was wäre, wenn die Innenstädte autofrei wären? Viele Fachleute meinen, die Luft wäre deutlich sauberer und der Lärm ginge zurück. Auf den frei gewordenen Flächen könnte man Bäume pflanzen, Radwege bauen oder Cafés einrichten. Allerdings müsste der öffentliche Verkehr zuverlässig funktionieren, sonst hätten vor allem Pendlerinnen und Pendler das Nachsehen. Auch der Handel hätte Bedenken: Wenn Kundschaft nicht mehr mit dem Auto käme, würden manche Geschäfte Umsatz verlieren. Es wäre daher sinnvoll, ein solches Modell zunächst in einem einzelnen Bezirk zu testen.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Metin gerçek bir durumu mu, varsayımı mı anlatıyor? Hangi biçimler bunu gösteriyor? → ______
+2. Hangi iki grup endişe duyabilir? → ______
+3. Yazarın önerisi hangi kalıpla ifade ediliyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Varsayım: *wäre, ginge zurück, könnte, müsste, hätten, käme, würden* — hepsi Konjunktiv II.
+2) İşe gidip gelenler (*Pendlerinnen und Pendler*) ve ticaret (*der Handel*, dükkânlar).
+3) *Es wäre daher sinnvoll, … zu testen.*
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: könnte
-2. Cümleyi Türkçeye çevir: *Könnten Sie mir bitte helfen?*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Kibar yap: *Ich will einen Termin.*
+2. Gerçek dışı dilek: *Ich habe keine Zeit.* → *Wenn …*
+3. Gerçek dışı koşul (şimdi): *Es regnet, deshalb gehen wir nicht spazieren.*
+4. Gerçek dışı koşul (geçmiş): *Ich bin zu spät aufgestanden und habe den Zug verpasst.*
+5. Tavsiye ver (*An deiner Stelle …*): Arkadaşın her gün 11 saat çalışıyor.
+6. *würde* yerine tek kelimelik biçim kullan: *Ich würde das gern wissen.* / *Wenn er Zeit haben würde, …*
+7. Resmî öneri yaz: *Es wäre sinnvoll, …* (konu: ofiste esnek çalışma saatleri).
+8. *als ob* ile tamamla: *Er tut so, als ob er alles …* (wissen)
 
 **CEVAP ANAHTARI**
-1) olabilir / yapabilir miydi
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Ich hätte gern einen Termin.* / *Könnte ich bitte einen Termin bekommen?*
+2) *Wenn ich doch nur mehr Zeit hätte!*
+3) *Wenn es nicht regnen würde, würden wir spazieren gehen.* (veya *Wenn es nicht regnete, gingen wir spazieren.*)
+4) *Wenn ich früher aufgestanden wäre, hätte ich den Zug nicht verpasst.*
+5) *An deiner Stelle würde ich weniger arbeiten / mit der Chefin über die Arbeitszeit sprechen.*
+6) *Ich wüsste das gern.* / *Wenn er Zeit hätte, …* (*haben, sein, wissen* ve modal fiillerde tek kelimelik biçim daha doğaldır.)
+7) *Es wäre sinnvoll, flexible Arbeitszeiten zunächst in einem Team zu testen.*
+8) *Er tut so, als ob er alles wüsste.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Konjunktiv II: Nazik Talep ve Varsayım neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: „Was wäre, wenn es in deiner Stadt keine Autos mehr gäbe?“ En az bir *wäre*, bir *hätte*, bir *könnte* ve bir *würde* kullan.
 
-🧠 **KARTLAR:** [olabilir / yapabilir miydi] → *könnte* · [-irdi / -ardım] → *würde* · [olurdu / sahip olurdu] → *hätte*
+🧠 **KARTLAR:** [keşke … olsaydı] → *Wenn … doch nur … hätte/wäre* · [senin yerinde olsam] → *An deiner Stelle würde ich …* · [… olsaydınız minnettar olurum] → *Ich wäre Ihnen dankbar, wenn …*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da günlük konuşmada *würde* yerine sık sık *täte* duyarsın: *Ich tät sagen, …* (= *Ich würde sagen, …*), *Tätst du mir helfen?* Bu konuşma dilidir; resmî e-postada ve sınavda *würde / könnte* kullan.
 
-🎯 **MİNİ GÖREV:** Konjunktiv II: Nazik Talep ve Varsayım konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Ev yönetimine (*Hausverwaltung*) 120 kelimelik nazik bir şikâyet e-postası yaz: sorun, rica, son tarih ve teşekkür. En az dört Konjunktiv II kalıbı kullan.
 
 ---
 ## 📗 Lektion 9.2 — Konjunktiv I: Dolaylı Anlatım
@@ -2060,49 +2064,58 @@ Konjunktiv I özellikle haber, akademik özet ve rapor dilinde kullanılır: *Di
 - Kendi fikrinle aktarılan fikri karıştırmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Der Minister sagte, die Lage sei stabil.
+> – Du warst nicht im Meeting. Die Chefin hat gesagt, das Projekt werde verschoben. = Toplantıda değildin. Şefin, projenin erteleneceğini söyledi.
+> – Hat sie auch gesagt, warum? = Nedenini de söyledi mi?
+> – Ja, sie meinte, das Budget sei noch nicht freigegeben. = Evet, bütçenin henüz onaylanmadığını söyledi.
+> – Und was sollen wir bis dahin machen? = Peki o zamana kadar ne yapmalıyız?
+> – Sie hat gesagt, wir sollten die Unterlagen fertigstellen und sie habe nächste Woche mehr Informationen. = Belgeleri tamamlamamız gerektiğini ve gelecek hafta daha fazla bilgisi olacağını söyledi.
+> – Warum „sollten“ und nicht „sollen“? = Neden “sollen” değil de “sollten”?
+> – Weil „wir sollen“ genauso aussieht wie der Indikativ. Dann nimmt man den Konjunktiv II. = Çünkü “wir sollen” Indikativ ile aynı görünüyor. O zaman Konjunktiv II kullanılır.
 
 📖 **OKUMA METNİ**
-> *Konjunktiv I: Dolaylı Anlatım ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Önce doğrudan, sonra dolaylı anlatım:*
+
+> *(direkt) Die Bürgermeisterin einer Kleinstadt erklärte: „Wir bauen in den nächsten drei Jahren 200 neue Wohnungen. Die Mieten sollen bezahlbar bleiben. Ich bin zuversichtlich, dass wir das schaffen.“*
+>
+> *(indirekt) Die Bürgermeisterin einer Kleinstadt erklärte, die Stadt baue in den nächsten drei Jahren 200 neue Wohnungen. Die Mieten sollten bezahlbar bleiben. Sie sei zuversichtlich, dass man das schaffe.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. *wir bauen* neden *die Stadt baue* oldu? → ______
+2. *sollen* neden *sollten* oldu? → ______
+3. *ich bin* hangi biçime dönüştü? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Konuşan kişi değişti (*wir* → *die Stadt*) ve Konjunktiv I 3. tekil şahıs *baue* Indikativ'den farklıdır.
+2) *sie sollen* Konjunktiv I'de de *sollen* olurdu (Indikativ ile aynı); bu yüzden Konjunktiv II *sollten* kullanılır.
+3) *sie sei* (Konjunktiv I).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: er sagte, er sei ...
-2. Cümleyi Türkçeye çevir: *Der Minister sagte, die Lage sei stabil.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Konjunktiv I yaz (er/sie): *kommt, hat, kann, ist, wird*
+2. *sie haben* dolaylı anlatımda neden *sie hätten* olur?
+3. Dolaylı yap: *Der Trainer sagt: „Ich bin mit der Leistung zufrieden.“*
+4. Geçmiş zaman: *Sie sagte: „Ich habe die E-Mail gestern geschickt.“*
+5. Evet/hayır sorusu: *Er fragte mich: „Kommst du morgen?“*
+6. W-sorusu: *Sie fragte: „Wann beginnt der Kurs?“*
+7. Emir: *Er sagte zu mir: „Ruf mich an!“*
+8. Gelecek: *Das Unternehmen kündigte an: „Wir werden die Preise senken.“*
 
 **CEVAP ANAHTARI**
-1) dedi ki o ... imiş
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *er komme, sie habe, er könne, sie sei, er werde*
+2) Konjunktiv I *sie haben* Indikativ ile aynıdır; ayırt etmek için Konjunktiv II *hätten* kullanılır.
+3) *Der Trainer sagt, er sei mit der Leistung zufrieden.*
+4) *Sie sagte, sie habe die E-Mail am Vortag geschickt.* (zaman ifadesi de kayar: *gestern* → *am Vortag*)
+5) *Er fragte mich, ob ich morgen käme.* (*ich komme* = Indikativ → *käme*; konuşmada *ob ich morgen komme* de duyulur)
+6) *Sie fragte, wann der Kurs beginne.*
+7) *Er sagte, ich solle ihn anrufen.*
+8) *Das Unternehmen kündigte an, es werde die Preise senken.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Konjunktiv I: Dolaylı Anlatım neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede, katılmadığın bir toplantıyı bir iş arkadaşından duymuşsun gibi aktar: *Sie hat gesagt, … sei / habe / werde … · Er meinte, wir sollten …*
 
-🧠 **KARTLAR:** [dedi ki o ... imiş] → *er sagte, er sei ...* · [açıkladı ki ... varmış] → *sie erklärte, sie habe ...* · [verilere göre] → *laut Angaben*
+🧠 **KARTLAR:** [… olduğunu söyledi] → *er sagte, er sei …* · [… yapmam gerektiğini söyledi] → *er sagte, ich solle …* · [… olup olmadığını sordu] → *sie fragte, ob …*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Günlük konuşmada (Viyana'da da) çoğu kişi *Er hat gesagt, dass er kommt* der, yani Indikativ kullanır. Konjunktiv I ise ORF haberlerinde, gazetelerde ve resmî tutanaklarda karşına çıkar; yazılı C1 metinlerinde senden de beklenir.
 
-🎯 **MİNİ GÖREV:** Konjunktiv I: Dolaylı Anlatım konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Üç cümlelik bir röportajı (kendin uydur: bir müdür, bir öğrenci, bir doktor) 120 kelimelik kısa bir habere çevir; tüm alıntılar dolaylı anlatımda olsun.
 
 ---
 ## 📗 Lektion 9.3 — Medyada ve Akademik Yazıda Aktarım
@@ -2124,67 +2137,76 @@ C1’de kaynaklı ifade güven yaratır. *Man sagt* zayıftır. Daha iyi: *Der S
 - *laut* ile Dativ/Genitiv yapılarına dikkat etmemek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Der Studie zufolge steigt die Nachfrage.
+> – In meiner Seminararbeit steht: „Man sagt, Homeoffice macht produktiver.“ Reicht das? = Seminer ödevimde şöyle yazıyor: “Evden çalışmanın verimliliği artırdığı söyleniyor.” Yeterli mi?
+> – Nein. Wer ist „man“? Du brauchst eine Quelle. = Hayır. “Man” kim? Bir kaynağa ihtiyacın var.
+> – Also: „Laut einer Studie macht Homeoffice produktiver“? = Yani: “Bir araştırmaya göre evden çalışma verimliliği artırıyor”?
+> – Besser, aber vorsichtiger: „Mehrere Studien legen nahe, dass Homeoffice die Produktivität steigern kann.“ = Daha iyi ama daha temkinli: “Birçok araştırma evden çalışmanın verimliliği artırabileceğine işaret ediyor.”
+> – Und wenn ich eine Gegenposition zitiere? = Peki karşı görüşü alıntılarsam?
+> – Dann zum Beispiel: „Die Autorin vertritt hingegen die Ansicht, Teamarbeit leide darunter.“ Deine eigene Meinung kommt erst danach. = O zaman örneğin: “Yazar ise ekip çalışmasının bundan zarar gördüğü görüşünü savunuyor.” Kendi fikrin ancak ondan sonra gelir.
 
 📖 **OKUMA METNİ**
-> *Medyada ve Akademik Yazıda Aktarım ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Einem Bericht der Lokalzeitung zufolge soll der Bau der neuen Brücke deutlich teurer werden als geplant. Laut Stadtverwaltung liegen die Mehrkosten bei rund zwölf Prozent. Der zuständige Stadtrat will von den Problemen erst im Frühjahr erfahren haben. Kritikerinnen und Kritiker behaupten hingegen, die Planung sei von Anfang an unrealistisch gewesen. Ein Gutachten der örtlichen Fachhochschule legt nahe, dass vor allem gestiegene Materialpreise die Ursache sind.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Hangi bilgi doğrudan bir kurum tarafından veriliyor? → ______
+2. *will … erfahren haben* ne anlatıyor? → ______
+3. *soll … teurer werden* ile *liegen … bei zwölf Prozent* arasındaki fark ne? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Ek maliyetin yaklaşık %12 olduğu (*Laut Stadtverwaltung*).
+2) Bunu meclis üyesi kendisi iddia ediyor; gazeteci doğruluğunu üstlenmiyor.
+3) *soll* duyuma dayalı, doğrulanmamış bilgi; *laut Stadtverwaltung … liegen* kaynağı belli, Indikativ ile verilen bilgi.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: der Studie zufolge
-2. Cümleyi Türkçeye çevir: *Der Studie zufolge steigt die Nachfrage.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. *zufolge* ile yeniden yaz: *Laut der Studie steigt die Nachfrage.*
+2. Hatalıyı düzelt: *Zufolge dem Bericht ist die Lage stabil.*
+3. *sollen* ile mesafe koy: *Man sagt, der Minister ist zurückgetreten.*
+4. *wollen* ile yaz: *Er behauptet, dass er nichts gesehen hat.*
+5. Kesinliğe göre sırala (en güçlüden en zayıfa): *legt nahe – belegt – behauptet – zeigt*
+6. Akademik yap: *Man sagt, dass Lesen gut für das Gedächtnis ist.*
+7. Aktarılan görüşü ve kendi görüşünü ayır (iki cümle): Yazar, sosyal medyanın gençlere zarar verdiğini savunuyor; sen kısmen katılıyorsun.
+8. Konjunktiv I ile aktar: *Die Autoren betonen: „Die Ergebnisse sind vorläufig.“*
 
 **CEVAP ANAHTARI**
-1) araştırmaya göre
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Der Studie zufolge steigt die Nachfrage.*
+2) *Dem Bericht zufolge ist die Lage stabil.* (*zufolge* isimden sonra gelir, Dativ alır.)
+3) *Der Minister soll zurückgetreten sein.*
+4) *Er will nichts gesehen haben.*
+5) *belegt – zeigt – legt nahe – behauptet*
+6) *Mehrere Untersuchungen legen nahe, dass regelmäßiges Lesen das Gedächtnis stärken kann.*
+7) *Die Autorin vertritt die Ansicht, soziale Medien schadeten Jugendlichen.* (*sie schaden* = Indikativ → Konjunktiv II *schadeten*; veya *…, dass soziale Medien Jugendlichen schaden.*) *Meiner Einschätzung nach trifft das nur teilweise zu.*
+8) *Die Autoren betonen, die Ergebnisse seien vorläufig.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Medyada ve Akademik Yazıda Aktarım neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bugün okuduğun ya da duyduğun bir haberi aktar: en az bir *laut*, bir *zufolge*, bir *soll* ve bir Konjunktiv I kullan; sonunda kendi görüşünü ayrıca belirt.
 
-🧠 **KARTLAR:** [araştırmaya göre] → *der Studie zufolge* · [şu iddia ediliyor] → *es wird behauptet, dass ...* · [şuna dikkat çekiliyor] → *es wird darauf hingewiesen, dass ...*
+🧠 **KARTLAR:** [… olduğu söyleniyor (doğrulanmamış)] → *soll … sein/haben* · [kendi iddiasına göre] → *will … haben* · [… olduğuna işaret ediyor] → *legt nahe, dass …*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya haberlerinde kaynak çoğu zaman *wie die APA berichtet* (Austria Presse Agentur) ya da *laut Statistik Austria* diye verilir. Avusturya'da yazdığın bir ödevde veya raporda istatistik kullanıyorsan kaynağı bu şekilde açıkça belirt.
 
-🎯 **MİNİ GÖREV:** Medyada ve Akademik Yazıda Aktarım konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Okuduğun bir makaleyi 120 kelimeyle özetle: en az iki kaynak ifadesi (*laut, zufolge, die Autorin betont …*), en az iki Konjunktiv I ve ayrı bir paragrafta kendi değerlendirmen.
 
 ---
 ## 📝 MODÜL 9 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) Kibar yap: *Geben Sie mir die Unterlagen.* / *Ich will mit der Chefin sprechen.*
+2. (10) Gerçek dışı koşul (şimdi): *Ich habe kein Auto, deshalb fahre ich mit dem Zug.*
+3. (10) Gerçek dışı koşul (geçmiş): *Wir haben das Angebot nicht gelesen und deshalb zu viel bezahlt.*
+4. (10) Dolaylı yap: *Die Ärztin sagt: „Der Patient ist stabil und kann morgen nach Hause.“*
+5. (10) Dolaylı yap: *Die Mitarbeiter sagen: „Wir haben zu wenig Zeit.“* — hangi Konjunktiv, neden?
+6. (10) Dolaylı yap: *Der Beamte fragt mich: „Haben Sie Ihren Ausweis dabei?“* / *Er sagt: „Warten Sie draußen!“*
+7. (10) *sollen* ve *wollen* ile birer “mesafeli” cümle yaz ve anlam farkını açıkla.
+8. (20) 100–120 kelimelik kısa bir haber yaz (konu serbest, kurgusal): en az bir *laut*, bir *zufolge*, bir *soll* ve iki Konjunktiv I.
+9. (10) *Ich tät sagen, …* ne demektir? Resmî bir metinde nasıl yazılır?
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) *Könnten Sie mir bitte die Unterlagen geben?* / *Ich würde gern mit der Chefin sprechen.*
+2) *Wenn ich ein Auto hätte, würde ich nicht mit dem Zug fahren.*
+3) *Wenn wir das Angebot gelesen hätten, hätten wir nicht zu viel bezahlt.*
+4) *Die Ärztin sagt, der Patient sei stabil und könne morgen nach Hause.*
+5) *Die Mitarbeiter sagen, sie hätten zu wenig Zeit.* — Konjunktiv II, çünkü Konjunktiv I *sie haben* Indikativ ile aynıdır.
+6) *Der Beamte fragt mich, ob ich meinen Ausweis dabeihätte.* / *Er sagt, ich solle draußen warten.*
+7) *Der Manager soll Fehler gemacht haben.* (başkaları söylüyor, doğrulanmamış) / *Der Manager will keine Fehler gemacht haben.* (kendisi iddia ediyor, yazar şüpheli)
+8) Kontrol: kaynaklar net, aktarılan bilgi Konjunktiv I'de, doğrulanmamış bilgi *soll* ile; kendi yorumu ayrı.
+9) Avusturya/Bavyera konuşma dilinde *täte* = *würde*: “Şöyle derdim …”. Resmî metinde: *Ich würde sagen, …* veya daha nesnel *Meines Erachtens …*
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---

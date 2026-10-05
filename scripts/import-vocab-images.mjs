@@ -1,6 +1,7 @@
 // A1 kelime kartı görsellerini içe aktarır: bir git dalındaki public/images/vocab/<slug>.png
 // dosyalarından henüz WebP'si olmayanları 480 px WebP'ye çevirir (Chromium canvas, kalite 0.8)
 // ve src/content/vocabImages.ts için eklenecek satırları docs/IMAGE_REQUESTS.md tablosundan yazdırır.
+// Orijinal PNG yayınlanmaz: istenirse docs/image-originals/vocab/ altına taşınır (public/ altında yalnız WebP kalır).
 //
 // Kullanım: node scripts/import-vocab-images.mjs [git-ref]   (varsayılan origin/codex/education-images)
 // Gerekenler: playwright-core çözülebilir olmalı, Chromium yolu CHROME ile değiştirilebilir.

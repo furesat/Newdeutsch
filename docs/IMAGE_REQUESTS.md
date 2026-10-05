@@ -29,7 +29,7 @@ Photorealistic premium editorial photograph for Newdeutsch, a German learning ap
 ## 1) A1 resimli kelime kartları — 128 görsel
 
 - **Boyut:** 1024 × 1024 (kare)
-- **Klasör:** `vocab/`
+- **Klasör:** `vocab/` (Codex dalında `public/images/vocab/<slug>.png`; Claude 480 px WebP'ye çevirir, orijinal PNG `docs/image-originals/vocab/` altına taşınır — sitede yayınlanmaz)
 - **Kompozisyon:** Tek nesne/kişi, sade ve hafif bulanık arka plan, nesne ortada ve büyük. İnsan gerekiyorsa yetişkin, yüz doğal.
 - **Prompt:** `<ortak stil> + Single clear subject for a vocabulary flashcard: <Ne gösterilecek>. Plain softly blurred background.`
 
