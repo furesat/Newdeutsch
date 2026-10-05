@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useT, type MessageKey } from '@/i18n';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { X, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
+import { X, ArrowLeft, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
 import { getLesson } from '@/content/course';
 import type { Block } from '@/types/content';
 import {
@@ -105,6 +105,16 @@ export default function LessonPage() {
     else setStep((s) => s + 1);
   }
 
+  // Serbest gezinme: yalnızca ekrandaki bloğu değiştirir.
+  // Dersi tamamlanmış saymaz, XP/SRS kartı eklemez.
+  function browsePrev() {
+    setStep((s) => Math.max(0, s - 1));
+  }
+
+  function browseNext() {
+    setStep((s) => Math.min(total - 1, s + 1));
+  }
+
   if (finished) {
     return <LessonSummary moduleId={module.id} lessonTitle={lesson.title} words={vocabCountOfLesson(lesson)} minutes={lesson.estMinutes} />;
   }
@@ -135,7 +145,7 @@ export default function LessonPage() {
         <span className="shrink-0 text-xs font-semibold text-muted">{step + 1}/{total}</span>
       </header>
 
-      <div className="grid flex-1 gap-4 px-4 py-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid flex-1 gap-4 px-4 py-5 pb-24 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <main className="min-w-0">
           <motion.div
             key={step}
@@ -170,6 +180,40 @@ export default function LessonPage() {
         </main>
         <LessonVocabularyPanel items={lessonVocabulary} />
       </div>
+
+      <nav
+        className="sticky bottom-0 z-20 border-t border-border bg-bg/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur"
+        aria-label={t('lesson.stepNav')}
+      >
+        <div className="mx-auto flex w-full max-w-3xl items-center gap-3">
+          <Button
+            variant="secondary"
+            onClick={browsePrev}
+            disabled={step === 0}
+            className="min-w-0 flex-1"
+          >
+            <ArrowLeft size={18} />
+            {t('lesson.prevStep')}
+          </Button>
+
+          <span className="shrink-0 text-xs font-semibold tabular-nums text-muted" aria-hidden>
+            {step + 1}/{total}
+          </span>
+
+          <Button
+            variant="secondary"
+            onClick={browseNext}
+            disabled={step + 1 >= total}
+            className="min-w-0 flex-1"
+          >
+            {t('lesson.nextStep')}
+            <ArrowRight size={18} />
+          </Button>
+        </div>
+        <p className="mx-auto mt-1.5 max-w-3xl text-center text-[11px] text-muted">
+          {t('lesson.browseHint')}
+        </p>
+      </nav>
 
       {confirmExit && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-6" role="dialog" aria-modal="true">
