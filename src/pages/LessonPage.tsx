@@ -24,6 +24,7 @@ import { cardsFromLesson, vocabCountOfLesson } from '@/lib/cards';
 import { getLessonVocabularyItems } from '@/lib/lessonVocabulary';
 import { savedWordFromVocabularyItem, vocabularyKey, type VocabularyItem } from '@/lib/vocabulary';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { upsertCards } from '@/lib/db';
 import { Landmark } from '@/components/ui/Landmarks';
 import { CountUp, ProgressTrail } from '@/components/ui/LineArt';
@@ -264,6 +265,12 @@ function LessonVocabularyPanel({ items }: { items: VocabularyItem[] }) {
                       <p className="text-sm text-muted">{item.turkish}</p>
                     </div>
                   </div>
+                  <PronunciationPractice
+                    text={item.exampleDe ?? item.german}
+                    buttonClassName="mt-2 h-8 w-8"
+                    feedbackClassName="mt-1"
+                    size={16}
+                  />
                   <button
                     type="button"
                     disabled={isSaved}
