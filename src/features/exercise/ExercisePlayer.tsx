@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { getLang, translate } from '@/i18n';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { Exercise } from '@/types/content';
@@ -40,6 +40,13 @@ export function ExercisePlayer({
   const [answeredFirst, setAnsweredFirst] = useState<Set<number>>(
     () => new Set((initialResume?.answeredFirst ?? []).filter((i) => i >= 0 && i < items.length)),
   );
+
+  useEffect(() => {
+    setQueue(initialQueue);
+    setPos(Math.min(Math.max(0, initialResume?.pos ?? 0), Math.max(0, initialQueue.length - 1)));
+    setCorrectFirstTry(new Set((initialResume?.correctFirstTry ?? []).filter((i) => i >= 0 && i < items.length)));
+    setAnsweredFirst(new Set((initialResume?.answeredFirst ?? []).filter((i) => i >= 0 && i < items.length)));
+  }, [initialQueue, initialResume, items.length]);
 
   const current = queue[pos];
   const total = items.length;
