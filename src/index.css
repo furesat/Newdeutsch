@@ -1195,3 +1195,27 @@ html.cam .section-landmarks {
 }
 html.cam.reduce-motion .section-landmark-art,
 html.cam.reduce-motion .section-landmarks { animation: none !important; }
+
+
+/* İkinci tur: özel başlıklı/sekme tabanlı sayfalarda en altta sakin, footer-benzeri yeni simge seti. */
+.section-landmark-footer-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 10px 16px 4px;
+  margin-top: 10px;
+  opacity: .9;
+}
+.section-landmarks-footer {
+  max-width: 330px;
+}
+html.cam .section-landmark-footer-wrap {
+  animation: section-footer-enter 560ms ease-out both;
+}
+@keyframes section-footer-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: .9; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cam .section-landmark-footer-wrap { animation: none !important; }
+}
+html.cam.reduce-motion .section-landmark-footer-wrap { animation: none !important; }
