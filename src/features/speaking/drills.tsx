@@ -3,14 +3,13 @@
 import { useEffect, useState } from 'react';
 import { formatPct, getLang, translate, type MessageKey } from '@/i18n';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Mic, PartyPopper } from 'lucide-react';
+import { ArrowLeft, PartyPopper } from 'lucide-react';
 import { DIALECT_ITEMS, SPEAKING_CHUNKS, type SpeakingChunk } from '@/content/speaking';
 import { getCardsForModule, loadLabModel, loadReplayStore, updateCard, upsertCards } from '@/lib/db';
 import { topErrorTags } from '@/lib/labModel';
 import { scheduleCard, isDue, type SrsRating } from '@/lib/srs';
 import { triggerSync } from '@/lib/sync';
-import { listenOnce, recognitionSupported, speak } from '@/lib/tts';
-import { scorePronunciation, type PronResult } from '@/lib/pronunciation';
+import { speak } from '@/lib/tts';
 import {
   BLITZ_ROUND_SIZE,
   BLITZ_SECONDS,
@@ -27,6 +26,7 @@ import type { SrsCard } from '@/types/progress';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, Chip, EmptyState, ProgressBar, Skeleton } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 
@@ -66,48 +66,17 @@ function ChunkMeta({ chunk }: { chunk: SpeakingChunk }) {
   );
 }
 
-/** Mikrofonla söyle → hedef kalıpla kelime kelime karşılaştır (tarayıcı destekliyorsa). */
+/** Mikrofonla söyle → gerçek ses/fonem değerlendirmesi. */
 function SayCheck({ target }: { target: string }) {
-  const [listening, setListening] = useState(false);
-  const [result, setResult] = useState<PronResult | null>(null);
-  const [failed, setFailed] = useState(false);
-  if (!recognitionSupported()) return null;
-
-  function start() {
-    setListening(true);
-    setFailed(false);
-    listenOnce(
-      (heard) => {
-        setListening(false);
-        setResult(scorePronunciation(heard, target));
-      },
-      () => {
-        setListening(false);
-        setFailed(true);
-      },
-    );
-  }
-
   return (
-    <div className="space-y-2">
-      <Button variant="secondary" full onClick={start} disabled={listening}>
-        <Mic size={18} className="mr-2" />
-        {listening ? tt('drill.listening') : tt('drill.sayCheck')}
-      </Button>
-      {failed && <p className="text-xs text-muted">{tt('drill.noVoice')}</p>}
-      {result && (
-        <div className="rounded-xl border border-border p-3 text-sm">
-          <p className="font-bold">{tt('drill.match', { p: formatPct(result.score, getLang()) })}</p>
-          <p className="mt-1 flex flex-wrap gap-1">
-            {result.words.map((w, i) => (
-              <span key={i} className={w.matched ? 'text-teal' : 'text-danger underline'}>
-                {w.word}
-              </span>
-            ))}
-          </p>
-          <p className="mt-1 text-xs text-muted">{tt('drill.heard', { s: result.heard || '—' })}</p>
-        </div>
-      )}
+    <div className="space-y-2 rounded-2xl border border-border bg-surface p-3">
+      <p className="text-center text-sm font-semibold">{tt('pron.try')}</p>
+      <PronunciationPractice
+        text={target}
+        buttonClassName="mx-auto h-12 w-12"
+        feedbackClassName="mt-2"
+        size={22}
+      />
     </div>
   );
 }
