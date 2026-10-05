@@ -1119,6 +1119,11 @@ export const tr = {
   "auth.claimNew": "Yeni profil başlat: {n}",
   "auth.claimNote": "Seçtiğin profil yalnızca bu hesapla açılır; başka hesaplar onu göremez.",
   "auth.devViewing": "Geliştirici görünümü: {n} profilini görüyorsun. Burada yaptığın çalışmalar bu profile kaydedilir.",
+  "set.camStyle": "Cam stili",
+  "set.camStyleD": "Görünüm bu cihazda değişir. Sakin Mat en hızlısıdır.",
+  "set.camStyle.night": "Buzlu Gece",
+  "set.camStyle.clear": "Berrak Cam",
+  "set.camStyle.calm": "Sakin Mat",
 } as const;
 
 export type MessageKey = keyof typeof tr;

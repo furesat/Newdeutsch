@@ -44,10 +44,45 @@ export function useCamUI(): boolean {
   return useSyncExternalStore(subscribe, camActive, () => false);
 }
 
-/** `html.cam` sınıfını tercihe göre açık tutar (index.css'teki Cam katmanı buna bağlı). */
+// Cam stili (cihaz tercihi): night = Buzlu Gece (varsayılan), clear = Berrak Cam, calm = Sakin Mat (bulanıklık yok, en hızlı).
+export type CamStyle = 'night' | 'clear' | 'calm';
+export const CAM_STYLES: CamStyle[] = ['night', 'clear', 'calm'];
+const STYLE_KEY = 'deutschweg:cam-style';
+
+export function camStyle(): CamStyle {
+  try {
+    const v = localStorage.getItem(STYLE_KEY);
+    return v === 'clear' || v === 'calm' ? v : 'night';
+  } catch {
+    return 'night';
+  }
+}
+
+export function setCamStyle(style: CamStyle): void {
+  try {
+    if (style === 'night') localStorage.removeItem(STYLE_KEY);
+    else localStorage.setItem(STYLE_KEY, style);
+  } catch {
+    /* yoksay */
+  }
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+export function useCamStyle(): CamStyle {
+  return useSyncExternalStore(subscribe, camStyle, () => 'night' as CamStyle);
+}
+
+/** `html.cam` (+ `cam-clear` / `cam-calm`) sınıflarını tercihe göre tutar (index.css'teki Cam katmanı buna bağlı). */
 export function syncCamClass(): void {
   if (typeof document === 'undefined') return;
-  const apply = () => document.documentElement.classList.toggle('cam', camActive());
+  const apply = () => {
+    const root = document.documentElement;
+    const on = camActive();
+    const style = camStyle();
+    root.classList.toggle('cam', on);
+    root.classList.toggle('cam-clear', on && style === 'clear');
+    root.classList.toggle('cam-calm', on && style === 'calm');
+  };
   apply();
   subscribe(apply);
 }
