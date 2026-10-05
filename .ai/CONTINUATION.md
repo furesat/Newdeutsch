@@ -1,7 +1,7 @@
 st: stable
 phase: split
 pr: "C1 module 8 → main"
-last: "C1 module 8 (Redemittel & Diskursmarker): 8.1 structuring markers (Leihfahrräder paragraph without/with signals), 8.2 cause/effect/purpose/condition chain (energy prices, leistbar/Gemeindebau note), 8.3 contrast/limitation/emphasis (Citymaut commentary) + own module test. No new vocab images on any image branch this run."
+last: "Vocab images 61–70 (city places + appliances) imported from codex/education-images-61-70 (70 wired). C1 module 8 (Redemittel & Diskursmarker): 8.1 structuring markers (Leihfahrräder paragraph without/with signals), 8.2 cause/effect/purpose/condition chain (energy prices, leistbar/Gemeindebau note), 8.3 contrast/limitation/emphasis (Citymaut commentary) + own module test. No new vocab images on any image branch this run."
 chg:
 - f: public/c1/modules.md
   a: edit
