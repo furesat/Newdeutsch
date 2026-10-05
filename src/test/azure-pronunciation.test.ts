@@ -11,7 +11,13 @@ describe('azure pronunciation audio helpers', () => {
 
   it('encodes a valid mono PCM WAV header', async () => {
     const wav = encodePcm16Wav(new Float32Array([0, 0.5, -0.5]), 16_000);
-    const bytes = new Uint8Array(await wav.arrayBuffer());
+    // jsdom Blob'unda arrayBuffer() yok; FileReader destekleniyor.
+    const bytes = new Uint8Array(await new Promise<ArrayBuffer>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as ArrayBuffer);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsArrayBuffer(wav);
+    }));
     const text = (from: number, to: number) => String.fromCharCode(...bytes.slice(from, to));
     const view = new DataView(bytes.buffer);
 

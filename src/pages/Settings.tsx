@@ -36,14 +36,15 @@ function Row({ label, desc, children }: { label: string; desc?: string; children
   );
 }
 
-function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
+function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={on}
+      aria-label={label}
       onClick={() => onChange(!on)}
-      className={cn('relative h-7 w-12 rounded-full transition-colors', on ? 'bg-primary' : 'bg-surface-2')}
+      className={cn('relative h-7 w-12 shrink-0 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary', on ? 'bg-primary' : 'bg-surface-2')}
     >
       <span className={cn('absolute top-1 h-5 w-5 rounded-full bg-white transition-all', on ? 'left-6' : 'left-1')} />
     </button>
@@ -108,7 +109,7 @@ export default function Settings() {
 
   return (
     <div className="px-4 pb-4 pt-5">
-      <button onClick={() => goBack()} className="mb-3 flex items-center gap-1 text-sm font-semibold text-muted">
+      <button onClick={() => goBack()} className="-my-2 mb-1 flex items-center gap-1 py-2 text-sm font-semibold text-muted">
         <ChevronLeft size={18} /> {t('set.back')}
       </button>
       <h1 className="text-2xl font-extrabold">{t('more.settings')}</h1>
@@ -142,7 +143,7 @@ export default function Settings() {
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.appearance')}</h2>
       <Card className="mb-4 divide-y divide-border py-0">
         <Row label={t('set.showTr')} desc={t('set.showTrD')}>
-          <Toggle on={settings.showTranslation} onChange={(v) => setSettings({ showTranslation: v })} />
+          <Toggle label={t('set.showTr')} on={settings.showTranslation} onChange={(v) => setSettings({ showTranslation: v })} />
         </Row>
         <div className="py-3">
           <p className="mb-2 font-semibold">{t('set.theme')}</p>
@@ -196,10 +197,10 @@ export default function Settings() {
           />
         </Row>
         <Row label={t('set.motion')} desc={t('set.motionD')}>
-          <Toggle on={settings.reduceMotion} onChange={(v) => setSettings({ reduceMotion: v })} />
+          <Toggle label={t('set.motion')} on={settings.reduceMotion} onChange={(v) => setSettings({ reduceMotion: v })} />
         </Row>
         <Row label={t('set.glass')} desc={t('set.glassD')}>
-          <Toggle on={cam} onChange={(v) => setClassicPreferred(!v)} />
+          <Toggle label={t('set.glass')} on={cam} onChange={(v) => setClassicPreferred(!v)} />
         </Row>
         {cam && <CamStylePicker />}
       </Card>
@@ -207,10 +208,10 @@ export default function Settings() {
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.audio')}</h2>
       <Card className="mb-4 divide-y divide-border py-0">
         <Row label={t('set.azure')} desc={t('set.azureD')}>
-          <Toggle on={settings.useAzureVoice} onChange={(v) => setSettings({ useAzureVoice: v })} />
+          <Toggle label={t('set.azure')} on={settings.useAzureVoice} onChange={(v) => setSettings({ useAzureVoice: v })} />
         </Row>
         <Row label={t('set.at')} desc={t('set.atD')}>
-          <Toggle
+          <Toggle label={t('set.at')}
             on={settings.ttsAccent === 'de-AT'}
             onChange={(v) => setSettings({ ttsAccent: v ? 'de-AT' : 'de-DE' })}
           />
@@ -272,10 +273,11 @@ export default function Settings() {
           <select
             value={settings.dailyGoalMinutes}
             onChange={(e) => setSettings({ dailyGoalMinutes: Number(e.target.value) })}
+            aria-label={t('set.daily')}
             className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-semibold"
           >
             {[10, 20, 30, 45].map((g) => (
-              <option key={g} value={g}>{g} dk</option>
+              <option key={g} value={g}>{g} {t('unit.min')}</option>
             ))}
           </select>
         </Row>
@@ -286,7 +288,7 @@ export default function Settings() {
           <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.notif')}</h2>
           <Card className="mb-4 divide-y divide-border py-0">
             <Row label={t('set.reminder')} desc={t('set.reminderD')}>
-              <Toggle on={reminder.enabled} onChange={(v) => void changeReminder({ ...reminder, enabled: v })} />
+              <Toggle label={t('set.reminder')} on={reminder.enabled} onChange={(v) => void changeReminder({ ...reminder, enabled: v })} />
             </Row>
             {reminder.enabled && (
               <Row label={t('set.time')}>

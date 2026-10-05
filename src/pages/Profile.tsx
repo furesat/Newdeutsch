@@ -151,9 +151,10 @@ export default function Profile() {
       </Card>
 
       {/* Stats grid */}
-      <div className="mb-5 grid grid-cols-3 gap-2">
-        {stats.map((s) => (
-          <Card key={s.label} className="p-3 text-center">
+      {/* 3 + 2 düzeni: alt satırdaki iki kart boşluk bırakmadan satırı doldurur */}
+      <div className="mb-5 grid grid-cols-6 gap-2">
+        {stats.map((s, i) => (
+          <Card key={s.label} className={cn('p-3 text-center', i < 3 ? 'col-span-2' : 'col-span-3')}>
             <s.icon size={20} className={cn('mx-auto', s.cls)} />
             <p className="mt-1 text-lg font-extrabold">
               {cam ? <CountUp value={s.n} prefix={s.prefix} suffix={s.suffix} /> : `${s.prefix ?? ''}${s.n}${s.suffix ?? ''}`}

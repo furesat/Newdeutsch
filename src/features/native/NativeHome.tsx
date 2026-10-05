@@ -258,7 +258,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       <section aria-labelledby="quick-title">
         <div className="mb-2 flex items-center justify-between px-1">
           <h2 id="quick-title" className="text-[17px] font-bold">{t('home.quick')}</h2>
-          <Link to="/curriculum" className="flex items-center gap-0.5 text-[14px] font-semibold text-muted">
+          <Link to="/curriculum" className="-my-2 flex items-center gap-0.5 py-2 text-[14px] font-semibold text-muted">
             {t('home.allModules')} <ChevronRight size={15} aria-hidden />
           </Link>
         </div>

@@ -493,7 +493,7 @@ export function SectionLandmarks({
   const [idleIndex, setIdleIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof window === 'undefined' || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion')) return;
     let wakeTimer = 0;
     let clearTimer = 0;
     let cancelled = false;

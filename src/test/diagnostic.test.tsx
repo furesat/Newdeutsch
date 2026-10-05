@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 
 const saved = vi.hoisted(() => ({ model: null as unknown }));
 vi.mock('@/lib/db', async () => {
@@ -28,7 +29,7 @@ import { DIAGNOSTIC_PARTS } from '@/lib/labDiagnostic';
 
 describe('Başlangıç ölçümü', () => {
   it('parça planını çalıştırır ve bitince parçayı işaretler', async () => {
-    render(<DiagnosticSession part={1} onExit={() => {}} />);
+    render(<MemoryRouter><DiagnosticSession part={1} onExit={() => {}} /></MemoryRouter>);
     expect(screen.getByText(DIAGNOSTIC_PARTS[1].title)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Başla' }));
     expect(screen.getByText('noise,ear')).toBeInTheDocument();

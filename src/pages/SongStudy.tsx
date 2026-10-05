@@ -168,7 +168,7 @@ function SongStudyInner({ song, onBack }: { song: Song; onBack: () => void }) {
           <ArrowLeft size={22} />
         </button>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-bold leading-tight">{song.title}</p>
+          <h1 className="truncate font-bold leading-tight">{song.title}</h1>
           <p className="truncate text-xs text-muted">{song.artist}</p>
         </div>
         <span className="shrink-0 rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-bold text-muted">{song.level}</span>
@@ -774,7 +774,7 @@ function VocabTab({ song }: { song: Song }) {
                 type="button"
                 aria-label={fav ? tt('song.favRemove') : tt('song.favAdd')}
                 onClick={() => fav && matchedFav ? removeWord(matchedFav) : saveToVocabulary({ id: safeVocabularyId(song.level, song.id, v.de), de: v.de, tr: v.tr, pron: v.pron, article: v.article, source: `Şarkı: ${song.title}`, level: song.level, example: v.example })}
-                className={cn('p-1', fav ? 'text-warn' : 'text-muted')}
+                className={cn('-m-1.5 p-2.5', fav ? 'text-warn' : 'text-muted')}
               >
                 <Star size={18} fill={fav ? 'currentColor' : 'none'} />
               </button>

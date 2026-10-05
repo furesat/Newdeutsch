@@ -77,7 +77,7 @@ function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson 
         </BackLink>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted">{tt('c1.lessonHead', { m: module.num, l: lesson.code })}</p>
-          <p className="truncate text-sm font-bold leading-tight">{lesson.title}</p>
+          <h1 className="truncate text-sm font-bold leading-tight">{lesson.title}</h1>
         </div>
         <span className="shrink-0 text-xs font-semibold text-muted">{Math.min(step + 1, total)}/{total}</span>
       </header>

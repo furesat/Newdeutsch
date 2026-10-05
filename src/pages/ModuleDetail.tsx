@@ -98,7 +98,7 @@ export default function ModuleDetail() {
 
   return (
     <div className="px-4 pb-4 pt-5">
-      <button onClick={() => goBack('/curriculum')} className="mb-3 flex items-center gap-1 text-sm font-semibold text-muted">
+      <button onClick={() => goBack('/curriculum')} className="-my-2 mb-1 flex items-center gap-1 py-2 text-sm font-semibold text-muted">
         <ChevronLeft size={18} /> {t('nav.curriculum')}
       </button>
 
@@ -244,7 +244,7 @@ function CamModule({
   const minutes = module.lessons.reduce((n, l) => n + l.estMinutes, 0);
   return (
     <div className="space-y-4 px-4 pb-8 pt-4 lg:mx-auto lg:max-w-2xl">
-      <button type="button" onClick={onBack} className="flex items-center gap-1 text-[15px] font-semibold text-muted">
+      <button type="button" onClick={onBack} className="-my-2 flex items-center gap-1 py-2 text-[15px] font-semibold text-muted">
         <ChevronLeft size={20} aria-hidden /> {t('nav.curriculum')}
       </button>
 

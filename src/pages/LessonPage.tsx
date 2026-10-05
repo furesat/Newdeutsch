@@ -179,6 +179,7 @@ export default function LessonPage() {
           <ProgressBar value={progress} />
         )}
         <span className="shrink-0 text-xs font-semibold text-muted">{step + 1}/{total}</span>
+        <h1 className="sr-only">{lesson.title}</h1>
       </header>
 
       <div className="grid flex-1 gap-4 px-4 py-5 pb-24 lg:grid-cols-[minmax(0,1fr)_20rem]">
