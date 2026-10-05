@@ -94,3 +94,6 @@ Kısa işletim notu: `docs/CLOUD_SYNC.md`.
 ---
 
 **Viel Erfolg! Du schaffst das.** 🇦🇹
+
+
+<!-- vercel-redeploy-trigger -->
