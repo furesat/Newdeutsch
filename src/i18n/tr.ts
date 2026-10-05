@@ -926,6 +926,7 @@ export const tr = {
   "pron.verdict.keepTrying": "Anlaşılır ama telaffuzu biraz daha temizleyebilirsin.",
   "pron.verdict.repeat": "Tekrar dene ve model sesi bir kez daha dinle.",
   "pron.noScoreTitle": "Puan oluşturulamadı.",
+  "pron.noScoreHint": "Azure sesi tanıdı ama akustik puan üretmedi. Tekrar dene; mümkünse kelimeyi net ve tek başına söyle.",
   "blk.listening": "Dinleniyor",
   "blk.great": "harika",
   "blk.good": "iyi",
