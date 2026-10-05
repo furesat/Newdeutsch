@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { AiAccessCard } from '@/features/speaking/AiAccessCard';
 import { LANG_NAMES, UI_LANGS, getLang, setLang, translate, useT, type MessageKey } from '@/i18n';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Cloud, CloudOff, RefreshCw, Check } from 'lucide-react';
+import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Cloud, CloudOff, RefreshCw, Check, LogIn, LogOut } from 'lucide-react';
 import type { ThemeMode } from '@/lib/theme';
 import { ACCENT_LIST } from '@/lib/theme';
 import { useStore } from '@/store/useStore';
 import { Card, Button } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/lib/db';
+import { leaveGuest, signOut, useAuth } from '@/lib/auth';
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
 import { cn } from '@/lib/utils';
@@ -305,6 +306,8 @@ export default function Settings() {
         <Link to="/grammar"><Card className="flex items-center gap-2"><Languages size={18} className="text-teal" /> {t('more.grammar')}</Card></Link>
       </div>
 
+      <AccountCard />
+
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.cloud')}</h2>
       <Card className="mb-4 space-y-3">
         <div className="flex items-center gap-3">
@@ -402,5 +405,33 @@ export default function Settings() {
         </div>
       )}
     </div>
+  );
+}
+
+function AccountCard() {
+  const { t } = useT();
+  const auth = useAuth();
+  if (auth.status !== 'signedIn' && auth.status !== 'guest') return null;
+  return (
+    <>
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('auth.account')}</h2>
+      <Card className="mb-4 space-y-3">
+        {auth.status === 'signedIn' ? (
+          <>
+            <p className="break-all text-sm">{t('auth.signedInAs', { e: auth.email ?? '' })}</p>
+            <Button variant="secondary" full onClick={() => void signOut()}>
+              <LogOut size={18} /> {t('auth.signOut')}
+            </Button>
+          </>
+        ) : (
+          <>
+            <p className="text-sm text-muted">{t('auth.guestMode')}</p>
+            <Button full onClick={leaveGuest}>
+              <LogIn size={18} /> {t('auth.guestUpgrade')}
+            </Button>
+          </>
+        )}
+      </Card>
+    </>
   );
 }

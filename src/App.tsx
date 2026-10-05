@@ -9,6 +9,9 @@ import { Skeleton } from '@/components/ui/primitives';
 import { applyAppearance } from '@/lib/theme';
 import { setAzureVoice } from '@/lib/tts';
 import { usePageMeta } from '@/lib/pageMeta';
+import { startAuth, useAuth } from '@/lib/auth';
+import { LoginScreen } from '@/features/auth/LoginScreen';
+import { GuestGuard } from '@/features/auth/GuestGuard';
 
 const Onboarding = lazy(() => import('@/pages/Onboarding'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
@@ -85,8 +88,14 @@ export default function App() {
 
   const useAzure = useStore((s) => s.settings.useAzureVoice);
 
+  const auth = useAuth();
+
   useTheme();
   usePageMeta();
+
+  useEffect(() => {
+    startAuth();
+  }, []);
 
   useEffect(() => {
     void hydrate();
@@ -96,7 +105,7 @@ export default function App() {
     setAzureVoice(useAzure !== false);
   }, [useAzure]);
 
-  if (!hydrated) {
+  if (!hydrated || auth.status === 'loading') {
     return (
       <div className="grid min-h-[100dvh] place-items-center bg-bg">
         <div className="flex flex-col items-center gap-3">
@@ -109,6 +118,15 @@ export default function App() {
     );
   }
 
+  // Supabase yapılandırılmışsa: oturum yoksa ve misafir seçilmediyse giriş ekranı.
+  if (auth.status === 'signedOut') {
+    return (
+      <ErrorBoundary>
+        <LoginScreen />
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
@@ -116,6 +134,7 @@ export default function App() {
         <MusicPlayerProvider>
         <Layout>
           <Suspense fallback={<PageFallback />}>
+            <GuestGuard>
             <Routes>
             <Route path="/onboarding" element={<Onboarding />} />
             <Route
@@ -146,6 +165,7 @@ export default function App() {
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+            </GuestGuard>
           </Suspense>
         </Layout>
         </MusicPlayerProvider>

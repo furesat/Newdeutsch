@@ -12,3 +12,8 @@ interface BeforeInstallPromptEvent extends Event {
 interface WindowEventMap {
   beforeinstallprompt: BeforeInstallPromptEvent;
 }
+
+interface ImportMetaEnv {
+  /** Comma list of Supabase OAuth providers enabled in the Supabase dashboard, e.g. "google,apple". */
+  readonly VITE_AUTH_PROVIDERS?: string;
+}

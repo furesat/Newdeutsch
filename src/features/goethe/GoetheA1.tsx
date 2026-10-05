@@ -23,6 +23,8 @@ import {
   type GoetheQuestion,
 } from '@/content/goetheA1';
 import { GOETHE_TESTS, goetheTest, goetheTrack } from '@/content/goetheTests';
+import { useAuth } from '@/lib/auth';
+import { GUEST_GOETHE_TEST } from '@/lib/guestAccess';
 import { recordMistake } from '@/features/mistakes/mistakeSource';
 import {
   advanceGoethe,
@@ -76,10 +78,13 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
   );
   const [heard, setHeard] = useState(false);
   const [mode, setMode] = useState<'exam' | 'practice'>('exam');
+  // Misafir yalnızca ilk deneme sınavını görür.
+  const guest = useAuth().status === 'guest';
+  const tests = guest ? GOETHE_TESTS.filter((t) => t.id === GUEST_GOETHE_TEST) : GOETHE_TESTS;
   const [testId, setTestId] = useState(() => {
     // Default to the first mock test without a finished attempt.
     const done = new Set(history.map((h) => h.testId ?? GOETHE_TESTS[0].id));
-    return (GOETHE_TESTS.find((t) => !done.has(t.id)) ?? GOETHE_TESTS[0]).id;
+    return (tests.find((t) => !done.has(t.id)) ?? tests[0]).id;
   });
   const [busy, setBusy] = useState(false);
   const [audioError, setAudioError] = useState(false);
@@ -432,7 +437,7 @@ export default function GoetheA1({ profileId }: { profileId: string }) {
             <fieldset className="space-y-1">
               <legend className="mb-1 text-sm font-bold">{c.chooseTest}</legend>
               <div className="flex flex-wrap gap-2">
-                {GOETHE_TESTS.map((t) => {
+                {tests.map((t) => {
                   const best = history
                     .filter((h) => (h.testId ?? GOETHE_TESTS[0].id) === t.id)
                     .reduce<number | null>(
