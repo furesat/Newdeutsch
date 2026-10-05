@@ -258,6 +258,7 @@ export const tr = {
   "ex.answerAria": "Cevap",
   "ex.dialogAria": "Diyalog cevabı",
   "ex.matchHint": "Soldan bir kelime, sonra sağdan karşılığını seç.",
+  "ex.orderHint": "Kelimelere dokun…",
   "ex.toDe": "Almancaya çevir",
   "ex.toTr": "Türkçeye çevir",
   "ex.dictation": "Dikte — duyduğunu yaz",

@@ -431,7 +431,7 @@ function OrderItem({ item, onDone }: { item: Extract<Exercise, { kind: 'order' }
         <div className="space-y-3">
           {item.promptMd && <MarkdownLite text={item.promptMd} className="text-sm font-medium" />}
           <div className="flex min-h-[52px] flex-wrap gap-2 rounded-xl border border-dashed border-border bg-surface-2 p-2">
-            {chosen.length === 0 && <span className="self-center px-2 text-sm text-muted">Kelimelere dokun…</span>}
+            {chosen.length === 0 && <span className="self-center px-2 text-sm text-muted">{tt('ex.orderHint')}</span>}
             {chosen.map((c, idx) => (
               <button
                 key={c.i}

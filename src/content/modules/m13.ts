@@ -79,6 +79,8 @@ export const m13: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Çok yedim."', answer: 'Ich habe viel gegessen' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Kahve içtim."', answer: 'Ich habe Kaffee getrunken' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich habe gemacht ein Foto.', answer: 'Ich habe ein Foto gemacht' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Koffer', right: 'bavul' }, { left: 'der Urlaub', right: 'tatil' }, { left: 'besuchen', right: 'ziyaret etmek' }, { left: 'buchen', right: 'rezervasyon yapmak' }, { left: 'packen', right: 'bavul hazırlamak' }] },
+            { kind: 'order', promptMd: '„Tatilde ne yaptın?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'hast', 'du', 'im', 'Urlaub', 'gemacht?'], answer: 'Was hast du im Urlaub gemacht?' },
           ],
         },
         {
@@ -176,6 +178,8 @@ export const m13: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Pazar günü döndüm." (zurückkommen)', answer: 'Ich bin am Sonntag zurückgekommen', alts: ['Ich bin am Sonntag zurueckgekommen'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Salzburg’a uçtuk."', answer: 'Wir sind nach Salzburg geflogen' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich habe nach Wien gefahren.', answer: 'Ich bin nach Wien gefahren' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'fliegen', right: 'uçmak' }, { left: 'bleiben', right: 'kalmak' }, { left: 'ankommen', right: 'varmak' }, { left: 'abfahren', right: 'hareket etmek' }, { left: 'zurückkommen', right: 'geri dönmek' }] },
+            { kind: 'order', promptMd: '„Ne zaman vardın?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'bist', 'du', 'angekommen?'], answer: 'Wann bist du angekommen?' },
           ],
         },
         {
@@ -270,6 +274,8 @@ export const m13: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Tarih: "3 Mayıs’ta"', answer: 'am dritten Mai' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Randevuyu ertelemem gerek."', answer: 'Ich muss den Termin verschieben' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Cuma 14’te bana uyar."', answer: 'Freitag um 14 Uhr passt mir' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'pünktlich', right: 'dakik' }, { left: 'absagen', right: 'iptal etmek' }, { left: 'verschieben', right: 'ertelemek' }, { left: 'gestern', right: 'dün' }, { left: 'morgen', right: 'yarın' }] },
+            { kind: 'order', promptMd: '„Size ne zaman uyar?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'passt', 'es', 'Ihnen?'], answer: 'Wann passt es Ihnen?' },
           ],
         },
         {

@@ -88,6 +88,8 @@ export const m05: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich nehme ein Apfel.', answer: 'Ich nehme einen Apfel' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Kahve içmeyi severim."', answer: 'Ich trinke gern Kaffee' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Et yemiyorum."', answer: 'Ich esse kein Fleisch' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Käse', right: 'peynir' }, { left: 'das Ei', right: 'yumurta' }, { left: 'die Suppe', right: 'çorba' }, { left: 'das Fleisch', right: 'et' }, { left: 'der Apfel', right: 'elma' }] },
+            { kind: 'order', promptMd: '„Ne içmek istersin?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'möchtest', 'du', 'trinken?'], answer: 'Was möchtest du trinken?' },
           ],
         },
         {
@@ -194,6 +196,8 @@ export const m05: Module = {
                 { blank: true, answer: 'Die Rechnung, bitte', tr: 'Hesap, lütfen.', alts: ['Die Rechnung bitte', 'Ich möchte bezahlen'] },
               ],
             },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Speisekarte', right: 'menü' }, { left: 'die Rechnung', right: 'hesap' }, { left: 'das Trinkgeld', right: 'bahşiş' }, { left: 'bestellen', right: 'sipariş etmek' }, { left: 'bezahlen', right: 'ödemek' }] },
+            { kind: 'order', promptMd: '„Ne sipariş etmek istersiniz?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'möchten', 'Sie', 'bestellen?'], answer: 'Was möchten Sie bestellen?' },
           ],
         },
         {
@@ -291,6 +295,8 @@ export const m05: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Kek güzel (tat)."', answer: 'Der Kuchen schmeckt gut' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Beğendin mi?"', answer: 'Schmeckt es dir', alts: ['Schmeckt es dir?'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich bin Hunger.', answer: 'Ich habe Hunger' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'lecker', right: 'lezzetli' }, { left: 'salzig', right: 'tuzlu' }, { left: 'scharf', right: 'acı' }, { left: 'satt', right: 'tok' }, { left: 'das Frühstück', right: 'kahvaltı' }] },
+            { kind: 'order', promptMd: '„Çorbayı beğendin mi?“ — kelimeleri doğru sıraya diz.', words: ['Schmeckt', 'dir', 'die', 'Suppe?'], answer: 'Schmeckt dir die Suppe?' },
           ],
         },
         {

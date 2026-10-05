@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-05 — A1 phase 1: exercise variety
+
+chg:
+- f: src/content/modules/m01–m13.ts, src/test/a1-exercise-variety.test.ts
+  a: edit
+  n: +1 match (lesson vocab) and +1 order (single-order question) per lesson; translate share 69 % → ~56 %
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (422)
+
 ## 2026-10-05 — A1 vocab card images (first 10)
 
 chg:

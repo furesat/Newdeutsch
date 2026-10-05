@@ -125,6 +125,8 @@ export const m01: Module = {
               explanation: 'Servus hem giriş hem çıkış selamıdır.',
             },
             { kind: 'tf', textDe: 'Es ist 8 Uhr. Lena sagt „Guten Morgen".', statement: 'Es ist Abend.', answer: false, explanation: 'Saat 8, sabah → falsch.' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'Guten Morgen', right: 'günaydın' }, { left: 'Gute Nacht', right: 'iyi geceler' }, { left: 'Tschüss', right: 'hoşça kal' }, { left: 'Bis morgen', right: 'yarın görüşürüz' }, { left: 'Entschuldigung', right: 'affedersiniz' }] },
+            { kind: 'order', promptMd: '„Nasılsınız? (resmî)“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'geht', 'es', 'Ihnen?'], answer: 'Wie geht es Ihnen?' },
           ],
         },
         {
@@ -236,12 +238,14 @@ export const m01: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Bu benim (kız) arkadaşım."', answer: 'Das ist meine Freundin' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Memnun oldum!"', answer: 'Freut mich', alts: ['Freut mich!', 'Angenehm', 'Angenehm!'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Wie heißt Sie? (resmî kastediliyor)', answer: 'Wie heißen Sie', alts: ['Wie heißen Sie?'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Vorname', right: 'ad' }, { left: 'der Nachname', right: 'soyad' }, { left: 'Freut mich', right: 'memnun oldum' }, { left: 'buchstabieren', right: 'hecelemek' }, { left: 'heißen', right: 'adı … olmak' }] },
+            { kind: 'order', promptMd: '„Adın ne?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'dein', 'Name?'], answer: 'Wie ist dein Name?' },
           ],
         },
         {
           type: 'speaking',
           prompt: 'Aynanın karşısında kendini tanıt, sonra adını harf harf hecele (buchstabieren).',
-          modelPhrases: ['Ich heiße Gülben. = Benim adım Gülben.', 'Ich bin Content Creatorin. = İçerik üreticisiyim.', 'E – L – I – F. = E – L – I – F (harf harf).'],
+          modelPhrases: ['Ich heiße Gülben. = Benim adım Gülben.', 'Ich bin Content Creatorin. = İçerik üreticisiyim.', 'G – Ü – L – B – E – N. = G – Ü – L – B – E – N (harf harf).'],
         },
         {
           type: 'flashcards',
@@ -337,6 +341,8 @@ export const m01: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Hangi dilleri konuşuyorsun?"', answer: 'Welche Sprachen sprichst du', alts: ['Welche Sprachen sprichst du?'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Biraz Almanca konuşuyorum."', answer: 'Ich spreche ein bisschen Deutsch' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich komme aus Türkei.', answer: 'Ich komme aus der Türkei', alts: ['Ich komme aus der Tuerkei'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'Österreich', right: 'Avusturya' }, { left: 'die Türkei', right: 'Türkiye' }, { left: 'die Schweiz', right: 'İsviçre' }, { left: 'Türkisch', right: 'Türkçe' }, { left: 'Englisch', right: 'İngilizce' }] },
+            { kind: 'order', promptMd: '„Hangi dilleri konuşuyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Welche', 'Sprachen', 'sprichst', 'du?'], answer: 'Welche Sprachen sprichst du?' },
           ],
         },
         {

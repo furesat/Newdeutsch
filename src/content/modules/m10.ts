@@ -77,6 +77,8 @@ export const m10: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'können: "Evden çalışabilirim."', answer: 'Ich kann im Homeoffice arbeiten' },
             { kind: 'fill', promptMd: 'bei/in/im: Ich arbeite ___ Google, ___ einer Firma, ___ Büro.', blanks: [{ answer: 'bei' }, { answer: 'in' }, { answer: 'im' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bir e-posta yazmam gerek."', answer: 'Ich muss eine E-Mail schreiben' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Firma', right: 'şirket' }, { left: 'das Büro', right: 'ofis' }, { left: 'die Kollegin', right: 'iş arkadaşı (kadın)' }, { left: 'die Besprechung', right: 'toplantı' }, { left: 'selbstständig', right: 'serbest çalışan' }] },
+            { kind: 'order', promptMd: '„Ofiste mi çalışıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Arbeitest', 'du', 'im', 'Büro?'], answer: 'Arbeitest du im Büro?' },
           ],
         },
         {
@@ -176,6 +178,8 @@ export const m10: Module = {
             { kind: 'fill', promptMd: 'studieren: du ___ , sie (o-kadın) ___ .', blanks: [{ answer: 'studierst' }, { answer: 'studiert' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Her gün dersim var."', answer: 'Ich habe jeden Tag Vorlesungen' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Kütüphanede çalışıyorum."', answer: 'Ich lerne in der Bibliothek' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Vorlesung', right: 'ders (anlatım)' }, { left: 'die Prüfung', right: 'sınav' }, { left: 'die Note', right: 'not' }, { left: 'die Bibliothek', right: 'kütüphane' }, { left: 'studieren', right: '(üniversitede) okumak' }] },
+            { kind: 'order', promptMd: '„Hangi bölümü okuyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Welches', 'Fach', 'studierst', 'du?'], answer: 'Welches Fach studierst du?' },
           ],
         },
         {
@@ -272,6 +276,8 @@ export const m10: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Önce sınavı geçmem gerek."', answer: 'Zuerst muss ich die Prüfung bestehen', alts: ['Zuerst muss ich die Pruefung bestehen'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Gelecek planların ne?"', answer: 'Was sind deine Pläne für die Zukunft', alts: ['Was sind deine Pläne für die Zukunft?', 'Was sind deine Plaene fuer die Zukunft'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Sıfırdan başlıyorum."', answer: 'Ich fange bei null an' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'das Ziel', right: 'hedef' }, { left: 'die Bewerbung', right: 'başvuru' }, { left: 'das Zeugnis', right: 'diploma/karne' }, { left: 'der Sprachkurs', right: 'dil kursu' }, { left: 'bestehen', right: 'sınavı geçmek' }] },
+            { kind: 'order', promptMd: '„Gelecek için planların neler?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'sind', 'deine', 'Pläne', 'für', 'die', 'Zukunft?'], answer: 'Was sind deine Pläne für die Zukunft?' },
           ],
         },
         {

@@ -79,6 +79,8 @@ export const m11: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"İki gözüm ve bir burnum var."', answer: 'Ich habe zwei Augen und eine Nase' },
             { kind: 'fill', promptMd: 'Artikel: ___ Kopf, ___ Auge, ___ Hand.', blanks: [{ answer: 'der' }, { answer: 'das' }, { answer: 'die' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Gözlerle görürüz."', answer: 'Mit den Augen sehen wir' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'das Auge', right: 'göz' }, { left: 'das Ohr', right: 'kulak' }, { left: 'die Nase', right: 'burun' }, { left: 'das Bein', right: 'bacak' }, { left: 'der Rücken', right: 'sırt' }] },
+            { kind: 'order', promptMd: '„Ne oldu?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'ist', 'los?'], answer: 'Was ist los?' },
           ],
         },
         {
@@ -174,6 +176,8 @@ export const m11: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Hastayım."', answer: 'Ich bin krank' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Ateşim var."', answer: 'Ich habe Fieber' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Meine Beine tut weh.', answer: 'Meine Beine tun weh' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Husten', right: 'öksürük' }, { left: 'der Schnupfen', right: 'nezle' }, { left: 'die Erkältung', right: 'soğuk algınlığı' }, { left: 'die Tablette', right: 'hap' }, { left: 'müde', right: 'yorgun' }] },
+            { kind: 'order', promptMd: '„Hap aldın mı?“ — kelimeleri doğru sıraya diz.', words: ['Hast', 'du', 'Tabletten', 'genommen?'], answer: 'Hast du Tabletten genommen?' },
           ],
         },
         {
@@ -270,6 +274,8 @@ export const m11: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Geçmiş olsun!"', answer: 'Gute Besserung', alts: ['Gute Besserung!'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bugün 15’te gelebilir misiniz?"', answer: 'Können Sie heute um 15 Uhr kommen', alts: ['Können Sie heute um 15 Uhr kommen?', 'Koennen Sie heute um 15 Uhr kommen'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"İlacı eczaneden alıyorum."', answer: 'Ich hole das Medikament in der Apotheke' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Termin', right: 'randevu' }, { left: 'das Rezept', right: 'reçete' }, { left: 'das Medikament', right: 'ilaç' }, { left: 'die Praxis', right: 'muayenehane' }, { left: 'Gute Besserung', right: 'geçmiş olsun' }] },
+            { kind: 'order', promptMd: '„Bugün saat 15\'te gelebilir misiniz?“ — kelimeleri doğru sıraya diz.', words: ['Können', 'Sie', 'heute', 'um', '15', 'Uhr', 'kommen?'], answer: 'Können Sie heute um 15 Uhr kommen?' },
           ],
         },
         {

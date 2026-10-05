@@ -86,6 +86,8 @@ export const m04: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '18:20 (resmî)', answer: 'achtzehn Uhr zwanzig' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Saat kaç?"', answer: 'Wie spät ist es', alts: ['Wie spät ist es?', 'Wie viel Uhr ist es', 'Wie viel Uhr ist es?'] },
             { kind: 'mc', promptMd: '"halb vier" saat kaçtır?', options: ['4:30', '3:30', '4:00'], correctIndex: 1, explanation: 'halb + sonraki saat → 3:30.' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Minute', right: 'dakika' }, { left: 'die Stunde', right: 'saat (süre)' }, { left: 'Viertel', right: 'çeyrek' }, { left: 'halb', right: 'yarım' }, { left: 'Wie spät ist es?', right: 'saat kaç?' }] },
+            { kind: 'order', promptMd: '„Film ne zaman başlıyor?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'beginnt', 'der', 'Film?'], answer: 'Wann beginnt der Film?' },
           ],
         },
         {
@@ -183,6 +185,8 @@ export const m04: Module = {
             { kind: 'fill', promptMd: 'fernsehen: Am Abend ___ ich ___ .', blanks: [{ answer: 'sehe' }, { answer: 'fern' }] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Modal ile: "Erken kalkmak istiyorum."', answer: 'Ich möchte früh aufstehen', alts: ['Ich moechte frueh aufstehen'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich stehe um 7 Uhr.', answer: 'Ich stehe um 7 Uhr auf' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'aufstehen', right: 'kalkmak' }, { left: 'einkaufen', right: 'alışveriş yapmak' }, { left: 'anrufen', right: 'telefon etmek' }, { left: 'fernsehen', right: 'TV izlemek' }, { left: 'aufräumen', right: 'toparlamak' }] },
+            { kind: 'order', promptMd: '„Sabah ne zaman kalkıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'stehst', 'du', 'am', 'Morgen', 'auf?'], answer: 'Wann stehst du am Morgen auf?' },
           ],
         },
         {
@@ -273,6 +277,8 @@ export const m04: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Sık sık spor yaparım."', answer: 'Ich mache oft Sport' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Asla kahvaltı yapmam."', answer: 'Ich frühstücke nie', alts: ['Ich fruehstuecke nie'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Öğleden sonra bazen video çekerim."', answer: 'Am Nachmittag mache ich manchmal Videos' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'immer', right: 'her zaman' }, { left: 'oft', right: 'sık sık' }, { left: 'manchmal', right: 'bazen' }, { left: 'selten', right: 'nadiren' }, { left: 'nie', right: 'asla' }] },
+            { kind: 'order', promptMd: '„Ne zaman spor yapıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'machst', 'du', 'Sport?'], answer: 'Wann machst du Sport?' },
           ],
         },
         {

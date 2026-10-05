@@ -80,6 +80,8 @@ export const m06: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Fiyat oku: 12,99 €', answer: 'zwölf Euro neunundneunzig', alts: ['zwoelf Euro neunundneunzig'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bu çok pahalı."', answer: 'Das ist zu teuer' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Süte ihtiyacım var."', answer: 'Ich brauche Milch' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'billig', right: 'ucuz' }, { left: 'teuer', right: 'pahalı' }, { left: 'der Preis', right: 'fiyat' }, { left: 'das Obst', right: 'meyve' }, { left: 'das Gemüse', right: 'sebze' }] },
+            { kind: 'order', promptMd: '„Ekmek ne kadar?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'kostet', 'das', 'Brot?'], answer: 'Was kostet das Brot?' },
           ],
         },
         {
@@ -176,6 +178,8 @@ export const m06: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Kartla ödüyorum."', answer: 'Ich zahle mit Karte', alts: ['Ich bezahle mit Karte'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → zwei Kilos Tomaten', answer: 'zwei Kilo Tomaten' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Bir poşet, lütfen." (🇦🇹)', answer: 'Ein Sackerl, bitte', alts: ['Ein Sackerl bitte'] },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Flasche', right: 'şişe' }, { left: 'die Packung', right: 'paket' }, { left: 'die Kasse', right: 'kasa' }, { left: 'das Sackerl', right: 'poşet (🇦🇹)' }, { left: 'brauchen', right: 'ihtiyaç duymak' }] },
+            { kind: 'order', promptMd: '„Ne kadar tutuyor?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'viel', 'macht', 'das?'], answer: 'Wie viel macht das?' },
           ],
         },
         {
@@ -274,6 +278,8 @@ export const m06: Module = {
             { kind: 'fill', promptMd: 'anprobieren: Ich ___ die Jacke ___ .', blanks: [{ answer: 'probiere' }, { answer: 'an' }] },
             { kind: 'translate', direction: 'tr-de', prompt: '"İyi oldu/uydu."', answer: 'Das passt gut' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Ceket kırmızı."', answer: 'Die Jacke ist rot' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Hose', right: 'pantolon' }, { left: 'das Kleid', right: 'elbise' }, { left: 'der Pullover', right: 'kazak' }, { left: 'die Größe', right: 'beden' }, { left: 'die Farbe', right: 'renk' }] },
+            { kind: 'order', promptMd: '„Bunu deneyebilir miyim?“ — kelimeleri doğru sıraya diz.', words: ['Kann', 'ich', 'das', 'anprobieren?'], answer: 'Kann ich das anprobieren?' },
           ],
         },
         {
