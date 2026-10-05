@@ -34,8 +34,21 @@ export interface SrsCard {
   createdAt: number;
 }
 
+export interface ExerciseResumeState {
+  pos: number;
+  correctFirstTry: number[];
+  answeredFirst: number[];
+  retryOrigIndexes: number[];
+}
+
+export interface LessonResumeState {
+  step: number;
+  exercises: Record<string, ExerciseResumeState>;
+}
+
 export interface Progress {
   completedLessons: Record<string, boolean>;
+  lessonResume: Record<string, LessonResumeState>;
   quizScores: Record<string, number>; // best score per quiz id (0-100)
   xp: number;
   streakDays: number;
@@ -99,6 +112,7 @@ export interface Settings {
 
 export const defaultProgress: Progress = {
   completedLessons: {},
+  lessonResume: {},
   quizScores: {},
   xp: 0,
   streakDays: 0,
