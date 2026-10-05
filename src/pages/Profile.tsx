@@ -3,6 +3,8 @@ import { useT } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { Settings as SettingsIcon, Flame, Zap, BookMarked, CheckCircle2, Target, Check, Pencil, Plus, Mail } from 'lucide-react';
 import { useStore } from '@/store/useStore';
+import { useAuth } from '@/lib/auth';
+import { visibleProfiles } from '@/lib/profileOwner';
 import { COURSE } from '@/content/course';
 import { CAN_DO } from '@/content/cando';
 import { ACHIEVEMENTS, levelInfo } from '@/lib/gamification';
@@ -21,7 +23,10 @@ export default function Profile() {
   const progress = useStore((s) => s.progress);
   const { t, lang } = useT();
   const toggleCanDo = useStore((s) => s.toggleCanDo);
-  const profiles = useStore((s) => s.settings.profiles);
+  const allProfiles = useStore((s) => s.settings.profiles);
+  const auth = useAuth();
+  // Yalnızca bu hesabın (girişsizken: hesaba bağlı olmayan) profilleri.
+  const profiles = useMemo(() => visibleProfiles(allProfiles, auth), [allProfiles, auth]);
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const switchProfile = useStore((s) => s.switchProfile);
   const addProfile = useStore((s) => s.addProfile);
@@ -112,7 +117,9 @@ export default function Profile() {
         ))}
         <button
           onClick={() => {
-            const id = addProfile({ name: 'Yeni Profil' });
+            const id = addProfile(
+              auth.status === 'signedIn' ? { name: 'Yeni Profil', email: auth.email ?? '', ownerId: auth.userId } : { name: 'Yeni Profil' },
+            );
             void switchProfile(id).then(() => setEditing(true));
           }}
           aria-label="Profil ekle"

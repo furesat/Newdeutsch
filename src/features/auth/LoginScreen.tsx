@@ -1,5 +1,5 @@
 // Giriş ekranı: e-posta + şifre (giriş / kayıt / şifre sıfırlama), ayarlı OAuth sağlayıcıları, misafir girişi.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { Button, Card } from '@/components/ui/primitives';
@@ -14,6 +14,7 @@ import {
   type OAuthProvider,
 } from '@/lib/auth';
 import { GUEST_LESSON_COUNT } from '@/lib/guestAccess';
+import { googleClientId, renderGoogleButton } from '@/lib/googleIdentity';
 import { useT, type MessageKey } from '@/i18n';
 
 const MIN_PASSWORD = 8;
@@ -184,14 +185,29 @@ export function LoginScreen() {
                 <span className="h-px flex-1 bg-border" />
               </div>
               <div className="space-y-2">
-                {providers.map((p) => (
+                {providers.map((p) =>
+                  p === 'google' && googleClientId() ? (
+                    <GoogleButton
+                      key={p}
+                      onError={(e) => setError(`auth.err.${authErrorCode(e)}` as MessageKey)}
+                      fallback={
+                        <Button variant="secondary" full disabled={busy} onClick={() => void run(() => signInWithProvider(p))}>
+                          <span className="mr-2 inline-flex">
+                            <ProviderIcon provider={p} />
+                          </span>
+                          {t('auth.google')}
+                        </Button>
+                      }
+                    />
+                  ) : (
                   <Button key={p} variant="secondary" full disabled={busy} onClick={() => void run(() => signInWithProvider(p))}>
                     <span className="mr-2 inline-flex">
                       <ProviderIcon provider={p} />
                     </span>
                     {t(p === 'google' ? 'auth.google' : 'auth.apple')}
                   </Button>
-                ))}
+                  ),
+                )}
               </div>
             </>
           )}
@@ -206,4 +222,26 @@ export function LoginScreen() {
       </div>
     </main>
   );
+}
+
+/** Google'ın kendi butonu (seçim penceresinde sitemizin adı); çizilemezse yönlendirmeli yedek buton. */
+function GoogleButton({ onError, fallback }: { onError: (e: unknown) => void; fallback: React.ReactNode }) {
+  const { lang } = useT();
+  const ref = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  const errRef = useRef(onError);
+  errRef.current = onError;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let alive = true;
+    renderGoogleButton(el, { locale: lang, width: el.clientWidth || 320, onError: (e) => errRef.current(e) }).catch(() => {
+      if (alive) setFailed(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [lang]);
+  if (failed) return <>{fallback}</>;
+  return <div ref={ref} className="flex min-h-11 w-full justify-center" />;
 }

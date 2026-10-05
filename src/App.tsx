@@ -12,6 +12,7 @@ import { usePageMeta } from '@/lib/pageMeta';
 import { startAuth, useAuth } from '@/lib/auth';
 import { LoginScreen } from '@/features/auth/LoginScreen';
 import { GuestGuard } from '@/features/auth/GuestGuard';
+import { AccountProfileGate } from '@/features/auth/AccountProfileGate';
 
 const Onboarding = lazy(() => import('@/pages/Onboarding'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
@@ -129,6 +130,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
+      <AccountProfileGate>
       <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
         <ScrollTop />
         <MusicPlayerProvider>
@@ -170,6 +172,7 @@ export default function App() {
         </Layout>
         </MusicPlayerProvider>
       </MotionConfig>
+      </AccountProfileGate>
     </ErrorBoundary>
   );
 }

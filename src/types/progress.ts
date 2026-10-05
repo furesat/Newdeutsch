@@ -67,6 +67,8 @@ export interface Profile {
   bio?: string;
   romantic?: boolean; // 💕 bu profil aktifken küçük romantik dokunuşlar göster
   createdAt: number;
+  /** Bağlı hesap (Supabase Auth kullanıcı kimliği). Yalnızca bu hesapla girince açılır. */
+  ownerId?: string;
 }
 
 /** Kurs seviyesi: A1 (sıfırdan) veya doğrudan C1 (ileri). */
