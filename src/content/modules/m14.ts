@@ -44,6 +44,12 @@ export const m14: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '(saat) 3:30 günlük dilde', answer: 'halb vier' },
             { kind: 'translate', direction: 'tr-de', prompt: '(W-soru) "Nerede çalışıyorsun?"', answer: 'Wo arbeitest du', alts: ['Wo arbeitest du?'] },
             { kind: 'fill', promptMd: '(edat) Ich fahre ___ U-Bahn und wohne ___ Wien.', blanks: [{ answer: 'mit der' }, { answer: 'in' }] },
+            { kind: 'fill', promptMd: '(Dativ) Ich fahre mit ___ Bus zur Arbeit.', blanks: [{ answer: 'dem' }], explanation: 'mit + Dativ: der Bus → mit dem Bus.' },
+            { kind: 'fill', promptMd: '(Dativ) Ich gehe heute ___ Arzt. (zu + dem)', blanks: [{ answer: 'zum' }], explanation: 'zu dem = zum.' },
+            { kind: 'fill', promptMd: '(Wo?) Das Handy liegt auf ___ Tisch.', blanks: [{ answer: 'dem' }], explanation: 'Wo? sorusunda auf + Dativ: der Tisch → auf dem Tisch.' },
+            { kind: 'fill', promptMd: '(Dativ zamiri) Schmeckt ___ die Suppe? (du)', blanks: [{ answer: 'dir' }], explanation: 'schmecken + Dativ: du → dir.' },
+            { kind: 'fill', promptMd: '(Präteritum) Gestern ___ ich krank. (sein)', blanks: [{ answer: 'war' }], explanation: 'sein geçmişte: ich war.' },
+            { kind: 'fill', promptMd: '(Präteritum) Wir ___ keine Zeit. (haben)', blanks: [{ answer: 'hatten' }], explanation: 'haben geçmişte: wir hatten.' },
           ],
         },
         {

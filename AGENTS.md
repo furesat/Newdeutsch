@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-05 — A1 phase 5: grammar gaps
+
+chg:
+- f: src/content/grammar.ts, src/content/modules/m14.ts, src/test/a1-exercise-variety.test.ts
+  a: add
+  n: grammar topics Dativ basics, Wo? + Dativ, Dativ pronouns, war/hatte; 6 practice fills in m14-l1
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (432)
+
 ## 2026-10-05 — A1 phase 4: mixed module tests
 
 chg:

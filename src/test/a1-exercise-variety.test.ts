@@ -61,3 +61,12 @@ describe('A1 modül testleri', () => {
     }
   });
 });
+
+describe('A1 dilbilgisi başvurusu', () => {
+  it('Dativ, yer edatları, Dativ zamirleri ve war/hatte konuları var', async () => {
+    const { GRAMMAR } = await import('@/content/grammar');
+    const titles = GRAMMAR.map((g) => g.title).join(' | ');
+    for (const t of ['Dativ (temel)', 'Yer edatları + Dativ', 'Dativ zamirleri', 'war & hatte']) expect(titles).toContain(t);
+    expect(new Set(GRAMMAR.map((g) => g.id)).size).toBe(GRAMMAR.length);
+  });
+});
