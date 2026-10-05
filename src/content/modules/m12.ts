@@ -127,6 +127,10 @@ export const m12: Module = {
             { de: 'Februar (🇦🇹 Feber)', tr: 'Şubat', pron: 'februar / feba' },
             { de: 'März / April / Mai', tr: 'Mart / Nisan / Mayıs', pron: 'merts / april / may' },
             { de: 'Juni / Juli / August', tr: 'Haziran / Temmuz / Ağustos', pron: 'yuni / yuli / august' },
+            { de: 'September / Oktober', tr: 'Eylül / Ekim', pron: 'zeptembır / oktoobır' },
+            { de: 'November / Dezember', tr: 'Kasım / Aralık', pron: 'novembır / detsembır' },
+            { de: 'die Jahreszeit', tr: 'mevsim', pron: 'yaares-tsayt', article: 'die', plural: 'die Jahreszeiten' },
+            { de: 'der Geburtstag', tr: 'doğum günü', pron: 'gıburts-taak', article: 'der', plural: 'die Geburtstage' },
           ],
         },
         {

@@ -14,7 +14,7 @@ export interface ArticleNoun {
 }
 
 /** Yalnız çoğul kullanılan / burada çoğul verilen isimler: "die" burada dişil değil çoğul artikelidir. */
-const PLURAL_ONLY = new Set(['Eltern', 'Geschwister', 'Eier', 'Schuhe', 'Schmerzen', 'Handschuhe', 'Stiefel', 'Nebenkosten', 'Leute', 'Ferien']);
+const PLURAL_ONLY = new Set(['Eltern', 'Geschwister', 'Eier', 'Schuhe', 'Schmerzen', 'Handschuhe', 'Stiefel', 'Nebenkosten', 'Leute', 'Ferien', 'Großeltern', 'Nudeln', 'Kopfschmerzen', 'Bauchschmerzen', 'Halsschmerzen']);
 
 function cleanNoun(de: string, article: Article): string | null {
   // "das Bad / das Badezimmer" → ilk isim; "die PLZ (Postleitzahl)" olduğu gibi kalır.

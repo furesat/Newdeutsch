@@ -29,6 +29,13 @@ export const m07: Module = {
             { de: 'das WC / die Toilette', tr: 'tuvalet', pron: 've-tse / tualete' },
             { de: 'der Balkon', tr: 'balkon', pron: 'balkon', article: 'der' },
             { de: 'der Garten', tr: 'bahçe', pron: 'gartın', article: 'der' },
+            { de: 'das Dorf', tr: 'köy', pron: 'dorf', article: 'das', plural: 'die Dörfer' },
+            { de: 'der Stock', tr: 'kat (binada)', pron: 'ştok', article: 'der' },
+            { de: 'der Aufzug / der Lift', tr: 'asansör', pron: 'auf-tsuuk / lift', article: 'der' },
+            { de: 'die Treppe', tr: 'merdiven', pron: 'trepe', article: 'die', plural: 'die Treppen' },
+            { de: 'der Keller', tr: 'bodrum', pron: 'kelır', article: 'der', plural: 'die Keller' },
+            { de: 'hell / dunkel', tr: 'aydınlık / karanlık', pron: 'hel / dunkıl' },
+            { de: 'neu / alt', tr: 'yeni / eski', pron: 'noy / alt' },
           ],
         },
         {

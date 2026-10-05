@@ -31,6 +31,12 @@ export const m03: Module = {
             { de: 'der Sohn', tr: 'oğul', pron: 'zon', article: 'der' },
             { de: 'die Tante', tr: 'teyze/hala', pron: 'tante', article: 'die' },
             { de: 'der Onkel', tr: 'dayı/amca', pron: 'onkıl', article: 'der' },
+            { de: 'die Familie', tr: 'aile', pron: 'familiye', article: 'die', plural: 'die Familien' },
+            { de: 'der Mann', tr: 'koca; adam', pron: 'man', article: 'der', plural: 'die Männer' },
+            { de: 'die Frau', tr: 'eş (karı); kadın', pron: 'frau', article: 'die', plural: 'die Frauen' },
+            { de: 'die Großeltern', tr: 'büyükanne ve büyükbaba', pron: 'groos-eltırn', article: 'die' },
+            { de: 'das Baby', tr: 'bebek', pron: 'beebi', article: 'das', plural: 'die Babys' },
+            { de: 'der Cousin / die Cousine', tr: 'kuzen (erkek / kız)', pron: 'kuzeŋ / kuziine' },
           ],
         },
         {
