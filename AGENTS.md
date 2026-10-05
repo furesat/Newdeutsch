@@ -108,18 +108,6 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
-## 2026-10-05 — Liquid-glass lens (Cam)
-
-chg:
-- f: src/index.css
-  a: edit
-  n: html.cam soft liquid-glass fill on selected tab/segment/nav item, pressed chips, .liquid utility (light gradient, blur, soft shadow, press-to-magnify, no borders/rims — user found rims ugly); segmented radiogroups pill-shaped; existing background colours kept
-vfy:
-- c: npm test / npm run build
-  r: pass (410)
-- c: Chromium 390px + 1440px dark /settings
-  r: pass (no page errors)
-
 ## 2026-10-05 — Navigation, Goethe draft, desktop glass, word image crop
 
 chg:
