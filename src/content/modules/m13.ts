@@ -79,6 +79,10 @@ export const m13: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Çok yedim."', answer: 'Ich habe viel gegessen' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Kahve içtim."', answer: 'Ich habe Kaffee getrunken' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich habe gemacht ein Foto.', answer: 'Ich habe ein Foto gemacht' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Koffer', right: 'bavul' }, { left: 'der Urlaub', right: 'tatil' }, { left: 'besuchen', right: 'ziyaret etmek' }, { left: 'buchen', right: 'rezervasyon yapmak' }, { left: 'packen', right: 'bavul hazırlamak' }] },
+            { kind: 'order', promptMd: '„Tatilde ne yaptın?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'hast', 'du', 'im', 'Urlaub', 'gemacht?'], answer: 'Was hast du im Urlaub gemacht?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Ne yapmışlar?', audioText: 'Wir haben ein Hotel in Salzburg gebucht.', options: ['Otel rezervasyonu yapmışlar', 'Bavul hazırlamışlar', 'Müze ziyaret etmişler'], correctIndex: 0 },
+            { kind: 'tf', textDe: 'Ich habe im Urlaub viele Fotos gemacht.', statement: 'Die Person hat keine Fotos gemacht.', answer: false, explanation: 'viele Fotos = çok fotoğraf → falsch.' },
           ],
         },
         {
@@ -176,6 +180,10 @@ export const m13: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: '"Pazar günü döndüm." (zurückkommen)', answer: 'Ich bin am Sonntag zurückgekommen', alts: ['Ich bin am Sonntag zurueckgekommen'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"Salzburg’a uçtuk."', answer: 'Wir sind nach Salzburg geflogen' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Düzelt → Ich habe nach Wien gefahren.', answer: 'Ich bin nach Wien gefahren' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'fliegen', right: 'uçmak' }, { left: 'bleiben', right: 'kalmak' }, { left: 'ankommen', right: 'varmak' }, { left: 'abfahren', right: 'hareket etmek' }, { left: 'zurückkommen', right: 'geri dönmek' }] },
+            { kind: 'order', promptMd: '„Ne zaman vardın?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'bist', 'du', 'angekommen?'], answer: 'Wann bist du angekommen?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Nasıl geri dönmüş?', audioText: 'Ich bin nach Wien geflogen und mit dem Zug zurückgekommen.', options: ['Uçakla', 'Trenle', 'Arabayla'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Wir sind am Freitag angekommen und drei Tage geblieben.', statement: 'Sie sind eine Woche geblieben.', answer: false, explanation: 'drei Tage = üç gün → falsch.' },
           ],
         },
         {
@@ -223,6 +231,9 @@ export const m13: Module = {
             { de: 'nächste / letzte Woche', tr: 'gelecek / geçen hafta', pron: 'nehste / letste voohe' },
             { de: 'pünktlich', tr: 'dakik', pron: 'pünktlih' },
             { de: 'absagen / verschieben', tr: 'iptal etmek / ertelemek', pron: 'ap-zaagın / fer-şiibın' },
+            { de: 'das Datum', tr: 'tarih', pron: 'daatum', article: 'das' },
+            { de: 'der erste / der zweite', tr: 'birinci / ikinci (tarihte)', pron: 'eerste / tsvayte' },
+            { de: 'frei / besetzt', tr: 'boş / dolu', pron: 'fray / bızetst' },
           ],
         },
         {
@@ -270,6 +281,10 @@ export const m13: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Tarih: "3 Mayıs’ta"', answer: 'am dritten Mai' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Randevuyu ertelemem gerek."', answer: 'Ich muss den Termin verschieben' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Cuma 14’te bana uyar."', answer: 'Freitag um 14 Uhr passt mir' },
+            { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'pünktlich', right: 'dakik' }, { left: 'absagen', right: 'iptal etmek' }, { left: 'verschieben', right: 'ertelemek' }, { left: 'gestern', right: 'dün' }, { left: 'morgen', right: 'yarın' }] },
+            { kind: 'order', promptMd: '„Size ne zaman uyar?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'passt', 'es', 'Ihnen?'], answer: 'Wann passt es Ihnen?' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Ne istiyor?', audioText: 'Können wir den Termin auf Donnerstag verschieben?', options: ['Randevuyu iptal etmek', 'Cuma için yeni randevu', 'Randevuyu perşembeye ertelemek'], correctIndex: 2 },
+            { kind: 'tf', textDe: 'Ich muss den Termin leider absagen.', statement: 'Die Person kommt zum Termin.', answer: false, explanation: 'absagen = iptal etmek → falsch.' },
           ],
         },
         {
@@ -312,6 +327,10 @@ export const m13: Module = {
       { kind: 'fill', promptMd: 'am/um/im: ___ Montag / ___ 9 Uhr / ___ Mai.', blanks: [{ answer: 'am' }, { answer: 'um' }, { answer: 'im' }] },
       { kind: 'translate', direction: 'tr-de', prompt: '"Bir randevu ayarlamak istiyorum."', answer: 'Ich möchte einen Termin vereinbaren', alts: ['Ich moechte einen Termin vereinbaren'] },
       { kind: 'translate', direction: 'tr-de', prompt: '🇦🇹 "Salzburg’daydım." (war ile)', answer: 'Ich war in Salzburg' },
+      { kind: 'mc', promptMd: '🎧 Dinle: Tren saat kaçta varıyor?', audioText: 'Der Zug fährt um acht Uhr ab und kommt um zehn an.', options: ['10:00', '8:00', '18:00'], correctIndex: 0 },
+      { kind: 'tf', textDe: 'Wir sind nach Graz gefahren und haben ein Museum besucht.', statement: 'Sie haben ein Museum besucht.', answer: true, explanation: 'ein Museum besucht = bir müze ziyaret ettiler → richtig.' },
+      { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'der Koffer', right: 'bavul' }, { left: 'das Hotel', right: 'otel' }, { left: 'gestern', right: 'dün' }, { left: 'pünktlich', right: 'dakik' }, { left: 'absagen', right: 'iptal etmek' }] },
+      { kind: 'order', promptMd: '„Ne zaman geri döndün?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'bist', 'du', 'zurückgekommen?'], answer: 'Wann bist du zurückgekommen?' },
     ],
   },
 };

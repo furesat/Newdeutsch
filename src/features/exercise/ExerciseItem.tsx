@@ -110,13 +110,13 @@ function AudioPrompt({ text, label = tt('ex.listen') }: { text: string; label?: 
     // Yalnızca ilk montajda bir kez otomatik oynat (tarayıcı izin verirse).
     if (played.current) return;
     played.current = true;
-    speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent });
+    speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent, vary: settings.ttsVariety !== false });
   }, [text, settings.ttsRate, settings.ttsAccent]);
   return (
     <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
-        onClick={() => speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent })}
+        onClick={() => speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent, vary: settings.ttsVariety !== false })}
         className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 font-medium"
       >
         <Volume2 size={18} className="text-primary" /> {label}
@@ -124,7 +124,7 @@ function AudioPrompt({ text, label = tt('ex.listen') }: { text: string; label?: 
       <button
         type="button"
         aria-label={tt('ex.slowAria')}
-        onClick={() => speak(text, { rate: 0.6, accent: settings.ttsAccent })}
+        onClick={() => speak(text, { rate: 0.6, accent: settings.ttsAccent, vary: settings.ttsVariety !== false })}
         className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 font-medium text-muted"
       >
         <Turtle size={18} /> {tt('ex.slow')}
@@ -197,6 +197,7 @@ function MCItem({ item, onDone }: { item: Extract<Exercise, { kind: 'mc' }>; onD
     >
       {(submitted) => (
         <div className="space-y-2">
+          {item.audioText && <AudioPrompt text={item.audioText} />}
           <MarkdownLite text={item.promptMd} className="text-[15px] font-medium" />
           <div className="grid gap-2">
             {item.options.map((opt, i) => {
@@ -431,7 +432,7 @@ function OrderItem({ item, onDone }: { item: Extract<Exercise, { kind: 'order' }
         <div className="space-y-3">
           {item.promptMd && <MarkdownLite text={item.promptMd} className="text-sm font-medium" />}
           <div className="flex min-h-[52px] flex-wrap gap-2 rounded-xl border border-dashed border-border bg-surface-2 p-2">
-            {chosen.length === 0 && <span className="self-center px-2 text-sm text-muted">Kelimelere dokun…</span>}
+            {chosen.length === 0 && <span className="self-center px-2 text-sm text-muted">{tt('ex.orderHint')}</span>}
             {chosen.map((c, idx) => (
               <button
                 key={c.i}

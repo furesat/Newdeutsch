@@ -30,6 +30,9 @@ import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { TappableText } from '@/components/ui/TappableText';
 import { safeVocabularyId } from '@/lib/vocabulary';
+import { vocabImage } from '@/content/vocabImages';
+import { speakerGender } from '@/content/speakerGenders';
+import { dialogueVoices } from '@/lib/azureSpeech';
 import { getLang, translate, type MessageKey } from '@/i18n';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
@@ -117,6 +120,18 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
               onPointerLeave={cancelLongPress}
             >
               <SpeakButton text={it.example?.de ?? it.de} />
+              {vocabImage(it.de) && (
+                <img
+                  src={vocabImage(it.de)}
+                  alt=""
+                  aria-hidden
+                  loading="lazy"
+                  decoding="async"
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 shrink-0 rounded-xl object-cover"
+                />
+              )}
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline gap-x-2">
                   {it.article && (
@@ -238,6 +253,9 @@ export function GrammarBlockView({ block, source }: { block: GrammarBlock; sourc
 
 export function DialogueBlockView({ block, source }: { block: DialogueBlock; source?: string }) {
   const speakers = [...new Set(block.lines.map((l) => l.speaker))];
+  const accent = useStore((s) => s.settings.ttsAccent);
+  const vary = useStore((s) => s.settings.ttsVariety !== false);
+  const voices = vary ? dialogueVoices(speakers, accent, speakerGender) : {};
   return (
     <section className="space-y-2">
       <h3 className="flex items-center gap-2 text-lg font-bold">
@@ -267,7 +285,7 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
               <div className={cn('dialogue-bubble min-w-0 max-w-[85%] rounded-2xl border border-border bg-surface px-3.5 py-2.5', right ? 'dialogue-bubble-b rounded-br-md' : 'rounded-bl-md')}>
                 <div className="flex items-center justify-between gap-2">
                   <span lang="de" className="text-[11px] font-bold uppercase tracking-wide text-muted">{l.speaker}</span>
-                  <SpeakButton text={l.de} size={15} className="-my-1 -mr-1.5" />
+                  <SpeakButton text={l.de} voice={voices[l.speaker]} size={15} className="-my-1 -mr-1.5" />
                 </div>
                 <div lang="de" className="font-medium"><TappableText text={l.de} source={source} /></div>
                 <TranslationText>{l.tr}</TranslationText>

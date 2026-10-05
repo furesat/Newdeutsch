@@ -140,6 +140,7 @@ export interface MultipleChoice {
   options: string[];
   correctIndex: number;
   explanation?: string;
+  audioText?: string; // verilirse dinleme sorusu: TTS önce bu metni okur
 }
 export interface Matching {
   kind: 'match';

@@ -216,6 +216,9 @@ export default function Settings() {
             onChange={(v) => setSettings({ ttsAccent: v ? 'de-AT' : 'de-DE' })}
           />
         </Row>
+        <Row label={t('set.voices')} desc={t('set.voicesD')}>
+          <Toggle label={t('set.voices')} on={settings.ttsVariety !== false} onChange={(v) => setSettings({ ttsVariety: v })} />
+        </Row>
         <Row label={t('set.rate')} desc={`${settings.ttsRate.toFixed(1)}x`}>
           <input
             type="range"
