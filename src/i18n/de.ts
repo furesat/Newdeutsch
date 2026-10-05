@@ -1113,4 +1113,9 @@ export const de: Record<MessageKey, string> = {
   "auth.claimNew": "Neues Profil starten: {n}",
   "auth.claimNote": "Das gewählte Profil öffnet sich nur mit diesem Konto; andere Konten sehen es nicht.",
   "auth.devViewing": "Entwickleransicht: Du siehst das Profil von {n}. Was du hier übst, wird in diesem Profil gespeichert.",
+  "set.camStyle": "Glas-Stil",
+  "set.camStyleD": "Gilt für dieses Gerät. Ruhig Matt ist am schnellsten.",
+  "set.camStyle.night": "Frostige Nacht",
+  "set.camStyle.clear": "Klares Glas",
+  "set.camStyle.calm": "Ruhig Matt",
 };

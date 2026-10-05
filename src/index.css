@@ -991,3 +991,51 @@ html.cam .grammar-table tbody tr:nth-child(even) { background-color: rgb(var(--t
 /* Aydınlık fotoğraf üstünde yazı okunaklığı. */
 .hero-scene :is(p, h1, span) { text-shadow: 0 1px 12px rgba(13, 12, 31, 0.45); }
 .module-hero :is(h1, p) { text-shadow: 0 1px 10px rgba(13, 12, 31, 0.4); }
+
+/* ── Cam stilleri (Ayarlar → Cam stili; html.cam-clear / html.cam-calm). Varsayılan "Buzlu Gece" yukarıdaki kurallardır. */
+/* B · Berrak Cam: aydınlık alacakaranlık zemin, daha şeffaf ve parlak cam, beyaz seçimler. */
+html.cam.cam-clear.dark body { background: linear-gradient(160deg, #3b2a6e 0%, #7a3f7e 45%, #d9786b 100%) fixed; }
+html.cam.cam-clear.dark body::before {
+  background:
+    radial-gradient(circle at 6% 4%, rgba(255, 143, 176, 0.55), transparent 32%),
+    radial-gradient(circle at 78% 46%, rgba(127, 168, 255, 0.5), transparent 30%),
+    radial-gradient(circle at 42% 104%, rgba(255, 197, 138, 0.55), transparent 32%);
+}
+html.cam.cam-clear.dark :is(.glass, .card) {
+  background-color: rgba(255, 255, 255, 0.07);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 24px 50px -24px rgba(20, 10, 50, 0.55);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  backdrop-filter: blur(36px) saturate(180%);
+}
+html.cam.cam-clear.dark .side-panel { background-color: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); }
+html.cam.cam-clear.dark .side-panel nav a[aria-current='page'] { background-color: rgba(255, 255, 255, 0.92); color: #2a1f4f; }
+html.cam.cam-clear.dark :is(.bg-bg\/95, .bg-surface\/95) { background-color: rgba(59, 42, 110, 0.45); }
+
+/* C · Sakin Mat: düz koyu paneller, bulanıklık yok (en hızlı), tek pembe vurgu. */
+html.cam.cam-calm.dark body { background: #11121a; }
+html.cam.cam-calm.dark body::before {
+  background: radial-gradient(circle at 92% 0%, rgba(154, 140, 245, 0.16), transparent 40%);
+  animation: none;
+}
+html.cam.cam-calm.dark :is(.glass, .card, nav.glass, .side-panel, .bg-bg\/95, .bg-surface\/95, .status-strip) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html.cam.cam-calm.dark :is(.glass, .card) {
+  background-color: #1a1b27;
+  background-image: none;
+  border-color: #262838;
+  box-shadow: none;
+}
+html.cam.cam-calm.dark nav.glass { background-color: #1a1b27; }
+html.cam.cam-calm.dark .side-panel { background-color: #14151f; border-color: #222433; }
+html.cam.cam-calm.dark .side-panel nav a[aria-current='page'] { background-color: #232535; box-shadow: inset 3px 0 0 #f2789a; }
+html.cam.cam-calm.dark :is(.bg-bg\/95, .bg-surface\/95) { background-color: rgba(17, 18, 26, 0.97); }
+html.cam.cam-calm.dark .status-strip { background-color: #11121a; }
+html.cam.cam-calm.dark .btn-primary { background-color: #f2789a; color: #11121a; border-radius: 12px; }
+html.cam.cam-calm.dark .btn-secondary { background-color: #232535; border-color: #2c2e42; border-radius: 12px; }
+/* Berrak Cam: açık zeminde ikincil yazı okunur kalsın; cam biraz daha koyu tonlu (kontrast). */
+html.cam.cam-clear.dark { --muted: 240 232 248; }
+html.cam.cam-clear.dark :is(.glass, .card) { background-color: rgba(30, 18, 60, 0.22); }

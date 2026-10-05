@@ -14,7 +14,7 @@ import { useGoBack } from '@/lib/navHistory';
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
 import { cn } from '@/lib/utils';
-import { useCamUI, setClassicPreferred } from '@/lib/camUI';
+import { useCamUI, setClassicPreferred, useCamStyle, setCamStyle, CAM_STYLES, type CamStyle } from '@/lib/camUI';
 import { remindersAvailable, loadReminderPref, updateReminderPref, type ReminderPref } from '@/lib/nativeReminders';
 
 const THEME_OPTIONS: { value: ThemeMode; label: MessageKey; icon: typeof Sun }[] = [
@@ -197,6 +197,7 @@ export default function Settings() {
         <Row label={t('set.glass')} desc={t('set.glassD')}>
           <Toggle on={cam} onChange={(v) => setClassicPreferred(!v)} />
         </Row>
+        {cam && <CamStylePicker />}
       </Card>
 
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.audio')}</h2>
@@ -435,5 +436,40 @@ function AccountCard() {
         )}
       </Card>
     </>
+  );
+}
+
+const CAM_SWATCH: Record<CamStyle, string> = {
+  night: 'radial-gradient(circle at 20% 20%, rgba(242,120,154,.6), transparent 55%), radial-gradient(circle at 85% 70%, rgba(124,156,242,.6), transparent 55%), #0d0c1f',
+  clear: 'linear-gradient(160deg, #3b2a6e, #7a3f7e 50%, #d9786b)',
+  calm: 'linear-gradient(#1a1b27, #1a1b27) padding-box, #11121a',
+};
+
+function CamStylePicker() {
+  const { t } = useT();
+  const style = useCamStyle();
+  return (
+    <div className="py-3">
+      <p className="font-semibold">{t('set.camStyle')}</p>
+      <p className="mb-2 text-xs text-muted">{t('set.camStyleD')}</p>
+      <div role="radiogroup" aria-label={t('set.camStyle')} className="grid grid-cols-3 gap-2">
+        {CAM_STYLES.map((s) => (
+          <button
+            key={s}
+            type="button"
+            role="radio"
+            aria-checked={style === s}
+            onClick={() => setCamStyle(s)}
+            className={cn(
+              'flex flex-col items-center gap-2 rounded-xl border p-2 text-xs font-semibold transition-colors',
+              style === s ? 'border-primary text-primary' : 'border-border text-muted',
+            )}
+          >
+            <span aria-hidden className="h-12 w-full rounded-lg" style={{ background: CAM_SWATCH[s] }} />
+            {t(`set.camStyle.${s}` as MessageKey)}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -38,3 +38,19 @@ describe('camUI', () => {
     expect(document.documentElement.classList.contains('cam')).toBe(true);
   });
 });
+
+describe('cam style', () => {
+  it('defaults to night, stores clear/calm and toggles html classes', async () => {
+    const { camStyle, setCamStyle, syncCamClass } = await import('@/lib/camUI');
+    localStorage.removeItem('deutschweg:cam-style');
+    expect(camStyle()).toBe('night');
+    syncCamClass();
+    setCamStyle('calm');
+    expect(camStyle()).toBe('calm');
+    const cam = document.documentElement.classList.contains('cam');
+    expect(document.documentElement.classList.contains('cam-calm')).toBe(cam);
+    setCamStyle('night');
+    expect(localStorage.getItem('deutschweg:cam-style')).toBeNull();
+    expect(document.documentElement.classList.contains('cam-calm')).toBe(false);
+  });
+});
