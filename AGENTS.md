@@ -2125,3 +2125,7 @@ Completed/uploaded 10 person-free cards at exact 1024×1024. Exact common prefix
 
 ## Image batch 41–50 (2026-10-05)
 Completed/uploaded 10 person-free vocabulary cards at exact 1024×1024, using the exact common prefix + Leica master/lens/exposure/negative blocks. Progress and prompts/hashes recorded. Next row 51, max ten (51–60) per user message. Dimensions and Git blob hashes verified; assets/docs only, no runtime wiring or routes/SEO changes; code tests not applicable.
+
+## 2026-10-05: vocabulary images 51–60
+
+Built-in image_gen, exact Leica master/lens/exposure/negative blocks. 1024×1024 PNG, visual inspection and Git blob hashes verified. No runtime code/routes changed; sitemap/robots inspected. Build/lint/tests skipped for image-only production. Resume at row 61, preserve existing files and named reference roles.
