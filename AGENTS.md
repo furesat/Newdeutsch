@@ -108,6 +108,20 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-05 — People reference photos, batch 01
+
+chg:
+- f: docs/image-references/people/
+  a: add
+  n: 10 original user-supplied JPEG identity references with manifest; NEVER public assets or direct app imports. User requests happy faces, Europe/modern Istanbul settings, Cyprus/Aegean holidays. Await second batch; next final generation is A1 row 11.
+vfy:
+- c: JPEG decode / dimensions / byte preservation / local Git blob SHA against uploaded SHA
+  r: pass (10)
+- c: npm test / npm run lint / npm run build
+  r: skip — reference photos/docs only, no runtime source changed
+
+
+
 ## 2026-10-05 — Educational image generation, A1 rows 1–10
 
 chg:

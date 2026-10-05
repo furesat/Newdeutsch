@@ -1,0 +1,108 @@
+{
+  "kind": "generation-reference-only",
+  "directAppUse": false,
+  "batch": 1,
+  "count": 10,
+  "files": [
+    {
+      "number": 1,
+      "path": "docs/image-references/people/batch-01/reference-001.jpeg",
+      "originalFile": "IMG_4945_Original.jpeg",
+      "bytes": 438234,
+      "width": 864,
+      "height": 1536,
+      "sha": "45c8b998415ed60214837086e0f3e647a554d40b",
+      "sha256": "53450c4abd97700c10650198385af91efaaa0e2cac58e37c7e62620130cfc8c2"
+    },
+    {
+      "number": 2,
+      "path": "docs/image-references/people/batch-01/reference-002.jpeg",
+      "originalFile": "IMG_6633_Original(3).jpeg",
+      "bytes": 402787,
+      "width": 1152,
+      "height": 1536,
+      "sha": "caa0a03c0681df6fa4d3971a98074810d06b79d5",
+      "sha256": "4ad1f2da4b1bdca835760601426517d0780747c59b19cd5b4d334b3fcb29b880"
+    },
+    {
+      "number": 3,
+      "path": "docs/image-references/people/batch-01/reference-003.jpeg",
+      "originalFile": "IMG_2033_Original(4).jpeg",
+      "bytes": 339537,
+      "width": 864,
+      "height": 1536,
+      "sha": "d5106eb7dbcf00352c10eb11eee7a52907149517",
+      "sha256": "fe6f58cc61ed5239c791c46e4d290502234c91840068882dc2732d9afea0e477"
+    },
+    {
+      "number": 4,
+      "path": "docs/image-references/people/batch-01/reference-004.jpeg",
+      "originalFile": "IMG_9527_Original(2).jpeg",
+      "bytes": 377440,
+      "width": 1536,
+      "height": 864,
+      "sha": "7fe267c96dbf4095eebf6b318c45ffe0ae65c521",
+      "sha256": "ef7820afb238190b0bc24a890a2c3bdd064cbdf30e74ac6d478af90a4d01bfdd"
+    },
+    {
+      "number": 5,
+      "path": "docs/image-references/people/batch-01/reference-005.jpeg",
+      "originalFile": "IMG_0476_Original.jpeg",
+      "bytes": 496436,
+      "width": 1536,
+      "height": 864,
+      "sha": "2be9929b4fc09c388072a8de1c216b63defd59db",
+      "sha256": "92fd6621b2d3f848bea3681ff79b7f0464abce0d56b24bca5169b1fc9bd7ef91"
+    },
+    {
+      "number": 6,
+      "path": "docs/image-references/people/batch-01/reference-006.jpeg",
+      "originalFile": "IMG_4189_Original(2).jpeg",
+      "bytes": 493418,
+      "width": 1536,
+      "height": 864,
+      "sha": "f7381bbb21f4f14d5444ee25f881070298acc72a",
+      "sha256": "9d41c0601f2316488ef83bc76a7b548c1526478a2b7c1d292209f7b60dcb9d77"
+    },
+    {
+      "number": 7,
+      "path": "docs/image-references/people/batch-01/reference-007.jpeg",
+      "originalFile": "8d4dbed0-b7bd-4ccb-9305-90973a39b576_Original(1).jpeg",
+      "bytes": 614800,
+      "width": 1152,
+      "height": 1536,
+      "sha": "423d8efb0573c02c37eaf99b10882c4d14f8db90",
+      "sha256": "5945a5d710a18dc3822175e28c2a24d56307d30464ded5de1cd039b11471d302"
+    },
+    {
+      "number": 8,
+      "path": "docs/image-references/people/batch-01/reference-008.jpeg",
+      "originalFile": "a6da2e33-40b5-4402-933f-20c5df3087ed.jpeg",
+      "bytes": 807428,
+      "width": 2268,
+      "height": 4032,
+      "sha": "153562a4cf9940ab30776a15b87e6069de2865d8",
+      "sha256": "d9f7661398f20e372b75169f87270f78abef8c1d8a1e09264138138d1c09f4e6"
+    },
+    {
+      "number": 9,
+      "path": "docs/image-references/people/batch-01/reference-009.jpeg",
+      "originalFile": "85116d3c-ed8a-4ef3-87fb-aa0c2a2fe8cd.jpeg",
+      "bytes": 119300,
+      "width": 899,
+      "height": 1600,
+      "sha": "76837da6b4fabb27086c1d07057a51b7eda5a558",
+      "sha256": "f5e268ed773ea330f951c6f328fd3472de16aea1919952af1d3a1e951b1cfca9"
+    },
+    {
+      "number": 10,
+      "path": "docs/image-references/people/batch-01/reference-010.jpeg",
+      "originalFile": "349f6fa4-5a96-4cf1-9e63-270305010408.jpeg",
+      "bytes": 420419,
+      "width": 1152,
+      "height": 2048,
+      "sha": "f043098529f0c2623d2f0b2b0706c83b0bd50ab6",
+      "sha256": "f40d8f259e2264ff7e1579951c6c35ce700331a9234a495d468397e63814f808"
+    }
+  ]
+}

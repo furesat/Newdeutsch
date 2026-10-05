@@ -11,7 +11,8 @@
   },
   "next": {
     "section": 1,
-    "row": 11
+    "row": 11,
+    "waitingFor": "second batch of 10 reference photos"
   },
   "assets": [
     {
@@ -134,5 +135,20 @@
       "width": 1024,
       "height": 1024
     }
-  ]
+  ],
+  "referenceBatches": [
+    {
+      "batch": 1,
+      "count": 10,
+      "path": "docs/image-references/people/batch-01/manifest.json",
+      "directAppUse": false
+    }
+  ],
+  "preferences": {
+    "expressions": "happy natural smiles",
+    "settings": "European; Austria for Austria-specific city and transport subjects; modern Istanbul and contemporary Turkey where suitable",
+    "holidays": "Cyprus and Aegean where the requested subject permits",
+    "people": "Use user-provided reference identities in new generated images; wait for second reference batch before resuming",
+    "note": "Later explicit user instructions supersede fictional-people-only for supplied identities; exact common prefix retained"
+  }
 }
