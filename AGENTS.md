@@ -2109,3 +2109,7 @@ Never finish without checking and reporting:
 * build/test/lint/typecheck possibility
 * project stability
 * next phase
+
+
+## Image production update (2026-10-05)
+A1 vocabulary rows 11–20 generated/uploaded with built-in image_gen, normalized to exact 1024×1024 PNG. Rows 1–10 untouched. Next: section 1 row 21; 10 images max then await user devam. Explicit family identities/roles and exact prefix replacement are in docs/image-references/people/README.md. Runtime wiring unchanged. Verified image dimensions and Git blob hashes; code tests not applicable to assets/docs-only change. No routes/SEO/sitemap impact.

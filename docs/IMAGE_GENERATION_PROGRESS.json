@@ -6,12 +6,12 @@
     "section": 1,
     "rows": [
       1,
-      10
+      20
     ]
   },
   "next": {
     "section": 1,
-    "row": 11
+    "row": 21
   },
   "assets": [
     {
@@ -133,6 +133,152 @@
       "bytes": 1472690,
       "width": 1024,
       "height": 1024
+    },
+    {
+      "number": 11,
+      "path": "vocab/sohn.png",
+      "de": "der Sohn",
+      "tr": "oğul",
+      "subject": "a son (boy) with his parent",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Use the attached reference photos as exact identity references for the named people: same face, facial features, age, hair and headscarf where present. Happy, natural expressions.\nSingle clear subject for a vocabulary flashcard: a son (boy) with his parent. Plain softly blurred background. Square 1024×1024 PNG. Parent is Gülben, the young woman in all three attached reference photos. Preserve her exact recognisable facial identity, current young-adult age, brown eyes and shoulder-length light-brown hair. One fictional little boy beside her, smiling happily, clearly the main foreground subject. Gülben also smiles naturally. Two people only, no props. Modest plain unbranded clothing. Blurred neutral contemporary Austrian home ambience. Copy only Gülben's identity from the references, never their location, poses, clothing lettering, drinks or objects. Requested filename: vocab/sohn.png.",
+      "person": "Gülben",
+      "otherPerson": "kurgusal çocuk",
+      "references": [
+        "reference-003",
+        "reference-007",
+        "reference-009"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1401259,
+      "sha256": "1db04d4d7a936d47faa93b263ae0d8d6bd716b565bb83fc64c649115b4b3bba2",
+      "blobSha": "47fb78926ca1c474220ada23771582ef761d82b4"
+    },
+    {
+      "number": 12,
+      "path": "vocab/tante.png",
+      "de": "die Tante",
+      "tr": "teyze/hala",
+      "subject": "an aunt, adult woman",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: an aunt, adult woman. Plain softly blurred background. Square 1024×1024 PNG. Exactly one wholly fictional adult woman with short dark curly hair, clearly different from every previously depicted person and every supplied family reference. A happy natural smile, modest plain unbranded muted lavender blouse, centred waist-up portrait. No relatives, no props, no other objects or people, softly blurred neutral European home ambience. Requested filename: vocab/tante.png.",
+      "person": "kurgusal",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1268292,
+      "sha256": "088a58914bad663cba13ce91aa97a6096b19b2240a745cef9ab564afc421f884",
+      "blobSha": "7cdf1894a3ca8f03c27daacf9857506087d7f3db"
+    },
+    {
+      "number": 13,
+      "path": "vocab/onkel.png",
+      "de": "der Onkel",
+      "tr": "dayı/amca",
+      "subject": "an uncle, adult man",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: an uncle, adult man. Plain softly blurred background. Square 1024×1024 PNG. Exactly one wholly fictional adult man with a broad face, sandy-blond hair and clean-shaven cheeks, distinct from supplied family photos, especially not Furkan. Happy natural smile, modest plain unbranded charcoal navy shirt, centred waist-up portrait. No relatives, props or other people. Neutral softly blurred contemporary European home ambience. Requested filename: vocab/onkel.png.",
+      "person": "kurgusal",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1335624,
+      "sha256": "2a2e52dc037c089639e6a76e251ffa9d8b152973dadcfa6e8f824afe989c9940",
+      "blobSha": "f0a76bebacdb767aed2ff66d2cd43b495e047389"
+    },
+    {
+      "number": 14,
+      "path": "vocab/geschwister.png",
+      "de": "die Geschwister",
+      "tr": "kardeşler (zaten çoğul)",
+      "subject": "a brother and a sister, young adults",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a brother and a sister, young adults. Plain softly blurred background. Square 1024×1024 PNG. Exactly two wholly fictional young adult siblings, with similar freckles and red-auburn hair, standing naturally side by side, both happily smiling. They are siblings, not a romantic couple; relaxed friendly family posture with no romantic gestures. Do not depict Gülben, Furkan or anyone from the supplied reference photos. Modest plain unbranded navy and muted lavender clothing, centred waist-up composition. No props, no other people. Neutral softly blurred European home ambience. Requested filename: vocab/geschwister.png.",
+      "person": "kurgusal",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1605995,
+      "sha256": "3ff204271c53c751b38b2b006be05fb9c06786148524612d148b3780976a41df",
+      "blobSha": "bbdab10eae98b296d3c78c72c676bd5d13e356dd"
+    },
+    {
+      "number": 15,
+      "path": "vocab/einzelkind.png",
+      "de": "das Einzelkind",
+      "tr": "tek çocuk",
+      "subject": "one single child alone, no siblings",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: one single child alone, no siblings. Plain softly blurred background. Square 1024×1024 PNG. Exactly one fictional child smiling happily, centred and clearly visible, modest plain unbranded casual clothing. No adults, siblings, toys, props or additional people. Soft neutral contemporary European home background, intentionally plain and strongly blurred. Requested filename: vocab/einzelkind.png.",
+      "person": "kurgusal",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1486182,
+      "sha256": "26503cc9f1047c69456d9e17eca5482ecaf9ba0a824f8092ee7471bb6e90e34c",
+      "blobSha": "04c2bc9a0c9ccf0baae5aa5297c41f027cf7b6c8"
+    },
+    {
+      "number": 16,
+      "path": "vocab/uhr.png",
+      "de": "die Uhr",
+      "tr": "saat",
+      "subject": "an analogue wall clock",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: an analogue wall clock. Plain softly blurred background. Square 1024×1024 PNG. One simple round wall clock only, centred, large and entirely visible, clean ivory face, thin charcoal navy rim, two clear realistic clock hands and small plain tick marks. No Arabic digits, Roman numerals, letters, brand, digital screen, or any readable symbols. Mounted on a plain softly lit muted lavender wall with peach window light. No people, hands or other objects. Requested filename: vocab/uhr.png.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1287017,
+      "sha256": "f312b62267e592a5514a9f06854610bbae9e03f66194f657e6706a0d81238822",
+      "blobSha": "c20df23348cd0563adabec46cff722f27721b563"
+    },
+    {
+      "number": 17,
+      "path": "vocab/kaffee.png",
+      "de": "der Kaffee",
+      "tr": "kahve",
+      "subject": "a cup of coffee",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a cup of coffee. Plain softly blurred background. Square 1024×1024 PNG. One unbranded ivory ceramic cup filled with clearly visible dark black coffee, no latte art, centred and large. A plain uncluttered charcoal-toned surface and softly blurred muted lavender background, soft peach window light. Only the coffee cup, no saucer, spoon, sugar, beans, flowers, food, people or hands. No writing or symbols on the cup. Requested filename: vocab/kaffee.png.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1129826,
+      "sha256": "7bbc99a096f1f90734752cc770ea015ad461852a0546bcc95fadffb56971014b",
+      "blobSha": "5eb7bba971f56722b2308934ca2d1412c9edea44"
+    },
+    {
+      "number": 18,
+      "path": "vocab/wasser.png",
+      "de": "das Wasser",
+      "tr": "su",
+      "subject": "a glass of water",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject for a vocabulary flashcard: a glass of water. Plain softly blurred background. Square 1024×1024 PNG. One clean transparent drinking glass filled with clear still water, centred and large, realistic transparent liquid and glass refraction, no ice or lemon. Plain uncluttered charcoal-toned surface, softly blurred muted lavender background and peach window light. No other objects, people or hands, no marks or writing on glass. Requested filename: vocab/wasser.png.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1139342,
+      "sha256": "fe952f6078cc253a7fe894905f0c8a4cf3d877040bdd894c4c69c8cef09e07a0",
+      "blobSha": "e21fef65056bc2333becea48c0dd696a4f003306"
+    },
+    {
+      "number": 19,
+      "path": "vocab/tee.png",
+      "de": "der Tee",
+      "tr": "çay",
+      "subject": "a cup of tea with a tea bag",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject: a cup of amber tea with one tea bag visibly steeping inside and its string draped over the rim. Plain unmarked ceramic cup, tea bag has no printed tag. No saucer, spoon, food or additional objects. No people. Square composition, 1024 by 1024 pixels.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1252003,
+      "sha256": "460d45b161ae907f1851710a4998a85b87dce3f8ffafb117541a47234e7f19f6",
+      "blobSha": "4a91fbb4d4e91dd57af78885e8341a39cc0396db"
+    },
+    {
+      "number": 20,
+      "path": "vocab/milch.png",
+      "de": "die Milch",
+      "tr": "süt",
+      "subject": "a glass of milk",
+      "prompt": "Photorealistic premium editorial photograph for Newdeutsch, a German learning app for Turkish speakers living in Austria. Harmonious subdued dusk palette: charcoal navy, muted lavender, soft peach window light and restrained dusty pink accents. Real physical spaces and textures, calm and believable, no dramatic neon, no oversaturation. Main subject centred in the middle 60% so a square crop keeps the meaning. No text, no letters, no numbers, no logos, no watermark, no UI, no collage, no split screen. Natural anatomy, adult people only unless the subject is explicitly a child, modest clothing, no alcohol. Fictional educational illustration; do not depict real identifiable people.\nSingle clear subject: one plain transparent drinking glass filled with white milk. The glass is the only object, on a simple neutral surface in a softly blurred European home. No carton, bottle, food, utensils or other props. No people. Square composition, 1024 by 1024 pixels.",
+      "person": "yok",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1052399,
+      "sha256": "b93928b1ce40b5659565e274951454211e7dce6f113277d1c6309a69149277a1",
+      "blobSha": "98f79ed706f8e3e55ccf7c3a9e45db7bc014bb22"
     }
   ],
   "referenceBatches": [
@@ -164,5 +310,24 @@
     "holidays": "Cyprus and Aegean where the requested subject permits",
     "people": "Use user-provided reference identities in new generated images; both planned reference batches are now available",
     "note": "Later explicit user instructions supersede fictional-people-only for supplied identities; exact common prefix retained"
+  },
+  "identityReferences": {
+    "Gülben": [
+      "reference-003",
+      "reference-007",
+      "reference-009"
+    ],
+    "Furkan": [
+      "reference-006",
+      "reference-004"
+    ],
+    "Gülben'in annesi": [
+      "reference-011",
+      "reference-014",
+      "reference-017"
+    ],
+    "Furkan'ın anne-babası": [
+      "reference-021 (two outer people; Furkan in middle)"
+    ]
   }
 }
