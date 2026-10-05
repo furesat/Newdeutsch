@@ -34,7 +34,7 @@ import { useLyrics, useLyricTranslations, type LyricItem } from '@/features/musi
 import { activeLyricIdx, lyricBounds } from '@/features/music/lyricTiming';
 import { useSongTimes, type TimesSource } from '@/features/music/useSongTimes';
 import { toLrc } from '@/features/music/lrc';
-import { LOCALES, formatPct, getLang, translate, type MessageKey } from '@/i18n';
+import { LOCALES, getLang, translate, type MessageKey } from '@/i18n';
 import { recordMistake } from '@/features/mistakes/mistakeSource';
 import type { Exercise } from '@/types/content';
 
