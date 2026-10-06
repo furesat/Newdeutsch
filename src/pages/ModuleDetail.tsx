@@ -17,6 +17,7 @@ import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
 import { cn } from '@/lib/utils';
 import { Landmark } from '@/components/ui/Landmarks';
 import { MistakeSourceProvider } from '@/features/mistakes/mistakeSource';
+import { SmartPractice, SmartPracticeCard } from '@/features/practice/SmartPractice';
 
 export default function ModuleDetail() {
   const { id = '' } = useParams();
@@ -38,6 +39,7 @@ function ModuleDetailInner({ id }: { id: string }) {
     () => searchParams.get('test') === '1' && !!module && isModuleOpen(progress, { moduleLock }, module.id),
   );
   const [result, setResult] = useState<number | null>(null);
+  const [practice, setPractice] = useState(false);
   const cam = useCamUI();
 
   if (!module) {
@@ -52,6 +54,8 @@ function ModuleDetailInner({ id }: { id: string }) {
   const pct = moduleProgressPct(module, progress.completedLessons);
   const allLessonsDone = module.lessons.every((l) => progress.completedLessons[l.id]);
   const bestScore = progress.quizScores[module.test.id];
+
+  if (practice) return <SmartPractice moduleId={module.id} onClose={() => setPractice(false)} />;
 
   if (testMode) {
     return (
@@ -110,6 +114,7 @@ function ModuleDetailInner({ id }: { id: string }) {
         completed={progress.completedLessons}
         onBack={() => goBack('/curriculum')}
         onTest={() => setTestMode(true)}
+        onPractice={() => setPractice(true)}
       />
     );
   }
@@ -162,6 +167,10 @@ function ModuleDetailInner({ id }: { id: string }) {
           );
         })}
       </ul>
+
+      <div className="mt-5">
+        <SmartPracticeCard moduleId={module.id} cam={false} disabled={!unlocked} onStart={() => setPractice(true)} />
+      </div>
 
       <h2 className="mb-2 mt-5 text-sm font-bold uppercase tracking-wide text-muted">{t('mod.testTitle')}</h2>
       <Card className="space-y-3">
@@ -256,6 +265,7 @@ function CamModule({
   completed,
   onBack,
   onTest,
+  onPractice,
 }: {
   module: Module;
   unlocked: boolean;
@@ -265,6 +275,7 @@ function CamModule({
   completed: Record<string, boolean>;
   onBack: () => void;
   onTest: () => void;
+  onPractice: () => void;
 }) {
   const { t, lang } = useT();
   const thumb = moduleHero(module.id);
@@ -353,6 +364,8 @@ function CamModule({
           })}
         </ol>
       </section>
+
+      <SmartPracticeCard moduleId={module.id} cam disabled={!unlocked} onStart={onPractice} />
 
       <section className="glass space-y-3 rounded-[26px] p-4" aria-labelledby="test-title">
         <div className="flex items-center gap-3">
