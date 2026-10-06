@@ -18,7 +18,7 @@ Tüm cümleler, diyaloglar, sorular ve Türkçe açıklamalar özgündür. Goeth
 | # | Modül (TR) | Almanca | Dil bilgisi odağı | Durum |
 |---|---|---|---|---|
 | 1 | Geçmişimi Anlatıyorum | Von früher erzählen | Perfekt (ayrılabilen/düzensiz), Präteritum sein/haben/Modal, vor/seit/nach | **hazır** |
-| 2 | Aile, İlişkiler ve Kutlamalar | Familie & Feste | Dativ (kime?), iyelik Dativ, Dativ fiilleri (gefallen, schenken) | plan |
+| 2 | Aile, İlişkiler ve Kutlamalar | Familie & Feste | Dativ (kime?), iyelik Dativ, Dativ fiilleri (gefallen, schenken), tarih + zum/zur | **hazır** |
 | 3 | Ev, Taşınma ve Komşular | Wohnen & Nachbarn | Wechselpräpositionen (wo?/wohin?), stellen/stehen, legen/liegen | plan |
 | 4 | Alışveriş, Giysi ve Şikâyet | Einkaufen & Reklamation | Sıfat çekimi (der/ein/–), welch-/dies- | plan |
 | 5 | Sağlık, Vücut ve Spor | Gesundheit & Sport | Emir kipi tekrar, sollen, dönüşlü fiiller (sich fühlen) | plan |

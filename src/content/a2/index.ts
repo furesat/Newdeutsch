@@ -1,10 +1,11 @@
 import type { Course } from '@/types/content';
 import { a2m01 } from './m01';
+import { a2m02 } from './m02';
 
 // A2 kursu (yapım aşamasında): modül planı docs/A2_COURSE_PLAN.md. Modül/ders id'leri a2- önekli (A1 ile çakışmaz).
 export const COURSE_A2: Course = {
   id: 'a2',
   level: 'A2',
   title: 'DeutschWeg A2',
-  modules: [a2m01],
+  modules: [a2m01, a2m02],
 };
