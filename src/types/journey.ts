@@ -39,6 +39,8 @@ export interface JourneyProfile {
   primaryGoal: MigrationGoal;
   secondaryGoals: MigrationGoal[];
   currentLevel: JourneyLevel;
+  /** Kullanıcı "emin değilim" dedi; seviye testi gelince netleşir. */
+  levelUnsure?: boolean;
   targetLevel?: JourneyTargetLevel;
   examProvider?: ExamProvider;
   examId?: string;

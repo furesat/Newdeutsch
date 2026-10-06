@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useT } from '@/i18n';
-import { ChevronRight, Shapes, Headphones, Music, GraduationCap, BookOpenCheck, BookOpen, Languages, NotebookPen, User, Settings } from 'lucide-react';
+import { ChevronRight, Compass, Shapes, Headphones, Music, GraduationCap, BookOpenCheck, BookOpen, Languages, NotebookPen, User, Settings } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { useStore } from '@/store/useStore';
 import { SceneImage } from '@/components/ui/SceneImage';
@@ -17,6 +17,7 @@ export default function More() {
       id: 'learn',
       title: t('more.learn'),
       items: [
+        { to: '/path', label: t('more.path'), icon: Compass, tint: '#9A8CF5' },
         { to: '/music', label: t('more.music'), icon: Music, tint: '#F2789A' },
         level === 'C1'
           ? { to: '/c1', label: t('more.c1'), icon: GraduationCap, tint: '#7C8CFF' }

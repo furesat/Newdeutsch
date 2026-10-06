@@ -34,6 +34,7 @@ import { useStore } from '@/store/useStore';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
 import { useDueMistakeCount } from '@/features/mistakes/useMistakes';
 import { useSmartPracticeTask } from '@/features/practice/SmartPractice';
+import { JourneyPrompt } from '@/features/journey/JourneyPrompt';
 
 export interface NativeHomeProps {
   dueCount: number; // -1 = yükleniyor
@@ -279,6 +280,8 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
           ))}
         </ul>
       </section>
+
+      <JourneyPrompt />
 
       <section className="glass rounded-[26px] p-4" aria-labelledby="tasks-title">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">

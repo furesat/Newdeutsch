@@ -101,7 +101,7 @@ describe('localized page metadata', () => {
 
   it('keeps documented noindex routes out of the sitemap and allows crawling', () => {
     const noindex = routes.filter((route) => PAGE_META[route].noindex).sort();
-    expect(noindex).toEqual(['/artikel', '/mistakes', '/more', '/profile', '/review', '/settings', '/sprechen', '/unterwegs', '/vocabulary']);
+    expect(noindex).toEqual(['/artikel', '/mistakes', '/more', '/path', '/profile', '/review', '/settings', '/sprechen', '/unterwegs', '/vocabulary']);
     const sitemap = readFileSync('public/sitemap.xml', 'utf8');
     const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
     expect(paths.length).toBeGreaterThan(0);

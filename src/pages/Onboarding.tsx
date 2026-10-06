@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { getLang, translate, useT } from '@/i18n';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, GraduationCap, Sparkles, Timer } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
@@ -12,8 +12,11 @@ import { DachSkyline } from '@/components/ui/Landmarks';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
-
-const GOALS = [10, 20, 30];
+import { backfillJourney, courseLevelFor } from '@/lib/journey';
+import { saveJourney } from '@/lib/db';
+import { JourneySetup } from '@/features/journey/JourneySetup';
+import { DeinWeg } from '@/features/journey/DeinWeg';
+import type { JourneyProfile } from '@/types/journey';
 
 /** Cam görünümde adım başına görsel (emoji yerine). */
 function CamHero({ step }: { step: number }) {
@@ -47,21 +50,18 @@ function CamHero({ step }: { step: number }) {
         </div>
       </div>
     );
-  const Icon = step === 2 ? GraduationCap : Timer;
-  return (
-    <div className="glass mx-auto mb-6 grid h-20 w-20 place-items-center rounded-[26px]">
-      <Icon size={34} strokeWidth={1.8} aria-hidden />
-    </div>
-  );
+  return null;
 }
 
 export default function Onboarding() {
   const navigate = useNavigate();
   const finish = useStore((s) => s.finishOnboarding);
   const setSettings = useStore((s) => s.setSettings);
+  const profileId = useStore((s) => s.settings.activeProfileId);
+  const currentLevel = useStore((s) => s.settings.level);
   const [stepIdx, setStepIdx] = useState(0);
-  const [goal, setGoal] = useState(20);
-  const [level, setLevel] = useState<'A1' | 'C1'>('A1');
+  const [initial] = useState(() => backfillJourney(profileId, { level: currentLevel, dailyGoalMinutes: 20 }));
+  const [journey, setJourney] = useState<JourneyProfile | null>(null);
   const cam = useCamUI();
   const { t } = useT();
 
@@ -77,19 +77,19 @@ export default function Onboarding() {
       body: t('onb.goalBody'),
     },
   ];
+  const setupIdx = steps.length;
+  const summaryIdx = steps.length + 1;
 
-  const levelStepIdx = steps.length;
-  const goalStepIdx = steps.length + 1;
-  const isLevelStep = stepIdx === levelStepIdx;
-  const isGoalStep = stepIdx === goalStepIdx;
-
-  function nextStep() {
-    if (stepIdx < goalStepIdx) setStepIdx((s) => s + 1);
+  async function saved(j: JourneyProfile) {
+    const stored = await saveJourney(j, profileId);
+    setJourney(stored);
+    setStepIdx(summaryIdx);
   }
 
   function start() {
-    setSettings({ level });
-    finish(goal);
+    if (!journey) return;
+    setSettings({ level: courseLevelFor(journey.currentLevel) });
+    finish(journey.dailyGoalMinutes);
     navigate('/', { replace: true });
   }
 
@@ -100,121 +100,50 @@ export default function Onboarding() {
         <span className="text-xl font-extrabold">DeutschWeg <span className="text-primary">A1</span></span>
       </div>
 
-      <div className="flex flex-1 flex-col items-center justify-center">
-        <AnimatePresence mode="wait">
-          {!isLevelStep && !isGoalStep ? (
-            <motion.div
-              key={stepIdx}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="text-center"
-            >
-              {cam ? <CamHero step={stepIdx} /> : <div className="mb-6 text-7xl">{steps[stepIdx].emoji}</div>}
-              <h1 className={cn('font-extrabold', cam ? 'text-[30px] leading-9 tracking-tight' : 'text-2xl')}>{steps[stepIdx].title}</h1>
-              <p className="mx-auto mt-3 max-w-sm text-muted">{steps[stepIdx].body}</p>
-            </motion.div>
-          ) : isLevelStep ? (
-            <motion.div
-              key="level"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="w-full max-w-sm text-center"
-            >
-              {cam ? <CamHero step={2} /> : <div className="mb-4 text-6xl">🎯</div>}
-              <h1 className="text-2xl font-extrabold">{t('onb.levelQ')}</h1>
-              <p className="mt-2 text-muted">{t('onb.levelHint')}</p>
-              <div className="mt-6 space-y-3">
-                {([
-                  { v: 'A1', t: t('onb.a1'), d: t('onb.a1d') },
-                  { v: 'C1', t: t('onb.c1'), d: t('onb.c1d') },
-                ] as const).map((o) => (
-                  <button
-                    key={o.v}
-                    type="button"
-                    onClick={() => setLevel(o.v)}
-                    className={cn(
-                      'flex w-full items-center justify-between rounded-2xl border px-5 py-4 text-left font-semibold transition-colors',
-                      cam
-                        ? cn('glass rounded-[22px]', level === o.v && 'ring-2 ring-text/70')
-                        : level === o.v
-                          ? 'border-primary bg-primary-soft'
-                          : 'border-border bg-surface',
-                    )}
-                  >
-                    <span>
-                      {o.t}
-                      <span className="ml-2 block text-sm font-normal text-muted">{o.d}</span>
-                    </span>
-                    {level === o.v && <Check size={20} className={cam ? 'text-text' : 'text-primary'} />}
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="goal"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="w-full max-w-sm text-center"
-            >
-              {cam ? <CamHero step={3} /> : <div className="mb-4 text-6xl">⏱️</div>}
-              <h1 className="text-2xl font-extrabold">{t('onb.dailyQ')}</h1>
-              <p className="mt-2 text-muted">{t('onb.dailyHint')}</p>
-              <div className="mt-6 space-y-3">
-                {GOALS.map((g) => (
-                  <button
-                    key={g}
-                    type="button"
-                    onClick={() => setGoal(g)}
-                    className={cn(
-                      'flex w-full items-center justify-between rounded-2xl border px-5 py-4 text-left font-semibold transition-colors',
-                      cam
-                        ? cn('glass rounded-[22px]', goal === g && 'ring-2 ring-text/70')
-                        : goal === g
-                          ? 'border-primary bg-primary-soft'
-                          : 'border-border bg-surface',
-                    )}
-                  >
-                    <span>
-                      {t('onb.perDay', { n: g })}
-                      <span className="ml-2 text-sm font-normal text-muted">
-                        {g === 10 ? t('onb.light') : g === 20 ? t('onb.regular') : t('onb.intense')}
-                      </span>
-                    </span>
-                    {goal === g && <Check size={20} className={cam ? 'text-text' : 'text-primary'} />}
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      <div className="mx-auto w-full max-w-sm">
-        {!isGoalStep ? (
-          <Button full size="lg" onClick={nextStep}>
-            {t('ex.continue')} <ArrowRight size={18} />
-          </Button>
-        ) : (
-          <Button full size="lg" onClick={start}>
+      {stepIdx === setupIdx ? (
+        <JourneySetup initial={initial} includeDailyGoal onDone={saved} />
+      ) : stepIdx === summaryIdx && journey ? (
+        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col">
+          <div className="flex-1">
+            <h1 className="sr-only">{t('jr.title')}</h1>
+            <DeinWeg journey={journey} />
+          </div>
+          <Button full size="lg" className="mt-6" onClick={start}>
             <Sparkles size={18} /> {t('onb.start')}
           </Button>
-        )}
-        <div className="mt-4 flex justify-center gap-1.5">
-          {[...steps, 'level', 'goal'].map((_, i) => (
-            <span
-              key={i}
-              className={cn(
-                'h-1.5 rounded-full transition-all',
-                i === stepIdx ? cn('w-6', cam ? 'bg-text' : 'bg-primary') : 'w-1.5 bg-border',
-              )}
-            />
-          ))}
         </div>
-      </div>
+      ) : (
+        <>
+          <div className="flex flex-1 flex-col items-center justify-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={stepIdx}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="text-center"
+              >
+                {cam ? <CamHero step={stepIdx} /> : <div className="mb-6 text-7xl">{steps[stepIdx].emoji}</div>}
+                <h1 className={cn('font-extrabold', cam ? 'text-[30px] leading-9 tracking-tight' : 'text-2xl')}>{steps[stepIdx].title}</h1>
+                <p className="mx-auto mt-3 max-w-sm text-muted">{steps[stepIdx].body}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          <div className="mx-auto w-full max-w-sm">
+            <Button full size="lg" onClick={() => setStepIdx((s) => s + 1)}>
+              {t('ex.continue')} <ArrowRight size={18} />
+            </Button>
+            <div className="mt-4 flex justify-center gap-1.5" aria-hidden>
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className={cn('h-1.5 rounded-full transition-all', i === stepIdx ? cn('w-6', cam ? 'bg-text' : 'bg-primary') : 'w-1.5 bg-border')}
+                />
+              ))}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

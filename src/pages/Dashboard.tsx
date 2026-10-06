@@ -17,6 +17,7 @@ import { useCamUI } from '@/lib/camUI';
 import { NativeHome } from '@/features/native/NativeHome';
 import { MistakesBanner } from '@/features/mistakes/useMistakes';
 import { SmartPracticeBanner } from '@/features/practice/SmartPractice';
+import { JourneyPrompt } from '@/features/journey/JourneyPrompt';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export default function Dashboard() {
@@ -159,6 +160,7 @@ export default function Dashboard() {
         </Card>
       )}
 
+      <JourneyPrompt />
       <MistakesBanner />
       <SmartPracticeBanner />
 

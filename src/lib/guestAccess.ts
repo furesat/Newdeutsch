@@ -10,7 +10,7 @@ const GUEST_MODULES = new Set(COURSE.modules.filter((m) => m.lessons.some((l) =>
 /** Misafir bu adresi açabilir mi? (Ana sayfa, kurulum, müfredat listesi, ayarlar serbest.) */
 export function guestCanOpen(pathname: string, search = ''): boolean {
   const path = pathname.replace(/\/+$/, '') || '/';
-  if (['/', '/onboarding', '/curriculum', '/settings', '/profile', '/more'].includes(path)) return true;
+  if (['/', '/onboarding', '/curriculum', '/settings', '/profile', '/more', '/path'].includes(path)) return true;
   const mod = path.match(/^\/module\/([^/]+)$/);
   if (mod) return GUEST_MODULES.has(decodeURIComponent(mod[1]));
   const lesson = path.match(/^\/lesson\/([^/]+)$/);

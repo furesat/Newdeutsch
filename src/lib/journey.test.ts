@@ -82,3 +82,21 @@ describe('rail weights (deterministic planner, research §10)', () => {
     expect(m.exam).toBeGreaterThanOrEqual(8);
   });
 });
+
+describe('journey stage + course level', () => {
+  it('derives the stage from dates and goals', async () => {
+    const { deriveStage, courseLevelFor, suggestTargetLevel } = await import('./journey');
+    expect(deriveStage(base(), today)).toBe('exploring');
+    expect(deriveStage(base({ examDate: '2026-11-01' }), today)).toBe('pre-exam');
+    expect(deriveStage(base({ arrivalDate: '2026-12-01' }), today)).toBe('post-exam-pre-arrival');
+    expect(deriveStage(base({ arrivalDate: '2026-09-01' }), today)).toBe('newly-arrived');
+    expect(deriveStage(base({ arrivalDate: '2026-09-01', professionTrack: 'it' }), today)).toBe('job-search');
+    expect(deriveStage(base({ arrivalDate: '2025-01-01' }), today)).toBe('long-term-integration');
+    expect(deriveStage(base({ workStartDate: '2026-10-01' }), today)).toBe('employed');
+    expect(courseLevelFor('B1')).toBe('A1');
+    expect(courseLevelFor('B2')).toBe('C1');
+    expect(suggestTargetLevel('A0')).toBe('A1');
+    expect(suggestTargetLevel('A2')).toBe('B1');
+    expect(suggestTargetLevel('A1', 'B1')).toBe('B1');
+  });
+});
