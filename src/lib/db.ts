@@ -5,6 +5,8 @@ import { normalizeArticleStore, type ArticleStore } from './articles';
 import type { SrsCard, Progress, Settings, ProfileLearningSettings } from '@/types/progress';
 import type { HumanVoice, LabAttempt, LabRecording } from '@/types/lab';
 import { normalizeLearnerModel, type LearnerModel } from './labModel';
+import { backfillJourney, normalizeJourney } from './journey';
+import type { JourneyProfile } from '@/types/journey';
 import { defaultProgress, defaultSettings, defaultProfileLearningSettings, DEFAULT_PROFILE_ID } from '@/types/progress';
 
 interface KV {
@@ -218,6 +220,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.kv.delete(`mistakes:${profileId}`),
     db.kv.delete(`articles:${profileId}`),
     db.kv.delete(`practice:${profileId}`),
+    db.kv.delete(`journey:${profileId}`),
   ]);
 }
 
@@ -395,6 +398,22 @@ export async function updatePractice(
   });
 }
 
+// ── Yolculuk profili (kv journey:<profileId>): ülke/amaç/sınav/meslek bağlamı; yerel + yedek, buluta gitmez ──
+/** Kayıt yoksa mevcut seviye/günlük hedeften türetir (yazmaz; needsSetup: true). */
+export async function loadJourney(profileId: string = activeProfileId): Promise<JourneyProfile> {
+  const row = await db.kv.get(`journey:${profileId}`);
+  const stored = normalizeJourney(row?.value, profileId);
+  if (stored) return stored;
+  const [settings, learning] = await Promise.all([loadSettings(), loadProfileLearningSettings(profileId)]);
+  return backfillJourney(profileId, { level: learning.level ?? settings.level, dailyGoalMinutes: settings.dailyGoalMinutes });
+}
+
+export async function saveJourney(journey: JourneyProfile, profileId: string = activeProfileId): Promise<JourneyProfile> {
+  const next = normalizeJourney({ ...journey, updatedAt: Date.now() }, profileId)!;
+  await db.kv.put({ key: `journey:${profileId}`, value: next });
+  return next;
+}
+
 export async function loadLabModel(profileId: string = activeProfileId): Promise<LearnerModel> {
   const row = await db.kv.get(`lab:${profileId}`);
   return normalizeLearnerModel(row?.value);
@@ -428,10 +447,11 @@ export interface BackupBundle {
   replayByProfile?: Record<string, ReplayStore>;
   mistakesByProfile?: Record<string, MistakeStore>;
   articlesByProfile?: Record<string, ArticleStore>;
+  journeyByProfile?: Record<string, JourneyProfile>;
 }
 
 export async function exportData(): Promise<BackupBundle> {
-  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows, replayRows, mistakeRows, articleRows] = await Promise.all([
+  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows, replayRows, mistakeRows, articleRows, journeyRows] = await Promise.all([
     loadSettings(),
     db.cards.toArray(),
     db.kv.where('key').startsWith('progress:').toArray(),
@@ -441,7 +461,14 @@ export async function exportData(): Promise<BackupBundle> {
     db.kv.where('key').startsWith('replay:').toArray(),
     db.kv.where('key').startsWith('mistakes:').toArray(),
     db.kv.where('key').startsWith('articles:').toArray(),
+    db.kv.where('key').startsWith('journey:').toArray(),
   ]);
+  const journeyByProfile: Record<string, JourneyProfile> = {};
+  for (const row of journeyRows) {
+    const id = row.key.slice('journey:'.length);
+    const j = normalizeJourney(row.value, id);
+    if (j) journeyByProfile[id] = j;
+  }
   const articlesByProfile: Record<string, ArticleStore> = {};
   for (const row of articleRows) articlesByProfile[row.key.slice('articles:'.length)] = normalizeArticleStore(row.value);
   const mistakesByProfile: Record<string, MistakeStore> = {};
@@ -479,6 +506,7 @@ export async function exportData(): Promise<BackupBundle> {
     replayByProfile,
     mistakesByProfile,
     articlesByProfile,
+    journeyByProfile,
   };
 }
 
@@ -518,6 +546,12 @@ export async function importData(bundle: BackupBundle): Promise<void> {
   if (bundle.articlesByProfile) {
     for (const [id, store] of Object.entries(bundle.articlesByProfile)) {
       tasks.push(db.kv.put({ key: `articles:${id}`, value: normalizeArticleStore(store) }));
+    }
+  }
+  if (bundle.journeyByProfile) {
+    for (const [id, raw] of Object.entries(bundle.journeyByProfile)) {
+      const j = normalizeJourney(raw, id);
+      if (j) tasks.push(db.kv.put({ key: `journey:${id}`, value: j }));
     }
   }
   await Promise.all(tasks);
