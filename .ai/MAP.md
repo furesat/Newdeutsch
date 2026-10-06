@@ -23,3 +23,6 @@ goethe:   /exam?mode=goethe-a1 -> lazy src/features/goethe/GoetheA1.tsx; src/con
 artikel:  /artikel -> src/pages/Articles.tsx; src/lib/articles.ts (nouns from COURSE, hints, Leitner); kv articles:<profileId> via db.loadArticles/updateArticles; misses → Hata Defteri (source article)
 unterwegs: /unterwegs -> src/pages/Listen.tsx; src/lib/listening.ts playlist; src/lib/speechPlayer.ts shared playSpeech/waitAudio (also used by features/goethe/audio.ts); api/tts.ts accepts tr-TR voices
 ear:      /sprechen → Konuşmacı kulağı: SpeakerEarSetup/SpeakerEarSession (src/features/speaking/SpeakerEar.tsx), VoiceStation.tsx; src/lib/earTrainer.ts (pool, adaptive accents), phoneAudio.ts; content src/content/speaking/earLines.ts; Dexie v6 voices; api/lab-tts.ts (Gemini regional TTS, GEMINI_TTS_MODEL)
+
+
+c1-active: public/c1/modules.md fenced c1-activity JSON -> src/content/c1activities.ts validation -> src/features/c1/Activities.tsx + copy.ts; C1LessonPage/C1TestPage gates; Progress.c1Activities via saveC1Activity(profileId, id, value); existing AI/audio/Live reused. docs/C1_ACTIVE_COURSE.md.

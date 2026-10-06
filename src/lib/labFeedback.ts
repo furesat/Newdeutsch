@@ -42,6 +42,7 @@ export type FeedbackTaskKind = 'explain' | 'shadow' | 'live';
 
 export interface FeedbackTask {
   kind: FeedbackTaskKind;
+  context?: 'c1';
   title: string;
   /** Anlatılması beklenen noktalar (TR). */
   points: string[];
@@ -128,8 +129,10 @@ export function validateFeedback(raw: unknown, pointCount: number): LabFeedback 
 export function buildFeedbackPrompt(task: FeedbackTask, transcript?: string): string {
   const points = task.points.map((p, i) => `${i}: ${p}`).join('\n');
   return [
-    'Du bist ein erfahrener, ruhiger Deutsch-Sprechcoach für einen türkischsprachigen Rezeptionisten (Niveau B2 → C1) in einem Familienhotel in Salzburg, Österreich.',
-    transcript
+    task.context === 'c1' ? 'Du bist ein ruhiger Deutschcoach auf Niveau C1. Beurteile Präzision, Register, Kohärenz und die gestellte Aufgabe. Übungsbeispiele sind keine realen Hotelregeln.' : 'Du bist ein erfahrener, ruhiger Deutsch-Sprechcoach für einen türkischsprachigen Rezeptionisten (Niveau B2 → C1) in einem Familienhotel in Salzburg, Österreich.',
+    transcript && task.context === 'c1'
+      ? 'Du bekommst eine schriftliche Antwort oder ein Transkript. Bewerte nur diese Antwort. Gib sie unverändert zurück. Bewerte keine Aussprache ohne Audio. Aufgabe:'
+      : transcript
       ? 'Du bekommst das automatische Transkript eines Live-Rollenspiels (REZEPTIONIST = er, PARTNER = KI). Bewerte NUR seine Beiträge. Aufgabe:'
       : 'Du bekommst eine Audioaufnahme seiner freien Rede. Aufgabe:',
     transcript
@@ -137,7 +140,7 @@ export function buildFeedbackPrompt(task: FeedbackTask, transcript?: string): st
       : '1) Transkribiere WÖRTLICH (verbatim): Füllwörter (äh, ähm, also), Wiederholungen, Abbrüche und Selbstkorrekturen bleiben erhalten. Nichts glätten.',
     '2) Wähle höchstens EINEN belegbaren Fehler, der Verständlichkeit oder das Gesprächsziel beeinträchtigt (mainError). Wenn keiner vorliegt, mainError=null. secondary=[]; keine Fehlerliste.',
     'Regeln:',
-    '- Im Hotel duzen alle, auch Gäste (du/ihr). Korrigiere NIE du/ihr zu Sie.',
+    task.context === 'c1' ? '- Der Aufgaben-Kontext bestimmt das Register: formelle E-Mail = Sie, vereinbartes Du im Hotel = du/ihr. Ändere die Anrede nur bei einem belegbaren Kontextfehler.' : '- Im Hotel duzen alle, auch Gäste (du/ihr). Korrigiere NIE du/ihr zu Sie.',
     '- Österreichische Varianten (Jänner, heuer, Grüß Gott, Paradeiser, Semmel …) sind KEINE Fehler.',
     '- Füllwörter und Pausen sind keine Fehler.',
     '- Ein Akzent ist kein Fehler. Bewerte Aussprache nur anhand hörbaren Audios, niemals aus einem Transkript. Keine Aussagen über Persönlichkeit, Intelligenz oder psychische Gesundheit.',
@@ -145,7 +148,7 @@ export function buildFeedbackPrompt(task: FeedbackTask, transcript?: string): st
     '- Erfinde keine Hotelregeln, Preise oder Fakten.',
     '- hintTr: kurzer türkischer Hinweis (max. 1 Satz), der die Regel nennt, aber die richtige Form NICHT verrät.',
     '- promptDe: kurze deutsche Aufforderung zur Selbstkorrektur, z. B. „Kannst du den letzten Teil noch einmal formulieren?"',
-    '- naturalAlternative: EINE mögliche Formulierung eines Satzes aus der Rede, passend zur Situation (du/ihr), mit türkischer Übersetzung. Eine Stilalternative ist keine Fehlerkorrektur.',
+    task.context === 'c1' ? '- naturalAlternative: EINE präzise C1-Stilalternative im Register der Aufgabe mit türkischer Übersetzung. Stilalternative ist kein Fehler. Kein CEFR-Zertifikat und keine erfundenen Punktzahlen.' : '- naturalAlternative: EINE mögliche Formulierung eines Satzes aus der Rede, passend zur Situation (du/ihr), mit türkischer Übersetzung. Eine Stilalternative ist keine Fehlerkorrektur.',
     `- coveredPoints: Indizes der inhaltlichen Punkte, die tatsächlich erwähnt wurden.`,
     '',
     `Aufgabe (${task.kind === 'shadow' ? 'eine gehörte Aussage mit eigenen Worten wiedergeben' : task.kind === 'live' ? 'ein alltagsnahes Live-Gespräch führen' : 'einen Sachverhalt erklären'}): ${task.title}`,
@@ -160,3 +163,4 @@ export function buildFeedbackPrompt(task: FeedbackTask, transcript?: string): st
     .filter(Boolean)
     .join('\n');
 }
+

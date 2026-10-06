@@ -48,6 +48,7 @@ export interface LessonResumeState {
 }
 
 export interface Progress {
+  c1Activities?: Record<string, import('@/content/c1activities').C1ActivityProgress>;
   completedLessons: Record<string, boolean>;
   lessonResume: Record<string, LessonResumeState>;
   quizScores: Record<string, number>; // best score per quiz id (0-100)
@@ -164,3 +165,4 @@ export const defaultSettings: Settings = {
   profiles: defaultProfiles,
   activeProfileId: DEFAULT_PROFILE_ID,
 };
+

@@ -1,3 +1,8 @@
+import { parseC1Activities } from '@/content/c1activities';
+import { C1Activities } from '@/features/c1/Activities';
+import { C1_COPY } from '@/features/c1/copy';
+import { C1Markdown } from '@/components/ui/C1Markdown';
+import { useStore } from '@/store/useStore';
 import { BackLink } from '@/components/ui/BackLink';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Info } from 'lucide-react';
@@ -11,6 +16,9 @@ export default function C1TestPage() {
   const { moduleId = '' } = useParams();
   const { modules, loading } = useC1();
   const mod = findC1Module(modules, moduleId);
+  const activityProgress = useStore((s) => s.progress.c1Activities);
+  const parsed = parseC1Activities(mod?.testMd ?? '');
+  const ready = !parsed.invalid && parsed.activities.every((a) => activityProgress?.[a.id]?.completed);
   const next = mod ? modules[modules.indexOf(mod) + 1] : undefined;
 
   if (loading) {
@@ -47,10 +55,10 @@ export default function C1TestPage() {
         <span>{tt('c1.selfTest')}</span>
       </div>
 
-      <RevealSection md={mod.testMd} />
+      <>{parsed.invalid ? <p role="alert">{C1_COPY[getLang()].invalid}</p> : parsed.activities.length ? <div className="space-y-4"><C1Markdown text={parsed.prose} /><C1Activities activities={parsed.activities} /></div> : <RevealSection md={mod.testMd} />}</>
 
       <div className="mt-6 grid gap-2">
-        {next && (
+        {next && ready && (
           <Link to={`/c1/module/${next.id}`} className="btn-primary btn-lg w-full">
             {tt('lesson.nextModule')} <ArrowRight size={18} />
           </Link>
@@ -60,3 +68,4 @@ export default function C1TestPage() {
     </div>
   );
 }
+
