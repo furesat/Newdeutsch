@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 10 (Behörden & Dienstleistungen)
+
+chg:
+- f: src/content/a2/m10.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: indirect W-questions + ob (verb last), Konjunktiv II politeness (könnte/würde/hätte/wäre); bank account/card/online-banking safety, passport renewal at the office + letter with Frist, lost wallet call + service complaint e-mail; AT note oesterreich.gv.at / Magistrat / Bezirkshauptmannschaft vs. DE Bürgeramt (documents/fees vary — check official pages); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
 ## 2026-10-06 — A2 module 9 (Freizeit & Medien)
 
 chg:
