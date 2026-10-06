@@ -31,8 +31,8 @@ import { WordActionMenu, type WordActionMenuState } from '@/components/WordActio
 import { TappableText } from '@/components/ui/TappableText';
 import { safeVocabularyId } from '@/lib/vocabulary';
 import { vocabImage } from '@/content/vocabImages';
-import { speakerGender } from '@/content/speakerGenders';
-import { dialogueVoices } from '@/lib/azureSpeech';
+import { dialogueSpeakerGender, textGender } from '@/content/speakerGenders';
+import { dialogueVoices, type SpeakerGender } from '@/lib/azureSpeech';
 import { getLang, translate, type MessageKey } from '@/i18n';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
@@ -255,7 +255,7 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
   const speakers = [...new Set(block.lines.map((l) => l.speaker))];
   const accent = useStore((s) => s.settings.ttsAccent);
   const vary = useStore((s) => s.settings.ttsVariety !== false);
-  const voices = vary ? dialogueVoices(speakers, accent, speakerGender) : {};
+  const voices = vary ? dialogueVoices(speakers, accent, (sp) => dialogueSpeakerGender(sp, block.lines)) : {};
   return (
     <section className="space-y-2">
       <h3 className="flex items-center gap-2 text-lg font-bold">
@@ -424,6 +424,8 @@ export function TaskBlockView({ block }: { block: TaskBlock }) {
 
 export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
   const supported = recognitionSupported() || azurePronunciationSupported();
+  // Örnek cümleler tek kişiden: "Ich heiße Gülben" varsa harf harf hecelemeyi de aynı ses okur.
+  const gender = block.modelPhrases.map((p) => textGender(p.split(' = ')[0])).find(Boolean);
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold text-teal">
@@ -439,7 +441,7 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
             const eq = p.indexOf(' = ');
             const de = eq === -1 ? p : p.slice(0, eq).trim();
             const tr = eq === -1 ? null : p.slice(eq + 3).trim();
-            return <ModelPhraseRow key={i} de={de} tr={tr} supported={supported} />;
+            return <ModelPhraseRow key={i} de={de} tr={tr} supported={supported} gender={gender} />;
           })}
         </div>
         {!supported && (
@@ -452,12 +454,22 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
   );
 }
 
-function ModelPhraseRow({ de, tr, supported }: { de: string; tr: string | null; supported: boolean }) {
+function ModelPhraseRow({
+  de,
+  tr,
+  supported,
+  gender,
+}: {
+  de: string;
+  tr: string | null;
+  supported: boolean;
+  gender?: SpeakerGender;
+}) {
   const state = usePronunciationPractice(de);
   return (
     <div className="rounded-xl bg-surface p-2.5">
       <div className="flex items-start gap-2">
-        <SpeakButton text={de} size={16} />
+        <SpeakButton text={de} size={16} gender={gender} />
         <span className="min-w-0 flex-1">
           <span className="font-medium">{de}</span>
           {tr && <span className="block text-sm text-muted">{tr}</span>}

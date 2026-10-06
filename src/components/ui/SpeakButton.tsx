@@ -2,6 +2,7 @@ import { Volume2 } from 'lucide-react';
 import { speak, ttsSupported } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import type { SpeakerGender } from '@/lib/azureSpeech';
 
 export function SpeakButton({
   text,
@@ -9,10 +10,13 @@ export function SpeakButton({
   label,
   size = 18,
   voice,
+  gender,
 }: {
   text: string;
   /** Diyalog konuşmacısının Azure sesi. */
   voice?: string;
+  /** Konuşanın cinsiyeti (aynı bloktaki tüm cümleler aynı kişiden). */
+  gender?: SpeakerGender;
   className?: string;
   label?: string;
   size?: number;
@@ -24,7 +28,7 @@ export function SpeakButton({
       type="button"
       onClick={(e) => {
         e.stopPropagation();
-        speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent, voice, vary: settings.ttsVariety !== false });
+        speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent, voice, gender, vary: settings.ttsVariety !== false });
       }}
       aria-label={label ?? `Dinle: ${text}`}
       className={cn(

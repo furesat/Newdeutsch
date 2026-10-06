@@ -42,8 +42,9 @@ function hash(s: string): number {
 }
 
 /** Aynı metin hep aynı sesle (arşivde tek dosya), farklı metinler farklı seslerle. */
-export function variedVoice(text: string, accent: 'de-AT' | 'de-DE'): string {
-  const pool = MIXED[accent] ?? MIXED['de-DE'];
+export function variedVoice(text: string, accent: 'de-AT' | 'de-DE', gender?: SpeakerGender): string {
+  const pools = gender === 'f' ? FEMALE : gender === 'm' ? MALE : MIXED;
+  const pool = pools[accent] ?? pools['de-DE'];
   return pool[hash(text.trim().toLowerCase()) % pool.length];
 }
 
