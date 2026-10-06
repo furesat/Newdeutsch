@@ -25,7 +25,7 @@ Tüm cümleler, diyaloglar, sorular ve Türkçe açıklamalar özgündür. Goeth
 | 6 | İş ve Meslek Hayatı | Arbeit & Beruf | weil / denn / dass / wenn yan cümleleri, başvuru, iş yerinde haber verme | **hazır** |
 | 7 | Eğitim ve Dil Öğrenmek | Schule & Lernen | Präteritum modal, um … zu, Konnektoren deshalb/trotzdem, dil kursu kaydı | **hazır** |
 | 8 | Seyahat, Tatil ve Ulaşım | Reisen & Verkehr | Yön edatları (nach/zu/in/an/auf) wohin?/wo?, zuerst/dann/danach, Perfekt sein/haben + konaklama | **hazır** |
-| 9 | Boş Zaman, Medya ve Kültür | Freizeit & Medien | Karşılaştırma (Komparativ/Superlativ), als/wie | plan |
+| 9 | Boş Zaman, Medya ve Kültür | Freizeit & Medien | Komparativ/Superlativ, als / so … wie, Meiner Meinung nach, medya + etkinlik | **hazır** |
 | 10 | Resmi İşler: Banka, Posta, Daire | Behörden & Dienstleistungen | Dolaylı sorular (ob / wo / wann), kibar rica (könnten Sie …?) | plan |
 | 11 | Doğa, Hava ve Çevre | Natur & Umwelt | Konnektoren, zaman yan cümlesi (wenn/als giriş) | plan |
 | 12 | Yemek, Davet ve Restoran | Essen & Einladungen | Konjunktiv II kibarlık (ich würde / ich hätte gern), Relativsatz önizleme | plan |

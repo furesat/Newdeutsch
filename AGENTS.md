@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 9 (Freizeit & Medien)
+
+chg:
+- f: src/content/a2/m09.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: Komparativ (-er als, umlaut, so … wie, gut/viel/gern irregular), Superlativ (am -sten / der -ste, -esten after d/t/s/z), opinions (Meiner Meinung nach + verb, Mir hat … gefallen, Das sehe ich anders); media habits survey, concert review; AT note ORF / ORF-Beitrag vs. DE Rundfunkbeitrag (amount — check official page); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
 ## 2026-10-06 — A2 module 8 (Reisen & Verkehr)
 
 chg:
