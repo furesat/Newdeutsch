@@ -1283,6 +1283,11 @@ export const tr = {
   "jr.prompt.body": "Ülke, sınav ve meslek seç; günlük planın sana göre kurulsun.",
   "jr.prompt.later": "Şimdi değil",
   "jr.stepOf": "Adım {n} / {t}",
+  "curriculum.a2": "A2",
+  "curriculum.subA2": "A2 yolculuğu · {n} modül hazır, kurs yapım aşamasında",
+  "set.a2": "A2 — Temel üstü",
+  "set.a2d": "A1 sonrası; yapım aşamasında",
+  "dash.pathA2": "A2 yolu",
 } as const;
 
 export type MessageKey = keyof typeof tr;

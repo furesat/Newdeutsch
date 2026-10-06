@@ -13,7 +13,8 @@ export function isModuleOpen(
   settings: Pick<Settings, 'moduleLock'>,
   moduleId: string,
 ): boolean {
-  return !moduleLockOn(settings) || progress.unlockedModules.includes(moduleId);
+  // Üst seviye kursların ilk modülü (a2-m01 …) kilitte de açık: A1'i bitirmek şart değil.
+  return !moduleLockOn(settings) || progress.unlockedModules.includes(moduleId) || /^[a-z]\d-m01$/.test(moduleId);
 }
 
 /** Pratik araçları (Artikel, Yolda Almanca) için modüller: açık olanlar + dersi bitirilmiş olanlar. */

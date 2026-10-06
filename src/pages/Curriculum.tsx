@@ -1,7 +1,8 @@
 import { isModuleOpen } from '@/lib/moduleAccess';
 import { Link } from 'react-router-dom';
 import { Lock, Check, ArrowRight } from 'lucide-react';
-import { COURSE, moduleProgressPct } from '@/content/course';
+import { COURSE, COURSE_A2, moduleProgressPct } from '@/content/course';
+import type { Course } from '@/types/content';
 import { useC1 } from '@/content/c1';
 import { useStore } from '@/store/useStore';
 import { PageHeader } from '@/components/Layout';
@@ -23,7 +24,7 @@ export default function Curriculum() {
     <div className="pb-4">
       <PageHeader
         title={t('nav.curriculum')}
-        subtitle={level === 'C1' ? t('curriculum.subC1') : t('curriculum.subA1', { n: COURSE.modules.length })}
+        subtitle={level === 'C1' ? t('curriculum.subC1') : level === 'A2' ? t('curriculum.subA2', { n: COURSE_A2.modules.length }) : t('curriculum.subA1', { n: COURSE.modules.length })}
       />
 
       {camTop && (
@@ -38,7 +39,7 @@ export default function Curriculum() {
 
       {/* Seviye seçici — Müfredat tabı aktif seviyeye göre açılır */}
       <div className="mb-3 flex gap-2 px-4">
-        {(['A1', 'C1'] as const).map((lv) => (
+        {(['A1', 'A2', 'C1'] as const).map((lv) => (
           <button
             key={lv}
             onClick={() => setSettings({ level: lv })}
@@ -48,17 +49,17 @@ export default function Curriculum() {
               level === lv ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface text-muted hover:text-text',
             )}
           >
-            {lv === 'A1' ? t('curriculum.a1') : t('curriculum.c1')}
+            {lv === 'A1' ? t('curriculum.a1') : lv === 'A2' ? t('curriculum.a2') : t('curriculum.c1')}
           </button>
         ))}
       </div>
 
-      {level === 'C1' ? <C1List /> : <A1List />}
+      {level === 'C1' ? <C1List /> : <CourseList course={level === 'A2' ? COURSE_A2 : COURSE} />}
     </div>
   );
 }
 
-function A1List() {
+function CourseList({ course }: { course: Course }) {
   const progress = useStore((s) => s.progress);
   const moduleLock = useStore((s) => s.settings.moduleLock);
   const cam = useCamUI();
@@ -67,7 +68,7 @@ function A1List() {
     <div className="relative px-4">
       <div className={cn('absolute bottom-6 top-6 w-0.5 bg-border', cam ? 'left-[2.84rem]' : 'left-[2.65rem]')} aria-hidden />
       <ul className="space-y-3">
-        {COURSE.modules.map((m) => {
+        {course.modules.map((m) => {
           const unlocked = isModuleOpen(progress, { moduleLock }, m.id);
           const pct = moduleProgressPct(m, progress.completedLessons);
           const passed = (progress.quizScores[m.test.id] ?? 0) >= m.test.passScore;

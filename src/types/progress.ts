@@ -85,7 +85,7 @@ export interface Profile {
 }
 
 /** Kurs seviyesi: A1 (sıfırdan) veya doğrudan C1 (ileri). */
-export type CourseLevel = 'A1' | 'C1';
+export type CourseLevel = 'A1' | 'A2' | 'C1';
 
 export interface ProfileLearningSettings {
   favorites: string[];
@@ -107,7 +107,7 @@ export interface Settings {
   favorites: string[]; // vocab "de" strings (geriye dönük; sözlük yıldızı)
   savedWords: SavedWord[]; // 📚 zengin kelime haznesi (her yerden eklenen kelimeler)
   reduceMotion: boolean;
-  level: CourseLevel; // aktif kurs seviyesi (A1 | C1) — uygulama buna göre açılır
+  level: CourseLevel; // aktif kurs seviyesi (A1 | A2 | C1) — uygulama buna göre açılır
   profiles: Profile[];
   activeProfileId: string;
 }

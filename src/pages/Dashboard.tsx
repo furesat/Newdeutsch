@@ -3,7 +3,8 @@ import { formatPct, getLang, translate, type MessageKey } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Flame, Zap, RefreshCw, GraduationCap, BookOpen, ArrowRight, Play, Music, Heart, Mic } from 'lucide-react';
-import { COURSE, getDictionary } from '@/content/course';
+import { COURSE, courseForLevel, getDictionary } from '@/content/course';
+import { isModuleOpen } from '@/lib/moduleAccess';
 import { useC1 } from '@/content/c1';
 import { isRomantic, greetingOfTheDay, phraseOfTheDay } from '@/content/romantic';
 import { useStore } from '@/store/useStore';
@@ -32,17 +33,19 @@ export default function Dashboard() {
   const isC1 = level === 'C1';
 
   // A1 ilerleme
-  const allLessons = useMemo(() => COURSE.modules.flatMap((m) => m.lessons.map((l) => ({ m, l }))), []);
+  const moduleLock = useStore((s) => s.settings.moduleLock);
+  const course = courseForLevel(level) ?? COURSE;
+  const allLessons = useMemo(() => course.modules.flatMap((m) => m.lessons.map((l) => ({ m, l }))), [course]);
   const a1Done = allLessons.filter(({ l }) => progress.completedLessons[l.id]).length;
   const a1Pct = Math.round((a1Done / allLessons.length) * 100);
   const a1Next = useMemo(() => {
-    for (const m of COURSE.modules) {
-      if (!progress.unlockedModules.includes(m.id)) continue;
+    for (const m of course.modules) {
+      if (!isModuleOpen(progress, { moduleLock }, m.id)) continue;
       const lesson = m.lessons.find((l) => !progress.completedLessons[l.id]);
       if (lesson) return { title: lesson.title, sub: `${m.title} · ${lesson.estMinutes} dk`, to: `/lesson/${lesson.id}` };
     }
     return undefined;
-  }, [progress]);
+  }, [progress, course, moduleLock]);
 
   // C1 ilerleme (yalnızca C1 modunda yüklenir)
   const { modules: c1Modules } = useC1(isC1);
@@ -125,7 +128,7 @@ export default function Dashboard() {
       <Card className="flex items-center gap-5 bg-gradient-to-br from-primary/10 to-surface">
         <ProgressRing value={pct} size={104}>
           <span className="text-2xl font-extrabold">{formatPct(pct, getLang())}</span>
-          <span className="text-[10px] font-semibold text-muted">{isC1 ? tt('dash.pathC1') : tt('dash.pathA1')}</span>
+          <span className="text-[10px] font-semibold text-muted">{isC1 ? tt('dash.pathC1') : level === 'A2' ? tt('dash.pathA2') : tt('dash.pathA1')}</span>
         </ProgressRing>
         <div className="flex-1">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('dash.level', { n: lvl.level, l: level })}</p>
