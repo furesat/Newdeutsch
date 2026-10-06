@@ -1,0 +1,156 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { defaultProgress, defaultSettings } from '@/types/progress';
+import { GOETHE_A2_TESTS, TEST_A2_01 } from '@/content/goetheA2';
+import { createA2Attempt, finishA2, gradeA2, normalizeA2Progress, safeA2Draft, writingRaw } from '@/lib/goetheA2';
+import { GOETHE_A2_COPY } from '@/features/goethe/copyA2';
+import { setLang } from '@/i18n';
+
+vi.mock('@/lib/db', () => ({
+  saveProgress: vi.fn(async () => {}),
+  saveSettings: vi.fn(async () => {}),
+  saveProfileLearningSettings: vi.fn(async () => {}),
+  pickProfileLearningSettings: vi.fn(),
+  loadProgress: vi.fn(),
+  loadSettings: vi.fn(),
+  loadProfileLearningSettings: vi.fn(),
+  resetAll: vi.fn(),
+  setActiveProfileId: vi.fn(),
+  deleteProfileData: vi.fn(),
+  updateMistakes: vi.fn(async () => ({ items: [] })),
+}));
+vi.mock('@/lib/sync', () => ({ triggerSync: vi.fn(), reconcileOnStartup: vi.fn() }));
+vi.mock('@/features/music/MusicPlayer', () => ({ useMusicPlayer: () => ({ controls: { pause: vi.fn() } }) }));
+vi.mock('@/lib/tts', () => ({ stopSpeaking: vi.fn() }));
+vi.mock('@/features/goethe/audio', () => ({ playGoethe: vi.fn(async () => {}) }));
+vi.mock('@/features/mistakes/mistakeSource', () => ({ recordMistake: vi.fn() }));
+
+import { useStore } from '@/store/useStore';
+import { recordMistake } from '@/features/mistakes/mistakeSource';
+import { playGoethe } from '@/features/goethe/audio';
+import GoetheA2 from '@/features/goethe/GoetheA2';
+
+describe('Goethe A2 content follows the exam format', () => {
+  it.each(GOETHE_A2_TESTS)('test $number: 4 Lesen + 4 Hören parts with 5 items each, 2 writing tasks, 3 speaking parts', (t) => {
+    for (const section of ['reading', 'hearing'] as const) {
+      const qs = t.questions.filter((q) => q.section === section);
+      expect(qs).toHaveLength(20);
+      expect(qs.map((q) => q.number)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+      for (const part of [1, 2, 3, 4] as const) {
+        expect(qs.filter((q) => q.part === part)).toHaveLength(5);
+        expect(t.parts.some((p) => p.section === section && p.part === part)).toBe(true);
+      }
+    }
+    for (const q of t.questions) {
+      expect(q.options[q.answer], q.id).toBeTruthy();
+      expect(q.explanation.length).toBeGreaterThan(3);
+    }
+    // Hören 1 + 3: one clip per item; Hören 2 + 4: one shared clip per part.
+    for (const q of t.questions.filter((q) => q.section === 'hearing')) {
+      if (q.part === 1 || q.part === 3) expect(q.audio, q.id).toBeTruthy();
+      else expect(t.parts.find((p) => p.section === 'hearing' && p.part === q.part)?.audio).toBeTruthy();
+    }
+    for (const p of t.parts.filter((p) => p.section === 'reading')) expect(p.text).toBeTruthy();
+    expect(t.writing.map((w) => w.words)).toEqual([[20, 30], [30, 40]]);
+    expect(t.writing.every((w) => w.points.length === 3)).toBe(true);
+    expect(t.speaking.map((s) => s.part)).toEqual([1, 2, 3]);
+    expect(t.speaking.reduce((s, x) => s + x.weight, 0)).toBe(25);
+    expect(new Set(t.questions.map((q) => q.id)).size).toBe(t.questions.length);
+  });
+
+  it('every UI language has every copy key', () => {
+    const keys = Object.keys(GOETHE_A2_COPY.tr).sort();
+    expect(Object.keys(GOETHE_A2_COPY.de).sort()).toEqual(keys);
+    expect(Object.keys(GOETHE_A2_COPY.en).sort()).toEqual(keys);
+  });
+});
+
+describe('Goethe A2 scoring', () => {
+  const perfect = () => {
+    const a = createA2Attempt(TEST_A2_01.id, 0);
+    for (const q of TEST_A2_01.questions) a.answers[q.id] = q.answer;
+    a.writing = ['Liebe Fini, es tut mir leid …', 'Sehr geehrte Frau Huber, …'];
+    a.writingRatings = Array(8).fill(1);
+    a.speakingRatings = [1, 1, 1];
+    return a;
+  };
+
+  it('full marks = 25 per section, 100 total, passed', () => {
+    const g = gradeA2(perfect());
+    expect(g.points).toEqual([25, 25, 25, 25]);
+    expect(g.total).toBe(100);
+    expect(g.passed).toBe(true);
+  });
+
+  it('needs 45/75 written AND 15/25 speaking', () => {
+    const weakOral = perfect();
+    weakOral.speakingRatings = [1, 0.5, 0]; // 5 + 5 = 10 < 15
+    expect(gradeA2(weakOral).total).toBeGreaterThanOrEqual(60);
+    expect(gradeA2(weakOral).passed).toBe(false);
+
+    const weakWritten = perfect();
+    weakWritten.answers = {};
+    weakWritten.writing = ['', ''];
+    expect(gradeA2(weakWritten).written).toBe(0);
+    expect(gradeA2(weakWritten).passed).toBe(false);
+  });
+
+  it('empty text or no content point fulfilled → writing task scores 0', () => {
+    const a = perfect();
+    a.writing = ['', 'text'];
+    expect(writingRaw(a)).toBe(10);
+    a.writing = ['text', 'text'];
+    a.writingRatings = [0, 0, 0, 1, 1, 1, 1, 1];
+    expect(writingRaw(a)).toBe(10);
+  });
+
+  it('unrated parts block a pass; malformed drafts are dropped', () => {
+    const a = perfect();
+    a.speakingRatings = [1, 1, null];
+    expect(gradeA2(a).passed).toBe(false);
+    expect(safeA2Draft({ ...a, testId: 'nope' })).toBeUndefined();
+    expect(safeA2Draft({ ...a, answers: { 'a2-1-l1': 9 } })).toBeUndefined();
+    expect(safeA2Draft(a)?.id).toBe(a.id);
+    const p = finishA2(normalizeA2Progress({ draft: a, history: [] }), a, 5);
+    expect(p.draft).toBeUndefined();
+    expect(p.history[0]).toMatchObject({ id: a.id, at: 5 });
+  });
+});
+
+describe('Goethe A2 practice flow', () => {
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    await setLang('tr');
+    useStore.setState({
+      progress: structuredClone(defaultProgress),
+      settings: { ...defaultSettings, activeProfileId: 'p_default', useAzureVoice: false },
+      hydrated: true,
+      celebrations: [],
+    });
+  });
+  afterEach(cleanup);
+
+  it('starts, answers, plays audio, finishes and stores history + mistakes', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
+    fireEvent.click(screen.getByRole('button', { name: 'Denemeyi başlat' }));
+    expect(useStore.getState().progress.goetheA2?.draft).toBeTruthy();
+
+    // Lesen 1: pick the right option, Lesen 2: a wrong one.
+    fireEvent.click(screen.getByRole('radio', { name: /hat früher in einem Hotel gearbeitet/ }));
+    fireEvent.click(screen.getAllByRole('radio', { name: /^c\) 3\. Stock$/ })[0]);
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Hören' }));
+    fireEvent.click(screen.getAllByRole('button', { name: /Dinle/ })[0]);
+    expect(playGoethe).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: /Denemeyi bitir/ }));
+    expect(await screen.findByRole('heading', { name: 'Sonuç' })).toBeTruthy();
+    const p = useStore.getState().progress.goetheA2!;
+    expect(p.draft).toBeUndefined();
+    expect(p.history).toHaveLength(1);
+    expect(p.history[0].passed).toBe(false);
+    expect(recordMistake).toHaveBeenCalledTimes(1);
+  });
+});

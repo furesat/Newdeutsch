@@ -33,7 +33,7 @@ Tüm cümleler, diyaloglar, sorular ve Türkçe açıklamalar özgündür. Goeth
 
 ## Sınav (sonraki faz)
 
-A2 deneme sınavı mevcut Goethe A1 motoru (`src/lib/goetheA1.ts`, `src/features/goethe/`) genişletilerek kurulacak: Lesen / Hören / Schreiben / Sprechen bölümleri, resmi süre ve puanlama yapısı Modellsatz'tan (biçim olarak) alınır; sorular özgün yazılır.
+**Faz 1 hazır:** `/exam?mode=goethe-a2` — özgün deneme 1, süresiz pratik, puanlama (`src/lib/goetheA2.ts`). Sonraki fazlar: süreli sınav modu, deneme 2–3, konuşma kaydı. Kapsam: Lesen / Hören / Schreiben / Sprechen bölümleri, resmi süre ve puanlama yapısı Modellsatz'tan (biçim olarak) alınır; sorular özgün yazılır.
 
 ## Notlar
 
