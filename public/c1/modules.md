@@ -2958,49 +2958,53 @@ Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als eins
 - Uyum kavramını sadece dil öğrenmeye indirmek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Integration ist ein wechselseitiger Prozess.
+> – Neulich hat mich ein Gast gefragt: „Und wo kommst du wirklich her?“ = Geçenlerde bir misafir bana sordu: “Peki aslında nerelisin?”
+> – Wie hast du reagiert? = Nasıl tepki verdin?
+> – Ich habe gesagt: „Aus Salzburg – und meine Familie stammt aus der Türkei.“ Beides gehört zu mir. = “Salzburg'dan — ailem de Türkiye'den geliyor.” dedim. İkisi de bana ait.
+> – Gute Antwort. Die Frage ist oft neugierig gemeint, kann aber ausgrenzend wirken. = İyi cevap. Bu soru çoğu zaman meraktan sorulur ama dışlayıcı etki bırakabilir.
+> – Genau. Integration heißt für mich nicht, die Herkunft abzulegen, sondern dazuzugehören. = Aynen. Benim için uyum kökenini bırakmak değil, ait olmak demek.
+> – Und das ist keine Einbahnstraße – die Gesellschaft muss auch Teilhabe ermöglichen. = Ve bu tek yönlü bir yol değil — toplum da katılımı mümkün kılmalı.
 
 📖 **OKUMA METNİ**
-> *Göç, Uyum ve Kimlik ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Integration wird in öffentlichen Debatten häufig auf Sprachkenntnisse reduziert. Sprache ist zweifellos ein Schlüssel, doch gesellschaftliche Teilhabe umfasst mehr: Zugang zu Bildung und Arbeit, soziale Kontakte und die Möglichkeit, das Zusammenleben mitzugestalten. Fachleute betonen daher, dass Integration ein wechselseitiger Prozess ist. Sie gelingt eher, wenn Zugewanderte Angebote nutzen und die aufnehmende Gesellschaft Vorurteile abbaut und Chancen eröffnet.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Metne göre uyum tartışmalarında sık yapılan indirgeme ne? → ______
+2. Toplumsal katılım dilin dışında neleri kapsıyor? → ______
+3. *wechselseitig* bu metinde ne anlama geliyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Uyumu yalnızca dil bilgisine indirgemek.
+2) Eğitim ve işe erişim, sosyal ilişkiler, birlikte yaşamı şekillendirebilme imkânı.
+3) Karşılıklı: hem göç edenlerin hem de kabul eden toplumun katkısı gerekiyor.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Integration
-2. Cümleyi Türkçeye çevir: *Integration ist ein wechselseitiger Prozess.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Genellemeyi düzelt: *Alle Migranten wollen sich nicht integrieren.*
+2. *nicht …, sondern …* ile uyumu tanımla.
+3. *die Teilhabe* kelimesiyle bir cümle kur.
+4. Kibar ve net bir cevap yaz: *„Wo kommst du wirklich her?“*
+5. Bir önyargıya karşı ölçülü bir itiraz yaz: *Das stimmt so pauschal nicht, …*
+6. Kendi kimliğini iki cümleyle anlat (*sowohl … als auch …*).
+7. C1'e yükselt: *Sprache ist wichtig für Integration.*
+8. *Menschen mit Migrationshintergrund* ifadesini Türkçe açıkla.
 
 **CEVAP ANAHTARI**
-1) uyum/entegrasyon
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Manche Zugewanderte haben Schwierigkeiten, Anschluss zu finden – die Gründe dafür sind sehr unterschiedlich.*
+2) *Integration bedeutet nicht einseitige Anpassung, sondern gleichberechtigte Teilhabe.*
+3) *Ohne Zugang zum Arbeitsmarkt bleibt gesellschaftliche Teilhabe begrenzt.*
+4) *Ich bin in Salzburg aufgewachsen; meine Eltern kommen aus der Türkei.*
+5) *Das stimmt so pauschal nicht, denn die Erfahrungen der Menschen sind sehr unterschiedlich.*
+6) *Ich fühle mich sowohl in Österreich als auch in der Türkei zu Hause. Beide Kulturen prägen meinen Alltag.*
+7) *Sprachkenntnisse sind ein zentraler, aber nicht der einzige Schlüssel zu gesellschaftlicher Teilhabe.*
+8) Kendisi ya da en az bir ebeveyni başka bir ülkede doğmuş kişiler (istatistik ve resmî dilde kullanılan ifade).
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Göç, Uyum ve Kimlik neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „Was bedeutet Integration für dich?“ — kendi deneyiminden bir örnek ver, genellemelerden kaçın, *nicht nur …, sondern auch …* kullan.
 
-🧠 **KARTLAR:** [uyum/entegrasyon] → *Integration* · [katılım] → *Teilhabe* · [köken] → *Herkunft*
+🧠 **KARTLAR:** [katılım] → *die Teilhabe* · [karşılıklı] → *wechselseitig* · [bu kadar genel doğru değil] → *das stimmt so pauschal nicht*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da uyum alanındaki merkezî kurum *ÖIF* (*Österreichischer Integrationsfonds*); Almanca kursları ve *Werte- und Orientierungskurse* sunar. Resmî istatistiklerde *Menschen mit Migrationshintergrund* ifadesi kullanılır.
 
-🎯 **MİNİ GÖREV:** Göç, Uyum ve Kimlik konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** 120 kelimelik bir görüş paragrafı yaz: „Integration – Aufgabe der Zugewanderten oder der ganzen Gesellschaft?“ İki tarafın rolünü göster, genelleme yapma, somut bir örnek ver.
 
 ---
 ## 📗 Lektion 13.2 — İklim, Tüketim ve Sorumluluk
@@ -3022,49 +3026,53 @@ Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als eins
 - Somut politika/örnek vermemek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Nachhaltigkeit erfordert langfristiges Denken.
+> – Ich fliege dieses Jahr nicht in den Urlaub, sondern fahre mit dem Zug nach Italien. = Bu yıl tatile uçakla gitmiyorum, İtalya'ya trenle gidiyorum.
+> – Schön, aber ändert das wirklich etwas? Die großen Emissionen kommen doch von der Industrie. = Güzel ama gerçekten bir şey değiştiriyor mu? Büyük emisyonlar sanayiden geliyor zaten.
+> – Beides stimmt. Mein Beitrag allein ist klein, aber ohne Verhaltensänderung funktioniert es auch nicht. = İkisi de doğru. Tek başına katkım küçük ama davranış değişikliği olmadan da olmuyor.
+> – Und was ist mit der Politik? = Peki ya siyaset?
+> – Sie muss die Rahmenbedingungen schaffen, also günstige Bahntickets und verbindliche Regeln für Unternehmen. = Siyaset çerçeveyi oluşturmalı; yani uygun tren biletleri ve şirketler için bağlayıcı kurallar.
+> – Also Einzelne, Staat und Wirtschaft gemeinsam. = Yani bireyler, devlet ve ekonomi birlikte.
 
 📖 **OKUMA METNİ**
-> *İklim, Tüketim ve Sorumluluk ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Wer trägt die Verantwortung für den Klimaschutz? Häufig wird die Frage so gestellt, als müsse man sich zwischen Einzelnen, Staat und Wirtschaft entscheiden. Tatsächlich greifen die Ebenen ineinander: Individuelle Entscheidungen, etwa für Bahn statt Flugzeug, entfalten vor allem dann Wirkung, wenn klimafreundliche Alternativen günstig und verfügbar sind. Dafür wiederum braucht es politische Rahmenbedingungen und Unternehmen, die ihre Produktion umstellen. Appelle an das Gewissen allein reichen daher kaum aus.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Metin hangi yaygın yanlış soru sorma biçimini eleştiriyor? → ______
+2. Bireysel kararlar ne zaman etkili olur? → ______
+3. Sonuç cümlesi ne söylüyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Sorumluluğu birey, devlet ve ekonomi arasından yalnızca birine yüklemeyi.
+2) İklim dostu alternatifler ucuz ve ulaşılabilir olduğunda.
+3) Yalnızca vicdana seslenmek pek yeterli olmaz.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Nachhaltigkeit
-2. Cümleyi Türkçeye çevir: *Nachhaltigkeit erfordert langfristiges Denken.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Sorumluluğu ayır (üç cümle): birey, devlet, şirket.
+2. Slogan → C1: *Rettet das Klima jetzt!*
+3. *zwar … aber* ile: bireysel katkı küçük ama önemli.
+4. *ohne + Akk.* ile koşul: *Ohne … wird …*
+5. *Nachhaltigkeit* ile bir cümle (konu: moda).
+6. Somut bir politika örneği ver ve etkisini açıkla.
+7. Mutlak ifadeyi yumuşat: *Einzelne Menschen können nichts ändern.*
+8. *verbindliche Regeln* ile bir talep cümlesi yaz.
 
 **CEVAP ANAHTARI**
-1) sürdürülebilirlik
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Einzelne können ihren Konsum bewusster gestalten. Der Staat setzt den rechtlichen Rahmen. Unternehmen müssen ihre Produktion klimafreundlicher machen.*
+2) *Klimaschutz erfordert rasches und gemeinsames Handeln auf allen Ebenen.*
+3) *Der Beitrag Einzelner ist zwar gering, aber er kann Veränderungen anstoßen.*
+4) *Ohne günstige Alternativen wird sich das Verhalten kaum ändern.*
+5) *Nachhaltigkeit in der Mode bedeutet, Kleidung länger zu tragen und weniger zu kaufen.*
+6) Örnek: *Ein günstiges Jahresticket für den öffentlichen Verkehr kann dazu führen, dass mehr Menschen das Auto stehen lassen.*
+7) *Der Einfluss Einzelner ist begrenzt, aber nicht bedeutungslos.*
+8) *Für große Unternehmen sollten verbindliche Regeln zur Reduktion von Emissionen gelten.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “İklim, Tüketim ve Sorumluluk neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „Kann ich als Einzelne/r etwas für das Klima tun?“ — birey, devlet ve şirket sorumluluğunu ayrı ayrı ele al, bir somut örnek ver.
 
-🧠 **KARTLAR:** [sürdürülebilirlik] → *Nachhaltigkeit* · [tüketim davranışı] → *Konsumverhalten* · [kaynaklar] → *Ressourcen*
+🧠 **KARTLAR:** [sürdürülebilirlik] → *die Nachhaltigkeit* · [çerçeve koşulları] → *die Rahmenbedingungen* · [bağlayıcı kurallar] → *verbindliche Regeln*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da somut örnekler: *das Klimaticket* (tüm ülkede toplu taşıma için yıllık bilet) ve 2025'ten beri tek kullanımlık plastik şişe ve kutular için depozito (*das Einwegpfand*). Tartışmalarda bu tür örnekler argümanı güçlendirir.
 
-🎯 **MİNİ GÖREV:** İklim, Tüketim ve Sorumluluk konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** 120 kelimelik bir yorum yaz: „Sollte Fliegen teurer werden?“ — en az iki tarafın görüşünü ver, bir Avusturya örneği kullan ve ölçülü bir sonuçla bitir.
 
 ---
 ## 📗 Lektion 13.3 — Etik ve Politik Nötrlük
@@ -3086,67 +3094,76 @@ C1’de hassas konularda dil çok önemlidir: *Ich möchte keine pauschale Aussa
 - Karşı tarafı ahlaken küçümsemek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Das ist nur unter bestimmten Bedingungen ethisch vertretbar.
+> – Ich finde, in Österreich sollten die Geschäfte auch am Sonntag offen haben. = Bence Avusturya'da dükkânlar pazar günü de açık olmalı.
+> – Ich möchte keine pauschale Aussage treffen, aber für viele Beschäftigte wäre das eine Belastung. = Genel bir yargıda bulunmak istemem ama birçok çalışan için bu bir yük olurdu.
+> – Das verstehe ich. Andererseits würden Touristen und Berufstätige profitieren. = Bunu anlıyorum. Öte yandan turistler ve çalışanlar fayda sağlardı.
+> – Man muss eben abwägen: wirtschaftliche Vorteile gegen einen gemeinsamen Ruhetag. = İşte tartmak gerekiyor: ekonomik avantajlar mı, ortak bir dinlenme günü mü.
+> – Vielleicht wäre ein Kompromiss denkbar, etwa nur in Tourismusregionen. = Belki bir uzlaşma düşünülebilir, örneğin sadece turistik bölgelerde.
+> – Darüber kann man reden. Ich würde das jedenfalls differenzierter sehen als „alles auf“ oder „alles zu“. = Bunu konuşabiliriz. Ben her hâlükârda “her şey açık” ya da “her şey kapalı”dan daha farklılaştırılmış bakardım.
 
 📖 **OKUMA METNİ**
-> *Etik ve Politik Nötrlük ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Kaum ein Thema wird in Österreich so regelmäßig diskutiert wie die Sonntagsöffnung. Befürworterinnen und Befürworter verweisen auf die Wünsche von Kundschaft und Tourismus sowie auf die Konkurrenz durch den Onlinehandel. Gegnerinnen und Gegner halten dagegen, dass ein gemeinsamer freier Tag für Familien, Vereine und den gesellschaftlichen Zusammenhalt wichtig sei. Eine sachliche Debatte erkennt beide Anliegen an und fragt, unter welchen Bedingungen Ausnahmen ethisch und sozial vertretbar wären.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Pazar açılışını savunanlar hangi üç gerekçeyi gösteriyor? → ______
+2. Karşı çıkanlar neyi önemli buluyor? → ______
+3. Metne göre “nesnel” bir tartışma nasıl olmalı? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Müşterilerin istekleri, turizm ve online ticaretin rekabeti.
+2) Aileler, dernekler ve toplumsal birlik için ortak bir tatil gününü.
+3) İki tarafın kaygısını da kabul edip hangi koşullarda istisnaların savunulabilir olacağını sormalı.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: ethisch vertretbar
-2. Cümleyi Türkçeye çevir: *Das ist nur unter bestimmten Bedingungen ethisch vertretbar.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Yumuşak bir giriş yaz: *Ich möchte keine pauschale Aussage treffen, aber …*
+2. *abwägen* ile bir cümle kur (konu: güvenlik kameraları).
+3. Karşı tarafı küçümsemeden itiraz et: *Das ist doch Unsinn!* → C1
+4. Uzlaşma öner (Konjunktiv II).
+5. *ethisch vertretbar* ile koşullu bir cümle yaz.
+6. Tartışmalı konuyu tanıt: *Das Thema ist kontrovers, weil …*
+7. Bir görüşü Konjunktiv I ile aktar: *Die Gegner sagen: „Der Sonntag ist wichtig.“*
+8. Tartışmayı özetle: iki taraf + kendi değerlendirmen (iki cümle).
 
 **CEVAP ANAHTARI**
-1) etik olarak savunulabilir
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Ich möchte keine pauschale Aussage treffen, aber in vielen Fällen ist das problematisch.*
+2) *Man muss den Schutz vor Kriminalität gegen das Recht auf Privatsphäre abwägen.*
+3) *Ich sehe das anders, und zwar aus folgendem Grund: …* / *Da bin ich anderer Meinung, denn …*
+4) *Ein möglicher Kompromiss wäre, die Regel zunächst ein Jahr lang zu testen.*
+5) *Eine solche Überwachung ist nur dann ethisch vertretbar, wenn sie zeitlich begrenzt und transparent ist.*
+6) *Das Thema ist kontrovers, weil wirtschaftliche Interessen und soziale Werte aufeinandertreffen.*
+7) *Die Gegner sagen, der Sonntag sei wichtig.*
+8) *Beide Seiten haben nachvollziehbare Argumente. Meiner Einschätzung nach wären begrenzte Ausnahmen ein vertretbarer Weg.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Etik ve Politik Nötrlük neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyede tartışmalı bir konuyu (pazar açılışı, video gözetim, dört günlük çalışma haftası) tarafsız bir moderatör gibi sun: iki taraf, ortak nokta, olası uzlaşma.
 
-🧠 **KARTLAR:** [etik olarak savunulabilir] → *ethisch vertretbar* · [tartışmalı] → *kontrovers* · [tartmak] → *abwägen*
+🧠 **KARTLAR:** [tartmak] → *abwägen* · [etik olarak savunulabilir] → *ethisch vertretbar* · [ben buna daha farklılaştırılmış bakardım] → *ich würde das differenzierter sehen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da dükkânlar pazar günleri genellikle kapalıdır; istisnalar örneğin tren istasyonlarında ve bazı turistik bölgelerde vardır. Avusturya'nın uzlaşma kültürü de bilinir: işveren ve çalışan temsilcilerinin birlikte karar aldığı *Sozialpartnerschaft* (ör. Wirtschaftskammer, ÖGB, Arbeiterkammer).
 
-🎯 **MİNİ GÖREV:** Etik ve Politik Nötrlük konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Tartışmalı bir konu seç ve 120 kelimelik dengeli bir metin yaz: konuyu tanıt, iki tarafı Konjunktiv I ile aktar, kendi değerlendirmeni ölçülü bir dille ekle.
 
 ---
 ## 📝 MODÜL 13 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) Genellemeyi düzelt: *Alle jungen Leute sind nur am Handy.*
+2. (10) *nicht …, sondern …* ile uyumu tanımla.
+3. (10) Sorumluluğu üç düzeye ayır (birey, devlet, şirket) — konu: plastik atık.
+4. (10) Slogan → C1: *Schluss mit dem Auto in der Stadt!*
+5. (10) *abwägen* ve *ethisch vertretbar* ile birer cümle.
+6. (10) Karşı görüşe saygılı itiraz yaz (*Da bin ich anderer Meinung, denn …*).
+7. (10) İki görüşü Konjunktiv I ile aktar (pazar açılışı).
+8. (20) 120 kelimelik dengeli yorum: „Sollte das Klimaticket für alle Jugendlichen kostenlos sein?“ — iki taraf, bir somut argüman her biri için, ölçülü sonuç.
+9. (10) *Sozialpartnerschaft* nedir? Türkçe kısaca açıkla.
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) *Viele junge Menschen verbringen viel Zeit am Smartphone, nutzen es aber auf sehr unterschiedliche Weise.*
+2) *Integration ist nicht nur Anpassung, sondern ein wechselseitiger Prozess der Teilhabe.*
+3) Kontrol: birey (tüketim), devlet (kurallar/depozito), şirket (ambalaj) ayrı ayrı.
+4) *Eine Verringerung des Autoverkehrs in Innenstädten könnte die Lebensqualität deutlich erhöhen.*
+5) *Wir müssen Kosten und Nutzen sorgfältig abwägen.* · *Das ist nur unter bestimmten Bedingungen ethisch vertretbar.*
+6) Kontrol: karşı görüş kabul edilmiş, gerekçe verilmiş, küçümseyici dil yok.
+7) *Befürworter sagen, die Kundschaft wünsche längere Öffnungszeiten. Gegner betonen, ein gemeinsamer Ruhetag sei wichtig.*
+8) Kontrol: *einerseits/andererseits* veya *zwar … aber*, somut örnek, Konjunktiv I ya da kaynak, *Meiner Einschätzung nach …* ile ölçülü sonuç.
+9) Avusturya'da işveren ve çalışan temsilcilerinin (ör. Wirtschaftskammer, ÖGB, Arbeiterkammer) ekonomi ve çalışma politikasında birlikte uzlaşma arayışı.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---

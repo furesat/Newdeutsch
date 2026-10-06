@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — C1 module 13 (Gesellschaft, Kultur & Ethik)
+
+chg:
+- f: public/c1/modules.md
+  a: edit
+  n: module 13 lessons 13.1–13.3 + test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (443)
+
 ## 2026-10-06 — Optional module lock (default: all modules open)
 
 chg:
