@@ -26,6 +26,12 @@ export function speakerGender(speaker: string): SpeakerGender {
   const s = speaker.trim();
   if (FEMALE.has(s) || /^Frau\s/.test(s)) return 'f';
   if (MALE.has(s) || /^Herr\s/.test(s)) return 'm';
+  // Meslek rolleri: Verkäufer → m, Verkäuferin / Ärztin → f.
+  if (MALE_JOBS.has(s)) return 'm';
+  if (s.endsWith('in')) {
+    const base = s.slice(0, -2);
+    if (MALE_JOBS.has(base) || MALE_JOBS.has(base.replace('Ä', 'A').replace('ä', 'a'))) return 'f';
+  }
   return undefined;
 }
 

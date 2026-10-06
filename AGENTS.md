@@ -108,6 +108,19 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 5 (Gesundheit & Sport) + role voices
+
+chg:
+- f: src/content/a2/m05.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: reflexive verbs + wehtun/Dativ, doctor (Imperativ Sie/du/ihr, sollen to report advice), sport + advice with sollte / wie wäre es mit; AT e-card / 1450 / 112 / 144 note (language info, not medical advice); 3 lessons + 12-item test
+- f: src/content/speakerGenders.ts
+  a: fix
+  n: role speakers resolve by job form (Verkäufer → m, Verkäuferin/Ärztin → f) so dialogue roles get matching voices
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
 ## 2026-10-06 — A2 module 4 (Einkaufen & Reklamation)
 
 chg:
