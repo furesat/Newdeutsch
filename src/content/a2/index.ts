@@ -5,11 +5,12 @@ import { a2m03 } from './m03';
 import { a2m04 } from './m04';
 import { a2m05 } from './m05';
 import { a2m06 } from './m06';
+import { a2m07 } from './m07';
 
 // A2 kursu (yapım aşamasında): modül planı docs/A2_COURSE_PLAN.md. Modül/ders id'leri a2- önekli (A1 ile çakışmaz).
 export const COURSE_A2: Course = {
   id: 'a2',
   level: 'A2',
   title: 'DeutschWeg A2',
-  modules: [a2m01, a2m02, a2m03, a2m04, a2m05, a2m06],
+  modules: [a2m01, a2m02, a2m03, a2m04, a2m05, a2m06, a2m07],
 };
