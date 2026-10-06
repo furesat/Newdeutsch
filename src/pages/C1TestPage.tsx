@@ -1,6 +1,6 @@
 import { BackLink } from '@/components/ui/BackLink';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Info } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Info } from 'lucide-react';
 import { useC1, findC1Module } from '@/content/c1';
 import { Skeleton, EmptyState } from '@/components/ui/primitives';
 import { RevealSection } from '@/components/ui/C1Reveal';
@@ -11,6 +11,7 @@ export default function C1TestPage() {
   const { moduleId = '' } = useParams();
   const { modules, loading } = useC1();
   const mod = findC1Module(modules, moduleId);
+  const next = mod ? modules[modules.indexOf(mod) + 1] : undefined;
 
   if (loading) {
     return (
@@ -47,6 +48,15 @@ export default function C1TestPage() {
       </div>
 
       <RevealSection md={mod.testMd} />
+
+      <div className="mt-6 grid gap-2">
+        {next && (
+          <Link to={`/c1/module/${next.id}`} className="btn-primary btn-lg w-full">
+            {tt('lesson.nextModule')} <ArrowRight size={18} />
+          </Link>
+        )}
+        <Link to={`/c1/module/${mod.id}`} className="btn-secondary btn-lg w-full">{tt('c1.backMod')}</Link>
+      </div>
     </div>
   );
 }

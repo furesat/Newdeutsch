@@ -30,6 +30,12 @@ export function getModule(id: string): Module | undefined {
   return COURSE.modules.find((m) => m.id === id);
 }
 
+/** Kurstaki bir sonraki modül (son modülde undefined). */
+export function nextModuleOf(id: string): Module | undefined {
+  const i = COURSE.modules.findIndex((m) => m.id === id);
+  return i === -1 ? undefined : COURSE.modules[i + 1];
+}
+
 export function getLesson(lessonId: string): { module: Module; lesson: Lesson } | undefined {
   for (const module of COURSE.modules) {
     const lesson = module.lessons.find((l) => l.id === lessonId);

@@ -182,6 +182,8 @@ export const de: Record<MessageKey, string> = {
   "lesson.minutes": "Minuten",
   "lesson.review": "Wörter wiederholen",
   "lesson.nextLesson": "Nächste Lektion",
+  "lesson.toTest": "Weiter zum Modultest",
+  "lesson.nextModule": "Weiter zum nächsten Modul",
   "review.title": "Wörter wiederholen",
   "review.cards": "{a} / {b} Karten",
   "review.none": "Heute keine Karten fällig",

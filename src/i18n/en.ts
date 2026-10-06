@@ -182,6 +182,8 @@ export const en: Record<MessageKey, string> = {
   "lesson.minutes": "minutes",
   "lesson.review": "Review words",
   "lesson.nextLesson": "Next lesson",
+  "lesson.toTest": "Go to the module test",
+  "lesson.nextModule": "Go to the next module",
   "review.title": "Word review",
   "review.cards": "{a} / {b} cards",
   "review.none": "No cards due today",
