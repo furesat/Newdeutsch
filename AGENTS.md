@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A1 vocab aligned with the official A1 word list
+
+chg:
+- f: src/content/modules/m01–m14.ts
+  a: add
+  n: +336 words in "A1 sınav kelimeleri" blocks (own TR/pron/article/plural); coverage of the Goethe A1 Wortliste 288 → 620 of 663 headwords; reference PDFs live only on private branch docs/goethe-sources (never main/public)
+vfy:
+- c: npm test / npm run lint / npm run build / npm run validate:vocabulary
+  r: pass (464)
+
 ## 2026-10-06 — Journey plan PR 2: Onboarding v2 + Dein Weg
 
 chg:

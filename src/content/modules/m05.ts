@@ -43,6 +43,24 @@ export const m05: Module = {
           ],
         },
         {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'das Brötchen', tr: 'küçük ekmek (AT: die Semmel)', pron: 'bröötşın', article: 'das', plural: 'die Brötchen' },
+            { de: 'der Kuchen', tr: 'kek, pasta', pron: 'kuuhın', article: 'der', plural: 'die Kuchen' },
+            { de: 'das Bier', tr: 'bira', pron: 'biir', article: 'das', plural: 'die Biere' },
+            { de: 'der Wein', tr: 'şarap', pron: 'vayn', article: 'der', plural: 'die Weine' },
+            { de: 'das Getränk', tr: 'içecek', pron: 'getrenk', article: 'das', plural: 'die Getränke' },
+            { de: 'das Salz', tr: 'tuz', pron: 'zalts', article: 'das' },
+            { de: 'das Öl', tr: 'yağ (sıvı)', pron: 'öl', article: 'das' },
+            { de: 'der Schinken', tr: 'jambon', pron: 'şinkın', article: 'der', plural: 'die Schinken' },
+            { de: 'die Pommes', tr: 'patates kızartması (çoğul)', pron: 'pomıs' },
+            { de: 'die Birne', tr: 'armut', pron: 'birne', article: 'die', plural: 'die Birnen' },
+            { de: 'bitter', tr: 'acı (tat)', pron: 'bitır' },
+            { de: 'riechen', tr: 'koklamak; kokmak', pron: 'riihın' },
+          ],
+        },
+        {
           type: 'grammar',
           title: '🟦 Akkusativ (sadece eril değişir)',
           explanationMd:
@@ -149,6 +167,23 @@ export const m05: Module = {
             { de: 'das Trinkgeld', tr: 'bahşiş', pron: 'trink-gelt', article: 'das' },
             { de: 'Sonst noch etwas?', tr: 'başka bir şey?', pron: 'zonst noh etvas' },
             { de: 'Getrennt oder zusammen?', tr: 'ayrı mı birlikte mi?', pron: 'getrent oda tsuzamın' },
+          ],
+        },
+        {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'das Café', tr: 'kafe', pron: 'kafee', article: 'das', plural: 'die Cafés' },
+            { de: 'das Lokal', tr: 'lokal, restoran', pron: 'lokaal', article: 'das', plural: 'die Lokale' },
+            { de: 'der Appetit', tr: 'iştah (Guten Appetit!)', pron: 'apetiit', article: 'der' },
+            { de: 'empfehlen', tr: 'tavsiye etmek', pron: 'emp-feelın' },
+            { de: 'anbieten', tr: 'ikram etmek; sunmak (an-)', pron: 'an-biitın' },
+            { de: 'das Glas', tr: 'bardak; cam', pron: 'glaas', article: 'das', plural: 'die Gläser' },
+            { de: 'der Gast', tr: 'misafir', pron: 'gast', article: 'der', plural: 'die Gäste' },
+            { de: 'draußen', tr: 'dışarıda', pron: 'drausın' },
+            { de: 'rauchen', tr: 'sigara içmek', pron: 'rauhın' },
+            { de: 'die Zigarette', tr: 'sigara', pron: 'tsigarete', article: 'die', plural: 'die Zigaretten' },
+            { de: 'das Feuer', tr: 'ateş (Haben Sie Feuer?)', pron: 'foyır', article: 'das' },
           ],
         },
         {

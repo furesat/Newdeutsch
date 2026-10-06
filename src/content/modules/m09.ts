@@ -41,6 +41,24 @@ export const m09: Module = {
           ],
         },
         {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'der Film', tr: 'film', pron: 'film', article: 'der', plural: 'die Filme' },
+            { de: 'das Lied', tr: 'şarkı', pron: 'liit', article: 'das', plural: 'die Lieder' },
+            { de: 'die CD', tr: 'CD', pron: 'tse-dee', article: 'die', plural: 'die CDs' },
+            { de: 'die Disco', tr: 'disko', pron: 'disko', article: 'die', plural: 'die Discos' },
+            { de: 'die Party', tr: 'parti', pron: 'parti', article: 'die', plural: 'die Partys' },
+            { de: 'der Verein', tr: 'dernek, kulüp', pron: 'fer-ayn', article: 'der', plural: 'die Vereine' },
+            { de: 'gewinnen', tr: 'kazanmak (oyun)', pron: 'gevinın' },
+            { de: 'laufen', tr: 'koşmak; yürümek', pron: 'laufın' },
+            { de: 'das Buch', tr: 'kitap', pron: 'buuh', article: 'das', plural: 'die Bücher' },
+            { de: 'die Zeitung', tr: 'gazete', pron: 'tsaytung', article: 'die', plural: 'die Zeitungen' },
+            { de: 'der Prospekt', tr: 'broşür', pron: 'prospekt', article: 'der', plural: 'die Prospekte' },
+            { de: 'kulturell', tr: 'kültürel', pron: 'kulturel' },
+          ],
+        },
+        {
           type: 'grammar',
           title: '🟦 "gern" (severek)',
           explanationMd:
@@ -241,6 +259,23 @@ export const m09: Module = {
             { de: 'müssen', tr: 'zorunda olmak, -meli', pron: 'müsın' },
             { de: 'möchten', tr: 'istemek (kibar)', pron: 'möhtın' },
             { de: 'wollen', tr: 'istemek', pron: 'volın' },
+          ],
+        },
+        {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'einladen', tr: 'davet etmek (ein-)', pron: 'ayn-laadın' },
+            { de: 'die Einladung', tr: 'davet', pron: 'ayn-laadung', article: 'die', plural: 'die Einladungen' },
+            { de: 'mitkommen', tr: 'birlikte gelmek (mit-)', pron: 'mit-komın' },
+            { de: 'mitbringen', tr: 'yanında getirmek (mit-)', pron: 'mit-bringın' },
+            { de: 'mitmachen', tr: 'katılmak (mit-)', pron: 'mit-mahın' },
+            { de: 'feiern', tr: 'kutlamak', pron: 'fayırn' },
+            { de: 'das Geschenk', tr: 'hediye', pron: 'geşenk', article: 'das', plural: 'die Geschenke' },
+            { de: 'grillen', tr: 'mangal yapmak', pron: 'grilın' },
+            { de: 'der Ausflug', tr: 'gezi', pron: 'aus-fluuk', article: 'der', plural: 'die Ausflüge' },
+            { de: 'wunderbar', tr: 'harika', pron: 'vundırbaar' },
+            { de: 'warum', tr: 'neden', pron: 'vaarum' },
           ],
         },
         {

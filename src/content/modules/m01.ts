@@ -32,6 +32,24 @@ export const m01: Module = {
         },
         {
           type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'danken', tr: 'teşekkür etmek', pron: 'danken' },
+            { de: 'entschuldigen', tr: 'özür dilemek; affetmek (Entschuldigen Sie!)', pron: 'ent-şuldigın' },
+            { de: 'herzlich', tr: 'içten, candan (Herzlich willkommen!)', pron: 'hertsliş' },
+            { de: 'willkommen', tr: 'hoş geldin / hoş geldiniz', pron: 'vilkomın' },
+            { de: 'Auf Wiederhören!', tr: 'görüşmek üzere (telefonda)', pron: 'auf viidır-hörın' },
+            { de: 'der Gruß', tr: 'selam (Viele Grüße)', pron: 'gruus', article: 'der', plural: 'die Grüße' },
+            { de: 'die Anrede', tr: 'hitap (Sayın …, Liebe …)', pron: 'anreede', article: 'die', plural: 'die Anreden' },
+            { de: 'der Herr', tr: 'bay, beyefendi', pron: 'her', article: 'der', plural: 'die Herren' },
+            { de: 'die Dame', tr: 'bayan, hanımefendi', pron: 'daame', article: 'die', plural: 'die Damen' },
+            { de: 'das Glück', tr: 'şans; mutluluk (Viel Glück!)', pron: 'glük', article: 'das' },
+            { de: 'der Glückwunsch', tr: 'tebrik, kutlama', pron: 'glük-vunş', article: 'der', plural: 'die Glückwünsche' },
+            { de: 'gratulieren', tr: 'tebrik etmek', pron: 'gratuliirın' },
+          ],
+        },
+        {
+          type: 'vocab',
           title: 'Vedalar & nezaket',
           items: [
             { de: 'Auf Wiedersehen', tr: 'görüşmek üzere (resmî)', pron: 'auf viderzeen' },
@@ -186,6 +204,19 @@ export const m01: Module = {
           ],
         },
         {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'kennen', tr: 'tanımak; bilmek (kişi/yer)', pron: 'kenın' },
+            { de: 'sagen', tr: 'söylemek', pron: 'zaagın' },
+            { de: 'wissen', tr: 'bilmek (bilgi)', pron: 'visın' },
+            { de: 'glauben', tr: 'inanmak; sanmak', pron: 'glaubın' },
+            { de: 'erzählen', tr: 'anlatmak', pron: 'er-tseelın' },
+            { de: 'die Frage', tr: 'soru', pron: 'fraage', article: 'die', plural: 'die Fragen' },
+            { de: 'die Antwort', tr: 'cevap', pron: 'antvort', article: 'die', plural: 'die Antworten' },
+          ],
+        },
+        {
           type: 'grammar',
           title: '🟦 Kendini tanıtmanın 3 yolu + isim sorma',
           explanationMd:
@@ -305,6 +336,28 @@ export const m01: Module = {
             { de: 'die Sprache', tr: 'dil', pron: 'şpraahe', article: 'die', plural: 'die Sprachen' },
             { de: 'das Land', tr: 'ülke', pron: 'lant', article: 'das', plural: 'die Länder' },
             { de: 'die Stadt', tr: 'şehir', pron: 'ştat', article: 'die', plural: 'die Städte' },
+          ],
+        },
+        {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'das Ausland', tr: 'yurt dışı', pron: 'aus-lant', article: 'das' },
+            { de: 'der Ausländer', tr: 'yabancı (erkek); die Ausländerin (kadın)', pron: 'aus-lendır', article: 'der', plural: 'die Ausländer' },
+            { de: 'fremd', tr: 'yabancı, el (Ich bin fremd hier.)', pron: 'fremt' },
+            { de: 'die Heimat', tr: 'memleket, vatan', pron: 'haymaat', article: 'die' },
+            { de: 'international', tr: 'uluslararası', pron: 'internatsyonaal' },
+            { de: 'die Welt', tr: 'dünya', pron: 'velt', article: 'die', plural: 'die Welten' },
+            { de: 'leben', tr: 'yaşamak', pron: 'leebın' },
+            { de: 'das Leben', tr: 'hayat', pron: 'leebın', article: 'das' },
+            { de: 'das Wort', tr: 'kelime', pron: 'vort', article: 'das', plural: 'die Wörter' },
+            { de: 'der Buchstabe', tr: 'harf', pron: 'buuh-iştaabe', article: 'der', plural: 'die Buchstaben' },
+            { de: 'der Satz', tr: 'cümle', pron: 'zats', article: 'der', plural: 'die Sätze' },
+            { de: 'der Text', tr: 'metin', pron: 'tekst', article: 'der', plural: 'die Texte' },
+            { de: 'bedeuten', tr: 'anlamına gelmek', pron: 'bedoytın' },
+            { de: 'erklären', tr: 'açıklamak', pron: 'er-kleerın' },
+            { de: 'wiederholen', tr: 'tekrar etmek', pron: 'viidır-hoolın' },
+            { de: 'langsam', tr: 'yavaş', pron: 'langzam' },
           ],
         },
         {
