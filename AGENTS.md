@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 3 (Wohnen & Nachbarn)
+
+chg:
+- f: src/content/a2/m03.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: Wechselpräpositionen wo?/wohin? (stellen/stehen …), flat ads (abbreviations, kalt/warm, Stock), moving (sein-Perfekt), Hausordnung with man darf/muss/soll + sich beschweren; AT Betriebskosten/Meldezettel note (deadline: check official page); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (470)
+
 ## 2026-10-06 — A2 module 2 (Familie & Feste)
 
 chg:

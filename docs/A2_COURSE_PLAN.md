@@ -19,7 +19,7 @@ Tüm cümleler, diyaloglar, sorular ve Türkçe açıklamalar özgündür. Goeth
 |---|---|---|---|---|
 | 1 | Geçmişimi Anlatıyorum | Von früher erzählen | Perfekt (ayrılabilen/düzensiz), Präteritum sein/haben/Modal, vor/seit/nach | **hazır** |
 | 2 | Aile, İlişkiler ve Kutlamalar | Familie & Feste | Dativ (kime?), iyelik Dativ, Dativ fiilleri (gefallen, schenken), tarih + zum/zur | **hazır** |
-| 3 | Ev, Taşınma ve Komşular | Wohnen & Nachbarn | Wechselpräpositionen (wo?/wohin?), stellen/stehen, legen/liegen | plan |
+| 3 | Ev, Taşınma ve Komşular | Wohnen & Nachbarn | Wechselpräpositionen (wo?/wohin?), stellen/stehen, legen/liegen, ilan kısaltmaları, man darf/muss | **hazır** |
 | 4 | Alışveriş, Giysi ve Şikâyet | Einkaufen & Reklamation | Sıfat çekimi (der/ein/–), welch-/dies- | plan |
 | 5 | Sağlık, Vücut ve Spor | Gesundheit & Sport | Emir kipi tekrar, sollen, dönüşlü fiiller (sich fühlen) | plan |
 | 6 | İş ve Meslek Hayatı | Arbeit & Beruf | weil / dass / wenn yan cümleleri | plan |
