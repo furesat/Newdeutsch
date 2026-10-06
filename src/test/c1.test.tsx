@@ -108,6 +108,8 @@ describe('C1 modül testleri', () => {
     expect(test(11)).toContain('Meldezettel');
     expect(test(12)).not.toBe(test(1));
     expect(test(12)).toContain('Einschaltung');
+    expect(test(13)).not.toBe(test(1));
+    expect(test(13)).toContain('Klimaticket');
   });
 });
 
