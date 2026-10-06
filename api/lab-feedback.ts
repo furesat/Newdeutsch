@@ -71,5 +71,6 @@ function parseTask(t: any): FeedbackTask | null {
   const points = Array.isArray(t.points) ? t.points.filter((p: unknown) => typeof p === 'string').slice(0, 10).map((p: string) => p.slice(0, 200)) : [];
   const modelText = typeof t.modelText === 'string' ? t.modelText.slice(0, 1500) : undefined;
   if (!title) return null;
-  return { kind: t.kind, title, points, modelText };
+  return { kind: t.kind, title, points, modelText, ...(t.context === 'c1' ? { context: 'c1' as const } : {}) };
 }
+

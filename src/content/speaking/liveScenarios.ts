@@ -99,6 +99,19 @@ export const LIVE_SCENARIOS: LiveScenario[] = [
   })),
 ];
 
+// Chapter-bound C1 variants reuse the established roleplay scenarios and token guard.
+for (const [baseId, id, title, goal] of [
+  ['live-manager-overbooking', 'live-c1-precision', 'C1 · Durum, varsayım ve çözüm', 'Durum, doğrulanmamış sebep ve öneriyi ayır; karşı soruya gerekçeli cevap ver.'],
+  ['live-colleague-handover', 'live-c1-register', 'C1 · Muhataba uygun vardiya devri', 'Üç konuyu yapılandır; yanlış anlaşılmayı nazikçe düzelt ve teyit et.'],
+  ['live-noise-complaint', 'live-c1-nuance', 'C1 · Ölçülü itiraz ve çözüm', 'Kaygıyı özetle; genellemeye kapılmadan sınır ve somut sonraki adım ver.'],
+]) {
+  const base = LIVE_SCENARIOS.find((s) => s.id === baseId)!;
+  LIVE_SCENARIOS.push({
+    ...base, id, title, goalTr: goal, level: 4,
+    contextDe: 'Ein C1-Rollenspiel in einem Familienhotel in Salzburg mit vereinbartem Du. Dein Gegenüber soll Sachverhalte präzise erklären, Fakten von Vermutungen trennen, seinen Vorschlag begründen und Grenzen angemessen benennen. Frage nach einer Begründung und bringe ein plausibles Gegenargument ein. Fordere keine erfundenen Preise oder Zusagen. Bleib Gesprächspartner, nicht Prüfer.',
+  });
+}
+
 /** Sunucu: senaryodan sistem talimatı. Konuşma sırasında düzeltme yok (SPEAKING_LAB_SPEC §6). */
 export function buildLiveInstruction(s: LiveScenario): string {
   const roleDe = s.role === 'guest' ? 'einen Hotelgast' : s.role === 'manager' ? 'die Chefin des Rezeptionisten' : 'einen Kollegen an der Rezeption';
@@ -117,3 +130,4 @@ export function buildLiveInstruction(s: LiveScenario): string {
     '- Beginne das Gespräch selbst mit deinem ersten Satz.',
   ].join('\n');
 }
+

@@ -1,8 +1,9 @@
 // AI geri bildirimi (SPEAKING_LAB_SPEC §6): görev bittikten sonra, tek ana hata.
 // Sıra: hatalı parça + ipucu → önce sen yeniden kur (prompt) → doğru biçim (recast) →
 // daha doğal ifade → bir kez sesli söyle → düzeltme tekrar kartına girer.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, Sparkles } from 'lucide-react';
+import { useStore } from '@/store/useStore';
 import { deleteCard, hasCard, loadLabModel, saveLabModel, upsertCards } from '@/lib/db';
 import { forgetErrors, recordErrors } from '@/lib/labModel';
 import { aiErrorText, errorTagLabel, getAccessStatus, requestFeedback, requestTranscriptFeedback, type AccessStatus, type AiError } from '@/lib/labAi';
@@ -22,6 +23,7 @@ export function AiFeedback({
   transcript,
   task,
   onCovered,
+  onTranscript,
 }: {
   /** Ses kaydı ya da (canlı konuşma için) metin dökümü. */
   blob?: Blob;
@@ -29,7 +31,11 @@ export function AiFeedback({
   task: FeedbackTask;
   /** AI'nin kapsandı dediği noktalar (öz değerlendirmeye öneri). */
   onCovered?: (indexes: number[]) => void;
+  onTranscript?: (text: string) => void;
 }) {
+  const profileId = useStore((s) => s.settings.activeProfileId);
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const [status, setStatus] = useState<AccessStatus | null | undefined>(undefined);
   const [stage, setStage] = useState<Stage>('idle');
   const [fb, setFb] = useState<LabFeedback | null>(null);
@@ -54,18 +60,20 @@ export function AiFeedback({
     setStage('loading');
     setError(null);
     const r = blob ? await requestFeedback(blob, task) : await requestTranscriptFeedback(transcript ?? '', task);
+    if (!alive.current || useStore.getState().settings.activeProfileId !== profileId) return;
     if (typeof r === 'string') {
       setError(r);
       setStage('error');
       return;
     }
     setFb(r);
+    if (r.transcript) onTranscript?.(r.transcript);
     // Hata etiketleri kişisel profile işlenir (sık hatalara göre kalıp seçimi için).
     const tags = [...(r.mainError ? [r.mainError.tag] : []), ...r.secondary.map((x) => x.tag)];
     if (tags.length && r.confident) {
       setRecorded(tags);
-      void loadLabModel()
-        .then((m) => saveLabModel(recordErrors(m, tags)))
+      void loadLabModel(profileId)
+        .then((m) => saveLabModel(recordErrors(m, tags), profileId))
         .catch(() => {});
     }
     if (r.coveredPoints.length) onCovered?.(r.coveredPoints);
@@ -75,9 +83,10 @@ export function AiFeedback({
   function reveal() {
     setStage('reveal');
     if (fb?.mainError) {
-      const card = fixCard(fb.mainError.excerpt, fb.mainError.correction);
+      const card = { ...fixCard(fb.mainError.excerpt, fb.mainError.correction), profileId };
       void hasCard(card.id)
         .then(async (existed) => {
+          if (!alive.current || useStore.getState().settings.activeProfileId !== profileId) return;
           await upsertCards([card]);
           if (!existed) setAddedCardId(card.id);
           triggerSync();
@@ -94,8 +103,8 @@ export function AiFeedback({
     setRecorded([]);
     setAddedCardId(null);
     void (async () => {
-      if (tags.length) await saveLabModel(forgetErrors(await loadLabModel(), tags));
-      if (cardId) await deleteCard(cardId);
+      if (tags.length) await saveLabModel(forgetErrors(await loadLabModel(profileId), tags), profileId);
+      if (cardId && useStore.getState().settings.activeProfileId === profileId) await deleteCard(cardId);
       triggerSync();
     })().catch(() => {});
   }
@@ -207,3 +216,4 @@ export function AiFeedback({
     </div>
   );
 }
+

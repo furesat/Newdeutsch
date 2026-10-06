@@ -21,8 +21,8 @@ vi.mock('@/lib/db', async () => {
 vi.mock('@/lib/sync', () => ({ triggerSync: vi.fn() }));
 vi.mock('@/lib/tts', () => ({ speak: vi.fn(), ttsSupported: () => false }));
 vi.mock('@/store/useStore', () => {
-  const state = { settings: { ttsRate: 0.9, ttsAccent: 'de-AT' } };
-  return { useStore: (sel: (s: typeof state) => unknown) => sel(state) };
+  const state = { settings: { ttsRate: 0.9, ttsAccent: 'de-AT', activeProfileId: 'p_furkan' } };
+  return { useStore: Object.assign((sel: (s: typeof state) => unknown) => sel(state), { getState: () => state }) };
 });
 vi.mock('@/lib/labAi', async (orig) => ({
   ...(await orig<typeof import('@/lib/labAi')>()),
@@ -49,11 +49,13 @@ import { AiFeedback } from '@/features/speaking/AiFeedback';
 describe('AI geri bildirim akışı', () => {
   it('önce hatalı parça + kendi düzeltmen, sonra doğru biçim; düzeltme kartı eklenir; kapsam önerisi', async () => {
     const onCovered = vi.fn();
-    render(<AiFeedback blob={new Blob(['x'], { type: 'audio/webm' })} task={{ kind: 'explain', title: 'T', points: ['a', 'b'] }} onCovered={onCovered} />);
+    const onTranscript = vi.fn();
+    render(<AiFeedback blob={new Blob(['x'], { type: 'audio/webm' })} task={{ kind: 'explain', title: 'T', points: ['a', 'b'] }} onCovered={onCovered} onTranscript={onTranscript} />);
     fireEvent.click(await screen.findByRole('button', { name: /AI geri bildirim al/ }));
     expect(await screen.findByText('Kannst du den letzten Teil noch einmal formulieren?')).toBeInTheDocument();
     expect(screen.queryByText('wir können die Zahlung nicht finden')).not.toBeInTheDocument();
     expect(onCovered).toHaveBeenCalledWith([1]);
+    expect(onTranscript).toHaveBeenCalledWith('äh wir können nicht finden die Zahlung');
     fireEvent.click(screen.getByRole('button', { name: /doğrusunu göster/ }));
     expect(screen.getByText('wir können die Zahlung nicht finden')).toBeInTheDocument();
     expect(screen.getByText('Wir finden die Zahlung leider nicht.')).toBeInTheDocument();
@@ -75,3 +77,4 @@ describe('AI geri bildirim akışı', () => {
     await waitFor(() => expect((model.saved as { errorStats: Record<string, unknown> }).errorStats['verb-second']).toBeUndefined());
   });
 });
+

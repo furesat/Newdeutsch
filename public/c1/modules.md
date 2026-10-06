@@ -32,7 +32,13 @@ C1'de öğrenci artık sadece “konuşabiliyor” değildir. Artık şunları y
 ---
 # 🎓 MODÜL 1 — C1 Zihniyeti ve Kayıt Yönetimi (Register, Stil & Ausdrucksniveau)
 
-**Modül hedefi:** C1 seviyesinde konuşma ve yazının sadece doğru değil, bağlama uygun, kontrollü ve nüanslı olması gerektiğini öğrenmek.
+**Modül hedefi:** Tanıdığın Almancayı işte, tartışmada ve resmî yazıda daha kesin, doğal ve muhataba uygun kullanmak. Bu Kapitel, Türkçe konuşan ve Avusturya'da çalışan bir yetişkinin aktif üretimine göre hazırlanmıştır.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Bir sorunu kısa ama ayrıntılı açıklamak; arkadaş, ekip ve kurum için üslup değiştirmek; kesin bilgi, varsayım ve öneriyi ayırmak; bir itiraza gerekçe ve somut sonraki adımla cevap vermek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -49,53 +55,127 @@ C1'de öğrenci artık sadece “konuşabiliyor” değildir. Artık şunları y
 | sich beziehen auf + Akk. | ... ile ilgili olmak / atıfta bulunmak | Ich beziehe mich auf Ihre Aussage. = İfadenize atıfta bulunuyorum. |
 
 🟦 **DİL BİLGİSİ / STRATEJİ**
-C1’de amaç daha uzun cümle yazmak değildir. Amaç, düşünceyi kontrollü şekilde yapılandırmaktır. “Ich finde das gut” B1/B2 düzeyinde kalır. C1’de fikir gerekçe, sınır ve örnekle desteklenir: *Ich halte diesen Ansatz grundsätzlich für sinnvoll, sofern er sozial ausgewogen umgesetzt wird.* = Bu yaklaşımı, sosyal açıdan dengeli uygulanması şartıyla temelde mantıklı buluyorum.
+C1'in göstergesi ağır kelime sayısı değildir. Kontrol, söylemek istediğini alıcı için anlaşılır sıraya koymaktır. Basit bir cümle de C1 konuşmasının parçası olabilir. *Ich finde das gut* tek başına seviye belirlemez; uzun ve anlaşılmaz bir cümle de C1 kanıtı sayılmaz.
+
+**Dört adımlı düşünce:** durum → yorum/gerekçe → sınır → sonraki adım. Önce çıplak bilgiyi söyle: *Die Zahlung ist im System noch nicht zugeordnet.* Sonra olasılığı, olasılık olarak işaretle: *Möglicherweise wurde sie unter einem anderen Namen verbucht.* Sonra sınır: *Das kann ich erst nach einem Abgleich bestätigen.* Sonra eylem: *Ich prüfe zunächst den Beleg und melde mich anschließend bei dir.*
+
+**Fiil cümlesini şişirme:** *Eine Durchführung einer Überprüfung wäre erforderlich* yerine *Wir sollten den Beleg prüfen* daha açıktır. Nominalstil ileride çalışılacak, ama burada gereksiz isim zincirlerinden kaçın. *Grundsätzlich* genel yaklaşımı, *sofern* koşulu, *allerdings* sınırı belirtir. Bunları rastgele süs olarak ekleme.
+
+**Bilgi statüsü:** *ist* doğrulanmış durum; *scheint / möglicherweise* yorum veya ihtimal; *ich schlage vor* öneri. Bu ayrımı yapabilmek profesyonel konuşmada sorumluluğu netleştirir. *Ich vermute, dass …* demek, bilmiyormuş gibi görünmek değil, doğrulanmamış bilgiyi dürüstçe sınırlandırmaktır.
+
+**B2 cümlesini işlevle geliştir:** *Das neue System ist gut.* → *Das neue System kann die Übergabe erleichtern, weil offene Aufgaben zentral sichtbar bleiben. Voraussetzung ist allerdings, dass alle dieselben Angaben verwenden.* Her kelimenin işlevi var: fayda, gerekçe, koşul. C1 ifadesi kısa ve doğal kalabilir.
 
 ⚠️ **SIK HATALAR**
-- Uzun cümle yazınca otomatik C1 olur sanmak.
-- Her fikri “Ich denke” ile başlatmak.
-- Kesin bilmediğin konuda aşırı kesin ifadeler kullanmak: *Das ist immer so* yerine *Das lässt sich häufig beobachten* daha C1’dir.
+- *sinnvoll* ile *effizient* aynı değildir: mantıklı bir çözüm zaman kazandırmayabilir.
+- *offenbar* gözleme dayanan çıkarım sunar; kesin kanıtın yerine geçmez.
+- Bilmediğin bir ödeme nedeni için *Das System hat einen Fehler gemacht* diyerek kesin hüküm verme.
+- Çok fazla *grundsätzlich / tatsächlich / gewissermaßen* düşünceyi netleştirmek yerine örtebilir.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie würdest du den Unterschied zwischen B2 und C1 beschreiben?  
-> – B2’de iletişim kurarım; C1’de ise fikrimi bağlama uygun, ayrıntılı ve ikna edici biçimde savunurum.
-> – Also geht es nicht nur um Grammatik?  
-> – Genau. Grammatik ist temel; C1’de asıl mesele düşünce mimarisidir.
+> – Warum liegt diese Reservierung noch bei den offenen Fällen? = Bu rezervasyon neden hâlâ açık işlerde?
+> – Die Zahlung wurde angekündigt, ist aber noch keiner Buchung zugeordnet. = Ödeme bildirildi ama henüz bir rezervasyona eşleştirilmedi.
+> – Dann hat der Gast also nicht bezahlt? = Yani misafir ödeme yapmadı mı?
+> – Das lässt sich daraus noch nicht ableiten. Wir müssen zunächst den Beleg abgleichen. = Bundan henüz o sonuç çıkmaz. Önce dekontu karşılaştırmalıyız.
+> – Was schlägst du vor? = Ne öneriyorsun?
+> – Ich prüfe die Buchungsnummer und halte den nächsten Schritt in der Übergabe fest. = Rezervasyon numarasını kontrol edip sonraki adımı vardiya devrine yazacağım.
 
 📖 **OKUMA METNİ**
-> *Viele Lernende verwechseln C1 mit komplizierten Sätzen. Tatsächlich zeigt sich C1 jedoch vor allem daran, dass man Gedanken präzise ordnet, Gegenpositionen berücksichtigt und sprachlich angemessen reagiert. Wer nur lange Sätze bildet, aber keine klare Struktur hat, wirkt nicht fortgeschritten, sondern unkontrolliert.*
+Önce metnin ana kararını, sonra bu kararın koşulunu bul. Kelime benzerliğine değil, paragrafın ilişkilerine bak.
+```c1-activity
+{
+  "id": "c1-1-1-reading",
+  "kind": "choice",
+  "title": "1.1 · Örtük karar ve koşul",
+  "prompt": "Ekip kararının kapsamını doğru aktaran seçeneği bul. Yanlış seçenekler metinden bir kelimeyi alıp kapsamı değiştiriyor.",
+  "stimulusDe": "Im Team wird diskutiert, ob die handschriftliche Übergabe durch ein digitales Protokoll ersetzt werden soll. Dafür spricht, dass offene Aufgaben dann auch nach einem Schichtwechsel auffindbar bleiben. Besonders bei Rückfragen zu Reservierungen könnte dies die Abstimmung erleichtern. Die Befürworter räumen jedoch ein, dass ein neues Werkzeug allein keine zuverlässige Übergabe garantiert. Werden Einträge verspätet oder uneinheitlich vorgenommen, entsteht lediglich eine digitale Version derselben Unklarheit.\n\nEine Kollegin warnt außerdem davor, sämtliche Einzelheiten zu dokumentieren. Wenn jede beiläufige Bemerkung festgehalten wird, verlieren dringende Aufgaben ihre Sichtbarkeit. Sie schlägt deshalb vor, nur die für die nächste Schicht relevanten Informationen zu erfassen: den offenen Punkt, die verantwortliche Person und den vereinbarten nächsten Schritt. Persönliche Bewertungen von Gästen oder Kollegen gehören ihrer Ansicht nach nicht in das Protokoll.\n\nDie Leitung entscheidet sich weder für eine sofortige vollständige Umstellung noch gegen die Digitalisierung. Zunächst soll ein begrenzter Versuch zeigen, ob das Verfahren im Arbeitsalltag wirklich verständlicher ist. Dabei wird nicht nur geprüft, wie schnell ein Eintrag angelegt werden kann. Entscheidend ist auch, ob die folgende Schicht ohne zusätzliche Nachfragen handeln kann. Erst auf dieser Grundlage soll über die weitere Nutzung entschieden werden.\n\nDer Vorschlag ist somit an eine Bedingung geknüpft: Das Werkzeug soll die Zusammenarbeit verbessern, statt lediglich die Menge der erfassten Informationen zu erhöhen. Die Verantwortung für eine klare Übergabe bleibt beim Team.",
+  "options": [
+    "Das digitale Protokoll wird sofort eingeführt, weil mehr Informationen grundsätzlich bessere Entscheidungen ermöglichen.",
+    "Ein begrenzter Versuch soll zeigen, ob einheitliche, relevante Einträge der nächsten Schicht tatsächlich helfen.",
+    "Die Leitung lehnt das digitale Protokoll ab, bis jede persönliche Bewertung dokumentiert werden kann."
+  ],
+  "correct": 1,
+  "explanation": "Karar koşullu bir deneme. Metin daha fazla bilgiye değil, sonraki vardiyanın işlem yapabilmesine önem veriyor. A ve C kararın kapsamını tersine çeviriyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. C1 sadece uzun cümle midir? → ______
-2. Metne göre kontrolsüz uzun cümle nasıl görünür? → ______
-
-**Cevap:**
-1) Hayır. Asıl mesele yapı, nüans ve uygunluktur.
-2) İleri değil, kontrolsüz görünür.
+```c1-activity
+{
+  "id": "c1-1-1-listening",
+  "kind": "choice",
+  "title": "1.1 · Dinle: bilgi mi, çıkarım mı?",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Hangi sonuç gerçekten destekleniyor?",
+  "stimulusDe": "Ich möchte kurz erklären, warum dieser Fall noch nicht abgeschlossen ist. In der Reservierung steht, dass eine Zahlung angekündigt wurde. Einen dazugehörigen Beleg haben wir bisher allerdings nicht gefunden. Das bedeutet nicht zwangsläufig, dass der Gast nicht bezahlt hat. Möglicherweise wurde der Betrag unter einem anderen Namen erfasst; das ist im Moment nur eine Vermutung.\nIch werde zunächst die Buchungsnummer mit dem vorhandenen Beleg abgleichen. Falls die Angaben nicht zusammenpassen, frage ich gezielt nach. Eine erneute Zahlung sollte erst dann angesprochen werden, wenn wir sicher sind, dass keine Zuordnung möglich ist. Bis dahin bleibt der Fall offen. Für die nächste Schicht notiere ich den aktuellen Stand und den noch ausstehenden Prüfschritt. So vermeiden wir, dass aus einer unklaren Zuordnung vorschnell eine Forderung wird.",
+  "options": [
+    "Der Gast hat nachweislich nicht bezahlt und muss sofort erneut zahlen.",
+    "Die Zahlung wurde sicher unter einem anderen Namen erfasst.",
+    "Die Zuordnung ist ungeklärt; zunächst sollen die Angaben geprüft werden."
+  ],
+  "correct": 2,
+  "explanation": "*Möglicherweise* varsayım bildirir. Doğrulanmış olan, eşleştirmenin henüz net olmaması ve kontrolün sonraki adım olmasıdır.",
+  "listen": true
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
-1. Basit cümleyi yükselt: *Ich finde Online-Unterricht gut.*
-2. C1’e uygun olmayanı bul: a) differenziert b) voll krass c) nachvollziehbar
-3. “Bu konu karmaşık” cümlesini C1 Almancaya çevir.
-4. “Bana göre” için 3 C1 kalıp yaz.
-5. Aşırı kesin ifadeyi yumuşat: *Das ist immer schlecht.*
-6. “Bu argüman anlaşılır” çevir.
+```c1-activity
+{
+  "id": "c1-1-1-writing",
+  "kind": "output",
+  "title": "1.1 · Belirsizliği profesyonelce anlat",
+  "prompt": "Ekipte du kullanılıyor. Misafirin ödeme yaptığını söylediğini, sistemde eşleşme bulamadığını ve bunun ödememe kanıtı olmadığını 60–90 Almanca kelimeyle meslektaşına açıkla. Kontrol planı ekle; nedenini uydurma.",
+  "modelDe": "Der Gast hat angegeben, dass er bereits bezahlt hat. Im System konnte ich die Zahlung bisher allerdings keiner Reservierung zuordnen. Daraus lässt sich noch nicht schließen, dass der Betrag nicht eingegangen ist. Möglicherweise unterscheiden sich die Angaben auf dem Beleg und in der Buchung. Das ist bislang nur eine Vermutung. Ich schlage vor, zunächst die Buchungsnummer und den Namen abzugleichen. Anschließend halten wir fest, was bestätigt ist und welcher Schritt noch offen bleibt.",
+  "rubric": [
+    "Doğrulanmış durum ile olasılığı açıkça ayırdım.",
+    "Misafirin ödeme yapmadığını kesin bilgi gibi sunmadım.",
+    "Somut kontrol ve sonraki adım verdim.",
+    "Anlaşılır bir sıra ve meslektaşa uygun du üslubu kullandım."
+  ],
+  "minWords": 60
+}
+```
 
-**CEVAP ANAHTARI**
-1) *Ich halte Online-Unterricht für sinnvoll, weil er zeitliche Flexibilität ermöglicht.*
-2) b) voll krass
-3) *Dieses Thema ist vielschichtig.*
-4) *Meines Erachtens / Aus meiner Sicht / Ich vertrete die Auffassung, dass ...*
-5) *Das kann unter bestimmten Umständen problematisch sein.*
-6) *Dieses Argument ist nachvollziehbar.*
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-1-1-speaking",
+  "kind": "output",
+  "title": "1.1 · Canlı: şefe karmaşık durumu anlat",
+  "prompt": "Canlı rol oyununda aynı oda iki aileye verilmiş. Şef kısa açıklama bekliyor. Neyi bildiğini, neyi henüz bilmediğini ve nasıl çözüm önereceğini anlat. Canlı sesli görüşme açılamazsa 120 saniyelik kayıt veya 60–90 kelimelik yazılı cevap kullan. Sistem arızasını kanıt yokken kesin sebep yapma.",
+  "modelDe": "Ich möchte dir den aktuellen Stand kurz erläutern. Für dasselbe Zimmer liegen zwei Reservierungen vor; eine Familie wartet bereits in der Lobby. Wie die doppelte Zuordnung entstanden ist, kann ich noch nicht zuverlässig sagen. Ich prüfe gerade die Buchungsdaten. Für den nächsten Schritt schlage ich vor, zuerst die verfügbaren Alternativen abzuklären und der wartenden Familie einen verbindlichen Zeitpunkt für eine Rückmeldung zu nennen. Bevor ich etwas zusage, brauche ich deine Entscheidung zum weiteren Vorgehen.",
+  "rubric": [
+    "Durumu gereksiz ayrıntıya boğmadan aktardım.",
+    "Sebep hakkında doğrulanmamış iddia kurmadım.",
+    "Önerimi ve gerekli kararı birbirinden ayırdım.",
+    "Sorulursa fikrimi farklı kelimelerle açıklayabilecek kadar net konuştum."
+  ],
+  "minWords": 60,
+  "seconds": 120,
+  "scenarioId": "live-c1-precision"
+}
+```
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: “C1 neden sadece gramer seviyesi değildir?” En az 3 Redemittel kullan.
+🧠 **KARTLAR:** [anlaşılır] → *nachvollziehbar* · [bir koşulla] → *sofern* · [Bana göre] → *Meines Erachtens*
 
-🧠 **KARTLAR:** [nüanslı] → *differenziert* · [Bana göre] → *Meines Erachtens* · [çok katmanlı] → *vielschichtig*
+🇦🇹 **AVUSTURYA NOTU:** Standart Almancada netlik, Avusturya bağlamında da işe yarar. Otelde du anlaşılmış olabilir; başka kurumlarda hitabı karşı tarafın yazısına ve ilişkiye göre seç. Buradaki senaryolar dil alıştırmasıdır, gerçek otel politikasını tarif etmez.
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya’da üniversite ve resmi ortamlarda aşırı iddialı, keskin konuşmak yerine ölçülü, gerekçeli ve nazik ifade güçlü görünür. “Ich würde sagen ...” ve “Meines Erachtens ...” gibi kalıplar doğal durur.
-
-🎯 **MİNİ GÖREV:** Bir B1 cümle seç ve onu 3 seviyede yaz: B1, B2, C1.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-1-1-transfer",
+  "kind": "output",
+  "title": "1.1 · Yeni duruma aktar",
+  "prompt": "Bir iş görüşmesinde, otel deneyiminin IT desteğine nasıl katkı verebileceğini 70–110 Almanca kelimeyle anlat. Tek bir somut beceri, örnek ve öğrenmen gereken bir sınır seç. Sahip olmadığın sertifika veya uzmanlık ekleme.",
+  "modelDe": "Meine Erfahrung an der Rezeption hilft mir dabei, technische Probleme aus der Sicht der Nutzer zu verstehen. Wenn ein Arbeitsablauf nicht funktioniert, versuche ich zunächst, die Störung genau einzugrenzen und die Rückfragen verständlich zu formulieren. Diese Fähigkeit ist auch im IT-Support relevant, weil eine präzise Beschreibung die Fehlersuche erleichtert. Zugleich möchte ich meine Kenntnisse in den jeweils eingesetzten Systemen gezielt vertiefen. Ich würde daher zu Beginn klären, welche Aufgaben ich selbstständig übernehmen kann und bei welchen Themen eine Einarbeitung oder Rücksprache erforderlich ist.",
+  "rubric": [
+    "Tek bir beceriyi somut bir örnekle bağladım.",
+    "Otel deneyiminin IT açısından neden işe yaradığını gerekçelendirdim.",
+    "Öğrenme sınırını özgüveni kaybetmeden belirttim.",
+    "Kendime ait olmayan unvan veya başarı uydurmadım."
+  ],
+  "minWords": 70
+}
+```
 
 ---
 ## 📗 Lektion 1.2 — Resmî, Akademik ve Samimi Kayıtlar
@@ -111,53 +191,124 @@ C1’de amaç daha uzun cümle yazmak değildir. Amaç, düşünceyi kontrollü 
 | adressatengerecht | muhataba uygun | Der Text muss adressatengerecht sein. = Metin muhataba uygun olmalı. |
 
 🟦 **DİL BİLGİSİ / STRATEJİ**
-C1’de “doğru” cümle yetmez. Kime yazdığın veya konuştuğun belirleyicidir. Samimi: *Kannst du mir kurz helfen?* Resmî: *Könnten Sie mir bitte weiterhelfen?* Akademik: *Im Folgenden soll untersucht werden, inwiefern diese Annahme zutrifft.*
+Üslup seçmeden önce dört soruyu cevapla: Kime? Hangi amaçla? Hangi kanalda? Ne kadar resmî bir ilişki içinde? *du* samimiyet anlaşmasını, *Sie* resmî mesafeyi gösterir; ikisi de profesyonel olabilir. C1, herkese *Sie* demek veya her mesajı akademik yazmak değildir.
+
+**Aynı talep, farklı ilişki:** arkadaşına *Kannst du mir die Datei heute noch schicken?*; du kullanılan ekipte *Könntest du mir die Datei bis heute Nachmittag schicken? Dann kann ich die Übergabe vorbereiten.*; bir kuruma *Könnten Sie mir bitte mitteilen, welche Unterlagen noch fehlen?* Bu sürümlerde hem hitap hem gerekçe hem beklenen işlem değişir. Akademik metinse ayrı bir işlev taşır: *Im Folgenden wird untersucht, welche Informationen für eine verlässliche Übergabe erforderlich sind.* Bu, bir arkadaşına dosya istemek için uygun değildir.
+
+**Konjunktiv II ile belirsizliği karıştırma:** *Könnten Sie …?* nazik bir talep; *Es könnte sein, dass …* ihtimal. *Ich wäre Ihnen für eine Rückmeldung dankbar* nazik fakat somut zaman veya konu verilmezse muğlak kalabilir. Nazik olmak, isteğini saklamak değildir.
+
+**Yazılı talebin iskeleti:** bağlam → gözlenebilir sorun → somut istek → gerçekçi zaman ihtiyacı → kapanış. *Sie haben alles falsch gemacht* kişiyi suçlar. *In der Bestätigung weicht der Name von meinen Angaben ab* gözlenebilir farkı anlatır. Bir düzeltme istediğinde hangi belgenin, hangi alanının incelenmesini istediğini belirt.
+
+**Günlük dil hatalı değildir:** *voll krass* gramer açısından mutlaka yanlış sayılmaz; resmî e-postada çoğu durumda uygun değildir. *Hallo* da isimli, yerleşmiş profesyonel ilişkide mümkün olabilir. Bağlamı incelemeden her samimi ifadeyi hata olarak işaretleme. Bir unvan kullanacaksan doğrulanmış olmalı; bilinmeyen kişiye unvan uydurma.
 
 ⚠️ **SIK HATALAR**
-- Hocaya “Hi” ile mail başlatmak.
-- Arkadaşa gereksiz ağır akademik dil kullanmak.
-- Resmî yazıda duygu patlaması: *Ich bin total genervt* yerine *Ich möchte darauf hinweisen, dass ...*
+- *Ich fordere* ile sıradan bilgi talebini gereksiz sertleştirmek.
+- Aynı e-postada gerekçesiz *du* ve *Sie* arasında geçmek.
+- Nazik olmak için asıl isteği beş uzun yan cümleye gömmek.
+- Akademik ifadeyi gündelik konuşmada ezberden kullanmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Kann ich an den Professor “Hallo” schreiben?  
-> – Mümkün ama riskli. Daha güvenli: *Sehr geehrter Herr Professor ...* veya Avusturya’da unvana dikkat ederek yazmak.
-> – Peki öğrenci danışmanına?  
-> – *Sehr geehrte Damen und Herren* veya isim biliniyorsa *Sehr geehrte Frau ...* en güvenlisi.
+> – Kannst du mir kurz sagen, was in der Übergabe noch fehlt? = Vardiya devrinde ne eksik, kısaca söyler misin?
+> – Die Aufgabe steht drin, aber nicht, wer sie übernimmt. = Görev yazıyor ama kimin üstleneceği yok.
+> – Dann ergänze ich die Zuständigkeit. Könntest du danach prüfen, ob der nächste Schritt klar ist? = O zaman sorumluyu eklerim. Sonra sonraki adımın net olup olmadığını kontrol eder misin?
+> – Ja. Für eine Nachricht an einen externen Anbieter würde ich denselben Wunsch etwas förmlicher formulieren. = Evet. Dış sağlayıcıya yazarken aynı isteği biraz daha resmî ifade ederdim.
 
 📖 **OKUMA METNİ**
-> *Ein sprachlich angemessener Text orientiert sich nicht nur am Thema, sondern auch an der Beziehung zwischen Schreibendem und Empfänger. Während eine Nachricht an Freunde kurz und direkt sein darf, erfordert eine E-Mail an eine Universität eine höfliche, strukturierte und sachliche Form.*
+```c1-activity
+{
+  "id": "c1-1-2-reading",
+  "kind": "choice",
+  "title": "1.2 · Üslup ile netliği ayır",
+  "prompt": "Metne göre profesyonel üslubu belirleyen temel ayrım hangisi?",
+  "stimulusDe": "Eine Mitarbeiterin erhält zwei Nachrichten zum selben Vorgang. Ein Kollege schreibt: „Kannst du mir sagen, ob die Bestätigung schon korrigiert wurde? Ich brauche die Rückmeldung für die Übergabe.“ Ein externer Ansprechpartner formuliert: „Ich wäre Ihnen verbunden, wenn Sie mir hinsichtlich des gegenständlichen Sachverhalts eine entsprechende Auskunft zukommen lassen könnten.“\n\nAuf den ersten Blick wirkt die zweite Nachricht förmlicher. Trotzdem ist aus ihr nicht eindeutig ersichtlich, welche Information benötigt wird. Die Empfängerin muss erst nachfragen, ob es um den Namen, das Datum oder den Bearbeitungsstand geht. Die erste Nachricht verwendet das vereinbarte Du, nennt aber sowohl den offenen Punkt als auch den Grund für die Nachfrage. Im Team ist sie deshalb angemessen und leichter zu bearbeiten.\n\nFür den externen Kontakt würde dieselbe Mitarbeiterin eine andere Form wählen: „Könnten Sie mir bitte mitteilen, ob die korrigierte Bestätigung bereits versandt wurde? Ich benötige diese Information, um den Vorgang abschließen zu können.“ Die Höflichkeit bleibt erhalten, während der Handlungsbedarf klarer wird. Entscheidend ist somit nicht, wie viele förmliche Wörter ein Text enthält, sondern ob die sprachliche Distanz zur Beziehung passt und der Empfänger weiß, worauf er reagieren soll.\n\nAuch eine knappe Nachricht kann sorgfältig formuliert sein. Umgekehrt schützt ein langer Satz nicht vor einem unangemessenen Ton. Wer seine Sprache anpasst, verändert die Form, ohne den Inhalt zu verschleiern. Ein begründeter Wunsch bleibt ein begründeter Wunsch, unabhängig davon, ob die Beteiligten sich duzen oder siezen.",
+  "options": [
+    "Die zweite Nachricht ist professioneller, weil ihre Wortwahl länger und förmlicher ist.",
+    "Das Du ist nur unter Freunden möglich; im Team muss grundsätzlich gesiezt werden.",
+    "Professionelle Sprache verbindet passende Distanz mit einem klar erkennbaren Anliegen."
+  ],
+  "correct": 2,
+  "explanation": "C1 üslup kontrolü: ilişkiye uygun mesafe ve açık işlem talebi. Uzun isim zinciri, eksik soruyu telafi etmiyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metne göre dil uygunluğu neye bağlıdır? → ______
-2. Üniversiteye e-posta nasıl olmalıdır? → ______
-
-**Cevap:**
-1) Konuya ve alıcıyla ilişkiye bağlıdır.
-2) Kibar, yapılandırılmış ve nesnel.
+```c1-activity
+{
+  "id": "c1-1-2-listening",
+  "kind": "choice",
+  "title": "1.2 · Dinle: örtük düzeltme talebi",
+  "prompt": "Konuşmacının asıl beklediği işlem nedir?",
+  "stimulusDe": "Danke für die schnelle Rückmeldung. Mir ist beim Lesen der Bestätigung aufgefallen, dass der Name nicht vollständig mit den Angaben in meiner Nachricht übereinstimmt. Vielleicht wurde beim Übertragen ein Teil ausgelassen. Ich möchte deshalb nicht vorschnell von einem Fehler in Ihren Unterlagen ausgehen.\nKönnten Sie bitte prüfen, ob Ihnen die vollständigen Angaben vorliegen? Falls alles vorhanden ist, wäre ich Ihnen dankbar, wenn Sie die Bestätigung entsprechend anpassen könnten. Sollte noch etwas fehlen, teilen Sie mir bitte mit, welche Information Sie benötigen. Für meine weitere Planung wäre eine Rückmeldung hilfreich. Es geht mir nicht darum, den gesamten Vorgang neu zu beginnen, sondern den aktuellen Stand zu klären und die Namensangabe zu berichtigen. Vielen Dank für Ihre Unterstützung.",
+  "options": [
+    "Der gesamte Vorgang soll ohne Prüfung neu begonnen werden.",
+    "Die vollständigen Angaben sollen geprüft und die Namensangabe bei Bedarf korrigiert werden.",
+    "Der Empfänger soll bestätigen, dass der Absender den Fehler allein verursacht hat."
+  ],
+  "correct": 1,
+  "explanation": "Talep *prüfen → gegebenenfalls anpassen* sırasını izliyor. Konuşmacı suçu kesinleştirmiyor ve tüm süreci yeniden başlatmak istemiyor.",
+  "listen": true
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
-1. Samimi kalıbı resmîleştir: *Schick mir die Infos.*
-2. Akademik başlangıç yaz: “Bu metinde ... incelenecek.”
-3. Yanlış tonu düzelt: *Ich will sofort eine Antwort.*
-4. “muhataba uygun” Almanca?
-5. “Bu ifade fazla günlük” çevir.
-6. Aynı fikri 2 kayıtla yaz: “Bunu anlamadım.”
+```c1-activity
+{
+  "id": "c1-1-2-writing",
+  "kind": "output",
+  "title": "1.2 · Kuruma resmî e-posta",
+  "prompt": "Bir eğitim kurumunun kurs onayında adın eksik yazılmış. 80–120 Almanca kelimelik e-posta yaz: gözlenen fark, kontrol/düzeltme talebi, eksik bilgi varsa sorulması, uygun kapanış. Hitap Sie; hukuki süre veya hak iddiası ekleme.",
+  "modelDe": "Sehr geehrte Damen und Herren,\n\nvielen Dank für die Zusendung der Kursbestätigung. Beim Durchsehen ist mir aufgefallen, dass mein Name darin nicht vollständig angegeben ist. In meiner ursprünglichen Nachricht hatte ich den vollständigen Namen genannt. Könnten Sie bitte prüfen, ob Ihnen diese Angaben vorliegen, und die Bestätigung gegebenenfalls entsprechend korrigieren? Falls Sie dafür weitere Informationen benötigen, teilen Sie mir bitte mit, welche Angaben noch fehlen. Eine kurze Rückmeldung zum Bearbeitungsstand würde mir bei der weiteren Planung helfen.\n\nVielen Dank für Ihre Unterstützung.\nMit freundlichen Grüßen",
+  "rubric": [
+    "Uygun resmî hitap ve tutarlı Sie kullandım.",
+    "Gözlenen farkı kişiyi suçlamadan tarif ettim.",
+    "Tam olarak neyin kontrol/düzeltilmesini istediğimi söyledim.",
+    "Gereksiz resmî kelimeler veya uydurma süreler eklemedim."
+  ],
+  "minWords": 80
+}
+```
 
-**CEVAP ANAHTARI**
-1) *Könnten Sie mir bitte die Informationen zusenden?*
-2) *In diesem Text wird untersucht, ...*
-3) *Ich wäre Ihnen für eine zeitnahe Rückmeldung dankbar.*
-4) *adressatengerecht*
-5) *Diese Formulierung ist zu umgangssprachlich.*
-6) *Ich verstehe das nicht.* / *Diese Passage ist für mich nicht ganz nachvollziehbar.*
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-1-2-speaking",
+  "kind": "output",
+  "title": "1.2 · Canlı: vardiya devrinde açıklık",
+  "prompt": "Canlı görüşmede meslektaşına üç konuyu sırayla devret ve yanlış anlaşılmış oda numarasını nazikçe düzelt. Du üslubu kullan. Sesli oturum açılamazsa 120 saniye kayıt veya 60–90 Almanca kelimelik cevap ver. Gerçek misafir bilgisi paylaşmadan örnek durumu anlat.",
+  "modelDe": "Ich gebe dir kurz die drei offenen Punkte weiter. Zuerst zur Reservierung: Hier fehlt noch die Bestätigung; ich habe die Anfrage bereits notiert. Zweitens wartet bei einem anderen Vorgang die Zuordnung einer Zahlung noch auf Prüfung. Bitte fordere nicht erneut zur Zahlung auf, bevor die Angaben abgeglichen sind. Drittens ist bei der Zimmernummer etwas durcheinandergeraten: Gemeint war zweihunderteinundvierzig, nicht zweihundertvierzehn. Könntest du kurz wiederholen, welche Nummer du notiert hast? Dann wissen wir, dass die Übergabe eindeutig ist.",
+  "rubric": [
+    "Üç konuyu duyulur bir sırayla aktardım.",
+    "Yanlış anlaşılmayı suçlayıcı olmadan düzelttim.",
+    "Sorumluluk veya sonraki adımı netleştirdim.",
+    "Numarayı farklı biçimde tekrar ederek anlaşıldığını teyit ettim."
+  ],
+  "minWords": 60,
+  "seconds": 120,
+  "scenarioId": "live-c1-register"
+}
+```
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Aynı talebi 3 kişiye söyle: arkadaş, hoca, belediye memuru.
+🧠 **KARTLAR:** [nesnel] → *sachlich* · [muhataba uygun] → *adressatengerecht* · [resmî] → *förmlich*
 
-🧠 **KARTLAR:** [nesnel] → *sachlich* · [resmî] → *förmlich* · [muhataba uygun] → *adressatengerecht*
+🇦🇹 **AVUSTURYA NOTU:** Hitapta bir kurumun veya kişinin kullandığı biçimi örnek al. Doğrulanmış akademik unvan varsa doğru kullan; bilinmiyorsa isim veya genel resmî hitap yeterli bir dil seçeneğidir. Tüm Avusturyalıların aynı üslubu beklediğini varsayma.
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya’da akademik ve resmi unvanlar daha görünürdür. *Herr/Frau Magister, Doktor, Professor* gibi unvanlarla karşılaşabilirsin. Emin değilsen aşırı samimi olmamak daha güvenlidir.
-
-🎯 **MİNİ GÖREV:** Bir üniversite danışmanına 6 cümlelik resmi e-posta taslağı yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-1-2-transfer",
+  "kind": "output",
+  "title": "1.2 · Aynı isteği üç bağlama taşı",
+  "prompt": "Eksik dosyanın gönderilmesini iste. Arkadaş, du kullanılan ekip ve resmî dış sağlayıcı için ayrı birer mini mesaj yaz; toplam 70–100 Almanca kelime. Her mesajda istenen dosya ve kullanım nedeni belli olsun.",
+  "modelDe": "An einen Freund: Kannst du mir die Datei zu unserem Projekt noch schicken? Mir fehlt sie gerade, und ich würde gern weiterarbeiten. Sag kurz Bescheid, falls du sie nicht mehr findest.\n\nIm Team: Könntest du mir die aktuelle Übergabedatei schicken? Ich brauche sie, um die offenen Punkte für die nächste Schicht vorzubereiten. Bitte gib mir kurz Bescheid, welche Fassung aktuell ist.\n\nAn einen externen Anbieter: Könnten Sie mir bitte die aktuelle Dokumentation zusenden? Ich benötige sie, um die nächsten Arbeitsschritte abzustimmen. Falls die Datei noch nicht vorliegt, wäre eine kurze Rückmeldung zum Stand hilfreich.",
+  "rubric": [
+    "Üç ilişki için uygun ve tutarlı hitap seçtim.",
+    "Her mesajda dosya ve kullanım nedeni belirgin.",
+    "Resmî mesajda asıl isteği ağır kelimelerle gizlemedim.",
+    "Sadece du/Sie değiştirmedim; mesafe ve cümle düzenini de uyarladım."
+  ],
+  "minWords": 70
+}
+```
 
 ---
 ## 📗 Lektion 1.3 — Nüans, Ölçülülük ve Akademik Tavır
@@ -173,77 +324,184 @@ C1’de “doğru” cümle yetmez. Kime yazdığın veya konuştuğun belirleyi
 | relativieren | mutlaklığı yumuşatmak | Man sollte diese Aussage relativieren. = Bu ifadeyi yumuşatmak gerekir. |
 
 🟦 **DİL BİLGİSİ / STRATEJİ**
-C1’de güçlü görünmek, her şeyi kesin söylemek değildir. Güçlü ifade çoğu zaman ölçülüdür: *Es ist kaum zu bestreiten, dass digitale Medien den Alltag verändert haben. Dennoch bedeutet dies nicht zwangsläufig, dass alle Veränderungen positiv sind.*
+Ölçülülük, hiçbir görüşe sahip olmamak değildir. C1 tartışmasında net bir görüş ile görüşün geçerli olduğu sınır birlikte bulunur. *Vielleicht ist alles irgendwie gut* kaçamak; *Ein digitales System kann die Zusammenarbeit erleichtern, sofern die Einträge einheitlich gepflegt werden* koşullu ama nettir.
+
+**Kapsamı kontrol et:** *alle / immer / nie* tüm grubu veya tüm zamanı kapsar. Tek bir deneyim bu kapsamı kanıtlamaz. *In diesem Fall / bei manchen Aufgaben / nach meiner bisherigen Erfahrung* kapsamı daraltır. *Tendenziell* eğilim bildirir; sayısal veri veya araştırma yerine geçmez. Elinde veri yoksa oran uydurma.
+
+**Ödün verme + karşı görüş:** *Zwar …, aber …* iki yönü tartar. *Ich sehe deinen Punkt; allerdings …* karşı tarafın gerekçesini tanır ve sonra farkı açıklar. *Das stimmt in gewissem Maße* kabulü sınırlar; sonrasında hangi ölçüde doğru olduğunu söylemezsen sadece ezber kalıp olur. *Nicht zwangsläufig* iki olay arasında otomatik sonuç kurulmadığını belirtir.
+
+**Gramer üzerinden işlev:** *sofern* bir koşul kurar; yan cümlede fiil sona gider. *dennoch / allerdings* ana cümleye bağlandığında fiil ikinci pozisyondadır: *Dennoch bleibt die Zuständigkeit unklar.* *Es ist kaum zu bestreiten, dass …* güçlü bir iddiadır; her görüşe eklenmez. Tartışmalı sonucu tartışmasız gibi göstermemeye dikkat et.
+
+**İtirazda dört hamle:** duyduğun kaygıyı özetle → ortak amacı belirt → sınırı açıkla → uygulanabilir seçenek sor. Örneğin: *Ich verstehe, dass dich die zusätzliche Arbeit stört. Wir wollen beide eine klare Übergabe. Mehr Einträge allein helfen aber nicht. Welche Angaben brauchst du, um ohne Rückfrage weiterarbeiten zu können?* Bu yapı, karşı tarafı ikna etmeyi garanti etmez; konuşmaya devam edilebilir bir zemin kurar.
 
 ⚠️ **SIK HATALAR**
-- Her yerde *immer, nie, alle, niemand* kullanmak.
-- Karşı fikri tamamen yok saymak.
-- “Belki” deyip argümanı zayıflatmak yerine kontrollü kalıplar kullanmamak.
+- Karşı tarafın görüşünü çarpıtıp kolay bir hedef hâline getirmek.
+- *nicht zwangsläufig* ifadesini “asla olmaz” diye anlamak.
+- Soruna çözüm yerine üç farklı belirsizlik kalıbı eklemek.
+- Nazik olmak için kendi görüşünü tamamen silmek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Soll ich in der Prüfung starke Meinungen äußern?  
-> – Evet ama körü körüne değil. Güçlü fikir + sınır + örnek C1 yapar.
-> – Nasıl?  
-> – *Diese Maßnahme erscheint sinnvoll, sofern sie sozial gerecht umgesetzt wird.*
+> – Mit einem neuen System gibt es bestimmt keine Übergabefehler mehr. = Yeni sistemle kesinlikle vardiya devri hatası kalmaz.
+> – Es kann helfen, aber Fehler verschwinden dadurch nicht zwangsläufig. = Yardımcı olabilir ama hatalar bu yüzden kendiliğinden kaybolmaz.
+> – Dann lohnt sich die Umstellung wohl gar nicht. = O zaman değişiklik hiç değmez.
+> – So würde ich es nicht formulieren. Sinnvoll ist sie, sofern wir Zuständigkeiten und Einträge klar festlegen. = Ben öyle ifade etmezdim. Sorumluları ve kayıtları net belirlersek mantıklı olur.
+> – Was wäre ein realistischer erster Schritt? = Gerçekçi ilk adım ne olur?
+> – Ein begrenzter Versuch mit wenigen klaren Kriterien. Danach können wir die Wirkung beurteilen. = Birkaç net ölçütle sınırlı bir deneme. Sonra etkisini değerlendirebiliriz.
 
 📖 **OKUMA METNİ**
-> *Eine überzeugende Stellungnahme zeichnet sich dadurch aus, dass sie weder übertreibt noch ausweicht. Sie benennt eine klare Position, erkennt aber zugleich Grenzen und Gegenargumente an. Gerade diese Balance wirkt auf C1-Niveau sprachlich reif.*
+```c1-activity
+{
+  "id": "c1-1-3-reading",
+  "kind": "choice",
+  "title": "1.3 · Görüşün sınırını bul",
+  "prompt": "Yazarın asıl tutumunu ve vardığı sonucu doğru aktaran seçeneği seç.",
+  "stimulusDe": "Bei der Einführung neuer Technik entstehen häufig zwei gegensätzliche Erwartungen. Die einen hoffen, dass sich wiederkehrende Schwierigkeiten weitgehend automatisch lösen lassen. Die anderen befürchten, dass ein zusätzliches Werkzeug die Arbeit nur komplizierter macht. Beide Positionen sind nachvollziehbar, bleiben aber zu allgemein, wenn sie nicht auf einen konkreten Ablauf bezogen werden.\n\nEin digitales Übergabeprotokoll kann beispielsweise verhindern, dass eine offene Aufgabe in einer mündlichen Bemerkung untergeht. Daraus folgt jedoch nicht zwangsläufig, dass die nächste Schicht besser informiert ist. Wenn die Zuständigkeit fehlt oder die Einträge widersprüchlich sind, muss weiterhin nachgefragt werden. Umgekehrt bedeutet eine einzelne unklare Übergabe nicht, dass das Werkzeug grundsätzlich ungeeignet ist. Möglicherweise müssen die verwendeten Kategorien oder die Absprachen im Team angepasst werden.\n\nEine differenzierte Bewertung sollte deshalb zwei Fragen trennen: Unterstützt das System den vorgesehenen Ablauf, und wird dieser Ablauf tatsächlich eingehalten? Nur die erste Frage zu beantworten wäre ebenso verkürzt wie jede Schwierigkeit den Mitarbeitenden zuzuschreiben. Technik und Arbeitsorganisation beeinflussen einander, ohne identisch zu sein.\n\nDer Autor spricht sich daher für einen begrenzten Versuch mit überprüfbaren Kriterien aus. Dabei sollte auch festgehalten werden, welche Aufgaben weiterhin ein direktes Gespräch erfordern. Ein Protokoll kann Informationen sichern; ein Missverständnis lässt sich aber unter Umständen schneller in einer kurzen Rückfrage klären. Ob die Umstellung sinnvoll ist, hängt somit nicht an einem allgemeinen Urteil über Digitalisierung, sondern an ihrer Wirkung auf den konkreten Arbeitsablauf. Eine klare Position entsteht hier gerade dadurch, dass die Grenzen mitbenannt werden.",
+  "options": [
+    "Da Technik und Organisation zusammenhängen, ist jedes technische Problem ein Fehler der Mitarbeitenden.",
+    "Digitale Protokolle können unter klaren Bedingungen helfen; ihre Wirkung muss am konkreten Ablauf geprüft werden.",
+    "Weil ein Gespräch manchmal schneller hilft, sollte auf digitale Protokolle vollständig verzichtet werden."
+  ],
+  "correct": 1,
+  "explanation": "Yazar ne tekniğe tüm sorumluluğu yüklüyor ne çalışanları suçluyor. Sınırlı deneme, ölçüt ve gerektiğinde doğrudan konuşma koşullarını birlikte tutuyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. İkna edici metin ne yapmaz? → ______
-2. C1’de olgunluk neyle oluşur? → ______
-
-**Cevap:**
-1) Ne abartır ne de konudan kaçar.
-2) Net pozisyon + sınır + karşı argüman dengesiyle.
+```c1-activity
+{
+  "id": "c1-1-3-listening",
+  "kind": "choice",
+  "title": "1.3 · Dinle: kabulün sınırı",
+  "prompt": "Konuşmacı karşı tarafı hangi ölçüde kabul ediyor?",
+  "stimulusDe": "Ich sehe deinen Punkt: Wenn wir alles doppelt eintragen, wird die Übergabe tatsächlich aufwendiger. Daraus würde ich aber noch nicht schließen, dass ein gemeinsames Protokoll grundsätzlich unnötig ist. Entscheidend ist, welche Informationen dort stehen und welche wir weiterhin im direkten Gespräch klären.\nAus meiner Sicht sollten wir zunächst die offenen Aufgaben, die zuständige Person und den nächsten Schritt festhalten. Allgemeine Kommentare können wir weglassen. Sofern diese Angaben zuverlässig gepflegt werden, könnte das auch Rückfragen verringern. Ob es im Alltag wirklich hilft, müssten wir allerdings prüfen.\nIch schlage deshalb keinen sofortigen vollständigen Wechsel vor, sondern einen kleinen Versuch. Wenn danach dieselben Unklarheiten bleiben, sollten wir das Verfahren anpassen. Mehr Einträge sind für sich genommen noch kein besseres Ergebnis. Unser gemeinsames Ziel ist doch, dass die nächste Schicht weiß, was zu tun ist.",
+  "options": [
+    "Er stimmt zu, dass doppelte Einträge aufwendig sind, lehnt aber die pauschale Schlussfolgerung gegen das Protokoll ab.",
+    "Er akzeptiert, dass das Protokoll in jedem Fall unnötig ist.",
+    "Er fordert einen sofortigen vollständigen Wechsel, um jede Rückfrage zu verhindern."
+  ],
+  "correct": 0,
+  "explanation": "*Ich sehe deinen Punkt* belirli bir kaygıyı kabul ediyor. Ardından genel ret sonucunu sınırlıyor ve küçük bir deneme öneriyor.",
+  "listen": true
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
-1. Kesin ifadeyi yumuşat: *Alle Jugendlichen sind abhängig vom Handy.*
-2. “zorunlu olarak değil” Almanca?
-3. Cümleyi tamamla: *Das ist unter bestimmten Umständen ...*
-4. “Bu bir ölçüde doğru” çevir.
-5. Karşı fikir girişi yaz.
-6. Bir C1 cümle yaz: sosyal medya + olumlu ama sınırlı.
+```c1-activity
+{
+  "id": "c1-1-3-writing",
+  "kind": "output",
+  "title": "1.3 · Kesin iddiayı gerekçeli görüşe çevir",
+  "prompt": "“KI ersetzt alle Mitarbeitenden im Hotel” iddiasına 90–130 Almanca kelimeyle cevap ver. Bir olası fayda, bir sınır, karşı tarafın kaygısı ve kendi sonucunu yaz. İstatistik veya gerçek otel politikası uydurma.",
+  "modelDe": "Die Aussage, dass KI alle Mitarbeitenden im Hotel ersetzen werde, erscheint mir zu pauschal. Bei wiederkehrenden Aufgaben kann eine automatisierte Unterstützung sinnvoll sein, etwa wenn Informationen vorbereitet oder einfache Anfragen geordnet werden. Daraus folgt jedoch nicht zwangsläufig, dass persönliche Betreuung überflüssig wird. Gerade bei unklaren Anliegen oder Konflikten müssen Situationen eingeordnet und Entscheidungen verantwortet werden. Die Sorge vor einer Veränderung der Arbeit ist dennoch nachvollziehbar und sollte nicht einfach abgetan werden. Aus meiner Sicht wäre deshalb zunächst zu prüfen, welche konkreten Aufgaben unterstützt werden können und wo direkte Kommunikation erforderlich bleibt. Entscheidend ist nicht, möglichst viele Tätigkeiten zu automatisieren, sondern einen verlässlichen Ablauf zu schaffen.",
+  "rubric": [
+    "Tüm çalışanlar hakkında genelleme yapmak yerine kapsamı daralttım.",
+    "Olası fayda ve sınırı aynı görüşte birleştirdim.",
+    "Karşı tarafın kaygısını küçümsemeden ele aldım.",
+    "Gerekçeli ve açık bir sonuç verdim; veri uydurmadım."
+  ],
+  "minWords": 90
+}
+```
 
-**CEVAP ANAHTARI**
-1) *Viele Jugendliche nutzen ihr Handy sehr intensiv; von Abhängigkeit kann jedoch nicht in jedem Fall gesprochen werden.*
-2) *nicht zwangsläufig*
-3) Örn. *sinnvoll/problematisch/nachvollziehbar.*
-4) *Das stimmt in gewissem Maße.*
-5) *Dem lässt sich entgegenhalten, dass ...*
-6) Örn. *Soziale Medien können den Zugang zu Informationen erleichtern, sofern die Quellen kritisch geprüft werden.*
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-1-3-speaking",
+  "kind": "output",
+  "title": "1.3 · Canlı: itiraz karşısında sakin kal",
+  "prompt": "Gürültü şikâyeti olan misafir, “Ihr macht nie etwas” diyor. Canlı görüşmede kaygıyı özetle, genellemenin peşinden tartışmaya girme, doğrulayabileceğin bir adım öner ve onay iste. Du anlaşılmış durumda. Oda veya tazminat garantisi verme. Alternatif: 120 saniye kayıt veya 70–110 kelimelik cevap.",
+  "modelDe": "Ich verstehe, dass du nach der unruhigen Nacht eine konkrete Lösung erwartest. Es tut mir leid, dass du schlecht schlafen konntest. Damit ich gezielt reagieren kann, möchte ich zuerst klären, woher der Lärm kam und ob er noch anhält. Ich prüfe anschließend, welche Möglichkeit wir heute tatsächlich anbieten können. Einen Zimmerwechsel kann ich dir im Moment noch nicht zusagen; das hängt von der Verfügbarkeit ab. Ich möchte dir aber einen klaren nächsten Schritt nennen und dich auf dem Laufenden halten. Wäre es für dich in Ordnung, wenn ich das jetzt abkläre?",
+  "rubric": [
+    "Kaygıyı kendi kelimelerimle özetledim.",
+    "“nie” genellemesiyle çekişmek yerine konuya yöneldim.",
+    "Kesin olmayan oda/para teklifini garantiye çevirmedim.",
+    "Somut sonraki adım ve açık bir teyit sorusu verdim."
+  ],
+  "minWords": 70,
+  "seconds": 120,
+  "scenarioId": "live-c1-nuance"
+}
+```
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye: “Sosyal medya zararlı mı?” Mutlak cevap verme. Ölçülü konuş.
+🧠 **KARTLAR:** [zorunlu olarak değil] → *nicht zwangsläufig* · [bir ölçüde] → *in gewissem Maße* · [belirli koşullarda] → *unter bestimmten Umständen*
 
-🧠 **KARTLAR:** [bir ölçüde] → *in gewissem Maße* · [zorunlu olarak değil] → *nicht zwangsläufig* · [belirli koşullarda] → *unter bestimmten Umständen*
+🇦🇹 **AVUSTURYA NOTU:** Avusturya standardı, günlük bölgesel dil ve kişisel üslup birbirinden farklıdır. Nüanslı karşı çıkış bir kültür stereotipi değil, farklı ortamlarda kullanılabilecek bir konuşma becerisidir. Karşındakinin konuşma hızına veya aksanına bakarak görüşünü tahmin etme.
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya’daki tartışma kültüründe özellikle üniversite ortamında “ölçülü karşı çıkma” önemlidir: *Ich sehe Ihren Punkt, allerdings ...* kalıbı sert görünmeden fikir ayrılığı yaratır.
-
-🎯 **MİNİ GÖREV:** Bir konuda çok kesin 5 Türkçe iddia yaz, sonra hepsini C1 Almancada ölçülü hale getir.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-1-3-transfer",
+  "kind": "output",
+  "title": "1.3 · Kişisel görüşünü tartışmada savun",
+  "prompt": "“Sollte man Arbeit und Freizeit strikt trennen?” sorusuna 100–140 Almanca kelimeyle cevap ver. Net görüş, örnek, makul karşı görüş ve sınır koy. Yalnızca “belki” diyerek kaçınma; işyerin hakkında özel bilgi verme.",
+  "modelDe": "Aus meiner Sicht ist eine erkennbare Grenze zwischen Arbeit und Freizeit grundsätzlich sinnvoll. Wer nach einer Schicht ständig erreichbar bleibt, kann sich unter Umständen schwerer erholen. Gleichzeitig lassen sich nicht alle Situationen mit einer starren Regel lösen. Bei einer dringenden Rückfrage kann eine kurze Antwort hilfreich sein, sofern daraus keine dauerhafte Erwartung entsteht. Ich kann daher nachvollziehen, dass manche Teams eine begrenzte Erreichbarkeit vereinbaren möchten. Entscheidend wäre für mich, dass diese Absprache klar und verlässlich bleibt. Beispielsweise sollte erkennbar sein, welche Anliegen bis zur nächsten Schicht warten können. Eine gute Trennung bedeutet also nicht zwangsläufig völlige Abschottung, sondern einen bewussten Umgang mit Verantwortung und Erholung.",
+  "rubric": [
+    "Kendi görüşümü açık bir cümleyle belirttim.",
+    "Somut bir örnek verdim.",
+    "Makul karşı görüşü tanıyıp hangi sınırda kabul ettiğimi açıkladım.",
+    "Bağlaçları mantıksal işlevleri için kullandım; her cümleyi uzatmadım."
+  ],
+  "minWords": 100
+}
+```
 
 ---
-## 📝 MODÜL 1 TESTİ (100 puan)
-1. (10) B2 → C1: *Ich finde die Idee gut.* (gerekçe ve sınır ekle)
-2. (10) Aynı ricayı üç kayıtta yaz (samimi / resmî / akademik): yardım istemek.
-3. (10) Kaydı düzelt: Hocaya e-posta: *Hi, ich bin total genervt, weil die Note falsch ist!*
-4. (10) Mutlak ifadeyi yumuşat: *Social Media macht Jugendliche immer einsam.*
-5. (10) *nicht zwangsläufig* ve *in gewissem Maße* ile birer cümle.
-6. (10) *Es ist kaum zu bestreiten, dass …, dennoch …* kalıbıyla bir cümle (konu: akıllı telefonlar).
-7. (10) Bu kelimeleri bir cümlede kullan: *vielschichtig*, *differenziert*.
-8. (20) 100 kelimelik nesnel bir paragraf yaz: „Ist Homeoffice die Zukunft?“ — en az iki yumuşatma ifadesi, bir sınırlama (*sofern / unter bestimmten Umständen*), mutlak kelime yok.
-9. (10) *adressatengerecht* ne demek? Avusturya'da resmî bir e-postada hitap neden önemli? Türkçe açıkla.
+## 📝 MODÜL 1 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Ich halte die Idee grundsätzlich für sinnvoll, sofern sie realistisch umgesetzt werden kann.*
-2) *Kannst du mir kurz helfen?* · *Könnten Sie mir bitte weiterhelfen?* · *Im Folgenden wird um Unterstützung bei … ersucht.* (akademik/resmî metinde kişisiz yapı)
-3) *Sehr geehrte Frau Professorin …, ich möchte darauf hinweisen, dass meine Note möglicherweise nicht korrekt eingetragen wurde. Könnten Sie dies bitte überprüfen?*
-4) *Eine intensive Nutzung sozialer Medien kann bei manchen Jugendlichen das Gefühl der Einsamkeit verstärken.*
-5) *Mehr Geld führt nicht zwangsläufig zu mehr Zufriedenheit.* · *Das stimmt in gewissem Maße.*
-6) *Es ist kaum zu bestreiten, dass Smartphones den Alltag erleichtern; dennoch bergen sie auch Risiken.*
-7) *Das Thema ist vielschichtig und erfordert eine differenzierte Betrachtung.*
-8) Kontrol: *tendenziell / in gewissem Maße / nicht zwangsläufig* gibi ifadeler, en az bir koşul, *immer / nie / alle* yok, net sonuç.
-9) Metnin muhataba (kime yazıldığına) uygun olması. Avusturya'da unvanlı ve doğru hitap (*Sehr geehrte Frau Mag. …*) saygının ve profesyonelliğin ilk işaretidir.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. *adressatengerecht*: muhataba uygun. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-1-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 1 · Nüans kontrolü",
+  "prompt": "Aşağıdaki açıklamaya göre hangi değerlendirme isabetli?",
+  "stimulusDe": "Die Leitung hält ein neues Buchungssystem grundsätzlich für sinnvoll. Eine sofortige Umstellung befürwortet sie jedoch nicht, solange unklar ist, wie offene Vorgänge übertragen werden. Dass sich die Einarbeitung aufwendig gestalten könnte, ist aus ihrer Sicht kein ausreichender Grund, das Vorhaben grundsätzlich abzulehnen. Sie fordert vielmehr einen überschaubaren Versuch mit klaren Zuständigkeiten.",
+  "options": [
+    "Die Leitung lehnt das Vorhaben ab, weil die Einarbeitung sicher scheitern wird.",
+    "Die Leitung unterstützt das Ziel unter Bedingungen und möchte einen begrenzten Versuch.",
+    "Die Leitung fordert die sofortige Umstellung und hält Zuständigkeiten für unwichtig."
+  ],
+  "correct": 1,
+  "explanation": "*grundsätzlich sinnvoll* hedefe destek; *jedoch nicht, solange …* uygulama sınırı; *vielmehr* gerçek öneriyi tanıtır.",
+  "listen": false
+}
+```
+
+```c1-activity
+{
+  "id": "c1-1-test-writing",
+  "kind": "output",
+  "title": "Kapitel 1 · Kuruma düzeltme talebi",
+  "prompt": "Resmî bir eğitim kurumuna 100–140 Almanca kelime yaz. Onay belgesinde kurs tarihi önceki yazışmadan farklı. Farkı belirt, hangisinin geçerli olduğunu sor, gerekirse düzeltilmiş belge iste. Suçlama veya uydurma hak/süre yok. Tutarlı Sie ve kapanış kullan.",
+  "modelDe": "Sehr geehrte Damen und Herren,\n\nvielen Dank für die Zusendung der Kursbestätigung. Beim Vergleich mit unserer bisherigen Korrespondenz ist mir aufgefallen, dass darin ein anderer Beginn angegeben ist. Ich möchte zunächst klären, ob sich der Termin geändert hat oder ob es sich um eine abweichende Angabe in der Bestätigung handelt. Könnten Sie mir bitte mitteilen, welcher Termin aktuell gilt? Falls die bisher vereinbarte Angabe weiterhin zutrifft, wäre ich Ihnen für eine entsprechend korrigierte Bestätigung dankbar. Diese Information benötige ich, um meine weitere Planung darauf abzustimmen. Sollte Ihnen noch eine Angabe von meiner Seite fehlen, teilen Sie mir dies bitte mit.\n\nVielen Dank für Ihre Unterstützung.\nMit freundlichen Grüßen",
+  "rubric": [
+    "Farkı açık ve nesnel tanımladım.",
+    "Geçerli bilgi ile olasılığı ayırdım.",
+    "Alıcının cevaplayabileceği somut sorular sordum.",
+    "Tutarlı resmî üslup ve anlaşılır metin yapısı kullandım."
+  ],
+  "minWords": 100
+}
+```
+
+```c1-activity
+{
+  "id": "c1-1-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 1 · Spontan görüş ve itiraz",
+  "prompt": "Ekipte du kullanılıyor. “Eine neue Software löst unsere Übergabeprobleme” iddiasına 120 saniye veya 90–130 Almanca kelimeyle cevap ver. Faydayı kabul et, otomatik sonuç varsayımını sınırla, örnek ver ve somut bir deneme öner. Sonuna bir teyit sorusu ekle.",
+  "modelDe": "Ich kann nachvollziehen, warum du dir von einer neuen Software eine klarere Übergabe erhoffst. Wenn offene Aufgaben an einer Stelle sichtbar bleiben, kann das die Zusammenarbeit tatsächlich erleichtern. Trotzdem verschwinden Missverständnisse dadurch nicht zwangsläufig. Fehlt zum Beispiel die zuständige Person, müssen wir auch mit einem neuen System weiterhin nachfragen. Aus meiner Sicht sollten wir deshalb zuerst festlegen, welche Informationen jeder Eintrag enthalten soll. Anschließend könnten wir das Verfahren in einem begrenzten Rahmen ausprobieren und prüfen, ob die nächste Schicht ohne zusätzliche Rückfragen handeln kann. Damit bewerten wir nicht nur das Werkzeug, sondern auch unseren Ablauf. Meinst du, dass diese Kriterien deine Erwartungen an die Umstellung abdecken?",
+  "rubric": [
+    "Karşı görüşün makul faydasını kabul ettim.",
+    "Sınırı gerekçe ve örnekle belirttim.",
+    "Önerilen deneme ve değerlendirme ölçütü net.",
+    "Son soruyla karşı tarafın anlayışını kontrol ettim."
+  ],
+  "minWords": 90,
+  "seconds": 120
+}
+```
 
 ---
 
@@ -3480,3 +3738,4 @@ Bu derinleştirilmiş bankayı bitiren öğrenci şunları yapabilmelidir:
 - Sınavda zamanı yönetmek ve cevabı yapılandırmak.
 
 **Son prensip:** C1, “çok Almanca bilmek” değil, Almancayla düşünceyi yönetmektir.
+

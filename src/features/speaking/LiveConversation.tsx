@@ -33,7 +33,7 @@ export function turnsToTranscript(turns: Turn[]): string {
   return turns.map((t) => `${t.who === 'me' ? 'REZEPTIONIST' : 'PARTNER'}: ${t.text.trim()}`).join('\n');
 }
 
-export function LiveConversationSession({ header }: { header: React.ReactNode }) {
+export function LiveConversationSession({ header, scenarioId, onTranscript }: { header: React.ReactNode; scenarioId?: string; onTranscript?: (text: string) => void }) {
   const markActive = useStore((s) => s.markActiveToday);
   const addXp = useStore((s) => s.addXp);
   const [status, setStatus] = useState<AccessStatus | null | undefined>(undefined);
@@ -120,6 +120,12 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
     addXp(10);
   }, [stage, markActive, addXp]);
 
+  useEffect(() => {
+    if (stage === 'done' && turns.some((t) => t.who === 'me')) {
+      onTranscript?.(turns.filter((t) => t.who === 'me').map((t) => t.text.trim()).join('\n'));
+    }
+  }, [stage, turns, onTranscript]);
+
   if (status === undefined) return <div className="px-4 pt-2">{header}</div>;
   if (!liveSupported() || !status || !status.configured || !status.liveConfigured || !status.authorized) {
     return (
@@ -162,7 +168,7 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
           </p>
         )}
         <ul className="space-y-2">
-          {LIVE_SCENARIOS.map((s) => (
+          {LIVE_SCENARIOS.filter((s) => !scenarioId || s.id === scenarioId).map((s) => (
             <li key={s.id}>
               <button type="button" className="block w-full text-left" onClick={() => void start(s)}>
                 <Card className="space-y-1 transition-transform hover:-translate-y-0.5">
@@ -261,3 +267,4 @@ export function LiveConversationSession({ header }: { header: React.ReactNode })
     </div>
   );
 }
+

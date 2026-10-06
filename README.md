@@ -97,3 +97,8 @@ Kısa işletim notu: `docs/CLOUD_SYNC.md`.
 
 
 <!-- vercel-redeploy-trigger -->
+
+
+## C1 aktif eğitim
+
+Kapitel 1: üç ayrıntılı ders, 15 aktif alıştırma ve üç kapanış görevi. Okuma/dinleme soruları, serbest cevap, canlı konuşma ve geliştirilmiş ikinci cevap içerir. [Kapsam, çalışma düzeni ve sonraki Kapitel planı](docs/C1_ACTIVE_COURSE.md).

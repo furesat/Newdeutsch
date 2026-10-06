@@ -1,4 +1,7 @@
 import { useMemo, useState } from 'react';
+import { parseC1Activities } from '@/content/c1activities';
+import { C1Activities } from '@/features/c1/Activities';
+import { C1_COPY } from '@/features/c1/copy';
 import { BackLink } from '@/components/ui/BackLink';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -16,6 +19,7 @@ const tt = (key: MessageKey, vars?: Record<string, string | number>) => translat
 
 export default function C1LessonPage() {
   const { lessonId = '' } = useParams();
+  const profileId = useStore((s) => s.settings.activeProfileId);
   const { modules, loading } = useC1();
   const found = useMemo(() => findC1Lesson(modules, lessonId), [modules, lessonId]);
 
@@ -37,7 +41,7 @@ export default function C1LessonPage() {
     );
   }
 
-  return <C1LessonInner module={found.module} lesson={found.lesson} key={found.lesson.id} />;
+  return <C1LessonInner module={found.module} lesson={found.lesson} key={`${profileId}:${found.lesson.id}`} />;
 }
 
 function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson }) {
@@ -47,7 +51,11 @@ function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson 
 
   const sections = useMemo(() => parseLessonSections(lesson.bodyMd), [lesson.bodyMd]);
   const source = `C1 · M${module.num} · ${lesson.code}`;
-  const [step, setStep] = useState(0);
+  const setStepSaved = useStore((s) => s.setLessonStep);
+  const savedStep = useStore((s) => s.progress.lessonResume?.[lesson.id]?.step ?? 0);
+  const activityProgress = useStore((s) => s.progress.c1Activities);
+  const parsedSections = useMemo(() => sections.map((s) => parseC1Activities(s.md)), [sections]);
+  const [step, setStep] = useState(Math.min(savedStep, Math.max(0, sections.length - 1)));
   const total = sections.length || 1;
   const idxInModule = module.lessons.findIndex((l) => l.id === lesson.id);
   const next = module.lessons[idxInModule + 1];
@@ -55,9 +63,15 @@ function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson 
   const atEnd = step >= total - 1;
   const section = sections[step];
 
+  const parsed = parsedSections[step];
+  const sectionReady = !parsed?.invalid && (!parsed || parsed.activities.every((a) => activityProgress?.[a.id]?.completed));
+  const allReady = parsedSections.every((s) => !s.invalid && s.activities.every((a) => activityProgress?.[a.id]?.completed));
+
   function advance() {
+    if (!sectionReady || (atEnd && !allReady)) return;
     if (!atEnd) {
-      setStep((s) => s + 1);
+      setStep(step + 1);
+      setStepSaved(lesson.id, step + 1);
       window.scrollTo({ top: 0 });
       return;
     }
@@ -94,11 +108,12 @@ function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson 
         {atEnd && <LessonNotes lessonId={lesson.id} />}
       </div>
 
+      {(!sectionReady || (atEnd && !allReady)) && <p role="status" className="px-4 text-sm text-muted">{C1_COPY[getLang()].gate}</p>}
       <div className="sticky bottom-0 z-20 grid grid-cols-[auto_1fr] gap-2 border-t border-border bg-bg/95 px-4 py-3 backdrop-blur safe-bottom">
-        <Button variant="secondary" disabled={step === 0} onClick={() => { setStep((s) => Math.max(0, s - 1)); window.scrollTo({ top: 0 }); }}>
+        <Button variant="secondary" disabled={step === 0} onClick={() => { setStep(Math.max(0, step - 1)); setStepSaved(lesson.id, Math.max(0, step - 1)); window.scrollTo({ top: 0 }); }}>
           <ArrowLeft size={16} /> {tt('c1.prev')}
         </Button>
-        <Button onClick={advance}>
+        <Button disabled={!sectionReady || (atEnd && !allReady)} onClick={advance}>
           {atEnd ? (done ? tt('c1.redo') : tt('c1.finish')) : tt('lesson.continue')} {atEnd ? <Check size={16} /> : <ArrowRight size={16} />}
         </Button>
       </div>
@@ -122,6 +137,7 @@ const ACCENT: Record<string, string> = {
 };
 
 function SectionView({ section, source }: { section: C1Section; source: string }) {
+  const parsed = useMemo(() => parseC1Activities(section.md), [section.md]);
   return (
     <div>
       <div className="mb-3 flex items-center gap-2">
@@ -129,7 +145,10 @@ function SectionView({ section, source }: { section: C1Section; source: string }
         <h2 className="text-lg font-extrabold">{section.title}</h2>
       </div>
 
-      {section.kind === 'goal' ? (
+      {parsed.invalid ? <p role="alert">{C1_COPY[getLang()].invalid}</p> : parsed.activities.length ? <div className="space-y-4">
+        {parsed.prose && <Card><C1Markdown text={parsed.prose} source={source} /></Card>}
+        <C1Activities activities={parsed.activities} />
+      </div> : section.kind === 'goal' ? (
         <Card className={`bg-gradient-to-br ${ACCENT.goal} to-surface`}>
           <C1Markdown text={section.md} source={source} />
         </Card>
@@ -200,3 +219,4 @@ function DoneScreen({ module, lesson, next, onRestart }: { module: C1Module; les
     </div>
   );
 }
+
