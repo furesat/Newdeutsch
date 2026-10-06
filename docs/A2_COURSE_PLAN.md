@@ -29,7 +29,7 @@ Tüm cümleler, diyaloglar, sorular ve Türkçe açıklamalar özgündür. Goeth
 | 10 | Resmi İşler: Banka, Posta, Daire | Behörden & Dienstleistungen | Dolaylı sorular (W- / ob), Konjunktiv II kibarlık (könnten/würden/hätte/wäre), banka + daire + servis | **hazır** |
 | 11 | Doğa, Hava ve Çevre | Natur & Umwelt | als / wenn, bağlaçların 3 grubu (aber · deshalb · weil, sondern/sonst), man sollte / Es ist wichtig, dass …; hava + doğa + çevre | **hazır** |
 | 12 | Yemek, Davet ve Restoran | Essen & Einladungen | würde + mastar (istek/tercih/öneri), Relativsatz Nom/Akk önizleme, davet kabul/ret + sofra | **hazır** |
-| 13 | Genel Tekrar ve A2 Sınav Provası | Wiederholung & Prüfungstraining | karma | plan |
+| 13 | Genel Tekrar ve A2 Sınav Provası | Wiederholung & Prüfungstraining | karma tekrar (Perfekt/Dativ/sıfat · yan cümleler/bağlaçlar · Konjunktiv II/karşılaştırma) + Lesen/Hören/Schreiben/Sprechen stratejileri, 16 soruluk final | **hazır** |
 
 ## Sınav (sonraki faz)
 
