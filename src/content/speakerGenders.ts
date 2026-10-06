@@ -18,7 +18,7 @@ const FEMALE_NAMES = new Set([...FEMALE, 'Sara', 'Elif', 'Mira', 'Maria', 'Julia
 const MALE_NAMES = new Set([...MALE, 'Tom', 'Paul', 'Pablo', 'Martin']);
 const MALE_JOBS = new Set([
   'Koch', 'Student', 'Lehrer', 'Arzt', 'Verkäufer', 'Kellner', 'Ingenieur', 'Krankenpfleger', 'Designer',
-  'Programmierer', 'Mechaniker', 'Fahrer', 'Friseur', 'Polizist', 'Bäcker', 'Creator',
+  'Programmierer', 'Mechaniker', 'Fahrer', 'Friseur', 'Polizist', 'Bäcker', 'Creator', 'Schaffner',
 ]);
 const NOT_FEMININE = new Set(['Martin', 'Kevin', 'Benjamin', 'Berlin', 'Termin', 'Erwin', 'Edwin']);
 

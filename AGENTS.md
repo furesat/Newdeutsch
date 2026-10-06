@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 8 (Reisen & Verkehr)
+
+chg:
+- f: src/content/a2/m08.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md, src/content/speakerGenders.ts
+  a: add
+  n: wohin?/wo? with nach/in/zu/an/auf, zuerst/dann/danach/zum Schluss (verb second), Perfekt sein vs. haben (-ieren/be-/ver- without ge-), ticket counter + missed connection + pension booking + postcard; AT note Vignette / Vorteilscard / KlimaTicket Ö (prices change — check ÖBB/official pages); Schaffner as speaker role; 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
 ## 2026-10-06 — A2 module 7 (Schule & Lernen)
 
 chg:
