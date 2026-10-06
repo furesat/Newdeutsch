@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 11 (Natur & Umwelt)
+
+chg:
+- f: src/content/a2/m11.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: als (single past event) vs. wenn (repeated/now), connector groups (aber/denn/sondern · deshalb/trotzdem/sonst · weil/wenn/als/dass/ob), man sollte / wir müssen / Es ist wichtig, dass …; weather report, hike, park rules, waste sorting + Pfand; AT notes Alpinnotruf 140 / 112 and Einwegpfand since 2025 (sorting rules vary by municipality — check official pages); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
 ## 2026-10-06 — A2 module 10 (Behörden & Dienstleistungen)
 
 chg:
