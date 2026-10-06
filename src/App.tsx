@@ -23,6 +23,7 @@ const LessonPage = lazy(() => import('@/pages/LessonPage'));
 const Review = lazy(() => import('@/pages/Review'));
 const Mistakes = lazy(() => import('@/pages/Mistakes'));
 const Articles = lazy(() => import('@/pages/Articles'));
+const Path = lazy(() => import('@/pages/Path'));
 const Listen = lazy(() => import('@/pages/Listen'));
 const Exam = lazy(() => import('@/pages/Exam'));
 const Dictionary = lazy(() => import('@/pages/Dictionary'));
@@ -151,6 +152,7 @@ export default function App() {
             <Route path="/review" element={<Review />} />
             <Route path="/mistakes" element={<Mistakes />} />
             <Route path="/artikel" element={<Articles />} />
+            <Route path="/path" element={<Path />} />
             <Route path="/unterwegs" element={<Listen />} />
             <Route path="/exam" element={<Exam />} />
             <Route path="/dictionary" element={<Dictionary />} />

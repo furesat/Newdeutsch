@@ -61,6 +61,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: "Artikel-Trainer: der, die, das | DeutschWeg", description: "Lerne die Artikel der Nomen aus deinen Lektionen schnell und dauerhaft mit Lernkarteifächern." },
     en: { title: "Article trainer: der, die, das | DeutschWeg", description: "Learn the articles of the German nouns from your lessons quickly and for good with spaced boxes." },
   },
+  '/path': {
+    noindex: true,
+    tr: { title: "Dein Weg: kişisel Almanca yolun | DeutschWeg", description: "Ülkeni, hedef sınavını ve mesleğini seç; günlük Almanca planın temel, sınav, iş ve yaşam arasında sana göre dağılsın." },
+    de: { title: "Dein Weg: dein persönlicher Deutschweg | DeutschWeg", description: "Wähle Land, Zielprüfung und Beruf – dein Tagesplan verteilt sich passend auf Grundlagen, Prüfung, Beruf und Alltag." },
+    en: { title: "Dein Weg: your personal German path | DeutschWeg", description: "Choose your country, target exam and field – your daily plan is split between core, exam, work and everyday life." },
+  },
   '/unterwegs': {
     noindex: true,
     tr: { title: "Yolda Almanca: eller serbest dinleme | DeutschWeg", description: "Ders kelimelerini ve diyaloglarını yürürken, yolda ya da işte kulaklıkla dinle; Almanca, ara, Türkçe." },

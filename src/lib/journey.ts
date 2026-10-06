@@ -74,6 +74,7 @@ export function normalizeJourney(raw: unknown, profileId: string): JourneyProfil
     primaryGoal,
     secondaryGoals,
     currentLevel: pick(JOURNEY_LEVELS, r.currentLevel, 'A1'),
+    ...(r.levelUnsure === true ? { levelUnsure: true } : {}),
     targetLevel: optPick(JOURNEY_LEVELS.filter((l): l is JourneyTargetLevel => l !== 'A0'), r.targetLevel),
     examProvider: optPick(EXAM_PROVIDERS, r.examProvider),
     examId: optText(r.examId),
@@ -152,4 +153,36 @@ export function railMinutes(weights: RailWeights, total: number): RailWeights {
     if (weights[k] > 0) { out[k] += 1; rest -= 1; }
   }
   return out;
+}
+
+/** Hedef sınavdan hedef seviye; yoksa mevcut seviyenin bir üstü. */
+export function suggestTargetLevel(current: JourneyLevel, examLevel?: JourneyTargetLevel): JourneyTargetLevel {
+  if (examLevel) return examLevel;
+  const order: JourneyTargetLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  const i = JOURNEY_LEVELS.indexOf(current);
+  return order[Math.min(order.length - 1, i)];
+}
+
+/**
+ * Tarihlerden ve amaçtan aşama türetir (kullanıcıya ayrıca sorulmaz).
+ * 180 gün sonrası uzun süreli entegrasyon sayılır — ürün varsayımı (to verify).
+ */
+export function deriveStage(j: JourneyProfile, today = new Date()): JourneyStage {
+  const exam = daysUntil(j.examDate, today);
+  const arrival = daysUntil(j.arrivalDate, today);
+  const work = daysUntil(j.workStartDate, today);
+  if (work !== undefined && work <= 0) return 'employed';
+  if (arrival !== undefined && arrival <= 0) {
+    if (arrival < -180) return 'long-term-integration';
+    return hasWorkFocus(j) ? 'job-search' : 'newly-arrived';
+  }
+  if (exam !== undefined && exam >= 0) return 'pre-exam';
+  if (arrival !== undefined && arrival > 0) return 'post-exam-pre-arrival';
+  if (j.primaryGoal === 'recognition') return 'recognition-in-progress';
+  return 'exploring';
+}
+
+/** Mevcut kurslar yalnız A1 ve C1: B2/C1 → C1 kursu, gerisi A1 (A2/B1 kursları sonraki fazda). */
+export function courseLevelFor(level: JourneyLevel): 'A1' | 'C1' {
+  return level === 'B2' || level === 'C1' ? 'C1' : 'A1';
 }
