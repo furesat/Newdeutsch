@@ -54,7 +54,8 @@ export function moduleWords(module: Module): PracticeWord[] {
       for (const v of b.items as VocabItem[]) {
         const de = v.de?.trim();
         const tr = v.tr?.trim();
-        if (!de || !tr || out.has(de)) continue;
+        // Tek harf (ä, ö, ß…) kelime değil; pratiğe alınmaz.
+        if (!de || !tr || out.has(de) || de.replace(/[^A-Za-zÄÖÜäöüß]/g, '').length < 2) continue;
         out.set(de, { key: `${module.id}:${de}`, moduleId: module.id, de, tr: cleanTr(tr), article: v.article });
       }
     }

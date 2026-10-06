@@ -50,6 +50,10 @@ export const m14: Module = {
             { kind: 'fill', promptMd: '(Dativ zamiri) Schmeckt ___ die Suppe? (du)', blanks: [{ answer: 'dir' }], explanation: 'schmecken + Dativ: du → dir.' },
             { kind: 'fill', promptMd: '(Präteritum) Gestern ___ ich krank. (sein)', blanks: [{ answer: 'war' }], explanation: 'sein geçmişte: ich war.' },
             { kind: 'fill', promptMd: '(Präteritum) Wir ___ keine Zeit. (haben)', blanks: [{ answer: 'hatten' }], explanation: 'haben geçmişte: wir hatten.' },
+            { kind: 'mc', promptMd: '(artikel) Doğru sıra: ___ Tisch, ___ Lampe, ___ Fenster', options: ['der – die – das', 'die – der – das', 'das – die – der'], correctIndex: 0 },
+            { kind: 'mc', promptMd: '(cümle sırası) Hangisi doğru?', options: ['Morgen ich gehe ins Kino.', 'Morgen gehe ich ins Kino.', 'Morgen ich ins Kino gehe.'], correctIndex: 1, explanation: 'Fiil her zaman 2. sırada.' },
+            { kind: 'mc', promptMd: '🎧 Dinle: Randevu ne zaman?', audioText: 'Ich habe am Montag um halb neun einen Termin beim Arzt.', options: ['Pazartesi 8:30', 'Pazartesi 9:30', 'Pazar 8:30'], correctIndex: 0, explanation: 'halb neun = dokuza yarım var = 8:30.' },
+            { kind: 'tf', textDe: 'Ich bin gestern nach Wien gefahren.', statement: 'Die Person fährt morgen nach Wien.', answer: false, explanation: 'gestern … gefahren = dün gitti (Perfekt).' },
           ],
         },
         {
@@ -120,6 +124,31 @@ export const m14: Module = {
           title: 'ÖIF Integrationsprüfung',
           bodyMd:
             'Oturum/vatandaşlık için **ÖIF A1** sınavı, dile ek olarak **Avusturya değerleri ve toplum bilgisi** (Werte- und Orientierungswissen) içerir. ÖIF resmî hazırlık materyalleri ücretsizdir; hedefin oturumsa bu sürüme çalış.',
+        },
+        {
+          type: 'exercise',
+          title: 'Sınav Tarzı Mini Prova',
+          items: [
+            { kind: 'mc', promptMd: '🎧 Dinle: Tren hangi perondan kalkıyor?', audioText: 'Achtung! Der Zug nach Salzburg fährt heute von Gleis sieben ab.', options: ['Gleis 1', 'Gleis 7', 'Gleis 17'], correctIndex: 1 },
+            { kind: 'mc', promptMd: '🎧 Dinle: Muayenehane ne zaman açık?', audioText: 'Die Praxis ist heute bis zwölf Uhr geöffnet. Am Nachmittag ist sie geschlossen.', options: ['Sadece öğleden önce', 'Sadece öğleden sonra', 'Bütün gün'], correctIndex: 0 },
+            { kind: 'mc', promptMd: '🎧 Dinle: Paul nerede bekliyor?', audioText: 'Hallo Anna, hier ist Paul. Ich warte vor dem Kino, nicht im Café. Bis gleich!', options: ['Kafede', 'Sinemanın önünde', 'Evde'], correctIndex: 1 },
+            { kind: 'tf', textDe: 'Öffnungszeiten: Montag bis Freitag 8–18 Uhr, Samstag 9–13 Uhr, Sonntag geschlossen.', statement: 'Das Geschäft ist am Sonntag offen.', answer: false, explanation: 'Sonntag geschlossen = pazar kapalı.' },
+            { kind: 'tf', textDe: 'Der Deutschkurs beginnt am Montag um 18 Uhr in Raum 4.', statement: 'Der Kurs ist am Abend.', answer: true, explanation: '18 Uhr = akşam 6.' },
+            {
+              kind: 'match',
+              promptMd: 'Kalıbı anlamıyla eşleştir.',
+              pairs: [
+                { left: 'Wie viel kostet das?', right: 'Bu ne kadar?' },
+                { left: 'Ich hätte gern einen Kaffee.', right: 'Bir kahve rica ediyorum.' },
+                { left: 'Wo ist der Bahnhof?', right: 'Tren istasyonu nerede?' },
+                { left: 'Können Sie das wiederholen?', right: 'Tekrar edebilir misiniz?' },
+                { left: 'Ich habe einen Termin.', right: 'Randevum var.' },
+              ],
+            },
+            { kind: 'order', promptMd: '„Pencereyi açabilir misiniz?“ — kelimeleri doğru sıraya diz.', words: ['Können', 'Sie', 'das', 'Fenster', 'öffnen?'], answer: 'Können Sie das Fenster öffnen?' },
+            { kind: 'mc', promptMd: 'Formda „Familienstand“ yazıyor. Ne yazarsın?', options: ['ledig / verheiratet', 'Türkei', 'Deutsch'], correctIndex: 0, explanation: 'Familienstand = medeni hâl.' },
+            { kind: 'mc', promptMd: 'Sınavda soruyu anlamadın. Ne dersin?', options: ['Können Sie die Frage bitte wiederholen?', 'Ich bin müde.', 'Das ist teuer.'], correctIndex: 0 },
+          ],
         },
         {
           type: 'task',
