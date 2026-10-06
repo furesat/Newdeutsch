@@ -39,7 +39,8 @@ function ModuleDetailInner({ id }: { id: string }) {
     () => searchParams.get('test') === '1' && !!module && isModuleOpen(progress, { moduleLock }, module.id),
   );
   const [result, setResult] = useState<number | null>(null);
-  const [practice, setPractice] = useState(false);
+  // Ana sayfadaki günlük görev → /module/:id?practice=1 pratiği doğrudan açar.
+  const [practice, setPractice] = useState(() => searchParams.get('practice') === '1');
   const cam = useCamUI();
 
   if (!module) {
@@ -55,7 +56,16 @@ function ModuleDetailInner({ id }: { id: string }) {
   const allLessonsDone = module.lessons.every((l) => progress.completedLessons[l.id]);
   const bestScore = progress.quizScores[module.test.id];
 
-  if (practice) return <SmartPractice moduleId={module.id} onClose={() => setPractice(false)} />;
+  if (practice)
+    return (
+      <SmartPractice
+        moduleId={module.id}
+        onClose={() => {
+          setPractice(false);
+          if (searchParams.has('practice')) setSearchParams({}, { replace: true });
+        }}
+      />
+    );
 
   if (testMode) {
     return (

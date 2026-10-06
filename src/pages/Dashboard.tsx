@@ -16,6 +16,7 @@ import { articleColor, cn } from '@/lib/utils';
 import { useCamUI } from '@/lib/camUI';
 import { NativeHome } from '@/features/native/NativeHome';
 import { MistakesBanner } from '@/features/mistakes/useMistakes';
+import { SmartPracticeBanner } from '@/features/practice/SmartPractice';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export default function Dashboard() {
@@ -159,6 +160,7 @@ export default function Dashboard() {
       )}
 
       <MistakesBanner />
+      <SmartPracticeBanner />
 
       <Link to="/sprechen" className="block">
         <Card className="flex items-center gap-3 bg-gradient-to-br from-teal/10 to-surface transition-transform hover:-translate-y-0.5">

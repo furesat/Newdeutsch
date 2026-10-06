@@ -215,3 +215,42 @@ export function practiceSummary(course: Course, moduleId: string, store: Practic
   }
   return { total: words.length, practiced, weak };
 }
+
+const DAILY_GOAL = 10;
+
+/** Bugün (yerel gün) kaç kelime cevaplandı; günlük hedef 10. */
+export function practicedToday(store: PracticeStore, now = Date.now()): number {
+  const d = new Date(now);
+  const start = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  return Object.values(store).filter((s) => s.at >= start).length;
+}
+
+export function practiceDoneToday(store: PracticeStore, now = Date.now()): boolean {
+  return practicedToday(store, now) >= DAILY_GOAL;
+}
+
+/**
+ * Bugünün pratik modülü: çalışılan modüller içinde en çok zayıf kelimesi olan;
+ * zayıf yoksa en az pratik yapılmış olanı. Çalışılmış modül yoksa ilk kelimeli modül.
+ */
+export function pickPracticeModule(
+  course: Course,
+  studiedIds: string[],
+  store: PracticeStore,
+): { moduleId: string; weak: number } | null {
+  const withWords = (ids: string[]) =>
+    ids.filter((id) => {
+      const m = course.modules.find((x) => x.id === id);
+      return m && moduleWords(m).length >= 4;
+    });
+  const studied = withWords(studiedIds);
+  const pool = studied.length ? studied : withWords(course.modules.map((m) => m.id)).slice(0, 1);
+  if (!pool.length) return null;
+  let best: { moduleId: string; weak: number; ratio: number } | null = null;
+  for (const id of pool) {
+    const s = practiceSummary(course, id, store);
+    const ratio = s.total ? s.practiced / s.total : 1;
+    if (!best || s.weak > best.weak || (s.weak === best.weak && ratio < best.ratio)) best = { moduleId: id, weak: s.weak, ratio };
+  }
+  return best && { moduleId: best.moduleId, weak: best.weak };
+}

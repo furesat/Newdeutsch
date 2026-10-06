@@ -33,6 +33,7 @@ import { formatPct, useT, type MessageKey } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
 import { useDueMistakeCount } from '@/features/mistakes/useMistakes';
+import { useSmartPracticeTask } from '@/features/practice/SmartPractice';
 
 export interface NativeHomeProps {
   dueCount: number; // -1 = yükleniyor
@@ -86,6 +87,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const night = dark && (hour >= 21 || hour < 5);
   const weekAttempts = useLiveQuery(() => getAttemptsSince(startOfDay(6)), [activeProfileId], []);
   const dueMistakes = useDueMistakeCount();
+  const practiceTask = useSmartPracticeTask();
   const week = weekSpeakMinutes(weekAttempts);
 
   const profile = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
@@ -126,6 +128,8 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
     { label: t('home.task.review'), done: !loading && due === 0, to: '/review' },
     // Hata Defteri: yalnızca bugün tekrar bekleyen hata varsa görünür.
     ...(dueMistakes > 0 ? [{ label: t('mist.task', { n: dueMistakes }), done: false, to: '/mistakes' }] : []),
+    // A1 akıllı pratik: en zayıf çalışılmış modül; bugün 10 kelime cevaplanınca tamam.
+    ...(practiceTask ? [practiceTask] : []),
   ];
   const doneCount = tasks.filter((t) => t.done).length;
 
