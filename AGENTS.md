@@ -108,6 +108,19 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — Voice gender follows the speaker + C1 module 11
+
+chg:
+- f: src/content/speakerGenders.ts, src/lib/{azureSpeech,tts}.ts, src/features/lesson/blocks.tsx, src/features/goethe/audio.ts
+  a: fix
+  n: "Ich heiße Gülben" etc. no longer read by a male voice; textGender() from names/Frau/Herr/job forms; audit test over A1/exam/Goethe/C1
+- f: public/c1/modules.md, public/images/vocab/ (71–80)
+  a: edit
+  n: module 11 lessons + test; 80 vocab images wired
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (440)
+
 ## 2026-10-05 — C1 module 10 (Nominalstil, Passiv, Partizip)
 
 chg:
