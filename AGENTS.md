@@ -108,6 +108,13 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A1 vocabulary images 91–100
+
+- Section 1 rows 1–100 complete on `codex/education-images-61-70`, PR #117; next row 101. Max ten final cards per user message; never merge without explicit instruction.
+- Rows 91–100 use a newly generated fictional adult male, explicitly requested by user; Gülben drafts discarded, not uploaded. Generated `kopf.png` was inspected and used as supporting male reference for rows 92–100.
+- Exact common prefix, Leica master, lens/exposure and negative blocks retained. Ten 1024×1024 PNGs in `public/images/vocab/`; full decode and visual inspection passed; local/GitHub blob hashes matched. Existing 1–90 and application/design files preserved through base-tree update.
+- `docs/IMAGE_GENERATION_PROGRESS.json` records full prompts and hashes. Asset-only task; build/lint/tests skipped.
+
 ## 2026-10-05 — PWA: never precache photos
 
 chg:
