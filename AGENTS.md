@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 13 (Wiederholung & Prüfungstraining)
+
+chg:
+- f: src/content/a2/m13.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: mixed review (Perfekt/Dativ/Wo-Wohin/adjective endings · subordinate clauses + connector groups · Konjunktiv II/comparison/Relativsatz) with exam-style Lesen/Hören/Schreiben/Sprechen strategy; own sample texts (e-mail, voicemail, short message 20–30 words, semi-formal mail 30–40 words, plan-together dialogue); exam section structure from the Goethe A2 Modellsatz (format only); AT note Goethe/ÖSD/ÖIF (acceptance/scoring/fees — check official pages); 16-item final
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
 ## 2026-10-06 — A2 module 12 (Essen & Einladungen)
 
 chg:
