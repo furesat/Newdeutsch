@@ -1277,4 +1277,9 @@ export const de: Record<MessageKey, string> = {
   "jr.prompt.body": "Wähle Land, Prüfung und Beruf – dein Tagesplan richtet sich danach.",
   "jr.prompt.later": "Jetzt nicht",
   "jr.stepOf": "Schritt {n} von {t}",
+  "curriculum.a2": "A2",
+  "curriculum.subA2": "A2-Reise · {n} Module fertig, Kurs im Aufbau",
+  "set.a2": "A2 – Aufbau",
+  "set.a2d": "Nach A1; im Aufbau",
+  "dash.pathA2": "A2-Weg",
 };

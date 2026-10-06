@@ -1,0 +1,41 @@
+# A2 Kurs Planı (DeutschWeg A2)
+
+Kaynak/referans: Goethe-Zertifikat A2 Wortliste (~1300 sözcük birimi) ve A2 Modellsatz/Übungssatz — yalnızca **kapsam** için.
+Referans PDF'ler sadece gizli `docs/goethe-sources` dalında durur; main'e, `public/`'e veya uygulamaya kopyalanmaz.
+Tüm cümleler, diyaloglar, sorular ve Türkçe açıklamalar özgündür. Goethe örnek cümleleri ve sınav soruları kullanılmaz.
+
+## Yapı
+
+- Kod: `src/content/a2/` (`COURSE_A2`, modül id'leri `a2-m01` …, ders `a2-m01-l1`, test `a2-m01-test`).
+- Rotalar: mevcut `/module/:id` ve `/lesson/:id` (yeni rota yok). Müfredat → A2 sekmesi, Ayarlar → Kurs seviyesi A2.
+- Her ders: kelime + dil bilgisi (tablo) + diyalog + okuma + karışık alıştırma (fill, mc, match, order, tf, translate, dikte, ≥2 dinleme) + konuşma + görev.
+- Her modül testi ≥10 soru, geçme %60. Kalite koruması: `src/test/a2-course.test.tsx`.
+- Kelimeler sözlüğe `level: 'A2'` ile girer; akıllı pratik ve tekrar kartları otomatik çalışır.
+- Konuşmalarda A1 ile aynı isim havuzu (`src/content/speakerGenders.ts`); otel/iş sahnelerinde misafire du/ihr değil, A2 iş görüşmesi gibi resmi durumlarda **Sie** kullanılabilir (Speaking Lab kuralı yalnız Speaking Lab içeriği için).
+
+## Modüller
+
+| # | Modül (TR) | Almanca | Dil bilgisi odağı | Durum |
+|---|---|---|---|---|
+| 1 | Geçmişimi Anlatıyorum | Von früher erzählen | Perfekt (ayrılabilen/düzensiz), Präteritum sein/haben/Modal, vor/seit/nach | **hazır** |
+| 2 | Aile, İlişkiler ve Kutlamalar | Familie & Feste | Dativ (kime?), iyelik Dativ, Dativ fiilleri (gefallen, schenken) | plan |
+| 3 | Ev, Taşınma ve Komşular | Wohnen & Nachbarn | Wechselpräpositionen (wo?/wohin?), stellen/stehen, legen/liegen | plan |
+| 4 | Alışveriş, Giysi ve Şikâyet | Einkaufen & Reklamation | Sıfat çekimi (der/ein/–), welch-/dies- | plan |
+| 5 | Sağlık, Vücut ve Spor | Gesundheit & Sport | Emir kipi tekrar, sollen, dönüşlü fiiller (sich fühlen) | plan |
+| 6 | İş ve Meslek Hayatı | Arbeit & Beruf | weil / dass / wenn yan cümleleri | plan |
+| 7 | Eğitim ve Dil Öğrenmek | Schule & Lernen | Präteritum modal tekrar, um … zu (giriş), Konnektoren deshalb/trotzdem | plan |
+| 8 | Seyahat, Tatil ve Ulaşım | Reisen & Verkehr | Yön edatları (nach/zu/in/an), zaman sırası, Perfekt seyahat | plan |
+| 9 | Boş Zaman, Medya ve Kültür | Freizeit & Medien | Karşılaştırma (Komparativ/Superlativ), als/wie | plan |
+| 10 | Resmi İşler: Banka, Posta, Daire | Behörden & Dienstleistungen | Dolaylı sorular (ob / wo / wann), kibar rica (könnten Sie …?) | plan |
+| 11 | Doğa, Hava ve Çevre | Natur & Umwelt | Konnektoren, zaman yan cümlesi (wenn/als giriş) | plan |
+| 12 | Yemek, Davet ve Restoran | Essen & Einladungen | Konjunktiv II kibarlık (ich würde / ich hätte gern), Relativsatz önizleme | plan |
+| 13 | Genel Tekrar ve A2 Sınav Provası | Wiederholung & Prüfungstraining | karma | plan |
+
+## Sınav (sonraki faz)
+
+A2 deneme sınavı mevcut Goethe A1 motoru (`src/lib/goetheA1.ts`, `src/features/goethe/`) genişletilerek kurulacak: Lesen / Hören / Schreiben / Sprechen bölümleri, resmi süre ve puanlama yapısı Modellsatz'tan (biçim olarak) alınır; sorular özgün yazılır.
+
+## Notlar
+
+- Onboarding'de seviye A2/B1 seçen kullanıcı şimdilik **A1 kursuyla** başlar (`courseLevelFor`), A2 kursu yarısı tamamlanınca bu kural A2'ye çevrilecek.
+- Avusturya varyantları kültür notlarında verilir (ör. *Ich bin krank gewesen*).

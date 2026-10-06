@@ -246,9 +246,10 @@ export default function Settings() {
           {t('set.levelHint')}
           <b>{t('set.levelB')}</b>{t('set.levelC')}
         </p>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           {([
             { v: 'A1', t: t('set.a1'), d: t('set.a1d') },
+            { v: 'A2', t: t('set.a2'), d: t('set.a2d') },
             { v: 'C1', t: t('set.c1'), d: t('set.c1d') },
           ] as const).map((o) => (
             <button

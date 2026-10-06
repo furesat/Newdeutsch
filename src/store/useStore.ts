@@ -17,7 +17,7 @@ import {
 import { reconcileOnStartup, triggerSync } from '@/lib/sync';
 import { newlyEarned } from '@/lib/gamification';
 import { todayStr, daysBetween } from '@/lib/utils';
-import { COURSE, getDictionary } from '@/content/course';
+import { courseOfModule, getDictionary, TYPED_COURSES } from '@/content/course';
 import { isValidSavedWord, safeVocabularyId } from '@/lib/vocabulary';
 import { bumpToday } from '@/lib/dailyActivity';
 import type { GoetheProgress } from '@/lib/goetheA1';
@@ -269,10 +269,10 @@ export const useStore = create<StoreState>((set, get) => ({
       perfectQuizCount: (progress.perfectQuizCount ?? 0) + (isPerfect ? 1 : 0),
     };
     // Unlock next module if this is a passing module test
-    const mod = COURSE.modules.find((m) => m.test.id === quizId);
+    const mod = TYPED_COURSES.flatMap((c) => c.modules).find((m) => m.test.id === quizId);
     if (mod && score >= mod.test.passScore) {
-      const idx = COURSE.modules.findIndex((m) => m.id === mod.id);
-      const nextMod = COURSE.modules[idx + 1];
+      const modules = courseOfModule(mod.id).modules;
+      const nextMod = modules[modules.findIndex((m) => m.id === mod.id) + 1];
       if (nextMod && !next.unlockedModules.includes(nextMod.id)) {
         next.unlockedModules = [...next.unlockedModules, nextMod.id];
       }

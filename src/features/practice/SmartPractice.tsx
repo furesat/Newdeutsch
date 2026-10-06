@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Brain, RotateCcw, X } from 'lucide-react';
-import { COURSE } from '@/content/course';
+import { courseForLevel, courseOfModule } from '@/content/course';
 import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
 import { ScoreGauge } from '@/components/ui/LineArt';
 import { Button, Card } from '@/components/ui/primitives';
@@ -25,7 +25,7 @@ export function SmartPracticeCard({ moduleId, cam, disabled, onStart }: { module
   const { t } = useT();
   const profileId = useStore((s) => s.settings.activeProfileId);
   const store = useLiveQuery(() => loadPractice(profileId), [profileId]);
-  const sum = useMemo(() => practiceSummary(COURSE, moduleId, store ?? {}), [moduleId, store]);
+  const sum = useMemo(() => practiceSummary(courseOfModule(moduleId), moduleId, store ?? {}), [moduleId, store]);
   if (sum.total < 4) return null;
   const body = (
     <>
@@ -62,7 +62,7 @@ export function SmartPractice({ moduleId, onClose }: { moduleId: string; onClose
   useEffect(() => {
     let alive = true;
     void loadPractice(profileId).then((store) => {
-      if (alive) setRound(buildPracticeRound(COURSE, moduleId, store));
+      if (alive) setRound(buildPracticeRound(courseOfModule(moduleId), moduleId, store));
     });
     return () => {
       alive = false;
@@ -112,7 +112,7 @@ export function SmartPractice({ moduleId, onClose }: { moduleId: string; onClose
             markActive();
             await pending.current;
             const store = await loadPractice(profileId);
-            setWeak(practiceSummary(COURSE, moduleId, store).weak);
+            setWeak(practiceSummary(courseOfModule(moduleId), moduleId, store).weak);
             setScore(s);
           }}
         />
@@ -130,10 +130,11 @@ export function useSmartPracticeTask(): { to: string; label: string; done: boole
   const completedLessons = useStore((s) => s.progress.completedLessons);
   const store = useLiveQuery(() => loadPractice(profileId), [profileId]);
   return useMemo(() => {
-    if (level === 'C1' || !store) return null;
-    const pick = pickPracticeModule(COURSE, studiedModuleIds(COURSE, { unlockedModules, completedLessons }), store);
+    const course = courseForLevel(level);
+    if (!course || !store) return null;
+    const pick = pickPracticeModule(course, studiedModuleIds(course, { unlockedModules, completedLessons }), store);
     if (!pick) return null;
-    const m = COURSE.modules.find((x) => x.id === pick.moduleId)!;
+    const m = course.modules.find((x) => x.id === pick.moduleId)!;
     const title = lang === 'tr' ? m.title : m.titleDe;
     return {
       to: `/module/${m.id}?practice=1`,
