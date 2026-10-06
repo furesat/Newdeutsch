@@ -62,3 +62,14 @@ describe('A2 course', () => {
     expect(round.items.length).toBeGreaterThan(0);
   });
 });
+
+describe('role speakers get a matching voice', () => {
+  it('job roles resolve by form (Verkäufer → m, Verkäuferin / Ärztin → f)', async () => {
+    const { speakerGender } = await import('@/content/speakerGenders');
+    expect(speakerGender('Verkäufer')).toBe('m');
+    expect(speakerGender('Verkäuferin')).toBe('f');
+    expect(speakerGender('Ärztin')).toBe('f');
+    expect(speakerGender('Frau Dr. Huber')).toBe('f');
+    expect(speakerGender('Termin')).toBeUndefined();
+  });
+});
