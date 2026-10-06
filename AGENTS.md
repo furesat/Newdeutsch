@@ -108,6 +108,19 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — C1 content complete (module 14 + module 1 test) + vocab images 81–90
+
+chg:
+- f: public/c1/modules.md, src/test/c1.test.tsx
+  a: edit
+  n: module 14 lessons + course review test; module 1 test rewritten; guard: no generic template left in any lesson/test
+- f: public/images/vocab/ (81–90), src/content/vocabImages.ts
+  a: add
+  n: 90 vocab images wired
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (443)
+
 ## 2026-10-06 — C1 module 13 (Gesellschaft, Kultur & Ethik)
 
 chg:

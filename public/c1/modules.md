@@ -223,21 +223,26 @@ C1’de güçlü görünmek, her şeyi kesin söylemek değildir. Güçlü ifade
 
 ---
 ## 📝 MODÜL 1 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) B2 → C1: *Ich finde die Idee gut.* (gerekçe ve sınır ekle)
+2. (10) Aynı ricayı üç kayıtta yaz (samimi / resmî / akademik): yardım istemek.
+3. (10) Kaydı düzelt: Hocaya e-posta: *Hi, ich bin total genervt, weil die Note falsch ist!*
+4. (10) Mutlak ifadeyi yumuşat: *Social Media macht Jugendliche immer einsam.*
+5. (10) *nicht zwangsläufig* ve *in gewissem Maße* ile birer cümle.
+6. (10) *Es ist kaum zu bestreiten, dass …, dennoch …* kalıbıyla bir cümle (konu: akıllı telefonlar).
+7. (10) Bu kelimeleri bir cümlede kullan: *vielschichtig*, *differenziert*.
+8. (20) 100 kelimelik nesnel bir paragraf yaz: „Ist Homeoffice die Zukunft?“ — en az iki yumuşatma ifadesi, bir sınırlama (*sofern / unter bestimmten Umständen*), mutlak kelime yok.
+9. (10) *adressatengerecht* ne demek? Avusturya'da resmî bir e-postada hitap neden önemli? Türkçe açıkla.
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) *Ich halte die Idee grundsätzlich für sinnvoll, sofern sie realistisch umgesetzt werden kann.*
+2) *Kannst du mir kurz helfen?* · *Könnten Sie mir bitte weiterhelfen?* · *Im Folgenden wird um Unterstützung bei … ersucht.* (akademik/resmî metinde kişisiz yapı)
+3) *Sehr geehrte Frau Professorin …, ich möchte darauf hinweisen, dass meine Note möglicherweise nicht korrekt eingetragen wurde. Könnten Sie dies bitte überprüfen?*
+4) *Eine intensive Nutzung sozialer Medien kann bei manchen Jugendlichen das Gefühl der Einsamkeit verstärken.*
+5) *Mehr Geld führt nicht zwangsläufig zu mehr Zufriedenheit.* · *Das stimmt in gewissem Maße.*
+6) *Es ist kaum zu bestreiten, dass Smartphones den Alltag erleichtern; dennoch bergen sie auch Risiken.*
+7) *Das Thema ist vielschichtig und erfordert eine differenzierte Betrachtung.*
+8) Kontrol: *tendenziell / in gewissem Maße / nicht zwangsläufig* gibi ifadeler, en az bir koşul, *immer / nie / alle* yok, net sonuç.
+9) Metnin muhataba (kime yazıldığına) uygun olması. Avusturya'da unvanlı ve doğru hitap (*Sehr geehrte Frau Mag. …*) saygının ve profesyonelliğin ilk işaretidir.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---
@@ -3193,49 +3198,60 @@ Sınavda önce soru tipi okunur. Okumada anahtar kelimeler işaretlenir; dinleme
 - Yanlış şıkları neden yanlış olduğunu anlamadan geçmek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Unter Zeitdruck muss man strategisch lesen.
+> – Beim Lesen im Probetest bin ich nie fertig geworden. Ich habe jeden Satz übersetzt. = Deneme sınavında okumayı hiç bitiremedim. Her cümleyi çevirdim.
+> – Das ist der klassische Fehler. Lies zuerst die Aufgaben, dann den Text. = Klasik hata bu. Önce soruları, sonra metni oku.
+> – Und wenn ich ein Wort nicht kenne? = Peki bir kelimeyi bilmiyorsam?
+> – Überspringen, solange es nicht in der Frage vorkommt. Achte lieber auf Signalwörter wie „jedoch“ oder „vielmehr“. = Soruda geçmediği sürece atla. Bunun yerine “jedoch” ya da “vielmehr” gibi sinyal kelimelere dikkat et.
+> – Und beim Hören? = Peki dinlemede?
+> – Beim ersten Hören die Hauptaussage, beim zweiten die Details. Und bei Multiple Choice hilft das Ausschlussverfahren. = İlk dinlemede ana fikir, ikincide ayrıntılar. Çoktan seçmelide de eleme yöntemi işe yarar.
 
 📖 **OKUMA METNİ**
-> *Okuma ve Dinleme Simülasyonu ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Sınav tarzı kısa metin + soru (özgün alıştırma):*
+
+> *Homeoffice galt lange als Privileg weniger Branchen. Inzwischen arbeiten deutlich mehr Beschäftigte zumindest teilweise von zu Hause aus. Die Erwartung, dass dadurch automatisch die Zufriedenheit steigt, hat sich jedoch nur bedingt erfüllt. Zwar schätzen viele die gewonnene Zeit; entscheidend dafür, ob Menschen gern in ihrem Job bleiben, ist aber offenbar weniger der Arbeitsort als vielmehr die Qualität der Zusammenarbeit.*
+>
+> *Welche Aussage entspricht dem Text?*
+> *a) Homeoffice macht alle Beschäftigten zufriedener.*
+> *b) Für die Zufriedenheit ist die Zusammenarbeit wichtiger als der Arbeitsort.*
+> *c) Homeoffice ist weiterhin nur in wenigen Branchen möglich.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Doğru cevap hangisi? → ______
+2. Hangi sinyal kelimeler doğru cevabı gösteriyor? → ______
+3. a) ve c) neden yanlış? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) b)
+2) *jedoch* (beklentinin karşılanmadığını gösterir) ve *vielmehr* (asıl belirleyici olanı tanıtır).
+3) a) *nur bedingt erfüllt* ile çelişiyor (*alle* aşırı genelleme); c) *inzwischen deutlich mehr Beschäftigte* ile çelişiyor.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: unter Zeitdruck
-2. Cümleyi Türkçeye çevir: *Unter Zeitdruck muss man strategisch lesen.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Bu sinyal kelimelerin işlevini yaz: *jedoch, vielmehr, folglich, zudem, allerdings*
+2. Yazarın tutumunu belirle: *Die Reform ist zwar gut gemeint, dürfte aber kaum Wirkung zeigen.* (olumlu / eleştirel / tarafsız)
+3. Bir şıkkı eleme gerekçesi yaz: şık *immer* içeriyor, metin *häufig* diyor.
+4. Bilinmeyen kelimeyi bağlamdan tahmin et: *Die Maßnahme stieß auf heftigen Widerstand.* → *Widerstand* = ?
+5. Ana fikir cümlesi yaz (okuma metni için, bir cümle).
+6. Dinleme için not alma kısaltmaları öner (en az üç).
+7. *zwar … aber* cümlesinde vurgu hangi tarafta? Örnekle açıkla.
+8. Kendi sınav stratejini üç adımda yaz (okuma).
 
 **CEVAP ANAHTARI**
-1) zaman baskısı altında
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *jedoch/allerdings* = karşıtlık, *vielmehr* = düzeltme/asıl nokta, *folglich* = sonuç, *zudem* = ekleme.
+2) Eleştirel (*dürfte kaum Wirkung zeigen*).
+3) *Das Wort „immer“ ist zu absolut; im Text steht nur „häufig“.*
+4) direniş, karşı çıkma
+5) *Für die Zufriedenheit im Job ist die Zusammenarbeit offenbar wichtiger als der Arbeitsort.*
+6) Örnek: *↑ (artış), ↓ (azalış), → (sonuç), bzw., z. B., ≠ (karşıt)*
+7) *aber*'den sonraki kısım ağır basar: *Zwar ist es teuer, aber es lohnt sich.* → asıl mesaj: değer.
+8) Örnek: *1. Aufgaben lesen, Schlüsselwörter markieren. 2. Text überfliegen, Signalwörter suchen. 3. Gezielt Details prüfen, Ausschlussverfahren nutzen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Okuma ve Dinleme Simülasyonu neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir arkadaşına okuma ve dinleme sınavında hangi stratejiyi kullanacağını anlat: *Zuerst …, danach …, zum Schluss …*
 
-🧠 **KARTLAR:** [zaman baskısı altında] → *unter Zeitdruck* · [soru tipi] → *Aufgabentyp* · [eleme yöntemi] → *Ausschlussverfahren*
+🧠 **KARTLAR:** [eleme yöntemi] → *das Ausschlussverfahren* · [sinyal kelime] → *das Signalwort* · [aksine / daha ziyade] → *vielmehr*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da Almanca yeterlilik için sık kullanılan sınavlardan biri Avusturya kökenli *ÖSD* (*Österreichisches Sprachdiplom Deutsch*) sınavlarıdır; Goethe sınavları da yaygındır. Hangi sınavın ve seviyenin istendiğini (üniversite, işveren, resmî kurum) mutlaka kurumun kendi sayfasından kontrol et. Sınav bölümlerinin süreleri ve formatı için de resmî model testlere bak.
 
-🎯 **MİNİ GÖREV:** Okuma ve Dinleme Simülasyonu konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Gerçek bir C1 model testinden (ÖSD veya Goethe) bir okuma bölümünü süre tutarak çöz; sonra her yanlış cevap için “Neden yanlış seçtim?” sorusuna bir cümle yaz.
 
 ---
 ## 📗 Lektion 14.2 — Yazma ve Konuşma Simülasyonu
@@ -3257,49 +3273,58 @@ Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber
 - Son kontrolü atlamak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Eine klare Gliederung spart Zeit.
+> – Ich habe Angst vor der mündlichen Prüfung. Soll ich einen Vortrag auswendig lernen? = Sözlü sınavdan korkuyorum. Bir sunumu ezberlesem mi?
+> – Lieber nicht. Wenn die Prüferin nachfragt, verlierst du den Faden. = Pek değil. Sınav görevlisi soru sorarsa ipin ucunu kaçırırsın.
+> – Was dann? = O zaman ne yapayım?
+> – Ein flexibles Gerüst: Einleitung, zwei Argumente mit Beispiel, Gegenargument, Fazit. Die Redemittel dafür lernst du auswendig, nicht den Text. = Esnek bir iskelet: giriş, örnekli iki argüman, karşı argüman, sonuç. Bunun için kalıpları ezberle, metni değil.
+> – Und beim Schreiben? = Peki yazmada?
+> – Zuerst fünf Minuten Gliederung, am Ende Zeit für die Kontrolle: Verbposition, Artikel, Kommas. = Önce beş dakika plan, sonda kontrol için zaman: fiil yeri, artikeller, virgüller.
 
 📖 **OKUMA METNİ**
-> *Yazma ve Konuşma Simülasyonu ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+*Bir görüş yazısı (Stellungnahme) için örnek plan ve giriş:*
+
+> *Thema: „Sollten Universitäten Anwesenheitspflicht einführen?“*
+> *Gliederung: 1. Einleitung (Relevanz) – 2. Pro: Austausch im Seminar – 3. Contra: Berufstätige Studierende – 4. Abwägung – 5. Fazit*
+>
+> *Einleitung: Die Frage, ob Studierende zur Anwesenheit verpflichtet werden sollten, wird an vielen Hochschulen kontrovers diskutiert. Im Folgenden werden zunächst die Argumente für eine Anwesenheitspflicht dargestellt, bevor auf mögliche Nachteile eingegangen wird. Abschließend soll eine begründete Einschätzung gegeben werden.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Planda kaç bölüm var ve sıra mantıklı mı? → ______
+2. Girişte hangi üç işlev var? → ______
+3. Girişte hangi C1 yapıları kullanılmış? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Beş bölüm; giriş → lehine → aleyhine → tartma → sonuç, mantıklı bir sıra.
+2) Konunun önemi (tartışmalı oluşu), metnin yapısının duyurulması, sonuçta bir değerlendirme yapılacağının belirtilmesi.
+3) *Im Folgenden werden … dargestellt* (Passiv), *bevor auf … eingegangen wird* (öznesiz Passiv), *soll … gegeben werden* (modal Passiv).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Gliederung
-2. Cümleyi Türkçeye çevir: *Eine klare Gliederung spart Zeit.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Konu için beş maddelik bir plan yaz: „Sollte es in Städten ein Tempolimit von 30 km/h geben?“
+2. Bir geçiş cümlesi yaz: lehine argümanlardan aleyhine argümanlara.
+3. Bir sonuç cümlesi yaz: *Fazit ziehen*.
+4. Sözlü sınav için açılış cümlesi yaz (konu: sosyal medya ve demokrasi).
+5. Sınav görevlisinin sorusunu anlamadın — kibarca tekrar iste.
+6. Düşünmek için zaman kazandıran iki ifade yaz.
+7. Karşı tarafa katılmadığını kibarca söyle (tartışma bölümü).
+8. Kendi yazı kontrol listeni yaz (en az dört madde).
 
 **CEVAP ANAHTARI**
-1) taslak/plan
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *1. Einleitung – 2. Pro: Sicherheit, weniger Lärm – 3. Contra: längere Fahrzeiten – 4. Abwägung – 5. Fazit*
+2) *Diesen Argumenten stehen jedoch gewichtige Einwände gegenüber.*
+3) *Zusammenfassend lässt sich festhalten, dass die Vorteile überwiegen, sofern …*
+4) *In meinem Beitrag möchte ich auf die Frage eingehen, welchen Einfluss soziale Medien auf die Demokratie haben.*
+5) *Entschuldigung, könnten Sie die Frage bitte noch einmal wiederholen?*
+6) *Das ist eine interessante Frage, darüber muss ich kurz nachdenken.* / *Lassen Sie es mich so formulieren: …*
+7) *Ich verstehe Ihren Standpunkt, sehe das aber etwas anders, weil …*
+8) Örnek: *Verb an zweiter Stelle bzw. am Ende? Artikel und Endungen? Kommas vor Nebensätzen? Wiederholungen vermieden? Fazit vorhanden?*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Yazma ve Konuşma Simülasyonu neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** Süre tut: 1 dakika hazırlık, 3 dakika konuş — „Sollten Universitäten Anwesenheitspflicht einführen?“ İskelet: giriş, iki argüman + örnek, karşı argüman, sonuç. Kaydet ve dinle: duraklamalar nerede?
 
-🧠 **KARTLAR:** [taslak/plan] → *Gliederung* · [geçiş] → *Überleitung* · [sonuç çıkarmak] → *Fazit ziehen*
+🧠 **KARTLAR:** [taslak/plan] → *die Gliederung* · [geçiş] → *die Überleitung* · [sonuç çıkarmak] → *ein Fazit ziehen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Sözlü sınavda Avusturya'ya özgü kelimeler (*Jänner*, *heuer*, *Matura*, *Erdäpfel*) doğru kullanıldığında hata sayılmaz; standart Almancanın Avusturya varyantıdır. Yine de bir metin içinde tutarlı kalmaya çalış.
 
-🎯 **MİNİ GÖREV:** Yazma ve Konuşma Simülasyonu konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** 40 dakikada süre tutarak 200–250 kelimelik bir görüş yazısı yaz („Tempo 30 in Städten?“): 5 dakika plan, 30 dakika yazma, 5 dakika kontrol listesiyle düzeltme.
 
 ---
 ## 📗 Lektion 14.3 — 30 Günlük C1 Drill Sistemi
@@ -3321,67 +3346,77 @@ Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber
 - Her gün konu değiştirip sistem kurmamak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Eine tägliche Routine ist entscheidend.
+> – Ich lerne jeden Tag zwei Stunden, aber ich spreche trotzdem nicht besser. = Her gün iki saat çalışıyorum ama yine de daha iyi konuşmuyorum.
+> – Was machst du in den zwei Stunden? = O iki saatte ne yapıyorsun?
+> – Vor allem Serien schauen und Vokabeln lesen. = Çoğunlukla dizi izliyorum ve kelime okuyorum.
+> – Das ist fast nur Input. Ohne Output bleibt das Wissen passiv. = Bu neredeyse sadece girdi. Üretim olmadan bilgi pasif kalır.
+> – Also weniger Zeit, aber mehr selbst sprechen und schreiben? = Yani daha az zaman ama daha çok kendim konuşup yazayım?
+> – Genau. Und jeden Abend fünf Minuten Fehleranalyse: Welche drei Fehler mache ich immer wieder? = Aynen. Her akşam beş dakika hata analizi: Hangi üç hatayı tekrar tekrar yapıyorum?
 
 📖 **OKUMA METNİ**
-> *30 Günlük C1 Drill Sistemi ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Wer sein Deutsch vom B2- auf das C1-Niveau bringen möchte, braucht weniger zusätzliche Lernzeit als ein klares System. Entscheidend ist, dass jede Woche alle vier Fertigkeiten vorkommen und regelmäßig eigene Texte entstehen, die anschließend korrigiert werden. Ein Fehlerheft hilft dabei, wiederkehrende Probleme sichtbar zu machen. Statt jeden Tag ein neues Thema zu beginnen, ist es sinnvoller, einen Themenbereich eine Woche lang aus verschiedenen Perspektiven zu bearbeiten.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Metne göre en önemli şey ne: daha fazla zaman mı, sistem mi? → ______
+2. Hata defteri neye yarar? → ______
+3. Metin konu seçimi için ne öneriyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Net bir sistem.
+2) Tekrarlayan sorunları görünür kılar.
+3) Her gün yeni konu yerine bir konuyu bir hafta boyunca farklı açılardan çalışmak.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: tägliche Routine
-2. Cümleyi Türkçeye çevir: *Eine tägliche Routine ist entscheidend.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Kendi günlük 60 dakikalık planını yaz (okuma, dinleme, konuşma/yazma, hata analizi).
+2. Ölçülebilir bir hedef yaz: *Bis Ende des Monats möchte ich …*
+3. Son yazdığın bir metinden üç tekrarlayan hata çıkar ve kuralını yaz.
+4. *Input* ve *Output* farkını Almanca bir cümleyle açıkla.
+5. Haftalık tema planı yaz: bir konu, beş gün, beş farklı görev.
+6. Kendine geri bildirim cümlesi yaz: *Mir ist aufgefallen, dass …*
+7. Motivasyon düştüğünde ne yaparsın? İki somut öneri (Almanca).
+8. 30 gün sonunda neyi ölçeceksin? Üç ölçüt.
 
 **CEVAP ANAHTARI**
-1) günlük rutin
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) Örnek: *20 Minuten Lesen, 15 Minuten Hören, 20 Minuten Sprechen oder Schreiben, 5 Minuten Fehleranalyse.*
+2) *Bis Ende des Monats möchte ich drei Stellungnahmen à 250 Wörter schreiben und korrigieren lassen.*
+3) Kontrol: her hata için yanlış → doğru → kural (ör. *weil* → fiil sonda).
+4) *Input bedeutet, Sprache aufzunehmen; Output bedeutet, selbst zu sprechen und zu schreiben.*
+5) Örnek: *Thema Wohnen – Mo: Artikel lesen, Di: Podcast, Mi: Stellungnahme, Do: Diskussion simulieren, Fr: Fehler korrigieren.*
+6) *Mir ist aufgefallen, dass ich Nebensätze oft mit falscher Verbposition bilde.*
+7) *Ich lerne mit einer Partnerin.* / *Ich setze mir kleine Tagesziele.*
+8) Örnek: *Sprechdauer ohne lange Pausen, Fehlerzahl pro Text, Ergebnis einer Probeprüfung.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “30 Günlük C1 Drill Sistemi neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyede kendi 30 günlük planını anlat: hedef, günlük rutin, ölçüt. Bu uygulamada *Hata Defteri* ve *Sprechen* bölümünü planına nasıl katacağını da söyle.
 
-🧠 **KARTLAR:** [günlük rutin] → *tägliche Routine* · [hedefli geri bildirim] → *gezieltes Feedback* · [hata analizi] → *Fehleranalyse*
+🧠 **KARTLAR:** [hata analizi] → *die Fehleranalyse* · [hedefli geri bildirim] → *gezieltes Feedback* · [günlük rutin] → *die tägliche Routine*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da Almanca konuşma pratiği için *Volkshochschule* (VHS) kursları ve birçok şehirde düzenlenen *Sprachcafés* iyi bir fırsattır. Gerçek konuşma ortamı, uygulamadaki çalışmayı tamamlar.
 
-🎯 **MİNİ GÖREV:** 30 Günlük C1 Drill Sistemi konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Önümüzdeki 30 gün için bir tablo hazırla (gün, beceri, görev, süre, hata notu) ve ilk haftayı uygula; hafta sonunda en sık üç hatanı yaz.
 
 ---
 ## 📝 MODÜL 14 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+*Bu test bütün C1 kursunun kısa bir tekrarıdır.*
+1. (10) Kayıt (Modül 1): *Hey, schick mir mal die Unterlagen!* → resmî e-posta cümlesi.
+2. (10) Argüman (Modül 3): *zwar … aber* ile bir görüş cümlesi (konu: dört günlük çalışma haftası).
+3. (10) Bağlaçlar (Modül 8): *aufgrund* ve *infolgedessen* ile birer cümle.
+4. (10) Dolaylı anlatım (Modül 9): *Die Ministerin sagte: „Wir haben die Situation unter Kontrolle.“*
+5. (10) Nominalstil (Modül 10): *Weil die Preise gestiegen sind, kaufen viele Menschen weniger.*
+6. (10) Passiv (Modül 10): *Man muss den Antrag bis Freitag einreichen.*
+7. (10) Resmî dil (Modül 11): Ek süre talep eden tek bir cümle.
+8. (20) 150 kelimelik görüş yazısı: „Sollte KI im Unterricht erlaubt sein?“ — plan, iki argüman, karşı argüman, sonuç; en az bir Konjunktiv II, bir Passiv, bir kaynak ifadesi (*laut / zufolge*).
+9. (10) *ÖSD* nedir? Hangi seviyenin istendiğini nereden kontrol etmelisin?
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) *Könnten Sie mir bitte die Unterlagen zukommen lassen?*
+2) *Eine Vier-Tage-Woche ist zwar nicht in jeder Branche umsetzbar, aber sie kann die Zufriedenheit deutlich erhöhen.*
+3) *Aufgrund der hohen Nachfrage steigen die Preise.* · *Infolgedessen müssen viele Familien sparen.*
+4) *Die Ministerin sagte, man habe die Situation unter Kontrolle.* (*wir haben* = Indikativ → *sie hätten* da mümkün)
+5) *Aufgrund der gestiegenen Preise kaufen viele Menschen weniger.*
+6) *Der Antrag muss bis Freitag eingereicht werden.*
+7) *Hiermit ersuche ich höflich um eine Verlängerung der Frist bis zum 15. März.*
+8) Kontrol: net yapı, *einerseits/andererseits* veya *zwar … aber*, istenen üç yapı doğru, ölçülü sonuç, kontrol listesine göre düzeltilmiş.
+9) *Österreichisches Sprachdiplom Deutsch*, Avusturya kökenli Almanca sınavları; istenen sınav ve seviye her zaman ilgili kurumun (üniversite, işveren, resmî daire) kendi sayfasından kontrol edilmeli.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---

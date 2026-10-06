@@ -82,6 +82,16 @@ const VOCAB_IMAGE_SLUGS: Record<string, string> = {
   fahrrad: 'fahrrad',
   haltestelle: 'haltestelle',
   ecke: 'ecke',
+  ampel: 'ampel',
+  bewerbung: 'bewerbung',
+  bibliothek: 'bibliothek',
+  büro: 'buero',
+  kreuzung: 'kreuzung',
+  prüfung: 'pruefung',
+  seminar: 'seminar',
+  sprachkurs: 'sprachkurs',
+  vorlesung: 'vorlesung',
+  zeugnis: 'zeugnis',
 };
 
 export const VOCAB_IMAGE_KEYS = Object.keys(VOCAB_IMAGE_SLUGS);
