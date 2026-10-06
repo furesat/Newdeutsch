@@ -22,7 +22,7 @@ Tüm cümleler, diyaloglar, sorular ve Türkçe açıklamalar özgündür. Goeth
 | 3 | Ev, Taşınma ve Komşular | Wohnen & Nachbarn | Wechselpräpositionen (wo?/wohin?), stellen/stehen, legen/liegen, ilan kısaltmaları, man darf/muss | **hazır** |
 | 4 | Alışveriş, Giysi ve Şikâyet | Einkaufen & Reklamation | Sıfat çekimi (der/ein/Dativ), welch-/dies-, şikâyet kalıpları | **hazır** |
 | 5 | Sağlık, Vücut ve Spor | Gesundheit & Sport | Emir kipi, sollen / sollte (tavsiye), dönüşlü fiiller, wehtun + Dativ | **hazır** |
-| 6 | İş ve Meslek Hayatı | Arbeit & Beruf | weil / dass / wenn yan cümleleri | plan |
+| 6 | İş ve Meslek Hayatı | Arbeit & Beruf | weil / denn / dass / wenn yan cümleleri, başvuru, iş yerinde haber verme | **hazır** |
 | 7 | Eğitim ve Dil Öğrenmek | Schule & Lernen | Präteritum modal tekrar, um … zu (giriş), Konnektoren deshalb/trotzdem | plan |
 | 8 | Seyahat, Tatil ve Ulaşım | Reisen & Verkehr | Yön edatları (nach/zu/in/an), zaman sırası, Perfekt seyahat | plan |
 | 9 | Boş Zaman, Medya ve Kültür | Freizeit & Medien | Karşılaştırma (Komparativ/Superlativ), als/wie | plan |
@@ -37,5 +37,5 @@ A2 deneme sınavı mevcut Goethe A1 motoru (`src/lib/goetheA1.ts`, `src/features
 
 ## Notlar
 
-- Onboarding'de seviye A2/B1 seçen kullanıcı şimdilik **A1 kursuyla** başlar (`courseLevelFor`), A2 kursu yarısı tamamlanınca bu kural A2'ye çevrilecek.
+- Onboarding'de seviye A2/B1 seçen kullanıcı **A2 kursuyla** başlar (`courseLevelFor`; 6/13 modül hazır olunca açıldı).
 - Avusturya varyantları kültür notlarında verilir (ör. *Ich bin krank gewesen*).

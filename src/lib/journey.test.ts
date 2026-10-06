@@ -93,7 +93,9 @@ describe('journey stage + course level', () => {
     expect(deriveStage(base({ arrivalDate: '2026-09-01', professionTrack: 'it' }), today)).toBe('job-search');
     expect(deriveStage(base({ arrivalDate: '2025-01-01' }), today)).toBe('long-term-integration');
     expect(deriveStage(base({ workStartDate: '2026-10-01' }), today)).toBe('employed');
-    expect(courseLevelFor('B1')).toBe('A1');
+    expect(courseLevelFor('B1')).toBe('A2');
+    expect(courseLevelFor('A2')).toBe('A2');
+    expect(courseLevelFor('A1')).toBe('A1');
     expect(courseLevelFor('B2')).toBe('C1');
     expect(suggestTargetLevel('A0')).toBe('A1');
     expect(suggestTargetLevel('A2')).toBe('B1');

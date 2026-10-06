@@ -108,6 +108,19 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 6 (Arbeit & Beruf) + A2 start level
+
+chg:
+- f: src/content/a2/m06.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: weil/denn (verb last vs. second), dass (Ich glaube/hoffe/weiß, dass …), wenn (verb-verb order), job ad + interview + calling in late/sick; application documents and Krankenstand notes (rules depend on contract — check); 3 lessons + 12-item test
+- f: src/lib/journey.ts (+test)
+  a: edit
+  n: courseLevelFor: onboarding level A2/B1 → A2 course (was A1)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
 ## 2026-10-06 — A2 module 5 (Gesundheit & Sport) + role voices
 
 chg:
