@@ -199,6 +199,8 @@ export const tr = {
   "sp.caption": "Bu turda ilk denemede doğru",
   "sp.weakMsg": "Hâlâ zorlandığın {w} kelime sonraki turlarda daha sık gelecek.",
   "sp.allGood": "Bu modülde zayıf kelime kalmadı. Harika!",
+  "sp.task": "Akıllı pratik: {m}",
+  "sp.taskWeak": "Akıllı pratik: {m} ({n} zayıf kelime)",
   "review.title": "Kelime Tekrarı",
   "review.cards": "{a} / {b} kart",
   "review.none": "Bugün tekrar edilecek kart yok",

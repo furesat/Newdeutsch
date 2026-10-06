@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A1 smart practice in the daily plan
+
+chg:
+- f: src/lib/smartPractice.ts, src/features/practice/SmartPractice.tsx, src/features/native/NativeHome.tsx, src/pages/{Dashboard,ModuleDetail}.tsx
+  a: add
+  n: home task "Akıllı pratik: <weakest studied module>" (done after 10 answers today); /module/:id?practice=1
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (449)
+
 ## 2026-10-06 — A1 smart practice (adaptive, interleaved)
 
 chg:

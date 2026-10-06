@@ -6,7 +6,16 @@ import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
 import { ScoreGauge } from '@/components/ui/LineArt';
 import { Button, Card } from '@/components/ui/primitives';
 import { loadPractice, updatePractice } from '@/lib/db';
-import { buildPracticeRound, practiceSummary, recordPractice, type PracticeRound } from '@/lib/smartPractice';
+import {
+  buildPracticeRound,
+  pickPracticeModule,
+  practiceDoneToday,
+  practiceSummary,
+  recordPractice,
+  type PracticeRound,
+} from '@/lib/smartPractice';
+import { studiedModuleIds } from '@/lib/moduleAccess';
+import { Link } from 'react-router-dom';
 import { useStore } from '@/store/useStore';
 import { useT } from '@/i18n';
 import { cn } from '@/lib/utils';
@@ -109,5 +118,47 @@ export function SmartPractice({ moduleId, onClose }: { moduleId: string; onClose
         />
       ) : null}
     </div>
+  );
+}
+
+/** Günün akıllı pratik görevi (yalnız A1): en zayıf çalışılmış modül, bugün 10 kelime cevaplanınca tamam. */
+export function useSmartPracticeTask(): { to: string; label: string; done: boolean } | null {
+  const { t, lang } = useT();
+  const level = useStore((s) => s.settings.level);
+  const profileId = useStore((s) => s.settings.activeProfileId);
+  const unlockedModules = useStore((s) => s.progress.unlockedModules);
+  const completedLessons = useStore((s) => s.progress.completedLessons);
+  const store = useLiveQuery(() => loadPractice(profileId), [profileId]);
+  return useMemo(() => {
+    if (level === 'C1' || !store) return null;
+    const pick = pickPracticeModule(COURSE, studiedModuleIds(COURSE, { unlockedModules, completedLessons }), store);
+    if (!pick) return null;
+    const m = COURSE.modules.find((x) => x.id === pick.moduleId)!;
+    const title = lang === 'tr' ? m.title : m.titleDe;
+    return {
+      to: `/module/${m.id}?practice=1`,
+      label: pick.weak > 0 ? t('sp.taskWeak', { m: title, n: pick.weak }) : t('sp.task', { m: title }),
+      done: practiceDoneToday(store),
+    };
+  }, [level, store, unlockedModules, completedLessons, lang, t]);
+}
+
+/** Klasik ana sayfa için kart. */
+export function SmartPracticeBanner({ className }: { className?: string }) {
+  const { t } = useT();
+  const task = useSmartPracticeTask();
+  if (!task || task.done) return null;
+  return (
+    <Link to={task.to} className={cn('block', className)}>
+      <Card className="flex items-center gap-3 p-3 transition-transform hover:-translate-y-0.5">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+          <Brain size={20} aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold">{t('sp.title')}</span>
+          <span className="block text-xs text-muted">{task.label}</span>
+        </span>
+      </Card>
+    </Link>
   );
 }

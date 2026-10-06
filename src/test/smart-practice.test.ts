@@ -1,6 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { COURSE } from '@/content/course';
-import { buildPracticeRound, moduleWords, practiceSummary, recordPractice, wordPriority, type PracticeStore } from '@/lib/smartPractice';
+import {
+  buildPracticeRound,
+  moduleWords,
+  pickPracticeModule,
+  practiceDoneToday,
+  practiceSummary,
+  recordPractice,
+  wordPriority,
+  type PracticeStore,
+} from '@/lib/smartPractice';
 
 function seeded(seed: number) {
   return () => {
@@ -63,5 +72,19 @@ describe('akıllı pratik', () => {
     store = recordPractice(store, [key], true, 6);
     expect(store[key]).toEqual({ seen: 2, wrong: 1, at: 6 });
     expect(practiceSummary(COURSE, 'm08', store)).toMatchObject({ practiced: 1, weak: 1 });
+  });
+
+  it('daily task picks the studied module with most weak words, done after 10 answers today', () => {
+    expect(pickPracticeModule(COURSE, [], {})?.moduleId).toBe('m00');
+    const m3 = moduleWords(COURSE.modules.find((m) => m.id === 'm03')!);
+    const store: PracticeStore = {};
+    store[m3[0].key] = { seen: 3, wrong: 2, at: 0 };
+    expect(pickPracticeModule(COURSE, ['m00', 'm01', 'm03'], store)).toEqual({ moduleId: 'm03', weak: 1 });
+    const now = new Date(2026, 9, 6, 12).getTime();
+    const today: PracticeStore = {};
+    m3.slice(0, 9).forEach((w) => (today[w.key] = { seen: 1, wrong: 0, at: now - 1000 }));
+    expect(practiceDoneToday(today, now)).toBe(false);
+    today[m3[9].key] = { seen: 1, wrong: 0, at: now };
+    expect(practiceDoneToday(today, now)).toBe(true);
   });
 });

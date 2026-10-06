@@ -193,6 +193,8 @@ export const de: Record<MessageKey, string> = {
   "sp.caption": "In dieser Runde beim ersten Versuch richtig",
   "sp.weakMsg": "{w} Wörter, die dir noch schwerfallen, kommen in den nächsten Runden öfter.",
   "sp.allGood": "In diesem Modul sind keine schwachen Wörter mehr übrig. Super!",
+  "sp.task": "Smartes Üben: {m}",
+  "sp.taskWeak": "Smartes Üben: {m} ({n} schwache Wörter)",
   "review.title": "Wörter wiederholen",
   "review.cards": "{a} / {b} Karten",
   "review.none": "Heute keine Karten fällig",
