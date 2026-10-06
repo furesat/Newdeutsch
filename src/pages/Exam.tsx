@@ -5,6 +5,7 @@ const tx = (key: MessageKey, vars?: Record<string, string | number>) => translat
 import { Link, useSearchParams } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { GOETHE_COPY } from '@/features/goethe/copy';
+import { GOETHE_A2_COPY } from '@/features/goethe/copyA2';
 import { motion } from 'framer-motion';
 import { Volume2, Mic, X, ArrowRight, Check } from 'lucide-react';
 import { EXAM, type ExamSection, type ExamItem } from '@/content/exam';
@@ -32,14 +33,18 @@ interface Step {
 }
 
 const GoetheA1 = lazy(() => import('@/features/goethe/GoetheA1'));
+const GoetheA2 = lazy(() => import('@/features/goethe/GoetheA2'));
 
 export default function Exam() {
   const [params] = useSearchParams();
   const profileId = useStore((s) => s.settings.activeProfileId);
   const { lang } = useT();
-  return params.get('mode') === 'goethe-a1'
-    ? <Suspense fallback={<p role="status" className="p-5">{GOETHE_COPY[lang].loading}</p>}><GoetheA1 key={profileId} profileId={profileId} /></Suspense>
-    : <ClassicExam />;
+  const mode = params.get('mode');
+  if (mode === 'goethe-a1')
+    return <Suspense fallback={<p role="status" className="p-5">{GOETHE_COPY[lang].loading}</p>}><GoetheA1 key={profileId} profileId={profileId} /></Suspense>;
+  if (mode === 'goethe-a2')
+    return <Suspense fallback={<p role="status" className="p-5">{GOETHE_A2_COPY[lang].loading}</p>}><GoetheA2 key={profileId} profileId={profileId} /></Suspense>;
+  return <ClassicExam />;
 }
 
 function ClassicExam() {
@@ -89,6 +94,12 @@ function ClassicExam() {
           <h2 className="mt-1 text-xl font-extrabold">Goethe-Zertifikat A1</h2>
           <p className="mt-2 text-sm text-muted">{GOETHE_COPY[lang].entry}</p>
           <span className="mt-3 inline-flex items-center gap-2 font-bold text-primary">{GOETHE_COPY[lang].open} <ArrowRight size={18} /></span>
+        </Link>
+        <Link to="/exam?mode=goethe-a2" className="mb-5 block rounded-2xl border border-teal/40 bg-teal/10 p-5">
+          <p className="text-xs font-bold uppercase tracking-wider text-teal">{GOETHE_A2_COPY[lang].badge}</p>
+          <h2 className="mt-1 text-xl font-extrabold">Goethe-Zertifikat A2</h2>
+          <p className="mt-2 text-sm text-muted">{GOETHE_A2_COPY[lang].entry}</p>
+          <span className="mt-3 inline-flex items-center gap-2 font-bold text-teal">{GOETHE_A2_COPY[lang].open} <ArrowRight size={18} /></span>
         </Link>
         <Card className="mb-4 space-y-1 bg-gradient-to-br from-info/10 to-surface">
           <p className="text-sm">
