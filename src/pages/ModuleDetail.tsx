@@ -7,6 +7,7 @@ import { ChevronLeft, Lock, Check, Play, ClipboardCheck, X, RotateCcw, Target, C
 import { getModule, moduleProgressPct, nextModuleOf } from '@/content/course';
 import type { Module } from '@/types/content';
 import { useCamUI } from '@/lib/camUI';
+import { isModuleOpen } from '@/lib/moduleAccess';
 import { PORTRAIT_FOCUS, isPortrait, moduleHero } from '@/lib/scenes';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { ProgressTrail, ScoreGauge } from '@/components/ui/LineArt';
@@ -28,12 +29,13 @@ function ModuleDetailInner({ id }: { id: string }) {
   const goBack = useGoBack();
   const module = getModule(id);
   const progress = useStore((s) => s.progress);
+  const moduleLock = useStore((s) => s.settings.moduleLock);
   const recordQuiz = useStore((s) => s.recordQuiz);
   const { t, lang } = useT();
   const markActive = useStore((s) => s.markActiveToday);
   // Ders bitiş ekranındaki "Modül testine geç" → /module/:id?test=1 testi doğrudan açar.
   const [testMode, setTestMode] = useState(
-    () => searchParams.get('test') === '1' && !!module && progress.unlockedModules.includes(module.id),
+    () => searchParams.get('test') === '1' && !!module && isModuleOpen(progress, { moduleLock }, module.id),
   );
   const [result, setResult] = useState<number | null>(null);
   const cam = useCamUI();
@@ -46,7 +48,7 @@ function ModuleDetailInner({ id }: { id: string }) {
     );
   }
 
-  const unlocked = progress.unlockedModules.includes(module.id);
+  const unlocked = isModuleOpen(progress, { moduleLock }, module.id);
   const pct = moduleProgressPct(module, progress.completedLessons);
   const allLessonsDone = module.lessons.every((l) => progress.completedLessons[l.id]);
   const bestScore = progress.quizScores[module.test.id];

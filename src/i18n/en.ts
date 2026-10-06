@@ -333,6 +333,8 @@ export const en: Record<MessageKey, string> = {
   "set.atD": "Otherwise falls back to a German voice",
   "set.voices": "Different voices",
   "set.voicesD": "Words and sentences are read by different female and male voices; in dialogues each person has their own voice",
+  "set.moduleLock": "Module lock",
+  "set.moduleLockD": "When on, modules open one by one after you pass the test. When off, you can open any module.",
   "set.rate": "Speech rate",
   "set.try": "Try the voice",
   "set.noTts": "Not supported on this device",

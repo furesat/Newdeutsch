@@ -1,3 +1,4 @@
+import { isModuleOpen } from '@/lib/moduleAccess';
 import { Link } from 'react-router-dom';
 import { Lock, Check, ArrowRight } from 'lucide-react';
 import { COURSE, moduleProgressPct } from '@/content/course';
@@ -59,6 +60,7 @@ export default function Curriculum() {
 
 function A1List() {
   const progress = useStore((s) => s.progress);
+  const moduleLock = useStore((s) => s.settings.moduleLock);
   const cam = useCamUI();
   const { t, lang } = useT();
   return (
@@ -66,7 +68,7 @@ function A1List() {
       <div className={cn('absolute bottom-6 top-6 w-0.5 bg-border', cam ? 'left-[2.84rem]' : 'left-[2.65rem]')} aria-hidden />
       <ul className="space-y-3">
         {COURSE.modules.map((m) => {
-          const unlocked = progress.unlockedModules.includes(m.id);
+          const unlocked = isModuleOpen(progress, { moduleLock }, m.id);
           const pct = moduleProgressPct(m, progress.completedLessons);
           const passed = (progress.quizScores[m.test.id] ?? 0) >= m.test.passScore;
           const complete = pct === 100 && passed;

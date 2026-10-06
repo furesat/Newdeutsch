@@ -284,6 +284,9 @@ export default function Settings() {
             ))}
           </select>
         </Row>
+        <Row label={t('set.moduleLock')} desc={t('set.moduleLockD')}>
+          <Toggle label={t('set.moduleLock')} on={settings.moduleLock === true} onChange={(v) => setSettings({ moduleLock: v })} />
+        </Row>
       </Card>
 
       {native && (

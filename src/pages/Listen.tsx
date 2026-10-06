@@ -1,5 +1,6 @@
 // Yolda Almanca: ders kelimeleri/diyalogları eller serbest çalınır (Almanca → ara → Türkçe → Almanca).
 // Ses /api/tts (Azure) ile, olmazsa cihaz sesiyle; kilit ekranı/kulaklık tuşları Media Session ile.
+import { moduleLockOn, studiedModuleIds } from '@/lib/moduleAccess';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Headphones, Pause, Play, SkipBack, SkipForward, Square } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
@@ -25,9 +26,18 @@ const RATES = [0.85, 1] as const;
 
 export default function Listen() {
   const { t, lang } = useT();
-  const unlocked = useStore((s) => s.progress.unlockedModules);
+  const unlockedModules = useStore((s) => s.progress.unlockedModules);
+  const lock = useStore((s) => moduleLockOn(s.settings));
+  // Kilit kapalıysa her modül dinlenebilir.
+  const unlocked = useMemo(() => (lock ? unlockedModules : COURSE.modules.map((m) => m.id)), [lock, unlockedModules]);
   const modules = useMemo(() => listenableModules(COURSE, unlocked), [unlocked]);
-  const [moduleId, setModuleId] = useState(() => modules[modules.length - 1]?.id ?? '');
+  const completedLessons = useStore((s) => s.progress.completedLessons);
+  // Varsayılan: en son çalışılan modül (kilitsizken listede tüm modüller olsa da).
+  const [moduleId, setModuleId] = useState(() => {
+    const studied = studiedModuleIds(COURSE, { unlockedModules, completedLessons });
+    const pick = [...modules].reverse().find((m) => studied.includes(m.id)) ?? modules[0];
+    return pick?.id ?? '';
+  });
   const [opts, setOpts] = useState<ListenOptions>({ vocab: true, dialogues: true, order: 'de-tr' });
   const [rate, setRate] = useState<(typeof RATES)[number]>(0.85);
   const [playing, setPlaying] = useState<ListenItem[] | null>(null);

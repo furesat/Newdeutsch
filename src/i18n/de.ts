@@ -333,6 +333,8 @@ export const de: Record<MessageKey, string> = {
   "set.atD": "Sonst automatisch deutsche Stimme",
   "set.voices": "Verschiedene Stimmen",
   "set.voicesD": "Wörter und Sätze lesen verschiedene Frauen- und Männerstimmen; im Dialog hat jede Person ihre eigene Stimme",
+  "set.moduleLock": "Modulsperre",
+  "set.moduleLockD": "Wenn an, öffnen sich die Module der Reihe nach nach dem bestandenen Test. Wenn aus, kannst du jedes Modul öffnen.",
   "set.rate": "Sprechtempo",
   "set.try": "Stimme testen",
   "set.noTts": "Auf diesem Gerät nicht unterstützt",
