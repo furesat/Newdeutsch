@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 4 (Einkaufen & Reklamation)
+
+chg:
+- f: src/content/a2/m04.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: adjective endings after der/ein/Dativ, shop/payment/opening hours, complaint + exchange phrases, complaint e-mail; returns note (defect rights vs store goodwill, EU 14-day online withdrawal — check seller terms); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (470)
+
 ## 2026-10-06 — A2 module 3 (Wohnen & Nachbarn)
 
 chg:
