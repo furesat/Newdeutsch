@@ -36,6 +36,26 @@ export const m10: Module = {
           ],
         },
         {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'der Arbeitsplatz', tr: 'iş yeri', pron: 'arbayts-plats', article: 'der', plural: 'die Arbeitsplätze' },
+            { de: 'die Stelle', tr: 'iş, pozisyon; yer', pron: 'ştele', article: 'die', plural: 'die Stellen' },
+            { de: 'das Praktikum', tr: 'staj', pron: 'praktikum', article: 'das', plural: 'die Praktika' },
+            { de: 'das Gespräch', tr: 'görüşme, konuşma', pron: 'geşpreeh', article: 'das', plural: 'die Gespräche' },
+            { de: 'die Gruppe', tr: 'grup', pron: 'grupe', article: 'die', plural: 'die Gruppen' },
+            { de: 'der Beamte', tr: 'memur; die Beamtin (kadın)', pron: 'be-amte', article: 'der', plural: 'die Beamten' },
+            { de: 'drucken', tr: 'yazdırmak (yazıcıdan)', pron: 'drukın' },
+            { de: 'der Drucker', tr: 'yazıcı', pron: 'drukır', article: 'der', plural: 'die Drucker' },
+            { de: 'der Kugelschreiber', tr: 'tükenmez kalem', pron: 'kuugıl-şraybır', article: 'der', plural: 'die Kugelschreiber' },
+            { de: 'der Bleistift', tr: 'kurşun kalem', pron: 'blay-ştift', article: 'der', plural: 'die Bleistifte' },
+            { de: 'fehlen', tr: 'eksik olmak; (işe/derse) gelmemek', pron: 'feelın' },
+            { de: 'der Fehler', tr: 'hata', pron: 'feelır', article: 'der', plural: 'die Fehler' },
+            { de: 'das Thema', tr: 'konu', pron: 'teema', article: 'das', plural: 'die Themen' },
+            { de: 'wichtig', tr: 'önemli', pron: 'vihtih' },
+          ],
+        },
+        {
           type: 'grammar',
           title: '🟦 Şimdiki zaman + "müssen/können"',
           explanationMd:
@@ -139,6 +159,30 @@ export const m10: Module = {
           ],
         },
         {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'der Schüler', tr: 'öğrenci (okul); die Schülerin (kadın)', pron: 'şüülır', article: 'der', plural: 'die Schüler' },
+            { de: 'die Klasse', tr: 'sınıf', pron: 'klase', article: 'die', plural: 'die Klassen' },
+            { de: 'der Unterricht', tr: 'ders (okulda)', pron: 'untır-riht', article: 'der' },
+            { de: 'der Kurs', tr: 'kurs', pron: 'kurs', article: 'der', plural: 'die Kurse' },
+            { de: 'der Kindergarten', tr: 'anaokulu', pron: 'kindır-gartın', article: 'der', plural: 'die Kindergärten' },
+            { de: 'die Hausaufgabe', tr: 'ev ödevi', pron: 'haus-aufgaabe', article: 'die', plural: 'die Hausaufgaben' },
+            { de: 'die Aufgabe', tr: 'görev; alıştırma', pron: 'auf-gaabe', article: 'die', plural: 'die Aufgaben' },
+            { de: 'das Beispiel', tr: 'örnek', pron: 'bay-şpiil', article: 'das', plural: 'die Beispiele' },
+            { de: 'die Lösung', tr: 'çözüm; cevap anahtarı', pron: 'löözung', article: 'die', plural: 'die Lösungen' },
+            { de: 'richtig', tr: 'doğru', pron: 'rihtih' },
+            { de: 'falsch', tr: 'yanlış', pron: 'falş' },
+            { de: 'die Aussage', tr: 'ifade, önerme', pron: 'aus-zaage', article: 'die', plural: 'die Aussagen' },
+            { de: 'der Test', tr: 'test', pron: 'test', article: 'der', plural: 'die Tests' },
+            { de: 'das Ergebnis', tr: 'sonuç', pron: 'er-geepnis', article: 'das', plural: 'die Ergebnisse' },
+            { de: 'der Teil', tr: 'bölüm, parça', pron: 'tayl', article: 'der', plural: 'die Teile' },
+            { de: 'einfach', tr: 'kolay, basit', pron: 'aynfah' },
+            { de: 'leicht', tr: 'kolay; hafif', pron: 'layht' },
+            { de: 'schwer', tr: 'zor; ağır', pron: 'şveer' },
+          ],
+        },
+        {
           type: 'grammar',
           title: '🟦 "studieren" vs "lernen" + möchten',
           explanationMd:
@@ -237,6 +281,13 @@ export const m10: Module = {
             { de: 'das Niveau', tr: 'seviye', pron: 'nivo', article: 'das' },
             { de: 'bestehen', tr: 'sınavı geçmek', pron: 'beşteen' },
             { de: 'sich bewerben', tr: 'başvurmak', pron: 'zih beverbın' },
+          ],
+        },
+        {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'werden', tr: 'olmak (Ich möchte Ärztin werden.)', pron: 'veerdın' },
           ],
         },
         {

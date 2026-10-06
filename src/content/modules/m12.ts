@@ -31,6 +31,15 @@ export const m12: Module = {
           ],
         },
         {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'regnen', tr: 'yağmur yağmak', pron: 'reegnın' },
+            { de: 'scheinen', tr: 'parlamak (güneş)', pron: 'şaynın' },
+            { de: 'der Grad', tr: 'derece (sıcaklık)', pron: 'graat', article: 'der' },
+          ],
+        },
+        {
           type: 'grammar',
           title: '🟦 Hava kalıpları',
           explanationMd:

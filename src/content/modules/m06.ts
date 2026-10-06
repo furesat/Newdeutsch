@@ -32,6 +32,21 @@ export const m06: Module = {
           ],
         },
         {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'das Angebot', tr: 'indirim, kampanya; teklif', pron: 'an-gebot', article: 'das', plural: 'die Angebote' },
+            { de: 'günstig', tr: 'uygun (fiyat)', pron: 'günstih' },
+            { de: 'verkaufen', tr: 'satmak', pron: 'fer-kaufın' },
+            { de: 'der Laden', tr: 'dükkân', pron: 'laadın', article: 'der', plural: 'die Läden' },
+            { de: 'die Bäckerei', tr: 'fırın (ekmekçi)', pron: 'bekeray', article: 'die', plural: 'die Bäckereien' },
+            { de: 'der Kiosk', tr: 'büfe', pron: 'kiyosk', article: 'der', plural: 'die Kioske' },
+            { de: 'der Kunde', tr: 'müşteri; die Kundin (kadın)', pron: 'kunde', article: 'der', plural: 'die Kunden' },
+            { de: 'mehr', tr: 'daha fazla', pron: 'meer' },
+            { de: 'circa (ca.)', tr: 'yaklaşık', pron: 'tsirka' },
+          ],
+        },
+        {
           type: 'grammar',
           title: '🟦 Fiyat sorma ve söyleme',
           explanationMd:
@@ -133,6 +148,19 @@ export const m06: Module = {
             { de: 'die Kasse', tr: 'kasa', pron: 'kase', article: 'die' },
             { de: 'die Tüte / das Sackerl', tr: 'poşet (🇦🇹 Sackerl)', pron: 'tüte / zakerl' },
             { de: 'brauchen', tr: 'ihtiyaç duymak', pron: 'brauhın' },
+          ],
+        },
+        {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'das Geld', tr: 'para', pron: 'gelt', article: 'das' },
+            { de: 'das Konto', tr: 'banka hesabı', pron: 'konto', article: 'das', plural: 'die Konten' },
+            { de: 'überweisen', tr: 'havale yapmak', pron: 'über-vayzın' },
+            { de: 'der Schalter', tr: 'gişe', pron: 'şaltır', article: 'der', plural: 'die Schalter' },
+            { de: 'der Automat', tr: 'otomat (bilet/para)', pron: 'automaat', article: 'der', plural: 'die Automaten' },
+            { de: 'automatisch', tr: 'otomatik', pron: 'automaatiş' },
+            { de: 'drücken', tr: 'basmak, bastırmak', pron: 'drükın' },
           ],
         },
         {
@@ -239,6 +267,16 @@ export const m06: Module = {
             { de: 'grau', tr: 'gri', pron: 'grau' },
             { de: 'braun', tr: 'kahverengi', pron: 'braun' },
             { de: 'orange', tr: 'turuncu', pron: 'oranj' },
+          ],
+        },
+        {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'die Kleidung', tr: 'giysiler, kıyafet', pron: 'klaydung', article: 'die' },
+            { de: 'der Schuh', tr: 'ayakkabı', pron: 'şuu', article: 'der', plural: 'die Schuhe' },
+            { de: 'die Tasche', tr: 'çanta', pron: 'taşe', article: 'die', plural: 'die Taschen' },
+            { de: 'gefallen', tr: 'hoşuna gitmek (Das gefällt mir.)', pron: 'gefalın' },
           ],
         },
         {

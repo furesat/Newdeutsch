@@ -139,6 +139,15 @@ export const m11: Module = {
           ],
         },
         {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'die Hilfe', tr: 'yardım (Hilfe!)', pron: 'hilfe', article: 'die' },
+            { de: 'besser', tr: 'daha iyi', pron: 'besır' },
+            { de: 'schlecht', tr: 'kötü', pron: 'şleht' },
+          ],
+        },
+        {
           type: 'grammar',
           title: '🟦 İki ağrı kalıbı',
           explanationMd:

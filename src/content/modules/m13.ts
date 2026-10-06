@@ -31,6 +31,20 @@ export const m13: Module = {
           ],
         },
         {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'übernachten', tr: 'gecelemek, konaklamak', pron: 'über-nahtın' },
+            { de: 'das Einzelzimmer', tr: 'tek kişilik oda', pron: 'ayntsıl-tsimır', article: 'das', plural: 'die Einzelzimmer' },
+            { de: 'das Doppelzimmer', tr: 'çift kişilik oda', pron: 'dopıl-tsimır', article: 'das', plural: 'die Doppelzimmer' },
+            { de: 'die Halbpension', tr: 'yarım pansiyon', pron: 'halp-pansyoon', article: 'die' },
+            { de: 'die Rezeption', tr: 'resepsiyon', pron: 'retseptsyoon', article: 'die', plural: 'die Rezeptionen' },
+            { de: 'der Reiseführer', tr: 'tur rehberi; rehber kitap', pron: 'rayze-füürır', article: 'der', plural: 'die Reiseführer' },
+            { de: 'der Zoll', tr: 'gümrük', pron: 'tsol', article: 'der' },
+            { de: 'der Blick', tr: 'manzara; bakış', pron: 'blik', article: 'der', plural: 'die Blicke' },
+          ],
+        },
+        {
           type: 'grammar',
           title: '🟦 Perfekt (geçmiş) "haben" ile',
           explanationMd:

@@ -16,6 +16,29 @@ export const m14: Module = {
       estMinutes: 12,
       blocks: [
         {
+          type: 'vocab',
+          title: 'A1 sınav kelimeleri',
+          items: [
+            { de: 'aber', tr: 'ama', pron: 'aabır' },
+            { de: 'also', tr: 'yani; o hâlde', pron: 'alzo' },
+            { de: 'auch', tr: 'de, da; ayrıca', pron: 'auh' },
+            { de: 'dann', tr: 'sonra; o zaman', pron: 'dan' },
+            { de: 'denn', tr: 'çünkü', pron: 'den' },
+            { de: 'hier', tr: 'burada', pron: 'hiir' },
+            { de: 'dort', tr: 'orada', pron: 'dort' },
+            { de: 'nur', tr: 'sadece', pron: 'nuur' },
+            { de: 'sehr', tr: 'çok', pron: 'zeer' },
+            { de: 'seit', tr: '-den beri', pron: 'zayt' },
+            { de: 'ab', tr: '-den itibaren (ab Montag)', pron: 'ap' },
+            { de: 'für', tr: 'için', pron: 'für' },
+            { de: 'von', tr: '-den; -in (sahiplik)', pron: 'fon' },
+            { de: 'bei', tr: 'yanında, -de (bei mir)', pron: 'bay' },
+            { de: 'ohne', tr: '-sız, -meden', pron: 'oone' },
+            { de: 'nichts', tr: 'hiçbir şey', pron: 'nihts' },
+            { de: 'beide', tr: 'ikisi de', pron: 'bayde' },
+          ],
+        },
+        {
           type: 'reading',
           title: 'A1 Dilbilgisi Kontrol Listesi',
           textDe:
