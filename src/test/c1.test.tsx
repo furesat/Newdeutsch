@@ -110,6 +110,11 @@ describe('C1 modül testleri', () => {
     expect(test(12)).toContain('Einschaltung');
     expect(test(13)).not.toBe(test(1));
     expect(test(13)).toContain('Klimaticket');
+    expect(test(14)).toContain('ÖSD');
+    expect(test(1)).toContain('adressatengerecht');
+    // hiçbir modül testinde eski genel şablon kalmadı
+    for (let n = 1; n <= 14; n++) expect(test(n)).not.toContain('Bu modülün ana becerisini');
+    expect(md).not.toContain('Wie kann ich dieses Thema auf C1-Niveau ausdrücken?');
   });
 });
 
