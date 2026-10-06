@@ -104,6 +104,8 @@ describe('C1 modül testleri', () => {
     expect(test(9)).toContain('dabeihätte');
     expect(test(10)).not.toBe(test(1));
     expect(test(10)).toContain('Kundmachung');
+    expect(test(11)).not.toBe(test(1));
+    expect(test(11)).toContain('Meldezettel');
   });
 });
 

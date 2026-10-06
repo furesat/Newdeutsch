@@ -1,6 +1,7 @@
 // Almanca telaffuz (TTS): önce Azure Speech (doğal nöral ses, /api/tts vekili),
 // olmazsa Web Speech API'ye düşer. Ayrıca opsiyonel konuşma tanıma.
-import { speakAzure, stopAzure, azureKnownUnavailable, variedVoice } from './azureSpeech';
+import { speakAzure, stopAzure, azureKnownUnavailable, variedVoice, type SpeakerGender } from './azureSpeech';
+import { textGender } from '@/content/speakerGenders';
 import { nativeRecognitionAvailable, nativeListenOnce } from './nativeSpeech';
 
 // Azure tercihi (Ayarlar'dan açılıp kapanır; varsayılan açık).
@@ -45,6 +46,8 @@ export interface SpeakOpts {
   voice?: string;
   /** true: metne göre değişen ses; false: aksanın tek varsayılan sesi. */
   vary?: boolean;
+  /** Konuşanın cinsiyeti (ör. "Ich heiße Gülben" içeren bir blok); yoksa metinden çıkarılır. */
+  gender?: SpeakerGender;
   onEnd?: () => void;
 }
 
@@ -75,7 +78,7 @@ export function speak(text: string, opts: SpeakOpts = {}): void {
   // Azure tercih ediliyorsa ve daha önce başarısız olmadıysa önce onu dene.
   if (preferAzure && !azureKnownUnavailable()) {
     const accent = opts.accent ?? 'de-AT';
-    const voice = opts.voice ?? (opts.vary ? variedVoice(text, accent) : undefined);
+    const voice = opts.voice ?? (opts.vary ? variedVoice(text, accent, opts.gender ?? textGender(text)) : undefined);
     speakAzure(text, { accent, voice, rate: opts.rate ?? 0.9, onEnd: opts.onEnd }).catch(() =>
       speakWeb(text, opts),
     );

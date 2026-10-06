@@ -2475,49 +2475,64 @@ Resmi e-posta yapısı: konu satırı → hitap → kısa bağlam → net talep 
 - Talebi paragraf sonunda saklamak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Sehr geehrte Frau Dr. Müller,
+> – Ich will dem Studienservice schreiben: „Hallo, ich brauche schnell eine Antwort wegen meiner Kurse aus Istanbul.“ = Öğrenci işlerine yazmak istiyorum: “Merhaba, İstanbul'daki derslerim için hızlıca cevaba ihtiyacım var.”
+> – Das ist zu knapp und zu fordernd. Wer liest die Mail? = Bu çok kısa ve fazla talepkâr. E-postayı kim okuyacak?
+> – Frau Mag. Leitner. = Bayan Mag. Leitner.
+> – Dann beginnst du mit „Sehr geehrte Frau Mag. Leitner,“ und schreibst zuerst, wer du bist und worum es geht. = O zaman “Sayın Bayan Mag. Leitner,” diye başla ve önce kim olduğunu ve konunun ne olduğunu yaz.
+> – Und die eigentliche Bitte? = Peki asıl rica?
+> – Klar und früh: „Könnten Sie mir bitte mitteilen, ob meine Unterlagen vollständig sind?“ Und vergiss die Matrikelnummer im Betreff nicht. = Net ve erken: “Belgelerimin eksiksiz olup olmadığını bana bildirebilir misiniz?” Konu satırına öğrenci numarasını da unutma.
 
 📖 **OKUMA METNİ**
-> *Üniversite E-postası ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Betreff: Anerkennung von Lehrveranstaltungen – Matrikelnummer 12345678*
+>
+> *Sehr geehrte Frau Mag. Leitner,*
+>
+> *ich studiere seit diesem Wintersemester im Bachelorstudium Wirtschaftswissenschaften und wende mich an Sie, weil ich mir zwei Lehrveranstaltungen aus meinem Studium in Istanbul anerkennen lassen möchte. Die Zeugnisse und Kursbeschreibungen finden Sie im Anhang.*
+>
+> *Könnten Sie mir bitte mitteilen, ob die Unterlagen vollständig sind und bis wann ich mit einer Entscheidung rechnen kann?*
+>
+> *Für Ihre Rückmeldung danke ich Ihnen im Voraus.*
+>
+> *Mit freundlichen Grüßen*
+> *Elif Demir*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Konu satırında hangi iki bilgi var? → ______
+2. Yazar ne istiyor? Bu rica e-postanın neresinde? → ______
+3. Ekler hangi kalıpla belirtiliyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Konu (*Anerkennung von Lehrveranstaltungen*) ve öğrenci numarası (*Matrikelnummer*).
+2) Belgelerin eksiksiz olup olmadığını ve kararın ne zaman çıkacağını öğrenmek; rica ikinci paragrafta, kısa bağlamın hemen ardından.
+3) *Die Zeugnisse … finden Sie im Anhang.*
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Sehr geehrte Frau ...
-2. Cümleyi Türkçeye çevir: *Sehr geehrte Frau Dr. Müller,*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Net bir konu satırı yaz: Sınav tarihinin değiştirilmesi için rica.
+2. Hitap yaz: Profesör, kadın, soyadı Huber.
+3. Bağlam + konu cümlesi yaz: *Ich wende mich an Sie, weil …* (konu: ders kaydı yapılamıyor).
+4. Talebi kibar soru olarak yaz: Sınavı başka bir tarihte yazmak istiyorsun.
+5. Çok gündelik cümleyi düzelt: *Hallo, ich brauche dringend eine Antwort!!!*
+6. Ek dosyayı belirt: Doktor raporu ektedir.
+7. Hatırlatma e-postası için giriş cümlesi yaz (ilk e-posta 3 Mart'ta gönderildi).
+8. Kapanış yaz: teşekkür + selam.
 
 **CEVAP ANAHTARI**
-1) Sayın Bayan ...
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Betreff: Bitte um einen Ersatztermin für die Prüfung am 14. Juni*
+2) *Sehr geehrte Frau Professorin Huber,* (veya *Sehr geehrte Frau Prof. Huber,*)
+3) *Ich wende mich an Sie, weil ich mich nicht für die Lehrveranstaltung anmelden kann.*
+4) *Wäre es möglich, die Prüfung zu einem späteren Termin abzulegen?*
+5) *Ich wäre Ihnen dankbar, wenn Sie mir möglichst bald antworten könnten.*
+6) *Im Anhang finden Sie die ärztliche Bestätigung.*
+7) *Ich erlaube mir, an meine E-Mail vom 3. März zu erinnern.*
+8) *Vielen Dank für Ihre Unterstützung. Mit freundlichen Grüßen*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Üniversite E-postası neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir arkadaşına, öğrenci işlerine nasıl e-posta yazacağını anlat: konu satırı, hitap, bağlam, rica, ekler, kapanış — her adım için bir Almanca örnek ver.
 
-🧠 **KARTLAR:** [Sayın Bayan ...] → *Sehr geehrte Frau ...* · [size şundan dolayı yazıyorum] → *ich wende mich an Sie, weil ...* · [Cevabınız için şimdiden teşekkür ederim] → *Für Ihre Rückmeldung danke ich Ihnen im Voraus*
+🧠 **KARTLAR:** [size şu konuda yazıyorum] → *ich wende mich an Sie, weil …* · [ekte bulabilirsiniz] → *im Anhang finden Sie …* · [… hatırlatmak isterim] → *ich erlaube mir, an … zu erinnern*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da unvanlar hitapta önemlidir: *Sehr geehrte Frau Mag. Leitner*, *Sehr geehrter Herr Dr. Gruber*, *Sehr geehrte Frau Professorin Huber*. Unvanı biliyorsan yaz; atlamak soğuk ya da dikkatsiz görünebilir. Derslere üniversitede genelde *Lehrveranstaltung* (kısaca *LV*) denir.
 
-🎯 **MİNİ GÖREV:** Üniversite E-postası konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Gerçek ya da kurgusal bir durum için (ders tanınması, sınav tarihi, kayıt sorunu) 120 kelimelik resmî bir e-posta yaz: konu satırı, unvanlı hitap, bağlam, net rica, ek bilgisi ve kapanış.
 
 ---
 ## 📗 Lektion 11.2 — Danışmanlık Görüşmesi ve Sprechstunde
@@ -2539,49 +2554,55 @@ Görüşmede önce bağlam, sonra sorun, sonra net soru ver: *Ich studiere derze
 - Resmi kişiye “du” kullanmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Ich würde gern einen Termin in Ihrer Sprechstunde vereinbaren.
+> – Guten Tag, Frau Professorin Huber. Danke, dass Sie sich Zeit nehmen. = İyi günler Profesör Huber. Zaman ayırdığınız için teşekkürler.
+> – Gern. Worum geht es? = Rica ederim. Konu nedir?
+> – Mein Anliegen betrifft die Seminararbeit. Mir fehlt noch ein Nachweis, und die Frist endet am Freitag. = Konum seminer ödevi. Hâlâ bir belgem eksik ve süre cuma günü doluyor.
+> – Welcher Nachweis genau? = Tam olarak hangi belge?
+> – Die Bestätigung meiner Anmeldung. Gibt es eine Nachreichfrist? = Kaydımın onayı. Eksik belge için ek süre var mı?
+> – Ja, Sie können ihn bis Ende des Monats nachreichen. = Evet, ay sonuna kadar sonradan teslim edebilirsiniz.
+> – Habe ich Sie richtig verstanden, dass ich die Arbeit trotzdem am Freitag abgebe? = Sizi doğru anladıysam, ödevi yine de cuma günü teslim ediyorum, değil mi?
+> – Genau. Nur die Bestätigung kommt später. = Aynen. Sadece onay belgesi sonra gelecek.
 
 📖 **OKUMA METNİ**
-> *Danışmanlık Görüşmesi ve Sprechstunde ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Hinweise zur Sprechstunde: Die Sprechstunde findet während des Semesters jeden Dienstag von 10 bis 11 Uhr statt. Eine Anmeldung per E-Mail ist erforderlich; bitte nennen Sie dabei kurz Ihr Anliegen. In der vorlesungsfreien Zeit sind Termine nur nach Vereinbarung möglich. Fragen zur Anerkennung von Prüfungen richten Sie bitte direkt an das Studienservice.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Danışma saatine gitmeden önce ne yapmak gerekiyor? → ______
+2. Ders olmayan dönemde durum nasıl? → ______
+3. Tanınma (*Anerkennung*) sorularıyla kime başvurulmalı? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) E-postayla kayıt olmak ve konuyu kısaca belirtmek.
+2) Randevu yalnızca anlaşarak (*nach Vereinbarung*) verilir.
+3) Doğrudan öğrenci işlerine (*Studienservice*).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Sprechstunde
-2. Cümleyi Türkçeye çevir: *Ich würde gern einen Termin in Ihrer Sprechstunde vereinbaren.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Görüşmeyi başlat: konu = Bachelor tezi için danışman arıyorsun. *Mein Anliegen betrifft …*
+2. Kendini kısaca tanıt (bir cümle): bölüm + dönem.
+3. Dolaylı soru yaz: *Wann ist die Abgabe?* → *Könnten Sie mir sagen, …*
+4. Dolaylı soru yaz: *Gibt es eine Nachreichfrist?* → *Ich wollte fragen, ob …*
+5. Anladığını kontrol et: hoca, sınavın sözlü olacağını söyledi.
+6. Açıklama iste: hoca *„Das läuft über das Studienservice“* dedi, anlamadın.
+7. *du* → *Sie* çevir: *Kannst du mir sagen, wo ich das Formular finde?*
+8. Görüşmeyi kibarca bitir.
 
 **CEVAP ANAHTARI**
-1) danışma saati
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Mein Anliegen betrifft die Betreuung meiner Bachelorarbeit.*
+2) *Ich studiere im fünften Semester Soziologie.*
+3) *Könnten Sie mir sagen, wann die Abgabe ist?*
+4) *Ich wollte fragen, ob es eine Nachreichfrist gibt.*
+5) *Habe ich Sie richtig verstanden, dass die Prüfung mündlich ist?*
+6) *Entschuldigung, was genau meinen Sie mit „über das Studienservice“?*
+7) *Können Sie mir sagen, wo ich das Formular finde?*
+8) *Vielen Dank für Ihre Zeit und die hilfreichen Informationen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Danışmanlık Görüşmesi ve Sprechstunde neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyelik bir danışma görüşmesini canlandır (iki rolü de sen söyle): açılış, konu, bir dolaylı soru, bir anlama kontrolü (*Habe ich Sie richtig verstanden, dass …?*), kapanış.
 
-🧠 **KARTLAR:** [danışma saati] → *Sprechstunde* · [kabul] → *Zulassung* · [eksik belge tamamlama süresi] → *Nachreichfrist*
+🧠 **KARTLAR:** [konum … ile ilgili] → *mein Anliegen betrifft …* · [sizi doğru anladıysam …] → *habe ich Sie richtig verstanden, dass …?* · [sonradan teslim etmek] → *nachreichen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya üniversitelerinde öğrenci işleri birimine çoğu zaman *das Studienservice* denir (Avusturya'da nötr artikel yaygındır; Almanya'da *der Service*). Danışma saatinde hocaya unvanıyla hitap et: *Frau Professorin*, *Herr Doktor*.
 
-🎯 **MİNİ GÖREV:** Danışmanlık Görüşmesi ve Sprechstunde konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Bir danışma saatine hazırlan: önce hocaya 80 kelimelik kayıt e-postası yaz (konu + kısa açıklama), sonra görüşmede soracağın üç soruyu dolaylı soru olarak yaz.
 
 ---
 ## 📗 Lektion 11.3 — Bürokratik Dil ve Belgeler
@@ -2603,67 +2624,76 @@ Resmi dilde fiiller sıkça nominal veya passiv gelir: *Der Antrag ist fristgere
 - “einreichen” ve “beantragen” farkını karıştırmak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Folgende Unterlagen sind erforderlich.
+> – Ich verstehe diesen Satz im Bescheid nicht: „Fehlende Unterlagen sind bis 15. Oktober nachzureichen.“ = Resmî karardaki şu cümleyi anlamıyorum: “Eksik belgeler 15 Ekim'e kadar sonradan teslim edilmelidir.”
+> – „Sind … nachzureichen“ heißt: Du musst sie nachreichen. „Sein + zu“ ist eine Pflicht. = “Sind … nachzureichen” şu demek: Onları sonradan teslim etmek zorundasın. “sein + zu” bir yükümlülüktür.
+> – Und was passiert, wenn ich die Frist versäume? = Peki süreyi kaçırırsam ne olur?
+> – Steht weiter unten: „Nicht fristgerecht eingereichte Unterlagen können nicht berücksichtigt werden.“ = Aşağıda yazıyor: “Süresi içinde teslim edilmeyen belgeler dikkate alınamaz.”
+> – Dann beantrage ich besser eine Fristverlängerung. = O zaman en iyisi ek süre talep edeyim.
+> – Gute Idee. Aber zuerst reichst du alles ein, was du schon hast. = İyi fikir. Ama önce elindeki her şeyi teslim et.
 
 📖 **OKUMA METNİ**
-> *Bürokratik Dil ve Belgeler ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Für die Zulassung zum Masterstudium sind folgende Unterlagen erforderlich: ein Abschlusszeugnis des Bachelorstudiums, ein Nachweis über Deutschkenntnisse auf Niveau C1 sowie ein gültiger Reisepass. Unterlagen in anderen Sprachen als Deutsch oder Englisch sind mit beglaubigter Übersetzung vorzulegen. Fehlende Unterlagen sind innerhalb von vier Wochen nachzureichen. Nicht fristgerecht eingereichte Anträge können nicht berücksichtigt werden.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Hangi üç belge gerekli? → ______
+2. Türkçe bir diploma için ne yapılmalı? → ______
+3. *sind … nachzureichen* ne anlama gelir? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Lisans diploması, C1 düzeyinde Almanca belgesi, geçerli pasaport.
+2) Onaylı (yeminli/noter onaylı) çevirisiyle birlikte sunulmalı (*mit beglaubigter Übersetzung*).
+3) Sonradan teslim edilmeleri gerekir (*müssen nachgereicht werden*).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: erforderlich
-2. Cümleyi Türkçeye çevir: *Folgende Unterlagen sind erforderlich.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Sade Almancaya çevir: *Der Antrag ist fristgerecht einzureichen.*
+2. Sade Almancaya çevir: *Die Gebühr ist bei der Antragstellung zu entrichten.*
+3. *einreichen* mi *beantragen* mi? *Ich möchte ein Stipendium ___.* / *Bitte ___ Sie die Unterlagen bis Freitag ___.*
+4. Kısaltmaları aç: *z. H.*, *i. A.*, *lt.*, *gem.*, *bzw.*
+5. *Frist* ile üç ifade yaz: süresi içinde, süreyi kaçırmak, süre uzatımı.
+6. Ek süre talebi için bir cümle yaz.
+7. *Bescheid* ne demektir? Bir örnek cümle yaz.
+8. Formdaki ifadeyi Türkçeye çevir: *Zutreffendes bitte ankreuzen.*
 
 **CEVAP ANAHTARI**
-1) gerekli
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Sie müssen den Antrag rechtzeitig abgeben.*
+2) *Sie müssen die Gebühr bezahlen, wenn Sie den Antrag stellen.*
+3) *beantragen* (bir şeyi resmî olarak istemek) · *reichen … ein* (bir belgeyi teslim etmek)
+4) *zu Händen* (… dikkatine) · *im Auftrag* (adına) · *laut* (-e göre) · *gemäß* (uyarınca) · *beziehungsweise* (ya da / sırasıyla)
+5) *fristgerecht* · *eine Frist versäumen* · *eine Fristverlängerung*
+6) *Hiermit ersuche ich um eine Verlängerung der Frist bis zum 30. November.* (Almanya'da daha çok *Hiermit beantrage ich …*)
+7) Resmî karar/yazı: *Den Bescheid über meine Zulassung habe ich gestern erhalten.*
+8) “Uygun olanı işaretleyiniz.”
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Bürokratik Dil ve Belgeler neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir arkadaşına bir resmî yazıyı (okuma metni) sade Almancayla açıkla: *Du musst … · Du brauchst … · Wenn du die Frist versäumst, …*
 
-🧠 **KARTLAR:** [gerekli] → *erforderlich* · [süresi içinde] → *fristgerecht* · [teslim etmek] → *einreichen*
+🧠 **KARTLAR:** [süresi içinde] → *fristgerecht* · [sonradan teslim edilmeli] → *ist nachzureichen* · [süreyi kaçırmak] → *eine Frist versäumen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da yeni bir eve taşındığında üç gün içinde ikamet kaydı yaptırman gerekir: *der Meldezettel* (adres kaydı belgesi). Resmî yazılarda *ersuchen um* (= rica etmek, talep etmek) ve *das Ansuchen* (= başvuru) kelimelerine de sık rastlarsın.
 
-🎯 **MİNİ GÖREV:** Bürokratik Dil ve Belgeler konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Gerçek ya da kurgusal bir resmî yazıyı (*Bescheid*, kayıt bilgisi, form açıklaması) 120 kelimeyle özetle: ne gerekiyor, son tarih ne, süre kaçırılırsa ne olur? Sonra bir cümlelik ek süre talebi yaz.
 
 ---
 ## 📝 MODÜL 11 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) Konu satırı ve unvanlı hitap yaz: Dr. Gruber'e (erkek) staj belgesi hakkında yazıyorsun.
+2. (10) Çok gündelik metni resmî yap: *Hi, kann ich die Prüfung später machen? Danke!*
+3. (10) Hatırlatma cümlesi yaz: 10 Ocak'ta gönderdiğin e-postaya cevap gelmedi.
+4. (10) Danışma saatinde dolaylı soru: *Wo muss ich das Formular abgeben?*
+5. (10) Anlama kontrolü cümlesi yaz: Hoca, ödevin 20 sayfa olması gerektiğini söyledi.
+6. (10) Sade Almancaya çevir: *Die Unterlagen sind bis spätestens 1. März vorzulegen.*
+7. (10) *einreichen*, *beantragen*, *nachreichen*: her biriyle birer cümle kur.
+8. (20) 120 kelimelik resmî e-posta yaz: Bir belgeyi süresinde teslim edemeyeceksin ve ek süre istiyorsun (sebep, talep, yeni tarih, ek bilgisi, kapanış).
+9. (10) *Meldezettel* ve *Bescheid* nedir? Türkçe açıkla.
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) *Betreff: Frage zur Praktikumsbestätigung* · *Sehr geehrter Herr Dr. Gruber,*
+2) *Sehr geehrte Damen und Herren, wäre es möglich, die Prüfung zu einem späteren Termin abzulegen? Vielen Dank im Voraus. Mit freundlichen Grüßen*
+3) *Ich erlaube mir, an meine E-Mail vom 10. Jänner zu erinnern.* (Avusturya'da *Jänner*, Almanya'da *Januar*)
+4) *Könnten Sie mir sagen, wo ich das Formular abgeben muss?*
+5) *Habe ich Sie richtig verstanden, dass die Arbeit 20 Seiten lang sein muss?*
+6) *Sie müssen die Unterlagen spätestens am 1. März abgeben.*
+7) Kontrol: *einreichen* = belge teslim etmek, *beantragen* = resmî olarak talep etmek, *nachreichen* = eksik belgeyi sonradan teslim etmek.
+8) Kontrol: konu satırı, unvanlı hitap, kısa sebep, net talep (*Wäre es möglich, … / Ich ersuche um …*), yeni tarih, *im Anhang*, teşekkür ve *Mit freundlichen Grüßen*; baskıcı ton yok.
+9) *Meldezettel*: Avusturya'da ikamet adresi kaydı (taşındıktan sonra üç gün içinde). *Bescheid*: kurumdan gelen resmî karar yazısı.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---

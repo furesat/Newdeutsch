@@ -72,6 +72,16 @@ const VOCAB_IMAGE_SLUGS: Record<string, string> = {
   post: 'post',
   restaurant: 'restaurant',
   kühlschrank: 'kuehlschrank',
+  park: 'park',
+  bahnhof: 'bahnhof',
+  bus: 'bus',
+  'u-bahn': 'u-bahn',
+  straßenbahn: 'strassenbahn',
+  zug: 'zug',
+  auto: 'auto',
+  fahrrad: 'fahrrad',
+  haltestelle: 'haltestelle',
+  ecke: 'ecke',
 };
 
 export const VOCAB_IMAGE_KEYS = Object.keys(VOCAB_IMAGE_SLUGS);
