@@ -18,9 +18,12 @@ export function ExercisePlayer({
   onProgress,
   initialResume,
   onResumeChange,
+  onItemResult,
 }: {
   items: Exercise[];
   onComplete: (scorePct: number) => void;
+  /** Her ilk cevapta (tekrar sorular hariç): hangi soru, doğru mu. */
+  onItemResult?: (index: number, correct: boolean) => void;
   onProgress?: (done: number, total: number) => void;
   initialResume?: ExerciseResumeState;
   onResumeChange?: (value: ExerciseResumeState) => void;
@@ -59,6 +62,7 @@ export function ExercisePlayer({
     const nextCorrect = new Set(correctFirstTry);
 
     if (!entry.isRetry) {
+      onItemResult?.(entry.origIndex, correct);
       nextAnswered.add(entry.origIndex);
       if (correct) nextCorrect.add(entry.origIndex);
       setAnsweredFirst(nextAnswered);

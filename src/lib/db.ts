@@ -1,3 +1,4 @@
+import { normalizePracticeStore, type PracticeStore } from './smartPractice';
 import Dexie, { type Table } from 'dexie';
 import { normalizeMistakeStore, type MistakeStore } from './mistakes';
 import { normalizeArticleStore, type ArticleStore } from './articles';
@@ -216,6 +217,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.kv.delete(`replay:${profileId}`),
     db.kv.delete(`mistakes:${profileId}`),
     db.kv.delete(`articles:${profileId}`),
+    db.kv.delete(`practice:${profileId}`),
   ]);
 }
 
@@ -372,6 +374,23 @@ export async function updateArticles(
   return db.transaction('rw', db.kv, async () => {
     const next = fn(await loadArticles(profileId));
     await db.kv.put({ key: articlesKey(profileId), value: next });
+    return next;
+  });
+}
+
+// ── Akıllı pratik (kv practice:<profileId>): kelime başına görülme/yanlış; yalnız bu cihazda ──
+export async function loadPractice(profileId: string = activeProfileId): Promise<PracticeStore> {
+  const row = await db.kv.get(`practice:${profileId}`);
+  return normalizePracticeStore(row?.value);
+}
+
+export async function updatePractice(
+  fn: (store: PracticeStore) => PracticeStore,
+  profileId: string = activeProfileId,
+): Promise<PracticeStore> {
+  return db.transaction('rw', db.kv, async () => {
+    const next = fn(await loadPractice(profileId));
+    await db.kv.put({ key: `practice:${profileId}`, value: next });
     return next;
   });
 }
