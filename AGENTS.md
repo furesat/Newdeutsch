@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 12 (Essen & Einladungen)
+
+chg:
+- f: src/content/a2/m12.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: würde + infinitive for wishes/preferences/recommendations, ordering + allergies, Relativsatz preview (der/die/das, den in Akk, verb last) with a recipe, invitations (zusagen/absagen, Soll ich … mitbringen?, Es wäre schön, wenn …) and table words; AT note Mahlzeit / Jause / Mehlspeise / Heuriger, tipping customary not mandatory, allergen info on request; 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
 ## 2026-10-06 — A2 module 11 (Natur & Umwelt)
 
 chg:
