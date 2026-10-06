@@ -108,6 +108,19 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A1 Temeller + Modül 14 exercise mix, vocab images 91–100
+
+chg:
+- f: src/content/foundations.ts, src/content/modules/m14.ts, src/test/a1-exercise-variety.test.ts
+  a: add
+  n: m00 7 → 22 exercises; m14 +4 and new exam-style mini block (listening, reading tf, match, order); variety guard covers m00/m14
+- f: public/images/vocab/ (91–100), src/content/vocabImages.ts
+  a: add
+  n: 100 vocab images wired
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (450)
+
 ## 2026-10-06 — A1 smart practice in the daily plan
 
 chg:

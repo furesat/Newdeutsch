@@ -4,6 +4,8 @@ import type { Exercise } from '@/types/content';
 import { sameSentence } from '@/lib/answer';
 
 const lessons = COURSE.modules.filter((m) => m.id !== 'm00' && m.id !== 'm14').flatMap((m) => m.lessons);
+// Temeller ve genel tekrar modülü: ders bazında değil, modül bazında karma alıştırma
+const edgeModules = COURSE.modules.filter((m) => m.id === 'm00' || m.id === 'm14');
 const exercisesOf = (l: (typeof lessons)[number]): Exercise[] =>
   l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items : []));
 
@@ -68,5 +70,15 @@ describe('A1 dilbilgisi başvurusu', () => {
     const titles = GRAMMAR.map((g) => g.title).join(' | ');
     for (const t of ['Dativ (temel)', 'Yer edatları + Dativ', 'Dativ zamirleri', 'war & hatte']) expect(titles).toContain(t);
     expect(new Set(GRAMMAR.map((g) => g.id)).size).toBe(GRAMMAR.length);
+  });
+
+  it('Temeller ve Modül 14 de dinleme, eşleştirme, doğru/yanlış ve dizme içerir; çeviri yarıdan az', () => {
+    for (const m of edgeModules) {
+      const items = m.lessons.flatMap((l) => l.blocks).flatMap((b) => (b.type === 'exercise' ? b.items : []));
+      const kinds = new Set(items.map((e) => e.kind));
+      for (const k of ['match', 'order', 'tf']) expect(kinds.has(k as never), `${m.id} ${k}`).toBe(true);
+      expect(items.some((e) => e.kind === 'mc' && !!e.audioText), `${m.id} listening`).toBe(true);
+      expect(items.filter((e) => e.kind === 'translate').length / items.length, m.id).toBeLessThan(0.5);
+    }
   });
 });

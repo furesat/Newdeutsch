@@ -92,6 +92,16 @@ const VOCAB_IMAGE_SLUGS: Record<string, string> = {
   sprachkurs: 'sprachkurs',
   vorlesung: 'vorlesung',
   zeugnis: 'zeugnis',
+  arm: 'arm',
+  auge: 'auge',
+  bauch: 'bauch',
+  bein: 'bein',
+  fuß: 'fuss',
+  hand: 'hand',
+  kopf: 'kopf',
+  mund: 'mund',
+  nase: 'nase',
+  ohr: 'ohr',
 };
 
 export const VOCAB_IMAGE_KEYS = Object.keys(VOCAB_IMAGE_SLUGS);
