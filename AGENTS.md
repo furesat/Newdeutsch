@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — Next-module buttons
+
+chg:
+- f: src/pages/{LessonPage,ModuleDetail,C1TestPage}.tsx, src/content/course.ts (nextModuleOf)
+  a: add
+  n: last lesson → "Modül testine geç" (/module/:id?test=1); passed test → "Sonraki modüle geç"; C1 test → next module
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (442)
+
 ## 2026-10-06 — Voice gender follows the speaker + C1 module 11
 
 chg:

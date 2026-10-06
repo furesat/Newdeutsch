@@ -188,6 +188,8 @@ export const tr = {
   "lesson.minutes": "dakika",
   "lesson.review": "Kelime tekrarı yap",
   "lesson.nextLesson": "Sonraki derse geç",
+  "lesson.toTest": "Modül testine geç",
+  "lesson.nextModule": "Sonraki modüle geç",
   "review.title": "Kelime Tekrarı",
   "review.cards": "{a} / {b} kart",
   "review.none": "Bugün tekrar edilecek kart yok",

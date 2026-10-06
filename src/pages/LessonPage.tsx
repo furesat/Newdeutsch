@@ -4,7 +4,7 @@ import { useT, type MessageKey } from '@/i18n';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { X, ArrowLeft, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
-import { getLesson } from '@/content/course';
+import { getLesson, nextModuleOf } from '@/content/course';
 import type { Block } from '@/types/content';
 import {
   VocabBlockView,
@@ -92,6 +92,7 @@ export default function LessonPage() {
   const lessonIndex = module && lesson ? module.lessons.findIndex((item) => item.id === lesson.id) : -1;
   const nextLesson = module && lessonIndex >= 0 ? module.lessons[lessonIndex + 1] : undefined;
 
+  const testPassed = useStore((s) => (module ? (s.progress.quizScores[module.test.id] ?? -1) >= module.test.passScore : false));
   const finished = finishedLessonId === id;
 
   useEffect(() => {
@@ -151,6 +152,8 @@ export default function LessonPage() {
         words={vocabCountOfLesson(activeLesson)}
         minutes={activeLesson.estMinutes}
         nextLesson={nextLesson ? { id: nextLesson.id, title: nextLesson.title } : undefined}
+        testPassed={testPassed}
+        nextModuleId={nextModuleOf(activeModule.id)?.id}
       />
     );
   }
@@ -338,12 +341,17 @@ function LessonSummary({
   words,
   minutes,
   nextLesson,
+  testPassed,
+  nextModuleId,
 }: {
   moduleId: string;
   lessonTitle: string;
   words: number;
   minutes: number;
   nextLesson?: { id: string; title: string };
+  /** Modül testi daha önce geçildiyse son dersten sonra doğrudan sonraki modüle. */
+  testPassed: boolean;
+  nextModuleId?: string;
 }) {
   const { t } = useT();
   const cam = useCamUI();
@@ -388,12 +396,16 @@ function LessonSummary({
             <Link to={`/lesson/${nextLesson.id}`} className="btn-primary btn-lg w-full">
               {t('lesson.nextLesson')} <ArrowRight size={18} />
             </Link>
+          ) : testPassed && nextModuleId ? (
+            <Link to={`/module/${nextModuleId}`} className="btn-primary btn-lg w-full">
+              {t('lesson.nextModule')} <ArrowRight size={18} />
+            </Link>
           ) : (
-            <Link to={`/module/${moduleId}`} className="btn-primary btn-lg w-full">{t('quiz.backModule')}</Link>
+            <Link to={`/module/${moduleId}?test=1`} className="btn-primary btn-lg w-full">
+              {t('lesson.toTest')} <ArrowRight size={18} />
+            </Link>
           )}
-          {nextLesson && (
-            <Link to={`/module/${moduleId}`} className="btn-secondary btn-lg w-full">{t('quiz.backModule')}</Link>
-          )}
+          <Link to={`/module/${moduleId}`} className="btn-secondary btn-lg w-full">{t('quiz.backModule')}</Link>
           <Link to="/review" className="btn-secondary btn-lg w-full">{t('lesson.review')}</Link>
         </div>
       </motion.div>

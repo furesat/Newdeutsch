@@ -1,10 +1,10 @@
 import { useGoBack } from '@/lib/navHistory';
 import { useState } from 'react';
 import { formatPct, useT } from '@/i18n';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronLeft, Lock, Check, Play, ClipboardCheck, X, RotateCcw, Target, Clock } from 'lucide-react';
-import { getModule, moduleProgressPct } from '@/content/course';
+import { ChevronLeft, Lock, Check, Play, ClipboardCheck, X, RotateCcw, Target, Clock, ArrowRight } from 'lucide-react';
+import { getModule, moduleProgressPct, nextModuleOf } from '@/content/course';
 import type { Module } from '@/types/content';
 import { useCamUI } from '@/lib/camUI';
 import { PORTRAIT_FOCUS, isPortrait, moduleHero } from '@/lib/scenes';
@@ -19,13 +19,22 @@ import { MistakeSourceProvider } from '@/features/mistakes/mistakeSource';
 
 export default function ModuleDetail() {
   const { id = '' } = useParams();
+  // Modül değişince (sonraki modüle geç) test durumu sıfırlansın.
+  return <ModuleDetailInner key={id} id={id} />;
+}
+
+function ModuleDetailInner({ id }: { id: string }) {
+  const [searchParams, setSearchParams] = useSearchParams();
   const goBack = useGoBack();
   const module = getModule(id);
   const progress = useStore((s) => s.progress);
   const recordQuiz = useStore((s) => s.recordQuiz);
   const { t, lang } = useT();
   const markActive = useStore((s) => s.markActiveToday);
-  const [testMode, setTestMode] = useState(false);
+  // Ders bitiş ekranındaki "Modül testine geç" → /module/:id?test=1 testi doğrudan açar.
+  const [testMode, setTestMode] = useState(
+    () => searchParams.get('test') === '1' && !!module && progress.unlockedModules.includes(module.id),
+  );
   const [result, setResult] = useState<number | null>(null);
   const cam = useCamUI();
 
@@ -46,7 +55,12 @@ export default function ModuleDetail() {
     return (
       <div className="min-h-[100dvh] px-4 py-6">
         <header className="mb-4 flex items-center gap-3">
-          <button onClick={() => setTestMode(false)} aria-label={t('mod.close')} className="rounded-full p-1.5 hover:bg-surface-2">
+          <button
+            onClick={() => {
+              setTestMode(false);
+              if (searchParams.has('test')) setSearchParams({}, { replace: true });
+            }}
+            aria-label={t('mod.close')} className="rounded-full p-1.5 hover:bg-surface-2">
             <X size={22} />
           </button>
           <h1 className="text-lg font-bold">{lang === 'tr' ? module.test.title : t('mod.testN', { n: module.order })}</h1>
@@ -71,9 +85,11 @@ export default function ModuleDetail() {
               setResult(null);
               setTestMode(true);
             }}
+            nextModuleId={nextModuleOf(module.id)?.id}
             onClose={() => {
               setTestMode(false);
               setResult(null);
+              if (searchParams.has('test')) setSearchParams({}, { replace: true });
             }}
           />
         )}
@@ -181,12 +197,14 @@ function QuizResult({
   passScore,
   onRetry,
   onClose,
+  nextModuleId,
 }: {
   score: number;
   passed: boolean;
   passScore: number;
   onRetry: () => void;
   onClose: () => void;
+  nextModuleId?: string;
 }) {
   const { t, lang } = useT();
   return (
@@ -207,7 +225,15 @@ function QuizResult({
           : t('quiz.failMsg')}
       </div>
       <div className="grid gap-2">
-        <Button full onClick={onRetry}>
+        {passed && nextModuleId && (
+          <Link to={`/module/${nextModuleId}`} className="btn-primary btn-md w-full">
+            {t('lesson.nextModule')} <ArrowRight size={18} />
+          </Link>
+        )}
+        {passed && !nextModuleId && (
+          <Link to="/curriculum" className="btn-primary btn-md w-full">{t('mod.backCurr')}</Link>
+        )}
+        <Button full variant={passed ? 'secondary' : 'primary'} onClick={onRetry}>
           <RotateCcw size={18} /> {t('quiz.retry')}
         </Button>
         <Button full variant="secondary" onClick={onClose}>
