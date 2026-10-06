@@ -339,6 +339,8 @@ export const tr = {
   "set.atD": "Yoksa otomatik Almanca sese düşer",
   "set.voices": "Farklı sesler",
   "set.voicesD": "Kelime ve cümleleri farklı kadın ve erkek sesleri okur; diyaloglarda her kişinin kendi sesi olur",
+  "set.moduleLock": "Modül kilidi",
+  "set.moduleLockD": "Açıkken modüller sırayla, testi geçince açılır. Kapalıyken istediğin modüle girebilirsin.",
   "set.rate": "Konuşma hızı",
   "set.try": "Sesi dene",
   "set.noTts": "Bu cihazda ses desteklenmiyor",

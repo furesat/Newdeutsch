@@ -1,4 +1,5 @@
 // Artikel-Trainer: der/die/das refleksi. Ders kelimelerinden isimler, Leitner kutuları (kv articles:<profileId>).
+import { studiedModuleIds } from '@/lib/moduleAccess';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -39,7 +40,13 @@ const TONE_TEXT: Record<Article, string> = { der: 'text-der', die: 'text-die', d
 export default function Articles() {
   const { t } = useT();
   const profileId = useStore((s) => s.settings.activeProfileId);
-  const unlocked = useStore((s) => s.progress.unlockedModules);
+  const unlockedModules = useStore((s) => s.progress.unlockedModules);
+  const completedLessons = useStore((s) => s.progress.completedLessons);
+  // Çalışılan modüller: sırayla açılanlar + kilitsiz modda dersi bitirilenler.
+  const unlocked = useMemo(
+    () => studiedModuleIds(COURSE, { unlockedModules, completedLessons }),
+    [unlockedModules, completedLessons],
+  );
   const nouns = useMemo(() => collectArticleNouns(COURSE), []);
   const store = useLiveQuery(() => loadArticles(profileId), [profileId]);
   const [session, setSession] = useState<ArticleNoun[] | null>(null);
