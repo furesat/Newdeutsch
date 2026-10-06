@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 7 (Schule & Lernen)
+
+chg:
+- f: src/content/a2/m07.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: modal verbs in Präteritum (konnte/musste/durfte/wollte/sollte), um … zu (zu inside separable verbs), deshalb/trotzdem (verb second) vs. weil; course sign-up at the VHS; AT note: VHS/ÖIF/ÖSD, Matura vs. Abitur (requirements vary — check official pages); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
 ## 2026-10-06 — A2 module 6 (Arbeit & Beruf) + A2 start level
 
 chg:
