@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — A2 module 2 (Familie & Feste)
+
+chg:
+- f: src/content/a2/m02.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: Dativ (articles, possessives, Dativ verbs/prepositions), Dativ+Akkusativ verbs + Dativ pronouns, dates am …ten + zum/zur greetings, Austrian holidays; 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (470)
+
 ## 2026-10-06 — A2 course phase 1: infrastructure + module 1
 
 chg:
