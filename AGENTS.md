@@ -108,6 +108,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-06 — C1 module 12 (Medien, KI & Content)
+
+chg:
+- f: public/c1/modules.md
+  a: edit
+  n: module 12 lessons 12.1–12.3 + test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (442)
+
 ## 2026-10-06 — Next-module buttons
 
 chg:

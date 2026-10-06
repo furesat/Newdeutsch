@@ -2723,49 +2723,53 @@ Bu temada iyi argüman: teknoloji ne iyi ne kötü; kullanım biçimi, güç ili
 - İngilizce kelimeleri Almanca yapıya uydurmamak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Der Algorithmus beeinflusst die Sichtbarkeit.
+> – Komisch, in meinem Feed sehe ich nur noch Kochvideos. = Garip, akışımda artık sadece yemek videoları görüyorum.
+> – Weil du sie dir bis zum Ende anschaust. Der Algorithmus merkt sich, wie lange du dranbleibst. = Çünkü onları sonuna kadar izliyorsun. Algoritma ne kadar süre takılı kaldığını aklında tutuyor.
+> – Also bestimme ich selbst, was ich sehe? = Yani ne göreceğimi kendim mi belirliyorum?
+> – Teilweise. Einerseits reagiert die Plattform auf dein Nutzungsverhalten, andererseits entscheidet sie, was überhaupt Reichweite bekommt. = Kısmen. Bir yandan platform kullanım davranışına tepki veriyor, öte yandan neyin erişim alacağına da o karar veriyor.
+> – Klingt nach einer Filterblase. = Filtre balonu gibi duruyor.
+> – Genau. Deshalb folge ich bewusst auch Accounts, die anderer Meinung sind als ich. = Aynen. Bu yüzden bilinçli olarak benden farklı düşünen hesapları da takip ediyorum.
 
 📖 **OKUMA METNİ**
-> *Algoritmalar ve Sosyal Medya ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Algorithmen sozialer Netzwerke sind weder neutral noch grundsätzlich schädlich. Sie werten aus, welche Beiträge wir ansehen, liken oder teilen, und schlagen uns darauf aufbauend ähnliche Inhalte vor. Das erleichtert die Orientierung in einer unüberschaubaren Menge an Informationen. Zugleich belohnen viele Systeme vor allem Inhalte, die starke Gefühle auslösen, weil diese die Aufmerksamkeit länger binden. Kritikerinnen und Kritiker fordern daher mehr Transparenz darüber, nach welchen Kriterien Inhalte sichtbar werden.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Metne göre algoritmaların olumlu tarafı ne? → ______
+2. Hangi içerikler özellikle öne çıkarılıyor ve neden? → ______
+3. Eleştirmenler ne talep ediyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Çok büyük bilgi miktarı içinde yön bulmayı kolaylaştırıyorlar.
+2) Güçlü duygular uyandıran içerikler, çünkü dikkati daha uzun süre tutuyorlar.
+3) İçeriklerin hangi ölçütlere göre görünür olduğu konusunda daha fazla şeffaflık.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: der Algorithmus
-2. Cümleyi Türkçeye çevir: *Der Algorithmus beeinflusst die Sichtbarkeit.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Almanca tanımla (bir cümle): *die Reichweite*
+2. Dengeli bir cümle kur: *einerseits … andererseits* (konu: öneri algoritmaları)
+3. Mutlak ifadeyi yumuşat: *Social Media macht alle süchtig.*
+4. Perfekt yaz: *Ich like das Video. / Ich poste ein Foto. / Ich teile den Beitrag.*
+5. Almanca karşılığını yaz: *downloaden, der Feed, der Follower*
+6. Sorumluluğu ayır (iki cümle): platform ne yapmalı, kullanıcı ne yapmalı?
+7. *Filterblase* kavramını kendi sözlerinle açıkla.
+8. C1'e yükselt: *Algorithmen sind wichtig.*
 
 **CEVAP ANAHTARI**
-1) algoritma
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Die Reichweite gibt an, wie viele Menschen einen Beitrag tatsächlich sehen.*
+2) *Einerseits helfen Empfehlungsalgorithmen bei der Orientierung, andererseits verengen sie den Blick.*
+3) *Soziale Medien können bei manchen Menschen zu problematischem Nutzungsverhalten führen.*
+4) *Ich habe das Video gelikt (auch: geliked). / Ich habe ein Foto gepostet. / Ich habe den Beitrag geteilt.*
+5) *herunterladen, der Nachrichtenstrom / die Startseite, der Abonnent / die Abonnentin*
+6) *Plattformen sollten offenlegen, wie ihre Empfehlungen funktionieren. Nutzerinnen und Nutzer wiederum sollten ihren Konsum bewusst steuern.*
+7) Örnek: *Eine Filterblase entsteht, wenn man fast nur noch Inhalte sieht, die die eigene Meinung bestätigen.*
+8) *Algorithmen bestimmen maßgeblich mit, welche Themen gesellschaftlich sichtbar werden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Algoritmalar ve Sosyal Medya neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „Sollten Plattformen offenlegen, wie ihre Algorithmen funktionieren?“ — bir avantaj, bir risk, bir öneri; en az bir *einerseits … andererseits*.
 
-🧠 **KARTLAR:** [algoritma] → *der Algorithmus* · [dikkat] → *Aufmerksamkeit* · [erişim] → *Reichweite*
+🧠 **KARTLAR:** [erişim] → *die Reichweite* · [filtre balonu] → *die Filterblase* · [kullanım davranışı] → *das Nutzungsverhalten*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da bir sosyal medya gönderisine ya da forum yorumuna sık sık *das Posting* denir (*Danke für dein Posting!*); Almanya'da daha çok *der Beitrag* veya *der Post* duyulur. Resmî metinde her iki ülkede de *der Beitrag* en güvenli seçimdir.
 
-🎯 **MİNİ GÖREV:** Algoritmalar ve Sosyal Medya konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** 120 kelimelik bir görüş paragrafı yaz: „Bestimmen Algorithmen, was wir denken?“ — iki tarafı da göster, kendi pozisyonunu net yaz, mutlak ifadelerden kaçın.
 
 ---
 ## 📗 Lektion 12.2 — Profesyonel İçerik Stratejisi Dili
@@ -2787,49 +2791,53 @@ C1’de “güzel içerik” değil, strateji konuşulur: hedef kitle, değer ö
 - Duygu ve fayda dengesini kurmamak.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Die Zielgruppe muss klar definiert werden.
+> – Das Hotel möchte mehr junge Gäste. Sollen wir einfach mehr Reels posten? = Otel daha fazla genç misafir istiyor. Sadece daha fazla Reel mi paylaşalım?
+> – Erst die Zielgruppe: Wer genau? Paare zwischen 25 und 35 aus Deutschland zum Beispiel. = Önce hedef kitle: Tam olarak kim? Örneğin Almanya'dan 25–35 yaş arası çiftler.
+> – Und was ist unser Mehrwert für sie? = Peki onlar için bizim katma değerimiz ne?
+> – Ruhe, Seeblick und Wanderwege direkt vor der Tür. Das muss in jedem Beitrag sichtbar sein. = Sessizlik, göl manzarası ve kapının önünde yürüyüş yolları. Bu her gönderide görünür olmalı.
+> – Und woran messen wir den Erfolg? = Peki başarıyı neyle ölçeceğiz?
+> – Nicht nur an Likes, sondern an Anfragen und Buchungen über den Link im Profil. = Sadece beğenilerle değil, profildeki bağlantı üzerinden gelen sorular ve rezervasyonlarla.
 
 📖 **OKUMA METNİ**
-> *Profesyonel İçerik Stratejisi Dili ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Kurzbriefing: Ziel der Kampagne ist es, die Bekanntheit des Hotels bei Paaren zwischen 25 und 35 Jahren zu steigern. Im Mittelpunkt stehen authentische Einblicke in den Alltag am See statt perfekt inszenierter Werbebilder. Jeder Beitrag soll einen klaren Mehrwert bieten, etwa einen Wandertipp oder ein regionales Rezept, und mit einer konkreten Handlungsaufforderung enden. Gemessen wird der Erfolg an der Interaktionsrate sowie an der Zahl der Buchungsanfragen.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Hedef kitle kim? → ______
+2. Gönderiler nasıl olmalı? → ______
+3. Başarı hangi iki ölçütle değerlendiriliyor? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) 25–35 yaş arası çiftler.
+2) Kusursuz reklam görüntüleri yerine samimi, gerçek kesitler; her biri somut bir fayda (ipucu, tarif) sunmalı ve net bir harekete geçirme çağrısıyla bitmeli.
+3) Etkileşim oranı ve rezervasyon talebi sayısı.
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: Zielgruppe
-2. Cümleyi Türkçeye çevir: *Die Zielgruppe muss klar definiert werden.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Hedef kitleyi bir cümleyle tanımla (bir Viyana kafesi için).
+2. *Mehrwert* ile cümle kur: Bir dil öğrenme hesabı ne sunuyor?
+3. Duygu + fayda birleştir: *Ein guter Beitrag …*
+4. Almanca karşılığı: *Call to Action, Engagement Rate, Conversion*
+5. *viral gehen* hedefini daha profesyonel bir hedefle değiştir.
+6. Bir kampanya hedefini Nominalstil ile yaz (*Steigerung …*).
+7. *nicht nur … sondern auch* ile başarı ölçütünü yaz.
+8. Müşteriye kibar bir öneri yaz (Konjunktiv II).
 
 **CEVAP ANAHTARI**
-1) hedef kitle
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *Unsere Zielgruppe sind Studierende und junge Berufstätige, die in der Nähe wohnen und gern draußen frühstücken.*
+2) *Der Kanal bietet einen klaren Mehrwert, weil jede Folge einen Alltagssatz mit Aussprache erklärt.*
+3) *Ein guter Beitrag verbindet eine emotionale Ansprache mit einem konkreten Nutzen.*
+4) *die Handlungsaufforderung, die Interaktionsrate, die Konversion (Konversionsrate)*
+5) *Wir möchten eine treue Community aufbauen, die regelmäßig mit unseren Inhalten interagiert.*
+6) *Ziel ist die Steigerung der Buchungsanfragen um zehn Prozent.*
+7) *Wir messen den Erfolg nicht nur an der Reichweite, sondern auch an der Zahl der Anfragen.*
+8) *Es wäre sinnvoll, zunächst zwei Formate zu testen und danach die Ergebnisse zu vergleichen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Profesyonel İçerik Stratejisi Dili neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyede bir müşteriye (otel, kafe, kurs) içerik stratejisini sun: hedef kitle → katma değer → format → başarı ölçütü. Konuşurken *Zielgruppe, Mehrwert, Positionierung, Reichweite* kelimelerini kullan.
 
-🧠 **KARTLAR:** [hedef kitle] → *Zielgruppe* · [konumlandırma] → *Positionierung* · [katma değer] → *Mehrwert*
+🧠 **KARTLAR:** [hedef kitle] → *die Zielgruppe* · [katma değer] → *der Mehrwert* · [harekete geçirme çağrısı] → *die Handlungsaufforderung*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da ücretli içerik ve iş birlikleri açıkça işaretlenmelidir; gazetelerde ve dergilerde bunun için tipik Avusturya ifadesi *entgeltliche Einschaltung* (= ücretli ilan) kullanılır. Sosyal medyada da *Werbung* / *Anzeige* etiketini atlamamak gerekir.
 
-🎯 **MİNİ GÖREV:** Profesyonel İçerik Stratejisi Dili konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** Gerçek ya da kurgusal bir marka için 120 kelimelik kısa bir içerik brifingi yaz: hedef, hedef kitle, katma değer, iki format örneği ve başarı ölçütü.
 
 ---
 ## 📗 Lektion 12.3 — Yapay Zeka, Veri ve Etik
@@ -2851,67 +2859,76 @@ AI tartışmasında C1 denge: verimlilik + risk + etik + düzenleme. *KI kann Pr
 - Etik tartışmada somut örnek vermemek.
 
 💬 **DİYALOG / TARTIŞMA**
-> – Wie kann ich dieses Thema auf C1-Niveau ausdrücken?  
-> – Başla: net pozisyon, sonra gerekçe, sonra örnek. Almancada bağlaçları bilinçli seç.
-> – Welche Formulierung wäre passend?  
-> – Künstliche Intelligenz verändert Arbeitsprozesse.
+> – Ich lasse mir Antworten auf Gästemails jetzt von einer KI vorschlagen. Das spart enorm Zeit. = Misafir e-postalarına cevapları artık bir yapay zekâya önerttiriyorum. Çok zaman kazandırıyor.
+> – Und was gibst du ein? Die ganze Mail mit Namen und Zimmernummer? = Peki ne giriyorsun? İsim ve oda numarasıyla bütün e-postayı mı?
+> – Ehrlich gesagt, ja. = Açıkçası, evet.
+> – Das ist heikel. Personenbezogene Daten dürfen nicht einfach in ein externes Tool. = Bu hassas bir konu. Kişisel veriler öylece harici bir araca girilemez.
+> – Stimmt. Dann anonymisiere ich vorher alles und lese den Vorschlag immer selbst gegen. = Doğru. O zaman önce her şeyi anonimleştiririm ve öneriyi her zaman kendim kontrol ederim.
+> – Genau. Die Verantwortung für die Antwort bleibt bei dir, nicht bei der Maschine. = Aynen. Cevabın sorumluluğu sende kalır, makinede değil.
 
 📖 **OKUMA METNİ**
-> *Yapay Zeka, Veri ve Etik ist ein zentraler Bestandteil des C1-Niveaus. Wer diesen Bereich beherrscht, kann nicht nur einzelne Sätze korrekt bilden, sondern Gedanken logisch verbinden, Informationen einordnen und sprachlich angemessen reagieren. Besonders wichtig ist dabei, Beispiele nicht isoliert zu nennen, sondern sie mit einer klaren Aussage zu verknüpfen. Dadurch wirkt die Äußerung strukturiert und überzeugend.*
+> *Künstliche Intelligenz kann Routineaufgaben deutlich beschleunigen: Sie fasst Texte zusammen, formuliert Entwürfe und erkennt Muster in großen Datenmengen. Zugleich wirft ihr Einsatz grundlegende Fragen auf. Wer haftet, wenn ein System falsche Auskünfte gibt? Welche Daten wurden für das Training verwendet? Und wie lässt sich verhindern, dass bestehende Vorurteile automatisiert werden? Fachleute sind sich weitgehend einig, dass es klarer Regeln bedarf, sofern die Technologie Vertrauen gewinnen soll.*
 
 **Sorular:**
-1. Metne göre bu beceri C1’de neden önemlidir? → ______
-2. Örnekler nasıl kullanılmalıdır? → ______
+1. Metin yapay zekânın hangi üç faydasını sayıyor? → ______
+2. Hangi üç soru soruluyor? → ______
+3. *es bedarf klarer Regeln* ne anlama gelir? → ______
 
 **Cevap:**
-1) Çünkü tek tek cümlelerden ziyade düşünceyi mantıklı ve uygun biçimde bağlamayı sağlar.
-2) Ana ifadeyle bağlantılı ve açıklanmış şekilde kullanılmalıdır.
+1) Metinleri özetlemek, taslak yazmak, büyük veri yığınlarında örüntü tanımak.
+2) Yanlış bilgide kim sorumlu? Eğitimde hangi veriler kullanıldı? Var olan önyargıların otomatikleşmesi nasıl önlenir?
+3) Açık kurallara ihtiyaç vardır (*bedürfen* + Genitiv, resmî üslup).
 
 ✍️ **ALIŞTIRMALAR**
-1. Kelimeyi çevir: künstliche Intelligenz
-2. Cümleyi Türkçeye çevir: *Künstliche Intelligenz verändert Arbeitsprozesse.*
-3. Aşağıdaki fikri C1 seviyesine çıkar: *Das ist gut.*
-4. Bir karşı argüman girişi yaz.
-5. Bir sonuç cümlesi yaz.
-6. Bu Lektion konusuyla ilgili 1 Almanca örnek cümle üret.
-7. Aşırı kesin ifadeyi yumuşat: *Das ist immer falsch.*
-8. Bir paragraf geçişi yaz.
+1. Fayda + risk cümlesi kur: *KI kann …, wirft jedoch …*
+2. *birgt das Risiko, dass …* ile bir cümle yaz (konu: sahte görüntüler).
+3. *sofern* ile koşul yaz: yapay zekâ okulda kullanılabilir, eğer …
+4. *personenbezogene Daten* nedir? Üç örnek ver.
+5. Sorumluluğu belirt: *Die Verantwortung liegt …*
+6. Sihirli anlatımı düzelt: *Die KI weiß einfach alles.*
+7. *es bedarf* ile resmî bir talep cümlesi yaz.
+8. Somut bir örnekle etik bir soru yaz (iş yerinden).
 
 **CEVAP ANAHTARI**
-1) yapay zeka
-2) Anlam bağlama göre çevrilir.
-3) *Dieser Ansatz erscheint grundsätzlich sinnvoll, sofern er konsequent umgesetzt wird.*
-4) *Dem lässt sich entgegenhalten, dass ...*
-5) *Zusammenfassend lässt sich sagen, dass ...*
-6) Öğrenci cevabı. Kontrol: doğru bağlaç, doğru fiil sırası, net anlam.
-7) *Das ist nicht in jedem Fall angemessen / Das kann unter bestimmten Umständen problematisch sein.*
-8) *Darüber hinaus sollte berücksichtigt werden, dass ...*
+1) *KI kann Arbeitsabläufe beschleunigen, wirft jedoch Fragen nach Datenschutz und Haftung auf.*
+2) *Der Einsatz von KI birgt das Risiko, dass gefälschte Bilder kaum noch von echten zu unterscheiden sind.*
+3) *KI kann im Unterricht sinnvoll eingesetzt werden, sofern Lehrkräfte die Ergebnisse kritisch prüfen.*
+4) Bir kişiyi tanımlayan veriler: *Name, Adresse, Telefonnummer* (ayrıca e-posta, doğum tarihi, oda numarası + isim).
+5) *Die Verantwortung liegt letztlich bei den Menschen, die das System einsetzen.*
+6) *Das System erzeugt auf Basis seiner Trainingsdaten plausible Antworten, die jedoch fehlerhaft sein können.*
+7) *Es bedarf klarer Regeln für den Umgang mit Kundendaten.*
+8) *Darf ein Unternehmen Bewerbungen automatisch vorsortieren lassen, wenn niemand nachvollziehen kann, nach welchen Kriterien das geschieht?*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Yapay Zeka, Veri ve Etik neden C1 için önemlidir?” En az 4 Redemittel kullan.
+🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „KI am Arbeitsplatz – Chance oder Risiko?“ Kendi işinden somut bir örnek ver, bir fayda ve bir risk söyle, sonunda bir kural öner.
 
-🧠 **KARTLAR:** [yapay zeka] → *künstliche Intelligenz* · [veri koruma] → *Datenschutz* · [şeffaflık] → *Transparenz*
+🧠 **KARTLAR:** [kişisel veriler] → *personenbezogene Daten* · [… riskini taşır] → *birgt das Risiko, dass …* · [… gerekir (resmî)] → *es bedarf + Gen.*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya bağlamında bu beceri özellikle üniversite, resmi kurumlar ve profesyonel yazışmalarda önemlidir. Dil ne kadar düzgün olursa olsun, ton ve bağlam uygun değilse ifade zayıf görünür.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da kişisel verilerin korunmasını denetleyen kurum *die Datenschutzbehörde*'dir; temel kural AB genelinde geçerli *DSGVO*'dur (Datenschutz-Grundverordnung). Yapay zekâ için de AB düzeyinde ortak kurallar vardır (*KI-Verordnung*); bunlar Avusturya'da da geçerlidir.
 
-🎯 **MİNİ GÖREV:** Yapay Zeka, Veri ve Etik konusuyla ilgili 120 kelimelik kısa bir C1 paragraf yaz.
+🎯 **MİNİ GÖREV:** İş yerin için 120 kelimelik kısa bir „KI-Leitfaden“ yaz: neye izin var, neye yok, veriler nasıl korunur, sorumluluk kimde?
 
 ---
 ## 📝 MODÜL 12 TESTİ (100 puan)
-1. (10) Bu modülün ana becerisini Almanca bir C1 cümleyle açıkla.
-2. (10) Bu modülden 3 Redemittel yaz ve Türkçesini ver.
-3. (10) Basit cümleyi C1’e yükselt: *Das ist wichtig.*
-4. (10) Bir karşı argüman kalıbı yaz.
-5. (10) Bir sonuç kalıbı yaz.
-6. (15) Modül konusuyla ilgili 80–100 kelimelik kısa paragraf yaz.
-7. (15) Aynı fikri resmi ve akademik olmak üzere iki farklı kayıtla yaz.
-8. (10) Aşırı kesin bir ifadeyi ölçülü hale getir.
-9. (10) Avusturya bağlamında bu becerinin neden önemli olduğunu Türkçe açıkla.
+1. (10) İki kavramı Almanca tanımla: *die Reichweite*, *die Filterblase*.
+2. (10) Perfekt yaz: *Sie postet ein Video. / Wir teilen den Beitrag. / Er lädt die App herunter.*
+3. (10) Dengeli cümle: *einerseits … andererseits* (konu: sosyal medya ve yalnızlık).
+4. (10) Hedef kitle + katma değer: bir Graz dil kursunun Instagram hesabı için iki cümle.
+5. (10) Profesyonel hedef yaz (*viral gehen* yerine), Nominalstil ile.
+6. (10) Fayda + risk: *KI kann …, wirft jedoch …*
+7. (10) *sofern* ve *es bedarf* ile birer cümle.
+8. (20) 120 kelimelik görüş yazısı: „Sollte KI-generierter Inhalt immer gekennzeichnet werden?“ — iki taraf, net pozisyon, somut örnek, sonuç.
+9. (10) *entgeltliche Einschaltung* ne demektir, nerede görülür?
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-- 1–5 için cevaplar modül Redemittel ve örnekleriyle uyumlu olmalı.
-- 6 için kontrol: giriş + net fikir + gerekçe + örnek + sonuç.
-- 7 için kontrol: resmi dilde kibar talep, akademik dilde nesnel yapı.
-- 8 için kontrol: *immer/alle/nie* gibi mutlak ifadeler yumuşatılmış olmalı.
+1) *Die Reichweite gibt an, wie viele Menschen einen Inhalt sehen.* · *Eine Filterblase entsteht, wenn man vor allem Inhalte sieht, die die eigene Meinung bestätigen.*
+2) *Sie hat ein Video gepostet. / Wir haben den Beitrag geteilt. / Er hat die App heruntergeladen.*
+3) *Einerseits verbinden soziale Medien Menschen über große Entfernungen, andererseits können sie das Gefühl der Einsamkeit verstärken.*
+4) Kontrol: hedef kitle somut (yaş, yer, ihtiyaç), katma değer net (*bietet einen Mehrwert, weil …*).
+5) *Ziel ist der Aufbau einer aktiven Community / die Steigerung der Kursanmeldungen.*
+6) *KI kann Übersetzungen beschleunigen, wirft jedoch Fragen nach Qualität und Datenschutz auf.*
+7) *…, sofern die Daten anonymisiert werden.* · *Es bedarf klarer Regeln für die Kennzeichnung.*
+8) Kontrol: *einerseits/andererseits* veya *zwar … aber*, somut örnek, ölçülü ifade, net sonuç (*Abschließend …*).
+9) Avusturya'da ücretli ilan/sponsorlu içerik işareti; gazete, dergi ve web sitelerinde görülür.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
 ---
