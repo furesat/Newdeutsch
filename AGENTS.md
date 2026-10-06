@@ -2162,3 +2162,8 @@ Generated via built-in imagegen and Leica prompt blocks. PNG 1024×1024, visual 
 ## 2026-10-06: vocabulary images 71–80
 
 Built-in imagegen, exact Leica blocks, 1024×1024 PNG. Visual and blob hash checks passed. Full prompts in IMAGE_GENERATION_PROGRESS.json. Next row 81. No runtime/route changes, SEO and sitemap unchanged; tests/build/lint skipped for image-only task. Do not merge without user instruction.
+
+
+## 2026-10-06: vocabulary images 81–90
+
+Built-in imagegen, exact Leica master/lens/exposure/negative blocks. Gülben and Furkan identity references inspected for lecture, seminar and language-course scenes; named people centrally framed. PNGs decoded and checked at 1024×1024, Git blob hashes matched. Office chair brand artifact removed with imagegen. Existing 1–80 unchanged. Prompts and metadata in IMAGE_GENERATION_PROGRESS.json. Resume section 1 row 91. Images and handoff only; application/design untouched, SEO/sitemap unchanged; build/lint/tests skipped for asset-only change. PR #117 awaits explicit user merge.
