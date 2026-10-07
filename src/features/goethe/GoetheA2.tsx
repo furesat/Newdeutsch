@@ -11,7 +11,13 @@ import { stopSpeaking } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 import { GOETHE_A2_TESTS, goetheA2Test, type A2Part, type A2Question } from '@/content/goetheA2';
 import {
+  advanceA2,
+  canEditA2,
+  countPlayA2,
   createA2Attempt,
+  createA2Exam,
+  nextA2Section,
+  playsLeftA2,
   finishA2,
   gradeA2,
   normalizeA2Progress,
@@ -19,12 +25,26 @@ import {
   wrongA2,
   type A2Attempt,
   type A2Rating,
+  type A2SectionIndex,
 } from '@/lib/goetheA2';
 import { playGoethe } from './audio';
 import { fill, GOETHE_A2_COPY, type GoetheA2Copy } from './copyA2';
 
 type Tab = 0 | 1 | 2 | 3;
 const SECTION_OF: Record<0 | 1, A2Part['section']> = { 0: 'reading', 1: 'hearing' };
+const clock = (ms: number) => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
+};
+
+/** Everything a section view needs to know about locks and audio limits. */
+interface ViewRules {
+  locked: boolean;
+  /** Transcripts and models stay hidden while a timed section is running. */
+  reveal: boolean;
+  playsLeft: (clipId: string, limit: number) => number;
+  onPlayed: (clipId: string) => void;
+}
 
 export default function GoetheA2({ profileId }: { profileId: string }) {
   const lang = useLang();
@@ -105,21 +125,30 @@ export default function GoetheA2({ profileId }: { profileId: string }) {
           <Card key={t.id} className="mt-4 space-y-3">
             <h2 className="font-bold">{fill(c.mock, { n: t.number })}</h2>
             {best >= 0 && <p className="text-sm font-semibold text-teal">{fill(c.best, { p: best })}</p>}
-            {draft ? (
-              <div className="flex flex-wrap gap-2">
-                <Button onClick={() => setAttempt(draft)}>{c.resume}</Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    if (window.confirm(c.confirmRestart)) setAttempt(createA2Attempt(t.id));
-                  }}
-                >
-                  {c.restart}
+            <p className="text-sm text-muted">{c.examNote}</p>
+            <div className="flex flex-wrap gap-2">
+              {draft && (
+                <Button onClick={() => setAttempt(advanceA2(draft))}>
+                  {c.resume} · {draft.mode === 'exam' ? c.modeExam : c.modePractice}
                 </Button>
-              </div>
-            ) : (
-              <Button onClick={() => setAttempt(createA2Attempt(t.id))}>{c.start}</Button>
-            )}
+              )}
+              <Button
+                variant={draft ? 'secondary' : 'primary'}
+                onClick={() => {
+                  if (!draft || window.confirm(c.confirmRestart)) setAttempt(createA2Attempt(t.id));
+                }}
+              >
+                {c.start}
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  if (!draft || window.confirm(c.confirmRestart)) setAttempt(createA2Exam(t.id));
+                }}
+              >
+                {c.startExam}
+              </Button>
+            </div>
           </Card>
         );
       })}
@@ -156,10 +185,46 @@ function Exam({
   onExit: () => void;
 }) {
   const test = goetheA2Test(a.testId);
-  const [tab, setTab] = useState<Tab>(0);
+  const exam = a.mode === 'exam';
+  const [tab, setTab] = useState<Tab>(exam ? (a.section ?? 0) : 0);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!exam) return;
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [exam]);
+  // Deadline passed (also after a reload) → lock the section and move on.
+  useEffect(() => {
+    if (!exam) return;
+    const next = advanceA2(a, now);
+    if (next !== a) {
+      stopSpeaking();
+      set(next);
+      setTab(next.section ?? 3);
+    }
+  }, [exam, a, now, set]);
+  const editable = canEditA2(a, tab as A2SectionIndex, now);
+  const rules: ViewRules = {
+    locked: !editable,
+    reveal: !exam || tab < (a.section ?? 0),
+    playsLeft: (id, limit) => (exam && tab !== a.section ? 0 : playsLeftA2(a, id, limit)),
+    onPlayed: (id) => {
+      if (exam) set(countPlayA2(a, id));
+    },
+  };
+  const submitSection = () => {
+    if (!window.confirm(c.confirmSubmitSection)) return;
+    stopSpeaking();
+    const next = nextA2Section(a, Date.now());
+    set(next);
+    setTab(next.section ?? 3);
+    window.scrollTo?.({ top: 0 });
+  };
   const unanswered = test.questions.filter((q) => a.answers[q.id] === undefined).length;
   const unrated = [...a.writingRatings, ...a.speakingRatings].filter((v) => v === null).length;
-  const answer = (id: string, v: number) => set({ ...a, answers: { ...a.answers, [id]: v } });
+  const answer = (id: string, v: number) => {
+    if (editable) set({ ...a, answers: { ...a.answers, [id]: v } });
+  };
 
   return (
     <div className="px-4 pb-8 pt-5">
@@ -167,6 +232,15 @@ function Exam({
         <ArrowLeft size={16} aria-hidden /> {c.back}
       </button>
       <h1 className="text-xl font-extrabold">{fill(c.mock, { n: test.number })} · Goethe A2</h1>
+      <p className="text-sm text-muted">{exam ? c.modeExam : c.modePractice}</p>
+      {exam && a.section !== undefined && a.section < 3 && a.sectionEndsAt !== undefined && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3">
+          <p className="font-bold" role="timer" aria-live="off">
+            {c.sections[a.section].split(' · ')[0]} · {fill(c.timeLeft, { t: clock(a.sectionEndsAt - now) })}
+          </p>
+          <Button size="sm" onClick={submitSection}>{c.submitSection}</Button>
+        </div>
+      )}
       <div role="tablist" className="mt-3 grid grid-cols-4 gap-1 rounded-2xl bg-surface-2 p-1 text-xs font-bold">
         {c.sections.map((s, i) => (
           <button
@@ -174,17 +248,19 @@ function Exam({
             type="button"
             role="tab"
             aria-selected={tab === i}
+            disabled={exam && i > (a.section ?? 0)}
             onClick={() => {
               stopSpeaking();
               setTab(i as Tab);
             }}
-            className={cn('min-h-[44px] rounded-xl px-1', tab === i ? 'bg-primary text-white' : 'text-muted')}
+            className={cn('min-h-[44px] rounded-xl px-1 disabled:opacity-40', tab === i ? 'bg-primary text-white' : 'text-muted')}
           >
             {s.split(' · ')[0]}
           </button>
         ))}
       </div>
 
+      {exam && !editable && tab !== 3 && <p className="mt-3 text-sm font-semibold text-muted">{c.locked}</p>}
       {(tab === 0 || tab === 1) && (
         <div className="mt-4 space-y-5">
           <p className="text-xs text-muted">
@@ -203,6 +279,7 @@ function Exam({
                 questions={test.questions.filter((q) => q.section === p.section && q.part === p.part)}
                 answers={a.answers}
                 onAnswer={answer}
+                rules={rules}
               />
             ))}
         </div>
@@ -227,7 +304,9 @@ function Exam({
                   <textarea
                     lang="de"
                     value={a.writing[t]}
+                    readOnly={!editable}
                     onChange={(e) => {
+                      if (!editable) return;
                       const writing = [...a.writing] as [string, string];
                       writing[t] = e.target.value;
                       set({ ...a, writing });
@@ -240,7 +319,7 @@ function Exam({
                 <p className={cn('text-xs', n >= w.words[0] && n <= w.words[1] + 10 ? 'text-teal' : 'text-muted')}>
                   {fill(c.words, { n })} · {fill(c.wordsTarget, { a: w.words[0], b: w.words[1] })}
                 </p>
-                <Model c={c} text={w.model} />
+                {rules.reveal && <Model c={c} text={w.model} />}
                 <fieldset className="space-y-2">
                   <legend className="text-sm font-bold">{c.rateTitle}</legend>
                   {[0, 1, 2, 3].map((k) => (
@@ -275,7 +354,7 @@ function Exam({
                   <li key={k} className="rounded-xl border border-border bg-surface-2 px-3 py-2 text-sm font-semibold">{k}</li>
                 ))}
               </ul>
-              <Model c={c} text={s.model} />
+              {(!exam || a.speakingRatings[i] !== null) && <Model c={c} text={s.model} />}
               <RateRow
                 c={c}
                 label={c.ratePart}
@@ -291,7 +370,12 @@ function Exam({
         </div>
       )}
 
-      <Card className="mt-6">
+      {exam && a.section !== undefined && a.section < 3 && tab === a.section && (
+        <div className="mt-6 flex justify-end">
+          <Button onClick={submitSection}>{c.submitSection}</Button>
+        </div>
+      )}
+      {(!exam || a.section === 3) && <Card className="mt-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted">
             {fill(c.unanswered, { n: unanswered })} · {fill(c.unrated, { n: unrated })}
@@ -304,7 +388,7 @@ function Exam({
             <Check size={18} aria-hidden /> {c.finish}
           </Button>
         </div>
-      </Card>
+      </Card>}
     </div>
   );
 }
@@ -315,13 +399,16 @@ function PartView({
   questions,
   answers,
   onAnswer,
+  rules,
 }: {
   c: GoetheA2Copy;
   part: A2Part;
   questions: A2Question[];
   answers: Record<string, number>;
   onAnswer: (id: string, v: number) => void;
+  rules: ViewRules;
 }) {
+  const clipId = `part-${part.section}-${part.part}`;
   const [showText, setShowText] = useState(false);
   const hearing = part.section === 'hearing';
   return (
@@ -333,22 +420,38 @@ function PartView({
         {part.text && <p lang="de" className="whitespace-pre-line rounded-xl bg-surface-2 p-3 text-sm leading-relaxed">{part.text}</p>}
         {part.audio && (
           <div className="flex flex-wrap items-center gap-2">
-            <PlayButton c={c} text={part.audio} />
-            <button type="button" className="text-xs font-semibold text-primary underline" onClick={() => setShowText((v) => !v)}>
-              {showText ? c.hideText : c.showText}
-            </button>
+            <PlayButton c={c} text={part.audio} left={rules.playsLeft(clipId, part.plays)} onPlayed={() => rules.onPlayed(clipId)} />
+            {rules.reveal && (
+              <button type="button" className="text-xs font-semibold text-primary underline" onClick={() => setShowText((v) => !v)}>
+                {showText ? c.hideText : c.showText}
+              </button>
+            )}
           </div>
         )}
-        {part.audio && showText && <p lang="de" className="rounded-xl bg-surface-2 p-3 text-sm">{part.audio}</p>}
+        {part.audio && showText && rules.reveal && <p lang="de" className="rounded-xl bg-surface-2 p-3 text-sm">{part.audio}</p>}
       </Card>
       {questions.map((q) => (
-        <QuestionView key={q.id} c={c} q={q} value={answers[q.id]} onAnswer={(v) => onAnswer(q.id, v)} />
+        <QuestionView key={q.id} c={c} q={q} value={answers[q.id]} onAnswer={(v) => onAnswer(q.id, v)} rules={rules} limit={part.plays} />
       ))}
     </section>
   );
 }
 
-function QuestionView({ c, q, value, onAnswer }: { c: GoetheA2Copy; q: A2Question; value?: number; onAnswer: (v: number) => void }) {
+function QuestionView({
+  c,
+  q,
+  value,
+  onAnswer,
+  rules,
+  limit,
+}: {
+  c: GoetheA2Copy;
+  q: A2Question;
+  value?: number;
+  onAnswer: (v: number) => void;
+  rules: ViewRules;
+  limit: number;
+}) {
   const [showText, setShowText] = useState(false);
   const compact = q.options.every((o) => o.length <= 2);
   return (
@@ -359,13 +462,15 @@ function QuestionView({ c, q, value, onAnswer }: { c: GoetheA2Copy; q: A2Questio
       </p>
       {q.audio && (
         <div className="flex flex-wrap items-center gap-2">
-          <PlayButton c={c} text={q.audio} />
-          <button type="button" className="text-xs font-semibold text-primary underline" onClick={() => setShowText((v) => !v)}>
-            {showText ? c.hideText : c.showText}
-          </button>
+          <PlayButton c={c} text={q.audio} left={rules.playsLeft(q.id, limit)} onPlayed={() => rules.onPlayed(q.id)} />
+          {rules.reveal && (
+            <button type="button" className="text-xs font-semibold text-primary underline" onClick={() => setShowText((v) => !v)}>
+              {showText ? c.hideText : c.showText}
+            </button>
+          )}
         </div>
       )}
-      {q.audio && showText && <p lang="de" className="rounded-xl bg-surface-2 p-3 text-sm">{q.audio}</p>}
+      {q.audio && showText && rules.reveal && <p lang="de" className="rounded-xl bg-surface-2 p-3 text-sm">{q.audio}</p>}
       <div className={cn(compact ? 'flex flex-wrap gap-2' : 'grid gap-2')}>
         {q.options.map((o, i) => (
           <label
@@ -375,7 +480,7 @@ function QuestionView({ c, q, value, onAnswer }: { c: GoetheA2Copy; q: A2Questio
               value === i ? 'border-primary bg-primary/10 font-semibold' : 'border-border',
             )}
           >
-            <input type="radio" name={q.id} className="accent-[rgb(var(--primary))]" checked={value === i} onChange={() => onAnswer(i)} />
+            <input type="radio" name={q.id} className="accent-[rgb(var(--primary))]" checked={value === i} disabled={rules.locked} onChange={() => onAnswer(i)} />
             <span lang="de">{compact ? o : `${'abcdefghi'[i]}) ${o.replace(/^[a-i]\) /, '')}`}</span>
           </label>
         ))}
@@ -384,7 +489,7 @@ function QuestionView({ c, q, value, onAnswer }: { c: GoetheA2Copy; q: A2Questio
   );
 }
 
-function PlayButton({ c, text }: { c: GoetheA2Copy; text: string }) {
+function PlayButton({ c, text, left = Infinity, onPlayed }: { c: GoetheA2Copy; text: string; left?: number; onPlayed?: () => void }) {
   const useAzure = useStore((s) => s.settings.useAzureVoice);
   const music = useMusicPlayer();
   const [playing, setPlaying] = useState(false);
@@ -395,6 +500,7 @@ function PlayButton({ c, text }: { c: GoetheA2Copy; text: string }) {
       size="sm"
       variant="secondary"
       aria-pressed={playing}
+      disabled={!playing && left <= 0}
       onClick={async () => {
         if (playing) {
           ctrl.current?.abort();
@@ -407,6 +513,7 @@ function PlayButton({ c, text }: { c: GoetheA2Copy; text: string }) {
         const next = new AbortController();
         ctrl.current = next;
         setPlaying(true);
+        onPlayed?.();
         try {
           await playGoethe(text, useAzure, next.signal);
         } catch {
@@ -417,6 +524,7 @@ function PlayButton({ c, text }: { c: GoetheA2Copy; text: string }) {
       }}
     >
       {playing ? <Square size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />} {playing ? c.stop : c.play}
+      {Number.isFinite(left) && !playing && <span className="text-xs font-normal">({fill(c.playsLeft, { n: left })})</span>}
     </Button>
   );
 }
