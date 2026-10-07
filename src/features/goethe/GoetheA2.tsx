@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Check, Headphones, Mic, Square, Volume2 } from 'lucide-react';
 import { useLang, LOCALES } from '@/i18n';
@@ -28,6 +28,8 @@ import {
   type A2SectionIndex,
 } from '@/lib/goetheA2';
 import { useTimedRecording, type TimedResult } from '@/features/speaking/useTimedRecording';
+import { AiFeedback } from '@/features/speaking/AiFeedback';
+import type { FeedbackTask } from '@/lib/labFeedback';
 import { playGoethe } from './audio';
 import { fill, GOETHE_A2_COPY, type GoetheA2Copy } from './copyA2';
 
@@ -192,7 +194,7 @@ function Exam({
   const test = goetheA2Test(a.testId);
   const exam = a.mode === 'exam';
   // Own recordings live only in this open page (object URLs), never in the draft or a backup.
-  const [clips, setClips] = useState<Record<number, string>>({});
+  const [clips, setClips] = useState<Record<number, Clip>>({});
   const clipUrls = useRef(new Set<string>());
   useEffect(() => {
     const urls = clipUrls.current;
@@ -202,15 +204,16 @@ function Exam({
     };
   }, []);
   const saveClip = (r: TimedResult, i: number) => {
-    if (!r.blob) return;
-    const url = URL.createObjectURL(r.blob);
+    const blob = r.blob;
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
     clipUrls.current.add(url);
     setClips((prev) => {
       if (prev[i]) {
-        URL.revokeObjectURL(prev[i]);
-        clipUrls.current.delete(prev[i]);
+        URL.revokeObjectURL(prev[i].url);
+        clipUrls.current.delete(prev[i].url);
       }
-      return { ...prev, [i]: url };
+      return { ...prev, [i]: { url, blob } };
     });
   };
   const [tab, setTab] = useState<Tab>(exam ? (a.section ?? 0) : 0);
@@ -347,6 +350,14 @@ function Exam({
                   {fill(c.words, { n })} · {fill(c.wordsTarget, { a: w.words[0], b: w.words[1] })}
                 </p>
                 {rules.reveal && <Model c={c} text={w.model} />}
+                {rules.reveal && a.writing[t].trim() && (
+                  <AiCheck c={c}>
+                    <AiFeedback
+                      transcript={a.writing[t]}
+                      task={a2Task(`Schreiben Teil ${w.part} (${w.register}): ${w.situation}`, w.points)}
+                    />
+                  </AiCheck>
+                )}
                 <fieldset className="space-y-2">
                   <legend className="text-sm font-bold">{c.rateTitle}</legend>
                   {[0, 1, 2, 3].map((k) => (
@@ -530,6 +541,24 @@ function PlayButton({ c, text, left = Infinity, onPlayed }: { c: GoetheA2Copy; t
   );
 }
 
+type Clip = { url: string; blob: Blob };
+
+/** Existing Lab feedback in exam context: A2 level, du/Sie as the task says (see labFeedback a2). */
+function a2Task(title: string, points: string[]): FeedbackTask {
+  return { kind: 'explain', context: 'a2', title: title.slice(0, 200), points: points.slice(0, 10) };
+}
+
+/** Labelled wrapper: AI feedback is an estimate, never part of the score. AiFeedback hides itself when AI is off/unconfigured. */
+function AiCheck({ c, children }: { c: GoetheA2Copy; children: ReactNode }) {
+  return (
+    <div className="space-y-1">
+      {children}
+      {/* only:hidden → no note when AiFeedback rendered nothing (AI off or not configured). */}
+      <p className="text-[11px] text-muted only:hidden">{c.aiNote}</p>
+    </div>
+  );
+}
+
 function SpeakingTab({
   c,
   a,
@@ -542,7 +571,7 @@ function SpeakingTab({
   a: A2Attempt;
   set: (a: A2Attempt) => void;
   exam: boolean;
-  clips: Record<number, string>;
+  clips: Record<number, Clip>;
   saveClip: (r: TimedResult, i: number) => void;
 }) {
   const test = goetheA2Test(a.testId);
@@ -600,7 +629,12 @@ function SpeakingTab({
                 </span>
               )}
             </div>
-            {clips[i] && <audio controls src={clips[i]} className="w-full" aria-label={fill(c.myRecording, { n: s.part })} />}
+            {clips[i] && <audio controls src={clips[i].url} className="w-full" aria-label={fill(c.myRecording, { n: s.part })} />}
+            {clips[i] && !recording && (
+              <AiCheck c={c}>
+                <AiFeedback key={clips[i].url} blob={clips[i].blob} task={a2Task(`${s.title}: ${s.instruction}`, s.card)} />
+              </AiCheck>
+            )}
             {(!exam || a.speakingRatings[i] !== null) && <Model c={c} text={s.model} />}
             <RateRow
               c={c}

@@ -25,6 +25,12 @@ vi.mock('@/features/music/MusicPlayer', () => ({ useMusicPlayer: () => ({ contro
 vi.mock('@/lib/tts', () => ({ stopSpeaking: vi.fn() }));
 vi.mock('@/features/goethe/audio', () => ({ playGoethe: vi.fn(async () => {}) }));
 vi.mock('@/features/mistakes/mistakeSource', () => ({ recordMistake: vi.fn() }));
+const ai = vi.hoisted(() => ({ status: null as null | Record<string, boolean> }));
+vi.mock('@/lib/labAi', async (orig) => ({
+  ...(await orig<typeof import('@/lib/labAi')>()),
+  getAccessStatus: vi.fn(async () => ai.status),
+  requestTranscriptFeedback: vi.fn(async () => ({ transcript: 'x', mainError: null, secondary: [], naturalAlternative: null, coveredPoints: [], confident: true })),
+}));
 
 import { useStore } from '@/store/useStore';
 import { recordMistake } from '@/features/mistakes/mistakeSource';
@@ -204,6 +210,23 @@ describe('Goethe A2 practice flow', () => {
     fireEvent.click(within(screen.getByRole('group', { name: 'Deneme 3' })).getByRole('button', { name: 'Denemeyi başlat' }));
     expect(useStore.getState().progress.goetheA2?.draft?.testId).toBe('a2-3');
     expect(screen.getByRole('radio', { name: /arbeitet in Villach/ })).toBeTruthy();
+  });
+
+  it('writing: AI feedback is offered with the a2 context only when AI is configured', async () => {
+    const { requestTranscriptFeedback } = await import('@/lib/labAi');
+    ai.status = { configured: true, aiConfigured: true, authorized: true };
+    try {
+      render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
+      fireEvent.click(within(screen.getByRole('group', { name: 'Deneme 1' })).getByRole('button', { name: 'Denemeyi başlat' }));
+      fireEvent.click(screen.getByRole('tab', { name: 'Schreiben' }));
+      expect(screen.queryByRole('button', { name: /AI geri bildirim al/ })).toBeNull(); // empty text → nothing to check
+      fireEvent.change(screen.getAllByPlaceholderText('Metnini buraya yaz…')[1], { target: { value: 'Sehr geehrte Frau Huber, ich bin leider krank.' } });
+      fireEvent.click(await screen.findByRole('button', { name: /AI geri bildirim al/ }));
+      expect(requestTranscriptFeedback).toHaveBeenCalledWith('Sehr geehrte Frau Huber, ich bin leider krank.', expect.objectContaining({ context: 'a2', title: expect.stringMatching(/^Schreiben Teil 2 \(Sie\)/) }));
+      expect(screen.getByText(/puanını değiştirmez/)).toBeTruthy();
+    } finally {
+      ai.status = null;
+    }
   });
 
   it('speaking: one part records at a time, stop returns to idle (no mic → measure only, nothing saved)', async () => {

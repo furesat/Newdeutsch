@@ -33,7 +33,7 @@ Tüm cümleler, diyaloglar, sorular ve Türkçe açıklamalar özgündür. Goeth
 
 ## Sınav (sonraki faz)
 
-**Faz 1 hazır:** `/exam?mode=goethe-a2` — özgün deneme 1, süresiz pratik, puanlama (`src/lib/goetheA2.ts`). **Faz 2 hazır:** süreli sınav modu (Lesen 30 → Hören 30 → Schreiben 30 dk → Sprechen; bölüm kilitleri, resmi dinleme sayısı). **Faz 3 hazır:** özgün deneme 2 ve 3. **Faz 4a hazır:** konuşma bölümünde ses kaydı (yalnızca açık sayfada, cihazda). Sonraki faz: isteğe bağlı yapay zekâ geri bildirimi (yazma + konuşma). Kapsam: Lesen / Hören / Schreiben / Sprechen bölümleri, resmi süre ve puanlama yapısı Modellsatz'tan (biçim olarak) alınır; sorular özgün yazılır.
+**Faz 1 hazır:** `/exam?mode=goethe-a2` — özgün deneme 1, süresiz pratik, puanlama (`src/lib/goetheA2.ts`). **Faz 2 hazır:** süreli sınav modu (Lesen 30 → Hören 30 → Schreiben 30 dk → Sprechen; bölüm kilitleri, resmi dinleme sayısı). **Faz 3 hazır:** özgün deneme 2 ve 3. **Faz 4a hazır:** konuşma bölümünde ses kaydı (yalnızca açık sayfada, cihazda). **Faz 4b hazır:** isteğe bağlı yapay zekâ geri bildirimi (yazma + konuşma; tahmin, puanı değiştirmez). A2 sınav motoru tamam. Kapsam: Lesen / Hören / Schreiben / Sprechen bölümleri, resmi süre ve puanlama yapısı Modellsatz'tan (biçim olarak) alınır; sorular özgün yazılır.
 
 ## Notlar
 

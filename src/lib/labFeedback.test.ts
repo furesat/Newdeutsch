@@ -50,4 +50,15 @@ describe('AI geri bildirim doğrulama', () => {
     expect(p).toContain('0: A');
     expect(p).toContain('"transcript"');
   });
+
+  it('a2 context: exam level, register from the task, no hotel du/ihr rule', () => {
+    const task = { kind: 'explain' as const, context: 'a2' as const, title: 'Schreiben Teil 2 (Sie): E-Mail an Frau Huber', points: ['Grund', 'Termin'] };
+    const written = buildFeedbackPrompt(task, 'Sehr geehrte Frau Huber, ich bin krank.');
+    expect(written).toMatch(/Goethe-Zertifikat A2/);
+    expect(written).toMatch(/Anrede \(du oder Sie\)/);
+    expect(written).toMatch(/schriftliche Antwort/);
+    expect(written).not.toMatch(/NIE du\/ihr zu Sie/);
+    expect(written).not.toMatch(/Rezeptionist/);
+    expect(buildFeedbackPrompt(task)).toMatch(/verbatim/);
+  });
 });
