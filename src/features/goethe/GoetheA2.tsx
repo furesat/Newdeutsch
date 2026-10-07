@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Check, Headphones, Square, Volume2 } from 'lucide-react';
+import { ArrowLeft, Check, Headphones, Mic, Square, Volume2 } from 'lucide-react';
 import { useLang, LOCALES } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { Button, Card } from '@/components/ui/primitives';
@@ -27,6 +27,7 @@ import {
   type A2Rating,
   type A2SectionIndex,
 } from '@/lib/goetheA2';
+import { useTimedRecording, type TimedResult } from '@/features/speaking/useTimedRecording';
 import { playGoethe } from './audio';
 import { fill, GOETHE_A2_COPY, type GoetheA2Copy } from './copyA2';
 
@@ -190,6 +191,28 @@ function Exam({
 }) {
   const test = goetheA2Test(a.testId);
   const exam = a.mode === 'exam';
+  // Own recordings live only in this open page (object URLs), never in the draft or a backup.
+  const [clips, setClips] = useState<Record<number, string>>({});
+  const clipUrls = useRef(new Set<string>());
+  useEffect(() => {
+    const urls = clipUrls.current;
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+      urls.clear();
+    };
+  }, []);
+  const saveClip = (r: TimedResult, i: number) => {
+    if (!r.blob) return;
+    const url = URL.createObjectURL(r.blob);
+    clipUrls.current.add(url);
+    setClips((prev) => {
+      if (prev[i]) {
+        URL.revokeObjectURL(prev[i]);
+        clipUrls.current.delete(prev[i]);
+      }
+      return { ...prev, [i]: url };
+    });
+  };
   const [tab, setTab] = useState<Tab>(exam ? (a.section ?? 0) : 0);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -346,33 +369,7 @@ function Exam({
         </div>
       )}
 
-      {tab === 3 && (
-        <div className="mt-4 space-y-5">
-          <p className="text-sm text-muted">{c.speakHint}</p>
-          {test.speaking.map((s, i) => (
-            <Card key={s.part} className="space-y-3">
-              <h2 className="font-bold">{s.title}</h2>
-              <p lang="de" className="text-sm">{s.instruction}</p>
-              <ul lang="de" className="flex flex-wrap gap-2">
-                {s.card.map((k) => (
-                  <li key={k} className="rounded-xl border border-border bg-surface-2 px-3 py-2 text-sm font-semibold">{k}</li>
-                ))}
-              </ul>
-              {(!exam || a.speakingRatings[i] !== null) && <Model c={c} text={s.model} />}
-              <RateRow
-                c={c}
-                label={c.ratePart}
-                value={a.speakingRatings[i]}
-                onChange={(v) => {
-                  const speakingRatings = [...a.speakingRatings];
-                  speakingRatings[i] = v;
-                  set({ ...a, speakingRatings });
-                }}
-              />
-            </Card>
-          ))}
-        </div>
-      )}
+      {tab === 3 && <SpeakingTab c={c} a={a} set={set} exam={exam} clips={clips} saveClip={saveClip} />}
 
       {exam && a.section !== undefined && a.section < 3 && tab === a.section && (
         <div className="mt-6 flex justify-end">
@@ -530,6 +527,95 @@ function PlayButton({ c, text, left = Infinity, onPlayed }: { c: GoetheA2Copy; t
       {playing ? <Square size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />} {playing ? c.stop : c.play}
       {Number.isFinite(left) && !playing && <span className="text-xs font-normal">({fill(c.playsLeft, { n: left })})</span>}
     </Button>
+  );
+}
+
+function SpeakingTab({
+  c,
+  a,
+  set,
+  exam,
+  clips,
+  saveClip,
+}: {
+  c: GoetheA2Copy;
+  a: A2Attempt;
+  set: (a: A2Attempt) => void;
+  exam: boolean;
+  clips: Record<number, string>;
+  saveClip: (r: TimedResult, i: number) => void;
+}) {
+  const test = goetheA2Test(a.testId);
+  // One microphone for the whole tab: only one part can be recorded at a time; leaving the tab releases it.
+  const rec = useTimedRecording();
+  const [active, setActive] = useState<number | null>(null);
+  const recording = rec.status !== 'idle';
+  const toggle = async (i: number) => {
+    if (recording) {
+      const part = active;
+      const r = await rec.stop();
+      setActive(null);
+      if (part !== null) saveClip(r, part);
+      return;
+    }
+    stopSpeaking();
+    setActive(i);
+    void rec.start(180, (r) => {
+      setActive(null);
+      saveClip(r, i);
+    });
+  };
+  return (
+    <div className="mt-4 space-y-5">
+      <p className="text-sm text-muted">{c.speakHint}</p>
+      <p className="text-xs text-muted">{c.recordNote}</p>
+      {rec.micError && (
+        <p role="alert" className="text-sm text-muted">
+          {c.micError}
+        </p>
+      )}
+      {test.speaking.map((s, i) => {
+        const mine = active === i && recording;
+        return (
+          <Card key={s.part} className="space-y-3">
+            <h2 className="font-bold">{s.title}</h2>
+            <p lang="de" className="text-sm">{s.instruction}</p>
+            <ul lang="de" className="flex flex-wrap gap-2">
+              {s.card.map((k) => (
+                <li key={k} className="rounded-xl border border-border bg-surface-2 px-3 py-2 text-sm font-semibold">{k}</li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                variant="secondary"
+                disabled={rec.status === 'calibrating' || (recording && !mine)}
+                onClick={() => void toggle(i)}
+              >
+                {mine ? <Square size={16} aria-hidden /> : <Mic size={16} aria-hidden />}
+                {active === i && rec.status === 'calibrating' ? c.calibrating : mine ? c.stopRecord : c.record}
+              </Button>
+              {mine && rec.status === 'recording' && (
+                <span role="status" className="text-sm font-semibold text-danger">
+                  ● {c.recording}
+                </span>
+              )}
+            </div>
+            {clips[i] && <audio controls src={clips[i]} className="w-full" aria-label={fill(c.myRecording, { n: s.part })} />}
+            {(!exam || a.speakingRatings[i] !== null) && <Model c={c} text={s.model} />}
+            <RateRow
+              c={c}
+              label={c.ratePart}
+              value={a.speakingRatings[i]}
+              onChange={(v) => {
+                const speakingRatings = [...a.speakingRatings];
+                speakingRatings[i] = v;
+                set({ ...a, speakingRatings });
+              }}
+            />
+          </Card>
+        );
+      })}
+    </div>
   );
 }
 

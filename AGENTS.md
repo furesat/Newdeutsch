@@ -109,6 +109,18 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-07 — Goethe A2 exam phase 4a (Sprechen recording)
+
+chg:
+- f: src/features/goethe/{GoetheA2.tsx,copyA2.ts}, src/test/goethe-a2.test.tsx
+  a: add
+  n: Sprechen tab records one part at a time (shared useTimedRecording, 3 min cap) and plays it back next to the model; clips are object URLs of the open page only — never in the draft, backup or cloud; tr/de/en copy
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (496)
+- c: Chromium fake mic 390 tr / 1440 de / 390 en
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-07 — Goethe A2 exam phase 3 (mock tests 2–3)
 
 chg:
