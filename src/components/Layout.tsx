@@ -180,7 +180,7 @@ function SidebarNav() {
       >
         <BrandMark size={40} className="shrink-0" />
         <div>
-          <p className="font-extrabold text-sm leading-tight">DeutschWeg</p>
+          <p className="font-extrabold text-sm leading-tight">DeutschDa</p>
           <p className="text-[11px] text-muted leading-tight">
             {level === 'C1' ? T('side.tagC1') : T('side.tagA1')}
           </p>
@@ -377,7 +377,7 @@ export function Layout({ children }: { children: ReactNode }) {
               children
             )}
             {hasFooterLandmarks(pathname) && (
-              <footer className="section-landmark-footer-wrap" aria-label="DeutschWeg">
+              <footer className="section-landmark-footer-wrap" aria-label="DeutschDa">
                 <SectionLandmarks pathname={pathname} variant="footer" className="h-[58px] opacity-65" />
               </footer>
             )}

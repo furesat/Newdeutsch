@@ -1,6 +1,6 @@
 # iOS uygulaması (kişisel kullanım)
 
-Web sürümü aynen kalır. iOS uygulaması, canlı siteyi (`https://newdeutsch.vercel.app`) yükleyen
+Web sürümü aynen kalır. iOS uygulaması, canlı siteyi (`https://www.deutschda.org`) yükleyen
 bir Capacitor kabuğudur. Böylece:
 
 - Vercel'e her deploy, uygulamaya da anında gelir (yeniden derleme gerekmez).
@@ -26,7 +26,7 @@ Evde, sırayla:
    `com.<adın>.deutschweg` yap.
 5. **iPhone:** kabloyla bağla → Ayarlar → Gizlilik ve Güvenlik → Geliştirici Modu aç (yeniden başlar) →
    Xcode'da cihazı seç → ▶ Run → iPhone'da Ayarlar → Genel → VPN ve Cihaz Yönetimi → güven.
-6. **Veri taşı:** Safari'deki DeutschWeg → Ayarlar → yedek dışa aktar → uygulamada içe aktar.
+6. **Veri taşı:** Safari'deki DeutschDa → Ayarlar → yedek dışa aktar → uygulamada içe aktar.
 7. **Dene ve Claude'a söyle:**
    - [ ] Üstte içerik saat/pil yazısının altına girmiyor mu? Koyu/açık temada saat yazısı okunuyor mu?
    - [ ] Mikrofon izni: bir kez mi soruluyor, her açılışta mı?
@@ -66,7 +66,7 @@ Evde, sırayla:
 
 ## Ayarlar
 
-- `CAP_SERVER_URL` (isteğe bağlı): kabuğun açacağı site. Varsayılan `https://newdeutsch.vercel.app`.
+- `CAP_SERVER_URL` (isteğe bağlı): kabuğun açacağı site. Varsayılan `https://www.deutschda.org`.
   Örn. önizleme: `CAP_SERVER_URL="https://example.vercel.app" npx cap sync ios`.
   Başka alan adı kullanırsan `ios/App/App/Info.plist` → `WKAppBoundDomains` listesine de ekle
   (App-Bound Domains service worker/offline önbellek için gerekli).

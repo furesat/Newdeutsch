@@ -97,7 +97,7 @@ export default function Onboarding() {
     <div className={cn('flex min-h-[100dvh] flex-col px-6 pb-8 pt-12', !cam && 'bg-gradient-to-b from-primary/10 to-bg')}>
       <div className={cn('mx-auto mb-8 flex items-center gap-2', cam && 'invisible')}>
         <div className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-xl font-black text-white">DW</div>
-        <span className="text-xl font-extrabold">DeutschWeg <span className="text-primary">A1</span></span>
+        <span className="text-xl font-extrabold">DeutschDa <span className="text-primary">A1</span></span>
       </div>
 
       {stepIdx === setupIdx ? (

@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://newdeutsch.vercel.app/</loc>
+    <loc>https://www.deutschda.org/</loc>
   </url>
   <url>
-    <loc>https://newdeutsch.vercel.app/curriculum</loc>
+    <loc>https://www.deutschda.org/curriculum</loc>
   </url>
   <url>
-    <loc>https://newdeutsch.vercel.app/dictionary</loc>
+    <loc>https://www.deutschda.org/dictionary</loc>
   </url>
   <url>
-    <loc>https://newdeutsch.vercel.app/grammar</loc>
+    <loc>https://www.deutschda.org/grammar</loc>
   </url>
   <url>
-    <loc>https://newdeutsch.vercel.app/exam</loc>
+    <loc>https://www.deutschda.org/exam</loc>
   </url>
   <url>
-    <loc>https://newdeutsch.vercel.app/music</loc>
+    <loc>https://www.deutschda.org/music</loc>
   </url>
   <url>
-    <loc>https://newdeutsch.vercel.app/c1</loc>
+    <loc>https://www.deutschda.org/c1</loc>
   </url>
   <url>
-    <loc>https://newdeutsch.vercel.app/c1/reference</loc>
+    <loc>https://www.deutschda.org/c1/reference</loc>
   </url>
 </urlset>

@@ -141,7 +141,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       <div className="flex items-center gap-3">
         <BrandMark size={40} />
         <div className="min-w-0 flex-1">
-          <p className="text-[17px] font-bold leading-tight">DeutschWeg {level}</p>
+          <p className="text-[17px] font-bold leading-tight">DeutschDa {level}</p>
           <p className="truncate text-[13px] text-muted">{t('home.tagline')}</p>
         </div>
         <Link to="/settings" aria-label={t('home.settings')} className="glass grid h-10 w-10 place-items-center rounded-full">

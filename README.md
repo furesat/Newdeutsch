@@ -1,4 +1,4 @@
-# DeutschWeg A1 🇦🇹
+# DeutschDa A1 🇦🇹
 
 > Avusturya'ya giden yolda **sıfırdan A1'e** götüren, Türkçe anlatımlı, mobil öncelikli ve çevrimdışı çalışabilen bir Almanca öğrenme uygulaması.
 

@@ -116,7 +116,7 @@ export default function App() {
           <div className="grid h-16 w-16 animate-pulse place-items-center rounded-2xl bg-primary text-2xl font-black text-white">
             DW
           </div>
-          <p className="text-sm text-muted">DeutschWeg yükleniyor…</p>
+          <p className="text-sm text-muted">DeutschDa yükleniyor…</p>
         </div>
       </div>
     );

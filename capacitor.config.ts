@@ -3,12 +3,12 @@ import type { CapacitorConfig } from '@capacitor/cli';
 // iOS kabuğu (kişisel kullanım). Web içeriği canlı Vercel sitesinden yüklenir:
 // /api/* aynı origin'de kalır (lab_access cookie SameSite=Strict çalışır) ve
 // web güncellemeleri yeniden derleme gerektirmez. Ayrıntılar: docs/IOS_APP.md
-const serverUrl = process.env.CAP_SERVER_URL || 'https://newdeutsch.vercel.app';
+const serverUrl = process.env.CAP_SERVER_URL || 'https://www.deutschda.org';
 
 const config: CapacitorConfig = {
   // Apple hesabınızda çakışırsa değiştirin (Xcode → Signing & Capabilities).
   appId: 'com.deutschweg.app',
-  appName: 'DeutschWeg',
+  appName: 'DeutschDa',
   webDir: 'dist',
   // Uzak site yüklenirken beyaz flaş olmasın (uygulama koyu arka planı).
   backgroundColor: '#15151F',

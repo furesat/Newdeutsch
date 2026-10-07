@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "DeutschWeg A1 — Türkçe anlatımlı, Avusturya hedefli A1 Almanca öğrenme uygulaması",
+  "description": "DeutschDa A1 — Türkçe anlatımlı, Avusturya hedefli A1 Almanca öğrenme uygulaması",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

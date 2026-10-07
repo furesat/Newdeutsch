@@ -91,8 +91,8 @@ export function useAudioPlayer(meta?: MediaMeta): {
     if (!ms || !el || !metaTitle || typeof MediaMetadata === 'undefined') return;
     ms.metadata = new MediaMetadata({
       title: metaTitle,
-      artist: metaArtist ?? 'DeutschWeg',
-      album: 'DeutschWeg',
+      artist: metaArtist ?? 'DeutschDa',
+      album: 'DeutschDa',
       artwork: [{ src: '/pwa-512.png', sizes: '512x512', type: 'image/png' }],
     });
     const set = (action: MediaSessionAction, fn: MediaSessionActionHandler | null) => {

@@ -4,7 +4,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-const UA = 'DeutschWeg (https://newdeutsch.vercel.app)';
+const UA = 'DeutschDa (https://www.deutschda.org)';
 
 export default async function handler(req: any, res: any): Promise<void> {
   const q = req.query ?? {};
