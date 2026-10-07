@@ -206,6 +206,22 @@ describe('Goethe A2 practice flow', () => {
     expect(screen.getByRole('radio', { name: /arbeitet in Villach/ })).toBeTruthy();
   });
 
+  it('speaking: one part records at a time, stop returns to idle (no mic → measure only, nothing saved)', async () => {
+    render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
+    fireEvent.click(within(screen.getByRole('group', { name: 'Deneme 1' })).getByRole('button', { name: 'Denemeyi başlat' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Sprechen' }));
+    const recordButtons = () => screen.getAllByRole('button', { name: /Sesimi kaydet|Kaydı bitir|Mikrofon hazırlanıyor/ });
+    expect(recordButtons()).toHaveLength(3);
+    fireEvent.click(recordButtons()[1]);
+    expect(await screen.findByRole('status')).toHaveTextContent('Kayıt yapılıyor');
+    expect((recordButtons()[0] as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Kaydı bitir' }));
+    await screen.findAllByRole('button', { name: 'Sesimi kaydet' });
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(document.querySelector('audio')).toBeNull();
+    expect(useStore.getState().progress.goetheA2?.draft).not.toHaveProperty('clips');
+  });
+
   it('exam mode: only the current section is open, Hören plays are limited, submitting locks Lesen', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
