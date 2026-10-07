@@ -3,6 +3,9 @@
  * Format (sections, item counts, task types, word counts, 25 points per section, pass rule)
  * follows the public Modellsatz; every text, question and dialogue here is our own.
  */
+import { TEST_A2_02 } from './goetheA2Test02';
+import { TEST_A2_03 } from './goetheA2Test03';
+
 export type A2Section = 'reading' | 'hearing';
 
 export interface A2Question {
@@ -248,7 +251,7 @@ export const TEST_A2_01: A2Test = {
   ],
 };
 
-export const GOETHE_A2_TESTS: A2Test[] = [TEST_A2_01];
+export const GOETHE_A2_TESTS: A2Test[] = [TEST_A2_01, TEST_A2_02, TEST_A2_03];
 
 export function goetheA2Test(id?: string): A2Test {
   return GOETHE_A2_TESTS.find((t) => t.id === id) ?? TEST_A2_01;

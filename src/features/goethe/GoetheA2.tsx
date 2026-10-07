@@ -97,7 +97,6 @@ export default function GoetheA2({ profileId }: { profileId: string }) {
   if (result) return <Result c={c} a={result} nf={nf} onAgain={() => setResult(undefined)} />;
   if (attempt) return <Exam c={c} a={attempt} set={setAttempt} onFinish={finish} onExit={() => setAttempt(undefined)} />;
 
-  const best = progress.history.reduce((m, h) => Math.max(m, h.total), -1);
   return (
     <div className="px-4 pb-8 pt-5">
       <BackLink to="/exam" className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-muted">
@@ -121,9 +120,12 @@ export default function GoetheA2({ profileId }: { profileId: string }) {
       </Card>
       {GOETHE_A2_TESTS.map((t) => {
         const draft = progress.draft?.testId === t.id ? progress.draft : undefined;
+        // Only one open attempt is kept: starting any test replaces the current draft.
+        const replaces = !!progress.draft;
+        const best = progress.history.filter((h) => h.testId === t.id).reduce((m, h) => Math.max(m, h.total), -1);
         return (
-          <Card key={t.id} className="mt-4 space-y-3">
-            <h2 className="font-bold">{fill(c.mock, { n: t.number })}</h2>
+          <Card key={t.id} className="mt-4 space-y-3" role="group" aria-labelledby={`a2-mock-${t.id}`}>
+            <h2 id={`a2-mock-${t.id}`} className="font-bold">{fill(c.mock, { n: t.number })}</h2>
             {best >= 0 && <p className="text-sm font-semibold text-teal">{fill(c.best, { p: best })}</p>}
             <p className="text-sm text-muted">{c.examNote}</p>
             <div className="flex flex-wrap gap-2">
@@ -135,7 +137,7 @@ export default function GoetheA2({ profileId }: { profileId: string }) {
               <Button
                 variant={draft ? 'secondary' : 'primary'}
                 onClick={() => {
-                  if (!draft || window.confirm(c.confirmRestart)) setAttempt(createA2Attempt(t.id));
+                  if (!replaces || window.confirm(c.confirmRestart)) setAttempt(createA2Attempt(t.id));
                 }}
               >
                 {c.start}
@@ -143,7 +145,7 @@ export default function GoetheA2({ profileId }: { profileId: string }) {
               <Button
                 variant="secondary"
                 onClick={() => {
-                  if (!draft || window.confirm(c.confirmRestart)) setAttempt(createA2Exam(t.id));
+                  if (!replaces || window.confirm(c.confirmRestart)) setAttempt(createA2Exam(t.id));
                 }}
               >
                 {c.startExam}
@@ -158,7 +160,9 @@ export default function GoetheA2({ profileId }: { profileId: string }) {
           <ul className="space-y-1 text-sm">
             {progress.history.map((h) => (
               <li key={h.id} className="flex justify-between gap-2">
-                <span>{new Date(h.at).toLocaleDateString(LOCALES[lang])}</span>
+                <span>
+                  {fill(c.mock, { n: goetheA2Test(h.testId).number })} · {new Date(h.at).toLocaleDateString(LOCALES[lang])}
+                </span>
                 <span className={cn('font-semibold', h.passed ? 'text-teal' : 'text-danger')}>
                   {h.total}/100 · {h.passed ? c.passed : c.failed}
                 </span>

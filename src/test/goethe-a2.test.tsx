@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { defaultProgress, defaultSettings } from '@/types/progress';
@@ -57,6 +57,13 @@ describe('Goethe A2 content follows the exam format', () => {
     expect(t.speaking.map((s) => s.part)).toEqual([1, 2, 3]);
     expect(t.speaking.reduce((s, x) => s + x.weight, 0)).toBe(25);
     expect(new Set(t.questions.map((q) => q.id)).size).toBe(t.questions.length);
+  });
+
+  it('three mock tests with ids unique across tests', () => {
+    expect(GOETHE_A2_TESTS.map((t) => t.number)).toEqual([1, 2, 3]);
+    const ids = GOETHE_A2_TESTS.flatMap((t) => t.questions.map((q) => q.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const t of GOETHE_A2_TESTS) expect(t.questions.every((q) => q.id.startsWith(`${t.id}-`))).toBe(true);
   });
 
   it('every UI language has every copy key', () => {
@@ -163,7 +170,7 @@ describe('Goethe A2 practice flow', () => {
   it('starts, answers, plays audio, finishes and stores history + mistakes', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
-    fireEvent.click(screen.getByRole('button', { name: 'Denemeyi başlat' }));
+    fireEvent.click(within(screen.getByRole('group', { name: 'Deneme 1' })).getByRole('button', { name: 'Denemeyi başlat' }));
     expect(useStore.getState().progress.goetheA2?.draft).toBeTruthy();
 
     // Lesen 1: pick the right option, Lesen 2: a wrong one.
@@ -183,10 +190,26 @@ describe('Goethe A2 practice flow', () => {
     expect(recordMistake).toHaveBeenCalledTimes(1);
   });
 
+  it('another mock test can be started; it replaces the open draft only after confirming', () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
+    fireEvent.click(within(screen.getByRole('group', { name: 'Deneme 1' })).getByRole('button', { name: 'Denemeyi başlat' }));
+    expect(useStore.getState().progress.goetheA2?.draft?.testId).toBe('a2-1');
+    cleanup();
+    render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
+    fireEvent.click(within(screen.getByRole('group', { name: 'Deneme 2' })).getByRole('button', { name: 'Denemeyi başlat' }));
+    expect(confirm).toHaveBeenCalled();
+    expect(useStore.getState().progress.goetheA2?.draft?.testId).toBe('a2-1');
+    confirm.mockReturnValue(true);
+    fireEvent.click(within(screen.getByRole('group', { name: 'Deneme 3' })).getByRole('button', { name: 'Denemeyi başlat' }));
+    expect(useStore.getState().progress.goetheA2?.draft?.testId).toBe('a2-3');
+    expect(screen.getByRole('radio', { name: /arbeitet in Villach/ })).toBeTruthy();
+  });
+
   it('exam mode: only the current section is open, Hören plays are limited, submitting locks Lesen', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
-    fireEvent.click(screen.getByRole('button', { name: 'Süreli sınav başlat' }));
+    fireEvent.click(within(screen.getByRole('group', { name: 'Deneme 1' })).getByRole('button', { name: 'Süreli sınav başlat' }));
     expect(screen.getByRole('timer').textContent).toMatch(/kalan süre (29:5\d|30:00)/);
     expect((screen.getByRole('tab', { name: 'Hören' }) as HTMLButtonElement).disabled).toBe(true);
 
