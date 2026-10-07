@@ -109,6 +109,18 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-07 — Goethe A2 exam phase 3 (mock tests 2–3)
+
+chg:
+- f: src/content/goetheA2Test0{2,3}.ts, src/content/goetheA2.ts, src/features/goethe/GoetheA2.tsx, src/test/goethe-a2.test.tsx
+  a: add
+  n: two more original A2 mock tests in the same format (own texts, ids a2-2-*/a2-3-*); landing shows best score per test, history names the test, starting any test confirms before replacing the one open draft; cards are labelled groups
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (495)
+- c: Chromium 390 tr / 1440 de / 390 en mock test 3
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-07 — Goethe A2 exam phase 2 (timed mode)
 
 chg:
