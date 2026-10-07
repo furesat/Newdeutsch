@@ -109,6 +109,23 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-07 — Goethe A2 exam phase 4b (optional AI feedback)
+
+chg:
+- f: src/lib/labFeedback.ts, api/lab-feedback.ts
+  a: edit
+  n: FeedbackTask context 'a2' (A2 level, du/Sie from the task — never the hotel du/ihr rule); API passes it through
+- f: src/features/goethe/{GoetheA2.tsx,copyA2.ts}, src/test/goethe-a2.test.tsx, src/lib/labFeedback.test.ts
+  a: add
+  n: existing AiFeedback under Schreiben texts (once the model is revealed) and Sprechen recordings; labelled estimate, no effect on points, hidden when AI off/unconfigured; recording note says audio is sent only on request; tr/de/en
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (498)
+- c: Chromium writing tab, /api/lab-auth stubbed on/off
+  r: pass
+- c: live Gemini a2 feedback
+  r: skip — to verify
+
 ## 2026-10-07 — Goethe A2 exam phase 4a (Sprechen recording)
 
 chg:
