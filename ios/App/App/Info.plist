@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>DeutschWeg</string>
+        <string>DeutschDa</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -53,6 +53,8 @@
 	</array>
 	<key>WKAppBoundDomains</key>
 	<array>
+		<string>www.deutschda.org</string>
+		<string>deutschda.org</string>
 		<string>newdeutsch.vercel.app</string>
 	</array>
 	<key>UILaunchStoryboardName</key>

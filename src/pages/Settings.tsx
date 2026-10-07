@@ -77,7 +77,7 @@ export default function Settings() {
     const ok = await updateReminderPref(next);
     const applied = next.enabled && !ok ? { ...next, enabled: false } : next;
     setReminder(applied);
-    setReminderMsg(next.enabled && !ok ? 'Bildirim izni verilmedi. iPhone Ayarlar → DeutschWeg → Bildirimler.' : null);
+    setReminderMsg(next.enabled && !ok ? 'Bildirim izni verilmedi. iPhone Ayarlar → DeutschDa → Bildirimler.' : null);
   }
 
   useEffect(() => onSyncStatus(setSyncStatus), []);
@@ -89,7 +89,7 @@ export default function Settings() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `deutschweg-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `deutschda-yedek-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -397,7 +397,7 @@ export default function Settings() {
         <Trash2 size={18} /> {t('set.reset')}
       </Button>
 
-      <p className="mt-6 text-center text-xs text-muted">DeutschWeg A1 · Viel Erfolg! Du schaffst das 🇦🇹</p>
+      <p className="mt-6 text-center text-xs text-muted">DeutschDa A1 · Viel Erfolg! Du schaffst das 🇦🇹</p>
 
       {confirmReset && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-6" role="dialog" aria-modal="true">

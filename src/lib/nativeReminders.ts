@@ -77,7 +77,7 @@ export async function syncReminders(): Promise<void> {
     const notifications = await Promise.all(
       times.map(async (at, i) => ({
         id: IDS[i],
-        title: 'DeutschWeg',
+        title: 'DeutschDa',
         body: reminderBody(await countDue(at.getTime())),
         schedule: { at },
         extra: { route: REMINDER_ROUTE },

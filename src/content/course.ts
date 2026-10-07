@@ -23,7 +23,7 @@ import { COURSE_A2 } from './a2';
 export const COURSE: Course = {
   id: 'a1',
   level: 'A1',
-  title: 'DeutschWeg A1',
+  title: 'DeutschDa A1',
   modules: [foundations, m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14],
 };
 

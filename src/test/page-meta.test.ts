@@ -13,7 +13,7 @@ describe('localized page metadata', () => {
   beforeEach(() => {
     localStorage.clear();
     window.history.replaceState(null, '', '/');
-    document.head.innerHTML = '<link rel="canonical" href="https://newdeutsch.vercel.app/">';
+    document.head.innerHTML = '<link rel="canonical" href="https://www.deutschda.org/">';
   });
   afterEach(() => cleanup());
 
@@ -58,7 +58,7 @@ describe('localized page metadata', () => {
       }
       expect(content('meta[name="robots"]')).toBe(PAGE_META[route].noindex ? 'noindex, follow' : undefined);
     }
-    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://newdeutsch.vercel.app/');
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://www.deutschda.org/');
   });
 
   it('reacts to navigation and same-page language changes, clearing noindex on exit', async () => {
@@ -112,7 +112,7 @@ describe('localized page metadata', () => {
     const robots = readFileSync('public/robots.txt', 'utf8');
     expect(robots).toContain('Allow: /');
     expect(robots).not.toMatch(/^Disallow:\s*\/\s*$/m);
-    expect(robots).toContain('Sitemap: https://newdeutsch.vercel.app/sitemap.xml');
+    expect(robots).toContain('Sitemap: https://www.deutschda.org/sitemap.xml');
   });
 
   it('keeps a Turkish static fallback, OG alternates and the existing canonical', () => {
@@ -121,7 +121,7 @@ describe('localized page metadata', () => {
     expect(html).toContain('<meta property="og:locale" content="tr_TR"');
     expect(html).toContain('<meta property="og:locale:alternate" content="de_DE"');
     expect(html).toContain('<meta property="og:locale:alternate" content="en_GB"');
-    expect(html).toContain('<link rel="canonical" href="https://newdeutsch.vercel.app/"');
+    expect(html).toContain('<link rel="canonical" href="https://www.deutschda.org/"');
     const config = readFileSync('vite.config.ts', 'utf8');
     expect(config).toContain("description: 'Deutsch lernen · Almanca öğren · Learn German'");
     expect(config).toContain("lang: 'tr'");

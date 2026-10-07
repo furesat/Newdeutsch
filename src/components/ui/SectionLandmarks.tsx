@@ -536,7 +536,7 @@ export function SectionLandmarks({
       strokeLinecap="round"
       strokeLinejoin="round"
       role="group"
-      aria-label="DeutschWeg"
+      aria-label="DeutschDa"
     >
       <defs>
         <linearGradient id={`section-${id}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="330" y2="0">
