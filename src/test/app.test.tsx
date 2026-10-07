@@ -39,7 +39,7 @@ beforeEach(() => {
 describe('App (hook-order / mount regression)', () => {
   it('loading ekranından hidrate olmuş duruma geçerken çökmeden render eder', async () => {
     render(
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={['/curriculum']}>
         <App />
       </MemoryRouter>,
     );
@@ -48,5 +48,19 @@ describe('App (hook-order / mount regression)', () => {
     // hydrate() çözülünce uygulama çökmeden tam ağacı render etmeli
     // "Ana Sayfa" hem sidebar hem mobil navda bulunur; en az biri mevcut olmalı.
     await waitFor(() => expect(screen.getAllByText('Ana Sayfa').length).toBeGreaterThan(0));
+  });
+
+  it('ilk kez gelen ziyaretçi / adresinde tanıtım sayfasını görür (uygulama düzeni olmadan)', async () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('heading', { level: 1, name: 'Almanca, tam da hayatının ortasında.' })).toBeInTheDocument();
+    expect(screen.queryByText('Ana Sayfa')).toBeNull();
+    expect(document.head.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(4);
+    const ld = JSON.parse(document.getElementById('landing-ld')!.textContent!);
+    expect(ld[1]['@type']).toBe('FAQPage');
+    expect(ld[1].mainEntity).toHaveLength(5);
   });
 });

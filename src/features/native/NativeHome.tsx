@@ -19,7 +19,7 @@ import { ActivityRings, RING_COLORS } from '@/components/ui/ActivityRings';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { SceneImage } from '@/components/ui/SceneImage';
-import { BrandMark } from '@/components/ui/BrandMark';
+import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
 import { DachSkyline } from '@/components/ui/Landmarks';
 import { getAttemptsSince } from '@/lib/db';
 import { dayProgress, ringValues, todayCounts, weekSpeakMinutes, SPEAK_GOAL_MIN, LESSON_GOAL } from '@/lib/dailyActivity';
@@ -141,7 +141,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
       <div className="flex items-center gap-3">
         <BrandMark size={40} />
         <div className="min-w-0 flex-1">
-          <p className="text-[17px] font-bold leading-tight">DeutschDa {level}</p>
+          <p className="text-[17px] leading-tight"><BrandWordmark /> <span className="font-bold">{level}</span></p>
           <p className="truncate text-[13px] text-muted">{t('home.tagline')}</p>
         </div>
         <Link to="/settings" aria-label={t('home.settings')} className="glass grid h-10 w-10 place-items-center rounded-full">

@@ -32,8 +32,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         id: '/',
-        name: 'DeutschDa — Almanca Öğren',
-        short_name: 'DeutschDa',
+        name: 'Deutsch da! — Almanca Öğren',
+        short_name: 'Deutsch da!',
         description: 'Deutsch lernen · Almanca öğren · Learn German',
         theme_color: '#15151F',
         background_color: '#15151F',

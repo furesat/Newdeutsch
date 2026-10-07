@@ -14,7 +14,10 @@ import { startAuth, useAuth } from '@/lib/auth';
 import { LoginScreen } from '@/features/auth/LoginScreen';
 import { GuestGuard } from '@/features/auth/GuestGuard';
 import { AccountProfileGate } from '@/features/auth/AccountProfileGate';
+import { BrandMark } from '@/components/ui/BrandMark';
+import { isNativeApp } from '@/lib/pwa';
 
+const Landing = lazy(() => import('@/pages/Landing'));
 const Onboarding = lazy(() => import('@/pages/Onboarding'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
 const Curriculum = lazy(() => import('@/pages/Curriculum'));
@@ -92,6 +95,7 @@ export default function App() {
   const useAzure = useStore((s) => s.settings.useAzureVoice);
 
   const auth = useAuth();
+  const { pathname } = useLocation();
 
   useTheme();
   usePageMeta();
@@ -113,12 +117,24 @@ export default function App() {
     return (
       <div className="grid min-h-[100dvh] place-items-center bg-bg">
         <div className="flex flex-col items-center gap-3">
-          <div className="grid h-16 w-16 animate-pulse place-items-center rounded-2xl bg-primary text-2xl font-black text-white">
-            DW
-          </div>
-          <p className="text-sm text-muted">DeutschDa yükleniyor…</p>
+          <BrandMark size={64} className="animate-pulse" />
+          <p className="text-sm text-muted">Deutsch da! yükleniyor…</p>
         </div>
       </div>
+    );
+  }
+
+  // Tanıtım sayfası (docs/LANDING_PLAN.md): /welcome her zaman; / ise oturumu olmayan ya da
+  // başlangıç ayarlarını yapmamış ziyaretçiye (iOS kabuğunda değil). Uygulama düzeninin dışında.
+  const showLanding =
+    pathname === '/welcome' || (pathname === '/' && !isNativeApp() && (auth.status === 'signedOut' || !onboarded));
+  if (showLanding) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<PageFallback />}>
+          <Landing />
+        </Suspense>
+      </ErrorBoundary>
     );
   }
 
@@ -141,6 +157,8 @@ export default function App() {
           <Suspense fallback={<PageFallback />}>
             <GuestGuard>
             <Routes>
+            {/* Normally rendered above, outside the Layout; kept here so the route list stays complete. */}
+            <Route path="/welcome" element={<Landing />} />
             <Route path="/onboarding" element={<Onboarding />} />
             <Route
               path="/"

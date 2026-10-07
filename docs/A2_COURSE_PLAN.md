@@ -1,4 +1,4 @@
-# A2 Kurs Planı (DeutschDa A2)
+# A2 Kurs Planı (Deutsch da! A2)
 
 Kaynak/referans: Goethe-Zertifikat A2 Wortliste (~1300 sözcük birimi) ve A2 Modellsatz/Übungssatz — yalnızca **kapsam** için.
 Referans PDF'ler sadece gizli `docs/goethe-sources` dalında durur; main'e, `public/`'e veya uygulamaya kopyalanmaz.

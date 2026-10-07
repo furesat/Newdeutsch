@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import { useCamUI } from '@/lib/camUI';
 import { ActivityRings, RING_COLORS } from '@/components/ui/ActivityRings';
 import { DachSkyline } from '@/components/ui/Landmarks';
-import { BrandMark } from '@/components/ui/BrandMark';
+import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
 import { backfillJourney, courseLevelFor } from '@/lib/journey';
@@ -96,8 +96,8 @@ export default function Onboarding() {
   return (
     <div className={cn('flex min-h-[100dvh] flex-col px-6 pb-8 pt-12', !cam && 'bg-gradient-to-b from-primary/10 to-bg')}>
       <div className={cn('mx-auto mb-8 flex items-center gap-2', cam && 'invisible')}>
-        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-xl font-black text-white">DW</div>
-        <span className="text-xl font-extrabold">DeutschDa <span className="text-primary">A1</span></span>
+        <BrandMark size={48} />
+        <span className="text-xl"><BrandWordmark /></span>
       </div>
 
       {stepIdx === setupIdx ? (

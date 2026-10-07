@@ -26,7 +26,7 @@ Evde, sırayla:
    `com.<adın>.deutschweg` yap.
 5. **iPhone:** kabloyla bağla → Ayarlar → Gizlilik ve Güvenlik → Geliştirici Modu aç (yeniden başlar) →
    Xcode'da cihazı seç → ▶ Run → iPhone'da Ayarlar → Genel → VPN ve Cihaz Yönetimi → güven.
-6. **Veri taşı:** Safari'deki DeutschDa → Ayarlar → yedek dışa aktar → uygulamada içe aktar.
+6. **Veri taşı:** Safari'deki Deutsch da! → Ayarlar → yedek dışa aktar → uygulamada içe aktar.
 7. **Dene ve Claude'a söyle:**
    - [ ] Üstte içerik saat/pil yazısının altına girmiyor mu? Koyu/açık temada saat yazısı okunuyor mu?
    - [ ] Mikrofon izni: bir kez mi soruluyor, her açılışta mı?

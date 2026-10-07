@@ -1,4 +1,4 @@
-# DeutschDa Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
+# Deutsch da! Speaking Lab — Ürün Spesifikasyonu (B2 → C1)
 
 sürüm: 1.0 · 2026-09-26 · durum: faz 5–12 tamam (… + Work Replay + Gespräch Live + Diagnostic/adaptif karışım/errorStats + gizlilik/§14 "bu yanlış"); sıradaki: gerçek cihaz/API doğrulaması, Austrian Ear çeşitliliği
 girdi: `docs/SPEAKING_COACH_PLAN.md` (v1 araştırma + v2 vizyon), kullanıcının ChatGPT araştırma belgesi

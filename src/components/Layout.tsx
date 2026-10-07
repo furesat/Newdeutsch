@@ -2,7 +2,7 @@ import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useT, type MessageKey } from '@/i18n';
 import { MiniPlayer } from '@/features/music/MiniPlayer';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
-import { BrandMark } from '@/components/ui/BrandMark';
+import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
 import { SectionLandmarks } from '@/components/ui/SectionLandmarks';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -180,7 +180,7 @@ function SidebarNav() {
       >
         <BrandMark size={40} className="shrink-0" />
         <div>
-          <p className="font-extrabold text-sm leading-tight">DeutschDa</p>
+          <p className="text-base leading-tight"><BrandWordmark /></p>
           <p className="text-[11px] text-muted leading-tight">
             {level === 'C1' ? T('side.tagC1') : T('side.tagA1')}
           </p>
@@ -377,7 +377,7 @@ export function Layout({ children }: { children: ReactNode }) {
               children
             )}
             {hasFooterLandmarks(pathname) && (
-              <footer className="section-landmark-footer-wrap" aria-label="DeutschDa">
+              <footer className="section-landmark-footer-wrap" aria-label="Deutsch da!">
                 <SectionLandmarks pathname={pathname} variant="footer" className="h-[58px] opacity-65" />
               </footer>
             )}
