@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { defaultProgress, defaultSettings } from '@/types/progress';
 import { GOETHE_A2_TESTS, TEST_A2_01 } from '@/content/goetheA2';
-import { createA2Attempt, finishA2, gradeA2, normalizeA2Progress, safeA2Draft, writingRaw } from '@/lib/goetheA2';
+import { A2_SECTION_MS, advanceA2, canEditA2, countPlayA2, createA2Attempt, createA2Exam, finishA2, gradeA2, nextA2Section, normalizeA2Progress, playsLeftA2, safeA2Draft, writingRaw } from '@/lib/goetheA2';
 import { GOETHE_A2_COPY } from '@/features/goethe/copyA2';
 import { setLang } from '@/i18n';
 
@@ -118,6 +118,35 @@ describe('Goethe A2 scoring', () => {
   });
 });
 
+describe('Goethe A2 exam mode', () => {
+  it('runs sections in order on the wall clock and locks finished ones', () => {
+    const a = createA2Exam(TEST_A2_01.id, 0);
+    expect(a.section).toBe(0);
+    expect(canEditA2(a, 0, 10)).toBe(true);
+    expect(canEditA2(a, 1, 10)).toBe(false);
+    // A reload long after the start skips every expired section, but never past Sprechen.
+    const late = advanceA2(a, A2_SECTION_MS[0] + A2_SECTION_MS[1] + 5);
+    expect(late.section).toBe(2);
+    expect(canEditA2(late, 0, A2_SECTION_MS[0] + A2_SECTION_MS[1] + 5)).toBe(false);
+    expect(advanceA2(a, 10 ** 9).section).toBe(3);
+    expect(advanceA2(a, 10 ** 9).sectionEndsAt).toBeUndefined();
+    expect(nextA2Section(nextA2Section(nextA2Section(a, 1), 2), 3).section).toBe(3);
+  });
+
+  it('limits plays to the official count, only during Hören; practice is unlimited', () => {
+    let a = createA2Exam(TEST_A2_01.id, 0);
+    expect(playsLeftA2(a, 'a2-1-h1', 2)).toBe(0);
+    a = nextA2Section(a, 1);
+    expect(playsLeftA2(a, 'a2-1-h1', 2)).toBe(2);
+    a = countPlayA2(countPlayA2(a, 'a2-1-h1'), 'a2-1-h1');
+    expect(playsLeftA2(a, 'a2-1-h1', 2)).toBe(0);
+    expect(playsLeftA2(createA2Attempt(TEST_A2_01.id, 0), 'a2-1-h1', 2)).toBe(Infinity);
+    expect(safeA2Draft(a)?.plays).toEqual({ 'a2-1-h1': 2 });
+    expect(safeA2Draft({ ...a, section: 7 })).toBeUndefined();
+    expect(safeA2Draft({ ...a, plays: { x: -1 } })).toBeUndefined();
+  });
+});
+
 describe('Goethe A2 practice flow', () => {
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -152,5 +181,31 @@ describe('Goethe A2 practice flow', () => {
     expect(p.history).toHaveLength(1);
     expect(p.history[0].passed).toBe(false);
     expect(recordMistake).toHaveBeenCalledTimes(1);
+  });
+
+  it('exam mode: only the current section is open, Hören plays are limited, submitting locks Lesen', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
+    fireEvent.click(screen.getByRole('button', { name: 'Süreli sınav başlat' }));
+    expect(screen.getByRole('timer').textContent).toMatch(/kalan süre (29:5\d|30:00)/);
+    expect((screen.getByRole('tab', { name: 'Hören' }) as HTMLButtonElement).disabled).toBe(true);
+
+    fireEvent.click(screen.getByRole('radio', { name: /hat früher in einem Hotel gearbeitet/ }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Bölümü teslim et' })[0]);
+    expect(useStore.getState().progress.goetheA2?.draft?.section).toBe(1);
+
+    // Back on Lesen: read-only.
+    fireEvent.click(screen.getByRole('tab', { name: 'Lesen' }));
+    expect((screen.getByRole('radio', { name: /hat früher in einem Hotel gearbeitet/ }) as HTMLInputElement).disabled).toBe(true);
+    expect(screen.getByText('Bu bölüm teslim edildi; cevaplar artık değiştirilemez.')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Hören' }));
+    const first = () => screen.getAllByRole('button', { name: /Dinle/ })[1]; // Hören Teil 1, item 2 (2 plays)
+    expect(screen.queryByRole('button', { name: 'Metni göster' })).toBeNull();
+    fireEvent.click(first());
+    await screen.findAllByRole('button', { name: /Dinle/ });
+    fireEvent.click(first());
+    await screen.findAllByRole('button', { name: /Dinle/ });
+    expect(Object.values(useStore.getState().progress.goetheA2?.draft?.plays ?? {})).toContain(2);
   });
 });

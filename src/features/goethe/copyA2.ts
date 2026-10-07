@@ -1,6 +1,15 @@
 import type { UiLang } from '@/i18n';
 
 const tr = {
+  modePractice: 'Pratik modu (süresiz)',
+  modeExam: 'Sınav modu (süreli)',
+  startExam: 'Süreli sınav başlat',
+  examNote: 'Sınav modunda bölümler sırayla gelir: Okuma 30 dk → Dinleme 30 dk → Yazma 30 dk → Konuşma. Süre bitince ya da bölümü teslim edince cevaplar kilitlenir; dinleme metinleri gerçek sınavdaki kadar çalınır ve metinleri gösterilmez.',
+  timeLeft: 'kalan süre {t}',
+  submitSection: 'Bölümü teslim et',
+  confirmSubmitSection: 'Bu bölümü teslim edersen cevapların kilitlenir. Devam edilsin mi?',
+  locked: 'Bu bölüm teslim edildi; cevaplar artık değiştirilemez.',
+  playsLeft: '{n} hak',
   badge: 'A2 · Goethe-Zertifikat A2',
   entry: 'Okuma, dinleme, yazma ve konuşma: A2 sınav düzeninde özgün bir deneme. Süresiz pratik modu.',
   open: 'A2 deneme sınavını aç',
@@ -70,6 +79,15 @@ const tr = {
 export type GoetheA2Copy = { [K in keyof typeof tr]: (typeof tr)[K] extends readonly string[] ? readonly string[] : string };
 
 const de: GoetheA2Copy = {
+  modePractice: 'Übungsmodus (ohne Zeitlimit)',
+  modeExam: 'Prüfungsmodus (mit Zeitlimit)',
+  startExam: 'Prüfung mit Zeitlimit starten',
+  examNote: 'Im Prüfungsmodus kommen die Teile nacheinander: Lesen 30 Min. → Hören 30 Min. → Schreiben 30 Min. → Sprechen. Nach Ablauf der Zeit oder Abgabe wird der Teil gesperrt; Hörtexte laufen so oft wie in der Prüfung und ohne Transkript.',
+  timeLeft: 'noch {t}',
+  submitSection: 'Teil abgeben',
+  confirmSubmitSection: 'Nach der Abgabe sind deine Antworten in diesem Teil gesperrt. Fortfahren?',
+  locked: 'Dieser Teil ist abgegeben; die Antworten können nicht mehr geändert werden.',
+  playsLeft: 'noch {n}×',
   badge: 'A2 · Goethe-Zertifikat A2',
   entry: 'Lesen, Hören, Schreiben und Sprechen: ein eigener Übungstest im A2-Prüfungsformat. Übungsmodus ohne Zeitlimit.',
   open: 'A2-Übungstest öffnen',
@@ -137,6 +155,15 @@ const de: GoetheA2Copy = {
 };
 
 const en: GoetheA2Copy = {
+  modePractice: 'Practice mode (untimed)',
+  modeExam: 'Exam mode (timed)',
+  startExam: 'Start timed exam',
+  examNote: 'In exam mode the sections come in order: Reading 30 min → Listening 30 min → Writing 30 min → Speaking. When time runs out or you submit, the section locks; recordings play as often as in the real exam and without transcripts.',
+  timeLeft: '{t} left',
+  submitSection: 'Submit section',
+  confirmSubmitSection: 'After submitting, your answers in this section are locked. Continue?',
+  locked: 'This section has been submitted; answers can no longer be changed.',
+  playsLeft: '{n} left',
   badge: 'A2 · Goethe-Zertifikat A2',
   entry: 'Reading, listening, writing and speaking: an original practice test in the A2 exam format. Untimed practice mode.',
   open: 'Open the A2 practice test',

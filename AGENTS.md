@@ -109,6 +109,18 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-07 — Goethe A2 exam phase 2 (timed mode)
+
+chg:
+- f: src/lib/goetheA2.ts, src/features/goethe/{GoetheA2.tsx,copyA2.ts}, src/test/goethe-a2.test.tsx
+  a: add
+  n: /exam?mode=goethe-a2 timed exam beside practice — sections in order Lesen 30 → Hören 30 → Schreiben 30 min → Sprechen (untimed, self-assessed); wall-clock deadlines (reload skips expired sections), submitted sections read-only, future tabs disabled; Hören plays limited to the part's official count, transcripts and models hidden until allowed; draft fields mode/section/sectionEndsAt/plays validated; tr/de/en copy
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (491)
+- c: Chromium 390 tr / 1440 de / 390 en timed exam through all sections
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-06 — Goethe A2 practice exam (phase 1)
 
 chg:
