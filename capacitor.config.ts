@@ -8,7 +8,7 @@ const serverUrl = process.env.CAP_SERVER_URL || 'https://www.deutschda.org';
 const config: CapacitorConfig = {
   // Apple hesabınızda çakışırsa değiştirin (Xcode → Signing & Capabilities).
   appId: 'com.deutschweg.app',
-  appName: 'DeutschDa',
+  appName: 'Deutsch da!',
   webDir: 'dist',
   // Uzak site yüklenirken beyaz flaş olmasın (uygulama koyu arka planı).
   backgroundColor: '#15151F',

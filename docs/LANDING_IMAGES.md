@@ -1,0 +1,30 @@
+# Deutsch da! — Landing için istenen görseller
+
+Landing şu an mevcut sahne fotoğraflarıyla çalışıyor. Aşağıdaki görseller hazır olunca
+`public/images/landing/` klasörüne konur ve yalnızca `src/features/landing/images.ts` güncellenir.
+
+## Genel stil (hepsi için)
+- Mevcut uygulama diliyle uyumlu: Alp akşamı / alacakaranlık ışığı, sıcak pembe-şeftali ve lavanta-mavi tonlar
+  (logo gradyanı: #F28DAA → #C9A4F7 → #7C9CF2), gece mavisi gölgeler (#15151F).
+- Gerçekçi fotoğraf (Leica tarzı, doğal ışık, sığ alan derinliği); illüstrasyon değil.
+- Görselde **yazı, logo, marka, okunabilir tabela yok** (metni sayfa kendisi yazar; üç dilde değişir).
+- İnsan varsa: doğal, samimi, kameraya poz vermeyen; yüzler merkeze yakın (dar kırpmada kesilmesin).
+  Kişisel referans fotoğrafları `public/` içine konmaz.
+- Teslim: PNG ya da JPG orijinal (en az belirtilen boyutta); ben WebP'ye çevirip boyutlandırırım.
+
+## Liste
+
+| # | Dosya adı (önerilen) | Nerede | Oran / en az boyut | İçerik |
+|---|---|---|---|---|
+| 1 | `hero.webp` | En üst, başlığın yanında (mobilde altında) | 5:4 · 2000×1600 | Avusturya'da göl kenarı bir kasaba, akşam ışığı. Önde, sırtı ya da yarım profili dönük genç bir kişi telefonuna bakıp gülümsüyor (kulaklık takılı olabilir). Sakin, umutlu, "burada başlıyorum" hissi. |
+| 2 | `how.webp` | "Nasıl çalışır?" bölümünün yanında | 4:3 · 1800×1350 | Taş basamaklı bir patika dağa doğru kıvrılıyor (A1'den C1'e yolculuk mecazı). Basamaklarda yazı olmasın. Gün batımı. |
+| 3 | `cta.webp` | En alttaki "Bugün ilk dersini yap" bandı | 21:9 · 2400×1030 | Tren peronu ya da tren camından Alp manzarası, sabah ışığı; solda sakin/karanlık alan (üstüne beyaz yazı gelecek). |
+| 4 | `og.png` | Paylaşım önizlemesi (WhatsApp, Facebook, X) | 1200×630 (tam bu boyut) | Hero ile aynı sahnenin geniş hâli; sağ tarafta boş, sade alan. Yazıyı ben üstüne eklerim (TR) — ya da yazısız bırakın. |
+| 5 | `feature-speak.webp` (isteğe bağlı) | Özellik kartları (ileride) | 1:1 · 1200×1200 | Kafede/otel resepsiyonunda biriyle konuşan kişi, eli hafif hareketli; sıcak iç mekân ışığı. |
+| 6 | `feature-exam.webp` (isteğe bağlı) | Özellik kartları (ileride) | 1:1 · 1200×1200 | Masada defter, kalem, kulaklık ve tablet; pencereden dağ manzarası. Kağıtlarda okunur yazı olmasın. |
+| 7 | `feature-music.webp` (isteğe bağlı) | Özellik kartları (ileride) | 1:1 · 1200×1200 | Göl kenarında bankta kulaklıkla müzik dinleyen kişi, gün batımı. |
+
+Öncelik: **1, 2, 3, 4** (sayfa bunlarla tamamlanır). 5–7 sonradan kartlara küçük görsel eklemek için.
+
+## Alt metinler (benim tarafımdan, üç dilde eklenecek)
+Görseller gelince her biri için TR/DE/EN alt metni `copy.ts` içinde yazılır; dekoratif olanlar boş alt ile kalır.

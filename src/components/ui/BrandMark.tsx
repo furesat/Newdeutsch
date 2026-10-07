@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 /**
- * DeutschDa işareti: gece mavisi zemin üstünde konuşma balonu biçiminde neon "D" + içinde parlayan
+ * Deutsch da! işareti: gece mavisi zemin üstünde konuşma balonu biçiminde neon "D" + içinde parlayan
  * nokta ("da" = burada). Uygulama simgesi ve favicon ile aynı (public/favicon.svg). Dekoratif.
  */
 export function BrandMark({ size = 96, className }: { size?: number; className?: string }) {
@@ -38,5 +38,20 @@ export function BrandMark({ size = 96, className }: { size?: number; className?:
       />
       <circle cx="33" cy="31" r="3.6" fill="#fff" filter={`url(#gl${id})`} />
     </svg>
+  );
+}
+
+/**
+ * Yazı logosu "Deutsch da!": "Deutsch" düz, "da!" işaretle aynı neon gradyanla. lang=de; ekran
+ * okuyucular tek bir ad okur. İşaretle birlikte kullanılacaksa BrandMark yanına koyun.
+ */
+export function BrandWordmark({ className }: { className?: string }) {
+  return (
+    <span lang="de" aria-label="Deutsch da!" className={['inline-flex items-baseline gap-[0.22em] font-extrabold tracking-tight', className].filter(Boolean).join(' ')}>
+      <span aria-hidden>Deutsch</span>
+      <span aria-hidden className="bg-gradient-to-br from-[#F28DAA] via-[#C9A4F7] to-[#7C9CF2] bg-clip-text text-transparent">
+        da!
+      </span>
+    </span>
   );
 }
