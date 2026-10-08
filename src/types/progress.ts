@@ -89,7 +89,7 @@ export interface Profile {
 }
 
 /** Kurs seviyesi: A1 (sıfırdan) veya doğrudan C1 (ileri). */
-export type CourseLevel = 'A1' | 'A2' | 'C1';
+export type CourseLevel = 'A1' | 'A2' | 'B1' | 'C1';
 
 export interface ProfileLearningSettings {
   favorites: string[];

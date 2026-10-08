@@ -5,7 +5,7 @@ export type Article = 'der' | 'die' | 'das';
 
 export interface Course {
   id: string;
-  level: 'A1' | 'A2';
+  level: 'A1' | 'A2' | 'B1';
   title: string;
   modules: Module[];
 }
