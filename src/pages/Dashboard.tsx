@@ -128,7 +128,7 @@ export default function Dashboard() {
       <Card className="flex items-center gap-5 bg-gradient-to-br from-primary/10 to-surface">
         <ProgressRing value={pct} size={104}>
           <span className="text-2xl font-extrabold">{formatPct(pct, getLang())}</span>
-          <span className="text-[10px] font-semibold text-muted">{isC1 ? tt('dash.pathC1') : level === 'A2' ? tt('dash.pathA2') : tt('dash.pathA1')}</span>
+          <span className="text-[10px] font-semibold text-muted">{isC1 ? tt('dash.pathC1') : level === 'A2' ? tt('dash.pathA2') : level === 'B1' ? tt('dash.pathB1') : tt('dash.pathA1')}</span>
         </ProgressRing>
         <div className="flex-1">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('dash.level', { n: lvl.level, l: level })}</p>

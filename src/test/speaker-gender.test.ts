@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { COURSE, COURSE_A2 } from '@/content/course';
+import { COURSE, COURSE_A2, COURSE_B1 } from '@/content/course';
 import { EXAM } from '@/content/exam';
 import { GOETHE_TESTS } from '@/content/goetheTests';
 import { speakerGender, textGender, dialogueSpeakerGender } from '@/content/speakerGenders';
@@ -61,12 +61,13 @@ describe('içerik denetimi: konuşan ad ↔ ses', () => {
     };
     visit(COURSE);
     visit(COURSE_A2);
+    visit(COURSE_B1);
     expect(bad).toEqual([]);
   });
 
   it('every named self-introduction in A1, exam, Goethe and C1 resolves to a gender', () => {
     const texts: string[] = [];
-    walk([COURSE, COURSE_A2, EXAM, GOETHE_TESTS], texts);
+    walk([COURSE, COURSE_A2, COURSE_B1, EXAM, GOETHE_TESTS], texts);
     texts.push(readFileSync(resolve('public/c1/modules.md'), 'utf8'));
     const unresolved = new Set<string>();
     for (const t of texts) {
@@ -91,6 +92,7 @@ describe('içerik denetimi: konuşan ad ↔ ses', () => {
     };
     visit(COURSE);
     visit(COURSE_A2);
+    visit(COURSE_B1);
     const ROLES = /^(Sen|Ben|A|B|C|Garson|Kellner|Kellnerin|Satıcı|Kasiyer|Doktor|Ärztin|Arzt|Eczacı|Görevli|Resepsiyon|Rezeption|Müşteri|Kunde|Kundin|Öğretmen|Polis|Şoför|Yolcu|Komşu|Arkadaş|Ev sahibi|Vermieter|Memur|Hemşire|Kuaför|Sekreter|Mitarbeiter|Mitarbeiterin|Gast|Verkäufer|Verkäuferin|Sahip|Yaya)$/;
     const unknown = [...names].filter((n) => !ROLES.test(n) && !speakerGender(n));
     expect(unknown).toEqual([]);

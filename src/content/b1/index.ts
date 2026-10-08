@@ -1,0 +1,10 @@
+import type { Course } from '@/types/content';
+import { b1m01 } from './m01';
+
+// B1 kursu (yapım aşamasında): modül planı docs/B1_COURSE_PLAN.md. Modül/ders id'leri b1- önekli (A1/A2 ile çakışmaz).
+export const COURSE_B1: Course = {
+  id: 'b1',
+  level: 'B1',
+  title: 'Deutsch da! B1',
+  modules: [b1m01],
+};

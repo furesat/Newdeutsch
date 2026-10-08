@@ -1284,10 +1284,15 @@ export const tr = {
   "jr.prompt.later": "Şimdi değil",
   "jr.stepOf": "Adım {n} / {t}",
   "curriculum.a2": "A2",
-  "curriculum.subA2": "A2 yolculuğu · {n} modül hazır, kurs yapım aşamasında",
+  "curriculum.subA2": "A2 yolculuğu · {n} modül",
   "set.a2": "A2 — Temel üstü",
-  "set.a2d": "A1 sonrası; yapım aşamasında",
+  "set.a2d": "A1 sonrası; tamamlandı",
   "dash.pathA2": "A2 yolu",
+  "curriculum.b1": "B1",
+  "curriculum.subB1": "B1 yolculuğu · {n} modül hazır, kurs yapım aşamasında",
+  "set.b1": "B1 — Orta",
+  "set.b1d": "A2 sonrası; yapım aşamasında",
+  "dash.pathB1": "B1 yolu",
 } as const;
 
 export type MessageKey = keyof typeof tr;

@@ -1,7 +1,7 @@
 import { isModuleOpen } from '@/lib/moduleAccess';
 import { Link } from 'react-router-dom';
 import { Lock, Check, ArrowRight } from 'lucide-react';
-import { COURSE, COURSE_A2, moduleProgressPct } from '@/content/course';
+import { COURSE, COURSE_A2, COURSE_B1, moduleProgressPct } from '@/content/course';
 import type { Course } from '@/types/content';
 import { useC1 } from '@/content/c1';
 import { useStore } from '@/store/useStore';
@@ -24,7 +24,7 @@ export default function Curriculum() {
     <div className="pb-4">
       <PageHeader
         title={t('nav.curriculum')}
-        subtitle={level === 'C1' ? t('curriculum.subC1') : level === 'A2' ? t('curriculum.subA2', { n: COURSE_A2.modules.length }) : t('curriculum.subA1', { n: COURSE.modules.length })}
+        subtitle={level === 'C1' ? t('curriculum.subC1') : level === 'B1' ? t('curriculum.subB1', { n: COURSE_B1.modules.length }) : level === 'A2' ? t('curriculum.subA2', { n: COURSE_A2.modules.length }) : t('curriculum.subA1', { n: COURSE.modules.length })}
       />
 
       {camTop && (
@@ -39,7 +39,7 @@ export default function Curriculum() {
 
       {/* Seviye seçici — Müfredat tabı aktif seviyeye göre açılır */}
       <div className="mb-3 flex gap-2 px-4">
-        {(['A1', 'A2', 'C1'] as const).map((lv) => (
+        {(['A1', 'A2', 'B1', 'C1'] as const).map((lv) => (
           <button
             key={lv}
             onClick={() => setSettings({ level: lv })}
@@ -49,12 +49,12 @@ export default function Curriculum() {
               level === lv ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface text-muted hover:text-text',
             )}
           >
-            {lv === 'A1' ? t('curriculum.a1') : lv === 'A2' ? t('curriculum.a2') : t('curriculum.c1')}
+            {lv === 'A1' ? t('curriculum.a1') : lv === 'A2' ? t('curriculum.a2') : lv === 'B1' ? t('curriculum.b1') : t('curriculum.c1')}
           </button>
         ))}
       </div>
 
-      {level === 'C1' ? <C1List /> : <CourseList course={level === 'A2' ? COURSE_A2 : COURSE} />}
+      {level === 'C1' ? <C1List /> : <CourseList course={level === 'A2' ? COURSE_A2 : level === 'B1' ? COURSE_B1 : COURSE} />}
     </div>
   );
 }

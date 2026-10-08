@@ -19,6 +19,7 @@ import { m12 } from './modules/m12';
 import { m13 } from './modules/m13';
 import { m14 } from './modules/m14';
 import { COURSE_A2 } from './a2';
+import { COURSE_B1 } from './b1';
 
 export const COURSE: Course = {
   id: 'a1',
@@ -27,10 +28,10 @@ export const COURSE: Course = {
   modules: [foundations, m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14],
 };
 
-export { COURSE_A2 };
+export { COURSE_A2, COURSE_B1 };
 
 /** Ders dosyalarıyla yazılmış kurslar (C1 ayrı: public/c1 markdown). /module ve /lesson rotaları hepsini açar. */
-export const TYPED_COURSES: Course[] = [COURSE, COURSE_A2];
+export const TYPED_COURSES: Course[] = [COURSE, COURSE_A2, COURSE_B1];
 
 /** Aktif seviyenin ders kursu (C1 → undefined). */
 export function courseForLevel(level: string): Course | undefined {
@@ -74,7 +75,7 @@ export interface DictionaryEntry extends VocabItem {
   id?: string;
   moduleId: string;
   moduleTitle: string;
-  level?: 'A1' | 'A2' | 'C1';
+  level?: 'A1' | 'A2' | 'B1' | 'C1';
 }
 
 let _dict: DictionaryEntry[] | null = null;
@@ -165,12 +166,13 @@ export function getDictionary(): DictionaryEntry[] {
       }
     }
   }
-  for (const module of COURSE_A2.modules)
-    for (const lesson of module.lessons)
-      for (const block of lesson.blocks) {
-        if (block.type !== 'vocab') continue;
-        for (const item of block.items) addDictionaryEntry(out, seen, { ...item, level: 'A2' }, module.id, `A2 · ${module.title}`);
-      }
+  for (const course of [COURSE_A2, COURSE_B1])
+    for (const module of course.modules)
+      for (const lesson of module.lessons)
+        for (const block of lesson.blocks) {
+          if (block.type !== 'vocab') continue;
+          for (const item of block.items) addDictionaryEntry(out, seen, { ...item, level: course.level }, module.id, `${course.level} · ${module.title}`);
+        }
   // Bölüm 5 yüksek frekanslı kelimeler (modüllerde olmayanlar)
   for (const group of EXTRA_VOCAB) {
     for (const item of group.items) {
