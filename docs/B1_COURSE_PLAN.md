@@ -13,7 +13,7 @@ Kelimeler A1/A2’de olmayan yeni kelimeler (test korur). Avusturya notları "re
 | 1 | Hayat Yolları ve Anılar | Lebenswege & Erinnerungen | Präteritum (anlatı), Plusquamperfekt + nachdem/bevor, sıralama: zunächst/danach/schließlich, während/seitdem | **hazır** |
 | 2 | İş Hayatı ve Başvuru | Arbeitswelt & Bewerbung | Infinitiv mit zu, um/ohne/statt … zu (+ damit), zu’suz mastar / nicht brauchen zu, Anschreiben + Vorstellungsgespräch | **hazır** |
 | 3 | Birlikte Yaşamak | Wohnen & Zusammenleben | Relativsätze Nom/Akk/Dat + edatlı + dessen/deren, was / wo / wo(r)-, arıza bildirimi | **hazır** |
-| 4 | Sağlık ve İyi Yaşam | Gesundheit & Wohlbefinden | Passiv Präsens/Präteritum, Modalverb + Passiv | plan |
+| 4 | Sağlık ve İyi Yaşam | Gesundheit & Wohlbefinden | Passiv Präsens/Präteritum/Perfekt (worden), von + Dativ, Modalverb + Passiv | **hazır** |
 | 5 | Para ve Tüketim | Konsum & Geld | Genitiv, wegen/trotz/während, n-Deklination | plan |
 | 6 | Medya ve İletişim | Medien & Kommunikation | Verben mit Präpositionen, da-/wo-Wörter | plan |
 | 7 | Yolculuk ve Hareket | Reisen & Mobilität | Konjunktiv II Vergangenheit, irreale Wünsche | plan |
@@ -25,4 +25,4 @@ Kelimeler A1/A2’de olmayan yeni kelimeler (test korur). Avusturya notları "re
 | 13 | Genel Tekrar ve B1 Sınav Provası | Wiederholung & Prüfungstraining | karma tekrar + Lesen/Hören/Schreiben/Sprechen stratejileri | plan |
 
 Sonraki adımlar: modüller sırayla (bir modül = bir çalışma); B1 kursu dolunca onboarding’de B1 seviyesi B1 kursuna
-yönlendirilir (şimdilik `courseLevelFor('B1')` → A2, B1’de henüz 3 modül var; ≥ 6 modülde geçilir).
+yönlendirilir (şimdilik `courseLevelFor('B1')` → A2, B1’de henüz 4 modül var; ≥ 6 modülde geçilir).
