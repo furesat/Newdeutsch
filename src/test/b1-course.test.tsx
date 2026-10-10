@@ -44,17 +44,22 @@ describe('B1 course', () => {
     const lowerVocab = new Set(
       [COURSE, COURSE_A2].flatMap((c) => c.modules.flatMap((m) => m.lessons.flatMap((l) => l.blocks.flatMap((b) => (b.type === 'vocab' ? b.items.map((i) => i.de) : []))))),
     );
+    const seen = new Set<string>();
     for (const l of lessons)
       for (const b of l.blocks)
         if (b.type === 'vocab')
           for (const i of b.items) {
             expect(lowerVocab.has(i.de), i.de).toBe(false);
+            expect(seen.has(i.de), `duplicate ${i.de}`).toBe(false);
+            seen.add(i.de);
             expect(i.tr.trim().toLowerCase()).not.toBe(i.de.toLowerCase());
           }
   });
 
   it('routes, helpers, lock and dictionary resolve B1 within its own course', () => {
     expect(getModule('b1-m01')?.titleDe).toBe('Lebenswege & Erinnerungen');
+    expect(getModule('b1-m02')?.titleDe).toBe('Arbeitswelt & Bewerbung');
+    expect(nextModuleOf('b1-m01')?.id).toBe('b1-m02');
     expect(getLesson('b1-m01-l2')?.module.id).toBe('b1-m01');
     expect(courseOfModule('b1-m01')).toBe(COURSE_B1);
     expect(courseForLevel('B1')).toBe(COURSE_B1);

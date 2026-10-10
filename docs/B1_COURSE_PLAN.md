@@ -11,7 +11,7 @@ Kelimeler A1/A2’de olmayan yeni kelimeler (test korur). Avusturya notları "re
 | # | Türkçe başlık | Almanca başlık | Dil bilgisi odağı | Durum |
 |---|---|---|---|---|
 | 1 | Hayat Yolları ve Anılar | Lebenswege & Erinnerungen | Präteritum (anlatı), Plusquamperfekt + nachdem/bevor, sıralama: zunächst/danach/schließlich, während/seitdem | **hazır** |
-| 2 | İş Hayatı ve Başvuru | Arbeitswelt & Bewerbung | Infinitiv mit zu, um/ohne/statt … zu, Bewerbungsschreiben | plan |
+| 2 | İş Hayatı ve Başvuru | Arbeitswelt & Bewerbung | Infinitiv mit zu, um/ohne/statt … zu (+ damit), zu’suz mastar / nicht brauchen zu, Anschreiben + Vorstellungsgespräch | **hazır** |
 | 3 | Birlikte Yaşamak | Wohnen & Zusammenleben | Relativsätze (tüm hâller, edatlı), wo(r)- | plan |
 | 4 | Sağlık ve İyi Yaşam | Gesundheit & Wohlbefinden | Passiv Präsens/Präteritum, Modalverb + Passiv | plan |
 | 5 | Para ve Tüketim | Konsum & Geld | Genitiv, wegen/trotz/während, n-Deklination | plan |
@@ -25,4 +25,4 @@ Kelimeler A1/A2’de olmayan yeni kelimeler (test korur). Avusturya notları "re
 | 13 | Genel Tekrar ve B1 Sınav Provası | Wiederholung & Prüfungstraining | karma tekrar + Lesen/Hören/Schreiben/Sprechen stratejileri | plan |
 
 Sonraki adımlar: modüller sırayla (bir modül = bir çalışma); B1 kursu dolunca onboarding’de B1 seviyesi B1 kursuna
-yönlendirilir (şimdilik `courseLevelFor('B1')` → A2, çünkü B1’de tek modül var).
+yönlendirilir (şimdilik `courseLevelFor('B1')` → A2, B1’de henüz 2 modül var; ≥ 6 modülde geçilir).
