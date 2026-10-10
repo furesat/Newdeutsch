@@ -11,7 +11,7 @@ import { useStore } from '@/store/useStore';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
 import { LANDING_COPY, type LandingCopy } from '@/features/landing/copy';
-import { LANDING_IMAGES } from '@/features/landing/images';
+import { LANDING_FEATURE_IMAGES, LANDING_IMAGES } from '@/features/landing/images';
 
 export const SITE_URL = 'https://www.deutschda.org/';
 const FEATURE_ICONS: LucideIcon[] = [BookOpen, Mic, ClipboardCheck, Music, Repeat, Headphones];
@@ -158,9 +158,11 @@ export default function Landing() {
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {c.features.map((f, i) => {
                 const Icon = FEATURE_ICONS[i] ?? BookOpen;
+                const photo = LANDING_FEATURE_IMAGES[i];
                 return (
                   <li key={f.title}>
                     <Card className="h-full space-y-2">
+                      {photo && <SceneImage src={photo} className="-mx-1 -mt-1 mb-3 aspect-[16/9] rounded-2xl" />}
                       <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/15 text-primary">
                         <Icon size={22} aria-hidden />
                       </span>
@@ -227,8 +229,8 @@ export default function Landing() {
         {/* Final CTA */}
         <section aria-labelledby="cta-title" className="mx-auto max-w-6xl px-4 pb-16">
           <div className="relative overflow-hidden rounded-3xl">
-            <SceneImage src={LANDING_IMAGES.journey} className="absolute inset-0" imgClassName="object-[50%_40%]" />
-            <div className="relative bg-gradient-to-r from-black/75 via-black/55 to-black/20 px-6 py-12 text-white md:px-12">
+            <SceneImage src={LANDING_IMAGES.journey} className="!absolute inset-0" imgClassName="object-[75%_50%]" />
+            <div className="relative bg-gradient-to-r from-black/75 via-black/45 to-black/0 px-6 py-12 text-white md:px-12">
               <h2 id="cta-title" className="text-2xl font-extrabold md:text-3xl">{c.ctaTitle}</h2>
               <p className="mt-2 max-w-md text-white/85">{c.ctaText}</p>
               <Button size="lg" className="mt-6" onClick={() => navigate(startPath)}>{c.start}</Button>

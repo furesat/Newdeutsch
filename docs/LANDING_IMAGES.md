@@ -1,7 +1,6 @@
 # Deutsch da! — Landing için istenen görseller
 
-Landing şu an mevcut sahne fotoğraflarıyla çalışıyor. Aşağıdaki görseller hazır olunca
-`public/images/landing/` klasörüne konur ve yalnızca `src/features/landing/images.ts` güncellenir.
+**Durum (2026-10-10): 1–7 hazır ve bağlı.** Orijinaller `docs/image-originals/landing/` (PNG), sitede `public/images/landing/` (hero/how 1400×933, cta 1600×1067, kartlar 720×720 WebP; og.jpg 1200×630). Yeni bir görsel = orijinali docs'a koy, WebP üret, yalnızca `src/features/landing/images.ts` güncelle.
 
 ## Genel stil (hepsi için)
 - Mevcut uygulama diliyle uyumlu: Alp akşamı / alacakaranlık ışığı, sıcak pembe-şeftali ve lavanta-mavi tonlar

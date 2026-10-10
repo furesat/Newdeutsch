@@ -109,6 +109,21 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-10 — Landing photos wired + share image
+
+chg:
+- f: public/images/landing/{hero,how,cta,feature-speak,feature-exam,feature-music}.webp, public/images/landing/og.jpg, docs/image-originals/landing/*.png
+  a: add
+  n: ChatGPT photos (PR #161 originals, docs only) → WebP 1400/1600 px + 720 px cards, og.jpg 1200×630; not precached (images/**)
+- f: src/features/landing/{images,copy}.ts, src/pages/Landing.tsx, index.html, src/features/native/CamRightPanel.tsx, src/test/landing.test.tsx
+  a: edit
+  n: hero/how/CTA + photos on speak/exam/music feature cards (decorative); new hero alt tr/de/en; features title now A1, A2, B1, C1; og:image/twitter:image → /images/landing/og.jpg (+ width/height); fix: SceneImage with className "absolute" stayed relative (0 height) → "!absolute" (landing CTA, Cam right panel)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (508)
+- c: Chromium 390 tr / 1440 de / 390 en /welcome all photos load, CTA band visible
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-10 — B1 module 3 (Wohnen & Zusammenleben)
 
 chg:

@@ -74,7 +74,7 @@ export function CamRightPanel() {
       )}
 
       <Link to="/review" className="glass relative block overflow-hidden rounded-[26px]">
-        <SceneImage src={scene('lesson', dark)} className="absolute inset-0 opacity-40" />
+        <SceneImage src={scene('lesson', dark)} className="!absolute inset-0 opacity-40" />
         <span className="relative flex items-center gap-3 p-4">
           <span className="min-w-0 flex-1">
             <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">{t('side.dueTitle')}</span>

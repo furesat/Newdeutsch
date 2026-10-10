@@ -14,7 +14,7 @@ const tr = {
   start: 'Başla',
   how: 'Nasıl çalışır?',
   haveAccount: 'Zaten kullanıyorum',
-  heroAlt: 'Alplerde göl kenarında akşam ışığında bir köy',
+  heroAlt: 'Akşam ışığında Alplerde bir göl kasabası; iskelede oturan genç bir kadın telefonuna bakıyor',
   forTitle: 'Kimin için?',
   forItems: [
     { title: 'Yeni gelenler', text: 'Avusturya, Almanya ya da İsviçre’ye taşındın veya taşınacaksın; resmî daire, doktor, alışveriş ve komşularla konuşmak istiyorsun.' },
@@ -23,7 +23,7 @@ const tr = {
   ],
   featuresTitle: 'Uygulamada neler var?',
   features: [
-    { title: 'A1, A2 ve C1 dersleri', text: 'Kelimeler, dil bilgisi, diyaloglar ve alıştırmalar; her konu Türkçe açıklamalı. Avusturya’ya özgü notlarla.' },
+    { title: 'A1, A2, B1 ve C1 dersleri', text: 'Kelimeler, dil bilgisi, diyaloglar ve alıştırmalar; her konu Türkçe açıklamalı. Avusturya’ya özgü notlarla.' },
     { title: 'Konuşma laboratuvarı', text: 'Hızlı cevap, dinleyip yeniden kurma, gürültüde anlama ve gerçek hayat provaları. İstersen yapay zekâ geri bildirimi.' },
     { title: 'Sınav provası', text: 'Goethe A1 ve A2 biçiminde özgün deneme sınavları: süreli ya da süresiz, puan tahminiyle.' },
     { title: 'Şarkılarla Almanca', text: 'Almanca şarkıları sözleri ve Türkçe anlamlarıyla dinle; kelimeleri tek dokunuşla kaydet.' },
@@ -72,7 +72,7 @@ const de: LandingCopy = {
   start: 'Loslegen',
   how: 'So funktioniert’s',
   haveAccount: 'Ich nutze es schon',
-  heroAlt: 'Ein Dorf am See in den Alpen im Abendlicht',
+  heroAlt: 'Ein Ort am See in den Alpen im Abendlicht; eine junge Frau sitzt auf dem Steg und schaut auf ihr Handy',
   forTitle: 'Für wen?',
   forItems: [
     { title: 'Neu im Land', text: 'Du bist nach Österreich, Deutschland oder in die Schweiz gezogen oder ziehst bald um und willst beim Amt, beim Arzt, beim Einkaufen und mit Nachbarn sprechen.' },
@@ -81,7 +81,7 @@ const de: LandingCopy = {
   ],
   featuresTitle: 'Was steckt drin?',
   features: [
-    { title: 'Lektionen A1, A2 und C1', text: 'Wortschatz, Grammatik, Dialoge und Übungen, jeweils mit türkischen Erklärungen – und Hinweisen zu Österreich.' },
+    { title: 'Lektionen A1, A2, B1 und C1', text: 'Wortschatz, Grammatik, Dialoge und Übungen, jeweils mit türkischen Erklärungen – und Hinweisen zu Österreich.' },
     { title: 'Sprechlabor', text: 'Schnell antworten, hören und nachbauen, im Lärm verstehen und echte Situationen proben. Auf Wunsch mit KI-Feedback.' },
     { title: 'Prüfungstraining', text: 'Eigene Übungstests im Format von Goethe A1 und A2: mit oder ohne Zeit, mit geschätzter Punktzahl.' },
     { title: 'Deutsch mit Liedern', text: 'Höre deutsche Lieder mit Text und türkischer Bedeutung und speichere Wörter mit einem Tipp.' },
@@ -127,7 +127,7 @@ const en: LandingCopy = {
   start: 'Get started',
   how: 'How it works',
   haveAccount: 'I already use it',
-  heroAlt: 'A lakeside village in the Alps in the evening light',
+  heroAlt: 'A lakeside town in the Alps in the evening light; a young woman sits on the jetty looking at her phone',
   forTitle: 'Who is it for?',
   forItems: [
     { title: 'Newcomers', text: 'You have moved or are moving to Austria, Germany or Switzerland and want to talk at the office, the doctor’s, the shops and with your neighbours.' },
@@ -136,7 +136,7 @@ const en: LandingCopy = {
   ],
   featuresTitle: 'What’s inside?',
   features: [
-    { title: 'A1, A2 and C1 lessons', text: 'Vocabulary, grammar, dialogues and exercises, all explained in Turkish – with notes on Austria.' },
+    { title: 'A1, A2, B1 and C1 lessons', text: 'Vocabulary, grammar, dialogues and exercises, all explained in Turkish – with notes on Austria.' },
     { title: 'Speaking Lab', text: 'Quick answers, listen and rebuild, understanding in noise and real-life rehearsals. AI feedback if you want it.' },
     { title: 'Exam practice', text: 'Original mock tests in the Goethe A1 and A2 format: timed or untimed, with an estimated score.' },
     { title: 'German through songs', text: 'Listen to German songs with lyrics and Turkish meanings and save words with one tap.' },
