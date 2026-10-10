@@ -10,7 +10,7 @@ Landing şu an mevcut sahne fotoğraflarıyla çalışıyor. Aşağıdaki görse
 - Görselde **yazı, logo, marka, okunabilir tabela yok** (metni sayfa kendisi yazar; üç dilde değişir).
 - İnsan varsa: doğal, samimi, kameraya poz vermeyen; yüzler merkeze yakın (dar kırpmada kesilmesin).
   Kişisel referans fotoğrafları `public/` içine konmaz.
-- Teslim: PNG ya da JPG orijinal (en az belirtilen boyutta); ben WebP'ye çevirip boyutlandırırım.
+- Teslim: PNG orijinal (ChatGPT 1536×1024 / 1024×1024 yeterli) `docs/image-originals/landing/` içine; ben WebP’ye çevirip kırparım. Hazır promptlar: `docs/LANDING_IMAGE_PROMPTS.md`.
 
 ## Liste
 
