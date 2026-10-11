@@ -2,7 +2,7 @@ import { normalizePracticeStore, type PracticeStore } from './smartPractice';
 import Dexie, { type Table } from 'dexie';
 import { normalizeMistakeStore, type MistakeStore } from './mistakes';
 import { normalizeArticleStore, type ArticleStore } from './articles';
-import type { SrsCard, Progress, Settings, ProfileLearningSettings } from '@/types/progress';
+import type { SrsCard, Progress, Settings, ProfileLearningSettings, Profile } from '@/types/progress';
 import type { HumanVoice, LabAttempt, LabRecording } from '@/types/lab';
 import { normalizeLearnerModel, type LearnerModel } from './labModel';
 import { backfillJourney, normalizeJourney } from './journey';
@@ -569,6 +569,74 @@ export async function importData(bundle: BackupBundle): Promise<void> {
       })),
     );
   }
+}
+
+// ── Tek profil anlık görüntüsü (hesap bulut kaydı, src/lib/accountSync.ts) ─────────────
+// Bir profilin cihazdaki her şeyi: ilerleme, kelime/ayarlar, SRS kartları, başlangıç (journey) bilgileri,
+// Hata Defteri, Artikel kutuları, konuşma modeli ve "Bugün takıldım" kayıtları. Ses kayıtları ve
+// cihaz içi pratik istatistikleri dahil değildir (kurallara göre cihazda kalır).
+export interface ProfileSnapshot {
+  profile: Profile;
+  progress: Progress;
+  learning: ProfileLearningSettings;
+  cards: SrsCard[];
+  journey?: JourneyProfile;
+  lab?: LearnerModel;
+  replay?: ReplayStore;
+  mistakes?: MistakeStore;
+  articles?: ArticleStore;
+}
+
+function cardOfProfile(card: SrsCard, profileId: string): boolean {
+  return card.profileId ? card.profileId === profileId : card.id.startsWith(`${profileId}::`);
+}
+
+export async function exportProfileSnapshot(profile: Profile): Promise<ProfileSnapshot> {
+  const id = profile.id;
+  const [progress, learning, cards, journey, lab, replay, mistakes, articles] = await Promise.all([
+    loadProgress(id),
+    loadProfileLearningSettings(id),
+    db.cards.filter((c) => cardOfProfile(c, id)).toArray(),
+    db.kv.get(`journey:${id}`),
+    db.kv.get(`lab:${id}`),
+    db.kv.get(`replay:${id}`),
+    db.kv.get(`mistakes:${id}`),
+    db.kv.get(`articles:${id}`),
+  ]);
+  return {
+    profile,
+    progress,
+    learning,
+    cards,
+    journey: journey ? normalizeJourney(journey.value, id) ?? undefined : undefined,
+    lab: lab ? normalizeLearnerModel(lab.value) : undefined,
+    replay: replay ? normalizeReplayStore(replay.value) : undefined,
+    mistakes: mistakes ? normalizeMistakeStore(mistakes.value) : undefined,
+    articles: articles ? normalizeArticleStore(articles.value) : undefined,
+  };
+}
+
+/** Buluttan gelen tek profili cihaza yazar; diğer profillere ve global ayarlara dokunmaz. */
+export async function importProfileSnapshot(snap: ProfileSnapshot): Promise<void> {
+  const id = snap.profile.id;
+  if (!id) throw new Error('profile id missing');
+  const tasks: Promise<unknown>[] = [
+    db.kv.put({ key: progressKey(id), value: { ...defaultProgress, ...snap.progress } }),
+    db.kv.put({ key: profileSettingsKey(id), value: { ...defaultProfileLearningSettings, ...snap.learning } }),
+  ];
+  const journey = snap.journey ? normalizeJourney(snap.journey, id) : null;
+  if (journey) tasks.push(db.kv.put({ key: `journey:${id}`, value: journey }));
+  if (snap.lab) tasks.push(db.kv.put({ key: `lab:${id}`, value: normalizeLearnerModel(snap.lab) }));
+  if (snap.replay) tasks.push(db.kv.put({ key: `replay:${id}`, value: normalizeReplayStore(snap.replay) }));
+  if (snap.mistakes) tasks.push(db.kv.put({ key: `mistakes:${id}`, value: normalizeMistakeStore(snap.mistakes) }));
+  if (snap.articles) tasks.push(db.kv.put({ key: `articles:${id}`, value: normalizeArticleStore(snap.articles) }));
+  await Promise.all(tasks);
+  await db.cards.filter((c) => cardOfProfile(c, id)).delete();
+  const cards = (snap.cards ?? []).map((c) => {
+    const bare = c.id.includes('::') ? c.id.slice(c.id.indexOf('::') + 2) : c.id;
+    return { ...c, profileId: id, id: `${id}::${bare}` };
+  });
+  if (cards.length) await db.cards.bulkPut(cards);
 }
 
 export async function resetAll(): Promise<void> {

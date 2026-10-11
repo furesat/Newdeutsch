@@ -58,6 +58,8 @@ interface StoreState {
   applyImported: (progress: Progress, settings: Settings) => void;
   // Çoklu profil
   switchProfile: (id: string) => Promise<void>;
+  /** Buluttan yüklenen / hesaba bağlanan profilleri listeye ekler ya da günceller; activeId verilirse ona geçer (verileri Dexie'den okur). */
+  adoptProfiles: (profiles: Profile[], activeId?: string) => Promise<void>;
   addProfile: (partial: Partial<Profile>) => string;
   updateProfile: (id: string, patch: Partial<Profile>) => void;
   deleteProfile: (id: string) => Promise<void>;
@@ -452,6 +454,30 @@ export const useStore = create<StoreState>((set, get) => ({
 
   // ── Çoklu profil ───────────────────────────────────────────────────
   activeProfile: () => findActive(get().settings),
+
+  adoptProfiles: async (incoming, activeId) => {
+    const { settings } = get();
+    const byId = new Map(settings.profiles.map((p) => [p.id, p]));
+    for (const p of incoming) byId.set(p.id, { ...byId.get(p.id), ...p });
+    const profiles = [...byId.values()];
+    const targetId = activeId && byId.has(activeId) ? activeId : settings.activeProfileId;
+    const reloadActive = targetId !== settings.activeProfileId || incoming.some((p) => p.id === targetId);
+    if (!reloadActive) {
+      const next = { ...settings, profiles };
+      set({ settings: next });
+      void saveSettings(next);
+      return;
+    }
+    if (targetId !== settings.activeProfileId) {
+      // Keep the profile we are leaving as it is on disk.
+      await saveProfileLearningSettings(pickProfileLearningSettings(settings), settings.activeProfileId);
+    }
+    setActiveProfileId(targetId);
+    const [progress, profileLearning] = await Promise.all([loadProgress(targetId), loadProfileLearningSettings(targetId)]);
+    const next = migrateVocab({ ...settings, profiles, activeProfileId: targetId, ...profileLearning });
+    set({ settings: next, progress: ensureStarterUnlocks(progress) });
+    await saveSettings(next);
+  },
 
   switchProfile: async (id) => {
     const { settings } = get();
