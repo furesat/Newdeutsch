@@ -182,8 +182,9 @@ export function deriveStage(j: JourneyProfile, today = new Date()): JourneyStage
   return 'exploring';
 }
 
-/** Mevcut kurslar yalnız A1 ve C1: B2/C1 → C1 kursu, gerisi A1 (A2/B1 kursları sonraki fazda). */
-export function courseLevelFor(level: JourneyLevel): 'A1' | 'A2' | 'C1' {
+/** Başlangıç kursu: A0/A1 → A1, A2 → A2, B1 → B1, B2/C1 → C1 (B2 kursu yok). */
+export function courseLevelFor(level: JourneyLevel): 'A1' | 'A2' | 'B1' | 'C1' {
   if (level === 'B2' || level === 'C1') return 'C1';
-  return level === 'A2' || level === 'B1' ? 'A2' : 'A1';
+  if (level === 'B1') return 'B1';
+  return level === 'A2' ? 'A2' : 'A1';
 }
