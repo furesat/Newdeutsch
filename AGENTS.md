@@ -109,6 +109,21 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-11 — Landing v2: dynamic redesign
+
+chg:
+- f: src/pages/Landing.tsx, src/features/landing/{motion,ArtikelDemo,ScreensTour}.tsx, src/features/landing/{phrases,copy}.ts, src/index.css
+  a: edit
+  n: hero with aurora blobs, gradient H1, rotating verb, photo + real home-screen phone (pointer tilt) + floating chips (Grüß Gott plays TTS); two-row DE→TR phrase marquee; count-up stats; icon cards; bento features; playable der/die/das demo (6 A1 nouns, nothing saved); scrollytelling app screens (sticky phone on md+, stacked on mobile); animated A1→C1 path + steps; privacy tiles; FAQ accordion; scroll progress bar; MotionConfig reducedMotion user + CSS reduce-motion off; new copy keys tr/de/en
+- f: src/test/setup.ts, src/test/landing.test.tsx
+  a: test
+  n: IntersectionObserver no-op stub for jsdom; landing render test (one h1, demo feedback)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (510)
+- c: Chromium 390 de / 768 tr / 1440 en+de /welcome, demo click
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-11 — Landing: app screens, numbers band, level path
 
 chg:

@@ -47,3 +47,25 @@ describe('landing copy', () => {
     for (const name of LANDING_SCREENS) for (const l of Object.keys(LANDING_COPY)) expect(existsSync(`public${screenSrc(name, l)}`), `${name}-${l}`).toBe(true);
   });
 });
+
+describe('landing page', () => {
+  it('renders one h1 and the der/die/das demo gives feedback', async () => {
+    const { vi } = await import('vitest');
+    vi.doMock('@/lib/tts', () => ({ speak: vi.fn() }));
+    const { render, screen, fireEvent } = await import('@testing-library/react');
+    const { MemoryRouter } = await import('react-router-dom');
+    const { default: Landing } = await import('@/pages/Landing');
+    const { container } = render(
+      <MemoryRouter initialEntries={['/welcome']}>
+        <Landing />
+      </MemoryRouter>,
+    );
+    expect(container.querySelectorAll('h1')).toHaveLength(1);
+    const c = LANDING_COPY.tr;
+    const group = screen.getByRole('group', { name: c.demoQuestion });
+    fireEvent.click(group.querySelector('button:nth-child(3)')!); // das Brot
+    expect(await screen.findByText(c.demoRight)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: c.demoNext }));
+    expect(await screen.findByText('Bahnhof')).toBeTruthy();
+  });
+});
