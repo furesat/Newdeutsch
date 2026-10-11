@@ -61,6 +61,9 @@ describe('landing page', () => {
       </MemoryRouter>,
     );
     expect(container.querySelectorAll('h1')).toHaveLength(1);
+    const fures = container.querySelector('a[href="https://fures.tech"]');
+    expect(fures?.querySelector('img')?.getAttribute('alt')).toBe('Fures');
+    expect(existsSync('public/images/brand/fures.webp')).toBe(true);
     const c = LANDING_COPY.tr;
     const group = screen.getByRole('group', { name: c.demoQuestion });
     fireEvent.click(group.querySelector('button:nth-child(3)')!); // das Brot

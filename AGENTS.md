@@ -109,6 +109,18 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-11 — "Powered by Fures" footer credit
+
+chg:
+- f: src/components/ui/PoweredBy.tsx, public/images/brand/fures.webp, src/pages/{Landing,Settings}.tsx, src/test/landing.test.tsx
+  a: add
+  n: "Powered by" + Fures logo (same file as fures.at / Serakıncı footer, trimmed to 292×96 WebP, 7 KB) linking to https://fures.tech (new tab, noopener); landing footer + bottom of Settings
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (511)
+- c: Chromium 390 tr / 1440 de /welcome footer logo loads
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-11 — App theme "Üç renk" (tricolor)
 
 chg:
