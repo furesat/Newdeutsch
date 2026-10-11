@@ -946,6 +946,8 @@ export const en: Record<MessageKey, string> = {
   "err.title": "Something went wrong",
   "err.desc": "Don’t worry, your progress is saved. You can restart the app.",
   "err.home": "Back to home",
+  "err.reload": "Reload the app",
+  "err.detail": "Error details",
   "cat.checkin": "Check-in",
   "cat.checkout": "Check-out",
   "cat.phone": "Phone & booking",

@@ -952,6 +952,8 @@ export const tr = {
   "err.title": "Bir şeyler ters gitti",
   "err.desc": "Endişelenme, ilerlemen kayıtlı. Uygulamayı yeniden başlatabilirsin.",
   "err.home": "Ana sayfaya dön",
+  "err.reload": "Uygulamayı yenile",
+  "err.detail": "Hata ayrıntısı",
   "cat.checkin": "Check-in",
   "cat.checkout": "Check-out",
   "cat.phone": "Telefon & rezervasyon",

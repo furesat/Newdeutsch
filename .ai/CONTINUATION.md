@@ -1,10 +1,10 @@
 st: stable
 phase: done
-last: "Powered by Fures (logo → fures.tech) in landing footer + Settings"
+last: "stale-chunk auto recovery + reload button/error detail on the error screen"
 chg:
-- f: src/components/ui/PoweredBy.tsx, public/images/brand/fures.webp, src/pages/{Landing,Settings}.tsx
-  a: add
-  n: "logo from furesat/fures.at public/images/fures.png (= Serakıncı)"
+- f: src/lib/chunkRecovery.ts, src/components/ErrorBoundary.tsx, src/main.tsx, src/i18n/*
+  a: fix
+  n: "iPhone report: error screen when opening the app; likely stale chunks after many deploys — if it persists, ask the user for the 'Hata ayrıntısı' text"
 vfy:
 - c: "npm test / npm run lint / npm run build"
   r: pass

@@ -109,6 +109,20 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-11 — Stale-chunk recovery after deploys
+
+chg:
+- f: src/lib/chunkRecovery.ts (+test), src/components/ErrorBoundary.tsx, src/main.tsx, src/i18n/{tr,de,en}.ts
+  a: fix
+  n: after a new deploy an old cached page could request deleted lazy chunks → "Bir şeyler ters gitti"; now chunk-load errors (and vite:preloadError) unregister the SW, drop precache caches (images/songs kept) and reload once per 30 s per tab; error screen adds "Uygulamayı yenile" (same hard reload) + collapsible error detail; tr/de/en
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (513)
+- c: Chromium iPhone 13 with Landing chunk removed
+  r: pass (auto reload once, then error screen with reload button + detail)
+- c: real iPhone Safari cause
+  r: skip — to verify (no device/log; user can send the error detail)
+
 ## 2026-10-11 — "Powered by Fures" footer credit
 
 chg:
