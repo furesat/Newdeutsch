@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
 import { SceneImage } from '@/components/ui/SceneImage';
+import { PoweredByFures } from '@/components/ui/PoweredBy';
 import { LANG_NAMES, UI_LANGS, setLang, useLang, type UiLang } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { useAuth } from '@/lib/auth';
@@ -534,6 +535,7 @@ export default function Landing() {
             </div>
             <p className="max-w-md text-sm text-muted">{c.independent}</p>
             <p className="text-xs text-muted">© {new Date().getFullYear()} Deutsch da! · deutschda.org</p>
+            <PoweredByFures />
           </div>
           <nav aria-label={c.footerLinks}>
             <p className="mb-2 text-sm font-bold">{c.footerLinks}</p>

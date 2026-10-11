@@ -14,6 +14,7 @@ import { leaveGuest, signOut, useAuth } from '@/lib/auth';
 import { useGoBack } from '@/lib/navHistory';
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
+import { PoweredByFures } from '@/components/ui/PoweredBy';
 import { cn } from '@/lib/utils';
 import { useCamUI, setClassicPreferred, useCamStyle, setCamStyle, CAM_STYLES, type CamStyle } from '@/lib/camUI';
 import { remindersAvailable, loadReminderPref, updateReminderPref, type ReminderPref } from '@/lib/nativeReminders';
@@ -424,6 +425,7 @@ export default function Settings() {
           </div>
         </div>
       )}
+      <PoweredByFures className="mt-8 justify-center pb-4" />
     </div>
   );
 }
