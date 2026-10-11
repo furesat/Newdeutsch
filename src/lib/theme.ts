@@ -4,7 +4,8 @@
 
 import { syncStatusBar } from '@/lib/nativeStatusBar';
 
-export type ThemeMode = 'light' | 'dark' | 'system';
+// tricolor = Deutsch da! üç renk teması: her zaman açık zemin, lacivert yazı, kırmızı vurgu + mavi (landing ile aynı).
+export type ThemeMode = 'light' | 'dark' | 'system' | 'tricolor';
 export type AccentKey = 'red' | 'rose' | 'blue' | 'purple' | 'teal' | 'orange';
 
 export interface Accent {
@@ -30,12 +31,16 @@ export const ACCENTS: Record<AccentKey, Accent> = {
 
 export const ACCENT_LIST: Accent[] = Object.values(ACCENTS);
 
+/** Üç renk temasının sabit vurgusu (profil vurgu rengini bu temada geçersiz kılar). */
+export const TRICOLOR_ACCENT: Accent = { key: 'red', label: 'Kırmızı', rgb: '200 16 46', softLight: '253 232 236', softDark: '253 232 236', hex: '#C8102E' };
+
 export function getAccent(key: string | undefined): Accent {
   return (key && ACCENTS[key as AccentKey]) || ACCENTS.red;
 }
 
 /** Resolve a (possibly "system") theme mode to the concrete light/dark value. */
 export function resolveTheme(mode: ThemeMode): 'light' | 'dark' {
+  if (mode === 'tricolor') return 'light';
   if (mode === 'system') {
     if (typeof window !== 'undefined' && window.matchMedia) {
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -53,9 +58,11 @@ export function applyAppearance(mode: ThemeMode, accentKey: string, fontScale: n
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   const resolved = resolveTheme(mode);
-  const accent = getAccent(accentKey);
+  const tricolor = mode === 'tricolor';
+  const accent = tricolor ? TRICOLOR_ACCENT : getAccent(accentKey);
 
   root.classList.toggle('dark', resolved === 'dark');
+  root.classList.toggle('theme-tricolor', tricolor);
   root.classList.toggle('reduce-motion', reduceMotion);
   root.style.setProperty('--font-scale', String(fontScale));
   root.style.setProperty('--primary', accent.rgb);
@@ -66,7 +73,7 @@ export function applyAppearance(mode: ThemeMode, accentKey: string, fontScale: n
   // Uygulama teması (resolved) sistem temasından bağımsız olabilir; tüm
   // theme-color meta etiketlerini çözümlenmiş temaya göre aynı değere yaz.
   // Bu sayede media niteliğine bakmaksızın tarayıcı chrome rengi doğru kalır.
-  const themeColor = resolved === 'dark' ? '#15151F' : accent.hex;
+  const themeColor = resolved === 'dark' ? '#15151F' : tricolor ? '#F8FAFD' : accent.hex;
   document.querySelectorAll('meta[name="theme-color"]').forEach((el) => {
     el.setAttribute('content', themeColor);
   });

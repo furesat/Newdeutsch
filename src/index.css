@@ -1454,3 +1454,45 @@ html.landing-open, html.landing-open body { background-color: #f8fafd; }
   .landing-marquee-track, .landing-aurora, .landing-float, .landing-gradient-text, .landing-shine::after { animation: none; }
   .landing-marquee { mask-image: none; }
 }
+
+/* ── Üç renk teması (Ayarlar → Tema → Üç renk, settings.theme = 'tricolor', html.theme-tricolor):
+      landing ile aynı palet — beyaz/açık zemin, lacivert yazı, kırmızı vurgu (#C8102E) + mavi (#1D4ED8). Hep açık. ── */
+html.theme-tricolor {
+  --bg: 248 250 253; /* #F8FAFD */
+  --surface: 255 255 255;
+  --surface-2: 240 244 251;
+  --border: 221 228 240;
+  --text: 15 27 61; /* #0F1B3D */
+  --muted: 82 94 122;
+}
+html.cam.theme-tricolor { --bg: 248 250 253; }
+html.cam.theme-tricolor body::before {
+  background:
+    radial-gradient(circle at 8% 4%, rgba(29, 78, 216, 0.1), transparent 44%),
+    radial-gradient(circle at 96% 30%, rgba(200, 16, 46, 0.07), transparent 44%),
+    radial-gradient(circle at 20% 90%, rgba(96, 165, 250, 0.12), transparent 48%);
+}
+html.cam.theme-tricolor :is(.glass, .card) {
+  background-color: rgba(255, 255, 255, 0.86);
+  border-color: rgba(221, 228, 240, 0.95);
+  box-shadow: 0 1px 2px rgba(15, 27, 61, 0.04), 0 10px 28px -14px rgba(29, 78, 216, 0.2);
+}
+html.cam.theme-tricolor nav.glass { background-color: rgba(255, 255, 255, 0.88); }
+html.cam.theme-tricolor :is(.status-strip, .bg-bg\/95, .bg-surface\/95) { background-color: rgba(248, 250, 253, 0.75); }
+html.cam.theme-tricolor .btn-primary { background-color: #c8102e; color: #fff; }
+html.cam.theme-tricolor .curriculum-row { background-color: rgba(255, 255, 255, 0.86); border-color: rgba(221, 228, 240, 0.95); }
+html.cam.theme-tricolor .review-face { background-color: #fff; border-color: rgba(221, 228, 240, 0.95); }
+html.cam.theme-tricolor .review-rate-good { background-color: #1d4ed8; }
+html.theme-tricolor .cta-pill { background-color: #c8102e; color: #fff; }
+html.theme-tricolor .tab-active { background-color: rgba(29, 78, 216, 0.1); }
+html.theme-tricolor .dusk-text { background: none; color: #c8102e; }
+html.theme-tricolor .dusk-cta {
+  background-image: linear-gradient(100deg, #e11d48 0%, #c8102e 100%);
+  box-shadow: 0 10px 26px -12px rgba(200, 16, 46, 0.6);
+}
+html.theme-tricolor .tab-mic { box-shadow: 0 0 0 5px rgba(29, 78, 216, 0.08), 0 10px 30px -6px rgba(200, 16, 46, 0.5); }
+html.theme-tricolor .tab-mic[aria-current='page'] { box-shadow: 0 0 0 5px rgba(29, 78, 216, 0.16), 0 10px 34px -4px rgba(200, 16, 46, 0.6); }
+html.cam.theme-tricolor [role='progressbar'] > div {
+  background-image: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%);
+  box-shadow: 0 0 8px rgba(29, 78, 216, 0.35);
+}

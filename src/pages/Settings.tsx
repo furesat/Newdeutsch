@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AiAccessCard } from '@/features/speaking/AiAccessCard';
 import { LANG_NAMES, UI_LANGS, getLang, setLang, translate, useT, type MessageKey } from '@/i18n';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Cloud, CloudOff, RefreshCw, Check, LogIn, LogOut } from 'lucide-react';
+import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Palette, Cloud, CloudOff, RefreshCw, Check, LogIn, LogOut } from 'lucide-react';
 import type { ThemeMode } from '@/lib/theme';
 import { ACCENT_LIST } from '@/lib/theme';
 import { useStore } from '@/store/useStore';
@@ -22,6 +22,7 @@ const THEME_OPTIONS: { value: ThemeMode; label: MessageKey; icon: typeof Sun }[]
   { value: 'light', label: 'set.light', icon: Sun },
   { value: 'dark', label: 'set.dark', icon: Moon },
   { value: 'system', label: 'set.system', icon: Monitor },
+  { value: 'tricolor', label: 'set.tricolor', icon: Palette },
 ];
 
 function Row({ label, desc, children }: { label: string; desc?: string; children: React.ReactNode }) {
@@ -147,21 +148,22 @@ export default function Settings() {
         </Row>
         <div className="py-3">
           <p className="mb-2 font-semibold">{t('set.theme')}</p>
-          <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-surface-2 p-1">
+          <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-surface-2 p-1">
             {THEME_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 onClick={() => setSettings({ theme: opt.value })}
                 aria-pressed={settings.theme === opt.value}
                 className={cn(
-                  'flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold transition-colors',
+                  'flex min-h-11 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-xs font-semibold transition-colors sm:flex-row sm:gap-1.5 sm:text-sm',
                   settings.theme === opt.value ? 'bg-surface text-primary shadow-soft' : 'text-muted',
                 )}
               >
-                <opt.icon size={16} /> {t(opt.label)}
+                {opt.value === 'tricolor' ? <TricolorSwatch /> : <opt.icon size={16} aria-hidden />} {t(opt.label)}
               </button>
             ))}
           </div>
+          {settings.theme === 'tricolor' && <p className="mt-2 text-xs text-muted">{t('set.tricolorD')}</p>}
         </div>
         <div className="py-3">
           <p className="mb-2 font-semibold">{t('set.accent')}</p>
@@ -183,6 +185,7 @@ export default function Settings() {
             ))}
           </div>
           <p className="mt-2 text-xs text-muted">{t('set.accentD')}</p>
+          {settings.theme === 'tricolor' && <p className="mt-1 text-xs font-semibold text-muted">{t('set.accentTricolor')}</p>}
         </div>
         <Row label={t('set.font')} desc={`${Math.round(settings.fontScale * 100)}%`}>
           <input
@@ -450,6 +453,17 @@ function AccountCard() {
         )}
       </Card>
     </>
+  );
+}
+
+/** Üç renk teması için küçük mavi · beyaz · kırmızı simge. */
+function TricolorSwatch() {
+  return (
+    <span aria-hidden className="flex h-4 w-4 overflow-hidden rounded-full border border-border">
+      <span className="flex-1 bg-[#1D4ED8]" />
+      <span className="flex-1 bg-white" />
+      <span className="flex-1 bg-[#C8102E]" />
+    </span>
   );
 }
 
