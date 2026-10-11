@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { LANDING_COPY } from '@/features/landing/copy';
 import { LANDING_FEATURE_IMAGES, LANDING_IMAGES } from '@/features/landing/images';
+import { LANDING_SCREENS, LANDING_STATS, screenSrc } from '@/features/landing/stats';
+import { COURSE, COURSE_A2, COURSE_B1, getDictionary } from '@/content/course';
+import { GOETHE_TESTS } from '@/content/goetheTests';
+import { GOETHE_A2_TESTS } from '@/content/goetheA2';
 
 const shape = (v: unknown): unknown =>
   Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v;
@@ -31,5 +35,15 @@ describe('landing copy', () => {
     expect(existsSync('public/images/landing/og.jpg')).toBe(true);
     expect(existsSync('public/images/landing/hero.png')).toBe(false);
     expect(readFileSync('index.html', 'utf8')).toContain('https://www.deutschda.org/images/landing/og.jpg');
+  });
+
+  it('numbers on the landing never exceed the real content', () => {
+    const typed = [COURSE, COURSE_A2, COURSE_B1].reduce((n, c) => n + c.modules.reduce((k, m) => k + m.lessons.length, 0), 0);
+    const c1 = (readFileSync('public/c1/modules.md', 'utf8').match(/^## \S+ Lektion /gm) ?? []).length;
+    expect(typed + c1).toBeGreaterThanOrEqual(LANDING_STATS.lessons);
+    expect(getDictionary().length).toBeGreaterThanOrEqual(LANDING_STATS.words);
+    expect(GOETHE_TESTS.length + GOETHE_A2_TESTS.length).toBe(LANDING_STATS.exams);
+    for (const c of Object.values(LANDING_COPY)) expect(c.screens).toHaveLength(LANDING_SCREENS.length);
+    for (const name of LANDING_SCREENS) for (const l of Object.keys(LANDING_COPY)) expect(existsSync(`public${screenSrc(name, l)}`), `${name}-${l}`).toBe(true);
   });
 });
