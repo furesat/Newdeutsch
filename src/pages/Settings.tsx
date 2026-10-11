@@ -15,6 +15,7 @@ import { useGoBack } from '@/lib/navHistory';
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
 import { PoweredByFures } from '@/components/ui/PoweredBy';
+import { LinkLocalProfiles } from '@/features/auth/AccountProfileGate';
 import { cn } from '@/lib/utils';
 import { useCamUI, setClassicPreferred, useCamStyle, setCamStyle, CAM_STYLES, type CamStyle } from '@/lib/camUI';
 import { remindersAvailable, loadReminderPref, updateReminderPref, type ReminderPref } from '@/lib/nativeReminders';
@@ -444,6 +445,7 @@ function AccountCard() {
             <Button variant="secondary" full onClick={() => void signOut()}>
               <LogOut size={18} /> {t('auth.signOut')}
             </Button>
+            <LinkLocalProfiles />
           </>
         ) : (
           <>
