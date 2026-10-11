@@ -8,7 +8,6 @@ import {
   ShieldCheck, Smartphone, UserRound, Volume2, type LucideIcon,
 } from 'lucide-react';
 import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
-import { Button } from '@/components/ui/primitives';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { LANG_NAMES, UI_LANGS, setLang, useLang, type UiLang } from '@/i18n';
 import { useStore } from '@/store/useStore';
@@ -26,7 +25,8 @@ import { ScreensTour } from '@/features/landing/ScreensTour';
 export const SITE_URL = 'https://www.deutschda.org/';
 const FEATURE_ICONS: LucideIcon[] = [BookOpen, Mic, ClipboardCheck, Music, Repeat, Headphones];
 const NUMBER_LOCALE: Record<UiLang, string> = { tr: 'tr-TR', de: 'de-AT', en: 'en-GB' };
-const LEVEL_TONES = ['from-[#F2789A] to-[#F4A97A]', 'from-[#F4A97A] to-[#C9A4F7]', 'from-[#C9A4F7] to-[#9A8CF5]', 'from-[#9A8CF5] to-[#7C9CF2]'];
+// Mavi · beyaz · kırmızı: seviyeler maviden kırmızıya.
+const LEVEL_TONES = ['from-[#3B82F6] to-[#1D4ED8]', 'from-[#1D4ED8] to-[#1E3A8A]', 'from-[#E11D48] to-[#C8102E]', 'from-[#C8102E] to-[#8B0A20]'];
 const FOR_ICONS: LucideIcon[] = [MapPin, Briefcase, GraduationCap];
 const PRIVACY_ICONS: LucideIcon[] = [Smartphone, Mic, UserRound];
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -117,11 +117,11 @@ function HeroVisual({ c, lang }: { c: LandingCopy; lang: UiLang }) {
     px.set(0);
     py.set(0);
   };
-  const chip = 'absolute z-20 flex items-center whitespace-nowrap gap-2 rounded-2xl border border-white/15 bg-[#1b1b28]/80 px-3 py-2 text-white shadow-xl shadow-black/30 backdrop-blur-md';
+  const chip = 'absolute z-20 flex items-center whitespace-nowrap gap-2 rounded-2xl border border-[#DDE4F0] bg-white/95 px-3 py-2 text-[#0F1B3D] shadow-xl shadow-[#1D4ED8]/15 backdrop-blur-md';
   return (
     <div className="relative mx-auto w-full max-w-[540px] [perspective:1200px]" onPointerMove={onMove} onPointerLeave={reset}>
       <motion.div style={{ x: photoX }} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease: EASE }} className="ml-auto w-[80%]">
-        <SceneImage src={LANDING_IMAGES.hero} alt={c.heroAlt} eager className="aspect-[4/5] rounded-[2rem] shadow-2xl shadow-black/40" imgClassName="object-[62%_50%]" />
+        <SceneImage src={LANDING_IMAGES.hero} alt={c.heroAlt} eager className="aspect-[4/5] rounded-[2rem] shadow-2xl shadow-[#1D4ED8]/20" imgClassName="object-[62%_50%]" />
       </motion.div>
 
       <motion.div
@@ -131,7 +131,7 @@ function HeroVisual({ c, lang }: { c: LandingCopy; lang: UiLang }) {
         transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
         className="absolute bottom-[-6%] left-0 z-10 w-[44%]"
       >
-        <div className="landing-float rounded-[2.2rem] border border-white/10 bg-black p-1.5 shadow-2xl shadow-black/60">
+        <div className="landing-float rounded-[2.2rem] border border-[#0F1B3D]/10 bg-[#0F1B3D] p-1.5 shadow-2xl shadow-[#0F1B3D]/40">
           <img src={screenSrc('home', lang)} alt="" width={540} height={1170} className="aspect-[540/1170] w-full rounded-[1.8rem] object-cover" />
         </div>
       </motion.div>
@@ -143,35 +143,35 @@ function HeroVisual({ c, lang }: { c: LandingCopy; lang: UiLang }) {
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.7, duration: 0.6, ease: EASE }}
-        className={cn(chip, 'left-[6%] top-[8%] hover:border-white/40')}
+        className={cn(chip, 'left-[6%] top-[8%] hover:border-[#1D4ED8]')}
       >
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#F2789A] to-[#9A8CF5]"><Volume2 size={16} aria-hidden /></span>
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#1D4ED8] to-[#C8102E] text-white"><Volume2 size={16} aria-hidden /></span>
         <span className="text-left leading-tight">
           <span lang="de" className="block text-sm font-extrabold">Grüß Gott!</span>
-          <span lang="tr" className="block text-xs text-white/65">merhaba</span>
+          <span lang="tr" className="block text-xs text-muted">merhaba</span>
         </span>
       </motion.button>
 
       <motion.div aria-hidden initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9, type: 'spring', stiffness: 260, damping: 16 }} className={cn(chip, 'right-[-2%] top-[34%]')}>
-        <Flame size={20} className="text-[#F4A97A]" />
+        <Flame size={20} className="text-[#C8102E]" />
         <span className="text-lg font-extrabold tabular-nums">5</span>
-        <span className="text-xs text-white/70">{c.chipStreak}</span>
+        <span className="text-xs text-muted">{c.chipStreak}</span>
       </motion.div>
 
       <motion.div aria-hidden initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.6, ease: EASE }} className={cn(chip, 'bottom-[14%] right-[4%]')}>
-        <Mic size={18} className="text-[#C9A4F7]" />
+        <Mic size={18} className="text-[#1D4ED8]" />
         <span className="text-sm font-bold">{c.chipSpeak}</span>
         <span className="flex h-5 items-end gap-0.5">
           {[0.5, 0.9, 0.6, 1, 0.7].map((h, i) => (
-            <motion.span key={i} className="w-1 rounded-full bg-gradient-to-t from-[#F2789A] to-[#C9A4F7]" animate={{ height: [`${h * 40}%`, `${h * 100}%`, `${h * 40}%`] }} transition={{ duration: 0.9 + i * 0.12, repeat: Infinity, ease: 'easeInOut' }} />
+            <motion.span key={i} className="w-1 rounded-full bg-gradient-to-t from-[#1D4ED8] to-[#C8102E]" animate={{ height: [`${h * 40}%`, `${h * 100}%`, `${h * 40}%`] }} transition={{ duration: 0.9 + i * 0.12, repeat: Infinity, ease: 'easeInOut' }} />
           ))}
         </span>
       </motion.div>
 
       <motion.div aria-hidden initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.3, duration: 0.6, ease: EASE }} className={cn(chip, 'bottom-[-4%] left-[48%]')}>
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-[#5CC8A8] text-[#11121a]"><Check size={14} strokeWidth={3} /></span>
+        <span className="grid h-6 w-6 place-items-center rounded-full bg-[#1D4ED8] text-white"><Check size={14} strokeWidth={3} /></span>
         <span lang="de" className="text-sm font-extrabold">das Brot</span>
-        <span className="text-xs text-white/65">{c.chipArticle}</span>
+        <span className="text-xs text-muted">{c.chipArticle}</span>
       </motion.div>
     </div>
   );
@@ -184,6 +184,11 @@ export default function Landing() {
   const onboarded = useStore((s) => s.settings.onboarded);
   const auth = useAuth();
   useLandingHead(c);
+  // Light page background behind the landing even when the app theme is dark (overscroll, iOS bounce).
+  useEffect(() => {
+    document.documentElement.classList.add('landing-open');
+    return () => document.documentElement.classList.remove('landing-open');
+  }, []);
   const fmt = (n: number) => new Intl.NumberFormat(NUMBER_LOCALE[lang]).format(n);
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
@@ -207,13 +212,13 @@ export default function Landing() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-[100dvh] overflow-x-clip bg-bg text-text">
+    <div className="landing-theme min-h-[100dvh] overflow-x-clip bg-bg text-text">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">
         {c.skip}
       </a>
 
       <header className={cn('sticky top-0 z-40 transition-colors duration-300', scrolled ? 'border-b border-border/60 bg-bg/80 backdrop-blur-xl' : 'border-b border-transparent')}>
-        <motion.span aria-hidden style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-to-r from-[#F2789A] via-[#C9A4F7] to-[#7C9CF2]" />
+        <motion.span aria-hidden style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-to-r from-[#1D4ED8] via-[#DCE3F1] to-[#C8102E]" />
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
           <Link to="/welcome" className="flex items-center gap-2" aria-label="Deutsch da!">
             <BrandMark size={36} />
@@ -226,9 +231,9 @@ export default function Landing() {
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <LangSwitch c={c} lang={lang} />
-            <Button variant="secondary" size="sm" className="hidden sm:inline-flex" onClick={() => navigate(signInPath)}>
+            <button type="button" className="landing-btn landing-btn-outline landing-btn-sm hidden sm:inline-flex" onClick={() => navigate(signInPath)}>
               {c.signIn}
-            </Button>
+            </button>
           </div>
         </div>
       </header>
@@ -237,9 +242,9 @@ export default function Landing() {
         {/* Hero */}
         <section className="relative -mt-16 overflow-hidden pt-16">
           <div aria-hidden className="pointer-events-none absolute inset-0">
-            <div className="landing-aurora absolute -left-32 top-10 h-[28rem] w-[28rem] rounded-full bg-[#F2789A]/25 blur-3xl" />
-            <div className="landing-aurora absolute right-[-10rem] top-[-6rem] h-[32rem] w-[32rem] rounded-full bg-[#9A8CF5]/25 blur-3xl [animation-delay:-5s]" />
-            <div className="landing-aurora absolute bottom-[-12rem] left-1/3 h-[26rem] w-[26rem] rounded-full bg-[#7C9CF2]/20 blur-3xl [animation-delay:-10s]" />
+            <div className="landing-aurora absolute -left-32 top-10 h-[28rem] w-[28rem] rounded-full bg-[#C8102E]/10 blur-3xl" />
+            <div className="landing-aurora absolute right-[-10rem] top-[-6rem] h-[32rem] w-[32rem] rounded-full bg-[#1D4ED8]/12 blur-3xl [animation-delay:-5s]" />
+            <div className="landing-aurora absolute bottom-[-12rem] left-1/3 h-[26rem] w-[26rem] rounded-full bg-[#60A5FA]/15 blur-3xl [animation-delay:-10s]" />
           </div>
           <div className="relative mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl items-center gap-14 px-4 pb-20 pt-8 md:grid-cols-[1.15fr_1fr] md:gap-8 md:pt-4">
             <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.09 } } }}>
@@ -249,7 +254,7 @@ export default function Landing() {
                   {c.heroKicker}
                 </p>,
                 <h1 key="h" className="mt-5 text-5xl font-extrabold leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
-                  <span className="landing-gradient-text">{titleHead}{titleRest.length ? ',' : ''}</span>
+                  <span className="text-[#C8102E]">{titleHead}{titleRest.length ? ',' : ''}</span>
                   {titleRest.length > 0 && <> <span className="block">{titleRest.join(',').trim()}</span></>}
                 </h1>,
                 <p key="r" className="mt-5 text-xl font-bold md:text-2xl">
@@ -258,10 +263,10 @@ export default function Landing() {
                 </p>,
                 <p key="t" className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{c.heroText}</p>,
                 <div key="b" className="mt-8 flex flex-wrap items-center gap-3">
-                  <Button size="lg" className="landing-shine gap-2 shadow-lg shadow-primary/30" onClick={start}>
+                  <button type="button" className="landing-btn landing-btn-red landing-shine" onClick={start}>
                     {c.start} <ArrowRight size={18} aria-hidden />
-                  </Button>
-                  <a href="#how" className="btn-secondary btn-lg">{c.how}</a>
+                  </button>
+                  <a href="#how" className="landing-btn landing-btn-outline">{c.how}</a>
                 </div>,
                 <button key="a" type="button" onClick={() => navigate(signInPath)} className="mt-4 text-sm font-semibold text-muted underline-offset-4 hover:underline">
                   {c.haveAccount}
@@ -341,15 +346,15 @@ export default function Landing() {
                       {photo ? (
                         <div className="group relative flex h-full min-h-[16rem] flex-col justify-end overflow-hidden rounded-3xl p-6 text-white">
                           <SceneImage src={photo} className="!absolute inset-0" imgClassName="transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
-                          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/0" />
+                          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0F1B3D]/90 via-[#0F1B3D]/35 to-transparent" />
                           <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-white/15 backdrop-blur"><Icon size={22} aria-hidden /></span>
                           <h3 className={cn('relative mt-3 font-extrabold', fi === 1 ? 'text-3xl' : 'text-xl')}>{f.title}</h3>
                           <p className="relative mt-1 max-w-md leading-relaxed text-white/80">{f.text}</p>
                         </div>
                       ) : (
                         <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-surface p-6 transition-colors duration-300 hover:border-primary/50">
-                          <div aria-hidden className="absolute -bottom-16 -right-16 h-40 w-40 rounded-full bg-primary/10 blur-2xl transition-transform duration-500 group-hover:scale-150" />
-                          <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-primary/15 text-primary transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                          <div aria-hidden className="absolute -bottom-16 -right-16 h-40 w-40 rounded-full bg-[#1D4ED8]/10 blur-2xl transition-transform duration-500 group-hover:scale-150" />
+                          <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-[#1D4ED8]/10 text-[#1D4ED8] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                             <Icon size={22} aria-hidden />
                           </span>
                           <h3 className="relative mt-4 text-xl font-extrabold">{f.title}</h3>
@@ -404,7 +409,7 @@ export default function Landing() {
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 1.4, ease: EASE }}
-              className="absolute left-0 right-0 top-8 hidden h-1 origin-left rounded-full bg-gradient-to-r from-[#F2789A] via-[#C9A4F7] to-[#7C9CF2] md:block"
+              className="absolute left-0 right-0 top-8 hidden h-1 origin-left rounded-full bg-gradient-to-r from-[#1D4ED8] via-[#DCE3F1] to-[#C8102E] md:block"
             />
             <motion.span
               aria-hidden
@@ -412,7 +417,7 @@ export default function Landing() {
               whileInView={{ scaleY: 1 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 1.4, ease: EASE }}
-              className="absolute bottom-8 left-8 top-8 w-1 origin-top rounded-full bg-gradient-to-b from-[#F2789A] via-[#C9A4F7] to-[#7C9CF2] md:hidden"
+              className="absolute bottom-8 left-8 top-8 w-1 origin-top rounded-full bg-gradient-to-b from-[#1D4ED8] via-[#DCE3F1] to-[#C8102E] md:hidden"
             />
             {c.path.map((step, i) => (
               <motion.li
@@ -435,12 +440,12 @@ export default function Landing() {
         {/* How it works */}
         <section id="how" aria-labelledby="how-title" className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-12 px-4 py-20 md:grid-cols-2">
           <Reveal className="order-last md:order-first">
-            <SceneImage src={LANDING_IMAGES.path} className="aspect-[4/3] rounded-[2rem] shadow-2xl shadow-black/30 md:aspect-[4/5]" />
+            <SceneImage src={LANDING_IMAGES.path} className="aspect-[4/3] rounded-[2rem] shadow-2xl shadow-[#1D4ED8]/15 md:aspect-[4/5]" />
           </Reveal>
           <div>
             <Reveal><h2 id="how-title" className={H2}>{c.stepsTitle}</h2></Reveal>
             <ol className="relative mt-10 space-y-10">
-              <span aria-hidden className="absolute bottom-6 left-6 top-6 w-px bg-gradient-to-b from-[#F2789A] via-[#C9A4F7] to-[#7C9CF2] opacity-60" />
+              <span aria-hidden className="absolute bottom-6 left-6 top-6 w-px bg-gradient-to-b from-[#1D4ED8] via-[#DCE3F1] to-[#C8102E] opacity-40" />
               {c.steps.map((s, i) => (
                 <motion.li
                   key={s.title}
@@ -466,7 +471,7 @@ export default function Landing() {
         {/* Privacy */}
         <section aria-labelledby="privacy-title" className="mx-auto max-w-6xl px-4 py-16">
           <Reveal className="flex items-center gap-3">
-            <ShieldCheck size={36} className="shrink-0 text-teal" aria-hidden />
+            <ShieldCheck size={36} className="shrink-0 text-[#1D4ED8]" aria-hidden />
             <h2 id="privacy-title" className="text-2xl font-extrabold md:text-3xl">{c.privacyTitle}</h2>
           </Reveal>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
@@ -475,7 +480,7 @@ export default function Landing() {
               return (
                 <li key={p}>
                   <Reveal delay={i * 0.08} className="flex h-full gap-4 rounded-3xl border border-border/70 bg-surface/60 p-5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal/15 text-teal"><Icon size={20} aria-hidden /></span>
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#1D4ED8]/10 text-[#1D4ED8]"><Icon size={20} aria-hidden /></span>
                     <p className="leading-relaxed text-muted">{p}</p>
                   </Reveal>
                 </li>
@@ -507,13 +512,13 @@ export default function Landing() {
           <Reveal>
             <div className="relative overflow-hidden rounded-[2.5rem]">
               <SceneImage src={LANDING_IMAGES.journey} className="!absolute inset-0" imgClassName="object-[75%_50%]" />
-              <div aria-hidden className="landing-aurora absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[#F2789A]/30 blur-3xl" />
-              <div className="relative bg-gradient-to-r from-black/80 via-black/50 to-black/0 px-6 py-16 text-white md:px-14 md:py-24">
+              <div aria-hidden className="landing-aurora absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[#C8102E]/25 blur-3xl" />
+              <div className="relative bg-gradient-to-r from-[#0F1B3D]/90 via-[#0F1B3D]/60 to-transparent px-6 py-16 text-white md:px-14 md:py-24">
                 <h2 id="cta-title" className="max-w-lg text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">{c.ctaTitle}</h2>
                 <p className="mt-3 max-w-md text-lg text-white/85">{c.ctaText}</p>
-                <Button size="lg" className="landing-shine mt-8 gap-2 shadow-lg shadow-black/30" onClick={start}>
+                <button type="button" className="landing-btn landing-btn-red landing-shine mt-8" onClick={start}>
                   {c.start} <ArrowRight size={18} aria-hidden />
-                </Button>
+                </button>
               </div>
             </div>
           </Reveal>

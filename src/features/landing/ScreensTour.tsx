@@ -9,7 +9,7 @@ import { LANDING_SCREENS, screenSrc } from './stats';
 
 function Phone({ src, alt, eager = false, className }: { src: string; alt: string; eager?: boolean; className?: string }) {
   return (
-    <div className={cn('rounded-[2.6rem] border border-white/10 bg-black p-2 shadow-2xl shadow-black/50 ring-1 ring-white/5', className)}>
+    <div className={cn('rounded-[2.6rem] border border-[#0F1B3D]/10 bg-[#0F1B3D] p-2 shadow-2xl shadow-[#0F1B3D]/35', className)}>
       <img src={src} alt={alt} width={540} height={1170} loading={eager ? 'eager' : 'lazy'} decoding="async" className="aspect-[540/1170] w-full rounded-[2.1rem] object-cover" />
     </div>
   );
@@ -30,7 +30,7 @@ export function ScreensTour({ c, lang }: { c: LandingCopy; lang: string }) {
               className="flex min-h-[70vh] items-center first:min-h-[55vh] last:min-h-[60vh]"
             >
               <div className={cn('max-w-md transition-all duration-500', active === i ? 'opacity-100' : 'opacity-35')}>
-                <span className="text-sm font-bold uppercase tracking-widest text-primary tabular-nums">0{i + 1}</span>
+                <span className="text-sm font-bold uppercase tracking-widest text-[#1D4ED8] tabular-nums">0{i + 1}</span>
                 <h3 className="mt-2 text-3xl font-extrabold leading-tight">{c.screens[i].title}</h3>
                 <p className="mt-3 text-lg leading-relaxed text-muted">{c.screens[i].text}</p>
               </div>
@@ -39,7 +39,7 @@ export function ScreensTour({ c, lang }: { c: LandingCopy; lang: string }) {
         </ol>
         <div className="relative">
           <div className="sticky top-24">
-            <div aria-hidden className="landing-aurora absolute inset-x-6 top-1/4 -z-0 h-2/3 rounded-full bg-gradient-to-b from-[#F2789A]/40 via-[#9A8CF5]/35 to-[#7C9CF2]/30 blur-3xl" />
+            <div aria-hidden className="landing-aurora absolute inset-x-6 top-1/4 -z-0 h-2/3 rounded-full bg-gradient-to-b from-[#1D4ED8]/25 via-[#93C5FD]/30 to-[#C8102E]/20 blur-3xl" />
             <div className="relative grid">
               <AnimatePresence initial={false}>
                 <motion.div
@@ -73,7 +73,7 @@ export function ScreensTour({ c, lang }: { c: LandingCopy; lang: string }) {
               <p className="mt-2 leading-relaxed text-muted">{c.screens[i].text}</p>
             </Reveal>
             <Reveal delay={0.1} className="relative mx-auto mt-6 max-w-[250px]">
-              <div aria-hidden className="absolute inset-x-4 top-1/4 h-2/3 rounded-full bg-gradient-to-b from-[#F2789A]/35 to-[#7C9CF2]/30 blur-3xl" />
+              <div aria-hidden className="absolute inset-x-4 top-1/4 h-2/3 rounded-full bg-gradient-to-b from-[#1D4ED8]/25 to-[#C8102E]/20 blur-3xl" />
               <Phone src={screenSrc(name, lang)} alt={c.screens[i].alt} className="relative" />
             </Reveal>
           </li>

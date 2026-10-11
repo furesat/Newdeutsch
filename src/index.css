@@ -1375,6 +1375,44 @@ html.cam .section-landmark-footer-wrap {
 }
 html.cam.reduce-motion .section-landmark-footer-wrap { animation: none !important; }
 
+/* ── Landing teması: uygulamanın açık/koyu ve Cam ayarından bağımsız — beyaz zemin, mavi + kırmızı ── */
+.landing-theme {
+  --bg: 248 250 253; /* #F8FAFD */
+  --surface: 255 255 255;
+  --surface-2: 240 244 251;
+  --border: 221 228 240;
+  --text: 15 27 61; /* #0F1B3D lacivert */
+  --muted: 82 94 122;
+  --primary: 200 16 46; /* #C8102E kırmızı */
+  --primary-soft: 253 232 236;
+  --landing-blue: 29 78 216; /* #1D4ED8 */
+  color-scheme: light;
+}
+html.landing-open, html.landing-open body { background-color: #f8fafd; }
+
+@layer components {
+.landing-btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0 1.5rem;
+  font-weight: 700;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.landing-btn:active { transform: scale(0.97); }
+.landing-btn:focus-visible { outline: 3px solid rgb(var(--landing-blue) / 0.5); outline-offset: 2px; }
+.landing-btn-red { background-color: #c8102e; color: #fff; box-shadow: 0 10px 24px -10px rgb(200 16 46 / 0.6); }
+.landing-btn-red:hover { background-color: #a50d26; }
+.landing-btn-blue { background-color: #1d4ed8; color: #fff; box-shadow: 0 10px 24px -10px rgb(29 78 216 / 0.6); }
+.landing-btn-blue:hover { background-color: #1a43b8; }
+.landing-btn-outline { border: 1px solid rgb(var(--border)); background-color: #fff; color: rgb(var(--text)); }
+.landing-btn-outline:hover { border-color: #1d4ed8; color: #1d4ed8; }
+.landing-btn-sm { min-height: 2.5rem; padding: 0 1rem; font-size: 0.875rem; }
+}
+
 /* ── Landing hareketleri (src/pages/Landing.tsx); azaltılmış harekette kapalı ── */
 @keyframes landing-marquee { to { transform: translate3d(-50%, 0, 0); } }
 @keyframes landing-aurora {
@@ -1395,7 +1433,7 @@ html.cam.reduce-motion .section-landmark-footer-wrap { animation: none !importan
 .landing-aurora { animation: landing-aurora 18s ease-in-out infinite; }
 .landing-float { animation: landing-float 6s ease-in-out infinite; }
 .landing-gradient-text {
-  background-image: linear-gradient(90deg, #f2789a, #f4a97a, #c9a4f7, #7c9cf2, #f2789a);
+  background-image: linear-gradient(90deg, #1d4ed8, #3b82f6, #1e3a8a, #1d4ed8);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -1408,7 +1446,7 @@ html.cam.reduce-motion .section-landmark-footer-wrap { animation: none !importan
   position: absolute;
   inset: 0;
   width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
   animation: landing-shine 3.6s ease-in-out infinite;
   pointer-events: none;
 }
