@@ -3,7 +3,8 @@
 // backup/mirror. Profile learning state is stored in one row per stable profile
 // id so switching profiles cannot overwrite another profile's progress/cards.
 import { getSupabase, supabaseEnabled } from './supabase';
-import { isGuest } from './auth';
+import { getAuthState, isGuest } from './auth';
+import { pushActiveAccountProfile } from './accountSync';
 import {
   exportData,
   importData,
@@ -197,8 +198,18 @@ export async function pullRemote(): Promise<RemoteState | null> {
 export async function pushRemote(): Promise<boolean> {
   const sb = await getSupabase();
   if (!sb) return false;
-  const bundle = await exportData();
   const nowStr = new Date().toISOString();
+  // Girişli kullanıcı: profil hesabına kaydedilir (user_profile_state). Tablo henüz yoksa eski cihaz yedeğine düşer.
+  const auth = getAuthState();
+  if (auth.status === 'signedIn' && auth.userId) {
+    const res = await pushActiveAccountProfile(auth.userId, nowStr);
+    if (res === 'ok' || res === 'skip') {
+      await setLocalUpdatedAt(new Date(nowStr).getTime());
+      return true;
+    }
+    if (res === 'error') return false;
+  }
+  const bundle = await exportData();
   const rows = profileCloudRowsFromBundle(bundle, getDeviceId(), nowStr)
     .filter((row) => row.profile_id === bundle.settings.activeProfileId);
   const { error } = await sb
