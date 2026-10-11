@@ -1,6 +1,6 @@
 # Deutsch da! — Landing için istenen görseller
 
-**Durum (2026-10-10): 1–7 hazır ve bağlı.** Orijinaller `docs/image-originals/landing/` (PNG), sitede `public/images/landing/` (hero/how 1400×933, cta 1600×1067, kartlar 720×720 WebP; og.jpg 1200×630). Yeni bir görsel = orijinali docs'a koy, WebP üret, yalnızca `src/features/landing/images.ts` güncelle.
+**Durum (2026-10-11): v2 seti (1–7) hazır ve bağlı.** Orijinaller `docs/image-originals/landing/` (PNG), sitede `public/images/landing/` (hero/how 1400×933, cta 1600×1067, kartlar 720×720 WebP; og.jpg 1200×630). Yeni bir görsel = orijinali docs'a koy, WebP üret, yalnızca `src/features/landing/images.ts` güncelle.
 
 ## Genel stil (hepsi için)
 - **Her görsel farklı mevsim, saat ve renk dünyasında** (v1'deki gibi hepsi pembe-lavanta gün batımı olmasın — tekrar eder ve yapay zekâ ürünü olduğu belli olur). Marka rengi fotoğraflara zorlanmaz; sayfa rengini kendisi taşır.
