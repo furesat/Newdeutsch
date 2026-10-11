@@ -109,6 +109,21 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-11 — Landing: app screens, numbers band, level path
+
+chg:
+- f: src/pages/Landing.tsx, src/features/landing/{copy,stats}.ts, src/test/landing.test.tsx
+  a: add
+  n: numbers band after hero (140+ lessons, 2,000+ words, 9 mock exams, 4 levels — floors guarded by test against real content), "app at a glance" section with 4 phone-framed real screenshots (home/lesson/Sprechen/Goethe A2; snap scroll on mobile), A1→C1 level path; tr/de/en; FAQ levels mention B1 in progress
+- f: scripts/landing-screens.mjs, public/images/landing/screens/*.webp, docs/LANDING_IMAGES.md
+  a: add
+  n: Playwright capture of real app screens with demo profile "Lena" (no real names), 540×1170 WebP ~30–60 KB, lazy-loaded
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (509)
+- c: Chromium 390 tr / 1440 de / 390 en /welcome
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-11 — Landing photos v2 wired
 
 chg:

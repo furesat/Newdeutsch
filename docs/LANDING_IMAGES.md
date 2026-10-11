@@ -26,3 +26,8 @@
 
 ## Alt metinler (benim tarafımdan, üç dilde eklenecek)
 Görseller gelince her biri için TR/DE/EN alt metni `copy.ts` içinde yazılır; dekoratif olanlar boş alt ile kalır.
+
+## Uygulama ekranları (screens/)
+`public/images/landing/screens/<home|lesson|speak|exam>-<tr|de|en>.webp` (540×1170) gerçek uygulamadan çekilir, örnek profil "Lena"
+(gerçek kişi adı yok). Arayüz değişince yeniden çek: `npm run build && npx vite preview --port 4173` → `node scripts/landing-screens.mjs 4173`.
+Sayı bandı (`src/features/landing/stats.ts`) alt sınırdır; `src/test/landing.test.tsx` gerçek içerikten az olmadığını denetler.

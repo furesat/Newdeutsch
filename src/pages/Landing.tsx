@@ -12,9 +12,12 @@ import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
 import { LANDING_COPY, type LandingCopy } from '@/features/landing/copy';
 import { LANDING_FEATURE_IMAGES, LANDING_IMAGES } from '@/features/landing/images';
+import { LANDING_SCREENS, LANDING_STATS, screenSrc } from '@/features/landing/stats';
 
 export const SITE_URL = 'https://www.deutschda.org/';
 const FEATURE_ICONS: LucideIcon[] = [BookOpen, Mic, ClipboardCheck, Music, Repeat, Headphones];
+const NUMBER_LOCALE: Record<UiLang, string> = { tr: 'tr-TR', de: 'de-AT', en: 'en-GB' };
+const LEVEL_TONES = ['from-[#F2789A] to-[#F4A97A]', 'from-[#F4A97A] to-[#C9A4F7]', 'from-[#C9A4F7] to-[#9A8CF5]', 'from-[#9A8CF5] to-[#7C9CF2]'];
 
 /** hreflang + FAQ JSON-LD in <head> while the landing is open (removed on leave). */
 function useLandingHead(c: LandingCopy) {
@@ -89,6 +92,7 @@ export default function Landing() {
   const onboarded = useStore((s) => s.settings.onboarded);
   const auth = useAuth();
   useLandingHead(c);
+  const fmt = (n: number) => new Intl.NumberFormat(NUMBER_LOCALE[lang]).format(n);
 
   // Signed out: any app route shows the login screen. Otherwise continue where the user stands.
   const startPath = onboarded ? '/' : '/onboarding';
@@ -138,6 +142,23 @@ export default function Landing() {
           <SceneImage src={LANDING_IMAGES.hero} alt={c.heroAlt} eager className="aspect-[4/3] rounded-3xl shadow-xl md:aspect-[5/4]" />
         </section>
 
+        {/* In numbers — floors from features/landing/stats.ts, guarded by a test */}
+        <section aria-label={c.statsLabel} className="mx-auto max-w-6xl px-4">
+          <dl className="grid grid-cols-2 gap-3 rounded-3xl border border-border/60 bg-surface/50 p-4 md:grid-cols-4 md:p-6">
+            {([
+              [`${fmt(LANDING_STATS.lessons)}+`, c.stats.lessons],
+              [`${fmt(LANDING_STATS.words)}+`, c.stats.words],
+              [fmt(LANDING_STATS.exams), c.stats.exams],
+              [fmt(LANDING_STATS.levels), c.stats.levels],
+            ] as const).map(([value, label]) => (
+              <div key={label} className="flex flex-col items-center gap-1 px-2 py-3 text-center">
+                <dt className="order-2 text-sm leading-snug text-muted">{label}</dt>
+                <dd className="order-1 bg-gradient-to-r from-[#F2789A] via-[#C9A4F7] to-[#7C9CF2] bg-clip-text text-3xl font-extrabold text-transparent md:text-4xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         {/* Who for */}
         <section aria-labelledby="for-title" className="mx-auto max-w-6xl px-4 py-12">
           <h2 id="for-title" className="text-2xl font-extrabold md:text-3xl">{c.forTitle}</h2>
@@ -174,6 +195,49 @@ export default function Landing() {
               })}
             </ul>
           </div>
+        </section>
+
+        {/* App screens — real screenshots (scripts/landing-screens.mjs) */}
+        <section aria-labelledby="screens-title" className="py-14">
+          <div className="mx-auto max-w-6xl px-4">
+            <h2 id="screens-title" className="text-2xl font-extrabold md:text-3xl">{c.screensTitle}</h2>
+            <p className="mt-2 max-w-2xl text-muted">{c.screensText}</p>
+          </div>
+          <ul className="mx-auto mt-8 flex max-w-6xl snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 md:grid md:grid-cols-4 md:overflow-visible">
+            {LANDING_SCREENS.map((name, i) => (
+              <li key={name} className="w-[68%] shrink-0 snap-center sm:w-[45%] md:w-auto">
+                <div className="mx-auto max-w-[260px] rounded-[2.4rem] border border-white/10 bg-black p-2 shadow-2xl shadow-black/40">
+                  <img
+                    src={screenSrc(name, lang)}
+                    alt={c.screens[i].alt}
+                    width={540}
+                    height={1170}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[540/1170] w-full rounded-[2rem] object-cover"
+                  />
+                </div>
+                <h3 className="mt-4 text-center text-base font-bold">{c.screens[i].title}</h3>
+                <p className="mx-auto mt-1 max-w-[260px] text-center text-sm leading-relaxed text-muted">{c.screens[i].text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Level path A1 → C1 */}
+        <section aria-labelledby="path-title" className="mx-auto max-w-6xl px-4 pb-6">
+          <h2 id="path-title" className="text-2xl font-extrabold md:text-3xl">{c.pathTitle}</h2>
+          <ol className="relative mt-8 grid gap-4 md:grid-cols-4">
+            <span aria-hidden className="absolute left-0 right-0 top-7 hidden h-1 rounded-full bg-gradient-to-r from-[#F2789A] via-[#C9A4F7] to-[#7C9CF2] opacity-60 md:block" />
+            {c.path.map((step, i) => (
+              <li key={step.level} className="relative flex gap-4 md:flex-col md:items-center md:text-center">
+                <span className={cn('relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-lg font-extrabold text-white shadow-lg', LEVEL_TONES[i])}>
+                  {step.level}
+                </span>
+                <p className="leading-relaxed text-muted md:max-w-[15rem]">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* How it works */}
