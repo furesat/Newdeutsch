@@ -1,13 +1,12 @@
-// Her hesabın kendi profili: girişte hesaba bağlı profil açılır. Hesabın bu cihazda profili yoksa
-// bağlanmamış profillerden birini sahiplenir ya da yeni profil başlatır. Başka hesabın profili açılmaz.
+// Her hesabın kendi profili: girişte hesaba bağlı profil açılır; hesabın bu cihazda profili yoksa
+// otomatik olarak yeni profil başlar (seçim ekranı yok). Bu cihazdaki eski, hesapsız bir profili
+// hesabına bağlamak isteyen bunu sonradan Ayarlar → Hesap'tan yapar (LinkLocalProfiles).
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Plus } from 'lucide-react';
+import { Check, Link2 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { isAdmin, useAuth } from '@/lib/auth';
 import { defaultProfileName, ownProfiles, unclaimedProfiles, visibleProfiles } from '@/lib/profileOwner';
 import { Avatar } from '@/components/ui/Avatar';
-import { BrandMark } from '@/components/ui/BrandMark';
-import { Card } from '@/components/ui/primitives';
 import { useT } from '@/i18n';
 
 export function AccountProfileGate({ children }: { children: ReactNode }) {
@@ -16,7 +15,6 @@ export function AccountProfileGate({ children }: { children: ReactNode }) {
   const activeId = useStore((s) => s.settings.activeProfileId);
   const switchProfile = useStore((s) => s.switchProfile);
   const addProfile = useStore((s) => s.addProfile);
-  const [busy, setBusy] = useState(false);
   const working = useRef(false);
 
   // Geliştirici de önce kendi profiline sahip olur; sonra başka profilleri görüntüleyebilir.
@@ -24,12 +22,10 @@ export function AccountProfileGate({ children }: { children: ReactNode }) {
   const own = ownProfiles(profiles, auth);
   const visible = admin && own.length === 0 ? own : visibleProfiles(profiles, auth);
   const activeOk = visible.some((p) => p.id === activeId);
-  const unclaimed = auth.status === 'signedIn' ? unclaimedProfiles(profiles) : [];
-  const needsChoice = !activeOk && visible.length === 0 && unclaimed.length > 0;
 
-  // Görünür bir profile geç; hiç yoksa (ve sahiplenilecek profil yoksa) yeni profil aç.
+  // Görünür bir profile geç; hiç yoksa yeni profil aç (girişliyse hesaba bağlı).
   useEffect(() => {
-    if (activeOk || needsChoice || working.current) return;
+    if (activeOk || working.current) return;
     working.current = true;
     const target =
       visible[0]?.id ??
@@ -41,14 +37,9 @@ export function AccountProfileGate({ children }: { children: ReactNode }) {
     void switchProfile(target).finally(() => {
       working.current = false;
     });
-  }, [activeOk, needsChoice, visible, auth, addProfile, switchProfile]);
+  }, [activeOk, visible, auth, addProfile, switchProfile]);
 
   if (activeOk) return <>{children}</>;
-  if (!needsChoice) return <Waiting />;
-  return <ClaimProfile busy={busy} setBusy={setBusy} />;
-}
-
-function Waiting() {
   return (
     <div className="grid min-h-[100dvh] place-items-center bg-bg">
       <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" aria-hidden />
@@ -56,73 +47,51 @@ function Waiting() {
   );
 }
 
-function ClaimProfile({ busy, setBusy }: { busy: boolean; setBusy: (b: boolean) => void }) {
+/** İsteğe bağlı: bu cihazdaki hesapsız profillerden birini girişli hesaba bağla (Ayarlar → Hesap). */
+export function LinkLocalProfiles() {
   const { t } = useT();
   const auth = useAuth();
   const profiles = useStore((s) => s.settings.profiles);
   const updateProfile = useStore((s) => s.updateProfile);
-  const switchProfile = useStore((s) => s.switchProfile);
-  const addProfile = useStore((s) => s.addProfile);
+  const [linked, setLinked] = useState<string[]>([]);
+  if (auth.status !== 'signedIn') return null;
   const unclaimed = unclaimedProfiles(profiles);
+  if (unclaimed.length === 0 && linked.length === 0) return null;
 
-  async function pick(id: string | null) {
-    if (busy || auth.status !== 'signedIn') return;
-    setBusy(true);
-    try {
-      if (id) {
-        const p = profiles.find((x) => x.id === id);
-        updateProfile(id, { ownerId: auth.userId, email: p?.email || auth.email || '' });
-        await switchProfile(id);
-      } else {
-        const nid = addProfile({ name: defaultProfileName(auth), email: auth.email ?? '', ownerId: auth.userId });
-        await switchProfile(nid);
-      }
-    } finally {
-      setBusy(false);
-    }
+  function link(id: string) {
+    if (auth.status !== 'signedIn') return;
+    const p = profiles.find((x) => x.id === id);
+    updateProfile(id, { ownerId: auth.userId, email: p?.email || auth.email || '' });
+    setLinked((l) => [...l, id]);
   }
 
   return (
-    <main className="grid min-h-[100dvh] place-items-center bg-bg px-4 py-10">
-      <div className="w-full max-w-sm space-y-5">
-        <header className="flex flex-col items-center gap-3 text-center">
-          <BrandMark size={64} />
-          <h1 className="text-2xl font-extrabold">{t('auth.claimTitle')}</h1>
-          <p className="text-sm text-muted">{t('auth.claimText', { e: auth.email ?? '' })}</p>
-        </header>
-        <Card className="space-y-2">
-          <ul className="space-y-2">
-            {unclaimed.map((p) => (
-              <li key={p.id}>
+    <div className="space-y-2 border-t border-border pt-3">
+      <p className="font-semibold">{t('auth.linkTitle')}</p>
+      <p className="text-xs text-muted">{t('auth.linkText')}</p>
+      <ul className="space-y-2">
+        {profiles
+          .filter((p) => !p.ownerId || linked.includes(p.id))
+          .map((p) => (
+            <li key={p.id} className="flex min-h-12 items-center gap-3 rounded-2xl border border-border px-3 py-2">
+              <Avatar profile={p} size={36} />
+              <span className="min-w-0 flex-1 truncate font-semibold">{p.name}</span>
+              {linked.includes(p.id) ? (
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                  <Check size={14} aria-hidden /> {t('auth.linked')}
+                </span>
+              ) : (
                 <button
                   type="button"
-                  disabled={busy}
-                  onClick={() => void pick(p.id)}
-                  className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-border px-3 py-2 text-left hover:bg-surface-2 disabled:opacity-60"
+                  onClick={() => link(p.id)}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border px-3 text-xs font-semibold hover:border-primary hover:text-primary"
                 >
-                  <Avatar profile={p} size={40} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold">{p.name}</span>
-                    <span className="block text-xs text-muted">{t('auth.claimThis')}</span>
-                  </span>
+                  <Link2 size={14} aria-hidden /> {t('auth.linkBtn')}
                 </button>
-              </li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void pick(null)}
-            className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-dashed border-border px-3 py-2 text-left font-semibold hover:bg-surface-2 disabled:opacity-60"
-          >
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/10 text-primary">
-              <Plus size={20} aria-hidden />
-            </span>
-            {t('auth.claimNew', { n: defaultProfileName(auth) })}
-          </button>
-        </Card>
-        <p className="text-center text-xs text-muted">{t('auth.claimNote')}</p>
-      </div>
-    </main>
+              )}
+            </li>
+          ))}
+      </ul>
+    </div>
   );
 }
