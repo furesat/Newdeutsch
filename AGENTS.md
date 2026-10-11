@@ -109,6 +109,21 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-11 — Landing photos v2 wired
+
+chg:
+- f: public/images/landing/*.webp, public/images/landing/og.jpg, docs/image-originals/landing/*.png (PR #167)
+  a: edit
+  n: v2 set from ChatGPT (rainy autumn lane, foggy larch trail, snowy train view, bakery, night kitchen table, summer park, spring river) re-converted (hero/how 1400, cta 1600, cards 720 WebP; og.jpg 1200×630); no code-path change
+- f: src/features/landing/copy.ts
+  a: edit
+  n: hero alt tr/de/en describes the new scene
+vfy:
+- c: npm test / npm run build
+  r: pass (508)
+- c: Chromium 390 tr / 1440 de / 390 en /welcome all photos load
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-11 — B1 module 7 (Reisen & Mobilität)
 
 chg:

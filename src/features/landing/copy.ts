@@ -14,7 +14,7 @@ const tr = {
   start: 'Başla',
   how: 'Nasıl çalışır?',
   haveAccount: 'Zaten kullanıyorum',
-  heroAlt: 'Akşam ışığında Alplerde bir göl kasabası; iskelede oturan genç bir kadın telefonuna bakıyor',
+  heroAlt: 'Yağmurlu bir sonbahar gününde dar bir eski şehir sokağı; sarı yağmurluklu bir kadın kafenin önünde telefonuna bakıyor',
   forTitle: 'Kimin için?',
   forItems: [
     { title: 'Yeni gelenler', text: 'Avusturya, Almanya ya da İsviçre’ye taşındın veya taşınacaksın; resmî daire, doktor, alışveriş ve komşularla konuşmak istiyorsun.' },
@@ -72,7 +72,7 @@ const de: LandingCopy = {
   start: 'Loslegen',
   how: 'So funktioniert’s',
   haveAccount: 'Ich nutze es schon',
-  heroAlt: 'Ein Ort am See in den Alpen im Abendlicht; eine junge Frau sitzt auf dem Steg und schaut auf ihr Handy',
+  heroAlt: 'Eine schmale Altstadtgasse an einem regnerischen Herbsttag; eine Frau in gelber Regenjacke schaut vor einem Café auf ihr Handy',
   forTitle: 'Für wen?',
   forItems: [
     { title: 'Neu im Land', text: 'Du bist nach Österreich, Deutschland oder in die Schweiz gezogen oder ziehst bald um und willst beim Amt, beim Arzt, beim Einkaufen und mit Nachbarn sprechen.' },
@@ -127,7 +127,7 @@ const en: LandingCopy = {
   start: 'Get started',
   how: 'How it works',
   haveAccount: 'I already use it',
-  heroAlt: 'A lakeside town in the Alps in the evening light; a young woman sits on the jetty looking at her phone',
+  heroAlt: 'A narrow old-town lane on a rainy autumn day; a woman in a yellow raincoat looks at her phone outside a café',
   forTitle: 'Who is it for?',
   forItems: [
     { title: 'Newcomers', text: 'You have moved or are moving to Austria, Germany or Switzerland and want to talk at the office, the doctor’s, the shops and with your neighbours.' },
