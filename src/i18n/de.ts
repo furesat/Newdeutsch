@@ -946,6 +946,8 @@ export const de: Record<MessageKey, string> = {
   "err.title": "Etwas ist schiefgelaufen",
   "err.desc": "Keine Sorge, dein Fortschritt ist gespeichert. Du kannst die App neu starten.",
   "err.home": "Zur Startseite",
+  "err.reload": "App neu laden",
+  "err.detail": "Fehlerdetails",
   "cat.checkin": "Check-in",
   "cat.checkout": "Check-out",
   "cat.phone": "Telefon & Reservierung",
