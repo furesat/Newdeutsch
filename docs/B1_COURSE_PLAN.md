@@ -16,7 +16,7 @@ Kelimeler A1/A2’de olmayan yeni kelimeler (test korur). Avusturya notları "re
 | 4 | Sağlık ve İyi Yaşam | Gesundheit & Wohlbefinden | Passiv Präsens/Präteritum/Perfekt (worden), von + Dativ, Modalverb + Passiv | **hazır** |
 | 5 | Para ve Tüketim | Konsum & Geld | Genitiv, wegen/trotz/während (+ weil/obwohl), n-Deklination | **hazır** |
 | 6 | Medya ve İletişim | Medien & Kommunikation | Verben mit Präpositionen, da-Wörter (Sache) vs. Präp + Pronomen (Person), wo-Wörter / Präp + wen/wem, tartışma kalıpları | **hazır** |
-| 7 | Yolculuk ve Hareket | Reisen & Mobilität | Konjunktiv II Vergangenheit, irreale Wünsche | plan |
+| 7 | Yolculuk ve Hareket | Reisen & Mobilität | Konjunktiv II Vergangenheit (hätte/wäre + P II), Hätte ich doch …!, hätte … sollen/müssen/können, şimdi ↔ geçmiş varsayım | **hazır** |
 | 8 | Eğitim ve Gelişim | Bildung & Weiterbildung | zweiteilige Konnektoren (sowohl … als auch, weder … noch, je … desto) | plan |
 | 9 | Çevre ve Toplum | Umwelt & Gesellschaft | Futur I, Vermutungen, argümantasyon | plan |
 | 10 | Resmî İşler ve Haklar | Behörden & Rechte | lassen, formelle Briefe/Beschwerde | plan |

@@ -64,6 +64,7 @@ describe('B1 course', () => {
     expect(nextModuleOf('b1-m03')?.id).toBe('b1-m04');
     expect(nextModuleOf('b1-m04')?.id).toBe('b1-m05');
     expect(nextModuleOf('b1-m05')?.id).toBe('b1-m06');
+    expect(nextModuleOf('b1-m06')?.id).toBe('b1-m07');
     expect(getLesson('b1-m01-l2')?.module.id).toBe('b1-m01');
     expect(courseOfModule('b1-m01')).toBe(COURSE_B1);
     expect(courseForLevel('B1')).toBe(COURSE_B1);
