@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getAccent, resolveTheme, ACCENTS, ACCENT_LIST } from './theme';
+import { getAccent, resolveTheme, applyAppearance, ACCENTS, ACCENT_LIST } from './theme';
 import { defaultSettings, defaultProfiles } from '@/types/progress';
 
 describe('theme/accent', () => {
@@ -42,5 +42,18 @@ describe('varsayılan profiller', () => {
     for (const p of defaultProfiles) {
       expect(ACCENTS[p.accent]).toBeTruthy();
     }
+  });
+
+  it('üç renk teması her zaman açık, kırmızı vurgulu ve html.theme-tricolor sınıflı', () => {
+    expect(resolveTheme('tricolor')).toBe('light');
+    const root = document.documentElement;
+    applyAppearance('tricolor', 'purple', 1, false);
+    expect(root.classList.contains('theme-tricolor')).toBe(true);
+    expect(root.classList.contains('dark')).toBe(false);
+    expect(root.style.getPropertyValue('--primary')).toBe('200 16 46');
+    applyAppearance('dark', 'purple', 1, false);
+    expect(root.classList.contains('theme-tricolor')).toBe(false);
+    expect(root.classList.contains('dark')).toBe(true);
+    expect(root.style.getPropertyValue('--primary')).toBe(ACCENTS.purple.rgb);
   });
 });
