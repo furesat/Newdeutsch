@@ -109,6 +109,18 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-11 — Landing colours: white/light with blue + red
+
+chg:
+- f: src/index.css, src/pages/Landing.tsx, src/features/landing/{ArtikelDemo,ScreensTour}.tsx
+  a: edit
+  n: .landing-theme redefines tokens only inside the landing (bg #F8FAFD, white surfaces, navy text #0F1B3D, red #C8102E primary, blue #1D4ED8 accents), independent of app dark/Cam theme; html.landing-open keeps the page background light; own .landing-btn (red/blue/outline, in @layer components) instead of Cam-overridden .btn-*; level path blue → red, tricolour lines; app UI unchanged; brand mark/wordmark unchanged
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (510)
+- c: Chromium 390 tr / 1440 de+en /welcome with dark colour scheme
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-11 — Landing v2: dynamic redesign
 
 chg:
