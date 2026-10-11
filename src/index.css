@@ -1374,3 +1374,45 @@ html.cam .section-landmark-footer-wrap {
   html.cam .section-landmark-footer-wrap { animation: none !important; }
 }
 html.cam.reduce-motion .section-landmark-footer-wrap { animation: none !important; }
+
+/* ── Landing hareketleri (src/pages/Landing.tsx); azaltılmış harekette kapalı ── */
+@keyframes landing-marquee { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes landing-aurora {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6%, -8%, 0) scale(1.12); }
+  66% { transform: translate3d(-7%, 5%, 0) scale(0.94); }
+}
+@keyframes landing-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+@keyframes landing-shine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(260%) skewX(-20deg); } }
+@keyframes landing-gradient { to { background-position: 200% center; } }
+.landing-marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.landing-marquee-track { animation: landing-marquee 60s linear infinite; }
+.landing-marquee-reverse { animation-direction: reverse; animation-duration: 70s; }
+.landing-marquee:hover .landing-marquee-track { animation-play-state: paused; }
+.landing-aurora { animation: landing-aurora 18s ease-in-out infinite; }
+.landing-float { animation: landing-float 6s ease-in-out infinite; }
+.landing-gradient-text {
+  background-image: linear-gradient(90deg, #f2789a, #f4a97a, #c9a4f7, #7c9cf2, #f2789a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: landing-gradient 8s linear infinite;
+}
+.landing-shine { position: relative; overflow: hidden; }
+.landing-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: landing-shine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-marquee-track, .landing-aurora, .landing-float, .landing-gradient-text, .landing-shine::after { animation: none; }
+  .landing-marquee { mask-image: none; }
+}

@@ -12,3 +12,17 @@ Object.defineProperty(window, 'scrollTo', {
   writable: true,
   value: vi.fn(),
 });
+
+// jsdom has no IntersectionObserver; framer-motion's whileInView (landing) needs one.
+if (!('IntersectionObserver' in window)) {
+  class NoopIntersectionObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  }
+  Object.defineProperty(window, 'IntersectionObserver', { configurable: true, writable: true, value: NoopIntersectionObserver });
+  Object.defineProperty(globalThis, 'IntersectionObserver', { configurable: true, writable: true, value: NoopIntersectionObserver });
+}
