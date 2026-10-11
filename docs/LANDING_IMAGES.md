@@ -3,13 +3,12 @@
 **Durum (2026-10-10): 1–7 hazır ve bağlı.** Orijinaller `docs/image-originals/landing/` (PNG), sitede `public/images/landing/` (hero/how 1400×933, cta 1600×1067, kartlar 720×720 WebP; og.jpg 1200×630). Yeni bir görsel = orijinali docs'a koy, WebP üret, yalnızca `src/features/landing/images.ts` güncelle.
 
 ## Genel stil (hepsi için)
-- Mevcut uygulama diliyle uyumlu: Alp akşamı / alacakaranlık ışığı, sıcak pembe-şeftali ve lavanta-mavi tonlar
-  (logo gradyanı: #F28DAA → #C9A4F7 → #7C9CF2), gece mavisi gölgeler (#15151F).
-- Gerçekçi fotoğraf (Leica tarzı, doğal ışık, sığ alan derinliği); illüstrasyon değil.
+- **Her görsel farklı mevsim, saat ve renk dünyasında** (v1'deki gibi hepsi pembe-lavanta gün batımı olmasın — tekrar eder ve yapay zekâ ürünü olduğu belli olur). Marka rengi fotoğraflara zorlanmaz; sayfa rengini kendisi taşır.
+- Gerçekçi, belgesel tarzı fotoğraf (35 mm film görünümü, doğal ışık, küçük kusurlar, sıradan insanlar ve mekânlar); illüstrasyon ya da reklam pozu değil.
 - Görselde **yazı, logo, marka, okunabilir tabela yok** (metni sayfa kendisi yazar; üç dilde değişir).
 - İnsan varsa: doğal, samimi, kameraya poz vermeyen; yüzler merkeze yakın (dar kırpmada kesilmesin).
   Kişisel referans fotoğrafları `public/` içine konmaz.
-- Teslim: PNG orijinal (ChatGPT 1536×1024 / 1024×1024 yeterli) `docs/image-originals/landing/` içine; ben WebP’ye çevirip kırparım. Hazır promptlar: `docs/LANDING_IMAGE_PROMPTS.md`.
+- Teslim: PNG orijinal (ChatGPT 1536×1024 / 1024×1024 yeterli) `docs/image-originals/landing/` içine; ben WebP’ye çevirip kırparım. Hazır promptlar (v2): `docs/LANDING_IMAGE_PROMPTS.md`.
 
 ## Liste
 
