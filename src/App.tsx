@@ -18,6 +18,7 @@ import { BrandMark } from '@/components/ui/BrandMark';
 import { isNativeApp } from '@/lib/pwa';
 
 const Landing = lazy(() => import('@/pages/Landing'));
+const Impressum = lazy(() => import('@/pages/Impressum'));
 const Onboarding = lazy(() => import('@/pages/Onboarding'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
 const Curriculum = lazy(() => import('@/pages/Curriculum'));
@@ -128,11 +129,11 @@ export default function App() {
   // başlangıç ayarlarını yapmamış ziyaretçiye (iOS kabuğunda değil). Uygulama düzeninin dışında.
   const showLanding =
     pathname === '/welcome' || (pathname === '/' && !isNativeApp() && (auth.status === 'signedOut' || !onboarded));
-  if (showLanding) {
+  if (showLanding || pathname === '/impressum') {
     return (
       <ErrorBoundary>
         <Suspense fallback={<PageFallback />}>
-          <Landing />
+          {showLanding ? <Landing /> : <Impressum />}
         </Suspense>
       </ErrorBoundary>
     );
@@ -159,6 +160,7 @@ export default function App() {
             <Routes>
             {/* Normally rendered above, outside the Layout; kept here so the route list stays complete. */}
             <Route path="/welcome" element={<Landing />} />
+            <Route path="/impressum" element={<Impressum />} />
             <Route path="/onboarding" element={<Onboarding />} />
             <Route
               path="/"

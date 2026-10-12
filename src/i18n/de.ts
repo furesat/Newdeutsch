@@ -384,6 +384,7 @@ export const de: Record<MessageKey, string> = {
   "set.resetD": "Fortschritt, XP, Abzeichen und Karten werden gelöscht. Das kann nicht rückgängig gemacht werden.",
   "set.cancel": "Abbrechen",
   "set.resetBtn": "Zurücksetzen",
+  "set.impressum": "Impressum",
   "song.src.manual": "deine Synchronisierung",
   "song.src.shared": "fertige Synchronisierung",
   "song.src.auto": "automatische Synchronisierung",

@@ -555,6 +555,7 @@ export default function Landing() {
                   {c.links.about}
                 </a>
               </li>
+              <li><Link to="/impressum" className="hover:text-text">{c.links.impressum}</Link></li>
             </ul>
           </nav>
         </div>

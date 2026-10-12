@@ -390,6 +390,7 @@ export const tr = {
   "set.resetD": "Tüm ilerleme, XP, rozet ve kartlar silinecek. Bu geri alınamaz.",
   "set.cancel": "Vazgeç",
   "set.resetBtn": "Sıfırla",
+  "set.impressum": "Künye (Impressum)",
   "song.src.manual": "senin senkronun",
   "song.src.shared": "hazır senkron",
   "song.src.auto": "otomatik senkron",

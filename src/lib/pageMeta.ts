@@ -18,6 +18,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: "Was ist Deutsch da!? | Deutsch-Lern-App", description: "Deutsch von A1 bis C1: Lektionen mit türkischen Erklärungen, Sprechtraining, Übungstests im Goethe-Format, Lieder und kluge Wiederholung. Für Österreich, Deutschland und die Schweiz." },
     en: { title: "What is Deutsch da!? | German learning app", description: "German from A1 to C1: lessons explained in Turkish, speaking practice, mock tests in the Goethe format, songs and smart review. For Austria, Germany and Switzerland." },
   },
+  // Operator details; reachable without an account (rendered outside the app Layout).
+  '/impressum': {
+    tr: { title: "Künye (Impressum) | Deutsch da!", description: "Deutsch da! Almanca öğrenme uygulamasının künyesi: site sahibi ve iletişim bilgileri." },
+    de: { title: "Impressum | Deutsch da!", description: "Impressum der Deutsch-Lern-App Deutsch da!: Medieninhaber und Kontakt." },
+    en: { title: "Legal notice (Impressum) | Deutsch da!", description: "Legal notice of the German learning app Deutsch da!: owner and contact details." },
+  },
   '/onboarding': {
     tr: { title: "Öğrenmeye başla | Deutsch da!", description: "Seviyeni ve öğrenme tercihlerini belirleyerek Almanca öğrenme yolculuğuna başla." },
     de: { title: "Lernen starten | Deutsch da!", description: "Wähle dein Niveau und deine Lernvorlieben für deinen Einstieg ins Deutschlernen." },
