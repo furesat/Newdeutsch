@@ -25,7 +25,13 @@ import { ScreensTour } from '@/features/landing/ScreensTour';
 
 export const SITE_URL = 'https://www.deutschda.org/';
 const FEATURE_ICONS: LucideIcon[] = [BookOpen, Mic, ClipboardCheck, Music, Repeat, Headphones];
-const NUMBER_LOCALE: Record<UiLang, string> = { tr: 'tr-TR', de: 'de-AT', en: 'en-GB' };
+// Fures Tech case study of this app (TR/DE/EN).
+const ABOUT_URL: Record<UiLang, string> = {
+  tr: 'https://fures.tech/tr/projeler/deutsch-da',
+  de: 'https://fures.tech/de/referenzen/deutsch-da',
+  en: 'https://fures.tech/en/projects/deutsch-da',
+};
+const NUMBER_LOCALE: Record<UiLang, string> = { tr: 'tr-TR', de: 'de-DE', en: 'en-GB' };
 // Mavi · beyaz · kırmızı: seviyeler maviden kırmızıya.
 const LEVEL_TONES = ['from-[#3B82F6] to-[#1D4ED8]', 'from-[#1D4ED8] to-[#1E3A8A]', 'from-[#E11D48] to-[#C8102E]', 'from-[#C8102E] to-[#8B0A20]'];
 const FOR_ICONS: LucideIcon[] = [MapPin, Briefcase, GraduationCap];
@@ -544,6 +550,11 @@ export default function Landing() {
               <li><Link to="/dictionary" className="hover:text-text">{c.links.dictionary}</Link></li>
               <li><Link to="/exam" className="hover:text-text">{c.links.exam}</Link></li>
               <li><Link to="/music" className="hover:text-text">{c.links.music}</Link></li>
+              <li>
+                <a href={ABOUT_URL[lang]} target="_blank" rel="noopener" className="hover:text-text">
+                  {c.links.about}
+                </a>
+              </li>
             </ul>
           </nav>
         </div>

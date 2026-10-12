@@ -35,7 +35,7 @@ const tr = {
   demoListen: 'Dinle',
   demoCta: 'Uygulamada devam et',
   statsLabel: 'Rakamlarla Deutsch da!',
-  stats: { lessons: 'ders', words: 'kelime ve kalıp', exams: 'deneme sınavı', levels: 'seviye: A1 · A2 · B1 · C1' },
+  stats: { lessons: 'ders', words: 'kelime ve kalıp', exams: 'deneme sınavı', levels: 'seviye: A1 · A2 · B1 · C1' },
   screensTitle: 'Uygulamadan bir bakış',
   screensText: 'Telefonda, tablette ya da bilgisayarda: aynı uygulama, gece ve gündüz temasıyla.',
   screens: [
@@ -89,7 +89,7 @@ const tr = {
   ctaTitle: 'Bugün ilk dersini yap.',
   ctaText: 'Birkaç dakikada hedefini seç, ilk dersine başla.',
   footerLinks: 'Keşfet',
-  links: { curriculum: 'Müfredat', dictionary: 'Sözlük', exam: 'Sınav provası', music: 'Müzik' },
+  links: { curriculum: 'Müfredat', dictionary: 'Sözlük', exam: 'Sınav provası', music: 'Müzik', about: 'Proje hakkında' },
   independent: 'Deutsch da! bağımsız bir öğrenme uygulamasıdır; sınav kurumlarıyla bağlantılı değildir.',
 } as const;
 
@@ -129,7 +129,7 @@ const de: LandingCopy = {
   demoListen: 'Anhören',
   demoCta: 'In der App weitermachen',
   statsLabel: 'Deutsch da! in Zahlen',
-  stats: { lessons: 'Lektionen', words: 'Wörter und Wendungen', exams: 'Übungsprüfungen', levels: 'Niveaus: A1 · A2 · B1 · C1' },
+  stats: { lessons: 'Lektionen', words: 'Wörter und Wendungen', exams: 'Übungsprüfungen', levels: 'Niveaus: A1 · A2 · B1 · C1' },
   screensTitle: 'Ein Blick in die App',
   screensText: 'Auf dem Handy, Tablet oder Computer: dieselbe App, mit hellem und dunklem Design.',
   screens: [
@@ -183,7 +183,7 @@ const de: LandingCopy = {
   ctaTitle: 'Mach heute deine erste Lektion.',
   ctaText: 'Wähle in wenigen Minuten dein Ziel und leg los.',
   footerLinks: 'Entdecken',
-  links: { curriculum: 'Lernplan', dictionary: 'Wörterbuch', exam: 'Prüfungstraining', music: 'Musik' },
+  links: { curriculum: 'Lernplan', dictionary: 'Wörterbuch', exam: 'Prüfungstraining', music: 'Musik', about: 'Über das Projekt' },
   independent: 'Deutsch da! ist eine unabhängige Lern-App und mit keiner Prüfungsinstitution verbunden.',
 };
 
@@ -220,7 +220,7 @@ const en: LandingCopy = {
   demoListen: 'Listen',
   demoCta: 'Continue in the app',
   statsLabel: 'Deutsch da! in numbers',
-  stats: { lessons: 'lessons', words: 'words and phrases', exams: 'practice exams', levels: 'levels: A1 · A2 · B1 · C1' },
+  stats: { lessons: 'lessons', words: 'words and phrases', exams: 'practice exams', levels: 'levels: A1 · A2 · B1 · C1' },
   screensTitle: 'A look inside the app',
   screensText: 'On your phone, tablet or computer: the same app, with a light and a dark theme.',
   screens: [
@@ -274,7 +274,7 @@ const en: LandingCopy = {
   ctaTitle: 'Do your first lesson today.',
   ctaText: 'Choose your goal in a few minutes and get started.',
   footerLinks: 'Explore',
-  links: { curriculum: 'Curriculum', dictionary: 'Dictionary', exam: 'Exam practice', music: 'Music' },
+  links: { curriculum: 'Curriculum', dictionary: 'Dictionary', exam: 'Exam practice', music: 'Music', about: 'About the project' },
   independent: 'Deutsch da! is an independent learning app and is not affiliated with any exam provider.',
 };
 

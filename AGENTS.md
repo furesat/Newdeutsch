@@ -109,6 +109,18 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-12 — Landing polish for external reviewers
+
+chg:
+- f: src/pages/Landing.tsx, src/features/landing/{copy.ts,ScreensTour.tsx}
+  a: edit
+  n: numbers use de-DE grouping (2.000+, was "2 000+" with de-AT), level list with no-break spaces (no orphan "C1" on mobile), shorter desktop scrollytelling steps, footer link "Proje hakkında / Über das Projekt / About the project" → fures.tech case study per language
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (519)
+- c: Chromium 390 tr / 1440 de / 390 en /welcome
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-12 — B1 module 10 (Behörden & Rechte)
 
 chg:

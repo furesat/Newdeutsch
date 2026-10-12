@@ -27,7 +27,7 @@ export function ScreensTour({ c, lang }: { c: LandingCopy; lang: string }) {
               key={name}
               onViewportEnter={() => setActive(i)}
               viewport={{ amount: 0.6 }}
-              className="flex min-h-[70vh] items-center first:min-h-[55vh] last:min-h-[60vh]"
+              className="flex min-h-[60vh] items-center first:min-h-[50vh] last:min-h-[55vh]"
             >
               <div className={cn('max-w-md transition-all duration-500', active === i ? 'opacity-100' : 'opacity-35')}>
                 <span className="text-sm font-bold uppercase tracking-widest text-[#1D4ED8] tabular-nums">0{i + 1}</span>
