@@ -384,6 +384,7 @@ export const en: Record<MessageKey, string> = {
   "set.resetD": "All progress, XP, badges and cards will be deleted. This cannot be undone.",
   "set.cancel": "Cancel",
   "set.resetBtn": "Reset",
+  "set.impressum": "Legal notice (Impressum)",
   "song.src.manual": "your sync",
   "song.src.shared": "ready-made sync",
   "song.src.auto": "automatic sync",

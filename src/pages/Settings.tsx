@@ -425,7 +425,10 @@ export default function Settings() {
           </div>
         </div>
       )}
-      <PoweredByFures className="mt-8 justify-center pb-4" />
+      <p className="mt-8 text-center text-sm">
+        <Link to="/impressum" className="text-muted underline-offset-4 hover:text-text hover:underline">{t('set.impressum')}</Link>
+      </p>
+      <PoweredByFures className="mt-3 justify-center pb-4" />
     </div>
   );
 }
