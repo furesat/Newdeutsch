@@ -18,7 +18,7 @@ Kelimeler A1/A2’de olmayan yeni kelimeler (test korur). Avusturya notları "re
 | 6 | Medya ve İletişim | Medien & Kommunikation | Verben mit Präpositionen, da-Wörter (Sache) vs. Präp + Pronomen (Person), wo-Wörter / Präp + wen/wem, tartışma kalıpları | **hazır** |
 | 7 | Yolculuk ve Hareket | Reisen & Mobilität | Konjunktiv II Vergangenheit (hätte/wäre + P II), Hätte ich doch …!, hätte … sollen/müssen/können, şimdi ↔ geçmiş varsayım | **hazır** |
 | 8 | Eğitim ve Gelişim | Bildung & Weiterbildung | zweiteilige Konnektoren (sowohl … als auch, weder … noch, entweder … oder, nicht nur … sondern auch, zwar … aber, je … desto / umso) | **hazır** |
-| 9 | Çevre ve Toplum | Umwelt & Gesellschaft | Futur I, Vermutungen, argümantasyon | plan |
+| 9 | Çevre ve Toplum | Umwelt & Gesellschaft | Futur I (werden + Infinitiv), Vermutungen (wird wohl …, wahrscheinlich, vielleicht), argümantasyon (einerseits … andererseits, Dafür / Dagegen spricht) | **hazır** |
 | 10 | Resmî İşler ve Haklar | Behörden & Rechte | lassen, formelle Briefe/Beschwerde | plan |
 | 11 | Kültür ve Boş Zaman | Kultur & Freizeit | Adjektivdeklination ohne Artikel, Partizip als Adjektiv | plan |
 | 12 | İlişkiler ve Duygular | Beziehungen & Gefühle | reflexive Verben + Präposition, obwohl/sodass | plan |
