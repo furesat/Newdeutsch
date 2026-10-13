@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { COURSE } from '@/content/course';
 import { GOETHE_TESTS } from '@/content/goetheTests';
 import { GUEST_LESSONS, GUEST_GOETHE_TEST, guestCanOpen } from '@/lib/guestAccess';
-import { __setAuthState, authErrorCode, getAuthState, isGuest, oauthProviders } from '@/lib/auth';
+import { __setAuthState, authErrorCode, getAuthState, isGuest, oauthProviders, passkeyEnabled } from '@/lib/auth';
 import { LoginScreen } from '@/features/auth/LoginScreen';
 import { GuestGuard } from '@/features/auth/GuestGuard';
 
@@ -63,6 +63,23 @@ describe('LoginScreen', () => {
     } finally {
       vi.unstubAllEnvs();
     }
+  });
+  it('shows the passkey button only when listed and WebAuthn exists', () => {
+    vi.stubEnv('VITE_AUTH_PROVIDERS', 'google,passkey');
+    try {
+      expect(passkeyEnabled()).toBe(false); // jsdom has no PublicKeyCredential
+      vi.stubGlobal('PublicKeyCredential', function PublicKeyCredential() {});
+      expect(passkeyEnabled()).toBe(true);
+      __setAuthState({ status: 'signedOut' });
+      render(<LoginScreen />);
+      expect(screen.getByRole('button', { name: /Passkey ile giriş yap/ })).toBeInTheDocument();
+    } finally {
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+    }
+  });
+  it('maps a dismissed passkey prompt to the cancelled message', () => {
+    expect(authErrorCode(Object.assign(new Error('The operation either timed out or was not allowed.'), { name: 'NotAllowedError' }))).toBe('cancelled');
   });
   it('rejects a short password on sign-up before calling the server', () => {
     __setAuthState({ status: 'signedOut' });

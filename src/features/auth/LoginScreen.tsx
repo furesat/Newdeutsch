@@ -1,14 +1,16 @@
 // Giriş ekranı: e-posta + şifre (giriş / kayıt / şifre sıfırlama), ayarlı OAuth sağlayıcıları, misafir girişi.
 import { useEffect, useRef, useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, KeyRound } from 'lucide-react';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { Button, Card } from '@/components/ui/primitives';
 import {
   authErrorCode,
   continueAsGuest,
   oauthProviders,
+  passkeyEnabled,
   sendPasswordReset,
   signInWithEmail,
+  signInWithPasskey,
   signInWithProvider,
   signUpWithEmail,
   type OAuthProvider,
@@ -55,6 +57,7 @@ export function LoginScreen() {
   const [error, setError] = useState<MessageKey | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
   const providers = oauthProviders();
+  const passkey = passkeyEnabled();
 
   async function run(fn: () => Promise<void>) {
     setBusy(true);
@@ -186,7 +189,7 @@ export function LoginScreen() {
             )}
           </div>
 
-          {providers.length > 0 && (
+          {(providers.length > 0 || passkey) && (
             <>
               <div className="flex items-center gap-3 text-xs text-muted" aria-hidden>
                 <span className="h-px flex-1 bg-border" />
@@ -216,6 +219,12 @@ export function LoginScreen() {
                     {t(p === 'google' ? 'auth.google' : p === 'azure' ? 'auth.microsoft' : 'auth.apple')}
                   </Button>
                   ),
+                )}
+                {passkey && (
+                  <Button variant="secondary" full disabled={busy} onClick={() => void run(signInWithPasskey)}>
+                    <KeyRound size={18} className="mr-2" aria-hidden />
+                    {t('auth.passkey')}
+                  </Button>
                 )}
               </div>
             </>

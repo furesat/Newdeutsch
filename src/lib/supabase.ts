@@ -18,7 +18,8 @@ export function getSupabase(): Promise<SupabaseClient | null> {
   // Oturum tarayıcıda saklanır ve yenilenir (src/lib/auth.ts); OAuth/e-posta onay dönüşü URL'den okunur.
   client ??= import('@supabase/supabase-js').then(({ createClient }) =>
     createClient(url, anonKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' },
+      // experimental.passkey: enables signInWithPasskey / registerPasskey (shown only when VITE_AUTH_PROVIDERS lists passkey).
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', experimental: { passkey: true } },
     }),
   );
   return client;
