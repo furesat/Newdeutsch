@@ -1134,6 +1134,7 @@ export const tr = {
   "auth.confirmSent": "Hesabın oluşturuldu. E-postana gelen bağlantıya tıklayarak onayla, sonra burada giriş yap.",
   "auth.or": "veya",
   "auth.google": "Google ile devam et",
+  "auth.microsoft": "Microsoft ile devam et",
   "auth.apple": "Apple ile devam et",
   "auth.guest": "Misafir olarak devam et",
   "auth.guestHint": "Misafir modunda ilk {n} ders ve bir deneme sınavı açık; ilerlemen yalnızca bu cihazda saklanır.",

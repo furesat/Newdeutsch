@@ -1,4 +1,4 @@
-// Giriş sistemi (Supabase Auth): e-posta + şifre, isteğe bağlı Google / Apple (VITE_AUTH_PROVIDERS),
+// Giriş sistemi (Supabase Auth): e-posta + şifre, isteğe bağlı Google / Microsoft (Azure) / Apple (VITE_AUTH_PROVIDERS),
 // misafir modu. Oturum supabase-js tarafından tarayıcıda saklanır ve kendini yeniler → sonraki açılışta
 // tekrar giriş gerekmez. Supabase yapılandırılmamışsa (yerel geliştirme, testler) giriş kapısı kapalıdır.
 import { useSyncExternalStore } from 'react';
@@ -6,7 +6,7 @@ import { getSupabase, supabaseEnabled } from './supabase';
 import { isNativeApp } from './pwa';
 
 export type AuthStatus = 'disabled' | 'loading' | 'signedOut' | 'guest' | 'signedIn';
-export type OAuthProvider = 'google' | 'apple';
+export type OAuthProvider = 'google' | 'azure' | 'apple';
 
 export interface AuthState {
   status: AuthStatus;
@@ -17,7 +17,7 @@ export interface AuthState {
 }
 
 const GUEST_KEY = 'deutschweg:auth-mode';
-const OAUTH: OAuthProvider[] = ['google', 'apple'];
+const OAUTH: OAuthProvider[] = ['google', 'azure', 'apple'];
 
 function readGuest(): boolean {
   try {
@@ -160,7 +160,9 @@ export async function sendPasswordReset(email: string): Promise<void> {
 }
 
 export async function signInWithProvider(provider: OAuthProvider): Promise<void> {
-  const { error } = await (await client()).auth.signInWithOAuth({ provider, options: { redirectTo: redirectTo() } });
+  // Azure (Microsoft) needs the email scope so Supabase receives the account's e-mail address.
+  const scopes = provider === 'azure' ? 'email' : undefined;
+  const { error } = await (await client()).auth.signInWithOAuth({ provider, options: { redirectTo: redirectTo(), scopes } });
   if (error) throw error;
 }
 

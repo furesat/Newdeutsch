@@ -20,6 +20,15 @@ import { useT, type MessageKey } from '@/i18n';
 const MIN_PASSWORD = 8;
 
 function ProviderIcon({ provider }: { provider: OAuthProvider }) {
+  if (provider === 'azure')
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
+        <path fill="#F25022" d="M2 2h9.5v9.5H2z" />
+        <path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z" />
+        <path fill="#00A4EF" d="M2 12.5h9.5V22H2z" />
+        <path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z" />
+      </svg>
+    );
   if (provider === 'apple')
     return (
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden fill="currentColor">
@@ -204,7 +213,7 @@ export function LoginScreen() {
                     <span className="mr-2 inline-flex">
                       <ProviderIcon provider={p} />
                     </span>
-                    {t(p === 'google' ? 'auth.google' : 'auth.apple')}
+                    {t(p === 'google' ? 'auth.google' : p === 'azure' ? 'auth.microsoft' : 'auth.apple')}
                   </Button>
                   ),
                 )}

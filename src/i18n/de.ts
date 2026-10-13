@@ -1128,6 +1128,7 @@ export const de: Record<MessageKey, string> = {
   "auth.confirmSent": "Dein Konto wurde erstellt. Bestätige es über den Link in deiner E-Mail und melde dich dann hier an.",
   "auth.or": "oder",
   "auth.google": "Weiter mit Google",
+  "auth.microsoft": "Weiter mit Microsoft",
   "auth.apple": "Weiter mit Apple",
   "auth.guest": "Als Gast fortfahren",
   "auth.guestHint": "Als Gast sind die ersten {n} Lektionen und eine Probeprüfung offen; dein Fortschritt bleibt nur auf diesem Gerät.",
