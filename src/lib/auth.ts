@@ -116,11 +116,36 @@ export function oauthProviders(): OAuthProvider[] {
   return OAUTH.filter((p) => wanted.includes(p));
 }
 
-export type AuthError = 'invalid' | 'exists' | 'weak' | 'email' | 'confirm' | 'network' | 'unknown';
+export type AuthError = 'invalid' | 'exists' | 'weak' | 'email' | 'confirm' | 'network' | 'cancelled' | 'unknown';
+
+/**
+ * Passkey (WebAuthn) sign-in: only when listed in VITE_AUTH_PROVIDERS ("passkey"), the browser supports
+ * WebAuthn and we are not in the iOS shell (WKWebView would need associated domains).
+ */
+export function passkeyEnabled(): boolean {
+  if (isNativeApp()) return false;
+  if (typeof window === 'undefined' || typeof window.PublicKeyCredential === 'undefined') return false;
+  const raw = String(import.meta.env.VITE_AUTH_PROVIDERS ?? '');
+  return raw.split(',').map((s) => s.trim().toLowerCase()).includes('passkey');
+}
+
+export async function signInWithPasskey(): Promise<void> {
+  const { error } = await (await client()).auth.signInWithPasskey();
+  if (error) throw error;
+}
+
+/** Adds a passkey to the signed-in account (needs an active session). */
+export async function registerPasskey(): Promise<void> {
+  const { error } = await (await client()).auth.registerPasskey();
+  if (error) throw error;
+}
 
 /** Supabase hata mesajını arayüzde çevrilebilir bir koda indirger (ham metin gösterilmez). */
 export function authErrorCode(e: unknown): AuthError {
   const msg = (e instanceof Error ? e.message : String((e as { message?: unknown })?.message ?? e)).toLowerCase();
+  // WebAuthn: the user closed the passkey prompt or it timed out.
+  const name = (e as { name?: unknown })?.name;
+  if (name === 'NotAllowedError' || name === 'AbortError' || msg.includes('not allowed') || msg.includes('cancel')) return 'cancelled';
   if (msg.includes('invalid login') || msg.includes('invalid credentials')) return 'invalid';
   if (msg.includes('already registered') || msg.includes('already exists')) return 'exists';
   if (msg.includes('password')) return 'weak';

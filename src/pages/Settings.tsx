@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AiAccessCard } from '@/features/speaking/AiAccessCard';
 import { LANG_NAMES, UI_LANGS, getLang, setLang, translate, useT, type MessageKey } from '@/i18n';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Palette, Cloud, CloudOff, RefreshCw, Check, LogIn, LogOut } from 'lucide-react';
+import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Palette, Cloud, CloudOff, RefreshCw, Check, LogIn, LogOut, KeyRound } from 'lucide-react';
 import type { ThemeMode } from '@/lib/theme';
 import { ACCENT_LIST } from '@/lib/theme';
 import { useStore } from '@/store/useStore';
@@ -10,7 +10,7 @@ import { Card, Button } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { SectionLandmarks } from '@/components/ui/SectionLandmarks';
 import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/lib/db';
-import { leaveGuest, signOut, useAuth } from '@/lib/auth';
+import { authErrorCode, leaveGuest, passkeyEnabled, registerPasskey, signOut, useAuth } from '@/lib/auth';
 import { useGoBack } from '@/lib/navHistory';
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
@@ -436,7 +436,21 @@ export default function Settings() {
 function AccountCard() {
   const { t } = useT();
   const auth = useAuth();
+  const [passkeyMsg, setPasskeyMsg] = useState<MessageKey | null>(null);
+  const [passkeyBusy, setPasskeyBusy] = useState(false);
   if (auth.status !== 'signedIn' && auth.status !== 'guest') return null;
+  async function addPasskey() {
+    setPasskeyBusy(true);
+    setPasskeyMsg(null);
+    try {
+      await registerPasskey();
+      setPasskeyMsg('auth.passkeyAdded');
+    } catch (e) {
+      setPasskeyMsg(`auth.err.${authErrorCode(e)}` as MessageKey);
+    } finally {
+      setPasskeyBusy(false);
+    }
+  }
   return (
     <>
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('auth.account')}</h2>
@@ -444,6 +458,16 @@ function AccountCard() {
         {auth.status === 'signedIn' ? (
           <>
             <p className="break-all text-sm">{t('auth.signedInAs', { e: auth.email ?? '' })}</p>
+            {passkeyEnabled() && (
+              <>
+                <Button variant="secondary" full disabled={passkeyBusy} onClick={() => void addPasskey()}>
+                  <KeyRound size={18} /> {t('auth.passkeyAdd')}
+                </Button>
+                <p className="text-xs text-muted" role="status">
+                  {passkeyMsg ? t(passkeyMsg) : t('auth.passkeyHint')}
+                </p>
+              </>
+            )}
             <Button variant="secondary" full onClick={() => void signOut()}>
               <LogOut size={18} /> {t('auth.signOut')}
             </Button>

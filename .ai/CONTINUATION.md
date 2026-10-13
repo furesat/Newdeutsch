@@ -1,10 +1,6 @@
 st: stable
 phase: done
-last: "B1 module 11 Kultur & Freizeit (adjectives without article, Partizip I/II as adjectives)"
-chg:
-- f: src/content/b1/m11.ts
-  a: add
-  n: "3 lessons + 14-item test; registered in COURSE_B1"
+last: "Passkey sign-in (login button + add passkey in Settings), VITE_AUTH_PROVIDERS google,azure,passkey"
 vfy:
 - c: "npm test / npm run lint / npm run build"
   r: pass
