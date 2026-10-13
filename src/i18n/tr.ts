@@ -1296,9 +1296,9 @@ export const tr = {
   "set.a2d": "A1 sonrası; tamamlandı",
   "dash.pathA2": "A2 yolu",
   "curriculum.b1": "B1",
-  "curriculum.subB1": "B1 yolculuğu · {n} modül hazır, kurs yapım aşamasında",
+  "curriculum.subB1": "B1 yolculuğu · {n} modül",
   "set.b1": "B1 — Orta",
-  "set.b1d": "A2 sonrası; yapım aşamasında",
+  "set.b1d": "A2 sonrası; tamamlandı",
   "dash.pathB1": "B1 yolu",
 } as const;
 

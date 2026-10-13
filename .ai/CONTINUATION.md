@@ -1,6 +1,6 @@
 st: stable
 phase: done
-last: "B1 module 12 Beziehungen & Gefühle (reflexive + Präp, obwohl/trotzdem, sodass/so … dass); passkey sign-in merged (#188)"
+last: "B1 course complete (module 13 review + exam training); B1 copy no longer in progress"
 vfy:
 - c: "npm test / npm run lint / npm run build"
   r: pass

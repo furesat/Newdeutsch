@@ -1290,8 +1290,8 @@ export const de: Record<MessageKey, string> = {
   "set.a2d": "Nach A1; vollständig",
   "dash.pathA2": "A2-Weg",
   "curriculum.b1": "B1",
-  "curriculum.subB1": "B1-Reise · {n} Module fertig, Kurs im Aufbau",
+  "curriculum.subB1": "B1-Reise · {n} Module",
   "set.b1": "B1 – Mittelstufe",
-  "set.b1d": "Nach A2; im Aufbau",
+  "set.b1d": "Nach A2; vollständig",
   "dash.pathB1": "B1-Weg",
 };
