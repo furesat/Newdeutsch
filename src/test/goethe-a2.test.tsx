@@ -65,8 +65,8 @@ describe('Goethe A2 content follows the exam format', () => {
     expect(new Set(t.questions.map((q) => q.id)).size).toBe(t.questions.length);
   });
 
-  it('three mock tests with ids unique across tests', () => {
-    expect(GOETHE_A2_TESTS.map((t) => t.number)).toEqual([1, 2, 3]);
+  it('23 mock tests with ids unique across tests', () => {
+    expect(GOETHE_A2_TESTS.map((t) => t.number)).toEqual(Array.from({ length: 23 }, (_, i) => i + 1));
     const ids = GOETHE_A2_TESTS.flatMap((t) => t.questions.map((q) => q.id));
     expect(new Set(ids).size).toBe(ids.length);
     for (const t of GOETHE_A2_TESTS) expect(t.questions.every((q) => q.id.startsWith(`${t.id}-`))).toBe(true);
@@ -196,6 +196,23 @@ describe('Goethe A2 practice flow', () => {
     expect(recordMistake).toHaveBeenCalledTimes(1);
   });
 
+  it('new visual exam 23 starts, persists an answer across remount, and displays the photograph board', () => {
+    const first = render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
+    fireEvent.click(within(screen.getByRole('group', { name: 'Deneme 23' })).getByRole('button', { name: 'Denemeyi başlat' }));
+    expect(useStore.getState().progress.goetheA2?.draft?.testId).toBe('a2-23');
+    const q = GOETHE_A2_TESTS[22].questions[0];
+    const option = within(screen.getByRole('group', { name: `1. ${q.prompt}` })).getAllByRole('radio')[q.answer];
+    fireEvent.click(option);
+    expect(useStore.getState().progress.goetheA2?.draft?.answers[q.id]).toBe(q.answer);
+    first.unmount();
+    render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
+    fireEvent.click(screen.getByRole('button', { name: /devam et/i }));
+    expect(within(screen.getByRole('group', { name: `1. ${q.prompt}` })).getAllByRole('radio')[q.answer]).toBeChecked();
+    fireEvent.click(screen.getByRole('tab', { name: 'Hören' }));
+    expect(screen.getByRole('img')).toHaveAttribute('src', '/images/goethe-a2/activities.webp');
+    expect(screen.getAllByRole('radio')).toHaveLength(85);
+  });
+
   it('another mock test can be started; it replaces the open draft only after confirming', () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
     render(<MemoryRouter><GoetheA2 profileId="p_default" /></MemoryRouter>);
@@ -271,3 +288,4 @@ describe('Goethe A2 practice flow', () => {
     expect(Object.values(useStore.getState().progress.goetheA2?.draft?.plays ?? {})).toContain(2);
   });
 });
+

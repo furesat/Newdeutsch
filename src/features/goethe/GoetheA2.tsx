@@ -8,6 +8,7 @@ import { BackLink } from '@/components/ui/BackLink';
 import { recordMistake } from '@/features/mistakes/mistakeSource';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { stopSpeaking } from '@/lib/tts';
+import { A2Document, A2Pictures } from './A2Documents';
 import { cn } from '@/lib/utils';
 import { GOETHE_A2_TESTS, goetheA2Test, type A2Part, type A2Question } from '@/content/goetheA2';
 import {
@@ -429,7 +430,8 @@ function PartView({
         <h2 className="font-bold">{part.title}</h2>
         <p lang="de" className="text-sm">{part.instruction}</p>
         {hearing && <p className="text-xs text-muted">{fill(c.playsReal, { n: part.plays })}</p>}
-        {part.text && <p lang="de" className="whitespace-pre-line rounded-xl bg-surface-2 p-3 text-sm leading-relaxed">{part.text}</p>}
+        {part.text && <A2Document part={part} />}
+        {part.pictures && <A2Pictures pictures={part.pictures} />}
         {part.audio && (
           <div className="flex flex-wrap items-center gap-2">
             <PlayButton c={c} text={part.audio} left={rules.playsLeft(clipId, part.plays)} onPlayed={() => rules.onPlayed(clipId)} />
@@ -737,3 +739,4 @@ function Result({ c, a, nf, onAgain }: { c: GoetheA2Copy; a: A2Attempt; nf: (n: 
     </div>
   );
 }
+

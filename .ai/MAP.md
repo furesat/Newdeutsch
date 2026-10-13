@@ -26,3 +26,6 @@ ear:      /sprechen → Konuşmacı kulağı: SpeakerEarSetup/SpeakerEarSession 
 
 
 c1-active: public/c1/modules.md fenced c1-activity JSON -> src/content/c1activities.ts validation -> src/features/c1/Activities.tsx + copy.ts; C1LessonPage/C1TestPage gates; Progress.c1Activities via saveC1Activity(profileId, id, value); existing AI/audio/Live reused. docs/C1_ACTIVE_COURSE.md.
+
+
+goethe-a2: /exam?mode=goethe-a2 -> GoetheA2.tsx -> goetheA2.ts + goetheA2Expansion.ts (20 new tests, 23 total); A2Documents.tsx selectable article/board/email/ads + public/images/goethe-a2/activities.webp nine-photo matching board; lib/goetheA2.ts profile drafts/timers/scoring unchanged. B1 exam engine still pending.
