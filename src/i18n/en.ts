@@ -1290,8 +1290,8 @@ export const en: Record<MessageKey, string> = {
   "set.a2d": "After A1; complete",
   "dash.pathA2": "A2 path",
   "curriculum.b1": "B1",
-  "curriculum.subB1": "B1 journey · {n} modules ready, course in progress",
+  "curriculum.subB1": "B1 journey · {n} modules",
   "set.b1": "B1 — Intermediate",
-  "set.b1d": "After A2; in progress",
+  "set.b1d": "After A2; complete",
   "dash.pathB1": "B1 path",
 };

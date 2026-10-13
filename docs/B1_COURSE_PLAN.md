@@ -22,7 +22,7 @@ Kelimeler A1/A2’de olmayan yeni kelimeler (test korur). Avusturya notları "re
 | 10 | Resmî İşler ve Haklar | Behörden & Rechte | lassen, formelle Briefe/Einspruch (aufgrund/bezüglich/innerhalb + Gen.), sein/haben + zu | **hazır** |
 | 11 | Kültür ve Boş Zaman | Kultur & Freizeit | Adjektivdeklination ohne Artikel, Partizip I/II als Adjektiv | **hazır** |
 | 12 | İlişkiler ve Duygular | Beziehungen & Gefühle | reflexive Verben + Präposition, obwohl/sodass | **hazır** |
-| 13 | Genel Tekrar ve B1 Sınav Provası | Wiederholung & Prüfungstraining | karma tekrar + Lesen/Hören/Schreiben/Sprechen stratejileri | plan |
+| 13 | Genel Tekrar ve B1 Sınav Provası | Wiederholung & Prüfungstraining | karma tekrar + Lesen/Hören/Schreiben/Sprechen stratejileri | **hazır** |
 
 Sonraki adımlar: modüller sırayla (bir modül = bir çalışma); B1 kursu dolunca onboarding’de B1 seviyesi B1 kursuna
 yönlendirilir: 6. modülden itibaren `courseLevelFor('B1')` → B1 (onboarding’de B1 seçen B1 kursundan başlar).
