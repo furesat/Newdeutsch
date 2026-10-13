@@ -1,6 +1,6 @@
 st: stable
 phase: done
-last: "Passkey sign-in (login button + add passkey in Settings), VITE_AUTH_PROVIDERS google,azure,passkey"
+last: "B1 module 12 Beziehungen & Gefühle (reflexive + Präp, obwohl/trotzdem, sodass/so … dass); passkey sign-in merged (#188)"
 vfy:
 - c: "npm test / npm run lint / npm run build"
   r: pass

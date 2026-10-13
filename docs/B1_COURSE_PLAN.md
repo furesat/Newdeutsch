@@ -21,7 +21,7 @@ Kelimeler A1/A2’de olmayan yeni kelimeler (test korur). Avusturya notları "re
 | 9 | Çevre ve Toplum | Umwelt & Gesellschaft | Futur I (werden + Infinitiv), Vermutungen (wird wohl …, wahrscheinlich, vielleicht), argümantasyon (einerseits … andererseits, Dafür / Dagegen spricht) | **hazır** |
 | 10 | Resmî İşler ve Haklar | Behörden & Rechte | lassen, formelle Briefe/Einspruch (aufgrund/bezüglich/innerhalb + Gen.), sein/haben + zu | **hazır** |
 | 11 | Kültür ve Boş Zaman | Kultur & Freizeit | Adjektivdeklination ohne Artikel, Partizip I/II als Adjektiv | **hazır** |
-| 12 | İlişkiler ve Duygular | Beziehungen & Gefühle | reflexive Verben + Präposition, obwohl/sodass | plan |
+| 12 | İlişkiler ve Duygular | Beziehungen & Gefühle | reflexive Verben + Präposition, obwohl/sodass | **hazır** |
 | 13 | Genel Tekrar ve B1 Sınav Provası | Wiederholung & Prüfungstraining | karma tekrar + Lesen/Hören/Schreiben/Sprechen stratejileri | plan |
 
 Sonraki adımlar: modüller sırayla (bir modül = bir çalışma); B1 kursu dolunca onboarding’de B1 seviyesi B1 kursuna
