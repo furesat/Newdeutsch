@@ -252,5 +252,7 @@ function GoogleButton({ onError, fallback }: { onError: (e: unknown) => void; fa
     };
   }, [lang]);
   if (failed) return <>{fallback}</>;
-  return <div ref={ref} className="flex min-h-11 w-full justify-center" />;
+  // GIS draws its button in an iframe; under the page's dark color-scheme the iframe gets an opaque white
+  // backdrop. A light color-scheme on the host keeps it transparent; the pill clip hides any edge.
+  return <div ref={ref} className="flex min-h-11 w-full justify-center overflow-hidden rounded-full [color-scheme:light]" />;
 }
