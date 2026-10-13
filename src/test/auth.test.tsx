@@ -1,10 +1,10 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { COURSE } from '@/content/course';
 import { GOETHE_TESTS } from '@/content/goetheTests';
 import { GUEST_LESSONS, GUEST_GOETHE_TEST, guestCanOpen } from '@/lib/guestAccess';
-import { __setAuthState, authErrorCode, getAuthState, isGuest } from '@/lib/auth';
+import { __setAuthState, authErrorCode, getAuthState, isGuest, oauthProviders } from '@/lib/auth';
 import { LoginScreen } from '@/features/auth/LoginScreen';
 import { GuestGuard } from '@/features/auth/GuestGuard';
 
@@ -52,6 +52,17 @@ describe('LoginScreen', () => {
     expect(getAuthState().status).toBe('guest');
     expect(isGuest()).toBe(true);
     expect(localStorage.getItem('deutschweg:auth-mode')).toBe('guest');
+  });
+  it('shows Google and Microsoft buttons when both providers are configured', () => {
+    vi.stubEnv('VITE_AUTH_PROVIDERS', 'google, azure');
+    try {
+      expect(oauthProviders()).toEqual(['google', 'azure']);
+      __setAuthState({ status: 'signedOut' });
+      render(<LoginScreen />);
+      expect(screen.getByRole('button', { name: /Microsoft ile devam et/ })).toBeInTheDocument();
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
   it('rejects a short password on sign-up before calling the server', () => {
     __setAuthState({ status: 'signedOut' });

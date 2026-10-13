@@ -1128,6 +1128,7 @@ export const en: Record<MessageKey, string> = {
   "auth.confirmSent": "Your account was created. Confirm it via the link in your email, then sign in here.",
   "auth.or": "or",
   "auth.google": "Continue with Google",
+  "auth.microsoft": "Continue with Microsoft",
   "auth.apple": "Continue with Apple",
   "auth.guest": "Continue as guest",
   "auth.guestHint": "As a guest you get the first {n} lessons and one mock exam; your progress stays on this device only.",
