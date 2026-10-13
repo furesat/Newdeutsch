@@ -205,7 +205,9 @@ export default function Landing() {
   // Signed out: any app route shows the login screen. Otherwise continue where the user stands.
   const startPath = onboarded ? '/' : '/onboarding';
   const signInPath = auth.status === 'signedOut' ? (onboarded ? '/curriculum' : '/onboarding') : startPath;
-  const start = () => navigate(startPath);
+  // Signed-out visitors must leave "/" (it renders this landing again for them): any app path shows the
+  // sign-in screen, and after signing in they land on onboarding or the curriculum.
+  const start = () => navigate(auth.status === 'signedOut' ? signInPath : startPath);
   const [titleHead, ...titleRest] = c.heroTitle.split(',');
   const half = Math.ceil(LANDING_PHRASES.length / 2);
 
