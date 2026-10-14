@@ -146,6 +146,13 @@ describe('lab checks', () => {
     expect(plain.dhcp).toBe(false);
   });
 
+  it('mail header lab finds Received / SPF anywhere in the pasted headers', () => {
+    const mh = cat.labs.find((l) => l.id === 'lab-mailheader')!;
+    const hdr = 'Return-Path: <news@beispiel.at>\nReceived: from mail.beispiel.at (10.0.0.1)\nAuthentication-Results: spf=pass smtp.mailfrom=beispiel.at; dkim=pass; dmarc=pass';
+    expect(Object.values(checkLab(mh.rules, hdr)).every(Boolean)).toBe(true);
+    expect(checkLab(mh.rules, 'X-Received-Foo: 1').received).toBe(false);
+  });
+
   it('number follow-up must appear in the output', () => {
     expect(followUpOk('number-in-output', '41', 'Ereignis-ID: 41')).toBe(true);
     expect(followUpOk('number-in-output', '42', 'Ereignis-ID: 41')).toBe(false);

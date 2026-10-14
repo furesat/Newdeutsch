@@ -110,6 +110,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-14 — IT-Techniker Akademie phase 2: Modul 4 Microsoft 365
+
+chg:
+- f: src/academy/content/{m365,scenarios,labs,index}.ts, src/features/academy/parts.tsx, src/test/academy-*.test.ts, docs/IT_ACADEMY.md
+  a: add
+  n: 3 lessons (Admin Center + Lizenzen/Offboarding; Exchange Online freigegebene Postfächer/Nachrichtenablaufverfolgung/Outlook-Troubleshooting; Teams/OneDrive/SharePoint/Intune-Konformität), 3 cases (Lizenz fehlt, Postfach voll, OneDrive-Pfad zu lang), 3 Windows 365 labs (Office-Version via reg query, Mail-Kopfzeilen SPF/DKIM/DMARC, Intune-Registrierung MS DM Server); module 4 ready
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass
+
 ## 2026-10-14 — Private IT-Techniker Akademie (phase 1)
 
 chg:

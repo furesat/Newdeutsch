@@ -19,9 +19,9 @@ describe('academy catalog', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('ships quality starter lessons for Windows 11, Netzwerktechnik and Entra ID; other modules are planned', () => {
+  it('ships ready modules 1–4 (Windows 11, Netzwerk, Entra ID, Microsoft 365); the rest are planned', () => {
     const ready = cat.modules.filter((m) => m.status === 'ready').map((m) => m.id);
-    expect(ready).toEqual(['m1-windows', 'm2-network', 'm3-entra']);
+    expect(ready).toEqual(['m1-windows', 'm2-network', 'm3-entra', 'm4-m365']);
     for (const m of cat.modules) {
       if (m.status === 'ready') expect(m.lessonIds.length).toBeGreaterThanOrEqual(3);
       else expect(m.lessonIds).toEqual([]);
@@ -88,6 +88,9 @@ describe('academy catalog', () => {
     'sc-vpn-hotel': { wifi: 'Sind Sie mit dem WLAN verbunden?', browser: 'Können Sie im Browser eine Webseite öffnen?', error: 'Welche Meldung zeigt das VPN?', portal: 'Bitte geben Sie Ihre Zimmernummer ein und bestätigen Sie.' },
     'sc-sharepoint-gruppe': { error: 'Welche Meldung erscheint genau?', others: 'Haben Ihre Kollegen Zugriff auf die Seite?', account: 'Wie lautet Ihre E-Mail-Adresse?', department: 'Was steht bei Ihrer Abteilung im Profil?' },
     'sc-mfa-handy': { oldphone: 'Haben Sie das alte Handy noch?', newapp: 'Haben Sie die Authenticator-App auf dem neuen Handy installiert?', identity: 'Ich muss zuerst Ihre Identität prüfen und rufe Sie zurück.' },
+    'sc-lizenz': { error: 'Welche Meldung steht oben genau?', mail: 'Funktioniert Outlook bei Ihnen?', account: 'Mit welchem Konto sind Sie angemeldet?' },
+    'sc-postfach-voll': { error: 'Welche Fehlermeldung sehen Sie?', size: 'Wie voll ist Ihr Postfach?', big: 'Verschicken Sie oft große Anhänge?' },
+    'sc-onedrive-sync': { icon: 'Sehen Sie unten rechts das OneDrive-Symbol?', detail: 'Klicken Sie bitte auf die Wolke – was steht dort?', path: 'In welchem Ordner liegt der Vertrag?' },
     'sc-sso-50105': { error: 'Welche Fehlermeldung kommt genau?', others: 'Sind Ihre Kollegen auch betroffen?', since: 'Seit wann versuchen Sie es?' },
   };
 

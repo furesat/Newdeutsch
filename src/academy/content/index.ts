@@ -4,6 +4,7 @@ import type { AcademyCatalog, AcademyModule } from '../types.js';
 import { WINDOWS_LESSONS } from './windows.js';
 import { NETWORK_LESSONS } from './network.js';
 import { ENTRA_LESSONS } from './entra.js';
+import { M365_LESSONS } from './m365.js';
 import { SCENARIOS } from './scenarios.js';
 import { LABS } from './labs.js';
 
@@ -45,10 +46,10 @@ const MODULES: AcademyModule[] = [
     order: 4,
     title: 'Microsoft 365 Administration',
     titleTr: 'Microsoft 365 yönetimi',
-    summary: 'Geplant: Admin Center, Lizenzen, Exchange Online, Outlook-Troubleshooting, Teams, OneDrive/SharePoint, Intune-Grundlagen.',
+    summary: 'Admin Center, Benutzer und Lizenzen, Exchange Online und Outlook-Troubleshooting, Teams, OneDrive/SharePoint und Intune-Grundlagen.',
     topics: ['Microsoft 365 Admin Center', 'Benutzer- und Lizenzverwaltung', 'Exchange Online', 'Outlook Troubleshooting', 'Teams Administration', 'OneDrive und SharePoint', 'Microsoft Intune Grundlagen'],
-    status: 'planned',
-    lessonIds: [],
+    status: 'ready',
+    lessonIds: M365_LESSONS.map((l) => l.id),
   },
   {
     id: 'm5-ad',
@@ -86,7 +87,7 @@ export function academyCatalog(): AcademyCatalog {
   return {
     version: ACADEMY_VERSION,
     modules: MODULES,
-    lessons: [...WINDOWS_LESSONS, ...NETWORK_LESSONS, ...ENTRA_LESSONS],
+    lessons: [...WINDOWS_LESSONS, ...NETWORK_LESSONS, ...ENTRA_LESSONS, ...M365_LESSONS],
     scenarios: SCENARIOS,
     labs: LABS,
   };
