@@ -5,6 +5,7 @@ import { LANDING_FEATURE_IMAGES, LANDING_IMAGES } from '@/features/landing/image
 import { LANDING_SCREENS, LANDING_STATS, screenSrc } from '@/features/landing/stats';
 import { COURSE, COURSE_A2, COURSE_B1, getDictionary } from '@/content/course';
 import { GOETHE_TESTS } from '@/content/goetheTests';
+import { GOETHE_B1_TESTS } from '@/content/goetheB1';
 import { GOETHE_A2_TESTS } from '@/content/goetheA2';
 
 const shape = (v: unknown): unknown =>
@@ -42,7 +43,7 @@ describe('landing copy', () => {
     const c1 = (readFileSync('public/c1/modules.md', 'utf8').match(/^## \S+ Lektion /gm) ?? []).length;
     expect(typed + c1).toBeGreaterThanOrEqual(LANDING_STATS.lessons);
     expect(getDictionary().length).toBeGreaterThanOrEqual(LANDING_STATS.words);
-    expect(GOETHE_TESTS.length + GOETHE_A2_TESTS.length).toBe(LANDING_STATS.exams);
+    expect(GOETHE_TESTS.length + GOETHE_A2_TESTS.length + GOETHE_B1_TESTS.length).toBe(LANDING_STATS.exams);
     for (const c of Object.values(LANDING_COPY)) expect(c.screens).toHaveLength(LANDING_SCREENS.length);
     for (const name of LANDING_SCREENS) for (const l of Object.keys(LANDING_COPY)) expect(existsSync(`public${screenSrc(name, l)}`), `${name}-${l}`).toBe(true);
   });
@@ -72,3 +73,4 @@ describe('landing page', () => {
     expect(await screen.findByText('Bahnhof')).toBeTruthy();
   });
 });
+

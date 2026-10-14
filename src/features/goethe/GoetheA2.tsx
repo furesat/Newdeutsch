@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Check, Headphones, Mic, Square, Volume2 } from 'lucide-react';
+import { ArrowLeft, Check, Headphones, Mic, Square } from 'lucide-react';
 import { useLang, LOCALES } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { Button, Card } from '@/components/ui/primitives';
 import { BackLink } from '@/components/ui/BackLink';
 import { recordMistake } from '@/features/mistakes/mistakeSource';
-import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { stopSpeaking } from '@/lib/tts';
 import { A2Document, A2Pictures } from './A2Documents';
 import { cn } from '@/lib/utils';
@@ -31,7 +30,7 @@ import {
 import { useTimedRecording, type TimedResult } from '@/features/speaking/useTimedRecording';
 import { AiFeedback } from '@/features/speaking/AiFeedback';
 import type { FeedbackTask } from '@/lib/labFeedback';
-import { playGoethe } from './audio';
+import { PlayButton } from './PlayButton';
 import { fill, GOETHE_A2_COPY, type GoetheA2Copy } from './copyA2';
 
 type Tab = 0 | 1 | 2 | 3;
@@ -503,45 +502,6 @@ function QuestionView({
   );
 }
 
-function PlayButton({ c, text, left = Infinity, onPlayed }: { c: GoetheA2Copy; text: string; left?: number; onPlayed?: () => void }) {
-  const useAzure = useStore((s) => s.settings.useAzureVoice);
-  const music = useMusicPlayer();
-  const [playing, setPlaying] = useState(false);
-  const ctrl = useRef<AbortController | null>(null);
-  useEffect(() => () => ctrl.current?.abort(), []);
-  return (
-    <Button
-      size="sm"
-      variant="secondary"
-      aria-pressed={playing}
-      disabled={!playing && left <= 0}
-      onClick={async () => {
-        if (playing) {
-          ctrl.current?.abort();
-          stopSpeaking();
-          setPlaying(false);
-          return;
-        }
-        music.controls.pause();
-        ctrl.current?.abort();
-        const next = new AbortController();
-        ctrl.current = next;
-        setPlaying(true);
-        onPlayed?.();
-        try {
-          await playGoethe(text, useAzure, next.signal);
-        } catch {
-          // aborted or unavailable — the text toggle stays as fallback
-        } finally {
-          if (ctrl.current === next) setPlaying(false);
-        }
-      }}
-    >
-      {playing ? <Square size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />} {playing ? c.stop : c.play}
-      {Number.isFinite(left) && !playing && <span className="text-xs font-normal">({fill(c.playsLeft, { n: left })})</span>}
-    </Button>
-  );
-}
 
 type Clip = { url: string; blob: Blob };
 

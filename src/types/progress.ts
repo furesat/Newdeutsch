@@ -2,6 +2,7 @@ import type { ThemeMode, AccentKey } from '@/lib/theme';
 import type { Article } from '@/types/content';
 import type { DailyActivity } from '@/lib/dailyActivity';
 import type { GoetheProgress } from '@/lib/goetheA1';
+import type { GoetheB1Progress } from '@/lib/goetheB1';
 import type { GoetheA2Progress } from '@/lib/goetheA2';
 
 /** Kelime haznesine kaydedilen zengin kelime kaydı (her yerden eklenebilir). */
@@ -72,6 +73,8 @@ export interface Progress {
   goetheA1?: GoetheProgress;
   /** Original Goethe A2 practice exam: draft + last ten self-assessed results. */
   goetheA2?: GoetheA2Progress;
+  /** Original modular B1 practice: profile draft and module results. */
+  goetheB1?: GoetheB1Progress;
 }
 
 /** Bir kullanıcı kimliği: ad, e-posta, avatar ve kişisel renk teması. */
@@ -165,4 +168,5 @@ export const defaultSettings: Settings = {
   profiles: defaultProfiles,
   activeProfileId: DEFAULT_PROFILE_ID,
 };
+
 

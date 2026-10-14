@@ -9,11 +9,11 @@
 - Printed document layouts use selectable German text for spelling accuracy, access and responsive reading. The shared nine-photo activity board is AI-generated, providing actual answer stimuli in listening part 2. Labels a–i match image cells.
 - Asset `public/images/goethe-a2/activities.webp`: 1254×1254, 277056 bytes, converted from generated PNG without cropping. Not precached. Board intentionally reused; dialogue assignments vary.
 - The typed case bank constructs recurring task patterns from different original stories and scenarios. Practice variants are not psychometrically equated or Goethe-validated exams. Writing/speaking scores remain self-assessed estimates.
-- Existing profile drafts/history/timing/recording/optional AI/guest restrictions reused. Landing exact exam count becomes 29 (6 A1 + 23 A2).
+- Existing profile drafts/history/timing/recording/optional AI/guest restrictions reused. The A2 phase brought the count to 29 (6 A1 + 23 A2); the B1 follow-up brings it to 49.
 
-## Remaining requested phase: B1, 20 exams
+## B1 follow-up complete
 
-B1 has a course but no Goethe exam engine. Implement B1 modular structure rather than relabelling A2. Inspect official adult format, `Exam.tsx`, profile progress/backup/guest access. Add original reading/listening/writing/speaking banks, module timing/scoring, TR/DE/EN UI, visual documents, and content/persistence/accessibility/browser checks. Preserve A1/A2 drafts. Never merge until explicitly requested. AGENTS.md's task-splitting rule requires a stable completed phase before continuing.
+The requested 20 original B1 practice exams and independent modular engine are documented in `docs/GOETHE_B1.md`. The current landing count is 49 (6 A1 + 23 A2 + 20 B1). A1/A2 draft compatibility is retained. Never merge a new PR until explicitly requested.
 
 ## Image generation
 

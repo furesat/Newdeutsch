@@ -28,4 +28,6 @@ ear:      /sprechen → Konuşmacı kulağı: SpeakerEarSetup/SpeakerEarSession 
 c1-active: public/c1/modules.md fenced c1-activity JSON -> src/content/c1activities.ts validation -> src/features/c1/Activities.tsx + copy.ts; C1LessonPage/C1TestPage gates; Progress.c1Activities via saveC1Activity(profileId, id, value); existing AI/audio/Live reused. docs/C1_ACTIVE_COURSE.md.
 
 
-goethe-a2: /exam?mode=goethe-a2 -> GoetheA2.tsx -> goetheA2.ts + goetheA2Expansion.ts (20 new tests, 23 total); A2Documents.tsx selectable article/board/email/ads + public/images/goethe-a2/activities.webp nine-photo matching board; lib/goetheA2.ts profile drafts/timers/scoring unchanged. B1 exam engine still pending.
+goethe-a2: /exam?mode=goethe-a2 -> GoetheA2.tsx -> goetheA2.ts + goetheA2Expansion.ts (20 new tests, 23 total); A2Documents.tsx selectable article/board/email/ads + public/images/goethe-a2/activities.webp nine-photo matching board; lib/goetheA2.ts profile drafts/timers/scoring unchanged. B1 engine and 20 exams now implemented; see goethe-b1.
+
+goethe-b1: /exam?mode=goethe-b1 -> lazy features/goethe/GoetheB1.tsx + copyB1.ts; content/goetheB1.ts + goetheB1Cases.ts -> 20 original modular tests; lib/goetheB1.ts -> clocks/validation/scoring; Progress.goetheB1 + store.saveGoetheB1 -> existing profile persistence/backup/sync; A2Document reused; PlayButton shared by A2/B1; public/images/goethe-b1/scenarios.webp 20-cell CSS atlas. Recordings only in open component. docs/GOETHE_B1.md.
