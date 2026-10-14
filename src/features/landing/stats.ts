@@ -6,10 +6,11 @@ export const LANDING_STATS = {
   /** Sözlükteki yapılandırılmış kelime ve kalıplar (getDictionary). */
   words: 2000,
   /** Goethe A1 + A2 biçimindeki özgün deneme sınavları (tam sayı). */
-  exams: 9,
+  exams: 29,
   levels: 4,
 } as const;
 
 /** Uygulama ekran görüntüleri (scripts/landing-screens.mjs ile üretilir). */
 export const LANDING_SCREENS = ['home', 'lesson', 'speak', 'exam'] as const;
 export const screenSrc = (name: (typeof LANDING_SCREENS)[number], lang: string) => `/images/landing/screens/${name}-${lang}.webp`;
+

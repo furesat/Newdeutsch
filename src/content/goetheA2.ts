@@ -5,6 +5,7 @@
  */
 import { TEST_A2_02 } from './goetheA2Test02';
 import { TEST_A2_03 } from './goetheA2Test03';
+import { GOETHE_A2_EXTRA_TESTS } from './goetheA2Expansion';
 
 export type A2Section = 'reading' | 'hearing';
 
@@ -28,6 +29,10 @@ export interface A2Part {
   instruction: string;
   /** Lesen: the text(s) to read. */
   text?: string;
+  /** Original newspaper/mail/signage layout; old tests keep their plain-text view. */
+  document?: 'article' | 'board' | 'email' | 'ads';
+  /** One 3×3 photographic answer board, labelled a–i in row order. */
+  pictures?: { src: string; labels: string[] };
   /** Hören Teil 2/4: one longer clip for all five questions. */
   audio?: string;
   /** How often the clip may be played in the real exam (shown as info). */
@@ -251,8 +256,9 @@ export const TEST_A2_01: A2Test = {
   ],
 };
 
-export const GOETHE_A2_TESTS: A2Test[] = [TEST_A2_01, TEST_A2_02, TEST_A2_03];
+export const GOETHE_A2_TESTS: A2Test[] = [TEST_A2_01, TEST_A2_02, TEST_A2_03, ...GOETHE_A2_EXTRA_TESTS];
 
 export function goetheA2Test(id?: string): A2Test {
   return GOETHE_A2_TESTS.find((t) => t.id === id) ?? TEST_A2_01;
 }
+
