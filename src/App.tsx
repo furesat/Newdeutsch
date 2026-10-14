@@ -44,6 +44,7 @@ const Speaking = lazy(() => import('@/pages/Speaking'));
 const Profile = lazy(() => import('@/pages/Profile'));
 const More = lazy(() => import('@/pages/More'));
 const Settings = lazy(() => import('@/pages/Settings'));
+const Academy = lazy(() => import('@/features/academy/AcademyApp'));
 
 function useTheme() {
   const theme = useStore((s) => s.settings.theme);
@@ -189,6 +190,8 @@ export default function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/more" element={<More />} />
             <Route path="/settings" element={<Settings />} />
+            {/* Private: server-checked membership (api/academy.ts); not in sitemap, noindex. */}
+            <Route path="/akademie/*" element={<Academy />} />
             <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             </GuestGuard>

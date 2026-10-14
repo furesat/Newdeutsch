@@ -29,3 +29,6 @@ c1-active: public/c1/modules.md fenced c1-activity JSON -> src/content/c1activit
 
 
 goethe-a2: /exam?mode=goethe-a2 -> GoetheA2.tsx -> goetheA2.ts + goetheA2Expansion.ts (20 new tests, 23 total); A2Documents.tsx selectable article/board/email/ads + public/images/goethe-a2/activities.webp nine-photo matching board; lib/goetheA2.ts profile drafts/timers/scoring unchanged. B1 exam engine still pending.
+
+
+academy:  /akademie/* -> src/features/academy/AcademyApp.tsx (gate via useAcademyAccess → src/academy/access.ts → POST /api/academy access) → AcademyProvider (progress: src/academy/client.ts → Supabase academy_progress + local cache) → Home / LessonView / Simulator / Pages (review, lab, exam); logic src/academy/engine.ts; AI prompts src/academy/ai.ts (shared with api); SERVER-ONLY content src/academy/content/* → api/academy.ts (+ api/_academy.ts token/membership); migration supabase/migrations/0003_academy.sql; docs/IT_ACADEMY.md; FRAGILE — access must stay server-checked

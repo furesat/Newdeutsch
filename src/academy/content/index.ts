@@ -1,0 +1,93 @@
+// IT-Techniker Akademie catalog. SERVER-ONLY: imported by api/academy.ts (and tests), never by client code
+// (guarded by src/test/academy-content.test.ts) — so the content is only delivered to authorised members.
+import type { AcademyCatalog, AcademyModule } from '../types.js';
+import { WINDOWS_LESSONS } from './windows.js';
+import { NETWORK_LESSONS } from './network.js';
+import { ENTRA_LESSONS } from './entra.js';
+import { SCENARIOS } from './scenarios.js';
+import { LABS } from './labs.js';
+
+export const ACADEMY_VERSION = 1;
+
+const MODULES: AcademyModule[] = [
+  {
+    id: 'm1-windows',
+    order: 1,
+    title: 'Windows 11 Administration',
+    titleTr: 'Windows 11 yönetimi',
+    summary: 'Geräte-Manager, Ereignisanzeige, Task-Manager, Dienste, Anmeldeinformationen und PowerShell.',
+    topics: ['Systemsteuerung und Einstellungen', 'Geräte-Manager', 'Ereignisanzeige', 'Task-Manager', 'Windows-Dienste', 'Anmeldeinformationsverwaltung', 'Benutzerkonten', 'PowerShell', 'Windows-Updates', 'Treiberprobleme'],
+    status: 'ready',
+    lessonIds: WINDOWS_LESSONS.map((l) => l.id),
+  },
+  {
+    id: 'm2-network',
+    order: 2,
+    title: 'Netzwerktechnik',
+    titleTr: 'Ağ teknolojisi',
+    summary: 'IP-Adressen, Subnetze, DHCP, DNS, Diagnose mit ping/tracert/Test-NetConnection, Firewall und VPN.',
+    topics: ['IP-Adressen und Subnetze', 'DNS und DHCP', 'TCP/IP', 'Router und Switches', 'LAN, WLAN und VLAN', 'VPN-Verbindungen', 'Ping, Tracert, Nslookup', 'Netzwerkdiagnose', 'Firewall', 'Netzwerkfehler beheben'],
+    status: 'ready',
+    lessonIds: NETWORK_LESSONS.map((l) => l.id),
+  },
+  {
+    id: 'm3-entra',
+    order: 3,
+    title: 'Microsoft Entra ID',
+    titleTr: 'Microsoft Entra ID',
+    summary: 'Entra ID vs. Active Directory, Benutzer und Gruppen, Kennwörter, MFA, Anmeldeprotokolle, Rollen, Unternehmensanwendungen und SSO.',
+    topics: ['Benutzer erstellen', 'Kennwörter zurücksetzen', 'Sicherheitsgruppen', 'Rollen und Berechtigungen', 'Enterprise Applications', 'App-Registrierung', 'Single Sign-On', 'MFA', 'Anmeldeprotokolle'],
+    status: 'ready',
+    lessonIds: ENTRA_LESSONS.map((l) => l.id),
+  },
+  {
+    id: 'm4-m365',
+    order: 4,
+    title: 'Microsoft 365 Administration',
+    titleTr: 'Microsoft 365 yönetimi',
+    summary: 'Geplant: Admin Center, Lizenzen, Exchange Online, Outlook-Troubleshooting, Teams, OneDrive/SharePoint, Intune-Grundlagen.',
+    topics: ['Microsoft 365 Admin Center', 'Benutzer- und Lizenzverwaltung', 'Exchange Online', 'Outlook Troubleshooting', 'Teams Administration', 'OneDrive und SharePoint', 'Microsoft Intune Grundlagen'],
+    status: 'planned',
+    lessonIds: [],
+  },
+  {
+    id: 'm5-ad',
+    order: 5,
+    title: 'Active Directory & Windows Server',
+    titleTr: 'Active Directory ve Windows Server',
+    summary: 'Geplant: Domain Controller, AD DS, OUs, Gruppenrichtlinien, DNS- und DHCP-Server, Benutzer- und Gruppenverwaltung. Der Vergleich AD DS ↔ Entra ID steht bereits in Lektion „Entra ID vs. Active Directory“.',
+    topics: ['Domain Controller', 'Active Directory Domain Services', 'Organisationseinheiten', 'Group Policy', 'DNS-Server', 'DHCP-Server', 'Benutzer- und Gruppenverwaltung', 'Grundlagen von Windows Server'],
+    status: 'planned',
+    lessonIds: [],
+  },
+  {
+    id: 'm6-support',
+    order: 6,
+    title: 'IT-Support im Berufsalltag',
+    titleTr: 'Günlük işte IT desteği',
+    summary: 'Geplant: Ticket-Systeme, Remote Support, Drucker, Startprobleme, Softwareinstallation, Hardwarediagnose, Dokumentation. Erste Fälle sind schon im Simulator.',
+    topics: ['Ticket-Systeme', 'Remote Support', 'Druckerprobleme', 'Computer startet nicht', 'Kein Internet', 'Outlook funktioniert nicht', 'Benutzer kann sich nicht anmelden', 'Softwareinstallation', 'Hardwarediagnose', 'Dokumentation von Störungen'],
+    status: 'planned',
+    lessonIds: [],
+  },
+  {
+    id: 'm7-itdeutsch',
+    order: 7,
+    title: 'Professionelles IT-Deutsch',
+    titleTr: 'Profesyonel IT Almancası',
+    summary: 'Läuft in jeder Lektion mit: Fachwortschatz, Kundengespräche, Formulierungen für Kunden, Kollegen und Führungskräfte. Eigene Vertiefung geplant.',
+    topics: ['Fragen zur Fehleranalyse', 'Vorgehen ankündigen', 'Ergebnis mitteilen', 'Eskalation an Kollegen', 'Status an Führungskräfte', 'Ticket-Dokumentation'],
+    status: 'planned',
+    lessonIds: [],
+  },
+];
+
+export function academyCatalog(): AcademyCatalog {
+  return {
+    version: ACADEMY_VERSION,
+    modules: MODULES,
+    lessons: [...WINDOWS_LESSONS, ...NETWORK_LESSONS, ...ENTRA_LESSONS],
+    scenarios: SCENARIOS,
+    labs: LABS,
+  };
+}

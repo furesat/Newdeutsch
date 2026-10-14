@@ -1,4 +1,5 @@
 import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
+import { AcademyNavItem } from '@/features/academy/AcademyNavItem';
 import { useT, type MessageKey } from '@/i18n';
 import { MiniPlayer } from '@/features/music/MiniPlayer';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
@@ -216,6 +217,7 @@ function SidebarNav() {
             )}
           </NavLink>
         ))}
+        <AcademyNavItem variant="sidebar" />
       </nav>
 
       {/* Bottom: stats + profile */}
