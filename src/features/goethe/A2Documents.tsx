@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { A2Part } from '@/content/goetheA2';
 
 /** Real task documents, with selectable text rather than text baked into a photo. */
-export function A2Document({ part }: { part: A2Part }) {
+export function A2Document({ part }: { part: Pick<A2Part, 'text' | 'document'> }) {
   const text = part.text ?? '';
   if (!part.document) return <p lang="de" className="whitespace-pre-line rounded-xl bg-surface-2 p-3 text-sm leading-relaxed">{text}</p>;
   if (part.document === 'ads') return (
