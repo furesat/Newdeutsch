@@ -35,12 +35,12 @@ Private area at `/akademie/*` to learn Junior IT-Techniker / IT-Support skills a
 | 1 Windows 11 Administration | 3 lessons (Geräte-Manager/Treiber; Ereignisanzeige/Task-Manager; Dienste/Anmeldeinformationen/PowerShell) |
 | 2 Netzwerktechnik | 3 lessons (IP/Subnetz/DHCP; DNS; Diagnose/Firewall/VPN) |
 | 3 Microsoft Entra ID | 3 lessons (Entra ID vs. AD DS + Gruppen; Kennwort/MFA/Anmeldeprotokolle; Rollen/Unternehmensanwendungen/SSO) |
-| 4 Microsoft 365 | planned (outline) |
+| 4 Microsoft 365 Administration | 3 lessons (Admin Center/Benutzer/Lizenzen; Exchange Online/Outlook-Troubleshooting; Teams/OneDrive/SharePoint/Intune) |
 | 5 Active Directory & Windows Server | planned (AD DS ↔ Entra comparison already in entra-1) |
 | 6 IT-Support im Berufsalltag | planned (first cases already in the simulator) |
 | 7 Professionelles IT-Deutsch | runs inside every lesson; own module planned |
 
-9 simulator cases, 8 lab tasks, 119 terms, 55 test questions.
+12 lessons, 12 simulator cases, 11 lab tasks, 160 terms, 73 test questions.
 
 ## Adding content
 

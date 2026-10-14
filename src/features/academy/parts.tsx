@@ -29,6 +29,13 @@ export const TOPIC_LABELS: Record<string, string> = {
   mfa: 'MFA',
   roles: 'Rollen',
   apps: 'Unternehmensanwendungen & SSO',
+  licenses: 'Lizenzen & Admin Center',
+  exchange: 'Exchange Online',
+  outlook: 'Outlook',
+  onedrive: 'OneDrive',
+  sharepoint: 'SharePoint',
+  teams: 'Teams',
+  intune: 'Intune',
 };
 
 export function topicLabel(t: string): string {
