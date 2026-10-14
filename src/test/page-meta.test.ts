@@ -22,7 +22,7 @@ describe('localized page metadata', () => {
     const routeLine = agents.split('\n').find((line) => line.startsWith('- **Routes:**'))!;
     const documented = [...routeLine.matchAll(/`(\/[^`]*?) \|/g)].map((match) => match[1]);
     const app = readFileSync('src/App.tsx', 'utf8');
-    const implemented = [...app.matchAll(/path="([^"*]+)"/g)].map((match) => match[1]);
+    const implemented = [...app.matchAll(/path="([^"]+)"/g)].map((match) => match[1]).filter((p) => p !== '*');
     expect(routes.slice().sort()).toEqual(documented.sort());
     expect(routes.slice().sort()).toEqual(implemented.sort());
   });
@@ -101,7 +101,7 @@ describe('localized page metadata', () => {
 
   it('keeps documented noindex routes out of the sitemap and allows crawling', () => {
     const noindex = routes.filter((route) => PAGE_META[route].noindex).sort();
-    expect(noindex).toEqual(['/artikel', '/mistakes', '/more', '/path', '/profile', '/review', '/settings', '/sprechen', '/unterwegs', '/vocabulary']);
+    expect(noindex).toEqual(['/akademie/*', '/artikel', '/mistakes', '/more', '/path', '/profile', '/review', '/settings', '/sprechen', '/unterwegs', '/vocabulary']);
     const sitemap = readFileSync('public/sitemap.xml', 'utf8');
     const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
     expect(paths.length).toBeGreaterThan(0);

@@ -148,6 +148,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: "Weitere Lernwerkzeuge | Deutsch da!", description: "Öffne Musik, Prüfungstraining, Wortschatz, Wörterbuch, Grammatik, Profil und Einstellungen." },
     en: { title: "More learning tools | Deutsch da!", description: "Access music, exam practice, vocabulary, dictionary, grammar, profile and settings." },
   },
+  '/akademie/*': {
+    noindex: true,
+    tr: { title: "IT-Techniker Akademie | Deutsch da!", description: "Özel IT destek ve mesleki Almanca eğitimi." },
+    de: { title: "IT-Techniker Akademie | Deutsch da!", description: "Private Ausbildung für IT-Support und IT-Deutsch." },
+    en: { title: "IT Technician Academy | Deutsch da!", description: "Private training for IT support and IT German." },
+  },
   '/settings': {
     noindex: true,
     tr: { title: "Uygulama ayarları | Deutsch da!", description: "Arayüz dilini, görünümü, öğrenme tercihlerini ve yedekleme ayarlarını yönet." },
