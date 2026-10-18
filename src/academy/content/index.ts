@@ -5,6 +5,7 @@ import { WINDOWS_LESSONS } from './windows.js';
 import { NETWORK_LESSONS } from './network.js';
 import { ENTRA_LESSONS } from './entra.js';
 import { M365_LESSONS } from './m365.js';
+import { AD_LESSONS } from './ad.js';
 import { SCENARIOS } from './scenarios.js';
 import { LABS } from './labs.js';
 
@@ -56,10 +57,10 @@ const MODULES: AcademyModule[] = [
     order: 5,
     title: 'Active Directory & Windows Server',
     titleTr: 'Active Directory ve Windows Server',
-    summary: 'Geplant: Domain Controller, AD DS, OUs, Gruppenrichtlinien, DNS- und DHCP-Server, Benutzer- und Gruppenverwaltung. Der Vergleich AD DS ↔ Entra ID steht bereits in Lektion „Entra ID vs. Active Directory“.',
+    summary: 'Domain Controller, OUs, Benutzer- und Gruppenverwaltung (AGDLP), Kontosperren, Gruppenrichtlinien, DNS- und DHCP-Server. Den Vergleich AD DS ↔ Entra ID finden Sie in Modul 3.',
     topics: ['Domain Controller', 'Active Directory Domain Services', 'Organisationseinheiten', 'Group Policy', 'DNS-Server', 'DHCP-Server', 'Benutzer- und Gruppenverwaltung', 'Grundlagen von Windows Server'],
-    status: 'planned',
-    lessonIds: [],
+    status: 'ready',
+    lessonIds: AD_LESSONS.map((l) => l.id),
   },
   {
     id: 'm6-support',
@@ -87,7 +88,7 @@ export function academyCatalog(): AcademyCatalog {
   return {
     version: ACADEMY_VERSION,
     modules: MODULES,
-    lessons: [...WINDOWS_LESSONS, ...NETWORK_LESSONS, ...ENTRA_LESSONS, ...M365_LESSONS],
+    lessons: [...WINDOWS_LESSONS, ...NETWORK_LESSONS, ...ENTRA_LESSONS, ...M365_LESSONS, ...AD_LESSONS],
     scenarios: SCENARIOS,
     labs: LABS,
   };

@@ -19,9 +19,9 @@ describe('academy catalog', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('ships ready modules 1–4 (Windows 11, Netzwerk, Entra ID, Microsoft 365); the rest are planned', () => {
+  it('ships ready modules 1–5 (Windows 11, Netzwerk, Entra ID, Microsoft 365, AD); the rest are planned', () => {
     const ready = cat.modules.filter((m) => m.status === 'ready').map((m) => m.id);
-    expect(ready).toEqual(['m1-windows', 'm2-network', 'm3-entra', 'm4-m365']);
+    expect(ready).toEqual(['m1-windows', 'm2-network', 'm3-entra', 'm4-m365', 'm5-ad']);
     for (const m of cat.modules) {
       if (m.status === 'ready') expect(m.lessonIds.length).toBeGreaterThanOrEqual(3);
       else expect(m.lessonIds).toEqual([]);
@@ -91,6 +91,9 @@ describe('academy catalog', () => {
     'sc-lizenz': { error: 'Welche Meldung steht oben genau?', mail: 'Funktioniert Outlook bei Ihnen?', account: 'Mit welchem Konto sind Sie angemeldet?' },
     'sc-postfach-voll': { error: 'Welche Fehlermeldung sehen Sie?', size: 'Wie voll ist Ihr Postfach?', big: 'Verschicken Sie oft große Anhänge?' },
     'sc-onedrive-sync': { icon: 'Sehen Sie unten rechts das OneDrive-Symbol?', detail: 'Klicken Sie bitte auf die Wolke – was steht dort?', path: 'In welchem Ordner liegt der Vertrag?' },
+    'sc-konto-gesperrt': { pwchange: 'Haben Sie Ihr Kennwort geändert?', devices: 'Haben Sie noch andere Geräte, zum Beispiel einen alten Laptop?', identity: 'Ich rufe Sie zur Identitätsprüfung zurück.', olddrive: 'Ist auf dem alten Laptop noch ein Laufwerk verbunden?' },
+    'sc-gpo-laufwerk': { moved: 'Seit wann arbeiten Sie in Graz?', others: 'Haben Ihre Kolleginnen das Laufwerk G:?', gpresult: 'Geben Sie bitte gpresult /r /scope:user ein.' },
+    'sc-dhcp-voll': { others: 'Funktioniert das Netzwerk bei den anderen Kollegen?', ip: 'Welche IP-Adresse zeigt ipconfig?', how: 'Sind die Laptops per Kabel verbunden?', guests: 'Hatten Sie in letzter Zeit viele Gäste im WLAN?' },
     'sc-sso-50105': { error: 'Welche Fehlermeldung kommt genau?', others: 'Sind Ihre Kollegen auch betroffen?', since: 'Seit wann versuchen Sie es?' },
   };
 

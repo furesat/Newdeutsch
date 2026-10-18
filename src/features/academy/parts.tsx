@@ -36,6 +36,10 @@ export const TOPIC_LABELS: Record<string, string> = {
   sharepoint: 'SharePoint',
   teams: 'Teams',
   intune: 'Intune',
+  ad: 'Active Directory',
+  gpo: 'Gruppenrichtlinien',
+  'dns-server': 'DNS-Server',
+  'dhcp-server': 'DHCP-Server',
 };
 
 export function topicLabel(t: string): string {

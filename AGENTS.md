@@ -110,6 +110,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-18 — IT-Techniker Akademie phase 3: Modul 5 Active Directory & Windows Server
+
+chg:
+- f: src/academy/content/{ad,scenarios,labs,index}.ts, src/features/academy/parts.tsx, src/test/academy-*.test.ts, docs/IT_ACADEMY.md
+  a: add
+  n: 3 lessons (DC/OUs/Benutzer + AGDLP + Kontosperre Ereignis 4740 / PDC-Emulator; Gruppenrichtlinien LSDOU, Vererbung, Sicherheitsfilterung, gpresult/gpupdate; DNS-Server Zonen/Eintragstypen/SRV + DHCP-Server Bereich/Reservierung/Optionen 003/006/015), 3 cases (Konto morgens gesperrt, Laufwerk fehlt nach OU-Wechsel, DHCP-Bereich erschöpft), 3 Windows 365 labs (PartOfDomain, gpresult /r, Resolve-DnsName MX/TXT-SPF); module 5 ready
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass
+
 ## 2026-10-14 — IT-Techniker Akademie phase 2: Modul 4 Microsoft 365
 
 chg:
