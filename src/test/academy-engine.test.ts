@@ -153,6 +153,14 @@ describe('lab checks', () => {
     expect(checkLab(mh.rules, 'X-Received-Foo: 1').received).toBe(false);
   });
 
+  it('AD labs accept typical PowerShell / gpresult output', () => {
+    const ds = cat.labs.find((l) => l.id === 'lab-domainstatus')!;
+    expect(Object.values(checkLab(ds.rules, 'Name         : CPC-lena-AB12\nDomain       : WORKGROUP\nPartOfDomain : False')).every(Boolean)).toBe(true);
+    const gp = cat.labs.find((l) => l.id === 'lab-gpresult')!;
+    const out = 'Microsoft (R) Windows (R) Betriebssystem - Richtlinienergebnis (RSoP)\nBENUTZEREINSTELLUNGEN\n    Angewendete Gruppenrichtlinienobjekte\n        N/A';
+    expect(Object.values(checkLab(gp.rules, out)).every(Boolean)).toBe(true);
+  });
+
   it('number follow-up must appear in the output', () => {
     expect(followUpOk('number-in-output', '41', 'Ereignis-ID: 41')).toBe(true);
     expect(followUpOk('number-in-output', '42', 'Ereignis-ID: 41')).toBe(false);
