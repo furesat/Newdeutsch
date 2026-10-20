@@ -144,9 +144,9 @@ describe('game word bank', () => {
     expect(loadBest('p2', 'gluecksrad')).toBe(0);
   });
 
-  it('catalog lists 5 classic + 2 mini games with copy in three languages', () => {
+  it('catalog lists 5 classic + 3 mini games with copy in three languages', () => {
     expect(GAMES.filter((g) => g.group === 'classic')).toHaveLength(5);
-    expect(GAMES.filter((g) => g.group === 'mini')).toHaveLength(2);
+    expect(GAMES.filter((g) => g.group === 'mini')).toHaveLength(3);
     expect(new Set(GAMES.map((g) => g.font.family)).size).toBe(GAMES.length);
     for (const g of GAMES) for (const l of ['tr', 'de', 'en'] as const) expect(g.title[l] && g.text[l]).toBeTruthy();
     expect(Object.keys(GAMES_COPY.de).sort()).toEqual(Object.keys(GAMES_COPY.tr).sort());

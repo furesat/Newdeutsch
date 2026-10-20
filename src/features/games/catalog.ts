@@ -1,7 +1,7 @@
 // DeutschDa games: classic games + mini games. Each game has its own look (font + palette).
 import type { UiLang } from '@/i18n';
 
-export type GameId = 'gluecksrad' | 'galgenmaennchen' | 'wortsuche' | 'kreuzwortraetsel' | 'millionaer' | 'sprachstadt' | 'wortjaeger';
+export type GameId = 'sprachdetektiv' | 'gluecksrad' | 'galgenmaennchen' | 'wortsuche' | 'kreuzwortraetsel' | 'millionaer' | 'sprachstadt' | 'wortjaeger';
 
 export interface GameInfo {
   id: GameId;
@@ -99,6 +99,20 @@ export const GAMES: GameInfo[] = [
       tr: 'Sanal bir Alman şehrinde dolaş: fırından ekmek al, otelde rezervasyon yap, polisle konuş. Herkes Almanca cevap verir.',
       de: 'Bummle durch eine deutsche Stadt: Brot beim Bäcker, Zimmer im Hotel, Gespräch mit der Polizei – alle antworten auf Deutsch.',
       en: 'Wander a German town: buy bread, book a hotel, talk to the police – everyone answers in German.',
+    },
+  },
+  {
+    id: 'sprachdetektiv',
+    group: 'mini',
+    status: 'ready',
+    levels: 'A1–B1',
+    font: { family: 'Plus Jakarta Sans', css: "Georgia, 'Times New Roman', serif" },
+    colors: { from: '#101C2B', to: '#294150', accent: '#F4C979', ink: '#F3EFE5' },
+    title: { tr: 'Sprachdetektiv', de: 'Sprachdetektiv', en: 'Sprachdetektiv' },
+    text: {
+      tr: 'Her kelime bir iz bırakır. Tanıkları dinle, ipuçlarını birleştir ve altı özgün vakayı Almanca çöz.',
+      de: 'Jedes Wort ist eine Spur. Höre Zeugen, verbinde Hinweise und löse sechs eigene Fälle auf Deutsch.',
+      en: 'Every word leaves a clue. Listen to witnesses, connect evidence and solve six original cases in German.',
     },
   },
   {
