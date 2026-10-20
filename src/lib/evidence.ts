@@ -9,6 +9,8 @@ export type EvidenceSource =
   | 'exam-practice'
   | 'smart-practice'
   | 'mistake-review'
+  /** Hata düzeltildikten sonra aynı dersten farklı bir soru. */
+  | 'transfer'
   | 'srs'
   | 'game'
   | 'writing'
@@ -108,7 +110,7 @@ export function addEvidence(store: EvidenceStore, input: EvidenceInput, now: num
   return { v: 1, items: items.length > MAX_EVIDENCE ? items.slice(items.length - MAX_EVIDENCE) : items };
 }
 
-const SOURCES = new Set<EvidenceSource>(['lesson', 'module-test', 'exam-practice', 'smart-practice', 'mistake-review', 'srs', 'game', 'writing', 'reading', 'speaking', 'placement']);
+const SOURCES = new Set<EvidenceSource>(['lesson', 'module-test', 'exam-practice', 'smart-practice', 'mistake-review', 'transfer', 'srs', 'game', 'writing', 'reading', 'speaking', 'placement']);
 const SKILLS = new Set<SkillFamily>(['listening', 'reading', 'writing', 'spoken-production', 'vocabulary-recognition', 'vocabulary-recall', 'grammar-in-context']);
 const STRENGTHS = new Set<EvidenceStrength>(['recognition', 'recall', 'production']);
 const ASSISTS = new Set<Assistance>(['hint', 'model-shown', 'repeated-audio', 'slow-audio']);

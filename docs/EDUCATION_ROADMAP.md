@@ -24,8 +24,8 @@ Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
 | 11 | P1-01 | Objective graph: stable objective ids from module/lesson can-do; every item linked (item-level grammar tags: needs expert) | PR #219 |
 | 12 | P1-03 | Optional adaptive placement check (separate item bank, per-skill estimate, skippable); 15 items, needs expert calibration | PR #220 |
 | 13 | P1-05 | Explainable "next activity" recommendation with reason + snooze (rules need pedagogy review on 8–12 scenarios) | PR #221 |
-| 14a | P2-02 | Review: typed recall option, checked + suggested rating, objective evidence | PR |
-| 14b | P2-02 | Mistakes: after fixing an item, a different item from the same lesson (transfer) | open |
+| 14a | P2-02 | Review: typed recall option, checked + suggested rating, objective evidence | PR #222 |
+| 14b | P2-02 | Mistakes: after fixing an item, a different item from the same lesson (transfer) | PR |
 | 15 | P2-03 | Games → evidence (recognition / article / recall), score never = mastery | open |
 | 16 | P1-06 | Gold-standard lessons: A1 m01-l1, A2 a2-m01, B1 b1-m02 | open, needs expert |
 | 17 | P0-03 | AI quota: per-user, shared store (migration file + code), memory fallback | open, needs owner (apply SQL) |

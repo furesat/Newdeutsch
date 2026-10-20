@@ -1120,6 +1120,8 @@ export const tr = {
   "mist.doneLater": "{n} hata birkaç gün sonra tekrar sorulacak",
   "mist.doneAgain": "{n} hata yarın tekrar sorulacak",
   "mist.back": "Deftere dön",
+  "mist.transferTitle": "Aynı konudan yeni bir soru",
+  "mist.transferLead": "Doğru! Şimdi aynı dersten farklı bir soru: konuyu gerçekten oturttuğunu bu gösterir.",
   "mist.fixPrompt": "Doğrusunu yaz",
   "mist.yourText": "Yazdığın:",
   "mist.banner": "{n} hata bugün tekrar bekliyor",
