@@ -367,6 +367,7 @@ export async function updateMistakes(
 
 // ── Öğrenme kanıtı (kv evidence:<profileId>): cihazda + yerel yedek + hesap anlık görüntüsü ──
 export const evidenceKey = (profileId: string = activeProfileId) => `evidence:${profileId}`;
+export const EVIDENCE_EVENT = 'deutschweg:evidence';
 
 export async function loadEvidence(profileId: string = activeProfileId): Promise<EvidenceStore> {
   const row = await db.kv.get(evidenceKey(profileId));
@@ -380,6 +381,9 @@ export async function updateEvidence(
   return db.transaction('rw', db.kv, async () => {
     const next = fn(await loadEvidence(profileId));
     await db.kv.put({ key: evidenceKey(profileId), value: next });
+    return next;
+  }).then((next) => {
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event(EVIDENCE_EVENT));
     return next;
   });
 }

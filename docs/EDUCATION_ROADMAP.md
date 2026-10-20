@@ -13,8 +13,8 @@ Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
 |---|---|---|---|
 | 01 | P0-01 | MC options shuffled with a stable seed; old quiz scores labelled | PR #209 |
 | 02 | §5.6 | A2/B1 vocabulary level (was always A1); ids unchanged | PR #210 |
-| 03 | P0-05 / P1-04 | Learning-evidence store (first try, assistance, evaluation type) fed by lessons + module tests; hints on demand | PR |
-| 04 | P0-05 | Lesson "worked through" vs skill evidence shown separately ("not measured yet") | open |
+| 03 | P0-05 / P1-04 | Learning-evidence store (first try, assistance, evaluation type) fed by lessons + module tests; hints on demand | PR #211 |
+| 04 | P0-05 | Lesson "worked through" vs skill evidence shown separately ("not measured yet") | PR |
 | 05 | P1-02 | Writing tasks: answer box, saved draft, revision, self-check (self-report ≠ mastery) | open |
 | 06 | P0-05 | Reading questions: answer first, then reveal + self-check | open |
 | 07 | P1-02 | Speaking blocks: own answer (record/self-check), mic-free alternative, "speaking not assessed" | open |

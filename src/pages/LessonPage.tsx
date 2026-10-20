@@ -1,4 +1,7 @@
 import { useGoBack } from '@/lib/navHistory';
+import { SkillStatus } from '@/components/ui/SkillStatus';
+import { useEvidenceStore } from '@/features/exercise/useEvidence';
+import { evidenceFor, summarize } from '@/lib/evidence';
 import { levelOfModuleId } from '@/lib/vocabulary';
 import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
 import { useEffect, useMemo, useState } from 'react';
@@ -150,6 +153,7 @@ export default function LessonPage() {
     return (
       <LessonSummary
         moduleId={activeModule.id}
+        lessonId={activeLesson.id}
         lessonTitle={activeLesson.title}
         words={vocabCountOfLesson(activeLesson)}
         minutes={activeLesson.estMinutes}
@@ -341,6 +345,7 @@ function LessonVocabularyPanel({ items }: { items: VocabularyItem[] }) {
 
 function LessonSummary({
   moduleId,
+  lessonId,
   lessonTitle,
   words,
   minutes,
@@ -349,6 +354,7 @@ function LessonSummary({
   nextModuleId,
 }: {
   moduleId: string;
+  lessonId: string;
   lessonTitle: string;
   words: number;
   minutes: number;
@@ -359,6 +365,8 @@ function LessonSummary({
 }) {
   const { t } = useT();
   const cam = useCamUI();
+  const evidence = useEvidenceStore();
+  const skill = summarize(evidenceFor(evidence, [lessonId]));
   return (
     <div className="grid min-h-[100dvh] place-items-center p-6">
       <motion.div
@@ -395,6 +403,11 @@ function LessonSummary({
             </div>
           ))}
         </dl>
+        <div className="card space-y-1 rounded-2xl p-3 text-left">
+          <p className="text-sm font-bold">{t('ev.title')}</p>
+          <SkillStatus summary={skill} detail />
+          <p className="text-xs text-muted">{t('ev.explain')}</p>
+        </div>
         <div className="grid gap-2">
           {nextLesson ? (
             <Link to={`/lesson/${nextLesson.id}`} className="btn-primary btn-lg w-full">
