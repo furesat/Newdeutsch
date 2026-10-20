@@ -64,7 +64,7 @@ function BlockView({ block, moduleId, source, blockKey, onContinue }: { block: E
       {block.type === 'reading' && <ReadingBlockView block={block} source={source} />}
       {block.type === 'culture' && <CultureNoteView block={block} />}
       {block.type === 'flashcards' && <FlashcardBlockView block={block} />}
-      {block.type === 'speaking' && <SpeakingBlockView block={block} />}
+      {block.type === 'speaking' && <SpeakingBlockView block={block} speakKey={blockKey} />}
       {block.type === 'task' && <TaskBlockView block={block} taskKey={blockKey} />}
       <Button full size="lg" onClick={onContinue}>
         {t('lesson.continue')} <ArrowRight size={18} />
