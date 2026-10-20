@@ -11,6 +11,9 @@ const UMLAUT_MAP: Record<string, string> = {
   Ü: 'u',
 };
 
+// Klavyede yazılamayan tipografik işaretler de: ’ ‘ ‚ „ “ ” « » (öğretmen kontrolü).
+const PUNCT = /[.,!?;:"'`´’‘‚„“”«»]/g;
+
 export function normalizeLoose(input: string): string {
   return input
     .trim()
@@ -21,7 +24,7 @@ export function normalizeLoose(input: string): string {
     .replace(/ae/g, 'a')
     .replace(/oe/g, 'o')
     .replace(/ue/g, 'u')
-    .replace(/[.,!?;:""'`´]/g, '')
+    .replace(PUNCT, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -31,7 +34,7 @@ export function normalizeStrict(input: string): string {
   return input
     .trim()
     .toLowerCase()
-    .replace(/[.,!?;:""'`´]/g, '')
+    .replace(PUNCT, '')
     .replace(/\s+/g, ' ')
     .trim();
 }

@@ -134,7 +134,7 @@ export const m01: Module = {
             { kind: 'translate', direction: 'tr-de', prompt: 'Yatmadan önce ne dersin?', answer: 'Gute Nacht' },
             { kind: 'translate', direction: 'tr-de', prompt: 'Resmî "nasılsınız?"', answer: 'Wie geht es Ihnen', alts: ['Wie geht es Ihnen?'] },
             { kind: 'translate', direction: 'tr-de', prompt: '"İyiyim, teşekkürler"', answer: 'Gut, danke', alts: ['Gut danke', 'Danke, gut'] },
-            { kind: 'translate', direction: 'tr-de', prompt: 'Samimi bir vedalaşma yaz', answer: 'Tschüss', alts: ['Bis bald', 'Servus', 'Bis später', 'Bis morgen'] },
+            { kind: 'translate', direction: 'tr-de', prompt: 'Samimi bir vedalaşma yaz', answer: 'Tschüss', alts: ['Tschüs', 'Bis bald', 'Servus', 'Pfiat di', 'Bis später', 'Bis morgen'] },
             {
               kind: 'mc',
               promptMd: '🇦🇹 Hem "merhaba" hem "hoşça kal" olarak kullanılan samimi kelime?',
