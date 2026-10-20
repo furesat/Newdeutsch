@@ -2,6 +2,7 @@ import { normalizePracticeStore, type PracticeStore } from './smartPractice';
 import Dexie, { type Table } from 'dexie';
 import { normalizeMistakeStore, type MistakeStore } from './mistakes';
 import { normalizeEvidenceStore, type EvidenceStore } from './evidence';
+import { normalizeOutputStore, type OutputStore } from './outputs';
 import { normalizeArticleStore, type ArticleStore } from './articles';
 import type { SrsCard, Progress, Settings, ProfileLearningSettings, Profile } from '@/types/progress';
 import type { HumanVoice, LabAttempt, LabRecording } from '@/types/lab';
@@ -224,6 +225,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.kv.delete(`journey:${profileId}`),
     db.kv.delete(`wortschatz:${profileId}`),
     db.kv.delete(`evidence:${profileId}`),
+    db.kv.delete(`outputs:${profileId}`),
   ]);
 }
 
@@ -388,6 +390,22 @@ export async function updateEvidence(
   });
 }
 
+// ── Öğrencinin metinleri (kv outputs:<profileId>): cihazda + yerel yedekte, buluta gitmez ──
+export const outputsKey = (profileId: string = activeProfileId) => `outputs:${profileId}`;
+
+export async function loadOutputs(profileId: string = activeProfileId): Promise<OutputStore> {
+  const row = await db.kv.get(outputsKey(profileId));
+  return normalizeOutputStore(row?.value);
+}
+
+export async function updateOutputs(fn: (store: OutputStore) => OutputStore, profileId: string = activeProfileId): Promise<OutputStore> {
+  return db.transaction('rw', db.kv, async () => {
+    const next = fn(await loadOutputs(profileId));
+    await db.kv.put({ key: outputsKey(profileId), value: next });
+    return next;
+  });
+}
+
 // ── Artikel-Trainer (kv articles:<profileId>): yalnız cihazda + yerel yedekte ──
 export const articlesKey = (profileId: string = activeProfileId) => `articles:${profileId}`;
 
@@ -475,10 +493,11 @@ export interface BackupBundle {
   articlesByProfile?: Record<string, ArticleStore>;
   journeyByProfile?: Record<string, JourneyProfile>;
   evidenceByProfile?: Record<string, EvidenceStore>;
+  outputsByProfile?: Record<string, OutputStore>;
 }
 
 export async function exportData(): Promise<BackupBundle> {
-  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows, replayRows, mistakeRows, articleRows, journeyRows, evidenceRows] = await Promise.all([
+  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows, replayRows, mistakeRows, articleRows, journeyRows, evidenceRows, outputRows] = await Promise.all([
     loadSettings(),
     db.cards.toArray(),
     db.kv.where('key').startsWith('progress:').toArray(),
@@ -490,7 +509,10 @@ export async function exportData(): Promise<BackupBundle> {
     db.kv.where('key').startsWith('articles:').toArray(),
     db.kv.where('key').startsWith('journey:').toArray(),
     db.kv.where('key').startsWith('evidence:').toArray(),
+    db.kv.where('key').startsWith('outputs:').toArray(),
   ]);
+  const outputsByProfile: Record<string, OutputStore> = {};
+  for (const row of outputRows) outputsByProfile[row.key.slice('outputs:'.length)] = normalizeOutputStore(row.value);
   const evidenceByProfile: Record<string, EvidenceStore> = {};
   for (const row of evidenceRows) evidenceByProfile[row.key.slice('evidence:'.length)] = normalizeEvidenceStore(row.value);
   const journeyByProfile: Record<string, JourneyProfile> = {};
@@ -538,6 +560,7 @@ export async function exportData(): Promise<BackupBundle> {
     articlesByProfile,
     journeyByProfile,
     evidenceByProfile,
+    outputsByProfile,
   };
 }
 
@@ -577,6 +600,11 @@ export async function importData(bundle: BackupBundle): Promise<void> {
   if (bundle.articlesByProfile) {
     for (const [id, store] of Object.entries(bundle.articlesByProfile)) {
       tasks.push(db.kv.put({ key: `articles:${id}`, value: normalizeArticleStore(store) }));
+    }
+  }
+  if (bundle.outputsByProfile) {
+    for (const [id, store] of Object.entries(bundle.outputsByProfile)) {
+      tasks.push(db.kv.put({ key: `outputs:${id}`, value: normalizeOutputStore(store) }));
     }
   }
   if (bundle.evidenceByProfile) {
