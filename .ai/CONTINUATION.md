@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "Education roadmap packages 01–23 as stacked PRs #209–#231 (none merged); 23 = local learning metrics card on Profile"
+last: "Stack #209–#231 brought to main via #232; teacher review: Review typed recall now checks the article (missing → hard, wrong → again)"
 chg:
 - f: docs/EDUCATION_ROADMAP.md
   a: docs

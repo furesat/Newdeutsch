@@ -221,6 +221,8 @@ export const tr = {
   "review.check": "Cevabımı kontrol et",
   "review.typedRight": "Doğru hatırladın. Önerilen: İyi.",
   "review.typedWrong": "Henüz değil — doğrusu: {a}. Önerilen: Tekrar.",
+  "review.typedNoArticle": "Kelime doğru, artikeli de söyle: {a}. Önerilen: Zor.",
+  "review.typedWrongArticle": "Kelime doğru ama artikel yanlış — doğrusu: {a}. Önerilen: Tekrar.",
   "review.front": "Türkçe",
   "review.back": "Almanca",
   "rate.again": "Tekrar",

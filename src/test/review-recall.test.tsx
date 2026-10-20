@@ -35,10 +35,10 @@ beforeEach(() => {
 });
 
 describe('review typed recall', () => {
-  it('correct typed answer (article optional) → check, suggested rating, objective evidence', async () => {
+  it('correct typed answer with article → check, suggested rating, objective evidence', async () => {
     view();
     const input = await screen.findByRole('textbox', { name: /Almancasını yaz/ });
-    fireEvent.change(input, { target: { value: 'urlaub' } });
+    fireEvent.change(input, { target: { value: 'der urlaub' } });
     fireEvent.click(screen.getByRole('button', { name: /Cevabımı kontrol et/ }));
     await flush();
     expect(screen.getByText(/Doğru hatırladın/)).toBeInTheDocument();
@@ -68,5 +68,24 @@ describe('recallAnswers', () => {
     const { recallAnswers } = await import('@/lib/recall');
     expect(recallAnswers('die Ordination [or-di-na-tsi-ON] (AT)')).toEqual({ answer: 'die Ordination', alts: ['Ordination'] });
     expect(recallAnswers('gehen')).toEqual({ answer: 'gehen', alts: [] });
+  });
+
+  it('noun without article: word counts as recalled, article shown, suggested "hard"', async () => {
+    view();
+    fireEvent.change(await screen.findByRole('textbox', { name: /Almancasını yaz/ }), { target: { value: 'Urlaub' } });
+    fireEvent.click(screen.getByRole('button', { name: /Cevabımı kontrol et/ }));
+    await flush();
+    expect(screen.getByText(/artikeli de söyle: der Urlaub/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Zor/ })).toHaveAttribute('aria-describedby');
+    expect(box.evidence.items[0]).toMatchObject({ correct: true });
+  });
+
+  it('wrong article is a mistake: suggested "again", evidence not correct', async () => {
+    view();
+    fireEvent.change(await screen.findByRole('textbox', { name: /Almancasını yaz/ }), { target: { value: 'das Urlaub' } });
+    fireEvent.click(screen.getByRole('button', { name: /Cevabımı kontrol et/ }));
+    await flush();
+    expect(screen.getByText(/artikel yanlış/)).toBeInTheDocument();
+    expect(box.evidence.items[0]).toMatchObject({ correct: false });
   });
 });
