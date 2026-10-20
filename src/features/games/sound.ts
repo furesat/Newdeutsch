@@ -1,0 +1,156 @@
+// Shared game sound engine: synthesized with Web Audio (no audio files, no dependency).
+// The context is created lazily on the first sound (always inside a user gesture → iOS allows it).
+// Device pref `deutschweg:games-sound` = 'off' mutes every game.
+import { useEffect, useState } from 'react';
+
+const PREF = 'deutschweg:games-sound';
+const EVENT = 'deutschweg:games-sound';
+
+let ctx: AudioContext | null = null;
+let master: GainNode | null = null;
+
+export function soundEnabled(): boolean {
+  try {
+    return localStorage.getItem(PREF) !== 'off';
+  } catch {
+    return true;
+  }
+}
+
+export function setSoundEnabled(on: boolean): void {
+  try {
+    if (on) localStorage.removeItem(PREF);
+    else localStorage.setItem(PREF, 'off');
+  } catch {
+    /* storage blocked: keep the in-memory choice via the event below */
+  }
+  if (master) master.gain.value = on ? 1 : 0;
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: on }));
+}
+
+export function useGameSound(): [boolean, (on: boolean) => void] {
+  const [on, setOn] = useState(soundEnabled);
+  useEffect(() => {
+    const sync = (e: Event) => setOn((e as CustomEvent<boolean>).detail);
+    window.addEventListener(EVENT, sync);
+    return () => window.removeEventListener(EVENT, sync);
+  }, []);
+  return [on, setSoundEnabled];
+}
+
+/** Audio context + master bus, or null when sound is off / Web Audio is unavailable. */
+export function audio(): { ctx: AudioContext; out: GainNode } | null {
+  if (!soundEnabled()) return null;
+  if (!ctx) {
+    const AC = typeof window !== 'undefined' ? (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext) : undefined;
+    if (!AC) return null;
+    try {
+      ctx = new AC();
+    } catch {
+      return null;
+    }
+    master = ctx.createGain();
+    master.gain.value = 1;
+    // Gentle limiter so stacked sounds never clip.
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -10;
+    comp.ratio.value = 6;
+    master.connect(comp).connect(ctx.destination);
+  }
+  if (ctx.state === 'suspended') void ctx.resume().catch(() => undefined);
+  return { ctx, out: master! };
+}
+
+export interface ToneOpts {
+  freq: number;
+  /** Seconds from now. */
+  at?: number;
+  dur: number;
+  type?: OscillatorType;
+  gain?: number;
+  /** Glide to this frequency over the tone. */
+  to?: number;
+  attack?: number;
+  /** Destination (defaults to the master bus). */
+  dest?: AudioNode;
+  detune?: number;
+}
+
+export function tone({ freq, at = 0, dur, type = 'sine', gain = 0.25, to, attack = 0.005, dest, detune = 0 }: ToneOpts): void {
+  const a = audio();
+  if (!a) return;
+  const t0 = a.ctx.currentTime + at;
+  const osc = a.ctx.createOscillator();
+  const g = a.ctx.createGain();
+  osc.type = type;
+  osc.detune.value = detune;
+  osc.frequency.setValueAtTime(freq, t0);
+  if (to) osc.frequency.exponentialRampToValueAtTime(Math.max(1, to), t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(gain, t0 + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(g).connect(dest ?? a.out);
+  osc.start(t0);
+  osc.stop(t0 + dur + 0.02);
+}
+
+let noiseBuf: AudioBuffer | null = null;
+
+export interface NoiseOpts {
+  at?: number;
+  dur: number;
+  gain?: number;
+  /** Band-pass centre (Hz); sweeps to `to` when given. */
+  freq?: number;
+  to?: number;
+  q?: number;
+  dest?: AudioNode;
+}
+
+export function noise({ at = 0, dur, gain = 0.2, freq = 2000, to, q = 1, dest }: NoiseOpts): void {
+  const a = audio();
+  if (!a) return;
+  if (!noiseBuf || noiseBuf.sampleRate !== a.ctx.sampleRate) {
+    noiseBuf = a.ctx.createBuffer(1, a.ctx.sampleRate, a.ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const t0 = a.ctx.currentTime + at;
+  const src = a.ctx.createBufferSource();
+  src.buffer = noiseBuf;
+  src.loop = true;
+  const bp = a.ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.Q.value = q;
+  bp.frequency.setValueAtTime(freq, t0);
+  if (to) bp.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+  const g = a.ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(gain, t0 + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(bp).connect(g).connect(dest ?? a.out);
+  src.start(t0);
+  src.stop(t0 + dur + 0.02);
+}
+
+/** A sub-bus that can be faded out early (e.g. cancel scheduled wheel ticks on unmount). */
+export function bus(): { node: GainNode; stop: () => void } | null {
+  const a = audio();
+  if (!a) return null;
+  const node = a.ctx.createGain();
+  node.connect(a.out);
+  return {
+    node,
+    stop: () => {
+      try {
+        node.gain.setTargetAtTime(0, a.ctx.currentTime, 0.02);
+        setTimeout(() => node.disconnect(), 200);
+      } catch {
+        /* already gone */
+      }
+    },
+  };
+}
+
+/** Note name helper: semitone offset from A4 (440 Hz). */
+export const hz = (semitonesFromA4: number) => 440 * 2 ** (semitonesFromA4 / 12);

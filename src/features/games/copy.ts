@@ -50,6 +50,8 @@ const tr = {
   noWords: 'Bu seviyede kelime yok.',
   vowel: 'ünlü',
   consonant: 'ünsüz',
+  soundOn: 'Sesi aç',
+  soundOff: 'Sesi kapat',
 };
 
 export type GamesCopyKey = keyof typeof tr;
@@ -102,6 +104,8 @@ const de: Record<GamesCopyKey, string> = {
   noWords: 'Keine Wörter auf diesem Niveau.',
   vowel: 'Vokal',
   consonant: 'Konsonant',
+  soundOn: 'Ton an',
+  soundOff: 'Ton aus',
 };
 
 const en: Record<GamesCopyKey, string> = {
@@ -152,6 +156,8 @@ const en: Record<GamesCopyKey, string> = {
   noWords: 'No words at this level.',
   vowel: 'vowel',
   consonant: 'consonant',
+  soundOn: 'Sound on',
+  soundOff: 'Sound off',
 };
 
 export const GAMES_COPY: Record<UiLang, Record<GamesCopyKey, string>> = { tr, de, en };
