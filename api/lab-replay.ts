@@ -1,6 +1,7 @@
 // Work Replay: "Bugün takıldım" (ses ≤60 sn ve/veya yazı) → Gemini → kalıp + mini rol oyunu önerisi.
 // Öneriler kullanıcı onayından sonra istemcide karta dönüşür; sunucu hiçbir şey saklamaz.
-import { AUDIO_TYPES, MAX_AUDIO_B64, callGeminiJson, dailyLimit, isAuthorized, safeJson, takeQuota, type GeminiPart } from './_lab.js';
+import { AUDIO_TYPES, MAX_AUDIO_B64, callGeminiJson, dailyLimit, isAuthorized, safeJson, type GeminiPart } from './_lab.js';
+import { takeSharedQuota } from './_quota.js';
 import { REPLAY_TEXT_MAX, buildReplayPrompt, validateReplay } from '../src/lib/labReplay.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -37,7 +38,7 @@ export default async function handler(req: any, res: any): Promise<void> {
     res.status(413).json({ error: 'audio too large' });
     return;
   }
-  if (!takeQuota('replay', dailyLimit())) {
+  if (!(await takeSharedQuota(req, 'replay', dailyLimit()))) {
     res.status(429).json({ error: 'daily limit reached' });
     return;
   }

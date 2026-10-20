@@ -2,7 +2,8 @@
 // KISITLI ephemeral token. Model, sistem talimatı ve ses ayarları token içinde kilitli
 // (bidiGenerateContentSetup) — istemci değiştiremez. Ana anahtar sunucuda kalır.
 // Biçim @google/genai SDK'sının tokens.create eşlemesinden doğrulandı (v1alpha/auth_tokens).
-import { dailyLimit, isAuthorized, logUpstream, safeJson, takeQuota } from './_lab.js';
+import { dailyLimit, isAuthorized, logUpstream, safeJson } from './_lab.js';
+import { takeSharedQuota } from './_quota.js';
 import { LIVE_SCENARIOS, buildLiveInstruction } from '../src/content/speaking/liveScenarios.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -33,7 +34,7 @@ export default async function handler(req: any, res: any): Promise<void> {
     return;
   }
   const sessionsPerDay = Number(process.env.LAB_DAILY_LIVE_SESSIONS) > 0 ? Math.floor(Number(process.env.LAB_DAILY_LIVE_SESSIONS)) : 4;
-  if (!takeQuota('live', Math.min(sessionsPerDay, dailyLimit()))) {
+  if (!(await takeSharedQuota(req, 'live', Math.min(sessionsPerDay, dailyLimit()), process.env, fetch, sessionsPerDay))) {
     res.status(429).json({ error: 'daily limit reached' });
     return;
   }
