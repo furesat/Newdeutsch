@@ -54,7 +54,7 @@ const BLOCK_KIND: Record<Block['type'], { label: MessageKey; icon: LucideIcon }>
 /** Kendi sabit başlığı olan bloklarda tür etiketi tekrar edilmez. */
 const OWN_HEADING = new Set<Block['type']>(['dialogue', 'flashcards', 'speaking', 'task', 'culture']);
 
-function BlockView({ block, moduleId, source, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; source: string; onContinue: () => void }) {
+function BlockView({ block, moduleId, source, blockKey, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; source: string; blockKey: string; onContinue: () => void }) {
   const { t } = useT();
   return (
     <div className="space-y-5">
@@ -65,7 +65,7 @@ function BlockView({ block, moduleId, source, onContinue }: { block: Exclude<Blo
       {block.type === 'culture' && <CultureNoteView block={block} />}
       {block.type === 'flashcards' && <FlashcardBlockView block={block} />}
       {block.type === 'speaking' && <SpeakingBlockView block={block} />}
-      {block.type === 'task' && <TaskBlockView block={block} />}
+      {block.type === 'task' && <TaskBlockView block={block} taskKey={blockKey} />}
       <Button full size="lg" onClick={onContinue}>
         {t('lesson.continue')} <ArrowRight size={18} />
       </Button>
@@ -227,7 +227,9 @@ export default function LessonPage() {
                 </MistakeSourceProvider>
               </div>
             ) : (
-              <BlockView block={current} moduleId={activeModule.id} source={`${activeModule.title} · Eğitim ifadeleri`} onContinue={next} />
+              <EvidenceSourceProvider value={{ source: 'lesson', ref: activeLesson.id, level: levelOfModuleId(activeModule.id) }}>
+                <BlockView block={current} moduleId={activeModule.id} source={`${activeModule.title} · Eğitim ifadeleri`} blockKey={`${activeLesson.id}#${step}`} onContinue={next} />
+              </EvidenceSourceProvider>
             )}
           </motion.div>
           <LessonNotes lessonId={activeLesson.id} />

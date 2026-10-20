@@ -34,6 +34,7 @@ import { vocabImage } from '@/content/vocabImages';
 import { dialogueSpeakerGender, textGender } from '@/content/speakerGenders';
 import { dialogueVoices, type SpeakerGender } from '@/lib/azureSpeech';
 import { getLang, translate, type MessageKey } from '@/i18n';
+import { WritingTask } from './WritingTask';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 /** Başlık başındaki dekoratif emoji (🟦, 🟩 …) yerine tasarımın renk çubuğu kullanılır. */
@@ -411,13 +412,14 @@ function FlipCard({ front, back }: { front: string; back: string }) {
   );
 }
 
-export function TaskBlockView({ block }: { block: TaskBlock }) {
+export function TaskBlockView({ block, taskKey }: { block: TaskBlock; taskKey?: string }) {
   return (
     <section className="rounded-2xl border border-primary/30 bg-primary-soft p-4">
       <div className="mb-1 flex items-center gap-2 font-bold text-primary">
         <Target size={18} /> {tt('blk.task')}
       </div>
       <p className="text-sm">{block.instruction}</p>
+      {taskKey && <WritingTask taskKey={taskKey} instruction={block.instruction} />}
     </section>
   );
 }

@@ -49,3 +49,21 @@ export function recordAnswer(
     }),
   ).catch(() => {});
 }
+
+/** Yazma/konuşma öz kontrolü: kendi metni (production) ama öz değerlendirme → ustalık değil. */
+export function recordSelfReport(ctx: EvidenceContextValue, activityId: string, selfScore: number, skill: 'writing' | 'spoken-production' = 'writing'): void {
+  void updateEvidence((store) =>
+    addEvidence(store, {
+      source: skill === 'writing' ? 'writing' : 'speaking',
+      ref: ctx.ref,
+      level: ctx.level,
+      activityId,
+      skill,
+      strength: 'production',
+      firstAttempt: true,
+      assistance: [],
+      evaluation: 'self-report',
+      selfScore: Math.max(0, Math.min(1, selfScore)),
+    }),
+  ).catch(() => {});
+}
