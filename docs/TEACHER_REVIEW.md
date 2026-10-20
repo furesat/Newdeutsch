@@ -14,6 +14,7 @@ Each row is one PR.
 | 2026-10-20 | m01-l2 | heißen conjugation, du/Sie, „Schön, dich kennenzulernen“, exercise keys checked | none |
 | 2026-10-20 | m01-l3 + module test | Natural correct answers rejected: two sentences / „und wohne“ for „Türkiye’denim, Viyana’da oturuyorum“, „etwas Deutsch“, formal „Wo wohnen Sie?“ | alts added, guarded by src/test/m01-accepted-answers.test.ts |
 | 2026-10-20 | m02 | Module test „24 yaşındayım“ missed „vierundzwanzig Jahre alt“ (accepted in the lesson); gender-neutral „İçerik üreticisiyim“ accepted only the feminine form; „in einer Firma“ rejected | alts added, guarded by src/test/m02-accepted-answers.test.ts |
+| 2026-10-20 | m03 | „Çocuğum yok“ (singular) rejected „Ich habe kein Kind“; gender-neutral „Bu kardeşim …“ accepted only „mein Bruder … Er“, not Schwester/Sie, „29 Jahre alt“ or „freundlich“ | alts added, guarded by src/test/m03-accepted-answers.test.ts |
 
 ## Still for a human teacher
 
