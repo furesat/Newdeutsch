@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkAnswer } from '@/lib/answer';
 import { m05 } from '@/content/modules/m05';
-import type { Exercise } from '@/types/content';
+import { isBlankLine, type Exercise } from '@/types/content';
 
 const all: Exercise[] = [
   ...m05.lessons.flatMap((l) => l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items : []))),
@@ -14,10 +14,19 @@ const accepts = (prompt: string, typed: string) => {
   return found.every((e) => checkAnswer(typed, e.answer, e.alts));
 };
 
+// Dialogue blanks whose Turkish cue matches (e.g. "Hesap, lütfen.").
+const acceptsBlank = (tr: string, typed: string) => {
+  const blanks = all.flatMap((e) => (e.kind === 'dialogue-complete' ? e.lines.filter(isBlankLine).filter((l) => l.tr === tr) : []));
+  expect(blanks.length).toBeGreaterThan(0);
+  return blanks.every((l) => checkAnswer(typed, l.answer, l.alts));
+};
+
 describe('m05 accepts natural correct answers', () => {
   it('paying: taught "Ich möchte bezahlen" and Austrian "Zahlen, bitte"', () => {
     expect(accepts('"Hesap, lütfen!"', 'Ich möchte bezahlen.')).toBe(true);
     expect(accepts('"Hesap, lütfen!"', 'Zahlen, bitte!')).toBe(true);
+    expect(acceptsBlank('Hesap, lütfen.', 'Zahlen, bitte!')).toBe(true);
+    expect(acceptsBlank('Hesap, lütfen.', 'Ich möchte bezahlen.')).toBe(true);
   });
   it('hungry / thirsty with adjectives', () => {
     expect(accepts('"Acıktım."', 'Ich bin hungrig.')).toBe(true);

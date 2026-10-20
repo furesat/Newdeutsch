@@ -239,7 +239,7 @@ export const m05: Module = {
               promptMd: 'Hesabı iste:',
               lines: [
                 { speaker: 'Garson', de: 'Sonst noch etwas?', tr: 'Başka bir şey?' },
-                { blank: true, answer: 'Die Rechnung, bitte', tr: 'Hesap, lütfen.', alts: ['Die Rechnung bitte', 'Ich möchte bezahlen'] },
+                { blank: true, answer: 'Die Rechnung, bitte', tr: 'Hesap, lütfen.', alts: ['Die Rechnung bitte', 'Ich möchte bezahlen', 'Zahlen, bitte', 'Zahlen bitte'] },
               ],
             },
             { kind: 'match', promptMd: 'Kelimeyi anlamıyla eşleştir.', pairs: [{ left: 'die Speisekarte', right: 'menü' }, { left: 'die Rechnung', right: 'hesap' }, { left: 'das Trinkgeld', right: 'bahşiş' }, { left: 'bestellen', right: 'sipariş etmek' }, { left: 'bezahlen', right: 'ödemek' }] },
