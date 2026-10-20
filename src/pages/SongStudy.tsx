@@ -1,4 +1,6 @@
 import { useGoBack } from '@/lib/navHistory';
+import { songsEnabled } from '@/lib/contentRights';
+import { SongsUnavailable } from '@/features/music/SongsUnavailable';
 import { forwardRef, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { SongCover } from '@/components/ui/SongCover';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -74,6 +76,11 @@ const RATES = [0.5, 0.75, 1, 1.25];
 
 
 export default function SongStudy() {
+  if (!songsEnabled()) return <SongsUnavailable />;
+  return <SongStudyPage />;
+}
+
+function SongStudyPage() {
   const { id = '' } = useParams();
   const goBack = useGoBack();
   const song = useMemo(() => getSong(id), [id]);
