@@ -5,6 +5,7 @@ import { Skeleton } from '@/components/ui/primitives';
 import { gameById } from '@/features/games/catalog';
 
 const GAMES = {
+  sprachdetektiv: lazy(() => import('@/features/games/sprachdetektiv/Sprachdetektiv')),
   gluecksrad: lazy(() => import('@/features/games/gluecksrad/Gluecksrad')),
 };
 
@@ -19,3 +20,4 @@ export default function GamePlay() {
     </Suspense>
   );
 }
+
