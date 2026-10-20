@@ -20,6 +20,7 @@ Each row is one PR.
 | 2026-10-20 | m06 | „Bu çok pahalı“ accepted only „zu teuer“, not the literal „sehr teuer“; module test lacked lesson alts („Wie viel kostet das“, „… zusammen“); „Ich hätte gern …“, „Darf ich das anprobieren?“, „Das passt“, spoken prices („zwei fünfzig“) rejected. Note: answer checking is umlaut-tolerant by design (Apfel = Äpfel) | alts added, guarded by src/test/m06-accepted-answers.test.ts |
 | 2026-10-20 | m07 | „Kira ne kadar?“ rejected „Wie viel kostet die Miete?“; „Daire kaç m²?“ rejected the literal „Wie viele Quadratmeter …?“; position verb „steht“ (Fernseher, Kühlschrank) rejected; „im Monat / monatlich / beträgt“, „besichtigen“, „Wie viele Zimmer gibt es?“, „Die Wohnung hat keinen Garten“ rejected | alts added, guarded by src/test/m07-accepted-answers.test.ts |
 | 2026-10-20 | m08 | Directions rejected „immer geradeaus“, „nach rechts abbiegen“, „bis zur Ampel geradeaus“ word order, colloquial „gegenüber vom“; „Wie fährst du zur Arbeit?“, „Der Park ist nah“, „… in der Nähe eine Bank?“ rejected | alts added, guarded by src/test/m08-accepted-answers.test.ts |
+| 2026-10-20 | m09 | „gerne“ rejected wherever „gern“ was the key; adverb-first order („Manchmal gehe ich …“, „Jeden Tag lerne ich …“), „in der Woche“, „schwimmen gehen“, „Lust auf einen Kaffee“, „Willst du …?“, „Wann sollen wir uns treffen?“, „Leider nicht, …“ rejected. Verb-position mistakes stay wrong | alts added (gern → gerne generated per item), guarded by src/test/m09-accepted-answers.test.ts |
 
 ## Still for a human teacher
 
