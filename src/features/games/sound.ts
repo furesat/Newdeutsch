@@ -38,9 +38,52 @@ export function useGameSound(): [boolean, (on: boolean) => void] {
   return [on, setSoundEnabled];
 }
 
+let stale = false;
+let unlockBound = false;
+
+function dropContext(): void {
+  const old = ctx;
+  ctx = null;
+  master = null;
+  stale = false;
+  if (old && old.state !== 'closed') void old.close().catch(() => undefined);
+}
+
+/** Resume inside a tap: iOS only lets a suspended/"interrupted" context restart from a user gesture. */
+function unlock(): void {
+  if (!ctx) return;
+  if (stale || ctx.state === 'closed') {
+    dropContext();
+    return;
+  }
+  if (ctx.state !== 'running') void ctx.resume().catch(dropContext);
+}
+
+/** iOS/Android: after switching apps (WhatsApp, call, lock screen) the context is suspended or
+ *  "interrupted" and sometimes stays silent even when it reports running. Mark it stale while hidden
+ *  and start a fresh context with the next sound/tap after coming back. */
+function bindLifecycle(): void {
+  if (unlockBound || typeof document === 'undefined') return;
+  unlockBound = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      if (ctx) {
+        stale = true;
+        void ctx.suspend().catch(() => undefined);
+      }
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    if (ctx) stale = true;
+  });
+  for (const ev of ['pointerdown', 'touchend', 'keydown'] as const) window.addEventListener(ev, unlock, { capture: true, passive: true });
+}
+
 /** Audio context + master bus, or null when sound is off / Web Audio is unavailable. */
 export function audio(): { ctx: AudioContext; out: GainNode } | null {
   if (!soundEnabled()) return null;
+  bindLifecycle();
+  if (ctx && (stale || ctx.state === 'closed')) dropContext();
   if (!ctx) {
     const AC = typeof window !== 'undefined' ? (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext) : undefined;
     if (!AC) return null;
@@ -57,9 +100,13 @@ export function audio(): { ctx: AudioContext; out: GainNode } | null {
     comp.ratio.value = 6;
     master.connect(comp).connect(ctx.destination);
   }
-  if (ctx.state === 'suspended') void ctx.resume().catch(() => undefined);
+  // "suspended" (autoplay / background) and Safari's "interrupted" both need resume().
+  if (ctx.state !== 'running') void ctx.resume().catch(() => undefined);
   return { ctx, out: master! };
 }
+
+/** A node from an older (replaced) context cannot be connected to the new one. */
+const sameCtx = (a: { ctx: AudioContext }, dest?: AudioNode) => !dest || dest.context === a.ctx;
 
 export interface ToneOpts {
   freq: number;
@@ -78,7 +125,7 @@ export interface ToneOpts {
 
 export function tone({ freq, at = 0, dur, type = 'sine', gain = 0.25, to, attack = 0.005, dest, detune = 0 }: ToneOpts): void {
   const a = audio();
-  if (!a) return;
+  if (!a || !sameCtx(a, dest)) return;
   const t0 = a.ctx.currentTime + at;
   const osc = a.ctx.createOscillator();
   const g = a.ctx.createGain();
@@ -109,7 +156,7 @@ export interface NoiseOpts {
 
 export function noise({ at = 0, dur, gain = 0.2, freq = 2000, to, q = 1, dest }: NoiseOpts): void {
   const a = audio();
-  if (!a) return;
+  if (!a || !sameCtx(a, dest)) return;
   if (!noiseBuf || noiseBuf.sampleRate !== a.ctx.sampleRate) {
     noiseBuf = a.ctx.createBuffer(1, a.ctx.sampleRate, a.ctx.sampleRate);
     const d = noiseBuf.getChannelData(0);
@@ -157,16 +204,24 @@ export const hz = (semitonesFromA4: number) => 440 * 2 ** (semitonesFromA4 / 12)
 
 /** Repeat `step` every `periodMs` on its own sub-bus (ambience, thinking music). Returns stop. */
 export function loop(step: (dest: AudioNode, i: number) => void, periodMs: number): () => void {
-  const b = bus();
+  let b = bus();
   if (!b) return () => undefined;
   let i = 0;
   step(b.node, i++);
   const id = setInterval(() => {
     if (!soundEnabled()) return;
+    // The context may have been replaced after the app was in the background: follow it.
+    const a = audio();
+    if (!a) return;
+    if (!b || b.node.context !== a.ctx) {
+      b?.stop();
+      b = bus();
+      if (!b) return;
+    }
     step(b.node, i++);
   }, periodMs);
   return () => {
     clearInterval(id);
-    b.stop();
+    b?.stop();
   };
 }

@@ -36,3 +36,69 @@ describe('Glücksrad sounds', () => {
     expect(soundEnabled()).toBe(true);
   });
 });
+
+describe('sound after switching apps', () => {
+  it('starts a fresh audio context after the page was hidden (iOS interrupted context)', async () => {
+    const { vi } = await import('vitest');
+    const made: FakeCtx[] = [];
+    class FakeNode {
+      context: unknown;
+      gain = { value: 1, setTargetAtTime: () => undefined };
+      threshold = { value: 0 };
+      ratio = { value: 0 };
+      constructor(c: unknown) {
+        this.context = c;
+      }
+      connect(n: unknown) {
+        return n;
+      }
+      disconnect() {}
+    }
+    class FakeCtx {
+      state: string = 'running';
+      currentTime = 0;
+      sampleRate = 44100;
+      destination = {};
+      constructor() {
+        made.push(this);
+      }
+      createGain() {
+        return new FakeNode(this);
+      }
+      createDynamicsCompressor() {
+        return new FakeNode(this);
+      }
+      resume = vi.fn(async () => {
+        this.state = 'running';
+      });
+      suspend = vi.fn(async () => {
+        this.state = 'suspended';
+      });
+      close = vi.fn(async () => {
+        this.state = 'closed';
+      });
+    }
+    vi.stubGlobal('AudioContext', FakeCtx);
+    localStorage.clear();
+    vi.resetModules();
+    const snd = await import('@/features/games/sound');
+    const first = snd.audio()!.ctx as unknown as FakeCtx;
+    expect(made).toHaveLength(1);
+
+    // Interrupted (Safari) → resumed on the next sound.
+    first.state = 'interrupted';
+    snd.audio();
+    expect(first.resume).toHaveBeenCalled();
+
+    // App switch: hidden → visible → next sound uses a new context, old one closed.
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(first.suspend).toHaveBeenCalled();
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    const second = snd.audio()!.ctx as unknown as FakeCtx;
+    expect(second).not.toBe(first);
+    expect(first.close).toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+});

@@ -132,6 +132,20 @@ vfy:
 - c: npm test / npm run lint / npm run build
   r: pass
 
+## 2026-10-20 — Fix: game sound silent after switching apps
+
+chg:
+- f: src/features/games/sound.ts, src/test/games-sound.test.ts
+  a: fix
+  n: after leaving the app (WhatsApp, lock screen, call) iOS left the AudioContext suspended/"interrupted" → no sound; now hidden page suspends + marks the context stale, the next sound/tap builds a fresh context (old closed), any non-running state is resumed on taps (pointerdown/touchend/keydown capture), nodes of a replaced context are skipped, loops follow the new context
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass
+- c: Chromium hidden → visible → tap on /spiele/gluecksrad
+  r: pass (old context closed, new one running with sound)
+- c: real iPhone app switch
+  r: skip — to verify by owner
+
 ## 2026-10-20 — Game sound library + Glücksrad show (difficulty, 5 rounds + final, host, effects)
 
 chg:

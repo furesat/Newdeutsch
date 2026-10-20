@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "Sound library for all games + Glücksrad show v2 (difficulty, 5 rounds + final, host Herr Glitzer, effects)"
+last: "Fix: game sounds come back after switching apps (fresh AudioContext after hidden page)"
 chg:
 - f: src/features/games/**, src/pages/{Games,GamePlay}.tsx, src/App.tsx, src/lib/pageMeta.ts, src/components/Layout.tsx, src/pages/More.tsx, src/i18n/*, src/index.css
   a: add
