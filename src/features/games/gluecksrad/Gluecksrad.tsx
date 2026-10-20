@@ -1,6 +1,6 @@
 // Glücksrad — game-show look: night purple stage, gold lights, Bungee lettering, SVG wheel.
 import { useCallback, useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { Lightbulb, Mic, RotateCw, Sparkles, Volume2 } from 'lucide-react';
+import { Lightbulb, Mic, RotateCw, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { speak } from '@/lib/tts';
 import { usePronunciationPractice } from '@/components/ui/PronunciationPractice';
@@ -9,6 +9,8 @@ import { useGameFonts } from '../fonts';
 import { GAME_LEVELS, loadBest, pickRandom, saveBest, wordsFor, type GameLevel, type GameWord } from '../wordBank';
 import { useGamesText } from '../copy';
 import { GameBackLink } from '../GameShell';
+import { useGameSound } from '../sound';
+import * as sfx from './sounds';
 import {
   CONSONANTS,
   HINT_COST,
@@ -47,6 +49,17 @@ function reducedMotion(): boolean {
   }
 }
 
+/** Sound for an outcome (win/lose fanfares are played when the round ends). */
+function outcomeSound(o: Outcome): void {
+  if (o.type === 'hit' || o.type === 'vowelHit') sfx.playLetterHit(o.count);
+  else if ((o.type === 'miss' || o.type === 'loseTurn' || o.type === 'wrongSolve') && o.usedJoker) sfx.playJokerUsed();
+  else if (o.type === 'miss') sfx.playMiss();
+  else if (o.type === 'wrongSolve') sfx.playWrongSolve();
+  else if (o.type === 'loseTurn') sfx.playLoseTurn();
+  else if (o.type === 'bankrupt') sfx.playBankrupt();
+  else if (o.type === 'joker') sfx.playJoker();
+}
+
 function fullAnswer(w: GameWord): string {
   return w.de;
 }
@@ -71,6 +84,9 @@ export default function Gluecksrad() {
   const [pronAwarded, setPronAwarded] = useState<number | null>(null);
   const banked = useRef(false);
   const spinTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stopTicks = useRef<() => void>(() => undefined);
+  const endTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [soundOn, setSoundOn] = useGameSound();
 
   const ended = round.status !== 'playing';
 
@@ -92,6 +108,8 @@ export default function Gluecksrad() {
 
   useEffect(() => () => {
     if (spinTimer.current) clearTimeout(spinTimer.current);
+    if (endTimer.current) clearTimeout(endTimer.current);
+    stopTicks.current();
   }, []);
 
   // Bank the round once it ends; the best total is stored per profile on this device.
@@ -102,7 +120,13 @@ export default function Gluecksrad() {
       const nt = total + round.roundScore;
       setTotal(nt);
       setBest(saveBest(profileId, GAME, nt));
-      if (word) speak(word.article ? `${word.article} ${word.de}` : word.de, { accent: 'de-AT' });
+      // Fanfare first (after the last tile dings), then the answer is read out.
+      endTimer.current = setTimeout(() => {
+        sfx.playWin();
+        if (word) endTimer.current = setTimeout(() => speak(word.article ? `${word.article} ${word.de}` : word.de, { accent: 'de-AT' }), 1700);
+      }, 350);
+    } else {
+      endTimer.current = setTimeout(sfx.playLose, 450);
     }
   }, [ended, round.status, round.roundScore, profileId, word, total]);
 
@@ -110,6 +134,7 @@ export default function Gluecksrad() {
     if (pronAwarded !== null) return;
     const nt = total + PRON_BONUS;
     setPronAwarded(PRON_BONUS);
+    sfx.playBonus();
     setTotal(nt);
     setBest(saveBest(profileId, GAME, nt));
   };
@@ -125,6 +150,7 @@ export default function Gluecksrad() {
       : o.type === 'solved' ? gt('won')
       : o.usedJoker ? gt('jokerUsed') : gt('wrongSolve');
     setMessage(text);
+    outcomeSound(o);
   };
 
   const spin = () => {
@@ -132,6 +158,8 @@ export default function Gluecksrad() {
     const index = Math.floor(Math.random() * WHEEL.length);
     const jitter = (Math.random() - 0.5) * (SEG_DEG - 8);
     const next = targetRotation(rotation, index, reducedMotion() ? 1 : 5, jitter);
+    stopTicks.current();
+    stopTicks.current = sfx.playSpin(rotation, next, (reducedMotion() ? 700 : SPIN_MS) / 1000);
     setRotation(next);
     setPhase('spinning');
     setMessage(gt('spinning'));
@@ -139,6 +167,7 @@ export default function Gluecksrad() {
       const seg = WHEEL[segmentAt(next)];
       if (seg.kind === 'points') {
         setArmed(seg.value);
+        sfx.playLandPoints(seg.value);
         setPhase('consonant');
         setMessage(gt('pickConsonant', { v: seg.value }));
         return;
@@ -159,6 +188,7 @@ export default function Gluecksrad() {
       say(res.outcome);
       setPhase('idle');
     } else if (phase === 'vowel' && VOWELS.includes(l)) {
+      sfx.playCoin();
       const res = buyVowel(round, l);
       setRound(res.s);
       say(res.outcome);
@@ -188,11 +218,13 @@ export default function Gluecksrad() {
   };
 
   const nextRound = () => {
+    sfx.playNewRound();
     setRoundNo((n) => n + 1);
     start(level);
   };
 
   const changeLevel = (lv: GameLevel) => {
+    sfx.playNewRound();
     setLevel(lv);
     used.current = new Set();
     setRoundNo(1);
@@ -216,6 +248,20 @@ export default function Gluecksrad() {
     <Stage>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <GameBackLink light />
+        <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            setSoundOn(!soundOn);
+            if (!soundOn) sfx.playClick();
+          }}
+          aria-pressed={soundOn}
+          aria-label={soundOn ? gt('soundOff') : gt('soundOn')}
+          title={soundOn ? gt('soundOff') : gt('soundOn')}
+          className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
+        >
+          {soundOn ? <Volume2 size={18} aria-hidden /> : <VolumeX size={18} aria-hidden />}
+        </button>
         <div role="radiogroup" aria-label={gt('level')} className="flex gap-1 rounded-full bg-white/10 p-1">
           {GAME_LEVELS.map((lv) => (
             <button
@@ -230,6 +276,7 @@ export default function Gluecksrad() {
               {lv}
             </button>
           ))}
+        </div>
         </div>
       </div>
 
@@ -265,13 +312,13 @@ export default function Gluecksrad() {
                 <ShowButton onClick={spin} disabled={phase !== 'idle'} primary>
                   <RotateCw size={18} className={phase === 'spinning' ? 'animate-spin' : ''} aria-hidden /> {gt('spin')}
                 </ShowButton>
-                <ShowButton onClick={() => setPhase('vowel')} disabled={phase !== 'idle' || !canBuyVowel(round)}>
+                <ShowButton onClick={() => { sfx.playClick(); setPhase('vowel'); }} disabled={phase !== 'idle' || !canBuyVowel(round)}>
                   {gt('buyVowel', { n: VOWEL_COST })}
                 </ShowButton>
-                <ShowButton onClick={() => setPhase('solve')} disabled={phase !== 'idle'}>
+                <ShowButton onClick={() => { sfx.playOpenSolve(); setPhase('solve'); }} disabled={phase !== 'idle'}>
                   {gt('solve')}
                 </ShowButton>
-                <ShowButton onClick={() => setRound((r) => showHint(r))} disabled={round.hintShown || phase === 'spinning'}>
+                <ShowButton onClick={() => { sfx.playHint(); setRound((r) => showHint(r)); }} disabled={round.hintShown || phase === 'spinning'}>
                   <Lightbulb size={16} aria-hidden /> {round.misses >= 2 ? gt('hint') : gt('hintCost', { n: HINT_COST })}
                 </ShowButton>
               </div>
@@ -302,7 +349,7 @@ export default function Gluecksrad() {
                     className="min-w-0 flex-1 rounded-xl border-2 border-[#FFC83D]/60 bg-[#1A0840] px-4 py-2.5 text-lg text-white placeholder:text-white/40 focus:border-[#FFC83D] focus:outline-none sm:max-w-sm"
                   />
                   <ShowButton type="submit" primary disabled={!typed.trim()}>{gt('solveSubmit')}</ShowButton>
-                  <ShowButton onClick={() => setPhase('idle')}>{gt('cancel')}</ShowButton>
+                  <ShowButton onClick={() => { sfx.playClick(); setPhase('idle'); }}>{gt('cancel')}</ShowButton>
                 </form>
               )}
 

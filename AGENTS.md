@@ -132,6 +132,18 @@ vfy:
 - c: npm test / npm run lint / npm run build
   r: pass
 
+## 2026-10-20 — Game sounds: shared Web Audio engine + Glücksrad sound set
+
+chg:
+- f: src/features/games/sound.ts, src/features/games/gluecksrad/{sounds.ts,Gluecksrad.tsx}, src/features/games/copy.ts, src/test/games-sound.test.ts
+  a: add
+  n: synthesized sounds (no files, no dependency; context created on first tap, compressor limiter); device pref deutschweg:games-sound=off mutes all games (speaker button, tr/de/en); Glücksrad: spin whoosh + peg clicks timed to the wheel's cubic-bezier (slow at the end), land jingle, one ding per revealed tile, miss buzzer, bankrupt fall, Aussetzen uh-oh, joker sparkle/shield, vowel coin, hint chime, wrong-solve buzz, win fanfare + synthesized applause then answer TTS, lose trombone, pronunciation-bonus coins, new round shuffle
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (628)
+- c: Chromium 390 tr with instrumented AudioContext (spin, letter, wrong solve, mute)
+  r: pass (peak 0.24, muted = 0 nodes, no page errors)
+
 ## 2026-10-20 — Games phase 1: /spiele hub + Glücksrad
 
 chg:
