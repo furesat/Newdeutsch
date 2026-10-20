@@ -1,20 +1,34 @@
 st: stable
-phase: split
-last: "Glücksrad sounds + shared game sound engine (src/features/games/sound.ts)"
+phase: done
+last: "Sprachdetektiv: six original A1–B1 detective cases on codex/sprachdetektiv"
 chg:
-- f: src/features/games/**, src/pages/{Games,GamePlay}.tsx, src/App.tsx, src/lib/pageMeta.ts, src/components/Layout.tsx, src/pages/More.tsx, src/i18n/*, src/index.css
+- f: src/features/games/sprachdetektiv/
   a: add
-  n: hub + Glücksrad; other games status 'soon' in catalog.ts
+  n: "18 clues, 6 deductions, 6 sentence tasks; DE/TR/EN; profile-local bests and recall"
+- f: src/features/games/catalog.ts, src/pages/GamePlay.tsx, src/lib/pageMeta.ts
+  a: edit
+  n: "catalog + lazy entry; specific metadata under existing noindex game route"
+- f: src/test/games-gluecksrad.test.tsx, src/test/page-meta.test.ts
+  a: edit
+  n: "updated mini-game count and localized detective metadata coverage"
+- f: docs/SPRACHDETEKTIV.md, AGENTS.md, .ai/MAP.md
+  a: docs
+  n: "integration, learning rules, storage limits and route handoff"
 vfy:
-- c: "npm test / npm run lint / npm run build"
+- c: "npm run lint"
   r: pass
-- c: "Chromium 390 tr / 1440 de / 390 en"
+- c: "npm run build"
+  r: pass
+- c: "focused game, sound, page-meta and smoke regression tests (81 tests)"
+  r: pass
+- c: "Chromium 390 TR full case + persisted reload; 1440 desktop; 320 DE/EN overflow"
   r: pass
 next:
-- "On 'devam': next game in order — Galgenmännchen (Gochi Hand, German hints, article after solving) → Wortsuche (timed/untimed) → Kreuzworträtsel (TR/DE clues) → Millionär (A1→C1, jokers, level rewards) → Sprachstadt (city, characters answer in German, speaking/listening) → Wortjäger (falling words, lives, speed, A1–B2)"
-- "Per game: own sound set in src/features/games/<id>/sounds.ts on ../sound.ts (tone/noise/bus, respect mute) + mute button; src/features/games/<id>/{logic.ts,<Name>.tsx}, add to GAMES map in src/pages/GamePlay.tsx, set status 'ready' in catalog.ts, copy keys tr/de/en in copy.ts, tests"
-- "PAUSED by owner — do not start until asked: IT-Techniker Akademie Modul 7 IT-Deutsch (scope in docs/IT_ACADEMY.md)"
-- "Owner action: run supabase/migrations/0003_academy.sql + insert own academy_members row"
+- "Owner can review/copy codex/sprachdetektiv; do not merge without explicit request"
+- "Claude's other game work continues separately; preserve its catalog/lazy registrations when combining branches"
+- "Future optional extension: more reviewed cases; scheduled SRS/backup integration is not implemented"
+- "Previously paused academy module 7 remains paused; see docs/IT_ACADEMY.md"
 avoid:
-- "Words only from structured dictionary entries with Turkish meaning (wordBank.ts) — never split prose"
-- "No fake pronunciation scores; hide bonus when recognition unsupported"
+- "No edits to Claude's game implementations; no automatic merge or production deployment"
+- "No invented pronunciation/proficiency score; game accuracy is not a CEFR assessment"
+- "No cloud/XP/SRS writes from this game; unfinished sessions are not persisted"
