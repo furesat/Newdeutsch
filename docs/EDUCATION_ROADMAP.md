@@ -17,8 +17,8 @@ Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
 | 04 | P0-05 | Lesson "worked through" vs skill evidence shown separately ("not measured yet") | PR #212 |
 | 05 | P1-02 | Writing tasks: answer box, saved draft, revision, self-check (self-report ≠ mastery) | PR #213 |
 | 06 | P0-05 | Reading questions: answer first, then reveal + self-check; translation behind a tap | PR #214 |
-| 07 | P1-02 | Speaking blocks: own answer (record/self-check), mic-free alternative, "speaking not assessed" | PR |
-| 08 | §7.2 | Pronunciation score honesty: Azure analysis vs approximate word match vs no score | open |
+| 07 | P1-02 | Speaking blocks: own answer (record/self-check), mic-free alternative, "speaking not assessed" | PR #215 |
+| 08 | §7.2 | Pronunciation score honesty: Azure analysis vs approximate word match vs no score | PR |
 | 09 | P1-07 | Exam score truthfulness: objective vs self-assessed parts, no "official" wording | open |
 | 10 | §3.4 / P1-03 | B2 choice: honest notice (no B2 course yet) | open |
 | 11 | P1-01 | Objective graph: stable objective ids from module/lesson can-do; every item linked | open |
