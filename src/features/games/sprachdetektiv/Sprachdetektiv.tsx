@@ -23,7 +23,8 @@ import { useLang } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { stopSpeaking as stop } from '@/lib/tts';
-import { GameBackLink } from '../GameShell';
+import { GameBackLink, useGameMusicButton } from '../GameShell';
+import { NOIR_JAZZ } from '../sounds/tracks';
 import { useGameSound } from '../sound';
 import { saveBest } from '../wordBank';
 import { CASES, type CaseFile } from './content';
@@ -133,6 +134,7 @@ function Detective({ profileId }: { profileId: string }) {
   const lang = useLang();
   const c = (key: keyof typeof COPY) => COPY[key][lang];
   const [sound, setSound] = useGameSound();
+  const musicButton = useGameMusicButton(NOIR_JAZZ, sound, 'sd-icon-button');
   const [book, setBook] = useState<Notebook>(() => readBook(profileId));
   const [unsaved, setUnsaved] = useState(false);
   const [active, setActive] = useState<number | null>(null);
@@ -243,6 +245,7 @@ function Detective({ profileId }: { profileId: string }) {
     <div className="sd-game">
       <div className="sd-top">
         <GameBackLink light />
+        <span style={{ marginLeft: 'auto', marginRight: 8 }}>{musicButton}</span>
         <button
           className="sd-icon-button"
           type="button"

@@ -24,6 +24,7 @@ vi.mock('@/components/ui/SpeakButton', () => ({
 }));
 vi.mock('../GameShell', () => ({
   GameBackLink: () => <a href="/spiele">Games</a>,
+  useGameMusicButton: () => null,
 }));
 vi.mock('../wordBank', () => ({ saveBest: vi.fn() }));
 vi.mock('./sounds', () => ({

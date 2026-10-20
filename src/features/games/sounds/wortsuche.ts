@@ -1,27 +1,35 @@
-// Wortsuche — bubbly: rising selection notes, bubble pops, timer ticks.
+// Wortsuche — bubbly underwater: marimba steps that climb with the selection, bubble pops, chimes.
 import { hz, noise, tone } from '../sound';
-import { chord } from './common';
+import { bellFM, crowd, marimba, vibes } from './instruments';
 
-/** n-th letter selected while dragging: pitch climbs with the selection. */
-export const letterSelect = (n = 0) => tone({ freq: hz(3 + Math.min(n, 14) * 2), dur: 0.07, type: 'sine', gain: 0.14 });
+const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33];
 
-/** Word found: bubble pop + chord. */
+/** n-th letter selected while dragging: pentatonic marimba climbing with the selection. */
+export const letterSelect = (n = 0) => marimba(hz(3 + SCALE[Math.min(n, SCALE.length - 1)]), { gain: 0.2, pan: Math.max(-0.7, Math.min(0.7, -0.6 + n * 0.12)) });
+
+const bubble = (at: number, base: number, pan: number) => {
+  tone({ at, freq: base, to: base * 3.2, dur: 0.08, type: 'sine', gain: 0.22, pan, space: 0.3 });
+};
+
+/** Word found: bubble pop + vibraphone chord. */
 export const wordFound = () => {
-  tone({ freq: 300, to: 1200, dur: 0.09, type: 'sine', gain: 0.25 });
-  chord(0.07, [7, 11, 14, 19], 0.45, { type: 'sine', gain: 0.07 });
+  bubble(0, 300, -0.2);
+  bubble(0.05, 420, 0.2);
+  [7, 11, 14, 19].forEach((n, i) => vibes(hz(n), { at: 0.08 + i * 0.04, gain: 0.1, pan: -0.45 + i * 0.3 }));
 };
 
-/** Selection is not a word. */
+/** Selection is not a word: soft deflating bubble. */
 export const invalid = () => {
-  tone({ freq: 400, to: 180, dur: 0.2, type: 'sine', gain: 0.15 });
+  tone({ freq: 420, to: 160, dur: 0.25, type: 'sine', gain: 0.15, space: 0.2 });
+  noise({ dur: 0.12, freq: 500, q: 1, gain: 0.04 });
 };
 
-/** Timed mode: soft tick, faster/higher in the last seconds. */
-export const timerTick = (urgent = false) => tone({ freq: urgent ? 1500 : 1000, dur: 0.04, type: 'triangle', gain: urgent ? 0.1 : 0.05 });
+/** Timed mode: soft tick, brighter in the last seconds. */
+export const timerTick = (urgent = false) => marimba(urgent ? hz(19) : hz(12), { gain: urgent ? 0.14 : 0.06 });
 
-/** All words found: bubble cascade. */
+/** All words found: bubble cascade + chime run + cheers. */
 export const allFound = () => {
-  for (let i = 0; i < 10; i++) tone({ at: i * 0.06, freq: 300 + Math.random() * 300, to: 1000 + i * 120, dur: 0.08, type: 'sine', gain: 0.15 });
-  chord(0.6, [3, 7, 10, 15, 19], 0.9, { type: 'sine', gain: 0.07 });
-  noise({ at: 0.6, dur: 0.8, freq: 8000, q: 2, gain: 0.04 });
+  for (let i = 0; i < 12; i++) bubble(i * 0.05, 250 + Math.random() * 350, Math.random() * 1.6 - 0.8);
+  [12, 16, 19, 24, 28, 31].forEach((n, i) => bellFM(hz(n), { at: 0.55 + i * 0.07, gain: 0.08, pan: -0.6 + i * 0.24 }));
+  crowd(0.7, 1.6, 40, false);
 };

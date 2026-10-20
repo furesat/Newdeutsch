@@ -8,6 +8,8 @@ const EVENT = 'deutschweg:games-sound';
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
+/** Send bus into a synthetic room reverb (absent when the browser has no ConvolverNode). */
+let reverbIn: GainNode | null = null;
 
 export function soundEnabled(): boolean {
   try {
@@ -45,6 +47,7 @@ function dropContext(): void {
   const old = ctx;
   ctx = null;
   master = null;
+  reverbIn = null;
   stale = false;
   if (old && old.state !== 'closed') void old.close().catch(() => undefined);
 }
@@ -99,10 +102,51 @@ export function audio(): { ctx: AudioContext; out: GainNode } | null {
     comp.threshold.value = -10;
     comp.ratio.value = 6;
     master.connect(comp).connect(ctx.destination);
+    reverbIn = makeReverb(ctx, master);
   }
   // "suspended" (autoplay / background) and Safari's "interrupted" both need resume().
   if (ctx.state !== 'running') void ctx.resume().catch(() => undefined);
   return { ctx, out: master! };
+}
+
+/** Stereo room impulse (exponentially decaying noise, slightly different per side). */
+function makeReverb(c: AudioContext, out: AudioNode): GainNode | null {
+  try {
+    if (typeof c.createConvolver !== 'function') return null;
+    const len = Math.floor(c.sampleRate * 1.8);
+    const ir = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2) * (i < 80 ? i / 80 : 1);
+    }
+    const conv = c.createConvolver();
+    conv.buffer = ir;
+    const send = c.createGain();
+    send.gain.value = 1;
+    const wet = c.createGain();
+    wet.gain.value = 0.32;
+    send.connect(conv).connect(wet).connect(out);
+    return send;
+  } catch {
+    return null;
+  }
+}
+
+/** Voice output: optional stereo position and reverb send. */
+export function voiceOut(a: { ctx: AudioContext; out: GainNode }, node: AudioNode, dest: AudioNode | undefined, pan: number, space: number): void {
+  let last: AudioNode = node;
+  if (pan && typeof a.ctx.createStereoPanner === 'function') {
+    const p = a.ctx.createStereoPanner();
+    p.pan.value = Math.max(-1, Math.min(1, pan));
+    last.connect(p);
+    last = p;
+  }
+  last.connect(dest ?? a.out);
+  if (space > 0 && reverbIn) {
+    const g = a.ctx.createGain();
+    g.gain.value = space;
+    last.connect(g).connect(reverbIn);
+  }
 }
 
 /** A node from an older (replaced) context cannot be connected to the new one. */
@@ -121,9 +165,16 @@ export interface ToneOpts {
   /** Destination (defaults to the master bus). */
   dest?: AudioNode;
   detune?: number;
+  /** Stereo position −1 (left) … 1 (right). */
+  pan?: number;
+  /** Reverb send 0–1. */
+  space?: number;
+  /** Low-pass cut-off (Hz), opening from `filterFrom` when given. */
+  filter?: number;
+  filterFrom?: number;
 }
 
-export function tone({ freq, at = 0, dur, type = 'sine', gain = 0.25, to, attack = 0.005, dest, detune = 0 }: ToneOpts): void {
+export function tone({ freq, at = 0, dur, type = 'sine', gain = 0.25, to, attack = 0.005, dest, detune = 0, pan = 0, space = 0, filter, filterFrom }: ToneOpts): void {
   const a = audio();
   if (!a || !sameCtx(a, dest)) return;
   const t0 = a.ctx.currentTime + at;
@@ -136,7 +187,15 @@ export function tone({ freq, at = 0, dur, type = 'sine', gain = 0.25, to, attack
   g.gain.setValueAtTime(0.0001, t0);
   g.gain.exponentialRampToValueAtTime(gain, t0 + attack);
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  osc.connect(g).connect(dest ?? a.out);
+  if (filter) {
+    const lp = a.ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.Q.value = 2;
+    lp.frequency.setValueAtTime(filterFrom ?? filter, t0);
+    if (filterFrom) lp.frequency.exponentialRampToValueAtTime(filter, t0 + Math.min(dur, attack + 0.25));
+    osc.connect(lp).connect(g);
+  } else osc.connect(g);
+  voiceOut(a, g, dest, pan, space);
   osc.start(t0);
   osc.stop(t0 + dur + 0.02);
 }
@@ -152,9 +211,15 @@ export interface NoiseOpts {
   to?: number;
   q?: number;
   dest?: AudioNode;
+  pan?: number;
+  /** Pan sweep target (stereo movement over the sound). */
+  panTo?: number;
+  space?: number;
+  /** Filter type (default band-pass). */
+  kind?: BiquadFilterType;
 }
 
-export function noise({ at = 0, dur, gain = 0.2, freq = 2000, to, q = 1, dest }: NoiseOpts): void {
+export function noise({ at = 0, dur, gain = 0.2, freq = 2000, to, q = 1, dest, pan = 0, panTo, space = 0, kind = 'bandpass' }: NoiseOpts): void {
   const a = audio();
   if (!a || !sameCtx(a, dest)) return;
   if (!noiseBuf || noiseBuf.sampleRate !== a.ctx.sampleRate) {
@@ -167,7 +232,7 @@ export function noise({ at = 0, dur, gain = 0.2, freq = 2000, to, q = 1, dest }:
   src.buffer = noiseBuf;
   src.loop = true;
   const bp = a.ctx.createBiquadFilter();
-  bp.type = 'bandpass';
+  bp.type = kind;
   bp.Q.value = q;
   bp.frequency.setValueAtTime(freq, t0);
   if (to) bp.frequency.exponentialRampToValueAtTime(to, t0 + dur);
@@ -175,7 +240,14 @@ export function noise({ at = 0, dur, gain = 0.2, freq = 2000, to, q = 1, dest }:
   g.gain.setValueAtTime(0.0001, t0);
   g.gain.exponentialRampToValueAtTime(gain, t0 + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  src.connect(bp).connect(g).connect(dest ?? a.out);
+  src.connect(bp).connect(g);
+  if (panTo !== undefined && typeof a.ctx.createStereoPanner === 'function') {
+    const p = a.ctx.createStereoPanner();
+    p.pan.setValueAtTime(pan, t0);
+    p.pan.linearRampToValueAtTime(panTo, t0 + dur);
+    g.connect(p);
+    voiceOut(a, p, dest, 0, space);
+  } else voiceOut(a, g, dest, pan, space);
   src.start(t0);
   src.stop(t0 + dur + 0.02);
 }

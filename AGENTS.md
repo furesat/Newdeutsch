@@ -110,6 +110,21 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-20 — Game sound engine v2 + background music
+
+chg:
+- f: src/features/games/sound.ts, src/features/games/sounds/{instruments,tracks,common,galgenmaennchen,wortsuche,kreuzwortraetsel,millionaer,sprachstadt,wortjaeger}.ts, src/features/games/{gluecksrad,sprachdetektiv}/sounds.ts
+  a: edit
+  n: engine adds synthetic stereo room reverb (ConvolverNode, optional), per-voice pan/pan sweep, low-pass envelopes, filter types; instruments: Karplus–Strong pluck, FM bell/vibraphone/e-piano, marimba, brass swell, pad, kick/snare/hat/clap/crash/tom, drum roll, stereo crowd applause, whoosh; every game's sound set rewritten on them (Glücksrad stereo peg clicks, walking letter bells, buzzer, bankrupt crash; chalk scratches + guitar for Galgenmännchen; noir vibes/bass for Sprachdetektiv; typewriter, quiz-show, town, 8-bit sets for the next games)
+- f: src/features/games/music.ts, src/features/games/GameShell.tsx (useGameMusicButton), src/features/games/copy.ts, games
+  a: add
+  n: original synthesized loops (Glücksrad show bed / round bed / final tension, chalkboard fingerpicked guitar, noir jazz); separate device pref deutschweg:games-music=off + music button in each game (tr/de/en); follows a replaced AudioContext; sound switch silences music too
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass
+- c: Chromium (vite dev) every exported sound + every track rendered through the real engine
+  r: pass (all produce signal, peaks ≤ 0.85, no errors)
+
 ## 2026-10-20 — Games: Sprachdetektiv (ported from codex/sprachdetektiv, PR #203)
 
 chg:

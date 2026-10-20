@@ -9,7 +9,8 @@ import { cn } from '@/lib/utils';
 import { useGameFonts } from '../fonts';
 import { GAME_LEVELS, loadBest, pickRandom, saveBest, type GameLevel, type GameWord } from '../wordBank';
 import { useGamesText } from '../copy';
-import { GameBackLink } from '../GameShell';
+import { GameBackLink, useGameMusicButton } from '../GameShell';
+import { SHOW_BED, SHOW_FINAL, SHOW_ROUND } from '../sounds/tracks';
 import { soundEnabled, useGameSound } from '../sound';
 import * as common from '../sounds/common';
 import * as sfx from './sounds';
@@ -423,9 +424,17 @@ export default function Gluecksrad() {
     </div>
   );
 
+  const musicButton = useGameMusicButton(
+    screen === 'final' ? SHOW_FINAL : screen === 'play' ? SHOW_ROUND : SHOW_BED,
+    soundOn,
+    'bg-white/10 text-white hover:bg-white/20',
+  );
+
   const header = (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <GameBackLink light />
+      <div className="flex items-center gap-2">
+      {musicButton}
       <button
         type="button"
         onClick={() => {
@@ -439,6 +448,7 @@ export default function Gluecksrad() {
       >
         {soundOn ? <Volume2 size={18} aria-hidden /> : <VolumeX size={18} aria-hidden />}
       </button>
+      </div>
     </div>
   );
 
