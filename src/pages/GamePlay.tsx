@@ -5,6 +5,7 @@ import { Skeleton } from '@/components/ui/primitives';
 import { gameById } from '@/features/games/catalog';
 
 const GAMES = {
+  wortschatz: lazy(() => import('@/features/games/wortschatz/Wortschatz')),
   gluecksrad: lazy(() => import('@/features/games/gluecksrad/Gluecksrad')),
   sprachdetektiv: lazy(() => import('@/features/games/sprachdetektiv/Sprachdetektiv')),
   galgenmaennchen: lazy(() => import('@/features/games/galgenmaennchen/Galgenmaennchen')),

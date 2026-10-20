@@ -1609,3 +1609,61 @@ html.cam.theme-tricolor [role='progressbar'] > div {
 @media (prefers-reduced-motion: reduce) {
   .gm-write, .gm-flip, .gm-stamp, .gm-jump, .gm-draw { animation: none; }
 }
+
+/* ── Spiele: Wortschatz (Vienna night, gems) ── */
+.ws-stage { background: radial-gradient(ellipse at 50% -10%, #3B2A7A 0%, #1A1446 40%, #0B1026 75%); color: #fff7e0; }
+.ws-stage-fieber { background: radial-gradient(ellipse at 50% -10%, #8A2D5A 0%, #4A1A5E 40%, #160B26 75%); }
+.ws-stage, .ws-stage-fieber { transition: background 0.8s ease; }
+.ws-skyline {
+  background:
+    linear-gradient(to top, #070A1C 0 18px, transparent 18px),
+    radial-gradient(circle at 12% 100%, #0B1026 0 46px, transparent 47px),
+    radial-gradient(circle at 70% 100%, #0B1026 0 38px, transparent 39px);
+  -webkit-mask-image: linear-gradient(to top, #000 40%, transparent);
+  mask-image: linear-gradient(to top, #000 40%, transparent);
+  opacity: 0.9;
+}
+@keyframes ws-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.ws-star { animation: ws-twinkle 3.2s ease-in-out infinite; }
+.ws-title { background: linear-gradient(180deg, #FFF7E0 10%, #F5B83D 60%, #B7791F); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 40px rgba(245, 184, 61, 0.25); }
+.ws-play { background: linear-gradient(120deg, #F5B83D, #FFE9A3 45%, #F5B83D); box-shadow: 0 10px 0 #8A5A12, 0 20px 50px rgba(245, 184, 61, 0.35); }
+.ws-play::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 45%, transparent 60%); transform: translateX(-100%); animation: ws-shine 3.5s ease-in-out infinite; }
+@keyframes ws-shine { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.ws-play:active { transform: translateY(4px); box-shadow: 0 6px 0 #8A5A12, 0 14px 40px rgba(245, 184, 61, 0.35); }
+.ws-card { background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 233, 163, 0.18); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px); }
+.ws-card-fieber { border-color: rgba(245, 184, 61, 0.7); box-shadow: 0 0 50px rgba(245, 184, 61, 0.35), 0 30px 60px rgba(0, 0, 0, 0.45); }
+@keyframes ws-shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3px, 1px); } 50% { transform: translate(3px, -1px); } 75% { transform: translate(-2px, 0); } }
+.ws-shake { animation: ws-shake 0.28s ease-in-out; }
+.ws-fieber-banner { background: linear-gradient(90deg, #EC4899, #F5B83D, #EC4899); background-size: 200% 100%; color: #0B1026; animation: ws-fieber 1.2s linear infinite; box-shadow: 0 0 30px rgba(236, 72, 153, 0.5); }
+@keyframes ws-fieber { to { background-position: 200% 0; } }
+.ws-primary { min-height: 3rem; border-radius: 1rem; background: linear-gradient(180deg, #FFE08A, #F5B83D); color: #0B1026; font-weight: 800; box-shadow: 0 5px 0 #8A5A12; transition: transform 0.1s; }
+.ws-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #8A5A12; }
+.ws-primary:disabled { opacity: 0.45; }
+.ws-gemtile { background: linear-gradient(160deg, #6D5BD0, #2A1B5E); color: #FFF7E0; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 4px 0 #160F3A, inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+@keyframes ws-tile-in { from { transform: scale(0.4) translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ws-tile-in { animation: ws-tile-in 0.22s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes ws-gem-pulse { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+.ws-gem-pulse { animation: ws-gem-pulse 3s ease-in-out infinite; }
+@keyframes ws-ring { 0% { box-shadow: 0 0 0 0 rgba(245, 184, 61, 0.55); } 100% { box-shadow: 0 0 0 22px rgba(245, 184, 61, 0); } }
+.ws-pulse-ring { animation: ws-ring 1.6s ease-out infinite; }
+.ws-city { background: linear-gradient(180deg, #121845 0%, #0B1026 70%); }
+.ws-building { background: linear-gradient(180deg, #232A5C, #161B42); }
+.ws-window-lit { background: #FFD966; box-shadow: 0 0 6px #FFC83D; animation: ws-flicker 6s ease-in-out infinite; }
+@keyframes ws-flicker { 0%, 92%, 100% { opacity: 1; } 95% { opacity: 0.7; } }
+.ws-danube { background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.45), transparent); filter: blur(2px); }
+.ws-landmark-on { filter: drop-shadow(0 0 8px rgba(255, 217, 102, 0.8)); animation: ws-gem-pulse 4s ease-in-out infinite; }
+.ws-legend { background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)); }
+@keyframes ws-legend-reveal { from { transform: rotateY(90deg); } to { transform: none; } }
+.ws-legend-reveal { animation: ws-legend-reveal 0.6s ease-out both; background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)); }
+@keyframes ws-wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-4deg); } 90% { transform: rotate(4deg); } 95% { transform: rotate(-2deg); } }
+.ws-chest-wiggle { animation: ws-wiggle 2.2s ease-in-out infinite; }
+.ws-lid { transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.ws-lid-open { transform: rotate(-32deg) translate(-4px, -16px); }
+@keyframes ws-rays { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.ws-rays { transform-origin: 100px 96px; animation: ws-rays 18s linear infinite; }
+@keyframes ws-coin { 0% { transform: translateY(20px); opacity: 0; } 60% { transform: translateY(-30px); opacity: 1; } 100% { transform: translateY(-10px); opacity: 1; } }
+.ws-coin { animation: ws-coin 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .ws-star, .ws-play::after, .ws-shake, .ws-fieber-banner, .ws-tile-in, .ws-gem-pulse, .ws-pulse-ring, .ws-window-lit, .ws-landmark-on, .ws-legend-reveal, .ws-chest-wiggle, .ws-rays, .ws-coin { animation: none; }
+  .ws-lid { transition: none; }
+}

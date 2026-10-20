@@ -1,7 +1,7 @@
 // DeutschDa games: classic games + mini games. Each game has its own look (font + palette).
 import type { UiLang } from '@/i18n';
 
-export type GameId = 'sprachdetektiv' | 'gluecksrad' | 'galgenmaennchen' | 'wortsuche' | 'kreuzwortraetsel' | 'millionaer' | 'sprachstadt' | 'wortjaeger';
+export type GameId = 'wortschatz' | 'sprachdetektiv' | 'gluecksrad' | 'galgenmaennchen' | 'wortsuche' | 'kreuzwortraetsel' | 'millionaer' | 'sprachstadt' | 'wortjaeger';
 
 export interface GameInfo {
   id: GameId;
@@ -17,6 +17,20 @@ export interface GameInfo {
 }
 
 export const GAMES: GameInfo[] = [
+  {
+    id: 'wortschatz',
+    group: 'classic',
+    status: 'ready',
+    levels: 'A1–B1',
+    font: { family: 'Playfair Display', css: "'Playfair Display', Georgia, serif" },
+    colors: { from: '#0B1026', to: '#2A1B5E', accent: '#F5B83D', ink: '#FFF7E0' },
+    title: { tr: 'Wortschatz: Kelime Hazinesi', de: 'Wortschatz', en: 'Wortschatz: Word Treasure' },
+    text: {
+      tr: 'Her kelime bir mücevher: tekrar ettikçe parlar, unuttukça kararır. 90 saniyelik turlar, artikel kaydırma ve gece Viyana haritası.',
+      de: 'Jedes Wort ist ein Edelstein: Wiederholen lässt ihn leuchten. 90-Sekunden-Runden, Artikel-Swipe und Wien bei Nacht.',
+      en: 'Every word is a gem that shines when you review it. 90-second rounds, article swipes and Vienna at night.',
+    },
+  },
   {
     id: 'gluecksrad',
     group: 'classic',

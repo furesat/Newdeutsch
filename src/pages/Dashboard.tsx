@@ -182,15 +182,20 @@ export default function Dashboard() {
 
       {/* Quick actions */}
       <div className="grid grid-cols-2 gap-3">
-        <Link to="/review">
-          <Card className="h-full transition-transform hover:-translate-y-0.5">
-            <RefreshCw size={22} className="text-teal" />
-            <p className="mt-2 font-bold">{tt('dash.review')}</p>
-            <p className="text-xs text-muted">
-              {dueCount === -1 ? '…' : dueCount > 0 ? tt('dash.dueN', { n: dueCount }) : tt('dash.dueNone')}
-            </p>
-          </Card>
-        </Link>
+        <div className="relative">
+          <Link to="/review">
+            <Card className="h-full transition-transform hover:-translate-y-0.5">
+              <RefreshCw size={22} className="text-teal" />
+              <p className="mt-2 font-bold">{tt('dash.review')}</p>
+              <p className="text-xs text-muted">
+                {dueCount === -1 ? '…' : dueCount > 0 ? tt('dash.dueN', { n: dueCount }) : tt('dash.dueNone')}
+              </p>
+            </Card>
+          </Link>
+          <Link to="/spiele/wortschatz" aria-label={`${tt('home.play')}: Wortschatz`} className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-[#F5B83D] px-2.5 py-1 text-xs font-bold text-[#0B1026]">
+            <Play size={11} fill="currentColor" aria-hidden /> {tt('home.play')}
+          </Link>
+        </div>
         {isC1 ? (
           <Link to="/c1">
             <Card className="h-full transition-transform hover:-translate-y-0.5">
