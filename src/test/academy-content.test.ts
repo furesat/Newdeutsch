@@ -19,9 +19,9 @@ describe('academy catalog', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('ships ready modules 1–5 (Windows 11, Netzwerk, Entra ID, Microsoft 365, AD); the rest are planned', () => {
+  it('ships ready modules 1–6 (Windows 11, Netzwerk, Entra ID, Microsoft 365, AD, Support); the rest are planned', () => {
     const ready = cat.modules.filter((m) => m.status === 'ready').map((m) => m.id);
-    expect(ready).toEqual(['m1-windows', 'm2-network', 'm3-entra', 'm4-m365', 'm5-ad']);
+    expect(ready).toEqual(['m1-windows', 'm2-network', 'm3-entra', 'm4-m365', 'm5-ad', 'm6-support']);
     for (const m of cat.modules) {
       if (m.status === 'ready') expect(m.lessonIds.length).toBeGreaterThanOrEqual(3);
       else expect(m.lessonIds).toEqual([]);
@@ -94,6 +94,9 @@ describe('academy catalog', () => {
     'sc-konto-gesperrt': { pwchange: 'Haben Sie Ihr Kennwort geändert?', devices: 'Haben Sie noch andere Geräte, zum Beispiel einen alten Laptop?', identity: 'Ich rufe Sie zur Identitätsprüfung zurück.', olddrive: 'Ist auf dem alten Laptop noch ein Laufwerk verbunden?' },
     'sc-gpo-laufwerk': { moved: 'Seit wann arbeiten Sie in Graz?', others: 'Haben Ihre Kolleginnen das Laufwerk G:?', gpresult: 'Geben Sie bitte gpresult /r /scope:user ein.' },
     'sc-dhcp-voll': { others: 'Funktioniert das Netzwerk bei den anderen Kollegen?', ip: 'Welche IP-Adresse zeigt ipconfig?', how: 'Sind die Laptops per Kabel verbunden?', guests: 'Hatten Sie in letzter Zeit viele Gäste im WLAN?' },
+    'sc-pc-startet-nicht': { led: 'Leuchtet irgendeine Lampe am Laptop?', dock: 'Steht der Laptop in der Dockingstation?', charger: 'Stecken Sie bitte das eigene Ladegerät direkt am Laptop an.', socket: 'Steckt der Stecker der Dockingstation in der Steckdose?' },
+    'sc-fernwartung-betrug': { now: 'Ist die Verbindung jetzt noch aktiv?', installed: 'Haben Sie ein Programm installiert?', banking: 'Haben Sie irgendwo Ihr Kennwort eingegeben?', disconnect: 'Bitte ziehen Sie sofort das Netzwerkkabel und schalten Sie das WLAN aus.' },
+    'sc-bitlocker': { identity: 'Ich rufe Sie zur Identitätsprüfung zurück.', keyid: 'Welche Schlüssel-ID steht auf dem Bildschirm?', device: 'Welcher Laptop ist es, was steht auf dem Aufkleber?' },
     'sc-sso-50105': { error: 'Welche Fehlermeldung kommt genau?', others: 'Sind Ihre Kollegen auch betroffen?', since: 'Seit wann versuchen Sie es?' },
   };
 
@@ -110,6 +113,11 @@ describe('academy catalog', () => {
       }
       for (const req of s.required) expect(revealed.has(req), `${s.id}:${req}`).toBe(true);
     }
+  });
+
+  it('identity check does not leak the BitLocker key id', () => {
+    const s = cat.scenarios.find((x) => x.id === 'sc-bitlocker')!;
+    expect(customerReply(s, 'Ich rufe Sie zur Identitätsprüfung zurück.', new Set(), 0).factIds).toEqual(['identity']);
   });
 
   it('gated facts wait for their prerequisite', () => {

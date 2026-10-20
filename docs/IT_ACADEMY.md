@@ -37,10 +37,10 @@ Private area at `/akademie/*` to learn Junior IT-Techniker / IT-Support skills a
 | 3 Microsoft Entra ID | 3 lessons (Entra ID vs. AD DS + Gruppen; Kennwort/MFA/Anmeldeprotokolle; Rollen/Unternehmensanwendungen/SSO) |
 | 4 Microsoft 365 Administration | 3 lessons (Admin Center/Benutzer/Lizenzen; Exchange Online/Outlook-Troubleshooting; Teams/OneDrive/SharePoint/Intune) |
 | 5 Active Directory & Windows Server | 3 lessons (DC/OUs/Benutzer, AGDLP, Kontosperre 4740; Gruppenrichtlinien LSDOU/gpresult; DNS- und DHCP-Server) |
-| 6 IT-Support im Berufsalltag | planned (first cases already in the simulator) |
+| 6 IT-Support im Berufsalltag | 3 lessons (Tickets/Priorität/Dokumentation; Fernwartung, Betrugsanrufe, Softwareinstallation; Startprobleme, BitLocker, Hardwarediagnose) |
 | 7 Professionelles IT-Deutsch | runs inside every lesson; own module planned |
 
-15 lessons, 15 simulator cases, 14 lab tasks, 199 terms, 91 test questions.
+18 lessons, 18 simulator cases, 17 lab tasks, 238 terms, 109 test questions.
 
 ## Adding content
 

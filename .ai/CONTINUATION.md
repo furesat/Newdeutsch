@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "IT-Techniker Akademie phase 3: Modul 5 Active Directory & Windows Server (3 lessons, 3 cases, 3 labs); modules 1–5 ready"
+last: "IT-Techniker Akademie phase 4: Modul 6 IT-Support im Berufsalltag (3 lessons, 3 cases, 3 labs); modules 1–6 ready"
 chg:
 - f: supabase/migrations/0003_academy.sql
   a: db
@@ -10,7 +10,7 @@ chg:
   n: "Supabase bearer token + academy_members lookup with the user's token; content only for members"
 - f: src/academy/**, src/features/academy/**
   a: add
-  n: "engine (stages A–F, SRS, adaptive tests, daily plan, simulator, lab checks), 15 lessons, 15 cases, 14 labs; docs/IT_ACADEMY.md"
+  n: "engine (stages A–F, SRS, adaptive tests, daily plan, simulator, lab checks), 18 lessons, 18 cases, 17 labs; docs/IT_ACADEMY.md"
 vfy:
 - c: "npm test"
   r: pass
@@ -26,7 +26,7 @@ vfy:
 route: "/akademie/* noindex, not in sitemap/robots"
 next:
 - "Owner: run supabase/migrations/0003_academy.sql and insert own academy_members row (docs/IT_ACADEMY.md)"
-- "Academy phase 4: Modul 6 Berufsalltag (Ticket, Remote Support, Drucker, Startprobleme); then phase 5: Modul 7 IT-Deutsch deep dive (Eskalation, Status an Führungskräfte, Ticket-Texte)"
+- "Academy phase 5 (last): Modul 7 IT-Deutsch deep dive (Eskalation, Status an Führungskräfte, Ticket-Texte)"
 - "Still open from before: B1-specific Goethe exam engine + 20 original exams (docs/GOETHE_A2_EXPANSION.md)"
 avoid:
 - "Never import src/academy/content from client code (guard test); never add academy membership writes to the app"
