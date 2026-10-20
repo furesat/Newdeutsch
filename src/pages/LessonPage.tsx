@@ -1,4 +1,9 @@
 import { useGoBack } from '@/lib/navHistory';
+import { SkillStatus } from '@/components/ui/SkillStatus';
+import { useEvidenceStore } from '@/features/exercise/useEvidence';
+import { evidenceFor, summarize } from '@/lib/evidence';
+import { levelOfModuleId } from '@/lib/vocabulary';
+import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
 import { useEffect, useMemo, useState } from 'react';
 import { useT, type MessageKey } from '@/i18n';
 import { useParams, Link } from 'react-router-dom';
@@ -49,7 +54,7 @@ const BLOCK_KIND: Record<Block['type'], { label: MessageKey; icon: LucideIcon }>
 /** Kendi sabit başlığı olan bloklarda tür etiketi tekrar edilmez. */
 const OWN_HEADING = new Set<Block['type']>(['dialogue', 'flashcards', 'speaking', 'task', 'culture']);
 
-function BlockView({ block, moduleId, source, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; source: string; onContinue: () => void }) {
+function BlockView({ block, moduleId, source, blockKey, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; source: string; blockKey: string; onContinue: () => void }) {
   const { t } = useT();
   return (
     <div className="space-y-5">
@@ -59,8 +64,8 @@ function BlockView({ block, moduleId, source, onContinue }: { block: Exclude<Blo
       {block.type === 'reading' && <ReadingBlockView block={block} source={source} />}
       {block.type === 'culture' && <CultureNoteView block={block} />}
       {block.type === 'flashcards' && <FlashcardBlockView block={block} />}
-      {block.type === 'speaking' && <SpeakingBlockView block={block} />}
-      {block.type === 'task' && <TaskBlockView block={block} />}
+      {block.type === 'speaking' && <SpeakingBlockView block={block} speakKey={blockKey} />}
+      {block.type === 'task' && <TaskBlockView block={block} taskKey={blockKey} />}
       <Button full size="lg" onClick={onContinue}>
         {t('lesson.continue')} <ArrowRight size={18} />
       </Button>
@@ -148,6 +153,7 @@ export default function LessonPage() {
     return (
       <LessonSummary
         moduleId={activeModule.id}
+        lessonId={activeLesson.id}
         lessonTitle={activeLesson.title}
         words={vocabCountOfLesson(activeLesson)}
         minutes={activeLesson.estMinutes}
@@ -209,17 +215,21 @@ export default function LessonPage() {
               <div className="space-y-4">
                 {current.title && <h3 className="flex items-center gap-2 text-lg font-bold"><PencilLine size={18} className="shrink-0 text-muted" aria-hidden /> {current.title}</h3>}
                 <MistakeSourceProvider value={{ source: 'lesson', ref: activeLesson.id, label: activeLesson.title }}>
-                  <ExercisePlayer
-                    key={`${activeLesson.id}:${step}`}
-                    items={current.items}
-                    initialResume={resume?.exercises?.[String(step)]}
-                    onResumeChange={(value) => setLessonExerciseResume(activeLesson.id, step, value)}
-                    onComplete={next}
-                  />
+                  <EvidenceSourceProvider value={{ source: 'lesson', ref: activeLesson.id, level: levelOfModuleId(activeModule.id) }}>
+                    <ExercisePlayer
+                      key={`${activeLesson.id}:${step}`}
+                      items={current.items}
+                      initialResume={resume?.exercises?.[String(step)]}
+                      onResumeChange={(value) => setLessonExerciseResume(activeLesson.id, step, value)}
+                      onComplete={next}
+                    />
+                  </EvidenceSourceProvider>
                 </MistakeSourceProvider>
               </div>
             ) : (
-              <BlockView block={current} moduleId={activeModule.id} source={`${activeModule.title} · Eğitim ifadeleri`} onContinue={next} />
+              <EvidenceSourceProvider value={{ source: 'lesson', ref: activeLesson.id, level: levelOfModuleId(activeModule.id) }}>
+                <BlockView block={current} moduleId={activeModule.id} source={`${activeModule.title} · Eğitim ifadeleri`} blockKey={`${activeLesson.id}#${step}`} onContinue={next} />
+              </EvidenceSourceProvider>
             )}
           </motion.div>
           <LessonNotes lessonId={activeLesson.id} />
@@ -337,6 +347,7 @@ function LessonVocabularyPanel({ items }: { items: VocabularyItem[] }) {
 
 function LessonSummary({
   moduleId,
+  lessonId,
   lessonTitle,
   words,
   minutes,
@@ -345,6 +356,7 @@ function LessonSummary({
   nextModuleId,
 }: {
   moduleId: string;
+  lessonId: string;
   lessonTitle: string;
   words: number;
   minutes: number;
@@ -355,6 +367,8 @@ function LessonSummary({
 }) {
   const { t } = useT();
   const cam = useCamUI();
+  const evidence = useEvidenceStore();
+  const skill = summarize(evidenceFor(evidence, [lessonId]));
   return (
     <div className="grid min-h-[100dvh] place-items-center p-6">
       <motion.div
@@ -391,6 +405,11 @@ function LessonSummary({
             </div>
           ))}
         </dl>
+        <div className="card space-y-1 rounded-2xl p-3 text-left">
+          <p className="text-sm font-bold">{t('ev.title')}</p>
+          <SkillStatus summary={skill} detail />
+          <p className="text-xs text-muted">{t('ev.explain')}</p>
+        </div>
         <div className="grid gap-2">
           {nextLesson ? (
             <Link to={`/lesson/${nextLesson.id}`} className="btn-primary btn-lg w-full">

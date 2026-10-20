@@ -74,6 +74,18 @@ describe('Onboarding v2 steps', () => {
     expect(j.professionTrack).toBeUndefined();
   });
 
+  it('B2 and C1 choices say honestly what content exists (audit §3.4)', () => {
+    render(<JourneySetup initial={backfillJourney('p1', {})} onDone={vi.fn()} />);
+    click('Henüz karar vermedim');
+    next();
+    click('Sadece sınav');
+    next();
+    click('B2 — iyi orta');
+    expect(screen.getByText(/B2 için ayrı bir kurs henüz yok/)).toBeInTheDocument();
+    click(/^C1/);
+    expect(screen.getByText(/C1 modüllerinin yalnızca ilki/)).toBeInTheDocument();
+  });
+
   it('Dein Weg shows the route, facts and only non-empty rails', () => {
     const j: JourneyProfile = {
       ...backfillJourney('p1', { dailyGoalMinutes: 20 }),

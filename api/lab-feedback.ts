@@ -1,6 +1,7 @@
 // Speaking Lab AI geri bildirimi: kayıt (base64) + görev bağlamı → Gemini → doğrulanmış JSON.
 // Anahtar yalnızca sunucuda. Model adı ortamdan (GEMINI_MODEL; güncel ad Google dokümanından).
-import { AUDIO_TYPES, MAX_AUDIO_B64, callGeminiJson, dailyLimit, isAuthorized, safeJson, takeQuota } from './_lab.js';
+import { AUDIO_TYPES, MAX_AUDIO_B64, callGeminiJson, dailyLimit, isAuthorized, safeJson } from './_lab.js';
+import { takeSharedQuota } from './_quota.js';
 import { buildFeedbackPrompt, validateFeedback, type FeedbackTask } from '../src/lib/labFeedback.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -37,7 +38,7 @@ export default async function handler(req: any, res: any): Promise<void> {
     res.status(413).json({ error: 'audio too large' });
     return;
   }
-  if (!takeQuota('feedback', dailyLimit())) {
+  if (!(await takeSharedQuota(req, 'feedback', dailyLimit()))) {
     res.status(429).json({ error: 'daily limit reached' });
     return;
   }

@@ -21,6 +21,11 @@ import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
 import { vocabImage } from '@/content/vocabImages';
 import { MistakesBanner } from '@/features/mistakes/useMistakes';
+import { checkAnswer } from '@/lib/answer';
+import { recordObjective } from '@/features/exercise/evidenceSource';
+import { levelOfModuleId } from '@/lib/vocabulary';
+
+import { recallAnswers } from '@/lib/recall';
 
 // `review-rate-<key>`: iOS Cam temasında dolu renkli düğme (index.css).
 const RATINGS: { key: SrsRating; label: MessageKey; cls: string }[] = [
@@ -36,6 +41,8 @@ export default function Review() {
   const [flipped, setFlipped] = useState(false);
   const [reviewed, setReviewed] = useState(0);
   const [recalled, setRecalled] = useState(0);
+  const [typed, setTyped] = useState('');
+  const [checked, setChecked] = useState<boolean | null>(null);
   const { t } = useT();
   const cam = useCamUI();
   const [totalCards, setTotalCards] = useState(0);
@@ -125,8 +132,25 @@ export default function Review() {
     setReviewed((r) => r + 1);
     if (rating !== 'again') setRecalled((r) => r + 1);
     setFlipped(false);
+    setTyped('');
+    setChecked(null);
     setIdx((i) => i + 1);
   }
+
+  function checkTyped() {
+    const { answer, alts } = recallAnswers(card.back);
+    const ok = checkAnswer(typed, answer, alts);
+    setChecked(ok);
+    setFlipped(true);
+    const bare = card.id.includes('::') ? card.id.slice(card.id.indexOf('::') + 2) : card.id;
+    recordObjective(
+      { source: 'srs', ref: card.moduleId, level: levelOfModuleId(card.moduleId) },
+      `srs:${bare}`,
+      { skill: 'vocabulary-recall', strength: 'recall' },
+      { correct: ok, assistance: [] },
+    );
+  }
+  const suggested: SrsRating | null = checked === null ? null : checked ? 'good' : 'again';
 
   const progress = (idx / queue.length) * 100;
 
@@ -190,6 +214,34 @@ export default function Review() {
       </div>
 
       <div className="pb-6 pt-5">
+        {!flipped && (
+          <form
+            className="mb-3 flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (typed.trim()) checkTyped();
+            }}
+          >
+            <input
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              lang="de"
+              autoComplete="off"
+              autoCapitalize="off"
+              aria-label={t('review.typeAria')}
+              placeholder={t('review.typePlaceholder')}
+              className="input min-w-0 flex-1"
+            />
+            <Button type="submit" variant="secondary" disabled={!typed.trim()}>
+              {t('review.check')}
+            </Button>
+          </form>
+        )}
+        {flipped && checked !== null && (
+          <p id="review-suggest" className={cn('mb-3 text-center text-sm font-semibold', checked ? 'text-teal' : 'text-danger')} aria-live="polite">
+            {checked ? t('review.typedRight') : t('review.typedWrong', { a: card.back })}
+          </p>
+        )}
         <AnimatePresence mode="wait">
           {flipped ? (
             <motion.div
@@ -204,7 +256,8 @@ export default function Review() {
                   key={r.key}
                   type="button"
                   onClick={() => rate(r.key)}
-                  className={cn('review-rate rounded-xl border py-3 text-sm font-bold transition-transform active:scale-95', `review-rate-${r.key}`, r.cls)}
+                  aria-describedby={suggested === r.key ? 'review-suggest' : undefined}
+                  className={cn('review-rate rounded-xl border py-3 text-sm font-bold transition-transform active:scale-95', `review-rate-${r.key}`, r.cls, suggested === r.key && 'ring-2 ring-primary ring-offset-2 ring-offset-bg')}
                 >
                   {t(r.label)}
                 </button>

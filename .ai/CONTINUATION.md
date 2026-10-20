@@ -1,35 +1,35 @@
 st: stable
 phase: split
-last: "Education P0-01: MC options shown in a seeded shuffled order (answer mapping by original index), session seed in lesson resume, separate post-shuffle quiz scores; PR open, NOT merged"
+last: "Education roadmap packages 01–23 as stacked PRs #209–#231 (none merged); 23 = local learning metrics card on Profile"
 chg:
-- f: src/lib/mcShuffle.ts
+- f: docs/EDUCATION_ROADMAP.md
+  a: docs
+  n: 26 packages with status; update the row with each PR
+- f: src/lib/{evidence,objectives,outputs,mcShuffle,placement,nextActivity,recall,transfer,learningMetrics,contentRights}.ts
   a: add
-  n: mcSeed (FNV-1a), mulberry32 Fisher–Yates shuffleMc(n, correctIndex, seed) → {order, correctIndex}; invalid key → identity
-- f: src/features/exercise/{ExerciseItem,ExercisePlayer}.tsx
-  a: fix
-  n: MCItem renders order[], selection/evaluation by original index; role=group labelled by prompt; ExerciseItemView shuffleSeed prop (none → random per mount: exam, Hata Defteri); player session seed saved in ExerciseResumeState.seed, per-question seed = mcSeed(seed, pos)
-- f: src/types/progress.ts, src/store/useStore.ts, src/pages/{ModuleDetail,Exam}.tsx, src/i18n/{tr,de,en}.ts
-  a: edit
-  n: Progress.assessedQuizScores (best since shuffle); quizScores/XP/unlocks untouched; old-only score labelled mod.legacyScore
-- f: src/test/mc-shuffle.test.tsx
-  a: test
-  n: 18 tests (pure shuffle, bank audit A1/A2/B1, 100 shuffles per MC, UI eval/keyboard/group label, resume, Hata Defteri original item, legacy score)
+  n: learning backbone; see .ai/MAP.md "learning"
+- f: api/_quota.ts, supabase/migrations/{0004_lock_device_tables,0005_ai_usage}.sql
+  a: auth
+  n: per-user AI quota + device-table lock-down — migration files NOT applied
+- f: src/pages/Privacy.tsx (/datenschutz), docs/{CONTENT_RIGHTS,ACCESSIBILITY,SUPABASE_HARDENING}.md, .github/workflows/ci.yml
+  a: add
+  n: privacy draft, rights manifest + VITE_SONGS_AUDIO switch, a11y scan (npm run a11y), CI
 vfy:
-- c: "npm run lint / npm test (683) / npm run validate:vocabulary / npm run build"
+- c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
   r: pass
-- c: "Chromium preview 390 tr / 1440 de / 390 en /module/b1-m01?test=1 (order varies per attempt, keyboard select, no overflow/errors)"
-  r: pass
-- c: "real iPhone / Android, VoiceOver/TalkBack"
-  r: skip — to verify by owner
-pr: "P0-01 PR (branch claude/p0-01-mc-shuffle) — owner approval required before merge"
+- c: "manual screen reader / real iPhone / live Supabase RLS"
+  r: skip — to verify
+pr: "stacked chain #209 ← #210 ← … ← #231; owner must approve merges (merge in order, starting with #209)"
 next:
-- "WAIT for owner approval of P0-01 before starting P0-02 (audit docs/DEUTSCHDA_EDUCATION_AUDIT_2026-10-20.md §8)"
-- "Separate content PR (audit P0-01 note): rebalance/ review MC distractors in A2/B1 banks with a German expert; changing items changes Hata Defteri content hashes"
-- "Wortsuche WIP stays on claude/games-wortsuche — do not touch game branches during the education work unless owner asks"
-- "Owner: add https://www.deutschda.org/app to Supabase Auth redirect URLs; run supabase/migrations/0003_academy.sql"
+- "Owner: apply 0004 + 0005 SQL after review, live Supabase audit, decide LAB_ACCESS_CODE, song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main"
+- "Package 16 gold-standard lessons + 24 reading/listening variety: need a German teacher review"
+- "Package 26: read-only review of codex/goethe-b1-20-visual-exams (do not push there)"
+- "Optional: game evidence for Glücksrad/Sprachdetektiv; AI feedback for lesson writing (A1/B1 contexts)"
+- "Wortsuche WIP stays on claude/games-wortsuche — do not touch game branches"
 - "PAUSED by owner: IT-Techniker Akademie Modul 7"
 avoid:
 - "Never merge any PR to main without explicit owner approval"
 - "No live Supabase / Vercel production / user data / API changes without approval"
 - "Never compare MC answers by display position; never delete quizScores history"
-- "Goethe A1/A2 mock exams keep fixed a/b/c order (exam format; answer positions already varied)"
+- "Self-report, AI, hints, games, Hata Defteri re-checks never count as mastery (isValidForMastery)"
+- "Learner texts and recordings stay on the device (outputs local + backup only; recordings page-only)"

@@ -1,7 +1,7 @@
 // Hesap bulut kaydı: girişli kullanıcının her profili Supabase'de `user_profile_state` tablosunda
 // (user_id + profile_id, RLS: yalnız auth.uid() = user_id) saklanır. Yeni bir cihazda aynı e-postayla
 // girince profil buradan geri gelir. Misafirler buluta hiç yazmaz. Tablo yoksa (SQL henüz çalıştırılmadı)
-// 'missing' döner ve eski cihaz yedeği (device_profile_state) kullanılmaya devam eder.
+// 'missing' döner; veri cihazda kalır (açık eski cihaz tablolarına düşülmez, audit P0-02).
 import { getSupabase, supabaseEnabled } from './supabase';
 import {
   exportProfileSnapshot,
@@ -118,4 +118,17 @@ export function withTimeout<T>(p: Promise<T>, ms: number, fallback: T): Promise<
       },
     );
   });
+}
+
+/** Öğrencinin kendi bulut yedeğini siler (RLS: yalnız kendi satırları). Auth hesabı silinmez. */
+export async function deleteAccountCloud(userId: string): Promise<boolean> {
+  if (!supabaseEnabled) return false;
+  const sb = await getSupabase();
+  if (!sb) return false;
+  try {
+    const { error } = await sb.from(ACCOUNT_TABLE).delete().eq('user_id', userId);
+    return !error;
+  } catch {
+    return false;
+  }
 }

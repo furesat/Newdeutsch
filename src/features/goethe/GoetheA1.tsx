@@ -1448,6 +1448,7 @@ function Result({
             <div key={i} className="rounded-xl bg-surface-2 p-3">
               <p className="text-xs font-semibold">{c.sections[i]}</p>
               <p className="mt-1 text-lg font-bold">{raw}/15</p>
+              <p className={i < 2 ? 'mt-0.5 text-[10px] font-semibold text-teal' : 'mt-0.5 text-[10px] font-semibold text-warn'}>{c.tags[i]}</p>
             </div>
           ))}
         </div>

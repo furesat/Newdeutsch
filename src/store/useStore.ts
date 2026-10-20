@@ -18,7 +18,7 @@ import { reconcileOnStartup, triggerSync } from '@/lib/sync';
 import { newlyEarned } from '@/lib/gamification';
 import { todayStr, daysBetween } from '@/lib/utils';
 import { courseOfModule, getDictionary, TYPED_COURSES } from '@/content/course';
-import { isValidSavedWord, safeVocabularyId } from '@/lib/vocabulary';
+import { fixSavedWordLevel, isValidSavedWord, safeVocabularyId } from '@/lib/vocabulary';
 import { bumpToday } from '@/lib/dailyActivity';
 import type { GoetheProgress } from '@/lib/goetheA1';
 import type { GoetheA2Progress } from '@/lib/goetheA2';
@@ -94,7 +94,9 @@ const wordKey = (de: string) => de.trim().toLowerCase();
 // Eski "favorites" (sadece de string) listesini zengin savedWords'e taşı.
 function migrateVocab(settings: Settings): Settings {
   if (!settings) return settings;
-  const savedWords = (settings.savedWords ?? []).filter(isValidSavedWord);
+  const valid = (settings.savedWords ?? []).filter(isValidSavedWord);
+  const fixed = valid.map(fixSavedWordLevel);
+  const savedWords = fixed.some((w, i) => w !== valid[i]) ? fixed : valid;
   const favorites = settings.favorites ?? [];
   if (savedWords.length || !favorites.length) {
     return savedWords === settings.savedWords ? settings : { ...settings, savedWords };

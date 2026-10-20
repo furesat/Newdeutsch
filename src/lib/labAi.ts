@@ -145,13 +145,26 @@ export async function requestFeedback(blob: Blob, task: FeedbackTask): Promise<L
   );
 }
 
+/** Girişliyse Supabase erişim token'ı: sunucu AI kotasını kullanıcı başına sayar (audit P0-03). */
+async function authHeader(): Promise<Record<string, string>> {
+  try {
+    const { getSupabase } = await import('@/lib/supabase');
+    const sb = await getSupabase();
+    const { data } = (await sb?.auth.getSession()) ?? { data: { session: null } };
+    const t = data.session?.access_token;
+    return t ? { Authorization: `Bearer ${t}` } : {};
+  } catch {
+    return {};
+  }
+}
+
 async function postJson<T>(url: string, body: unknown, validate: (j: unknown) => T | null): Promise<T | AiError> {
   let r: Response;
   try {
     r = await fetch(url, {
       method: 'POST',
       credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
       body: JSON.stringify(body),
     });
   } catch {
@@ -187,7 +200,7 @@ export async function fetchGeminiSpeech(text: string, style: GeminiSpeechStyle, 
   const r = await fetch('/api/lab-tts', {
     method: 'POST',
     credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
     body: JSON.stringify({ text, style, voice }),
   });
   if (!r.ok) throw new Error(`lab-tts ${r.status}`);

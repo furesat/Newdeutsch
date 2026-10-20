@@ -1,4 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from 'react';
+import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
 import { formatPct, getLang, translate, useT, type MessageKey } from '@/i18n';
 
 const tx = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
@@ -222,7 +223,9 @@ function ExamItemView({
           <p className="text-xs text-muted">{tx('exam.listenAgainHint')}</p>
         </Card>
         <MistakeSourceProvider value={{ source: 'exam', ref: 'exam', audioText: item.audioText }}>
-          <ExerciseItemView item={item.question} onDone={(c) => onScore(c ? 1 : 0)} />
+          <EvidenceSourceProvider value={{ source: 'exam-practice', ref: 'exam', level: 'A1' }}>
+            <ExerciseItemView item={item.question} onDone={(c) => onScore(c ? 1 : 0)} />
+          </EvidenceSourceProvider>
         </MistakeSourceProvider>
       </div>
     );
@@ -231,7 +234,9 @@ function ExamItemView({
   if (item.kind === 'exercise') {
     return (
       <MistakeSourceProvider value={{ source: 'exam', ref: 'exam' }}>
-        <ExerciseItemView item={item.item} onDone={(c) => onScore(c ? 1 : 0)} />
+        <EvidenceSourceProvider value={{ source: 'exam-practice', ref: 'exam', level: 'A1' }}>
+          <ExerciseItemView item={item.item} onDone={(c) => onScore(c ? 1 : 0)} />
+        </EvidenceSourceProvider>
       </MistakeSourceProvider>
     );
   }

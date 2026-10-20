@@ -29,7 +29,7 @@ export function ScreensTour({ c, lang }: { c: LandingCopy; lang: string }) {
               viewport={{ amount: 0.6 }}
               className="flex min-h-[60vh] items-center first:min-h-[50vh] last:min-h-[55vh]"
             >
-              <div className={cn('max-w-md transition-all duration-500', active === i ? 'opacity-100' : 'opacity-35')}>
+              <div className={cn('max-w-md transition-all duration-500', active === i ? 'opacity-100' : 'opacity-90')}>
                 <span className="text-sm font-bold uppercase tracking-widest text-[#1D4ED8] tabular-nums">0{i + 1}</span>
                 <h3 className="mt-2 text-3xl font-extrabold leading-tight">{c.screens[i].title}</h3>
                 <p className="mt-3 text-lg leading-relaxed text-muted">{c.screens[i].text}</p>

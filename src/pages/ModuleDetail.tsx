@@ -1,4 +1,9 @@
 import { useGoBack } from '@/lib/navHistory';
+import { SkillStatus } from '@/components/ui/SkillStatus';
+import { useEvidenceStore } from '@/features/exercise/useEvidence';
+import { evidenceFor, summarize, type MasterySummary } from '@/lib/evidence';
+import { levelOfModuleId } from '@/lib/vocabulary';
+import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
 import { useState } from 'react';
 import { formatPct, useT } from '@/i18n';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -30,6 +35,7 @@ function ModuleDetailInner({ id }: { id: string }) {
   const goBack = useGoBack();
   const module = getModule(id);
   const progress = useStore((s) => s.progress);
+  const evidence = useEvidenceStore();
   const moduleLock = useStore((s) => s.settings.moduleLock);
   const recordQuiz = useStore((s) => s.recordQuiz);
   const { t, lang } = useT();
@@ -57,6 +63,8 @@ function ModuleDetailInner({ id }: { id: string }) {
   const bestScore = progress.quizScores[module.test.id];
   // Puan, seçenekler karıştırılmadan önceki teste ait (doğru cevap çoğunlukla ilk şıktı).
   const legacyScore = bestScore !== undefined && progress.assessedQuizScores?.[module.test.id] === undefined;
+  const lessonSkill = Object.fromEntries(module.lessons.map((l) => [l.id, summarize(evidenceFor(evidence, [l.id]))]));
+  const moduleSkill = summarize(evidenceFor(evidence, [module.id, ...module.lessons.map((l) => l.id)]));
 
   if (practice)
     return (
@@ -85,14 +93,16 @@ function ModuleDetailInner({ id }: { id: string }) {
         </header>
         {result === null ? (
           <MistakeSourceProvider value={{ source: 'quiz', ref: module.id, label: module.test.title }}>
-            <ExercisePlayer
-              items={module.test.items}
-              onComplete={(score) => {
-                markActive();
-                recordQuiz(module.test.id, score);
-                setResult(score);
-              }}
-            />
+            <EvidenceSourceProvider value={{ source: 'module-test', ref: module.id, level: levelOfModuleId(module.id) }}>
+              <ExercisePlayer
+                items={module.test.items}
+                onComplete={(score) => {
+                  markActive();
+                  recordQuiz(module.test.id, score);
+                  setResult(score);
+                }}
+              />
+            </EvidenceSourceProvider>
           </MistakeSourceProvider>
         ) : (
           <QuizResult
@@ -124,6 +134,8 @@ function ModuleDetailInner({ id }: { id: string }) {
         allLessonsDone={allLessonsDone}
         bestScore={bestScore}
         legacyScore={legacyScore}
+        lessonSkill={lessonSkill}
+        moduleSkill={moduleSkill}
         completed={progress.completedLessons}
         onBack={() => goBack('/curriculum')}
         onTest={() => setTestMode(true)}
@@ -169,6 +181,7 @@ function ModuleDetailInner({ id }: { id: string }) {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-bold">{l.title}</p>
                 <p className="truncate text-xs text-muted">{l.canDo}</p>
+                {unlocked && <SkillStatus summary={lessonSkill[l.id]} className="mt-0.5" />}
               </div>
               <span className="shrink-0 text-xs text-muted">{l.estMinutes} {t('unit.min')}</span>
             </Card>
@@ -184,6 +197,14 @@ function ModuleDetailInner({ id }: { id: string }) {
       <div className="mt-5">
         <SmartPracticeCard moduleId={module.id} cam={false} disabled={!unlocked} onStart={() => setPractice(true)} />
       </div>
+
+      {unlocked && (
+        <Card className="mt-4 space-y-1">
+          <h2 className="text-sm font-bold">{t('ev.title')}</h2>
+          <SkillStatus summary={moduleSkill} detail />
+          <p className="text-xs text-muted">{t('ev.explain')}</p>
+        </Card>
+      )}
 
       <h2 className="mb-2 mt-5 text-sm font-bold uppercase tracking-wide text-muted">{t('mod.testTitle')}</h2>
       <Card className="space-y-3">
@@ -277,6 +298,8 @@ function CamModule({
   allLessonsDone,
   bestScore,
   legacyScore,
+  lessonSkill,
+  moduleSkill,
   completed,
   onBack,
   onTest,
@@ -288,6 +311,8 @@ function CamModule({
   allLessonsDone: boolean;
   bestScore: number | undefined;
   legacyScore: boolean;
+  lessonSkill: Record<string, MasterySummary>;
+  moduleSkill: MasterySummary;
   completed: Record<string, boolean>;
   onBack: () => void;
   onTest: () => void;
@@ -341,6 +366,14 @@ function CamModule({
         </div>
       )}
 
+      {unlocked && (
+        <section aria-labelledby="skill-title" className="glass space-y-1 rounded-[22px] p-4">
+          <h2 id="skill-title" className="text-[15px] font-bold">{t('ev.title')}</h2>
+          <SkillStatus summary={moduleSkill} detail />
+          <p className="text-[12px] text-muted">{t('ev.explain')}</p>
+        </section>
+      )}
+
       <section aria-labelledby="lessons-title">
         <h2 id="lessons-title" className="mb-2 px-1 text-[17px] font-bold">{t('mod.lessonsTitle')}</h2>
         <ol className="lesson-path relative space-y-2.5">
@@ -368,6 +401,7 @@ function CamModule({
                   <span className="mt-0.5 flex items-center gap-1 truncate text-[12px] text-muted">
                     <Target size={12} className="shrink-0" aria-hidden /> <span className="truncate">{l.canDo}</span>
                   </span>
+                  {unlocked && <SkillStatus summary={lessonSkill[l.id]} className="mt-0.5" />}
                 </span>
                 <span className="shrink-0 text-[12px] tabular-nums text-muted">{l.estMinutes} {t('unit.min')}</span>
               </div>

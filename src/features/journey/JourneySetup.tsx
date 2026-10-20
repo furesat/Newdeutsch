@@ -210,6 +210,8 @@ export function JourneySetup({
           ))}
         </div>
         {level === 'unsure' && <p className="mt-3 text-center text-sm text-muted">{t('jr.level.unsureNote')}</p>}
+        {level === 'B2' && <p className="mt-3 text-center text-sm text-muted">{t('jr.level.b2Note')}</p>}
+        {level === 'C1' && <p className="mt-3 text-center text-sm text-muted">{t('jr.level.c1Note')}</p>}
       </>
     );
   else if (step === 'exam')

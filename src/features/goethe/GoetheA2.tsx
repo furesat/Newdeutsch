@@ -98,7 +98,7 @@ export default function GoetheA2({ profileId }: { profileId: string }) {
     window.scrollTo?.({ top: 0 });
   };
 
-  if (result) return <Result c={c} a={result} nf={nf} onAgain={() => setResult(undefined)} />;
+  if (result) return <A2Result c={c} a={result} nf={nf} onAgain={() => setResult(undefined)} />;
   if (attempt) return <Exam c={c} a={attempt} set={setAttempt} onFinish={finish} onExit={() => setAttempt(undefined)} />;
 
   return (
@@ -689,7 +689,7 @@ function RateRow({ c, label, value, onChange }: { c: GoetheA2Copy; label: string
   );
 }
 
-function Result({ c, a, nf, onAgain }: { c: GoetheA2Copy; a: A2Attempt; nf: (n: number) => string; onAgain: () => void }) {
+export function A2Result({ c, a, nf, onAgain }: { c: GoetheA2Copy; a: A2Attempt; nf: (n: number) => string; onAgain: () => void }) {
   const g = gradeA2(a);
   const wrong = wrongA2(a);
   const test = goetheA2Test(a.testId);
@@ -704,10 +704,16 @@ function Result({ c, a, nf, onAgain }: { c: GoetheA2Copy; a: A2Attempt; nf: (n: 
         <ul className="space-y-1.5 text-sm">
           {c.sections.map((s, i) => (
             <li key={s} className="flex justify-between gap-2">
-              <span>{s}</span>
+              <span>
+                {s} <span className={cn('ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold', i < 2 ? 'bg-teal/15 text-teal' : 'bg-warn/15 text-warn')}>{i < 2 ? c.autoTag : c.selfTag}</span>
+              </span>
               <span className="font-semibold">{nf(g.points[i])} / 25</span>
             </li>
           ))}
+          <li className="flex justify-between gap-2 border-t border-border pt-1.5">
+            <span>{c.objectiveSum}</span>
+            <span className="font-semibold">{nf(g.points[0] + g.points[1])} / 50</span>
+          </li>
           <li className="flex justify-between gap-2 border-t border-border pt-1.5">
             <span>{c.writtenSum}</span>
             <span className={cn('font-semibold', g.written >= 45 ? 'text-teal' : 'text-danger')}>{nf(g.written)} / 75</span>

@@ -79,7 +79,8 @@ describe('Wortschatz engine', () => {
 
   it('rates answers automatically for the SRS', () => {
     expect(rateAnswer(false, 1000, false)).toBe('again');
-    expect(rateAnswer(true, 1500, false)).toBe('easy');
+    expect(rateAnswer(true, 1500, false)).toBe('good');
+    expect(rateAnswer(true, 1500, true)).toBe('easy');
     expect(rateAnswer(true, 4000, false)).toBe('good');
     expect(rateAnswer(true, 9000, false)).toBe('hard');
     expect(rateAnswer(true, 9000, true)).toBe('good');

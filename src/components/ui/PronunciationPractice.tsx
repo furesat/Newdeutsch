@@ -23,6 +23,8 @@ export interface PronunciationPracticeState {
   azureResult: AzurePronunciationResult | null;
   azureError: boolean;
   score: number | null;
+  /** azure = akustik telaffuz analizi; word-match = tanınan kelimelerin hedefle örtüşmesi (fonem analizi değil). */
+  scoreKind: 'azure' | 'word-match' | null;
   practice: () => Promise<void>;
 }
 
@@ -140,6 +142,9 @@ export function usePronunciationPractice(text: string): PronunciationPracticeSta
     ? scorePronunciation(azureResult.text, target).score
     : null;
 
+  const acousticScore = azureResult?.pronunciationScore ?? fallbackAzureScore ?? null;
+  const matchScore = recognizedTextScore ?? result?.score ?? null;
+
   return {
     supported,
     listening,
@@ -147,12 +152,8 @@ export function usePronunciationPractice(text: string): PronunciationPracticeSta
     result,
     azureResult,
     azureError,
-    score:
-      azureResult?.pronunciationScore ??
-      fallbackAzureScore ??
-      recognizedTextScore ??
-      result?.score ??
-      null,
+    score: acousticScore ?? matchScore,
+    scoreKind: acousticScore !== null ? 'azure' : matchScore !== null ? 'word-match' : null,
     practice,
   };
 }
@@ -243,6 +244,12 @@ function verdictKeyForScore(score: number): MessageKey {
   return 'pron.verdict.repeat';
 }
 
+function matchVerdictKey(score: number): MessageKey {
+  if (score >= 90) return 'pron.match.all';
+  if (score >= 65) return 'pron.match.most';
+  return 'pron.match.few';
+}
+
 function StarRating({ score }: { score: number }) {
   const stars = starCountForScore(score);
   return (
@@ -271,7 +278,8 @@ export function PronunciationFeedback({
   state: PronunciationPracticeState;
   className?: string;
 }) {
-  const { score, result, azureResult, listening, analyzing, azureError } = state;
+  const { score, scoreKind, result, azureResult, listening, analyzing, azureError } = state;
+  const approximate = scoreKind === 'word-match';
   if (score === null && !azureResult && !listening && !analyzing && !azureError) return null;
 
   return (
@@ -296,12 +304,15 @@ export function PronunciationFeedback({
           )}
           aria-live="polite"
         >
-          <StarRating score={score} />
+          {!approximate && <StarRating score={score} />}
           <div className="mt-1.5 flex items-center justify-center gap-1.5">
             <ScoreRing value={score} />
-            <span className="text-sm font-extrabold">{tt('song.pron', { p: formatPct(score, getLang()) })}</span>
+            <span className="text-sm font-extrabold">
+              {tt(approximate ? 'pron.matchScore' : 'pron.azureScore', { p: formatPct(score, getLang()) })}
+            </span>
           </div>
-          <p className="mt-1 text-xs font-semibold">{tt(verdictKeyForScore(score))}</p>
+          <p className="mt-1 text-xs font-semibold">{tt(approximate ? matchVerdictKey(score) : verdictKeyForScore(score))}</p>
+          {approximate && <p className="mt-1 text-[11px] text-muted">{tt('pron.matchNote')}</p>}
         </div>
       )}
 
@@ -320,6 +331,7 @@ export function PronunciationFeedback({
         <div className="rounded-lg border border-danger/25 bg-danger/10 px-3 py-2 text-xs leading-relaxed text-danger">
           <span className="font-bold">{tt('pron.noScoreTitle')}</span>
           <span className="ml-1">{tt('pron.noScoreHint')}</span>
+          <span className="ml-1">{tt('pron.canContinue')}</span>
         </div>
       )}
 
@@ -360,6 +372,7 @@ export function PronunciationFeedback({
         <div className="rounded-lg border border-danger/25 bg-danger/10 px-3 py-2 text-xs leading-relaxed text-danger">
           <span className="font-bold">{tt('pron.noScoreTitle')}</span>
           <span className="ml-1">{tt('pron.error')}</span>
+          <span className="ml-1">{tt('pron.canContinue')}</span>
         </div>
       )}
     </div>

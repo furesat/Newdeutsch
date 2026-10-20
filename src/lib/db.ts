@@ -1,6 +1,9 @@
 import { normalizePracticeStore, type PracticeStore } from './smartPractice';
 import Dexie, { type Table } from 'dexie';
 import { normalizeMistakeStore, type MistakeStore } from './mistakes';
+import { normalizeEvidenceStore, type EvidenceStore } from './evidence';
+import { normalizeOutputStore, type OutputStore } from './outputs';
+import { normalizePlacement, type PlacementResult } from './placement';
 import { normalizeArticleStore, type ArticleStore } from './articles';
 import type { SrsCard, Progress, Settings, ProfileLearningSettings, Profile } from '@/types/progress';
 import type { HumanVoice, LabAttempt, LabRecording } from '@/types/lab';
@@ -222,6 +225,9 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.kv.delete(`practice:${profileId}`),
     db.kv.delete(`journey:${profileId}`),
     db.kv.delete(`wortschatz:${profileId}`),
+    db.kv.delete(`evidence:${profileId}`),
+    db.kv.delete(`outputs:${profileId}`),
+    db.kv.delete(`placement:${profileId}`),
   ]);
 }
 
@@ -363,6 +369,55 @@ export async function updateMistakes(
   });
 }
 
+// ── Öğrenme kanıtı (kv evidence:<profileId>): cihazda + yerel yedek + hesap anlık görüntüsü ──
+export const evidenceKey = (profileId: string = activeProfileId) => `evidence:${profileId}`;
+export const EVIDENCE_EVENT = 'deutschweg:evidence';
+
+export async function loadEvidence(profileId: string = activeProfileId): Promise<EvidenceStore> {
+  const row = await db.kv.get(evidenceKey(profileId));
+  return normalizeEvidenceStore(row?.value);
+}
+
+export async function updateEvidence(
+  fn: (store: EvidenceStore) => EvidenceStore,
+  profileId: string = activeProfileId,
+): Promise<EvidenceStore> {
+  return db.transaction('rw', db.kv, async () => {
+    const next = fn(await loadEvidence(profileId));
+    await db.kv.put({ key: evidenceKey(profileId), value: next });
+    return next;
+  }).then((next) => {
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event(EVIDENCE_EVENT));
+    return next;
+  });
+}
+
+// ── Öğrencinin metinleri (kv outputs:<profileId>): cihazda + yerel yedekte, buluta gitmez ──
+export const outputsKey = (profileId: string = activeProfileId) => `outputs:${profileId}`;
+
+export async function loadOutputs(profileId: string = activeProfileId): Promise<OutputStore> {
+  const row = await db.kv.get(outputsKey(profileId));
+  return normalizeOutputStore(row?.value);
+}
+
+export async function updateOutputs(fn: (store: OutputStore) => OutputStore, profileId: string = activeProfileId): Promise<OutputStore> {
+  return db.transaction('rw', db.kv, async () => {
+    const next = fn(await loadOutputs(profileId));
+    await db.kv.put({ key: outputsKey(profileId), value: next });
+    return next;
+  });
+}
+
+// ── Seviye kontrolü sonucu (kv placement:<profileId>): cihazda + yerel yedekte ──
+export async function loadPlacement(profileId: string = activeProfileId): Promise<PlacementResult | null> {
+  const row = await db.kv.get(`placement:${profileId}`);
+  return normalizePlacement(row?.value);
+}
+
+export async function savePlacement(result: PlacementResult, profileId: string = activeProfileId): Promise<void> {
+  await db.kv.put({ key: `placement:${profileId}`, value: result });
+}
+
 // ── Artikel-Trainer (kv articles:<profileId>): yalnız cihazda + yerel yedekte ──
 export const articlesKey = (profileId: string = activeProfileId) => `articles:${profileId}`;
 
@@ -449,10 +504,12 @@ export interface BackupBundle {
   mistakesByProfile?: Record<string, MistakeStore>;
   articlesByProfile?: Record<string, ArticleStore>;
   journeyByProfile?: Record<string, JourneyProfile>;
+  evidenceByProfile?: Record<string, EvidenceStore>;
+  outputsByProfile?: Record<string, OutputStore>;
 }
 
 export async function exportData(): Promise<BackupBundle> {
-  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows, replayRows, mistakeRows, articleRows, journeyRows] = await Promise.all([
+  const [settings, cards, progressRows, profileSettingsRows, attempts, labRows, replayRows, mistakeRows, articleRows, journeyRows, evidenceRows, outputRows] = await Promise.all([
     loadSettings(),
     db.cards.toArray(),
     db.kv.where('key').startsWith('progress:').toArray(),
@@ -463,7 +520,13 @@ export async function exportData(): Promise<BackupBundle> {
     db.kv.where('key').startsWith('mistakes:').toArray(),
     db.kv.where('key').startsWith('articles:').toArray(),
     db.kv.where('key').startsWith('journey:').toArray(),
+    db.kv.where('key').startsWith('evidence:').toArray(),
+    db.kv.where('key').startsWith('outputs:').toArray(),
   ]);
+  const outputsByProfile: Record<string, OutputStore> = {};
+  for (const row of outputRows) outputsByProfile[row.key.slice('outputs:'.length)] = normalizeOutputStore(row.value);
+  const evidenceByProfile: Record<string, EvidenceStore> = {};
+  for (const row of evidenceRows) evidenceByProfile[row.key.slice('evidence:'.length)] = normalizeEvidenceStore(row.value);
   const journeyByProfile: Record<string, JourneyProfile> = {};
   for (const row of journeyRows) {
     const id = row.key.slice('journey:'.length);
@@ -508,6 +571,8 @@ export async function exportData(): Promise<BackupBundle> {
     mistakesByProfile,
     articlesByProfile,
     journeyByProfile,
+    evidenceByProfile,
+    outputsByProfile,
   };
 }
 
@@ -549,6 +614,16 @@ export async function importData(bundle: BackupBundle): Promise<void> {
       tasks.push(db.kv.put({ key: `articles:${id}`, value: normalizeArticleStore(store) }));
     }
   }
+  if (bundle.outputsByProfile) {
+    for (const [id, store] of Object.entries(bundle.outputsByProfile)) {
+      tasks.push(db.kv.put({ key: `outputs:${id}`, value: normalizeOutputStore(store) }));
+    }
+  }
+  if (bundle.evidenceByProfile) {
+    for (const [id, store] of Object.entries(bundle.evidenceByProfile)) {
+      tasks.push(db.kv.put({ key: `evidence:${id}`, value: normalizeEvidenceStore(store) }));
+    }
+  }
   if (bundle.journeyByProfile) {
     for (const [id, raw] of Object.entries(bundle.journeyByProfile)) {
       const j = normalizeJourney(raw, id);
@@ -586,6 +661,7 @@ export interface ProfileSnapshot {
   replay?: ReplayStore;
   mistakes?: MistakeStore;
   articles?: ArticleStore;
+  evidence?: EvidenceStore;
 }
 
 function cardOfProfile(card: SrsCard, profileId: string): boolean {
@@ -594,7 +670,7 @@ function cardOfProfile(card: SrsCard, profileId: string): boolean {
 
 export async function exportProfileSnapshot(profile: Profile): Promise<ProfileSnapshot> {
   const id = profile.id;
-  const [progress, learning, cards, journey, lab, replay, mistakes, articles] = await Promise.all([
+  const [progress, learning, cards, journey, lab, replay, mistakes, articles, evidence] = await Promise.all([
     loadProgress(id),
     loadProfileLearningSettings(id),
     db.cards.filter((c) => cardOfProfile(c, id)).toArray(),
@@ -603,6 +679,7 @@ export async function exportProfileSnapshot(profile: Profile): Promise<ProfileSn
     db.kv.get(`replay:${id}`),
     db.kv.get(`mistakes:${id}`),
     db.kv.get(`articles:${id}`),
+    db.kv.get(`evidence:${id}`),
   ]);
   return {
     profile,
@@ -614,6 +691,7 @@ export async function exportProfileSnapshot(profile: Profile): Promise<ProfileSn
     replay: replay ? normalizeReplayStore(replay.value) : undefined,
     mistakes: mistakes ? normalizeMistakeStore(mistakes.value) : undefined,
     articles: articles ? normalizeArticleStore(articles.value) : undefined,
+    evidence: evidence ? normalizeEvidenceStore(evidence.value) : undefined,
   };
 }
 
@@ -631,6 +709,7 @@ export async function importProfileSnapshot(snap: ProfileSnapshot): Promise<void
   if (snap.replay) tasks.push(db.kv.put({ key: `replay:${id}`, value: normalizeReplayStore(snap.replay) }));
   if (snap.mistakes) tasks.push(db.kv.put({ key: `mistakes:${id}`, value: normalizeMistakeStore(snap.mistakes) }));
   if (snap.articles) tasks.push(db.kv.put({ key: `articles:${id}`, value: normalizeArticleStore(snap.articles) }));
+  if (snap.evidence) tasks.push(db.kv.put({ key: `evidence:${id}`, value: normalizeEvidenceStore(snap.evidence) }));
   await Promise.all(tasks);
   await db.cards.filter((c) => cardOfProfile(c, id)).delete();
   const cards = (snap.cards ?? []).map((c) => {

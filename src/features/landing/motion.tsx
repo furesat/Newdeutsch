@@ -74,7 +74,7 @@ export function RotatingWord({ words, className }: { words: readonly string[]; c
 /** Sonsuz kayan şerit (CSS); üzerine gelince durur, azaltılmış harekette elle kaydırılır. */
 export function Marquee({ children, reverse = false, label }: { children: ReactNode; reverse?: boolean; label?: string }) {
   return (
-    <div className="landing-marquee group relative overflow-hidden motion-reduce:overflow-x-auto" aria-label={label} role={label ? 'region' : undefined}>
+    <div className="landing-marquee group relative overflow-hidden motion-reduce:overflow-x-auto" aria-label={label} role={label ? 'region' : undefined} tabIndex={0}>
       <div className={cn('landing-marquee-track flex w-max gap-3', reverse && 'landing-marquee-reverse')}>
         <div className="flex gap-3">{children}</div>
         <div aria-hidden className="flex gap-3">{children}</div>

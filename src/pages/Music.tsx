@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
+import { songsEnabled } from '@/lib/contentRights';
+import { SongsUnavailable } from '@/features/music/SongsUnavailable';
 import { Link } from 'react-router-dom';
 import { Music, Sparkles, ArrowRight, Mic2, Gauge, Repeat, Check, Play } from 'lucide-react';
 import { SONGS, type Song } from '@/content/songs';
@@ -16,6 +18,11 @@ import { useEnergyFrames } from '@/features/music/songEnergy';
 const LEVELS = ['Tümü', 'A1', 'A2', 'B1'] as const;
 
 export default function MusicLibrary() {
+  if (!songsEnabled()) return <SongsUnavailable />;
+  return <MusicLibraryInner />;
+}
+
+function MusicLibraryInner() {
   const [level, setLevel] = useState<(typeof LEVELS)[number]>('Tümü');
 
   const songs = useMemo(

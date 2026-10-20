@@ -1,6 +1,6 @@
 import type { Lesson, VocabItem } from '@/types/content';
 import type { SrsCard } from '@/types/progress';
-import { isValidVocabularyItem, safeVocabularyId, vocabItemToVocabularyItem } from './vocabulary';
+import { isValidVocabularyItem, levelOfModuleId, safeVocabularyId, vocabItemToVocabularyItem } from './vocabulary';
 import { newCard } from './srs';
 
 function slug(s: string): string {
@@ -11,7 +11,7 @@ function slug(s: string): string {
 export function cardFromVocabItem(item: VocabItem, moduleId: string, now = Date.now()): SrsCard {
   const vocabularyItem = vocabItemToVocabularyItem(item, {
     id: safeVocabularyId('A1', moduleId, item.de ?? ''),
-    level: 'A1',
+    level: levelOfModuleId(moduleId),
     lessonId: moduleId,
   });
   if (!isValidVocabularyItem(vocabularyItem)) throw new Error('Eksik Türkçe anlamı olan kelime tekrar kartına eklenemez.');

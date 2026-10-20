@@ -1,6 +1,7 @@
 // Konuşmacı kulağı (deneysel): Gemini TTS ile "Avusturya tarzı" seslendirme. Metin + bölge tarzı → WAV.
 // Anahtar yalnızca sunucuda. Model adı ortamdan: GEMINI_TTS_MODEL (güncel adı Google dokümanından; to verify).
-import { dailyLimit, isAuthorized, logUpstream, safeJson, takeQuota } from './_lab.js';
+import { dailyLimit, isAuthorized, logUpstream, safeJson } from './_lab.js';
+import { takeSharedQuota } from './_quota.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -62,7 +63,7 @@ export default async function handler(req: any, res: any): Promise<void> {
     return;
   }
   // Her cümle bir çağrı: genel AI kotasının iki katı (varsayılan 120/gün, örnek başına).
-  if (!takeQuota('speech', dailyLimit() * 2)) {
+  if (!(await takeSharedQuota(req, 'speech', dailyLimit() * 2))) {
     res.status(429).json({ error: 'daily limit reached' });
     return;
   }
