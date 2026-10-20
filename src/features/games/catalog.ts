@@ -34,7 +34,7 @@ export const GAMES: GameInfo[] = [
   {
     id: 'galgenmaennchen',
     group: 'classic',
-    status: 'soon',
+    status: 'ready',
     levels: 'A1–C1',
     font: { family: 'Gochi Hand', css: "'Gochi Hand', cursive" },
     colors: { from: '#1F3A2E', to: '#2F5D46', accent: '#F5F1E3', ink: '#F5F1E3' },

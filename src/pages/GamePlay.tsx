@@ -6,6 +6,7 @@ import { gameById } from '@/features/games/catalog';
 
 const GAMES = {
   gluecksrad: lazy(() => import('@/features/games/gluecksrad/Gluecksrad')),
+  galgenmaennchen: lazy(() => import('@/features/games/galgenmaennchen/Galgenmaennchen')),
 };
 
 export default function GamePlay() {
