@@ -55,6 +55,8 @@ function ModuleDetailInner({ id }: { id: string }) {
   const pct = moduleProgressPct(module, progress.completedLessons);
   const allLessonsDone = module.lessons.every((l) => progress.completedLessons[l.id]);
   const bestScore = progress.quizScores[module.test.id];
+  // Puan, seçenekler karıştırılmadan önceki teste ait (doğru cevap çoğunlukla ilk şıktı).
+  const legacyScore = bestScore !== undefined && progress.assessedQuizScores?.[module.test.id] === undefined;
 
   if (practice)
     return (
@@ -121,6 +123,7 @@ function ModuleDetailInner({ id }: { id: string }) {
         pct={pct}
         allLessonsDone={allLessonsDone}
         bestScore={bestScore}
+        legacyScore={legacyScore}
         completed={progress.completedLessons}
         onBack={() => goBack('/curriculum')}
         onTest={() => setTestMode(true)}
@@ -194,6 +197,7 @@ function ModuleDetailInner({ id }: { id: string }) {
               {t('mod.testMeta', { n: module.test.items.length, p: module.test.passScore })}
               {bestScore !== undefined && t('mod.bestInline', { p: bestScore })}
             </p>
+            {legacyScore && <p className="mt-0.5 text-xs text-muted">{t('mod.legacyScore')}</p>}
           </div>
         </div>
         <Button
@@ -272,6 +276,7 @@ function CamModule({
   pct,
   allLessonsDone,
   bestScore,
+  legacyScore,
   completed,
   onBack,
   onTest,
@@ -282,6 +287,7 @@ function CamModule({
   pct: number;
   allLessonsDone: boolean;
   bestScore: number | undefined;
+  legacyScore: boolean;
   completed: Record<string, boolean>;
   onBack: () => void;
   onTest: () => void;
@@ -395,6 +401,7 @@ function CamModule({
             </span>
           )}
         </div>
+        {legacyScore && <p className="text-[12px] text-muted">{t('mod.legacyScore')}</p>}
         <button
           type="button"
           disabled={!unlocked}

@@ -110,6 +110,18 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-20 — Education P0-01: shuffled multiple-choice options
+
+chg:
+- f: src/lib/mcShuffle.ts, src/features/exercise/{ExerciseItem,ExercisePlayer}.tsx, src/types/progress.ts, src/store/useStore.ts, src/pages/{ModuleDetail,Exam}.tsx, src/i18n/{tr,de,en}.ts, src/test/mc-shuffle.test.tsx
+  a: fix
+  n: audit (docs/DEUTSCHDA_EDUCATION_AUDIT_2026-10-20.md) found the answer first in A2 179/179 and B1 225/226 MC; options now shown in a seeded permutation (evaluation by original index, so the key cannot break); lesson/module test session seed stored in resume state (reload = same order, new attempt = new order); exam + Hata Defteri shuffle per mount and store the original item; Progress.assessedQuizScores keeps scores earned with shuffled options while quizScores/XP/unlocks stay; old-only scores labelled as the old test format (tr/de/en); Goethe mock exams keep their fixed a/b/c order
+vfy:
+- c: npm run lint / npm test (683) / npm run validate:vocabulary / npm run build
+  r: pass
+- c: Chromium 390 tr / 1440 de / 390 en /module/b1-m01?test=1
+  r: pass (order varies per attempt, keyboard select, no overflow/errors)
+
 ## 2026-10-20 — Games: Wortschatz (Kelime Hazinesi)
 
 chg:

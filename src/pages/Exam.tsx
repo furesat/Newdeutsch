@@ -53,6 +53,7 @@ function ClassicExam() {
   const recordQuiz = useStore((s) => s.recordQuiz);
   const markActive = useStore((s) => s.markActiveToday);
   const bestScore = useStore((s) => s.progress.quizScores[EXAM.id]);
+  const legacyScore = useStore((s) => s.progress.quizScores[EXAM.id] !== undefined && s.progress.assessedQuizScores?.[EXAM.id] === undefined);
   const { t, lang } = useT();
 
   const [started, setStarted] = useState(false);
@@ -106,6 +107,7 @@ function ClassicExam() {
             {t('exam.intro', { p: formatPct(EXAM.passScore, lang) })}
           </p>
           {bestScore !== undefined && <p className="text-sm font-semibold text-teal">{t('exam.best', { p: formatPct(bestScore, lang) })}</p>}
+          {legacyScore && <p className="text-xs text-muted">{t('mod.legacyScore')}</p>}
         </Card>
         <div className="space-y-2">
           {EXAM.sections.map((s) => (

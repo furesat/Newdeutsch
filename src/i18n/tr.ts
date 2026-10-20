@@ -145,6 +145,7 @@ export const tr = {
   "mod.testMeta": "{n} soru · geçme %{p}",
   "mod.best": "en iyi",
   "mod.bestInline": " · en iyi: %{p}",
+  "mod.legacyScore": "Bu puan, seçeneklerin karıştırılmadığı eski teste ait. Güncel ölçüm için testi yeniden çöz.",
   "mod.retest": "Testi tekrar çöz",
   "mod.startTest": "Teste başla",
   "mod.hint": "İpucu: Önce dersleri bitir, sonra testi çöz.",
