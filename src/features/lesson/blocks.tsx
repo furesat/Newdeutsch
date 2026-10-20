@@ -35,6 +35,7 @@ import { dialogueSpeakerGender, textGender } from '@/content/speakerGenders';
 import { dialogueVoices, type SpeakerGender } from '@/lib/azureSpeech';
 import { getLang, translate, type MessageKey } from '@/i18n';
 import { WritingTask } from './WritingTask';
+import { SpeakOwn } from './SpeakOwn';
 import { ReadingQuestions } from './ReadingQuestions';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
@@ -423,7 +424,7 @@ export function TaskBlockView({ block, taskKey }: { block: TaskBlock; taskKey?: 
   );
 }
 
-export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
+export function SpeakingBlockView({ block, speakKey }: { block: SpeakingBlock; speakKey?: string }) {
   const supported = recognitionSupported() || azurePronunciationSupported();
   // Örnek cümleler tek kişiden: "Ich heiße Gülben" varsa harf harf hecelemeyi de aynı ses okur.
   const gender = block.modelPhrases.map((p) => textGender(p.split(' = ')[0])).find(Boolean);
@@ -450,6 +451,7 @@ export function SpeakingBlockView({ block }: { block: SpeakingBlock }) {
             {tt('blk.noMic')}
           </p>
         )}
+        {speakKey && <SpeakOwn speakKey={speakKey} prompt={block.prompt} />}
       </Card>
     </section>
   );
