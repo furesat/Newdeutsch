@@ -6,6 +6,7 @@ import { NETWORK_LESSONS } from './network.js';
 import { ENTRA_LESSONS } from './entra.js';
 import { M365_LESSONS } from './m365.js';
 import { AD_LESSONS } from './ad.js';
+import { SUPPORT_LESSONS } from './support.js';
 import { SCENARIOS } from './scenarios.js';
 import { LABS } from './labs.js';
 
@@ -67,10 +68,10 @@ const MODULES: AcademyModule[] = [
     order: 6,
     title: 'IT-Support im Berufsalltag',
     titleTr: 'Günlük işte IT desteği',
-    summary: 'Geplant: Ticket-Systeme, Remote Support, Drucker, Startprobleme, Softwareinstallation, Hardwarediagnose, Dokumentation. Erste Fälle sind schon im Simulator.',
+    summary: 'Ticket-Systeme und Priorität, Dokumentation, Fernwartung und Betrugsanrufe, Softwareinstallation, Startprobleme, BitLocker und Hardwarediagnose. Drucker, Outlook, Anmeldung und Netzwerk finden Sie in Modul 1–5.',
     topics: ['Ticket-Systeme', 'Remote Support', 'Druckerprobleme', 'Computer startet nicht', 'Kein Internet', 'Outlook funktioniert nicht', 'Benutzer kann sich nicht anmelden', 'Softwareinstallation', 'Hardwarediagnose', 'Dokumentation von Störungen'],
-    status: 'planned',
-    lessonIds: [],
+    status: 'ready',
+    lessonIds: SUPPORT_LESSONS.map((l) => l.id),
   },
   {
     id: 'm7-itdeutsch',
@@ -88,7 +89,7 @@ export function academyCatalog(): AcademyCatalog {
   return {
     version: ACADEMY_VERSION,
     modules: MODULES,
-    lessons: [...WINDOWS_LESSONS, ...NETWORK_LESSONS, ...ENTRA_LESSONS, ...M365_LESSONS, ...AD_LESSONS],
+    lessons: [...WINDOWS_LESSONS, ...NETWORK_LESSONS, ...ENTRA_LESSONS, ...M365_LESSONS, ...AD_LESSONS, ...SUPPORT_LESSONS],
     scenarios: SCENARIOS,
     labs: LABS,
   };

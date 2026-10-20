@@ -110,6 +110,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-20 — IT-Techniker Akademie phase 4: Modul 6 IT-Support im Berufsalltag
+
+chg:
+- f: src/academy/content/{support,scenarios,labs,index}.ts, src/features/academy/parts.tsx, src/test/academy-*.test.ts, docs/IT_ACADEMY.md
+  a: add
+  n: 3 lessons (Tickets: Auswirkung × Dringlichkeit, Lebenszyklus, Level, Notiz ohne Kennwörter; Fernwartung mit Code/Zustimmung, Betrugsanruf-Sofortmaßnahmen, nur genehmigte Software; Startprobleme außen → innen, BitLocker-Schlüssel nur nach Identitätsprüfung + ID-Abgleich, WinRE, Hardware-Bordmittel), 3 cases (Laptop ohne Strom im Dock, falscher „Microsoft“-Fernzugriff, BitLocker nach Update), 3 Windows 365 labs (systeminfo, winget list, Get-PhysicalDisk); module 6 ready; fix: BitLocker key-id trigger no longer matches „Identität“
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass
+
 ## 2026-10-18 — IT-Techniker Akademie phase 3: Modul 5 Active Directory & Windows Server
 
 chg:

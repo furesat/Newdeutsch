@@ -161,6 +161,15 @@ describe('lab checks', () => {
     expect(Object.values(checkLab(gp.rules, out)).every(Boolean)).toBe(true);
   });
 
+  it('support labs accept systeminfo / winget / Get-PhysicalDisk output', () => {
+    const si = cat.labs.find((l) => l.id === 'lab-systeminfo')!;
+    expect(Object.values(checkLab(si.rules, 'Betriebssystemname: Microsoft Windows 11 Enterprise\nBetriebssystemversion: 10.0.26100 Nicht zutreffend Build 26100\nSystemstartzeit: 19.10.2026, 07:58:12')).every(Boolean)).toBe(true);
+    const wg = cat.labs.find((l) => l.id === 'lab-winget')!;
+    expect(Object.values(checkLab(wg.rules, 'Name             ID                     Version\n----------------------------------------------\nMicrosoft Edge   Microsoft.Edge         130.0.2849.46')).every(Boolean)).toBe(true);
+    const dh = cat.labs.find((l) => l.id === 'lab-diskhealth')!;
+    expect(Object.values(checkLab(dh.rules, 'FriendlyName      MediaType   HealthStatus OperationalStatus\nMsft Virtual Disk Unspecified Healthy      OK')).every(Boolean)).toBe(true);
+  });
+
   it('number follow-up must appear in the output', () => {
     expect(followUpOk('number-in-output', '41', 'Ereignis-ID: 41')).toBe(true);
     expect(followUpOk('number-in-output', '42', 'Ereignis-ID: 41')).toBe(false);

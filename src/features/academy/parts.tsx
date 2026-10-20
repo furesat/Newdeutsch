@@ -40,6 +40,11 @@ export const TOPIC_LABELS: Record<string, string> = {
   gpo: 'Gruppenrichtlinien',
   'dns-server': 'DNS-Server',
   'dhcp-server': 'DHCP-Server',
+  tickets: 'Tickets & Dokumentation',
+  remote: 'Fernwartung & Sicherheit',
+  software: 'Softwareinstallation',
+  hardware: 'Hardwarediagnose',
+  boot: 'Startprobleme & BitLocker',
 };
 
 export function topicLabel(t: string): string {
