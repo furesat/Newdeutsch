@@ -1,27 +1,35 @@
 st: stable
 phase: split
-last: "Wortschatz (Kelime Hazinesi) game: SRS rounds, 5 stages, article swipe, Eselsbrücke, duels, Wien bei Nacht map, chest + album, Tagesschatz, Der Prüfer, home Play button"
+last: "Education P0-01: MC options shown in a seeded shuffled order (answer mapping by original index), session seed in lesson resume, separate post-shuffle quiz scores; PR open, NOT merged"
 chg:
-- f: src/features/games/wortschatz/*, src/features/games/sounds/{wortschatz,tracks}.ts, src/test/games-wortschatz.test.tsx
+- f: src/lib/mcShuffle.ts
   a: add
-  n: game on the app's SRS vocab cards; progress kv wortschatz:<profileId>
-- f: src/features/native/NativeHome.tsx, src/pages/Dashboard.tsx, src/i18n/*, src/lib/db.ts
+  n: mcSeed (FNV-1a), mulberry32 Fisher–Yates shuffleMc(n, correctIndex, seed) → {order, correctIndex}; invalid key → identity
+- f: src/features/exercise/{ExerciseItem,ExercisePlayer}.tsx
+  a: fix
+  n: MCItem renders order[], selection/evaluation by original index; role=group labelled by prompt; ExerciseItemView shuffleSeed prop (none → random per mount: exam, Hata Defteri); player session seed saved in ExerciseResumeState.seed, per-question seed = mcSeed(seed, pos)
+- f: src/types/progress.ts, src/store/useStore.ts, src/pages/{ModuleDetail,Exam}.tsx, src/i18n/{tr,de,en}.ts
   a: edit
-  n: "▶ Oyna" next to today's review cards; profile delete clears wortschatz store
+  n: Progress.assessedQuizScores (best since shuffle); quizScores/XP/unlocks untouched; old-only score labelled mod.legacyScore
+- f: src/test/mc-shuffle.test.tsx
+  a: test
+  n: 18 tests (pure shuffle, bank audit A1/A2/B1, 100 shuffles per MC, UI eval/keyboard/group label, resume, Hata Defteri original item, legacy score)
 vfy:
-- c: "npm test / npm run lint / npm run build"
+- c: "npm run lint / npm test (683) / npm run validate:vocabulary / npm run build"
   r: pass
-- c: "Chromium 390 tr / 1440 de (menu, all question kinds, swipe, Eselsbrücke, end + chest, map)"
+- c: "Chromium preview 390 tr / 1440 de / 390 en /module/b1-m01?test=1 (order varies per attempt, keyboard select, no overflow/errors)"
   r: pass
+- c: "real iPhone / Android, VoiceOver/TalkBack"
+  r: skip — to verify by owner
+pr: "P0-01 PR (branch claude/p0-01-mc-shuffle) — owner approval required before merge"
 next:
-- "Next game: Wortsuche — WIP on branch claude/games-wortsuche (logic.ts, copy keys ws_*, OCEAN track); finish UI there (rebase on main first), then Kreuzworträtsel → Millionär → Sprachstadt → Wortjäger"
-- "Merge rule (owner, 2026-10-20): merge only when a whole product/game is finished, then move to the next"
-- "Optional (owner): real CC0 sample packs (e.g. Kenney) on a branch → wire as sample layer on top of the synth engine"
-- "Owner: add https://www.deutschda.org/app to Supabase Auth redirect URLs"
-- "PAUSED by owner — do not start until asked: IT-Techniker Akademie Modul 7 IT-Deutsch (scope in docs/IT_ACADEMY.md)"
-- "Owner action: run supabase/migrations/0003_academy.sql + insert own academy_members row"
+- "WAIT for owner approval of P0-01 before starting P0-02 (audit docs/DEUTSCHDA_EDUCATION_AUDIT_2026-10-20.md §8)"
+- "Separate content PR (audit P0-01 note): rebalance/ review MC distractors in A2/B1 banks with a German expert; changing items changes Hata Defteri content hashes"
+- "Wortsuche WIP stays on claude/games-wortsuche — do not touch game branches during the education work unless owner asks"
+- "Owner: add https://www.deutschda.org/app to Supabase Auth redirect URLs; run supabase/migrations/0003_academy.sql"
+- "PAUSED by owner: IT-Techniker Akademie Modul 7"
 avoid:
-- "Never use real people (e.g. TV hosts) as characters — the show host is the fictional Herr Glitzer"
-- "Words only from structured dictionary entries with Turkish meaning (wordBank.ts / wortschatz/words.ts) — never split prose"
-- "No fake pronunciation scores; hide bonus when recognition unsupported"
-- "Wortschatz: keep card ids identical to cardFromVocabItem (shared SRS pool); one stage per word per day"
+- "Never merge any PR to main without explicit owner approval"
+- "No live Supabase / Vercel production / user data / API changes without approval"
+- "Never compare MC answers by display position; never delete quizScores history"
+- "Goethe A1/A2 mock exams keep fixed a/b/c order (exam format; answer positions already varied)"

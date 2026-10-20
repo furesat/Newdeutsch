@@ -139,6 +139,7 @@ export const de: Record<MessageKey, string> = {
   "mod.testMeta": "{n} Fragen · bestanden ab {p} %",
   "mod.best": "Bestwert",
   "mod.bestInline": " · Bestwert: {p} %",
+  "mod.legacyScore": "Dieser Wert stammt aus dem alten Test ohne gemischte Antworten. Mach den Test noch einmal für eine aktuelle Messung.",
   "mod.retest": "Test wiederholen",
   "mod.startTest": "Test starten",
   "mod.hint": "Tipp: Erst die Lektionen, dann den Test.",

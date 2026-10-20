@@ -139,6 +139,7 @@ export const en: Record<MessageKey, string> = {
   "mod.testMeta": "{n} questions · pass {p}%",
   "mod.best": "best",
   "mod.bestInline": " · best: {p}%",
+  "mod.legacyScore": "This score is from the old test without shuffled answers. Retake the test for a current measurement.",
   "mod.retest": "Retake test",
   "mod.startTest": "Start test",
   "mod.hint": "Tip: finish the lessons first, then take the test.",

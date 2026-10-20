@@ -40,6 +40,8 @@ export interface ExerciseResumeState {
   correctFirstTry: number[];
   answeredFirst: number[];
   retryOrigIndexes: number[];
+  /** MC seçenek sırası tohumu (yenilemede aynı sıra). Eski kayıtlarda yok. */
+  seed?: number;
 }
 
 export interface LessonResumeState {
@@ -52,6 +54,9 @@ export interface Progress {
   completedLessons: Record<string, boolean>;
   lessonResume: Record<string, LessonResumeState>;
   quizScores: Record<string, number>; // best score per quiz id (0-100)
+  /** Best score since MC options are shuffled (2026-10-20). quizScores keeps older history,
+   *  which may come from unshuffled MC (answer mostly first) — not mastery evidence. */
+  assessedQuizScores?: Record<string, number>;
   xp: number;
   streakDays: number;
   lastActiveDate: string; // YYYY-MM-DD

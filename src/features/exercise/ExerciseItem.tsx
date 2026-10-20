@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { getLang, translate, type MessageKey } from '@/i18n';
 
 /** Alıştırma arayüz metni (dil değişince sayfa yeniden açıldığında güncellenir). */
@@ -16,6 +16,7 @@ import { useStore } from '@/store/useStore';
 import { cn, shuffle } from '@/lib/utils';
 import { haptic } from '@/lib/haptics';
 import { recordMistake, useMistakeSource } from '@/features/mistakes/mistakeSource';
+import { mcContentKey, mcSeed, randomSeed, shuffleMc } from '@/lib/mcShuffle';
 
 /** Şu an gösterilen alıştırma (yanlışsa Hata Defteri'ne yazmak için). */
 const CurrentItem = createContext<Exercise | null>(null);
@@ -23,6 +24,8 @@ const CurrentItem = createContext<Exercise | null>(null);
 interface ItemProps {
   item: Exercise;
   onDone: (correct: boolean) => void;
+  /** Çoktan seçmeli seçenek sırası için tohum (yoksa her açılışta rastgele). */
+  shuffleSeed?: number;
 }
 
 interface EvalResult {
@@ -186,8 +189,13 @@ function MarkdownLiteInline({ text }: { text: string }) {
 }
 
 // ── Multiple choice ───────────────────────────────────────────────────
-function MCItem({ item, onDone }: { item: Extract<Exercise, { kind: 'mc' }>; onDone: ItemProps['onDone'] }) {
+function MCItem({ item, onDone, shuffleSeed }: { item: Extract<Exercise, { kind: 'mc' }>; onDone: ItemProps['onDone']; shuffleSeed?: number }) {
+  // sel = orijinal seçenek indeksi; görünen sıra yalnızca gösterim içindir.
   const [sel, setSel] = useState<number | null>(null);
+  const [mountSeed] = useState(randomSeed);
+  const seed = shuffleSeed ?? mountSeed;
+  const { order } = useMemo(() => shuffleMc(item.options.length, item.correctIndex, mcSeed(mcContentKey(item), seed)), [item, seed]);
+  const promptId = useId();
   return (
     <Shell
       canSubmit={sel !== null}
@@ -198,9 +206,12 @@ function MCItem({ item, onDone }: { item: Extract<Exercise, { kind: 'mc' }>; onD
       {(submitted) => (
         <div className="space-y-2">
           {item.audioText && <AudioPrompt text={item.audioText} />}
-          <MarkdownLite text={item.promptMd} className="text-[15px] font-medium" />
-          <div className="grid gap-2">
-            {item.options.map((opt, i) => {
+          <div id={promptId}>
+            <MarkdownLite text={item.promptMd} className="text-[15px] font-medium" />
+          </div>
+          <div role="group" aria-labelledby={promptId} className="grid gap-2">
+            {order.map((i) => {
+              const opt = item.options[i];
               const chosen = sel === i;
               const showCorrect = submitted && i === item.correctIndex;
               const showWrong = submitted && chosen && i !== item.correctIndex;
@@ -517,20 +528,20 @@ function DialogueCompleteItem({ item, onDone }: { item: DialogueComplete; onDone
   );
 }
 
-export function ExerciseItemView({ item, onDone }: ItemProps) {
+export function ExerciseItemView({ item, onDone, shuffleSeed }: ItemProps) {
   return (
     <CurrentItem.Provider value={item}>
-      <ExerciseSwitch item={item} onDone={onDone} />
+      <ExerciseSwitch item={item} onDone={onDone} shuffleSeed={shuffleSeed} />
     </CurrentItem.Provider>
   );
 }
 
-function ExerciseSwitch({ item, onDone }: ItemProps) {
+function ExerciseSwitch({ item, onDone, shuffleSeed }: ItemProps) {
   switch (item.kind) {
     case 'fill':
       return <FillItem item={item} onDone={onDone} />;
     case 'mc':
-      return <MCItem item={item} onDone={onDone} />;
+      return <MCItem item={item} onDone={onDone} shuffleSeed={shuffleSeed} />;
     case 'tf':
       return <TFItem item={item} onDone={onDone} />;
     case 'match':

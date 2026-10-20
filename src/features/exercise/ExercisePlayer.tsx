@@ -5,6 +5,7 @@ import type { Exercise } from '@/types/content';
 import type { ExerciseResumeState } from '@/types/progress';
 import { ExerciseItemView } from './ExerciseItem';
 import { ProgressBar } from '@/components/ui/primitives';
+import { mcSeed, randomSeed } from '@/lib/mcShuffle';
 
 interface QueueEntry {
   item: Exercise;
@@ -43,12 +44,16 @@ export function ExercisePlayer({
   const [answeredFirst, setAnsweredFirst] = useState<Set<number>>(
     () => new Set((initialResume?.answeredFirst ?? []).filter((i) => i >= 0 && i < items.length)),
   );
+  // Oturum tohumu: MC seçenek sırası; devam kaydına yazılır, yenilemede aynı sıra gelir.
+  const [seed, setSeed] = useState(() => validSeed(initialResume?.seed) ?? randomSeed());
 
   useEffect(() => {
     setQueue(initialQueue);
     setPos(Math.min(Math.max(0, initialResume?.pos ?? 0), Math.max(0, initialQueue.length - 1)));
     setCorrectFirstTry(new Set((initialResume?.correctFirstTry ?? []).filter((i) => i >= 0 && i < items.length)));
     setAnsweredFirst(new Set((initialResume?.answeredFirst ?? []).filter((i) => i >= 0 && i < items.length)));
+    const saved = validSeed(initialResume?.seed);
+    if (saved !== undefined) setSeed(saved);
   }, [initialQueue, initialResume, items.length]);
 
   const current = queue[pos];
@@ -90,6 +95,7 @@ export function ExercisePlayer({
       correctFirstTry: [...nextCorrect],
       answeredFirst: [...nextAnswered],
       retryOrigIndexes: nextQueue.slice(items.length).map((q) => q.origIndex),
+      seed,
     });
     setPos(nextPos);
   }
@@ -113,9 +119,13 @@ export function ExercisePlayer({
           exit={{ opacity: 0, x: -24 }}
           transition={{ duration: 0.2 }}
         >
-          {current && <ExerciseItemView item={current.item} onDone={handleDone} />}
+          {current && <ExerciseItemView item={current.item} onDone={handleDone} shuffleSeed={mcSeed(seed, pos)} />}
         </motion.div>
       </AnimatePresence>
     </div>
   );
+}
+
+function validSeed(v: unknown): number | undefined {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 0xffffffff ? v : undefined;
 }
