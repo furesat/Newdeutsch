@@ -15,6 +15,7 @@ Each row is one PR.
 | 2026-10-20 | m01-l3 + module test | Natural correct answers rejected: two sentences / „und wohne“ for „Türkiye’denim, Viyana’da oturuyorum“, „etwas Deutsch“, formal „Wo wohnen Sie?“ | alts added, guarded by src/test/m01-accepted-answers.test.ts |
 | 2026-10-20 | m02 | Module test „24 yaşındayım“ missed „vierundzwanzig Jahre alt“ (accepted in the lesson); gender-neutral „İçerik üreticisiyim“ accepted only the feminine form; „in einer Firma“ rejected | alts added, guarded by src/test/m02-accepted-answers.test.ts |
 | 2026-10-20 | m03 | „Çocuğum yok“ (singular) rejected „Ich habe kein Kind“; gender-neutral „Bu kardeşim …“ accepted only „mein Bruder … Er“, not Schwester/Sie, „29 Jahre alt“ or „freundlich“ | alts added, guarded by src/test/m03-accepted-answers.test.ts |
+| 2026-10-20 | m04 | Time answers rejected „Es ist …“; taught Austrian „viertel neun / dreiviertel zehn“ rejected; „Ich will früh aufstehen“, „Sport treiben“, „niemals“, „nachmittags / Videos drehen“ rejected. Digits („18 Uhr 20“) deliberately stay wrong: the item practises number words | alts added, guarded by src/test/m04-accepted-answers.test.ts |
 
 ## Still for a human teacher
 
