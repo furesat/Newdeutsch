@@ -1,16 +1,16 @@
 st: stable
-phase: split
-last: "IT-Techniker Akademie phase 4: Modul 6 IT-Support im Berufsalltag (3 lessons, 3 cases, 3 labs); modules 1–6 ready"
+phase: done
+last: "Landing: function-matched icon/arrow animations (li-* CSS) + travelling dot on the A1 → C1 path; reduced-motion safe"
 chg:
-- f: supabase/migrations/0003_academy.sql
-  a: db
-  n: "academy_members (owner-managed) + academy_progress, RLS member-only"
-- f: api/academy.ts, api/_academy.ts
-  a: auth
-  n: "Supabase bearer token + academy_members lookup with the user's token; content only for members"
-- f: src/academy/**, src/features/academy/**
-  a: add
-  n: "engine (stages A–F, SRS, adaptive tests, daily plan, simulator, lab checks), 18 lessons, 18 cases, 17 labs; docs/IT_ACADEMY.md"
+- f: src/index.css
+  a: edit
+  n: "li-* keyframes/classes + li-travel-x/y; prefers-reduced-motion disables all"
+- f: src/pages/Landing.tsx, src/features/landing/ArtikelDemo.tsx
+  a: edit
+  n: "icons get li-* classes (FEATURE_ANIM/FOR_ANIM/PRIVACY_ANIM), staggered --li-delay"
+- f: docs/IT_ACADEMY.md
+  a: docs
+  n: "Modul 7 noted as paused by owner with planned scope"
 vfy:
 - c: "npm test"
   r: pass
@@ -18,21 +18,18 @@ vfy:
   r: pass
 - c: "npm run build"
   r: pass
-- c: "Chromium 390/1440 tr/de/en, mocked session + /api/academy"
+- c: "Chromium /welcome 390 tr, 1440 de, 390 en reduced motion"
   r: pass
-- c: "live Supabase RLS / Gemini"
-  r: skip
-  n: "to verify after owner runs 0003 SQL + inserts own user id"
-route: "/akademie/* noindex, not in sitemap/robots"
+seo: "no route/meta change; landing H1/meta/JSON-LD untouched"
 next:
+- "PAUSED by owner — do not start until asked: IT-Techniker Akademie Modul 7 Professionelles IT-Deutsch (scope in docs/IT_ACADEMY.md → Pending)"
 - "Owner: run supabase/migrations/0003_academy.sql and insert own academy_members row (docs/IT_ACADEMY.md)"
-- "Academy phase 5 (last): Modul 7 IT-Deutsch deep dive (Eskalation, Status an Führungskräfte, Ticket-Texte)"
 - "Still open from before: B1-specific Goethe exam engine + 20 original exams (docs/GOETHE_A2_EXPANSION.md)"
 avoid:
 - "Never import src/academy/content from client code (guard test); never add academy membership writes to the app"
-- "Academy labs never execute anything on real systems; keep risk acknowledgement"
+- "Landing animations must stay CSS-only and respect prefers-reduced-motion"
 - "No fake pronunciation scores; AI feedback labelled as estimate"
 - "Before public launch restore LAB_ACCESS_CODE; open mode exposes Azure/Gemini quota"
-- "API relative runtime imports end in .js; no @ aliases in shared server code (src/academy/{ai,types,content} included)"
+- "API relative runtime imports end in .js; no @ aliases in shared server code"
 - "New UI copy requires TR/DE/EN; German task text stays German"
 - "Speaking Lab keeps du/ihr; academy customers and exam tasks use Sie"

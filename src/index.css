@@ -1450,8 +1450,57 @@ html.landing-open, html.landing-open body { background-color: #f8fafd; }
   animation: landing-shine 3.6s ease-in-out infinite;
   pointer-events: none;
 }
+/* Landing: lebendige Icons — jede Animation passt zur Funktion des Icons (svg-Klasse li-*). */
+.landing-theme svg[class*='li-'] { transform-box: fill-box; transform-origin: center; animation-delay: var(--li-delay, 0s); }
+@keyframes li-arrow { 0%, 55%, 100% { transform: translateX(0); } 70% { transform: translateX(5px); } 85% { transform: translateX(1px); } }
+@keyframes li-book { 0%, 70%, 100% { transform: perspective(60px) rotateY(0); } 80% { transform: perspective(60px) rotateY(-28deg); } 90% { transform: perspective(60px) rotateY(10deg); } }
+@keyframes li-mic { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 currentColor); } 50% { transform: scale(1.12); filter: drop-shadow(0 0 6px currentColor); } }
+@keyframes li-check { 0%, 60%, 100% { transform: scale(1) rotate(0); } 70% { transform: scale(1.18) rotate(-8deg); } 82% { transform: scale(0.96) rotate(4deg); } }
+@keyframes li-music { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-3px) rotate(-8deg); } 75% { transform: translateY(-1px) rotate(8deg); } }
+@keyframes li-repeat { 0%, 50% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+@keyframes li-listen { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-10deg); } 60% { transform: rotate(10deg); } }
+@keyframes li-pin { 0%, 60%, 100% { transform: translateY(0); } 70% { transform: translateY(-6px); } 80% { transform: translateY(0) scaleY(0.9); } 88% { transform: translateY(-2px); } }
+@keyframes li-swing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(9deg); } 75% { transform: rotate(-9deg); } }
+@keyframes li-toss { 0%, 65%, 100% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-7px) rotate(-14deg); } 88% { transform: translateY(0) rotate(6deg); } }
+@keyframes li-buzz { 0%, 78%, 100% { transform: translateX(0) rotate(0); } 80%, 88%, 96% { transform: translateX(-1.5px) rotate(-6deg); } 84%, 92% { transform: translateX(1.5px) rotate(6deg); } }
+@keyframes li-nod { 0%, 70%, 100% { transform: translateY(0); } 78% { transform: translateY(2px); } 86% { transform: translateY(-1px); } }
+@keyframes li-shield { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgb(29 78 216 / 0)); } 50% { transform: scale(1.06); filter: drop-shadow(0 0 10px rgb(29 78 216 / 0.45)); } }
+@keyframes li-sound { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.15); } 40% { transform: scale(0.95); } 60% { transform: scale(1.08); } }
+@keyframes li-flame { 0%, 100% { transform: scale(1, 1) rotate(0); } 25% { transform: scale(0.94, 1.08) rotate(-3deg); } 50% { transform: scale(1.05, 0.95) rotate(2deg); } 75% { transform: scale(0.97, 1.05) rotate(-1deg); } }
+@keyframes li-pop { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.3); } 90% { transform: scale(0.92); } }
+@keyframes li-pop-once { 0% { transform: scale(0) rotate(-30deg); } 70% { transform: scale(1.25) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes li-plus { 0%, 80%, 100% { transform: scale(1); } 90% { transform: scale(1.18); } }
+.li-arrow { animation: li-arrow 2.2s ease-in-out infinite; }
+.landing-btn:hover .li-arrow { animation-duration: 0.9s; }
+.li-book { animation: li-book 4s ease-in-out infinite; }
+.li-mic { animation: li-mic 1.8s ease-in-out infinite; }
+.li-check { animation: li-check 3s ease-in-out infinite; }
+.li-music { animation: li-music 1.6s ease-in-out infinite; }
+.li-repeat { animation: li-repeat 4s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+.li-listen { animation: li-listen 3s ease-in-out infinite; }
+.li-pin { animation: li-pin 2.6s ease-out infinite; transform-origin: 50% 100%; }
+.li-swing { animation: li-swing 3s ease-in-out infinite; transform-origin: 50% 0%; }
+.li-toss { animation: li-toss 3.4s ease-in-out infinite; }
+.li-buzz { animation: li-buzz 3.2s linear infinite; }
+.li-nod { animation: li-nod 3s ease-in-out infinite; }
+.li-shield { animation: li-shield 3s ease-in-out infinite; }
+.li-sound { animation: li-sound 1.4s ease-in-out infinite; }
+.li-flame { animation: li-flame 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.li-pop { animation: li-pop 2.8s ease-in-out infinite; }
+.li-pop-once { animation: li-pop-once 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.li-plus { animation: li-plus 3.5s ease-in-out infinite; }
+details[open] .li-plus { animation: none; }
+.li-spin-back { transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1); }
+button:hover .li-spin-back, button:focus-visible .li-spin-back { transform: rotate(-360deg); }
+/* Fortschrittslinie A1 → C1: ein leuchtender Punkt läuft die Linie entlang. */
+@keyframes li-travel-x { from { left: 0%; } to { left: 100%; } }
+@keyframes li-travel-y { from { top: 0%; } to { top: 100%; } }
+.li-travel-x { animation: li-travel-x 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.li-travel-y { animation: li-travel-y 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
 @media (prefers-reduced-motion: reduce) {
   .landing-marquee-track, .landing-aurora, .landing-float, .landing-gradient-text, .landing-shine::after { animation: none; }
+  .landing-theme svg[class*='li-'], .li-travel-x, .li-travel-y { animation: none !important; transition: none !important; }
+  .li-travel-x, .li-travel-y { display: none; }
   .landing-marquee { mask-image: none; }
 }
 

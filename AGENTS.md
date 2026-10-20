@@ -110,6 +110,18 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-20 — Landing: animated icons + travelling path dot
+
+chg:
+- f: src/index.css, src/pages/Landing.tsx, src/features/landing/ArtikelDemo.tsx
+  a: edit
+  n: every landing icon/arrow has a function-matched CSS animation (li-* classes: arrow nudges forward, book page turns, mic pulses/glows, check ticks, note bobs, repeat spins, headphones listen, pin drops, briefcase swings, cap tosses, phone buzzes, user nods, shield glows, sound pulses, flame flickers, FAQ plus pulses while closed, demo reset spins back on hover, demo result pops once); staggered via --li-delay; glowing dot travels along the A1 → C1 path line; all off with prefers-reduced-motion; no new dependency
+vfy:
+- c: npm test / npm run build
+  r: pass (610)
+- c: Chromium 390 tr / 1440 de / 390 en (reduced motion) /welcome
+  r: pass (25 icons animated, 0 with reduced motion, no overflow, no page errors)
+
 ## 2026-10-20 — IT-Techniker Akademie phase 4: Modul 6 IT-Support im Berufsalltag
 
 chg:

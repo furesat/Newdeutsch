@@ -45,3 +45,15 @@ Private area at `/akademie/*` to learn Junior IT-Techniker / IT-Support skills a
 ## Adding content
 
 Add a lesson object to a module file (`windows.ts`, `network.ts`, `entra.ts` or a new one), reference an existing or new scenario/lab, and set the module to `status: 'ready'` in `content/index.ts`. Scenario triggers must be lowercase and umlaut-folded (`ae/oe/ue/ss`). Run `npm test`: the content test checks ids, stage completeness and regexes, and that natural questions reach every required fact (add sample questions for new cases).
+
+## Pending — paused by the owner (2026-10-20)
+
+**Modul 7 „Professionelles IT-Deutsch“ is the last open phase. The owner asked to wait; start it only when they ask again.**
+
+Planned scope (same structure as modules 1–6: 3 lessons, 3 simulator cases, labs where useful, tests):
+1. Fragen zur Fehleranalyse und Vorgehen ankündigen (Kundengespräch auf B2/C1, Konjunktiv-Höflichkeit, Rückfragen, aktives Zuhören)
+2. Eskalation an Kollegen und Übergabe (2nd Level, Lieferant/Hersteller; schriftlich + mündlich)
+3. Status an Führungskräfte und Ticket-/Störungstexte (Störungsmeldung, Statusupdate, Abschlussbericht, E-Mail an alle Benutzer)
+
+Then set `m7-itdeutsch` to `status: 'ready'` in `src/academy/content/index.ts` and update tests/docs as in the earlier phases.
+
