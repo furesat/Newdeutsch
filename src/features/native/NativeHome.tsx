@@ -36,6 +36,7 @@ import { CompactTitleBar } from '@/features/native/CompactTitleBar';
 import { useDueMistakeCount } from '@/features/mistakes/useMistakes';
 import { useSmartPracticeTask } from '@/features/practice/SmartPractice';
 import { JourneyPrompt } from '@/features/journey/JourneyPrompt';
+import { NextActivityCard } from '@/features/home/NextActivityCard';
 
 export interface NativeHomeProps {
   dueCount: number; // -1 = yükleniyor
@@ -179,6 +180,8 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
           </div>
         </div>
       </SceneImage>
+
+      <NextActivityCard className="glass" />
 
       <section className="glass relative overflow-hidden rounded-[30px] p-5" aria-labelledby="goal-title">
         <SceneImage src={scene('goal', dark)} className="goal-scene pointer-events-none absolute inset-y-0 right-0 w-[46%]" />
