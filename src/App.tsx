@@ -19,6 +19,7 @@ import { isNativeApp } from '@/lib/pwa';
 
 const Landing = lazy(() => import('@/pages/Landing'));
 const Impressum = lazy(() => import('@/pages/Impressum'));
+const Privacy = lazy(() => import('@/pages/Privacy'));
 const Onboarding = lazy(() => import('@/pages/Onboarding'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
 const Curriculum = lazy(() => import('@/pages/Curriculum'));
@@ -135,11 +136,11 @@ export default function App() {
   // Since 2026-10-20 the app lives at /app; / is always the landing on the web (iOS shell → /app).
   // Coming back from an OAuth / e-mail link at the root opens the app instead of the landing.
   const showLanding = pathname === '/welcome' || (pathname === '/' && !isNativeApp() && !(AUTH_RETURN && auth.status === 'signedIn'));
-  if (showLanding || pathname === '/impressum') {
+  if (showLanding || pathname === '/impressum' || pathname === '/datenschutz') {
     return (
       <ErrorBoundary>
         <Suspense fallback={<PageFallback />}>
-          {showLanding ? <Landing /> : <Impressum />}
+          {showLanding ? <Landing /> : pathname === '/datenschutz' ? <Privacy /> : <Impressum />}
         </Suspense>
       </ErrorBoundary>
     );
@@ -167,6 +168,7 @@ export default function App() {
             {/* Normally rendered above, outside the Layout; kept here so the route list stays complete. */}
             <Route path="/welcome" element={<Landing />} />
             <Route path="/impressum" element={<Impressum />} />
+            <Route path="/datenschutz" element={<Privacy />} />
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/" element={<Navigate to="/app" replace />} />
             <Route

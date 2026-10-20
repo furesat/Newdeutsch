@@ -10,6 +10,7 @@ import { Card, Button } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { SectionLandmarks } from '@/components/ui/SectionLandmarks';
 import { exportData, importData, setLocalUpdatedAt, type BackupBundle } from '@/lib/db';
+import { deleteAccountCloud } from '@/lib/accountSync';
 import { authErrorCode, leaveGuest, passkeyEnabled, registerPasskey, signOut, useAuth } from '@/lib/auth';
 import { useGoBack } from '@/lib/navHistory';
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
@@ -429,6 +430,8 @@ export default function Settings() {
       )}
       <p className="mt-8 text-center text-sm">
         <Link to="/impressum" className="text-muted underline-offset-4 hover:text-text hover:underline">{t('set.impressum')}</Link>
+        <span className="mx-2 text-muted" aria-hidden>·</span>
+        <Link to="/datenschutz" className="text-muted underline-offset-4 hover:text-text hover:underline">{t('set.privacy')}</Link>
       </p>
       <PoweredByFures className="mt-3 justify-center pb-4" />
     </div>
@@ -440,6 +443,7 @@ function AccountCard() {
   const auth = useAuth();
   const [passkeyMsg, setPasskeyMsg] = useState<MessageKey | null>(null);
   const [passkeyBusy, setPasskeyBusy] = useState(false);
+  const [cloudDel, setCloudDel] = useState<'idle' | 'confirm' | 'done' | 'failed'>('idle');
   if (auth.status !== 'signedIn' && auth.status !== 'guest') return null;
   async function addPasskey() {
     setPasskeyBusy(true);
@@ -473,6 +477,30 @@ function AccountCard() {
             <Button variant="secondary" full onClick={() => void signOut()}>
               <LogOut size={18} /> {t('auth.signOut')}
             </Button>
+            {cloudDel === 'confirm' ? (
+              <div className="space-y-2 rounded-xl border border-danger/40 p-3">
+                <p className="text-sm">{t('set.cloudDelWarn')}</p>
+                <div className="flex gap-2">
+                  <Button
+                    variant="secondary"
+                    onClick={async () => {
+                      const ok = auth.userId ? await deleteAccountCloud(auth.userId) : false;
+                      setCloudDel(ok ? 'done' : 'failed');
+                    }}
+                  >
+                    {t('set.cloudDelYes')}
+                  </Button>
+                  <Button variant="secondary" onClick={() => setCloudDel('idle')}>{t('set.cloudDelCancel')}</Button>
+                </div>
+              </div>
+            ) : (
+              <button type="button" onClick={() => setCloudDel('confirm')} className="text-sm font-semibold text-danger underline underline-offset-4">
+                {t('set.cloudDel')}
+              </button>
+            )}
+            {(cloudDel === 'done' || cloudDel === 'failed') && (
+              <p role="status" className="text-xs text-muted">{t(cloudDel === 'done' ? 'set.cloudDelDone' : 'set.cloudDelFailed')}</p>
+            )}
           </>
         ) : (
           <>

@@ -90,7 +90,7 @@ const tr = {
   ctaTitle: 'Bugün ilk dersini yap.',
   ctaText: 'Birkaç dakikada hedefini seç, ilk dersine başla.',
   footerLinks: 'Keşfet',
-  links: { curriculum: 'Müfredat', dictionary: 'Sözlük', exam: 'Sınav provası', music: 'Müzik', about: 'Proje hakkında', impressum: 'Künye (Impressum)' },
+  links: { curriculum: 'Müfredat', dictionary: 'Sözlük', exam: 'Sınav provası', music: 'Müzik', about: 'Proje hakkında', impressum: 'Künye (Impressum)', privacy: 'Gizlilik' },
   independent: 'Deutsch da! bağımsız bir öğrenme uygulamasıdır; sınav kurumlarıyla bağlantılı değildir.',
 } as const;
 
@@ -185,7 +185,7 @@ const de: LandingCopy = {
   ctaTitle: 'Mach heute deine erste Lektion.',
   ctaText: 'Wähle in wenigen Minuten dein Ziel und leg los.',
   footerLinks: 'Entdecken',
-  links: { curriculum: 'Lernplan', dictionary: 'Wörterbuch', exam: 'Prüfungstraining', music: 'Musik', about: 'Über das Projekt', impressum: 'Impressum' },
+  links: { curriculum: 'Lernplan', dictionary: 'Wörterbuch', exam: 'Prüfungstraining', music: 'Musik', about: 'Über das Projekt', impressum: 'Impressum', privacy: 'Datenschutz' },
   independent: 'Deutsch da! ist eine unabhängige Lern-App und mit keiner Prüfungsinstitution verbunden.',
 };
 
@@ -277,7 +277,7 @@ const en: LandingCopy = {
   ctaTitle: 'Do your first lesson today.',
   ctaText: 'Choose your goal in a few minutes and get started.',
   footerLinks: 'Explore',
-  links: { curriculum: 'Curriculum', dictionary: 'Dictionary', exam: 'Exam practice', music: 'Music', about: 'About the project', impressum: 'Legal notice' },
+  links: { curriculum: 'Curriculum', dictionary: 'Dictionary', exam: 'Exam practice', music: 'Music', about: 'About the project', impressum: 'Legal notice', privacy: 'Privacy' },
   independent: 'Deutsch da! is an independent learning app and is not affiliated with any exam provider.',
 };
 

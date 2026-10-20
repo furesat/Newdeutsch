@@ -31,6 +31,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: "Impressum | Deutsch da!", description: "Impressum der Deutsch-Lern-App Deutsch da!: Medieninhaber und Kontakt." },
     en: { title: "Legal notice (Impressum) | Deutsch da!", description: "Legal notice of the German learning app Deutsch da!: owner and contact details." },
   },
+  // Privacy notice (draft); reachable without an account.
+  '/datenschutz': {
+    tr: { title: "Gizlilik bildirimi | Deutsch da!", description: "Deutsch da! hangi verileri nerede işler: cihazda kalanlar, isteğe bağlı hesap yedeği, ses, yapay zekâ ve barındırma hizmetleri." },
+    de: { title: "Datenschutzerklärung | Deutsch da!", description: "Welche Daten Deutsch da! wo verarbeitet: Daten auf dem Gerät, freiwillige Konto-Sicherung, Sprachausgabe, KI und Hosting." },
+    en: { title: "Privacy notice | Deutsch da!", description: "Which data Deutsch da! processes where: data on your device, optional account backup, speech, AI and hosting services." },
+  },
   '/onboarding': {
     tr: { title: "Öğrenmeye başla | Deutsch da!", description: "Seviyeni ve öğrenme tercihlerini belirleyerek Almanca öğrenme yolculuğuna başla." },
     de: { title: "Lernen starten | Deutsch da!", description: "Wähle dein Niveau und deine Lernvorlieben für deinen Einstieg ins Deutschlernen." },
