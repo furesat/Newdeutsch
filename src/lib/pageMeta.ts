@@ -174,7 +174,14 @@ export const PAGE_META: Record<string, RouteMeta> = {
   },
 };
 
+const DETECTIVE_META: Record<UiLang, PageMeta> = {
+  tr: { title: 'Sprachdetektiv | Deutsch da!', description: 'Tanıkları dinle, ipuçlarını birleştir ve altı özgün vakayla Almanca okuma, anlama ve cümle kurma çalış.' },
+  de: { title: 'Sprachdetektiv | Deutsch da!', description: 'Höre Zeugen, verbinde Hinweise und trainiere mit sechs eigenen Fällen dein deutsches Leseverstehen und den Satzbau.' },
+  en: { title: 'Sprachdetektiv | Deutsch da!', description: 'Listen to witnesses, connect clues and practise German comprehension and sentence building in six original cases.' },
+};
+
 export function getPageMeta(pathname: string, lang: UiLang): PageMeta & { noindex: boolean } {
+  if (matchPath({ path: '/spiele/sprachdetektiv', end: true }, pathname)) return { ...DETECTIVE_META[lang], noindex: true };
   const route = Object.keys(PAGE_META).find((path) => matchPath({ path, end: true }, pathname));
   // Unknown paths are redirected to / by App.
   const entry = PAGE_META[route ?? '/'];
@@ -218,3 +225,4 @@ export function usePageMeta(): void {
   const lang = useLang();
   useEffect(() => updatePageMeta(pathname, lang), [pathname, lang]);
 }
+
