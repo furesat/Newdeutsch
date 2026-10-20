@@ -47,7 +47,7 @@ export function BrandMark({ size = 96, className }: { size?: number; className?:
  */
 export function BrandWordmark({ className }: { className?: string }) {
   return (
-    <span lang="de" aria-label="Deutsch da!" className={['inline-flex items-baseline gap-[0.22em] font-extrabold tracking-tight', className].filter(Boolean).join(' ')}>
+    <span lang="de" role="img" aria-label="Deutsch da!" className={['inline-flex items-baseline gap-[0.22em] font-extrabold tracking-tight', className].filter(Boolean).join(' ')}>
       <span aria-hidden>Deutsch</span>
       <span aria-hidden className="bg-gradient-to-br from-[#F28DAA] via-[#C9A4F7] to-[#7C9CF2] bg-clip-text text-transparent">
         da!

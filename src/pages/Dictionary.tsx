@@ -141,12 +141,13 @@ export default function Dictionary() {
           <EmptyState icon="🔍" title={t('voc.noResult')} desc={t('dict.noneDesc')} />
         </div>
       ) : (
-        <ul className="mt-2 space-y-2">
+        <div role="list" className="mt-2 space-y-2">
           {filtered.map((d) => {
             const fav = favorites.includes(d.de);
             return (
               <Card
                 key={d.de}
+                role="listitem"
                 className="flex flex-wrap items-center gap-3 p-3"
                 onContextMenu={(e) => {
                   e.preventDefault();
@@ -191,7 +192,7 @@ export default function Dictionary() {
               </Card>
             );
           })}
-        </ul>
+        </div>
       )}
       <WordActionMenu
         word={menuWord}

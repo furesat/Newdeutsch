@@ -13,6 +13,14 @@
     /* Accent — JS (applyAppearance) bunları seçili renge göre günceller. */
     --primary: 230 57 70; /* #E63946 */
     --primary-soft: 252 230 232;
+    /* Status/article text colours, ≥ 4.5:1 on white and --bg (light). */
+    --c-teal: 29 111 102; /* #1D6F66 */
+    --c-info: 46 95 126; /* #2E5F7E */
+    --c-warn: 154 84 16; /* #9A5410 */
+    --c-danger: 194 39 47; /* #C2272F */
+    --c-der: 46 95 126; /* #2E5F7E */
+    --c-die: 184 58 98; /* #B83A62 */
+    --c-das: 29 111 102; /* #1D6F66 */
     color-scheme: light;
   }
 
@@ -24,6 +32,14 @@
     --text: 236 236 245; /* #ECECF5 */
     --muted: 156 160 178;
     --primary-soft: 58 33 38;
+    /* ≥ 4.5:1 on the dark surfaces. */
+    --c-teal: 42 157 143; /* #2A9D8F */
+    --c-info: 141 187 216; /* #8DBBD8 */
+    --c-warn: 244 162 97; /* #F4A261 */
+    --c-danger: 255 107 117; /* #FF6B75 */
+    --c-der: 141 187 216; /* #8DBBD8 */
+    --c-die: 231 111 142; /* #E76F8E */
+    --c-das: 42 157 143; /* #2A9D8F */
     color-scheme: dark;
   }
 

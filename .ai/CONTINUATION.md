@@ -1,23 +1,31 @@
 st: stable
 phase: split
-last: "Education roadmap packages 01–11 done as stacked PRs #209–#219 (none merged): MC shuffle, vocab level, evidence layer, skill status UI, writing/reading/speaking own output, pronunciation + exam honesty, B2/C1 notes, objective graph"
+last: "Education roadmap packages 01–23 as stacked PRs #209–#231 (none merged); 23 = local learning metrics card on Profile"
 chg:
 - f: docs/EDUCATION_ROADMAP.md
   a: docs
-  n: whole audit split into 26 packages with status; update the row with each PR
-- f: src/lib/{evidence,objectives,outputs,mcShuffle}.ts
+  n: 26 packages with status; update the row with each PR
+- f: src/lib/{evidence,objectives,outputs,mcShuffle,placement,nextActivity,recall,transfer,learningMetrics,contentRights}.ts
   a: add
   n: learning backbone; see .ai/MAP.md "learning"
+- f: api/_quota.ts, supabase/migrations/{0004_lock_device_tables,0005_ai_usage}.sql
+  a: auth
+  n: per-user AI quota + device-table lock-down — migration files NOT applied
+- f: src/pages/Privacy.tsx (/datenschutz), docs/{CONTENT_RIGHTS,ACCESSIBILITY,SUPABASE_HARDENING}.md, .github/workflows/ci.yml
+  a: add
+  n: privacy draft, rights manifest + VITE_SONGS_AUDIO switch, a11y scan (npm run a11y), CI
 vfy:
 - c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
   r: pass
-pr: "stacked chain #209 ← #210 ← … ← #219; owner must approve merges (merge in order, starting with #209)"
+- c: "manual screen reader / real iPhone / live Supabase RLS"
+  r: skip — to verify
+pr: "stacked chain #209 ← #210 ← … ← #231; owner must approve merges (merge in order, starting with #209)"
 next:
-- "Package 12 (P1-03): optional adaptive placement check — separate item bank (src/content/placement.ts), per-skill estimate, skippable, 'unsure' onboarding offers it"
-- "Package 13 (P1-05): explainable next-activity recommendation (uses evidence + objectives + journey), reason text + snooze"
-- "Packages 14–26 per docs/EDUCATION_ROADMAP.md (owner-only: 17 AI quota SQL, 18 live Supabase audit, 19 privacy text legal review, 20 song rights)"
-- "Wortsuche WIP stays on claude/games-wortsuche — do not touch game branches during the education work unless owner asks"
-- "Owner: add https://www.deutschda.org/app to Supabase Auth redirect URLs; run supabase/migrations/0003_academy.sql"
+- "Owner: apply 0004 + 0005 SQL after review, live Supabase audit, decide LAB_ACCESS_CODE, song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main"
+- "Package 16 gold-standard lessons + 24 reading/listening variety: need a German teacher review"
+- "Package 26: read-only review of codex/goethe-b1-20-visual-exams (do not push there)"
+- "Optional: game evidence for Glücksrad/Sprachdetektiv; AI feedback for lesson writing (A1/B1 contexts)"
+- "Wortsuche WIP stays on claude/games-wortsuche — do not touch game branches"
 - "PAUSED by owner: IT-Techniker Akademie Modul 7"
 avoid:
 - "Never merge any PR to main without explicit owner approval"

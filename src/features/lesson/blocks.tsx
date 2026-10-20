@@ -101,12 +101,13 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
           <span className="block-accent h-5 w-1.5 rounded-full bg-primary" aria-hidden /> {stripLeadingEmoji(block.title)}
         </h3>
       )}
-      <ul className="space-y-2">
+      <div role="list" className="space-y-2">
         {block.items.map((it) => {
           const fav = favorites.some((f) => f.trim().toLowerCase() === it.de.trim().toLowerCase());
           return (
             <Card
               key={it.de}
+              role="listitem"
               className="flex flex-wrap items-center gap-3 p-3"
               onContextMenu={(e) => {
                 e.preventDefault();
@@ -172,7 +173,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
             </Card>
           );
         })}
-      </ul>
+      </div>
       <WordActionMenu
         word={menuWord}
         onClose={() => setMenuWord(null)}

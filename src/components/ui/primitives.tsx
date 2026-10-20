@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import { getLang, translate } from '@/i18n';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { FileText, KeyRound, Mic, Music, NotebookPen, Ruler, Search, Sparkles, Star, Volume2, type LucideIcon } from 'lucide-react';
@@ -57,11 +58,12 @@ export function Chip({
   return <span className={cn('chip', className)}>{children}</span>;
 }
 
-export function ProgressBar({ value, className }: { value: number; className?: string }) {
+export function ProgressBar({ value, className, label }: { value: number; className?: string; label?: string }) {
   return (
     <div
       className={cn('h-2 w-full overflow-hidden rounded-full bg-surface-2', className)}
       role="progressbar"
+      aria-label={label ?? translate(getLang(), 'a11y.progress')}
       aria-valuenow={Math.round(value)}
       aria-valuemin={0}
       aria-valuemax={100}
