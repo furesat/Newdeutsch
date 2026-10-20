@@ -25,6 +25,8 @@ import { ScreensTour } from '@/features/landing/ScreensTour';
 
 export const SITE_URL = 'https://www.deutschda.org/';
 const FEATURE_ICONS: LucideIcon[] = [BookOpen, Mic, ClipboardCheck, Music, Repeat, Headphones];
+// Icon animations by function (src/index.css li-*): page turns, mic pulses, check ticks, note bobs, repeat spins, headphones listen.
+const FEATURE_ANIM = ['li-book', 'li-mic', 'li-check', 'li-music', 'li-repeat', 'li-listen'];
 // Fures Tech case study of this app (TR/DE/EN).
 const ABOUT_URL: Record<UiLang, string> = {
   tr: 'https://fures.tech/tr/projeler/deutsch-da',
@@ -35,7 +37,9 @@ const NUMBER_LOCALE: Record<UiLang, string> = { tr: 'tr-TR', de: 'de-DE', en: 'e
 // Mavi · beyaz · kırmızı: seviyeler maviden kırmızıya.
 const LEVEL_TONES = ['from-[#3B82F6] to-[#1D4ED8]', 'from-[#1D4ED8] to-[#1E3A8A]', 'from-[#E11D48] to-[#C8102E]', 'from-[#C8102E] to-[#8B0A20]'];
 const FOR_ICONS: LucideIcon[] = [MapPin, Briefcase, GraduationCap];
+const FOR_ANIM = ['li-pin', 'li-swing', 'li-toss'];
 const PRIVACY_ICONS: LucideIcon[] = [Smartphone, Mic, UserRound];
+const PRIVACY_ANIM = ['li-buzz', 'li-mic', 'li-nod'];
 const EASE = [0.22, 1, 0.36, 1] as const;
 const H2 = 'text-3xl font-extrabold leading-tight tracking-tight md:text-5xl';
 const KICKER = 'text-sm font-bold uppercase tracking-widest text-primary';
@@ -152,7 +156,7 @@ function HeroVisual({ c, lang }: { c: LandingCopy; lang: UiLang }) {
         transition={{ delay: 0.7, duration: 0.6, ease: EASE }}
         className={cn(chip, 'left-[6%] top-[8%] hover:border-[#1D4ED8]')}
       >
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#1D4ED8] to-[#C8102E] text-white"><Volume2 size={16} aria-hidden /></span>
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#1D4ED8] to-[#C8102E] text-white"><Volume2 size={16} className="li-sound" aria-hidden /></span>
         <span className="text-left leading-tight">
           <span lang="de" className="block text-sm font-extrabold">Grüß Gott!</span>
           <span lang="tr" className="block text-xs text-muted">merhaba</span>
@@ -160,13 +164,13 @@ function HeroVisual({ c, lang }: { c: LandingCopy; lang: UiLang }) {
       </motion.button>
 
       <motion.div aria-hidden initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9, type: 'spring', stiffness: 260, damping: 16 }} className={cn(chip, 'right-[-2%] top-[34%]')}>
-        <Flame size={20} className="text-[#C8102E]" />
+        <Flame size={20} className="li-flame text-[#C8102E]" />
         <span className="text-lg font-extrabold tabular-nums">5</span>
         <span className="text-xs text-muted">{c.chipStreak}</span>
       </motion.div>
 
       <motion.div aria-hidden initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.6, ease: EASE }} className={cn(chip, 'bottom-[14%] right-[4%]')}>
-        <Mic size={18} className="text-[#1D4ED8]" />
+        <Mic size={18} className="li-mic text-[#1D4ED8]" />
         <span className="text-sm font-bold">{c.chipSpeak}</span>
         <span className="flex h-5 items-end gap-0.5">
           {[0.5, 0.9, 0.6, 1, 0.7].map((h, i) => (
@@ -176,7 +180,7 @@ function HeroVisual({ c, lang }: { c: LandingCopy; lang: UiLang }) {
       </motion.div>
 
       <motion.div aria-hidden initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.3, duration: 0.6, ease: EASE }} className={cn(chip, 'bottom-[-4%] left-[48%]')}>
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-[#1D4ED8] text-white"><Check size={14} strokeWidth={3} /></span>
+        <span className="grid h-6 w-6 place-items-center rounded-full bg-[#1D4ED8] text-white"><Check size={14} strokeWidth={3} className="li-pop" style={{ ['--li-delay' as string]: '1.6s' }} /></span>
         <span lang="de" className="text-sm font-extrabold">das Brot</span>
         <span className="text-xs text-muted">{c.chipArticle}</span>
       </motion.div>
@@ -273,7 +277,7 @@ export default function Landing() {
                 <p key="t" className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{c.heroText}</p>,
                 <div key="b" className="mt-8 flex flex-wrap items-center gap-3">
                   <button type="button" className="landing-btn landing-btn-red landing-shine" onClick={start}>
-                    {c.start} <ArrowRight size={18} aria-hidden />
+                    {c.start} <ArrowRight size={18} className="li-arrow" aria-hidden />
                   </button>
                   <a href="#how" className="landing-btn landing-btn-outline">{c.how}</a>
                 </div>,
@@ -327,7 +331,7 @@ export default function Landing() {
                     <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1px)] bg-surface p-6">
                       <div aria-hidden className={cn('absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br opacity-20 blur-2xl transition-opacity duration-500 group-hover:opacity-50', LEVEL_TONES[i])} />
                       <span className={cn('relative grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg', LEVEL_TONES[i])}>
-                        <Icon size={22} aria-hidden />
+                        <Icon size={22} className={FOR_ANIM[i]} style={{ ['--li-delay' as string]: `${i * 0.4}s` }} aria-hidden />
                       </span>
                       <h3 className="relative mt-5 text-xl font-extrabold">{it.title}</h3>
                       <p className="relative mt-2 leading-relaxed text-muted">{it.text}</p>
@@ -356,7 +360,7 @@ export default function Landing() {
                         <div className="group relative flex h-full min-h-[16rem] flex-col justify-end overflow-hidden rounded-3xl p-6 text-white">
                           <SceneImage src={photo} className="!absolute inset-0" imgClassName="transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
                           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0F1B3D]/90 via-[#0F1B3D]/35 to-transparent" />
-                          <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-white/15 backdrop-blur"><Icon size={22} aria-hidden /></span>
+                          <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-white/15 backdrop-blur"><Icon size={22} className={FEATURE_ANIM[fi]} style={{ ['--li-delay' as string]: `${order * 0.3}s` }} aria-hidden /></span>
                           <h3 className={cn('relative mt-3 font-extrabold', fi === 1 ? 'text-3xl' : 'text-xl')}>{f.title}</h3>
                           <p className="relative mt-1 max-w-md leading-relaxed text-white/80">{f.text}</p>
                         </div>
@@ -364,7 +368,7 @@ export default function Landing() {
                         <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-surface p-6 transition-colors duration-300 hover:border-primary/50">
                           <div aria-hidden className="absolute -bottom-16 -right-16 h-40 w-40 rounded-full bg-[#1D4ED8]/10 blur-2xl transition-transform duration-500 group-hover:scale-150" />
                           <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-[#1D4ED8]/10 text-[#1D4ED8] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                            <Icon size={22} aria-hidden />
+                            <Icon size={22} className={FEATURE_ANIM[fi]} style={{ ['--li-delay' as string]: `${order * 0.3}s` }} aria-hidden />
                           </span>
                           <h3 className="relative mt-4 text-xl font-extrabold">{f.title}</h3>
                           <p className="relative mt-1 leading-relaxed text-muted">{f.text}</p>
@@ -428,6 +432,13 @@ export default function Landing() {
               transition={{ duration: 1.4, ease: EASE }}
               className="absolute bottom-8 left-8 top-8 w-1 origin-top rounded-full bg-gradient-to-b from-[#1D4ED8] via-[#DCE3F1] to-[#C8102E] md:hidden"
             />
+            {/* Glowing dot travels along the path (desktop: left → right, mobile: top → bottom). */}
+            <span aria-hidden className="pointer-events-none absolute left-0 right-0 top-8 hidden h-1 md:block">
+              <span className="li-travel-x absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_4px_rgba(29,78,216,0.55)]" />
+            </span>
+            <span aria-hidden className="pointer-events-none absolute bottom-8 left-8 top-8 w-1 md:hidden">
+              <span className="li-travel-y absolute left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_4px_rgba(29,78,216,0.55)]" />
+            </span>
             {c.path.map((step, i) => (
               <motion.li
                 key={step.level}
@@ -480,7 +491,7 @@ export default function Landing() {
         {/* Privacy */}
         <section aria-labelledby="privacy-title" className="mx-auto max-w-6xl px-4 py-16">
           <Reveal className="flex items-center gap-3">
-            <ShieldCheck size={36} className="shrink-0 text-[#1D4ED8]" aria-hidden />
+            <ShieldCheck size={36} className="li-shield shrink-0 text-[#1D4ED8]" aria-hidden />
             <h2 id="privacy-title" className="text-2xl font-extrabold md:text-3xl">{c.privacyTitle}</h2>
           </Reveal>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
@@ -489,7 +500,7 @@ export default function Landing() {
               return (
                 <li key={p}>
                   <Reveal delay={i * 0.08} className="flex h-full gap-4 rounded-3xl border border-border/70 bg-surface/60 p-5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#1D4ED8]/10 text-[#1D4ED8]"><Icon size={20} aria-hidden /></span>
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#1D4ED8]/10 text-[#1D4ED8]"><Icon size={20} className={PRIVACY_ANIM[i]} style={{ ['--li-delay' as string]: `${i * 0.5}s` }} aria-hidden /></span>
                     <p className="leading-relaxed text-muted">{p}</p>
                   </Reveal>
                 </li>
@@ -507,7 +518,7 @@ export default function Landing() {
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
                   {f.q}
                   <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border/70 text-muted transition-all duration-300 group-open:rotate-45 group-open:border-primary group-open:bg-primary group-open:text-white">
-                    <Plus size={18} />
+                    <Plus size={18} className="li-plus" />
                   </span>
                 </summary>
                 <p className="pb-4 pr-12 leading-relaxed text-muted">{f.a}</p>
@@ -526,7 +537,7 @@ export default function Landing() {
                 <h2 id="cta-title" className="max-w-lg text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">{c.ctaTitle}</h2>
                 <p className="mt-3 max-w-md text-lg text-white/85">{c.ctaText}</p>
                 <button type="button" className="landing-btn landing-btn-red landing-shine mt-8" onClick={start}>
-                  {c.start} <ArrowRight size={18} aria-hidden />
+                  {c.start} <ArrowRight size={18} className="li-arrow" aria-hidden />
                 </button>
               </div>
             </div>

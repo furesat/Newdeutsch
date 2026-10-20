@@ -68,7 +68,7 @@ export function ArtikelDemo({ c, lang, onStart }: { c: LandingCopy; lang: UiLang
               <div className="mt-2 flex flex-wrap justify-center gap-3">
                 <button type="button" className="landing-btn landing-btn-red" onClick={onStart}>{c.demoCta}</button>
                 <button type="button" onClick={again} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 font-semibold text-text hover:border-[#1D4ED8] hover:text-[#1D4ED8]">
-                  <RotateCcw size={16} aria-hidden /> {c.demoAgain}
+                  <RotateCcw size={16} className="li-spin-back" aria-hidden /> {c.demoAgain}
                 </button>
               </div>
             </motion.div>
@@ -89,7 +89,7 @@ export function ArtikelDemo({ c, lang, onStart }: { c: LandingCopy; lang: UiLang
                   aria-label={`${c.demoListen}: ${item.article} ${item.noun}`}
                   className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#1D4ED8]/10 text-[#1D4ED8] hover:bg-[#1D4ED8]/20"
                 >
-                  <Volume2 size={20} aria-hidden />
+                  <Volume2 size={20} className="li-sound" aria-hidden />
                 </button>
               </div>
               <p className="mt-2 text-center text-muted">{lang === 'en' ? item.en : item.tr}</p>
@@ -127,7 +127,7 @@ export function ArtikelDemo({ c, lang, onStart }: { c: LandingCopy; lang: UiLang
                 {picked && (
                   <>
                     <span className={cn('inline-flex items-center gap-2 font-bold', right ? 'text-[#1D4ED8]' : 'text-[#C8102E]')}>
-                      {right ? <Check size={18} aria-hidden /> : <X size={18} aria-hidden />}
+                      {right ? <Check size={18} className="li-pop-once" aria-hidden /> : <X size={18} className="li-pop-once" aria-hidden />}
                       {right ? c.demoRight : <span>{c.demoWrong} <span lang="de">{item.article} {item.noun}</span></span>}
                     </span>
                     <button type="button" className="landing-btn landing-btn-blue landing-btn-sm" onClick={next}>{c.demoNext}</button>
