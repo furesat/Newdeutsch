@@ -21,11 +21,10 @@ import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
 import { vocabImage } from '@/content/vocabImages';
 import { MistakesBanner } from '@/features/mistakes/useMistakes';
-import { checkAnswer } from '@/lib/answer';
 import { recordObjective } from '@/features/exercise/evidenceSource';
 import { levelOfModuleId } from '@/lib/vocabulary';
 
-import { recallAnswers } from '@/lib/recall';
+import { recallVerdict, type RecallVerdict } from '@/lib/recall';
 
 // `review-rate-<key>`: iOS Cam temasında dolu renkli düğme (index.css).
 const RATINGS: { key: SrsRating; label: MessageKey; cls: string }[] = [
@@ -42,7 +41,7 @@ export default function Review() {
   const [reviewed, setReviewed] = useState(0);
   const [recalled, setRecalled] = useState(0);
   const [typed, setTyped] = useState('');
-  const [checked, setChecked] = useState<boolean | null>(null);
+  const [checked, setChecked] = useState<RecallVerdict | null>(null);
   const { t } = useT();
   const cam = useCamUI();
   const [totalCards, setTotalCards] = useState(0);
@@ -138,9 +137,10 @@ export default function Review() {
   }
 
   function checkTyped() {
-    const { answer, alts } = recallAnswers(card.back);
-    const ok = checkAnswer(typed, answer, alts);
-    setChecked(ok);
+    const verdict = recallVerdict(typed, card.back);
+    // Artikelsiz doğru kelime = kelime hatırlandı; yanlış artikel = hata (öğretmen kontrolü).
+    const ok = verdict.kind === 'correct' || verdict.kind === 'article-missing';
+    setChecked(verdict);
     setFlipped(true);
     const bare = card.id.includes('::') ? card.id.slice(card.id.indexOf('::') + 2) : card.id;
     recordObjective(
@@ -150,7 +150,7 @@ export default function Review() {
       { correct: ok, assistance: [] },
     );
   }
-  const suggested: SrsRating | null = checked === null ? null : checked ? 'good' : 'again';
+  const suggested: SrsRating | null = checked === null ? null : checked.kind === 'correct' ? 'good' : checked.kind === 'article-missing' ? 'hard' : 'again';
 
   const progress = (idx / queue.length) * 100;
 
@@ -238,8 +238,14 @@ export default function Review() {
           </form>
         )}
         {flipped && checked !== null && (
-          <p id="review-suggest" className={cn('mb-3 text-center text-sm font-semibold', checked ? 'text-teal' : 'text-danger')} aria-live="polite">
-            {checked ? t('review.typedRight') : t('review.typedWrong', { a: card.back })}
+          <p id="review-suggest" className={cn('mb-3 text-center text-sm font-semibold', checked.kind === 'correct' ? 'text-teal' : checked.kind === 'article-missing' ? 'text-warn' : 'text-danger')} aria-live="polite">
+            {checked.kind === 'correct'
+              ? t('review.typedRight')
+              : checked.kind === 'article-missing'
+                ? t('review.typedNoArticle', { a: card.back })
+                : checked.kind === 'article-wrong'
+                  ? t('review.typedWrongArticle', { a: card.back })
+                  : t('review.typedWrong', { a: card.back })}
           </p>
         )}
         <AnimatePresence mode="wait">

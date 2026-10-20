@@ -215,6 +215,8 @@ export const en: Record<MessageKey, string> = {
   "review.check": "Check my answer",
   "review.typedRight": "You remembered it. Suggested: Good.",
   "review.typedWrong": "Not yet – the answer is: {a}. Suggested: Again.",
+  "review.typedNoArticle": "Right word — say the article too: {a}. Suggested: Hard.",
+  "review.typedWrongArticle": "Right word, wrong article — correct: {a}. Suggested: Again.",
   "review.front": "Turkish",
   "review.back": "German",
   "rate.again": "Again",
