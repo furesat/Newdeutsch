@@ -9,7 +9,8 @@ import type { Article } from '@/types/content';
 import { useGameFonts } from '../fonts';
 import { GAME_LEVELS, loadBest, pickRandom, saveBest, type GameLevel, type GameWord } from '../wordBank';
 import { useGamesText } from '../copy';
-import { GameBackLink } from '../GameShell';
+import { GameBackLink, useGameMusicButton } from '../GameShell';
+import { CHALK_GUITAR } from '../sounds/tracks';
 import { useGameSound } from '../sound';
 import * as common from '../sounds/common';
 import * as gmS from '../sounds/galgenmaennchen';
@@ -170,9 +171,13 @@ export default function Galgenmaennchen() {
     } else startWord(wordNo + 1);
   };
 
+  const musicButton = useGameMusicButton(CHALK_GUITAR, soundOn, 'bg-black/25 text-[#F5F1E3] hover:bg-black/40');
+
   const header = (
     <div className="flex items-center justify-between gap-3">
       <GameBackLink light />
+      <div className="flex items-center gap-2">
+      {musicButton}
       <button
         type="button"
         onClick={() => {
@@ -186,6 +191,7 @@ export default function Galgenmaennchen() {
       >
         {soundOn ? <Volume2 size={18} aria-hidden /> : <VolumeX size={18} aria-hidden />}
       </button>
+      </div>
     </div>
   );
 

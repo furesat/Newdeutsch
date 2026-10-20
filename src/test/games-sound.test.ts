@@ -102,3 +102,20 @@ describe('sound after switching apps', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('game music', () => {
+  it('has its own device switch and is silent without Web Audio', async () => {
+    const { vi } = await import('vitest');
+    vi.resetModules();
+    const { musicEnabled, setMusicEnabled, startMusic } = await import('@/features/games/music');
+    const { SHOW_BED } = await import('@/features/games/sounds/tracks');
+    localStorage.clear();
+    expect(musicEnabled()).toBe(true);
+    setMusicEnabled(false);
+    expect(musicEnabled()).toBe(false);
+    setMusicEnabled(true);
+    const stop = startMusic(SHOW_BED);
+    expect(typeof stop).toBe('function');
+    stop();
+  });
+});

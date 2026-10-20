@@ -1,7 +1,8 @@
 // Glücksrad sound set — game-show style, synthesized (see ../sound.ts).
 import { SEG_DEG } from './logic';
 import { bus, hz, noise, tone } from '../sound';
-import { applause, bell, fanfare, gameOver } from '../sounds/common';
+import { applause, fanfare, gameOver, sparkle } from '../sounds/common';
+import { bellFM, brass, crash, crowd, fm, kick, marimba, pluck, snare, sweep, tom } from '../sounds/instruments';
 
 /** CSS cubic-bezier(x1, y1, x2, y2) of the wheel spin. */
 export const SPIN_EASE = [0.12, 0.67, 0.12, 1] as const;
@@ -35,8 +36,8 @@ export function spinTickTimes(from: number, to: number, durationSec: number): nu
 
 /** Spin: whoosh + one peg click per segment border, slowing with the wheel. Returns a cancel. */
 export function playSpin(from: number, to: number, durationSec: number): () => void {
-  noise({ dur: 0.45, freq: 300, to: 2400, q: 0.8, gain: 0.18 });
-  tone({ freq: 90, to: 55, dur: 0.25, type: 'sine', gain: 0.3 });
+  sweep({ gain: 0.2 }, 0.55);
+  kick({ gain: 0.45 });
   const b = bus();
   if (!b) return () => undefined;
   const times = spinTickTimes(from, to, durationSec);
@@ -44,76 +45,89 @@ export function playSpin(from: number, to: number, durationSec: number): () => v
     const gap = i ? t - times[i - 1] : 0.05;
     // Fast clicks are lighter; the last slow ones knock harder.
     const g = Math.min(0.32, 0.08 + gap * 0.9);
-    noise({ at: t, dur: 0.035, freq: 3800, q: 5, gain: g, dest: b.node });
-    tone({ at: t, freq: 1700, to: 1100, dur: 0.03, type: 'square', gain: g * 0.35, dest: b.node });
+    const pan = i % 2 ? 0.35 : -0.35;
+    noise({ at: t, dur: 0.03, freq: 3600, q: 6, gain: g, dest: b.node, pan });
+    tone({ at: t, freq: 1900, to: 1000, dur: 0.028, type: 'square', gain: g * 0.3, dest: b.node, pan, filter: 4000 });
+    tone({ at: t, freq: 420, to: 260, dur: 0.05, type: 'sine', gain: g * 0.6, dest: b.node, pan });
   });
   return b.stop;
 }
 
-/** Wheel stopped on a points segment: short "ta-daa". */
+/** Wheel stopped on a points segment: marimba "ta-daa", brighter for big values. */
 export function playLandPoints(value: number): void {
-  const lift = value >= 900 ? 4 : value >= 600 ? 2 : 0;
-  tone({ freq: hz(3 + lift), dur: 0.12, type: 'triangle', gain: 0.22 });
-  tone({ at: 0.11, freq: hz(10 + lift), dur: 0.35, type: 'triangle', gain: 0.24 });
+  const lift = value >= 1500 ? 7 : value >= 900 ? 4 : value >= 600 ? 2 : 0;
+  marimba(hz(3 + lift), { gain: 0.26, pan: -0.2 });
+  marimba(hz(10 + lift), { at: 0.1, gain: 0.28, pan: 0.2 });
+  if (lift >= 4) bellFM(hz(22 + lift), { at: 0.2, gain: 0.1, space: 0.6 });
 }
 
-/** One ding per revealed tile. */
+/** One bell per revealed tile, rising and walking across the stereo field. */
 export function playLetterHit(count: number): void {
-  for (let i = 0; i < Math.min(count, 8); i++) bell(i * 0.17, hz(15 + (i % 3) * 2));
+  const n = Math.min(count, 8);
+  for (let i = 0; i < n; i++) bellFM(hz(15 + [0, 2, 4, 7, 9, 12, 14, 16][i]), { at: i * 0.16, gain: 0.16, pan: n > 1 ? -0.6 + (1.2 * i) / (n - 1) : 0, space: 0.45 });
 }
 
+/** Game-show buzzer (two short blasts). */
 export function playMiss(): void {
-  tone({ freq: 140, dur: 0.22, type: 'square', gain: 0.16 });
-  tone({ at: 0.26, freq: 120, dur: 0.32, type: 'square', gain: 0.16 });
+  for (const at of [0, 0.24]) {
+    tone({ at, freq: 130, dur: 0.2, type: 'sawtooth', gain: 0.12, filter: 1200 });
+    tone({ at, freq: 138, dur: 0.2, type: 'square', gain: 0.07, filter: 900 });
+  }
 }
 
+/** Bankrupt: crashing fall, sliding brass and a low thud. */
 export function playBankrupt(): void {
-  tone({ freq: 420, to: 55, dur: 1.1, type: 'sawtooth', gain: 0.18 });
-  tone({ freq: 210, to: 40, dur: 1.1, type: 'square', gain: 0.08, detune: 12 });
-  noise({ at: 0.05, dur: 0.9, freq: 800, to: 120, q: 0.6, gain: 0.12 });
+  tone({ freq: 520, to: 50, dur: 1.2, type: 'sawtooth', gain: 0.14, filter: 2500, space: 0.4 });
+  tone({ freq: 260, to: 38, dur: 1.2, type: 'square', gain: 0.06, detune: 14, filter: 1500 });
+  sweep({ at: 0.05, gain: 0.14 }, 0.9, false);
+  kick({ at: 1.05, gain: 0.7 });
+  crash({ at: 1.05, gain: 0.12 });
 }
 
-/** "Aussetzen": two falling tones (uh-oh). */
+/** "Aussetzen": cartoon "uh-oh". */
 export function playLoseTurn(): void {
-  tone({ freq: hz(3), dur: 0.22, type: 'triangle', gain: 0.24 });
-  tone({ at: 0.24, freq: hz(-2), to: hz(-4), dur: 0.42, type: 'triangle', gain: 0.24 });
+  brass(hz(3), { gain: 0.07 }, 0.24);
+  brass(hz(-2), { at: 0.26, gain: 0.07 }, 0.5);
+  tom(90, { at: 0.26, gain: 0.25 });
 }
 
 export function playJoker(): void {
-  [12, 16, 19, 24, 28, 31].forEach((n, i) => tone({ at: i * 0.06, freq: hz(n), dur: 0.35, type: 'sine', gain: 0.14 }));
-  noise({ dur: 0.6, freq: 7000, to: 11000, q: 2, gain: 0.05 });
+  sparkle();
+  [12, 16, 19, 24].forEach((n, i) => marimba(hz(n), { at: i * 0.07, gain: 0.18, pan: -0.4 + i * 0.27 }));
 }
 
-/** Joker saved a mistake: soft shield shimmer. */
+/** Joker saved a mistake: shield shimmer. */
 export function playJokerUsed(): void {
-  tone({ freq: hz(7), to: hz(19), dur: 0.4, type: 'sine', gain: 0.16 });
-  noise({ dur: 0.4, freq: 6000, q: 3, gain: 0.04 });
+  fm(hz(7), { gain: 0.14, space: 0.6 }, 2, 2, 0.8);
+  tone({ freq: hz(7), to: hz(19), dur: 0.5, type: 'sine', gain: 0.1, space: 0.6 });
+  noise({ dur: 0.5, freq: 6000, q: 3, gain: 0.04, pan: -0.5, panTo: 0.5 });
 }
 
-/** Buying a vowel: coin. */
+/** Buying a vowel: cash register. */
 export function playCoin(): void {
-  tone({ freq: hz(14), dur: 0.08, type: 'square', gain: 0.1 });
-  tone({ at: 0.07, freq: hz(19), dur: 0.35, type: 'square', gain: 0.1 });
+  noise({ dur: 0.08, freq: 1800, q: 1, gain: 0.1 });
+  fm(2350, { at: 0.07, gain: 0.16, space: 0.4 }, 1.4, 2.5, 0.7);
 }
 
 export function playHint(): void {
-  tone({ freq: hz(7), dur: 0.5, type: 'triangle', gain: 0.14 });
-  tone({ at: 0.1, freq: hz(14), dur: 0.6, type: 'triangle', gain: 0.1 });
+  bellFM(hz(7), { gain: 0.1, pan: -0.2 });
+  bellFM(hz(14), { at: 0.12, gain: 0.08, pan: 0.2 });
 }
 
 export function playOpenSolve(): void {
-  tone({ freq: hz(0), to: hz(12), dur: 0.25, type: 'triangle', gain: 0.15 });
+  sweep({ gain: 0.08 }, 0.3);
+  marimba(hz(12), { at: 0.15, gain: 0.2 });
 }
 
 export function playWrongSolve(): void {
-  tone({ freq: 180, dur: 0.5, type: 'sawtooth', gain: 0.12 });
-  tone({ freq: 185, dur: 0.5, type: 'sawtooth', gain: 0.12 });
+  for (const det of [0, 25]) tone({ freq: 175, dur: 0.6, type: 'sawtooth', gain: 0.09, detune: det, filter: 1100 });
+  tom(70, { at: 0.05, gain: 0.3 });
 }
 
-/** Solved: brass-style fanfare + applause. */
+/** Solved: brass fanfare + crowd. */
 export function playWin(): void {
   fanfare();
-  applause(0.45);
+  applause(0.5, 2.2, 55);
 }
 
 /** Round lost: sad trombone. */
@@ -121,17 +135,19 @@ export const playLose = gameOver;
 
 /** Pronunciation bonus: coin cascade. */
 export function playBonus(): void {
-  for (let i = 0; i < 6; i++) tone({ at: i * 0.07, freq: hz(19 + i * 2), dur: 0.2, type: 'square', gain: 0.07 });
-  bell(0.45, hz(27), 0.15);
+  for (let i = 0; i < 7; i++) fm(hz(22 + i * 2), { at: i * 0.06, gain: 0.08, pan: -0.6 + i * 0.2, space: 0.4 }, 1.5, 2, 0.3);
+  bellFM(hz(31), { at: 0.5, gain: 0.12, space: 0.7 });
 }
 
-/** New round / level: board shuffle. */
+/** New round / level: board shuffle + drum fill. */
 export function playNewRound(): void {
-  noise({ dur: 0.3, freq: 1500, to: 5000, q: 1, gain: 0.08 });
-  bell(0.2, hz(10), 0.14);
+  sweep({ gain: 0.1 }, 0.35);
+  [0, 0.08, 0.16].forEach((at, i) => snare({ at, gain: 0.08 + i * 0.03 }));
+  pluck(hz(10), { at: 0.25, gain: 0.3 }, 1.2);
+  crowd(0.2, 0.8, 30, false);
 }
 
 /** Small UI click (level switch, cancel). */
 export function playClick(): void {
-  tone({ freq: 900, dur: 0.04, type: 'triangle', gain: 0.1 });
+  tone({ freq: 1600, to: 900, dur: 0.035, type: 'triangle', gain: 0.1 });
 }
