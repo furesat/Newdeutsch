@@ -114,6 +114,19 @@ export function safeVocabularyId(level: string | undefined, source: string | und
     .replace(/^_+|_+$/g, '');
 }
 
+/** Course level from a typed module id (m01 → A1, a2-m03 → A2, b1-m05 → B1, c1-m2 → C1). */
+export function levelOfModuleId(moduleId: string): VocabularyLevel {
+  const m = /^(a2|b1|b2|c1)-/i.exec(moduleId);
+  return m ? (m[1].toUpperCase() as VocabularyLevel) : 'A1';
+}
+
+/** Saved lesson words of A2/B1 were stored with level A1 (ids keep the legacy "vocab_a1_" prefix). */
+export function fixSavedWordLevel<T extends { id?: string; level?: string }>(word: T): T {
+  const m = /^vocab_a1_(a2|b1)_m\d+/.exec(word.id ?? '');
+  if (!m || (word.level && word.level !== 'A1')) return word;
+  return { ...word, level: m[1].toUpperCase() };
+}
+
 function normalizeLevel(level: string | undefined): VocabularyLevel | undefined {
   return LEVELS.has(level as VocabularyLevel) ? (level as VocabularyLevel) : undefined;
 }

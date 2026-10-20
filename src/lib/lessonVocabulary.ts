@@ -1,5 +1,5 @@
 import type { Lesson, Module, VocabItem } from '@/types/content';
-import { safeVocabularyId, type VocabularyItem, type VocabularyLevel, vocabItemToVocabularyItem, isValidVocabularyItem } from '@/lib/vocabulary';
+import { levelOfModuleId, safeVocabularyId, type VocabularyItem, type VocabularyLevel, vocabItemToVocabularyItem, isValidVocabularyItem } from '@/lib/vocabulary';
 
 const WORD_RE = /\p{L}+/gu;
 
@@ -34,14 +34,18 @@ function pushUnique(out: VocabularyItem[], seen: Set<string>, item: VocabularyIt
   out.push(item);
 }
 
-function moduleLevel(_module: Module): VocabularyLevel {
-  return 'A1';
+function moduleLevel(module: Module): VocabularyLevel {
+  return levelOfModuleId(module.id);
 }
+
+// Ids keep the historic "A1" segment for every course: saved words are deduplicated by id,
+// so changing it would duplicate words learners already saved.
+const legacyId = (lesson: Lesson, de: string) => safeVocabularyId('A1', lesson.id, de);
 
 function fromVocabItem(item: VocabItem, module: Module, lesson: Lesson): VocabularyItem {
   const level = moduleLevel(module);
   return vocabItemToVocabularyItem(item, {
-    id: safeVocabularyId(level, lesson.id, item.de),
+    id: legacyId(lesson, item.de),
     level,
     lessonId: lesson.id,
     source: `${module.title} · ${lesson.title}`,
@@ -68,7 +72,7 @@ export function getLessonVocabularyItems(module: Module, lesson: Lesson): Vocabu
           const tr = row[trIndex]?.trim();
           if (!de || !tr || !isShortLearnablePair(de)) continue;
           pushUnique(items, seen, {
-            id: safeVocabularyId(moduleLevel(module), lesson.id, de),
+            id: legacyId(lesson, de),
             german: de,
             turkish: tr,
             level: moduleLevel(module),

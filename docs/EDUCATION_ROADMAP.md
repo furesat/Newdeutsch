@@ -1,0 +1,41 @@
+# Education roadmap (from the 2026-10-20 audit)
+
+Source: `docs/DEUTSCHDA_EDUCATION_AUDIT_2026-10-20.md`. Goal: learners really learn German. Looks come second.
+Rules:
+- One small package = one branch + one PR.
+- PRs are stacked: each branch starts from the previous one.
+- **Nothing is merged without the owner's explicit approval.**
+- No live Supabase / Vercel production / user-data changes without approval. SQL is shipped as migration files only.
+
+Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
+
+| # | Audit | Package | Status |
+|---|---|---|---|
+| 01 | P0-01 | MC options shuffled with a stable seed; old quiz scores labelled | PR #209 |
+| 02 | §5.6 | A2/B1 vocabulary level (was always A1); ids unchanged | PR |
+| 03 | P0-05 / P1-04 | Learning-evidence store (first try, assistance, evaluation type) fed by lessons + module tests | open |
+| 04 | P0-05 | Lesson "worked through" vs skill evidence shown separately ("not measured yet") | open |
+| 05 | P1-02 | Writing tasks: answer box, saved draft, revision, self-check (self-report ≠ mastery) | open |
+| 06 | P0-05 | Reading questions: answer first, then reveal + self-check | open |
+| 07 | P1-02 | Speaking blocks: own answer (record/self-check), mic-free alternative, "speaking not assessed" | open |
+| 08 | §7.2 | Pronunciation score honesty: Azure analysis vs approximate word match vs no score | open |
+| 09 | P1-07 | Exam score truthfulness: objective vs self-assessed parts, no "official" wording | open |
+| 10 | §3.4 / P1-03 | B2 choice: honest notice (no B2 course yet) | open |
+| 11 | P1-01 | Objective graph: stable objective ids from module/lesson can-do; every item linked | open |
+| 12 | P1-03 | Optional adaptive placement check (separate item bank, per-skill estimate, skippable) | open |
+| 13 | P1-05 | Explainable "next activity" recommendation with reason + snooze | open |
+| 14 | P2-02 | Mistakes: delayed re-check with a different item for the same objective; review with typed recall option | open |
+| 15 | P2-03 | Games → evidence (recognition / article / recall), score never = mastery | open |
+| 16 | P1-06 | Gold-standard lessons: A1 m01-l1, A2 a2-m01, B1 b1-m02 | open, needs expert |
+| 17 | P0-03 | AI quota: per-user, shared store (migration file + code), memory fallback | open, needs owner (apply SQL) |
+| 18 | P0-02 | Sync: no silent fallback to the open device tables for accounts; lock-down migration file | open, needs owner (live audit + apply) |
+| 19 | P1-08 | Privacy page (Datenschutz) draft TR/DE/EN + account data deletion | open, needs lawyer review |
+| 20 | P0-04 | Rights manifest for songs/images; owner decision switch for song audio | open, needs owner |
+| 21 | P2-04 | Accessibility pass (keyboard, labels, reduced motion, automated scan) | open |
+| 22 | §7.1 | CI workflow (lint, test, vocabulary, build) | open |
+| 23 | P2-05 | Local learning metrics (privacy-first), product vs learning metrics separate | open |
+| 24 | P2-01 | Reading/listening variety per module | open, needs expert |
+| 25 | P3-01 | B2 bridge course + C1 modules 2–14 active tasks | open (after pilot evidence) |
+| 26 | P3-02 | Review of branch codex/goethe-b1-20-visual-exams | open |
+
+The pilot (§10.4), the teacher review (§10.3) and the live checks (U-01…U-18) need people and real devices. Code alone cannot close them.
