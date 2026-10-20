@@ -126,6 +126,7 @@ const tr = {
   scoreNote:
     'Her bölüm 15 ham puan. Toplam ham puan × 1,66, ardından tam sayıya yuvarlama. Geçme eşiği 60/100 ve tüm bölümlere katılım. Yazma ve konuşma öz değerlendirmedir; bu bir sertifika sonucu değildir.',
   objective: 'Dinleme/okuma otomatik değerlendirildi.',
+  tags: ['otomatik', 'otomatik', 'form otomatik · metin öz değerlendirme', 'öz değerlendirme'],
   raw: 'Ham puan',
   zoom: 'İlanı büyüt',
   close: 'Kapat',
@@ -258,6 +259,7 @@ const de: GoetheCopy = {
   scoreNote:
     'Jeder Teil hat 15 Rohpunkte. Summe × 1,66, danach Rundung auf ganze Punkte. Bestehen: mindestens 60/100 und Teilnahme an allen Teilen. Schreiben und Sprechen sind Selbstbewertungen; dies ist kein Zertifikatsergebnis.',
   objective: 'Hören und Lesen wurden automatisch bewertet.',
+  tags: ['automatisch', 'automatisch', 'Formular automatisch · Text Selbsteinschätzung', 'Selbsteinschätzung'],
   raw: 'Rohpunkte',
   zoom: 'Anzeige vergrößern',
   close: 'Schließen',
@@ -392,6 +394,7 @@ const en: GoetheCopy = {
   scoreNote:
     'Each section has 15 raw points. Raw total × 1.66, then round to a whole number. Passing requires at least 60/100 and participation in all sections. Writing and speaking are self-assessed; this is not a certificate result.',
   objective: 'Listening and reading were graded automatically.',
+  tags: ['automatic', 'automatic', 'form automatic · text self-assessed', 'self-assessed'],
   raw: 'Raw points',
   zoom: 'Enlarge advert',
   close: 'Close',
