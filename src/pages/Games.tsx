@@ -8,7 +8,6 @@ import { GAMES, type GameInfo } from '@/features/games/catalog';
 import { useGameFonts } from '@/features/games/fonts';
 import { useGamesText } from '@/features/games/copy';
 import { loadBest } from '@/features/games/wordBank';
-import { SoundBoard } from '@/features/games/SoundBoard';
 
 // Title fonts only, subset to the visible letters (tiny requests).
 const TITLE_TEXT = GAMES.map((g) => Object.values(g.title).join('')).join('') + 'A1–C1B2→';
@@ -78,7 +77,6 @@ export default function Games() {
             </ul>
           </section>
         ))}
-        <SoundBoard />
       </div>
     </div>
   );

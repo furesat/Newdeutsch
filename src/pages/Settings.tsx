@@ -416,7 +416,7 @@ export default function Settings() {
                 onClick={async () => {
                   await hardReset();
                   setConfirmReset(false);
-                  navigate('/');
+                  navigate('/app');
                 }}
               >
                 {t('set.resetBtn')}

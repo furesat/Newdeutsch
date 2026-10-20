@@ -90,6 +90,9 @@ function PageFallback() {
   );
 }
 
+// Read once at load: Supabase OAuth / e-mail confirmation returns with these params.
+const AUTH_RETURN = typeof window !== 'undefined' && /[?&#](code|access_token|error_description|type=signup)=?/.test(window.location.search + window.location.hash);
+
 export default function App() {
   const hydrate = useStore((s) => s.hydrate);
   const hydrated = useStore((s) => s.hydrated);
@@ -128,10 +131,10 @@ export default function App() {
     );
   }
 
-  // Tanıtım sayfası (docs/LANDING_PLAN.md): /welcome her zaman; / ise oturumu olmayan ya da
-  // başlangıç ayarlarını yapmamış ziyaretçiye (iOS kabuğunda değil). Uygulama düzeninin dışında.
-  const showLanding =
-    pathname === '/welcome' || (pathname === '/' && !isNativeApp() && (auth.status === 'signedOut' || !onboarded));
+  // Tanıtım sayfası (docs/LANDING_PLAN.md): /welcome ve / (web), uygulama düzeninin dışında.
+  // Since 2026-10-20 the app lives at /app; / is always the landing on the web (iOS shell → /app).
+  // Coming back from an OAuth / e-mail link at the root opens the app instead of the landing.
+  const showLanding = pathname === '/welcome' || (pathname === '/' && !isNativeApp() && !(AUTH_RETURN && auth.status === 'signedIn'));
   if (showLanding || pathname === '/impressum') {
     return (
       <ErrorBoundary>
@@ -165,8 +168,9 @@ export default function App() {
             <Route path="/welcome" element={<Landing />} />
             <Route path="/impressum" element={<Impressum />} />
             <Route path="/onboarding" element={<Onboarding />} />
+            <Route path="/" element={<Navigate to="/app" replace />} />
             <Route
-              path="/"
+              path="/app"
               element={onboarded ? <Dashboard /> : <Navigate to="/onboarding" replace />}
             />
             <Route path="/curriculum" element={<Curriculum />} />
@@ -196,7 +200,7 @@ export default function App() {
             <Route path="/settings" element={<Settings />} />
             {/* Private: server-checked membership (api/academy.ts); not in sitemap, noindex. */}
             <Route path="/akademie/*" element={<Academy />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<Navigate to="/app" replace />} />
             </Routes>
             </GuestGuard>
           </Suspense>

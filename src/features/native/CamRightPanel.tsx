@@ -26,7 +26,7 @@ function startOfDay(daysAgo = 0): number {
 export function CamRightPanel() {
   const { t } = useT();
   const { pathname } = useLocation();
-  const home = pathname === '/';
+  const home = pathname === '/app';
   const dark = useIsDark();
   const progress = useStore((s) => s.progress);
   const favorites = useStore((s) => s.settings.favorites);

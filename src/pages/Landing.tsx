@@ -206,12 +206,11 @@ export default function Landing() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => scrollY.on('change', (v) => setScrolled(v > 12)), [scrollY]);
 
-  // Signed out: any app route shows the login screen. Otherwise continue where the user stands.
-  const startPath = onboarded ? '/' : '/onboarding';
-  const signInPath = auth.status === 'signedOut' ? (onboarded ? '/curriculum' : '/onboarding') : startPath;
-  // Signed-out visitors must leave "/" (it renders this landing again for them): any app path shows the
-  // sign-in screen, and after signing in they land on onboarding or the curriculum.
-  const start = () => navigate(auth.status === 'signedOut' ? signInPath : startPath);
+  // The app lives at /app: signed out it shows the sign-in screen, afterwards onboarding or today.
+  const startPath = onboarded ? '/app' : '/onboarding';
+  const signedIn = auth.status !== 'signedOut';
+  const signInPath = auth.status === 'signedOut' ? '/app' : startPath;
+  const start = () => navigate(startPath);
   const [titleHead, ...titleRest] = c.heroTitle.split(',');
   const half = Math.ceil(LANDING_PHRASES.length / 2);
 
@@ -245,7 +244,7 @@ export default function Landing() {
           <div className="ml-auto flex items-center gap-2">
             <LangSwitch c={c} lang={lang} />
             <button type="button" className="landing-btn landing-btn-outline landing-btn-sm hidden sm:inline-flex" onClick={() => navigate(signInPath)}>
-              {c.signIn}
+              {signedIn ? c.openApp : c.signIn}
             </button>
           </div>
         </div>
@@ -282,7 +281,7 @@ export default function Landing() {
                   <a href="#how" className="landing-btn landing-btn-outline">{c.how}</a>
                 </div>,
                 <button key="a" type="button" onClick={() => navigate(signInPath)} className="mt-4 text-sm font-semibold text-muted underline-offset-4 hover:underline">
-                  {c.haveAccount}
+                  {signedIn ? c.openApp : c.haveAccount}
                 </button>,
               ].map((el) => (
                 <motion.div key={el.key} variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}>

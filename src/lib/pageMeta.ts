@@ -12,6 +12,13 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: "Deutsch da! | Deutsch lernen mit türkischen Erklärungen", description: "Deutsch von A1 bis C1: Lektionen mit türkischen Erklärungen, Sprechtraining, Übungstests im Goethe-Format, Lieder und kluge Wiederholung. Für Österreich, Deutschland und die Schweiz." },
     en: { title: "Deutsch da! | Learn German with Turkish explanations", description: "German from A1 to C1: lessons explained in Turkish, speaking practice, mock tests in the Goethe format, songs and smart review. For Austria, Germany and Switzerland." },
   },
+  // The app's home (today's plan); the public landing is /.
+  '/app': {
+    tr: { title: "Bugün | Deutsch da!", description: "Günlük hedefin, tekrar kartların ve sıradaki dersin." },
+    de: { title: "Heute | Deutsch da!", description: "Dein Tagesziel, fällige Karten und die nächste Lektion." },
+    en: { title: "Today | Deutsch da!", description: "Your daily goal, due cards and the next lesson." },
+    noindex: true,
+  },
   // Same page as / for visitors; its canonical (index.html) stays the root URL.
   '/welcome': {
     tr: { title: "Deutsch da! nedir? | Almanca öğrenme uygulaması", description: "A1’den C1’e Almanca: Türkçe açıklamalı dersler, konuşma alıştırmaları, Goethe biçiminde deneme sınavları, şarkılar ve akıllı tekrar. Avusturya, Almanya ve İsviçre için." },

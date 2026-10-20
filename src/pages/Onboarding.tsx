@@ -90,7 +90,7 @@ export default function Onboarding() {
     if (!journey) return;
     setSettings({ level: courseLevelFor(journey.currentLevel) });
     finish(journey.dailyGoalMinutes);
-    navigate('/', { replace: true });
+    navigate('/app', { replace: true });
   }
 
   return (

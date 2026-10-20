@@ -35,7 +35,7 @@ function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/" element={<p>home page</p>} />
+        <Route path="/app" element={<p>home page</p>} />
         <Route path="/akademie/*" element={<AcademyApp />} />
       </Routes>
     </MemoryRouter>,

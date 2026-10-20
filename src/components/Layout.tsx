@@ -26,7 +26,7 @@ import { syncReminders, onReminderTap } from '@/lib/nativeReminders';
 import { haptic } from '@/lib/haptics';
 
 const TABS = [
-  { to: '/', label: 'nav.home' as MessageKey, icon: Home, end: true },
+  { to: '/app', label: 'nav.home' as MessageKey, icon: Home, end: true },
   { to: '/curriculum', label: 'nav.curriculum' as MessageKey, icon: Map, end: false },
   { to: '/music', label: 'nav.music' as MessageKey, icon: Music, end: false },
   { to: '/review', label: 'nav.review' as MessageKey, icon: RefreshCw, end: false },
@@ -37,7 +37,7 @@ const TABS = [
 
 // Cam (iOS uygulaması + mobil web): 5 sekmeli yüzen cam çubuk; masaüstü web yan menü kullanır.
 const NATIVE_TABS = [
-  { to: '/', label: 'nav.today' as MessageKey, icon: Home, match: (p: string) => p === '/' },
+  { to: '/app', label: 'nav.today' as MessageKey, icon: Home, match: (p: string) => p === '/app' },
   { to: '/curriculum', label: 'nav.learn' as MessageKey, icon: BookOpen, match: (p: string) => /^\/(curriculum|module|lesson|c1)(\/|$)/.test(p) },
   { to: '/sprechen', label: 'nav.speak' as MessageKey, icon: Mic, match: (p: string) => p.startsWith('/sprechen') },
   { to: '/review', label: 'nav.review' as MessageKey, icon: RefreshCw, match: (p: string) => p.startsWith('/review') },
@@ -52,7 +52,7 @@ function NativeTabBar({ pathname, collapsed, onExpand, onCollapse }: { pathname:
   return (
     <>
       {/* Açıkken dışarı dokununca geri kapanır (ana sayfa hariç). */}
-      {!collapsed && pathname !== '/' && <div className="fixed inset-0 z-30 lg:hidden" aria-hidden onClick={onCollapse} />}
+      {!collapsed && pathname !== '/app' && <div className="fixed inset-0 z-30 lg:hidden" aria-hidden onClick={onCollapse} />}
       <motion.nav
         layout
         transition={{ type: 'spring', damping: 30, stiffness: 320 }}
@@ -175,7 +175,7 @@ function SidebarNav() {
     <aside className="side-panel hidden lg:flex w-[280px] shrink-0 flex-col sticky top-0 h-screen overflow-y-auto border-r border-border bg-surface z-30">
       {/* Logo */}
       <Link
-        to="/"
+        to="/app"
         className="flex items-center gap-3 px-5 py-4 border-b border-border hover:bg-surface-2 transition-colors"
       >
         <BrandMark size={40} className="shrink-0" />
@@ -347,11 +347,11 @@ export function Layout({ children }: { children: ReactNode }) {
   // Ana sayfa dışında alt menü sağa kayıp yuvarlak düğmeye dönüşür; dokununca açılır, sayfa değişince kapanır.
   const [dockOpen, setDockOpen] = useState(false);
   useEffect(() => setDockOpen(false), [pathname]);
-  const dockCollapsed = pathname !== '/' && !dockOpen;
+  const dockCollapsed = pathname !== '/app' && !dockOpen;
   // Aynı mantık mini çalar için: ana sayfa dışında dönen plak baloncuğu (dokununca açılır).
-  const miniCompact = cam && pathname !== '/';
+  const miniCompact = cam && pathname !== '/app';
   const miniShown = !!music.song && (music.state.playing || music.state.currentTime > 0) && pathname !== `/music/${music.song.slug}`;
-  const miniLift = miniShown && !HIDE_NAV.some((re) => re.test(pathname)) && !(cam && pathname !== '/');
+  const miniLift = miniShown && !HIDE_NAV.some((re) => re.test(pathname)) && !(cam && pathname !== '/app');
 
   return (
     <div className="app-root min-h-[calc(100dvh-env(safe-area-inset-top,0px))] bg-bg">
