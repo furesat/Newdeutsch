@@ -11,8 +11,7 @@ import { CompactTitleBar } from '@/features/native/CompactTitleBar';
 import { CamRightPanel } from '@/features/native/CamRightPanel';
 import {
   Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User,
-  Flame, Zap, Settings, BookOpen, Mic, Ellipsis,
-} from 'lucide-react';
+  Flame, Zap, Settings, BookOpen, Mic, Ellipsis, Gamepad2 } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useStore } from '@/store/useStore';
 import { countDue } from '@/lib/db';
@@ -42,7 +41,7 @@ const NATIVE_TABS = [
   { to: '/curriculum', label: 'nav.learn' as MessageKey, icon: BookOpen, match: (p: string) => /^\/(curriculum|module|lesson|c1)(\/|$)/.test(p) },
   { to: '/sprechen', label: 'nav.speak' as MessageKey, icon: Mic, match: (p: string) => p.startsWith('/sprechen') },
   { to: '/review', label: 'nav.review' as MessageKey, icon: RefreshCw, match: (p: string) => p.startsWith('/review') },
-  { to: '/more', label: 'nav.more' as MessageKey, icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings)(\/|$)/.test(p) },
+  { to: '/more', label: 'nav.more' as MessageKey, icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings|spiele)(\/|$)/.test(p) },
 ];
 
 function NativeTabBar({ pathname, collapsed, onExpand, onCollapse }: { pathname: string; collapsed: boolean; onExpand: () => void; onCollapse: () => void }) {
@@ -217,6 +216,15 @@ function SidebarNav() {
             )}
           </NavLink>
         ))}
+        <NavLink
+          to="/spiele"
+          className={({ isActive }) =>
+            cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors', isActive ? 'bg-primary-soft text-primary' : 'text-muted hover:bg-surface-2 hover:text-text')
+          }
+        >
+          <Gamepad2 size={19} aria-hidden />
+          <span className="flex-1">{T('more.games')}</span>
+        </NavLink>
         <AcademyNavItem variant="sidebar" />
       </nav>
 

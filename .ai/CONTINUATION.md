@@ -1,35 +1,20 @@
 st: stable
-phase: done
-last: "Landing: function-matched icon/arrow animations (li-* CSS) + travelling dot on the A1 → C1 path; reduced-motion safe"
+phase: split
+last: "Games phase 1 — /spiele hub (7 games catalogued) + Glücksrad playable"
 chg:
-- f: src/index.css
-  a: edit
-  n: "li-* keyframes/classes + li-travel-x/y; prefers-reduced-motion disables all"
-- f: src/pages/Landing.tsx, src/features/landing/ArtikelDemo.tsx
-  a: edit
-  n: "icons get li-* classes (FEATURE_ANIM/FOR_ANIM/PRIVACY_ANIM), staggered --li-delay"
-- f: docs/IT_ACADEMY.md
-  a: docs
-  n: "Modul 7 noted as paused by owner with planned scope"
+- f: src/features/games/**, src/pages/{Games,GamePlay}.tsx, src/App.tsx, src/lib/pageMeta.ts, src/components/Layout.tsx, src/pages/More.tsx, src/i18n/*, src/index.css
+  a: add
+  n: hub + Glücksrad; other games status 'soon' in catalog.ts
 vfy:
-- c: "npm test"
+- c: "npm test / npm run lint / npm run build"
   r: pass
-- c: "npm run lint"
+- c: "Chromium 390 tr / 1440 de / 390 en"
   r: pass
-- c: "npm run build"
-  r: pass
-- c: "Chromium /welcome 390 tr, 1440 de, 390 en reduced motion"
-  r: pass
-seo: "no route/meta change; landing H1/meta/JSON-LD untouched"
 next:
-- "PAUSED by owner — do not start until asked: IT-Techniker Akademie Modul 7 Professionelles IT-Deutsch (scope in docs/IT_ACADEMY.md → Pending)"
-- "Owner: run supabase/migrations/0003_academy.sql and insert own academy_members row (docs/IT_ACADEMY.md)"
-- "Still open from before: B1-specific Goethe exam engine + 20 original exams (docs/GOETHE_A2_EXPANSION.md)"
+- "On 'devam': next game in order — Galgenmännchen (Gochi Hand, German hints, article after solving) → Wortsuche (timed/untimed) → Kreuzworträtsel (TR/DE clues) → Millionär (A1→C1, jokers, level rewards) → Sprachstadt (city, characters answer in German, speaking/listening) → Wortjäger (falling words, lives, speed, A1–B2)"
+- "Per game: src/features/games/<id>/{logic.ts,<Name>.tsx}, add to GAMES map in src/pages/GamePlay.tsx, set status 'ready' in catalog.ts, copy keys tr/de/en in copy.ts, tests"
+- "PAUSED by owner — do not start until asked: IT-Techniker Akademie Modul 7 IT-Deutsch (scope in docs/IT_ACADEMY.md)"
+- "Owner action: run supabase/migrations/0003_academy.sql + insert own academy_members row"
 avoid:
-- "Never import src/academy/content from client code (guard test); never add academy membership writes to the app"
-- "Landing animations must stay CSS-only and respect prefers-reduced-motion"
-- "No fake pronunciation scores; AI feedback labelled as estimate"
-- "Before public launch restore LAB_ACCESS_CODE; open mode exposes Azure/Gemini quota"
-- "API relative runtime imports end in .js; no @ aliases in shared server code"
-- "New UI copy requires TR/DE/EN; German task text stays German"
-- "Speaking Lab keeps du/ihr; academy customers and exam tasks use Sie"
+- "Words only from structured dictionary entries with Turkish meaning (wordBank.ts) — never split prose"
+- "No fake pronunciation scores; hide bonus when recognition unsupported"

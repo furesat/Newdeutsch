@@ -1032,6 +1032,7 @@ export const en: Record<MessageKey, string> = {
   "art.hint.season": "Seasons are always der.",
   "art.hint.weather": "Most weather words are der (der Regen, der Schnee, der Wind).",
   "more.listen": "German on the go",
+  "more.games": "Games",
   "listen.title": "German on the go",
   "listen.sub": "Put your headphones on and listen without the screen",
   "listen.module": "Module",

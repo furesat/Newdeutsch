@@ -45,6 +45,8 @@ const Profile = lazy(() => import('@/pages/Profile'));
 const More = lazy(() => import('@/pages/More'));
 const Settings = lazy(() => import('@/pages/Settings'));
 const Academy = lazy(() => import('@/features/academy/AcademyApp'));
+const Games = lazy(() => import('@/pages/Games'));
+const GamePlay = lazy(() => import('@/pages/GamePlay'));
 
 function useTheme() {
   const theme = useStore((s) => s.settings.theme);
@@ -187,6 +189,8 @@ export default function App() {
             <Route path="/c1/lesson/:lessonId" element={<C1LessonPage />} />
             <Route path="/c1/test/:moduleId" element={<C1TestPage />} />
             <Route path="/sprechen" element={<Speaking />} />
+            <Route path="/spiele" element={<Games />} />
+            <Route path="/spiele/:id" element={<GamePlay />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/more" element={<More />} />
             <Route path="/settings" element={<Settings />} />

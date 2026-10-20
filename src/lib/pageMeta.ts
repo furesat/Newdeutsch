@@ -148,6 +148,18 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: "Weitere Lernwerkzeuge | Deutsch da!", description: "Öffne Musik, Prüfungstraining, Wortschatz, Wörterbuch, Grammatik, Profil und Einstellungen." },
     en: { title: "More learning tools | Deutsch da!", description: "Access music, exam practice, vocabulary, dictionary, grammar, profile and settings." },
   },
+  '/spiele': {
+    noindex: true,
+    tr: { title: "Almanca oyunlar | Deutsch da!", description: "Çarkıfelek ve diğer oyunlarla derslerindeki Almanca kelimeleri oynayarak tekrar et." },
+    de: { title: "Deutsch-Spiele | Deutsch da!", description: "Wiederhole die Wörter deiner Lektionen spielerisch – mit Glücksrad und weiteren Spielen." },
+    en: { title: "German games | Deutsch da!", description: "Review the German words from your lessons by playing Wheel of Fortune and more." },
+  },
+  '/spiele/:id': {
+    noindex: true,
+    tr: { title: "Oyun | Deutsch da!", description: "Almanca kelime oyunu: harf tahmin et, kelimeyi bul, telaffuzunu dene." },
+    de: { title: "Spiel | Deutsch da!", description: "Deutsches Wortspiel: Buchstaben raten, Wort finden, Aussprache üben." },
+    en: { title: "Game | Deutsch da!", description: "German word game: guess letters, find the word, practise pronunciation." },
+  },
   '/akademie/*': {
     noindex: true,
     tr: { title: "IT-Techniker Akademie | Deutsch da!", description: "Özel IT destek ve mesleki Almanca eğitimi." },
