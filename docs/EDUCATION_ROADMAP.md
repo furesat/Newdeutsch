@@ -19,8 +19,8 @@ Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
 | 06 | P0-05 | Reading questions: answer first, then reveal + self-check; translation behind a tap | PR #214 |
 | 07 | P1-02 | Speaking blocks: own answer (record/self-check), mic-free alternative, "speaking not assessed" | PR #215 |
 | 08 | §7.2 | Pronunciation score honesty: Azure analysis vs approximate word match vs no score | PR #216 |
-| 09 | P1-07 | Exam score truthfulness: objective vs self-assessed parts, no "official" wording | PR |
-| 10 | §3.4 / P1-03 | B2 choice: honest notice (no B2 course yet) | open |
+| 09 | P1-07 | Exam score truthfulness: objective vs self-assessed parts, no "official" wording | PR #217 |
+| 10 | §3.4 / P1-03 | B2 choice: honest notice (no B2 course yet); C1 depth note; landing FAQ | PR |
 | 11 | P1-01 | Objective graph: stable objective ids from module/lesson can-do; every item linked | open |
 | 12 | P1-03 | Optional adaptive placement check (separate item bank, per-skill estimate, skippable) | open |
 | 13 | P1-05 | Explainable "next activity" recommendation with reason + snooze | open |

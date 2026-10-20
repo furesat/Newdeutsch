@@ -1263,6 +1263,8 @@ export const en: Record<MessageKey, string> = {
   "jr.level.C1": "C1 — advanced",
   "jr.level.unsure": "Not sure",
   "jr.level.unsureNote": "We start with A1 for now; you can change it any time.",
+  "jr.level.b2Note": "To be honest: there is no separate B2 course yet. For now the C1 modules open; if they are too hard, switch to the B1 course. You can change your level any time.",
+  "jr.level.c1Note": "To be honest: only the first C1 module has been deepened with writing and speaking tasks so far; the others are mainly reading and explanation.",
   "jr.exam.q": "Which exam are you aiming for?",
   "jr.exam.hint": "If you are unsure, you can change it later.",
   "jr.exam.goethe-a1": "Goethe A1",

@@ -1269,6 +1269,8 @@ export const tr = {
   "jr.level.C1": "C1 — ileri",
   "jr.level.unsure": "Emin değilim",
   "jr.level.unsureNote": "Şimdilik A1 kabul ediyoruz; istediğin zaman değiştirebilirsin.",
+  "jr.level.b2Note": "Dürüst bilgi: B2 için ayrı bir kurs henüz yok. Şimdilik C1 modülleri açılır; zorlanırsan B1 kursuna geçebilirsin. Seviyeni istediğin zaman değiştirebilirsin.",
+  "jr.level.c1Note": "Dürüst bilgi: C1 modüllerinin yalnızca ilki yazma ve konuşma görevleriyle derinleştirildi; diğerleri ağırlıklı olarak okuma ve açıklama içeriyor.",
   "jr.exam.q": "Hedefin hangi sınav?",
   "jr.exam.hint": "Emin değilsen sonra değiştirebilirsin.",
   "jr.exam.goethe-a1": "Goethe A1",

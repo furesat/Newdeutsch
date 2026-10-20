@@ -81,7 +81,7 @@ const tr = {
   ],
   faqTitle: 'Sık sorulan sorular',
   faq: [
-    { q: 'Hangi seviyeler var?', a: 'A1, A2 ve B1 dersleri tam; ileri seviye için C1 modülleri var. Her ders Türkçe açıklamalıdır.' },
+    { q: 'Hangi seviyeler var?', a: 'A1, A2 ve B1 dersleri tam; ileri seviye için C1 modülleri var. B2 için ayrı bir kurs henüz yok. Her ders Türkçe açıklamalıdır.' },
     { q: 'Hesap açmam gerekiyor mu?', a: 'Hayır. Misafir olarak ilk dersleri deneyebilirsin; hesap açarsan tüm içerik açılır ve ilerlemeni bulut yedeğine de alabilirsin.' },
     { q: 'Telefonda çalışır mı?', a: 'Evet. Tarayıcıda açılır ve ana ekrana eklenebilir; bir kez açıldıktan sonra büyük bölümü internetsiz de çalışır.' },
     { q: 'Deneme sınavları resmî mi?', a: 'Hayır. Denemeler Goethe sınavlarının biçimine göre hazırlanmış özgün alıştırmalardır; puanlar tahmindir. Deutsch da! Goethe-Institut ile bağlantılı değildir.' },
@@ -176,7 +176,7 @@ const de: LandingCopy = {
   ],
   faqTitle: 'Häufige Fragen',
   faq: [
-    { q: 'Welche Niveaus gibt es?', a: 'Die Lektionen für A1, A2 und B1 sind vollständig, und für Fortgeschrittene gibt es C1-Module. Jede Lektion hat türkische Erklärungen.' },
+    { q: 'Welche Niveaus gibt es?', a: 'Die Lektionen für A1, A2 und B1 sind vollständig, und für Fortgeschrittene gibt es C1-Module. Einen eigenen B2-Kurs gibt es noch nicht. Jede Lektion hat türkische Erklärungen.' },
     { q: 'Brauche ich ein Konto?', a: 'Nein. Als Gast kannst du die ersten Lektionen ausprobieren; mit Konto ist alles freigeschaltet und du kannst deinen Fortschritt zusätzlich in der Cloud sichern.' },
     { q: 'Funktioniert es auf dem Handy?', a: 'Ja. Es läuft im Browser und lässt sich zum Home-Bildschirm hinzufügen; nach dem ersten Öffnen funktioniert vieles auch offline.' },
     { q: 'Sind die Übungstests offiziell?', a: 'Nein. Die Tests sind eigenes Übungsmaterial im Format der Goethe-Prüfungen; die Punkte sind Schätzungen. Deutsch da! ist nicht mit dem Goethe-Institut verbunden.' },
@@ -268,7 +268,7 @@ const en: LandingCopy = {
   ],
   faqTitle: 'Frequently asked questions',
   faq: [
-    { q: 'Which levels are there?', a: 'The A1, A2 and B1 lessons are complete, and there are C1 modules for advanced learners. Every lesson is explained in Turkish.' },
+    { q: 'Which levels are there?', a: 'The A1, A2 and B1 lessons are complete, and there are C1 modules for advanced learners. There is no separate B2 course yet. Every lesson is explained in Turkish.' },
     { q: 'Do I need an account?', a: 'No. As a guest you can try the first lessons; with an account everything is unlocked and you can also back up your progress to the cloud.' },
     { q: 'Does it work on my phone?', a: 'Yes. It runs in the browser and can be added to your home screen; after the first visit much of it works offline too.' },
     { q: 'Are the mock tests official?', a: 'No. The tests are original practice material in the format of the Goethe exams; scores are estimates. Deutsch da! is not affiliated with the Goethe-Institut.' },

@@ -1263,6 +1263,8 @@ export const de: Record<MessageKey, string> = {
   "jr.level.C1": "C1 — fortgeschritten",
   "jr.level.unsure": "Ich bin nicht sicher",
   "jr.level.unsureNote": "Wir starten vorerst mit A1; du kannst es jederzeit ändern.",
+  "jr.level.b2Note": "Ehrlich gesagt: Einen eigenen B2-Kurs gibt es noch nicht. Vorerst öffnen sich die C1-Module; wenn es zu schwer ist, wechsle zum B1-Kurs. Du kannst dein Niveau jederzeit ändern.",
+  "jr.level.c1Note": "Ehrlich gesagt: Nur das erste C1-Modul ist bisher mit Schreib- und Sprechaufgaben vertieft; die anderen bestehen vor allem aus Lese- und Erklärtexten.",
   "jr.exam.q": "Welche Prüfung ist dein Ziel?",
   "jr.exam.hint": "Wenn du unsicher bist, kannst du es später ändern.",
   "jr.exam.goethe-a1": "Goethe A1",
