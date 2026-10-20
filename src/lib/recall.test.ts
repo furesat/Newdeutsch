@@ -18,6 +18,12 @@ describe('recall verdict (teacher review: the article is part of the noun)', () 
     expect(recallVerdict('Stuhl', 'der Tisch').kind).toBe('wrong');
     expect(recallVerdict('  ', 'der Tisch').kind).toBe('wrong');
   });
+  it('sentences starting with der/die/das are not noun cards (Codex review)', () => {
+    expect(recallVerdict('ist meine Familie', 'Das ist meine Familie.').kind).toBe('wrong');
+    expect(recallVerdict('Das ist meine Familie', 'Das ist meine Familie.').kind).toBe('correct');
+    expect(recallAnswers('Das ist meine Familie.').alts).toEqual([]);
+    expect(recallVerdict('Familie', 'die familie').kind).toBe('wrong');
+  });
   it('words without article stay simple; umlaut tolerance kept', () => {
     expect(recallVerdict('fuenf', 'fünf')).toEqual({ kind: 'correct' });
     expect(recallVerdict('Guten Morgen', 'Guten Morgen!').kind).toBe('correct');
