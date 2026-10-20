@@ -267,6 +267,7 @@ export const tr = {
   "ex.slowAria": "Yavaş dinle",
   "ex.slow": "Yavaş",
   "ex.hint": "İpucu:",
+  "ex.showHint": "İpucu göster",
   "ex.trueTr": "Doğru (Richtig)",
   "ex.falseTr": "Yanlış (Falsch)",
   "ex.typeAnswer": "Cevabını yaz…",

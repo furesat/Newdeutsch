@@ -1,4 +1,6 @@
 import { useGoBack } from '@/lib/navHistory';
+import { levelOfModuleId } from '@/lib/vocabulary';
+import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
 import { useEffect, useMemo, useState } from 'react';
 import { useT, type MessageKey } from '@/i18n';
 import { useParams, Link } from 'react-router-dom';
@@ -209,13 +211,15 @@ export default function LessonPage() {
               <div className="space-y-4">
                 {current.title && <h3 className="flex items-center gap-2 text-lg font-bold"><PencilLine size={18} className="shrink-0 text-muted" aria-hidden /> {current.title}</h3>}
                 <MistakeSourceProvider value={{ source: 'lesson', ref: activeLesson.id, label: activeLesson.title }}>
-                  <ExercisePlayer
-                    key={`${activeLesson.id}:${step}`}
-                    items={current.items}
-                    initialResume={resume?.exercises?.[String(step)]}
-                    onResumeChange={(value) => setLessonExerciseResume(activeLesson.id, step, value)}
-                    onComplete={next}
-                  />
+                  <EvidenceSourceProvider value={{ source: 'lesson', ref: activeLesson.id, level: levelOfModuleId(activeModule.id) }}>
+                    <ExercisePlayer
+                      key={`${activeLesson.id}:${step}`}
+                      items={current.items}
+                      initialResume={resume?.exercises?.[String(step)]}
+                      onResumeChange={(value) => setLessonExerciseResume(activeLesson.id, step, value)}
+                      onComplete={next}
+                    />
+                  </EvidenceSourceProvider>
                 </MistakeSourceProvider>
               </div>
             ) : (

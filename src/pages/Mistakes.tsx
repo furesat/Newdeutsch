@@ -1,5 +1,6 @@
 // Hata Defteri: yanlış cevaplanan sorular burada toplanır ve aralıklı olarak yeniden sorulur.
 import { useMemo, useState } from 'react';
+import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
 import { BookOpen, Check, Shapes, GraduationCap, Headphones, ListChecks, MessagesSquare, Music, NotebookPen, PencilLine, Trash2, Volume2, X } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, EmptyState, ProgressBar } from '@/components/ui/primitives';
@@ -192,7 +193,9 @@ function MistakeSession({ items, onExit }: { items: Mistake[]; onExit: () => voi
       {m.item.kind === 'fix' ? (
         <FixItemView key={m.id} item={m.item} onDone={(c) => void answer(m, c)} />
       ) : (
-        <ExerciseItemView key={m.id} item={m.item} onDone={(c) => void answer(m, c)} />
+        <EvidenceSourceProvider value={{ source: 'mistake-review', ref: m.ref }}>
+          <ExerciseItemView key={m.id} item={m.item} onDone={(c) => void answer(m, c)} />
+        </EvidenceSourceProvider>
       )}
     </div>
   );
