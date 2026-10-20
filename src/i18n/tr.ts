@@ -1038,6 +1038,7 @@ export const tr = {
   "art.hint.season": "Mevsimler hep der.",
   "art.hint.weather": "Hava olaylarının çoğu der (der Regen, der Schnee, der Wind).",
   "more.listen": "Yolda Almanca",
+  "more.games": "Oyunlar",
   "listen.title": "Yolda Almanca",
   "listen.sub": "Kulaklığını tak, ekrana bakmadan dinle",
   "listen.module": "Modül",

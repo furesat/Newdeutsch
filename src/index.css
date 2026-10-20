@@ -1545,3 +1545,16 @@ html.cam.theme-tricolor [role='progressbar'] > div {
   background-image: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%);
   box-shadow: 0 0 8px rgba(29, 78, 216, 0.35);
 }
+
+/* ── Spiele: Glücksrad stage lights + tile flip ── */
+@keyframes gr-bulbs { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.gr-bulbs {
+  background-image: radial-gradient(circle, #ffe9a3 0 3px, transparent 4px);
+  background-size: 22px 12px;
+  animation: gr-bulbs 1.4s ease-in-out infinite;
+}
+@keyframes gr-flip { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+.gr-flip { animation: gr-flip 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .gr-bulbs, .gr-flip { animation: none; }
+}
