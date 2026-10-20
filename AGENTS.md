@@ -110,6 +110,31 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-20 — Education packages 02–11 (audit roadmap, stacked PRs #210–#219)
+
+chg:
+- f: src/lib/{vocabulary,lessonVocabulary,cards}.ts, src/store/useStore.ts
+  a: fix
+  n: A2/B1 vocabulary keeps its course level (ids keep legacy vocab_a1_ prefix for dedupe); saved words repaired on load
+- f: src/lib/evidence.ts, src/features/exercise/{evidenceSource,useEvidence}.ts(x), src/lib/db.ts
+  a: add
+  n: LearningEvidence (source, first try, assistance, objective/self-report/AI, validForMastery recomputed) in kv evidence:<pid> (local + backup + account snapshot); hints on demand; summarize() per lesson/module
+- f: src/components/ui/SkillStatus.tsx, src/pages/{ModuleDetail,LessonPage}.tsx
+  a: add
+  n: "worked through" vs skill evidence shown apart ("Henüz ölçülmedi")
+- f: src/features/lesson/{WritingTask,ReadingQuestions,SpeakOwn}.tsx, src/lib/outputs.ts
+  a: add
+  n: writing tasks collect text (kv outputs:<pid>, local + backup, never cloud), reading answers before reveal (translation behind a tap), own spoken answer (page-only recording) or written fallback
+- f: src/components/ui/PronunciationPractice.tsx, src/features/goethe/*, src/features/journey/JourneySetup.tsx, src/features/landing/copy.ts
+  a: fix
+  n: Azure vs approximate word-match labels; exam parts tagged automatic/self-assessed, A2 pass = estimate; B2/C1 honest notes
+- f: src/lib/objectives.ts
+  a: add
+  n: objective graph obj:<lessonId|moduleId> from canDo/goal with revision, prerequisites, modalities; unlinkedContent() report
+vfy:
+- c: npm run lint / npm test / npm run validate:vocabulary / npm run build (each package)
+  r: pass (app.test landing flake once under load, rerun pass)
+
 ## 2026-10-20 — Education P0-01: shuffled multiple-choice options
 
 chg:
