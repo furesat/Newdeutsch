@@ -10,6 +10,7 @@ import {
   Flame,
   GraduationCap,
   Layers,
+  Play,
   Mic,
   Music,
   Search,
@@ -193,8 +194,8 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
             />
             <ul className="min-w-0 flex-1 space-y-1">
               {rows.map((r) => (
-                <li key={r.label}>
-                  <Link to={r.to} className="flex items-center gap-2.5 rounded-2xl py-1 pr-1">
+                <li key={r.label} className="flex items-center gap-1.5">
+                  <Link to={r.to} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 pr-1">
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: `${r.color}33`, color: r.color }}>
                       <r.icon size={16} aria-hidden />
                     </span>
@@ -204,6 +205,11 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
                     </span>
                     <ChevronRight size={16} className="text-muted" aria-hidden />
                   </Link>
+                  {r.to === '/review' && (
+                    <Link to="/spiele/wortschatz" aria-label={`${t('home.play')}: Wortschatz`} className="flex shrink-0 items-center gap-1 rounded-full bg-[#F5B83D] px-2.5 py-1 text-[12px] font-bold text-[#0B1026] shadow-[0_0_14px_rgba(245,184,61,0.45)]">
+                      <Play size={11} fill="currentColor" aria-hidden /> {t('home.play')}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

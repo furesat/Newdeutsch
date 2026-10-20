@@ -33,6 +33,7 @@ export const en: Record<MessageKey, string> = {
   "home.goal": "Today's goal",
   "home.ringsAria": "Review {a} percent, lesson {b} percent, speaking {c} percent",
   "home.review": "Review",
+  "home.play": "Play",
   "home.lesson": "Lesson",
   "home.noCards": "No cards",
   "home.cards": "{a} / {b} cards",

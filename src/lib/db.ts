@@ -221,6 +221,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.kv.delete(`articles:${profileId}`),
     db.kv.delete(`practice:${profileId}`),
     db.kv.delete(`journey:${profileId}`),
+    db.kv.delete(`wortschatz:${profileId}`),
   ]);
 }
 

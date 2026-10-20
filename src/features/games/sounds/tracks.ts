@@ -83,3 +83,22 @@ export const NOIR_JAZZ: Track = {
     if (bar === 3) vibes(hz(NOIR_CHORDS[bar][3] + 24), { ...o(d, b * 2.5, 0.05, 0.5), space: 0.7 });
   },
 };
+
+// Wortschatz: Viennese waltz (3/4) — "oom-pah-pah" under a vibraphone line; Fieber = faster, brighter.
+const WALTZ_BASS = [-26, -21, -19, -26, -24, -19, -21, -26];
+const WALTZ_CHORDS = [[-9, -5, -2], [-12, -9, -5], [-10, -7, -3], [-9, -5, -2], [-12, -7, -3], [-14, -10, -7], [-12, -9, -5], [-9, -5, -2]];
+const WALTZ_MELODY = [[3, 7], [5, 3], [2, 5], [7, 10], [8, 7], [5, 2], [3, 0], [3, 3]];
+function waltzBar(d: AudioNode, i: number, b: number, fieber: boolean) {
+  const bar = i % 8;
+  pluck(hz(WALTZ_BASS[bar]), { dest: d, at: 0, gain: 0.4, space: 0.2 }, 0.9, 0.3);
+  for (const beat of [1, 2]) WALTZ_CHORDS[bar].forEach((n) => pluck(hz(n), { dest: d, at: beat * b, gain: 0.13, pan: beat === 1 ? -0.3 : 0.3, space: 0.3 }, 0.5, 0.6));
+  WALTZ_MELODY[bar].forEach((n, k) => vibes(hz(n + 12), { dest: d, at: k * b * 1.5, gain: 0.06, pan: 0.15, space: 0.6 }));
+  if (fieber) {
+    kick({ dest: d, at: 0, gain: 0.35 });
+    hat({ dest: d, at: b, gain: 0.05 });
+    hat({ dest: d, at: 2 * b, gain: 0.05 });
+    if (bar % 4 === 0) WALTZ_CHORDS[bar].forEach((n) => brass(hz(n + 12), { dest: d, at: 0, gain: 0.03 }, b * 1.5));
+  }
+}
+export const WALTZ: Track = { bpm: 150, beatsPerBar: 3, volume: 0.3, bar: (d, i, b) => waltzBar(d, i, b, false) };
+export const WALTZ_FIEBER: Track = { bpm: 186, beatsPerBar: 3, volume: 0.38, bar: (d, i, b) => waltzBar(d, i, b, true) };

@@ -35,6 +35,7 @@ export const tr = {
   'home.goal': 'Bugünkü hedef',
   'home.ringsAria': 'Tekrar yüzde {a}, ders yüzde {b}, Sprechen yüzde {c}',
   'home.review': 'Tekrar',
+  'home.play': 'Oyna',
   'home.lesson': 'Ders',
   'home.noCards': 'Kart yok',
   'home.cards': '{a} / {b} kart',
