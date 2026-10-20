@@ -1,6 +1,7 @@
 // Glücksrad sound set — game-show style, synthesized (see ../sound.ts).
 import { SEG_DEG } from './logic';
 import { bus, hz, noise, tone } from '../sound';
+import { applause, bell, fanfare, gameOver } from '../sounds/common';
 
 /** CSS cubic-bezier(x1, y1, x2, y2) of the wheel spin. */
 export const SPIN_EASE = [0.12, 0.67, 0.12, 1] as const;
@@ -47,12 +48,6 @@ export function playSpin(from: number, to: number, durationSec: number): () => v
     tone({ at: t, freq: 1700, to: 1100, dur: 0.03, type: 'square', gain: g * 0.35, dest: b.node });
   });
   return b.stop;
-}
-
-function bell(at: number, freq: number, gain = 0.22): void {
-  tone({ at, freq, dur: 0.9, type: 'sine', gain });
-  tone({ at, freq: freq * 2.76, dur: 0.35, type: 'sine', gain: gain * 0.35 });
-  tone({ at, freq: freq * 5.4, dur: 0.12, type: 'sine', gain: gain * 0.15 });
 }
 
 /** Wheel stopped on a points segment: short "ta-daa". */
@@ -117,30 +112,12 @@ export function playWrongSolve(): void {
 
 /** Solved: brass-style fanfare + applause. */
 export function playWin(): void {
-  const notes: [number, number, number][] = [
-    [0, 3, 0.14],
-    [0.14, 7, 0.14],
-    [0.28, 10, 0.14],
-    [0.42, 15, 0.7],
-  ];
-  for (const [at, n, d] of notes) {
-    tone({ at, freq: hz(n), dur: d + 0.1, type: 'sawtooth', gain: 0.09 });
-    tone({ at, freq: hz(n), dur: d + 0.1, type: 'triangle', gain: 0.16, detune: 6 });
-  }
-  // Closing chord.
-  for (const n of [3, 7, 10, 15]) tone({ at: 0.42, freq: hz(n), dur: 1.1, type: 'triangle', gain: 0.08 });
-  // Applause: many tiny claps at random times.
-  for (let i = 0; i < 70; i++) {
-    const at = 0.45 + Math.random() * 1.8;
-    noise({ at, dur: 0.03 + Math.random() * 0.03, freq: 1200 + Math.random() * 2500, q: 1.5, gain: 0.05 + Math.random() * 0.06 });
-  }
+  fanfare();
+  applause(0.45);
 }
 
 /** Round lost: sad trombone. */
-export function playLose(): void {
-  [[0, 0], [0.35, -1], [0.7, -2]].forEach(([at, n]) => tone({ at, freq: hz(n - 5), dur: 0.32, type: 'sawtooth', gain: 0.11 }));
-  tone({ at: 1.05, freq: hz(-8), to: hz(-9), dur: 0.9, type: 'sawtooth', gain: 0.11 });
-}
+export const playLose = gameOver;
 
 /** Pronunciation bonus: coin cascade. */
 export function playBonus(): void {

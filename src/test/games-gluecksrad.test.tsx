@@ -2,11 +2,16 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  MAX_MISSES,
+  DIFFICULTY,
   SEG_DEG,
   SOLVE_BONUS,
-  VOWEL_COST,
   WHEEL,
+  canPickFinal,
+  finalPicksComplete,
+  fitsRound,
+  finalPool,
+  newFinal,
+  roundPool,
   applySegment,
   boardRows,
   buyVowel,
@@ -47,8 +52,8 @@ describe('Glücksrad rules', () => {
     const hit = guessConsonant(s, 'T', 500);
     expect(hit.outcome).toEqual({ type: 'hit', letter: 'T', count: 2, points: 1000 });
     s = hit.s;
-    for (const l of ['X', 'Q', 'Z']) s = guessConsonant(s, l, 300).s;
-    expect(s.misses).toBe(MAX_MISSES);
+    for (const l of ['X', 'Q', 'Z', 'K']) s = guessConsonant(s, l, 300).s;
+    expect(s.misses).toBe(DIFFICULTY.normal.maxMisses);
     expect(s.status).toBe('lost');
   });
 
@@ -58,7 +63,7 @@ describe('Glücksrad rules', () => {
     s = guessConsonant(s, 'L', 300).s; // 600
     expect(canBuyVowel(s)).toBe(true);
     s = buyVowel(s, 'A').s;
-    expect(s.roundScore).toBe(600 - VOWEL_COST);
+    expect(s.roundScore).toBe(600 - DIFFICULTY.normal.vowelCost);
     s = applySegment(s, { kind: 'joker' }).s;
     const miss = guessConsonant(s, 'K', 300);
     expect(miss.outcome).toEqual({ type: 'miss', letter: 'K', usedJoker: true });
@@ -88,6 +93,33 @@ describe('Glücksrad rules', () => {
   it('hint costs points unless two misses happened', () => {
     expect(showHint({ ...newRound('Haus'), roundScore: 500 }).roundScore).toBe(300);
     expect(showHint({ ...newRound('Haus'), roundScore: 500, misses: 2 }).roundScore).toBe(500);
+  });
+
+  it('difficulty changes tries, prices, given letters and the wheel', () => {
+    const easy = newRound('Bahnhof', 'easy');
+    expect(easy.maxMisses).toBe(5);
+    expect(easy.guessed.has('N')).toBe(true);
+    expect(newRound('Bahnhof', 'hard').guessed.size).toBe(0);
+    for (const d of Object.values(DIFFICULTY)) expect(d.wheel).toHaveLength(12);
+    expect(DIFFICULTY.easy.wheel.some((s) => s.kind === 'bankrupt')).toBe(false);
+    expect(DIFFICULTY.hard.wheel.filter((s) => s.kind === 'bankrupt')).toHaveLength(2);
+    expect(showHint({ ...easy, roundScore: 500 }).roundScore).toBe(500);
+  });
+
+  it('final round: RSTLNE given, exactly 3 consonants + 1 vowel', () => {
+    const f = newFinal('Fernseher');
+    expect([...'RSTLNE'].every((l) => f.guessed.has(l))).toBe(true);
+    let picks: string[] = [];
+    for (const l of ['R', 'A', 'O', 'B', 'C', 'D', 'F']) if (canPickFinal(picks, l)) picks = [...picks, l];
+    expect(picks).toEqual(['A', 'B', 'C', 'D']);
+    expect(finalPicksComplete(picks)).toBe(true);
+  });
+
+  it('rounds get longer words', () => {
+    expect(fitsRound(5, false, 1)).toBe(true);
+    expect(fitsRound(11, false, 1)).toBe(false);
+    expect(fitsRound(11, false, 3)).toBe(true);
+    expect(fitsRound(14, true, 5)).toBe(true);
   });
 
   it('board wraps by words', () => {
@@ -139,6 +171,9 @@ describe('Glücksrad UI', () => {
       </MemoryRouter>,
     );
     expect(screen.getByRole('heading', { level: 1, name: 'Glücksrad' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: /Kolay/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Şovu başlat/ }));
+    expect(screen.getByText('Kalan hak: 5')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Çarkı çevir/ }));
     act(() => {
       vi.advanceTimersByTime(5000);
@@ -154,17 +189,56 @@ describe('Glücksrad UI', () => {
   it('solving the puzzle shows the answer with its Turkish meaning', async () => {
     const { default: Gluecksrad } = await import('@/features/games/gluecksrad/Gluecksrad');
     vi.spyOn(Math, 'random').mockReturnValue(0);
-    const first = wordsFor('A1')[0];
+    const first = roundPool('A1', 1)[0];
     render(
       <MemoryRouter>
         <Gluecksrad />
       </MemoryRouter>,
     );
+    fireEvent.click(screen.getByRole('button', { name: /Şovu başlat/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Çöz' }));
     fireEvent.change(screen.getByPlaceholderText('Cevabı Almanca yaz'), { target: { value: first.de } });
     fireEvent.click(screen.getByRole('button', { name: 'Gönder' }));
     expect(screen.getAllByText('Bravo! Çözdün.').length).toBeGreaterThan(0);
     expect(screen.getByText(first.tr)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Yeni tur' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sonraki tur' })).toBeInTheDocument();
+    expect(screen.getByText(/Herr Glitzer/, { selector: 'p' })).toBeInTheDocument();
+  });
+
+  it('plays a whole show: 5 rounds, the final round and the summary', async () => {
+    vi.useFakeTimers();
+    const { default: Gluecksrad } = await import('@/features/games/gluecksrad/Gluecksrad');
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    render(
+      <MemoryRouter>
+        <Gluecksrad />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Şovu başlat/ }));
+    const used = new Set<string>();
+    for (let n = 1; n <= 5; n++) {
+      const w = roundPool('A1', n).find((x) => !used.has(x.de))!;
+      used.add(w.de);
+      fireEvent.click(screen.getByRole('button', { name: 'Çöz' }));
+      fireEvent.change(screen.getByPlaceholderText('Cevabı Almanca yaz'), { target: { value: w.de } });
+      fireEvent.click(screen.getByRole('button', { name: 'Gönder' }));
+      fireEvent.click(screen.getByRole('button', { name: n < 5 ? 'Sonraki tur' : 'Finale geç' }));
+    }
+    expect(screen.getByText('Hazır harfler: R S T L N E')).toBeInTheDocument();
+    const keys = () => screen.getAllByRole('button').filter((b) => /\((ünsüz|ünlü)\)$/.test(b.getAttribute('aria-label') ?? '') && !(b as HTMLButtonElement).disabled);
+    for (let i = 0; i < 4 && keys().length; i++) {
+      const k = keys().find((b) => (i < 3 ? /ünsüz/ : /ünlü/).test(b.getAttribute('aria-label')!))!;
+      fireEvent.click(k);
+    }
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    const fw = finalPool('A1').find((x) => !used.has(x.de))!;
+    fireEvent.change(screen.getByPlaceholderText('Cevabı Almanca yaz'), { target: { value: fw.de } });
+    fireEvent.click(screen.getByRole('button', { name: 'Gönder' }));
+    expect(screen.getByText('Finali kazandın! +5000')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Şov bitti!' }));
+    expect(screen.getByText('5/5 tur kazandın', { exact: false })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Yeni şov' })).toBeInTheDocument();
   });
 });
