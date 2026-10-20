@@ -110,6 +110,27 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-20 — Education packages 12–23 (stacked PRs #220–#231)
+
+chg:
+- f: src/content/placement.ts, src/lib/{placement,nextActivity,recall,transfer,learningMetrics}.ts, src/features/{journey/Placement,home/NextActivityCard,profile/LearningMetricsCard}.tsx
+  a: add
+  n: optional placement check (/path?check=1, kv placement:<pid>), explainable next activity, typed recall in Review, transfer item after a fixed mistake, local learning metrics on Profile (never sent anywhere)
+- f: src/features/games/learningEvents.ts
+  a: add
+  n: Wortschatz + Galgenmännchen answers → evidence (source game, never mastery)
+- f: src/lib/sync.ts, api/_quota.ts, api/lab-*.ts, supabase/migrations/{0004,0005}*.sql
+  a: auth
+  n: accounts never fall back to open device tables; per-user AI quota via RPC take_ai_quota (memory fallback); SQL NOT applied
+- f: src/pages/Privacy.tsx, src/components/LegalPage.tsx, src/lib/{accountSync,contentRights}.ts, docs/{CONTENT_RIGHTS,ACCESSIBILITY,SUPABASE_HARDENING}.md, .github/workflows/ci.yml, scripts/a11y-scan.mjs
+  a: add
+  n: /datenschutz draft + delete cloud backup; song audio switch; theme-aware AA colours (axe 32 → 0 serious); CI
+vfy:
+- c: npm run lint / npm test / npm run validate:vocabulary / npm run build
+  r: pass
+- c: manual screen reader, live Supabase, real iPhone
+  r: skip — to verify
+
 ## 2026-10-20 — Education packages 02–11 (audit roadmap, stacked PRs #210–#219)
 
 chg:

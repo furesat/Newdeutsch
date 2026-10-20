@@ -18,6 +18,7 @@ import { Icon } from '@/components/ui/Icon';
 import { todayStr, cn } from '@/lib/utils';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
+import { LearningMetricsCard } from '@/features/profile/LearningMetricsCard';
 
 export default function Profile() {
   const progress = useStore((s) => s.progress);
@@ -163,6 +164,8 @@ export default function Profile() {
           </Card>
         ))}
       </div>
+
+      <LearningMetricsCard />
 
       {/* Streak calendar */}
       <section className="mb-5">

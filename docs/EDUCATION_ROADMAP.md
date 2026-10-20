@@ -32,9 +32,9 @@ Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
 | 18 | P0-02 | Sync: no silent fallback to the open device tables for accounts; lock-down migration file | PR; needs owner (live audit + apply 0004) |
 | 19 | P1-08 | Privacy page (Datenschutz) draft TR/DE/EN + self-service cloud backup deletion | PR #228; needs lawyer review (legal bases, retention, server region), owner: account deletion process |
 | 20 | P0-04 | Rights manifest for songs/images; owner decision switch for song audio | PR; needs owner (licences or VITE_SONGS_AUDIO=off + remove files, face consents) — PR #229 |
-| 21 | P2-04 | Accessibility pass: axe scan 32 → 0 serious on 19 routes × 2 widths; manual screen-reader/keyboard checks still NOT RUN | PR |
+| 21 | P2-04 | Accessibility pass: axe scan 32 → 0 serious on 19 routes × 2 widths; manual screen-reader/keyboard checks still NOT RUN | PR #230 |
 | 22 | §7.1 | CI workflow (lint, test, vocabulary, build); owner: make it a required check on main | PR #225 |
-| 23 | P2-05 | Local learning metrics (privacy-first), product vs learning metrics separate | open |
+| 23 | P2-05 | Local learning metrics (privacy-first) on Profile: first-try unassisted rate, help rate, delayed success, productions, per-skill; XP/streak kept apart. No server analytics | PR |
 | 24 | P2-01 | Reading/listening variety per module | open, needs expert |
 | 25 | P3-01 | B2 bridge course + C1 modules 2–14 active tasks | open (after pilot evidence) |
 | 26 | P3-02 | Review of branch codex/goethe-b1-20-visual-exams | open |
