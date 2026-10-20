@@ -3,6 +3,7 @@ import Dexie, { type Table } from 'dexie';
 import { normalizeMistakeStore, type MistakeStore } from './mistakes';
 import { normalizeEvidenceStore, type EvidenceStore } from './evidence';
 import { normalizeOutputStore, type OutputStore } from './outputs';
+import { normalizePlacement, type PlacementResult } from './placement';
 import { normalizeArticleStore, type ArticleStore } from './articles';
 import type { SrsCard, Progress, Settings, ProfileLearningSettings, Profile } from '@/types/progress';
 import type { HumanVoice, LabAttempt, LabRecording } from '@/types/lab';
@@ -226,6 +227,7 @@ export async function deleteProfileData(profileId: string): Promise<void> {
     db.kv.delete(`wortschatz:${profileId}`),
     db.kv.delete(`evidence:${profileId}`),
     db.kv.delete(`outputs:${profileId}`),
+    db.kv.delete(`placement:${profileId}`),
   ]);
 }
 
@@ -404,6 +406,16 @@ export async function updateOutputs(fn: (store: OutputStore) => OutputStore, pro
     await db.kv.put({ key: outputsKey(profileId), value: next });
     return next;
   });
+}
+
+// ── Seviye kontrolü sonucu (kv placement:<profileId>): cihazda + yerel yedekte ──
+export async function loadPlacement(profileId: string = activeProfileId): Promise<PlacementResult | null> {
+  const row = await db.kv.get(`placement:${profileId}`);
+  return normalizePlacement(row?.value);
+}
+
+export async function savePlacement(result: PlacementResult, profileId: string = activeProfileId): Promise<void> {
+  await db.kv.put({ key: `placement:${profileId}`, value: result });
 }
 
 // ── Artikel-Trainer (kv articles:<profileId>): yalnız cihazda + yerel yedekte ──
