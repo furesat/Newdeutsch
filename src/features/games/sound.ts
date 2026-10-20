@@ -154,3 +154,19 @@ export function bus(): { node: GainNode; stop: () => void } | null {
 
 /** Note name helper: semitone offset from A4 (440 Hz). */
 export const hz = (semitonesFromA4: number) => 440 * 2 ** (semitonesFromA4 / 12);
+
+/** Repeat `step` every `periodMs` on its own sub-bus (ambience, thinking music). Returns stop. */
+export function loop(step: (dest: AudioNode, i: number) => void, periodMs: number): () => void {
+  const b = bus();
+  if (!b) return () => undefined;
+  let i = 0;
+  step(b.node, i++);
+  const id = setInterval(() => {
+    if (!soundEnabled()) return;
+    step(b.node, i++);
+  }, periodMs);
+  return () => {
+    clearInterval(id);
+    b.stop();
+  };
+}

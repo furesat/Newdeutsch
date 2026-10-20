@@ -1,5 +1,5 @@
 // Glücksrad (single player): pure game rules — wheel, letters, vowels, solving, scoring.
-import { LETTER_RE } from '../wordBank';
+import { LETTER_RE, letterCount, wordsFor, type GameLevel, type GameWord } from '../wordBank';
 
 export type Segment =
   | { kind: 'points'; value: number }
@@ -24,13 +24,40 @@ export const WHEEL: Segment[] = [
 ];
 export const SEG_DEG = 360 / WHEEL.length;
 
+export type Difficulty = 'easy' | 'normal' | 'hard';
+export const DIFFICULTIES: Difficulty[] = ['easy', 'normal', 'hard'];
+
+export interface DifficultyRules {
+  maxMisses: number;
+  vowelCost: number;
+  hintCost: number;
+  /** Letters shown from the start of every round. */
+  reveal: string[];
+  /** Always 12 segments (wheel geometry + peg clicks depend on it). */
+  wheel: Segment[];
+  finalSeconds: number;
+  finalPrize: number;
+}
+
+const swap = (i: number, seg: Segment) => WHEEL.map((s, k) => (k === i ? seg : s));
+
+export const DIFFICULTY: Record<Difficulty, DifficultyRules> = {
+  // Easy: no bankrupt (an extra joker instead), two letters given, more tries, cheap vowels, free hint.
+  easy: { maxMisses: 5, vowelCost: 150, hintCost: 0, reveal: ['E', 'N'], wheel: swap(3, { kind: 'joker' }), finalSeconds: 30, finalPrize: 2000 },
+  normal: { maxMisses: 4, vowelCost: 250, hintCost: 200, reveal: [], wheel: WHEEL, finalSeconds: 20, finalPrize: 5000 },
+  // Hard: a second bankrupt instead of the 400, fewer tries, pricier vowels and hints.
+  hard: { maxMisses: 3, vowelCost: 300, hintCost: 300, reveal: [], wheel: swap(4, { kind: 'bankrupt' }), finalSeconds: 15, finalPrize: 10000 },
+};
+
+/** One show = 5 rounds with rising point multipliers, then the final round. */
+export const SHOW_ROUNDS = 5;
+export const ROUND_MULT = [1, 1, 1.5, 2, 2];
+export const FINAL_GIVEN = ['R', 'S', 'T', 'L', 'N', 'E'];
+
 export const VOWELS = ['A', 'E', 'I', 'O', 'U', 'Ä', 'Ö', 'Ü'];
 export const CONSONANTS = ['B', 'C', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'V', 'W', 'X', 'Y', 'Z', 'ß'];
-export const VOWEL_COST = 250;
-export const HINT_COST = 200;
 export const SOLVE_BONUS = 300;
 export const PRON_BONUS = 500;
-export const MAX_MISSES = 3;
 
 /** Upper-case letter key; ß stays ß (no capital in the puzzle). */
 export function letterKey(ch: string): string {
@@ -78,6 +105,25 @@ export function segmentAt(rotation: number): number {
   return Math.floor(a / SEG_DEG) % WHEEL.length;
 }
 
+/** Words for a show round (falls back to the whole level when the band is empty). */
+export function roundPool(level: GameLevel, round: number): GameWord[] {
+  const band = wordsFor(level, (w) => fitsRound(letterCount(w.de), w.phrase, round));
+  return band.length ? band : wordsFor(level);
+}
+
+/** Final words: single words with 5–10 letters. */
+export function finalPool(level: GameLevel): GameWord[] {
+  const band = wordsFor(level, (w) => !w.phrase && letterCount(w.de) >= 5 && letterCount(w.de) <= 10);
+  return band.length ? band : wordsFor(level);
+}
+
+/** Word length band per show round: short words first, longer words / phrases later. */
+export function fitsRound(letters: number, phrase: boolean, round: number): boolean {
+  if (round <= 2) return !phrase && letters >= 4 && letters <= 7;
+  if (round <= 4) return letters >= 6 && letters <= 12;
+  return phrase || letters >= 9;
+}
+
 export interface RoundState {
   answer: string;
   guessed: Set<string>;
@@ -86,10 +132,32 @@ export interface RoundState {
   jokers: number;
   hintShown: boolean;
   status: 'playing' | 'won' | 'lost';
+  maxMisses: number;
+  vowelCost: number;
+  hintCost: number;
 }
 
-export function newRound(answer: string): RoundState {
-  return { answer, guessed: new Set(), roundScore: 0, misses: 0, jokers: 0, hintShown: false, status: 'playing' };
+export function newRound(answer: string, difficulty: Difficulty = 'normal'): RoundState {
+  const d = DIFFICULTY[difficulty];
+  // Given letters only if the answer still has something left to guess.
+  const reveal = d.reveal.filter((l) => countLetter(answer, l) > 0);
+  const guessed = new Set(lettersIn(answer).size - reveal.length >= 2 ? reveal : []);
+  return { answer, guessed, roundScore: 0, misses: 0, jokers: 0, hintShown: false, status: 'playing', maxMisses: d.maxMisses, vowelCost: d.vowelCost, hintCost: d.hintCost };
+}
+
+/** Final round: R S T L N E given, then the player's 3 consonants + 1 vowel. */
+export function newFinal(answer: string): RoundState {
+  return { ...newRound(answer, 'normal'), guessed: new Set(FINAL_GIVEN) };
+}
+
+export function finalPicksComplete(picks: string[]): boolean {
+  return picks.filter((l) => CONSONANTS.includes(l)).length === 3 && picks.filter((l) => VOWELS.includes(l)).length === 1;
+}
+
+export function canPickFinal(picks: string[], letter: string): boolean {
+  if (picks.includes(letter) || FINAL_GIVEN.includes(letter)) return false;
+  if (VOWELS.includes(letter)) return picks.filter((l) => VOWELS.includes(l)).length < 1;
+  return CONSONANTS.includes(letter) && picks.filter((l) => CONSONANTS.includes(l)).length < 3;
 }
 
 export type Outcome =
@@ -105,7 +173,7 @@ export type Outcome =
 function addMiss(s: RoundState): { s: RoundState; usedJoker: boolean } {
   if (s.jokers > 0) return { s: { ...s, jokers: s.jokers - 1 }, usedJoker: true };
   const misses = s.misses + 1;
-  return { s: { ...s, misses, status: misses >= MAX_MISSES ? 'lost' : s.status }, usedJoker: false };
+  return { s: { ...s, misses, status: misses >= s.maxMisses ? 'lost' : s.status }, usedJoker: false };
 }
 
 /** Apply the landed segment. Points segments only arm the next consonant guess (handled by the caller). */
@@ -135,12 +203,12 @@ export function guessConsonant(s: RoundState, letter: string, value: number): { 
 }
 
 export function canBuyVowel(s: RoundState): boolean {
-  return s.status === 'playing' && s.roundScore >= VOWEL_COST && VOWELS.some((v) => !s.guessed.has(v));
+  return s.status === 'playing' && s.roundScore >= s.vowelCost && VOWELS.some((v) => !s.guessed.has(v));
 }
 
 export function buyVowel(s: RoundState, letter: string): { s: RoundState; outcome: Outcome } {
   const guessed = new Set(s.guessed).add(letter);
-  const paid = { ...s, guessed, roundScore: s.roundScore - VOWEL_COST };
+  const paid = { ...s, guessed, roundScore: s.roundScore - s.vowelCost };
   const n = countLetter(s.answer, letter);
   if (n > 0) return { s: finishIfSolved(paid), outcome: { type: 'vowelHit', letter, count: n } };
   const r = addMiss(paid);
@@ -150,7 +218,7 @@ export function buyVowel(s: RoundState, letter: string): { s: RoundState; outcom
 export function showHint(s: RoundState): RoundState {
   if (s.hintShown) return s;
   // Free after two misses; otherwise it costs points (never below zero).
-  const cost = s.misses >= 2 ? 0 : HINT_COST;
+  const cost = s.misses >= 2 ? 0 : s.hintCost;
   return { ...s, hintShown: true, roundScore: Math.max(0, s.roundScore - cost) };
 }
 

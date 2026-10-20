@@ -1555,6 +1555,32 @@ html.cam.theme-tricolor [role='progressbar'] > div {
 }
 @keyframes gr-flip { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
 .gr-flip { animation: gr-flip 0.35s ease-out both; }
+@keyframes gr-bulb { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px #ffe9a3); } 50% { opacity: 0.35; filter: none; } }
+.gr-bulb { animation: gr-bulb 1.2s ease-in-out infinite; }
+.gr-chase .gr-bulb { animation-duration: 0.3s; }
+@keyframes gr-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px) rotate(-0.5deg); } 40% { transform: translateX(9px) rotate(0.5deg); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+.gr-shake { animation: gr-shake 0.55s ease-in-out; }
+@keyframes gr-confetti { 0% { transform: translate3d(0, -10vh, 0) rotate(0); opacity: 1; } 100% { transform: translate3d(var(--dx), 105vh, 0) rotate(var(--rot)); opacity: 0.9; } }
+.gr-confetti { position: absolute; top: 0; animation: gr-confetti var(--dur) cubic-bezier(0.25, 0.6, 0.4, 1) var(--delay) both; }
+@keyframes gr-float { 0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; } 15% { transform: translate(-50%, -10px) scale(1.15); opacity: 1; } 100% { transform: translate(-50%, -70px) scale(1); opacity: 0; } }
+.gr-float { animation: gr-float 1.4s ease-out both; }
+@keyframes gr-banner { 0% { transform: translateX(-120%) skewX(-12deg); opacity: 0; } 15%, 80% { transform: translateX(0) skewX(-12deg); opacity: 1; } 100% { transform: translateX(120%) skewX(-12deg); opacity: 0; } }
+.gr-banner { animation: gr-banner 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes gr-beam { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+.gr-beam { transform-origin: top center; animation: gr-beam 9s ease-in-out infinite; }
+@keyframes gr-host-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-4px) rotate(1deg); } }
+.gr-host { animation: gr-host-bob 2.4s ease-in-out infinite; }
+@keyframes gr-host-in { 0% { transform: translateY(30px) scale(0.7); opacity: 0; } 70% { transform: translateY(-4px) scale(1.05); opacity: 1; } 100% { transform: none; } }
+.gr-host-in { animation: gr-host-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes gr-talk { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.gr-talk { transform-box: fill-box; transform-origin: center; animation: gr-talk 0.22s ease-in-out infinite; }
+@keyframes gr-bubble { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.04); opacity: 1; } 100% { transform: none; } }
+.gr-bubble { transform-origin: left center; animation: gr-bubble 0.35s ease-out both; }
+@keyframes gr-glitter { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+.gr-glitter { animation: gr-glitter 1.6s ease-in-out infinite; }
+@keyframes gr-pulse-gold { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 200, 61, 0.55); } 50% { box-shadow: 0 0 0 12px rgba(255, 200, 61, 0); } }
+.gr-pulse { animation: gr-pulse-gold 1.6s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .gr-bulbs, .gr-flip { animation: none; }
+  .gr-bulbs, .gr-flip, .gr-bulb, .gr-shake, .gr-float, .gr-banner, .gr-beam, .gr-host, .gr-host-in, .gr-talk, .gr-bubble, .gr-glitter, .gr-pulse { animation: none; }
+  .gr-confetti { display: none; }
 }
