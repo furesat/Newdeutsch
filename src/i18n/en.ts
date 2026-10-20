@@ -1114,6 +1114,8 @@ export const en: Record<MessageKey, string> = {
   "mist.doneLater": "{n} mistakes will come back in a few days",
   "mist.doneAgain": "{n} mistakes will come back tomorrow",
   "mist.back": "Back to the notebook",
+  "mist.transferTitle": "A new question on the same topic",
+  "mist.transferLead": "Right! Now a different question from the same lesson – it shows whether the topic really stuck.",
   "mist.fixPrompt": "Write it correctly",
   "mist.yourText": "You wrote:",
   "mist.banner": "{n} mistakes are due today",

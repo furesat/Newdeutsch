@@ -21,6 +21,8 @@ import {
   type MistakeSource,
 } from '@/lib/mistakes';
 import { checkAnswer } from '@/lib/answer';
+import { transferItemFor } from '@/lib/transfer';
+import type { Exercise } from '@/types/content';
 import { speak } from '@/lib/tts';
 import { useCamUI } from '@/lib/camUI';
 import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
@@ -136,10 +138,12 @@ function MistakeRow({ m, now }: { m: Mistake; now: number }) {
   );
 }
 
-function MistakeSession({ items, onExit }: { items: Mistake[]; onExit: () => void }) {
+export function MistakeSession({ items, onExit }: { items: Mistake[]; onExit: () => void }) {
   const { t } = useT();
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState<{ cleared: number; later: number; again: number }>({ cleared: 0, later: 0, again: 0 });
+  const [transfer, setTransfer] = useState<{ item: Exercise; ref: string } | null>(null);
+  const day = Math.floor(Date.now() / 86_400_000);
 
   async function answer(m: Mistake, correct: boolean) {
     const next = await updateMistakes((s) => reviewMistake(s, m.id, correct)).catch(() => null);
@@ -147,7 +151,10 @@ function MistakeSession({ items, onExit }: { items: Mistake[]; onExit: () => voi
     setResults((r) =>
       !correct ? { ...r, again: r.again + 1 } : after?.resolvedAt ? { ...r, cleared: r.cleared + 1 } : { ...r, later: r.later + 1 },
     );
-    setIdx((i) => i + 1);
+    // Doğruysa aynı konudan yeni bir soru: aynı sorunun ezberi değil, konunun kendisi.
+    const t = correct ? transferItemFor(m, day) : null;
+    if (t) setTransfer(t);
+    else setIdx((i) => i + 1);
   }
 
   if (idx >= items.length) {
@@ -171,6 +178,28 @@ function MistakeSession({ items, onExit }: { items: Mistake[]; onExit: () => voi
 
   const m = items[idx];
   const Icon = SOURCE_ICON[m.source];
+  if (transfer)
+    return (
+      <div className="space-y-4 px-4 pb-8 pt-4">
+        <header className="flex items-center gap-3">
+          <button type="button" onClick={onExit} aria-label={t('mist.back')} className="rounded-full p-1.5 text-muted hover:bg-surface-2">
+            <X size={22} />
+          </button>
+          <p className="flex-1 text-[11px] font-semibold uppercase tracking-wide text-muted">{t('mist.transferTitle')}</p>
+        </header>
+        <p className="text-sm text-muted">{t('mist.transferLead')}</p>
+        <EvidenceSourceProvider value={{ source: 'transfer', ref: transfer.ref }}>
+          <ExerciseItemView
+            key={`t:${m.id}`}
+            item={transfer.item}
+            onDone={() => {
+              setTransfer(null);
+              setIdx((i) => i + 1);
+            }}
+          />
+        </EvidenceSourceProvider>
+      </div>
+    );
   return (
     <div className="space-y-4 px-4 pb-8 pt-4">
       <header className="flex items-center gap-3">
