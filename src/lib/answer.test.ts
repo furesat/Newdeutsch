@@ -46,3 +46,17 @@ describe('sameSentence', () => {
     expect(sameSentence('fünf', 'funf')).toBe(false);
   });
 });
+
+describe('typography (teacher review: keyboard input must match the key)', () => {
+  it('curly and straight apostrophes are the same', () => {
+    expect(checkAnswer("Hallo Mert! Wie geht's?", 'Hallo Mert! Wie geht’s?')).toBe(true);
+    expect(checkAnswer('Wie gehts', 'Wie geht’s?')).toBe(true);
+  });
+  it('German and English quotes are ignored', () => {
+    expect(checkAnswer('Guten Morgen', '„Guten Morgen“')).toBe(true);
+    expect(checkAnswer('»Hallo«', 'Hallo')).toBe(true);
+  });
+  it('still rejects a different word', () => {
+    expect(checkAnswer('Wie geht es', 'Wie geht’s?')).toBe(false);
+  });
+});
