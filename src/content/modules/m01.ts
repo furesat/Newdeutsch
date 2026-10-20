@@ -32,7 +32,7 @@ export const m01: Module = {
         },
         {
           type: 'vocab',
-          title: 'A1 sınav kelimeleri',
+          title: 'Dilekler & nezaket kalıpları',
           items: [
             { de: 'danken', tr: 'teşekkür etmek', pron: 'danken' },
             { de: 'entschuldigen', tr: 'özür dilemek; affetmek (Entschuldigen Sie!)', pron: 'ent-şuldigın' },
@@ -40,9 +40,6 @@ export const m01: Module = {
             { de: 'willkommen', tr: 'hoş geldin / hoş geldiniz', pron: 'vilkomın' },
             { de: 'Auf Wiederhören!', tr: 'görüşmek üzere (telefonda)', pron: 'auf viidır-hörın' },
             { de: 'der Gruß', tr: 'selam (Viele Grüße)', pron: 'gruus', article: 'der', plural: 'die Grüße' },
-            { de: 'die Anrede', tr: 'hitap (Sayın …, Liebe …)', pron: 'anreede', article: 'die', plural: 'die Anreden' },
-            { de: 'der Herr', tr: 'bay, beyefendi', pron: 'her', article: 'der', plural: 'die Herren' },
-            { de: 'die Dame', tr: 'bayan, hanımefendi', pron: 'daame', article: 'die', plural: 'die Damen' },
             { de: 'das Glück', tr: 'şans; mutluluk (Viel Glück!)', pron: 'glük', article: 'das' },
             { de: 'der Glückwunsch', tr: 'tebrik, kutlama', pron: 'glük-vunş', article: 'der', plural: 'die Glückwünsche' },
             { de: 'gratulieren', tr: 'tebrik etmek', pron: 'gratuliirın' },
@@ -214,6 +211,9 @@ export const m01: Module = {
             { de: 'erzählen', tr: 'anlatmak', pron: 'er-tseelın' },
             { de: 'die Frage', tr: 'soru', pron: 'fraage', article: 'die', plural: 'die Fragen' },
             { de: 'die Antwort', tr: 'cevap', pron: 'antvort', article: 'die', plural: 'die Antworten' },
+            { de: 'die Anrede', tr: 'hitap (Sayın …, Liebe …)', pron: 'anreede', article: 'die', plural: 'die Anreden' },
+            { de: 'der Herr', tr: 'bay, beyefendi', pron: 'her', article: 'der', plural: 'die Herren' },
+            { de: 'die Dame', tr: 'bayan, hanımefendi', pron: 'daame', article: 'die', plural: 'die Damen' },
           ],
         },
         {

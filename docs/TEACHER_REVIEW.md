@@ -1,0 +1,19 @@
+# Teacher review log (first reviewer: AI, before a human German teacher)
+
+Purpose: content and grading are checked from a teacher's point of view before a human expert reviews them.
+This log records what was checked, what was changed and what still needs a human teacher.
+Each row is one PR.
+
+| Date | Area | Finding | Action |
+|---|---|---|---|
+| 2026-10-20 | Placement check (`src/content/placement.ts`) | All 15 keys correct (helfen + Dativ → der, gehen → bin, Passiv abgegeben werden); options shuffled | none |
+| 2026-10-20 | Review typed recall | A noun without its article was graded fully correct, so the article was never measured | #233: missing article → hard, wrong article → again; noun cards only |
+| 2026-10-20 | Answer checking | Curly apostrophe / German quotes in keys (e.g. „Wie geht’s?“ dictation in m01-l1) could not be typed on a keyboard | #234: ’ ‘ ‚ „ “ ” « » ignored when comparing |
+| 2026-10-20 | m01-l1 farewell | Taught „Pfiat di“ and the Duden spelling „Tschüs“ were rejected | #234: accepted |
+| 2026-10-20 | m01-l1 load | 31 words in a 9-minute first lesson; the „A1 sınav kelimeleri“ block mixed address words with greetings | die Anrede / der Herr / die Dame moved to m01-l2 (titles, Herr/Frau + surname); block renamed „Dilekler & nezaket kalıpları“. Card ids are per module, so saved cards are unaffected |
+
+## Still for a human teacher
+
+- estMinutes of m01 lessons (9 min) look short for the block count; measure with real learners before changing.
+- m01-l2 / m01-l3 also carry large exam-word blocks (l3: 16 extra words); judge whether they belong in later modules (card ids would change across modules).
+- Gold-standard lessons (roadmap 16) and reading/listening variety (roadmap 24).

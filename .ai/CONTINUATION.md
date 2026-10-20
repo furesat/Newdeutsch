@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "Stack #209–#231 brought to main via #232; teacher review: Review typed recall now checks the article (missing → hard, wrong → again)"
+last: "Teacher review PRs #233 (recall article) and #234 (answer typography) merged; m01-l1 load: address words moved to m01-l2; log in docs/TEACHER_REVIEW.md. Work one PR at a time, merge when green (owner rule)"
 chg:
 - f: docs/EDUCATION_ROADMAP.md
   a: docs
