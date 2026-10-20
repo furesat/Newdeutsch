@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 39255)
-Total output lines: 3009
-
 # AGENTS.md
 
 Operating guide for AI agents. **Read before any change.**
@@ -653,7 +650,771 @@ vfy:
 chg:
 - f: src/content/goetheA2.ts, src/lib/goetheA2.ts (+ src/test/goethe-a2.test.tsx)
   a: add
-  n: original A2 mock test 1 in the Goethe A2 format (Lesen 4×5, Hören 4×5 with per-item / shared clips, Schreiben 20–30 + 30–40 words, Sprechen 3 parts)…9255 tokens truncated…- f: src/pages/{C1Curriculum,C1ModulePage,C1LessonPage,C1Reference,C1TestPage,Dashboard,Music}.tsx, src/components/{ProfileEditor,WordActionMenu,Celebration,ErrorBoundary}.tsx, src/features/lesson/blocks.tsx, src/i18n/*
+  n: original A2 mock test 1 in the Goethe A2 format (Lesen 4×5, Hören 4×5 with per-item / shared clips, Schreiben 20–30 + 30–40 words, Sprechen 3 parts); scoring per public rules (25 per section, 20 raw × 1.25, pass = written ≥ 45/75 AND Sprechen ≥ 15/25); writing/speaking self-assessed (labelled estimate; speaking weights 5/10/10 are our estimate, not the official split)
+- f: src/features/goethe/{GoetheA2.tsx,copyA2.ts}, src/pages/Exam.tsx, src/types/progress.ts, src/store/useStore.ts
+  a: add
+  n: /exam?mode=goethe-a2 untimed practice (section tabs, TTS play + text toggle, writing word count + model + 4-point self-rating, speaking cards + model + rating, result with section points, wrong answers → Hata Defteri); progress.goetheA2 {draft, history ≤10} profile-scoped (saveGoetheA2); tr/de/en copy; guests stay limited to goethe-a1
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (478)
+- c: Chromium 390/1440 tr/de/en /exam?mode=goethe-a2 all tabs
+  r: pass (no page errors, no overflow)
+
+## 2026-10-06 — A2 module 13 (Wiederholung & Prüfungstraining)
+
+chg:
+- f: src/content/a2/m13.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: mixed review (Perfekt/Dativ/Wo-Wohin/adjective endings · subordinate clauses + connector groups · Konjunktiv II/comparison/Relativsatz) with exam-style Lesen/Hören/Schreiben/Sprechen strategy; own sample texts (e-mail, voicemail, short message 20–30 words, semi-formal mail 30–40 words, plan-together dialogue); exam section structure from the Goethe A2 Modellsatz (format only); AT note Goethe/ÖSD/ÖIF (acceptance/scoring/fees — check official pages); 16-item final
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
+## 2026-10-06 — A2 module 12 (Essen & Einladungen)
+
+chg:
+- f: src/content/a2/m12.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: würde + infinitive for wishes/preferences/recommendations, ordering + allergies, Relativsatz preview (der/die/das, den in Akk, verb last) with a recipe, invitations (zusagen/absagen, Soll ich … mitbringen?, Es wäre schön, wenn …) and table words; AT note Mahlzeit / Jause / Mehlspeise / Heuriger, tipping customary not mandatory, allergen info on request; 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
+## 2026-10-06 — A2 module 11 (Natur & Umwelt)
+
+chg:
+- f: src/content/a2/m11.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: als (single past event) vs. wenn (repeated/now), connector groups (aber/denn/sondern · deshalb/trotzdem/sonst · weil/wenn/als/dass/ob), man sollte / wir müssen / Es ist wichtig, dass …; weather report, hike, park rules, waste sorting + Pfand; AT notes Alpinnotruf 140 / 112 and Einwegpfand since 2025 (sorting rules vary by municipality — check official pages); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
+## 2026-10-06 — A2 module 10 (Behörden & Dienstleistungen)
+
+chg:
+- f: src/content/a2/m10.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: indirect W-questions + ob (verb last), Konjunktiv II politeness (könnte/würde/hätte/wäre); bank account/card/online-banking safety, passport renewal at the office + letter with Frist, lost wallet call + service complaint e-mail; AT note oesterreich.gv.at / Magistrat / Bezirkshauptmannschaft vs. DE Bürgeramt (documents/fees vary — check official pages); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
+## 2026-10-06 — A2 module 9 (Freizeit & Medien)
+
+chg:
+- f: src/content/a2/m09.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: Komparativ (-er als, umlaut, so … wie, gut/viel/gern irregular), Superlativ (am -sten / der -ste, -esten after d/t/s/z), opinions (Meiner Meinung nach + verb, Mir hat … gefallen, Das sehe ich anders); media habits survey, concert review; AT note ORF / ORF-Beitrag vs. DE Rundfunkbeitrag (amount — check official page); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
+## 2026-10-06 — A2 module 8 (Reisen & Verkehr)
+
+chg:
+- f: src/content/a2/m08.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md, src/content/speakerGenders.ts
+  a: add
+  n: wohin?/wo? with nach/in/zu/an/auf, zuerst/dann/danach/zum Schluss (verb second), Perfekt sein vs. haben (-ieren/be-/ver- without ge-), ticket counter + missed connection + pension booking + postcard; AT note Vignette / Vorteilscard / KlimaTicket Ö (prices change — check ÖBB/official pages); Schaffner as speaker role; 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
+## 2026-10-06 — A2 module 7 (Schule & Lernen)
+
+chg:
+- f: src/content/a2/m07.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: modal verbs in Präteritum (konnte/musste/durfte/wollte/sollte), um … zu (zu inside separable verbs), deshalb/trotzdem (verb second) vs. weil; course sign-up at the VHS; AT note: VHS/ÖIF/ÖSD, Matura vs. Abitur (requirements vary — check official pages); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
+## 2026-10-06 — A2 module 6 (Arbeit & Beruf) + A2 start level
+
+chg:
+- f: src/content/a2/m06.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: weil/denn (verb last vs. second), dass (Ich glaube/hoffe/weiß, dass …), wenn (verb-verb order), job ad + interview + calling in late/sick; application documents and Krankenstand notes (rules depend on contract — check); 3 lessons + 12-item test
+- f: src/lib/journey.ts (+test)
+  a: edit
+  n: courseLevelFor: onboarding level A2/B1 → A2 course (was A1)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
+## 2026-10-06 — A2 module 5 (Gesundheit & Sport) + role voices
+
+chg:
+- f: src/content/a2/m05.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: reflexive verbs + wehtun/Dativ, doctor (Imperativ Sie/du/ihr, sollen to report advice), sport + advice with sollte / wie wäre es mit; AT e-card / 1450 / 112 / 144 note (language info, not medical advice); 3 lessons + 12-item test
+- f: src/content/speakerGenders.ts
+  a: fix
+  n: role speakers resolve by job form (Verkäufer → m, Verkäuferin/Ärztin → f) so dialogue roles get matching voices
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (471)
+
+## 2026-10-06 — A2 module 4 (Einkaufen & Reklamation)
+
+chg:
+- f: src/content/a2/m04.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: adjective endings after der/ein/Dativ, shop/payment/opening hours, complaint + exchange phrases, complaint e-mail; returns note (defect rights vs store goodwill, EU 14-day online withdrawal — check seller terms); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (470)
+
+## 2026-10-06 — A2 module 3 (Wohnen & Nachbarn)
+
+chg:
+- f: src/content/a2/m03.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: Wechselpräpositionen wo?/wohin? (stellen/stehen …), flat ads (abbreviations, kalt/warm, Stock), moving (sein-Perfekt), Hausordnung with man darf/muss/soll + sich beschweren; AT Betriebskosten/Meldezettel note (deadline: check official page); 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (470)
+
+## 2026-10-06 — A2 module 2 (Familie & Feste)
+
+chg:
+- f: src/content/a2/m02.ts, src/content/a2/index.ts, docs/A2_COURSE_PLAN.md
+  a: add
+  n: Dativ (articles, possessives, Dativ verbs/prepositions), Dativ+Akkusativ verbs + Dativ pronouns, dates am …ten + zum/zur greetings, Austrian holidays; 3 lessons + 12-item test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (470)
+
+## 2026-10-06 — A2 course phase 1: infrastructure + module 1
+
+chg:
+- f: src/content/a2/{index,m01}.ts, src/content/course.ts, src/types/{content,progress}.ts
+  a: add
+  n: COURSE_A2 (a2-m01 "Von früher erzählen": Perfekt separable/irregular, Präteritum sein/haben/modals, vor/seit/nach + Lebenslauf; 3 lessons + 12-item test); TYPED_COURSES, courseForLevel, courseOfModule; getModule/getLesson across courses, nextModuleOf within a course; CourseLevel A1|A2|C1; A2 vocab in dictionary (level A2)
+- f: src/pages/{Curriculum,Settings,Dashboard}.tsx, src/store/useStore.ts, src/lib/moduleAccess.ts, src/features/practice/SmartPractice.tsx, src/i18n/*
+  a: edit
+  n: A2 tab/level option; recordQuiz unlocks within the module's course; first module of a higher course always open; smart practice + home next lesson follow the active course; docs/A2_COURSE_PLAN.md (13 modules)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (470)
+
+## 2026-10-06 — A1 vocab aligned with the official A1 word list
+
+chg:
+- f: src/content/modules/m01–m14.ts
+  a: add
+  n: +336 words in "A1 sınav kelimeleri" blocks (own TR/pron/article/plural); coverage of the Goethe A1 Wortliste 288 → 620 of 663 headwords; reference PDFs live only on private branch docs/goethe-sources (never main/public)
+vfy:
+- c: npm test / npm run lint / npm run build / npm run validate:vocabulary
+  r: pass (464)
+
+## 2026-10-06 — Journey plan PR 2: Onboarding v2 + Dein Weg
+
+chg:
+- f: src/features/journey/{JourneySetup,DeinWeg,JourneyPrompt,useJourney}.tsx/ts, src/content/journey/options.ts, src/lib/journey.ts
+  a: add
+  n: steps country → goals (first = primary) → level (+unsure) → exam (country-filtered: ÖIF AT, DTZ DE, Swiss CH) → dates → profession (10 + student + other, skippable) → specialization (hotel/it/pflege) → work contexts → daily goal; stage derived from dates; Dein Weg summary with rail minutes; honest "no dedicated content yet" for professions without a pack (only hotel ready)
+- f: src/pages/{Onboarding,Path,More,Dashboard}.tsx, src/features/native/NativeHome.tsx, src/App.tsx, src/lib/{pageMeta,guestAccess}.ts, src/i18n/*
+  a: add
+  n: onboarding uses the new steps then shows Dein Weg; course level = C1 for B2/C1 else A1; /path noindex route (guest-open); existing profiles get a dismissible home card (device pref deutschweg:journey-later:<profileId>); 122 jr.* keys tr/de/en
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass
+
+## 2026-10-06 — Journey plan PR 1: profile-scoped journey + rail weights
+
+chg:
+- f: src/types/journey.ts, src/lib/journey.ts (+test), src/lib/db.ts
+  a: db
+  n: JourneyProfile (country/goal/level/exam/dates/profession/stage) in kv journey:<profileId> (local + backup journeyByProfile, not cloud); old profiles backfilled with needsSetup; deterministic railWeights per research §10
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (459)
+
+## 2026-10-06 — A1 Temeller + Modül 14 exercise mix, vocab images 91–100
+
+chg:
+- f: src/content/foundations.ts, src/content/modules/m14.ts, src/test/a1-exercise-variety.test.ts
+  a: add
+  n: m00 7 → 22 exercises; m14 +4 and new exam-style mini block (listening, reading tf, match, order); variety guard covers m00/m14
+- f: public/images/vocab/ (91–100), src/content/vocabImages.ts
+  a: add
+  n: 100 vocab images wired
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (450)
+
+## 2026-10-06 — A1 smart practice in the daily plan
+
+chg:
+- f: src/lib/smartPractice.ts, src/features/practice/SmartPractice.tsx, src/features/native/NativeHome.tsx, src/pages/{Dashboard,ModuleDetail}.tsx
+  a: add
+  n: home task "Akıllı pratik: <weakest studied module>" (done after 10 answers today); /module/:id?practice=1
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (449)
+
+## 2026-10-06 — A1 smart practice (adaptive, interleaved)
+
+chg:
+- f: src/lib/smartPractice.ts, src/features/practice/SmartPractice.tsx, src/pages/ModuleDetail.tsx, src/features/exercise/ExercisePlayer.tsx
+  a: add
+  n: per-module generated rounds from lesson vocab; weak words weighted, ~30 % earlier modules; kv practice:<profileId> device-only
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (448)
+
+## 2026-10-06 — C1 content complete (module 14 + module 1 test) + vocab images 81–90
+
+chg:
+- f: public/c1/modules.md, src/test/c1.test.tsx
+  a: edit
+  n: module 14 lessons + course review test; module 1 test rewritten; guard: no generic template left in any lesson/test
+- f: public/images/vocab/ (81–90), src/content/vocabImages.ts
+  a: add
+  n: 90 vocab images wired
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (443)
+
+## 2026-10-06 — C1 module 13 (Gesellschaft, Kultur & Ethik)
+
+chg:
+- f: public/c1/modules.md
+  a: edit
+  n: module 13 lessons 13.1–13.3 + test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (443)
+
+## 2026-10-06 — Optional module lock (default: all modules open)
+
+chg:
+- f: src/lib/moduleAccess.ts, src/pages/{Curriculum,ModuleDetail,Listen,Articles,Settings}.tsx, src/types/progress.ts
+  a: edit
+  n: settings.moduleLock (default off); unlockedModules still recorded for when the lock is on
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (443)
+
+## 2026-10-06 — C1 module 12 (Medien, KI & Content)
+
+chg:
+- f: public/c1/modules.md
+  a: edit
+  n: module 12 lessons 12.1–12.3 + test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (442)
+
+## 2026-10-06 — Next-module buttons
+
+chg:
+- f: src/pages/{LessonPage,ModuleDetail,C1TestPage}.tsx, src/content/course.ts (nextModuleOf)
+  a: add
+  n: last lesson → "Modül testine geç" (/module/:id?test=1); passed test → "Sonraki modüle geç"; C1 test → next module
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (442)
+
+## 2026-10-06 — Voice gender follows the speaker + C1 module 11
+
+chg:
+- f: src/content/speakerGenders.ts, src/lib/{azureSpeech,tts}.ts, src/features/lesson/blocks.tsx, src/features/goethe/audio.ts
+  a: fix
+  n: "Ich heiße Gülben" etc. no longer read by a male voice; textGender() from names/Frau/Herr/job forms; audit test over A1/exam/Goethe/C1
+- f: public/c1/modules.md, public/images/vocab/ (71–80)
+  a: edit
+  n: module 11 lessons + test; 80 vocab images wired
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (440)
+
+## 2026-10-05 — C1 module 10 (Nominalstil, Passiv, Partizip)
+
+chg:
+- f: public/c1/modules.md
+  a: edit
+  n: module 10 lessons 10.1–10.3 + test
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (435)
+
+## 2026-10-05 — C1 module 9 + vocab PNG originals out of public
+
+chg:
+- f: docs/image-originals/vocab/*.png, src/test/word-images.test.ts
+  a: cfg
+  n: 60 PNG originals (~82 MB) moved out of public; site ships only 480px WebP; guard test
+- f: public/c1/modules.md
+  a: edit
+  n: module 9 lessons 9.1–9.3 + test (Konjunktiv II, indirekte Rede, Quellenangaben)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (435)
+
+## 2026-10-05 — PWA: never precache photos
+
+chg:
+- f: vite.config.ts, src/test/word-images.test.ts
+  a: fix
+  n: workbox globIgnores images/** (60 vocab PNGs ≈ 83 MB were in the precache list); vocab images 41–60 wired
+vfy:
+- c: npm test / npm run lint / npm run build (dist/sw.js without images)
+  r: pass (433)
+
+## 2026-10-05 — A1 phase 5: grammar gaps
+
+chg:
+- f: src/content/grammar.ts, src/content/modules/m14.ts, src/test/a1-exercise-variety.test.ts
+  a: add
+  n: grammar topics Dativ basics, Wo? + Dativ, Dativ pronouns, war/hatte; 6 practice fills in m14-l1
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (432)
+
+## 2026-10-05 — A1 phase 4: mixed module tests
+
+chg:
+- f: src/content/modules/m01–m14.ts, src/test/a1-exercise-variety.test.ts
+  a: add
+  n: each module test gets listening mc, tf, match, order (m14 final +6); +58 items
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (431)
+
+## 2026-10-05 — A1 phase 3: core vocabulary + image import script
+
+chg:
+- f: src/content/modules/m01–m13.ts, src/lib/articles.ts, src/test/a1-exercise-variety.test.ts
+  a: add
+  n: +108 reviewed A1 words in existing vocab blocks (≥480 unique); Austrian variants noted in tr
+- f: scripts/import-vocab-images.mjs, src/content/vocabImages.ts, public/images/vocab/
+  a: add
+  n: imports new ChatGPT vocab PNGs from a git ref as 480px WebP and prints slug lines; 40 images wired
+vfy:
+- c: npm test / npm run lint / npm run build / npm run validate:vocabulary
+  r: pass (430)
+
+## 2026-10-05 — A1 phase 2: listening + comprehension
+
+chg:
+- f: src/content/modules/m01–m13.ts, src/types/content.ts, src/features/exercise/ExerciseItem.tsx, src/test/a1-exercise-variety.test.ts
+  a: add
+  n: +1 listening mc (MultipleChoice.audioText) and +1 tf mini-text per lesson; translate share < 50 %; vocab images rows 11–30 wired
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (428)
+
+## 2026-10-05 — Different TTS voices
+
+chg:
+- f: src/lib/azureSpeech.ts, src/content/speakerGenders.ts, src/lib/tts.ts, src/components/ui/SpeakButton.tsx, src/features/lesson/blocks.tsx, src/pages/Settings.tsx
+  a: add
+  n: 10 live-verified Azure voices; dialogue speakers gender-matched own voice; words/sentences voice by text hash; settings.ttsVariety (Farklı sesler, default on)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (427)
+
+## 2026-10-05 — A1 phase 1: exercise variety
+
+chg:
+- f: src/content/modules/m01–m13.ts, src/test/a1-exercise-variety.test.ts
+  a: edit
+  n: +1 match (lesson vocab) and +1 order (single-order question) per lesson; translate share 69 % → ~56 %
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (422)
+
+## 2026-10-05 — A1 vocab card images (first 10)
+
+chg:
+- f: src/content/vocabImages.ts, public/images/vocab/*.webp, src/features/lesson/blocks.tsx, src/pages/Review.tsx
+  a: add
+  n: ChatGPT A1 vocab images 1–10 as 480px WebP; lesson vocab rows thumb, review card front picture cue; new image = webp + VOCAB_IMAGE_SLUGS line
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (419)
+
+## 2026-10-05 — C1 modules 2–8 real content
+
+chg:
+- f: public/c1/modules.md
+  a: edit
+  n: lessons 2.1–8.3 + module 2–8 tests replaced generic template (39/42 lessons + 14 tests were identical); remaining modules 9–14 follow one per run; test page hides the answer key (src/components/ui/C1Reveal.tsx)
+- f: src/components/ui/C1Markdown.tsx
+  a: fix
+  n: dialogue `DE = TR` lines speak German only, Turkish shown muted
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (416)
+
+## 2026-10-05 — Broad scan phase 1 + main test repair
+
+chg:
+- f: src/pages/{Settings,LessonPage,SongStudy,C1LessonPage,Exam,Profile,ModuleDetail,Dictionary}.tsx, src/features/{lesson/blocks,native/NativeHome,exercise/ExerciseItem}.tsx
+  a: fix
+  n: switch/select accessible names, one h1 per page, larger tap targets, aria-pressed options, DE/EN exam titles, profile 3+2 grid
+- f: src/content/c1reference.ts, src/pages/C1Reference.tsx
+  a: fix
+  n: author/AI-only reference sections (BÖLÜM 0, 8) hidden from learners
+- f: src/components/ui/SectionLandmarks.tsx, src/test/{diagnostic,azure-pronunciation}.test.*
+  a: fix
+  n: 19 tests red on main after landmark/pronunciation merges → matchMedia guard, Router/FileReader in tests
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (414)
+- c: Chromium crawl 30 routes mobile/desktop tr/de/en + lesson walk-through
+  r: pass (no page errors)
+
+## 2026-10-05 — TTS archive: one file per sentence
+
+chg:
+- f: api/{tts,_ttsStore}.ts, src/lib/{azureSpeech,speechPlayer,speakerPool,noiseAudio}.ts, src/features/speaking/SpeakerEar.tsx
+  a: edit
+  n: Azure synthesizes at normal speed; archive key tts/v2/<voice>/<hash>; clients set playbackRate; old tts/v1 can be deleted
+vfy:
+- c: npm test / npm run lint / npm run build; live rate=1.2 → archive
+  r: pass
+
+## 2026-10-05 — Cam styles (Settings → Cam stili)
+
+chg:
+- f: src/lib/camUI.ts (+test), src/pages/Settings.tsx, src/index.css, src/i18n/*
+  a: add
+  n: user picks Buzlu Gece (default) / Berrak Cam (bright dusk gradient, clearer glass, white selections, lighter muted text) / Sakin Mat (flat panels, no blur, pink accent); device pref deutschweg:cam-style → html.cam-clear / html.cam-calm
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass
+- c: Chromium 1440px dark /exam?mode=goethe-a1 clear + calm
+  r: pass (no page errors)
+
+## 2026-10-05 — Navigation, Goethe draft, desktop glass, word image crop
+
+chg:
+- f: src/lib/navHistory.ts, src/components/ui/BackLink.tsx, src/App.tsx, src/pages/{ModuleDetail,LessonPage,SongStudy,Settings,C1*}.tsx, src/features/goethe/GoetheA1.tsx
+  a: fix
+  n: in-app back buttons go history-back when the previous entry is the target (no back/forward loops), else navigate; Settings back → history or home
+- f: src/features/goethe/{GoetheA1,copy}.tsx/ts
+  a: fix
+  n: open draft card shows which mock test + "leave this attempt, choose another exam" (two-step confirm, history kept) — before, a draft blocked choosing another test
+- f: src/index.css, src/features/native/WordImageCard.tsx
+  a: fix
+  n: lg+ Cam glass: sheen gradient, inner highlight, depth shadow, richer colour field; word image card uses 3:2 aspect (no head crop)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (410)
+- c: Chromium 1440px dark /exam?mode=goethe-a1
+  r: pass (no page errors)
+
+## 2026-10-05 — Accounts own profiles + Google button
+
+chg:
+- f: src/lib/profileOwner.ts, src/features/auth/AccountProfileGate.tsx, src/types/progress.ts, src/store/useStore.ts, src/pages/Profile.tsx, src/lib/auth.ts
+  a: auth
+  n: Profile.ownerId; signed-in user sees only own profiles, guest only unlinked; first sign-in on a device → claim unlinked profile or start new (name from Google name / email)
+- f: src/lib/googleIdentity.ts, src/features/auth/LoginScreen.tsx
+  a: add
+  n: Google Identity Services button (popup, nonce) → signInWithIdToken, chooser no longer shows supabase.co; falls back to redirect OAuth
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (409)
+- c: Chromium 390px fake session → claim screen → profile opens; GIS blocked → fallback button
+  r: pass (no page errors)
+
+## 2026-10-05 — Login phase 1: accounts + guest mode
+
+chg:
+- f: src/lib/auth.ts, src/lib/supabase.ts, src/features/auth/{LoginScreen,GuestGuard}.tsx, src/App.tsx
+  a: auth
+  n: Supabase Auth email+password sign-in/sign-up/reset, session persisted + auto-refresh (PKCE, URL detection), optional Google/Apple buttons from VITE_AUTH_PROVIDERS (hidden in iOS shell); gate only when Supabase configured (tests/local unchanged)
+- f: src/lib/guestAccess.ts, src/features/goethe/GoetheA1.tsx, src/lib/sync.ts, src/pages/Settings.tsx, src/i18n/*
+  a: add
+  n: guest = first 3 lessons + Goethe test 1, locked card elsewhere, device-only (no cloud sync); Settings account card (sign out / upgrade); auth.* keys tr/de/en
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (406)
+- c: Chromium 390px build with fake Supabase: login → guest → /sprechen locked
+  r: pass (no page errors)
+- c: live Supabase sign-up/confirm email, Google/Apple OAuth
+  r: skip — to verify (needs Supabase Site URL + providers)
+
+## 2026-10-05 — Permanent TTS archive (each sentence read by Azure once)
+
+chg:
+- f: api/_ttsStore.ts, api/tts.ts, package.json (@vercel/blob)
+  a: add
+  n: /api/tts serves voice+rate+text from a private Vercel Blob store when present (X-TTS-Source archive), else Azure → saved before responding; no token = old behaviour; CDN/browser cache unchanged
+- f: src/test/api-tts.test.ts
+  a: test
+  n: second identical request hits the archive (Azure called once), no token → no archive, path keying
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (385)
+- c: esbuild ESM transpile + node import of api/tts.js with fake token
+  r: pass (read failure logged, null returned)
+- c: live Vercel Blob store
+  r: skip — to verify after user connects a Private Blob store
+
+## 2026-10-04 — Four more Goethe A1 models + free untimed practice
+
+chg:
+- f: src/content/goetheA1Test0{3,4,5,6}.ts, src/content/goetheTests.ts
+  a: add
+  n: main already had two models; now six original adult Start Deutsch 1 models, unique c/d/e/f ids, independent grading/drafts/history, no copied official questions
+- f: src/features/goethe/{GoetheA1,Documents,copy}.tsx/ts, src/lib/goetheA1.ts
+  a: fix
+  n: practice has all four sections from the start, direct question/card navigation, no expiry/clock interval, one confirmed finish; legacy oral practice drafts reopen; timed hearing track remains automatic while navigating answers; TR/DE/EN copy
+- f: public/images/goethe-a1/test-*.webp, docs/{GOETHE_A1.md,goethe-a1-image-prompts.json}
+  a: add
+  n: only 20 necessary paired reading adverts (40 ads), built-in imagegen → WebP q88 (~1.6 MB), exact German alternatives + zoom; speaking uses native object cards
+vfy:
+- c: npm test / npm run lint / npm run build (separately); git checkout vite.config.d.ts after build
+  r: pass (395 tests)
+- c: Chromium 390px/1440px, models 3–6, all 20 new advert pairs/zoom, arbitrary section and question navigation, draft reload/results, TR/DE/EN
+  r: pass; speech mocked, physical microphone/live Azure not tested
+
+## 2026-10-04 — Konuşmacı kulağı v2 (accents, phone, real voices, AI accent)
+
+chg:
+- f: src/content/speaking/earLines.ts, src/lib/{earTrainer,phoneAudio}.ts (+test), src/features/speaking/SpeakerEar.tsx
+  a: add
+  n: 36 Austrian/dialect/phone/daily lines (du/ihr, no Sie; dialect lines with standard German + Austrian word glossary, Austrian voices only); tasks meaning/detail/accent; on-device phone-line filter (300–3400 Hz, 8 kHz WAV); weaker accent weighted, speed band from accuracy; attempts store accent + earTask
+- f: src/lib/db.ts (Dexie v6 `voices`), src/features/speaking/VoiceStation.tsx, src/pages/Speaking.tsx
+  a: db
+  n: recording station — colleague name, accent, mandatory consent; device-only; recorded lines come first and play the real voice first
+- f: api/lab-tts.ts, api/lab-auth.ts, src/lib/labAi.ts
+  a: add
+  n: experimental Gemini TTS regional style (Salzburg/Wien/Tirol) as 2nd listening; GEMINI_TTS_MODEL env (hidden when unset); PCM → WAV; shared daily cap ×2
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass
+- c: Chromium setup → detail task with phone filter → reveal; station record/save (fake mic)
+  r: pass (no page errors)
+- c: live Gemini TTS / Austrian accent quality
+  r: skip — to verify after GEMINI_TTS_MODEL is set
+
+## 2026-10-03 — Fix: serverless functions crashed on Vercel
+
+chg:
+- f: api/*.ts, src/content/speaking/{liveScenarios,practiceCopy}.ts, src/test/api-esm-imports.test.ts
+  a: fix
+  n: package "type": "module" → Vercel loads api/*.ts as native ESM; extensionless `./_lab` imports crashed /api/tts, /api/lab-* with ERR_MODULE_NOT_FOUND (500). Relative runtime imports now end in .js; guard test walks the api import graph (no extensionless paths, no @/ aliases)
+vfy:
+- c: esbuild per-file ESM transpile + node import of every api function (before: 5 FAIL, after: all ok)
+  r: pass
+- c: npm test / npm run lint / npm run build
+  r: pass (361)
+
+## 2026-10-03 — Yolda Almanca (/unterwegs)
+
+chg:
+- f: src/lib/{speechPlayer,listening}.ts (+test), src/features/goethe/audio.ts, api/tts.ts
+  a: add
+  n: shared abortable speech player (Azure by voice, device fallback by lang); Goethe audio delegates to it; /api/tts accepts tr-TR voices (tr-TR-EmelNeural to verify)
+- f: src/pages/Listen.tsx, src/App.tsx, src/lib/pageMeta.ts, src/pages/More.tsx, src/i18n/*
+  a: add
+  n: hands-free module playlist (vocab + dialogues, DE→TR or TR→recall→DE, slow/normal, loop), Media Session lock-screen controls, pauses music; noindex
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (360)
+- c: Chromium 402px /unterwegs with device-voice fallback
+  r: pass
+- c: iPhone background/lock screen
+  r: skip — to verify
+
+## 2026-10-03 — Artikel-Trainer (/artikel)
+
+chg:
+- f: src/lib/articles.ts (+test), src/lib/db.ts
+  a: add
+  n: lesson nouns with article (plural-only die-words dropped); hints shown only when they match the answer (suffix, compound, season, weather); Leitner 5 boxes in kv `articles:<profileId>` (local + backup `articlesByProfile`, not cloud)
+- f: src/pages/Articles.tsx, src/App.tsx, src/lib/pageMeta.ts, src/pages/{More,Grammar,Mistakes}.tsx, src/i18n/*
+  a: add
+  n: /artikel noindex route; der/die/das round, misses retried once and saved to Hata Defteri (source article)
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (354)
+- c: Chromium 402px /artikel round → /mistakes
+  r: pass (no page errors)
+
+## 2026-10-03 — Original Goethe A1 exam simulation
+
+chg:
+- f: src/content/goetheA1.ts, src/lib/goetheA1.ts, src/features/goethe/
+  a: add
+  n: adult Start Deutsch 1 original full model; 15 listening + 15 reading, five form fields, 30-word letter, introduction + two question/answer + two picture-request rounds; timed 65-minute written/15-minute oral and untimed practice; automatic 20-minute 2/1/2 listening track; answer sheet, submission locks, wall-clock deadlines, validated draft restore; exact raw-point conversion and labelled writing/speaking self-assessment
+- f: public/images/goethe-a1/, docs/GOETHE_A1.md, docs/goethe-a1-image-prompts.json
+  a: add
+  n: five generated paired adverts (ten individual ads, ~500 KB WebP), exact German alt text, mobile stacked cards and zoom; native email/notices/form/picture cards; official 2024 model/2025 rules linked; original independent material and synthetic audio clearly labelled
+- f: src/pages/Exam.tsx, src/types/progress.ts, src/store/useStore.ts
+  a: edit
+  n: small entry card and lazy query-mode wrapper; existing classic exam kept; existing profile progress stores draft/last ten estimates and uses its normal backup/reset/delete lifecycle; stale-profile save guard; estimates do not grant curriculum quiz XP/badges; optional recordings remain in the open session and reuse useTimedRecording
+- f: src/test/goethe-a1.test.ts, src/test/goethe-a1-ui.test.tsx, src/test/goethe-audio.test.ts
+  a: add
+  n: 29 tests: real task/replay counts, assets/languages, score/rounding/pass boundaries, expiry/restore, answer revision and locks, sound gating, profile isolation, complete result/history, proxy fallback/cache/URL cleanup/abort/interrupted audio
+- f: public/sitemap.xml, public/robots.txt
+  a: verify
+  n: reused existing /exam route; no new route or noindex entry; no edits needed
+vfy:
+- c: npm test
+  r: pass (330 tests, 62 files)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass (existing large-chunk warning)
+- c: git checkout vite.config.d.ts
+  r: pass
+- c: real Chromium mobile 390px / desktop 1440px
+  r: pass (TR/DE/EN, full practice flow, advert loading, zoom/Escape, no horizontal overflow/page errors; audio mocked)
+- c: generated advertisement text/number inspection and WebP conversion
+  r: pass
+
+## 2026-10-03 — Metadata compatibility with lazy UI languages
+
+chg:
+- f: src/lib/pageMeta.ts, src/test/page-meta.test.ts
+  a: fix
+  n: OG locale and its two alternates follow the UI language; remove stale/duplicate alternates; metadata tests await language events and query initialization, compatible with PR #66 lazy dictionaries
+vfy:
+- c: npm test / npm run lint / npm run build (separate commands)
+  r: pass (302 tests)
+- c: page-meta tests with PR #66 i18n/index, dictionaries and setup overlaid in an isolated checkout
+  r: pass (33 tests; reproduced two failures before fix)
+- c: sitemap / robots / git diff --check / git checkout vite.config.d.ts
+  r: pass (no route changes)
+
+## 2026-10-03 — Goethe A1: second mock test + Hata Defteri link
+
+chg:
+- f: src/content/{goetheA1,goetheA1Test02,goetheTests}.ts, src/lib/goetheA1.ts
+  a: add
+  n: GoetheTest objects; original mock test 2; attempt/history testId (old drafts → test 1); per-test grading/replay/validation
+- f: src/features/goethe/{GoetheA1,Documents,copy}.tsx/ts
+  a: edit
+  n: test picker + best score; wrong Hören/Lesen answers saved as Hata Defteri mc items (audioText / document kept); text-only advert cards; replay count label
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (345)
+- c: Chromium 402px Goethe test 2 practice
+  r: pass (no page errors)
+
+## 2026-10-03 — Route metadata in TR/DE/EN
+
+chg:
+- f: src/lib/pageMeta.ts, src/App.tsx, src/test/page-meta.test.ts
+  a: add
+  n: all 21 documented routes have unique titles and descriptions in TR/DE/EN; single hook follows route and existing UI language; OG/Twitter/html lang updated; six personal/settings routes noindex, cleared on exit; 32 metadata tests
+- f: index.html, vite.config.ts
+  a: edit
+  n: static Turkish head, OG locale alternates de_DE/en_GB, canonical unchanged; single PWA description in three languages, lang tr and dir ltr
+- f: public/sitemap.xml, public/robots.txt
+  a: verify
+  n: eight existing routes, no noindex routes; correct sitemap URL and crawl allowance; no edits needed
+- f: .ai/CONTINUATION.md, .ai/MAP.md
+  a: docs
+  n: completed meta task, preserved unfinished i18n work and client-only SEO limitation
+vfy:
+- c: npm test
+  r: pass (301 tests, 59 files)
+- c: npm run lint
+  r: pass
+- c: npm run build
+  r: pass (existing chunk-size warning)
+- c: git checkout vite.config.d.ts
+  r: pass
+
+
+## 2026-10-03 — New C1, real-life speaking and word image pack
+
+chg:
+- f: public/images/generated-2026-10/
+  a: add
+  n: 33 generated scenes × hero/card/thumb WebP (99 files, 6.03 MB); 14 verified C1 topics, 8 exact real-life scenario IDs, 11 missing large abstract-word scenes; user-approved face references and 2 synthetic elderly scenes; manifest with DE/TR/EN alt, sizes and hashes, prompt set and preview. Asset delivery only, not wired into UI.
+vfy:
+- c: WebP decoding, dimensions, file sizes, SHA-256 and visual crop inspection
+  r: pass
+- c: npm test / npm run lint / npm run build
+  r: skip (static assets and docs only; source checkout and dependencies not materialized)
+- c: robots.txt / sitemap.xml inspection
+  r: pass (no route changes; no new sitemap entries)
+
+
+Log **only** meaningful changes: architecture · db · auth/security · deploy · SEO/sitemap · major feature · major refactor · AI protocol. Skip tiny fixes.
+
+```md
+## YYYY-MM-DD — short title
+chg:
+- f: path
+  a: edit
+  n: short note
+vfy:
+- c: command
+  r: pass|fail|skip
+```
+
+## 2026-10-03 — Hata Defteri (mistake notebook)
+
+chg:
+- f: src/lib/mistakes.ts (+test), src/lib/db.ts
+  a: add
+  n: kv `mistakes:<profileId>` (local + backup export `mistakesByProfile`, not cloud); wrong → due next local midnight; correct → +3 days; 2 correct in a row → resolved; wrong in review → back to +1 day; dedupe by content hash; cap 400
+- f: src/features/mistakes/{mistakeSource,useMistakes}.tsx, src/features/exercise/ExerciseItem.tsx, src/pages/{LessonPage,ModuleDetail,Exam,SongStudy}.tsx
+  a: add
+  n: MistakeSourceProvider tags exercises (lesson/quiz/exam/song); Shell records on wrong submit; notebook session renders without provider (no re-record); FixItem kind for AI corrections (writing/chat later)
+- f: src/pages/Mistakes.tsx, src/App.tsx, src/lib/pageMeta.ts, src/pages/{Review,Dashboard,More}.tsx, src/features/native/NativeHome.tsx, src/i18n/*
+  a: add
+  n: /mistakes (noindex) list + due session + summary; banners on Review/classic home, More item, Cam home 4th task when due
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (309)
+- c: Chromium 402px seeded store → /mistakes list, session (fill, mc, fix) → done
+  r: pass (no page errors)
+
+## 2026-10-03 — Smaller entry bundle
+
+chg:
+- f: src/lib/supabase.ts, src/lib/sync.ts
+  a: edit
+  n: getSupabase() async, @supabase/supabase-js dynamic import (only when cloud sync runs)
+- f: src/i18n/index.ts, src/main.tsx, src/test/setup.ts, src/pages/Settings.tsx
+  a: edit
+  n: de/en dictionaries lazy (loadLang); main awaits initLang before render (no Turkish flash); storage-event loads dict first; LANG_NAMES for the switch; tests preload de/en
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269); entry 729 → 436 KB, no >500 KB warning
+- c: Chromium /curriculum tr, ?lang=de, Settings → English live
+  r: pass (no page errors)
+
+## 2026-10-03 — Desktop Cam right panel
+
+chg:
+- f: src/features/native/CamRightPanel.tsx, src/components/Layout.tsx
+  a: add
+  n: xl+ Cam right panel reuses ActivityRings, ProgressTrail, WeekSpeakCard, WordImageCard; hides what the current page already shows (/ rings+word, /sprechen week chart); children shrink-0 so cards never squash; classic RightPanel untouched
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269)
+- c: Chromium 1440×900 /, /music, /sprechen
+  r: pass (no page errors)
+
+## 2026-10-03 — Remaining portraits wired
+
+chg:
+- f: src/lib/scenes.ts, src/pages/{Profile,More,Exam,Vocabulary}.tsx, src/features/speaking/{SessionPlayer,WorkReplay}.tsx
+  a: edit
+  n: Cam only banners — Profile (kaffee-balkon), More (hund-see), Exam landing (gulben-laptop-terrasse), empty Wortschatz (schreibtisch-katze), Lab session done (seepromenade), Bugün takıldım (terrasse-pasta); PORTRAIT_BANNER_FOCUS keeps each subject in a wide crop; Profile settings aria translated
+vfy:
+- c: npm test / npm run lint / npm run build
+  r: pass (269)
+- c: Chromium 402px /profile /more /exam /vocabulary
+  r: pass (no page errors)
+
+## 2026-10-03 — UI language phase 3c
+
+chg:
+- f: src/pages/{C1Curriculum,C1ModulePage,C1LessonPage,C1Reference,C1TestPage,Dashboard,Music}.tsx, src/components/{ProfileEditor,WordActionMenu,Celebration,ErrorBoundary}.tsx, src/features/lesson/blocks.tsx, src/i18n/*
   a: edit
   n: remaining UI chrome in tr/de/en (c1.*, dash.*, pe.*, color.*, wam.*, blk.*, err.*); missing-TR copy unchanged in tr; C1 markdown content stays Turkish
 - f: src/components/Layout.tsx, src/pages/C1Curriculum.tsx
