@@ -35,6 +35,7 @@ import { dialogueSpeakerGender, textGender } from '@/content/speakerGenders';
 import { dialogueVoices, type SpeakerGender } from '@/lib/azureSpeech';
 import { getLang, translate, type MessageKey } from '@/i18n';
 import { WritingTask } from './WritingTask';
+import { ReadingQuestions } from './ReadingQuestions';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 /** Başlık başındaki dekoratif emoji (🟦, 🟩 …) yerine tasarımın renk çubuğu kullanılır. */
@@ -42,14 +43,17 @@ function stripLeadingEmoji(s: string): string {
   return s.replace(/^(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|[\u{1F7E0}-\u{1F7EB}\u2B1B\u2B1C\uFE0F\u200D])+\s*/u, '');
 }
 
-function TranslationText({ children }: { children: string }) {
-  const show = useStore((s) => s.settings.showTranslation);
+function TranslationText({ children, onReveal, alwaysAsk = false }: { children: string; onReveal?: () => void; alwaysAsk?: boolean }) {
+  const show = useStore((s) => s.settings.showTranslation) && !alwaysAsk;
   const [reveal, setReveal] = useState(false);
   if (show) return <span className="text-sm text-muted">{children}</span>;
   return (
     <button
       type="button"
-      onClick={() => setReveal((r) => !r)}
+      onClick={() => {
+        if (!reveal) onReveal?.();
+        setReveal((r) => !r);
+      }}
       className="text-left text-sm text-muted underline decoration-dotted underline-offset-4"
     >
       {reveal ? children : tt('blk.showTr')}
@@ -306,6 +310,8 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
 }
 
 export function ReadingBlockView({ block, source }: { block: ReadingBlock; source?: string }) {
+  // Okuma anlamayı ölçer: çeviri her zaman dokunarak açılır (genel "çeviriyi göster" ayarından bağımsız).
+  const [trSeen, setTrSeen] = useState(false);
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold">
@@ -316,7 +322,7 @@ export function ReadingBlockView({ block, source }: { block: ReadingBlock; sourc
           <SpeakButton text={block.textDe} size={16} />
           <p className="font-medium leading-relaxed"><TappableText text={block.textDe} source={source} /></p>
         </div>
-        {block.textTr && <TranslationText>{block.textTr}</TranslationText>}
+        {block.textTr && <TranslationText alwaysAsk onReveal={() => setTrSeen(true)}>{block.textTr}</TranslationText>}
         {block.textDe.length <= 180 && (
           <PronunciationPractice
             text={block.textDe}
@@ -326,14 +332,7 @@ export function ReadingBlockView({ block, source }: { block: ReadingBlock; sourc
           />
         )}
       </Card>
-      <div className="space-y-2">
-        {block.questions.map((q, i) => (
-          <details key={i} className="rounded-xl border border-border bg-surface p-3">
-            <summary className="cursor-pointer font-medium">{q.q}</summary>
-            <p className="mt-2 text-sm text-teal">{q.a}</p>
-          </details>
-        ))}
-      </div>
+      <ReadingQuestions textDe={block.textDe} questions={block.questions} translationSeen={Boolean(block.textTr) && trSeen} />
     </section>
   );
 }
