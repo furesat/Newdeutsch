@@ -155,7 +155,8 @@ export function authErrorCode(e: unknown): AuthError {
   return 'unknown';
 }
 
-const redirectTo = () => (typeof window !== 'undefined' ? window.location.origin : undefined);
+// The app lives at /app (allow it in Supabase → Auth → URL configuration; unknown URLs fall back to the Site URL, where App opens /app after an auth return).
+const redirectTo = () => (typeof window !== 'undefined' ? `${window.location.origin}/app` : undefined);
 
 async function client() {
   const sb = await getSupabase();

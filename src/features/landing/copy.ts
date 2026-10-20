@@ -7,6 +7,7 @@ const tr = {
   nav: 'Sayfa bölümleri',
   langLabel: 'Dil',
   signIn: 'Giriş',
+  openApp: 'Uygulamayı aç',
   heroKicker: 'Türkçe konuşanlar için Almanca',
   heroTitle: 'Almanca, tam da hayatının ortasında.',
   heroText:
@@ -101,6 +102,7 @@ const de: LandingCopy = {
   nav: 'Seitenabschnitte',
   langLabel: 'Sprache',
   signIn: 'Anmelden',
+  openApp: 'App öffnen',
   heroKicker: 'Deutsch für Türkischsprachige',
   heroTitle: 'Deutsch, mitten in deinem Leben.',
   heroText:
@@ -192,6 +194,7 @@ const en: LandingCopy = {
   nav: 'Page sections',
   langLabel: 'Language',
   signIn: 'Sign in',
+  openApp: 'Open the app',
   heroKicker: 'German for Turkish speakers',
   heroTitle: 'German, right in the middle of your life.',
   heroText:

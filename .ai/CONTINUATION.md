@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "Galgenmännchen (Adam Asmaca) playable: chalkboard look, 10-word games, German hints from course data, article round"
+last: "App home moved to /app, / always landing; sound board removed from hub"
 chg:
 - f: src/features/games/**, src/pages/{Games,GamePlay}.tsx, src/App.tsx, src/lib/pageMeta.ts, src/components/Layout.tsx, src/pages/More.tsx, src/i18n/*, src/index.css
   a: add
@@ -11,6 +11,8 @@ vfy:
 - c: "Chromium 390 tr / 1440 de / 390 en"
   r: pass
 next:
+- "Then: richer sound engine (reverb, instruments) + every game's sound set; integrate codex/sprachdetektiv game; then Wortsuche"
+- "Owner: add https://www.deutschda.org/app to Supabase Auth redirect URLs"
 - "On 'devam': next game in order — Wortsuche (timed/untimed) → Kreuzworträtsel (TR/DE clues) → Millionär (A1→C1, jokers, level rewards) → Sprachstadt (city, characters answer in German, speaking/listening) → Wortjäger (falling words, lives, speed, A1–B2)"
 - "Per game: use the ready sound set in src/features/games/sounds/<id>.ts (already built) (tone/noise/bus, respect mute) + mute button; src/features/games/<id>/{logic.ts,<Name>.tsx}, add to GAMES map in src/pages/GamePlay.tsx, set status 'ready' in catalog.ts, copy keys tr/de/en in copy.ts, tests"
 - "PAUSED by owner — do not start until asked: IT-Techniker Akademie Modul 7 IT-Deutsch (scope in docs/IT_ACADEMY.md)"

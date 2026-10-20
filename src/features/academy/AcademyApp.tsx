@@ -42,7 +42,7 @@ export default function AcademyApp() {
   }, [access?.member, attempt]);
 
   if (!access) return <Loading />;
-  if (!access.member || auth.status !== 'signedIn' || !auth.userId) return <Navigate to="/" replace />;
+  if (!access.member || auth.status !== 'signedIn' || !auth.userId) return <Navigate to="/app" replace />;
   if (!catalog) return <Loading />;
   if (typeof catalog === 'string')
     return (

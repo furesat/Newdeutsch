@@ -42,7 +42,7 @@ export default defineConfig({
         orientation: 'portrait',
         lang: 'tr',
         dir: 'ltr',
-        start_url: '/',
+        start_url: '/app',
         scope: '/',
         categories: ['education', 'language'],
         icons: [

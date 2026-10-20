@@ -34,7 +34,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button onClick={() => void hardReload()}>{tt('err.reload')}</Button>
-            <Button variant="secondary" onClick={() => window.location.assign('/')}>{tt('err.home')}</Button>
+            <Button variant="secondary" onClick={() => window.location.assign('/app')}>{tt('err.home')}</Button>
           </div>
           {this.state.message && (
             <details className="max-w-sm text-xs text-muted">

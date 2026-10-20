@@ -27,7 +27,7 @@ function GuestLocked() {
         <Button full onClick={leaveGuest}>
           {t('auth.guestUpgrade')}
         </Button>
-        <Link to="/" className="btn-ghost btn-md w-full">
+        <Link to="/app" className="btn-ghost btn-md w-full">
           {t('auth.lockedHome')}
         </Link>
       </Card>

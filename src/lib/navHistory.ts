@@ -27,7 +27,7 @@ export function useGoBack(): (to?: string) => void {
       const idx = currentIdx();
       const prev = idx > 0 ? entries.get(idx - 1) : undefined;
       if (idx > 0 && (to === undefined || prev === to)) navigate(-1);
-      else navigate(to ?? '/');
+      else navigate(to ?? '/app');
     },
     [navigate],
   );

@@ -85,7 +85,7 @@ export default function Review() {
                 : t('review.noneDone')
             }
             action={
-              <Link to={totalCards === 0 ? '/curriculum' : '/'} className="btn-primary btn-md">
+              <Link to={totalCards === 0 ? '/curriculum' : '/app'} className="btn-primary btn-md">
                 {totalCards === 0 ? t('review.startLessons') : t('review.home')}
               </Link>
             }
@@ -106,7 +106,7 @@ export default function Review() {
             <p className="mt-1 text-muted">{t('review.summary', { n: reviewed, x: reviewed * 2 })}</p>
           </div>
           {reviewed > 0 && <ScoreGauge value={recalled / reviewed} caption={t('review.recalled', { a: recalled, b: reviewed })} />}
-          <Link to="/" className="btn-primary btn-lg inline-flex">{t('review.home')}</Link>
+          <Link to="/app" className="btn-primary btn-lg inline-flex">{t('review.home')}</Link>
         </motion.div>
       </div>
     );
