@@ -13,6 +13,7 @@ Each row is one PR.
 | 2026-10-20 | m01-l1 load | 31 words in a 9-minute first lesson; the „A1 sınav kelimeleri“ block mixed address words with greetings | die Anrede / der Herr / die Dame moved to m01-l2 (titles, Herr/Frau + surname); block renamed „Dilekler & nezaket kalıpları“. Card ids are per module, so saved cards are unaffected |
 | 2026-10-20 | m01-l2 | heißen conjugation, du/Sie, „Schön, dich kennenzulernen“, exercise keys checked | none |
 | 2026-10-20 | m01-l3 + module test | Natural correct answers rejected: two sentences / „und wohne“ for „Türkiye’denim, Viyana’da oturuyorum“, „etwas Deutsch“, formal „Wo wohnen Sie?“ | alts added, guarded by src/test/m01-accepted-answers.test.ts |
+| 2026-10-20 | m02 | Module test „24 yaşındayım“ missed „vierundzwanzig Jahre alt“ (accepted in the lesson); gender-neutral „İçerik üreticisiyim“ accepted only the feminine form; „in einer Firma“ rejected | alts added, guarded by src/test/m02-accepted-answers.test.ts |
 
 ## Still for a human teacher
 
