@@ -17,6 +17,13 @@ describe('localized page metadata', () => {
   });
   afterEach(() => cleanup());
 
+  it('gives the detective game localized metadata within the existing game route', () => {
+    for (const lang of UI_LANGS) {
+      expect(getPageMeta('/spiele/sprachdetektiv', lang)).toMatchObject({ title: 'Sprachdetektiv | Deutsch da!', noindex: true });
+      expect(getPageMeta('/spiele/sprachdetektiv/', lang).description).toBeTruthy();
+    }
+  });
+
   it('covers exactly the documented and implemented routes', () => {
     const agents = readFileSync('AGENTS.md', 'utf8');
     const routeLine = agents.split('\n').find((line) => line.startsWith('- **Routes:**'))!;
