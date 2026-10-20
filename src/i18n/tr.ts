@@ -273,6 +273,7 @@ export const tr = {
   "ex.slow": "Yavaş",
   "ex.hint": "İpucu:",
   "ex.showHint": "İpucu göster",
+  "a11y.progress": "İlerleme",
   "ev.skill": "Beceri:",
   "ev.status.not-assessed": "Henüz ölçülmedi",
   "ev.status.practising": "Pratik ediliyor",

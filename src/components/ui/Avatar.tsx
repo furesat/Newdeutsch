@@ -2,6 +2,16 @@ import type { Profile } from '@/types/progress';
 import { getAccent } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
+/** Initials colour with the higher contrast on the accent (white vs. dark text). Initials are bold
+ *  and large (WCAG large text, ≥ 3:1). */
+export function textOn(hex: string): string {
+  const h = hex.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const dark = 0.0102; // luminance of #1A1A2E
+  return 1.05 / (lum + 0.05) >= (lum + 0.05) / (dark + 0.05) ? '#FFFFFF' : '#1A1A2E';
+}
+
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return '?';
@@ -24,11 +34,11 @@ export function Avatar({
   return (
     <div
       className={cn(
-        'grid shrink-0 place-items-center overflow-hidden rounded-full font-extrabold text-white',
+        'grid shrink-0 place-items-center overflow-hidden rounded-full font-extrabold',
         ring && 'ring-2 ring-primary ring-offset-2 ring-offset-bg',
         className,
       )}
-      style={{ width: size, height: size, backgroundColor: accent.hex, fontSize: size * 0.4 }}
+      style={{ width: size, height: size, backgroundColor: accent.hex, color: textOn(accent.hex), fontSize: size * 0.4 }}
       aria-hidden
     >
       {profile.avatarDataUrl ? (

@@ -31,8 +31,8 @@ Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
 | 17 | P0-03 | AI quota: per-user, shared store (migration file + code), memory fallback | PR; needs owner (apply 0005, decide LAB_ACCESS_CODE / sign-in for AI, provider budget alerts) |
 | 18 | P0-02 | Sync: no silent fallback to the open device tables for accounts; lock-down migration file | PR; needs owner (live audit + apply 0004) |
 | 19 | P1-08 | Privacy page (Datenschutz) draft TR/DE/EN + self-service cloud backup deletion | PR #228; needs lawyer review (legal bases, retention, server region), owner: account deletion process |
-| 20 | P0-04 | Rights manifest for songs/images; owner decision switch for song audio | PR; needs owner (licences or VITE_SONGS_AUDIO=off + remove files, face consents) |
-| 21 | P2-04 | Accessibility pass (keyboard, labels, reduced motion, automated scan) | open |
+| 20 | P0-04 | Rights manifest for songs/images; owner decision switch for song audio | PR; needs owner (licences or VITE_SONGS_AUDIO=off + remove files, face consents) — PR #229 |
+| 21 | P2-04 | Accessibility pass: axe scan 32 → 0 serious on 19 routes × 2 widths; manual screen-reader/keyboard checks still NOT RUN | PR |
 | 22 | §7.1 | CI workflow (lint, test, vocabulary, build); owner: make it a required check on main | PR #225 |
 | 23 | P2-05 | Local learning metrics (privacy-first), product vs learning metrics separate | open |
 | 24 | P2-01 | Reading/listening variety per module | open, needs expert |

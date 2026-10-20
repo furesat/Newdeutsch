@@ -267,6 +267,7 @@ export const en: Record<MessageKey, string> = {
   "ex.slow": "Slow",
   "ex.hint": "Hint:",
   "ex.showHint": "Show hint",
+  "a11y.progress": "Progress",
   "ev.skill": "Skill:",
   "ev.status.not-assessed": "Not measured yet",
   "ev.status.practising": "Practising",
