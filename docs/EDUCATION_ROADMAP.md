@@ -22,8 +22,8 @@ Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
 | 09 | P1-07 | Exam score truthfulness: objective vs self-assessed parts, no "official" wording | PR #217 |
 | 10 | §3.4 / P1-03 | B2 choice: honest notice (no B2 course yet); C1 depth note; landing FAQ | PR #218 |
 | 11 | P1-01 | Objective graph: stable objective ids from module/lesson can-do; every item linked (item-level grammar tags: needs expert) | PR #219 |
-| 12 | P1-03 | Optional adaptive placement check (separate item bank, per-skill estimate, skippable); 15 items, needs expert calibration | PR |
-| 13 | P1-05 | Explainable "next activity" recommendation with reason + snooze | open |
+| 12 | P1-03 | Optional adaptive placement check (separate item bank, per-skill estimate, skippable); 15 items, needs expert calibration | PR #220 |
+| 13 | P1-05 | Explainable "next activity" recommendation with reason + snooze (rules need pedagogy review on 8–12 scenarios) | PR |
 | 14 | P2-02 | Mistakes: delayed re-check with a different item for the same objective; review with typed recall option | open |
 | 15 | P2-03 | Games → evidence (recognition / article / recall), score never = mastery | open |
 | 16 | P1-06 | Gold-standard lessons: A1 m01-l1, A2 a2-m01, B1 b1-m02 | open, needs expert |
