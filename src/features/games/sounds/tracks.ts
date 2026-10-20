@@ -1,7 +1,7 @@
 // Background music per game (original loops, synthesized). Each bar is scheduled relative to "now".
 import { hz } from '../sound';
 import type { Track } from '../music';
-import { brass, clap, epiano, hat, kick, pad, pluck, snare, tom, vibes } from './instruments';
+import { brass, clap, epiano, hat, kick, marimba, pad, pluck, snare, tom, vibes } from './instruments';
 
 const o = (dest: AudioNode, at: number, gain?: number, pan = 0) => ({ dest, at, gain, pan });
 
@@ -81,5 +81,18 @@ export const NOIR_JAZZ: Track = {
     }
     NOIR_CHORDS[bar].forEach((n) => vibes(hz(n + 12), { ...o(d, b * 0.02, 0.05, 0.25), space: 0.6 }));
     if (bar === 3) vibes(hz(NOIR_CHORDS[bar][3] + 24), { ...o(d, b * 2.5, 0.05, 0.5), space: 0.7 });
+  },
+};
+
+// Wortsuche: underwater calm — slow pad, marimba arpeggio, bubbles.
+const OCEAN_CHORDS = [[-9, -5, 0, 3], [-12, -7, -3, 2], [-14, -10, -5, 0], [-11, -7, -2, 3]];
+export const OCEAN: Track = {
+  bpm: 76,
+  volume: 0.3,
+  bar: (d, i, b) => {
+    const ch = OCEAN_CHORDS[i % 4];
+    pad(ch, { dest: d, at: 0, gain: 0.025 }, b * 4.2);
+    [0, 1, 2, 3, 2, 1, 2, 3].forEach((k, s) => marimba(hz(ch[k] + 12), { ...o(d, (s * b) / 2, s % 4 === 0 ? 0.13 : 0.08, s % 2 ? 0.4 : -0.4), space: 0.5 }));
+    if (i % 2) vibes(hz(ch[3] + 24), { ...o(d, b * 3.2, 0.04, 0.6), space: 0.8 });
   },
 };
