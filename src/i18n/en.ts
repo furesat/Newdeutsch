@@ -473,6 +473,7 @@ export const en: Record<MessageKey, string> = {
   "set.cloudOff": "Cloud backup off",
   "set.cloudNone": "Supabase is not configured; data stays on this device only.",
   "set.cloudFail": "Last sync failed (you may be offline).",
+  "set.cloudUnavailable": "Account backup is not set up yet; your data stays safely on this device.",
   "set.cloudActive": "Cloud backup active. Each profile is stored separately; progress of {p} is written to that profile only.",
   "set.activeProfile": "active profile",
   "set.synced": "Backed up to the cloud ✓",

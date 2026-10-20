@@ -1,4 +1,6 @@
-// Cloud sync (Supabase) WITHOUT auth for now: a random device id scopes rows.
+// Cloud sync (Supabase). Signed-in accounts use only user_profile_state (RLS auth.uid());
+// the legacy device tables below are for the old device-only mode and are never used for accounts.
+// Legacy device mode: a random device id scopes rows.
 // Dexie stays the offline source of truth; Supabase is a best-effort cloud
 // backup/mirror. Profile learning state is stored in one row per stable profile
 // id so switching profiles cannot overwrite another profile's progress/cards.
@@ -189,7 +191,15 @@ async function pullLegacyRemote(): Promise<RemoteState | null> {
   return { data: data.data as BackupBundle, updatedAt: new Date(data.updated_at).getTime() };
 }
 
+/** Girişli kullanıcı: eski cihaz tabloları (açık RLS, audit P0-02) ne okunur ne yazılır. */
+const signedIn = () => {
+  const auth = getAuthState();
+  return auth.status === 'signedIn' && !!auth.userId;
+};
+
 export async function pullRemote(): Promise<RemoteState | null> {
+  // Hesap verisi AccountProfileGate + user_profile_state üzerinden gelir.
+  if (signedIn()) return null;
   const profileRemote = await pullProfileRemote();
   if (profileRemote) return profileRemote;
   return pullLegacyRemote();
@@ -199,7 +209,8 @@ export async function pushRemote(): Promise<boolean> {
   const sb = await getSupabase();
   if (!sb) return false;
   const nowStr = new Date().toISOString();
-  // Girişli kullanıcı: profil hesabına kaydedilir (user_profile_state). Tablo henüz yoksa eski cihaz yedeğine düşer.
+  // Girişli kullanıcı: yalnızca kendi hesap tablosu (user_profile_state, RLS auth.uid()).
+  // Tablo yoksa veri cihazda kalır; herkese açık eski cihaz tablolarına ASLA düşülmez (audit P0-02).
   const auth = getAuthState();
   if (auth.status === 'signedIn' && auth.userId) {
     const res = await pushActiveAccountProfile(auth.userId, nowStr);
@@ -207,7 +218,8 @@ export async function pushRemote(): Promise<boolean> {
       await setLocalUpdatedAt(new Date(nowStr).getTime());
       return true;
     }
-    if (res === 'error') return false;
+    if (res === 'missing') accountCloudMissing = true;
+    return false;
   }
   const bundle = await exportData();
   const rows = profileCloudRowsFromBundle(bundle, getDeviceId(), nowStr)
@@ -232,7 +244,9 @@ export async function pushRemote(): Promise<boolean> {
 }
 
 // ── Status broadcasting (for the Settings UI indicator) ───────────────
-export type SyncStatus = 'disabled' | 'idle' | 'syncing' | 'error';
+/** unavailable = girişli ama hesap yedeği (user_profile_state) kurulmamış; veri cihazda. */
+export type SyncStatus = 'disabled' | 'idle' | 'syncing' | 'error' | 'unavailable';
+let accountCloudMissing = false;
 let status: SyncStatus = supabaseEnabled ? 'idle' : 'disabled';
 const listeners = new Set<(s: SyncStatus) => void>();
 let lastSyncedAt = 0;
@@ -285,6 +299,7 @@ export async function syncNow(): Promise<boolean> {
   }
   inFlight = true;
   setStatus('syncing');
+  accountCloudMissing = false;
   let ok = false;
   try {
     ok = await pushRemote();
@@ -293,7 +308,7 @@ export async function syncNow(): Promise<boolean> {
   }
   inFlight = false;
   if (ok) setLastSyncedAt(Date.now());
-  setStatus(ok ? 'idle' : 'error');
+  setStatus(ok ? 'idle' : accountCloudMissing ? 'unavailable' : 'error');
   // If changes arrived while we were pushing, flush them now (no timer churn).
   if (hasPending) {
     hasPending = false;

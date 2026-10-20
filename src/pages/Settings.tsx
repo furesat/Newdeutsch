@@ -351,6 +351,8 @@ export default function Settings() {
                   ? 'Senkronize ediliyor…'
                   : syncStatus === 'error'
                     ? t('set.cloudFail')
+                    : syncStatus === 'unavailable'
+                      ? t('set.cloudUnavailable')
                     : t('set.cloudActive', { p: activeProfile?.name ?? t('set.activeProfile') })}
             </p>
           </div>

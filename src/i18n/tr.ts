@@ -479,6 +479,7 @@ export const tr = {
   "set.cloudOff": "Bulut yedekleme kapalı",
   "set.cloudNone": "Supabase yapılandırılmamış; veriler yalnızca bu cihazda saklanıyor.",
   "set.cloudFail": "Son senkronizasyon başarısız (çevrimdışı olabilirsin).",
+  "set.cloudUnavailable": "Hesap yedeği henüz kurulmadı; verilerin bu cihazda güvende kalıyor.",
   "set.cloudActive": "Bulut yedekleme aktif. Her profil ayrı saklanır; {p} profilindeki ilerleme sadece bu profile yazılır.",
   "set.activeProfile": "aktif profil",
   "set.synced": "Buluta yedeklendi ✓",

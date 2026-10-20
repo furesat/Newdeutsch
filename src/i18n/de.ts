@@ -473,6 +473,7 @@ export const de: Record<MessageKey, string> = {
   "set.cloudOff": "Cloud-Sicherung aus",
   "set.cloudNone": "Supabase ist nicht eingerichtet; Daten bleiben nur auf diesem Gerät.",
   "set.cloudFail": "Letzte Synchronisierung fehlgeschlagen (vielleicht offline).",
+  "set.cloudUnavailable": "Die Konto-Sicherung ist noch nicht eingerichtet; deine Daten bleiben sicher auf diesem Gerät.",
   "set.cloudActive": "Cloud-Sicherung aktiv. Jedes Profil wird getrennt gespeichert; Fortschritt von {p} geht nur in dieses Profil.",
   "set.activeProfile": "aktives Profil",
   "set.synced": "In der Cloud gesichert ✓",
