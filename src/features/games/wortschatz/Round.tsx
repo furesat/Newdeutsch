@@ -1,5 +1,6 @@
 // One Wortschatz session: the 90-second round, the daily Tagesschatz or the weekly Prüfer exam.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { recordGameAnswer } from '../learningEvents';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Flame, Timer } from 'lucide-react';
 import { speak } from '@/lib/tts';
@@ -193,6 +194,7 @@ export function Round({ mode, entries, pool, cards, store, profileId, onStore, o
         recordReview();
         if (results.current.size === 0) markActive();
       }
+      recordGameAnswer(question.kind, word, { correct: ok, firstAttempt: !repeatMiss && !results.current.has(word.id) });
       const prev = results.current.get(word.id);
       results.current.set(word.id, { word, ok: prev ? prev.ok && ok : ok });
       if (!ok && !repeatMiss && needsMnemonic(meta)) setMnemonicFor(word);

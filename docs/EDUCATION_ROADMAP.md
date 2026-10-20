@@ -25,8 +25,8 @@ Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
 | 12 | P1-03 | Optional adaptive placement check (separate item bank, per-skill estimate, skippable); 15 items, needs expert calibration | PR #220 |
 | 13 | P1-05 | Explainable "next activity" recommendation with reason + snooze (rules need pedagogy review on 8–12 scenarios) | PR #221 |
 | 14a | P2-02 | Review: typed recall option, checked + suggested rating, objective evidence | PR #222 |
-| 14b | P2-02 | Mistakes: after fixing an item, a different item from the same lesson (transfer) | PR |
-| 15 | P2-03 | Games → evidence (recognition / article / recall), score never = mastery | open |
+| 14b | P2-02 | Mistakes: after fixing an item, a different item from the same lesson (transfer) | PR #223 |
+| 15 | P2-03 | Games → evidence (recognition / article / recall), score never = mastery; Wortschatz + Galgenmännchen first, other games later | PR |
 | 16 | P1-06 | Gold-standard lessons: A1 m01-l1, A2 a2-m01, B1 b1-m02 | open, needs expert |
 | 17 | P0-03 | AI quota: per-user, shared store (migration file + code), memory fallback | open, needs owner (apply SQL) |
 | 18 | P0-02 | Sync: no silent fallback to the open device tables for accounts; lock-down migration file | open, needs owner (live audit + apply) |

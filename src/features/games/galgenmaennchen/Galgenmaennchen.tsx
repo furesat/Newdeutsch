@@ -1,6 +1,7 @@
 // Galgenmännchen — chalkboard look: wooden frame, chalk dust, hand-drawn letters (Gochi Hand + Kalam).
 // One game = 10 words; German hints from the course entry, the article after solving.
 import { useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { recordGameAnswer } from '../learningEvents';
 import { Lightbulb, Star, Volume2, VolumeX } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { speak } from '@/lib/tts';
@@ -108,6 +109,7 @@ export default function Galgenmaennchen() {
     if (screen !== 'play' || !ended || banked.current || !word) return;
     banked.current = true;
     const points = wordScore(state, level);
+    recordGameAnswer('spell', word, { correct: state.status === 'won', extraAssistance: state.hintsUsed > 0 ? ['hint'] : [] });
     setPlayed((p) => [...p, { word, won: state.status === 'won', points }]);
     if (state.status === 'won') {
       setTotal((t) => t + points);
@@ -154,6 +156,7 @@ export default function Galgenmaennchen() {
   const chooseArticle = (a: Article) => {
     if (!word?.article || article) return;
     setArticle(a);
+    recordGameAnswer('article', word, { correct: a === word.article });
     gmS.articleStamp();
     if (a === word.article) {
       common.correct();

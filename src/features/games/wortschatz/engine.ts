@@ -60,7 +60,8 @@ export const needsMnemonic = (m: WordMeta) => m.wrong === 2 && !m.mnemonic;
 export function rateAnswer(correct: boolean, ms: number, production: boolean): SrsRating {
   if (!correct) return 'again';
   const f = production ? 2.5 : 1;
-  if (ms < 2500 * f) return 'easy';
+  // Hızlı tanıma (seçmek) güçlü hatırlama değildir: en fazla "good" (audit §5.6).
+  if (ms < 2500 * f) return production ? 'easy' : 'good';
   if (ms > 7000 * f) return 'hard';
   return 'good';
 }
