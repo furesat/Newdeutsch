@@ -16,6 +16,9 @@ export interface GameWord {
   /** Short category from the source module ("Familie", "Einkaufen" …). */
   category: string;
   phrase: boolean;
+  plural?: string;
+  /** German example sentence from the course (+ Turkish), when the entry has one. */
+  example?: { de: string; tr: string };
 }
 
 /** Letters a player can guess (German alphabet incl. umlauts and ß). */
@@ -46,7 +49,8 @@ export function toGameWord(e: DictionaryEntry): GameWord | null {
   if (!de || !tr || !ALLOWED_RE.test(de)) return null;
   const n = letterCount(de);
   if (n < 4 || de.length > 28) return null;
-  return { de, article: e.article, tr, level: e.level ?? 'A1', category: cleanCategory(e.moduleTitle), phrase: de.includes(' ') };
+  const example = e.example?.de && e.example.tr ? { de: e.example.de.trim(), tr: e.example.tr.trim() } : undefined;
+  return { de, article: e.article, tr, level: e.level ?? 'A1', category: cleanCategory(e.moduleTitle), phrase: de.includes(' '), plural: e.plural?.trim() || undefined, example };
 }
 
 let cache: GameWord[] | null = null;
