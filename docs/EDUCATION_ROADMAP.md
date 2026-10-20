@@ -26,14 +26,14 @@ Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
 | 13 | P1-05 | Explainable "next activity" recommendation with reason + snooze (rules need pedagogy review on 8–12 scenarios) | PR #221 |
 | 14a | P2-02 | Review: typed recall option, checked + suggested rating, objective evidence | PR #222 |
 | 14b | P2-02 | Mistakes: after fixing an item, a different item from the same lesson (transfer) | PR #223 |
-| 15 | P2-03 | Games → evidence (recognition / article / recall), score never = mastery; Wortschatz + Galgenmännchen first, other games later | PR |
+| 15 | P2-03 | Games → evidence (recognition / article / recall), score never = mastery; Wortschatz + Galgenmännchen first, other games later | PR #224 |
 | 16 | P1-06 | Gold-standard lessons: A1 m01-l1, A2 a2-m01, B1 b1-m02 | open, needs expert |
 | 17 | P0-03 | AI quota: per-user, shared store (migration file + code), memory fallback | open, needs owner (apply SQL) |
 | 18 | P0-02 | Sync: no silent fallback to the open device tables for accounts; lock-down migration file | open, needs owner (live audit + apply) |
 | 19 | P1-08 | Privacy page (Datenschutz) draft TR/DE/EN + account data deletion | open, needs lawyer review |
 | 20 | P0-04 | Rights manifest for songs/images; owner decision switch for song audio | open, needs owner |
 | 21 | P2-04 | Accessibility pass (keyboard, labels, reduced motion, automated scan) | open |
-| 22 | §7.1 | CI workflow (lint, test, vocabulary, build) | open |
+| 22 | §7.1 | CI workflow (lint, test, vocabulary, build); owner: make it a required check on main | PR |
 | 23 | P2-05 | Local learning metrics (privacy-first), product vs learning metrics separate | open |
 | 24 | P2-01 | Reading/listening variety per module | open, needs expert |
 | 25 | P3-01 | B2 bridge course + C1 modules 2–14 active tasks | open (after pilot evidence) |
