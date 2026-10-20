@@ -1,19 +1,19 @@
 st: stable
 phase: split
-last: "Teacher review PRs #233 (recall article) and #234 (answer typography) merged; m01-l1 load: address words moved to m01-l2; log in docs/TEACHER_REVIEW.md. Work one PR at a time, merge when green (owner rule)"
+last: "#235 merged (m01-l1 load); m01-l3/module-test accepted answers widened (two sentences, und wohne, etwas Deutsch, Wo wohnen Sie)"
 chg:
 - f: src/content/modules/m01.ts
-  a: edit
-  n: m01-l1 lighter — die Anrede / der Herr / die Dame moved to m01-l2 (same module → card ids unchanged); l1 block renamed "Dilekler & nezaket kalıpları"; progress.wordsLearned may count these 3 twice for learners who did l1 before (approximate counter, accepted)
-- f: docs/TEACHER_REVIEW.md
-  a: docs
-  n: teacher review log (placement keys, recall article #233, answer typography #234, m01-l1 load); open items for a human teacher
+  a: fix
+  n: alts for natural correct answers in m01-l3 and m01 test
+- f: src/test/m01-accepted-answers.test.ts, docs/TEACHER_REVIEW.md
+  a: add
+  n: guard test (written first, failed 3/4 before the fix); teacher log rows m01-l2 / m01-l3
 vfy:
-- c: "npm run lint / npm test (788) / npm run validate:vocabulary / npm run build"
-  r: pass
+- c: "npm run lint / npm test (792) / npm run validate:vocabulary / npm run build"
+  r: pass (src/test/app.test.tsx landing test failed once in the first full run under load, passed alone and on the full rerun; known flake, not touched here)
 pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#234 merged"
 next:
-- "Next teacher-review PR: m01-l3 / module test alts (Türkei. Ich wohne… / und wohne…, etwas Deutsch, Wo wohnen Sie)"
+- "Next teacher-review PR: m02 (same checks: keys, natural alts, load)"
 - "Owner: apply 0004 + 0005 SQL after review, live Supabase audit, decide LAB_ACCESS_CODE, song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main"
 - "Package 16 gold-standard lessons + 24 reading/listening variety: need a German teacher review"
 - "Package 26: read-only review of codex/goethe-b1-20-visual-exams (do not push there)"

@@ -11,6 +11,8 @@ Each row is one PR.
 | 2026-10-20 | Answer checking | Curly apostrophe / German quotes in keys (e.g. „Wie geht’s?“ dictation in m01-l1) could not be typed on a keyboard | #234: ’ ‘ ‚ „ “ ” « » ignored when comparing |
 | 2026-10-20 | m01-l1 farewell | Taught „Pfiat di“ and the Duden spelling „Tschüs“ were rejected | #234: accepted |
 | 2026-10-20 | m01-l1 load | 31 words in a 9-minute first lesson; the „A1 sınav kelimeleri“ block mixed address words with greetings | die Anrede / der Herr / die Dame moved to m01-l2 (titles, Herr/Frau + surname); block renamed „Dilekler & nezaket kalıpları“. Card ids are per module, so saved cards are unaffected |
+| 2026-10-20 | m01-l2 | heißen conjugation, du/Sie, „Schön, dich kennenzulernen“, exercise keys checked | none |
+| 2026-10-20 | m01-l3 + module test | Natural correct answers rejected: two sentences / „und wohne“ for „Türkiye’denim, Viyana’da oturuyorum“, „etwas Deutsch“, formal „Wo wohnen Sie?“ | alts added, guarded by src/test/m01-accepted-answers.test.ts |
 
 ## Still for a human teacher
 
