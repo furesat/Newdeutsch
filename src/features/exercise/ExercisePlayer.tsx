@@ -6,6 +6,7 @@ import type { ExerciseResumeState } from '@/types/progress';
 import { ExerciseItemView } from './ExerciseItem';
 import { ProgressBar } from '@/components/ui/primitives';
 import { mcSeed, randomSeed } from '@/lib/mcShuffle';
+import { AttemptProvider } from './evidenceSource';
 
 interface QueueEntry {
   item: Exercise;
@@ -119,7 +120,11 @@ export function ExercisePlayer({
           exit={{ opacity: 0, x: -24 }}
           transition={{ duration: 0.2 }}
         >
-          {current && <ExerciseItemView item={current.item} onDone={handleDone} shuffleSeed={mcSeed(seed, pos)} />}
+          {current && (
+            <AttemptProvider firstAttempt={!current.isRetry}>
+              <ExerciseItemView item={current.item} onDone={handleDone} shuffleSeed={mcSeed(seed, pos)} />
+            </AttemptProvider>
+          )}
         </motion.div>
       </AnimatePresence>
     </div>

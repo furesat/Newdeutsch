@@ -17,9 +17,13 @@ import { cn, shuffle } from '@/lib/utils';
 import { haptic } from '@/lib/haptics';
 import { recordMistake, useMistakeSource } from '@/features/mistakes/mistakeSource';
 import { mcContentKey, mcSeed, randomSeed, shuffleMc } from '@/lib/mcShuffle';
+import { recordAnswer, useAttempt, useEvidenceSource } from './evidenceSource';
+import type { Assistance } from '@/lib/evidence';
 
 /** Şu an gösterilen alıştırma (yanlışsa Hata Defteri'ne yazmak için). */
 const CurrentItem = createContext<Exercise | null>(null);
+/** Kullanılan yardım (ipucu, tekrar/yavaş dinleme): cevap bağımsız kanıt sayılmaz. */
+const AssistContext = createContext<(a: Assistance) => void>(() => {});
 
 interface ItemProps {
   item: Exercise;
@@ -77,6 +81,12 @@ function Shell({
   const record = useStore((s) => s.recordExercise);
   const item = useContext(CurrentItem);
   const mistakeSource = useMistakeSource();
+  const evidenceSource = useEvidenceSource();
+  const { firstAttempt } = useAttempt();
+  const assist = useRef(new Set<Assistance>());
+  const noteAssist = useRef((a: Assistance) => {
+    assist.current.add(a);
+  }).current;
 
   function submit() {
     const r = evaluate();
@@ -84,12 +94,13 @@ function Shell({
     record(r.correct);
     haptic(r.correct ? 'success' : 'error');
     if (!r.correct && item && mistakeSource) recordMistake({ ...mistakeSource, item });
+    if (item && evidenceSource) recordAnswer(evidenceSource, item, { correct: r.correct, firstAttempt, assistance: [...assist.current] });
   }
 
   return (
     <div className="space-y-3">
       <motion.div animate={result && !result.correct && shakeOnWrong ? { x: [0, -6, 6, -4, 4, 0] } : {}}>
-        {children(result !== null)}
+        <AssistContext.Provider value={noteAssist}>{children(result !== null)}</AssistContext.Provider>
       </motion.div>
       {result && <Feedback result={result} explanation={explanation} />}
       {result ? (
@@ -108,6 +119,7 @@ function Shell({
 // ── Sesli dinleme kontrolleri (dikte + boşluklu dinleme) ──────────────
 function AudioPrompt({ text, label = tt('ex.listen') }: { text: string; label?: string }) {
   const settings = useStore((s) => s.settings);
+  const noteAssist = useContext(AssistContext);
   const played = useRef(false);
   useEffect(() => {
     // Yalnızca ilk montajda bir kez otomatik oynat (tarayıcı izin verirse).
@@ -119,7 +131,10 @@ function AudioPrompt({ text, label = tt('ex.listen') }: { text: string; label?: 
     <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
-        onClick={() => speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent, vary: settings.ttsVariety !== false })}
+        onClick={() => {
+          noteAssist('repeated-audio');
+          speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent, vary: settings.ttsVariety !== false });
+        }}
         className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 font-medium"
       >
         <Volume2 size={18} className="text-primary" /> {label}
@@ -127,12 +142,39 @@ function AudioPrompt({ text, label = tt('ex.listen') }: { text: string; label?: 
       <button
         type="button"
         aria-label={tt('ex.slowAria')}
-        onClick={() => speak(text, { rate: 0.6, accent: settings.ttsAccent, vary: settings.ttsVariety !== false })}
+        onClick={() => {
+          noteAssist('slow-audio');
+          speak(text, { rate: 0.6, accent: settings.ttsAccent, vary: settings.ttsVariety !== false });
+        }}
         className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 font-medium text-muted"
       >
         <Turtle size={18} /> {tt('ex.slow')}
       </button>
     </div>
+  );
+}
+
+/** İpucu önce gizli: öğrenci önce kendi başına hatırlamayı dener; açarsa cevap yardımlı sayılır. */
+function HintToggle({ hint }: { hint: string }) {
+  const [open, setOpen] = useState(false);
+  const noteAssist = useContext(AssistContext);
+  if (open)
+    return (
+      <p className="flex items-center gap-1 text-xs text-muted">
+        <Lightbulb size={13} /> {tt('ex.hint')} {hint}
+      </p>
+    );
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        noteAssist('hint');
+        setOpen(true);
+      }}
+      className="inline-flex min-h-[32px] items-center gap-1 rounded-lg px-2 text-xs font-semibold text-muted hover:bg-surface-2"
+    >
+      <Lightbulb size={13} /> {tt('ex.showHint')}
+    </button>
   );
 }
 
@@ -169,11 +211,7 @@ function FillItem({ item, onDone }: { item: Extract<Exercise, { kind: 'fill' }>;
               </span>
             ))}
           </div>
-          {item.hint && (
-            <p className="flex items-center gap-1 text-xs text-muted">
-              <Lightbulb size={13} /> {tt('ex.hint')} {item.hint}
-            </p>
-          )}
+          {item.hint && <HintToggle hint={item.hint} />}
         </div>
       )}
     </Shell>
@@ -328,11 +366,7 @@ function TextInputItem({
             className="input"
             aria-label={tt('ex.answerAria')}
           />
-          {hint && (
-            <p className="flex items-center gap-1 text-xs text-muted">
-              <Lightbulb size={13} /> {tt('ex.hint')} {hint}
-            </p>
-          )}
+          {hint && <HintToggle hint={hint} />}
           {submitted && tr && (
             <p className="text-sm text-muted">Anlamı: {tr}</p>
           )}

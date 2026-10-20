@@ -1,4 +1,6 @@
 import { useGoBack } from '@/lib/navHistory';
+import { levelOfModuleId } from '@/lib/vocabulary';
+import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
 import { useState } from 'react';
 import { formatPct, useT } from '@/i18n';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -85,14 +87,16 @@ function ModuleDetailInner({ id }: { id: string }) {
         </header>
         {result === null ? (
           <MistakeSourceProvider value={{ source: 'quiz', ref: module.id, label: module.test.title }}>
-            <ExercisePlayer
-              items={module.test.items}
-              onComplete={(score) => {
-                markActive();
-                recordQuiz(module.test.id, score);
-                setResult(score);
-              }}
-            />
+            <EvidenceSourceProvider value={{ source: 'module-test', ref: module.id, level: levelOfModuleId(module.id) }}>
+              <ExercisePlayer
+                items={module.test.items}
+                onComplete={(score) => {
+                  markActive();
+                  recordQuiz(module.test.id, score);
+                  setResult(score);
+                }}
+              />
+            </EvidenceSourceProvider>
           </MistakeSourceProvider>
         ) : (
           <QuizResult

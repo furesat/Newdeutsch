@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
+import { levelOfModuleId } from '@/lib/vocabulary';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Brain, RotateCcw, X } from 'lucide-react';
 import { courseForLevel, courseOfModule } from '@/content/course';
@@ -101,21 +103,23 @@ export function SmartPractice({ moduleId, onClose }: { moduleId: string; onClose
           </div>
         </div>
       ) : round && round.items.length ? (
-        <ExercisePlayer
-          key={roundNo}
-          items={round.items}
-          onItemResult={(i, correct) => {
-            const keys = round.keys[i] ?? [];
-            pending.current = pending.current.then(() => updatePractice((s) => recordPractice(s, keys, correct), profileId));
-          }}
-          onComplete={async (s) => {
-            markActive();
-            await pending.current;
-            const store = await loadPractice(profileId);
-            setWeak(practiceSummary(courseOfModule(moduleId), moduleId, store).weak);
-            setScore(s);
-          }}
-        />
+        <EvidenceSourceProvider value={{ source: 'smart-practice', ref: moduleId, level: levelOfModuleId(moduleId) }}>
+          <ExercisePlayer
+            key={roundNo}
+            items={round.items}
+            onItemResult={(i, correct) => {
+              const keys = round.keys[i] ?? [];
+              pending.current = pending.current.then(() => updatePractice((s) => recordPractice(s, keys, correct), profileId));
+            }}
+            onComplete={async (s) => {
+              markActive();
+              await pending.current;
+              const store = await loadPractice(profileId);
+              setWeak(practiceSummary(courseOfModule(moduleId), moduleId, store).weak);
+              setScore(s);
+            }}
+          />
+        </EvidenceSourceProvider>
       ) : null}
     </div>
   );

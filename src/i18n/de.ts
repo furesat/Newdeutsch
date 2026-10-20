@@ -261,6 +261,7 @@ export const de: Record<MessageKey, string> = {
   "ex.slowAria": "Langsam anhören",
   "ex.slow": "Langsam",
   "ex.hint": "Tipp:",
+  "ex.showHint": "Tipp zeigen",
   "ex.trueTr": "Richtig",
   "ex.falseTr": "Falsch",
   "ex.typeAnswer": "Deine Antwort …",
