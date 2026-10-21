@@ -1,19 +1,19 @@
 st: stable
 phase: split
-last: "#253 merged (Goethe keys); fill-in package: A1 m10 selbständig + m13 reserviert, nine A2 blanks accept an equally correct word (gebucht, aufmacht, möchte, Karten/Tickets, könnten, muss/soll, Stockwerk)"
+last: "#254 merged (A1/A2 fill-in); C1 package: module tests 1–14, lesson exercise keys 2.1–14.3 and Chapter 1 choice activities read (all keys correct); five keys named other correct answers or modelled a better sentence"
 chg:
-- f: src/content/modules/{m10,m13}.ts, src/content/a2/{m03,m08,m09,m10,m11,m12,m13}.ts
+- f: public/c1/modules.md
   a: fix
-  n: fill-in alts for equally correct words; wrong forms stay wrong
-- f: src/test/{a1,a2}-fill-keys.test.ts, docs/TEACHER_REVIEW.md
+  n: M2 1b method hint (weil also fit), M2 8 B → C → A also right, M8 6 key keeps gut, M9 6 dabeihabe also right, L5.3 7 full sentence instead of bare weil clause
+- f: src/test/c1-test-keys.test.ts, docs/TEACHER_REVIEW.md
   a: add
-  n: guard tests (written first); teacher log rows A1 + A2/B1 MC/RF/fill keys
+  n: guard test (written first, failed 4/4 before the fix); teacher log row C1
 vfy:
 - c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
   r: pass
-pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#253 merged"
+pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#254 merged"
 next:
-- "Queued branch: claude/edu-46-c1-test-keys (C1 test + lesson keys); merge main into it before opening. After that: A1 reading/listening variety needs a human teacher"
+- "Teacher-review key pass is complete (A1/A2/B1/C1 lessons + tests, Goethe A1/A2). Remaining items need a human German teacher (TEACHER_REVIEW.md: estMinutes, exam-word blocks, gold-standard lessons, reading/listening variety)"
 - "Owner: apply 0004 + 0005 SQL after review, live Supabase audit, decide LAB_ACCESS_CODE, song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main"
 - "Package 16 gold-standard lessons + 24 reading/listening variety: need a German teacher review"
 - "Package 26: read-only review of codex/goethe-b1-20-visual-exams (do not push there)"
