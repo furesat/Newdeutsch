@@ -312,7 +312,7 @@ export const a2m08: Module = {
           items: [
             { kind: 'dictation', audioText: 'Wir sind am Montag in Antalya gelandet.', answer: 'Wir sind am Montag in Antalya gelandet.', tr: 'Pazartesi Antalya’ya indik.' },
             { kind: 'fill', promptMd: '"Viyana’ya gittim." → Ich ___ nach Wien gefahren.', blanks: [{ answer: 'bin' }] },
-            { kind: 'fill', promptMd: '"Bir oda ayırttım." → Ich habe ein Zimmer ___ .', blanks: [{ answer: 'reserviert' }] },
+            { kind: 'fill', promptMd: '"Bir oda ayırttım." → Ich habe ein Zimmer ___ .', blanks: [{ answer: 'reserviert', alts: ['gebucht'] }] },
             { kind: 'fill', promptMd: '🎧 Dinle ve yaz: An der ___ haben wir eine Stunde gewartet.', blanks: [{ answer: 'Grenze' }], audioText: 'An der Grenze haben wir eine Stunde gewartet.', hint: 'Sınırda bir saat bekledik.' },
             { kind: 'mc', promptMd: '"Wir ___ drei Nächte in einer Pension geblieben."', options: ['sind', 'haben', 'werden'], correctIndex: 0 },
             { kind: 'mc', promptMd: 'Doğru Partizip hangisi? (besichtigen)', options: ['besichtigt', 'gebesichtigt', 'besichtiget'], correctIndex: 0 },

@@ -189,7 +189,7 @@ export const a2m13: Module = {
           title: 'Alıştırmalar',
           items: [
             { kind: 'dictation', audioText: 'Wir treffen uns nicht um acht, sondern um halb neun.', answer: 'Wir treffen uns nicht um acht, sondern um halb neun.', tr: 'Sekizde değil, sekiz buçukta buluşuyoruz.' },
-            { kind: 'fill', promptMd: '"Sınavı geçmek istediğim için çok çalışıyorum." → …, weil ich die Prüfung bestehen ___ .', blanks: [{ answer: 'will' }] },
+            { kind: 'fill', promptMd: '"Sınavı geçmek istediğim için çok çalışıyorum." → …, weil ich die Prüfung bestehen ___ .', blanks: [{ answer: 'will', alts: ['möchte'] }] },
             { kind: 'fill', promptMd: '"Yorgunum, bu yüzden erken yatıyorum." → Ich bin müde, deshalb ___ ich früh schlafen.', blanks: [{ answer: 'gehe' }] },
             { kind: 'fill', promptMd: '🎧 Dinle ve yaz: Der Treffpunkt ist vor dem ___ .', blanks: [{ answer: 'Bahnhof' }], audioText: 'Der Treffpunkt ist vor dem Bahnhof.', hint: 'Buluşma yeri istasyonun önü.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Saat kaçta buluşuyorlar?', audioText: 'Wir treffen uns nicht um acht, sondern um halb neun, weil der Bus später fährt.', options: ['8:30', '8:00', '9:30'], correctIndex: 0 },
