@@ -710,7 +710,7 @@ Almanca cümlede çekimli fiil 2. yerde, diğer fiil/fiil parçası sonda olabil
 
 ---
 ## 📝 MODÜL 2 TESTİ (100 puan)
-1. (10) Doğru bağlacı yaz: a) ___ er krank war, kam er zur Arbeit. b) Sie verbessert ihr Deutsch, ___ sie täglich Podcasts hört.
+1. (10) Doğru bağlacı yaz: a) ___ er krank war, kam er zur Arbeit. b) Sie verbessert ihr Deutsch, ___ sie täglich Podcasts hört. (nasıl? — yöntem)
 2. (10) Fiil sırasını düzelt: a) *Ich weiß nicht, ob kann ich morgen kommen.* b) *Weil ich hatte keine Zeit, ich habe nicht angerufen.*
 3. (10) Relative zamiri yaz: a) *Die Kollegin, ___ ich geholfen habe, ...* b) *Das Thema, ___ wir diskutieren, ...* (diskutieren über)
 4. (10) *dessen* / *deren*: a) *Der Student, ___ Arbeit prämiert wurde, ...* b) *Die Firma, ___ Gründerin aus Linz stammt, ...*
@@ -721,14 +721,14 @@ Almanca cümlede çekimli fiil 2. yerde, diğer fiil/fiil parçası sonda olabil
 9. (10) Almanya'daki karşılığını ve Türkçesini yaz: a) *Erstsemestrige* b) *Inskription*
 
 **CEVAP ANAHTARI / DEĞERLENDİRME**
-1) a) *Obwohl* b) *indem* — her biri 5 puan.
+1) a) *Obwohl* b) *indem* (yöntem; *weil* sebep bildirir, burada sorulmuyor) — her biri 5 puan.
 2) a) *Ich weiß nicht, ob ich morgen kommen kann.* b) *Weil ich keine Zeit hatte, habe ich nicht angerufen.*
 3) a) *der* (*helfen* + Dativ) b) *über das*
 4) a) *dessen* b) *deren*
 5) a) *Je öfter man übt, desto flüssiger spricht man.* b) *Sie hat weder Zeit noch Geld.*
 6) a) *Obwohl die Miete hoch ist, ziehen viele nach Wien.* b) *Man spart Geld, indem man selbst kocht.* c) *Der Zug hatte Verspätung, sodass ich den Termin verpasst habe.* — her biri 5 puan.
 7) Kontrol: fiil yan cümlede sonda (4), relative zamir doğru cins/halde (4), *je ... desto* sırası doğru (3), paragraf giriş–gerekçe–sonuç akışı (4).
-8) B → A → C (bilinen bilgi önce, yeni bilgi sonra).
+8) B → A → C (bilinen bilgi önce, yeni bilgi sonra); B → C → A da doğru, çünkü A ve C yalnız B'ye bağlı.
 9) a) *Erstsemester* — birinci sınıf öğrencileri b) *Immatrikulation* — üniversiteye kayıt.
 **Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
 
@@ -2226,7 +2226,7 @@ Zıtlık bağlaçları metne derinlik verir. *aber* yerine bağlama göre *jedoc
 3) *Aufgrund der hohen Nachfrage steigen die Preise.*
 4) *damit*
 5) *Eine Vier-Tage-Woche kann funktionieren, vorausgesetzt, dass die Arbeit gut organisiert ist.*
-6) *Das Angebot ist zwar teuer, dennoch ist es beliebt.* (veya *allerdings*)
+6) *Das Angebot ist gut; es ist zwar teuer, dennoch ist es beliebt.* (veya *allerdings*)
 7) Kontrol: *aufgrund / infolgedessen / damit / vorausgesetzt, dass* doğru fiil sırasıyla.
 8) Kontrol: *zwar … aber / allerdings / hingegen / dennoch* + *insbesondere*; net pozisyon ve sonuç.
 9) İkisi de “uygun fiyatlı, karşılanabilir” demektir; *leistbar* Avusturya'da, *bezahlbar* Almanya'da daha yaygındır.
@@ -2466,7 +2466,7 @@ C1’de kaynaklı ifade güven yaratır. *Man sagt* zayıftır. Daha iyi: *Der S
 3) *Wenn wir das Angebot gelesen hätten, hätten wir nicht zu viel bezahlt.*
 4) *Die Ärztin sagt, der Patient sei stabil und könne morgen nach Hause.*
 5) *Die Mitarbeiter sagen, sie hätten zu wenig Zeit.* — Konjunktiv II, çünkü Konjunktiv I *sie haben* Indikativ ile aynıdır.
-6) *Der Beamte fragt mich, ob ich meinen Ausweis dabeihätte.* / *Er sagt, ich solle draußen warten.*
+6) *Der Beamte fragt mich, ob ich meinen Ausweis dabeihätte.* (*dabeihabe* da doğru: Konjunktiv I burada Indikativ ile aynı) / *Er sagt, ich solle draußen warten.*
 7) *Der Manager soll Fehler gemacht haben.* (başkaları söylüyor, doğrulanmamış) / *Der Manager will keine Fehler gemacht haben.* (kendisi iddia ediyor, yazar şüpheli)
 8) Kontrol: kaynaklar net, aktarılan bilgi Konjunktiv I'de, doğrulanmamış bilgi *soll* ile; kendi yorumu ayrı.
 9) Avusturya/Bavyera konuşma dilinde *täte* = *würde*: “Şöyle derdim …”. Resmî metinde: *Ich würde sagen, …* veya daha nesnel *Meines Erachtens …*
