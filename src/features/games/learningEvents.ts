@@ -14,7 +14,7 @@ export interface GameEvidence {
 }
 
 type WordLike = { id?: string; moduleId?: string; level?: string; de: string };
-export type GameQuestionKind = 'intro' | 'pick' | 'swipe' | 'build' | 'type' | 'listen' | 'cloze' | 'duel' | 'article' | 'spell';
+export type GameQuestionKind = 'intro' | 'pick' | 'swipe' | 'build' | 'type' | 'listen' | 'cloze' | 'duel' | 'article' | 'spell' | 'wheel';
 
 export function gameEvidenceFor(kind: GameQuestionKind, word: WordLike): GameEvidence | null {
   const key = word.id ?? word.de.toLowerCase();
@@ -34,6 +34,9 @@ export function gameEvidenceFor(kind: GameQuestionKind, word: WordLike): GameEvi
       return { ...base, activityId: `game:type:${key}`, skill: 'vocabulary-recall', strength: 'recall', assistance: [] };
     case 'spell':
       return { ...base, activityId: `game:spell:${key}`, skill: 'vocabulary-recall', strength: 'recall', assistance: [] };
+    case 'wheel':
+      // Glücksrad: the board shows the letters already found, so a solve is recognition with cues
+      return { ...base, activityId: `game:wheel:${key}`, skill: 'vocabulary-recognition', strength: 'recognition', assistance: ['hint'] };
     case 'listen':
       return { ...base, activityId: `game:listen:${key}`, skill: 'listening', strength: 'recall', assistance: [] };
     case 'cloze':

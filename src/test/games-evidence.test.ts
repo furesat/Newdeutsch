@@ -17,6 +17,15 @@ describe('game → evidence mapping', () => {
     expect(gameEvidenceFor('listen', word)).toMatchObject({ skill: 'listening' });
   });
 
+  it('a solved Glücksrad word is recognition with letter cues, never recall', () => {
+    expect(gameEvidenceFor('wheel', { de: 'Urlaub', level: 'A2' })).toMatchObject({
+      activityId: 'game:wheel:urlaub',
+      skill: 'vocabulary-recognition',
+      strength: 'recognition',
+      assistance: ['hint'],
+    });
+  });
+
   it('game evidence is stored but never valid for mastery', () => {
     const e = gameEvidenceFor('type', word)!;
     const s = addEvidence(emptyEvidenceStore(), { ...e, source: 'game', firstAttempt: true, evaluation: 'objective', correct: true });

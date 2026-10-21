@@ -6,6 +6,7 @@ import { useStore } from '@/store/useStore';
 import { speak } from '@/lib/tts';
 import { usePronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { cn } from '@/lib/utils';
+import { recordGameAnswer } from '../learningEvents';
 import { useGameFonts } from '../fonts';
 import { GAME_LEVELS, loadBest, pickRandom, saveBest, type GameLevel, type GameWord } from '../wordBank';
 import { useGamesText } from '../copy';
@@ -198,6 +199,7 @@ export default function Gluecksrad() {
   useEffect(() => {
     if (screen !== 'play' || !ended || banked.current) return;
     banked.current = true;
+    if (word) recordGameAnswer('wheel', word, { correct: round.status === 'won' });
     if (round.status === 'won') {
       addPoints(round.roundScore);
       setRoundWins((n) => n + 1);

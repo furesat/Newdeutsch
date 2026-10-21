@@ -134,7 +134,7 @@ chg:
   n: optional placement check (/path?check=1, kv placement:<pid>), explainable next activity, typed recall in Review, transfer item after a fixed mistake, local learning metrics on Profile (never sent anywhere)
 - f: src/features/games/learningEvents.ts
   a: add
-  n: Wortschatz + Galgenmännchen answers → evidence (source game, never mastery)
+  n: Wortschatz + Galgenmännchen answers → evidence (source game, never mastery); Glücksrad solved/lost rounds → recognition with letter cues (2026-10-21); Sprachdetektiv cases have no course word ids → no evidence
 - f: src/lib/sync.ts, api/_quota.ts, api/lab-*.ts, supabase/migrations/{0004,0005}*.sql
   a: auth
   n: accounts never fall back to open device tables; per-user AI quota via RPC take_ai_quota (memory fallback); SQL NOT applied
