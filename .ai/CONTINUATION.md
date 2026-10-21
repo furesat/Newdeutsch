@@ -1,19 +1,19 @@
 st: stable
 phase: split
-last: "#245 merged (m10 alts); m11 alts: dative pain forms (Der Kopf tut mir weh, Mir tun die Füße weh), Mein Hals tut weh, Halsweh, Arzttermin, seit-first order, Könnten Sie, Medikament kaufen/holen"
+last: "#246 merged (m11 alts); m12 alts: Es ist / Es hat 10 Grad, zehn Grad, Ich trage einen Pullover, Haube, deshalb/darum, main clause before wenn, Wie ist heute das Wetter, Es schneit im Winter, hast du gern"
 chg:
-- f: src/content/modules/m11.ts
+- f: src/content/modules/m12.ts
   a: fix
-  n: alts for natural correct answers in m11 lessons and test
-- f: src/test/m11-accepted-answers.test.ts, docs/TEACHER_REVIEW.md
+  n: alts for natural correct answers in m12 lessons and test
+- f: src/test/m12-accepted-answers.test.ts, docs/TEACHER_REVIEW.md
   a: add
-  n: guard test (written first, failed 2/3 before the fix); teacher log row m11
+  n: guard test (written first, failed 2/3 before the fix); teacher log row m12
 vfy:
-- c: "npm run lint / npm test (831) / npm run validate:vocabulary / npm run build"
+- c: "npm run lint / npm test (834) / npm run validate:vocabulary / npm run build"
   r: pass
 pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#234 merged"
 next:
-- "Next teacher-review PR: m12 (same checks, include dialogue blanks: keys, natural alts, load)"
+- "Next teacher-review PR: m13 (same checks, include dialogue blanks: keys, natural alts, load)"
 - "Owner: apply 0004 + 0005 SQL after review, live Supabase audit, decide LAB_ACCESS_CODE, song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main"
 - "Package 16 gold-standard lessons + 24 reading/listening variety: need a German teacher review"
 - "Package 26: read-only review of codex/goethe-b1-20-visual-exams (do not push there)"
