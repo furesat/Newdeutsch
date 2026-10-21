@@ -1,19 +1,19 @@
 st: stable
 phase: split
-last: "#251 merged (A2 package); B1 package: b1-m01–b1-m13 accept gender-neutral o / iş arkadaşı, Perfekt and order variants, würde for sorardım"
+last: "#252 merged (B1 package); Goethe package: A1 tests 2/5/6 + A2 test 3 statements reworded so one answer is clearly right; A2 mock test 4 needs reordered (keys pointed at the wrong floor)"
 chg:
-- f: src/content/b1/m01–m13.ts
+- f: src/content/{goetheA1Test02,goetheA1Test05,goetheA1Test06,goetheA2Test03,goetheA2Expansion}.ts
   a: fix
-  n: alts for natural correct answers in B1 lessons and test
-- f: src/test/b1-accepted-answers.test.ts, docs/TEACHER_REVIEW.md
+  n: ambiguous Hören/Lesen statements reworded, a2-4 floor keys fixed
+- f: src/test/goethe-keys.test.ts, docs/TEACHER_REVIEW.md
   a: add
-  n: guard test (written first, failed 3/4 before the fix); teacher log row B1
+  n: guard test (written first); teacher log rows Goethe A1/A2
 vfy:
-- c: "npm run lint / npm test (850) / npm run validate:vocabulary / npm run build"
+- c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
   r: pass
-pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#251 merged"
+pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#252 merged"
 next:
-- "Next teacher-review PR: Goethe A1/A2 exam answer keys + C1 module tests (read keys against texts), then reading/listening items in A1 lessons (same checks, include dialogue blanks: keys, natural alts, load)"
+- "Queued branches, one PR at a time: claude/edu-45-a1-keys (A1/A2 fill-in alts), then claude/edu-46-c1-test-keys (C1 test + lesson keys); merge main into each before opening"
 - "Owner: apply 0004 + 0005 SQL after review, live Supabase audit, decide LAB_ACCESS_CODE, song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main"
 - "Package 16 gold-standard lessons + 24 reading/listening variety: need a German teacher review"
 - "Package 26: read-only review of codex/goethe-b1-20-visual-exams (do not push there)"
