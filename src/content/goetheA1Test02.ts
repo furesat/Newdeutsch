@@ -319,12 +319,12 @@ const READING: GoetheQuestion[] = [
     id: 'b-l13',
     part: 3,
     number: 13,
-    prompt: 'Der Arzt ist diese Woche nicht in der Praxis.',
+    prompt: 'Vom 3. bis 9. Juni können Sie zu Dr. Weiß gehen.',
     options: tf,
     answer: 0,
     document:
       'PRAXIS DR. HAHN\nUrlaub vom 3. bis 9. Juni\nVertretung: Dr. Weiß, Bahnhofstraße 4',
-    explanation: 'Dr. Hahn hat Urlaub; Dr. Weiß ist die Vertretung.',
+    explanation: 'In dieser Zeit hat Dr. Hahn Urlaub; Dr. Weiß ist die Vertretung.',
   },
   {
     id: 'b-l14',
@@ -341,12 +341,12 @@ const READING: GoetheQuestion[] = [
     id: 'b-l15',
     part: 3,
     number: 15,
-    prompt: 'Im Zug dürfen Kinder kostenlos fahren.',
+    prompt: 'Ein Kind mit 10 Jahren fährt kostenlos.',
     options: tf,
     answer: 1,
     document:
       'FAHRKARTEN\nKinder bis 5 Jahre: frei\nKinder 6–14 Jahre: halber Preis',
-    explanation: 'Nur Kinder bis 5 Jahre fahren kostenlos.',
+    explanation: 'Kinder von 6 bis 14 Jahren bezahlen den halben Preis; nur Kinder bis 5 Jahre fahren kostenlos.',
   },
 ];
 

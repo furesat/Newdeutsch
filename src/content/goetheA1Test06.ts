@@ -311,12 +311,12 @@ export const TEST_06: GoetheTest = {
       id: 'f-l12',
       part: 3,
       number: 12,
-      prompt: 'Sie können heute im Garten frühstücken.',
+      prompt: 'Bei schönem Wetter können Sie heute im Garten frühstücken.',
       options: ['Richtig', 'Falsch'],
       answer: 0,
       document:
         'FRÜHSTÜCK\nHeute bei schönem Wetter auch im Garten.\n7–10 Uhr.',
-      explanation: 'Frühstück gibt es heute auch im Garten.',
+      explanation: 'Bei schönem Wetter gibt es das Frühstück heute auch im Garten.',
     },
     {
       id: 'f-l13',
