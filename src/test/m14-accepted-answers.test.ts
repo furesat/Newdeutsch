@@ -30,8 +30,13 @@ describe('m14 accepts answers already accepted in earlier modules', () => {
     expect(accepts('(yön) "Düz gidin, sonra sağa dönün."', 'Gehen Sie immer geradeaus, dann biegen Sie nach rechts ab.')).toBe(true);
     expect(accepts('(sağlık) "Hastayım, ateşim var."', 'Ich bin krank und habe Fieber.')).toBe(true);
     expect(accepts('(randevu) "Bir randevu ayarlamak istiyorum."', 'Ich möchte einen Termin ausmachen.')).toBe(true);
+    expect(accepts('"Adım Gülben, Türkiye’denim ve Viyana’da yaşıyorum."', 'Ich heiße Gülben. Ich komme aus der Türkei. Ich wohne in Wien.')).toBe(true);
+    expect(accepts('(ayrılabilen) "7’de kalkarım."', 'Ich stehe um sieben auf.')).toBe(true);
+    expect(accepts('(Perfekt) "Hafta sonu Salzburg’a gittim ve fotoğraf çektim."', 'Am Wochenende bin ich nach Salzburg gereist und habe fotografiert.')).toBe(true);
   });
   it('still rejects real mistakes', () => {
+    // (saat) items practise telling the time in words; digits stay wrong (same rule as m04)
+    expect(accepts('(saat) "Kurs 8:30’da başlıyor."', 'Der Kurs beginnt um 8:30 Uhr.')).toBe(false);
     expect(accepts('(Akkusativ) "Bir kahve ve bir su istiyorum."', 'Ich möchte ein Kaffee und ein Wasser.')).toBe(false);
     expect(accepts('(ayrılabilen) "7’de kalkarım."', 'Ich aufstehe um 7 Uhr.')).toBe(false);
     expect(accepts('(Perfekt) "Hafta sonu Salzburg’a gittim ve fotoğraf çektim."', 'Am Wochenende habe ich nach Salzburg gefahren und habe Fotos gemacht.')).toBe(false);
