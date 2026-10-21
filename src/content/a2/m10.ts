@@ -348,7 +348,7 @@ export const a2m10: Module = {
       { kind: 'fill', promptMd: '"Yardım edebilir miydiniz?" → ___ Sie mir helfen?', blanks: [{ answer: 'Könnten' }] },
       { kind: 'mc', promptMd: '"abheben" ne demek?', options: ['para çekmek', 'para yatırmak', 'kartı bloke etmek'], correctIndex: 0 },
       { kind: 'mc', promptMd: '"Die Frist ist der 15. Mai." → Frist =', options: ['son tarih', 'ücret', 'sıra numarası'], correctIndex: 0 },
-      { kind: 'translate', direction: 'tr-de', prompt: '"Birinin cüzdanımı bulup bulmadığını öğrenmek istiyorum."', answer: 'Ich möchte wissen, ob jemand meine Geldbörse gefunden hat' },
+      { kind: 'translate', direction: 'tr-de', prompt: '"Birinin cüzdanımı bulup bulmadığını öğrenmek istiyorum."', answer: 'Ich möchte wissen, ob jemand meine Geldbörse gefunden hat', alts: ['Ich möchte wissen, ob jemand meine Geldtasche gefunden hat'] },
       { kind: 'match', promptMd: 'Eşleştir.', pairs: [{ left: 'die Überweisung', right: 'havale' }, { left: 'der Antrag', right: 'başvuru' }, { left: 'abgelaufen', right: 'süresi dolmuş' }, { left: 'das Fundbüro', right: 'kayıp eşya bürosu' }] },
       { kind: 'order', promptMd: '„Süreyi uzatmak mümkün olur muydu?“', words: ['Wäre', 'es', 'möglich,', 'die', 'Frist', 'zu', 'verlängern?'], answer: 'Wäre es möglich, die Frist zu verlängern?' },
       { kind: 'mc', promptMd: '🎧 Dinle: Hangi belge eksik?', audioText: 'Für Ihren Antrag fehlt noch ein Passfoto.', options: ['Vesikalık fotoğraf', 'Pasaport', 'İş sözleşmesi'], correctIndex: 0 },
