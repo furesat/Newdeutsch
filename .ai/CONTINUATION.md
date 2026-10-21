@@ -4,7 +4,7 @@ last: "#245 merged (m10 alts); m11 alts: dative pain forms (Der Kopf tut mir weh
 chg:
 - f: src/content/modules/m11.ts
   a: fix
-  n: alts for natural correct answers in m09 lessons and test
+  n: alts for natural correct answers in m11 lessons and test
 - f: src/test/m11-accepted-answers.test.ts, docs/TEACHER_REVIEW.md
   a: add
   n: guard test (written first, failed 2/3 before the fix); teacher log row m11
