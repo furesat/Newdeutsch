@@ -10,7 +10,7 @@ chg:
   n: guard test (written first, failed 3/4 before the fix); teacher log row A2
 vfy:
 - c: "npm run lint / npm test (846) / npm run validate:vocabulary / npm run build"
-  r: pass
+  r: pass (src/test/app.test.tsx landing test failed once in the first full run, passed alone and on the full rerun; known load flake, not touched)
 pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#250 merged"
 next:
 - "Next teacher-review PR: B1 b1-m01–b1-m13 package (branch claude/edu-43-b1-alts ready), then C1 module tests / Goethe exam keys (same checks, include dialogue blanks: keys, natural alts, load)"
