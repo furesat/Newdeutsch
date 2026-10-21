@@ -110,7 +110,7 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
-## 2026-10-20 — Teacher review series (one PR at a time, #233–#255)
+## 2026-10-20 — Teacher review series (one PR at a time, #233–#256)
 
 chg:
 - f: src/lib/{recall,answer}.ts, src/pages/Review.tsx
@@ -119,9 +119,9 @@ chg:
 - f: src/content/{foundations,modules/m01–m14,a2/m01–m13,b1/m01–m13}.ts, src/test/{m00..m14,a2,b1}-accepted-answers.test.ts, src/content/goethe*.ts, src/test/{goethe-keys,a1-fill-keys,a2-fill-keys,c1-test-keys}.test.ts, public/c1/modules.md
   a: fix
   n: natural correct answers accepted (Es ist …, Austrian forms, hätte gern, gender-neutral prompts, kein Kind, …), lesson and dialogue blanks; guard test per module, written first
-- f: docs/TEACHER_REVIEW.md
+- f: docs/{TEACHER_REVIEW,GOETHE_B1_BRANCH_REVIEW}.md
   a: docs
-  n: teacher review log (what was checked, changed, left for a human teacher); owner rule: one PR at a time, merge when CI + Codex are clean
+  n: teacher review log + read-only review of the B1 mock-exam branch (what was checked, changed, left for a human teacher); owner rule: one PR at a time, merge when CI + Codex are clean
 vfy:
 - c: npm run lint / npm test / npm run validate:vocabulary / npm run build (each PR)
   r: pass
