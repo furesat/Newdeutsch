@@ -29,6 +29,7 @@ describe('m12 accepts natural correct answers', () => {
     expect(accepts('"Kışın bir palto ve bereye ihtiyacım var."', 'Ich brauche im Winter einen Mantel und eine Mütze.')).toBe(true);
     expect(accepts('"Soğuk, bu yüzden bir cekete ihtiyacım var."', 'Es ist kalt, deshalb brauche ich eine Jacke.')).toBe(true);
     expect(accepts('"Yağmur yağarsa şemsiye alıyorum."', 'Ich nehme einen Regenschirm, wenn es regnet.')).toBe(true);
+    expect(accepts('"Yağmur yağarsa şemsiye alıyorum."', 'Ich nehme einen Schirm, wenn es regnet.')).toBe(true);
   });
   it('still rejects real mistakes', () => {
     expect(accepts('"Kışın bir palto ve bereye ihtiyacım var."', 'Im Winter brauche ich ein Mantel und eine Mütze.')).toBe(false);
