@@ -110,13 +110,13 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
-## 2026-10-20 — Teacher review series (one PR at a time, #233–#246)
+## 2026-10-20 — Teacher review series (one PR at a time, #233–#247)
 
 chg:
 - f: src/lib/{recall,answer}.ts, src/pages/Review.tsx
   a: fix
   n: Review typed recall checks the article on noun cards (missing → hard, wrong → again); answer checking ignores curly apostrophes / German quotes
-- f: src/content/modules/m01–m11.ts, src/test/m{01..11}-accepted-answers.test.ts
+- f: src/content/modules/m01–m12.ts, src/test/m{01..12}-accepted-answers.test.ts
   a: fix
   n: natural correct answers accepted (Es ist …, Austrian forms, hätte gern, gender-neutral prompts, kein Kind, …), lesson and dialogue blanks; guard test per module, written first
 - f: docs/TEACHER_REVIEW.md
