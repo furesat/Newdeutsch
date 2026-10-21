@@ -29,6 +29,7 @@ describe('m13 accepts natural correct answers', () => {
     expect(accepts('"Cuma 14’te bana uyar."', 'Freitag um 14 Uhr passt es mir.')).toBe(true);
     expect(accepts('"Cuma 14’te bana uyar."', 'Am Freitag um vierzehn Uhr passt es mir.')).toBe(true);
     expect(accepts('"Cuma 14’te bana uyar."', 'Mir passt Freitag um 14 Uhr.')).toBe(true);
+    expect(accepts('"Cuma 14’te bana uyar."', 'Mir passt es am Freitag um 14 Uhr.')).toBe(true);
   });
   it('still rejects real mistakes', () => {
     expect(accepts('Perfekt: "Evde kaldım."', 'Ich habe zu Hause geblieben.')).toBe(false);
