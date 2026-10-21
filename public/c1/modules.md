@@ -1423,7 +1423,7 @@ Not alma şablonu: Konu → 3 ana nokta → örnek → sonuç. Sınavda cevap ya
 4) *Ein Beispiel hierfür sind die freiwilligen Feuerwehren.*
 5) *Sie sagt, dass ihr Beitrag ...*
 6) *Daraus folgt, dass der Staat Freiwillige besser unterstützen sollte.*
-7) *Weil viele wichtige Aufgaben wie der Brandschutz von Freiwilligen getragen werden. Deshalb sollten sie Weiterbildung und Versicherungsschutz erhalten.*
+7) *Der Staat sollte Freiwillige unterstützen, weil viele wichtige Aufgaben wie der Brandschutz von ihnen getragen werden. Deshalb sollten sie Weiterbildung und Versicherungsschutz erhalten.* (Yazılı cevapta tek başına *Weil …* cümlesi C1 için fazla konuşma dilidir.)
 8) b) — kısa, anahtar kelimeli, oklu; a) cümle yazmak zaman kaybettirir.
 
 🗣️ **KONUŞMA ALIŞTIRMASI:** Metni dinle, sadece Almanca madde not al, sonra notlarına bakarak 60 saniyede cevap ver: “Was ist die Kernaussage und welches Beispiel nennt die Sprecherin?”

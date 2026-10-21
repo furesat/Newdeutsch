@@ -34,4 +34,11 @@ describe('C1 module test answer keys', () => {
   it('module 9 item 6 names the indicative form as also acceptable', () => {
     expect(testSection(9)).toMatch(/6\) .*dabeihätte.*dabeihabe/)
   })
+
+  it('lesson 5.3 item 7 answers in a full sentence, not a bare weil clause', () => {
+    const start = md.indexOf('## 📗 Lektion 5.3')
+    const lesson = md.slice(start, md.indexOf('\n---', start))
+    const key = lesson.slice(lesson.indexOf('**CEVAP ANAHTARI**')).split('\n').find(l => l.startsWith('7) '))
+    expect(key).toMatch(/^7\) \*Der Staat sollte Freiwillige unterstützen, weil/)
+  })
 })
