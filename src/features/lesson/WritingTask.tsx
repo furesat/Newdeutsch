@@ -6,8 +6,15 @@ import { loadOutputs, updateOutputs } from '@/lib/db';
 import { markSelfChecked, saveOutputDraft, saveRevision, wordCountOf, type LearnerOutput } from '@/lib/outputs';
 import { recordSelfReport, useEvidenceSource } from '@/features/exercise/evidenceSource';
 import { Button } from '@/components/ui/primitives';
+import { AiFeedback } from '@/features/speaking/AiFeedback';
+import type { LessonLevel } from '@/lib/labFeedback';
 import { useStore } from '@/store/useStore';
 import { useT, type MessageKey } from '@/i18n';
+
+/** Course level from the lesson id in the task key: a2-… → A2, b1-… → B1, A1 modules (m00–m14) → A1. */
+export function levelOfTaskKey(taskKey: string): LessonLevel {
+  return taskKey.startsWith('a2-') ? 'A2' : taskKey.startsWith('b1-') ? 'B1' : 'A1';
+}
 
 const CHECKS: MessageKey[] = ['wt.check.task', 'wt.check.verb', 'wt.check.nouns', 'wt.check.punct', 'wt.check.phrase'];
 type Phase = 'write' | 'check' | 'revise' | 'done';
@@ -149,6 +156,17 @@ export function WritingTask({ taskKey, instruction }: { taskKey: string; instruc
           <Button full variant="secondary" onClick={() => setPhase('revise')}>
             {t('wt.revise')}
           </Button>
+          {/* Optional, only on request; hides itself when AI is off or not configured. */}
+          {text.trim() && (
+            <div className="space-y-1">
+              <AiFeedback
+                key={saved?.updatedAt ?? 0}
+                transcript={text}
+                task={{ kind: 'explain', context: 'lesson', level: levelOfTaskKey(taskKey), title: instruction, points: [] }}
+              />
+              <p className="text-[11px] text-muted only:hidden">{t('wt.aiNote')}</p>
+            </div>
+          )}
         </div>
       )}
     </div>

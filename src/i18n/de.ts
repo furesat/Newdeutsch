@@ -301,6 +301,7 @@ export const de: Record<MessageKey, string> = {
   "wt.revise": "Zweite Fassung schreiben",
   "wt.saveRevision": "Überarbeitung speichern",
   "wt.first": "Deine erste Fassung",
+  "wt.aiNote": "KI-Feedback ist eine Einschätzung; es zählt weder als Punktzahl noch als Nachweis des Könnens.",
   "rd.placeholder": "Schreib deine Antwort auf Deutsch …",
   "rd.compare": "Antwort vergleichen",
   "rd.model": "Musterantwort:",
