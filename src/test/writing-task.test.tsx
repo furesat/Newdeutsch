@@ -4,8 +4,9 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { EvidenceStore } from '@/lib/evidence';
 import { emptyEvidenceStore } from '@/lib/evidence';
-import { emptyOutputStore, normalizeOutputStore, saveOutputDraft, type OutputStore } from '@/lib/outputs';
+import { emptyOutputStore, markSelfChecked, normalizeOutputStore, saveOutputDraft, type OutputStore } from '@/lib/outputs';
 import { TaskBlockView } from '@/features/lesson/blocks';
+import { levelOfTaskKey } from '@/features/lesson/WritingTask';
 import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
 
 const box = vi.hoisted(() => ({ outputs: null as unknown as OutputStore, evidence: null as unknown as EvidenceStore }));
@@ -16,6 +17,16 @@ vi.mock('@/lib/db', async (orig) => ({
   updateEvidence: vi.fn(async (fn: (s: EvidenceStore) => EvidenceStore) => (box.evidence = fn(box.evidence))),
 }));
 
+const ai = vi.hoisted(() => ({ status: null as null | { configured: boolean; aiConfigured: boolean; authorized: boolean }, tasks: [] as unknown[] }));
+vi.mock('@/lib/labAi', async (orig) => ({
+  ...(await orig<typeof import('@/lib/labAi')>()),
+  getAccessStatus: vi.fn(async () => ai.status),
+  requestTranscriptFeedback: vi.fn(async (_t: string, task: unknown) => {
+    ai.tasks.push(task);
+    return 'network' as const;
+  }),
+}));
+
 const block = { type: 'task' as const, instruction: 'Dünü 5 cümleyle yaz.' };
 const flush = () => act(async () => undefined);
 
@@ -23,6 +34,8 @@ beforeEach(() => {
   cleanup();
   box.outputs = emptyOutputStore();
   box.evidence = emptyEvidenceStore();
+  ai.status = null;
+  ai.tasks = [];
 });
 
 const view = () =>
@@ -76,5 +89,35 @@ describe('writing task', () => {
     view();
     await flush();
     expect(screen.getByRole('textbox', { name: /Kendi metnin/ })).toHaveValue('Ich war im Park.');
+  });
+
+  it('after the self-check, optional AI feedback uses the lesson level and the learner text', async () => {
+    ai.status = { configured: true, aiConfigured: true, authorized: true };
+    box.outputs = saveOutputDraft(emptyOutputStore(), 'a2-m01-l1#7', 'Gestern habe ich eingekauft.', 1);
+    box.outputs = markSelfChecked(box.outputs, 'a2-m01-l1#7', [0]);
+    view();
+    await flush();
+    await flush();
+    fireEvent.click(screen.getByRole('button', { name: /geri bildirim/i }));
+    await flush();
+    expect(ai.tasks[0]).toMatchObject({ context: 'lesson', level: 'A2', title: 'Dünü 5 cümleyle yaz.' });
+  });
+
+  it('shows no AI feedback when AI is not configured', async () => {
+    box.outputs = saveOutputDraft(emptyOutputStore(), 'a2-m01-l1#7', 'Gestern habe ich eingekauft.', 1);
+    box.outputs = markSelfChecked(box.outputs, 'a2-m01-l1#7', [0]);
+    view();
+    await flush();
+    await flush();
+    expect(screen.queryByRole('button', { name: /geri bildirim/i })).toBeNull();
+  });
+});
+
+describe('levelOfTaskKey', () => {
+  it('reads the course level from the lesson id', () => {
+    expect(levelOfTaskKey('m03-l2#4')).toBe('A1');
+    expect(levelOfTaskKey('m00-l1#1')).toBe('A1');
+    expect(levelOfTaskKey('a2-m01-l1#7')).toBe('A2');
+    expect(levelOfTaskKey('b1-m12-l3#2')).toBe('B1');
   });
 });

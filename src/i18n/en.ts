@@ -301,6 +301,7 @@ export const en: Record<MessageKey, string> = {
   "wt.revise": "Write a second version",
   "wt.saveRevision": "Save revision",
   "wt.first": "Your first version",
+  "wt.aiNote": "AI feedback is an estimate; it does not count as a score or as skill evidence.",
   "rd.placeholder": "Write your answer in German …",
   "rd.compare": "Compare answer",
   "rd.model": "Model answer:",

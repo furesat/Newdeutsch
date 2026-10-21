@@ -110,6 +110,21 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-21 — Optional AI feedback for lesson writing tasks
+
+chg:
+- f: src/lib/labFeedback.ts, api/lab-feedback.ts
+  a: edit
+  n: FeedbackTask context 'lesson' + level A1/A2/B1 (judged at that level, du/Sie from the task, never the hotel du/ihr rule); API validates the level (unknown → A1)
+- f: src/features/lesson/WritingTask.tsx, src/i18n/{tr,de,en}.ts, src/test/{writing-task.test.tsx,../lib/labFeedback.test.ts}
+  a: add
+  n: after the self-check the existing AiFeedback appears under the learner's text (level from the task key a2-/b1-/A1), only on request, hidden when AI is off/unconfigured, labelled estimate (wt.aiNote); text still stays on the device unless the learner asks for feedback (Privacy already says so)
+vfy:
+- c: npm run lint / npm test / npm run validate:vocabulary / npm run build
+  r: pass
+- c: live Gemini lesson feedback
+  r: skip — to verify
+
 ## 2026-10-20 — Teacher review series (one PR at a time, #233–#256)
 
 chg:

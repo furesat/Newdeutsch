@@ -307,6 +307,7 @@ export const tr = {
   "wt.revise": "İkinci sürümü yaz",
   "wt.saveRevision": "Düzeltmeyi kaydet",
   "wt.first": "İlk sürümün",
+  "wt.aiNote": "Yapay zekâ geri bildirimi bir tahmindir; puan veya ustalık kanıtı sayılmaz.",
   "rd.placeholder": "Cevabını Almanca yaz…",
   "rd.compare": "Cevabı karşılaştır",
   "rd.model": "Örnek cevap:",

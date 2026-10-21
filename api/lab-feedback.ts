@@ -2,7 +2,7 @@
 // Anahtar yalnızca sunucuda. Model adı ortamdan (GEMINI_MODEL; güncel ad Google dokümanından).
 import { AUDIO_TYPES, MAX_AUDIO_B64, callGeminiJson, dailyLimit, isAuthorized, safeJson } from './_lab.js';
 import { takeSharedQuota } from './_quota.js';
-import { buildFeedbackPrompt, validateFeedback, type FeedbackTask } from '../src/lib/labFeedback.js';
+import { LESSON_LEVELS, buildFeedbackPrompt, validateFeedback, type FeedbackTask, type LessonLevel } from '../src/lib/labFeedback.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -72,6 +72,10 @@ function parseTask(t: any): FeedbackTask | null {
   const points = Array.isArray(t.points) ? t.points.filter((p: unknown) => typeof p === 'string').slice(0, 10).map((p: string) => p.slice(0, 200)) : [];
   const modelText = typeof t.modelText === 'string' ? t.modelText.slice(0, 1500) : undefined;
   if (!title) return null;
+  if (t.context === 'lesson') {
+    const level = LESSON_LEVELS.includes(t.level) ? (t.level as LessonLevel) : 'A1';
+    return { kind: t.kind, title, points, modelText, context: 'lesson', level };
+  }
   return { kind: t.kind, title, points, modelText, ...(t.context === 'c1' || t.context === 'a2' ? { context: t.context as 'c1' | 'a2' } : {}) };
 }
 

@@ -61,4 +61,16 @@ describe('AI geri bildirim doğrulama', () => {
     expect(written).not.toMatch(/Rezeptionist/);
     expect(buildFeedbackPrompt(task)).toMatch(/verbatim/);
   });
+
+  it('lesson context: judged at the lesson level, register from the task, no hotel rule', () => {
+    const task = { kind: 'explain' as const, context: 'lesson' as const, level: 'B1' as const, title: 'Schreibe eine E-Mail an deine Vermieterin.', points: [] };
+    const p = buildFeedbackPrompt(task, 'Sehr geehrte Frau Berger, die Heizung ist kaputt.');
+    expect(p).toMatch(/Niveau B1/);
+    expect(p).toMatch(/Erwarte keine Sprache über B1/);
+    expect(p).toMatch(/schriftliche Antwort/);
+    expect(p).toMatch(/Anrede \(du oder Sie\)/);
+    expect(p).not.toMatch(/NIE du\/ihr zu Sie/);
+    expect(p).not.toMatch(/Rezeptionist/);
+    expect(p).not.toMatch(/Goethe/);
+  });
 });
