@@ -313,12 +313,12 @@ export const TEST_05: GoetheTest = {
       id: 'e-l12',
       part: 3,
       number: 12,
-      prompt: 'Sie können diese Wohnung sofort mieten.',
+      prompt: 'Sie können die Wohnung ohne Anmeldung ansehen.',
       options: ['Richtig', 'Falsch'],
       answer: 1,
       document:
         'WOHNUNG ZU VERMIETEN\nFrei ab 1. April\nBesichtigung nach Anmeldung.',
-      explanation: 'Die Wohnung ist erst ab 1. April frei.',
+      explanation: 'Besichtigung nur nach Anmeldung.',
     },
     {
       id: 'e-l13',
