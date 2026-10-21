@@ -1,19 +1,19 @@
 st: stable
 phase: split
-last: "#251 merged (A2 package); B1 package: b1-m01–b1-m13 accept gender-neutral o / iş arkadaşı, Perfekt and order variants, würde for sorardım"
+last: "#253 merged (Goethe keys); fill-in package: A1 m10 selbständig + m13 reserviert, nine A2 blanks accept an equally correct word (gebucht, aufmacht, möchte, Karten/Tickets, könnten, muss/soll, Stockwerk)"
 chg:
-- f: src/content/b1/m01–m13.ts
+- f: src/content/modules/{m10,m13}.ts, src/content/a2/{m03,m08,m09,m10,m11,m12,m13}.ts
   a: fix
-  n: alts for natural correct answers in B1 lessons and test
-- f: src/test/b1-accepted-answers.test.ts, docs/TEACHER_REVIEW.md
+  n: fill-in alts for equally correct words; wrong forms stay wrong
+- f: src/test/{a1,a2}-fill-keys.test.ts, docs/TEACHER_REVIEW.md
   a: add
-  n: guard test (written first, failed 3/4 before the fix); teacher log row B1
+  n: guard tests (written first); teacher log rows A1 + A2/B1 MC/RF/fill keys
 vfy:
-- c: "npm run lint / npm test (850) / npm run validate:vocabulary / npm run build"
+- c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
   r: pass
-pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#251 merged"
+pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#253 merged"
 next:
-- "Next teacher-review PR: Goethe A1/A2 exam answer keys + C1 module tests (read keys against texts), then reading/listening items in A1 lessons (same checks, include dialogue blanks: keys, natural alts, load)"
+- "Queued branch: claude/edu-46-c1-test-keys (C1 test + lesson keys); merge main into it before opening. After that: A1 reading/listening variety needs a human teacher"
 - "Owner: apply 0004 + 0005 SQL after review, live Supabase audit, decide LAB_ACCESS_CODE, song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main"
 - "Package 16 gold-standard lessons + 24 reading/listening variety: need a German teacher review"
 - "Package 26: read-only review of codex/goethe-b1-20-visual-exams (do not push there)"
