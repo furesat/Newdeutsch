@@ -94,7 +94,7 @@ export const m10: Module = {
           title: 'Alıştırmalar',
           items: [
             { kind: 'dictation', audioText: 'Wo arbeitest du?', answer: 'Wo arbeitest du?', tr: 'Nerede çalışıyorsun?' },
-            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ich arbeite in der IT. Ich bin ___.', blanks: [{ answer: 'selbstständig' }], audioText: 'Ich arbeite in der IT. Ich bin selbstständig.', hint: 'BT’de çalışıyorum. Serbest çalışıyorum.' },
+            { kind: 'fill', promptMd: '🎧 Dinle ve eksik kelimeyi yaz: Ich arbeite in der IT. Ich bin ___.', blanks: [{ answer: 'selbstständig', alts: ['selbständig'] }], audioText: 'Ich arbeite in der IT. Ich bin selbstständig.', hint: 'BT’de çalışıyorum. Serbest çalışıyorum.' },
             { kind: 'translate', direction: 'tr-de', prompt: '"BT’de çalışıyorum."', answer: 'Ich arbeite in der IT' },
             { kind: 'translate', direction: 'tr-de', prompt: '"Serbest çalışıyorum."', answer: 'Ich bin selbstständig', alts: ['Ich bin selbststaendig', 'Ich bin selbständig', 'Ich arbeite freiberuflich', 'Ich bin freiberuflich tätig', 'Ich arbeite selbstständig'] },
             { kind: 'translate', direction: 'tr-de', prompt: 'müssen: "Bugün çalışmam gerek."', answer: 'Ich muss heute arbeiten', alts: ['Heute muss ich arbeiten'] },

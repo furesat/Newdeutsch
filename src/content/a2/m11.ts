@@ -312,7 +312,7 @@ export const a2m11: Module = {
           title: 'Alıştırmalar',
           items: [
             { kind: 'dictation', audioText: 'Es ist wichtig, dass wir Energie sparen.', answer: 'Es ist wichtig, dass wir Energie sparen.', tr: 'Enerji tasarrufu yapmamız önemli.' },
-            { kind: 'fill', promptMd: '"Giderken ışığı kapatmak gerekir." → Man ___ das Licht ausmachen, wenn man geht.', blanks: [{ answer: 'sollte' }] },
+            { kind: 'fill', promptMd: '"Giderken ışığı kapatmak gerekir." → Man ___ das Licht ausmachen, wenn man geht.', blanks: [{ answer: 'sollte', alts: ['muss', 'soll'] }] },
             { kind: 'fill', promptMd: '"Plastikten tasarruf etmek için bez çanta alıyorum." → …, um Plastik zu ___ .', blanks: [{ answer: 'sparen' }] },
             { kind: 'fill', promptMd: '🎧 Dinle ve yaz: Essensreste kommen in den ___ .', blanks: [{ answer: 'Biomüll' }], audioText: 'Essensreste kommen in den Biomüll.', hint: 'Yemek artıkları organik çöpe gider.' },
             { kind: 'mc', promptMd: '"Pfand" ne demek?', options: ['depozito', 'atık kâğıt', 'konteyner'], correctIndex: 0 },
@@ -357,7 +357,7 @@ export const a2m11: Module = {
       { kind: 'fill', promptMd: '"Yol dik, bu yüzden yavaş gidiyoruz." → Der Weg ist steil, deshalb ___ wir langsam.', blanks: [{ answer: 'gehen' }] },
       { kind: 'fill', promptMd: '"Şehre değil, göle gidiyoruz." → Wir fahren nicht in die Stadt, ___ an den See.', blanks: [{ answer: 'sondern' }] },
       { kind: 'mc', promptMd: 'Doğru cümle hangisi?', options: ['Es ist kalt, aber ich gehe spazieren.', 'Es ist kalt, aber gehe ich spazieren.', 'Es ist kalt, deshalb ich gehe spazieren.'], correctIndex: 0 },
-      { kind: 'fill', promptMd: '"Enerji tasarrufu yapmak gerekir." → Man ___ Energie sparen.', blanks: [{ answer: 'sollte' }] },
+      { kind: 'fill', promptMd: '"Enerji tasarrufu yapmak gerekir." → Man ___ Energie sparen.', blanks: [{ answer: 'sollte', alts: ['muss', 'soll'] }] },
       { kind: 'mc', promptMd: '"der Nebel" ne demek?', options: ['sis', 'fırtına', 'kar'], correctIndex: 0 },
       { kind: 'translate', direction: 'tr-de', prompt: '"Ben küçükken çok kar olurdu."', answer: 'Als ich klein war, hatten wir viel Schnee', alts: ['Als ich klein war, gab es viel Schnee'] },
       { kind: 'match', promptMd: 'Eşleştir.', pairs: [{ left: 'die Umwelt', right: 'çevre' }, { left: 'der Wald', right: 'orman' }, { left: 'trocken', right: 'kuru' }, { left: 'das Pfand', right: 'depozito' }] },

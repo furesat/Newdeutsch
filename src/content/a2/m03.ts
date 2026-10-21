@@ -198,7 +198,7 @@ export const a2m03: Module = {
           items: [
             { kind: 'dictation', audioText: 'Wie hoch ist die Miete?', answer: 'Wie hoch ist die Miete?', tr: 'Kira ne kadar?' },
             { kind: 'fill', promptMd: '"Geçen ay taşındık." → Wir ___ letzten Monat ___ . (umziehen)', blanks: [{ answer: 'sind' }, { answer: 'umgezogen' }] },
-            { kind: 'fill', promptMd: '"Daire üçüncü katta." → Die Wohnung liegt im dritten ___ .', blanks: [{ answer: 'Stock' }] },
+            { kind: 'fill', promptMd: '"Daire üçüncü katta." → Die Wohnung liegt im dritten ___ .', blanks: [{ answer: 'Stock', alts: ['Stockwerk'] }] },
             { kind: 'fill', promptMd: '🎧 Dinle ve yaz: Sind die ___ inklusive?', blanks: [{ answer: 'Nebenkosten' }], audioText: 'Sind die Nebenkosten inklusive?', hint: 'Yan giderler dahil mi?' },
             { kind: 'mc', promptMd: '"750 € warm" ne demek?', options: ['Isınma ve yan giderler dahil 750 €', 'Isınma hariç 750 €', 'Sadece elektrik 750 €'], correctIndex: 0 },
             { kind: 'mc', promptMd: '"EG" ilanda ne demek?', options: ['Erdgeschoss (zemin kat)', 'Einzelgarage', 'Einbauküche'], correctIndex: 0 },

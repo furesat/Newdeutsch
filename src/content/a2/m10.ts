@@ -87,7 +87,7 @@ export const a2m10: Module = {
           title: 'Alıştırmalar',
           items: [
             { kind: 'dictation', audioText: 'Können Sie mir sagen, wo der Geldautomat ist?', answer: 'Können Sie mir sagen, wo der Geldautomat ist?', tr: 'ATM’nin nerede olduğunu söyleyebilir misiniz?' },
-            { kind: 'fill', promptMd: '"Bankanın ne zaman açıldığını biliyor musunuz?" → Wissen Sie, wann die Bank ___ ?', blanks: [{ answer: 'öffnet' }] },
+            { kind: 'fill', promptMd: '"Bankanın ne zaman açıldığını biliyor musunuz?" → Wissen Sie, wann die Bank ___ ?', blanks: [{ answer: 'öffnet', alts: ['aufmacht'] }] },
             { kind: 'fill', promptMd: '"Şifreyi nasıl değiştirebileceğimi bilmiyorum." → Ich weiß nicht, wie ich das Passwort ändern ___ .', blanks: [{ answer: 'kann' }] },
             { kind: 'fill', promptMd: '🎧 Dinle ve yaz: Ich möchte 200 Euro ___ .', blanks: [{ answer: 'abheben' }], audioText: 'Ich möchte 200 Euro abheben.', hint: '200 euro çekmek istiyorum.' },
             { kind: 'mc', promptMd: 'Doğru dolaylı soru hangisi?', options: ['Wissen Sie, wo die Post ist?', 'Wissen Sie, wo ist die Post?', 'Wissen Sie, die Post wo ist?'], correctIndex: 0 },
@@ -195,7 +195,7 @@ export const a2m10: Module = {
           title: 'Alıştırmalar',
           items: [
             { kind: 'dictation', audioText: 'Könnten Sie mir bitte helfen?', answer: 'Könnten Sie mir bitte helfen?', tr: 'Bana yardım edebilir miydiniz lütfen?' },
-            { kind: 'fill', promptMd: '"Bir randevu rica ediyorum." → Ich ___ gern einen Termin.', blanks: [{ answer: 'hätte' }] },
+            { kind: 'fill', promptMd: '"Bir randevu rica ediyorum." → Ich ___ gern einen Termin.', blanks: [{ answer: 'hätte', alts: ['möchte'] }] },
             { kind: 'fill', promptMd: '"Bunu tekrar eder miydiniz?" → ___ Sie das bitte wiederholen?', blanks: [{ answer: 'Würden' }] },
             { kind: 'fill', promptMd: '🎧 Dinle ve yaz: Mein Reisepass ist ___ .', blanks: [{ answer: 'abgelaufen' }], audioText: 'Mein Reisepass ist abgelaufen.', hint: 'Pasaportumun süresi doldu.' },
             { kind: 'mc', promptMd: '"Wäre es möglich, …?" ne anlama gelir?', options: ['… mümkün olur muydu?', '… mümkün müydü?', '… mümkün olacak mı?'], correctIndex: 0 },

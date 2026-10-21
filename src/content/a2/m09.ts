@@ -309,7 +309,7 @@ export const a2m09: Module = {
           items: [
             { kind: 'dictation', audioText: 'Mir hat die Sängerin am besten gefallen.', answer: 'Mir hat die Sängerin am besten gefallen.', tr: 'En çok şarkıcıyı beğendim.' },
             { kind: 'fill', promptMd: '"Bence konser çok yüksek sesliydi." → Meiner Meinung nach ___ das Konzert zu laut.', blanks: [{ answer: 'war' }] },
-            { kind: 'fill', promptMd: '"Saat 20’deki gösteri için iki bilet." → Zwei ___ für die Vorstellung um 20 Uhr.', blanks: [{ answer: 'Eintrittskarten' }] },
+            { kind: 'fill', promptMd: '"Saat 20’deki gösteri için iki bilet." → Zwei ___ für die Vorstellung um 20 Uhr.', blanks: [{ answer: 'Eintrittskarten', alts: ['Karten', 'Tickets'] }] },
             { kind: 'fill', promptMd: '🎧 Dinle ve yaz: Das sehe ich ___ .', blanks: [{ answer: 'anders' }], audioText: 'Das sehe ich anders.', hint: 'Ben öyle düşünmüyorum.' },
             { kind: 'mc', promptMd: '"Filmi beğendim." doğru cümle?', options: ['Mir hat der Film gefallen.', 'Ich habe der Film gefallen.', 'Mich hat der Film gefallen.'], correctIndex: 0 },
             { kind: 'mc', promptMd: '"Über Geschmack kann man nicht streiten." anlamı:', options: ['Zevkler tartışılmaz.', 'Yemek tartışılmaz.', 'Fikir söylemek yasak.'], correctIndex: 0 },

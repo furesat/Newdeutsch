@@ -347,7 +347,7 @@ export const a2m12: Module = {
     title: 'A2 Modül 12 Testi',
     passScore: 60,
     items: [
-      { kind: 'fill', promptMd: '"Ne önerirsiniz?" → Was ___ Sie empfehlen?', blanks: [{ answer: 'würden' }] },
+      { kind: 'fill', promptMd: '"Ne önerirsiniz?" → Was ___ Sie empfehlen?', blanks: [{ answer: 'würden', alts: ['könnten'] }] },
       { kind: 'mc', promptMd: '"Şnitzel alayım." (kibar sipariş)', options: ['Ich hätte gern das Schnitzel.', 'Ich habe das Schnitzel.', 'Ich will das Schnitzel haben jetzt.'], correctIndex: 0 },
       { kind: 'fill', promptMd: '"Süte alerjim var." → Ich bin allergisch ___ Milch.', blanks: [{ answer: 'gegen' }] },
       { kind: 'mc', promptMd: '"der Topf, ___ ich gekauft habe"', options: ['den', 'der', 'das'], correctIndex: 0 },
