@@ -1,19 +1,19 @@
 st: stable
 phase: split
-last: "#242 merged (m07 alts); m08 alts: immer geradeaus, nach rechts, bis zur Ampel geradeaus, gegenüber vom, fährst, nah, in der Nähe"
+last: "#243 merged (m08 alts); m09 alts: gerne, adverb-first order, in der Woche, schwimmen gehen, Lust auf, willst, sollen wir, leider nicht"
 chg:
-- f: src/content/modules/m08.ts
+- f: src/content/modules/m09.ts
   a: fix
-  n: alts for natural correct answers in m08 lessons and test
-- f: src/test/m08-accepted-answers.test.ts, docs/TEACHER_REVIEW.md
+  n: alts for natural correct answers in m09 lessons and test
+- f: src/test/m09-accepted-answers.test.ts, docs/TEACHER_REVIEW.md
   a: add
-  n: guard test (written first, failed 2/3 before the fix); teacher log row m08
+  n: guard test (written first, failed 3/4 before the fix); teacher log row m09
 vfy:
 - c: "npm run lint / npm test (792) / npm run validate:vocabulary / npm run build"
   r: pass (src/test/app.test.tsx landing test failed once in the first full run under load, passed alone and on the full rerun; known flake, not touched here)
 pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#234 merged"
 next:
-- "Next teacher-review PR: m09 (same checks, include dialogue blanks: keys, natural alts, load)"
+- "Next teacher-review PR: m10 (same checks, include dialogue blanks: keys, natural alts, load)"
 - "Owner: apply 0004 + 0005 SQL after review, live Supabase audit, decide LAB_ACCESS_CODE, song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main"
 - "Package 16 gold-standard lessons + 24 reading/listening variety: need a German teacher review"
 - "Package 26: read-only review of codex/goethe-b1-20-visual-exams (do not push there)"
