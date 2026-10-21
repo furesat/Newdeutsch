@@ -16,7 +16,7 @@ vfy:
 pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#257 merged"
 next:
 - "Teacher-review key pass is complete (A1/A2/B1/C1 lessons + tests, Goethe A1/A2). Remaining items need a human German teacher (TEACHER_REVIEW.md: estMinutes, exam-word blocks, gold-standard lessons, reading/listening variety)"
-- "Owner (2026-10-21: Supabase MCP only sees project meinhotel, not DeutschDa cxltxudeauqklmstaxhc — SQL not applied): apply 0004 + 0005 SQL after review, live Supabase audit, decide LAB_ACCESS_CODE, song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main"
+- "Owner (2026-10-21: Supabase MCP only sees project meinhotel, not the app project neodeutsch (lgdwdovhjdjloswrydvv, VITE_SUPABASE_URL) — SQL not applied; Vercel prod has GEMINI_* set, LAB_ACCESS_CODE unset (open mode)): apply 0004 + 0005 SQL after review, live Supabase audit, decide LAB_ACCESS_CODE, song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main"
 - "Package 16 gold-standard lessons + 24 reading/listening variety: need a German teacher review"
 - "Package 26 done (docs/GOETHE_B1_BRANCH_REVIEW.md): B1 branch needs a content rewrite by its author before merging; do not push there"
 - "Live check of lesson AI feedback once GEMINI_* is set; Sprachdetektiv evidence only if its cases get linked to course words"
