@@ -21,6 +21,7 @@ import { courseOfModule, getDictionary, TYPED_COURSES } from '@/content/course';
 import { fixSavedWordLevel, isValidSavedWord, safeVocabularyId } from '@/lib/vocabulary';
 import { bumpToday } from '@/lib/dailyActivity';
 import type { GoetheProgress } from '@/lib/goetheA1';
+import type { GoetheB1Progress } from '@/lib/goetheB1';
 import type { GoetheA2Progress } from '@/lib/goetheA2';
 
 interface StoreState {
@@ -44,6 +45,7 @@ interface StoreState {
   saveC1Activity: (profileId: string, id: string, value: import('@/content/c1activities').C1ActivityProgress) => void;
   saveGoethe: (profileId: string, value: GoetheProgress) => void;
   saveGoetheA2: (profileId: string, value: GoetheA2Progress) => void;
+  saveGoetheB1: (profileId: string, value: GoetheB1Progress) => void;
   completeSong: (songId: string) => void;
   unlockModule: (moduleId: string) => void;
   setSettings: (patch: Partial<Settings>) => void;
@@ -274,6 +276,13 @@ export const useStore = create<StoreState>((set, get) => ({
   saveGoetheA2: (profileId, value) => {
     if (get().settings.activeProfileId !== profileId) return;
     const next = { ...get().progress, goetheA2: value };
+    set({ progress: next });
+    persist(next);
+  },
+
+  saveGoetheB1: (profileId, value) => {
+    if (get().settings.activeProfileId !== profileId) return;
+    const next = { ...get().progress, goetheB1: value };
     set({ progress: next });
     persist(next);
   },
@@ -556,4 +565,3 @@ export const useStore = create<StoreState>((set, get) => ({
     persistSettings(next);
   },
 }));
-

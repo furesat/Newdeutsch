@@ -1,9 +1,19 @@
 // Sıralı, iptal edilebilir konuşma: önce /api/tts (Azure, anahtar sunucuda), olmazsa cihaz sesi.
 // Goethe dinleme ve Yolda Almanca bunu kullanır.
 import { fetchSpeech } from '@/lib/speakerPool';
+import { ttsParts } from '@/lib/ttsParts';
+
+export { ttsParts };
 
 const cache = new Map<string, Promise<Blob>>();
 const abortError = () => new DOMException('Playback cancelled', 'AbortError');
+
+const wordCount = (text: string) => text.trim().split(/\s+/u).length;
+
+/** Longest a track may play: 40 s, or about 0.6 s per word plus a margin for long scripts. */
+export function playLimitMs(text: string, rate = 1) {
+  return Math.max(40_000, Math.round((wordCount(text) * 600) / rate) + 20_000);
+}
 
 export interface SpeechOpts {
   /** Azure voice name, e.g. de-DE-KatjaNeural. */
@@ -24,25 +34,28 @@ export async function playSpeech(
   const rate = opts.rate ?? 1;
   if (signal.aborted) throw abortError();
   if (opts.useAzure) {
+    // Long scripts are read part by part; together they count as one play.
+    const parts = ttsParts(text);
+    const pending = parts.map((part) => cachedSpeech(part, opts.voice));
+    let started = false;
+    const startOnce = () => {
+      if (!started) {
+        started = true;
+        onStart();
+      }
+    };
     try {
-      const key = `${opts.voice}|${text}`;
-      let pending = cache.get(key);
-      if (!pending) {
-        pending = fetchSpeech(text, opts.voice);
-        cache.set(key, pending);
-        pending.catch(() => cache.delete(key));
-        // Keep the in-memory cache bounded for long playlists.
-        if (cache.size > 80) cache.delete(cache.keys().next().value!);
+      for (let i = 0; i < parts.length; i++) {
+        const blob = await speechBlob(pending[i], signal, 8000 + wordCount(parts[i]) * 30);
+        if (signal.aborted) throw abortError();
+        const url = URL.createObjectURL(blob);
+        try {
+          await playAudio(url, signal, startOnce, rate, playLimitMs(parts[i], rate));
+        } finally {
+          URL.revokeObjectURL(url);
+        }
       }
-      const blob = await speechBlob(pending, signal);
-      if (signal.aborted) throw abortError();
-      const url = URL.createObjectURL(blob);
-      try {
-        await playAudio(url, signal, onStart, rate);
-        return;
-      } finally {
-        URL.revokeObjectURL(url);
-      }
+      return;
     } catch (e) {
       if (
         signal.aborted ||
@@ -50,13 +63,27 @@ export async function playSpeech(
       )
         throw abortError();
       // If a started track fails, do not silently restart it with another voice.
-      if (e instanceof Error && e.message === 'audio-interrupted') throw e;
+      if (started || (e instanceof Error && e.message === 'audio-interrupted'))
+        throw new Error('audio-interrupted');
     }
   }
   await playDevice(text, opts.lang, rate, signal, onStart);
 }
 
-function speechBlob(pending: Promise<Blob>, signal: AbortSignal) {
+function cachedSpeech(text: string, voice: string) {
+  const key = `${voice}|${text}`;
+  let pending = cache.get(key);
+  if (!pending) {
+    pending = fetchSpeech(text, voice);
+    cache.set(key, pending);
+    pending.catch(() => cache.delete(key));
+    // Keep the in-memory cache bounded for long playlists.
+    if (cache.size > 80) cache.delete(cache.keys().next().value!);
+  }
+  return pending;
+}
+
+function speechBlob(pending: Promise<Blob>, signal: AbortSignal, waitMs: number) {
   return new Promise<Blob>((resolve, reject) => {
     const clean = () => {
       clearTimeout(timer);
@@ -69,7 +96,7 @@ function speechBlob(pending: Promise<Blob>, signal: AbortSignal) {
     const timer = window.setTimeout(() => {
       clean();
       reject(new Error('tts-timeout'));
-    }, 8000);
+    }, waitMs);
     signal.addEventListener('abort', abort, { once: true });
     if (signal.aborted) {
       abort();
@@ -88,7 +115,7 @@ function speechBlob(pending: Promise<Blob>, signal: AbortSignal) {
   });
 }
 
-function playAudio(url: string, signal: AbortSignal, onStart: () => void, rate = 1) {
+function playAudio(url: string, signal: AbortSignal, onStart: () => void, rate: number, limitMs: number) {
   return new Promise<void>((resolve, reject) => {
     const audio = new Audio(url);
     audio.defaultPlaybackRate = audio.playbackRate = rate;
@@ -105,7 +132,7 @@ function playAudio(url: string, signal: AbortSignal, onStart: () => void, rate =
     const abort = () => finish(abortError());
     const timeout = window.setTimeout(
       () => finish(new Error(started ? 'audio-interrupted' : 'audio-timeout')),
-      40_000,
+      limitMs,
     );
     signal.addEventListener('abort', abort, { once: true });
     audio.onplaying = () => {
@@ -155,7 +182,7 @@ function playDevice(text: string, lang: string, rate: number, signal: AbortSigna
     const timeout = window.setTimeout(() => {
       speechSynthesis.cancel();
       finish(new Error('audio-timeout'));
-    }, 40_000);
+    }, playLimitMs(text, rate));
     signal.addEventListener('abort', abort, { once: true });
     utterance.onstart = () => onStart();
     utterance.onend = () => finish();
