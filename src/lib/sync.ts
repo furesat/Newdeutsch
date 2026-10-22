@@ -1,6 +1,7 @@
-// Cloud sync (Supabase). Signed-in accounts use only user_profile_state (RLS auth.uid());
-// the legacy device tables below are for the old device-only mode and are never used for accounts.
-// Legacy device mode: a random device id scopes rows.
+// Cloud sync (Supabase). Only signed-in accounts sync, and only to user_profile_state (RLS auth.uid()).
+// The legacy device tables (device_state / device_profile_state) are locked since 2026-10-22
+// (migration 0004): without an account — signed out, session still loading, guest — data stays local.
+// The device id below is kept for display and for the row helpers.
 // Dexie stays the offline source of truth; Supabase is a best-effort cloud
 // backup/mirror. Profile learning state is stored in one row per stable profile
 // id so switching profiles cannot overwrite another profile's progress/cards.
@@ -8,7 +9,6 @@ import { getSupabase, supabaseEnabled } from './supabase';
 import { getAuthState, isGuest } from './auth';
 import { pushActiveAccountProfile } from './accountSync';
 import {
-  exportData,
   importData,
   getLocalUpdatedAt,
   setLocalUpdatedAt,
@@ -19,8 +19,6 @@ import { defaultProgress, defaultProfileLearningSettings } from '@/types/progres
 
 export { supabaseEnabled };
 
-const LEGACY_TABLE = 'device_state';
-const PROFILE_TABLE = 'device_profile_state';
 const DEVICE_KEY = 'deutschweg-device-id';
 
 // Cached so we don't hit synchronous localStorage on every call (e.g. each
@@ -156,41 +154,6 @@ export function bundleFromProfileCloudRows(rows: Pick<ProfileCloudRow, 'data' | 
   };
 }
 
-function isMissingProfileTable(error: unknown): boolean {
-  const message = String((error as { message?: unknown; code?: unknown })?.message ?? '').toLowerCase();
-  const code = String((error as { code?: unknown })?.code ?? '');
-  return code === '42P01' || message.includes(PROFILE_TABLE);
-}
-
-async function pullProfileRemote(): Promise<RemoteState | null> {
-  const sb = await getSupabase();
-  if (!sb) return null;
-  const { data, error } = await sb
-    .from(PROFILE_TABLE)
-    .select('data, updated_at')
-    .eq('device_id', getDeviceId());
-  if (error) {
-    if (isMissingProfileTable(error)) return null;
-    throw error;
-  }
-  return bundleFromProfileCloudRows((data ?? []) as Pick<ProfileCloudRow, 'data' | 'updated_at'>[]);
-}
-
-async function pullLegacyRemote(): Promise<RemoteState | null> {
-  const sb = await getSupabase();
-  if (!sb) return null;
-  const { data, error } = await sb
-    .from(LEGACY_TABLE)
-    .select('data, updated_at')
-    .eq('device_id', getDeviceId())
-    .maybeSingle();
-  // Throw on a real error (network/service down) so startup reconcile does NOT
-  // mistake it for "no remote data" and overwrite newer cloud data.
-  if (error) throw error;
-  if (!data?.data) return null;
-  return { data: data.data as BackupBundle, updatedAt: new Date(data.updated_at).getTime() };
-}
-
 /** Girişli kullanıcı: eski cihaz tabloları (açık RLS, audit P0-02) ne okunur ne yazılır. */
 const signedIn = () => {
   const auth = getAuthState();
@@ -198,49 +161,26 @@ const signedIn = () => {
 };
 
 export async function pullRemote(): Promise<RemoteState | null> {
-  // Hesap verisi AccountProfileGate + user_profile_state üzerinden gelir.
-  if (signedIn()) return null;
-  const profileRemote = await pullProfileRemote();
-  if (profileRemote) return profileRemote;
-  return pullLegacyRemote();
+  // Hesap verisi AccountProfileGate + user_profile_state üzerinden gelir; kilitli cihaz tabloları okunmaz.
+  return null;
 }
 
 export async function pushRemote(): Promise<boolean> {
-  const sb = await getSupabase();
-  if (!sb) return false;
-  const nowStr = new Date().toISOString();
-  // Girişli kullanıcı: yalnızca kendi hesap tablosu (user_profile_state, RLS auth.uid()).
-  // Tablo yoksa veri cihazda kalır; herkese açık eski cihaz tablolarına ASLA düşülmez (audit P0-02).
+  // Yalnızca girişli kullanıcı: kendi hesap tablosu (user_profile_state, RLS auth.uid()).
+  // Tablo yoksa veri cihazda kalır; kilitli eski cihaz tablolarına ASLA yazılmaz (audit P0-02).
   const auth = getAuthState();
-  if (auth.status === 'signedIn' && auth.userId) {
-    const res = await pushActiveAccountProfile(auth.userId, nowStr);
-    if (res === 'ok' || res === 'skip') {
-      await setLocalUpdatedAt(new Date(nowStr).getTime());
-      return true;
-    }
-    if (res === 'missing') accountCloudMissing = true;
-    return false;
+  if (auth.status !== 'signedIn' || !auth.userId) return false;
+  if (!(await getSupabase())) return false;
+  const nowStr = new Date().toISOString();
+  const res = await pushActiveAccountProfile(auth.userId, nowStr);
+  if (res === 'ok' || res === 'skip') {
+    // Mirror the pushed timestamp into local so reconcileOnStartup doesn't keep
+    // seeing remote as "newer" and re-importing identical data on every launch.
+    await setLocalUpdatedAt(new Date(nowStr).getTime());
+    return true;
   }
-  const bundle = await exportData();
-  const rows = profileCloudRowsFromBundle(bundle, getDeviceId(), nowStr)
-    .filter((row) => row.profile_id === bundle.settings.activeProfileId);
-  const { error } = await sb
-    .from(PROFILE_TABLE)
-    .upsert(rows, { onConflict: 'device_id,profile_id' });
-  if (error) {
-    if (!isMissingProfileTable(error)) return false;
-    // Migration not applied yet: keep old whole-device backup path as a safe
-    // temporary fallback. The next migrated deploy writes only the active
-    // profile row to avoid stale inactive-profile overwrites.
-    const legacy = await sb
-      .from(LEGACY_TABLE)
-      .upsert({ device_id: getDeviceId(), data: bundle, updated_at: nowStr });
-    if (legacy.error) return false;
-  }
-  // Mirror the pushed timestamp into local so reconcileOnStartup doesn't keep
-  // seeing remote as "newer" and re-importing identical data on every launch.
-  await setLocalUpdatedAt(new Date(nowStr).getTime());
-  return true;
+  if (res === 'missing') accountCloudMissing = true;
+  return false;
 }
 
 // ── Status broadcasting (for the Settings UI indicator) ───────────────
@@ -283,8 +223,8 @@ let inFlight = false;
 let hasPending = false;
 
 export async function syncNow(): Promise<boolean> {
-  // Misafir verisi yalnızca cihazda kalır.
-  if (!supabaseEnabled || isGuest()) return false;
+  // Misafir ve hesapsız veri yalnızca cihazda kalır.
+  if (!supabaseEnabled || isGuest() || !signedIn()) return false;
   // Cancel any pending debounced push so we don't fire a duplicate request
   // right after a manual/explicit sync.
   if (timer) {
@@ -320,7 +260,7 @@ export async function syncNow(): Promise<boolean> {
 /** Mark local data dirty (bump timestamp) and schedule a debounced push. */
 export function triggerSync(delay = 3000): void {
   void setLocalUpdatedAt(Date.now());
-  if (!supabaseEnabled || isGuest()) return;
+  if (!supabaseEnabled || isGuest() || !signedIn()) return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(() => {
     void syncNow();
@@ -333,7 +273,7 @@ export function triggerSync(delay = 3000): void {
  * store can reload state), else null.
  */
 export async function reconcileOnStartup(): Promise<BackupBundle | null> {
-  if (!supabaseEnabled || isGuest()) return null;
+  if (!supabaseEnabled || isGuest() || !signedIn()) return null;
   try {
     const remote = await pullRemote();
     const localUpdated = await getLocalUpdatedAt();
