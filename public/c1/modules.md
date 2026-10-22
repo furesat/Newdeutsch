@@ -2515,6 +2515,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Sınav ve üniversite düzeyinde yapılandırılmış, tutarlı ve ikna edici metinler yazmak.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Giriş, pozisyon, gerekçe, karşı görüş ve sonuçtan oluşan bir Stellungnahme yazmak; bir konuyu iki yönlü tartıp ayrımlı bir sonuca bağlamak; duygusal bir şikâyeti nesnel, somut ve net talepli resmî bir mektuba dönüştürmek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 6.1 — Stellungnahme Yazma
@@ -2542,27 +2548,42 @@ Stellungnahme yapısı: 1) Konuyu tanıt, 2) pozisyonunu belirt, 3) iki gerekçe
 > – Genau, dann zwei Gründe, ein Gegenargument und abschließend dein Fazit – jeweils ein eigener Absatz. = Aynen, sonra iki gerekçe, bir karşı argüman ve sonunda vardığın sonuç; her biri ayrı paragraf.
 
 📖 **OKUMA METNİ**
-*Örnek metin (Mustertext) — paragraf işlevlerine dikkat et:*
+Örnek metnin paragraflarını işlevlerine göre işaretle: giriş, pozisyon ve gerekçeler, karşı argüman, sonuç.
+```c1-activity
+{
+  "id": "c1-6-1-reading",
+  "kind": "choice",
+  "title": "6.1 · Paragraf işlevleri",
+  "prompt": "Bu Stellungnahme'nin yapısı için hangi ifade doğru?",
+  "stimulusDe": "(Einleitung) Immer mehr Unternehmen in Österreich beschäftigen Mitarbeitende, deren Erstsprache nicht Deutsch ist. Einleitend lässt sich daher fragen, ob Arbeitgeber Sprachkurse während der Arbeitszeit anbieten sollten.\n\n(Position + Gründe) Meines Erachtens sprechen gute Gründe dafür. Dafür spricht vor allem, dass bessere Sprachkenntnisse Missverständnisse im Arbeitsalltag verringern. Darüber hinaus fühlen sich Beschäftigte stärker eingebunden, was ihre Motivation erhöht.\n\n(Gegenargument) Zwar entstehen dem Unternehmen zunächst Kosten, jedoch dürften sich diese langfristig durch weniger Fehler auszahlen.\n\n(Schluss) Abschließend möchte ich betonen, dass Sprachkurse am Arbeitsplatz eine Investition in Zusammenarbeit und Qualität sind.",
+  "options": [
+    "Die Position wird erst im Schluss genannt, damit die Leserin selbst urteilen kann.",
+    "Die Position steht im zweiten Absatz; das Gegenargument wird mit „Zwar … jedoch“ begrenzt, und der Schluss bringt kein neues Argument.",
+    "Der Text nennt drei Gegenargumente und widerlegt jedes einzeln."
+  ],
+  "correct": 1,
+  "explanation": "*Meines Erachtens sprechen gute Gründe dafür* ikinci paragrafta; tek karşı argüman (maliyet) *Zwar … jedoch* ile sınırlanıyor; sonuç yalnızca pozisyonu toparlıyor.",
+  "listen": false
+}
+```
 
-> *(Einleitung) Immer mehr Unternehmen in Österreich beschäftigen Mitarbeitende, deren Erstsprache nicht Deutsch ist. Einleitend lässt sich daher fragen, ob Arbeitgeber Sprachkurse während der Arbeitszeit anbieten sollten.*
->
-> *(Position + Gründe) Meines Erachtens sprechen gute Gründe dafür. Dafür spricht vor allem, dass bessere Sprachkenntnisse Missverständnisse im Arbeitsalltag verringern. Darüber hinaus fühlen sich Beschäftigte stärker eingebunden, was ihre Motivation erhöht.*
->
-> *(Gegenargument) Zwar entstehen dem Unternehmen zunächst Kosten, jedoch dürften sich diese langfristig durch weniger Fehler auszahlen.*
->
-> *(Schluss) Abschließend möchte ich betonen, dass Sprachkurse am Arbeitsplatz eine Investition in Zusammenarbeit und Qualität sind.*
-
-**Sorular:**
-1. Yazar pozisyonunu hangi paragrafta ve hangi kalıpla veriyor? → ______
-2. İki gerekçe nedir? → ______
-3. Karşı argüman nasıl sınırlandırılıyor? → ______
-4. Sonuç paragrafında yeni bir argüman var mı? → ______
-
-**Cevap:**
-1) İkinci paragraf: *Meines Erachtens sprechen gute Gründe dafür.*
-2) Daha az yanlış anlaşılma; daha fazla aidiyet ve motivasyon.
-3) *Zwar ... jedoch* ile: maliyet var ama uzun vadede karşılığını verir.
-4) Hayır — sadece pozisyon güçlü bir cümleyle toparlanıyor.
+```c1-activity
+{
+  "id": "c1-6-1-listening",
+  "kind": "choice",
+  "title": "6.1 · Dinle: yazma danışmanlığı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Danışman öğrencinin taslağı için en önemli değişikliği ne olarak görüyor?",
+  "options": [
+    "Mehr Fremdwörter verwenden, damit der Text akademischer klingt.",
+    "Die eigene Position früher und klarer nennen und das neue Argument aus dem Schluss in den Hauptteil verschieben.",
+    "Das Gegenargument streichen, weil es die eigene Position schwächt."
+  ],
+  "correct": 1,
+  "explanation": "Danışman iki şeyi söylüyor: pozisyon ancak sonda geliyor ve sonuçta yeni bir argüman var. Yabancı kelime veya karşı argümanı silmek önerilmiyor; tersine karşı argüman *gut gelungen*.",
+  "listen": true,
+  "stimulusDe": "Ich habe Ihren Entwurf gelesen, und die Grundidee ist überzeugend. Das Gegenargument zu den Kosten haben Sie sogar sehr gut eingebaut. Zwei Dinge würde ich aber ändern. Erstens erfährt man Ihre eigene Position erst ganz am Ende. Für eine Stellungnahme sollte sie spätestens im zweiten Absatz klar formuliert sein. Zweitens bringen Sie im Schluss plötzlich ein neues Argument, nämlich die Umwelt. Dieses Argument gehört in den Hauptteil. Der Schluss sollte nur noch bündeln, was Sie gezeigt haben. Wenn Sie diese beiden Punkte überarbeiten, ist der Text deutlich stärker."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Stellungnahme'nin beş adımını sırala.
@@ -2584,13 +2605,63 @@ Stellungnahme yapısı: 1) Konuyu tanıt, 2) pozisyonunu belirt, 3) iki gerekçe
 7) Sonuçta yeni konu (*Mensa*) açılmış; sil ve pozisyonu toparla: *Abschließend möchte ich betonen, dass kostenlose Beratung eine sinnvolle Investition ist.*
 8) *Darüber hinaus ist zu berücksichtigen, dass ...* / *Ein weiterer Grund besteht darin, dass ...*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Yazmadan önce 60 saniye sesli plan yap: “Einleitend … Meines Erachtens … Dafür spricht … Zwar … jedoch … Abschließend …”. Sonra yaz.
+```c1-activity
+{
+  "id": "c1-6-1-writing",
+  "kind": "output",
+  "title": "6.1 · Kısa Stellungnahme",
+  "prompt": "“Otellerde çalışanlara ücretsiz Almanca kursu verilmeli mi?” sorusuna 80–120 Almanca kelimelik bir Stellungnahme yaz. Beş adım: *Einleitend …*, *Meines Erachtens …*, *Dafür spricht vor allem, dass …* / *Darüber hinaus …*, *Zwar … jedoch …*, *Abschließend …*. Her adımı ayrı paragraf yap; rakam veya yasal kural uydurma.",
+  "modelDe": "Einleitend stellt sich die Frage, ob Hotels ihren Beschäftigten kostenlose Deutschkurse anbieten sollten.\n\nMeines Erachtens sprechen gute Gründe dafür. Dafür spricht vor allem, dass Gäste und Kollegen besser verstanden werden und weniger Missverständnisse entstehen. Darüber hinaus fühlen sich Beschäftigte, die sich sicher ausdrücken können, im Team stärker eingebunden.\n\nZwar verursachen solche Kurse Kosten und Arbeitszeit fällt aus, jedoch dürften sich diese Ausgaben durch eine bessere Zusammenarbeit und zufriedenere Gäste auszahlen.\n\nAbschließend möchte ich betonen, dass Deutschkurse keine freiwillige Zusatzleistung sind, sondern eine Investition in die Qualität des Hauses.",
+  "rubric": [
+    "Beş adımın her biri ayrı paragrafta.",
+    "Pozisyonum ikinci paragrafta açık.",
+    "Karşı argümanı adilce sınırladım.",
+    "Sonuçta yeni argüman yok."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-6-1-speaking",
+  "kind": "output",
+  "title": "6.1 · Konuş: sesli plan",
+  "prompt": "Yazmadan önce sesli plan yap: “Sollten Hotels Mitarbeiterwohnungen anbieten?” 120 saniye veya 70–100 Almanca kelimeyle beş adımı söyle: *Einleitend …*, *Meines Erachtens …*, *Dafür spricht …*, *Zwar … jedoch …*, *Abschließend …*. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Einleitend stellt sich die Frage, ob Hotels ihren Beschäftigten Wohnungen anbieten sollten. Meines Erachtens ist das vor allem in Tourismusregionen sinnvoll. Dafür spricht vor allem, dass Wohnungen dort oft knapp und teuer sind und viele Saisonkräfte sonst keine Unterkunft finden. Darüber hinaus wird der Arbeitsweg kürzer. Zwar entstehen dem Betrieb Kosten für Kauf oder Miete, jedoch lassen sich dadurch leichter Mitarbeitende gewinnen. Abschließend möchte ich betonen, dass gute Unterkünfte ein wichtiges Argument im Wettbewerb um Personal sind.",
+  "rubric": [
+    "Beş adımı sırayla söyledim.",
+    "Gerekçeler pozisyonumu destekliyor.",
+    "Karşı argümanı adilce sınırladım.",
+    "Sonuç yeni argüman getirmiyor."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [giriş olarak] → *einleitend* · [bana göre] → *meines Erachtens* · [bunun lehine şu var] → *dafür spricht*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki ÖSD C1 yazma bölümünde metin türü (Stellungnahme, Beschwerde, Leserbrief) ve okuyucu net verilir; puanlamada içerik, metin yapısı ve dil doğruluğu gibi ölçütlere bakılır; güncel ölçütleri ÖSD'nin resmî model sınavından kontrol et. Bu yüzden her paragrafın işlevi açıkça görünmeli.
 
-🎯 **MİNİ GÖREV:** “Üniversiteler ücretsiz psikolojik danışmanlık sunmalı mı?” konusunda 180–200 kelimelik bir Stellungnahme yaz. Beş adımı ayrı paragraflarla göster.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-6-1-transfer",
+  "kind": "output",
+  "title": "6.1 · Forum gönderisi",
+  "prompt": "Bir şehir forumunda “Belediye kütüphaneleri pazar günleri de açık olmalı mı?” sorusuna 90–130 Almanca kelimelik bir Stellungnahme yaz (hitapsız veya *Liebe Forumsmitglieder*). Beş adımı kullan; belediye kararları veya rakam uydurma.",
+  "modelDe": "Liebe Forumsmitglieder,\n\neinleitend stellt sich die Frage, ob die städtischen Bibliotheken auch am Sonntag geöffnet sein sollten.\n\nMeines Erachtens wäre das ein Gewinn für die Stadt. Dafür spricht vor allem, dass viele Berufstätige unter der Woche keine Zeit haben, die Bibliothek zu besuchen. Darüber hinaus bieten Bibliotheken einen ruhigen Ort zum Lernen, den gerade Studierende und Schüler am Wochenende brauchen.\n\nZwar müssten zusätzliche Dienste organisiert werden, jedoch könnte man zunächst mit einzelnen Sonntagen im Monat beginnen.\n\nAbschließend möchte ich betonen, dass eine Bibliothek nur dann allen offensteht, wenn sie auch zu passenden Zeiten geöffnet ist.",
+  "rubric": [
+    "Beş adımı paragraflarla gösterdim.",
+    "Gerekçeler somut gruplara dayanıyor.",
+    "Karşı argümana uygulanabilir bir cevap verdim.",
+    "Karar veya rakam uydurmadım."
+  ],
+  "minWords": 90
+}
+```
 
 ---
 ## 📗 Lektion 6.2 — Erörterung: Pro-Contra ve Tartma
@@ -2618,27 +2689,42 @@ Erörterung’da amaç “liste” değil tartmadır. Her pro/contra maddesi aç
 > – Genau – und begründen, warum. Unter Berücksichtigung aller Punkte kommst du zu einem differenzierten Urteil. = Aynen, ve nedenini gerekçelendirmek. Tüm noktaları dikkate alarak nüanslı bir yargıya varırsın.
 
 📖 **OKUMA METNİ**
-*Örnek metin — “Sollen Prüfungen an Universitäten online stattfinden?”*
+İki tarafın argümanlarını ayrı ayrı say; sonra sonucun tek taraflı mı yoksa ayrımlı mı olduğunu bul.
+```c1-activity
+{
+  "id": "c1-6-2-reading",
+  "kind": "choice",
+  "title": "6.2 · Erörterung'un sonucu",
+  "prompt": "Metnin sonucu hangisi?",
+  "stimulusDe": "Die Frage, ob Prüfungen online stattfinden sollen, wird seit einigen Jahren kontrovers diskutiert und muss differenziert betrachtet werden.\n\nEinerseits sparen Studierende Zeit und Kosten für die Anreise, was besonders Berufstätigen und Studierenden mit Kindern zugutekommt. Zudem lassen sich Online-Prüfungen flexibler organisieren.\n\nAndererseits ist die Gefahr von Täuschungsversuchen größer, und nicht alle verfügen über eine stabile Internetverbindung oder einen ruhigen Arbeitsplatz. Dadurch können ungleiche Bedingungen entstehen.\n\nUnter Berücksichtigung dieser Punkte überwiegen meines Erachtens die Vorteile bei schriftlichen Hausarbeiten und offenen Aufgaben, während bei klassischen Wissensprüfungen die Präsenzform fairer bleibt.",
+  "options": [
+    "Online-Prüfungen sollten ganz abgeschafft werden, weil Täuschung leichter ist.",
+    "Bei Hausarbeiten und offenen Aufgaben überwiegen die Vorteile, bei klassischen Wissensprüfungen bleibt die Präsenzform fairer.",
+    "Alle Prüfungen sollten online stattfinden, weil Studierende Zeit und Kosten sparen."
+  ],
+  "correct": 1,
+  "explanation": "*Unter Berücksichtigung dieser Punkte* sonucu tanıtıyor ve sınav türüne göre ayrım yapıyor (*während …*). A ve C tek taraflı.",
+  "listen": false
+}
+```
 
-> *Die Frage, ob Prüfungen online stattfinden sollen, wird seit einigen Jahren kontrovers diskutiert und muss differenziert betrachtet werden.*
->
-> *Einerseits sparen Studierende Zeit und Kosten für die Anreise, was besonders Berufstätigen und Studierenden mit Kindern zugutekommt. Zudem lassen sich Online-Prüfungen flexibler organisieren.*
->
-> *Andererseits ist die Gefahr von Täuschungsversuchen größer, und nicht alle verfügen über eine stabile Internetverbindung oder einen ruhigen Arbeitsplatz. Dadurch können ungleiche Bedingungen entstehen.*
->
-> *Unter Berücksichtigung dieser Punkte überwiegen meines Erachtens die Vorteile bei schriftlichen Hausarbeiten und offenen Aufgaben, während bei klassischen Wissensprüfungen die Präsenzform fairer bleibt.*
-
-**Sorular:**
-1. Giriş cümlesi neden tartışmayı “differenziert” sunuyor? → ______
-2. Pro tarafında iki argüman nedir? → ______
-3. Contra tarafında iki argüman nedir? → ______
-4. Sonuç tek taraflı mı? → ______
-
-**Cevap:**
-1) Soruya basit evet/hayır cevabı olmadığını, tartılması gerektiğini gösteriyor.
-2) Zaman ve maliyet tasarrufu; daha esnek organizasyon.
-3) Kopya riski; eşit olmayan teknik ve ortam koşulları.
-4) Hayır — sınav türüne göre ayrım yapıyor: ödev ve açık uçlu görevlerde online, klasik bilgi sınavlarında yüz yüze.
+```c1-activity
+{
+  "id": "c1-6-2-listening",
+  "kind": "choice",
+  "title": "6.2 · Dinle: iki yönlü değerlendirme",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının sonucu hangisi?",
+  "options": [
+    "Selbstbedienungskassen sollten sofort in allen Filialen eingeführt werden.",
+    "Selbstbedienungskassen sind sinnvoll, wenn daneben mindestens eine bediente Kasse bleibt.",
+    "Selbstbedienungskassen schaden vor allem den Beschäftigten und sollten verboten werden."
+  ],
+  "correct": 1,
+  "explanation": "*Einerseits* (kısa bekleme) ve *Andererseits* (yaşlı müşteriler, iş yerleri) tartılıyor; sonuç koşullu: *sofern … mindestens eine bediente Kasse*.",
+  "listen": true,
+  "stimulusDe": "Die Frage, ob Supermärkte mehr Selbstbedienungskassen einführen sollten, lässt sich nicht pauschal beantworten. Einerseits verkürzen sie die Wartezeit, besonders für Kundinnen und Kunden mit wenigen Artikeln. Zudem können die Beschäftigten sich stärker um Beratung kümmern. Andererseits fühlen sich ältere Menschen mit der Technik oft allein gelassen, und es besteht die Sorge, dass Arbeitsplätze verloren gehen. Unter Berücksichtigung dieser Punkte halte ich Selbstbedienungskassen für sinnvoll, sofern in jeder Filiale mindestens eine bediente Kasse erhalten bleibt."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. *einerseits ... andererseits* ile bir cümle kur: Smartphone im Unterricht.
@@ -2660,13 +2746,63 @@ Erörterung’da amaç “liste” değil tartmadır. Her pro/contra maddesi aç
 7) *Unter Abwägung der Argumente überwiegen die Nachteile, sofern keine klaren Regeln bestehen.*
 8) *Unter Berücksichtigung aller Punkte überwiegen die Vorteile.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 2 dakika: “Online sınavlar” konusunda sesli Erörterung yap: giriş → *einerseits* → *andererseits* → *Unter Berücksichtigung ... überwiegen ...*
+```c1-activity
+{
+  "id": "c1-6-2-writing",
+  "kind": "output",
+  "title": "6.2 · Erörterung yaz",
+  "prompt": "“Öğrenciler ödevlerde yapay zekâ kullanabilmeli mi?” konusunda 100–140 Almanca kelimelik bir Erörterung yaz: nötr giriş, en az iki pro (*Einerseits … Zudem …*), iki contra (*Andererseits … Dadurch …*), gerekçeli ve mümkünse ayrımlı bir sonuç (*Unter Berücksichtigung dieser Punkte …*). Araştırma veya kural uydurma.",
+  "modelDe": "Die Frage, ob Schülerinnen und Schüler bei Hausübungen künstliche Intelligenz nutzen dürfen, wird derzeit kontrovers diskutiert.\n\nEinerseits können KI-Werkzeuge beim Recherchieren und Strukturieren helfen, besonders wenn jemand nicht weiß, wie er anfangen soll. Zudem lernen junge Menschen so einen Umgang mit Technik, der später im Beruf erwartet wird.\n\nAndererseits besteht die Gefahr, dass Texte einfach übernommen werden und das eigene Denken zu kurz kommt. Dadurch wird es für Lehrkräfte außerdem schwerer, Leistungen fair zu beurteilen.\n\nUnter Berücksichtigung dieser Punkte halte ich KI für zulässig, wenn ihr Einsatz offengelegt wird. Bei Aufgaben, die eigenes Schreiben prüfen sollen, sollte sie dagegen nicht verwendet werden.",
+  "rubric": [
+    "Giriş tarafsız ve soruyu açıyor.",
+    "İki pro ve iki contra var.",
+    "Sonuç gerekçeli ve ayrımlı.",
+    "Kural veya araştırma uydurmadım."
+  ],
+  "minWords": 100
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-6-2-speaking",
+  "kind": "output",
+  "title": "6.2 · Konuş: sesli Erörterung",
+  "prompt": "120 saniye veya 80–110 Almanca kelimeyle “Otellerde check-in tamamen dijital olmalı mı?” konusunda sesli Erörterung yap: giriş → *einerseits* → *andererseits* → *Unter Berücksichtigung … überwiegen …* Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Die Frage, ob der Check-in in Hotels vollständig digital ablaufen sollte, muss differenziert betrachtet werden. Einerseits sparen Gäste Zeit, und das Team an der Rezeption hat mehr Raum für persönliche Anliegen. Zudem lassen sich viele Daten schon vor der Anreise erfassen. Andererseits wünschen sich manche Gäste ausdrücklich einen persönlichen Empfang, und bei technischen Problemen braucht es trotzdem jemanden vor Ort. Unter Berücksichtigung dieser Punkte überwiegen für mich die Vorteile eines digitalen Angebots, solange der persönliche Check-in als Alternative erhalten bleibt.",
+  "rubric": [
+    "Giriş tarafsız.",
+    "Her iki tarafı da gerekçelendirdim.",
+    "Sonuç tartmadan çıkıyor.",
+    "Bağlaçları doğru yerde kullandım."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [bir yandan ... diğer yandan] → *einerseits ... andererseits* · [ağır basmak] → *überwiegen* · [dikkate alındığında] → *unter Berücksichtigung*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki lise bitirme sınavında (*Matura*) da Erörterung tipi metinler yazılır; bu yüzden Avusturyalı okurlar bu yapıya çok alışkındır. Dengeli tartma ve net bir sonuç beklenir.
 
-🎯 **MİNİ GÖREV:** “Öğrenciler ödevlerde yapay zekâ kullanabilmeli mi?” konusunda 200 kelimelik bir Erörterung yaz. En az iki pro, iki contra ve gerekçeli bir sonuç olsun.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-6-2-transfer",
+  "kind": "output",
+  "title": "6.2 · Karar notu",
+  "prompt": "Ekibin yöneticisi senden (Sie) bir karar notu istiyor: “Otel restoranı pazartesi günleri kapalı kalsın mı?” 90–130 Almanca kelimeyle pro ve contra'yı tart, ayrımlı bir öneri ver (örneğin sezona göre). Satış rakamı uydurma; gerekirse “verilere bakmak gerekir” de.",
+  "modelDe": "Sehr geehrte Frau Steiner,\n\nSie haben mich gebeten, die Frage eines Ruhetags am Montag abzuwägen.\n\nEinerseits würde ein fester Ruhetag dem Küchenteam planbare Erholung ermöglichen und die Personalplanung erleichtern. Zudem sind Montage nach meiner Beobachtung eher ruhig.\n\nAndererseits verlieren wir an diesem Tag Gäste, die im Hotel übernachten und abends nicht ausgehen möchten. Dadurch könnte die Zufriedenheit in Bewertungen sinken.\n\nUnter Berücksichtigung dieser Punkte schlage ich einen Ruhetag in der Nebensaison vor, während das Restaurant in der Hauptsaison durchgehend geöffnet bleibt. Bevor wir entscheiden, sollten wir allerdings die tatsächlichen Montagsumsätze prüfen.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Pro ve contra dengeli.",
+    "Öneri ayrımlı ve uygulanabilir.",
+    "Rakam uydurmadım; veri ihtiyacını belirttim.",
+    "Resmî Sie üslubu tutarlı."
+  ],
+  "minWords": 90
+}
+```
 
 ---
 ## 📗 Lektion 6.3 — Leserbrief ve Resmi Şikâyet
@@ -2694,28 +2830,42 @@ Leserbrief yapısı: hitap → makaleye referans → ana görüş → gerekçele
 > – Mit großem Interesse habe ich Ihren Artikel gelesen … Dann deine Sicht, deine Gründe und am Ende eine klare Bitte. = “Makalenizi büyük ilgiyle okudum” ile … Sonra kendi bakışın, gerekçelerin ve en sonda net bir rica.
 
 📖 **OKUMA METNİ**
-*Örnek resmî şikâyet (Beschwerde):*
+Resmî şikâyetin parçalarını bul: konu, somut bilgiler (tarih, ne oldu, ne yapıldı), etkisi ve net talep.
+```c1-activity
+{
+  "id": "c1-6-3-reading",
+  "kind": "choice",
+  "title": "6.3 · Nesnel şikâyet",
+  "prompt": "Bu şikâyeti etkili yapan nedir?",
+  "stimulusDe": "Sehr geehrte Damen und Herren,\n\nhiermit möchte ich mich über die wiederholten Ausfälle der Heizung in meiner Wohnung (Top 7) beschweren. Seit dem 3. November funktioniert die Heizung nur unregelmäßig, obwohl ich die Hausverwaltung bereits zweimal telefonisch informiert habe.\n\nIch möchte darauf hinweisen, dass die Temperatur in der Wohnung inzwischen nachts unter 16 Grad fällt. Ich ersuche Sie daher, die Reparatur bis spätestens Ende dieser Woche zu veranlassen, und bitte um eine schriftliche Stellungnahme zum weiteren Vorgehen.\n\nMit freundlichen Grüßen Ayşe Demir",
+  "options": [
+    "Die Verfasserin droht mit einem Anwalt und verlangt eine Mietminderung.",
+    "Sie nennt Datum, bisherige Meldungen und Auswirkung sachlich und formuliert eine klare Bitte mit Frist.",
+    "Sie beschreibt vor allem ihren Ärger, damit die Hausverwaltung die Dringlichkeit versteht."
+  ],
+  "correct": 1,
+  "explanation": "Somut bilgiler (3 Kasım, iki telefon, 16 derecenin altı) ve *Ich ersuche Sie … bis spätestens Ende dieser Woche* net talep. Mektupta tehdit veya duygusal dil yok.",
+  "listen": false
+}
+```
 
-> *Sehr geehrte Damen und Herren,*
->
-> *hiermit möchte ich mich über die wiederholten Ausfälle der Heizung in meiner Wohnung (Top 7) beschweren. Seit dem 3. November funktioniert die Heizung nur unregelmäßig, obwohl ich die Hausverwaltung bereits zweimal telefonisch informiert habe.*
->
-> *Ich möchte darauf hinweisen, dass die Temperatur in der Wohnung inzwischen nachts unter 16 Grad fällt. Ich ersuche Sie daher, die Reparatur bis spätestens Ende dieser Woche zu veranlassen, und bitte um eine schriftliche Stellungnahme zum weiteren Vorgehen.*
->
-> *Mit freundlichen Grüßen*
-> *Ayşe Demir*
-
-**Sorular:**
-1. Şikâyet konusu nedir? → ______
-2. Hangi somut bilgiler veriliyor? → ______
-3. Yazar ne talep ediyor? → ______
-4. Ton nasıl: duygusal mı, nesnel mi? → ______
-
-**Cevap:**
-1) Dairedeki kaloriferin tekrar tekrar arızalanması.
-2) Tarih (3 Kasım), iki telefon bildirimi, gece sıcaklığının 16 derecenin altına düşmesi.
-3) Hafta sonuna kadar onarım ve yazılı açıklama.
-4) Nesnel — olay, kanıt ve net talep.
+```c1-activity
+{
+  "id": "c1-6-3-listening",
+  "kind": "choice",
+  "title": "6.3 · Dinle: telefon şikâyeti",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının talebi hangisi?",
+  "options": [
+    "Sie möchte sofort aus dem Vertrag aussteigen.",
+    "Sie bittet um eine Lösung bis Freitag und um eine schriftliche Bestätigung des Termins.",
+    "Sie verlangt eine Entschuldigung des Technikers."
+  ],
+  "correct": 1,
+  "explanation": "Sorun, tarih ve şimdiye kadar yapılanlar nesnel aktarılıyor; talep: *bis Freitag* çözüm ve *schriftlich bestätigen*. Sözleşme feshi veya özür istemiyor.",
+  "listen": true,
+  "stimulusDe": "Guten Tag, hier spricht Ayşe Demir aus der Wohnung Top 12. Ich rufe an, weil der Lift in unserem Haus seit drei Wochen außer Betrieb ist. Ich habe das bereits am Ersten des Monats per E-Mail gemeldet und letzte Woche noch einmal angerufen. Ich möchte darauf hinweisen, dass im vierten Stock eine ältere Nachbarin wohnt, die die Treppen kaum bewältigen kann. Ich ersuche Sie daher, die Reparatur bis Freitag zu veranlassen, und bitte Sie, mir den Termin des Technikers schriftlich zu bestätigen. Vielen Dank."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Leserbrief yapısını sırala: kapanış · makaleye referans · hitap · gerekçeler · ana görüş · talep
@@ -2737,37 +2887,121 @@ Leserbrief yapısı: hitap → makaleye referans → ana görüş → gerekçele
 7) b)
 8) Bir kurumdan ya da gazeteden resmî açıklama/cevap beklendiğinde.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Telefonla şikâyet rol oyunu: 60 saniyede sorunu, tarihi ve talebini nesnel bir tonla anlat. *Ich rufe an, weil ...*, *Ich möchte darauf hinweisen, dass ...*, *Ich ersuche Sie, ...*
+```c1-activity
+{
+  "id": "c1-6-3-writing",
+  "kind": "output",
+  "title": "6.3 · Duygusal metni nesnelleştir",
+  "prompt": "Bu e-postayı Hausverwaltung'a gönderilecek 90–120 Almanca kelimelik resmî bir şikâyete dönüştür (Sie): *Euer Hausmeister ist eine Katastrophe! Der Müllraum stinkt seit Wochen und keiner macht was!!!* Ekleyebileceğin bilgiler: iki hafta önce telefonla bildirildi, yaz sıcağı, kapı kilitlenmiyor. Hitap, somut bilgi, etki, net talep + süre ve kapanış olsun; suçlama veya tehdit yok.",
+  "modelDe": "Sehr geehrte Damen und Herren,\n\nhiermit möchte ich Sie auf einen Missstand im Müllraum unseres Hauses aufmerksam machen. Seit etwa drei Wochen ist dort ein starker Geruch wahrzunehmen, der sich bei den aktuellen Temperaturen deutlich verstärkt hat. Zudem lässt sich die Tür des Müllraums nicht mehr abschließen. Ich habe das Problem bereits vor zwei Wochen telefonisch gemeldet, bisher jedoch keine Rückmeldung erhalten. Ich ersuche Sie daher, den Raum bis Ende nächster Woche reinigen und das Schloss reparieren zu lassen. Über eine kurze schriftliche Bestätigung des weiteren Vorgehens würde ich mich freuen.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Duygusal ifadeleri nesnel bilgilere çevirdim.",
+    "Tarih, önceki bildirim ve etki var.",
+    "Net talep ve süre verdim.",
+    "Suçlama veya tehdit kullanmadım."
+  ],
+  "minWords": 90
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-6-3-speaking",
+  "kind": "output",
+  "title": "6.3 · Konuş: telefonla şikâyet",
+  "prompt": "Rol oyunu: bir internet sağlayıcısını arıyorsun; bağlantın bir haftadır her akşam kesiliyor. 120 saniye veya 70–100 Almanca kelimeyle sorunu, tarihi, şimdiye kadar yaptıklarını ve talebini nesnel bir tonla anlat. *Ich rufe an, weil …*, *Ich möchte darauf hinweisen, dass …*, *Ich ersuche Sie, …* kullan. Sözleşme hakkı uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Guten Tag, mein Name ist Ayşe Demir, meine Kundennummer habe ich hier. Ich rufe an, weil meine Internetverbindung seit einer Woche jeden Abend zwischen acht und zehn Uhr ausfällt. Ich habe den Router bereits mehrmals neu gestartet und die Kabel überprüft, leider ohne Erfolg. Ich möchte darauf hinweisen, dass ich in dieser Zeit für meine Weiterbildung online sein muss. Ich ersuche Sie daher, die Leitung zu überprüfen, und bitte um einen Termin mit einem Techniker noch in dieser Woche.",
+  "rubric": [
+    "Sorunu, zamanı ve önceki adımları söyledim.",
+    "Etkisini nesnel anlattım.",
+    "Talebim net ve zamanlı.",
+    "Ton sakin ve kibar."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [bu yazıyla ...] → *hiermit möchte ich ...* · [büyük ilgiyle okudum] → *mit großem Interesse habe ich gelesen* · [açıklama rica ediyorum] → *ich bitte um Stellungnahme*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da apartman dairesi numarası genellikle *Top* ile belirtilir (*Stiege 2, Top 7*). Resmî yazışmada *ersuchen* (rica etmek) Almanya'dakinden daha sık kullanılır; kiracı sorunlarında muhatap çoğu zaman *Hausverwaltung*'dur.
 
-🎯 **MİNİ GÖREV:** Ya bir gazete makalesine Leserbrief ya da kiracı olarak Hausverwaltung'a resmî şikâyet yaz (150–180 kelime). Hitap, somut bilgi, net talep ve kapanış olsun.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-6-3-transfer",
+  "kind": "output",
+  "title": "6.3 · Okur mektubu",
+  "prompt": "Yerel bir gazetede “Mahallede yeni otopark için park alanı kaldırılacak” haberi çıktı. 90–130 Almanca kelimelik bir Leserbrief yaz: habere atıf, pozisyon, iki gerekçe, karşı tarafın haklı bir noktası ve somut bir öneri. Hitap *Sehr geehrte Redaktion*; isim ve yer uydurmak yerine genel kal.",
+  "modelDe": "Sehr geehrte Redaktion,\n\nmit Interesse habe ich Ihren Bericht über die geplante Tiefgarage gelesen, für die ein Teil des Parks in unserem Viertel weichen soll. Ich halte dieses Vorhaben für den falschen Weg. Erstens ist der Park der einzige größere Grünraum, in dem Kinder in der Nähe spielen können. Zweitens kühlt er das Viertel an heißen Sommertagen spürbar ab. Zwar ist die Parkplatznot für viele Anrainer ein echtes Problem, jedoch sollte sie nicht auf Kosten der Grünfläche gelöst werden. Ich schlage vor, zunächst zu prüfen, ob bestehende Garagen in der Umgebung abends stärker genutzt werden können.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Habere açıkça atıf yaptım.",
+    "Pozisyon ve iki gerekçe net.",
+    "Karşı tarafın haklı noktasını kabul ettim.",
+    "Somut ve uygulanabilir bir öneri verdim."
+  ],
+  "minWords": 90
+}
+```
 
 ---
-## 📝 MODÜL 6 TESTİ (100 puan)
-1. (10) Stellungnahme'nin beş adımını yaz ve her adım için bir kalıp ver.
-2. (10) Bu girişi nötr ve C1'e uygun yap: *Homeoffice ist super und alle sollten es machen!*
-3. (10) *Dafür spricht vor allem, dass ...* ve *Darüber hinaus ...* ile iki gerekçe yaz (konu: Homeoffice).
-4. (10) *einerseits ... andererseits* ve *überwiegen* kullanarak üç cümlelik bir tartma paragrafı yaz (konu: Studiengebühren).
-5. (10) Bu sonuçtaki iki hatayı bul: *Abschließend: Es gibt Vor- und Nachteile. Außerdem ist das Wetter wichtig.*
-6. (15) 150–180 kelimelik bir Stellungnahme yaz: “Sollten Supermärkte am Sonntag öffnen dürfen?”
-7. (15) Hausverwaltung'a 120 kelimelik resmî şikâyet yaz (konu: asansör üç haftadır arızalı).
-8. (10) Duygusal cümleyi nesnelleştir: *Ihr Service ist eine Katastrophe!*
-9. (10) Avusturya'da *Top 7* ve *ersuchen* ne anlama gelir?
+## 📝 MODÜL 6 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) Giriş (*Einleitend ...*) → pozisyon (*Meines Erachtens ...*) → gerekçeler (*Dafür spricht ...*) → karşı görüş (*Zwar ... jedoch ...*) → sonuç (*Abschließend ...*).
-2) *Einleitend stellt sich die Frage, ob Homeoffice für alle Beschäftigten ermöglicht werden sollte.*
-3) Örnek: *Dafür spricht vor allem, dass Pendelzeiten entfallen. Darüber hinaus können viele konzentrierter arbeiten.*
-4) Kontrol: iki taraf + gerekçeli ağırlık (*Insgesamt überwiegen ...*).
-5) Pozisyon yok (sadece “avantaj ve dezavantaj var”); yeni ve alakasız konu (*Wetter*).
-6) Kontrol: beş adım (her biri 3 puan); paragraf yapısı; bağlaç çeşitliliği.
-7) Kontrol: hitap, olay + tarih, etkisi, net talep + süre, kapanış; nesnel ton.
-8) *Mit Ihrem Service bin ich leider sehr unzufrieden.*
-9) *Top 7* = 7 numaralı daire; *ersuchen* = (resmî) rica etmek.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-6-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 6 · Zayıf noktayı bul",
+  "prompt": "Bu Hausverwaltung'a yazılmış şikâyet taslağında hangi sorun var?",
+  "options": [
+    "Es fehlen ein konkretes Datum und eine klare Bitte mit Frist.",
+    "Die Anrede ist zu formell für eine Hausverwaltung.",
+    "Der Text ist zu kurz, weil eine Beschwerde mindestens zwei Seiten haben muss."
+  ],
+  "correct": 0,
+  "explanation": "Taslak sorunu ve öfkeyi anlatıyor ama ne zamandan beri olduğu ve ne istendiği belirsiz (*Bitte kümmern Sie sich darum*). Resmî hitap uygun; uzunluk kuralı yok.",
+  "listen": false,
+  "stimulusDe": "Sehr geehrte Damen und Herren,\n\nder Lift in unserem Haus funktioniert schon wieder nicht. Das ist wirklich ärgerlich, weil man ständig die Treppen benutzen muss, auch mit Einkäufen. Viele Nachbarn sind ebenfalls unzufrieden. Bitte kümmern Sie sich darum.\n\nMit freundlichen Grüßen"
+}
+```
+
+```c1-activity
+{
+  "id": "c1-6-test-writing",
+  "kind": "output",
+  "title": "Kapitel 6 · Stellungnahme",
+  "prompt": "110–150 Almanca kelimelik bir Stellungnahme yaz: “Sollten Supermärkte am Sonntag öffnen dürfen?” Beş adımı paragraflarla göster: giriş, pozisyon, iki gerekçe, karşı görüş (*Zwar … jedoch*), sonuç. Yasal durumu veya rakam uydurma.",
+  "modelDe": "Einleitend stellt sich die Frage, ob Supermärkte auch am Sonntag öffnen dürfen sollten.\n\nMeines Erachtens sollte der Sonntag grundsätzlich ein Ruhetag für den Handel bleiben. Dafür spricht vor allem, dass viele Beschäftigte im Handel ohnehin unregelmäßige Arbeitszeiten haben und der Sonntag oft der einzige gemeinsame freie Tag mit der Familie ist. Darüber hinaus gibt dieser Tag dem Wochenrhythmus eine Pause, die vielen Menschen guttut.\n\nZwar wäre eine Sonntagsöffnung für Berufstätige mit wenig Zeit bequem, jedoch lässt sich der Einkauf in den meisten Fällen gut auf andere Tage verlegen. Für Notfälle gibt es zudem Geschäfte an Bahnhöfen.\n\nAbschließend möchte ich betonen, dass Bequemlichkeit nicht wichtiger sein sollte als die Erholung der Beschäftigten.",
+  "rubric": [
+    "Beş adım paragraflarla ayrılmış.",
+    "Pozisyon açık ve gerekçeli.",
+    "Karşı görüşü adilce sınırladım.",
+    "Sonuç yeni argüman getirmiyor; uydurma bilgi yok."
+  ],
+  "minWords": 110
+}
+```
+
+```c1-activity
+{
+  "id": "c1-6-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 6 · Sözlü şikâyet",
+  "prompt": "Rol oyunu: Hausverwaltung'u arıyorsun; asansör üç haftadır arızalı. 120 saniye veya 70–100 Almanca kelimeyle sorunu, tarihi, önceki bildirimini, etkisini ve talebini (süreyle) nesnel bir tonla anlat. Kiracı hakkı uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Guten Tag, hier spricht Ayşe Demir aus der Wohnung Top 7 in der Gartengasse. Ich rufe an, weil der Lift in unserem Haus seit drei Wochen außer Betrieb ist. Ich habe den Ausfall bereits am Ersten des Monats per E-Mail gemeldet, aber bisher keine Antwort erhalten. Ich möchte darauf hinweisen, dass mehrere ältere Bewohnerinnen und Bewohner ihre Wohnungen kaum noch verlassen können. Ich ersuche Sie daher, die Reparatur bis Ende dieser Woche zu veranlassen, und bitte um eine kurze schriftliche Bestätigung des Termins.",
+  "rubric": [
+    "Sorunu ve süreyi baştan söyledim.",
+    "Önceki bildirimi ve etkisini verdim.",
+    "Net talep ve süre koydum.",
+    "Sakin ve nesnel kaldım."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 ---
 

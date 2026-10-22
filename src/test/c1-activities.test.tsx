@@ -34,7 +34,7 @@ beforeEach(() => {
 
 describe('C1 chapter content and contracts', () => {
   // Chapters rewritten as active courses (docs/C1_ACTIVE_COURSE.md); chapter 3+ follow one at a time.
-  const ACTIVE = [1, 2, 3, 4, 5];
+  const ACTIVE = [1, 2, 3, 4, 5, 6];
   it.each(ACTIVE)('chapter %i: 15 unique lesson activities and 3 final tasks without blank placeholders', (n) => {
     const c = n - 1;
     const lessons = data[c].lessons.map((l) => parseC1Activities(l.bodyMd));
