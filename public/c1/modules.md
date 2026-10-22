@@ -1527,6 +1527,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Uzun metinlerde ana fikir, yazar tavrı, argüman akışı ve ima edilen anlamı çözmek.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Uzun bir metinde önce yapıyı, sonra ayrıntıyı okumak; yazarın tavrını değerlendirme sözcüklerinden çıkarmak; bir metni tez, kanıt, itiraz ve sonuç olarak haritalayıp kendi görüşünü karıştırmadan özetlemek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 4.1 — Skimming, Scanning ve Ana Fikir
@@ -1554,21 +1560,42 @@ Skimming = metni hızlıca genel fikir için okumak. Scanning = belirli bilgi ar
 > – Dann suchst du gezielt nach Zahlen – den Rest des Abschnitts musst du dafür nicht verstehen. = O zaman hedefli olarak rakam ararsın; bunun için paragrafın geri kalanını anlaman gerekmez.
 
 📖 **OKUMA METNİ**
-> *Lesen im digitalen Zeitalter*
->
-> *Viele Menschen lesen heute mehr als je zuvor – allerdings vor allem kurze Texte auf dem Bildschirm. Forschende unterscheiden dabei zwischen oberflächlichem Überfliegen und vertieftem Lesen. Beim Überfliegen erfasst man rasch die Kernaussage, übersieht jedoch leicht Einschränkungen und Gegenargumente. Vertieftes Lesen hingegen erfordert Zeit und Konzentration, ermöglicht aber ein kritisches Urteil. Für Studierende bedeutet das: Beide Techniken haben ihren Platz. Wer einen Fachartikel zunächst überfliegt, um seine Struktur zu erkennen, und erst danach gezielt einzelne Abschnitte genau liest, arbeitet effizienter als jemand, der von der ersten bis zur letzten Zeile gleich langsam liest.*
+Önce metni hızlıca gözden geçirip ana fikri bul; sonra yalnızca soruyu cevaplamak için gereken bölümü dikkatle oku.
+```c1-activity
+{
+  "id": "c1-4-1-reading",
+  "kind": "choice",
+  "title": "4.1 · Ana fikir (Kernaussage)",
+  "prompt": "Metnin ana fikrini en iyi hangi seçenek veriyor?",
+  "stimulusDe": "Lesen im digitalen Zeitalter\n\nViele Menschen lesen heute mehr als je zuvor – allerdings vor allem kurze Texte auf dem Bildschirm. Forschende unterscheiden dabei zwischen oberflächlichem Überfliegen und vertieftem Lesen. Beim Überfliegen erfasst man rasch die Kernaussage, übersieht jedoch leicht Einschränkungen und Gegenargumente. Vertieftes Lesen hingegen erfordert Zeit und Konzentration, ermöglicht aber ein kritisches Urteil. Für Studierende bedeutet das: Beide Techniken haben ihren Platz. Wer einen Fachartikel zunächst überfliegt, um seine Struktur zu erkennen, und erst danach gezielt einzelne Abschnitte genau liest, arbeitet effizienter als jemand, der von der ersten bis zur letzten Zeile gleich langsam liest.",
+  "options": [
+    "Überfliegen ist veraltet; nur vertieftes Lesen führt zu einem kritischen Urteil.",
+    "Beide Lesetechniken haben ihren Platz; wer zuerst die Struktur überfliegt und dann gezielt genau liest, arbeitet effizienter.",
+    "Studierende lesen heute weniger als früher, weil sie nur noch kurze Bildschirmtexte kennen."
+  ],
+  "correct": 1,
+  "explanation": "Son iki cümle ana fikri veriyor: *Beide Techniken haben ihren Platz* ve önerilen sıra. A ilk tekniği reddediyor; C metinde yok (metin *mehr als je zuvor* diyor).",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metnin ana fikri (Kernaussage) nedir? → ______
-2. Hızlı göz gezdirmenin riski nedir? → ______
-3. Yazar öğrencilere hangi sırayı öneriyor? → ______
-4. Scanning sorusu: Metinde bir rakam veya yıl var mı? → ______
-
-**Cevap:**
-1) Hızlı okuma ve derin okumanın ikisinin de yeri var; doğru sırayla birleştirmek en verimlisi.
-2) Kısıtlamaları ve karşı argümanları gözden kaçırmak.
-3) Önce yapıyı görmek için göz gezdirmek, sonra seçili bölümleri dikkatle okumak.
-4) Hayır — bu yüzden bu soruyu bütün metni okumadan, hızlı tarayarak cevaplayabilirsin.
+```c1-activity
+{
+  "id": "c1-4-1-listening",
+  "kind": "choice",
+  "title": "4.1 · Dinle: önemli bilgiyi süz",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Sonraki vardiya için gerçekten önemli olan bilgi hangisi?",
+  "options": [
+    "Das Frühstücksbuffet war heute besonders gut besucht.",
+    "Zimmer 412 hat einen Wasserschaden; bis zur Kontrolle durch die Technik darf es nicht vergeben werden.",
+    "Die neue Kaffeemaschine soll im Frühling geliefert werden."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı önemsiz ayrıntılardan sonra *Wichtig für euch ist …* diyerek tek eylem gerektiren bilgiyi veriyor. Dinlerken bu sinyal cümlelerine dikkat et.",
+  "listen": true,
+  "stimulusDe": "Kurz zum heutigen Tag: Das Frühstück war gut besucht, die Kaffeemaschine hat wieder ein wenig gestreikt, und eine Reisegruppe aus Linz hat sich für den Service bedankt. Die neue Maschine soll übrigens im Frühling kommen. Wichtig für euch ist aber vor allem eines: In Zimmer 412 hat es am Nachmittag einen Wasserschaden im Bad gegeben. Die Technik schaut sich das morgen um acht Uhr an. Bis dahin darf das Zimmer auf keinen Fall vergeben werden, auch nicht bei einer kurzfristigen Anfrage. Ich habe es im System gesperrt, aber bitte kontrolliert das noch einmal, bevor ihr Zimmer zuteilt."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Skimming mi, scanning mi? “Toplantı hangi gün?”
@@ -1590,13 +1617,63 @@ Skimming = metni hızlıca genel fikir için okumak. Scanning = belirli bilgi ar
 7) Detay — ana fikri destekleyen bir bilgi.
 8) *das Urteil* = yargı, değerlendirme (*kritisch* ve “düşünme” bağlamından).
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye: Okuma metnini hiç bakmadan özetle. *Die Kernaussage lautet ...*, *Im ersten Abschnitt ...*, *Abschließend ...* kullan.
+```c1-activity
+{
+  "id": "c1-4-1-writing",
+  "kind": "output",
+  "title": "4.1 · Bir paragrafta özet",
+  "prompt": "Okuma metnini (Lesen im digitalen Zeitalter) metne bakmadan 60–90 Almanca kelimeyle özetle. *Die Kernaussage lautet …* ile başla, iki okuma tekniğini ve önerilen sırayı ver. Kendi görüşünü ekleme; metinde olmayan araştırma sonucu uydurma.",
+  "modelDe": "Die Kernaussage lautet, dass sowohl das Überfliegen als auch das vertiefte Lesen ihren Platz haben. Im ersten Teil beschreibt der Text, dass viele Menschen heute vor allem kurze Texte am Bildschirm lesen. Beim Überfliegen erkennt man schnell die Hauptaussage, übersieht aber leicht Einschränkungen. Vertieftes Lesen kostet mehr Zeit, ermöglicht jedoch ein kritisches Urteil. Abschließend empfiehlt der Text Studierenden, einen Fachartikel zuerst zu überfliegen und danach ausgewählte Abschnitte genau zu lesen.",
+  "rubric": [
+    "Ana fikri ilk cümlede verdim.",
+    "İki tekniği ve önerilen sırayı doğru aktardım.",
+    "Kendi görüşümü eklemedim.",
+    "Metinde olmayan bilgiyi uydurmadım."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-4-1-speaking",
+  "kind": "output",
+  "title": "4.1 · Konuş: duyduğunu aktar",
+  "prompt": "Bugün okuduğun veya dinlediğin bir haberi (Almanca ya da Türkçe) bir arkadaşına (du) 120 saniye veya 60–90 Almanca kelimeyle aktar: *Die Kernaussage ist …*, *Im ersten Teil …*, *Abschließend …* kullan ve kendi yorumunu açıkça ayır (*Ich persönlich finde …*). Haber yoksa varsayımsal bir haber kullan ve bunu söyle. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich habe heute einen kurzen Bericht über Nachtzüge gelesen. Die Kernaussage ist, dass immer mehr Menschen für Reisen innerhalb Europas wieder den Zug statt des Flugzeugs wählen. Im ersten Teil ging es um neue Verbindungen, im zweiten um Probleme wie ausgebuchte Schlafwagen. Abschließend hieß es, dass das Angebot langsamer wächst als die Nachfrage. Ich persönlich finde die Entwicklung gut, aber ich würde gern genauer wissen, wie sich die Preise entwickeln.",
+  "rubric": [
+    "Ana fikri ayrıntılardan önce verdim.",
+    "Bölümleri sırayla aktardım.",
+    "Kendi yorumumu açıkça ayırdım.",
+    "Emin olmadığım ayrıntıyı uydurmadım."
+  ],
+  "minWords": 60,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [ana ifade] → *die Kernaussage* · [gözden geçirmek] → *überfliegen* · [hedefli aramak] → *gezielt suchen*
 
 🇦🇹 **AVUSTURYA NOTU:** ÖSD C1 sınavının okuma bölümünde metinler çoğu zaman Avusturya gazetelerinin üslubuna benzer; *Bundesland, Gemeinde, Matura* gibi Avusturya'ya özgü kelimeler çıkabilir. Bunları bilmesen de bağlamdan anlam çıkarmak puan kaybettirmez.
 
-🎯 **MİNİ GÖREV:** Avusturya'da yayımlanan bir haber sitesinden kısa bir makale seç. 2 dakikada göz gezdir ve ana fikri tek cümlede yaz; sonra metni dikkatle oku ve cümleni düzelt.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-4-1-transfer",
+  "kind": "output",
+  "title": "4.1 · Uzun e-postayı kısalt",
+  "prompt": "Yöneticine (Sie) hafta sonu toplantısındaki uzun bir tartışmayı 80–110 Almanca kelimeyle özetleyeceksin: ekip yeni rezervasyon yazılımını görüştü, iki kişi eğitim istiyor, karar gelecek hafta verilecek. Önce ana fikir, sonra en önemli iki nokta, sonunda yöneticinin yapması gereken tek şey. Toplantıda olmayan bilgiyi ekleme.",
+  "modelDe": "Sehr geehrter Herr Wimmer,\n\nhier eine kurze Zusammenfassung unserer Besprechung vom Samstag. Die Kernaussage: Das Team steht der neuen Reservierungssoftware grundsätzlich positiv gegenüber, möchte sie aber nicht ohne Vorbereitung einführen. Zwei Punkte waren besonders wichtig. Erstens wünschen sich zwei Kolleginnen eine Schulung, bevor sie selbstständig damit arbeiten. Zweitens soll geklärt werden, wie bestehende Buchungen übertragen werden. Eine Entscheidung wurde noch nicht getroffen; sie ist für nächste Woche geplant. Von Ihnen bräuchten wir bis dahin nur eine Rückmeldung, ob ein Schulungstermin möglich ist.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Ana fikri en başta verdim.",
+    "Yalnızca en önemli iki noktayı seçtim.",
+    "Yöneticinin yapacağı tek şeyi açıkça yazdım.",
+    "Toplantıda olmayan bilgi eklemedim."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 4.2 — Yazar Tavrı ve Değerlendirme Dili
@@ -1624,19 +1701,42 @@ Yazar her zaman “Ich finde” demez. Tavır; sıfat, bağlaç ve seçilen fiil
 > – Eher ambivalent: Sie befürwortet das Ziel, stellt aber die Umsetzung infrage. = Daha çok ikircikli: Hedefi destekliyor ama uygulamayı sorguluyor.
 
 📖 **OKUMA METNİ**
-> *Die geplante Digitalisierung der Behördenwege ist grundsätzlich begrüßenswert. Wer einmal stundenlang auf einem Amt gewartet hat, weiß, wie viel Zeit sich dadurch sparen ließe. Allerdings erscheint es fraglich, ob ältere Menschen ohne Internetzugang ausreichend berücksichtigt werden. Bedenklich ist zudem, dass der Zeitplan äußerst knapp bemessen ist. Überzeugend wäre die Reform erst dann, wenn parallel weiterhin persönliche Beratung angeboten würde.*
+Değerlendirme kelimelerini işaretle: hangileri olumlu, hangileri eleştirel? Yazarın tavrı bu kelimelerin dengesinden çıkar.
+```c1-activity
+{
+  "id": "c1-4-2-reading",
+  "kind": "choice",
+  "title": "4.2 · Yazarın tavrı",
+  "prompt": "Yazarın reforma karşı tavrını en iyi hangi seçenek anlatıyor?",
+  "stimulusDe": "Die geplante Digitalisierung der Behördenwege ist grundsätzlich begrüßenswert. Wer einmal stundenlang auf einem Amt gewartet hat, weiß, wie viel Zeit sich dadurch sparen ließe. Allerdings erscheint es fraglich, ob ältere Menschen ohne Internetzugang ausreichend berücksichtigt werden. Bedenklich ist zudem, dass der Zeitplan äußerst knapp bemessen ist. Überzeugend wäre die Reform erst dann, wenn parallel weiterhin persönliche Beratung angeboten würde.",
+  "options": [
+    "Sie lehnt die Digitalisierung ab, weil Behörden persönlich bleiben sollen.",
+    "Sie begrüßt das Ziel, kritisiert aber die Umsetzung und knüpft ihre Zustimmung an eine Bedingung.",
+    "Sie unterstützt die Reform ohne Einschränkungen, weil sie Zeit spart."
+  ],
+  "correct": 1,
+  "explanation": "*grundsätzlich begrüßenswert* hedefe destek; *fraglich, bedenklich, äußerst knapp* uygulamaya eleştiri; *Überzeugend wäre … erst dann, wenn …* koşul. Tavır ikircikli (ambivalent).",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Yazarın genel tavrı nedir? → ______
-2. Hangi kelimeler olumlu değerlendirme gösteriyor? → ______
-3. Hangi kelimeler eleştiri gösteriyor? → ______
-4. Yazar hangi şartla reformu ikna edici bulur? → ______
-
-**Cevap:**
-1) İkircikli (ambivalent): hedefi destekliyor, uygulamayı eleştiriyor.
-2) *begrüßenswert*, (şartlı) *überzeugend*.
-3) *fraglich*, *bedenklich*, *äußerst knapp*.
-4) Yüz yüze danışmanlık da sunulmaya devam ederse (*wenn ... angeboten würde*).
+```c1-activity
+{
+  "id": "c1-4-2-listening",
+  "kind": "choice",
+  "title": "4.2 · Dinle: mesafeli dil",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı yeni tadilat planı hakkında ne düşünüyor?",
+  "options": [
+    "Sie ist begeistert und will sofort mit dem Umbau beginnen.",
+    "Sie hält die Idee für reizvoll, bezweifelt aber den Zeitplan und fordert zuerst eine Kostenschätzung.",
+    "Sie lehnt den Umbau ab, weil die Lobby schon modern genug ist."
+  ],
+  "correct": 1,
+  "explanation": "*durchaus reizvoll* olumlu; *ich habe Zweifel*, *wirkt etwas optimistisch* mesafeli eleştiri; *Bevor wir … zustimmen, bräuchte ich …* koşul.",
+  "listen": true,
+  "stimulusDe": "Die Idee, die Lobby in einen offenen Arbeitsbereich mit Café umzugestalten, finde ich durchaus reizvoll. Gerade Gäste, die länger bleiben, würden davon profitieren. Ich habe allerdings Zweifel am Zeitplan. Drei Wochen für den gesamten Umbau wirken auf mich etwas optimistisch, zumal der Betrieb weiterlaufen soll. Außerdem ist bisher nicht klar, was das Projekt insgesamt kosten wird. Bevor wir zustimmen, bräuchte ich eine realistische Kostenschätzung und einen Plan, wie wir die Gäste während der Bauphase informieren."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Olumlu mu, olumsuz mu? *problematisch · begrüßenswert · fraglich · überzeugend · bedenklich*
@@ -1658,13 +1758,63 @@ Yazar her zaman “Ich finde” demez. Tavır; sıfat, bağlaç ve seçilen fiil
 7) *Der Autor befürwortet strengere Regeln.*
 8) *Die Regierung plant eine neue Steuer, deren soziale Folgen bislang kaum bedacht wurden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye: Okuma metnindeki yazarın tavrını anlat ve gerekçelendir. *Die Autorin steht ... gegenüber*, *Sie stellt ... infrage*, *Ihre Haltung ist eher ambivalent, weil ...* kullan.
+```c1-activity
+{
+  "id": "c1-4-2-writing",
+  "kind": "output",
+  "title": "4.2 · Tavrı gerekçelendir",
+  "prompt": "Okuma metnindeki yazarın tavrını 70–100 Almanca kelimeyle değerlendir: *Die Autorin steht … gegenüber*, *Sie stellt … infrage*, *Ihre Haltung ist eher ambivalent, weil …* kullan. Her iddiayı metinden bir kelimeyle destekle. Kendi görüşünü en sona ayrı bir cümle olarak ekleyebilirsin.",
+  "modelDe": "Die Autorin steht der Digitalisierung der Behördenwege grundsätzlich positiv gegenüber. Das zeigt sich am Wort „begrüßenswert“ und am Hinweis auf die gesparte Wartezeit. Gleichzeitig stellt sie infrage, ob ältere Menschen ohne Internetzugang ausreichend berücksichtigt werden, und bezeichnet den Zeitplan als „äußerst knapp“. Ihre Haltung ist daher eher ambivalent, weil sie das Ziel unterstützt, die Umsetzung aber kritisch sieht. Überzeugend wäre die Reform für sie erst mit zusätzlicher persönlicher Beratung. Ich persönlich halte diese Bedingung für berechtigt.",
+  "rubric": [
+    "Tavrı tek kelimeyle değil, dengeyle tarif ettim.",
+    "Her iddiamı metinden bir kelimeyle destekledim.",
+    "Yazarın koşulunu doğru aktardım.",
+    "Kendi görüşümü yazarınkinden ayırdım."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-4-2-speaking",
+  "kind": "output",
+  "title": "4.2 · Konuş: dengeli değerlendirme",
+  "prompt": "Yaşadığın şehirde yeni bir uygulama (örneğin bisiklet yolu, park ücreti, yeni otobüs hattı) hakkında 120 saniye veya 70–100 Almanca kelimeyle dengeli bir değerlendirme yap. En az iki olumlu (*begrüßenswert, sinnvoll*) ve iki eleştirel ifade (*fraglich, bedenklich*) kullan; tavrını *Meine Haltung ist eher …* ile özetle. Rakam veya resmi bilgi uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Die neue Buslinie zwischen dem Bahnhof und dem Krankenhaus halte ich grundsätzlich für begrüßenswert. Vor allem für ältere Menschen ist eine direkte Verbindung sinnvoll. Fraglich erscheint mir allerdings, ob der Takt am Abend ausreicht, denn viele Beschäftigte haben Schichtdienst. Bedenklich finde ich außerdem, dass es an der neuen Haltestelle keinen Unterstand gibt. Meine Haltung ist daher eher positiv mit Einschränkungen: Die Idee ist gut, bei der Umsetzung müsste die Stadt aber nachbessern.",
+  "rubric": [
+    "Olumlu ve eleştirel ifadeleri dengeli kullandım.",
+    "Her değerlendirmeyi bir nedene bağladım.",
+    "Tavrımı sonunda tek cümlede özetledim.",
+    "Resmi bilgi veya rakam uydurmadım."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [... karşı eleştirel] → *kritisch gegenüber + Dat.* · [desteklemek] → *befürworten* · [sorgulamak] → *infrage stellen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya basınında yorumlar (*Kommentar*, *Gastkommentar*) haberlerden ayrı işaretlenir. Sınavda da metnin haber mi yoksa yorum mu olduğunu ayırt etmek, yazar tavrı sorularını doğru cevaplamanın ilk adımıdır.
 
-🎯 **MİNİ GÖREV:** Bir gazete yorumundan değerlendirme kelimelerini (*fraglich, begrüßenswert, bedenklich* …) topla, olumlu/olumsuz diye iki listeye ayır ve yazarın tavrını 3 cümleyle özetle.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-4-2-transfer",
+  "kind": "output",
+  "title": "4.2 · Bir değerlendirmeye nazik cevap",
+  "prompt": "Bir misafir internette otel hakkında ikircikli bir yorum yazmış: oda temiz ve personel yardımsever, ama kahvaltı saatleri kısa ve otopark pahalı. Otel adına 80–110 Almanca kelimelik bir cevap yaz (Sie): olumlu noktalara teşekkür et, eleştiriyi ciddiye al, savunmaya geçmeden somut bir adım söyle. Otelin gerçekte yapmadığı bir değişikliği vaat etme.",
+  "modelDe": "Sehr geehrter Gast,\n\nvielen Dank für Ihre ausführliche Bewertung. Es freut uns sehr, dass Ihnen die Sauberkeit des Zimmers und die Hilfsbereitschaft unseres Teams positiv aufgefallen sind. Ihre Kritik an den Frühstückszeiten und den Parkgebühren nehmen wir ernst. Wir werden Ihre Rückmeldung in unserer nächsten Teambesprechung ansprechen und prüfen, ob eine längere Frühstückszeit am Wochenende möglich ist. Zu den Parkgebühren können wir Ihnen bei einem nächsten Aufenthalt gern Alternativen in der Umgebung nennen. Wir würden uns freuen, Sie wieder bei uns begrüßen zu dürfen.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Olumlu noktalara somut teşekkür ettim.",
+    "Eleştiriyi savunmaya geçmeden kabul ettim.",
+    "Vaat değil, gerçekçi bir sonraki adım söyledim.",
+    "Resmî ve sıcak bir üslup kullandım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 4.3 — Metin Haritası Çıkarma
@@ -1692,21 +1842,42 @@ Metin haritası şu sorularla çıkarılır: Yazar ne iddia ediyor? Hangi gerek�
 > – Die steht meist im letzten Abschnitt. Achte nur darauf, sie nicht mit deiner eigenen Meinung zu verwechseln. = O genellikle son paragrafta olur. Sadece onu kendi fikrinle karıştırmamaya dikkat et.
 
 📖 **OKUMA METNİ**
-> *Mehrsprachigkeit als Ressource*
->
-> *(1) Mehrsprachige Kinder werden in der Schule oft als Problemfall betrachtet. Diese Sichtweise greift jedoch zu kurz. (2) Zahlreiche Untersuchungen belegen, dass das frühe Wechseln zwischen Sprachen die Aufmerksamkeit und das flexible Denken fördern kann. (3) So berichten Lehrkräfte, dass mehrsprachige Schülerinnen und Schüler Grammatikregeln oft schneller vergleichen und benennen. (4) Ein häufiger Einwand lautet, dass die Bildungssprache Deutsch dadurch zu kurz komme. (5) Dieser Einwand ist ernst zu nehmen; er spricht aber eher für gezielte Sprachförderung als gegen die Erstsprache. (6) Daraus folgt, dass Schulen Mehrsprachigkeit als Ressource nutzen und zugleich die Bildungssprache systematisch fördern sollten.*
+Her cümlenin numarasını not al ve görevini belirle: tez, kanıt, örnek, itiraz, cevap, sonuç.
+```c1-activity
+{
+  "id": "c1-4-3-reading",
+  "kind": "choice",
+  "title": "4.3 · Metin haritası",
+  "prompt": "Hangi metin haritası doğru?",
+  "stimulusDe": "Mehrsprachigkeit als Ressource\n\n(1) Mehrsprachige Kinder werden in der Schule oft als Problemfall betrachtet. Diese Sichtweise greift jedoch zu kurz. (2) Zahlreiche Untersuchungen belegen, dass das frühe Wechseln zwischen Sprachen die Aufmerksamkeit und das flexible Denken fördern kann. (3) So berichten Lehrkräfte, dass mehrsprachige Schülerinnen und Schüler Grammatikregeln oft schneller vergleichen und benennen. (4) Ein häufiger Einwand lautet, dass die Bildungssprache Deutsch dadurch zu kurz komme. (5) Dieser Einwand ist ernst zu nehmen; er spricht aber eher für gezielte Sprachförderung als gegen die Erstsprache. (6) Daraus folgt, dass Schulen Mehrsprachigkeit als Ressource nutzen und zugleich die Bildungssprache systematisch fördern sollten.",
+  "options": [
+    "These (1) · Beleg (2) · Beispiel (3) · Einwand (4) · Antwort auf den Einwand (5) · Schlussfolgerung (6)",
+    "These (2) · Beispiel (1) · Einwand (3) · Schlussfolgerung (5) · Beleg (6)",
+    "These (6) · Einwand (1) · Beleg (4) · Beispiel (5)"
+  ],
+  "correct": 0,
+  "explanation": "(1) tezi kurar (*greift zu kurz*), (2) araştırmalara dayanan kanıt, (3) öğretmen gözlemiyle örnek, (4) *Ein häufiger Einwand*, (5) itiraza cevap, (6) *Daraus folgt* ile sonuç.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Tez hangi cümlede? → ______
-2. Kanıt (Beleg) ve örnek hangi cümlelerde? → ______
-3. İtiraz (Einwand) nedir ve yazar ona nasıl cevap veriyor? → ______
-4. Çıkarım (Schlussfolgerung) nedir? → ______
-
-**Cevap:**
-1) (1): Çok dilli çocukları sorun olarak görmek yetersiz bir bakış.
-2) Kanıt (2) araştırmalar; örnek (3) öğretmenlerin gözlemi.
-3) (4) Almanca eğitim dilinin geri kalması; (5) bunun ana dile karşı değil, hedefli dil desteği lehine bir argüman olduğunu söylüyor.
-4) (6) Okullar çok dilliliği kaynak olarak kullanmalı ve eğitim dilini sistematik olarak desteklemeli.
+```c1-activity
+{
+  "id": "c1-4-3-listening",
+  "kind": "choice",
+  "title": "4.3 · Dinle: kısa sunum",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı itiraza nasıl cevap veriyor?",
+  "options": [
+    "Sie bestreitet, dass die Einarbeitung länger dauert.",
+    "Sie räumt ein, dass die Einarbeitung länger dauert, sieht darin aber eine Investition, weil Mitarbeitende länger bleiben.",
+    "Sie schlägt vor, auf Lehrlinge ganz zu verzichten."
+  ],
+  "correct": 1,
+  "explanation": "Yapı: tez → kanıt (*In unserem Betrieb …*) → itiraz (*Man könnte einwenden …*) → kısmi kabul ve cevap (*Das stimmt, aber …*) → sonuç.",
+  "listen": true,
+  "stimulusDe": "Meine These lautet, dass Hotels mehr Lehrlinge ausbilden sollten, statt nur fertige Fachkräfte zu suchen. Als Beleg möchte ich unsere eigenen Erfahrungen anführen: Von den Lehrlingen, die bei uns ausgebildet wurden, arbeiten mehrere bis heute im Haus. Man könnte einwenden, dass die Einarbeitung von Lehrlingen deutlich mehr Zeit kostet. Das stimmt, aber ich sehe darin eher eine Investition, denn wer im eigenen Betrieb gelernt hat, kennt die Abläufe und bleibt oft länger. Daraus folgt für mich, dass wir jedes Jahr mindestens einen Ausbildungsplatz anbieten sollten."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Metin haritasının beş sorusunu sırayla yaz.
@@ -1728,39 +1899,121 @@ Metin haritası şu sorularla çıkarılır: Yazar ne iddia ediyor? Hangi gerek�
 7) Hayır — metin Türkçe ders önermiyor; bu okuyucunun kendi çıkarımı.
 8) Örnek: *Der Autor betrachtet Mehrsprachigkeit als Ressource, da sie das flexible Denken fördert. Den Einwand, Deutsch komme zu kurz, beantwortet er mit gezielter Sprachförderung. Schulen sollten daher beides verbinden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 2 dakika: Okuma metnini metin haritasıyla sözlü özetle. *Die These lautet ...*, *Als Beleg führt der Autor ... an*, *Ein möglicher Einwand ist ...*, *Der Autor kommt zu dem Schluss, dass ...*
+```c1-activity
+{
+  "id": "c1-4-3-writing",
+  "kind": "output",
+  "title": "4.3 · Haritadan özet",
+  "prompt": "Okuma metnini (Mehrsprachigkeit als Ressource) metin haritasıyla 70–100 Almanca kelimeyle özetle: *Die These lautet …*, *Als Beleg führt der Autor … an*, *Ein möglicher Einwand ist …*, *Der Autor kommt zu dem Schluss, dass …* Kendi görüşünü ekleme.",
+  "modelDe": "Die These lautet, dass mehrsprachige Kinder in der Schule zu Unrecht als Problemfall betrachtet werden. Als Beleg führt der Autor Untersuchungen an, nach denen der Wechsel zwischen Sprachen Aufmerksamkeit und flexibles Denken fördern kann. Ein Beispiel liefern Lehrkräfte, die beobachten, dass mehrsprachige Kinder Grammatikregeln schneller vergleichen. Ein möglicher Einwand ist, dass die Bildungssprache Deutsch zu kurz kommen könnte. Der Autor nimmt diesen Einwand ernst, sieht darin aber ein Argument für gezielte Sprachförderung. Er kommt zu dem Schluss, dass Schulen Mehrsprachigkeit nutzen und gleichzeitig die Bildungssprache fördern sollten.",
+  "rubric": [
+    "Her unsuru doğru kalıpla verdim.",
+    "Yazarın itiraza cevabını atlamadım.",
+    "Kendi görüşümü eklemedim.",
+    "Sıra metnin mantığını izliyor."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-4-3-speaking",
+  "kind": "output",
+  "title": "4.3 · Konuş: haritayla anlat",
+  "prompt": "Kendi seçtiğin bir konuda (örneğin “Otelde çok dilli personel avantaj mı?”) 120 saniye veya 80–110 Almanca kelimelik kısa bir sunum yap: tez, kanıt veya örnek, olası itiraz, itiraza cevap, sonuç. Rakam veya araştırma uydurma; örnek kendi deneyiminden olabilir. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Meine These lautet, dass mehrsprachige Beschäftigte für ein Hotel ein echter Vorteil sind. Als Beispiel kann ich aus meiner eigenen Erfahrung sagen, dass Gäste oft entspannter sind, wenn sie ein Problem in ihrer Sprache schildern können. Ein möglicher Einwand ist, dass alle im Team trotzdem gut Deutsch sprechen müssen, damit die Zusammenarbeit funktioniert. Das stimmt, aber das eine schließt das andere nicht aus. Ich komme daher zu dem Schluss, dass Hotels Mehrsprachigkeit gezielt nutzen und gleichzeitig Deutschkurse für das Team anbieten sollten.",
+  "rubric": [
+    "Beş unsur da açıkça var.",
+    "İtiraza gerçek bir cevap verdim.",
+    "Örnek iddiamı destekliyor.",
+    "Araştırma veya rakam uydurmadım."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [tez] → *die These* · [kanıt] → *der Beleg* · [itiraz] → *der Einwand*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da Türkçe, *Muttersprachlicher Unterricht* adıyla bazı okullarda isteğe bağlı ders olarak sunulabilir; ayrıntılar okula ve eyalete göre değişir; güncel bilgi için okulun ya da eyaletin sitesine bak. Böyle bir konuda metin okurken bilgiyi kendi deneyiminden değil metinden almaya dikkat et.
 
-🎯 **MİNİ GÖREV:** Okuduğun bir Almanca makale için bir metin haritası tablosu çiz (These · Beleg · Beispiel · Einwand · Schlussfolgerung) ve 60 kelimelik özetini yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-4-3-transfer",
+  "kind": "output",
+  "title": "4.3 · Makale için not kartı",
+  "prompt": "Ekip için bir eğitimde kullanılacak kısa bir not kartı yaz: okuduğun (veya dinlediğin) bir makaleyi tez, kanıt, örnek, itiraz ve sonuç başlıklarıyla 80–110 Almanca kelimede özetle. Gerçek bir makale kullanıyorsan uydurma ayrıntı ekleme; yoksa varsayımsal bir metin olduğunu belirt.",
+  "modelDe": "Notizkarte zum Artikel „Pausen im Schichtdienst“ (fiktives Beispiel)\n\nThese: Regelmäßige kurze Pausen verbessern die Konzentration im Schichtdienst mehr als eine einzige lange Pause.\nBeleg: Der Artikel verweist auf Befragungen von Beschäftigten, die sich nach kurzen Pausen weniger erschöpft fühlten.\nBeispiel: An einer Hotelrezeption werden zwei Pausen zu je zehn Minuten eingeplant.\nEinwand: Kurze Pausen lassen sich bei hohem Andrang schwer einhalten.\nAntwort: Feste Zeiten im Dienstplan machen sie verbindlicher.\nSchlussfolgerung: Betriebe sollten kurze Pausen fest einplanen und ihre Wirkung im Team besprechen.",
+  "rubric": [
+    "Beş başlığın hepsini doldurdum.",
+    "Her başlık tek bir fikir içeriyor.",
+    "Varsayımsal metni açıkça belirttim.",
+    "Kendi yorumumu karıştırmadım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
-## 📝 MODÜL 4 TESTİ (100 puan)
-> *Immer mehr Hochschulen setzen auf hybride Lehrveranstaltungen. Befürworter verweisen auf die größere Flexibilität für berufstätige Studierende. Allerdings zeigen erste Erfahrungen, dass Diskussionen online oft weniger lebendig verlaufen. Zudem erscheint fraglich, ob alle Studierenden über eine stabile Internetverbindung verfügen. Die Autorin plädiert daher für ein ausgewogenes Modell: Vorlesungen online, Seminare vor Ort.*
+## 📝 MODÜL 4 TESTİ (aktif performans kontrolü)
 
-1. (10) Metnin ana fikrini (Kernaussage) bir Almanca cümleyle yaz.
-2. (10) Scanning: Metinde destekçilerin gerekçesi nedir?
-3. (10) Dönüm noktası bağlacını bul ve işlevini açıkla.
-4. (10) Yazarın eleştirisini gösteren iki kelime/ifade yaz.
-5. (10) Yazarın tavrı nedir: destekliyor, karşı, ikircikli? Gerekçelendir.
-6. (15) Metin haritası çıkar: These, Beleg/Argument, Einwand, Schlussfolgerung.
-7. (15) Metni 40–50 kelimelik Almanca bir özet olarak yaz.
-8. (10) Bu cümle metinde var mı? *Hybride Lehre sollte verboten werden.* Açıkla.
-9. (10) *Lehrveranstaltung* ve *Seminar* kelimelerini Türkçe açıkla; Avusturya üniversitelerinde *LV* kısaltmasının ne anlama geldiğini yaz.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Die Autorin spricht sich für ein ausgewogenes hybrides Modell aus.*
-2) Çalışan öğrenciler için daha fazla esneklik.
-3) *Allerdings* — olumlu görüşten eleştiriye geçiş.
-4) *weniger lebendig*, *erscheint fraglich*.
-5) İkircikli/dengeli: avantajı kabul ediyor, sorunları belirtiyor, orta yol öneriyor.
-6) These: dengeli model gerekli · Argument: esneklik · Einwand: daha az canlı tartışma, internet erişimi · Schlussfolgerung: ders anlatımları çevrimiçi, seminerler yüz yüze. (Her biri 3–4 puan)
-7) Kontrol: ana fikir + bir gerekçe + bir itiraz + sonuç; kendi fikrini ekleme.
-8) Hayır — yazar yasak değil, karma model öneriyor; bu bir yanlış çıkarım.
-9) *Lehrveranstaltung* = ders (genel ad), *Seminar* = küçük gruplu tartışmalı ders; *LV* = *Lehrveranstaltung* kısaltması.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+```c1-activity
+{
+  "id": "c1-4-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 4 · Kernaussage ve tavır",
+  "prompt": "Hangi seçenek metnin Kernaussage'ını ve yazarın tavrını doğru veriyor?",
+  "options": [
+    "Die Autorin lehnt hybride Lehre ab und fordert, alle Lehrveranstaltungen wieder vor Ort abzuhalten.",
+    "Die Autorin sieht Vor- und Nachteile und plädiert für ein ausgewogenes Modell: Vorlesungen online, Seminare vor Ort.",
+    "Die Autorin hält hybride Lehre für unproblematisch, weil alle Studierenden eine stabile Internetverbindung haben."
+  ],
+  "correct": 1,
+  "explanation": "*Befürworter verweisen auf …* avantajı, *Allerdings … weniger lebendig* ve *erscheint fraglich* eleştiriyi, *plädiert daher für ein ausgewogenes Modell* sonucu veriyor. Tavır dengeli; C *erscheint fraglich* ile çelişiyor.",
+  "listen": false,
+  "stimulusDe": "Immer mehr Hochschulen setzen auf hybride Lehrveranstaltungen. Befürworter verweisen auf die größere Flexibilität für berufstätige Studierende. Allerdings zeigen erste Erfahrungen, dass Diskussionen online oft weniger lebendig verlaufen. Zudem erscheint fraglich, ob alle Studierenden über eine stabile Internetverbindung verfügen. Die Autorin plädiert daher für ein ausgewogenes Modell: Vorlesungen online, Seminare vor Ort."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-4-test-writing",
+  "kind": "output",
+  "title": "Kapitel 4 · Metin haritası ve özet",
+  "prompt": "Yukarıdaki metni (hibrit dersler) 80–120 Almanca kelimeyle işle: önce kısa bir metin haritası ver (These · Argument · Einwand · Schlussfolgerung), sonra 3–4 cümlelik bir özet yaz. Kendi görüşünü en sona ayrı bir cümle olarak ekleyebilirsin; metinde olmayan bilgiyi ekleme.",
+  "modelDe": "These: Hochschulen sollten ein ausgewogenes hybrides Modell wählen.\nArgument: Hybride Lehre bietet berufstätigen Studierenden mehr Flexibilität.\nEinwand: Online verlaufen Diskussionen oft weniger lebendig, und nicht alle haben eine stabile Internetverbindung.\nSchlussfolgerung: Vorlesungen sollen online, Seminare vor Ort stattfinden.\n\nZusammenfassung: Die Kernaussage des Textes lautet, dass hybride Lehre Chancen und Grenzen hat. Für Berufstätige ist sie flexibler, doch Diskussionen leiden online, und der Zugang zum Internet ist nicht für alle gesichert. Die Autorin schlägt deshalb vor, Vorlesungen online und Seminare in Präsenz anzubieten. Ich halte diesen Kompromiss für nachvollziehbar.",
+  "rubric": [
+    "Haritanın dört başlığı da doğru.",
+    "Özette ana fikri ilk cümlede verdim.",
+    "Metinde olmayan bilgi eklemedim.",
+    "Kendi görüşümü yazarınkinden ayırdım."
+  ],
+  "minWords": 80
+}
+```
+
+```c1-activity
+{
+  "id": "c1-4-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 4 · Duyduğunu özetle ve değerlendir",
+  "prompt": "Bir toplantıda yöneticin uzun bir duyuru yaptı: yeni bir vardiya modeli deneniyor; avantajı daha düzenli boş günler, dezavantajı bazı uzun vardiyalar; ekipten iki hafta içinde geri bildirim isteniyor. Bir meslektaşına (du) 120 saniye veya 80–110 Almanca kelimeyle önce özetle (*Die Kernaussage war …*), sonra kendi değerlendirmeni ayrı ver ve ondan ne yapmasını istediğini söyle. Duyuruda olmayan ayrıntı ekleme. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Du hast die Besprechung verpasst, deshalb kurz das Wichtigste. Die Kernaussage war, dass wir ein neues Schichtmodell testen. Der Vorteil ist, dass wir regelmäßiger freie Tage bekommen. Der Nachteil sind einige längere Schichten. Die Leitung möchte innerhalb von zwei Wochen eine Rückmeldung vom ganzen Team. Ich persönlich finde die regelmäßigen freien Tage gut, bin aber skeptisch, ob die langen Schichten an der Rezeption gut machbar sind. Kannst du deine Erfahrungen bis nächste Woche aufschreiben? Dann können wir unsere Rückmeldung gemeinsam formulieren.",
+  "rubric": [
+    "Özeti değerlendirmeden önce ve ayrı verdim.",
+    "Avantaj ve dezavantajı doğru aktardım.",
+    "Duyuruda olmayan bilgi eklemedim.",
+    "Karşı taraftan somut bir şey istedim."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 ---
 
