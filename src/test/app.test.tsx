@@ -58,7 +58,8 @@ describe('App (hook-order / mount regression)', () => {
     );
     expect(await screen.findByRole('heading', { level: 1, name: 'Almanca, tam da hayatının ortasında.' })).toBeInTheDocument();
     expect(screen.queryByText('Ana Sayfa')).toBeNull();
-    expect(document.head.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(4);
+    // hreflang + JSON-LD are added in an effect after the first paint; wait for it under CI load.
+    await waitFor(() => expect(document.head.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(4));
     const ld = JSON.parse(document.getElementById('landing-ld')!.textContent!);
     expect(ld[1]['@type']).toBe('FAQPage');
     expect(ld[1].mainEntity).toHaveLength(5);
