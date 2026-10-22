@@ -2,7 +2,7 @@
 // whose RLS policies are open (using(true)). If the account table is missing, data stays local.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const calls = vi.hoisted(() => ({ tables: [] as string[], account: 'missing' as 'ok' | 'missing' | 'error' | 'skip', signedIn: true }));
+const calls = vi.hoisted(() => ({ tables: [] as string[], account: 'missing' as 'ok' | 'missing' | 'error' | 'skip', signedIn: true as boolean | 'loading' }));
 vi.mock('./supabase', () => ({
   supabaseEnabled: true,
   getSupabase: async () => ({
@@ -13,7 +13,7 @@ vi.mock('./supabase', () => ({
     },
   }),
 }));
-vi.mock('./auth', () => ({ getAuthState: () => (calls.signedIn ? { status: 'signedIn', userId: 'u1' } : { status: 'signedOut' }), isGuest: () => false }));
+vi.mock('./auth', () => ({ getAuthState: () => (calls.signedIn === 'loading' ? { status: 'loading' } : calls.signedIn ? { status: 'signedIn', userId: 'u1' } : { status: 'signedOut' }), isGuest: () => false }));
 vi.mock('./accountSync', () => ({ pushActiveAccountProfile: vi.fn(async () => calls.account) }));
 vi.mock('./db', () => ({
   exportData: vi.fn(async () => ({ app: 'deutschweg-a1', version: 3, settings: { activeProfileId: 'p1', profiles: [] }, cards: [], progressByProfile: {}, profileSettingsByProfile: {} })),
@@ -22,7 +22,7 @@ vi.mock('./db', () => ({
   setLocalUpdatedAt: vi.fn(async () => undefined),
 }));
 
-import { getSyncStatus, pullRemote, pushRemote, syncNow } from './sync';
+import { getSyncStatus, pullRemote, pushRemote, reconcileOnStartup, syncNow } from './sync';
 
 beforeEach(() => {
   calls.tables = [];
@@ -52,9 +52,14 @@ describe('signed-in sync never touches the open device tables', () => {
     expect(calls.tables).toEqual([]);
   });
 
-  it('legacy device mode (not signed in, not guest) keeps its old behaviour', async () => {
-    calls.signedIn = false;
-    await pushRemote();
-    expect(calls.tables).toContain('device_profile_state');
+  // The device tables are locked since 2026-10-22 (0004): without an account nothing goes to the cloud.
+  it.each([false, 'loading'] as const)('not signed in (%s) → no device tables, no error status', async (state) => {
+    calls.signedIn = state;
+    await expect(pushRemote()).resolves.toBe(false);
+    await expect(pullRemote()).resolves.toBeNull();
+    await expect(reconcileOnStartup()).resolves.toBeNull();
+    await expect(syncNow()).resolves.toBe(false);
+    expect(calls.tables).toEqual([]);
+    expect(getSyncStatus()).not.toBe('error');
   });
 });

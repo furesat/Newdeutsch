@@ -19,7 +19,7 @@ Status: **applied to the live project on 2026-10-22** (owner approval in chat; p
   - Settings shows "Hesap yedeği henüz kurulmadı; verilerin bu cihazda güvende."
   - The open device tables are never written or read for an account (`src/lib/sync.ts`, test `src/lib/sync-account-safety.test.ts`).
 - **Guests:** never sync.
-- **Old device-only mode** (neither signed in nor guest; only when Supabase is configured without the login gate): still uses `device_profile_state`.
+- **No account** (signed out, or the session is still loading at startup): no cloud sync at all since 2026-10-22 — the startup reconcile used to read/write `device_profile_state` before the session was known; the device tables are locked and no longer used by the code.
 
 ## 1 · Read-only audit (owner, SQL editor of the DeutschDa project)
 

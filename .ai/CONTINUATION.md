@@ -1,16 +1,13 @@
 st: stable
 phase: done
-last: "#262 merged (B1 per-speaker voices + review); Supabase migrations 0003–0005 applied live with backup"
+last: "Sync: only signed-in accounts reach the cloud (signed out / session loading no longer touch the locked device tables); privacy server location verified (EU, eu-west-1)"
 chg:
-- f: src/lib/dialogueTurns.ts, src/features/goethe/{audio.ts,GoetheB1.tsx}, src/lib/speechPlayer.ts, src/content/speakerGenders.ts
-  a: add
-  n: per-speaker Azure voices for "Name: …" scripts (labels not spoken, prefetch), transcripts one turn per line
-- f: src/content/goetheB1Test01..20.ts
+- f: src/lib/sync.ts, src/lib/sync-account-safety.test.ts
   a: fix
-  n: Teil 4 statements fit exactly one speaker; letters in letter layout
-- f: src/test/goethe-dialogue-voices.test.ts, docs/{GOETHE_B1,TEACHER_REVIEW}.md, AGENTS.md
-  a: add
-  n: guard + docs
+  n: pull/push/reconcile/triggerSync skip without a signed-in account; device-table read/write code removed (tables locked by 0004)
+- f: src/pages/Privacy.tsx
+  a: edit
+  n: server location EU / Ireland (Supabase region eu-west-1, read from the project)
 vfy:
 - c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
   r: pass
@@ -18,7 +15,7 @@ vfy:
   r: skip — to verify
 - c: "human German teacher reads B1 tests"
   r: skip — to verify
-pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#262 merged"
+pr: "one PR at a time on main; merge when CI + Codex review are clean (owner rule 2026-10-20). #209–#263 merged"
 next:
 - "Teacher-review key pass is complete (A1/A2/B1/C1 lessons + tests, Goethe A1/A2/B1). Remaining items need a human German teacher (TEACHER_REVIEW.md: estMinutes, exam-word blocks, gold-standard lessons, reading/listening variety)"
 - "Owner: Supabase 0003/0004/0005 applied live on 2026-10-22 (backup schema backup.*_20261022; docs/SUPABASE_HARDENING.md); still open: drop the 6 old device_* policies in the SQL editor, enable leaked password protection, decide LAB_ACCESS_CODE (unset = open mode), song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main; later delete legacy device rows"
