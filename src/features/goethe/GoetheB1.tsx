@@ -132,9 +132,12 @@ export default function GoetheB1({ profileId }: { profileId: string }) {
     ).filter(
       (q) => a.answers[q.id] !== undefined && a.answers[q.id] !== q.answer,
     )) {
-      const block = test.parts
-        .flatMap((p) => p.blocks)
-        .find((b) => b.questions.some((x) => x.id === q.id));
+      const part = test.parts.find((p) =>
+        p.blocks.some((b) => b.questions.some((x) => x.id === q.id)),
+      );
+      const block = part?.blocks.find((b) =>
+        b.questions.some((x) => x.id === q.id),
+      );
       recordMistake({
         source: 'exam',
         ref: a.id,
@@ -142,7 +145,10 @@ export default function GoetheB1({ profileId }: { profileId: string }) {
         audioText: block?.audio,
         item: {
           kind: 'mc',
-          promptMd: `${block?.text ?? ''}\n\n${q.prompt}`,
+          // The part instruction carries the question for Leserbriefe and „Wer sagt was?“.
+          promptMd: [part?.instruction, part?.context, block?.text, q.prompt]
+            .filter(Boolean)
+            .join('\n\n'),
           options: q.options,
           correctIndex: q.answer,
           explanation: q.explanation,
@@ -519,8 +525,12 @@ export default function GoetheB1({ profileId }: { profileId: string }) {
               />
             </div>
           ))}
-          {!a.submitted && editable && !preparing && (
-            <Recorder c={c} onRecord={record} />
+          {!preparing && (
+            <Recorder
+              c={c}
+              onRecord={record}
+              locked={a.submitted || !editable}
+            />
           )}
           <p className="text-xs text-muted">{c.recordingNote}</p>
           {clips.map(
@@ -787,13 +797,24 @@ function Ratings({
 function Recorder({
   c,
   onRecord,
+  locked,
 }: {
   c: B1Copy;
   onRecord: (i: number, r: TimedResult) => void;
+  /** Submitted or out of time: a running recording is finished and kept, no new one starts. */
+  locked: boolean;
 }) {
   const rec = useTimedRecording();
   const [part, setPart] = useState(0),
     busy = rec.status !== 'idle';
+  const { stop } = rec;
+  const finishing = useRef(false);
+  useEffect(() => {
+    if (!locked || !busy || finishing.current) return;
+    finishing.current = true;
+    void stop().then((r) => onRecord(part, r));
+  }, [locked, busy, stop, onRecord, part]);
+  if (locked) return null;
   return (
     <Card className="space-y-2">
       <select

@@ -294,6 +294,19 @@ describe('B1 practice and module UI', () => {
     expect(useStore.getState().progress.goetheB1?.history).toHaveLength(1);
     expect(recordMistake).toHaveBeenCalledTimes(1);
   });
+  it('saves the part question with a wrong Leserbrief answer, so the mistake can be answered later', () => {
+    fireEvent.click(
+      open().getByRole('button', { name: 'Süresiz pratik başlat' }),
+    );
+    const part = GOETHE_B1_TESTS[0].parts.find((p) => p.module === 'reading' && p.part === 4)!;
+    const q = part.blocks[0].questions[0];
+    const group = within(screen.getByRole('group', { name: `${q.number}. ${q.prompt}` }));
+    fireEvent.click(group.getAllByRole('radio')[1 - q.answer]);
+    fireEvent.click(screen.getByRole('button', { name: 'Modülü teslim et' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sonucu kaydet' }));
+    const saved = vi.mocked(recordMistake).mock.calls.at(-1)![0];
+    expect(saved.item.kind === 'mc' && saved.item.promptMd).toContain(part.instruction);
+  });
   it('resumes the last practice module as well as its draft answers', () => {
     fireEvent.click(
       open().getByRole('button', { name: 'Süresiz pratik başlat' }),

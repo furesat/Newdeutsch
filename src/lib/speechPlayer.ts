@@ -5,6 +5,13 @@ import { fetchSpeech } from '@/lib/speakerPool';
 const cache = new Map<string, Promise<Blob>>();
 const abortError = () => new DOMException('Playback cancelled', 'AbortError');
 
+const wordCount = (text: string) => text.trim().split(/\s+/u).length;
+
+/** Longest a track may play: 40 s, or about 0.6 s per word plus a margin for long scripts. */
+export function playLimitMs(text: string, rate = 1) {
+  return Math.max(40_000, Math.round((wordCount(text) * 600) / rate) + 20_000);
+}
+
 export interface SpeechOpts {
   /** Azure voice name, e.g. de-DE-KatjaNeural. */
   voice: string;
@@ -34,11 +41,11 @@ export async function playSpeech(
         // Keep the in-memory cache bounded for long playlists.
         if (cache.size > 80) cache.delete(cache.keys().next().value!);
       }
-      const blob = await speechBlob(pending, signal);
+      const blob = await speechBlob(pending, signal, 8000 + wordCount(text) * 30);
       if (signal.aborted) throw abortError();
       const url = URL.createObjectURL(blob);
       try {
-        await playAudio(url, signal, onStart, rate);
+        await playAudio(url, signal, onStart, rate, playLimitMs(text, rate));
         return;
       } finally {
         URL.revokeObjectURL(url);
@@ -56,7 +63,7 @@ export async function playSpeech(
   await playDevice(text, opts.lang, rate, signal, onStart);
 }
 
-function speechBlob(pending: Promise<Blob>, signal: AbortSignal) {
+function speechBlob(pending: Promise<Blob>, signal: AbortSignal, waitMs: number) {
   return new Promise<Blob>((resolve, reject) => {
     const clean = () => {
       clearTimeout(timer);
@@ -69,7 +76,7 @@ function speechBlob(pending: Promise<Blob>, signal: AbortSignal) {
     const timer = window.setTimeout(() => {
       clean();
       reject(new Error('tts-timeout'));
-    }, 8000);
+    }, waitMs);
     signal.addEventListener('abort', abort, { once: true });
     if (signal.aborted) {
       abort();
@@ -88,7 +95,7 @@ function speechBlob(pending: Promise<Blob>, signal: AbortSignal) {
   });
 }
 
-function playAudio(url: string, signal: AbortSignal, onStart: () => void, rate = 1) {
+function playAudio(url: string, signal: AbortSignal, onStart: () => void, rate: number, limitMs: number) {
   return new Promise<void>((resolve, reject) => {
     const audio = new Audio(url);
     audio.defaultPlaybackRate = audio.playbackRate = rate;
@@ -105,7 +112,7 @@ function playAudio(url: string, signal: AbortSignal, onStart: () => void, rate =
     const abort = () => finish(abortError());
     const timeout = window.setTimeout(
       () => finish(new Error(started ? 'audio-interrupted' : 'audio-timeout')),
-      40_000,
+      limitMs,
     );
     signal.addEventListener('abort', abort, { once: true });
     audio.onplaying = () => {
@@ -155,7 +162,7 @@ function playDevice(text: string, lang: string, rate: number, signal: AbortSigna
     const timeout = window.setTimeout(() => {
       speechSynthesis.cancel();
       finish(new Error('audio-timeout'));
-    }, 40_000);
+    }, playLimitMs(text, rate));
     signal.addEventListener('abort', abort, { once: true });
     utterance.onstart = () => onStart();
     utterance.onend = () => finish();
