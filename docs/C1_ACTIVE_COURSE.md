@@ -1,6 +1,6 @@
 # C1: Kapitel für Kapitel, aktive Produktion
 
-Status: Kapitel 1 umgesetzt. Kapitel 2–14 weiterhin vorhandener Markdown-Kurs; deren aktive Überarbeitung folgt einzeln. Keine automatische Freigabe/Merge.
+Status: Kapitel 1 und 2 umgesetzt. Kapitel 3–14 weiterhin vorhandener Markdown-Kurs; deren aktive Überarbeitung folgt einzeln. Keine automatische Freigabe/Merge.
 
 ## Ziel und didaktische Grundlage
 
@@ -24,6 +24,16 @@ Jede Lektion: ausführliche Erklärung und Fehleranalyse, Dialog, längerer Orig
 
 Produktionszyklus: eigene erste Antwort → Beispiel + optionales KI-Feedback → verbesserte eigene Antwort → alle Selbstprüfkriterien bestätigen. Ausreichende Wortzahl und eine unterschiedliche Überarbeitung sind Lernbedingungen, keine automatische Qualitätsprüfung. Ankreuzen bedeutet Selbsteinschätzung. Lese-/Höraufgaben dagegen verwenden überprüfbare Antworten mit Begründung und Wiederholung bei Fehlern.
 
+## Kapitel 2 (2026-10-22)
+
+| Lektion | Schwerpunkt | Transfer |
+|---|---|---|
+| 2.1 | Ursache, Kontrast, Methode, Folge (weil/da, obwohl/während, indem, sodass); Verb am Ende | Kollegin: warum Late Check-out erst geklärt wird; Studienservice-Mail (Sie, *da*) |
+| 2.2 | Relativsätze mit Präposition, *dessen/deren*, *was* für den ganzen Satz | Übergabenotiz ohne Wiederholung; Antwort an eine Behörde (*Ihr Schreiben vom …, in dem …*) |
+| 2.3 | Satzklammer, bekannt → neu, mündliches Umformulieren (*Ich sag's einfacher / Anders gesagt*) | überladenen Satz aufteilen; Stornoregel einem Gast erklären; Leserbrief Vier-Tage-Woche |
+
+Neue eigene Lese- und Hörtexte, je fünf aktive Aufgaben pro Lektion, drei Abschlussaufgaben (`c1-2-*`). Wörtertabellen, Dialoge, kontrollierte Übungen mit Lösungsschlüssel, Karten und Österreich-Hinweise bleiben erhalten. Keine Live-Variante (kein neues Szenario); Sprechaufgaben mit Aufnahme oder schriftlicher Antwort. Der klassische 100-Punkte-Test von Modul 2 ist durch die aktiven Abschlussaufgaben ersetzt.
+
 ## Architektur
 
 - Gesamter Inhalt bleibt in `public/c1/modules.md`. Fenced `c1-activity` JSON wird mit `src/content/c1activities.ts` validiert; keine vollständigen Unterrichtstexte in TypeScript.
@@ -43,7 +53,7 @@ Echte KI-Gespräche benötigen das bereits konfigurierte Gemini-Live-Modell, Ber
 
 Je Durchlauf genau das nächste Kapitel in der bestehenden Reihenfolge überarbeiten: 2 Satzarchitektur; 3 Argumentation; 4 Textanalyse; 5 anspruchsvolles Hören; 6 Schreiben; 7 Präsentation und spontane Antwort; 8 Kohärenz; 9 indirekte Rede; 10 akademischer Stil; 11 Institutionen und Korrespondenz; 12 Medien/KI; 13 Gesellschaft und Ethik; 14 integrierte Wiederholung. Thema und vorhandene geprüfte Worttabellen erhalten; anspruchsvolle neue Originaltexte, echte eigene Produktion und Transfer ergänzen. Keine pauschale Generierung derselben Vorlage für alle Kapitel.
 
-Kapitel 2 zuerst: Satzklammer/Verbposition im freien Erklären, kontrollierte Relativsätze, Ursache/Kontrast/Folge unterscheiden, verständliche mündliche Umformulierung. Reuse activity parser/UI/store; bei neuen Aufgabentypen nur die erforderliche Erweiterung. Kapitel 1 im Browser wiederholen, bevor weitere Typen geändert werden.
+Als Nächstes Kapitel 3 (Argumentation): These und Argumentkette, Gegenargument und Widerlegung, Synthese und Empfehlung. Reuse activity parser/UI/store; bei neuen Aufgabentypen nur die erforderliche Erweiterung.
 
 ## Verifikation
 

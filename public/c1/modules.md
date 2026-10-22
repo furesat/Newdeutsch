@@ -507,7 +507,13 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 # 🎓 MODÜL 2 — Kompleks Cümle Mimarisi (Satzbau auf C1)
 
-**Modül hedefi:** Yan cümle, relative cümle, bağlaç ve cümle parantezini kontrollü kullanmak.
+**Modül hedefi:** Yan cümle, relative cümle ve cümle parantezini, dinleyen veya okuyan kişinin kolayca takip edebileceği şekilde kullanmak; sebep, zıtlık ve sonucu karıştırmadan açıklamak.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Bir süreci sebep, zıtlık, yöntem ve sonuçla anlatmak; isimleri tekrar etmeden açık bir vardiya notu veya resmî yanıt yazmak; aşırı yüklü bir cümleyi sade cümlelere bölmek; söylediğini konuşurken farklı kelimelerle yeniden ifade etmek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -522,12 +528,21 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 | sodass | öyle ki / bu nedenle | Die Nachfrage stieg, sodass neue Kurse eröffnet wurden. |
 
 🟦 **DİL BİLGİSİ / STRATEJİ**
-Yan cümlede çekimli fiil sona gider: *Ich lerne täglich, weil ich C1 erreichen möchte.* C1’de tek bağlaçla kalma. Sebep için *weil/da*, zıtlık için *obwohl/während*, sonuç için *sodass*, yöntem için *indem* kullan.
+Yan cümlede çekimli fiil sona gider: *Ich lerne täglich, weil ich C1 erreichen möchte.* Bu kural konuşurken de geçerlidir; uzun düşünürken fiili kaybetmemek için yan cümleyi kısa tut.
+
+**Önce ilişki, sonra bağlaç:** İki bilgi arasındaki ilişkiyi belirle: sebep (*weil, da*), beklentiye aykırı durum (*obwohl*), karşılaştırma veya eşzamanlılık (*während*), yöntem (*indem*), sonuç (*sodass*). *weil* yeni sebebi verir ve *Warum?* sorusuna cevaptır; *da* çoğu zaman bilinen veya beklenen sebebi cümle başında sunar ve resmî metinde sık kullanılır.
+
+**Sebep mi, sonuç mu?** *Die Liste wurde eingeführt, weil Hinweise verloren gingen* sebebi öne çıkarır. *Hinweise gingen verloren, sodass eine Liste eingeführt wurde* aynı olayları sonuç olarak bağlar. İkisi de doğru olabilir; cümlenin odağına sen karar verirsin.
+
+**Yan cümle başta:** Yan cümle başa gelirse ana cümle çekimli fiille başlar: *Da ich berufstätig bin, ersuche ich um einen späteren Termin.* Bu sıra, bilinen bilgiyi öne almanın bir yoludur.
+
+**Konuşmada kontrol:** Spontan anlatırken *weil …, obwohl …, sodass …* gibi uzun zincirler kurma; sonunda fiiller karışır. İki cümleye böl: *Das liegt daran, dass … Deshalb …*
 
 ⚠️ **SIK HATALAR**
 - Yan cümlede fiili ikinci sırada bırakmak.
 - Her sebep için sadece *weil* kullanmak.
 - *während* kelimesinin hem “iken” hem “oysa” anlamını unutmak.
+- *trotzdem* (ana cümle, fiil ikinci sırada) ile *obwohl* (yan cümle, fiil sonda) yapısını karıştırmak.
 
 💬 **DİYALOG / TARTIŞMA**
 > – Ich überlege, mich für den Master in Graz zu bewerben, obwohl ich derzeit Vollzeit arbeite. = Şu an tam zamanlı çalışmama rağmen Graz'da yüksek lisansa başvurmayı düşünüyorum.
@@ -536,17 +551,42 @@ Yan cümlede çekimli fiil sona gider: *Ich lerne täglich, weil ich C1 erreiche
 > – Dann klären Sie das am besten früh mit dem Institut, sodass Sie rechtzeitig planen können. = O zaman bunu enstitüyle erkenden netleştirin, böylece zamanında plan yapabilirsiniz.
 
 📖 **OKUMA METNİ**
-> *Viele internationale Studierende in Österreich arbeiten neben dem Studium, weil die Lebenshaltungskosten in den Städten gestiegen sind. Obwohl die Arbeit finanzielle Sicherheit bietet, verlängert sie häufig die Studiendauer. Während manche Hochschulen flexible Abendkurse anbieten, setzen andere weiterhin auf Anwesenheitspflicht. Studierende können die Belastung jedoch verringern, indem sie ihre Prüfungen gezielt planen. Viele nutzen außerdem Beratungsangebote, sodass sie Fristen und Stipendien nicht übersehen.*
+Önce her paragraftaki ilişkiyi bul: sebep mi, beklentiye aykırı durum mu, sonuç mu? Sonra soruyu cevapla.
+```c1-activity
+{
+  "id": "c1-2-1-reading",
+  "kind": "choice",
+  "title": "2.1 · Sebep, zıtlık ve sonuç",
+  "prompt": "Metne göre tekrarlanan şikâyetlerin başta azalmamasının sebebi nedir? Yanlış seçenekler metindeki bir ayrıntıyı alıp ilişkiyi değiştiriyor.",
+  "stimulusDe": "Seit dem Frühjahr erfasst die Rezeption Beschwerden nicht mehr auf Zetteln, sondern in einer gemeinsamen Liste. Die Umstellung wurde beschlossen, weil Hinweise von Gästen bei Schichtwechseln immer wieder verloren gegangen waren. Obwohl die Liste inzwischen regelmäßig genutzt wird, ist die Zahl der wiederholten Beschwerden zunächst kaum gesunken. Eine erste Auswertung zeigt den Grund: Viele Einträge beschreiben zwar das Problem, nennen aber keine zuständige Person.\n\nWährend die Frühschicht ihre Einträge meist sofort abschließt, bleiben bei der Spätschicht offene Punkte häufiger stehen. Das liegt nach Einschätzung der Teamleitung nicht an mangelndem Einsatz, sondern daran, dass abends weniger Kolleginnen und Kollegen erreichbar sind. Rückfragen an die Technik oder an das Housekeeping lassen sich dann oft erst am nächsten Morgen klären.\n\nDie Teamleitung will die Liste deshalb nicht wieder abschaffen. Stattdessen soll jeder Eintrag künftig ein Feld für die nächste Zuständigkeit enthalten. Außerdem werden offene Punkte in der Übergabe ausdrücklich vorgelesen, sodass niemand sie übersehen kann. Ob sich die Zahl der wiederholten Beschwerden dadurch tatsächlich verringert, will man nach drei Monaten prüfen. Erst dann soll entschieden werden, ob weitere Änderungen nötig sind.",
+  "options": [
+    "Die Spätschicht arbeitet weniger sorgfältig als die Frühschicht.",
+    "In vielen Einträgen fehlt, wer sich als Nächstes um das Problem kümmert.",
+    "Die Liste wird kaum genutzt, sodass Hinweise weiterhin verloren gehen."
+  ],
+  "correct": 1,
+  "explanation": "*Obwohl … kaum gesunken*: beklenti ile sonuç zıt. Sebep hemen sonraki cümlede: kayıtlarda sorumlu kişi yok. A *nicht an mangelndem Einsatz* ile, C *regelmäßig genutzt* ile çelişiyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Öğrenciler neden çalışıyor? → ______
-2. Çalışmanın olumsuz etkisi nedir? → ______
-3. Öğrenciler yükü nasıl azaltabilir? → ______
-
-**Cevap:**
-1) Şehirlerde yaşam maliyetleri arttığı için (*weil*).
-2) Öğrenim süresini çoğu zaman uzatır (*obwohl* cümlesinin ana cümlesi).
-3) Sınavlarını hedefli planlayarak (*indem*).
+```c1-activity
+{
+  "id": "c1-2-1-listening",
+  "kind": "choice",
+  "title": "2.1 · Dinle: yöntem ve koşul",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Hangi ifade dinlediğine uyuyor?",
+  "stimulusDe": "Ich erkläre dir kurz, warum wir die Zimmerkarten seit dieser Woche anders ausgeben. Früher haben wir jede Karte direkt beim Check-in codiert. Da das Lesegerät in den Stoßzeiten aber oft hängen geblieben ist, mussten Gäste manchmal mehrere Minuten warten. Jetzt bereiten wir die Karten für alle bestätigten Anreisen schon am Vormittag vor, indem wir sie nach Zimmernummer sortieren und in Kuverts legen. Während das am Nachmittag Zeit spart, entsteht am Vormittag etwas mehr Arbeit. Das nehmen wir bewusst in Kauf.\nWichtig ist allerdings: Eine vorbereitete Karte wird erst aktiviert, wenn sich der Gast ausgewiesen hat. Sonst könnte ein verlorenes Kuvert zu einem Sicherheitsproblem werden. Wenn eine Anreise storniert wird, nimmst du das Kuvert sofort aus dem Fach, sodass keine falsche Karte ausgegeben wird.",
+  "options": [
+    "Die Karten werden vorab vorbereitet, aber erst nach der Ausweiskontrolle aktiviert.",
+    "Weil das Lesegerät repariert wurde, entfällt die Arbeit am Vormittag.",
+    "Vorbereitete Karten funktionieren sofort, damit Gäste nicht warten müssen."
+  ],
+  "correct": 0,
+  "explanation": "*indem* hazırlık yöntemini, *erst … wenn* aktivasyon koşulunu verir. Cihaz onarılmadı; sabah işi artıyor (*während*). C koşulu atlıyor.",
+  "listen": true
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Doğru bağlacı seç (*weil* / *obwohl*): ___ es regnet, gehen wir spazieren.
@@ -568,15 +608,66 @@ Yan cümlede çekimli fiil sona gider: *Ich lerne täglich, weil ich C1 erreiche
 7) *Weil ich arbeite, habe ich keine Zeit.* — yan cümle başa gelince ana cümle fiille başlar.
 8) *da* bilinen ya da beklenen bir sebebi verir ve çoğu zaman cümle başında, resmi metinde kullanılır: *Da die Frist morgen endet, bitte ich um eine rasche Antwort.* *weil* yeni bilgi olan sebebi vurgular ve “Warum?” sorusuna cevaptır.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Çalışırken okumak — avantajlar ve dezavantajlar.” *weil, obwohl, während* ve *indem* bağlaçlarını en az birer kez kullan.
+```c1-activity
+{
+  "id": "c1-2-1-writing",
+  "kind": "output",
+  "title": "2.1 · Bir kuralın nedenini açıkla",
+  "prompt": "Ekipte du kullanılıyor. Yeni bir meslektaşa, geç çıkış (late check-out) isteklerine neden hemen söz verilmediğini 70–100 Almanca kelimeyle açıkla. Bir sebep (weil/da), bir zıtlık (obwohl/während), bir yöntem (indem) ve bir sonuç (sodass) kullan; bağlaçları listelemek için değil, gerçek ilişkiyi göstermek için. Otel politikası uydurma; anlattığın akış örnek olarak kalsın.",
+  "modelDe": "Wenn ein Gast länger bleiben möchte, sagen wir nicht sofort zu, obwohl das an der Rezeption am freundlichsten wirken würde. Da das Housekeeping die Zimmer nach einem festen Plan reinigt, kann eine spätere Abreise den ganzen Ablauf verschieben. Wir klären die Anfrage deshalb zuerst, indem wir kurz anrufen und fragen, ob das Zimmer am selben Tag wieder belegt ist. Während ein freies Zimmer meist kein Problem ist, wird es bei einer direkten Neuanreise schwierig. So können wir dem Gast eine verlässliche Antwort geben, sodass später niemand enttäuscht wird.",
+  "rubric": [
+    "Her bağlacı gerçek bir ilişki için kullandım (sebep, zıtlık, yöntem, sonuç).",
+    "Yan cümlelerde çekimli fiili sona koydum.",
+    "Yalnızca kuralı değil, nedenini ve sonraki adımı anlattım.",
+    "Yeni meslektaşın takip edebileceği bir sıra kurdum."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-2-1-speaking",
+  "kind": "output",
+  "title": "2.1 · Konuş: çalışırken okumak",
+  "prompt": "Bir arkadaşın (du) çalışırken üniversiteye devam etmeyi düşünüyor. 120 saniye veya 70–100 Almanca kelimeyle bir avantajı, bir zorluğu ve bunu yönetmenin bir yolunu anlat. Sebep ve sonucu karıştırma; sonunda ana fikri *Anders gesagt: …* ile farklı kelimelerle özetle. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich verstehe, warum du neben der Arbeit studieren möchtest. Ein großer Vorteil ist, dass du dein Einkommen behältst, sodass du nicht von einem Kredit abhängig bist. Obwohl das vernünftig klingt, solltest du die Belastung nicht unterschätzen: Während andere nach der Vorlesung lernen, beginnt für dich oft erst dann die Schicht. Du kannst das abfedern, indem du pro Semester weniger Prüfungen einplanst und früh mit deinem Arbeitgeber über feste Lerntage sprichst. Anders gesagt: Es ist machbar, aber nur, wenn du das Studium bewusst langsamer planst.",
+  "rubric": [
+    "Avantaj, zorluk ve çözüm yolunu birbirinden ayırdım.",
+    "Sebep ile sonucu karıştırmadım.",
+    "Konuşurken de çekimli fiil yan cümlede sonda kaldı.",
+    "Ana fikri farklı kelimelerle kısa bir cümlede özetledim."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [-e rağmen] → *obwohl* · [iken / buna karşın] → *während* · [-erek / yoluyla] → *indem*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da kurumlara yazarken sebebi *da* ile başlatmak resmi ve nazik durur. *ersuchen um* (rica etmek) Avusturya resmi dilinde çok yaygındır: *Da ich berufstätig bin, ersuche ich um einen Prüfungstermin am Nachmittag.*
 
-🎯 **MİNİ GÖREV:** Üniversitenin öğrenci işlerine (Studienservice) 80 kelimelik bir e-posta yaz ve bir sınav tarihinin değiştirilmesini rica et. *da, obwohl, indem* ve *sodass* kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-2-1-transfer",
+  "kind": "output",
+  "title": "2.1 · Kuruma resmî rica",
+  "prompt": "Avusturya'da bir üniversitenin Studienservice birimine 80–120 Almanca kelimelik e-posta yaz: bir sınav tarihi iş vardiyanla çakışıyor. Durumu açıkla ve başka bir tarih olup olmadığını sor. Gerekçeyi *da* ile resmî ve kısa ver; kendine hak veya kural uydurma. Tutarlı Sie ve resmî kapanış kullan.",
+  "modelDe": "Sehr geehrte Damen und Herren,\n\nich bin für die Prüfung in der Lehrveranstaltung „Einführung in die Betriebswirtschaft“ am 14. Jänner angemeldet. Da ich berufstätig bin und an diesem Vormittag zu einer Schicht eingeteilt wurde, die ich nicht mehr tauschen kann, möchte ich fragen, ob es einen weiteren Prüfungstermin gibt. Obwohl ich mich rechtzeitig um einen Tausch bemüht habe, war das leider nicht möglich. Falls ein späterer Termin vorgesehen ist, würde ich mich gern dafür anmelden, sodass ich die Prüfung noch in diesem Semester ablegen kann. Für eine kurze Rückmeldung wäre ich Ihnen dankbar.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Durumu ve ricamı ilk cümlelerde netleştirdim.",
+    "Gerekçeyi *da* ile resmî ve kısa verdim.",
+    "Hak veya kural uydurmadım; soruyu açık bıraktım.",
+    "Tutarlı Sie, resmî hitap ve kapanış kullandım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
+
 ## 📗 Lektion 2.2 — Relative Cümleler ve Prepositional Relative
 🎯 **Mikro-hedef:** İsimleri tekrar etmeden, daha akademik ve akıcı açıklamalar yapabilirim.
 🟩 **C1 KELİME / REDEMITTEL**
@@ -588,12 +679,21 @@ Yan cümlede çekimli fiil sona gider: *Ich lerne täglich, weil ich C1 erreiche
 | was | bu şey / ki bu | Er hat das Projekt abgeschlossen, was bemerkenswert ist. |
 
 🟦 **DİL BİLGİSİ / STRATEJİ**
-Relative cümle ismi açar: *Die Studie, die 2024 veröffentlicht wurde, zeigt ...* Edatlı yapıda edat + relative pronoun gerekir: *das Thema, über das wir sprechen*. Cansız/genel şeylerde *worüber, womit, wofür* kullanılır.
+Relative cümle ismi açar: *Die Studie, die 2024 veröffentlicht wurde, zeigt …* Zamirin cinsiyeti ve sayısı ismi, hali ise yan cümledeki görevi izler: *der Kollege, dem ich geholfen habe* (*helfen* + Dativ).
+
+**Edat önde:** *das Thema, über das wir sprechen* — edat zamirin önüne gelir; İngilizcedeki gibi sona kalmaz. Genel ifadelerde ve *alles, etwas, nichts* sonrasında *wo(r)-* yapıları kullanılır: *etwas, worauf ich mich freue*.
+
+**dessen / deren:** Sahiplik bildirir ve sonraki ismin önünde artikel gibi durur: *die Familie, deren Kuchen bekannt sind*. İsmi tekrar etmeden bilgi eklemenin en kısa yoludur.
+
+**was ile bütün cümleye atıf:** *Die Plätze sind knapp, was zu Diskussionen führt.* Burada *was* tek bir isme değil, önceki ifadenin tamamına bağlanır. Tek bir isim için *der/die/das* kullan.
+
+**Ölçü:** Bir cümlede bir veya iki relative cümle okunurluğu artırır; iç içe üç relative cümle okuru kaybettirir. Bilgi ismi gerçekten tanımlamıyorsa yeni bir ana cümle kur.
 
 ⚠️ **SIK HATALAR**
 - Relative zamirin cinsiyet/hal uyumunu unutmak.
 - Her yerde *was* kullanmak.
 - Edatı cümlenin sonunda bırakmak: İngilizce mantığı Almancada çalışmaz.
+- Relative cümleyi virgülle ayırmayı unutmak; cümle ortasındaysa sonuna da virgül gelir.
 
 💬 **DİYALOG / TARTIŞMA**
 > – Ist das die Studie, von der du gestern gesprochen hast? = Dün bahsettiğin çalışma bu mu?
@@ -602,17 +702,42 @@ Relative cümle ismi açar: *Die Studie, die 2024 veröffentlicht wurde, zeigt .
 > – Auf die Stichprobe, mit der gearbeitet wurde. Sie war sehr klein, was viele Fachleute bemängeln. = Üzerinde çalışılan örnekleme. Çok küçüktü; birçok uzman da bunu eleştiriyor.
 
 📖 **OKUMA METNİ**
-> *Universitätsbibliotheken, deren Lesesäle bis spät abends geöffnet sind, gehören für viele Studierende zum Alltag. Der Lesesaal ist oft der einzige Ort, an dem man wirklich ungestört arbeiten kann. Besonders in der Prüfungszeit sind die Plätze knapp, was regelmäßig zu Diskussionen führt. Manche Universitäten haben daher ein Reservierungssystem eingeführt, mit dem man sich einen Platz im Voraus sichern kann. Worüber sich viele dennoch beschweren, ist die Lautstärke in den Pausenräumen.*
+Her relative cümlenin hangi isme veya hangi cümleye bağlandığını işaretle; *was* bir isme mi, bütün cümleye mi dönüyor?
+```c1-activity
+{
+  "id": "c1-2-2-reading",
+  "kind": "choice",
+  "title": "2.2 · Relative cümle neye bağlanıyor?",
+  "prompt": "Hangi ifade metindeki ilişkileri doğru aktarıyor?",
+  "stimulusDe": "Die Stadtbibliothek, deren Lesesaal bisher um 19 Uhr schloss, testet seit Oktober längere Öffnungszeiten. Der Versuch geht auf eine Umfrage zurück, an der vor allem Berufstätige und Studierende teilgenommen haben. Viele von ihnen gaben an, dass ihnen ein ruhiger Ort fehlt, an dem sie nach der Arbeit lernen können.\n\nSeit Beginn des Versuchs ist der Lesesaal an drei Abenden bis 22 Uhr geöffnet, was nach Angaben der Bibliothek gut angenommen wird. Allerdings zeigt sich ein Problem, mit dem kaum jemand gerechnet hatte: Die Plätze, die man online reservieren kann, werden oft nicht genutzt. Wer reserviert und nicht erscheint, blockiert einen Platz, den andere dringend bräuchten.\n\nDie Bibliothek will die Reservierung deshalb nicht abschaffen, sondern ändern. Ein reservierter Platz, der nach 30 Minuten noch frei ist, soll künftig wieder für alle verfügbar sein. Wer dreimal nicht erscheint, soll für einige Wochen keine Reservierung mehr vornehmen können. Über diese Regel, die manchen zu streng erscheint, wird im Leserbeirat noch diskutiert.",
+  "options": [
+    "Die Bibliothek schafft die Reservierung ab, weil reservierte Plätze leer bleiben.",
+    "Gut angenommen werden die längeren Abende; das Problem sind reservierte Plätze, die leer bleiben.",
+    "Die Umfrage zeigte, dass den Nutzern vor allem eine Online-Reservierung fehlt."
+  ],
+  "correct": 1,
+  "explanation": "*was* önceki cümlenin tamamını (üç akşam 22'ye kadar açık olmasını) işaret eder. *mit dem kaum jemand gerechnet hatte* beklenmeyen sorunu tanıtır: kullanılmayan rezervasyonlar. A *nicht abschaffen, sondern ändern* ile, C ankette eksik olan sessiz yerle çelişiyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Okuma salonu öğrenciler için neden önemli? → ______
-2. Rezervasyon sistemi ne işe yarar? → ______
-3. *was regelmäßig zu Diskussionen führt* — buradaki *was* neyi işaret ediyor? → ______
-
-**Cevap:**
-1) Çoğu zaman gerçekten rahatsız edilmeden çalışılabilen tek yer olduğu için (*an dem*).
-2) Önceden yer ayırtmaya (*mit dem*).
-3) Tek bir ismi değil, önceki cümlenin tamamını: sınav döneminde yerlerin az olması durumunu.
+```c1-activity
+{
+  "id": "c1-2-2-listening",
+  "kind": "choice",
+  "title": "2.2 · Dinle: vardiya devri",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Sonraki vardiya önce ne yapmalı?",
+  "stimulusDe": "Für morgen noch ein paar Hinweise zur Übergabe. Der Gast in Zimmer 214, dessen Koffer am Flughafen verloren gegangen ist, wartet noch auf die Zustellung. Die Fluggesellschaft hat eine Nummer genannt, unter der man den Stand abfragen kann; ich habe sie im Protokoll notiert.\nAußerdem gibt es eine Reklamation, über die wir noch nicht entschieden haben: Eine Familie, die gestern angereist ist, findet ihr Zimmer zu laut. Ein ruhigeres Zimmer, das wir ihr anbieten könnten, wird erst übermorgen frei, was ich ihr noch nicht gesagt habe. Bitte sprich zuerst mit der Leitung, bevor du der Familie etwas zusagst.",
+  "options": [
+    "Der Familie sofort das ruhigere Zimmer zusagen.",
+    "Mit der Leitung sprechen, bevor die Familie eine Zusage bekommt.",
+    "Die Fluggesellschaft anrufen, damit der Koffer heute geliefert wird."
+  ],
+  "correct": 1,
+  "explanation": "*was ich ihr noch nicht gesagt habe*: aile, odanın ancak yarından sonra boşalacağını bilmiyor. Son cümle sırayı veriyor: önce yönetim. Numara yalnızca durumu sorgulamak için; bugün teslim sözü yok.",
+  "listen": true
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Relative zamiri yaz: *Der Professor, ___ ich geschrieben habe, antwortet nicht.*
@@ -634,15 +759,66 @@ Relative cümle ismi açar: *Die Studie, die 2024 veröffentlicht wurde, zeigt .
 7) *Die Wohnung, die ich gemietet habe, liegt in Graz.*
 8) *Das ist die Frau, mit der ich gesprochen habe.* — edat relative zamirin önüne gelir.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: Yaşadığın şehirde sevdiğin bir yeri anlat. En az 3 relative cümle kur: biri edatlı (*in dem, mit dem* …), biri *deren/dessen* ile, biri *was* ile.
+```c1-activity
+{
+  "id": "c1-2-2-writing",
+  "kind": "output",
+  "title": "2.2 · İsmi tekrar etmeden vardiya notu",
+  "prompt": "Ekipte du/ihr kullanılıyor. Vardiya devri için 70–100 Almanca kelimelik not yaz: iki açık iş (biri misafirle, biri teknikle ilgili). İsimleri tekrar etmeden en az üç relative cümle kullan; en az biri edatlı (*mit dem, über die …*), biri *dessen/deren* ile olsun. Saat, söz veya sorumlu kişi uydurma; bilmediğini açıkça belirt.",
+  "modelDe": "Hallo Team, zwei Punkte sind heute offen geblieben. Der Gast in Zimmer 305, dessen Rechnung noch eine falsche Firmenadresse enthält, reist morgen früh ab. Die richtige Adresse steht in der E-Mail, die er uns gestern geschickt hat. Außerdem funktioniert der Drucker im Backoffice, mit dem wir die Rechnungen ausdrucken, nur zeitweise. Die Technik, der ich das bereits gemeldet habe, hat noch keinen Termin genannt. Bis dahin könnt ihr den Drucker an der Rezeption verwenden, was etwas länger dauert, aber zuverlässig funktioniert.",
+  "rubric": [
+    "Her relative zamir, ismin cinsiyeti ve yan cümledeki haliyle uyumlu.",
+    "Edatı zamirin önüne koydum (*mit dem, über die*).",
+    "*was* yalnızca bütün bir ifadeye atıf için kullanıldı.",
+    "Not, sonraki vardiyanın soru sormadan işlem yapabileceği kadar net."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-2-2-speaking",
+  "kind": "output",
+  "title": "2.2 · Konuş: bir yer öner",
+  "prompt": "Bir misafire (du) yaşadığın şehirde bir yer (kafe, park, müze) öner. 120 saniye veya 70–100 Almanca kelimeyle anlat. En az üç relative cümle kur; biri edatlı, biri *was* ile olsun. Emin olmadığın ayrıntıyı (açılış saati gibi) *soweit ich weiß* ile sınırla. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Wenn du einen ruhigen Nachmittag suchst, empfehle ich dir ein kleines Café am Fluss, in dem ich selbst oft sitze. Es gehört einer Familie, deren Kuchen in der ganzen Gegend bekannt sind. Besonders mag ich die Terrasse, von der man direkt auf das Wasser schaut. Am Wochenende ist es allerdings ziemlich voll, was man bei schönem Wetter einplanen sollte. Soweit ich weiß, hat das Café montags geschlossen; ich würde das vorher aber noch einmal kurz prüfen.",
+  "rubric": [
+    "Relative cümleler bilgi ekledi; ismi tekrar etmedim.",
+    "Edatlı yapıyı ve *was* atfını doğru kullandım.",
+    "Emin olmadığım ayrıntıyı sınırladım.",
+    "Konuşurken relative cümleyi yarıda bırakmadım; fiil sonda kaldı."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [... olan önlem] → *die Maßnahme, die ...* · [neye / buna] → *worauf* · [... ile] → *mit dem / mit der*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki kurum yazışmalarında önceki bir yazıya atıf çoğunlukla relative cümleyle yapılır: *Ich beziehe mich auf Ihr Schreiben vom 3. März, in dem Sie um weitere Unterlagen ersucht haben.* Uzun isim tamlaması yerine relative cümle metni okunur kılar.
 
-🎯 **MİNİ GÖREV:** Bir öğrenci yurdu (Wohnheim) için 80 kelimelik başvuru yaz. Aradığın odayı ve kendini en az 4 relative cümleyle tarif et (en az biri edatlı, biri *dessen/deren* ile).
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-2-2-transfer",
+  "kind": "output",
+  "title": "2.2 · Resmî yazıya atıfla cevap",
+  "prompt": "Bir makamdan (Behörde) gelen yazıda başvurun için ek belgeler isteniyor. 80–120 Almanca kelimeyle Sie kullanarak cevap ver: *Ihr Schreiben vom …, in dem …* ile başla, gönderdiğin belgeleri relative cümleyle tanımla, eksik kalan belgeyi ve nedenini belirt, nasıl devam edileceğini sor. Süre, hak veya belge adı uydurma; görevde verilmeyen ayrıntıyı genel tut.",
+  "modelDe": "Sehr geehrte Damen und Herren,\n\nich beziehe mich auf Ihr Schreiben vom 3. März, in dem Sie um weitere Unterlagen zu meinem Antrag ersucht haben. Im Anhang finden Sie die Meldebestätigung, die Sie angefordert haben, sowie meinen Arbeitsvertrag, aus dem mein derzeitiges Einkommen hervorgeht. Die Bestätigung meines früheren Arbeitgebers, um die Sie ebenfalls gebeten haben, liegt mir noch nicht vor. Ich habe sie bereits angefordert und reiche sie nach, sobald ich sie erhalte. Bitte teilen Sie mir mit, ob die Bearbeitung bis dahin fortgesetzt werden kann oder ob Sie dafür eine bestimmte Frist vorsehen.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Önceki yazıya relative cümleyle açık atıf yaptım.",
+    "Gönderilen ve eksik belgeleri birbirinden ayırdım.",
+    "Süre veya hak uydurmadım; soruyla netleştirdim.",
+    "Resmî Sie üslubu ve kapanış tutarlı."
+  ],
+  "minWords": 80
+}
+```
 
 ---
+
 ## 📗 Lektion 2.3 — Satzklammer ve Bilgi Akışı
 🎯 **Mikro-hedef:** Uzun cümlede okurun nefesini kaybetmeden bilgi sıralayabilirim.
 🟩 **C1 KELİME / REDEMITTEL**
@@ -654,12 +830,21 @@ Relative cümle ismi açar: *Die Studie, die 2024 veröffentlicht wurde, zeigt .
 | weder ... noch | ne ... ne de | Das ist weder realistisch noch gerecht. |
 
 🟦 **DİL BİLGİSİ / STRATEJİ**
-Almanca cümlede çekimli fiil 2. yerde, diğer fiil/fiil parçası sonda olabilir. C1’de bilgi akışı önemlidir: önce bilinen bilgi, sonra yeni bilgi. Çok uzun cümlede virgül ve ara yapı kontrol edilmeli.
+Almanca cümlede çekimli fiil ikinci sırada, ikinci fiil parçası sonda durur; aradaki alan cümle parantezidir (*Satzklammer*): *Wir haben den Antrag gestern abgeschickt.* Parantezin içine ne kadar çok bilgi koyarsan, dinleyici sondaki fiili o kadar uzun bekler.
+
+**Bilinen → yeni:** Cümleye önceki cümleden bilinen bilgiyle (*diese Regel, das Problem, dabei*) başla; yeni ve önemli bilgiyi sona yakın koy. Böylece metin kendiliğinden bağlanır ve bağlaç ihtiyacı azalır.
+
+**Parantezi hafiflet:** Uzun bir yan cümle parantezin ortasına sıkışıyorsa onu başa al veya ayrı cümleye çıkar: *Weil die Bibliothek geschlossen war, habe ich zu Hause gelernt.*
+
+**İki parçalı bağlaçlar:** *zum einen … zum anderen*, *nicht nur … sondern auch*, *weder … noch*, *je … desto* düşünceyi düzenler. *je* kısmında fiil sonda; *desto* kısmında karşılaştırmanın hemen ardından çekimli fiil gelir: *Je häufiger man übt, desto sicherer wird man.*
+
+**Sözlü yeniden ifade:** Konuşurken cümlen karışırsa durup yeniden başlamak profesyoneldir: *Ich sag's einfacher: …* / *Anders gesagt: …* Yeniden ifade yeni bilgi eklemez; aynı içeriği daha kısa cümlelerle verir.
 
 ⚠️ **SIK HATALAR**
 - Cümleyi gereksiz uzatmak.
 - Sonda gelecek fiili unutmak.
 - *je desto* yapısında fiil sırasını bozmak.
+- Uzun konuşmada cümleyi yarım bırakıp yenisine geçmek; dinleyici beklenen fiili hiç duymaz.
 
 💬 **DİYALOG / TARTIŞMA**
 > – Wie soll ich die Folie zur Umfrage aufbauen? = Anket slaytını nasıl kurayım?
@@ -668,17 +853,42 @@ Almanca cümlede çekimli fiil 2. yerde, diğer fiil/fiil parçası sonda olabil
 > – Je kürzer der Vortrag, desto klarer muss die Botschaft sein. Dann stehen weder Details noch Fachbegriffe im Vordergrund. = Sunum ne kadar kısaysa mesaj o kadar net olmalı. O zaman ne ayrıntılar ne de terimler ön planda olur.
 
 📖 **OKUMA METNİ**
-> *In Österreich wird seit einigen Jahren über die Vier-Tage-Woche diskutiert. Diese Diskussion hat nicht nur die Arbeitgeber, sondern auch die Gewerkschaften erreicht. Zum einen erhoffen sich Beschäftigte mehr Erholung, zum anderen befürchten Unternehmen höhere Kosten. Je genauer man die vorliegenden Studien betrachtet, desto deutlicher zeigt sich, dass die Ergebnisse stark von der Branche abhängen. Eine einfache Lösung wird es daher weder kurzfristig noch für alle Betriebe geben.*
+Önce kavramın nasıl netleştirildiğine, sonra *je … desto* ile kurulan karşılaştırmaya ve son paragraftaki sonuca bak.
+```c1-activity
+{
+  "id": "c1-2-3-reading",
+  "kind": "choice",
+  "title": "2.3 · Bilgi akışı ve sonuç",
+  "prompt": "Metnin ana tutumunu hangi seçenek doğru aktarıyor?",
+  "stimulusDe": "Die Diskussion über eine Vier-Tage-Woche wird in Österreich seit einigen Jahren geführt. Dabei verbergen sich hinter demselben Begriff sehr unterschiedliche Modelle. Manche Betriebe verteilen die bisherige Arbeitszeit auf vier längere Tage. Andere verkürzen die Wochenarbeitszeit insgesamt, teils mit, teils ohne vollen Lohnausgleich. Wer über die Vier-Tage-Woche spricht, sollte deshalb zuerst klären, welches Modell gemeint ist.\n\nBefürworter verweisen auf Pilotprojekte, in denen Beschäftigte von mehr Erholung berichtet haben. Kritiker halten dagegen, dass sich solche Ergebnisse nicht ohne Weiteres übertragen lassen. In einem Büro kann man Abläufe oft neu organisieren; in der Pflege oder in der Gastronomie muss dagegen zu festen Zeiten jemand anwesend sein. Je stärker ein Betrieb auf Anwesenheit angewiesen ist, desto schwieriger wird eine Verkürzung ohne zusätzliches Personal.\n\nHinzu kommt, dass nicht alle Beschäftigten dasselbe wollen. Für manche ist ein zusätzlicher freier Tag wichtiger als kürzere Arbeitstage; andere können lange Schichten gesundheitlich kaum bewältigen. Eine Lösung, die für alle Branchen gleichermaßen passt, ist daher weder kurzfristig noch langfristig zu erwarten. Sinnvoller erscheint es, Modelle betriebsnah zu erproben und ihre Folgen offen zu bewerten.",
+  "options": [
+    "Die Vier-Tage-Woche sollte in allen Branchen gleichzeitig eingeführt werden, weil Pilotprojekte erfolgreich waren.",
+    "Pilotprojekte zeigen, dass die Vier-Tage-Woche vor allem in Büros schadet.",
+    "Weil Modelle und Branchen sich unterscheiden, sollten Lösungen im Betrieb erprobt und offen bewertet werden."
+  ],
+  "correct": 2,
+  "explanation": "Metin önce kavramı netleştiriyor, sonra *je … desto* ile sektör farkını, en sonda *daher* ile sonucu veriyor. A son paragrafla çelişiyor; B pilot projelerin sonucunu tersine çeviriyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Çalışanlar dört günlük haftadan ne umuyor? → ______
-2. Şirketler neden çekiniyor? → ______
-3. Metne göre sonuçlar neye bağlı? → ______
-
-**Cevap:**
-1) Daha fazla dinlenme.
-2) Daha yüksek maliyetlerden korkuyorlar.
-3) Büyük ölçüde sektöre (*von der Branche*).
+```c1-activity
+{
+  "id": "c1-2-3-listening",
+  "kind": "choice",
+  "title": "2.3 · Dinle: yeniden ifade",
+  "prompt": "Konuşmacı ilk cümlede takılıyor ve yeniden başlıyor. Metni önce ekran metnini açmadan dinle. Hangi bilgi doğru?",
+  "stimulusDe": "Also, die neue Regel für Fundsachen, die ab nächster Woche gilt und die die Leitung nach dem Fall mit der Uhr, die ein Gast im Frühstücksraum vergessen hatte und die dann zwei Tage an der Rezeption lag, ohne dass jemand sie eingetragen hatte … nein, ich sag's einfacher.\nAb nächster Woche gilt eine neue Regel für Fundsachen. Jeder Fund wird sofort ins Fundbuch eingetragen. Wertsachen wie Uhren, Schmuck oder Handys kommen danach in den Safe. Andere Gegenstände bleiben im Schrank hinter der Rezeption. Wenn sich ein Gast meldet, prüfen wir zuerst die Beschreibung, und erst dann geben wir den Gegenstand heraus. Der Anlass war eine Uhr, die zwei Tage lang nirgends eingetragen war.",
+  "options": [
+    "Alle Fundsachen kommen sofort in den Safe.",
+    "Jeder Fund wird zuerst eingetragen; Wertsachen kommen anschließend in den Safe.",
+    "Ein Gegenstand wird herausgegeben, sobald sich ein Gast meldet."
+  ],
+  "correct": 1,
+  "explanation": "İlk cümle parantezi aşırı doldurduğu için fiile hiç ulaşmıyor; konuşmacı yeniden başlıyor. Sıra: kayıt → değerli eşya kasaya → teslimden önce tarif kontrolü. A tüm eşyaları kasaya koyuyor, C kontrol adımını atlıyor.",
+  "listen": true
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Cümle parantezini kur: *Ich (haben) gestern den Antrag (abschicken).*
@@ -700,37 +910,122 @@ Almanca cümlede çekimli fiil 2. yerde, diğer fiil/fiil parçası sonda olabil
 7) a) — bilinen bilgi (*diese Regel*) önce, yeni bilgi (*alle Erstsemestrigen*) sonra gelir.
 8) *Weil die Bibliothek geschlossen war und ich keinen Platz gefunden habe, habe ich gestern zu Hause gelernt.* — uzun yan cümleyi parantezin içinden çıkarıp başa almak okumayı kolaylaştırır.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Dört günlük çalışma haftası hakkında ne düşünüyorsun?” *zum einen ... zum anderen, nicht nur ... sondern auch* ve *je ... desto* kullan.
+```c1-activity
+{
+  "id": "c1-2-3-writing",
+  "kind": "output",
+  "title": "2.3 · Aşırı yüklü cümleyi böl",
+  "prompt": "Aşağıdaki cümleyi ekibe (du/ihr) gönderilecek 60–90 Almanca kelimelik açık bir mesaja dönüştür: bilinen bilgiyle başla, yeni bilgiyi sona koy, her cümlede tek ana bilgi bırak. Kaynağa bilgi ekleme; sonuna yalnızca ekip için tek bir rica ekleyebilirsin.\n\n*Wir haben, weil die Wäscherei, mit der wir seit Jahren zusammenarbeiten und die am Montag wegen eines Maschinenschadens, der erst am Mittwoch repariert werden kann, nicht liefern konnte, zu wenig Handtücher hatten, kurzfristig bei einem anderen Anbieter bestellt, was teurer ist.*",
+  "modelDe": "Hallo zusammen, kurz zur Lage bei den Handtüchern. Unsere Wäscherei, mit der wir seit Jahren zusammenarbeiten, konnte am Montag nicht liefern. Der Grund ist ein Maschinenschaden. Dieser kann erst am Mittwoch repariert werden. Dadurch hatten wir zu wenige Handtücher. Wir haben deshalb kurzfristig bei einem anderen Anbieter bestellt. Diese Lösung ist allerdings teurer. Bitte geht bis Mittwoch sparsam mit den Handtüchern um, damit die Bestellung reicht. Bei Fragen meldet euch bei mir.",
+  "rubric": [
+    "Uzun parantezi böldüm; her cümlede tek ana bilgi var.",
+    "Bilinen bilgiyle başlayıp yeni bilgiyi cümle sonuna koydum.",
+    "Kaynağa bilgi eklemedim, yalnızca yeniden sıraladım.",
+    "Sebep ve sonuç bağlayıcılarını (*weil, dadurch, deshalb*) doğru yerde kullandım."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-2-3-speaking",
+  "kind": "output",
+  "title": "2.3 · Konuş: kuralı sade anlat",
+  "prompt": "Bir misafir (du) iptal kuralını anlamadı. Kural: varıştan iki gün öncesine kadar iptal ücretsiz; daha sonra yalnızca ilk gece ücretlendirilir. 120 saniye veya 70–100 Almanca kelimeyle kuralı tek uzun cümle yerine kısa adımlarla anlat, bir tarih örneği ver, sonra *Anders gesagt: …* ile bir cümlede özetle ve anlaşılıp anlaşılmadığını sor. Kurala yeni şart ekleme. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich erkläre dir die Regel gern noch einmal Schritt für Schritt. Du kannst deine Buchung bis zwei Tage vor der Anreise kostenlos stornieren. Wenn du zum Beispiel am Freitag anreist, ist das bis Mittwoch möglich. Stornierst du später, verrechnen wir die erste Nacht. Die übrigen Nächte zahlst du in diesem Fall nicht. Anders gesagt: Bis zwei Tage vorher kostet es nichts, danach zahlst du nur die erste Nacht. Ist das so verständlich, oder soll ich es dir anhand deiner Buchung zeigen?",
+  "rubric": [
+    "Kuralı kısa ve sıralı adımlarla anlattım.",
+    "Somut bir tarih örneğiyle kontrol edilebilir yaptım.",
+    "Özetim farklı kelimelerle ama aynı anlamı veriyor.",
+    "Kurala yeni şart eklemedim; sonunda anlaşılıp anlaşılmadığını sordum."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [bir yandan ... diğer yandan] → *zum einen ... zum anderen* · [sadece ... değil, aynı zamanda] → *nicht nur ... sondern auch* · [ne kadar ... o kadar] → *je ... desto*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya üniversitelerinde bazı terimler Almanya'dan farklıdır: *Erstsemestrige* (DE: *Erstsemester*, birinci sınıf öğrencileri), *Inskription* (günlük dilde kayıt yaptırma; resmi adı *Zulassung*), *Lehrveranstaltung* (LV, ders). Yazarken metnin muhatabına uygun terimi seç.
 
-🎯 **MİNİ GÖREV:** “Dört günlük çalışma haftası” hakkında 120 kelimelik bir görüş paragrafı yaz. Her cümleye bilinen bilgiyle başla, yeni bilgiyi sona koy. En az bir *je ... desto* ve bir *weder ... noch* kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-2-3-transfer",
+  "kind": "output",
+  "title": "2.3 · Görüş paragrafı",
+  "prompt": "Yerel bir gazetenin okur köşesi için dört günlük çalışma haftası hakkında 90–130 Almanca kelimelik bir görüş paragrafı yaz (hitapsız). Önce hangi modeli kastettiğini netleştir, sonra bir yarar, bir sınır ve kendi sonucunu ver. En az bir *je … desto* ve bir *nicht nur … sondern auch* kullan. Rakam veya çalışma sonucu uydurma.",
+  "modelDe": "Wenn über die Vier-Tage-Woche gesprochen wird, meine ich damit eine kürzere Wochenarbeitszeit und nicht vier besonders lange Arbeitstage. Ein solches Modell kann nicht nur die Erholung verbessern, sondern auch Berufe attraktiver machen, in denen derzeit Personal fehlt. Allerdings lässt es sich nicht überall gleich umsetzen. Je stärker ein Betrieb auf feste Anwesenheitszeiten angewiesen ist, desto mehr zusätzliches Personal braucht er für eine Verkürzung. Ein Hotel kann seine Rezeption zum Beispiel nicht einfach einen Tag in der Woche schließen. Ich halte es deshalb für sinnvoll, zunächst in einzelnen Abteilungen zu testen, welche Arbeitszeiten tatsächlich funktionieren. Entscheidend ist für mich, dass die Ergebnisse offen ausgewertet werden, bevor man eine allgemeine Regel einführt.",
+  "rubric": [
+    "Hangi modeli kastettiğimi baştan netleştirdim.",
+    "Yarar ve sınırı örnekle dengeledim.",
+    "*je … desto* ve *nicht nur … sondern auch* yapısında fiil sırası doğru.",
+    "Paragraf bilinen bilgiden yeni sonuca ilerliyor; rakam uydurmadım."
+  ],
+  "minWords": 90
+}
+```
 
 ---
-## 📝 MODÜL 2 TESTİ (100 puan)
-1. (10) Doğru bağlacı yaz: a) ___ er krank war, kam er zur Arbeit. b) Sie verbessert ihr Deutsch, ___ sie täglich Podcasts hört. (nasıl? — yöntem)
-2. (10) Fiil sırasını düzelt: a) *Ich weiß nicht, ob kann ich morgen kommen.* b) *Weil ich hatte keine Zeit, ich habe nicht angerufen.*
-3. (10) Relative zamiri yaz: a) *Die Kollegin, ___ ich geholfen habe, ...* b) *Das Thema, ___ wir diskutieren, ...* (diskutieren über)
-4. (10) *dessen* / *deren*: a) *Der Student, ___ Arbeit prämiert wurde, ...* b) *Die Firma, ___ Gründerin aus Linz stammt, ...*
-5. (10) Dönüştür: a) *Man übt oft. Man spricht flüssig.* (je ... desto) b) *Sie hat keine Zeit und kein Geld.* (weder ... noch)
-6. (15) Birleştir: a) *obwohl*: Die Miete ist hoch. Viele ziehen nach Wien. b) *indem*: Man spart Geld. Man kocht selbst. c) *sodass*: Der Zug hatte Verspätung. Ich habe den Termin verpasst.
-7. (15) “Çalışarak okumak” konusunda 80–100 kelimelik paragraf yaz: en az 2 yan cümle, 2 relative cümle ve 1 *je ... desto*.
-8. (10) Doğal sıraya koy: (A) *Diese Regel gilt ab dem Wintersemester.* (B) *Die Universität hat eine neue Anwesenheitsregel beschlossen.* (C) *Betroffen sind vor allem Erstsemestrige.*
-9. (10) Almanya'daki karşılığını ve Türkçesini yaz: a) *Erstsemestrige* b) *Inskription*
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) a) *Obwohl* b) *indem* (yöntem; *weil* sebep bildirir, burada sorulmuyor) — her biri 5 puan.
-2) a) *Ich weiß nicht, ob ich morgen kommen kann.* b) *Weil ich keine Zeit hatte, habe ich nicht angerufen.*
-3) a) *der* (*helfen* + Dativ) b) *über das*
-4) a) *dessen* b) *deren*
-5) a) *Je öfter man übt, desto flüssiger spricht man.* b) *Sie hat weder Zeit noch Geld.*
-6) a) *Obwohl die Miete hoch ist, ziehen viele nach Wien.* b) *Man spart Geld, indem man selbst kocht.* c) *Der Zug hatte Verspätung, sodass ich den Termin verpasst habe.* — her biri 5 puan.
-7) Kontrol: fiil yan cümlede sonda (4), relative zamir doğru cins/halde (4), *je ... desto* sırası doğru (3), paragraf giriş–gerekçe–sonuç akışı (4).
-8) B → A → C (bilinen bilgi önce, yeni bilgi sonra); B → C → A da doğru, çünkü A ve C yalnız B'ye bağlı.
-9) a) *Erstsemester* — birinci sınıf öğrencileri b) *Immatrikulation* — üniversiteye kayıt.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+## 📝 MODÜL 2 TESTİ (aktif performans kontrolü)
+
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-2-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 2 · İlişkileri doğru oku",
+  "prompt": "Hangi ifade metindeki sebep, yöntem ve sonuç ilişkilerini doğru aktarıyor?",
+  "stimulusDe": "Die Gemeinde hat den Ausbau der Radwege beschlossen, obwohl die Kosten höher ausfallen als ursprünglich geplant. Da ein großer Teil der Mittel aus einem Förderprogramm stammt, muss das Projekt bis Ende des nächsten Jahres abgeschlossen sein. Während Anrainer vor allem den Wegfall von Parkplätzen kritisieren, begrüßen Pendlerinnen und Pendler die sicherere Verbindung zum Bahnhof. Die Gemeinde will die Akzeptanz erhöhen, indem sie die Bauarbeiten abschnittsweise durchführt, sodass die Hauptstraße nie vollständig gesperrt ist.",
+  "options": [
+    "Die Frist ergibt sich aus dem Förderprogramm; durch die abschnittsweise Bauweise soll die Hauptstraße befahrbar bleiben.",
+    "Weil die Anrainer den Ausbau begrüßen, wird die Hauptstraße vollständig gesperrt.",
+    "Die Kosten sind gesunken, sodass die Gemeinde zusätzliche Parkplätze bauen kann."
+  ],
+  "correct": 0,
+  "explanation": "*Da* süreyi fona bağlıyor, *indem* yöntemi, *sodass* sonucu veriyor. B *während* zıtlığını tersine çeviriyor; C *obwohl … höher* ile çelişiyor.",
+  "listen": false
+}
+```
+
+```c1-activity
+{
+  "id": "c1-2-test-writing",
+  "kind": "output",
+  "title": "Kapitel 2 · Değişen kurs saati",
+  "prompt": "Bir dil okulunun sekreterliğine 100–140 Almanca kelimeyle Sie kullanarak yaz: kursunun saati değişmiş ve yeni saat işinle çakışıyor. Değişikliği ve sorunu açıkla; başka bir grup, çevrim içi katılım veya ödenen ücretle ilgili bilgi gibi seçenekleri soru olarak sor. En az iki farklı yan cümle türü (sebep, zıtlık, koşul) ve bir *dessen/deren* veya edatlı relative cümle kullan. Hak veya kural uydurma.",
+  "modelDe": "Sehr geehrte Damen und Herren,\n\nich bin im Kurs „Deutsch C1 – Schreiben im Beruf“ angemeldet, dessen Beginn Sie mir mit Ihrer E-Mail vom 2. Oktober bestätigt haben. Laut Ihrer aktuellen Mitteilung findet der Kurs künftig dienstags um 17 Uhr statt. Da ich an diesem Tag bis 18 Uhr arbeite, kann ich den neuen Termin leider nicht wahrnehmen. Obwohl ich sehr gern weiter teilnehmen möchte, sehe ich derzeit keine Möglichkeit, meine Arbeitszeit zu verschieben. Deshalb möchte ich fragen, ob es eine Parallelgruppe gibt, an der ich stattdessen teilnehmen könnte, oder ob eine Online-Teilnahme möglich ist. Falls keine dieser Lösungen infrage kommt, bitte ich Sie um Informationen dazu, wie mit dem bereits bezahlten Kursbeitrag verfahren wird.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Değişikliği ve sorunu ilk paragrafta netleştirdim.",
+    "Sebep ve zıtlık ilişkisini yan cümlelerle doğru kurdum.",
+    "Relative cümleyi doğru zamir, hal ve sırayla kullandım.",
+    "Seçenekleri soru olarak sundum; hak veya talep uydurmadım."
+  ],
+  "minWords": 100
+}
+```
+
+```c1-activity
+{
+  "id": "c1-2-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 2 · Anlaşılmayan cümleyi açıkla",
+  "prompt": "Ekipte du kullanılıyor. Toplantıda biri şu cümleyi söyledi ve kimse anlamadı: *Die Änderung, die wir, weil die Gäste, die abends anreisen, oft lange warten, beschlossen haben, gilt ab Montag.* 120 saniye veya 80–120 Almanca kelimeyle cümlenin ne söylediğini sade cümlelerle yeniden anlat, değişikliğin olası faydasını koşullu ifade et ve açık kalan bilgi için somut bir soru sor. Cümlede olmayan içeriği uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich versuche, den Satz einmal einfacher zusammenzufassen. Gäste, die abends anreisen, müssen oft lange warten. Deshalb haben wir eine Änderung beschlossen. Diese Änderung gilt ab Montag. Was genau sich ändert, geht aus dem Satz allerdings nicht hervor. Wenn es zum Beispiel um mehr Personal am Abend geht, könnte das die Wartezeit spürbar verkürzen. Bevor wir das den Gästen erklären, sollten wir aber wissen, worin die Änderung konkret besteht. Kannst du kurz sagen, was ab Montag anders läuft und wer dafür zuständig ist? Dann kann ich es in der Übergabe so festhalten, dass alle denselben Stand haben.",
+  "rubric": [
+    "Uzun cümleyi kısa ve doğru sıralı cümlelere böldüm.",
+    "Cümlede olmayan bilgiyi kesin bilgi gibi sunmadım.",
+    "Olası faydayı koşullu (*wenn … könnte*) ifade ettim.",
+    "Somut bir açık soruyla sonraki adımı netleştirdim."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 ---
 
