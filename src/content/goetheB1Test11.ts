@@ -180,7 +180,7 @@ Die Anmeldung ist kostenlos. Für eine Meldebescheinigung, die zum Beispiel der 
     context: 'Die Moderatorin der Radiosendung „Leben in Sachsen“ diskutiert mit dem Psychologen Dr. Thomas Berg und der Studentin Lisa Hartmann zum Thema „Wie findet man nach einem Umzug neue Freunde?“.',
     example: { q: 'Viele Menschen fühlen sich nach einem Umzug allein.', who: 0 },
     speakers: ['Moderatorin', 'Herr Berg', 'Frau Hartmann'],
-    audio: 'Moderatorin: Herzlich willkommen bei „Leben in Sachsen“. Jedes Jahr ziehen Millionen Menschen in Deutschland in eine neue Stadt, wegen der Arbeit, des Studiums oder der Liebe. Viele fühlen sich danach einsam. Wie findet man neue Freunde? Bei mir sind Herr Doktor Berg, Psychologe, und Frau Hartmann, die vor einem Jahr für ihr Studium nach Leipzig gezogen ist. Herr Berg, warum ist es so schwer, als Erwachsener Freunde zu finden? Herr Berg: In der Schule oder an der Uni sieht man jeden Tag dieselben Menschen. Freundschaften entstehen fast von allein. Als Erwachsene haben wir weniger Gelegenheiten. Man muss aktiv werden, und das kostet Mut. Frau Hartmann: Das stimmt. Ich war in den ersten Monaten sehr schüchtern. Was mir geholfen hat: Ich bin einem Verein beigetreten, einer Gruppe zum Klettern. Da trifft man jede Woche dieselben Leute. Moderatorin: Eine Hörerin schreibt, dass sie es mit Apps zum Freundefinden versucht hat, aber nur enttäuscht wurde. Herr Berg: Apps können ein Anfang sein. Aber eine echte Freundschaft braucht Zeit. Man sagt, dass man etwa fünfzig Stunden mit jemandem verbringen muss, bis man ihn einen Freund nennt. Frau Hartmann: Fünfzig Stunden? Das erklärt einiges! Ich finde übrigens, man sollte auch die Nachbarn nicht vergessen. Bei mir im Haus wohnt eine ältere Dame, mit der ich jeden Sonntag Tee trinke. Herr Berg: Das ist ein gutes Beispiel. Freunde müssen nicht im gleichen Alter sein. Moderatorin: Was raten Sie zum Schluss? Herr Berg: Geduld haben und nicht zu schnell aufgeben. Frau Hartmann: Und einfach Ja sagen, wenn man eingeladen wird, auch wenn man eigentlich müde ist. Moderatorin: Vielen Dank Ihnen beiden.',
+    audio: 'Moderatorin: Herzlich willkommen bei „Leben in Sachsen“. Jedes Jahr ziehen Millionen Menschen in Deutschland in eine neue Stadt, wegen der Arbeit, des Studiums oder der Liebe. Viele fühlen sich danach einsam. Wie findet man neue Freunde? Bei mir sind Herr Doktor Berg, Psychologe, und Frau Hartmann, die vor einem Jahr für ihr Studium nach Leipzig gezogen ist. Herr Berg, warum ist es so schwer, als Erwachsener Freunde zu finden? Herr Berg: In der Schule oder an der Uni sieht man jeden Tag dieselben Menschen. Freundschaften entstehen fast von allein. Als Erwachsene haben wir weniger Gelegenheiten. Man muss aktiv werden, und das kostet Mut. Frau Hartmann: Ich war in den ersten Monaten sehr schüchtern. Was mir geholfen hat: Ich bin einem Verein beigetreten, einer Gruppe zum Klettern. Da trifft man jede Woche dieselben Leute. Moderatorin: Eine Hörerin schreibt, dass sie es mit Apps zum Freundefinden versucht hat, aber nur enttäuscht wurde. Herr Berg: Apps können ein Anfang sein. Aber eine echte Freundschaft braucht Zeit. Man sagt, dass man etwa fünfzig Stunden mit jemandem verbringen muss, bis man ihn einen Freund nennt. Frau Hartmann: Fünfzig Stunden? Das erklärt einiges! Ich finde übrigens, man sollte auch die Nachbarn nicht vergessen. Bei mir im Haus wohnt eine ältere Dame, mit der ich jeden Sonntag Tee trinke. Herr Berg: Das ist ein gutes Beispiel. Freunde müssen nicht im gleichen Alter sein. Moderatorin: Was raten Sie zum Schluss? Herr Berg: Geduld haben und nicht zu schnell aufgeben. Frau Hartmann: Und einfach Ja sagen, wenn man eingeladen wird, auch wenn man eigentlich müde ist. Moderatorin: Vielen Dank Ihnen beiden.',
     items: [
       { q: 'Jedes Jahr ziehen sehr viele Menschen in eine andere Stadt.', who: 0 },
       { q: 'Als Erwachsener hat man weniger Chancen, Menschen kennenzulernen.', who: 1 },
@@ -188,7 +188,7 @@ Die Anmeldung ist kostenlos. Für eine Meldebescheinigung, die zum Beispiel der 
       { q: 'Eine Zuhörerin hatte mit Apps keinen Erfolg.', who: 0 },
       { q: 'Bis eine echte Freundschaft entsteht, dauert es lange.', who: 1 },
       { q: 'Sie trifft sich regelmäßig mit einer älteren Nachbarin.', who: 2 },
-      { q: 'Freunde können auch viel älter oder jünger sein.', who: 1 },
+      { q: 'Man sollte nicht zu früh aufgeben.', who: 1 },
       { q: 'Man sollte Einladungen annehmen, auch wenn man keine Lust hat.', who: 2 },
     ],
   },
@@ -199,7 +199,7 @@ Die Anmeldung ist kostenlos. Für eine Meldebescheinigung, die zum Beispiel der 
       situation: 'Sie sind vor Kurzem in eine neue Stadt gezogen. Ihre frühere Kollegin Maria möchte wissen, wie es Ihnen geht. Schreiben Sie Maria eine E-Mail.',
       points: ['Beschreiben Sie: Wie ist Ihre neue Wohnung?', 'Begründen Sie: Was gefällt Ihnen in der neuen Stadt noch nicht?', 'Machen Sie einen Vorschlag für einen Besuch.'],
       words: 80,
-      model: 'Liebe Maria, danke für deine Nachricht! Seit vier Wochen wohne ich jetzt in Dresden. Meine Wohnung ist klein, aber hell, und vom Balkon sehe ich einen Park. Was mir noch fehlt, sind Freunde. Ich kenne außer meinen Kollegen fast niemanden, und am Wochenende ist es manchmal etwas langweilig. Deshalb habe ich eine Idee: Komm mich doch im Juni besuchen! Ich habe ein Sofa für Gäste, und wir können zusammen die Stadt entdecken. Liebe Grüße, Ana',
+      model: 'Liebe Maria,\n\ndanke für deine Nachricht! Seit vier Wochen wohne ich jetzt in Dresden. Meine Wohnung ist klein, aber hell, und vom Balkon sehe ich einen Park. Was mir noch fehlt, sind Freunde. Ich kenne außer meinen Kollegen fast niemanden, und am Wochenende ist es manchmal etwas langweilig. Deshalb habe ich eine Idee: Komm mich doch im Juni besuchen! Ich habe ein Sofa für Gäste, und wir können zusammen die Stadt entdecken.\n\nLiebe Grüße\nAna',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Die Anmeldung ist kostenlos. Für eine Meldebescheinigung, die zum Beispiel der 
       situation: 'Sie haben im Radio eine Sendung zum Thema „Nachbarschaft heute“ gehört. Im Online-Gästebuch der Sendung schreibt Stefan: „Nachbarn sind mir egal. Ich will nur meine Ruhe haben.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Stefans Meinung.', 'Nennen Sie Vorteile oder Nachteile von guten Kontakten im Haus.', 'Geben Sie ein Beispiel aus Ihrem Leben.'],
       words: 80,
-      model: 'Hallo Stefan, ich kann verstehen, dass du deine Ruhe brauchst. Man muss ja nicht jeden Tag mit den Nachbarn Kaffee trinken. Trotzdem finde ich es wichtig, die Menschen im Haus zu kennen. Wenn man krank ist oder im Urlaub, kann man sich gegenseitig helfen. Als ich letzten Winter Grippe hatte, hat meine Nachbarin für mich eingekauft. Ohne sie wäre es schwierig gewesen. Ein bisschen Kontakt macht das Leben leichter, finde ich.',
+      model: 'Hallo Stefan,\n\nich kann verstehen, dass du deine Ruhe brauchst. Man muss ja nicht jeden Tag mit den Nachbarn Kaffee trinken. Trotzdem finde ich es wichtig, die Menschen im Haus zu kennen. Wenn man krank ist oder im Urlaub, kann man sich gegenseitig helfen. Als ich letzten Winter Grippe hatte, hat meine Nachbarin für mich eingekauft. Ohne sie wäre es schwierig gewesen. Ein bisschen Kontakt macht das Leben leichter, finde ich.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Die Anmeldung ist kostenlos. Für eine Meldebescheinigung, die zum Beispiel der 
       situation: 'Ihr neuer Vermieter, Herr Albrecht, hat alle Mieter zu einem Treffen im Hof eingeladen. Sie können nicht kommen. Schreiben Sie Herrn Albrecht eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund.'],
       words: 40,
-      model: 'Sehr geehrter Herr Albrecht, vielen Dank für die Einladung zum Treffen am Samstag. Leider kann ich nicht kommen, weil ich an diesem Tag schon einen Termin beim Umzug meiner Schwester habe. Bitte entschuldigen Sie. Mit freundlichen Grüßen',
+      model: 'Sehr geehrter Herr Albrecht,\n\nvielen Dank für die Einladung zum Treffen am Samstag. Leider kann ich nicht kommen, weil ich an diesem Tag schon einen Termin beim Umzug meiner Schwester habe. Bitte entschuldigen Sie.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

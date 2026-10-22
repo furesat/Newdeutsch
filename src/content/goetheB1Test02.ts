@@ -165,7 +165,7 @@ Das Parkhaus wird mit Kameras überwacht. Trotzdem empfehlen wir, das Rad immer 
   },
   chat: {
     context: 'Sie sind in der Kantine und hören, wie sich zwei Kollegen über ein neues Fahrrad unterhalten.',
-    audio: 'Petra: Sag mal, Oliver, ist das dein neues Fahrrad draußen? Oliver: Ja, ein E-Bike. Seit zwei Wochen fahre ich damit zur Arbeit. Petra: Echt? Du wohnst doch in Hall, das sind über zehn Kilometer! Oliver: Zwölf. Mit dem Auto habe ich wegen dem Stau oft vierzig Minuten gebraucht. Mit dem E-Bike sind es fünfunddreißig. Petra: Und du kommst nicht total verschwitzt an? Oliver: Nein, der Motor hilft ja am Berg. Umziehen tu ich mich trotzdem hier, im Keller gibt es jetzt Duschen. Petra: War das nicht wahnsinnig teuer? Oliver: Schon. Aber die Firma zahlt einen Teil über das Dienstrad-Leasing. Ich zahle jeden Monat einen kleinen Betrag vom Gehalt, und nach drei Jahren gehört das Rad mir. Petra: Interessant. Ich überlege auch schon lange. Aber ich hätte Angst, dass es gestohlen wird. Oliver: Das Rad ist versichert, das gehört zum Vertrag. Und zu Hause steht es in der Garage. Petra: Und im Winter? Oliver: Mal sehen. Bei Schnee nehme ich wahrscheinlich doch wieder das Auto. Petra: Kannst du mir die Unterlagen von der Personalabteilung schicken? Oliver: Klar, mache ich heute Nachmittag.',
+    audio: 'Petra: Sag mal, Oliver, ist das dein neues Fahrrad draußen? Oliver: Ja, ein E-Bike. Seit zwei Wochen fahre ich damit zur Arbeit. Petra: Echt? Du wohnst doch in Hall, das sind über zehn Kilometer! Oliver: Zwölf. Mit dem Auto habe ich wegen des Staus oft vierzig Minuten gebraucht. Mit dem E-Bike sind es fünfunddreißig. Petra: Und du kommst nicht total verschwitzt an? Oliver: Nein, der Motor hilft ja am Berg. Umziehen tu ich mich trotzdem hier, im Keller gibt es jetzt Duschen. Petra: War das nicht wahnsinnig teuer? Oliver: Schon. Aber die Firma zahlt einen Teil über das Dienstrad-Leasing. Ich zahle jeden Monat einen kleinen Betrag vom Gehalt, und nach drei Jahren gehört das Rad mir. Petra: Interessant. Ich überlege auch schon lange. Aber ich hätte Angst, dass es gestohlen wird. Oliver: Das Rad ist versichert, das gehört zum Vertrag. Und zu Hause steht es in der Garage. Petra: Und im Winter? Oliver: Mal sehen. Bei Schnee nehme ich wahrscheinlich doch wieder das Auto. Petra: Kannst du mir die Unterlagen von der Personalabteilung schicken? Oliver: Klar, mache ich heute Nachmittag.',
     items: [
       { q: 'Oliver fährt erst seit Kurzem mit dem E-Bike zur Arbeit.', ok: true, why: 'Seit zwei Wochen.' },
       { q: 'Mit dem Rad braucht Oliver länger als früher mit dem Auto.', ok: false, why: 'Mit dem Auto oft 40 Minuten, mit dem E-Bike 35.' },
@@ -189,7 +189,7 @@ Das Parkhaus wird mit Kameras überwacht. Trotzdem empfehlen wir, das Rad immer 
       { q: 'Laut einer Untersuchung verliert man durch Tempo 30 kaum Zeit.', who: 0 },
       { q: 'Wenn alle langsamer fahren, kann es weniger Staus geben.', who: 1 },
       { q: 'Busse brauchen eigene Fahrstreifen.', who: 1 },
-      { q: 'Er wäre einverstanden, wenn Taxis die Busspuren nutzen dürften.', who: 2 },
+      { q: 'Wenn auch Taxis die Busspuren benutzen dürften, wäre das ein Kompromiss.', who: 2 },
     ],
   },
   writing: [
@@ -199,7 +199,7 @@ Das Parkhaus wird mit Kameras überwacht. Trotzdem empfehlen wir, das Rad immer 
       situation: 'Sie haben letzte Woche an einer geführten Radtour teilgenommen. Ihre Freundin Sophie konnte nicht mitkommen. Schreiben Sie Sophie eine E-Mail.',
       points: ['Beschreiben Sie: Wie war die Tour?', 'Begründen Sie: Was hat Ihnen am besten gefallen?', 'Machen Sie einen Vorschlag für eine gemeinsame Tour.'],
       words: 80,
-      model: 'Liebe Sophie, schade, dass du letzten Samstag nicht dabei warst! Wir waren zwölf Leute und sind fast fünfzig Kilometer am Fluss entlang gefahren. Unterwegs haben wir zweimal in einem Gasthaus Pause gemacht. Am besten hat mir gefallen, dass unser Führer so viel über die Gegend erzählt hat. Ich wusste vorher gar nicht, wie alt manche Dörfer sind. Hast du Lust, im Mai mit mir eine kürzere Tour zum See zu machen? Ich kann dir mein zweites Rad leihen. Liebe Grüße, Mehmet',
+      model: 'Liebe Sophie,\n\nschade, dass du letzten Samstag nicht dabei warst! Wir waren zwölf Leute und sind fast fünfzig Kilometer am Fluss entlang gefahren. Unterwegs haben wir zweimal in einem Gasthaus Pause gemacht. Am besten hat mir gefallen, dass unser Führer so viel über die Gegend erzählt hat. Ich wusste vorher gar nicht, wie alt manche Dörfer sind. Hast du Lust, im Mai mit mir eine kürzere Tour zum See zu machen? Ich kann dir mein zweites Rad leihen.\n\nLiebe Grüße\nMehmet',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Das Parkhaus wird mit Kameras überwacht. Trotzdem empfehlen wir, das Rad immer 
       situation: 'In einer Online-Diskussion zum Thema „Autofreie Innenstadt“ schreibt Markus: „Ohne Auto kann ich in der Stadt nicht einkaufen. Eine Sperre wäre eine Katastrophe.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Markus’ Meinung.', 'Nennen Sie Vorteile oder Nachteile einer autofreien Innenstadt.', 'Geben Sie ein Beispiel aus Ihrer Stadt.'],
       words: 80,
-      model: 'Hallo Markus, ich kann deine Sorge verstehen, denn schwere Einkäufe sind ohne Auto wirklich anstrengend. Trotzdem bin ich für eine autofreie Innenstadt. Es wäre ruhiger, die Luft wäre besser, und man könnte sicherer mit dem Rad fahren. In meiner Stadt gibt es seit zwei Jahren eine Fußgängerzone. Zuerst haben alle geschimpft, aber heute sitzen dort viele Leute im Café. Für große Einkäufe könnte es Lieferdienste oder Parkhäuser am Rand der Innenstadt geben.',
+      model: 'Hallo Markus,\n\nich kann deine Sorge verstehen, denn schwere Einkäufe sind ohne Auto wirklich anstrengend. Trotzdem bin ich für eine autofreie Innenstadt. Es wäre ruhiger, die Luft wäre besser, und man könnte sicherer mit dem Rad fahren. In meiner Stadt gibt es seit zwei Jahren eine Fußgängerzone. Zuerst haben alle geschimpft, aber heute sitzen dort viele Leute im Café. Für große Einkäufe könnte es Lieferdienste oder Parkhäuser am Rand der Innenstadt geben.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Das Parkhaus wird mit Kameras überwacht. Trotzdem empfehlen wir, das Rad immer 
       situation: 'Sie haben sich für einen Fahrradreparaturkurs angemeldet. Der Kursleiter, Herr Baumann, hat Ihnen den Termin geschickt. Sie können an diesem Termin nicht kommen. Schreiben Sie Herrn Baumann eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Bitten Sie um einen anderen Termin.'],
       words: 40,
-      model: 'Sehr geehrter Herr Baumann, vielen Dank für die Information zum Kurs. Leider kann ich am 14. Mai nicht kommen, weil ich an diesem Tag arbeiten muss. Gibt es vielleicht noch einen anderen Termin? Ich würde sehr gern teilnehmen. Mit freundlichen Grüßen',
+      model: 'Sehr geehrter Herr Baumann,\n\nvielen Dank für die Information zum Kurs. Leider kann ich am 14. Mai nicht kommen, weil ich an diesem Tag arbeiten muss. Gibt es vielleicht noch einen anderen Termin? Ich würde sehr gern teilnehmen.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

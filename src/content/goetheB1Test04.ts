@@ -180,7 +180,7 @@ Das WLAN ist kostenlos; den Zugangscode erhalten Sie an der Information. Drucken
     context: 'Der Moderator der Radiosendung „Bildung heute“ diskutiert mit der Deutschlehrerin Monika Gruber und dem App-Entwickler Daniel Steiner zum Thema „Können Apps den Sprachkurs ersetzen?“.',
     example: { q: 'Viele Erwachsene haben schon mit einer App eine Sprache gelernt.', who: 0 },
     speakers: ['Moderator', 'Frau Gruber', 'Herr Steiner'],
-    audio: 'Moderator: Guten Abend und willkommen zu „Bildung heute“. Fast jeder dritte Erwachsene in Österreich hat schon einmal mit einer App eine Sprache gelernt. Unsere Frage heute: Können Apps den Sprachkurs ersetzen? Bei mir sind Frau Gruber, die seit zwanzig Jahren Deutsch als Fremdsprache unterrichtet, und Herr Steiner, der selbst eine Lern-App entwickelt hat. Herr Steiner, was können Apps besser als ein Kurs? Herr Steiner: Sie sind immer dabei. Man kann im Bus lernen, in der Mittagspause oder abends im Bett. Und die App merkt sich, welche Wörter man oft vergisst, und zeigt genau diese öfter. Das kann kein Lehrer für zwanzig Leute gleichzeitig. Frau Gruber: Das stimmt, beim Wortschatz sind Apps eine gute Hilfe. Aber eine Sprache besteht nicht nur aus Wörtern. Im Kurs muss man spontan reagieren, wenn jemand etwas Unerwartetes sagt. Das lernt man mit keiner App. Moderator: Viele Hörer haben uns geschrieben, dass sie mit einer App nach ein paar Wochen aufgehört haben. Herr Steiner: Das ist leider ein bekanntes Problem. Deshalb arbeiten wir mit kleinen Belohnungen und Erinnerungen. Aber ich gebe zu: Am Ende braucht man trotzdem Disziplin. Frau Gruber: Im Kurs hilft die Gruppe. Wenn die anderen auf einen warten, bleibt man eher dabei. Moderator: Und die Kosten? Ein Kurs ist ja deutlich teurer. Frau Gruber: Das ist richtig, und deshalb sollten Gemeinden mehr günstige Kurse anbieten, gerade für Menschen, die neu im Land sind. Herr Steiner: Ich glaube, die beste Lösung ist eine Mischung: im Kurs sprechen, mit der App wiederholen. Moderator: Ein schönes Schlusswort. Vielen Dank Ihnen beiden.',
+    audio: 'Moderator: Guten Abend und willkommen zu „Bildung heute“. Fast jeder dritte Erwachsene in Österreich hat schon einmal mit einer App eine Sprache gelernt. Unsere Frage heute: Können Apps den Sprachkurs ersetzen? Bei mir sind Frau Gruber, die seit zwanzig Jahren Deutsch als Fremdsprache unterrichtet, und Herr Steiner, der selbst eine Lern-App entwickelt hat. Herr Steiner, was können Apps besser als ein Kurs? Herr Steiner: Sie sind immer dabei. Man kann im Bus lernen, in der Mittagspause oder abends im Bett. Und die App merkt sich, welche Wörter man oft vergisst, und zeigt genau diese öfter. Das kann kein Lehrer für zwanzig Leute gleichzeitig. Frau Gruber: Eine Sprache besteht aber nicht nur aus Wörtern. Im Kurs muss man spontan reagieren, wenn jemand etwas Unerwartetes sagt. Das lernt man mit keiner App. Moderator: Viele Hörer haben uns geschrieben, dass sie mit einer App nach ein paar Wochen aufgehört haben. Herr Steiner: Wir arbeiten mit kleinen Belohnungen und Erinnerungen. Aber ich gebe zu: Am Ende braucht man trotzdem Disziplin. Frau Gruber: Im Kurs hilft die Gruppe. Wenn die anderen auf einen warten, bleibt man eher dabei. Moderator: Und die Kosten? Ein Kurs ist ja deutlich teurer. Frau Gruber: Ich finde, Gemeinden sollten mehr günstige Kurse anbieten, gerade für Menschen, die neu im Land sind. Herr Steiner: Ich glaube, die beste Lösung ist eine Mischung: im Kurs sprechen, mit der App wiederholen. Moderator: Ein schönes Schlusswort. Vielen Dank Ihnen beiden. Nächste Woche sprechen wir in „Bildung heute“ über Kurse für Eltern mit kleinen Kindern.',
     items: [
       { q: 'Mit einer App kann man an verschiedenen Orten lernen.', who: 2 },
       { q: 'Das Programm zeigt schwierige Wörter von selbst häufiger.', who: 2 },
@@ -188,7 +188,7 @@ Das WLAN ist kostenlos; den Zugangscode erhalten Sie an der Information. Drucken
       { q: 'Viele Zuhörer haben nach kurzer Zeit mit dem Lernen am Handy aufgehört.', who: 0 },
       { q: 'Auch mit Hilfen der App braucht man einen starken Willen.', who: 2 },
       { q: 'Andere Kursteilnehmer helfen einem, nicht aufzuhören.', who: 1 },
-      { q: 'Ein Kurs kostet mehr als eine App.', who: 0 },
+      { q: 'In der nächsten Sendung geht es um Kurse für Mütter und Väter.', who: 0 },
       { q: 'Gemeinden sollten mehr billige Kurse für Menschen aus dem Ausland anbieten.', who: 1 },
     ],
   },
@@ -199,7 +199,7 @@ Das WLAN ist kostenlos; den Zugangscode erhalten Sie an der Information. Drucken
       situation: 'Sie haben letzte Woche Ihre Deutschprüfung bestanden. Ihr Freund Paul hat Ihnen beim Lernen geholfen. Schreiben Sie Paul eine E-Mail.',
       points: ['Beschreiben Sie: Wie war die Prüfung?', 'Begründen Sie: Was hat Ihnen beim Lernen am meisten geholfen?', 'Machen Sie einen Vorschlag, wie Sie zusammen feiern.'],
       words: 80,
-      model: 'Lieber Paul, ich habe tolle Neuigkeiten: Ich habe die B1-Prüfung bestanden! Das Lesen war ziemlich schwer, aber beim Sprechen war ich ganz ruhig. Am meisten haben mir unsere Gespräche am Samstag geholfen. Du hast mich immer korrigiert, und so habe ich keine Angst mehr vor Fehlern. Vielen Dank dafür! Ich möchte das gern mit dir feiern. Hast du nächsten Freitag Zeit? Ich lade dich in das neue italienische Restaurant am Bahnhof ein. Liebe Grüße, Kerem',
+      model: 'Lieber Paul,\n\nich habe tolle Neuigkeiten: Ich habe die B1-Prüfung bestanden! Das Lesen war ziemlich schwer, aber beim Sprechen war ich ganz ruhig. Am meisten haben mir unsere Gespräche am Samstag geholfen. Du hast mich immer korrigiert, und so habe ich keine Angst mehr vor Fehlern. Vielen Dank dafür! Ich möchte das gern mit dir feiern. Hast du nächsten Freitag Zeit? Ich lade dich in das neue italienische Restaurant am Bahnhof ein.\n\nLiebe Grüße\nKerem',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Das WLAN ist kostenlos; den Zugangscode erhalten Sie an der Information. Drucken
       situation: 'Sie haben im Radio eine Sendung zum Thema „Lernen mit dem Handy“ gehört. Im Online-Gästebuch der Sendung schreibt Sandra: „Mit Apps lernt man nur Wörter, aber keine Sprache. Ich halte nichts davon.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Sandras Meinung.', 'Nennen Sie Vorteile oder Nachteile von Lern-Apps.', 'Geben Sie ein Beispiel aus Ihrer Erfahrung.'],
       words: 80,
-      model: 'Hallo Sandra, ich gebe dir teilweise recht. Mit einer App allein lernt man nicht, frei zu sprechen. Trotzdem finde ich Apps sehr nützlich. Man kann überall üben, zum Beispiel im Bus oder in der Mittagspause, und die App wiederholt die Wörter, die man vergessen hat. Ich habe so in einem halben Jahr viele neue Wörter gelernt. Zum Sprechen gehe ich aber jede Woche ins Sprachcafé. Ich glaube, die Mischung aus beidem ist am besten.',
+      model: 'Hallo Sandra,\n\nich gebe dir teilweise recht. Mit einer App allein lernt man nicht, frei zu sprechen. Trotzdem finde ich Apps sehr nützlich. Man kann überall üben, zum Beispiel im Bus oder in der Mittagspause, und die App wiederholt die Wörter, die man vergessen hat. Ich habe so in einem halben Jahr viele neue Wörter gelernt. Zum Sprechen gehe ich aber jede Woche ins Sprachcafé. Ich glaube, die Mischung aus beidem ist am besten.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Das WLAN ist kostenlos; den Zugangscode erhalten Sie an der Information. Drucken
       situation: 'Ihr Kursleiter, Herr Hofer, hat Sie zu einem Einstufungstest eingeladen. Zu dem Termin können Sie nicht kommen. Schreiben Sie Herrn Hofer eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Bitten Sie um einen neuen Termin.'],
       words: 40,
-      model: 'Sehr geehrter Herr Hofer, vielen Dank für die Einladung zum Einstufungstest. Leider kann ich am Montag nicht kommen, weil ich an diesem Tag Frühdienst im Hotel habe. Wäre auch ein Termin am Nachmittag möglich? Mit freundlichen Grüßen',
+      model: 'Sehr geehrter Herr Hofer,\n\nvielen Dank für die Einladung zum Einstufungstest. Leider kann ich am Montag nicht kommen, weil ich an diesem Tag Frühdienst im Hotel habe. Wäre auch ein Termin am Nachmittag möglich?\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

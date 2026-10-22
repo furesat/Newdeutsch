@@ -22,6 +22,8 @@ export interface SpeechOpts {
   lang: string;
   rate?: number;
   useAzure: boolean;
+  /** Text for device speech when it differs (e.g. a dialogue turn with its speaker label: one device voice cannot tell speakers apart). */
+  deviceText?: string;
 }
 
 /** Uses the existing server TTS proxy, then device speech. No keys / speech uploads. */
@@ -67,7 +69,12 @@ export async function playSpeech(
         throw new Error('audio-interrupted');
     }
   }
-  await playDevice(text, opts.lang, rate, signal, onStart);
+  await playDevice(opts.deviceText ?? text, opts.lang, rate, signal, onStart);
+}
+
+/** Starts fetching server speech early (e.g. the next speaker of a dialogue); errors are left to playSpeech. */
+export function prefetchSpeech(text: string, voice: string) {
+  for (const part of ttsParts(text)) cachedSpeech(part, voice).catch(() => {});
 }
 
 function cachedSpeech(text: string, voice: string) {

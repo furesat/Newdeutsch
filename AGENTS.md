@@ -111,6 +111,19 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-22 — Goethe B1: one voice per speaker + content review
+
+chg:
+- f: src/lib/dialogueTurns.ts, src/features/goethe/{audio.ts,GoetheB1.tsx}, src/lib/speechPlayer.ts (prefetchSpeech), src/content/speakerGenders.ts, src/test/goethe-dialogue-voices.test.ts
+  a: add
+  n: Goethe listening scripts written as "Name: …" turns are read turn by turn with dialogueVoices (gender from speakerGender, else the speaker's lines), labels not spoken, next turns prefetched; single-speaker clips unchanged; transcripts one turn per line
+- f: src/content/goetheB1Test01..20.ts, docs/{GOETHE_B1,TEACHER_REVIEW}.md
+  a: fix
+  n: Hören Teil 4 lines where a guest agreed with an item ("Da stimme ich zu", "Das stimmt") reworded so every statement fits one speaker; model letters in letter layout; wegen + Genitiv
+vfy:
+- c: npm run lint / npm test / npm run validate:vocabulary / npm run build
+  r: pass
+
 ## 2026-10-22 — Goethe B1 practice tests 16–20 (bank complete)
 
 chg:
