@@ -5,8 +5,10 @@ import { B1_TEST_03 } from './goetheB1Test03';
 import { B1_TEST_04 } from './goetheB1Test04';
 import { B1_TEST_05 } from './goetheB1Test05';
 import { B1_TEST_06 } from './goetheB1Test06';
+import { B1_TEST_07 } from './goetheB1Test07';
+import { B1_TEST_08 } from './goetheB1Test08';
 
 export * from './goetheB1Build';
 
-export const GOETHE_B1_TESTS: B1Test[] = [B1_TEST_01, B1_TEST_02, B1_TEST_03, B1_TEST_04, B1_TEST_05, B1_TEST_06];
+export const GOETHE_B1_TESTS: B1Test[] = [B1_TEST_01, B1_TEST_02, B1_TEST_03, B1_TEST_04, B1_TEST_05, B1_TEST_06, B1_TEST_07, B1_TEST_08];
 export const goetheB1Test = (id: string) => GOETHE_B1_TESTS.find((t) => t.id === id);
