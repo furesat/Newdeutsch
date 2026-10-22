@@ -122,7 +122,7 @@ Auf der Hütte gibt es keinen Geldautomaten und nur selten Internet. Bitte bezah
 Müll
 Nehmen Sie bitte Ihren Müll wieder mit ins Tal.`,
     items: [
-      { q: 'Was passiert, wenn man am Tag der Reservierung absagt?', o: ['Man muss trotzdem bezahlen.', 'Man bekommt einen anderen Termin.', 'Nichts.'], a: 0, why: 'Absagen bis 18 Uhr am Vortag, sonst wird die Übernachtung berechnet.' },
+      { q: 'Was passiert, wenn man erst am Anreisetag absagt?', o: ['Man muss trotzdem bezahlen.', 'Man bekommt einen anderen Termin.', 'Nichts.'], a: 0, why: 'Absagen bis 18 Uhr am Vortag, sonst wird die Übernachtung berechnet.' },
       { q: 'Was müssen Gäste im Lager selbst mitbringen?', o: ['Ein Kissen.', 'Einen Schlafsack.', 'Eine Decke.'], a: 1, why: 'Einen eigenen Hüttenschlafsack.' },
       { q: 'Wie bezahlt man auf der Hütte?', o: ['Mit der Karte.', 'Online.', 'Mit Bargeld.'], a: 2, why: 'In bar, weil es keinen Automaten und selten Internet gibt.' },
       { q: 'Was sollen die Gäste mit ihrem Müll machen?', o: ['Wieder mit nach unten nehmen.', 'In den Mülleimer vor der Hütte werfen.', 'Im Schuhraum lassen.'], a: 0, why: 'Den Müll wieder mit ins Tal nehmen.' },
