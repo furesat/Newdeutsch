@@ -111,6 +111,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-22 — Supabase migrations applied live
+
+chg:
+- f: live Supabase project lgdwdovhjdjloswrydvv
+  a: db
+  n: backup schema backup.device_*_20261022 first; 0004 revokes anon/authenticated on device_* (old policies still listed, no grants); 0005 ai_usage + take_ai_quota; 0003 academy tables, owner is the only member (docs/SUPABASE_HARDENING.md)
+vfy:
+- c: has_table_privilege / has_function_privilege checks, get_advisors
+  r: pass (anon cannot read device tables; quota RPC authenticated only)
+
 ## 2026-10-22 — Goethe B1: one voice per speaker + content review
 
 chg:
@@ -201,7 +211,7 @@ chg:
   n: Wortschatz + Galgenmännchen answers → evidence (source game, never mastery); Glücksrad solved/lost rounds → recognition with letter cues (2026-10-21); Sprachdetektiv cases have no course word ids → no evidence
 - f: src/lib/sync.ts, api/_quota.ts, api/lab-*.ts, supabase/migrations/{0004,0005}*.sql
   a: auth
-  n: accounts never fall back to open device tables; per-user AI quota via RPC take_ai_quota (memory fallback); SQL NOT applied
+  n: accounts never fall back to open device tables; per-user AI quota via RPC take_ai_quota (memory fallback); SQL applied live 2026-10-22
 - f: src/pages/Privacy.tsx, src/components/LegalPage.tsx, src/lib/{accountSync,contentRights}.ts, docs/{CONTENT_RIGHTS,ACCESSIBILITY,SUPABASE_HARDENING}.md, .github/workflows/ci.yml, scripts/a11y-scan.mjs
   a: add
   n: /datenschutz draft + delete cloud backup; song audio switch; theme-aware AA colours (axe 32 → 0 serious); CI
