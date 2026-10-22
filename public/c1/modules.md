@@ -4009,6 +4009,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Nazik, varsayımsal ve dolaylı anlatım yapılarını akademik ve resmi bağlamda kullanmak.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Konjunktiv II ile nazik rica, öneri ve varsayım kurmak; başkasının sözünü Konjunktiv I (gerekirse Konjunktiv II) ile tarafsız aktarmak; haberde ve akademik metinde kaynak (laut, zufolge) ve mesafe (soll, will) belirterek bilgi ile kendi görüşünü ayırmak.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 9.1 — Konjunktiv II: Nazik Talep ve Varsayım
@@ -4038,17 +4044,42 @@ Konjunktiv II kibar ve varsayımsal dilin temelidir. *Ich will* serttir, *Ich w�
 > – An deiner Stelle würde ich noch ein Foto vom Thermostat mitschicken. = Senin yerinde olsam termostatın fotoğrafını da eklerdim.
 
 📖 **OKUMA METNİ**
-> *Was wäre, wenn die Innenstädte autofrei wären? Viele Fachleute meinen, die Luft wäre deutlich sauberer und der Lärm ginge zurück. Auf den frei gewordenen Flächen könnte man Bäume pflanzen, Radwege bauen oder Cafés einrichten. Allerdings müsste der öffentliche Verkehr zuverlässig funktionieren, sonst hätten vor allem Pendlerinnen und Pendler das Nachsehen. Auch der Handel hätte Bedenken: Wenn Kundschaft nicht mehr mit dem Auto käme, würden manche Geschäfte Umsatz verlieren. Es wäre daher sinnvoll, ein solches Modell zunächst in einem einzelnen Bezirk zu testen.*
+Metindeki tüm Konjunktiv II biçimlerini işaretle; hangileri varsayım, hangisi öneri bildiriyor?
+```c1-activity
+{
+  "id": "c1-9-1-reading",
+  "kind": "choice",
+  "title": "9.1 · Varsayım ve öneri",
+  "prompt": "Metin için hangisi doğru?",
+  "stimulusDe": "Was wäre, wenn die Innenstädte autofrei wären? Viele Fachleute meinen, die Luft wäre deutlich sauberer und der Lärm ginge zurück. Auf den frei gewordenen Flächen könnte man Bäume pflanzen, Radwege bauen oder Cafés einrichten. Allerdings müsste der öffentliche Verkehr zuverlässig funktionieren, sonst hätten vor allem Pendlerinnen und Pendler das Nachsehen. Auch der Handel hätte Bedenken: Wenn Kundschaft nicht mehr mit dem Auto käme, würden manche Geschäfte Umsatz verlieren. Es wäre daher sinnvoll, ein solches Modell zunächst in einem einzelnen Bezirk zu testen.",
+  "options": [
+    "Die Innenstadt ist bereits autofrei, und der Text berichtet über die Ergebnisse.",
+    "Der Text beschreibt eine hypothetische autofreie Innenstadt und schlägt mit „Es wäre daher sinnvoll …“ einen Test in einem Bezirk vor.",
+    "Der Text fordert, alle Geschäfte in der Innenstadt zu schließen."
+  ],
+  "correct": 1,
+  "explanation": "*wäre, ginge zurück, könnte, müsste, hätten, käme, würden* hepsi Konjunktiv II: gerçek değil, varsayım. Öneri: *Es wäre daher sinnvoll, … zu testen.*",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metin gerçek bir durumu mu, varsayımı mı anlatıyor? Hangi biçimler bunu gösteriyor? → ______
-2. Hangi iki grup endişe duyabilir? → ______
-3. Yazarın önerisi hangi kalıpla ifade ediliyor? → ______
-
-**Cevap:**
-1) Varsayım: *wäre, ginge zurück, könnte, müsste, hätten, käme, würden* — hepsi Konjunktiv II.
-2) İşe gidip gelenler (*Pendlerinnen und Pendler*) ve ticaret (*der Handel*, dükkânlar).
-3) *Es wäre daher sinnvoll, … zu testen.*
+```c1-activity
+{
+  "id": "c1-9-1-listening",
+  "kind": "choice",
+  "title": "9.1 · Dinle: nazik rica",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Arayan kişi ne rica ediyor?",
+  "options": [
+    "Dass die Hausverwaltung sofort die Miete senkt.",
+    "Dass ein Techniker die Heizung noch diese Woche überprüft und sie vorher kurz Bescheid bekommt.",
+    "Dass sie in eine andere Wohnung ziehen darf."
+  ],
+  "correct": 1,
+  "explanation": "*Könnten Sie … schicken?*, *Ich wäre Ihnen dankbar, wenn …*, *Es wäre sehr hilfreich, wenn …* — rica teknisyen ve önceden haber verilmesi. Kira indirimi veya taşınma yok.",
+  "listen": true,
+  "stimulusDe": "Guten Tag, hier spricht Elif Kaya aus der Wohnung Top 4. Ich rufe wegen der Heizung an, die seit gestern nur noch lauwarm ist. Könnten Sie bitte noch in dieser Woche einen Techniker schicken? Ich wäre Ihnen sehr dankbar, wenn Sie mir den Termin vorher kurz mitteilen würden, weil ich tagsüber arbeite. Es wäre auch hilfreich, wenn der Techniker mich vor seinem Besuch anrufen könnte. Vielen Dank im Voraus."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Kibar yap: *Ich will einen Termin.*
@@ -4070,13 +4101,63 @@ Konjunktiv II kibar ve varsayımsal dilin temelidir. *Ich will* serttir, *Ich w�
 7) *Es wäre sinnvoll, flexible Arbeitszeiten zunächst in einem Team zu testen.*
 8) *Er tut so, als ob er alles wüsste.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: „Was wäre, wenn es in deiner Stadt keine Autos mehr gäbe?“ En az bir *wäre*, bir *hätte*, bir *könnte* ve bir *würde* kullan.
+```c1-activity
+{
+  "id": "c1-9-1-writing",
+  "kind": "output",
+  "title": "9.1 · Nazik e-posta",
+  "prompt": "Ev yönetimine (*Hausverwaltung*) 70–100 Almanca kelimelik nazik bir e-posta yaz: sorun (örnek: merdiven ışığı bir haftadır yanmıyor), rica, son tarih ve teşekkür. En az dört Konjunktiv II kalıbı kullan (*Könnten Sie …, Ich wäre Ihnen dankbar, wenn …, Es wäre schön, wenn …, Würden Sie …*). Kiracı hakkı uydurma.",
+  "modelDe": "Sehr geehrte Damen und Herren,\n\nich möchte Sie darauf hinweisen, dass das Licht im Stiegenhaus zwischen dem zweiten und dritten Stock seit etwa einer Woche nicht mehr funktioniert. Am Abend ist es dort sehr dunkel, was besonders für ältere Bewohner gefährlich sein könnte. Könnten Sie bitte veranlassen, dass die Lampe bis Ende nächster Woche repariert wird? Ich wäre Ihnen außerdem dankbar, wenn Sie die Hausbewohner kurz über den Termin informieren würden.\n\nVielen Dank im Voraus und freundliche Grüße",
+  "rubric": [
+    "Sorun somut.",
+    "En az dört Konjunktiv II kalıbı var.",
+    "Son tarih belirttim.",
+    "Ton nazik; hak uydurmadım."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-9-1-speaking",
+  "kind": "output",
+  "title": "9.1 · Konuş: Was wäre, wenn …",
+  "prompt": "60 saniye konuş: „Was wäre, wenn es in deiner Stadt keine Autos mehr gäbe?“ En az bir *wäre*, bir *hätte*, bir *könnte* ve bir *würde* kullan. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Wenn es in meiner Stadt keine Autos mehr gäbe, wäre es vor allem viel ruhiger. Kinder könnten auf der Straße spielen, und man würde öfter mit dem Rad fahren. Für ältere Menschen wäre es allerdings schwieriger, wenn sie nicht mehr mit dem Auto zum Arzt kommen könnten. Deshalb hätte ich gern mehr kleine Busse, die regelmäßig durch alle Viertel fahren. Insgesamt würde ich so eine Stadt aber gern einmal ausprobieren.",
+  "rubric": [
+    "Dört Konjunktiv II biçimini kullandım.",
+    "Varsayımı gerçekten ayırdım.",
+    "Bir sorun ve çözüm söyledim.",
+    "Akıcı bir sonuçla bitirdim."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [keşke … olsaydı] → *Wenn … doch nur … hätte/wäre* · [senin yerinde olsam] → *An deiner Stelle würde ich …* · [… olsaydınız minnettar olurum] → *Ich wäre Ihnen dankbar, wenn …*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da günlük konuşmada *würde* yerine sık sık *täte* duyarsın: *Ich tät sagen, …* (= *Ich würde sagen, …*), *Tätst du mir helfen?* Bu konuşma dilidir; resmî e-postada ve sınavda *würde / könnte* kullan.
 
-🎯 **MİNİ GÖREV:** Ev yönetimine (*Hausverwaltung*) 120 kelimelik nazik bir şikâyet e-postası yaz: sorun, rica, son tarih ve teşekkür. En az dört Konjunktiv II kalıbı kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-9-1-transfer",
+  "kind": "output",
+  "title": "9.1 · Misafire alternatif öner",
+  "prompt": "Bir misafir istediği oda tipini alamıyor. Resepsiyondan 50–80 Almanca kelimeyle nazik ve varsayımsal alternatifler sun (Sie, misafirle konuşma): *Wir könnten Ihnen …, Wäre es für Sie in Ordnung, wenn …, Falls Sie möchten, würden wir …*. Fiyat veya indirim uydurma.",
+  "modelDe": "Es tut mir leid, ein Zimmer mit Seeblick ist für heute leider nicht mehr frei. Wir könnten Ihnen aber ein ruhiges Zimmer zum Garten anbieten. Wäre es für Sie in Ordnung, wenn Sie heute dort übernachten? Falls Sie möchten, würden wir Sie morgen gern in ein Zimmer mit Seeblick umziehen lassen, sobald eines frei wird. Ich würde Ihnen dann rechtzeitig Bescheid geben.",
+  "rubric": [
+    "Sorunu nazikçe açıkladım.",
+    "En az üç Konjunktiv II kalıbı var.",
+    "Somut alternatifler sundum.",
+    "Fiyat uydurmadım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 9.2 — Konjunktiv I: Dolaylı Anlatım
@@ -4107,21 +4188,42 @@ Konjunktiv I özellikle haber, akademik özet ve rapor dilinde kullanılır: *Di
 > – Weil „wir sollen“ genauso aussieht wie der Indikativ. Dann nimmt man den Konjunktiv II. = Çünkü “wir sollen” Indikativ ile aynı görünüyor. O zaman Konjunktiv II kullanılır.
 
 📖 **OKUMA METNİ**
-*Önce doğrudan, sonra dolaylı anlatım:*
+Doğrudan ve dolaylı versiyonu karşılaştır; zamir, fiil ve kip nasıl değişiyor?
+```c1-activity
+{
+  "id": "c1-9-2-reading",
+  "kind": "choice",
+  "title": "9.2 · Doğrudan → dolaylı",
+  "prompt": "Neden *sie sollen* yerine *sie sollten* kullanılıyor?",
+  "stimulusDe": "(direkt) Die Bürgermeisterin einer Kleinstadt erklärte: „Wir bauen in den nächsten drei Jahren 200 neue Wohnungen. Die Mieten sollen bezahlbar bleiben. Ich bin zuversichtlich, dass wir das schaffen.“\n\n(indirekt) Die Bürgermeisterin einer Kleinstadt erklärte, die Stadt baue in den nächsten drei Jahren 200 neue Wohnungen. Die Mieten sollten bezahlbar bleiben. Sie sei zuversichtlich, dass man das schaffe.",
+  "options": [
+    "Weil „sollten“ höflicher klingt.",
+    "Weil der Konjunktiv I „sie sollen“ mit dem Indikativ identisch ist und deshalb der Konjunktiv II als Ersatz dient.",
+    "Weil die Bürgermeisterin über die Vergangenheit spricht."
+  ],
+  "correct": 1,
+  "explanation": "Konjunktiv I çoğulda Indikativ ile aynıysa (*sie sollen*), dolaylı anlatımı göstermek için Konjunktiv II (*sollten*) kullanılır. *baue* ve *sei* ise Indikativ'den farklı olduğu için Konjunktiv I kalır.",
+  "listen": false
+}
+```
 
-> *(direkt) Die Bürgermeisterin einer Kleinstadt erklärte: „Wir bauen in den nächsten drei Jahren 200 neue Wohnungen. Die Mieten sollen bezahlbar bleiben. Ich bin zuversichtlich, dass wir das schaffen.“*
->
-> *(indirekt) Die Bürgermeisterin einer Kleinstadt erklärte, die Stadt baue in den nächsten drei Jahren 200 neue Wohnungen. Die Mieten sollten bezahlbar bleiben. Sie sei zuversichtlich, dass man das schaffe.*
-
-**Sorular:**
-1. *wir bauen* neden *die Stadt baue* oldu? → ______
-2. *sollen* neden *sollten* oldu? → ______
-3. *ich bin* hangi biçime dönüştü? → ______
-
-**Cevap:**
-1) Konuşan kişi değişti (*wir* → *die Stadt*) ve Konjunktiv I 3. tekil şahıs *baue* Indikativ'den farklıdır.
-2) *sie sollen* Konjunktiv I'de de *sollen* olurdu (Indikativ ile aynı); bu yüzden Konjunktiv II *sollten* kullanılır.
-3) *sie sei* (Konjunktiv I).
+```c1-activity
+{
+  "id": "c1-9-2-listening",
+  "kind": "choice",
+  "title": "9.2 · Dinle: toplantıyı aktar",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Müdür toplantıda ne söylemiş?",
+  "options": [
+    "Dass das Team ab Juni weniger Urlaub bekommt.",
+    "Dass das neue Buchungssystem im Mai kommt, es Schulungen gibt und das Team Fragen vorher sammeln solle.",
+    "Dass sie selbst keine Erfahrung mit dem System habe und es deshalb nicht einführen wolle."
+  ],
+  "correct": 1,
+  "explanation": "Aktarım: *komme im Mai, es gebe … Schulungen, wir sollten Fragen … sammeln, sie sei zuversichtlich* — hepsi Konjunktiv I/II ile aktarılmış.",
+  "listen": true,
+  "stimulusDe": "Du warst ja gestern nicht bei der Besprechung, deshalb erzähle ich dir kurz, was die Chefin gesagt hat. Sie meinte, das neue Buchungssystem komme schon im Mai. Es gebe vorher zwei kurze Schulungen, die während der Arbeitszeit stattfänden. Wir sollten unsere Fragen schon jetzt sammeln und ihr bis Ende der Woche schicken. Außerdem sagte sie, sie sei zuversichtlich, dass die Umstellung ohne große Probleme klappe."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Konjunktiv I yaz (er/sie): *kommt, hat, kann, ist, wird*
@@ -4143,13 +4245,63 @@ Konjunktiv I özellikle haber, akademik özet ve rapor dilinde kullanılır: *Di
 7) *Er sagte, ich solle ihn anrufen.*
 8) *Das Unternehmen kündigte an, es werde die Preise senken.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede, katılmadığın bir toplantıyı bir iş arkadaşından duymuşsun gibi aktar: *Sie hat gesagt, … sei / habe / werde … · Er meinte, wir sollten …*
+```c1-activity
+{
+  "id": "c1-9-2-writing",
+  "kind": "output",
+  "title": "9.2 · Röportajı habere çevir",
+  "prompt": "Bu doğrudan alıntıları 60–90 Almanca kelimelik kısa bir habere çevir; tüm alıntılar dolaylı anlatımda olsun (Konjunktiv I, gerekirse Konjunktiv II):\nDie Schulleiterin: „Wir eröffnen im Herbst eine neue Bibliothek. Die Schüler können dort auch nachmittags lernen.“\nEin Schüler: „Ich freue mich sehr, weil ich zu Hause keinen ruhigen Platz habe.“\nDer Bürgermeister: „Die Gemeinde übernimmt einen Teil der Kosten.“",
+  "modelDe": "An der örtlichen Mittelschule entsteht eine neue Bibliothek. Die Schulleiterin erklärte, man eröffne sie im Herbst. Die Schülerinnen und Schüler könnten dort auch am Nachmittag lernen. Ein Schüler sagte, er freue sich sehr darüber, weil er zu Hause keinen ruhigen Platz habe. Auch die Gemeinde unterstützt das Projekt: Der Bürgermeister betonte, die Gemeinde übernehme einen Teil der Kosten. Wie hoch dieser Anteil sein werde, sagte er nicht.",
+  "rubric": [
+    "Tüm alıntılar dolaylı.",
+    "Zamirler doğru değişti (wir → man/sie, ich → er).",
+    "*könnten* gibi Konjunktiv II yedeğini doğru kullandım.",
+    "Haber dili nesnel."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-9-2-speaking",
+  "kind": "output",
+  "title": "9.2 · Konuş: duyduğunu aktar",
+  "prompt": "Katılmadığın bir toplantıyı bir iş arkadaşından duymuşsun gibi 60 saniyede aktar: *Sie hat gesagt, … sei / habe / werde … · Er meinte, wir sollten …* Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich war bei der Teambesprechung nicht dabei, aber meine Kollegin hat mir alles erzählt. Der Küchenchef hat gesagt, die Sommerkarte werde nächste Woche eingeführt. Er meinte, wir sollten die neuen Gerichte vorher einmal probieren, damit wir die Gäste gut beraten können. Außerdem habe die Geschäftsleitung entschieden, dass es im Juli einen Teamausflug gebe. Ob alle mitkommen könnten, sei aber noch nicht klar.",
+  "rubric": [
+    "Kaynağı söyledim (*meine Kollegin*).",
+    "Konjunktiv I ve gerektiğinde II kullandım.",
+    "Zamirleri doğru değiştirdim.",
+    "Kendi yorumumu karıştırmadım."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [… olduğunu söyledi] → *er sagte, er sei …* · [… yapmam gerektiğini söyledi] → *er sagte, ich solle …* · [… olup olmadığını sordu] → *sie fragte, ob …*
 
 🇦🇹 **AVUSTURYA NOTU:** Günlük konuşmada (Viyana'da da) çoğu kişi *Er hat gesagt, dass er kommt* der, yani Indikativ kullanır. Konjunktiv I ise ORF haberlerinde, gazetelerde ve resmî tutanaklarda karşına çıkar; yazılı C1 metinlerinde senden de beklenir.
 
-🎯 **MİNİ GÖREV:** Üç cümlelik bir röportajı (kendin uydur: bir müdür, bir öğrenci, bir doktor) 120 kelimelik kısa bir habere çevir; tüm alıntılar dolaylı anlatımda olsun.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-9-2-transfer",
+  "kind": "output",
+  "title": "9.2 · Misafir şikâyetini ilet",
+  "prompt": "Gece vardiyasında bir misafir telefonla şikâyet etti. Sabah vardiyasına 50–80 Almanca kelimelik bir devir notu yaz (du/ihr): misafirin söylediklerini dolaylı anlatımla aktar (*Der Gast sagte, …*), ne yaptığını Indikativ ile yaz ve bir rica ekle.",
+  "modelDe": "Hallo ihr,\n\nkurz zu Zimmer 215: Der Gast rief um ein Uhr nachts an. Er sagte, im Nebenzimmer sei es seit Stunden sehr laut, und er könne nicht schlafen. Er habe schon zweimal geklopft, aber niemand habe reagiert. Ich habe die Gäste im Nebenzimmer angerufen, danach war es ruhig. Könnt ihr bitte heute Vormittag beim Gast nachfragen, ob alles in Ordnung ist?\n\nDanke und liebe Grüße",
+  "rubric": [
+    "Misafirin sözleri dolaylı.",
+    "Kendi yaptıklarımı Indikativ ile yazdım.",
+    "Ekip içi du/ihr üslubu.",
+    "Net bir rica var."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 9.3 — Medyada ve Akademik Yazıda Aktarım
@@ -4179,17 +4331,42 @@ C1’de kaynaklı ifade güven yaratır. *Man sagt* zayıftır. Daha iyi: *Der S
 > – Dann zum Beispiel: „Die Autorin vertritt hingegen die Ansicht, Teamarbeit leide darunter.“ Deine eigene Meinung kommt erst danach. = O zaman örneğin: “Yazar ise ekip çalışmasının bundan zarar gördüğü görüşünü savunuyor.” Kendi fikrin ancak ondan sonra gelir.
 
 📖 **OKUMA METNİ**
-> *Einem Bericht der Lokalzeitung zufolge soll der Bau der neuen Brücke deutlich teurer werden als geplant. Laut Stadtverwaltung liegen die Mehrkosten bei rund zwölf Prozent. Der zuständige Stadtrat will von den Problemen erst im Frühjahr erfahren haben. Kritikerinnen und Kritiker behaupten hingegen, die Planung sei von Anfang an unrealistisch gewesen. Ein Gutachten der örtlichen Fachhochschule legt nahe, dass vor allem gestiegene Materialpreise die Ursache sind.*
+Kaynağı belli bilgiyi, doğrulanmamış bilgiyi (*soll*) ve kişinin kendi iddiasını (*will*) ayır.
+```c1-activity
+{
+  "id": "c1-9-3-reading",
+  "kind": "choice",
+  "title": "9.3 · Kaynak ve mesafe",
+  "prompt": "Metin için hangisi doğru?",
+  "stimulusDe": "Einem Bericht der Lokalzeitung zufolge soll der Bau der neuen Brücke deutlich teurer werden als geplant. Laut Stadtverwaltung liegen die Mehrkosten bei rund zwölf Prozent. Der zuständige Stadtrat will von den Problemen erst im Frühjahr erfahren haben. Kritikerinnen und Kritiker behaupten hingegen, die Planung sei von Anfang an unrealistisch gewesen. Ein Gutachten der örtlichen Fachhochschule legt nahe, dass vor allem gestiegene Materialpreise die Ursache sind.",
+  "options": [
+    "„Laut Stadtverwaltung“ zeigt, dass die Zeitung die Mehrkosten selbst berechnet hat.",
+    "„Soll … teurer werden“ gibt eine nicht bestätigte Information wieder, „will … erfahren haben“ eine Behauptung des Stadtrats über sich selbst.",
+    "„Will … erfahren haben“ bedeutet, dass der Stadtrat es erst in Zukunft erfahren möchte."
+  ],
+  "correct": 1,
+  "explanation": "*soll*: başkaları söylüyor, doğrulanmamış. *will … haben*: kişi kendisi hakkında iddia ediyor; yazar mesafeli. *laut Stadtverwaltung*: kaynak belli.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Hangi bilgi doğrudan bir kurum tarafından veriliyor? → ______
-2. *will … erfahren haben* ne anlatıyor? → ______
-3. *soll … teurer werden* ile *liegen … bei zwölf Prozent* arasındaki fark ne? → ______
-
-**Cevap:**
-1) Ek maliyetin yaklaşık %12 olduğu (*Laut Stadtverwaltung*).
-2) Bunu meclis üyesi kendisi iddia ediyor; gazeteci doğruluğunu üstlenmiyor.
-3) *soll* duyuma dayalı, doğrulanmamış bilgi; *laut Stadtverwaltung … liegen* kaynağı belli, Indikativ ile verilen bilgi.
+```c1-activity
+{
+  "id": "c1-9-3-listening",
+  "kind": "choice",
+  "title": "9.3 · Dinle: radyo haberi",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Hangi bilgi doğrulanmış (kaynağı belli)?",
+  "options": [
+    "Dass der Betreiber den Lift absichtlich nicht repariert habe.",
+    "Dass die Seilbahn laut Betreiber wegen eines technischen Defekts bis Freitag geschlossen bleibt.",
+    "Dass Touristen ihr Geld zurückbekommen."
+  ],
+  "correct": 1,
+  "explanation": "*Laut Betreiber* kaynak belli. *Anrainern zufolge soll …* doğrulanmamış; geri ödeme hiç söylenmiyor.",
+  "listen": true,
+  "stimulusDe": "Laut Betreiber bleibt die Seilbahn auf den Hausberg wegen eines technischen Defekts bis Freitag geschlossen. Einigen Anrainern zufolge soll es schon seit Wochen Probleme mit der Anlage gegeben haben. Der Betreiber weist das zurück: Die regelmäßigen Prüfungen seien ohne Befund gewesen. Ein Sprecher der Gemeinde sagte, man stehe in engem Kontakt mit dem Unternehmen und werde die Bevölkerung informieren, sobald die Bahn wieder fahre."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. *zufolge* ile yeniden yaz: *Laut der Studie steigt die Nachfrage.*
@@ -4211,37 +4388,121 @@ C1’de kaynaklı ifade güven yaratır. *Man sagt* zayıftır. Daha iyi: *Der S
 7) *Die Autorin vertritt die Ansicht, soziale Medien schadeten Jugendlichen.* (*sie schaden* = Indikativ → Konjunktiv II *schadeten*; veya *…, dass soziale Medien Jugendlichen schaden.*) *Meiner Einschätzung nach trifft das nur teilweise zu.*
 8) *Die Autoren betonen, die Ergebnisse seien vorläufig.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bugün okuduğun ya da duyduğun bir haberi aktar: en az bir *laut*, bir *zufolge*, bir *soll* ve bir Konjunktiv I kullan; sonunda kendi görüşünü ayrıca belirt.
+```c1-activity
+{
+  "id": "c1-9-3-writing",
+  "kind": "output",
+  "title": "9.3 · Kaynaklı haber",
+  "prompt": "Kurgusal bir yerel olay hakkında 80–110 Almanca kelimelik kısa bir haber yaz (örnek: bir şehir parkının yenilenmesi). En az bir *laut*, bir *zufolge*, bir *soll* ve iki Konjunktiv I kullan; son cümlede kendi değerlendirmeni ayrı ve açıkça belirt. Gerçek kurum adı uydurma.",
+  "modelDe": "Der Stadtpark im Osten der Stadt soll im kommenden Jahr umfassend erneuert werden. Laut Gemeinde sind neue Spielplätze, mehr Bänke und eine bessere Beleuchtung geplant. Einem Bericht der Bezirkszeitung zufolge soll ein Teil der alten Bäume gefällt werden. Eine Sprecherin der Gemeinde erklärte hingegen, man ersetze nur kranke Bäume und pflanze mehr neue, als gefällt würden. Anrainer betonten, sie wünschten sich vor allem einen ruhigen Bereich ohne Lärm. Meiner Einschätzung nach sollte die Gemeinde die Pläne öffentlich vorstellen, bevor gebaut wird.",
+  "rubric": [
+    "Kaynaklar net.",
+    "*soll* doğrulanmamış bilgi için.",
+    "En az iki Konjunktiv I var.",
+    "Kendi değerlendirmem ayrı."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-9-3-speaking",
+  "kind": "output",
+  "title": "9.3 · Konuş: haberi aktar",
+  "prompt": "60–90 saniyede yakın zamanda duyduğun bir haberi (veya kurgusal bir haberi) aktar: en az bir *laut*, bir *zufolge*, bir *soll* ve bir Konjunktiv I kullan; sonunda kendi görüşünü *Ich persönlich finde …* ile ayrıca belirt. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich habe heute gelesen, dass in unserer Region ein neues Ausbildungszentrum für Tourismus entstehen soll. Laut Landesregierung sollen dort vor allem Köchinnen und Rezeptionisten ausgebildet werden. Einem Zeitungsbericht zufolge soll der Bau schon im Frühling beginnen. Ein Hotelier sagte, das Zentrum sei dringend nötig, weil viele Betriebe kaum noch Personal fänden. Ich persönlich finde die Idee gut, allerdings sollten auch Deutschkurse für ausländische Fachkräfte angeboten werden.",
+  "rubric": [
+    "Kaynakları belirttim.",
+    "*soll* ve Konjunktiv I'i doğru kullandım.",
+    "Görüşümü ayrı söyledim.",
+    "Akıcı ve nesnel kaldım."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [… olduğu söyleniyor (doğrulanmamış)] → *soll … sein/haben* · [kendi iddiasına göre] → *will … haben* · [… olduğuna işaret ediyor] → *legt nahe, dass …*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya haberlerinde kaynak çoğu zaman *wie die APA berichtet* (Austria Presse Agentur) ya da *laut Statistik Austria* diye verilir. Avusturya'da yazdığın bir ödevde veya raporda istatistik kullanıyorsan kaynağı bu şekilde açıkça belirt.
 
-🎯 **MİNİ GÖREV:** Okuduğun bir makaleyi 120 kelimeyle özetle: en az iki kaynak ifadesi (*laut, zufolge, die Autorin betont …*), en az iki Konjunktiv I ve ayrı bir paragrafta kendi değerlendirmen.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-9-3-transfer",
+  "kind": "output",
+  "title": "9.3 · Makale özeti",
+  "prompt": "Okuduğun bir makaleyi (veya bu dersteki köprü haberini) 60–90 Almanca kelimeyle özetle: en az iki kaynak ifadesi (*laut, zufolge, die Autorin betont …*), en az iki Konjunktiv I ve ayrı bir paragrafta kendi değerlendirmen.",
+  "modelDe": "Einem Bericht der Lokalzeitung zufolge wird der Bau der neuen Brücke deutlich teurer als geplant. Laut Stadtverwaltung liegen die Mehrkosten bei rund zwölf Prozent. Der zuständige Stadtrat erklärte, er habe erst im Frühjahr von den Problemen erfahren. Kritiker meinen hingegen, die Planung sei von Anfang an unrealistisch gewesen.\n\nMeiner Einschätzung nach zeigt der Fall, dass große Bauprojekte regelmäßiger öffentlich überprüft werden sollten.",
+  "rubric": [
+    "Kaynakları belirttim.",
+    "En az iki Konjunktiv I var.",
+    "Özet nesnel.",
+    "Değerlendirmem ayrı paragrafta."
+  ],
+  "minWords": 60
+}
+```
 
 ---
-## 📝 MODÜL 9 TESTİ (100 puan)
-1. (10) Kibar yap: *Geben Sie mir die Unterlagen.* / *Ich will mit der Chefin sprechen.*
-2. (10) Gerçek dışı koşul (şimdi): *Ich habe kein Auto, deshalb fahre ich mit dem Zug.*
-3. (10) Gerçek dışı koşul (geçmiş): *Wir haben das Angebot nicht gelesen und deshalb zu viel bezahlt.*
-4. (10) Dolaylı yap: *Die Ärztin sagt: „Der Patient ist stabil und kann morgen nach Hause.“*
-5. (10) Dolaylı yap: *Die Mitarbeiter sagen: „Wir haben zu wenig Zeit.“* — hangi Konjunktiv, neden?
-6. (10) Dolaylı yap: *Der Beamte fragt mich: „Haben Sie Ihren Ausweis dabei?“* / *Er sagt: „Warten Sie draußen!“*
-7. (10) *sollen* ve *wollen* ile birer “mesafeli” cümle yaz ve anlam farkını açıkla.
-8. (20) 100–120 kelimelik kısa bir haber yaz (konu serbest, kurgusal): en az bir *laut*, bir *zufolge*, bir *soll* ve iki Konjunktiv I.
-9. (10) *Ich tät sagen, …* ne demektir? Resmî bir metinde nasıl yazılır?
+## 📝 MODÜL 9 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Könnten Sie mir bitte die Unterlagen geben?* / *Ich würde gern mit der Chefin sprechen.*
-2) *Wenn ich ein Auto hätte, würde ich nicht mit dem Zug fahren.*
-3) *Wenn wir das Angebot gelesen hätten, hätten wir nicht zu viel bezahlt.*
-4) *Die Ärztin sagt, der Patient sei stabil und könne morgen nach Hause.*
-5) *Die Mitarbeiter sagen, sie hätten zu wenig Zeit.* — Konjunktiv II, çünkü Konjunktiv I *sie haben* Indikativ ile aynıdır.
-6) *Der Beamte fragt mich, ob ich meinen Ausweis dabeihätte.* (*dabeihabe* da doğru: Konjunktiv I burada Indikativ ile aynı) / *Er sagt, ich solle draußen warten.*
-7) *Der Manager soll Fehler gemacht haben.* (başkaları söylüyor, doğrulanmamış) / *Der Manager will keine Fehler gemacht haben.* (kendisi iddia ediyor, yazar şüpheli)
-8) Kontrol: kaynaklar net, aktarılan bilgi Konjunktiv I'de, doğrulanmamış bilgi *soll* ile; kendi yorumu ayrı.
-9) Avusturya/Bavyera konuşma dilinde *täte* = *würde*: “Şöyle derdim …”. Resmî metinde: *Ich würde sagen, …* veya daha nesnel *Meines Erachtens …*
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-9-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 9 · Dolaylı anlatım",
+  "prompt": "Memurun sözlerini aktaran hangi cümle doğru?",
+  "options": [
+    "„Der Beamte fragte mich, ob ich meinen Ausweis dabeihätte, und sagte, ich solle draußen warten.“",
+    "„Der Beamte fragte mich, haben Sie Ihren Ausweis dabei, und sagte, warten Sie draußen.“",
+    "„Der Beamte fragte mich, ob er seinen Ausweis dabeihabe, und sagte, er warte draußen.“"
+  ],
+  "correct": 0,
+  "explanation": "Soru *ob* ile, emir *sollen* ile aktarılır; zamir *ich* olarak değişir. *dabeihätte* (Konjunktiv II) veya *dabeihabe* (Konjunktiv I, burada Indikativ ile aynı) ikisi de kabul edilir. B doğrudan anlatım; C'de zamir yanlış.",
+  "listen": false,
+  "stimulusDe": "Der Beamte fragt mich: „Haben Sie Ihren Ausweis dabei?“ Dann sagt er: „Warten Sie bitte draußen!“"
+}
+```
+
+```c1-activity
+{
+  "id": "c1-9-test-writing",
+  "kind": "output",
+  "title": "Kapitel 9 · Kısa haber",
+  "prompt": "90–120 Almanca kelimelik kısa bir haber yaz (konu serbest, kurgusal): en az bir *laut*, bir *zufolge*, bir *soll*, bir *will … haben* ve iki Konjunktiv I. Kaynaklar net olsun, kendi yorumun ayrı cümlede. Gerçek kişi veya kurum uydurma.",
+  "modelDe": "In einem Salzburger Vorort soll im Sommer ein neues Freibad eröffnet werden. Laut Gemeinde sind die Bauarbeiten bereits zu drei Vierteln abgeschlossen. Einem Bericht der Bezirkszeitung zufolge sollen die Kosten allerdings deutlich höher liegen als geplant. Der Bürgermeister will von diesen Zahlen erst aus der Zeitung erfahren haben. Er betonte, die Gemeinde habe den Bau stets genau kontrolliert und man werde die Rechnungen nun prüfen. Eine Anrainerin sagte, sie freue sich trotzdem auf das Bad, weil es in der Umgebung kaum Schwimmmöglichkeiten gebe. Meiner Einschätzung nach sollte die Gemeinde die Kosten offenlegen, bevor sie über weitere Projekte entscheidet.",
+  "rubric": [
+    "Kaynaklar ve mesafe (soll, will) doğru.",
+    "En az iki Konjunktiv I var.",
+    "Haber dili nesnel.",
+    "Yorumum ayrı cümlede."
+  ],
+  "minWords": 90
+}
+```
+
+```c1-activity
+{
+  "id": "c1-9-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 9 · Nazik rica + aktarım",
+  "prompt": "Rol oyunu: yöneticini arıyorsun. 90 saniye veya 60–90 Almanca kelimeyle önce bir müşterinin dünkü şikâyetini dolaylı anlatımla aktar, sonra Konjunktiv II ile nazik bir rica ve bir öneri ekle. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Guten Morgen, Frau Berger. Ich wollte Ihnen kurz von einer Beschwerde berichten. Gestern sagte ein Gast, das Frühstück sei schon um halb zehn fast leer gewesen, und er habe kaum noch Brot bekommen. Er meinte, das sei bereits das zweite Mal gewesen. Könnten wir besprechen, ob die Küche am Wochenende etwas mehr vorbereiten könnte? Es wäre vielleicht auch sinnvoll, wenn jemand ab neun Uhr regelmäßig nachfüllen würde.",
+  "rubric": [
+    "Şikâyeti dolaylı aktardım.",
+    "Konjunktiv II ile nazik rica ettim.",
+    "Somut bir öneri verdim.",
+    "Ton resmî (Sie)."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
