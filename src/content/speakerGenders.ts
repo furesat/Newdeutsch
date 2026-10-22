@@ -6,11 +6,16 @@ const FEMALE = new Set([
   'Gülben', 'Aylin', 'Lena', 'Frau Yılmaz', 'Resi', 'Walburga', 'Wiebke', 'Vroni', 'Traudl', 'Theres', 'Roswitha', 'Rosl',
   'Ottilie', 'Mirzl', 'Mirl', 'Liesl', 'Kunigunde', 'Kathi', 'Irmgard', 'Hedwig', 'Hedi', 'Hannelore', 'Gundula',
   'Gretl', 'Frieda', 'Fini', 'Burgi',
+  // Goethe B1 dinleme metinleri
+  'Nora', 'Anna', 'Petra', 'Sabine', 'Ivana', 'Eva', 'Ines', 'Jule', 'Teresa', 'Amina', 'Sofia', 'Mara', 'Julia',
+  'Yasemin', 'Katja', 'Zeynep', 'Oma', 'Mutter',
 ]);
 const MALE = new Set([
   'Mert', 'Jonas', 'Herr Pichler', 'Wastl', 'Vinzenz', 'Poldi', 'Leonhard', 'Hartmut', 'Benedikt', 'Wendelin', 'Veit',
   'Sixtus', 'Seppi', 'Rupert', 'Quirin', 'Ottokar', 'Maxl', 'Lorenz', 'Loisl', 'Leopold', 'Korbinian', 'Kilian',
   'Engelbert', 'Balthasar', 'Alois', 'Ferdl', 'Anselm',
+  // Goethe B1 dinleme metinleri
+  'Lukas', 'Oliver', 'Murat', 'Daniel', 'Malik', 'Felix', 'Robin', 'Cem', 'Martin', 'Vater', 'Opa', 'Enkel',
 ]);
 // Konuşmacı olmayan ama kendini tanıtan adlar (A1 örnekleri, Goethe sınavı dinleme metinleri).
 // Deniz, Alex gibi iki cinsiyette de kullanılan adlar bilerek yok — meslek ipucu karar verir.
@@ -19,6 +24,7 @@ const MALE_NAMES = new Set([...MALE, 'Tom', 'Paul', 'Pablo', 'Martin']);
 const MALE_JOBS = new Set([
   'Koch', 'Student', 'Lehrer', 'Arzt', 'Verkäufer', 'Kellner', 'Ingenieur', 'Krankenpfleger', 'Designer',
   'Programmierer', 'Mechaniker', 'Fahrer', 'Friseur', 'Polizist', 'Bäcker', 'Creator', 'Schaffner', 'Apotheker',
+  'Moderator',
 ]);
 const NOT_FEMININE = new Set(['Martin', 'Kevin', 'Benjamin', 'Berlin', 'Termin', 'Erwin', 'Edwin']);
 

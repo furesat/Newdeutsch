@@ -70,6 +70,11 @@ export async function playSpeech(
   await playDevice(text, opts.lang, rate, signal, onStart);
 }
 
+/** Starts fetching server speech early (e.g. the next speaker of a dialogue); errors are left to playSpeech. */
+export function prefetchSpeech(text: string, voice: string) {
+  for (const part of ttsParts(text)) cachedSpeech(part, voice).catch(() => {});
+}
+
 function cachedSpeech(text: string, voice: string) {
   const key = `${voice}|${text}`;
   let pending = cache.get(key);
