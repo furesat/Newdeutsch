@@ -16,7 +16,7 @@ import { LIVE_SCENARIOS, buildLiveInstruction } from '@/content/speaking/liveSce
 const data = parseC1(readFileSync('public/c1/modules.md', 'utf8'));
 const choice: C1Activity = { id: 'c1-ui-choice', kind: 'choice', title: 'Anlam kontrolü', prompt: 'Sonucu seç.', options: ['Yanlış sonuç', 'Doğru sonuç'], correct: 1, explanation: 'Koşul yerine gelmeden sonuç kesinleşmiyor.' };
 const output: C1Activity = { id: 'c1-ui-output', kind: 'output', title: 'Üretim görevi', prompt: 'Almanca açıkla.', modelDe: 'Das ist eine mögliche Antwort.', rubric: ['Koşulu belirttim.', 'Net sonuç verdim.'], minWords: 10 };
-const fixture = { ...data[0], lessons: [{ ...data[0].lessons[0], id: 'c1-ui-lesson', bodyMd: `🎯 **Mikro-hedef:** Anlama.\n✍️ **ALIŞTIRMALAR**\n\`\`\`c1-activity\n${JSON.stringify(choice)}\n\`\`\`` }] };
+const fixture = { ...data[0], lessons: [{ ...data[0].lessons[0], id: 'c1-ui-lesson', bodyMd: `🎯 **Mikro-hedef:** Anlama.\n✍️ **ALIŞTIRMALAR**\n1. Boşluğu doldur.\n\n**CEVAP ANAHTARI**\n1) Geheimlösung\n\n\`\`\`c1-activity\n${JSON.stringify(choice)}\n\`\`\`` }] };
 vi.mock('@/content/c1', async (original) => ({ ...await original<typeof import('@/content/c1')>(), useC1: () => ({ loading: false, modules: [fixture] }) }));
 vi.mock('@/features/speaking/AiFeedback', () => ({ AiFeedback: () => null }));
 vi.mock('@/features/speaking/useTimedRecording', () => ({ useTimedRecording: () => ({ status: 'idle', micError: false, start: vi.fn(), stop: vi.fn(), release: vi.fn() }) }));
@@ -128,6 +128,14 @@ describe('C1 active learning flow', () => {
     expect(screen.queryByText('Ein unbekannter Hörtext.')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Dinleme metnini göster' }));
     expect(screen.getByText('Ein unbekannter Hörtext.')).toBeInTheDocument();
+  });
+  it('keeps the controlled-exercise key hidden next to an activity', () => {
+    render(<MemoryRouter initialEntries={['/c1/lesson/c1-ui-lesson']}><Routes><Route path="/c1/lesson/:lessonId" element={<C1LessonPage />} /></Routes></MemoryRouter>);
+    fireEvent.click(screen.getByRole('button', { name: /Devam/ }));
+    expect(screen.getByText(/Boşluğu doldur/)).toBeInTheDocument();
+    expect(screen.queryByText(/Geheimlösung/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Cevapları göster/ }));
+    expect(screen.getByText(/Geheimlösung/)).toBeInTheDocument();
   });
   it('blocks finishing a lesson before its active activity is complete', () => {
     render(<MemoryRouter initialEntries={['/c1/lesson/c1-ui-lesson']}><Routes><Route path="/c1/lesson/:lessonId" element={<C1LessonPage />} /></Routes></MemoryRouter>);

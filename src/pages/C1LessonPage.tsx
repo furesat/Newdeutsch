@@ -146,7 +146,9 @@ function SectionView({ section, source }: { section: C1Section; source: string }
       </div>
 
       {parsed.invalid ? <p role="alert">{C1_COPY[getLang()].invalid}</p> : parsed.activities.length ? <div className="space-y-4">
-        {parsed.prose && <Card><C1Markdown text={parsed.prose} source={source} /></Card>}
+        {parsed.prose && (section.kind === 'reading' || section.kind === 'exercises'
+          ? <RevealSection md={parsed.prose} source={source} />
+          : <Card><C1Markdown text={parsed.prose} source={source} /></Card>)}
         <C1Activities activities={parsed.activities} />
       </div> : section.kind === 'goal' ? (
         <Card className={`bg-gradient-to-br ${ACCENT.goal} to-surface`}>
