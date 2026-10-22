@@ -189,7 +189,7 @@ Das Parkhaus wird mit Kameras überwacht. Trotzdem empfehlen wir, das Rad immer 
       { q: 'Laut einer Untersuchung verliert man durch Tempo 30 kaum Zeit.', who: 0 },
       { q: 'Wenn alle langsamer fahren, kann es weniger Staus geben.', who: 1 },
       { q: 'Busse brauchen eigene Fahrstreifen.', who: 1 },
-      { q: 'Er wäre einverstanden, wenn Taxis die Busspuren nutzen dürften.', who: 2 },
+      { q: 'Wenn auch Taxis die Busspuren benutzen dürften, wäre das ein Kompromiss.', who: 2 },
     ],
   },
   writing: [

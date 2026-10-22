@@ -38,6 +38,7 @@ Each row is one PR.
 | 2026-10-22 | Goethe B1 mock tests 1–2 (new, hand-written on the ported Codex engine) | Every text, script, ad and task written for one test; correct answers as paraphrases with plausible distractors; keys and no-match position varied | guarded by src/test/goethe-b1-content.test.ts; tests 3+ follow |
 | 2026-10-22 | Goethe B1 mock tests 3–15 (hand-written from Codex topics 3–15) | Same rules; item words checked against the Goethe A1–B1 word lists, off-list words replaced in questions and options; no-match position differs from the previous test | guarded by src/test/goethe-b1-content.test.ts |
 | 2026-10-22 | Goethe B1 mock tests 16–20 (hand-written from Codex topics 16–20) | Same rules; questions re-read for answers that two options could satisfy (Codex found three such cases in 3–15) | guarded by src/test/goethe-b1-content.test.ts; B1 bank complete (20) |
+| 2026-10-22 | Goethe B1 mock tests 1–20, language and content read-through | Teil 4: in 18 debates a guest said „Da stimme ich zu / Das stimmt / Da haben Sie recht“ to a point that was an item, or repeated the moderator's listener letter, so the statement fitted two speakers; those lines reworded, eight items rewritten (T01–T05, T11, T14). Letters/model texts in letter layout without a comma after the closing; „wegen“ + Genitiv; T07 item names Frau Lechner instead of „ihrer“. Dialogues (Hören 3–4) now read with one voice per speaker | guarded by src/test/goethe-b1-content.test.ts + goethe-dialogue-voices.test.ts; human teacher read still open |
 
 ## Still for a human teacher
 

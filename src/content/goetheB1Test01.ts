@@ -187,7 +187,7 @@ Kaffee und Tee sind im Mietpreis enthalten. Bitte stellen Sie benutztes Geschirr
       { q: 'Laut Untersuchungen arbeiten manche Menschen daheim länger.', who: 0 },
       { q: 'Persönliche Gespräche mit Kunden sind wichtiger als zusätzliche Arbeitszeit.', who: 2 },
       { q: 'Nach Feierabend sollte niemand erreichbar sein müssen.', who: 1 },
-      { q: 'Homeoffice nur für Menschen, die Familienmitglieder pflegen, könnte ein Mittelweg sein.', who: 0 },
+      { q: 'Eine Zuhörerin kann sich nur dank Homeoffice um ihre Mutter kümmern.', who: 0 },
       { q: 'Für Mitarbeiter, die Angehörige pflegen, gibt es im eigenen Betrieb schon Lösungen.', who: 2 },
       { q: 'Niemand sollte private Gründe nennen müssen, um zu Hause zu arbeiten.', who: 1 },
     ],

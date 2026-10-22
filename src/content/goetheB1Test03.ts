@@ -189,7 +189,7 @@ Bitte trennen Sie Papier, Glas, Plastik und Restmüll. Sperrmüll wie alte Möbe
       { q: 'Wer etwas ausprobiert hat, kauft danach manchmal ein eigenes Modell.', who: 2 },
       { q: 'Eine Zuhörerin hat mit einem geliehenen Gegenstand schlechte Erfahrungen gemacht.', who: 0 },
       { q: 'Wenn Sachen allen gehören, passt niemand richtig auf sie auf.', who: 1 },
-      { q: 'Reparaturen für Leihläden bringen ihr zusätzliche Einnahmen.', who: 2 },
+      { q: 'Mit Reparaturen für Leihläden verdient ein Geschäft zusätzlich Geld.', who: 2 },
       { q: 'Leihläden sollten wie Büchereien dauerhaft öffentliches Geld bekommen.', who: 2 },
     ],
   },

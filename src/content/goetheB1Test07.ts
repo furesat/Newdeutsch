@@ -169,7 +169,7 @@ Wir nehmen Bargeld und Karten. Ab einem Einkauf von 50 Euro liefern wir innerhal
     items: [
       { q: 'Frau Lechner kauft fast alles im Supermarkt.', ok: false, why: 'Das meiste kauft sie im Unverpacktladen.' },
       { q: 'Herr Moser hielt den Laden zuerst für ein Angebot für Jüngere.', ok: true, why: '„… das ist nur was für junge Leute.“' },
-      { q: 'Die Idee, in den Laden zu gehen, kam von ihrer Enkelin.', ok: true, why: 'Die Enkelin hat sie überredet.' },
+      { q: 'Die Idee, in den Laden zu gehen, kam von Frau Lechners Enkelin.', ok: true, why: 'Die Enkelin hat sie überredet.' },
       { q: 'Frau Lechner wirft heute weniger Lebensmittel weg.', ok: true, why: 'Sie kauft nur so viel, wie sie braucht.' },
       { q: 'Herr Moser hat Probleme mit zu großen Packungen Mehl.', ok: false, why: 'Bei ihm sind es die Gewürze.' },
       { q: 'Frau Lechner trägt ihre Einkäufe immer selbst nach Hause.', ok: false, why: 'Große Einkäufe bringt der Laden nach Hause.' },

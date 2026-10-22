@@ -12,9 +12,15 @@ The engine (clocks, drafts, scoring, UI) comes from Codex's branch `codex/goethe
 - Ad situations do not copy their ad.
 - Every reading text, listening script, ad, no-match situation, writing task, planning task and presentation topic is used in one test only.
 - Keys use every position; each test has Ja and Nein opinions; each speaker in Hören Teil 4 has at least two statements; the no-match situation moves between tests.
+- In Hören Teil 4 no speaker agrees with another ("Da stimme ich zu", "Das stimmt") on a point that is an item: otherwise the statement fits two people.
 - Distractors take a real detail from the text and contradict the question (checked by reading, not by test).
 - Layout follows the official B1 model paper (private branch docs/goethe-sources: b1_modellsatz_erwachsene.pdf, B1_Uebungssatz_Erwachsene.pdf): official instruction wording, a situation sentence where the paper has one (Lesen 3–5, Hören 2–4), a worked example 0 (Lesen 1–4, Hören 4), blog title line + date, press texts with a source line and a first "In diesem Text geht es …" item, ads with a contact line and named people in the situations, letters signed "Name, Alter, Ort". Official texts and questions are never copied.
 - Vocabulary: questions and options are checked offline against the Goethe A1/A2/B1 word lists (same private branch; the lists are not committed to main). Words outside the lists stay only in texts where the context explains them; names, places and transparent compounds are fine.
+
+## Audio and transcripts
+
+- Hören Teil 3 and 4 scripts are written as `Name: …` turns. `src/lib/dialogueTurns.ts` splits them; `src/features/goethe/audio.ts` reads each speaker with an own Azure voice (gender from `speakerGender`, else from their lines), labels are not spoken, the next turns are prefetched. Single-speaker clips keep one voice. Guarded by src/test/goethe-dialogue-voices.test.ts (every B1 speaker has a known gender).
+- Revealed transcripts show one turn per line; model letters keep salutation and closing on their own lines.
 
 ## Content files
 
