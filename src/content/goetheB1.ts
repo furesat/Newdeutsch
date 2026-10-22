@@ -9,8 +9,10 @@ import { B1_TEST_07 } from './goetheB1Test07';
 import { B1_TEST_08 } from './goetheB1Test08';
 import { B1_TEST_09 } from './goetheB1Test09';
 import { B1_TEST_10 } from './goetheB1Test10';
+import { B1_TEST_11 } from './goetheB1Test11';
+import { B1_TEST_12 } from './goetheB1Test12';
 
 export * from './goetheB1Build';
 
-export const GOETHE_B1_TESTS: B1Test[] = [B1_TEST_01, B1_TEST_02, B1_TEST_03, B1_TEST_04, B1_TEST_05, B1_TEST_06, B1_TEST_07, B1_TEST_08, B1_TEST_09, B1_TEST_10];
+export const GOETHE_B1_TESTS: B1Test[] = [B1_TEST_01, B1_TEST_02, B1_TEST_03, B1_TEST_04, B1_TEST_05, B1_TEST_06, B1_TEST_07, B1_TEST_08, B1_TEST_09, B1_TEST_10, B1_TEST_11, B1_TEST_12];
 export const goetheB1Test = (id: string) => GOETHE_B1_TESTS.find((t) => t.id === id);
