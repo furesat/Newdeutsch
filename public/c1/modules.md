@@ -1033,6 +1033,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Tez, gerekçe, örnek, karşı argüman ve sentezle C1 düzeyinde fikir savunmak.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Net bir tezi gerekçe ve somut örnekle desteklemek; karşı görüşü adil aktarıp sınırlamak; tartışmayı yeni argüman eklemeden olgun bir sonuca ve uygulanabilir bir öneriye bağlamak.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 3.1 — Tez Cümlesi ve Argüman Zinciri
@@ -1060,19 +1066,42 @@ C1 argüman zinciri: Tez → gerekçe → örnek → sonuç. Örnek: *Ich vertre
 > – Ein zentrales Argument lautet, dass Pendelzeiten wegfallen. Dies lässt sich daran erkennen, dass viele Beschäftigte am Land täglich über eine Stunde unterwegs sind. = Temel bir argüman, işe gidip gelme sürelerinin ortadan kalkmasıdır. Bu, kırsalda yaşayan birçok çalışanın her gün bir saatten fazla yolda olmasından anlaşılır.
 
 📖 **OKUMA METNİ**
-> *Ich vertrete die Auffassung, dass das österreichische Klimaticket ein sinnvolles Instrument der Verkehrspolitik ist. Ein zentrales Argument lautet, dass ein einziges Ticket für alle öffentlichen Verkehrsmittel den Umstieg vom Auto erleichtert. Dies lässt sich daran erkennen, dass Pendlerinnen und Pendler nicht mehr mehrere Tarife vergleichen müssen. Ein Beispiel: Wer in Salzburg wohnt und in Linz arbeitet, braucht für Zug und Stadtbus nur noch eine Karte. Daraus ergibt sich, dass der öffentliche Verkehr vor allem für Vielfahrende attraktiver wird.*
+Önce tezi, sonra gerekçeyi ve örneği bul. Örneğin gerekçeyi gerçekten destekleyip desteklemediğine bak.
+```c1-activity
+{
+  "id": "c1-3-1-reading",
+  "kind": "choice",
+  "title": "3.1 · Argüman zincirini oku",
+  "prompt": "Metindeki örnek hangi işlevi görüyor?",
+  "stimulusDe": "Ich vertrete die Auffassung, dass das österreichische Klimaticket ein sinnvolles Instrument der Verkehrspolitik ist. Ein zentrales Argument lautet, dass ein einziges Ticket für alle öffentlichen Verkehrsmittel den Umstieg vom Auto erleichtert. Dies lässt sich daran erkennen, dass Pendlerinnen und Pendler nicht mehr mehrere Tarife vergleichen müssen. Ein Beispiel: Wer in Salzburg wohnt und in Linz arbeitet, braucht für Zug und Stadtbus nur noch eine Karte. Daraus ergibt sich, dass der öffentliche Verkehr vor allem für Vielfahrende attraktiver wird.",
+  "options": [
+    "Es zeigt, dass das Ticket für alle Menschen billiger ist als ein Auto.",
+    "Es macht konkret, warum ein einziges Ticket den Umstieg für Pendelnde erleichtert.",
+    "Es widerlegt die These, weil Salzburg und Linz zu weit auseinander liegen."
+  ],
+  "correct": 1,
+  "explanation": "Örnek, gerekçeyi (tek bilet geçişi kolaylaştırır) somutlaştırıyor: aynı kişi tren ve şehir otobüsü için tek kart kullanıyor. Metin fiyat karşılaştırması yapmıyor; örnek tezi çürütmüyor, destekliyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metnin tezi hangi cümlede? → ______
-2. Gerekçe nedir? → ______
-3. Örnek ne gösteriyor? → ______
-4. Sonuç hangi kalıpla bağlanıyor? → ______
-
-**Cevap:**
-1) İlk cümle: *Ich vertrete die Auffassung, dass ...*
-2) Tek bir biletin arabadan toplu taşımaya geçişi kolaylaştırması.
-3) Salzburg–Linz arasında gidip gelen biri tren ve şehir otobüsü için tek kart kullanır; gerekçe somutlaşır.
-4) *Daraus ergibt sich, dass ...*
+```c1-activity
+{
+  "id": "c1-3-1-listening",
+  "kind": "choice",
+  "title": "3.1 · Dinle: tez ve gerekçe",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının tezi ve gerekçesi hangisi?",
+  "options": [
+    "Mehr Teilzeitstellen schaden dem Team, weil niemand mehr erreichbar ist.",
+    "Feste Ansprechzeiten für Teilzeitkräfte verbessern die Abstimmung, weil Rückfragen gebündelt werden.",
+    "Teilzeitkräfte sollten nur am Vormittag arbeiten, damit die Rezeption leerer ist."
+  ],
+  "correct": 1,
+  "explanation": "Tez: *Ich vertrete die Auffassung, dass …* sabit görüşme saatleri. Gerekçe: soruların toplanması. Örnek: Dienstag 10–11 Uhr. Konuşmacı yarı zamanlı çalışmayı eleştirmiyor.",
+  "listen": true,
+  "stimulusDe": "Ich vertrete die Auffassung, dass Kolleginnen und Kollegen in Teilzeit feste Ansprechzeiten im Team bekommen sollten. Ein zentrales Argument lautet, dass Rückfragen dann gebündelt werden, statt den ganzen Tag verteilt aufzutauchen. Das lässt sich gut an unserer Rezeption erkennen: Seit unsere Kollegin dienstags von zehn bis elf fix für Fragen zur Abrechnung erreichbar ist, landen deutlich weniger Notizen ohne Antwort im Übergabebuch. Daraus ergibt sich nicht, dass Teilzeit die Abstimmung erschwert. Im Gegenteil: Mit klaren Zeiten wird sie berechenbarer. Ich schlage daher vor, das Modell auch in anderen Abteilungen auszuprobieren."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Zinciri sırala: (A) *Dies zeigt sich etwa an …* (B) *Ich vertrete die Auffassung, dass …* (C) *Daraus ergibt sich …* (D) *Ein zentrales Argument lautet …*
@@ -1094,13 +1123,63 @@ C1 argüman zinciri: Tez → gerekçe → örnek → sonuç. Örnek: *Ich vertre
 7) *Zahlreiche Studierende berichten, dass sie dieses Angebot regelmäßig nutzen.* — kim, ne kadar, nerede sorularına cevap ver; gerçek bir veri varsa kaynağıyla birlikte kullan, rakam uydurma.
 8) Öğrenci cevabı. Kontrol: dört halka sırayla var mı, her cümle bir öncekine bağlanıyor mu?
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Toplu taşıma ücretsiz olmalı mı?” Önce tezini söyle, sonra bir gerekçe ve bir örnek ver, *Daraus ergibt sich* ile bitir.
+```c1-activity
+{
+  "id": "c1-3-1-writing",
+  "kind": "output",
+  "title": "3.1 · Dört halkalı paragraf",
+  "prompt": "“Otelde vardiya planı en az iki hafta önceden açıklanmalı mı?” sorusuna 80–110 Almanca kelimelik bir paragraf yaz. Dört halkayı kullan: tez (*Ich vertrete die Auffassung, dass …*), gerekçe (*Ein zentrales Argument lautet …*), örnek (*Das lässt sich daran erkennen, dass …*), sonuç (*Daraus ergibt sich …*). Rakam veya araştırma sonucu uydurma; örneğin kendi deneyiminden ya da varsayımsal olabilir.",
+  "modelDe": "Ich vertrete die Auffassung, dass Dienstpläne mindestens zwei Wochen im Voraus feststehen sollten. Ein zentrales Argument lautet, dass Beschäftigte nur so Termine außerhalb der Arbeit verlässlich planen können. Das lässt sich daran erkennen, dass Arzttermine oder Kurse oft Wochen vorher vereinbart werden müssen. Wer seinen Plan erst wenige Tage vorher bekommt, muss solche Termine verschieben oder kurzfristig Dienste tauschen. Das belastet nicht nur die Einzelnen, sondern auch das Team. Daraus ergibt sich, dass ein früher Dienstplan die Zufriedenheit erhöht und spontane Tauschwünsche verringert. Kurzfristige Änderungen bleiben bei Krankheit natürlich trotzdem möglich.",
+  "rubric": [
+    "Tezimi ilk cümlede açık bir pozisyon olarak koydum.",
+    "Gerekçe tezi gerçekten destekliyor.",
+    "Örnek somut ve uydurma rakam içermiyor.",
+    "Sonuç yalnız söylenenlerden çıkıyor."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-3-1-speaking",
+  "kind": "output",
+  "title": "3.1 · Konuş: tez–gerekçe–örnek",
+  "prompt": "120 saniye veya 70–100 Almanca kelimeyle konuş: “Toplu taşıma ücretsiz olmalı mı?” Önce tezini söyle, sonra bir gerekçe ve bir örnek ver, *Daraus ergibt sich* ile bitir. Rakam uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich vertrete die Auffassung, dass der öffentliche Verkehr nicht völlig kostenlos sein sollte, aber deutlich günstiger werden müsste. Ein zentrales Argument lautet, dass Busse und Bahnen auch Geld für Wartung und Personal brauchen. Wenn die Einnahmen ganz wegfallen, muss der Staat diese Kosten übernehmen, und dann fehlt das Geld womöglich beim Ausbau. Das lässt sich gut am Land erkennen: Dort fehlt oft nicht ein billiges Ticket, sondern überhaupt eine regelmäßige Verbindung. Daraus ergibt sich für mich, dass ein günstiges Ticket und ein besseres Angebot zusammen wichtiger sind als ein Nulltarif.",
+  "rubric": [
+    "Tezimi net söyledim ve sonra değiştirmedim.",
+    "Gerekçe ve örnek birbirine bağlı.",
+    "*Daraus ergibt sich* gerçekten bir sonuç verdi.",
+    "Rakam veya kaynak uydurmadım."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [Şu görüşü savunuyorum] → *Ich vertrete die Auffassung, dass ...* · [temel bir argüman şudur] → *Ein zentrales Argument lautet ...* · [buradan şu sonuç çıkar] → *Daraus ergibt sich ...*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da kamusal tartışmalarda (ör. *Klimaticket*, *Pendlerpauschale*, kırsal–kent ulaşımı) Viyana ile eyaletler arasındaki fark sık kullanılan bir gerekçedir. Örnek verirken somut bir bölge adı (Salzburg, Tirol, Waldviertel) argümanı inandırıcı yapar.
 
-🎯 **MİNİ GÖREV:** “Üniversitede yoklama zorunluluğu kaldırılmalı mı?” sorusuna 100 kelimelik bir paragraf yaz. Tam olarak dört halka kullan ve her halkanın kalıbının altını çiz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-3-1-transfer",
+  "kind": "output",
+  "title": "3.1 · Okul konseyine görüş",
+  "prompt": "Bir velisi olarak okul konseyine (Schulforum) Sie ile kısa bir görüş e-postası yaz: “Ödevler hafta sonları yasaklanmalı mı?” 90–120 Almanca kelime. Tez, gerekçe, örnek ve sonuç olsun; konseyden somut bir şey rica et. Okul kuralı veya yasal hak uydurma.",
+  "modelDe": "Sehr geehrte Mitglieder des Schulforums,\n\nich vertrete die Auffassung, dass Hausübungen am Wochenende nicht verboten, aber deutlich begrenzt werden sollten. Ein zentrales Argument lautet, dass Kinder Zeit brauchen, um sich zu erholen und Interessen außerhalb der Schule nachzugehen. Das lässt sich daran erkennen, dass viele Familien das Wochenende für gemeinsame Aktivitäten oder Vereinssport nutzen. Gleichzeitig kann eine kurze Wiederholung vor einer Schularbeit sinnvoll sein. Daraus ergibt sich für mich, dass klare Obergrenzen hilfreicher wären als ein vollständiges Verbot. Ich würde mich freuen, wenn das Schulforum diesen Vorschlag in der nächsten Sitzung bespricht.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Dört halka açıkça görülüyor.",
+    "Konseyden somut ve yapılabilir bir şey rica ettim.",
+    "Kural veya hak uydurmadım.",
+    "Resmî Sie üslubu tutarlı."
+  ],
+  "minWords": 90
+}
+```
 
 ---
 ## 📗 Lektion 3.2 — Karşı Argüman ve Çürütme
@@ -1128,17 +1207,42 @@ C1’de karşı argümanı zayıf göstermeden aktarmak gerekir. Formül: *Zwar 
 > – Mag sein, aber man darf die Menschen ohne Busanschluss nicht außer Acht lassen. = Olabilir, ama otobüs bağlantısı olmayan insanları göz ardı etmemek gerekir.
 
 📖 **OKUMA METNİ**
-> *Befürworter des Homeoffice betonen die gewonnene Zeit. Dem lässt sich entgegenhalten, dass der informelle Austausch im Büro verloren geht. Zwar können Videokonferenzen viele Besprechungen ersetzen, jedoch entstehen spontane Ideen häufig im persönlichen Gespräch. Dieses Argument überzeugt allerdings nur teilweise: Viele Teams treffen sich inzwischen gezielt an festen Bürotagen. Wer die Debatte fair führen will, darf daher weder die Vorteile noch die Nachteile außer Acht lassen.*
+Karşı argümanın nasıl adilce aktarıldığını ve yazarın onu nasıl sınırladığını takip et.
+```c1-activity
+{
+  "id": "c1-3-2-reading",
+  "kind": "choice",
+  "title": "3.2 · Karşı argümana nasıl cevap veriliyor?",
+  "prompt": "Yazar karşı argümanla nasıl başa çıkıyor?",
+  "stimulusDe": "Befürworter des Homeoffice betonen die gewonnene Zeit. Dem lässt sich entgegenhalten, dass der informelle Austausch im Büro verloren geht. Zwar können Videokonferenzen viele Besprechungen ersetzen, jedoch entstehen spontane Ideen häufig im persönlichen Gespräch. Dieses Argument überzeugt allerdings nur teilweise: Viele Teams treffen sich inzwischen gezielt an festen Bürotagen. Wer die Debatte fair führen will, darf daher weder die Vorteile noch die Nachteile außer Acht lassen.",
+  "options": [
+    "Er weist das Argument vollständig zurück, weil Videokonferenzen alles ersetzen.",
+    "Er erkennt es teilweise an und zeigt, wie feste Bürotage den Verlust abschwächen.",
+    "Er übernimmt das Argument und fordert, das Homeoffice abzuschaffen."
+  ],
+  "correct": 1,
+  "explanation": "*Zwar … jedoch* karşı argümanın geçerli kısmını kabul eder; *überzeugt allerdings nur teilweise* sınırlamayı, sabit ofis günleri çözümü verir. A *jedoch entstehen spontane Ideen* ile, C son cümleyle çelişiyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Karşı argüman nedir? → ______
-2. Yazar karşı argümana nasıl cevap veriyor? → ______
-3. Son cümlenin işlevi ne? → ______
-
-**Cevap:**
-1) Ofisteki gayriresmî fikir alışverişinin kaybolması.
-2) Kısmen kabul ediyor, sonra sabit ofis günleriyle bu kaybın azaltılabildiğini söylüyor.
-3) Adil bir tartışma için iki tarafın da dikkate alınması gerektiği sonucunu veriyor.
+```c1-activity
+{
+  "id": "c1-3-2-listening",
+  "kind": "choice",
+  "title": "3.2 · Dinle: adil itiraz",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının tutumu hangisi?",
+  "options": [
+    "Sie lehnt Online-Check-in ab, weil ältere Gäste damit nicht umgehen können.",
+    "Sie unterstützt Online-Check-in, will aber den persönlichen Empfang als Option behalten.",
+    "Sie meint, der persönliche Empfang sei überflüssig, weil er Zeit kostet."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı karşı görüşü (*Dem lässt sich entgegenhalten …*) adilce aktarıyor, ama sonunda dijital check-in'i destekliyor ve kişisel karşılamayı seçenek olarak tutuyor.",
+  "listen": true,
+  "stimulusDe": "Befürworter des Online-Check-ins betonen, dass Gäste bei der Ankunft nicht mehr an der Rezeption warten müssen. Dem lässt sich entgegenhalten, dass gerade ältere Gäste oder Menschen ohne Smartphone dadurch ausgeschlossen werden könnten. Dieses Argument nehme ich ernst. Zwar gilt es nicht für alle, jedoch wäre es unfair, die Gruppe einfach zu übersehen. Ich halte den Online-Check-in trotzdem für sinnvoll, sofern niemand dazu gezwungen wird. Wer lieber persönlich empfangen werden möchte, sollte diese Möglichkeit weiterhin haben. So gewinnen wir Zeit, ohne jemanden zurückzulassen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. *Zwar ... jedoch* ile birleştir: *Die Wohnung ist günstig. Sie liegt weit vom Zentrum.*
@@ -1160,13 +1264,63 @@ C1’de karşı argümanı zayıf göstermeden aktarmak gerekir. Formül: *Zwar 
 7) B → C → A
 8) *Dieses Argument überzeugt nur teilweise, weil es die Kosten nicht berücksichtigt.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Evden çalışma herkese hak olarak verilmeli mi?” Karşı görüşü *Dem lässt sich entgegenhalten* ile adilce aktar, *Zwar … jedoch* ile sınırla, kendi pozisyonuna dön.
+```c1-activity
+{
+  "id": "c1-3-2-writing",
+  "kind": "output",
+  "title": "3.2 · Karşı görüşü adilce yanıtla",
+  "prompt": "Bir meslektaşın ekip toplantısında şunu söyledi: *Wir sollten Trinkgeld nicht mehr teilen, jeder soll behalten, was er bekommt.* 80–110 Almanca kelimeyle cevap ver (du/ihr): önce onun argümanını adilce özetle, sonra *Zwar … jedoch* ile sınırla ve kendi pozisyonunu gerekçelendir. Kimseyi suçlama; mevcut otel kuralını uydurma.",
+  "modelDe": "Ich verstehe dein Argument: Wer besonders freundlich ist und viel Trinkgeld bekommt, möchte diese Leistung auch selbst spüren. Zwar ist das nachvollziehbar, jedoch arbeiten viele Kolleginnen und Kollegen im Hintergrund, ohne direkt Gäste zu sehen. Ohne Housekeeping und Küche hätten die Gäste an der Rezeption kaum einen Grund, Trinkgeld zu geben. Dem lässt sich zwar entgegenhalten, dass nicht alle gleich viel beitragen. Trotzdem halte ich eine gemeinsame Verteilung für fairer. Wir könnten aber besprechen, ob ein kleiner Teil bei der Person bleibt, die das Trinkgeld bekommen hat.",
+  "rubric": [
+    "Karşı görüşü çarpıtmadan özetledim.",
+    "*Zwar … jedoch* ile geçerli kısmı kabul edip sınırladım.",
+    "Kendi pozisyonumu gerekçeyle verdim.",
+    "Uzlaşma için somut bir öneri ekledim."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-3-2-speaking",
+  "kind": "output",
+  "title": "3.2 · Konuş: itiraz et",
+  "prompt": "120 saniye veya 70–100 Almanca kelimeyle konuş: “Evden çalışma herkese hak olarak verilmeli mi?” Karşı görüşü *Dem lässt sich entgegenhalten* ile adilce aktar, *Zwar … jedoch* ile sınırla ve kendi pozisyonuna dön. Yasal hak uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Viele sagen, dass Homeoffice allen Beschäftigten zustehen sollte, weil es Zeit und Wege spart. Dem lässt sich entgegenhalten, dass es in vielen Berufen gar nicht möglich ist, etwa an der Rezeption oder in der Pflege. Zwar profitieren Büroangestellte deutlich davon, jedoch würde ein allgemeines Recht hier Erwartungen wecken, die nicht alle erfüllen können. Ich bin deshalb dafür, Homeoffice dort zu ermöglichen, wo die Tätigkeit es zulässt, und es fair zu regeln. Wer nicht von zu Hause arbeiten kann, sollte dafür andere Formen der Flexibilität bekommen.",
+  "rubric": [
+    "Karşı görüşü adil aktardım.",
+    "Sınırlamayı gerekçeyle yaptım.",
+    "Pozisyonum sonunda açık.",
+    "Hukuki hak iddiası uydurmadım."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [Buna karşı şu söylenebilir] → *Dem lässt sich entgegenhalten, dass ...* · [Gerçi ..., ancak ...] → *Zwar ..., jedoch ...* · [göz ardı etmemek] → *nicht außer Acht lassen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya iş ve üniversite kültüründe doğrudan “Das ist falsch.” demek sert algılanabilir. *Da muss ich leider widersprechen* ya da *Das sehe ich etwas anders* gibi yumuşak girişler, ardından gelen net karşı argümanı daha kabul edilebilir kılar.
 
-🎯 **MİNİ GÖREV:** Bir gazete yorumuna 100 kelimelik cevap yaz: önce yazarın argümanını adilce özetle, sonra *Zwar … jedoch* ile sınırla ve kendi pozisyonunu gerekçelendir.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-3-2-transfer",
+  "kind": "output",
+  "title": "3.2 · Okur mektubu: yoruma cevap",
+  "prompt": "Bir gazete yorumunda “Şehir merkezlerinde arabalar tamamen yasaklanmalı” deniyor. 80–120 Almanca kelimelik okur mektubu yaz: önce yazarın argümanını adilce özetle, sonra *Zwar … jedoch* ile sınırla, kendi pozisyonunu gerekçelendir ve somut bir alternatif öner. Rakam uydurma.",
+  "modelDe": "Der Autor fordert, Autos aus den Innenstädten vollständig zu verbannen, weil dadurch Lärm und Abgase deutlich zurückgingen. Zwar teile ich das Ziel einer ruhigeren und sichereren Innenstadt, jedoch übersieht der Vorschlag Menschen, die auf ein Auto angewiesen sind, etwa ältere Personen oder Handwerksbetriebe. Ein vollständiges Verbot würde diese Gruppen besonders hart treffen. Sinnvoller erscheint mir, den Durchgangsverkehr zu reduzieren und Ausnahmen klar zu regeln. Gleichzeitig müsste der öffentliche Verkehr zu Randzeiten besser ausgebaut werden. Erst dann wäre ein weitergehender Schritt für die meisten Menschen zumutbar.",
+  "rubric": [
+    "Yazarın argümanını adil özetledim.",
+    "Sınırlamam somut gruplara dayanıyor.",
+    "Alternatif öneri uygulanabilir.",
+    "Rakam veya kaynak uydurmadım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 3.3 — Sonuç, Sentez ve Tavsiye
@@ -1194,17 +1348,42 @@ C1 sonuç paragrafı: sadece “bu yüzden katılıyorum” değildir. Kısa sen
 > – Das ist zu vage. Besser: Unter Abwägung der Argumente erscheint ein Verbot im Unterricht sinnvoll, in den Pausen jedoch nicht. = Bu çok belirsiz. Daha iyisi: Argümanlar tartıldığında derste yasak mantıklı görünüyor, teneffüste ise değil.
 
 📖 **OKUMA METNİ**
-> *Zusammenfassend lässt sich sagen, dass digitale Geräte im Unterricht sowohl Chancen als auch Risiken bieten. Unter Abwägung der Argumente erscheint ein generelles Verbot jedoch wenig zielführend, da Schülerinnen und Schüler den verantwortungsvollen Umgang ohnehin lernen müssen. Es wäre empfehlenswert, klare Regeln für einzelne Unterrichtsphasen festzulegen und Lehrkräfte entsprechend zu schulen. Langfristig betrachtet stärkt ein solcher Ansatz die Medienkompetenz mehr als ein bloßes Verbot.*
+Paragrafın tarttığı iki tarafı, vardığı pozisyonu ve önerinin ne kadar somut olduğunu bul.
+```c1-activity
+{
+  "id": "c1-3-3-reading",
+  "kind": "choice",
+  "title": "3.3 · Sentez ve öneri",
+  "prompt": "Hangi ifade metnin sonucunu doğru aktarıyor?",
+  "stimulusDe": "Zusammenfassend lässt sich sagen, dass digitale Geräte im Unterricht sowohl Chancen als auch Risiken bieten. Unter Abwägung der Argumente erscheint ein generelles Verbot jedoch wenig zielführend, da Schülerinnen und Schüler den verantwortungsvollen Umgang ohnehin lernen müssen. Es wäre empfehlenswert, klare Regeln für einzelne Unterrichtsphasen festzulegen und Lehrkräfte entsprechend zu schulen. Langfristig betrachtet stärkt ein solcher Ansatz die Medienkompetenz mehr als ein bloßes Verbot.",
+  "options": [
+    "Digitale Geräte sollten im Unterricht verboten werden, weil die Risiken überwiegen.",
+    "Statt eines Verbots sollen klare Regeln für einzelne Phasen und geschulte Lehrkräfte die Medienkompetenz stärken.",
+    "Lehrkräfte sollen selbst entscheiden, ob Geräte überhaupt im Unterricht vorkommen."
+  ],
+  "correct": 1,
+  "explanation": "*Unter Abwägung der Argumente* genel yasağı reddediyor; *Es wäre empfehlenswert …* iki somut öneri veriyor; *Langfristig betrachtet* gerekçeyi bağlıyor. C metinde yok.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Paragraf hangi iki tarafı tartıyor? → ______
-2. Yazarın vardığı pozisyon nedir? → ______
-3. Öneri ne kadar somut? → ______
-
-**Cevap:**
-1) Dijital cihazların fırsatları ve riskleri.
-2) Genel bir yasak pek amaca uygun değil.
-3) Somut: ders aşamaları için net kurallar + öğretmenlerin eğitimi.
+```c1-activity
+{
+  "id": "c1-3-3-listening",
+  "kind": "choice",
+  "title": "3.3 · Dinle: toplantı kapanışı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı toplantıyı nasıl kapatıyor?",
+  "options": [
+    "Sie fasst beide Seiten zusammen und schlägt einen dreimonatigen Versuch mit Auswertung vor.",
+    "Sie bringt ein neues Argument zu den Kosten und vertagt die Entscheidung.",
+    "Sie entscheidet sofort, die Frühstückszeit dauerhaft zu verlängern."
+  ],
+  "correct": 0,
+  "explanation": "Kapanış sentez (*Zusammenfassend*), pozisyon (*Unter Abwägung …*) ve somut öneriden (*drei Monate … auswerten*) oluşuyor; yeni argüman eklenmiyor.",
+  "listen": true,
+  "stimulusDe": "Zusammenfassend lässt sich sagen, dass eine längere Frühstückszeit am Wochenende vielen Gästen entgegenkommt, für die Küche aber zusätzliche Arbeit bedeutet. Unter Abwägung der Argumente halte ich einen Versuch trotzdem für sinnvoll. Es wäre empfehlenswert, die Frühstückszeit zunächst drei Monate lang samstags und sonntags bis halb elf zu verlängern. In dieser Zeit sollten wir festhalten, wie viele Gäste später kommen und wie sich die Belastung in der Küche verändert. Danach entscheiden wir gemeinsam, ob wir die Regelung beibehalten."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Zayıf sonucu güçlendir: *Deshalb finde ich das gut.*
@@ -1226,37 +1405,121 @@ C1 sonuç paragrafı: sadece “bu yüzden katılıyorum” değildir. Kısa sen
 7) B → C → A
 8) *Unter Abwägung der Argumente erscheint diese Maßnahme langfristig sinnvoll.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyelik bir kapanış konuşması yap (konu: okullarda telefon kuralları): kısa sentez → pozisyon → somut öneri. *Zusammenfassend*, *Unter Abwägung der Argumente* ve *Es wäre empfehlenswert* kullan.
+```c1-activity
+{
+  "id": "c1-3-3-writing",
+  "kind": "output",
+  "title": "3.3 · Zayıf sonucu yeniden yaz",
+  "prompt": "Bu zayıf sonuç paragrafını 60–100 Almanca kelimelik olgun bir sonuca dönüştür: *Also, das ist ein schwieriges Thema. Man muss etwas machen. Ich finde es gut.* Konu: otelde plastik şişe yerine su istasyonları. Sentez + pozisyon + en az bir somut öneri; yeni argüman ekleme, rakam uydurma.",
+  "modelDe": "Zusammenfassend lässt sich sagen, dass Wasserstationen Plastikmüll vermeiden, für Gäste aber zunächst ungewohnt sein können. Unter Abwägung der Argumente halte ich die Umstellung dennoch für sinnvoll, weil der Nutzen für die Umwelt dauerhaft ist und sich Gewohnheiten ändern lassen. Es wäre empfehlenswert, die Stationen gut sichtbar aufzustellen und auf jedem Zimmer eine wiederverwendbare Flasche bereitzustellen. Zusätzlich könnte ein kurzer Hinweis beim Check-in erklären, wo sich die nächste Station befindet.",
+  "rubric": [
+    "Sentez iki tarafı da kapsıyor.",
+    "Pozisyonum gerekçeli ve net.",
+    "Öneri somut ve uygulanabilir.",
+    "Yeni argüman eklemedim."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-3-3-speaking",
+  "kind": "output",
+  "title": "3.3 · Konuş: kapanış konuşması",
+  "prompt": "60–120 saniye veya 70–100 Almanca kelimeyle okullarda cep telefonu kuralları hakkında bir kapanış konuşması yap: kısa sentez → pozisyon → somut öneri. *Zusammenfassend*, *Unter Abwägung der Argumente* ve *Es wäre empfehlenswert* kullan. Yeni argüman ekleme. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Zusammenfassend lässt sich sagen, dass Handys im Unterricht ablenken können, gleichzeitig aber auch nützliche Werkzeuge sind. Unter Abwägung der Argumente halte ich ein vollständiges Verbot für wenig hilfreich, weil Jugendliche einen bewussten Umgang lernen sollten. Es wäre empfehlenswert, dass jede Schule gemeinsam mit Eltern und Schülern feste Zeiten festlegt, in denen Handys ausgeschaltet bleiben. In Projektphasen könnten sie dagegen gezielt eingesetzt werden. So bleibt die Konzentration geschützt, ohne digitale Kompetenzen zu vernachlässigen.",
+  "rubric": [
+    "Sentez kısa ve dengeli.",
+    "Pozisyon gerekçeli.",
+    "Öneri kim, ne zaman, nasıl sorularını cevaplıyor.",
+    "Yeni argüman eklemedim."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [özetle söylenebilir ki] → *zusammenfassend lässt sich sagen* · [argümanlar tartıldığında] → *unter Abwägung der Argumente* · [tavsiye edilir] → *es wäre empfehlenswert*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da sınav ve üniversite metinlerinde öneri genellikle Konjunktiv II ile yumuşatılır: *Es wäre sinnvoll ...*, *Man sollte überlegen, ob ...*. Emir gibi duran *Man muss ...* resmi metinde fazla sert kalır.
 
-🎯 **MİNİ GÖREV:** Modül 3'te yazdığın paragraflardan birine 70 kelimelik bir sonuç paragrafı ekle: sentez + pozisyon + en az bir somut öneri. Yeni argüman ekleme.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-3-3-transfer",
+  "kind": "output",
+  "title": "3.3 · Yönetime tavsiye notu",
+  "prompt": "Otel yönetimine (Sie) 80–120 Almanca kelimelik bir tavsiye notu yaz: ekip, vardiya devrinin yazılı mı sözlü mü yapılacağını tartıştı. İki tarafı kısaca topla, pozisyonunu ver ve bir deneme süresiyle somut bir öneri sun. Yeni argüman ekleme; rakam uydurma.",
+  "modelDe": "Sehr geehrte Frau Berger,\n\nin unserer Teamsitzung haben wir besprochen, ob die Schichtübergabe künftig schriftlich oder mündlich erfolgen soll. Zusammenfassend lässt sich sagen, dass eine schriftliche Übergabe nachvollziehbarer ist, während das persönliche Gespräch Rückfragen sofort klärt. Unter Abwägung der Argumente halte ich eine Kombination für am sinnvollsten. Es wäre empfehlenswert, offene Punkte schriftlich festzuhalten und sie bei jedem Schichtwechsel in fünf Minuten kurz gemeinsam durchzugehen. Ich schlage vor, dieses Vorgehen zunächst einen Monat lang zu testen und danach im Team zu bewerten.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "İki tarafı kısa ve adil topladım.",
+    "Pozisyonum net.",
+    "Deneme süresiyle somut bir öneri verdim.",
+    "Resmî Sie üslubu tutarlı; yeni argüman yok."
+  ],
+  "minWords": 80
+}
+```
 
 ---
-## 📝 MODÜL 3 TESTİ (100 puan)
-1. (10) Argüman zincirinin dört halkasını sırayla yaz ve her biri için bir kalıp ver.
-2. (10) Teze çevir: *Ich finde das Klimaticket super.*
-3. (10) Şu teze bir gerekçe ve *Dies lässt sich daran erkennen, dass ...* ile bir örnek yaz: *Ich vertrete die Auffassung, dass Sprachkurse am Arbeitsplatz gefördert werden sollten.*
-4. (10) *Zwar ... jedoch* ile birleştir: *Das Studium im Ausland ist teuer. Es eröffnet neue berufliche Chancen.*
-5. (10) Karşı argümanı adil biçimde yaz (*Dem lässt sich entgegenhalten, dass ...*): konu “dört günlük çalışma haftası”.
-6. (15) 80–100 kelimelik bir Stellungnahme yaz (konu: üniversitede yoklama zorunluluğu): tez, gerekçe, örnek, karşı argüman, sonuç.
-7. (15) Zayıf sonuç paragrafını yeniden yaz: *Also, das ist ein schwieriges Thema. Man muss etwas machen. Ich finde es gut.*
-8. (10) Hatayı bul ve açıkla: *Zusammenfassend lässt sich sagen, dass außerdem die Umwelt profitiert.*
-9. (10) Avusturya'daki tartışma kültürüne uygun, yumuşak bir itiraz girişi ve ardından net bir karşı argüman yaz.
+## 📝 MODÜL 3 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) Tez (*Ich vertrete die Auffassung, dass ...*) → gerekçe (*Ein zentrales Argument lautet ...*) → örnek (*Dies lässt sich daran erkennen, dass ...*) → sonuç (*Daraus ergibt sich ...*).
-2) *Ich vertrete die Auffassung, dass das Klimaticket ein sinnvolles Angebot für Pendlerinnen und Pendler ist.*
-3) Kontrol: gerekçe tezi destekliyor (5), örnek somut ve uydurma rakam içermiyor (5).
-4) *Zwar ist das Studium im Ausland teuer, jedoch eröffnet es neue berufliche Chancen.*
-5) Örnek: *Dem lässt sich entgegenhalten, dass nicht jede Branche die Arbeitszeit ohne Personalmangel verkürzen kann.*
-6) Kontrol: beş unsurun her biri 3 puan; bağlantı kalıpları ve fiil sırası doğru olmalı.
-7) Örnek: *Zusammenfassend lässt sich sagen, dass die Maßnahme Vor- und Nachteile hat. Unter Abwägung der Argumente erscheint sie jedoch sinnvoll. Es wäre empfehlenswert, sie zunächst ein Jahr lang zu testen.*
-8) Sonuçta yeni, daha önce tartışılmamış bir argüman veriliyor; sonuç yalnız tartışılanları toparlamalı.
-9) Örnek: *Da muss ich leider widersprechen: Die Kosten werden in dieser Rechnung nicht berücksichtigt.*
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-3-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 3 · Argümanın yapısını oku",
+  "prompt": "Bu Stellungnahme'de hangi unsur eksik ya da zayıf?",
+  "options": [
+    "Es fehlt eine klare These.",
+    "Das Gegenargument wird nur behauptet, aber nicht begründet beantwortet.",
+    "Es gibt kein Beispiel für das zentrale Argument."
+  ],
+  "correct": 1,
+  "explanation": "Tez (*Ich vertrete die Auffassung*), gerekçe ve örnek (*Teamtage*) var. Karşı argüman *Zwar* ile anılıyor ama *jedoch* kısmı sadece *das ist kein Problem* diyor; gerekçe yok.",
+  "listen": false,
+  "stimulusDe": "Ich vertrete die Auffassung, dass Unternehmen ihren Beschäftigten eine Vier-Tage-Woche anbieten sollten. Ein zentrales Argument lautet, dass ausgeruhte Beschäftigte konzentrierter arbeiten. Das lässt sich daran erkennen, dass viele nach einem langen Wochenende mit neuen Ideen zurückkommen. Zwar befürchten manche Betriebe, dass Kundinnen und Kunden an einem Tag niemanden erreichen, jedoch ist das kein Problem. Daraus ergibt sich, dass die Vier-Tage-Woche allen nützt."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-3-test-writing",
+  "kind": "output",
+  "title": "Kapitel 3 · Stellungnahme",
+  "prompt": "100–140 Almanca kelimelik bir Stellungnahme yaz: “Üniversitede derslere devam zorunluluğu kaldırılmalı mı?” Tez, gerekçe, örnek, adil karşı argüman (*Zwar … jedoch*) ve sentezli sonuç olsun. Üniversite kuralı veya rakam uydurma.",
+  "modelDe": "Ich vertrete die Auffassung, dass eine allgemeine Anwesenheitspflicht an Universitäten abgeschafft werden sollte. Ein zentrales Argument lautet, dass erwachsene Studierende selbst entscheiden können, wie sie am besten lernen. Das lässt sich daran erkennen, dass viele neben dem Studium arbeiten und Inhalte zum Teil auch mit Skripten oder Aufzeichnungen erarbeiten. Zwar betonen Lehrende zu Recht, dass Diskussionen im Seminar nicht ersetzt werden können, jedoch gilt das nicht für jede Vorlesung. In Lehrveranstaltungen, die vom Austausch leben, kann Anwesenheit daher sinnvoll bleiben. Zusammenfassend lässt sich sagen, dass eine generelle Pflicht wenig zielführend ist. Es wäre empfehlenswert, Anwesenheit nur dort zu verlangen, wo die Lehrform es tatsächlich erfordert.",
+  "rubric": [
+    "Beş unsur da var ve bağlantılı.",
+    "Karşı argümanı gerekçeyle sınırladım.",
+    "Sonuç yeni argüman getirmiyor.",
+    "Kural veya rakam uydurmadım."
+  ],
+  "minWords": 100
+}
+```
+
+```c1-activity
+{
+  "id": "c1-3-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 3 · Spontan karşı çıkış",
+  "prompt": "Ekipte du kullanılıyor. Biri şöyle diyor: *Gästebewertungen im Internet sind sowieso unfair, wir sollten sie ignorieren.* 120 saniye veya 80–120 Almanca kelimeyle cevap ver: haklı olduğu noktayı kabul et, *Dem lässt sich entgegenhalten* ile itiraz et, bir örnek ver ve somut bir öneriyle bitir. Rakam uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich verstehe, warum du das so siehst: Manche Bewertungen sind tatsächlich übertrieben oder beziehen sich auf Dinge, die wir nicht beeinflussen können, zum Beispiel das Wetter. Dem lässt sich entgegenhalten, dass viele zukünftige Gäste diese Bewertungen lesen, bevor sie buchen. Wenn wir gar nicht reagieren, entsteht leicht der Eindruck, dass uns Kritik egal ist. Ein Beispiel: Wenn mehrere Gäste das langsame WLAN erwähnen, ist das ein Hinweis, den wir ernst nehmen sollten. Ich schlage deshalb vor, dass wir einmal pro Woche die neuen Bewertungen durchgehen, wiederkehrende Punkte sammeln und auf sachliche Kritik kurz und freundlich antworten.",
+  "rubric": [
+    "Haklı noktayı açıkça kabul ettim.",
+    "İtirazım gerekçeli.",
+    "Örnek iddiamı destekliyor.",
+    "Öneri somut ve uygulanabilir."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 ---
 
