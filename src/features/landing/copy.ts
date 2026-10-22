@@ -43,7 +43,7 @@ const tr = {
     { title: 'Günlük hedef', text: 'Tekrar, ders ve konuşma halkaları bugün ne kadar yol aldığını gösterir.', alt: 'Uygulamanın ana ekranı: selamlama, günlük hedef halkaları ve konuşmaya başla düğmesi' },
     { title: 'Ders adımları', text: 'Kelime, dil bilgisi, diyalog ve alıştırmalar; her kelimeyi dinleyip kaydedebilirsin.', alt: 'Bir dersin kelime adımı: Almanca selamlaşmalar, okunuşları ve Türkçe anlamları' },
     { title: 'Konuşma laboratuvarı', text: '5, 15 ya da 30 dakikalık konuşma oturumları ve haftalık konuşma grafiği.', alt: 'Konuşma laboratuvarı ekranı: büyük mikrofon düğmesi, süre seçenekleri ve haftalık grafik' },
-    { title: 'Sınav provası', text: 'Goethe A1 ve A2 biçiminde özgün denemeler, bölüm bölüm ve puan tahminiyle.', alt: 'Goethe A2 hazırlık ekranı: sınav bölümleri, süreler ve deneme testleri' },
+    { title: 'Sınav provası', text: 'Goethe A1, A2 ve B1 biçiminde özgün denemeler, bölüm bölüm ve puan tahminiyle.', alt: 'Goethe A2 hazırlık ekranı: sınav bölümleri, süreler ve deneme testleri' },
   ],
   pathTitle: 'A1’den C1’e adım adım',
   path: [
@@ -56,13 +56,13 @@ const tr = {
   forItems: [
     { title: 'Yeni gelenler', text: 'Avusturya, Almanya ya da İsviçre’ye taşındın veya taşınacaksın; resmî daire, doktor, alışveriş ve komşularla konuşmak istiyorsun.' },
     { title: 'Çalışanlar', text: 'İş yerinde daha rahat konuşmak, telefonda anlamak ve kendini net ifade etmek istiyorsun.' },
-    { title: 'Sınava hazırlananlar', text: 'A1 ya da A2 sınavına gireceksin; okuma, dinleme, yazma ve konuşma bölümlerini sınav düzeninde çalışmak istiyorsun.' },
+    { title: 'Sınava hazırlananlar', text: 'A1, A2 ya da B1 sınavına gireceksin; okuma, dinleme, yazma ve konuşma bölümlerini sınav düzeninde çalışmak istiyorsun.' },
   ],
   featuresTitle: 'Uygulamada neler var?',
   features: [
     { title: 'A1, A2, B1 ve C1 dersleri', text: 'Kelimeler, dil bilgisi, diyaloglar ve alıştırmalar; her konu Türkçe açıklamalı. Avusturya’ya özgü notlarla.' },
     { title: 'Konuşma laboratuvarı', text: 'Hızlı cevap, dinleyip yeniden kurma, gürültüde anlama ve gerçek hayat provaları. İstersen yapay zekâ geri bildirimi.' },
-    { title: 'Sınav provası', text: 'Goethe A1 ve A2 biçiminde özgün deneme sınavları: süreli ya da süresiz, puan tahminiyle.' },
+    { title: 'Sınav provası', text: 'Goethe A1, A2 ve B1 biçiminde özgün deneme sınavları: süreli ya da süresiz, puan tahminiyle.' },
     { title: 'Şarkılarla Almanca', text: 'Almanca şarkıları sözleri ve Türkçe anlamlarıyla dinle; kelimeleri tek dokunuşla kaydet.' },
     { title: 'Akıllı tekrar', text: 'Aralıklı tekrar kartları, Hata Defteri ve der/die/das için Artikel antrenörü: unuttuğun şey zamanında geri gelir.' },
     { title: 'Yolda Almanca', text: 'Ders kelimelerini ve diyaloglarını yürürken, yolda ya da işte kulaklıkla, eller serbest dinle.' },
@@ -138,7 +138,7 @@ const de: LandingCopy = {
     { title: 'Tagesziel', text: 'Die Ringe für Wiederholung, Lektion und Sprechen zeigen, wie weit du heute bist.', alt: 'Startbildschirm der App: Begrüßung, Ringe für das Tagesziel und Knopf zum Sprechen' },
     { title: 'Lektionsschritte', text: 'Wortschatz, Grammatik, Dialoge und Übungen; jedes Wort anhören und speichern.', alt: 'Wortschatz-Schritt einer Lektion: deutsche Grüße mit Aussprache und türkischer Bedeutung' },
     { title: 'Sprechlabor', text: 'Sprechrunden mit 5, 15 oder 30 Minuten und ein Wochendiagramm.', alt: 'Sprechlabor: großer Mikrofonknopf, Zeitauswahl und Wochendiagramm' },
-    { title: 'Prüfungstraining', text: 'Eigene Übungstests im Format von Goethe A1 und A2, Teil für Teil, mit geschätzter Punktzahl.', alt: 'Goethe-A2-Vorbereitung: Prüfungsteile, Zeiten und Übungstests' },
+    { title: 'Prüfungstraining', text: 'Eigene Übungstests im Format von Goethe A1, A2 und B1, Teil für Teil, mit geschätzter Punktzahl.', alt: 'Goethe-A2-Vorbereitung: Prüfungsteile, Zeiten und Übungstests' },
   ],
   pathTitle: 'Schritt für Schritt von A1 bis C1',
   path: [
@@ -151,13 +151,13 @@ const de: LandingCopy = {
   forItems: [
     { title: 'Neu im Land', text: 'Du bist nach Österreich, Deutschland oder in die Schweiz gezogen oder ziehst bald um und willst beim Amt, beim Arzt, beim Einkaufen und mit Nachbarn sprechen.' },
     { title: 'Berufstätige', text: 'Du willst im Job entspannter sprechen, am Telefon verstehen und dich klar ausdrücken.' },
-    { title: 'Prüfungsvorbereitung', text: 'Du machst eine A1- oder A2-Prüfung und willst Lesen, Hören, Schreiben und Sprechen im Prüfungsformat üben.' },
+    { title: 'Prüfungsvorbereitung', text: 'Du machst eine A1-, A2- oder B1-Prüfung und willst Lesen, Hören, Schreiben und Sprechen im Prüfungsformat üben.' },
   ],
   featuresTitle: 'Was steckt drin?',
   features: [
     { title: 'Lektionen A1, A2, B1 und C1', text: 'Wortschatz, Grammatik, Dialoge und Übungen, jeweils mit türkischen Erklärungen – und Hinweisen zu Österreich.' },
     { title: 'Sprechlabor', text: 'Schnell antworten, hören und nachbauen, im Lärm verstehen und echte Situationen proben. Auf Wunsch mit KI-Feedback.' },
-    { title: 'Prüfungstraining', text: 'Eigene Übungstests im Format von Goethe A1 und A2: mit oder ohne Zeit, mit geschätzter Punktzahl.' },
+    { title: 'Prüfungstraining', text: 'Eigene Übungstests im Format von Goethe A1, A2 und B1: mit oder ohne Zeit, mit geschätzter Punktzahl.' },
     { title: 'Deutsch mit Liedern', text: 'Höre deutsche Lieder mit Text und türkischer Bedeutung und speichere Wörter mit einem Tipp.' },
     { title: 'Kluge Wiederholung', text: 'Wiederholungskarten in Abständen, Fehlerheft und Artikel-Trainer für der/die/das: Vergessenes kommt rechtzeitig zurück.' },
     { title: 'Deutsch unterwegs', text: 'Hör Wörter und Dialoge deiner Lektionen freihändig – beim Gehen, unterwegs oder bei der Arbeit.' },
@@ -230,7 +230,7 @@ const en: LandingCopy = {
     { title: 'Daily goal', text: 'Rings for review, lessons and speaking show how far you got today.', alt: 'App home screen: greeting, daily goal rings and a button to start speaking' },
     { title: 'Lesson steps', text: 'Vocabulary, grammar, dialogues and exercises; listen to and save every word.', alt: 'Vocabulary step of a lesson: German greetings with pronunciation and Turkish meaning' },
     { title: 'Speaking lab', text: 'Speaking sessions of 5, 15 or 30 minutes and a weekly chart.', alt: 'Speaking lab: large microphone button, session lengths and a weekly chart' },
-    { title: 'Exam practice', text: 'Original practice tests in the Goethe A1 and A2 format, part by part, with an estimated score.', alt: 'Goethe A2 preparation: exam parts, timings and practice tests' },
+    { title: 'Exam practice', text: 'Original practice tests in the Goethe A1, A2 and B1 format, part by part, with an estimated score.', alt: 'Goethe A2 preparation: exam parts, timings and practice tests' },
   ],
   pathTitle: 'Step by step from A1 to C1',
   path: [
@@ -243,13 +243,13 @@ const en: LandingCopy = {
   forItems: [
     { title: 'Newcomers', text: 'You have moved or are moving to Austria, Germany or Switzerland and want to talk at the office, the doctor’s, the shops and with your neighbours.' },
     { title: 'Working people', text: 'You want to speak more easily at work, understand phone calls and express yourself clearly.' },
-    { title: 'Exam candidates', text: 'You are taking an A1 or A2 exam and want to practise reading, listening, writing and speaking in the exam format.' },
+    { title: 'Exam candidates', text: 'You are taking an A1, A2 or B1 exam and want to practise reading, listening, writing and speaking in the exam format.' },
   ],
   featuresTitle: 'What’s inside?',
   features: [
     { title: 'A1, A2, B1 and C1 lessons', text: 'Vocabulary, grammar, dialogues and exercises, all explained in Turkish – with notes on Austria.' },
     { title: 'Speaking Lab', text: 'Quick answers, listen and rebuild, understanding in noise and real-life rehearsals. AI feedback if you want it.' },
-    { title: 'Exam practice', text: 'Original mock tests in the Goethe A1 and A2 format: timed or untimed, with an estimated score.' },
+    { title: 'Exam practice', text: 'Original mock tests in the Goethe A1, A2 and B1 format: timed or untimed, with an estimated score.' },
     { title: 'German through songs', text: 'Listen to German songs with lyrics and Turkish meanings and save words with one tap.' },
     { title: 'Smart review', text: 'Spaced review cards, a mistake notebook and an article trainer for der/die/das: what you forget comes back in time.' },
     { title: 'German on the go', text: 'Listen hands-free to your lesson vocabulary and dialogues while walking, commuting or at work.' },

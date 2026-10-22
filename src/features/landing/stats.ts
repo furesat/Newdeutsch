@@ -5,8 +5,8 @@ export const LANDING_STATS = {
   lessons: 140,
   /** Sözlükteki yapılandırılmış kelime ve kalıplar (getDictionary). */
   words: 2000,
-  /** Goethe A1 + A2 biçimindeki özgün deneme sınavları (tam sayı). */
-  exams: 29,
+  /** Goethe A1 + A2 + B1 biçimindeki özgün deneme sınavları (tam sayı). */
+  exams: 31,
   levels: 4,
 } as const;
 

@@ -104,9 +104,9 @@ export const PAGE_META: Record<string, RouteMeta> = {
     en: { title: "German grammar | Deutsch da!", description: "Explore A1 German grammar with Turkish explanations and examples." },
   },
   '/exam': {
-    tr: { title: "Almanca sınav provası | Deutsch da!", description: "A1 sınavı için dinleme, okuma, yazma ve konuşma bölümlerini çalış." },
-    de: { title: "Deutsch-Prüfungstraining | Deutsch da!", description: "Übe Hören, Lesen, Schreiben und Sprechen für die A1-Prüfung." },
-    en: { title: "German exam practice | Deutsch da!", description: "Practise listening, reading, writing and speaking for the A1 exam." },
+    tr: { title: "Almanca sınav provası | Deutsch da!", description: "A1, A2 ve B1 düzeylerinde özgün sınav denemeleriyle dinleme, okuma, yazma ve konuşma çalış." },
+    de: { title: "Deutsch-Prüfungstraining | Deutsch da!", description: "Übe Hören, Lesen, Schreiben und Sprechen mit eigenen Prüfungen für A1, A2 und B1." },
+    en: { title: "German exam practice | Deutsch da!", description: "Practise listening, reading, writing and speaking with original A1, A2 and B1 mock exams." },
   },
   '/music': {
     tr: { title: "Şarkılarla Almanca | Deutsch da!", description: "Almanca şarkılarla dinleme, kelime ve telaffuz çalış; şarkı kütüphanesini keşfet." },

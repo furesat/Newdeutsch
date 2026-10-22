@@ -33,3 +33,7 @@ Reviewed 2026-10-21, branch head `f87309c` (one commit on top of `e34abaf`). Not
 6. A human German teacher should read at least two complete tests after the rewrite.
 
 Until then the branch should not be merged as "20 B1 mock exams". The landing count (49 = 6 A1 + 23 A2 + 20 B1) would also overstate what learners get.
+
+## Follow-up (2026-10-22)
+
+The owner asked for the rewrite. The engine was ported unchanged; the generated content was replaced by hand-written tests (two per PR, starting with tests 1–2) under the rules above, guarded by src/test/goethe-b1-content.test.ts. See docs/GOETHE_B1.md. The Codex branch was not changed.

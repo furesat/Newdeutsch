@@ -6,6 +6,7 @@ const tx = (key: MessageKey, vars?: Record<string, string | number>) => translat
 import { Link, useSearchParams } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { GOETHE_COPY } from '@/features/goethe/copy';
+import { GOETHE_B1_COPY } from '@/features/goethe/copyB1';
 import { GOETHE_A2_COPY } from '@/features/goethe/copyA2';
 import { motion } from 'framer-motion';
 import { Volume2, Mic, X, ArrowRight, Check } from 'lucide-react';
@@ -35,6 +36,7 @@ interface Step {
 
 const GoetheA1 = lazy(() => import('@/features/goethe/GoetheA1'));
 const GoetheA2 = lazy(() => import('@/features/goethe/GoetheA2'));
+const GoetheB1 = lazy(() => import('@/features/goethe/GoetheB1'));
 
 export default function Exam() {
   const [params] = useSearchParams();
@@ -45,6 +47,8 @@ export default function Exam() {
     return <Suspense fallback={<p role="status" className="p-5">{GOETHE_COPY[lang].loading}</p>}><GoetheA1 key={profileId} profileId={profileId} /></Suspense>;
   if (mode === 'goethe-a2')
     return <Suspense fallback={<p role="status" className="p-5">{GOETHE_A2_COPY[lang].loading}</p>}><GoetheA2 key={profileId} profileId={profileId} /></Suspense>;
+  if (mode === 'goethe-b1')
+    return <Suspense fallback={<p role="status" className="p-5">{GOETHE_B1_COPY[lang].loading}</p>}><GoetheB1 key={profileId} profileId={profileId} /></Suspense>;
   return <ClassicExam />;
 }
 
@@ -102,6 +106,11 @@ function ClassicExam() {
           <h2 className="mt-1 text-xl font-extrabold">Goethe-Zertifikat A2</h2>
           <p className="mt-2 text-sm text-muted">{GOETHE_A2_COPY[lang].entry}</p>
           <span className="mt-3 inline-flex items-center gap-2 font-bold text-teal">{GOETHE_A2_COPY[lang].open} <ArrowRight size={18} /></span>
+        </Link>
+        <Link to="/exam?mode=goethe-b1" className="mb-5 block rounded-2xl border border-primary/40 bg-primary/10 p-5">
+          <h2 className="text-xl font-extrabold">Goethe-Zertifikat B1</h2>
+          <p className="mt-2 text-sm text-muted">{GOETHE_B1_COPY[lang].entry}</p>
+          <span className="mt-3 inline-flex items-center gap-2 font-bold text-primary">{GOETHE_B1_COPY[lang].open} <ArrowRight size={18} /></span>
         </Link>
         <Card className="mb-4 space-y-1 bg-gradient-to-br from-info/10 to-surface">
           <p className="text-sm">
