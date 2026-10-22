@@ -4,7 +4,7 @@ Original adult B1 practice exams at `/exam?mode=goethe-b1`. Fictional people, pl
 
 ## Origin
 
-The engine (clocks, drafts, scoring, UI) comes from Codex's branch `codex/goethe-b1-20-visual-exams` (PR #192). Its 20 tests were generated from one template; the teacher review (docs/GOETHE_B1_BRANCH_REVIEW.md) found copied answers and repeated texts. The content is therefore rewritten by hand from Codex's topics and blog ideas (tests 1–15 so far; 16–20 follow). The Codex branch itself is not changed.
+The engine (clocks, drafts, scoring, UI) comes from Codex's branch `codex/goethe-b1-20-visual-exams` (PR #192). Its 20 tests were generated from one template; the teacher review (docs/GOETHE_B1_BRANCH_REVIEW.md) found copied answers and repeated texts. The content is therefore rewritten by hand from Codex's topics and blog ideas (all 20 tests). The Codex branch itself is not changed.
 
 ## Content rules (guarded by src/test/goethe-b1-content.test.ts)
 
