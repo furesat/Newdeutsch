@@ -35,15 +35,22 @@ const blocks = (t: (typeof GOETHE_B1_TESTS)[number], module: 'reading' | 'hearin
   t.parts.find((p) => p.module === module && p.part === part)!.blocks;
 
 describe('B1 mock exams: answers paraphrase their source', () => {
+  it('the six-word check finds a copied statement and ignores a paraphrase', () => {
+    const script = 'Herr Ilić: Für einen kleinen Betrieb bedeutet so ein Gesetz einfach zu viel Bürokratie.';
+    expect(copied('Für einen kleinen Betrieb bedeutet so ein Gesetz zu viel.', script)).toBeTruthy();
+    expect(copied('Für kleine Betriebe wäre eine neue Regel zu kompliziert.', script)).toBeUndefined();
+  });
+
   it.each(GOETHE_B1_TESTS)('test $number: no correct option or true statement copies six words', (t) => {
     const hits: string[] = [];
     for (const p of t.parts)
       for (const b of p.blocks)
         for (const q of b.questions) {
           let answer: string | undefined;
-          if (isMc(q)) answer = q.options[q.answer];
+          // „Wer sagt was?“ items also have three options (the speakers): check the statement.
+          if (p.module === 'hearing' && p.part === 4) answer = q.prompt;
+          else if (isMc(q)) answer = q.options[q.answer];
           else if (isTrueFalse(q) && q.answer === 0) answer = q.prompt;
-          else if (p.module === 'hearing' && p.part === 4) answer = q.prompt;
           if (!answer) continue;
           const c = copied(answer, source(b));
           if (c) hits.push(`${q.id}: „${c}“`);

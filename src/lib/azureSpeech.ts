@@ -1,6 +1,7 @@
 // Azure Speech (TTS) istemci tarafı: sesi /api/tts sunucu vekilinden MP3 olarak
 // çalar. Gizli anahtar istemcide bulunmaz. Azure ulaşılamazsa (yerel geliştirme,
 // yapılandırılmamış, çevrimdışı) çağıran taraf Web Speech API'ye düşer.
+import { ttsParts } from './ttsParts';
 
 // Doğal Almanca nöral sesler.
 const VOICES: Record<'de-AT' | 'de-DE', string> = {
@@ -83,6 +84,7 @@ export function azureTtsUrl(text: string, accent: 'de-AT' | 'de-DE', voice?: str
 const RETRY_AFTER_MS = 30_000;
 let _unavailableUntil = 0;
 let _current: HTMLAudioElement | null = null;
+let _chain: object | null = null;
 
 export function azureKnownUnavailable(now: number = Date.now()): boolean {
   return now < _unavailableUntil;
@@ -94,6 +96,7 @@ export function resetAzureAvailability(): void {
 }
 
 export function stopAzure(): void {
+  _chain = null;
   if (_current) {
     _current.pause();
     _current = null;
@@ -111,29 +114,41 @@ export function speakAzure(
   return new Promise((resolve, reject) => {
     if (typeof window === 'undefined' || !text) return reject(new Error('no-window'));
     const accent = opts.accent ?? 'de-AT';
-    const url = azureTtsUrl(text, accent, opts.voice);
+    // /api/tts reads 600 characters per request: a long script is played part by part as one track.
+    const parts = ttsParts(text);
     stopAzure();
-    const audio = new Audio(url);
-    audio.defaultPlaybackRate = audio.playbackRate = opts.rate ?? 1;
-    _current = audio;
+    const chain = {};
+    _chain = chain;
     let started = false;
-    audio.onplaying = () => {
-      started = true;
-      _unavailableUntil = 0;
-      resolve();
+    const playPart = (i: number) => {
+      const audio = new Audio(azureTtsUrl(parts[i], accent, opts.voice));
+      audio.defaultPlaybackRate = audio.playbackRate = opts.rate ?? 1;
+      _current = audio;
+      audio.onplaying = () => {
+        if (started) return;
+        started = true;
+        _unavailableUntil = 0;
+        resolve();
+      };
+      audio.onended = () => {
+        if (_chain !== chain) return;
+        if (i + 1 < parts.length) {
+          playPart(i + 1);
+          return;
+        }
+        if (_current === audio) _current = null;
+        opts.onEnd?.();
+      };
+      audio.onerror = () => {
+        _unavailableUntil = Date.now() + RETRY_AFTER_MS;
+        if (_current === audio) _current = null;
+        if (!started) reject(new Error('azure-failed'));
+      };
+      // play() reddi genelde tarayıcının otomatik oynatma kuralıdır, Azure hatası değil: işaretleme.
+      audio.play().catch(() => {
+        if (!started) reject(new Error('azure-blocked'));
+      });
     };
-    audio.onended = () => {
-      if (_current === audio) _current = null;
-      opts.onEnd?.();
-    };
-    audio.onerror = () => {
-      _unavailableUntil = Date.now() + RETRY_AFTER_MS;
-      if (_current === audio) _current = null;
-      if (!started) reject(new Error('azure-failed'));
-    };
-    // play() reddi genelde tarayıcının otomatik oynatma kuralıdır, Azure hatası değil: işaretleme.
-    audio.play().catch(() => {
-      if (!started) reject(new Error('azure-blocked'));
-    });
+    playPart(0);
   });
 }
