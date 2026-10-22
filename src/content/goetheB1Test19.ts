@@ -199,7 +199,7 @@ Bringen Sie den Hund pünktlich zurück und erzählen Sie kurz, wie der Spazierg
       situation: 'Sie haben ein Haustier bekommen. Ihre Freundin Clara hat auch ein Tier. Schreiben Sie Clara eine E-Mail.',
       points: ['Beschreiben Sie: Was für ein Tier ist es?', 'Begründen Sie: Warum haben Sie sich für dieses Tier entschieden?', 'Bitten Sie Clara um einen Tipp.'],
       words: 80,
-      model: 'Liebe Clara, stell dir vor, seit Samstag haben wir eine Katze! Sie heißt Mimi, ist zwei Jahre alt und kommt aus dem Tierheim. Sie ist grau mit weißen Pfoten und noch ein bisschen schüchtern. Wir haben uns für eine Katze entschieden, weil wir beide arbeiten und eine Katze besser allein bleiben kann als ein Hund. Du hast ja schon lange Katzen. Hast du einen Tipp, wie Mimi sich schneller an uns gewöhnt? Viele Grüße, Mariam',
+      model: 'Liebe Clara,\n\nstell dir vor, seit Samstag haben wir eine Katze! Sie heißt Mimi, ist zwei Jahre alt und kommt aus dem Tierheim. Sie ist grau mit weißen Pfoten und noch ein bisschen schüchtern. Wir haben uns für eine Katze entschieden, weil wir beide arbeiten und eine Katze besser allein bleiben kann als ein Hund. Du hast ja schon lange Katzen. Hast du einen Tipp, wie Mimi sich schneller an uns gewöhnt?\n\nViele Grüße\nMariam',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Bringen Sie den Hund pünktlich zurück und erzählen Sie kurz, wie der Spazierg
       situation: 'In einem Online-Forum diskutieren Leute über Haustiere in der Stadt. Sie lesen den Beitrag von Oliver: „Hunde gehören aufs Land. In einer Stadtwohnung haben sie kein gutes Leben.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Olivers Meinung.', 'Nennen Sie Gründe für Ihre Meinung.', 'Geben Sie ein Beispiel.'],
       words: 80,
-      model: 'Hallo Oliver, ich verstehe deine Meinung, aber ich sehe das anders. Wichtig ist nicht, ob man in der Stadt oder auf dem Land wohnt, sondern wie viel Zeit man für den Hund hat. Viele Hunde auf dem Land sind den ganzen Tag allein im Garten. In der Stadt gibt es Parks und Hundewiesen, wo Hunde mit anderen spielen können. Meine Nachbarin wohnt in einer kleinen Wohnung und geht dreimal am Tag lange mit ihrem Hund spazieren. Ihr Hund ist sehr glücklich.',
+      model: 'Hallo Oliver,\n\nich verstehe deine Meinung, aber ich sehe das anders. Wichtig ist nicht, ob man in der Stadt oder auf dem Land wohnt, sondern wie viel Zeit man für den Hund hat. Viele Hunde auf dem Land sind den ganzen Tag allein im Garten. In der Stadt gibt es Parks und Hundewiesen, wo Hunde mit anderen spielen können. Meine Nachbarin wohnt in einer kleinen Wohnung und geht dreimal am Tag lange mit ihrem Hund spazieren. Ihr Hund ist sehr glücklich.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Bringen Sie den Hund pünktlich zurück und erzählen Sie kurz, wie der Spazierg
       situation: 'Sie möchten im Tierheim als Helferin oder Helfer mitmachen. Schreiben Sie an Frau Huber vom Tierheim.',
       points: ['Stellen Sie sich kurz vor.', 'Fragen Sie nach dem nächsten Einführungsabend.'],
       words: 40,
-      model: 'Sehr geehrte Frau Huber, mein Name ist Dario Russo, ich bin 31 Jahre alt und möchte gern im Tierheim helfen, am liebsten als Gassigeher am Wochenende. Wann findet der nächste Einführungsabend statt? Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Huber,\n\nmein Name ist Dario Russo, ich bin 31 Jahre alt und möchte gern im Tierheim helfen, am liebsten als Gassigeher am Wochenende. Wann findet der nächste Einführungsabend statt?\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

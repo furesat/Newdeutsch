@@ -199,7 +199,7 @@ Bücher mit einem roten Punkt können Sie nur im Lesesaal benutzen. Kopieren und
       situation: 'Sie haben auf einem Bücherflohmarkt viele günstige Bücher gefunden. Ihr Freund Daniel liest auch gern. Schreiben Sie Daniel eine E-Mail.',
       points: ['Beschreiben Sie: Was haben Sie gefunden?', 'Begründen Sie: Warum hat Ihnen der Flohmarkt gefallen?', 'Machen Sie einen Vorschlag für ein Treffen.'],
       words: 80,
-      model: 'Lieber Daniel, gestern war ich auf dem Bücherflohmarkt am Luisenplatz und habe sieben Bücher für nur zwölf Euro gekauft. Darunter sind zwei Krimis, die du bestimmt auch gern lesen würdest, und ein altes Kochbuch. Der Flohmarkt hat mir sehr gefallen, weil die Leute freundlich waren und viel über ihre Bücher erzählt haben. Außerdem gab es guten Kaffee. Wollen wir uns am Sonntag im Park treffen? Dann bringe ich dir die Krimis mit. Viele Grüße, Aylin',
+      model: 'Lieber Daniel,\n\ngestern war ich auf dem Bücherflohmarkt am Luisenplatz und habe sieben Bücher für nur zwölf Euro gekauft. Darunter sind zwei Krimis, die du bestimmt auch gern lesen würdest, und ein altes Kochbuch. Der Flohmarkt hat mir sehr gefallen, weil die Leute freundlich waren und viel über ihre Bücher erzählt haben. Außerdem gab es guten Kaffee. Wollen wir uns am Sonntag im Park treffen? Dann bringe ich dir die Krimis mit.\n\nViele Grüße\nAylin',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Bücher mit einem roten Punkt können Sie nur im Lesesaal benutzen. Kopieren und
       situation: 'In einem Online-Forum für Studierende diskutieren Leute über das Thema „Neue oder gebrauchte Bücher?“. Sie lesen den Beitrag von Kim: „Ich kaufe nur neue Bücher. Gebrauchte sind schmutzig und voller Notizen.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Kims Meinung.', 'Nennen Sie Vor- und Nachteile gebrauchter Bücher.', 'Schreiben Sie, wie Sie selbst Bücher kaufen.'],
       words: 80,
-      model: 'Hallo Kim, ich verstehe, dass du saubere Bücher magst. Aber ich finde gebrauchte Bücher sehr praktisch. Sie kosten oft nur die Hälfte, und die Notizen von anderen Studierenden helfen manchmal sogar beim Lernen. Ein Nachteil ist, dass man manchmal eine alte Auflage bekommt. Deshalb prüfe ich immer das Jahr. Ich kaufe meine Bücher meistens gebraucht im Internet oder auf der Tauschbörse an unserer Uni. Nur wenn ich ein Buch sehr lange brauche, kaufe ich es neu.',
+      model: 'Hallo Kim,\n\nich verstehe, dass du saubere Bücher magst. Aber ich finde gebrauchte Bücher sehr praktisch. Sie kosten oft nur die Hälfte, und die Notizen von anderen Studierenden helfen manchmal sogar beim Lernen. Ein Nachteil ist, dass man manchmal eine alte Auflage bekommt. Deshalb prüfe ich immer das Jahr. Ich kaufe meine Bücher meistens gebraucht im Internet oder auf der Tauschbörse an unserer Uni. Nur wenn ich ein Buch sehr lange brauche, kaufe ich es neu.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Bücher mit einem roten Punkt können Sie nur im Lesesaal benutzen. Kopieren und
       situation: 'Sie haben ein Buch aus der Universitätsbibliothek verloren. Schreiben Sie an die Bibliothek, Frau Vogel.',
       points: ['Erklären Sie, was passiert ist.', 'Fragen Sie, was Sie jetzt tun müssen.'],
       words: 40,
-      model: 'Sehr geehrte Frau Vogel, leider habe ich das Buch „Einführung in die Statistik“ verloren, wahrscheinlich im Bus. Ich habe schon beim Fundbüro gefragt, aber es wurde nicht gefunden. Können Sie mir sagen, wie ich jetzt ein neues Exemplar bezahlen soll? Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Vogel,\n\nleider habe ich das Buch „Einführung in die Statistik“ verloren, wahrscheinlich im Bus. Ich habe schon beim Fundbüro gefragt, aber es wurde nicht gefunden. Können Sie mir sagen, wie ich jetzt ein neues Exemplar bezahlen soll?\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

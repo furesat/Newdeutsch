@@ -199,7 +199,7 @@ Die Anmeldung ist kostenlos. Für eine Meldebescheinigung, die zum Beispiel der 
       situation: 'Sie sind vor Kurzem in eine neue Stadt gezogen. Ihre frühere Kollegin Maria möchte wissen, wie es Ihnen geht. Schreiben Sie Maria eine E-Mail.',
       points: ['Beschreiben Sie: Wie ist Ihre neue Wohnung?', 'Begründen Sie: Was gefällt Ihnen in der neuen Stadt noch nicht?', 'Machen Sie einen Vorschlag für einen Besuch.'],
       words: 80,
-      model: 'Liebe Maria, danke für deine Nachricht! Seit vier Wochen wohne ich jetzt in Dresden. Meine Wohnung ist klein, aber hell, und vom Balkon sehe ich einen Park. Was mir noch fehlt, sind Freunde. Ich kenne außer meinen Kollegen fast niemanden, und am Wochenende ist es manchmal etwas langweilig. Deshalb habe ich eine Idee: Komm mich doch im Juni besuchen! Ich habe ein Sofa für Gäste, und wir können zusammen die Stadt entdecken. Liebe Grüße, Ana',
+      model: 'Liebe Maria,\n\ndanke für deine Nachricht! Seit vier Wochen wohne ich jetzt in Dresden. Meine Wohnung ist klein, aber hell, und vom Balkon sehe ich einen Park. Was mir noch fehlt, sind Freunde. Ich kenne außer meinen Kollegen fast niemanden, und am Wochenende ist es manchmal etwas langweilig. Deshalb habe ich eine Idee: Komm mich doch im Juni besuchen! Ich habe ein Sofa für Gäste, und wir können zusammen die Stadt entdecken.\n\nLiebe Grüße\nAna',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Die Anmeldung ist kostenlos. Für eine Meldebescheinigung, die zum Beispiel der 
       situation: 'Sie haben im Radio eine Sendung zum Thema „Nachbarschaft heute“ gehört. Im Online-Gästebuch der Sendung schreibt Stefan: „Nachbarn sind mir egal. Ich will nur meine Ruhe haben.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Stefans Meinung.', 'Nennen Sie Vorteile oder Nachteile von guten Kontakten im Haus.', 'Geben Sie ein Beispiel aus Ihrem Leben.'],
       words: 80,
-      model: 'Hallo Stefan, ich kann verstehen, dass du deine Ruhe brauchst. Man muss ja nicht jeden Tag mit den Nachbarn Kaffee trinken. Trotzdem finde ich es wichtig, die Menschen im Haus zu kennen. Wenn man krank ist oder im Urlaub, kann man sich gegenseitig helfen. Als ich letzten Winter Grippe hatte, hat meine Nachbarin für mich eingekauft. Ohne sie wäre es schwierig gewesen. Ein bisschen Kontakt macht das Leben leichter, finde ich.',
+      model: 'Hallo Stefan,\n\nich kann verstehen, dass du deine Ruhe brauchst. Man muss ja nicht jeden Tag mit den Nachbarn Kaffee trinken. Trotzdem finde ich es wichtig, die Menschen im Haus zu kennen. Wenn man krank ist oder im Urlaub, kann man sich gegenseitig helfen. Als ich letzten Winter Grippe hatte, hat meine Nachbarin für mich eingekauft. Ohne sie wäre es schwierig gewesen. Ein bisschen Kontakt macht das Leben leichter, finde ich.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Die Anmeldung ist kostenlos. Für eine Meldebescheinigung, die zum Beispiel der 
       situation: 'Ihr neuer Vermieter, Herr Albrecht, hat alle Mieter zu einem Treffen im Hof eingeladen. Sie können nicht kommen. Schreiben Sie Herrn Albrecht eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund.'],
       words: 40,
-      model: 'Sehr geehrter Herr Albrecht, vielen Dank für die Einladung zum Treffen am Samstag. Leider kann ich nicht kommen, weil ich an diesem Tag schon einen Termin beim Umzug meiner Schwester habe. Bitte entschuldigen Sie. Mit freundlichen Grüßen',
+      model: 'Sehr geehrter Herr Albrecht,\n\nvielen Dank für die Einladung zum Treffen am Samstag. Leider kann ich nicht kommen, weil ich an diesem Tag schon einen Termin beim Umzug meiner Schwester habe. Bitte entschuldigen Sie.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

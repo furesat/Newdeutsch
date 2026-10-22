@@ -18,7 +18,8 @@ Geld nehmen wir keines: Wer im Haus wohnt, darf alles gratis benutzen. Wir haben
 
 Genau da gab es letzte Woche die erste Diskussion: Beim Rasenmäher von Herrn Yıldız ist ein Teil gebrochen. War er schon alt, oder hat der Nachbar etwas falsch gemacht? Wir haben uns ohne Streit geeinigt, aber beim nächsten Treffen wollen wir aufschreiben, wer in so einem Fall wie viel bezahlt. Ich bin gespannt!
 
-Liebe Grüße, eure Lea`,
+Liebe Grüße
+eure Lea`,
     example: { q: 'Lea wollte in ihrer Wohnung ein Regal an die Wand bringen.', a: 'Richtig' },
     items: [
       { q: 'Lea hat im Baumarkt eine Bohrmaschine gekauft.', ok: false, why: 'Sie ist ohne Einkauf nach Hause gegangen und hat sich die Maschine bei der Nachbarin geliehen.' },
@@ -199,7 +200,7 @@ Bitte trennen Sie Papier, Glas, Plastik und Restmüll. Sperrmüll wie alte Möbe
       situation: 'Ihre Nachbarin Ines hat während Ihres Urlaubs Ihre Blumen gegossen und Ihre Post aus dem Briefkasten genommen. Schreiben Sie Ines eine E-Mail.',
       points: ['Beschreiben Sie: Wie war Ihr Urlaub?', 'Begründen Sie: Warum war ihre Hilfe für Sie wichtig?', 'Machen Sie einen Vorschlag, wie Sie sich bedanken möchten.'],
       words: 80,
-      model: 'Liebe Ines, ich bin seit gestern wieder zu Hause. Wir waren zwei Wochen in Kroatien am Meer. Das Wetter war wunderbar, und wir haben jeden Tag gebadet. Vielen Dank, dass du dich um meine Blumen und die Post gekümmert hast! Ohne dich wären meine Pflanzen bestimmt vertrocknet, und ich hätte im Urlaub immer an den vollen Briefkasten gedacht. Darf ich dich am Sonntag zum Mittagessen einladen? Ich koche etwas Kroatisches für uns. Liebe Grüße, Ana',
+      model: 'Liebe Ines,\n\nich bin seit gestern wieder zu Hause. Wir waren zwei Wochen in Kroatien am Meer. Das Wetter war wunderbar, und wir haben jeden Tag gebadet. Vielen Dank, dass du dich um meine Blumen und die Post gekümmert hast! Ohne dich wären meine Pflanzen bestimmt vertrocknet, und ich hätte im Urlaub immer an den vollen Briefkasten gedacht. Darf ich dich am Sonntag zum Mittagessen einladen? Ich koche etwas Kroatisches für uns.\n\nLiebe Grüße\nAna',
     },
     {
       part: 2,
@@ -207,7 +208,7 @@ Bitte trennen Sie Papier, Glas, Plastik und Restmüll. Sperrmüll wie alte Möbe
       situation: 'Sie haben im Fernsehen eine Sendung zum Thema „Teilen in der Nachbarschaft“ gesehen. Im Online-Gästebuch der Sendung schreibt Jürgen: „Ich verleihe nichts mehr. Wer Dinge ausleiht, passt nicht so gut darauf auf wie auf seine eigenen.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Jürgens Meinung.', 'Nennen Sie Vorteile oder Nachteile des Teilens.', 'Geben Sie ein Beispiel aus Ihrer Erfahrung.'],
       words: 80,
-      model: 'Lieber Jürgen, ich verstehe, dass du schlechte Erfahrungen gemacht hast. Trotzdem finde ich das Teilen eine gute Sache. Man spart Geld, braucht weniger Platz und lernt seine Nachbarn besser kennen. Natürlich kann etwas kaputtgehen. Deshalb sollte man vorher klare Regeln vereinbaren, zum Beispiel, wer eine Reparatur bezahlt. In meinem Haus leihen wir uns seit einem Jahr Werkzeug und Spiele. Bis jetzt hat das gut funktioniert, und einmal haben wir eine kaputte Leiter zusammen ersetzt.',
+      model: 'Lieber Jürgen,\n\nich verstehe, dass du schlechte Erfahrungen gemacht hast. Trotzdem finde ich das Teilen eine gute Sache. Man spart Geld, braucht weniger Platz und lernt seine Nachbarn besser kennen. Natürlich kann etwas kaputtgehen. Deshalb sollte man vorher klare Regeln vereinbaren, zum Beispiel, wer eine Reparatur bezahlt. In meinem Haus leihen wir uns seit einem Jahr Werkzeug und Spiele. Bis jetzt hat das gut funktioniert, und einmal haben wir eine kaputte Leiter zusammen ersetzt.',
     },
     {
       part: 3,
@@ -215,7 +216,7 @@ Bitte trennen Sie Papier, Glas, Plastik und Restmüll. Sperrmüll wie alte Möbe
       situation: 'Ihre Hausverwaltung, Frau Pichler, hat alle Mieterinnen und Mieter zu einer Versammlung eingeladen. Sie können nicht kommen. Schreiben Sie Frau Pichler eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund.'],
       words: 40,
-      model: 'Sehr geehrte Frau Pichler, vielen Dank für die Einladung zur Versammlung am Dienstag. Leider kann ich nicht kommen, weil ich an diesem Abend Spätdienst im Krankenhaus habe. Ich bitte Sie, das zu entschuldigen. Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Pichler,\n\nvielen Dank für die Einladung zur Versammlung am Dienstag. Leider kann ich nicht kommen, weil ich an diesem Abend Spätdienst im Krankenhaus habe. Ich bitte Sie, das zu entschuldigen.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

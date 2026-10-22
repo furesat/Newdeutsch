@@ -199,7 +199,7 @@ Wir nehmen Bargeld und Karten. Ab einem Einkauf von 50 Euro liefern wir innerhal
       situation: 'Sie haben zum ersten Mal in einem Laden ohne Verpackung eingekauft. Ihre Freundin Clara wohnt in einer anderen Stadt. Schreiben Sie Clara eine E-Mail.',
       points: ['Beschreiben Sie: Wie funktioniert der Einkauf dort?', 'Begründen Sie: Was hat Ihnen gefallen oder nicht gefallen?', 'Machen Sie Clara einen Vorschlag.'],
       words: 80,
-      model: 'Liebe Clara, stell dir vor, ich war am Samstag zum ersten Mal in einem Unverpacktladen! Man bringt eigene Gläser mit, wiegt sie leer und füllt dann Reis, Nudeln oder Nüsse selbst ab. Mir hat gefallen, dass man genau so viel kaufen kann, wie man braucht. Nicht so toll war, dass manche Sachen teurer sind als im Supermarkt. Gibt es bei dir in der Stadt nicht auch so einen Laden? Probier es doch einmal aus und erzähl mir davon! Liebe Grüße, Ayşe',
+      model: 'Liebe Clara,\n\nstell dir vor, ich war am Samstag zum ersten Mal in einem Unverpacktladen! Man bringt eigene Gläser mit, wiegt sie leer und füllt dann Reis, Nudeln oder Nüsse selbst ab. Mir hat gefallen, dass man genau so viel kaufen kann, wie man braucht. Nicht so toll war, dass manche Sachen teurer sind als im Supermarkt. Gibt es bei dir in der Stadt nicht auch so einen Laden? Probier es doch einmal aus und erzähl mir davon!\n\nLiebe Grüße\nAyşe',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Wir nehmen Bargeld und Karten. Ab einem Einkauf von 50 Euro liefern wir innerhal
       situation: 'Sie haben im Fernsehen eine Sendung zum Thema „Plastik im Supermarkt“ gesehen. Im Online-Gästebuch der Sendung schreibt Robert: „Ohne Verpackung einkaufen ist mir zu kompliziert. Ich habe keine Zeit, Gläser mitzunehmen.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Roberts Meinung.', 'Nennen Sie Vorteile oder Nachteile.', 'Geben Sie ein Beispiel aus Ihrem Alltag.'],
       words: 80,
-      model: 'Lieber Robert, am Anfang ging es mir genauso. Mit etwas Planung ist es aber gar nicht schwer. Ich stelle die leeren Gläser schon am Abend vorher an die Tür, dann vergesse ich sie nicht. Ein großer Vorteil ist, dass viel weniger Müll entsteht. Außerdem kaufe ich nur die Menge, die ich brauche, und werfe weniger weg. Natürlich muss man nicht alles ohne Verpackung kaufen. Ich fange mit Nudeln und Reis an. Probier es doch einfach einmal aus!',
+      model: 'Lieber Robert,\n\nam Anfang ging es mir genauso. Mit etwas Planung ist es aber gar nicht schwer. Ich stelle die leeren Gläser schon am Abend vorher an die Tür, dann vergesse ich sie nicht. Ein großer Vorteil ist, dass viel weniger Müll entsteht. Außerdem kaufe ich nur die Menge, die ich brauche, und werfe weniger weg. Natürlich muss man nicht alles ohne Verpackung kaufen. Ich fange mit Nudeln und Reis an. Probier es doch einfach einmal aus!',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Wir nehmen Bargeld und Karten. Ab einem Einkauf von 50 Euro liefern wir innerhal
       situation: 'Die Besitzerin des Unverpacktladens, Frau Ortner, hat Sie zu einem Kochabend für Stammkunden eingeladen. Sie können nicht kommen. Schreiben Sie Frau Ortner eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund.'],
       words: 40,
-      model: 'Sehr geehrte Frau Ortner, vielen Dank für die Einladung zum Kochabend. Leider kann ich am Freitag nicht kommen, weil ich an diesem Abend einen Elternabend in der Schule meiner Tochter habe. Ich hoffe, beim nächsten Mal klappt es. Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Ortner,\n\nvielen Dank für die Einladung zum Kochabend. Leider kann ich am Freitag nicht kommen, weil ich an diesem Abend einen Elternabend in der Schule meiner Tochter habe. Ich hoffe, beim nächsten Mal klappt es.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

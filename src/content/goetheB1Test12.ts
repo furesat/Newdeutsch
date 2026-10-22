@@ -199,7 +199,7 @@ Auf dem Speiseplan sind alle Allergene angegeben. Bei Fragen wenden Sie sich bit
       situation: 'In Ihrer Firma gab es einen vegetarischen Probiertag in der Kantine. Ihr Kollege Ben war im Urlaub. Schreiben Sie Ben eine E-Mail.',
       points: ['Beschreiben Sie: Was gab es?', 'Begründen Sie: Was hat Ihnen am besten geschmeckt?', 'Machen Sie einen Vorschlag für ein gemeinsames Mittagessen.'],
       words: 80,
-      model: 'Hallo Ben, ich hoffe, du hattest einen schönen Urlaub! Du hast am Dienstag etwas verpasst: In der Kantine gab es einen Probiertag mit zwei vegetarischen Gerichten, einer Lasagne und einem Curry. Am besten hat mir die Lasagne geschmeckt, weil sie viel Gemüse hatte und trotzdem richtig satt gemacht hat. Das Curry war mir ein bisschen zu scharf. Ab nächster Woche gibt es jeden Tag ein vegetarisches Gericht. Sollen wir am Montag zusammen essen gehen? Viele Grüße, Murat',
+      model: 'Hallo Ben,\n\nich hoffe, du hattest einen schönen Urlaub! Du hast am Dienstag etwas verpasst: In der Kantine gab es einen Probiertag mit zwei vegetarischen Gerichten, einer Lasagne und einem Curry. Am besten hat mir die Lasagne geschmeckt, weil sie viel Gemüse hatte und trotzdem richtig satt gemacht hat. Das Curry war mir ein bisschen zu scharf. Ab nächster Woche gibt es jeden Tag ein vegetarisches Gericht. Sollen wir am Montag zusammen essen gehen?\n\nViele Grüße\nMurat',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Auf dem Speiseplan sind alle Allergene angegeben. Bei Fragen wenden Sie sich bit
       situation: 'Sie haben im Radio eine Sendung zum Thema „Essen am Arbeitsplatz“ gehört. Im Online-Gästebuch der Sendung schreibt Andrea: „Wer den ganzen Tag arbeitet, braucht mittags Fleisch. Vegetarisches Essen macht nicht satt.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Andreas Meinung.', 'Nennen Sie Vorteile oder Nachteile von vegetarischem Essen.', 'Geben Sie ein Beispiel aus Ihrem Alltag.'],
       words: 80,
-      model: 'Liebe Andrea, ich sehe das anders. Ich arbeite auf dem Bau und esse seit einem Jahr mittags meistens vegetarisch. Gerichte mit Linsen, Bohnen oder Kartoffeln machen sehr satt. Außerdem fühle ich mich nachmittags weniger müde als früher. Ein Nachteil ist, dass es in vielen Kantinen nur einen langweiligen Salat gibt. Da müssen die Köche noch viel lernen. Ich finde, jeder soll selbst wählen dürfen, aber es sollte immer ein gutes vegetarisches Gericht geben.',
+      model: 'Liebe Andrea,\n\nich sehe das anders. Ich arbeite auf dem Bau und esse seit einem Jahr mittags meistens vegetarisch. Gerichte mit Linsen, Bohnen oder Kartoffeln machen sehr satt. Außerdem fühle ich mich nachmittags weniger müde als früher. Ein Nachteil ist, dass es in vielen Kantinen nur einen langweiligen Salat gibt. Da müssen die Köche noch viel lernen. Ich finde, jeder soll selbst wählen dürfen, aber es sollte immer ein gutes vegetarisches Gericht geben.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Auf dem Speiseplan sind alle Allergene angegeben. Bei Fragen wenden Sie sich bit
       situation: 'Die Küchenleiterin, Frau Haller, hat Sie gebeten, am Mittwoch bei einer Besprechung über den neuen Speiseplan dabei zu sein. Sie können nicht. Schreiben Sie Frau Haller eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund und machen Sie einen Vorschlag für den Speiseplan.'],
       words: 40,
-      model: 'Sehr geehrte Frau Haller, vielen Dank für die Einladung. Leider kann ich am Mittwoch nicht teilnehmen, weil ich bei einem Kunden in Basel bin. Ich würde mir mehr Salate und Suppen wünschen. Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Haller,\n\nvielen Dank für die Einladung. Leider kann ich am Mittwoch nicht teilnehmen, weil ich bei einem Kunden in Basel bin. Ich würde mir mehr Salate und Suppen wünschen.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

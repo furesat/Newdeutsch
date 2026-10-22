@@ -199,7 +199,7 @@ Die Bescheinigung erhalten Sie am Ende des Kurses, wenn Sie den ganzen Tag teilg
       situation: 'Sie haben am Wochenende einen Erste-Hilfe-Kurs gemacht. Ihre Freundin Carla überlegt, auch einen Kurs zu machen. Schreiben Sie Carla eine E-Mail.',
       points: ['Beschreiben Sie: Was haben Sie im Kurs gemacht?', 'Begründen Sie: Was war für Sie am wichtigsten?', 'Machen Sie einen Vorschlag.'],
       words: 80,
-      model: 'Liebe Carla, am Samstag habe ich endlich einen Erste-Hilfe-Kurs beim Roten Kreuz gemacht. Wir haben an Puppen geübt, wie man bei einem Herzstillstand hilft, und wie man jemanden in die stabile Seitenlage bringt. Am wichtigsten war für mich, dass man fast nichts falsch machen kann. Nur gar nichts zu tun ist falsch. Jetzt habe ich keine Angst mehr. Im nächsten Monat gibt es noch einen Kurs. Melde dich doch an, dann bekommst du sogar eine Bescheinigung für den Führerschein. Viele Grüße, Yusuf',
+      model: 'Liebe Carla,\n\nam Samstag habe ich endlich einen Erste-Hilfe-Kurs beim Roten Kreuz gemacht. Wir haben an Puppen geübt, wie man bei einem Herzstillstand hilft, und wie man jemanden in die stabile Seitenlage bringt. Am wichtigsten war für mich, dass man fast nichts falsch machen kann. Nur gar nichts zu tun ist falsch. Jetzt habe ich keine Angst mehr. Im nächsten Monat gibt es noch einen Kurs. Melde dich doch an, dann bekommst du sogar eine Bescheinigung für den Führerschein.\n\nViele Grüße\nYusuf',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Die Bescheinigung erhalten Sie am Ende des Kurses, wenn Sie den ganzen Tag teilg
       situation: 'Sie haben im Fernsehen eine Sendung zum Thema „Hilfe im Notfall“ gesehen. Im Online-Gästebuch der Sendung schreibt Bernd: „Bei einem Unfall helfe ich nicht. Ich habe Angst, etwas falsch zu machen.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Bernds Meinung.', 'Nennen Sie Gründe, warum man helfen sollte.', 'Geben Sie ein Beispiel.'],
       words: 80,
-      model: 'Hallo Bernd, ich kann deine Angst verstehen. Aber wenn niemand hilft, kann ein Mensch sterben. Schon den Notruf zu wählen ist eine wichtige Hilfe. Außerdem bekommt man keine Strafe, wenn man mit gutem Willen hilft. Letztes Jahr ist eine ältere Frau vor meinem Haus gestürzt. Ich habe den Rettungsdienst gerufen und bei ihr gewartet, bis er kam. Sie hat sich später bei mir bedankt. Ich empfehle dir einen Erste-Hilfe-Kurs. Dann fühlst du dich sicherer.',
+      model: 'Hallo Bernd,\n\nich kann deine Angst verstehen. Aber wenn niemand hilft, kann ein Mensch sterben. Schon den Notruf zu wählen ist eine wichtige Hilfe. Außerdem bekommt man keine Strafe, wenn man mit gutem Willen hilft. Letztes Jahr ist eine ältere Frau vor meinem Haus gestürzt. Ich habe den Rettungsdienst gerufen und bei ihr gewartet, bis er kam. Sie hat sich später bei mir bedankt. Ich empfehle dir einen Erste-Hilfe-Kurs. Dann fühlst du dich sicherer.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Die Bescheinigung erhalten Sie am Ende des Kurses, wenn Sie den ganzen Tag teilg
       situation: 'Der Kursleiter beim Roten Kreuz, Herr Schulz, hat Ihnen den Termin für Ihren Erste-Hilfe-Kurs geschickt. Sie sind an diesem Tag krank. Schreiben Sie Herrn Schulz eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Bitten Sie um einen neuen Termin.'],
       words: 40,
-      model: 'Sehr geehrter Herr Schulz, leider kann ich am Samstag nicht zum Kurs kommen, weil ich krank bin und der Arzt mir eine Woche Ruhe verordnet hat. Gibt es einen anderen Termin im nächsten Monat? Mit freundlichen Grüßen',
+      model: 'Sehr geehrter Herr Schulz,\n\nleider kann ich am Samstag nicht zum Kurs kommen, weil ich krank bin und der Arzt mir eine Woche Ruhe verordnet hat. Gibt es einen anderen Termin im nächsten Monat?\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

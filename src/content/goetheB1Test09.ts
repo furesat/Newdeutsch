@@ -199,7 +199,7 @@ Einmal im Monat treffen wir uns samstags zur gemeinsamen Gartenarbeit. Wer nicht
       situation: 'Sie haben auf Ihrem Balkon zum ersten Mal Gemüse angebaut. Ihre Freundin Nina hat einen Garten und gibt Ihnen oft Tipps. Schreiben Sie Nina eine E-Mail.',
       points: ['Beschreiben Sie: Was wächst auf Ihrem Balkon?', 'Begründen Sie: Was hat funktioniert und was nicht?', 'Machen Sie einen Vorschlag für einen Besuch.'],
       words: 80,
-      model: 'Liebe Nina, du wirst es nicht glauben: Auf meinem Balkon wachsen jetzt Tomaten, Salat und drei Sorten Kräuter! Der Salat und die Kräuter sind wunderbar, die habe ich schon oft gegessen. Mit den Tomaten hatte ich weniger Glück, sie sind noch ganz grün. Ich glaube, sie bekommen zu wenig Sonne. Kannst du mir vielleicht einen Tipp geben? Komm doch nächstes Wochenende vorbei, dann zeige ich dir alles, und wir machen zusammen einen Salat. Liebe Grüße, Elif',
+      model: 'Liebe Nina,\n\ndu wirst es nicht glauben: Auf meinem Balkon wachsen jetzt Tomaten, Salat und drei Sorten Kräuter! Der Salat und die Kräuter sind wunderbar, die habe ich schon oft gegessen. Mit den Tomaten hatte ich weniger Glück, sie sind noch ganz grün. Ich glaube, sie bekommen zu wenig Sonne. Kannst du mir vielleicht einen Tipp geben? Komm doch nächstes Wochenende vorbei, dann zeige ich dir alles, und wir machen zusammen einen Salat.\n\nLiebe Grüße\nElif',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Einmal im Monat treffen wir uns samstags zur gemeinsamen Gartenarbeit. Wer nicht
       situation: 'Sie haben im Fernsehen eine Sendung zum Thema „Grün in der Stadt“ gesehen. Im Online-Gästebuch der Sendung schreibt Klaus: „Für Parks gibt es in unserer Stadt keinen Platz. Wir brauchen Wohnungen, keine Blumen.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf die Meinung von Klaus.', 'Nennen Sie Vorteile oder Nachteile von Parks.', 'Geben Sie ein Beispiel aus Ihrer Stadt.'],
       words: 80,
-      model: 'Hallo Klaus, ich verstehe, dass Wohnungen sehr wichtig sind. Trotzdem finde ich, dass eine Stadt auch Parks braucht. Im Sommer ist es zwischen den Häusern oft unerträglich heiß, und Bäume machen die Luft kühler. Außerdem können sich Kinder dort bewegen und ältere Menschen andere treffen. In meiner Stadt wurde vor zwei Jahren ein kleiner Park neben neuen Wohnhäusern gebaut. Seitdem ist dort immer viel los. Ich glaube, man kann beides planen: Wohnungen und Grün.',
+      model: 'Hallo Klaus,\n\nich verstehe, dass Wohnungen sehr wichtig sind. Trotzdem finde ich, dass eine Stadt auch Parks braucht. Im Sommer ist es zwischen den Häusern oft unerträglich heiß, und Bäume machen die Luft kühler. Außerdem können sich Kinder dort bewegen und ältere Menschen andere treffen. In meiner Stadt wurde vor zwei Jahren ein kleiner Park neben neuen Wohnhäusern gebaut. Seitdem ist dort immer viel los. Ich glaube, man kann beides planen: Wohnungen und Grün.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Einmal im Monat treffen wir uns samstags zur gemeinsamen Gartenarbeit. Wer nicht
       situation: 'Ihre Vermieterin, Frau Schulte, hat Sie eingeladen, bei einem Treffen über die Gestaltung des Innenhofs mitzureden. Sie haben an dem Termin keine Zeit. Schreiben Sie Frau Schulte eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund und machen Sie einen Vorschlag für den Hof.'],
       words: 40,
-      model: 'Sehr geehrte Frau Schulte, vielen Dank für die Einladung. Leider kann ich am Montag nicht kommen, weil ich Spätdienst habe. Ich würde mich sehr über ein paar Bänke und Blumenkästen im Hof freuen. Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Schulte,\n\nvielen Dank für die Einladung. Leider kann ich am Montag nicht kommen, weil ich Spätdienst habe. Ich würde mich sehr über ein paar Bänke und Blumenkästen im Hof freuen.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

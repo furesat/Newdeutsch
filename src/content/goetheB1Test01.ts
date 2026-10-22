@@ -199,7 +199,7 @@ Kaffee und Tee sind im Mietpreis enthalten. Bitte stellen Sie benutztes Geschirr
       situation: 'Sie arbeiten seit Kurzem zwei Tage pro Woche von zu Hause. Ihr Freund Daniel möchte das auch ausprobieren und fragt nach Ihren Erfahrungen. Schreiben Sie Daniel eine E-Mail.',
       points: ['Beschreiben Sie: Wie sieht ein Arbeitstag zu Hause bei Ihnen aus?', 'Begründen Sie: Was gefällt Ihnen, was nicht?', 'Machen Sie einen Vorschlag: Was sollte Daniel beachten?'],
       words: 80,
-      model: 'Lieber Daniel, danke für deine Nachricht! Seit einem Monat arbeite ich dienstags und donnerstags zu Hause. Ich fange um acht an und mache mittags eine kurze Pause im Park. Mir gefällt, dass ich nicht mehr im Stau stehe und mich besser konzentrieren kann. Was mir fehlt, sind die Gespräche mit meinen Kollegen. Mein Tipp: Richte dir einen festen Arbeitsplatz ein und hör immer zur gleichen Zeit auf. Sonst arbeitest du bis in die Nacht. Viele Grüße, Hakan',
+      model: 'Lieber Daniel,\n\ndanke für deine Nachricht! Seit einem Monat arbeite ich dienstags und donnerstags zu Hause. Ich fange um acht an und mache mittags eine kurze Pause im Park. Mir gefällt, dass ich nicht mehr im Stau stehe und mich besser konzentrieren kann. Was mir fehlt, sind die Gespräche mit meinen Kollegen. Mein Tipp: Richte dir einen festen Arbeitsplatz ein und hör immer zur gleichen Zeit auf. Sonst arbeitest du bis in die Nacht.\n\nViele Grüße\nHakan',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Kaffee und Tee sind im Mietpreis enthalten. Bitte stellen Sie benutztes Geschirr
       situation: 'Sie haben im Radio eine Sendung zum Thema „Recht auf Homeoffice“ gehört. Im Online-Gästebuch der Sendung schreibt Lena: „Wer zu Hause arbeitet, verliert den Kontakt zu den Kollegen. Ich bin dagegen.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Lenas Meinung.', 'Nennen Sie Vorteile oder Nachteile.', 'Geben Sie ein Beispiel aus Ihrem Alltag.'],
       words: 80,
-      model: 'Liebe Lena, ich verstehe deine Sorge, aber ich sehe das anders. Natürlich ist der Kontakt zu den Kollegen wichtig. Man muss aber nicht jeden Tag im Büro sitzen, um ein gutes Team zu sein. In meiner Firma arbeiten wir drei Tage im Büro und zwei Tage zu Hause. An den Bürotagen haben wir unsere Besprechungen und essen oft zusammen. Zu Hause kann ich dafür ruhig an meinen Texten arbeiten. Ich finde, die Mischung ist die beste Lösung.',
+      model: 'Liebe Lena,\n\nich verstehe deine Sorge, aber ich sehe das anders. Natürlich ist der Kontakt zu den Kollegen wichtig. Man muss aber nicht jeden Tag im Büro sitzen, um ein gutes Team zu sein. In meiner Firma arbeiten wir drei Tage im Büro und zwei Tage zu Hause. An den Bürotagen haben wir unsere Besprechungen und essen oft zusammen. Zu Hause kann ich dafür ruhig an meinen Texten arbeiten. Ich finde, die Mischung ist die beste Lösung.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Kaffee und Tee sind im Mietpreis enthalten. Bitte stellen Sie benutztes Geschirr
       situation: 'Ihre Teamleiterin, Frau Schneider, hat Sie zu einem Workshop „Gesund im Homeoffice“ am Donnerstag eingeladen. Sie können nicht teilnehmen. Schreiben Sie Frau Schneider eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund und fragen Sie nach den Unterlagen.'],
       words: 40,
-      model: 'Sehr geehrte Frau Schneider, vielen Dank für die Einladung zum Workshop. Leider kann ich am Donnerstag nicht teilnehmen, weil ich an diesem Tag einen Termin beim Facharzt habe. Könnten Sie mir bitte die Unterlagen schicken? Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Schneider,\n\nvielen Dank für die Einladung zum Workshop. Leider kann ich am Donnerstag nicht teilnehmen, weil ich an diesem Tag einen Termin beim Facharzt habe. Könnten Sie mir bitte die Unterlagen schicken?\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

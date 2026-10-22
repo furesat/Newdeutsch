@@ -199,7 +199,7 @@ Bitte bringen Sie keine Getränke oder Snacks in den Leseraum. Papier und Farben
       situation: 'Sie haben mit Ihrem Kind oder einem Kind aus Ihrer Familie ein Kinderfest besucht. Ihr Freund Samir hat auch Kinder. Schreiben Sie Samir eine E-Mail.',
       points: ['Beschreiben Sie: Wo waren Sie und was gab es dort?', 'Begründen Sie: Was hat dem Kind am besten gefallen?', 'Machen Sie einen Vorschlag für ein gemeinsames Treffen.'],
       words: 80,
-      model: 'Lieber Samir, am Sonntag war ich mit meinem Neffen Can beim Kinderfest im Stadtpark. Es gab ein Puppentheater, Spiele und einen Stand, an dem die Kinder Masken basteln konnten. Can hat am besten das Puppentheater gefallen, weil der Räuber so lustig war. Er hat die ganze Zeit gelacht und erzählt immer noch davon. Im Mai gibt es wieder ein Fest. Wollen wir mit allen Kindern zusammen hingehen? Danach könnten wir noch ein Eis essen. Viele Grüße, Hakan',
+      model: 'Lieber Samir,\n\nam Sonntag war ich mit meinem Neffen Can beim Kinderfest im Stadtpark. Es gab ein Puppentheater, Spiele und einen Stand, an dem die Kinder Masken basteln konnten. Can hat am besten das Puppentheater gefallen, weil der Räuber so lustig war. Er hat die ganze Zeit gelacht und erzählt immer noch davon. Im Mai gibt es wieder ein Fest. Wollen wir mit allen Kindern zusammen hingehen? Danach könnten wir noch ein Eis essen.\n\nViele Grüße\nHakan',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Bitte bringen Sie keine Getränke oder Snacks in den Leseraum. Papier und Farben
       situation: 'In einem Elternforum diskutieren Leute über das Thema „Vorlesen“. Sie lesen den Beitrag von Tanja: „Vorlesen ist altmodisch. Meine Kinder hören lieber Hörbücher, dann habe ich abends auch etwas Zeit für mich.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Tanjas Meinung.', 'Nennen Sie Vorteile des Vorlesens.', 'Erzählen Sie von Ihren Erfahrungen.'],
       words: 80,
-      model: 'Hallo Tanja, ich verstehe gut, dass Eltern abends müde sind. Hörbücher sind auch nicht schlecht. Trotzdem finde ich Vorlesen wichtig. Beim Vorlesen ist man zusammen, das Kind kann Fragen stellen und man kann über die Bilder sprechen. So lernen Kinder viele neue Wörter. Bei uns liest jeden Abend entweder mein Mann oder ich zehn Minuten vor. Das ist unsere ruhigste Zeit am Tag, und meine Tochter schläft danach sofort ein.',
+      model: 'Hallo Tanja,\n\nich verstehe gut, dass Eltern abends müde sind. Hörbücher sind auch nicht schlecht. Trotzdem finde ich Vorlesen wichtig. Beim Vorlesen ist man zusammen, das Kind kann Fragen stellen und man kann über die Bilder sprechen. So lernen Kinder viele neue Wörter. Bei uns liest jeden Abend entweder mein Mann oder ich zehn Minuten vor. Das ist unsere ruhigste Zeit am Tag, und meine Tochter schläft danach sofort ein.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Bitte bringen Sie keine Getränke oder Snacks in den Leseraum. Papier und Farben
       situation: 'Ihr Kind hat sich für einen Ferienkurs in der Stadtbibliothek angemeldet. Es ist jetzt krank. Schreiben Sie an die Kursleiterin, Frau Brunner.',
       points: ['Sagen Sie den Kurs ab.', 'Fragen Sie, ob es später noch einen Kurs gibt.'],
       words: 40,
-      model: 'Sehr geehrte Frau Brunner, leider kann meine Tochter Mila nicht am Ferienkurs ab Montag teilnehmen, weil sie krank ist. Gibt es in den nächsten Ferien noch einmal einen ähnlichen Kurs? Sie würde sehr gern mitmachen. Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Brunner,\n\nleider kann meine Tochter Mila nicht am Ferienkurs ab Montag teilnehmen, weil sie krank ist. Gibt es in den nächsten Ferien noch einmal einen ähnlichen Kurs? Sie würde sehr gern mitmachen.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

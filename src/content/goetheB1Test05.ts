@@ -199,7 +199,7 @@ Die Reparaturhilfe ist kostenlos. Ersatzteile bezahlen Sie selbst. Über eine Sp
       situation: 'Sie waren zum ersten Mal in einem Reparaturcafé. Ihre Freundin Emma interessiert sich auch dafür. Schreiben Sie Emma eine E-Mail.',
       points: ['Beschreiben Sie: Was haben Sie dort gemacht?', 'Begründen Sie: Was hat Ihnen gefallen und warum?', 'Machen Sie einen Vorschlag für einen gemeinsamen Besuch.'],
       words: 80,
-      model: 'Liebe Emma, stell dir vor, ich war am Samstag im Reparaturcafé! Ich hatte meine alte Lampe dabei, die seit Monaten nicht mehr ging. Ein netter Rentner hat mir gezeigt, wie man den Schalter austauscht, und ich habe alles selbst gemacht. Am besten hat mir gefallen, dass alle so geduldig waren und niemand gelacht hat, obwohl ich keine Ahnung von Technik habe. Du wolltest doch deinen Mixer reparieren. Komm am nächsten Samstag mit! Wir könnten danach zusammen Kaffee trinken. Liebe Grüße, Hana',
+      model: 'Liebe Emma,\n\nstell dir vor, ich war am Samstag im Reparaturcafé! Ich hatte meine alte Lampe dabei, die seit Monaten nicht mehr ging. Ein netter Rentner hat mir gezeigt, wie man den Schalter austauscht, und ich habe alles selbst gemacht. Am besten hat mir gefallen, dass alle so geduldig waren und niemand gelacht hat, obwohl ich keine Ahnung von Technik habe. Du wolltest doch deinen Mixer reparieren. Komm am nächsten Samstag mit! Wir könnten danach zusammen Kaffee trinken.\n\nLiebe Grüße\nHana',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Die Reparaturhilfe ist kostenlos. Ersatzteile bezahlen Sie selbst. Über eine Sp
       situation: 'Sie haben im Fernsehen eine Sendung zum Thema „Wegwerfen oder reparieren?“ gesehen. Im Online-Gästebuch der Sendung schreibt Markus: „Reparieren ist doch Zeitverschwendung. Neue Geräte sind billig und besser.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Markus’ Meinung.', 'Nennen Sie Vorteile oder Nachteile des Reparierens.', 'Geben Sie ein Beispiel aus Ihrem Alltag.'],
       words: 80,
-      model: 'Hallo Markus, ich sehe das anders. Natürlich sind manche Geräte heute sehr billig. Aber wenn wir alles wegwerfen, entsteht sehr viel Müll, und für jedes neue Gerät braucht man wieder Rohstoffe. Außerdem ist eine Reparatur oft gar nicht teuer. Mein Staubsauger war letztes Jahr kaputt. Im Geschäft wollte man mir sofort einen neuen verkaufen. Im Reparaturcafé haben wir dann gemeinsam einen neuen Schlauch eingebaut, und das hat nur sieben Euro gekostet. Seitdem frage ich immer zuerst nach einer Reparatur.',
+      model: 'Hallo Markus,\n\nich sehe das anders. Natürlich sind manche Geräte heute sehr billig. Aber wenn wir alles wegwerfen, entsteht sehr viel Müll, und für jedes neue Gerät braucht man wieder Rohstoffe. Außerdem ist eine Reparatur oft gar nicht teuer. Mein Staubsauger war letztes Jahr kaputt. Im Geschäft wollte man mir sofort einen neuen verkaufen. Im Reparaturcafé haben wir dann gemeinsam einen neuen Schlauch eingebaut, und das hat nur sieben Euro gekostet. Seitdem frage ich immer zuerst nach einer Reparatur.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Die Reparaturhilfe ist kostenlos. Ersatzteile bezahlen Sie selbst. Über eine Sp
       situation: 'Die Leiterin des Reparaturtreffs, Frau Jensen, hat Sie gefragt, ob Sie am Samstag als Helfer mitarbeiten können. Sie haben an diesem Tag keine Zeit. Schreiben Sie Frau Jensen eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund und schlagen Sie einen anderen Termin vor.'],
       words: 40,
-      model: 'Sehr geehrte Frau Jensen, vielen Dank für Ihre Anfrage. Leider kann ich am Samstag nicht helfen, weil meine Schwester an diesem Tag heiratet. Beim nächsten Treffen im April bin ich aber gern dabei. Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Jensen,\n\nvielen Dank für Ihre Anfrage. Leider kann ich am Samstag nicht helfen, weil meine Schwester an diesem Tag heiratet. Beim nächsten Treffen im April bin ich aber gern dabei.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

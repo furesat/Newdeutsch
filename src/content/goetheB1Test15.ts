@@ -199,7 +199,7 @@ Essen ist nicht erlaubt, Getränke mit Deckel schon. Den Bildschirm können Sie 
       situation: 'Sie waren gestern bei einer Veranstaltung in der Stadtbibliothek. Ihre Freundin Marta konnte nicht mitkommen. Schreiben Sie Marta eine E-Mail.',
       points: ['Beschreiben Sie: Was war das für eine Veranstaltung?', 'Begründen Sie: Was hat Ihnen besonders gefallen?', 'Machen Sie einen Vorschlag für das nächste Mal.'],
       words: 80,
-      model: 'Liebe Marta, schade, dass du gestern nicht dabei warst! In der Stadtbibliothek gab es einen Spieleabend. Wir haben mit fremden Leuten Brettspiele gespielt, und am Ende gab es ein Quiz über Leipzig. Besonders gefallen hat mir, dass so viele verschiedene Menschen da waren: Studenten, Familien und auch ein paar Rentner. Ich habe viel Deutsch gesprochen und zwei nette Leute kennengelernt. Nächsten Monat gibt es wieder einen Spieleabend. Wollen wir zusammen hingehen? Liebe Grüße, Tarek',
+      model: 'Liebe Marta,\n\nschade, dass du gestern nicht dabei warst! In der Stadtbibliothek gab es einen Spieleabend. Wir haben mit fremden Leuten Brettspiele gespielt, und am Ende gab es ein Quiz über Leipzig. Besonders gefallen hat mir, dass so viele verschiedene Menschen da waren: Studenten, Familien und auch ein paar Rentner. Ich habe viel Deutsch gesprochen und zwei nette Leute kennengelernt. Nächsten Monat gibt es wieder einen Spieleabend. Wollen wir zusammen hingehen?\n\nLiebe Grüße\nTarek',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Essen ist nicht erlaubt, Getränke mit Deckel schon. Den Bildschirm können Sie 
       situation: 'In einem Forum der Stadt diskutieren Bürger darüber, ob die Stadtbibliothek sonntags geöffnet sein soll. Sie lesen den Beitrag von Frank: „Sonntags sollen die Leute frei haben. Die Bibliothek muss da nicht offen sein.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Franks Meinung.', 'Nennen Sie Gründe für oder gegen die Öffnung am Sonntag.', 'Machen Sie einen Vorschlag.'],
       words: 80,
-      model: 'Hallo Frank, ich verstehe, dass die Mitarbeiter auch einen freien Tag brauchen. Trotzdem finde ich eine Öffnung am Sonntag sinnvoll. Viele Menschen arbeiten unter der Woche bis abends und haben nur am Wochenende Zeit. Familien könnten sonntags gemeinsam Bücher aussuchen. Man könnte die Bibliothek zum Beispiel sonntags nur von 12 bis 17 Uhr öffnen und dafür am Montag schließen. So hätten die Mitarbeiter trotzdem zwei freie Tage.',
+      model: 'Hallo Frank,\n\nich verstehe, dass die Mitarbeiter auch einen freien Tag brauchen. Trotzdem finde ich eine Öffnung am Sonntag sinnvoll. Viele Menschen arbeiten unter der Woche bis abends und haben nur am Wochenende Zeit. Familien könnten sonntags gemeinsam Bücher aussuchen. Man könnte die Bibliothek zum Beispiel sonntags nur von 12 bis 17 Uhr öffnen und dafür am Montag schließen. So hätten die Mitarbeiter trotzdem zwei freie Tage.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Essen ist nicht erlaubt, Getränke mit Deckel schon. Den Bildschirm können Sie 
       situation: 'Sie haben für Samstag einen Gruppenraum in der Bibliothek gebucht. Ihre Gruppe kann aber erst am Sonntag. Schreiben Sie an Frau Becker von der Stadtbibliothek.',
       points: ['Sagen Sie die Buchung ab.', 'Fragen Sie nach einem anderen Termin.'],
       words: 40,
-      model: 'Sehr geehrte Frau Becker, ich habe für Samstag von 10 bis 13 Uhr den Gruppenraum 2 gebucht. Leider kann meine Gruppe an diesem Tag nicht kommen. Ist der Raum vielleicht am Sonntag zur gleichen Zeit frei? Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Becker,\n\nich habe für Samstag von 10 bis 13 Uhr den Gruppenraum 2 gebucht. Leider kann meine Gruppe an diesem Tag nicht kommen. Ist der Raum vielleicht am Sonntag zur gleichen Zeit frei?\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

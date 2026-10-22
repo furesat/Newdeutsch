@@ -199,7 +199,7 @@ Für Rollstuhlfahrer gibt es Plätze in der ersten Reihe. Bitte melden Sie sich 
       situation: 'Sie waren mit Kollegen bei einem Museumsabend. Ihre Freundin Eva konnte nicht mitkommen. Schreiben Sie Eva eine E-Mail.',
       points: ['Beschreiben Sie: Wie war der Abend?', 'Begründen Sie: Was hat Ihnen am besten gefallen?', 'Machen Sie einen Vorschlag für einen gemeinsamen Besuch.'],
       words: 80,
-      model: 'Liebe Eva, schade, dass du am Donnerstag nicht dabei sein konntest! Das Museum war bis neun Uhr geöffnet, und wir haben zuerst eine kurze Führung gemacht. Danach sind wir allein durch die Ausstellung gegangen. Am besten hat mir die Musik im Foyer gefallen, denn so war die Stimmung ganz locker und gar nicht wie in einem normalen Museum. Nächsten Monat gibt es wieder so einen Abend. Wollen wir zusammen hingehen und danach etwas essen? Liebe Grüße, Dragana',
+      model: 'Liebe Eva,\n\nschade, dass du am Donnerstag nicht dabei sein konntest! Das Museum war bis neun Uhr geöffnet, und wir haben zuerst eine kurze Führung gemacht. Danach sind wir allein durch die Ausstellung gegangen. Am besten hat mir die Musik im Foyer gefallen, denn so war die Stimmung ganz locker und gar nicht wie in einem normalen Museum. Nächsten Monat gibt es wieder so einen Abend. Wollen wir zusammen hingehen und danach etwas essen?\n\nLiebe Grüße\nDragana',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Für Rollstuhlfahrer gibt es Plätze in der ersten Reihe. Bitte melden Sie sich 
       situation: 'Sie haben im Radio eine Sendung zum Thema „Kultur am Abend“ gehört. Im Online-Gästebuch der Sendung schreibt Monika: „Nach der Arbeit bin ich zu müde für Kultur. Abends will ich nur auf dem Sofa sitzen.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Monikas Meinung.', 'Nennen Sie Vorteile oder Nachteile von Kulturangeboten am Abend.', 'Geben Sie ein Beispiel aus Ihrem Leben.'],
       words: 80,
-      model: 'Liebe Monika, ich verstehe dich gut, nach einem langen Arbeitstag bin ich auch oft müde. Trotzdem finde ich Kultur am Abend wichtig. Wer tagsüber arbeitet, hat sonst kaum Gelegenheit, ins Museum oder Theater zu gehen. Außerdem gibt mir ein Konzert oft mehr Energie als ein Abend vor dem Fernseher. Letzte Woche war ich nach der Arbeit in einem kleinen Jazzkonzert. Danach war ich gar nicht mehr müde, sondern richtig gut gelaunt. Probier es doch einmal aus!',
+      model: 'Liebe Monika,\n\nich verstehe dich gut, nach einem langen Arbeitstag bin ich auch oft müde. Trotzdem finde ich Kultur am Abend wichtig. Wer tagsüber arbeitet, hat sonst kaum Gelegenheit, ins Museum oder Theater zu gehen. Außerdem gibt mir ein Konzert oft mehr Energie als ein Abend vor dem Fernseher. Letzte Woche war ich nach der Arbeit in einem kleinen Jazzkonzert. Danach war ich gar nicht mehr müde, sondern richtig gut gelaunt. Probier es doch einmal aus!',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Für Rollstuhlfahrer gibt es Plätze in der ersten Reihe. Bitte melden Sie sich 
       situation: 'Ihr Chef, Herr Wagner, hat das ganze Team zu einem Theaterbesuch am Freitag eingeladen. Sie können nicht kommen. Schreiben Sie Herrn Wagner eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund.'],
       words: 40,
-      model: 'Sehr geehrter Herr Wagner, vielen Dank für die Einladung zum Theaterbesuch. Leider kann ich am Freitag nicht mitkommen, weil meine Eltern an diesem Wochenende zu Besuch kommen. Ich wünsche allen einen schönen Abend. Mit freundlichen Grüßen',
+      model: 'Sehr geehrter Herr Wagner,\n\nvielen Dank für die Einladung zum Theaterbesuch. Leider kann ich am Freitag nicht mitkommen, weil meine Eltern an diesem Wochenende zu Besuch kommen. Ich wünsche allen einen schönen Abend.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

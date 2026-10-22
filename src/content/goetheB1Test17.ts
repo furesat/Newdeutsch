@@ -199,7 +199,7 @@ Zweimal im Jahr geben wir ein Konzert. Wer mitsingen möchte, sollte mindestens 
       situation: 'Sie haben ein neues Hobby angefangen. Ihre Freundin Julia wohnt in einer anderen Stadt und weiß noch nichts davon. Schreiben Sie Julia eine E-Mail.',
       points: ['Beschreiben Sie: Was für ein Hobby ist das?', 'Begründen Sie: Warum macht es Ihnen Spaß?', 'Fragen Sie Julia nach ihren Hobbys.'],
       words: 80,
-      model: 'Liebe Julia, stell dir vor, ich habe ein neues Hobby: Seit einem Monat spiele ich Theater! Eine Kollegin hat mich zu ihrer Theatergruppe mitgenommen. Wir proben jeden Dienstag und spielen im Herbst eine Komödie. Am Anfang war ich sehr nervös, aber die Gruppe ist total nett. Es macht mir Spaß, weil ich beim Spielen den Stress von der Arbeit vergesse. Außerdem lerne ich viele neue deutsche Wörter. Und du? Machst du noch Yoga, oder hast du etwas Neues angefangen? Liebe Grüße, Elena',
+      model: 'Liebe Julia,\n\nstell dir vor, ich habe ein neues Hobby: Seit einem Monat spiele ich Theater! Eine Kollegin hat mich zu ihrer Theatergruppe mitgenommen. Wir proben jeden Dienstag und spielen im Herbst eine Komödie. Am Anfang war ich sehr nervös, aber die Gruppe ist total nett. Es macht mir Spaß, weil ich beim Spielen den Stress von der Arbeit vergesse. Außerdem lerne ich viele neue deutsche Wörter. Und du? Machst du noch Yoga, oder hast du etwas Neues angefangen?\n\nLiebe Grüße\nElena',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Zweimal im Jahr geben wir ein Konzert. Wer mitsingen möchte, sollte mindestens 
       situation: 'In einem Online-Forum diskutieren Leute über das Thema „Hobbys für Erwachsene“. Sie lesen den Beitrag von Michael: „Mit 40 ist es zu spät, um ein Instrument zu lernen.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Michaels Meinung.', 'Nennen Sie Gründe für Ihre Meinung.', 'Geben Sie ein Beispiel.'],
       words: 80,
-      model: 'Hallo Michael, ich glaube nicht, dass es zu spät ist. Natürlich lernen Kinder schneller. Aber Erwachsene können oft besser planen und üben regelmäßiger. Außerdem muss man ja nicht Profi werden, Hauptsache, es macht Spaß. Mein Onkel hat mit 52 angefangen, Saxofon zu spielen. Heute spielt er in einer kleinen Band und ist sehr glücklich. Ich würde dir raten: Probier es einfach aus, zum Beispiel mit einer Probestunde in einer Musikschule.',
+      model: 'Hallo Michael,\n\nich glaube nicht, dass es zu spät ist. Natürlich lernen Kinder schneller. Aber Erwachsene können oft besser planen und üben regelmäßiger. Außerdem muss man ja nicht Profi werden, Hauptsache, es macht Spaß. Mein Onkel hat mit 52 angefangen, Saxofon zu spielen. Heute spielt er in einer kleinen Band und ist sehr glücklich. Ich würde dir raten: Probier es einfach aus, zum Beispiel mit einer Probestunde in einer Musikschule.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Zweimal im Jahr geben wir ein Konzert. Wer mitsingen möchte, sollte mindestens 
       situation: 'Sie haben sich für eine kostenlose Probestunde in der Musikschule angemeldet. Sie haben an diesem Tag einen wichtigen Termin bei der Arbeit. Schreiben Sie an Herrn Lohmann.',
       points: ['Sagen Sie die Probestunde höflich ab.', 'Bitten Sie um einen neuen Termin.'],
       words: 40,
-      model: 'Sehr geehrter Herr Lohmann, leider kann ich am Mittwoch nicht zur Probestunde für Gitarre kommen, weil ich einen wichtigen Termin bei der Arbeit habe. Wäre auch ein Termin in der nächsten Woche möglich? Mit freundlichen Grüßen',
+      model: 'Sehr geehrter Herr Lohmann,\n\nleider kann ich am Mittwoch nicht zur Probestunde für Gitarre kommen, weil ich einen wichtigen Termin bei der Arbeit habe. Wäre auch ein Termin in der nächsten Woche möglich?\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

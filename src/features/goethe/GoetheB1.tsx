@@ -35,6 +35,7 @@ import { A2Document } from './A2Documents';
 import { PlayButton } from './PlayButton';
 import { fill } from './copyA2';
 import { GOETHE_B1_COPY, type B1Copy } from './copyB1';
+import { dialogueTurns } from '@/lib/dialogueTurns';
 
 const clock = (ms: number) => {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -686,9 +687,9 @@ function Block({
           {reveal && (
             <p
               lang="de"
-              className="rounded-xl bg-surface-2 p-3 text-sm leading-relaxed"
+              className="whitespace-pre-line rounded-xl bg-surface-2 p-3 text-sm leading-relaxed"
             >
-              {b.audio}
+              {transcript(b.audio ?? '')}
             </p>
           )}
         </>
@@ -735,6 +736,12 @@ function Block({
     </Card>
   );
 }
+/** Dialogues: one line per speaker in the transcript. */
+function transcript(text: string) {
+  const turns = dialogueTurns(text);
+  return turns ? turns.map((t) => `${t.speaker}: ${t.text}`).join('\n') : text;
+}
+
 function Model({ c, text }: { c: B1Copy; text: string }) {
   const [open, setOpen] = useState(false);
   return (
@@ -749,7 +756,7 @@ function Model({ c, text }: { c: B1Copy; text: string }) {
       {open && (
         <p
           lang="de"
-          className="rounded-xl bg-surface-2 p-3 text-sm leading-relaxed"
+          className="whitespace-pre-line rounded-xl bg-surface-2 p-3 text-sm leading-relaxed"
         >
           {text}
         </p>

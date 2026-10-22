@@ -199,7 +199,7 @@ Bitte nehmen Sie Ihren Müll wieder mit. Glasflaschen sind auf dem ganzen Gelän
       situation: 'Sie haben am Wochenende bei einer Müllsammelaktion am Fluss mitgemacht. Ihr Kollege Stefan war nicht dabei. Schreiben Sie Stefan eine E-Mail.',
       points: ['Beschreiben Sie: Wie war die Aktion?', 'Begründen Sie: Was hat Sie überrascht?', 'Machen Sie einen Vorschlag für die nächste Aktion.'],
       words: 80,
-      model: 'Hallo Stefan, schade, dass du am Samstag nicht dabei warst! Wir waren fast dreißig Leute und haben drei Stunden lang am Fluss Müll gesammelt. Die Stadt hat uns Handschuhe und Säcke gegeben. Am meisten hat mich überrascht, wie viel Plastik zwischen den Steinen lag, obwohl der Weg so sauber aussieht. Am Ende hatten wir über zwanzig Säcke. Nächsten Monat gibt es wieder eine Aktion. Komm doch mit! Danach können wir zusammen ein Eis essen. Viele Grüße, Ali',
+      model: 'Hallo Stefan,\n\nschade, dass du am Samstag nicht dabei warst! Wir waren fast dreißig Leute und haben drei Stunden lang am Fluss Müll gesammelt. Die Stadt hat uns Handschuhe und Säcke gegeben. Am meisten hat mich überrascht, wie viel Plastik zwischen den Steinen lag, obwohl der Weg so sauber aussieht. Am Ende hatten wir über zwanzig Säcke. Nächsten Monat gibt es wieder eine Aktion. Komm doch mit! Danach können wir zusammen ein Eis essen.\n\nViele Grüße\nAli',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Bitte nehmen Sie Ihren Müll wieder mit. Glasflaschen sind auf dem ganzen Gelän
       situation: 'Sie haben im Radio eine Sendung zum Thema „Müll in der Natur“ gehört. Im Online-Gästebuch der Sendung schreibt Petra: „Es ist nicht meine Aufgabe, den Müll anderer Leute aufzuheben. Dafür bezahle ich Steuern.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Petras Meinung.', 'Nennen Sie Vorteile oder Nachteile von Sammelaktionen.', 'Geben Sie ein Beispiel aus Ihrer Erfahrung.'],
       words: 80,
-      model: 'Liebe Petra, ich verstehe dich ein bisschen. Eigentlich sollten die Leute ihren Müll gar nicht erst wegwerfen. Trotzdem finde ich es gut, wenn Bürger selbst etwas tun. Die Stadt kann nicht überall gleichzeitig sein. Außerdem lernt man bei solchen Aktionen nette Leute kennen, und Kinder sehen, warum Müll in der Natur schlimm ist. Ich habe letztes Jahr mit meiner Tochter im Park gesammelt. Seitdem wirft sie nie wieder etwas auf den Boden. Das ist für mich ein wichtiger Erfolg.',
+      model: 'Liebe Petra,\n\nich verstehe dich ein bisschen. Eigentlich sollten die Leute ihren Müll gar nicht erst wegwerfen. Trotzdem finde ich es gut, wenn Bürger selbst etwas tun. Die Stadt kann nicht überall gleichzeitig sein. Außerdem lernt man bei solchen Aktionen nette Leute kennen, und Kinder sehen, warum Müll in der Natur schlimm ist. Ich habe letztes Jahr mit meiner Tochter im Park gesammelt. Seitdem wirft sie nie wieder etwas auf den Boden. Das ist für mich ein wichtiger Erfolg.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Bitte nehmen Sie Ihren Müll wieder mit. Glasflaschen sind auf dem ganzen Gelän
       situation: 'Der Organisator der Umweltgruppe, Herr Seidl, hat Sie zu einem Planungstreffen am Mittwochabend eingeladen. Sie können nicht kommen. Schreiben Sie Herrn Seidl eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund.'],
       words: 40,
-      model: 'Sehr geehrter Herr Seidl, vielen Dank für die Einladung zum Planungstreffen. Leider kann ich am Mittwochabend nicht kommen, weil ich an diesem Tag einen Elternabend in der Schule meines Sohnes habe. Bitte entschuldigen Sie. Mit freundlichen Grüßen',
+      model: 'Sehr geehrter Herr Seidl,\n\nvielen Dank für die Einladung zum Planungstreffen. Leider kann ich am Mittwochabend nicht kommen, weil ich an diesem Tag einen Elternabend in der Schule meines Sohnes habe. Bitte entschuldigen Sie.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

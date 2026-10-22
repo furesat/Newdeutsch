@@ -199,7 +199,7 @@ Melden Sie sich nach der Nutzung bitte von allen Konten ab. Speichern Sie keine 
       situation: 'Sie haben am Wochenende Ihrer Großmutter gezeigt, wie man mit dem Handy Videoanrufe macht. Ihr Freund Tim möchte wissen, wie es war. Schreiben Sie Tim eine E-Mail.',
       points: ['Beschreiben Sie: Was haben Sie gemacht?', 'Begründen Sie: Was war schwierig und warum?', 'Machen Sie Tim einen Vorschlag.'],
       words: 80,
-      model: 'Hallo Tim, am Samstag war ich bei meiner Oma und habe ihr gezeigt, wie Videoanrufe funktionieren. Zuerst haben wir ein Programm installiert, dann haben wir meine Tante in Köln angerufen. Schwierig war, dass meine Oma die kleinen Zeichen auf dem Bildschirm kaum sehen konnte. Wir haben die Schrift größer gemacht, und dann ging es besser. Am Ende hat sie sich sehr gefreut. Deine Großeltern wohnen doch auch weit weg. Willst du es mit ihnen nicht auch ausprobieren? Viele Grüße, Mustafa',
+      model: 'Hallo Tim,\n\nam Samstag war ich bei meiner Oma und habe ihr gezeigt, wie Videoanrufe funktionieren. Zuerst haben wir ein Programm installiert, dann haben wir meine Tante in Köln angerufen. Schwierig war, dass meine Oma die kleinen Zeichen auf dem Bildschirm kaum sehen konnte. Wir haben die Schrift größer gemacht, und dann ging es besser. Am Ende hat sie sich sehr gefreut. Deine Großeltern wohnen doch auch weit weg. Willst du es mit ihnen nicht auch ausprobieren?\n\nViele Grüße\nMustafa',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Melden Sie sich nach der Nutzung bitte von allen Konten ab. Speichern Sie keine 
       situation: 'Sie haben im Radio eine Sendung zum Thema „Ältere Menschen und das Internet“ gehört. Im Online-Gästebuch der Sendung schreibt Gerhard: „Wer heute kein Internet benutzt, ist selbst schuld. Jeder kann das lernen.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Gerhards Meinung.', 'Nennen Sie Gründe, warum manche Menschen kein Internet nutzen.', 'Geben Sie ein Beispiel aus Ihrem Umfeld.'],
       words: 80,
-      model: 'Hallo Gerhard, ich finde deine Meinung zu hart. Natürlich kann man auch im Alter noch viel lernen. Aber nicht jeder hat jemanden, der ihm hilft, und manche können schlecht sehen oder ihre Finger nicht gut bewegen. Außerdem kostet ein gutes Handy viel Geld. Mein Nachbar ist 85 und hat Angst, im Internet betrogen zu werden. Ich finde, man sollte solchen Menschen helfen, statt ihnen die Schuld zu geben. Und Ämter müssen auch ohne Internet erreichbar bleiben.',
+      model: 'Hallo Gerhard,\n\nich finde deine Meinung zu hart. Natürlich kann man auch im Alter noch viel lernen. Aber nicht jeder hat jemanden, der ihm hilft, und manche können schlecht sehen oder ihre Finger nicht gut bewegen. Außerdem kostet ein gutes Handy viel Geld. Mein Nachbar ist 85 und hat Angst, im Internet betrogen zu werden. Ich finde, man sollte solchen Menschen helfen, statt ihnen die Schuld zu geben. Und Ämter müssen auch ohne Internet erreichbar bleiben.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Melden Sie sich nach der Nutzung bitte von allen Konten ab. Speichern Sie keine 
       situation: 'Die Leiterin des Seniorentreffs, Frau Krüger, hat Sie gebeten, am Freitag einen Handykurs zu leiten. Sie können nicht. Schreiben Sie Frau Krüger eine E-Mail.',
       points: ['Entschuldigen Sie sich höflich.', 'Nennen Sie den Grund und schlagen Sie eine andere Person vor.'],
       words: 40,
-      model: 'Sehr geehrte Frau Krüger, vielen Dank für Ihre Anfrage. Leider kann ich am Freitag nicht, weil ich an diesem Tag eine Prüfung habe. Meine Kollegin Frau Yıldız würde den Kurs aber gern übernehmen. Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Krüger,\n\nvielen Dank für Ihre Anfrage. Leider kann ich am Freitag nicht, weil ich an diesem Tag eine Prüfung habe. Meine Kollegin Frau Yıldız würde den Kurs aber gern übernehmen.\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {

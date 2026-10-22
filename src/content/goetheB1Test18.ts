@@ -199,7 +199,7 @@ Wenn Sie krank sind, rufen Sie bitte vor Dienstbeginn an der Rezeption an, nicht
       situation: 'Sie haben eine neue Arbeitsstelle mit Schichtdienst. Ihre Freundin Nina möchte wissen, wie es Ihnen geht. Schreiben Sie Nina eine E-Mail.',
       points: ['Beschreiben Sie: Wie sind Ihre Arbeitszeiten?', 'Begründen Sie: Was gefällt Ihnen daran und was nicht?', 'Machen Sie einen Vorschlag für ein Treffen.'],
       words: 80,
-      model: 'Liebe Nina, danke für deine Nachricht! Seit vier Wochen arbeite ich jetzt im Hotel an der Rezeption. Ich habe Frühdienst von sechs bis zwei oder Spätdienst von zwei bis zehn, und zwei Wochenenden im Monat muss ich arbeiten. Am Frühdienst gefällt mir, dass ich nachmittags frei habe. Der Spätdienst ist anstrengend, weil ich erst spät nach Hause komme. Nächste Woche habe ich am Dienstag frei. Wollen wir zusammen frühstücken gehen? Viele Grüße, Olga',
+      model: 'Liebe Nina,\n\ndanke für deine Nachricht! Seit vier Wochen arbeite ich jetzt im Hotel an der Rezeption. Ich habe Frühdienst von sechs bis zwei oder Spätdienst von zwei bis zehn, und zwei Wochenenden im Monat muss ich arbeiten. Am Frühdienst gefällt mir, dass ich nachmittags frei habe. Der Spätdienst ist anstrengend, weil ich erst spät nach Hause komme. Nächste Woche habe ich am Dienstag frei. Wollen wir zusammen frühstücken gehen?\n\nViele Grüße\nOlga',
     },
     {
       part: 2,
@@ -207,7 +207,7 @@ Wenn Sie krank sind, rufen Sie bitte vor Dienstbeginn an der Rezeption an, nicht
       situation: 'In einem Online-Forum diskutieren Leute über Arbeit am Wochenende. Sie lesen den Beitrag von Patrick: „Wer am Wochenende arbeitet, sollte doppelt so viel Geld bekommen.“ Schreiben Sie Ihre Meinung.',
       points: ['Reagieren Sie auf Patricks Meinung.', 'Nennen Sie Vor- und Nachteile von Arbeit am Wochenende.', 'Machen Sie einen anderen Vorschlag.'],
       words: 80,
-      model: 'Hallo Patrick, ich finde auch, dass Arbeit am Wochenende besser bezahlt werden sollte. Doppelt so viel Geld ist für kleine Firmen aber wahrscheinlich zu teuer. Ein Vorteil der Wochenendarbeit ist, dass man unter der Woche frei hat und Termine leichter erledigen kann. Ein Nachteil ist, dass man weniger Zeit mit Familie und Freunden verbringt. Ich schlage vor, dass man für jedes Wochenende einen zusätzlichen freien Tag bekommt. Das wäre fair.',
+      model: 'Hallo Patrick,\n\nich finde auch, dass Arbeit am Wochenende besser bezahlt werden sollte. Doppelt so viel Geld ist für kleine Firmen aber wahrscheinlich zu teuer. Ein Vorteil der Wochenendarbeit ist, dass man unter der Woche frei hat und Termine leichter erledigen kann. Ein Nachteil ist, dass man weniger Zeit mit Familie und Freunden verbringt. Ich schlage vor, dass man für jedes Wochenende einen zusätzlichen freien Tag bekommt. Das wäre fair.',
     },
     {
       part: 3,
@@ -215,7 +215,7 @@ Wenn Sie krank sind, rufen Sie bitte vor Dienstbeginn an der Rezeption an, nicht
       situation: 'Ihre Chefin, Frau Hansen, hat den Dienstplan für den nächsten Monat veröffentlicht. Sie sollen an einem Tag arbeiten, an dem Sie einen wichtigen Termin haben. Schreiben Sie Frau Hansen eine E-Mail.',
       points: ['Erklären Sie das Problem.', 'Schlagen Sie eine Lösung vor.'],
       words: 40,
-      model: 'Sehr geehrte Frau Hansen, im neuen Dienstplan bin ich für den 14. Mai eingetragen. An diesem Tag habe ich aber einen Termin bei der Ausländerbehörde, den ich nicht verschieben kann. Mein Kollege Tim könnte mit mir tauschen. Wäre das möglich? Mit freundlichen Grüßen',
+      model: 'Sehr geehrte Frau Hansen,\n\nim neuen Dienstplan bin ich für den 14. Mai eingetragen. An diesem Tag habe ich aber einen Termin bei der Ausländerbehörde, den ich nicht verschieben kann. Mein Kollege Tim könnte mit mir tauschen. Wäre das möglich?\n\nMit freundlichen Grüßen',
     },
   ],
   speaking: {
