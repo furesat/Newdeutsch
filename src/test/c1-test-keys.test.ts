@@ -14,14 +14,7 @@ function testSection(n: number): string {
 }
 
 describe('C1 module test answer keys', () => {
-  it('module 2 item 1b asks for the method, so weil is not also correct', () => {
-    const s = testSection(2)
-    expect(s).toMatch(/b\) Sie verbessert ihr Deutsch, ___ sie täglich Podcasts hört\. \(nasıl\?/)
-  })
-
-  it('module 2 item 8 accepts both orders that keep B first', () => {
-    expect(testSection(2)).toMatch(/8\) B → A → C .*B → C → A/)
-  })
+  // Module 2's classic 100-point test became the active chapter test (c1-2-test-*), checked in c1-activities.test.tsx.
 
   it('module 8 item 6 keeps every adjective of the original sentence', () => {
     const key = testSection(8).split('\n').find(l => l.startsWith('6) '))
