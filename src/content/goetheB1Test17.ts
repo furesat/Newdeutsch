@@ -81,7 +81,7 @@ aus einer westfälischen Zeitung`,
     ],
     situations: [
       { q: 'Herr Schäfer singt gern in einer Gruppe und mag besonders Lieder aus Amerika.', a: 0, why: 'a) Gospelchor.' },
-      { q: 'Sabine möchte am Wochenende abends mit Freunden lustig singen, ohne zu üben.', a: 6, why: 'g) Karaoke am Freitagabend.' },
+      { q: 'Sabine möchte mit Freunden in einer Bar zum Spaß singen, ohne vorher zu üben.', a: 6, why: 'g) Karaoke am Freitagabend.' },
       { q: 'Frau Kaya hält oft Vorträge und möchte, dass ihre Stimme kräftiger klingt.', a: 7, why: 'h) Stimmbildung, auch für die Sprechstimme.' },
       { q: 'Herr Lindner und seine Frau möchten zusammen tanzen lernen.', a: 1, why: 'b) Tanzschule.' },
       { q: 'Anna möchte gern auf einer Bühne stehen und eine Rolle spielen.', a: 3, why: 'd) Theatergruppe.' },
