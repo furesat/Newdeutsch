@@ -1,6 +1,16 @@
 # Supabase hardening (audit P0-02)
 
-Status: **code fixed, live database not changed**. Live changes need the owner. Never let an agent run these against production.
+Status: **applied to the live project on 2026-10-22** (owner approval in chat; project `lgdwdovhjdjloswrydvv`, the only project of the account, the one in `VITE_SUPABASE_URL`). Further live changes still need the owner.
+
+## Live state (2026-10-22)
+
+- **Backup first:** `backup.device_state_20261022` (0 rows) and `backup.device_profile_state_20261022` (281 rows). The `backup` schema is not exposed to the Data API; anon/authenticated have no rights on it.
+- **0004 (lock):** anon/authenticated grants on `device_state` / `device_profile_state` revoked; `has_table_privilege('anon', …)` = false. The six old `using (true)` policies are still listed (dropping them timed out through the MCP); without grants they give no access. Drop them in the SQL editor when convenient.
+- Before the lock `device_profile_state` was still written (94 rows in 3 days, last minutes before): signed-out sessions or old app builds. Those pushes now fail and the data stays on the device; account sync (`user_profile_state`) is unchanged.
+- **0005 (AI quota):** `ai_usage`, `ai_usage_total` (RLS, no client rights) and `take_ai_quota` (execute: authenticated only) created.
+- **0003 (academy):** tables + policies created; the owner account is the only row in `academy_members`.
+- **Advisors after the change:** `take_ai_quota` is SECURITY DEFINER callable by signed-in users (intended; a signed-in user could call it directly and use up the shared daily total — low risk, the per-user limit is passed by the server only); "leaked password protection" is off (Auth setting, owner in the dashboard); `ai_usage*` have RLS without policies (intended: no client access).
+
 
 ## What the code does now
 
