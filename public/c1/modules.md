@@ -3509,6 +3509,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Metni ve konuşmayı bağlaçlarla mantıklı, akıcı ve C1 düzeyinde kurmak.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Metni yapı kurucu ifadelerle (Im Folgenden, Darüber hinaus, Im Gegensatz dazu, Abschließend) taşımak; neden, sonuç, amaç ve koşulu doğru bağlaç ve fiil sırasıyla ilişkilendirmek; zıtlık, sınırlama ve vurguyu (zwar … aber, allerdings, hingegen, dennoch, insbesondere) olgun biçimde kullanmak.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 8.1 — Yapı Kurucu Redemittel
@@ -3538,21 +3544,42 @@ C1 metin okurun elinden tutar. Bağlaçlar sadece süs değil, düşünce yönle
 > – Dann „Im Gegensatz dazu …“. Aber Achtung: Nach diesen Ausdrücken steht das Verb direkt dahinter. = O zaman “Buna karşılık …”. Ama dikkat: Bu ifadelerden sonra fiil hemen arkasından gelir.
 
 📖 **OKUMA METNİ**
-*Önce bağlaçsız, sonra bağlaçlı aynı paragraf:*
+Bağlaçsız ve bağlaçlı versiyonu karşılaştır; her yapı kurucu ifadenin işlevini (giriş, ekleme, karşıtlık, sonuç) bul.
+```c1-activity
+{
+  "id": "c1-8-1-reading",
+  "kind": "choice",
+  "title": "8.1 · Yapı kurucu ifadeler",
+  "prompt": "İkinci versiyon için hangisi doğru?",
+  "stimulusDe": "(ohne Signale) Viele Städte führen Leihfahrräder ein. Sie sind günstig. Die Wartung ist teuer. Manche Städte haben die Systeme wieder abgeschafft.\n\n(mit Signalen) Im Folgenden geht es um Leihfahrräder, die viele Städte inzwischen anbieten. Für Nutzerinnen und Nutzer sind sie vor allem günstig. Darüber hinaus entlasten sie den öffentlichen Verkehr zu Stoßzeiten. Im Gegensatz dazu stehen die hohen Wartungskosten, die einige Städte dazu bewogen haben, ihre Systeme wieder abzuschaffen. Abschließend lässt sich festhalten, dass Leihfahrräder nur mit solider Finanzierung langfristig funktionieren.",
+  "options": [
+    "„Im Gegensatz dazu“ verbindet zwei Vorteile für Nutzerinnen und Nutzer.",
+    "„Darüber hinaus“ fügt einen weiteren Vorteil hinzu, „Im Gegensatz dazu“ stellt die Wartungskosten den Vorteilen gegenüber.",
+    "„Abschließend“ leitet ein neues Argument gegen Leihfahrräder ein."
+  ],
+  "correct": 1,
+  "explanation": "*Darüber hinaus* ekleme yapıyor (toplu taşımayı rahatlatma); *Im Gegensatz dazu* avantajları maliyetle karşılaştırıyor; *Abschließend* sonucu topluyor, yeni argüman getirmiyor.",
+  "listen": false
+}
+```
 
-> *(ohne Signale) Viele Städte führen Leihfahrräder ein. Sie sind günstig. Die Wartung ist teuer. Manche Städte haben die Systeme wieder abgeschafft.*
->
-> *(mit Signalen) Im Folgenden geht es um Leihfahrräder, die viele Städte inzwischen anbieten. Für Nutzerinnen und Nutzer sind sie vor allem günstig. Darüber hinaus entlasten sie den öffentlichen Verkehr zu Stoßzeiten. Im Gegensatz dazu stehen die hohen Wartungskosten, die einige Städte dazu bewogen haben, ihre Systeme wieder abzuschaffen. Abschließend lässt sich festhalten, dass Leihfahrräder nur mit solider Finanzierung langfristig funktionieren.*
-
-**Sorular:**
-1. İkinci versiyonda kaç tane yapı kurucu ifade var? Hangileri? → ______
-2. *Im Gegensatz dazu* hangi iki fikri karşılaştırıyor? → ______
-3. Hangi cümle tamamen yeni bir bilgi ekliyor? → ______
-
-**Cevap:**
-1) Dört: *Im Folgenden, Darüber hinaus, Im Gegensatz dazu, Abschließend*.
-2) Kullanıcı için avantajlar ↔ şehirler için yüksek bakım maliyeti.
-3) *Darüber hinaus entlasten sie den öffentlichen Verkehr zu Stoßzeiten.*
+```c1-activity
+{
+  "id": "c1-8-1-listening",
+  "kind": "choice",
+  "title": "8.1 · Dinle: bir sunumun akışı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının sonucu hangisi?",
+  "options": [
+    "Coworking-Räume sollten in kleinen Orten gar nicht gefördert werden.",
+    "Ein Coworking-Raum lohnt sich in kleinen Orten vor allem, wenn er mit anderen Angeboten kombiniert wird.",
+    "Coworking-Räume sind überall günstiger als ein Büro in der Stadt."
+  ],
+  "correct": 1,
+  "explanation": "Yapı: *Im Folgenden* (konu) → *Darüber hinaus* (ek avantaj) → *Im Gegensatz dazu* (az kullanıcı) → *Abschließend* (başka hizmetlerle birleştirme önerisi).",
+  "listen": true,
+  "stimulusDe": "Im Folgenden geht es um Coworking-Räume in kleineren Gemeinden. Für Menschen, die im Homeoffice arbeiten, bieten sie vor allem einen ruhigen Arbeitsplatz außerhalb der eigenen Wohnung. Darüber hinaus fallen lange Fahrten in die Stadt weg. Im Gegensatz dazu steht das Problem, dass es in kleinen Orten oft zu wenige Nutzerinnen und Nutzer gibt, um die Kosten zu decken. Abschließend lässt sich festhalten, dass solche Räume vor allem dann funktionieren, wenn sie mit anderen Angeboten kombiniert werden, etwa mit einer Bibliothek oder einem Café."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Fiil sırasını düzelt: *Darüber hinaus die Finanzierung spielt eine Rolle.*
@@ -3574,13 +3601,63 @@ C1 metin okurun elinden tutar. Bağlaçlar sadece süs değil, düşünce yönle
 7) *Es ist billig und schnell. Darüber hinaus ist es bequem.* (veya *zudem*, *ferner*)
 8) *Damit komme ich zum nächsten Punkt.* / *Ein weiterer Aspekt ist …*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: “Leihfahrräder in meiner Stadt – sinnvoll oder nicht?” *Im Folgenden – Darüber hinaus – Im Gegensatz dazu – Abschließend* sırasıyla dört işareti duyulur şekilde kullan.
+```c1-activity
+{
+  "id": "c1-8-1-writing",
+  "kind": "output",
+  "title": "8.1 · Paragraf kur",
+  "prompt": "“Sollten Museen einmal pro Monat gratis sein?” konusunda 70–100 Almanca kelimelik bir paragraf yaz. *Im Folgenden – Darüber hinaus – Im Gegensatz dazu – Abschließend* ifadelerini bu sırayla kullan; her birinden sonra çekimli fiil ikinci pozisyonda olsun. Rakam uydurma.",
+  "modelDe": "Im Folgenden geht es um die Frage, ob Museen einmal pro Monat freien Eintritt anbieten sollten. Ein solcher Tag ermöglicht vor allem Familien und Menschen mit wenig Geld einen Museumsbesuch. Darüber hinaus kommen dadurch Besucherinnen und Besucher, die sonst nie ein Museum betreten würden. Im Gegensatz dazu stehen die Einnahmeverluste, die gerade kleine Häuser schwer ausgleichen können. Abschließend lässt sich festhalten, dass ein Gratistag sinnvoll ist, wenn öffentliche Stellen die fehlenden Einnahmen zumindest teilweise übernehmen.",
+  "rubric": [
+    "Dört ifadeyi sırayla kullandım.",
+    "Fiil ikinci pozisyonda.",
+    "Karşıtlık gerçekten karşıt bir fikir.",
+    "Sonuç yeni argüman getirmiyor."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-8-1-speaking",
+  "kind": "output",
+  "title": "8.1 · Konuş: dört işaret",
+  "prompt": "60 saniye konuş: “Leihfahrräder in meiner Stadt – sinnvoll oder nicht?” *Im Folgenden – Darüber hinaus – Im Gegensatz dazu – Abschließend* duyulur olsun. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Im Folgenden geht es um Leihfahrräder in meiner Stadt. Für viele Menschen sind sie eine praktische Lösung für kurze Wege, zum Beispiel vom Bahnhof zur Arbeit. Darüber hinaus müssen sie sich nicht um Reparaturen kümmern. Im Gegensatz dazu stehen die Räder oft ungeordnet auf Gehwegen und behindern Fußgänger. Abschließend lässt sich festhalten, dass Leihfahrräder sinnvoll sind, wenn es feste Abstellplätze gibt.",
+  "rubric": [
+    "Dört işareti duyulur kullandım.",
+    "Fiil sırası doğru.",
+    "Bir örnek verdim.",
+    "Net bir sonuçla bitirdim."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [bundan sonra] → *im Folgenden* · [bunun ötesinde] → *darüber hinaus* · [buna karşılık] → *im Gegensatz dazu*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki üniversite ve resmî metinlerde *zudem, ferner, darüber hinaus* gibi bağlaçlar sık görülür; gündelik konuşmada ise *außerdem* ve *und dann* daha doğaldır. Sınav metninde aynı bağlacı üst üste kullanmamak önemlidir.
 
-🎯 **MİNİ GÖREV:** “Sollten Museen einmal pro Monat gratis sein?” konusunda 6 cümlelik bir paragraf yaz; en az dört farklı yapı kurucu ifade kullan ve altını çiz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-8-1-transfer",
+  "kind": "output",
+  "title": "8.1 · Ekip e-postasını yapılandır",
+  "prompt": "Bu dağınık notları ekibe gönderilecek 60–90 Almanca kelimelik düzenli bir e-postaya çevir (du/ihr): *neue Kaffeemaschine im Pausenraum – schneller – auch Tee möglich – aber teuer – Reinigung jeden Tag nötig – Vorschlag: Liste für Reinigung.* En az dört yapı kurucu ifade kullan.",
+  "modelDe": "Hallo zusammen,\n\nim Folgenden möchte ich kurz die neue Kaffeemaschine im Pausenraum vorstellen. Sie ist vor allem deutlich schneller als die alte. Darüber hinaus kann man damit auch Tee zubereiten. Im Gegensatz dazu stehen die höheren Kosten und der Aufwand, denn die Maschine muss jeden Tag gereinigt werden. Abschließend schlage ich vor, eine Liste aufzuhängen, in die sich jede und jeder für einen Reinigungstag einträgt.\n\nLiebe Grüße",
+  "rubric": [
+    "Notları mantıklı bir sıraya koydum.",
+    "En az dört yapı kurucu ifade var.",
+    "Ekip içi du/ihr üslubu tutarlı.",
+    "Somut bir öneriyle bitirdim."
+  ],
+  "minWords": 60
+}
+```
 
 ---
 ## 📗 Lektion 8.2 — Sebep, Sonuç, Amaç ve Koşul
@@ -3610,19 +3687,42 @@ Bağlaç sistemi C1’de neden-sonuç zincirini görünür yapar: *Aufgrund ... 
 > – Vorausgesetzt, dass genug gebaut wird, ja. = Yeterince inşa edilmesi şartıyla, evet.
 
 📖 **OKUMA METNİ**
-*Bir neden-sonuç zinciri:*
+Neden-sonuç zincirini çıkar: neden, sonuç, amaç ve koşulu ayrı ayrı bul.
+```c1-activity
+{
+  "id": "c1-8-2-reading",
+  "kind": "choice",
+  "title": "8.2 · Neden-sonuç zinciri",
+  "prompt": "Metindeki ilişkiler için hangisi doğru?",
+  "stimulusDe": "Aufgrund der steigenden Energiepreise haben viele Haushalte im vergangenen Winter weniger geheizt. Infolgedessen ist der Gasverbrauch deutlich zurückgegangen. Damit diese Entwicklung nicht auf Kosten der Gesundheit geht, fordern Fachleute gezielte Unterstützung für einkommensschwache Haushalte. Vorausgesetzt, dass diese Hilfe schnell ankommt, könnte der Staat Energie sparen und zugleich soziale Härten abfedern.",
+  "options": [
+    "„Infolgedessen“ nennt das Ziel der Fachleute.",
+    "„Aufgrund“ nennt die Ursache, „infolgedessen“ die Folge, „damit“ das Ziel und „vorausgesetzt, dass“ die Bedingung.",
+    "„Vorausgesetzt, dass“ beschreibt die Ursache der hohen Energiepreise."
+  ],
+  "correct": 1,
+  "explanation": "Neden: *aufgrund der steigenden Energiepreise*; sonuç: *infolgedessen* tüketim düştü; amaç: *damit* sağlık zarar görmesin; koşul: *vorausgesetzt, dass* yardım hızlı ulaşırsa.",
+  "listen": false
+}
+```
 
-> *Aufgrund der steigenden Energiepreise haben viele Haushalte im vergangenen Winter weniger geheizt. Infolgedessen ist der Gasverbrauch deutlich zurückgegangen. Damit diese Entwicklung nicht auf Kosten der Gesundheit geht, fordern Fachleute gezielte Unterstützung für einkommensschwache Haushalte. Vorausgesetzt, dass diese Hilfe schnell ankommt, könnte der Staat Energie sparen und zugleich soziale Härten abfedern.*
-
-**Sorular:**
-1. Neden (Ursache) hangisi, sonuç (Folge) hangisi? → ______
-2. *damit* cümlesi neyi ifade ediyor? → ______
-3. Son cümledeki koşul nedir? → ______
-
-**Cevap:**
-1) Neden: artan enerji fiyatları. Sonuç: daha az ısınma → gaz tüketiminin düşmesi.
-2) Amacı: gelişmenin sağlık pahasına olmaması.
-3) Yardımın hızlı ulaşması.
+```c1-activity
+{
+  "id": "c1-8-2-listening",
+  "kind": "choice",
+  "title": "8.2 · Dinle: gecikme zinciri",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacıya göre yeni sistem hangi koşulla işe yarar?",
+  "options": [
+    "Wenn alle Fahrgäste ein eigenes Auto haben.",
+    "Wenn die Informationen auch auf dem Bahnsteig angezeigt werden und nicht nur in der App.",
+    "Wenn die Züge in Zukunft gar nicht mehr verspätet sind."
+  ],
+  "correct": 1,
+  "explanation": "Zincir: *aufgrund* (inşaat) → *infolgedessen* (kaçan aktarmalar) → *damit* (bilgilendirme amacı) → *vorausgesetzt, dass* bilgiler perondaki ekranlarda da gösterilir.",
+  "listen": true,
+  "stimulusDe": "Aufgrund der Bauarbeiten auf der Weststrecke kommt es derzeit zu häufigen Verspätungen. Infolgedessen verpassen viele Pendlerinnen und Pendler ihren Anschlussbus. Damit sie rechtzeitig umplanen können, will der Verkehrsverbund künftig in Echtzeit über Verspätungen informieren. Vorausgesetzt, dass diese Informationen nicht nur in der App, sondern auch auf den Anzeigen am Bahnsteig erscheinen, könnte das System vielen Fahrgästen helfen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. *weil* yerine *aufgrund + Genitiv* kullan: *Weil das Wetter schlecht war, fiel das Konzert aus.*
@@ -3644,13 +3744,63 @@ Bağlaç sistemi C1’de neden-sonuç zincirini görünür yapar: *Aufgrund ... 
 7) Özne aynıysa *um … zu* daha doğaldır: *Ich spare Geld, um ein Auto zu kaufen.* (*damit* de dilbilgisel olarak mümkün ama hantal.)
 8) Örnek: *Aufgrund des Personalmangels … Infolgedessen … Damit … Vorausgesetzt, dass …*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir sorunu zincir hâlinde anlat (örnek: toplu taşımada gecikmeler): *Aufgrund … – Infolgedessen … – Damit … – Vorausgesetzt, dass …*
+```c1-activity
+{
+  "id": "c1-8-2-writing",
+  "kind": "output",
+  "title": "8.2 · Neden, sonuç, amaç, koşul",
+  "prompt": "“Warum ziehen viele junge Menschen in die Stadt?” sorusuna 70–100 Almanca kelimelik bir paragrafla cevap ver. *aufgrund + Genitiv*, *infolgedessen*, *damit* ve *vorausgesetzt, dass* en az birer kez olsun; fiil sırasına dikkat et. İstatistik uydurma.",
+  "modelDe": "Aufgrund der besseren Ausbildungs- und Arbeitsmöglichkeiten ziehen viele junge Menschen in die Stadt. Infolgedessen fehlen in manchen ländlichen Gemeinden Fachkräfte, und Vereine finden kaum noch Nachwuchs. Damit junge Menschen in ihrer Region bleiben, versuchen einige Gemeinden, mit günstigen Wohnungen und schnellem Internet attraktiver zu werden. Vorausgesetzt, dass es außerdem gute Verbindungen mit öffentlichen Verkehrsmitteln gibt, könnten auch Arbeitsplätze in der Stadt vom Land aus erreichbar sein. So müsste nicht jede berufliche Entscheidung auch einen Umzug bedeuten.",
+  "rubric": [
+    "Dört ilişkiyi açıkça kurdum.",
+    "*aufgrund* + Genitiv doğru.",
+    "*damit* ve *vorausgesetzt, dass* ile fiil sonda.",
+    "Rakam uydurmadım."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-8-2-speaking",
+  "kind": "output",
+  "title": "8.2 · Konuş: zincir",
+  "prompt": "60 saniyede bir iş sorununu zincir hâlinde anlat (örnek: resepsiyonda uzun bekleme süreleri): *Aufgrund … – Infolgedessen … – Damit … – Vorausgesetzt, dass …* Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Aufgrund mehrerer Krankenstände ist die Rezeption am Nachmittag oft nur mit einer Person besetzt. Infolgedessen müssen Gäste beim Check-in teilweise lange warten und sind schon bei der Ankunft unzufrieden. Damit sich das ändert, schlagen wir vor, dass eine Kollegin aus dem Reservierungsbüro zwischen drei und fünf Uhr aushilft. Vorausgesetzt, dass sie vorher kurz eingeschult wird, könnte das die Wartezeit deutlich verkürzen.",
+  "rubric": [
+    "Dört ilişkiyi sırayla kurdum.",
+    "Fiil sırası doğru.",
+    "Önerim somut.",
+    "Ton nesnel."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [nedeniyle] → *aufgrund + Gen.* · [bunun sonucunda] → *infolgedessen* · [şartıyla] → *vorausgesetzt, dass*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da *leistbar* (uygun fiyatlı, karşılanabilir) kelimesi konut tartışmalarında çok yaygındır; Almanya'da daha çok *bezahlbar* denir. Viyana belediye konutları (*Gemeindebau*) da bu tartışmaların klasik örneğidir.
 
-🎯 **MİNİ GÖREV:** “Warum ziehen viele junge Menschen in die Stadt?” sorusuna 120 kelimelik bir paragrafla cevap ver; dört bağlaç türünü (neden, sonuç, amaç, koşul) en az birer kez kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-8-2-transfer",
+  "kind": "output",
+  "title": "8.2 · Yöneticiye kısa gerekçe",
+  "prompt": "Yöneticine (Sie) yeni bir çalışma planı önerisi için 60–90 Almanca kelimelik bir gerekçe yaz: neden (örnek: kahvaltıda yoğunluk), sonuç, amaç ve koşul. *Aufgrund, infolgedessen, damit, vorausgesetzt, dass* kullan; rakam uydurma.",
+  "modelDe": "Sehr geehrter Herr Wallner,\n\naufgrund der hohen Auslastung am Wochenende ist das Frühstücksteam zwischen acht und zehn Uhr stark überlastet. Infolgedessen werden Tische langsamer abgeräumt, und einige Gäste haben sich bereits beschwert. Damit wir den Service verbessern können, schlage ich vor, an Samstagen und Sonntagen eine zusätzliche Halbtagskraft einzuplanen. Vorausgesetzt, dass das Budget es zulässt, könnten wir diese Lösung zunächst einen Monat lang testen.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Neden ve sonuç net.",
+    "Amaç ve koşul doğru bağlaçla.",
+    "Resmî Sie üslubu.",
+    "Rakam uydurmadım."
+  ],
+  "minWords": 60
+}
+```
 
 ---
 ## 📗 Lektion 8.3 — Zıtlık, Sınırlama ve Vurgu
@@ -3680,19 +3830,42 @@ Zıtlık bağlaçları metne derinlik verir. *aber* yerine bağlama göre *jedoc
 > – „Insbesondere“. Aber nicht in jedem Satz, sonst verliert es seine Wirkung. = “Insbesondere”. Ama her cümlede değil, yoksa etkisini kaybeder.
 
 📖 **OKUMA METNİ**
-*Bir görüş yazısından (Kommentar) alıntı:*
+Görüş yazısında yazarın karşı görüşü nasıl kabul ettiğini ve yine de pozisyonunu nasıl koruduğunu bul.
+```c1-activity
+{
+  "id": "c1-8-3-reading",
+  "kind": "choice",
+  "title": "8.3 · Zıtlık ve vurgu",
+  "prompt": "Yazarın pozisyonu için hangisi doğru?",
+  "stimulusDe": "Die Einführung einer Citymaut ist zweifellos unpopulär. Dennoch spricht vieles dafür. Insbesondere in Innenstädten, die unter Lärm und Abgasen leiden, könnte sie den Verkehr spürbar verringern. Allerdings müsste das Geld konsequent in den öffentlichen Verkehr fließen. Während Befürworter auf Städte wie Stockholm verweisen, warnen Gegner hingegen vor sozialer Ungleichheit. Nichtsdestotrotz bleibt die Maut ein Instrument, über das ernsthaft diskutiert werden sollte.",
+  "options": [
+    "Der Autor lehnt die Citymaut ab, weil sie unpopulär ist.",
+    "Der Autor räumt ein, dass die Maut unpopulär ist, hält sie aber für diskussionswürdig, wenn das Geld in den öffentlichen Verkehr fließt.",
+    "Der Autor beschreibt nur die Position der Gegner."
+  ],
+  "correct": 1,
+  "explanation": "*zweifellos unpopulär. Dennoch spricht vieles dafür* → kabul + pozisyon; *Allerdings müsste …* koşul; *Nichtsdestotrotz bleibt …* sonuç.",
+  "listen": false
+}
+```
 
-> *Die Einführung einer Citymaut ist zweifellos unpopulär. Dennoch spricht vieles dafür. Insbesondere in Innenstädten, die unter Lärm und Abgasen leiden, könnte sie den Verkehr spürbar verringern. Allerdings müsste das Geld konsequent in den öffentlichen Verkehr fließen. Während Befürworter auf Städte wie Stockholm verweisen, warnen Gegner hingegen vor sozialer Ungleichheit. Nichtsdestotrotz bleibt die Maut ein Instrument, über das ernsthaft diskutiert werden sollte.*
-
-**Sorular:**
-1. Yazar hangi kalıpla karşı görüşe rağmen pozisyonunu koruyor? → ______
-2. *Allerdings* ne tür bir sınırlama getiriyor? → ______
-3. *hingegen* hangi iki grubu karşılaştırıyor? → ______
-
-**Cevap:**
-1) *Dennoch spricht vieles dafür* ve sonda *Nichtsdestotrotz bleibt …*
-2) Bir koşul: paranın toplu taşımaya aktarılması gerekir.
-3) Destekçiler ↔ karşı çıkanlar.
+```c1-activity
+{
+  "id": "c1-8-3-listening",
+  "kind": "choice",
+  "title": "8.3 · Dinle: yorum",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Yorumcunun pozisyonu hangisi?",
+  "options": [
+    "Ein Verbot von Kurzstreckenflügen ist sinnvoll, insbesondere wenn eine gute Bahnverbindung existiert.",
+    "Kurzstreckenflüge sollten ohne Ausnahme erhalten bleiben.",
+    "Die Bahn ist grundsätzlich langsamer und daher keine Alternative."
+  ],
+  "correct": 0,
+  "explanation": "*Zwar … aber* kabul, *insbesondere* vurgu (iyi tren bağlantısı), *hingegen* karşı grup, *Dennoch* pozisyon. Sonuç: koşullu yasak.",
+  "listen": true,
+  "stimulusDe": "Ein Verbot von Kurzstreckenflügen klingt zwar radikal, aber es ist durchaus sinnvoll. Insbesondere auf Strecken, für die es eine schnelle Bahnverbindung von wenigen Stunden gibt, lassen sich viele Flüge ersetzen. Kritiker weisen hingegen darauf hin, dass Umsteigeverbindungen für Langstreckenreisende schwieriger werden. Dieser Einwand ist berechtigt, allerdings ließe er sich durch bessere Zugverbindungen zu den Flughäfen lösen. Dennoch sollte das Verbot nur dort gelten, wo die Bahn tatsächlich eine Alternative ist."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. *aber* yerine *dennoch* kullan: *Es regnet, aber wir gehen spazieren.*
@@ -3714,37 +3887,121 @@ Zıtlık bağlaçları metne derinlik verir. *aber* yerine bağlama göre *jedoc
 7) *Nichtsdestotrotz bleibt das Thema für die Zukunft der Stadt zentral.*
 8) *Das ist eines der wichtigsten Probleme.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: “Sollte in Innenstädten eine Citymaut eingeführt werden?” Kullan: *zwar … aber, allerdings, hingegen, dennoch, insbesondere.*
+```c1-activity
+{
+  "id": "c1-8-3-writing",
+  "kind": "output",
+  "title": "8.3 · Görüş paragrafı",
+  "prompt": "“Sollten Supermärkte am Sonntag öffnen dürfen?” konusunda 80–110 Almanca kelimelik bir görüş paragrafı yaz. En az bir *zwar … aber*, bir *allerdings*, bir *hingegen*, bir *dennoch* ve bir *insbesondere* kullan. Yasal durumu uydurma.",
+  "modelDe": "Eine Öffnung der Supermärkte am Sonntag wäre zwar für manche Kundinnen und Kunden bequem, aber ich halte sie nicht für notwendig. Insbesondere für die Beschäftigten im Handel ist der Sonntag oft der einzige Tag, an dem die ganze Familie freihat. Befürworter verweisen hingegen auf Berufstätige, die unter der Woche kaum Zeit zum Einkaufen haben. Dieses Argument ist nachvollziehbar, allerdings lassen sich Einkäufe meist gut auf den Samstag verlegen. Dennoch könnte man über Ausnahmen für kleine Geschäfte an Bahnhöfen oder in Tourismusorten nachdenken.",
+  "rubric": [
+    "Beş bağlacın hepsini doğru kullandım.",
+    "*Dennoch* ve *allerdings* sonrası fiil ikinci pozisyonda.",
+    "Pozisyonum net.",
+    "Yasal bilgi uydurmadım."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-8-3-speaking",
+  "kind": "output",
+  "title": "8.3 · Konuş: Citymaut",
+  "prompt": "60–90 saniye konuş: “Sollte in Innenstädten eine Citymaut eingeführt werden?” Kullan: *zwar … aber, allerdings, hingegen, dennoch, insbesondere.* Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Eine Citymaut ist zwar bei vielen Autofahrern unbeliebt, aber ich halte sie für ein wirksames Mittel. Insbesondere in Innenstädten mit viel Stau und Lärm könnte sie den Verkehr verringern. Gegner betonen hingegen, dass sie Menschen mit wenig Geld stärker belastet. Das ist ein ernstzunehmender Einwand, allerdings könnte man Ausnahmen für Anrainer und Pflegedienste vorsehen. Dennoch funktioniert eine Maut nur, wenn das eingenommene Geld konsequent in den öffentlichen Verkehr fließt.",
+  "rubric": [
+    "Beş bağlacı duyulur kullandım.",
+    "Karşı görüşü adilce aktardım.",
+    "Koşul belirttim.",
+    "Net bir pozisyonla bitirdim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [yine de] → *dennoch* · [ancak (sınırlama)] → *allerdings* · [buna karşın / öte yandan] → *hingegen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya basınındaki yorum yazılarında (*Kommentar*, *Gastkommentar*) bu karşıtlık bağlaçları çok sık geçer; gazete yorumlarını okumak bu yapıları bağlam içinde görmenin iyi bir yoludur.
 
-🎯 **MİNİ GÖREV:** Kısa bir görüş yazısı yaz (120 kelime): “Sollten Supermärkte am Sonntag öffnen dürfen?” En az bir *zwar … aber*, bir *allerdings*, bir *dennoch* ve bir *insbesondere* kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-8-3-transfer",
+  "kind": "output",
+  "title": "8.3 · Değerlendirme yanıtı",
+  "prompt": "Otelin internet sayfasında bir misafir “Das Frühstück war gut, aber teuer, aber das Personal war nett” yazmış. Otel adına 60–90 Almanca kelimelik kibar bir yanıt yaz (Sie): *zwar … aber*, *allerdings*, *insbesondere* ve *dennoch* kullan; fiyat veya indirim uydurma.",
+  "modelDe": "Sehr geehrter Gast,\n\nvielen Dank für Ihre Bewertung. Es freut uns, dass Ihnen das Frühstück geschmeckt hat und Sie sich insbesondere von unserem Team gut betreut gefühlt haben. Ihr Hinweis auf den Preis ist zwar nicht angenehm zu lesen, aber er ist für uns wertvoll. Unser Frühstück wird allerdings überwiegend mit regionalen Produkten zubereitet, was sich im Preis widerspiegelt. Dennoch nehmen wir Ihre Rückmeldung ernst und prüfen, ob wir zusätzlich ein kleineres Frühstück anbieten können.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Dört bağlacı doğru kullandım.",
+    "*aber* tekrarı yok.",
+    "Ton kibar ve resmî.",
+    "Fiyat veya indirim uydurmadım."
+  ],
+  "minWords": 60
+}
+```
 
 ---
-## 📝 MODÜL 8 TESTİ (100 puan)
-1. (10) Fiil sırasını düzelt: *Darüber hinaus die Kosten sind gestiegen.* / *Dennoch wir bleiben optimistisch.*
-2. (10) *im Folgenden – darüber hinaus – im Gegensatz dazu – abschließend*: her biri için bir örnek cümle yaz.
-3. (10) *weil* yerine *aufgrund + Genitiv*: *Weil die Nachfrage hoch ist, steigen die Preise.*
-4. (10) Amaç (*damit*) mı sonuç (*sodass*) mı? Boşluğu doldur: *Die Stadt baut mehr Radwege, ___ weniger Menschen mit dem Auto fahren.* (amaç)
-5. (10) *vorausgesetzt, dass* ile koşul cümlesi kur (konu: dört günlük çalışma haftası).
-6. (10) *aber* tekrarını gider: *Das Angebot ist gut, aber teuer, aber beliebt.*
-7. (15) Neden → sonuç → amaç → koşul zinciriyle 5–6 cümlelik bir paragraf yaz: “Personalmangel in der Pflege”.
-8. (15) 100 kelimelik görüş paragrafı yaz: “Sollten Kurzstreckenflüge verboten werden?” — en az iki zıtlık bağlacı + bir vurgu bağlacı.
-9. (10) *bezahlbar* ve *leistbar* arasındaki farkı açıkla.
+## 📝 MODÜL 8 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Darüber hinaus sind die Kosten gestiegen.* / *Dennoch bleiben wir optimistisch.*
-2) Kontrol: her ifadeden sonra çekimli fiil hemen ikinci pozisyonda; *abschließend* sonda.
-3) *Aufgrund der hohen Nachfrage steigen die Preise.*
-4) *damit*
-5) *Eine Vier-Tage-Woche kann funktionieren, vorausgesetzt, dass die Arbeit gut organisiert ist.*
-6) *Das Angebot ist gut; es ist zwar teuer, dennoch ist es beliebt.* (veya *allerdings*)
-7) Kontrol: *aufgrund / infolgedessen / damit / vorausgesetzt, dass* doğru fiil sırasıyla.
-8) Kontrol: *zwar … aber / allerdings / hingegen / dennoch* + *insbesondere*; net pozisyon ve sonuç.
-9) İkisi de “uygun fiyatlı, karşılanabilir” demektir; *leistbar* Avusturya'da, *bezahlbar* Almanya'da daha yaygındır.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-8-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 8 · Bağlaç ve fiil sırası",
+  "prompt": "Bu paragrafta hangi cümle doğru?",
+  "options": [
+    "„Darüber hinaus die Mieten sind gestiegen.“",
+    "„Aufgrund der hohen Mieten suchen viele Familien eine leistbare Wohnung am Stadtrand.“",
+    "„Dennoch wir bleiben in der Innenstadt.“"
+  ],
+  "correct": 1,
+  "explanation": "*Aufgrund* + Genitiv doğru ve fiil ikinci pozisyonda. A ve C'de bağlaçtan sonra fiil ikinci pozisyonda olmalı: *Darüber hinaus sind die Mieten gestiegen.* / *Dennoch bleiben wir …* *leistbar* Avusturya'da yaygındır, Almanya'da daha çok *bezahlbar* denir.",
+  "listen": false,
+  "stimulusDe": "Wohnen in der Stadt\n\nDarüber hinaus die Mieten sind gestiegen. Aufgrund der hohen Mieten suchen viele Familien eine leistbare Wohnung am Stadtrand. Dennoch wir bleiben in der Innenstadt."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-8-test-writing",
+  "kind": "output",
+  "title": "Kapitel 8 · Bağlaç zinciri",
+  "prompt": "“Personalmangel in der Pflege” konusunda 70–100 Almanca kelimelik bir paragraf yaz: neden → sonuç → amaç → koşul zinciri (*aufgrund, infolgedessen, damit, vorausgesetzt, dass*) ve en az bir zıtlık bağlacı (*allerdings* veya *hingegen*) ve bir vurgu bağlacı (*insbesondere*). İstatistik uydurma.",
+  "modelDe": "Aufgrund der alternden Bevölkerung steigt der Bedarf an Pflege seit Jahren. Gleichzeitig verlassen viele Fachkräfte den Beruf wegen hoher Belastung. Infolgedessen müssen die verbleibenden Pflegekräfte noch mehr Aufgaben übernehmen, insbesondere in Nachtdiensten. Damit der Beruf wieder attraktiver wird, fordern Fachleute bessere Arbeitszeiten und mehr Ausbildungsplätze. Ausländische Fachkräfte könnten ebenfalls helfen, allerdings dauert die Anerkennung ihrer Abschlüsse oft lange. Vorausgesetzt, dass diese Verfahren schneller werden, könnte sich die Lage in einigen Jahren spürbar entspannen.",
+  "rubric": [
+    "Neden, sonuç, amaç ve koşul net.",
+    "Zıtlık ve vurgu bağlacı var.",
+    "Fiil sırası her yerde doğru.",
+    "Rakam uydurmadım."
+  ],
+  "minWords": 70
+}
+```
+
+```c1-activity
+{
+  "id": "c1-8-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 8 · Sözlü görüş",
+  "prompt": "90 saniye veya 60–90 Almanca kelimeyle konuş: “Sollten Kurzstreckenflüge verboten werden?” Bir yapı kurucu ifadeyle başla (*Im Folgenden …*), en az iki zıtlık bağlacı ve bir vurgu bağlacı kullan, *Abschließend* ile bitir. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Im Folgenden geht es um die Frage, ob Kurzstreckenflüge verboten werden sollten. Ein Verbot wirkt zwar streng, aber es könnte viel bewirken, insbesondere auf Strecken mit einer guten Bahnverbindung. Kritiker betonen hingegen, dass manche Regionen ohne Flughafen schlecht erreichbar sind. Dieser Einwand ist berechtigt, allerdings ließe er sich mit Ausnahmen lösen. Abschließend lässt sich festhalten, dass ein Verbot dort sinnvoll ist, wo die Bahn eine echte Alternative bietet.",
+  "rubric": [
+    "Yapı kurucu ifadeyle başlayıp bitirdim.",
+    "İki zıtlık ve bir vurgu bağlacı var.",
+    "Fiil sırası doğru.",
+    "Net bir pozisyon aldım."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
