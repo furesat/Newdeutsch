@@ -322,6 +322,21 @@ export default function GoetheB1({ profileId }: { profileId: string }) {
                 <p lang="de" className="text-sm">
                   {p.instruction}
                 </p>
+                {p.context && (
+                  <p lang="de" className="text-sm font-semibold">
+                    {p.context}
+                  </p>
+                )}
+                {p.example && (
+                  <p
+                    lang="de"
+                    className="whitespace-pre-line rounded-xl border border-border p-3 text-sm"
+                  >
+                    <b>Beispiel</b>
+                    {'\n'}
+                    {p.example}
+                  </p>
+                )}
                 {p.blocks.map((b) => (
                   <Block
                     key={b.id}

@@ -13,6 +13,8 @@ The engine (clocks, drafts, scoring, UI) comes from Codex's branch `codex/goethe
 - Every reading text, listening script, ad, no-match situation, writing task, planning task and presentation topic is used in one test only.
 - Keys use every position; each test has Ja and Nein opinions; each speaker in Hören Teil 4 has at least two statements; the no-match situation moves between tests.
 - Distractors take a real detail from the text and contradict the question (checked by reading, not by test).
+- Layout follows the official B1 model paper (private branch docs/goethe-sources: b1_modellsatz_erwachsene.pdf, B1_Uebungssatz_Erwachsene.pdf): official instruction wording, a situation sentence where the paper has one (Lesen 3–5, Hören 2–4), a worked example 0 (Lesen 1–4, Hören 4), blog title line + date, press texts with a source line and a first "In diesem Text geht es …" item, ads with a contact line and named people in the situations, letters signed "Name, Alter, Ort". Official texts and questions are never copied.
+- Vocabulary: questions and options are checked offline against the Goethe A1/A2/B1 word lists (same private branch; the lists are not committed to main). Words outside the lists stay only in texts where the context explains them; names, places and transparent compounds are fine.
 
 ## Content files
 
