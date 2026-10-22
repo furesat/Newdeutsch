@@ -129,6 +129,13 @@ describe('B1 mock exams: official paper layout', () => {
       expect(part(m, n).example, `${m} ${n}`).toMatch(/^0 /);
   });
 
+  it.each(GOETHE_B1_TESTS)('test $number: no scored item repeats its worked example', (t) => {
+    for (const p of t.parts) {
+      if (!p.example) continue;
+      for (const b of p.blocks ?? []) for (const q of b.questions) expect(p.example, q.id).not.toContain(q.prompt);
+    }
+  });
+
   it.each(GOETHE_B1_TESTS)('test $number: press texts name their source and open with the main idea', (t) => {
     for (const b of blocks(t, 'reading', 2)) {
       expect(source(b).trim().split('\n').at(-1)).toMatch(/^aus (einer|einem) /);
