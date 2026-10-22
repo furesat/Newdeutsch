@@ -13,6 +13,7 @@ export async function playGoethe(
   onStart: () => void = () => {},
 ) {
   // Diyaloglar ("Ad: … Ad: …") konuşmacı başına kendi sesiyle, etiketler okunmadan; hepsi tek dinleme sayılır.
+  // Cihaz sesi tek ses olduğu için orada etiket okunur (kim konuşuyor anlaşılsın).
   const turns = dialogueTurns(text);
   if (turns) {
     const genderOf = (sp: string) =>
@@ -30,7 +31,7 @@ export async function playGoethe(
       const next = turns[i + 2];
       if (useAzure && next) prefetchSpeech(next.text, voices[next.speaker]);
       const t = turns[i];
-      await playSpeech(t.text, { voice: voices[t.speaker], lang: 'de-DE', rate: 1, useAzure }, signal, startOnce);
+      await playSpeech(t.text, { voice: voices[t.speaker], lang: 'de-DE', rate: 1, useAzure, deviceText: `${t.speaker}: ${t.text}` }, signal, startOnce);
     }
     return;
   }

@@ -71,6 +71,32 @@ describe('Goethe dialogues: one voice per speaker', () => {
     expect(start).toHaveBeenCalledTimes(1);
   });
 
+  it('device speech (one voice) still names each speaker', async () => {
+    const spoken: string[] = [];
+    class Utterance {
+      lang = '';
+      rate = 1;
+      voice = null;
+      onstart: (() => void) | null = null;
+      onend: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor(public text: string) {}
+    }
+    vi.stubGlobal('SpeechSynthesisUtterance', Utterance);
+    vi.stubGlobal('speechSynthesis', {
+      getVoices: () => [],
+      cancel: vi.fn(),
+      speak: (u: Utterance) => {
+        spoken.push(u.text);
+        u.onstart?.();
+        queueMicrotask(() => u.onend?.());
+      },
+    });
+    await playGoethe('Herr Moser: Guten Tag. Frau Lechner: Hallo. Herr Moser: Wie geht es? Frau Lechner: Gut.', false, new AbortController().signal);
+    expect(spoken).toEqual(['Herr Moser: Guten Tag.', 'Frau Lechner: Hallo.', 'Herr Moser: Wie geht es?', 'Frau Lechner: Gut.']);
+    expect(fetchSpeech).not.toHaveBeenCalled();
+  });
+
   it('a moderator and two guests get three different voices', async () => {
     await playGoethe(
       'Moderatorin: Willkommen. Frau Wenzel: Danke. Herr Hansen: Gern. Moderatorin: Erste Frage? Frau Wenzel: Ja. Herr Hansen: Nein.',
