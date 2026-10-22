@@ -159,7 +159,7 @@ Bücher mit einem roten Punkt können Sie nur im Lesesaal benutzen. Kopieren und
       { q: 'Wo bekommt man Hilfe bei der Suche nach einem Buch?', o: ['Am Infoschalter.', 'Im dritten Stock.', 'Bei den Schließfächern.'], a: 0, why: 'Am Infoschalter links im Erdgeschoss.' },
       { q: 'Was braucht man für ein Schließfach?', o: ['Einen Ausweis.', 'Ein Geldstück.', 'Eine Reservierung.'], a: 1, why: 'Eine Ein-Euro-Münze.' },
       { q: 'Wo findet man Bücher über Chemie und Physik?', o: ['Neben dem Infoschalter.', 'Ganz oben.', 'Eine Etage über den Büchern für Sprachen.'], a: 2, why: 'Naturwissenschaften im zweiten Stock, Sprachen im ersten.' },
-      { q: 'Was darf man in die Bibliothek mitnehmen?', o: ['Ein belegtes Brötchen.', 'Eine Jacke.', 'Eine Flasche Wasser.'], a: 2, why: 'Wasser in Flaschen ist erlaubt.' },
+      { q: 'Was darf man mit in die Lesesäle nehmen?', o: ['Ein belegtes Brötchen.', 'Eine Jacke.', 'Eine Flasche Wasser.'], a: 2, why: 'Wasser in Flaschen ist erlaubt.' },
       { q: 'Was empfiehlt Frau Vogel?', o: ['Einen Kurs zur Suche im Katalog.', 'Früh am Morgen zu kommen.', 'Räume immer für drei Stunden zu reservieren.'], a: 0, why: 'Den kostenlosen Kurs zum Online-Katalog.' },
     ],
   },

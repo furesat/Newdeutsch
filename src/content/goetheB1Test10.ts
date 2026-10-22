@@ -137,7 +137,7 @@ Für Rollstuhlfahrer gibt es Plätze in der ersten Reihe. Bitte melden Sie sich 
       mc: { q: 'Was sollen die Besucher mitbringen?', o: ['Einen Stuhl.', 'Etwas zum Sitzen auf dem Boden.', 'Einen Regenschirm.'], a: 1, why: 'Eine Decke, weil es nur wenige Stühle gibt.' },
     },
     {
-      audio: 'Liebe Besucherinnen und Besucher, das Museum schließt in 30 Minuten. Bitte beachten Sie, dass die Garderobe bereits um 20 Uhr 45 schließt. Unser Museumscafé ist heute Abend noch bis 22 Uhr für Sie geöffnet. Wir freuen uns auf Ihren nächsten Besuch.',
+      audio: 'Liebe Besucherinnen und Besucher, das Museum schließt heute um 21 Uhr, also in 30 Minuten. Bitte beachten Sie, dass die Garderobe bereits um 20 Uhr 45 schließt. Unser Museumscafé ist heute Abend noch bis 22 Uhr für Sie geöffnet. Wir freuen uns auf Ihren nächsten Besuch.',
       tf: { q: 'Das Café schließt gleichzeitig mit dem Museum.', ok: false, why: 'Das Café ist noch bis 22 Uhr geöffnet.' },
       mc: { q: 'Was müssen die Besucher beachten?', o: ['Das Café ist heute geschlossen.', 'Das Museum schließt heute später.', 'Die Garderobe schließt früher als das Museum.'], a: 2, why: 'Die Garderobe schließt um 20:45 Uhr.' },
     },

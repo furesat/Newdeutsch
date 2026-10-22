@@ -149,7 +149,7 @@ Wir nehmen Bargeld und Karten. Ab einem Einkauf von 50 Euro liefern wir innerhal
     {
       audio: 'Innsbruck. Die Stadt will bis 2030 den Müll an den Schulen halbieren. Ab Herbst bekommen deshalb alle Volksschulkinder eine eigene Trinkflasche und eine Brotdose geschenkt. Einwegflaschen und Alufolie sollen dann in den Pausen nicht mehr nötig sein. Das Projekt kostet die Stadt rund 80 000 Euro.',
       tf: { q: 'Die Stadt möchte, dass Schulen weniger Abfall produzieren.', ok: true, why: 'Der Müll an den Schulen soll halbiert werden.' },
-      mc: { q: 'Was bekommen die Kinder?', o: ['Ein gesundes Pausenbrot.', 'Alufolie.', 'Etwas zum Trinken und eine Dose für das Essen.'], a: 2, why: 'Eine Trinkflasche und eine Brotdose.' },
+      mc: { q: 'Was bekommen die Kinder?', o: ['Ein gesundes Pausenbrot.', 'Alufolie.', 'Eine Flasche zum Trinken und eine Dose für das Essen.'], a: 2, why: 'Eine Trinkflasche und eine Brotdose.' },
     },
   ],
   guide: {
