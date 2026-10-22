@@ -807,13 +807,19 @@ function Recorder({
   const rec = useTimedRecording();
   const [part, setPart] = useState(0),
     busy = rec.status !== 'idle';
-  const { stop } = rec;
+  const { stop, release } = rec;
   const finishing = useRef(false);
   useEffect(() => {
-    if (!locked || !busy || finishing.current) return;
+    if (!locked || finishing.current) return;
     finishing.current = true;
-    void stop().then((r) => onRecord(part, r));
-  }, [locked, busy, stop, onRecord, part]);
+    // Keep the running answer first, then free the microphone.
+    if (busy)
+      void stop().then((r) => {
+        onRecord(part, r);
+        release();
+      });
+    else release();
+  }, [locked, busy, stop, release, onRecord, part]);
   if (locked) return null;
   return (
     <Card className="space-y-2">

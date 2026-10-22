@@ -5,9 +5,9 @@ import { defaultProgress, defaultSettings } from '@/types/progress';
 import { setLang } from '@/i18n';
 
 // Codex #259: submitting the speaking module during a recording must keep that recording.
-const rec = { status: 'idle' as 'idle' | 'recording', stop: vi.fn(), start: vi.fn() };
+const rec = { status: 'idle' as 'idle' | 'recording', stop: vi.fn(), start: vi.fn(), release: vi.fn() };
 vi.mock('@/features/speaking/useTimedRecording', () => ({
-  useTimedRecording: () => ({ ...rec, micError: false, voicedNow: false, hasMic: true, release: vi.fn(), startedAt: 0 }),
+  useTimedRecording: () => ({ ...rec, micError: false, voicedNow: false, hasMic: true, startedAt: 0 }),
 }));
 vi.mock('@/lib/db', () => ({
   saveProgress: vi.fn(async () => {}),
@@ -48,6 +48,8 @@ beforeEach(async () => {
   URL.createObjectURL = vi.fn(() => 'blob:clip');
   URL.revokeObjectURL = vi.fn();
   rec.status = 'idle';
+  rec.release.mockClear();
+  rec.stop.mockClear();
   rec.start.mockImplementation(async () => { rec.status = 'recording'; });
   rec.stop.mockImplementation(async () => {
     rec.status = 'idle';
@@ -83,5 +85,8 @@ describe('B1 speaking recording on submission', () => {
     });
     expect(rec.stop).toHaveBeenCalled();
     expect(screen.getByLabelText('Sesimi kaydet · 1')).toBeTruthy();
+    // The microphone is released once the last recording is kept.
+    expect(rec.release).toHaveBeenCalled();
+    expect(rec.release.mock.invocationCallOrder[0]).toBeGreaterThan(rec.stop.mock.invocationCallOrder[0]);
   });
 });

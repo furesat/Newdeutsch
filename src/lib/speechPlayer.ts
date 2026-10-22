@@ -12,6 +12,34 @@ export function playLimitMs(text: string, rate = 1) {
   return Math.max(40_000, Math.round((wordCount(text) * 600) / rate) + 20_000);
 }
 
+/** /api/tts reads at most 600 characters per request. */
+const TTS_MAX_CHARS = 600;
+
+/** Splits a script at sentence ends (or, for a very long sentence, between words) into proxy-sized parts. */
+export function ttsParts(text: string, max = TTS_MAX_CHARS): string[] {
+  const clean = text.trim();
+  if (clean.length <= max) return [clean];
+  const pieces = clean.split(/(?<=[.!?…“"])\s+/u).flatMap((sentence) => {
+    if (sentence.length <= max) return [sentence];
+    const out: string[] = [];
+    let cur = '';
+    for (const word of sentence.split(/\s+/u)) {
+      if (cur && cur.length + 1 + word.length > max) {
+        out.push(cur);
+        cur = word;
+      } else cur = cur ? `${cur} ${word}` : word;
+    }
+    return cur ? [...out, cur] : out;
+  });
+  const parts: string[] = [];
+  for (const piece of pieces) {
+    const last = parts.at(-1);
+    if (last !== undefined && last.length + 1 + piece.length <= max) parts[parts.length - 1] = `${last} ${piece}`;
+    else parts.push(piece);
+  }
+  return parts;
+}
+
 export interface SpeechOpts {
   /** Azure voice name, e.g. de-DE-KatjaNeural. */
   voice: string;
@@ -31,25 +59,28 @@ export async function playSpeech(
   const rate = opts.rate ?? 1;
   if (signal.aborted) throw abortError();
   if (opts.useAzure) {
+    // Long scripts are read part by part; together they count as one play.
+    const parts = ttsParts(text);
+    const pending = parts.map((part) => cachedSpeech(part, opts.voice));
+    let started = false;
+    const startOnce = () => {
+      if (!started) {
+        started = true;
+        onStart();
+      }
+    };
     try {
-      const key = `${opts.voice}|${text}`;
-      let pending = cache.get(key);
-      if (!pending) {
-        pending = fetchSpeech(text, opts.voice);
-        cache.set(key, pending);
-        pending.catch(() => cache.delete(key));
-        // Keep the in-memory cache bounded for long playlists.
-        if (cache.size > 80) cache.delete(cache.keys().next().value!);
+      for (let i = 0; i < parts.length; i++) {
+        const blob = await speechBlob(pending[i], signal, 8000 + wordCount(parts[i]) * 30);
+        if (signal.aborted) throw abortError();
+        const url = URL.createObjectURL(blob);
+        try {
+          await playAudio(url, signal, startOnce, rate, playLimitMs(parts[i], rate));
+        } finally {
+          URL.revokeObjectURL(url);
+        }
       }
-      const blob = await speechBlob(pending, signal, 8000 + wordCount(text) * 30);
-      if (signal.aborted) throw abortError();
-      const url = URL.createObjectURL(blob);
-      try {
-        await playAudio(url, signal, onStart, rate, playLimitMs(text, rate));
-        return;
-      } finally {
-        URL.revokeObjectURL(url);
-      }
+      return;
     } catch (e) {
       if (
         signal.aborted ||
@@ -57,10 +88,24 @@ export async function playSpeech(
       )
         throw abortError();
       // If a started track fails, do not silently restart it with another voice.
-      if (e instanceof Error && e.message === 'audio-interrupted') throw e;
+      if (started || (e instanceof Error && e.message === 'audio-interrupted'))
+        throw new Error('audio-interrupted');
     }
   }
   await playDevice(text, opts.lang, rate, signal, onStart);
+}
+
+function cachedSpeech(text: string, voice: string) {
+  const key = `${voice}|${text}`;
+  let pending = cache.get(key);
+  if (!pending) {
+    pending = fetchSpeech(text, voice);
+    cache.set(key, pending);
+    pending.catch(() => cache.delete(key));
+    // Keep the in-memory cache bounded for long playlists.
+    if (cache.size > 80) cache.delete(cache.keys().next().value!);
+  }
+  return pending;
 }
 
 function speechBlob(pending: Promise<Blob>, signal: AbortSignal, waitMs: number) {

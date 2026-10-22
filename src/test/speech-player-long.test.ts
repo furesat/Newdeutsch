@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@/lib/speakerPool', () => ({ fetchSpeech: vi.fn() }));
 import { fetchSpeech } from '@/lib/speakerPool';
-import { playSpeech, playLimitMs } from '@/lib/speechPlayer';
+import { playSpeech, playLimitMs, ttsParts } from '@/lib/speechPlayer';
 
 // Codex #259: B1 listening scripts (170–290 words) run longer than the old fixed 40 s limit.
 let endAfter = 0;
@@ -59,11 +59,11 @@ describe('speech player limits follow the length of the text', () => {
     await expect(done).resolves.toBeUndefined();
   });
 
-  it('lets a 300-word server track play for 100 s', async () => {
-    endAfter = 100_000;
+  it('lets an 80-word server track (one proxy request) play for 60 s', async () => {
+    endAfter = 60_000;
     vi.mocked(fetchSpeech).mockResolvedValueOnce(new Blob(['audio']));
-    const done = playSpeech(words(300), opts(true), new AbortController().signal);
-    await vi.advanceTimersByTimeAsync(100_000);
+    const done = playSpeech(words(80), opts(true), new AbortController().signal);
+    await vi.advanceTimersByTimeAsync(60_000);
     await expect(done).resolves.toBeUndefined();
     expect(devices.speak).not.toHaveBeenCalled();
   });
@@ -73,5 +73,35 @@ describe('speech player limits follow the length of the text', () => {
     const check = expect(done).rejects.toThrow('audio-timeout');
     await vi.advanceTimersByTimeAsync(40_001);
     await check;
+  });
+});
+
+describe('server speech stays within the TTS proxy limit', () => {
+  const sentence = 'Das ist ein ganz normaler deutscher Satz für den Test.';
+  const script = Array.from({ length: 30 }, (_, i) => `Satz ${i + 1}: ${sentence}`).join(' ');
+
+  it('splits long scripts at sentence ends into parts of at most 600 characters', () => {
+    const parts = ttsParts(script);
+    expect(parts.length).toBeGreaterThan(1);
+    for (const p of parts) {
+      expect(p.length).toBeLessThanOrEqual(600);
+      expect(p.endsWith('.')).toBe(true);
+    }
+    expect(parts.join(' ')).toBe(script);
+    expect(ttsParts(sentence)).toEqual([sentence]);
+  });
+
+  it('plays every part in order as one track and starts the play once', async () => {
+    endAfter = 10;
+    vi.mocked(fetchSpeech).mockImplementation(async () => new Blob(['audio']));
+    const start = vi.fn();
+    const done = playSpeech(script, opts(true), new AbortController().signal, start);
+    await vi.advanceTimersByTimeAsync(1000);
+    await expect(done).resolves.toBeUndefined();
+    const sent = vi.mocked(fetchSpeech).mock.calls.map((c) => c[0]);
+    expect(sent.join(' ')).toBe(script);
+    expect(sent.every((t) => t.length <= 600)).toBe(true);
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(devices.speak).not.toHaveBeenCalled();
   });
 });
