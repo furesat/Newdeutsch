@@ -2021,6 +2021,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Uzun konuşmalarda yapı, vurgu, ima ve konuşmacı tutumunu anlayabilmek.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Bir dersin veya tartışmanın yapısını sinyal kelimelerden izlemek; birden çok konuşmacının pozisyonunu ve kısmi kabullerini ayırmak; dinlerken kısa notlar alıp bunlardan düzenli bir sözlü ya da yazılı cevap üretmek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 5.1 — Akademik Ders Dinleme
@@ -2048,25 +2054,42 @@ Dinlerken her kelimeyi değil, sinyal kelimelerini yakala: *erstens, außerdem, 
 > – Die Kosten. Im weiteren Verlauf kamen dann Beispiele aus Wien und Graz. = Maliyetleri. İlerleyen kısımda da Viyana ve Graz'dan örnekler geldi.
 
 📖 **OKUMA METNİ**
-*Dinleme ipucu: Önce ekrana bakmadan her satırın 🔊 düğmesine bas ve dinle; soruları cevapladıktan sonra metni oku.*
+Bu derste iki metni de önce ekran metnini açmadan dinle. Sinyal kelimelere dikkat et: *Zunächst*, *vor allem*, *Im weiteren Verlauf*, *Zusammenfassend*.
+```c1-activity
+{
+  "id": "c1-5-1-reading",
+  "kind": "choice",
+  "title": "5.1 · Dinle: dersin yapısı",
+  "prompt": "Öğretim üyesi neyi özellikle vurguluyor?",
+  "stimulusDe": "Guten Morgen. Unser Thema heute ist die sogenannte Gentrifizierung. Zunächst möchte ich den Begriff klären: Gemeint ist die Aufwertung eines Stadtviertels, durch die ärmere Bewohnerinnen und Bewohner verdrängt werden. Ich möchte dabei vor allem eines hervorheben: Der Prozess verläuft meist schleichend und wird oft erst bemerkt, wenn die Mieten bereits stark gestiegen sind. Im weiteren Verlauf schauen wir uns zwei Beispiele an – ein ehemaliges Arbeiterviertel und ein neues Stadtentwicklungsgebiet. Zusammenfassend lässt sich schon jetzt sagen: Gentrifizierung hat Gewinner und Verlierer, und die Stadtpolitik kann den Prozess zumindest steuern.",
+  "options": [
+    "Dass Gentrifizierung immer von der Stadtpolitik geplant wird.",
+    "Dass der Prozess meist schleichend verläuft und oft erst bei stark gestiegenen Mieten bemerkt wird.",
+    "Dass in neuen Stadtentwicklungsgebieten keine Verdrängung stattfindet."
+  ],
+  "correct": 1,
+  "explanation": "*Ich möchte dabei vor allem eines hervorheben* vurguyu tanıtıyor. A metinde yok (politika süreci *steuern* edebilir, planlamaz); C hakkında ders henüz bir şey söylemiyor, sadece örnek olarak anıyor.",
+  "listen": true
+}
+```
 
-> *Guten Morgen. Unser Thema heute ist die sogenannte Gentrifizierung.*
-> *Zunächst möchte ich den Begriff klären: Gemeint ist die Aufwertung eines Stadtviertels, durch die ärmere Bewohnerinnen und Bewohner verdrängt werden.*
-> *Ich möchte dabei vor allem eines hervorheben: Der Prozess verläuft meist schleichend und wird oft erst bemerkt, wenn die Mieten bereits stark gestiegen sind.*
-> *Im weiteren Verlauf schauen wir uns zwei Beispiele an – ein ehemaliges Arbeiterviertel und ein neues Stadtentwicklungsgebiet.*
-> *Zusammenfassend lässt sich schon jetzt sagen: Gentrifizierung hat Gewinner und Verlierer, und die Stadtpolitik kann den Prozess zumindest steuern.*
-
-**Sorular:**
-1. Dersin konusu nedir? → ______
-2. Kavram nasıl tanımlanıyor? → ______
-3. Öğretim üyesi neyi özellikle vurguluyor? → ______
-4. Hangi sinyal kelimeleri dersin yapısını gösteriyor? → ______
-
-**Cevap:**
-1) Gentrifikasyon (soylulaştırma).
-2) Bir semtin değer kazanması ve bunun sonucunda yoksul sakinlerin yerinden edilmesi.
-3) Sürecin yavaş ilerlediğini ve çoğu zaman kiralar çok artınca fark edildiğini.
-4) *Zunächst*, *vor allem ... hervorheben*, *Im weiteren Verlauf*, *Zusammenfassend*.
+```c1-activity
+{
+  "id": "c1-5-1-listening",
+  "kind": "choice",
+  "title": "5.1 · Dinle: eğitim girişi",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Eğitimin ikinci bölümünde ne yapılacak?",
+  "options": [
+    "Die Teilnehmenden üben schwierige Gespräche in Rollenspielen.",
+    "Es werden die rechtlichen Grundlagen des Beschwerdemanagements erklärt.",
+    "Die Teilnehmenden schreiben Antworten auf Online-Bewertungen."
+  ],
+  "correct": 0,
+  "explanation": "Yapı: *Zunächst* (tanım) → *Danach* (üç adımlı model) → *Im zweiten Teil* (rol oyunları) → *Zum Schluss* (soru). Hukuki temeller ve çevrim içi yorumlar anılmıyor.",
+  "listen": true,
+  "stimulusDe": "Herzlich willkommen zu unserer kurzen Schulung zum Thema Beschwerden an der Rezeption. Zunächst klären wir, was eine Beschwerde von einer einfachen Frage unterscheidet. Danach stelle ich Ihnen ein Modell in drei Schritten vor: zuhören, das Problem in eigenen Worten wiederholen und einen konkreten nächsten Schritt anbieten. Besonders hervorheben möchte ich den zweiten Schritt, denn er wird in der Praxis am häufigsten übersprungen. Im zweiten Teil der Schulung üben Sie das Modell in kurzen Rollenspielen. Zum Schluss bleibt Zeit für Ihre Fragen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Sinyal kelimeyi işleviyle eşleştir: *zunächst · außerdem · jedoch · zusammenfassend* → giriş / ekleme / karşıtlık / özet
@@ -2088,13 +2111,63 @@ Dinlerken her kelimeyi değil, sinyal kelimelerini yakala: *erstens, außerdem, 
 7) *Gentrifizierung bedeutet die Aufwertung eines Viertels, die zur Verdrängung ärmerer Bewohner führt.*
 8) *Zusammenfassend hat Gentrifizierung Gewinner und Verlierer, kann aber politisch gesteuert werden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Dersi bir kez dinle, sadece 5 madde not al, sonra 60 saniyede notlarından anlat. *Zunächst ...*, *Hervorgehoben wurde ...*, *Zusammenfassend ...* kullan.
+```c1-activity
+{
+  "id": "c1-5-1-writing",
+  "kind": "output",
+  "title": "5.1 · Notlardan özet",
+  "prompt": "Eğitim girişini (Dinle: eğitim girişi) bir kez daha dinle, en fazla beş Almanca madde not al ve notlarından 60–90 Almanca kelimelik bir özet yaz. *Zunächst …*, *Hervorgehoben wurde …*, *Abschließend …* kullan. Duymadığın ayrıntı ekleme.",
+  "modelDe": "Die Schulung behandelt Beschwerden an der Rezeption. Zunächst wird geklärt, wie sich eine Beschwerde von einer einfachen Frage unterscheidet. Danach wird ein Modell in drei Schritten vorgestellt: zuhören, das Problem mit eigenen Worten wiederholen und einen konkreten nächsten Schritt anbieten. Hervorgehoben wurde der zweite Schritt, weil er in der Praxis oft übersprungen wird. Im zweiten Teil üben die Teilnehmenden das Modell in Rollenspielen. Abschließend gibt es Zeit für Fragen.",
+  "rubric": [
+    "Yalnızca not aldığım maddelerden yazdım.",
+    "Yapıyı sinyal kelimelerle sırayla verdim.",
+    "Vurgulanan noktayı doğru aktardım.",
+    "Duymadığım ayrıntı eklemedim."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-5-1-speaking",
+  "kind": "output",
+  "title": "5.1 · Konuş: notlarından anlat",
+  "prompt": "Gentrifikasyon dersini bir kez daha dinle, yalnızca beş madde not al ve notlarına bakarak 120 saniye veya 60–90 Almanca kelimeyle anlat. *Zunächst …*, *Hervorgehoben wurde …*, *Zusammenfassend …* kullan. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "In der Vorlesung ging es um Gentrifizierung. Zunächst wurde der Begriff geklärt: Ein Stadtviertel wird aufgewertet, und ärmere Bewohnerinnen und Bewohner werden dadurch verdrängt. Hervorgehoben wurde, dass dieser Prozess meist schleichend verläuft und oft erst auffällt, wenn die Mieten schon stark gestiegen sind. Danach wurden zwei Beispiele angekündigt, ein früheres Arbeiterviertel und ein neues Stadtentwicklungsgebiet. Zusammenfassend hieß es, dass es Gewinner und Verlierer gibt und die Stadtpolitik den Prozess steuern kann.",
+  "rubric": [
+    "Notlarımdan, ezberlemeden konuştum.",
+    "Tanım, vurgu ve sonuç sırası doğru.",
+    "Sinyal kelimeleri yerinde kullandım.",
+    "Derste olmayan bir şey eklemedim."
+  ],
+  "minWords": 60,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [öncelikle] → *zunächst* · [ilerleyen kısımda] → *im weiteren Verlauf* · [vurgulamak] → *hervorheben*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya üniversitelerinde ders anlatımı (*Vorlesung*, VO) çoğu zaman kayıt altına alınır ve ders platformuna yüklenir; ayrıntılar üniversiteye göre değişir. Hocalar dinleyiciye sık sık *Sie* ile hitap eder; ders dili Standart Almanca'dır ama örnekler ve espriler Avusturya ağzıyla gelebilir.
 
-🎯 **MİNİ GÖREV:** Almanca bir podcast ya da ders kaydından 3 dakika dinle. Konu → 3 ana nokta → örnek → sonuç şablonuyla not al ve 60 kelimelik özet yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-5-1-transfer",
+  "kind": "output",
+  "title": "5.1 · Kaçırılan sunumu aktar",
+  "prompt": "Bir meslektaşın (du) bir eğitim sunumunu kaçırdı. Senin notların: *Thema: Allergene im Frühstücksbuffet · 14 Hauptallergene kennzeichnen · Schilder am Buffet · bei Fragen Küche anrufen, nicht raten · Schulung im Mai*. Bu notlardan 80–110 Almanca kelimelik bir mesaj yaz. Notta olmayan bilgi ekleme; emin olmadığın şeyi soru olarak bırak.",
+  "modelDe": "Hallo Selin, du hast die Präsentation am Montag verpasst, deshalb kurz das Wichtigste. Thema waren die Allergene beim Frühstücksbuffet. Zunächst ging es darum, dass die 14 Hauptallergene gekennzeichnet werden müssen. Dafür bekommt das Buffet neue Schilder. Besonders betont wurde, dass wir bei Fragen von Gästen nicht raten, sondern immer in der Küche nachfragen. Abschließend wurde eine Schulung im Mai angekündigt. Den genauen Termin habe ich mir leider nicht notiert; frag am besten noch einmal bei der Leitung nach. Liebe Grüße",
+  "rubric": [
+    "Yalnızca notlardaki bilgiyi kullandım.",
+    "En önemli kuralı vurguladım.",
+    "Eksik bilgiyi uydurmak yerine açıkça belirttim.",
+    "Arkadaşça ama net bir mesaj yazdım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 5.2 — Tartışma ve Görüş Ayrılığı Dinleme
@@ -2122,26 +2195,42 @@ C1 dinlemede konuşmacı bazen doğrudan karşı çıkmaz: *Das mag stimmen, all
 > – Sie hat ihre frühere Aussage relativiert: Nicht „sofort“, sondern „schrittweise“. = Önceki ifadesini yumuşattı: “hemen” değil, “adım adım”.
 
 📖 **OKUMA METNİ**
-*Dinleme ipucu: Önce ekrana bakmadan her satırın 🔊 düğmesine bas ve dinle; soruları cevapladıktan sonra metni oku.*
+Önce ekran metnini açmadan dinle. Her konuşmacının pozisyonunu ve kısmen kabul ettiği noktayı ayrı not al: *Das mag stimmen*, *Ich räume ein*, *Da widerspreche ich nicht grundsätzlich*.
+```c1-activity
+{
+  "id": "c1-5-2-reading",
+  "kind": "choice",
+  "title": "5.2 · Dinle: iki pozisyon",
+  "prompt": "Hangi ifade Novak'ın tutumunu doğru veriyor?",
+  "stimulusDe": "Moderator: Frau Berger, brauchen wir ein Tempolimit von 100 auf der Autobahn? Berger: Ganz klar ja. Weniger Tempo heißt weniger Emissionen und weniger Unfälle. Moderator: Herr Novak, Sie sind skeptisch? Novak: Das mag für die Emissionen stimmen, allerdings ist der Effekt kleiner, als oft behauptet wird. Berger: Ich räume ein, dass ein Tempolimit allein nicht reicht. Es wäre aber ein schneller erster Schritt. Novak: Da widerspreche ich nicht grundsätzlich – nur sollte man zuerst den öffentlichen Verkehr ausbauen.",
+  "options": [
+    "Er lehnt ein Tempolimit grundsätzlich ab, weil es keine Emissionen spart.",
+    "Er hält den Effekt für kleiner als behauptet und würde zuerst den öffentlichen Verkehr ausbauen.",
+    "Er unterstützt ein Tempolimit von 100 ohne Einschränkungen."
+  ],
+  "correct": 1,
+  "explanation": "*Das mag … stimmen, allerdings …* kısmi kabul; *Da widerspreche ich nicht grundsätzlich – nur …* önceliğe itiraz. Novak ilkesel olarak karşı değil.",
+  "listen": true
+}
+```
 
-> *Moderator: Frau Berger, brauchen wir ein Tempolimit von 100 auf der Autobahn?*
-> *Berger: Ganz klar ja. Weniger Tempo heißt weniger Emissionen und weniger Unfälle.*
-> *Moderator: Herr Novak, Sie sind skeptisch?*
-> *Novak: Das mag für die Emissionen stimmen, allerdings ist der Effekt kleiner, als oft behauptet wird.*
-> *Berger: Ich räume ein, dass ein Tempolimit allein nicht reicht. Es wäre aber ein schneller erster Schritt.*
-> *Novak: Da widerspreche ich nicht grundsätzlich – nur sollte man zuerst den öffentlichen Verkehr ausbauen.*
-
-**Sorular:**
-1. Berger'in pozisyonu nedir? → ______
-2. Novak hangi noktada kısmen katılıyor? → ______
-3. Berger neyi kabul ediyor (*einräumen*)? → ______
-4. Novak'ın son cümlesi tam itiraz mı? → ______
-
-**Cevap:**
-1) Otoyolda 100 km/s hız sınırını destekliyor.
-2) Emisyonların azalacağını kabul ediyor (*Das mag ... stimmen*), ama etkinin abartıldığını söylüyor.
-3) Hız sınırının tek başına yetmeyeceğini.
-4) Hayır — ilkesel olarak itiraz etmiyor, sadece öncelik sırası konusunda farklı düşünüyor.
+```c1-activity
+{
+  "id": "c1-5-2-listening",
+  "kind": "choice",
+  "title": "5.2 · Dinle: ekip tartışması",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Hangi konuda iki konuşmacı sonunda aynı fikirde?",
+  "options": [
+    "Dass die Rezeption nachts ganz geschlossen werden sollte.",
+    "Dass eine telefonische Rufbereitschaft für Notfälle nötig ist.",
+    "Dass Gäste nachts nicht mehr anreisen dürfen."
+  ],
+  "correct": 1,
+  "explanation": "Lena gece resepsiyonunu kapatmak istiyor, Daniel itiraz ediyor; Lena *Da gebe ich dir recht* ile acil durum için telefonla ulaşılabilirliği kabul ediyor. A yalnız Lena'nın başlangıç pozisyonu.",
+  "listen": true,
+  "stimulusDe": "Lena: Ich finde, wir sollten die Rezeption zwischen Mitternacht und sechs Uhr schließen. In dieser Zeit kommen kaum Gäste an.\nDaniel: Das mag für die meisten Nächte stimmen, allerdings haben wir immer wieder späte Anreisen nach Flugverspätungen.\nLena: Dafür könnten wir einen Schlüsselsafe mit Code einrichten.\nDaniel: Ich räume ein, dass das für die Anreise funktioniert. Aber was passiert, wenn nachts jemand krank wird oder ein Feueralarm losgeht?\nLena: Da gebe ich dir recht. Für Notfälle müsste auf jeden Fall jemand telefonisch erreichbar sein.\nDaniel: Dann sind wir uns zumindest in diesem Punkt einig."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Tam katılım mı, kısmi katılım mı, itiraz mı? *Das mag stimmen, allerdings ...*
@@ -2163,13 +2252,63 @@ C1 dinlemede konuşmacı bazen doğrudan karşı çıkmaz: *Das mag stimmen, all
 7) Berger: für · Novak: teilweise (Emissionen ja, Priorität öffentlicher Verkehr).
 8) *Ich stimme ihm teilweise zu, widerspreche aber seinen Schlussfolgerungen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Tartışmayı dinle ve 90 saniyede iki konuşmacının pozisyonunu aktar: *Frau Berger ist der Meinung, dass ...*, *Herr Novak räumt ein, dass ..., widerspricht aber ...*
+```c1-activity
+{
+  "id": "c1-5-2-writing",
+  "kind": "output",
+  "title": "5.2 · İki pozisyonu yazılı aktar",
+  "prompt": "Ekip tartışmasını (Lena ve Daniel) 70–100 Almanca kelimeyle yöneticin için özetle. Her pozisyonu, en güçlü argümanı ve ortak noktayı ver: *Lena ist der Meinung, dass …*, *Daniel räumt ein, dass …, widerspricht aber …*, *Einig sind sich beide darin, dass …* Kendi görüşünü ekleme.",
+  "modelDe": "Lena ist der Meinung, dass die Rezeption zwischen Mitternacht und sechs Uhr geschlossen werden sollte, weil in dieser Zeit kaum Gäste ankommen. Für späte Anreisen schlägt sie einen Schlüsselsafe mit Code vor. Daniel weist darauf hin, dass es nach Flugverspätungen immer wieder späte Anreisen gibt. Er räumt ein, dass der Schlüsselsafe dafür eine Lösung sein könnte, widerspricht aber mit Blick auf Notfälle wie Krankheit oder Feueralarm. Einig sind sich beide darin, dass nachts zumindest jemand telefonisch erreichbar sein muss.",
+  "rubric": [
+    "Her pozisyonu doğru kişiye bağladım.",
+    "Kısmi kabulü (*einräumen*) doğru aktardım.",
+    "Ortak noktayı açıkça yazdım.",
+    "Kendi görüşümü eklemedim."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-5-2-speaking",
+  "kind": "output",
+  "title": "5.2 · Konuş: tartışmayı aktar",
+  "prompt": "Tempolimit tartışmasını bir kez daha dinle ve 120 saniye veya 60–90 Almanca kelimeyle iki konuşmacının pozisyonunu aktar: *Frau Berger ist der Meinung, dass …*, *Herr Novak räumt ein, dass …, widerspricht aber …* Sonunda tek cümleyle hangi noktada yaklaştıklarını söyle. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Frau Berger ist der Meinung, dass ein Tempolimit von 100 auf der Autobahn nötig ist, weil es Emissionen und Unfälle verringert. Sie räumt allerdings ein, dass ein Tempolimit allein nicht ausreicht, sieht darin aber einen schnellen ersten Schritt. Herr Novak räumt ein, dass weniger Tempo die Emissionen senken kann, hält den Effekt aber für kleiner als behauptet. Er widerspricht nicht grundsätzlich, möchte aber zuerst den öffentlichen Verkehr ausbauen. Angenähert haben sich beide darin, dass mehrere Maßnahmen nötig sind.",
+  "rubric": [
+    "İki pozisyonu karıştırmadan aktardım.",
+    "Kısmi kabulleri doğru fiillerle verdim.",
+    "Yakınlaşma noktasını doğru buldum.",
+    "Tartışmada olmayan argüman eklemedim."
+  ],
+  "minWords": 60,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [katılmak] → *zustimmen* · [itiraz etmek] → *widersprechen* · [kabul etmek] → *einräumen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da otoyolda genel hız sınırı 130 km/s'dir; 100 km/s önerisi zaman zaman kamuoyunda tartışılır. Radyo tartışmalarında (*Diskussionssendung*) konuşmacılar çoğunlukla nazik ve dolaylı itiraz eder; *Das mag sein, aber ...* kalıbını yakalamak, tutumu doğru anlamanın anahtarıdır.
 
-🎯 **MİNİ GÖREV:** Almanca bir tartışma programından 5 dakika dinle. Her konuşmacı için bir satır yaz: pozisyon + en güçlü argüman + kısmi kabul (varsa).
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-5-2-transfer",
+  "kind": "output",
+  "title": "5.2 · Toplantı tutanağı",
+  "prompt": "Bir veli toplantısında iki görüş vardı: biri okul gezisinin ücretini düşürmek için gezi süresini kısaltmak istiyor, diğeri bunun yerine dayanışma fonu öneriyor; sonunda karar bir sonraki toplantıya kaldı. 80–110 Almanca kelimelik nesnel bir tutanak (Protokoll) yaz: pozisyonlar, argümanlar, kısmi kabul ve açık kalan nokta. Kimsenin adını uydurma; *eine Mutter / ein Vater* gibi ifadeler kullan.",
+  "modelDe": "Protokoll des Elternabends, Tagesordnungspunkt Schulausflug\n\nEine Mutter schlug vor, den Ausflug von drei auf zwei Tage zu verkürzen, damit die Kosten für alle Familien sinken. Ein Vater räumte ein, dass die Kosten für manche Familien eine Belastung sind, widersprach aber dem Vorschlag, weil das Programm dann stark gekürzt werden müsste. Er regte stattdessen einen Solidaritätsfonds an, in den Familien freiwillig einzahlen können. Mehrere Anwesende unterstützten beide Ideen teilweise. Eine Entscheidung wurde nicht getroffen; der Punkt wird beim nächsten Elternabend erneut besprochen.",
+  "rubric": [
+    "Pozisyonları nesnel ve kişisel yorumsuz aktardım.",
+    "Kısmi kabulü doğru gösterdim.",
+    "Açık kalan noktayı belirttim.",
+    "İsim veya karar uydurmadım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 5.3 — Not Alma ve Cevap Üretme
@@ -2197,25 +2336,42 @@ Not alma şablonu: Konu → 3 ana nokta → örnek → sonuç. Sınavda cevap ya
 > – Dann formulierst du ganze Sätze: Die Sprecherin betont, dass ... Ein Beispiel hierfür ist ... = Sonra tam cümle kurarsın: Konuşmacı şunu vurguluyor ... Buna bir örnek ...
 
 📖 **OKUMA METNİ**
-*Dinleme ipucu: Önce ekrana bakmadan her satırın 🔊 düğmesine bas ve dinle; soruları cevapladıktan sonra metni oku.*
+Önce ekran metnini açmadan dinle ve yalnızca Almanca kısa maddeler not al. Sonra notlarına bakarak cevapla.
+```c1-activity
+{
+  "id": "c1-5-3-reading",
+  "kind": "choice",
+  "title": "5.3 · Dinle: ana mesaj",
+  "prompt": "Konuşmacının ana mesajı ve sonucu hangisi?",
+  "stimulusDe": "Viele denken, Ehrenamt sei vor allem etwas für Pensionistinnen und Pensionisten. Tatsächlich engagieren sich in Österreich Menschen jeden Alters freiwillig – bei der Feuerwehr, im Rettungsdienst oder in Sportvereinen. Die Kernaussage meines Beitrags lautet: Ehrenamt ist kein Hobby am Rand, sondern eine tragende Säule der Gesellschaft. Ein Beispiel hierfür sind die freiwilligen Feuerwehren, die in vielen Gemeinden den Brandschutz sichern. Daraus folgt, dass der Staat Freiwillige besser unterstützen sollte – etwa durch Weiterbildung und Versicherungsschutz.",
+  "options": [
+    "Ehrenamt ist vor allem ein Hobby für Pensionistinnen und Pensionisten.",
+    "Ehrenamt ist eine tragende Säule der Gesellschaft; der Staat sollte Freiwillige besser unterstützen.",
+    "Freiwillige Feuerwehren sollten durch Berufsfeuerwehren ersetzt werden."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı yaygın düşünceyi (*Viele denken …*) düzeltiyor; *Die Kernaussage … lautet* ana mesajı, *Daraus folgt* sonucu veriyor. Örnek (gönüllü itfaiye) sonucu destekliyor, değiştirilmesini önermiyor.",
+  "listen": true
+}
+```
 
-> *Viele denken, Ehrenamt sei vor allem etwas für Pensionistinnen und Pensionisten.*
-> *Tatsächlich engagieren sich in Österreich Menschen jeden Alters freiwillig – bei der Feuerwehr, im Rettungsdienst oder in Sportvereinen.*
-> *Die Kernaussage meines Beitrags lautet: Ehrenamt ist kein Hobby am Rand, sondern eine tragende Säule der Gesellschaft.*
-> *Ein Beispiel hierfür sind die freiwilligen Feuerwehren, die in vielen Gemeinden den Brandschutz sichern.*
-> *Daraus folgt, dass der Staat Freiwillige besser unterstützen sollte – etwa durch Weiterbildung und Versicherungsschutz.*
-
-**Sorular:**
-1. Konuşmacı hangi yaygın düşünceyi düzeltiyor? → ______
-2. Ana mesaj (Kernaussage) nedir? → ______
-3. Verilen örnek nedir? → ______
-4. Konuşmacı hangi sonucu çıkarıyor? → ______
-
-**Cevap:**
-1) Gönüllülüğün sadece emekliler için olduğu düşüncesini.
-2) Gönüllülük toplumun taşıyıcı bir direği.
-3) Birçok belediyede yangından korunmayı sağlayan gönüllü itfaiyeler.
-4) Devlet gönüllüleri eğitim ve sigorta ile daha iyi desteklemeli.
+```c1-activity
+{
+  "id": "c1-5-3-listening",
+  "kind": "choice",
+  "title": "5.3 · Dinle: telefon mesajı",
+  "prompt": "Metni önce ekran metnini açmadan dinle ve not al. Arayan kişi ne istiyor?",
+  "options": [
+    "Er möchte seine Buchung stornieren, weil der Termin abgesagt wurde.",
+    "Er möchte für seine Gruppe ein späteres Abendessen und einen Raum für eine Besprechung am Donnerstag.",
+    "Er fragt, ob Haustiere im Hotel erlaubt sind."
+  ],
+  "correct": 1,
+  "explanation": "Mesajda iki istek var: akşam yemeğinin 20 Uhr'a kaydırılması ve perşembe sabahı toplantı odası. İptal veya evcil hayvan anılmıyor.",
+  "listen": true,
+  "stimulusDe": "Grüß Gott, hier spricht Thomas Huber von der Firma Alpentech. Wir haben für nächste Woche zwölf Zimmer bei Ihnen gebucht. Ich hätte zwei Anliegen. Erstens kommen wir am Mittwoch später an als geplant, deshalb würden wir das gemeinsame Abendessen gern von 18 auf 20 Uhr verschieben. Zweitens bräuchten wir am Donnerstagvormittag einen Raum für etwa zwölf Personen mit Beamer. Wenn das möglich ist, schicken Sie mir bitte ein Angebot per E-Mail. Meine Nummer ist null-sechs-sechs-vier, eins-zwei-drei, vier-fünf-sechs-sieben. Vielen Dank und auf Wiederhören."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Not şablonunu doldur: Konu → 3 ana nokta → örnek → sonuç.
@@ -2237,45 +2393,121 @@ Not alma şablonu: Konu → 3 ana nokta → örnek → sonuç. Sınavda cevap ya
 7) *Der Staat sollte Freiwillige unterstützen, weil viele wichtige Aufgaben wie der Brandschutz von ihnen getragen werden. Deshalb sollten sie Weiterbildung und Versicherungsschutz erhalten.* (Yazılı cevapta tek başına *Weil …* cümlesi C1 için fazla konuşma dilidir.)
 8) b) — kısa, anahtar kelimeli, oklu; a) cümle yazmak zaman kaybettirir.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Metni dinle, sadece Almanca madde not al, sonra notlarına bakarak 60 saniyede cevap ver: “Was ist die Kernaussage und welches Beispiel nennt die Sprecherin?”
+```c1-activity
+{
+  "id": "c1-5-3-writing",
+  "kind": "output",
+  "title": "5.3 · Notlardan resmî cevap",
+  "prompt": "Telefon mesajını not alarak dinle ve Bay Huber'e (Sie) 80–110 Almanca kelimelik bir e-posta yaz: iki isteği tekrar et, birini onayla (akşam yemeği 20 Uhr mümkün), diğeri için bir soru sor (oda için kesin saat). Fiyat veya oda adı uydurma.",
+  "modelDe": "Sehr geehrter Herr Huber,\n\nvielen Dank für Ihre Nachricht. Gern bestätige ich Ihnen, dass wir das gemeinsame Abendessen am Mittwoch auf 20 Uhr verschieben können. Für Donnerstagvormittag haben wir grundsätzlich einen Raum für zwölf Personen mit Beamer verfügbar. Damit ich Ihnen ein passendes Angebot schicken kann, teilen Sie mir bitte noch mit, von wann bis wann Sie den Raum benötigen und ob Sie Getränke oder einen Imbiss wünschen. Sobald ich Ihre Angaben habe, sende ich Ihnen das Angebot per E-Mail.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "İki isteği doğru anladım ve tekrarladım.",
+    "Onayı ve açık soruyu ayırdım.",
+    "Fiyat veya ayrıntı uydurmadım.",
+    "Resmî Sie üslubu ve kapanış doğru."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-5-3-speaking",
+  "kind": "output",
+  "title": "5.3 · Konuş: notlarından cevap",
+  "prompt": "Gönüllülük metnini dinle, yalnızca Almanca madde not al ve notlarına bakarak 120 saniye veya 60–90 Almanca kelimeyle cevap ver: “Was ist die Kernaussage, welches Beispiel wird genannt, und was folgt daraus?” Sonunda kendi görüşünü bir cümleyle ayrı ekle. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Die Sprecherin korrigiert zunächst die verbreitete Meinung, Ehrenamt sei vor allem etwas für Pensionistinnen und Pensionisten. Die Kernaussage lautet, dass Ehrenamt eine tragende Säule der Gesellschaft ist. Als Beispiel nennt sie die freiwilligen Feuerwehren, die in vielen Gemeinden den Brandschutz sichern. Daraus folgt für sie, dass der Staat Freiwillige besser unterstützen sollte, etwa durch Weiterbildung und Versicherungsschutz. Ich persönlich halte vor allem die Weiterbildung für wichtig.",
+  "rubric": [
+    "Kernaussage, örnek ve sonucu ayrı verdim.",
+    "Notlarımdan konuştum.",
+    "Kendi görüşümü konuşmacınınkinden ayırdım.",
+    "Metinde olmayan bilgi eklemedim."
+  ],
+  "minWords": 60,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [madde notlar] → *Stichpunkte* · [ana mesaj] → *Kernaussage* · [buradan çıkar] → *daraus folgt*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da emekliye *Pensionist/Pensionistin* denir (Almanya'da daha çok *Rentner/Rentnerin*). Gönüllü itfaiye (*Freiwillige Feuerwehr*) birçok küçük yerleşimde toplum hayatının merkezindedir; dinleme metinlerinde sık geçer.
 
-🎯 **MİNİ GÖREV:** Bir Almanca radyo haberini dinle, 6 Almanca madde not al ve notlarından 80 kelimelik bir özet yaz. Kişi zamirlerinin konuşmacıyla uyumunu kontrol et.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-5-3-transfer",
+  "kind": "output",
+  "title": "5.3 · Sesli mesaj bırak",
+  "prompt": "Bir iş görüşmesi için insan kaynaklarından gelen sesli mesajı kaçırdın; kendi notların: *Termin Di 10 Uhr → geht nicht (Frühschicht) · Alternative? · Unterlagen: Zeugnisse mitbringen*. Geri arayıp karşılaşamadığın için 60–90 Almanca kelimelik bir sesli mesaj (Sie) bırak: kim olduğunu söyle, sorunu açıkla, alternatif öner, belgeleri getireceğini onayla, numaranı ver (uydurma bir örnek numara kullan).",
+  "modelDe": "Guten Tag, hier spricht Ayşe Demir. Ich rufe wegen des Vorstellungsgesprächs am Dienstag um zehn Uhr zurück. Vielen Dank für die Einladung, ich freue mich sehr darüber. Leider habe ich an diesem Vormittag Frühschicht und kann den Termin deshalb nicht wahrnehmen. Wäre ein Termin am Nachmittag oder am Mittwochvormittag möglich? Die Zeugnisse bringe ich selbstverständlich mit. Sie erreichen mich unter null-sechs-sechs-null, eins-eins-zwei, drei-drei-vier. Vielen Dank und auf Wiederhören.",
+  "rubric": [
+    "Kim olduğumu ve neden aradığımı başta söyledim.",
+    "Sorunu ve alternatifi net verdim.",
+    "Notlardaki her maddeye değindim.",
+    "Telefonda anlaşılır kısa cümleler kullandım."
+  ],
+  "minWords": 60
+}
+```
 
 ---
-## 📝 MODÜL 5 TESTİ (100 puan)
-*Önce her satırı 🔊 ile dinle, sonra soruları cevapla.*
+## 📝 MODÜL 5 TESTİ (aktif performans kontrolü)
 
-> *Moderatorin: Herr Leitner, Sie forschen zu Homeoffice. Wie fällt Ihre Bilanz aus?*
-> *Leitner: Zunächst einmal überwiegend positiv. Die Beschäftigten sparen Wegzeit und arbeiten oft konzentrierter.*
-> *Moderatorin: Kritiker sagen, die Teams wachsen auseinander.*
-> *Leitner: Das mag stimmen, allerdings vor allem dort, wo es keine festen Bürotage gibt.*
-> *Leitner: Zusammenfassend würde ich sagen: Homeoffice funktioniert, wenn klare Regeln vereinbart werden.*
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
 
-1. (10) Konuşmanın konusu nedir?
-2. (10) Leitner'in genel değerlendirmesi nedir?
-3. (10) İki olumlu etki yaz.
-4. (10) *Das mag stimmen, allerdings ...* — Leitner eleştiriye katılıyor mu? Açıkla.
-5. (10) Hangi sinyal kelimeleri yapıyı gösteriyor? İki tane yaz.
-6. (15) Konuşmayı 5 Almanca madde not hâline getir.
-7. (15) Notlarından 50–60 kelimelik bir Almanca özet yaz (*Der Experte betont, dass ...*).
-8. (10) *einräumen* veya *relativieren* ile Leitner'in tutumunu anlatan bir cümle kur.
-9. (10) Avusturya'da emekliye ne denir, Almanya'da hangi kelime daha yaygındır?
+```c1-activity
+{
+  "id": "c1-5-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 5 · Dinle: röportaj",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Leitner'in eleştiriye cevabı hangisi?",
+  "options": [
+    "Er weist die Kritik zurück, weil Teams im Homeoffice nie auseinanderwachsen.",
+    "Er räumt ein, dass Teams auseinanderwachsen können, vor allem ohne feste Bürotage, und relativiert die Kritik damit.",
+    "Er stimmt der Kritik vollständig zu und rät von Homeoffice ab."
+  ],
+  "correct": 1,
+  "explanation": "*Das mag stimmen, allerdings vor allem dort, wo …* kısmi kabul + sınırlama. Sonuç: *Homeoffice funktioniert, wenn klare Regeln vereinbart werden.*",
+  "listen": true,
+  "stimulusDe": "Moderatorin: Herr Leitner, Sie forschen zu Homeoffice. Wie fällt Ihre Bilanz aus?\nLeitner: Zunächst einmal überwiegend positiv. Die Beschäftigten sparen Wegzeit und arbeiten oft konzentrierter.\nModeratorin: Kritiker sagen, die Teams wachsen auseinander.\nLeitner: Das mag stimmen, allerdings vor allem dort, wo es keine festen Bürotage gibt.\nLeitner: Zusammenfassend würde ich sagen: Homeoffice funktioniert, wenn klare Regeln vereinbart werden."
+}
+```
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) Evden çalışma (Homeoffice) araştırmasının sonuçları.
-2) Çoğunlukla olumlu.
-3) Yol süresinden tasarruf, daha yoğunlaşarak çalışma.
-4) Kısmen: eleştiriyi kabul ediyor ama sadece sabit ofis günü olmayan yerler için geçerli olduğunu söylüyor.
-5) *Zunächst*, *allerdings*, *Zusammenfassend*.
-6) Örnek: *Homeoffice-Bilanz: positiv · Wegzeit ↓ · Konzentration ↑ · Kritik: Teams entfremden → v. a. ohne Bürotage · Fazit: klare Regeln*
-7) Kontrol: konu + değerlendirme + iki etki + kısmi itiraz + sonuç; zamirler doğru.
-8) Örnek: *Leitner räumt ein, dass Teams auseinanderwachsen können, relativiert die Kritik aber.*
-9) *Pensionist/Pensionistin* — Almanya'da *Rentner/Rentnerin*.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+```c1-activity
+{
+  "id": "c1-5-test-writing",
+  "kind": "output",
+  "title": "Kapitel 5 · Notlar ve özet",
+  "prompt": "Leitner röportajını dinle; önce en fazla beş Almanca madde not al, sonra notlarından 70–100 Almanca kelimelik bir özet yaz (*Der Experte betont, dass …*, *Er räumt ein, dass …*). Notlarını ve özetini birlikte gir. Röportajda olmayan bilgi ekleme.",
+  "modelDe": "Notizen: Homeoffice-Bilanz überwiegend positiv · Wegzeit gespart · konzentrierter · Kritik: Teams wachsen auseinander → v. a. ohne Bürotage · Fazit: klare Regeln\n\nIm Interview zieht der Forscher Leitner eine überwiegend positive Bilanz zum Homeoffice. Der Experte betont, dass Beschäftigte Wegzeit sparen und oft konzentrierter arbeiten. Auf die Kritik, Teams würden auseinanderwachsen, reagiert er differenziert. Er räumt ein, dass dieses Risiko besteht, sieht es aber vor allem dort, wo es keine festen Bürotage gibt. Abschließend fasst er zusammen, dass Homeoffice funktioniert, wenn klare Regeln vereinbart werden.",
+  "rubric": [
+    "Notlarım kısa ve Almanca.",
+    "Özet notlarımdan çıkıyor.",
+    "Kısmi kabulü doğru aktardım.",
+    "Röportajda olmayan bilgi eklemedim."
+  ],
+  "minWords": 70
+}
+```
+
+```c1-activity
+{
+  "id": "c1-5-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 5 · Dinlediğine cevap ver",
+  "prompt": "Leitner röportajını dinledikten sonra bir meslektaşın (du) soruyor: *Und, was sagt der Experte? Sollten wir mehr Homeoffice machen?* 120 saniye veya 80–110 Almanca kelimeyle önce röportajı özetle, sonra kendi görüşünü ayrı ver ve bir soruyla bitir. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Der Experte, Herr Leitner, sieht Homeoffice überwiegend positiv. Er sagt, dass Beschäftigte Wegzeit sparen und oft konzentrierter arbeiten. Die Kritik, dass Teams auseinanderwachsen, nimmt er ernst, meint aber, dass das vor allem passiert, wenn es keine festen Bürotage gibt. Sein Fazit ist, dass Homeoffice mit klaren Regeln funktioniert. Für uns an der Rezeption ist das natürlich nur begrenzt möglich. Ich könnte mir aber vorstellen, dass Aufgaben wie Abrechnungen oder Reservierungsanfragen teilweise von zu Hause erledigt werden. Was meinst du, welche Aufgaben würden sich bei uns dafür eignen?",
+  "rubric": [
+    "Önce yalnızca röportajı aktardım.",
+    "Kendi görüşümü açıkça ayırdım.",
+    "Görüşümü kendi iş bağlamına uyarladım.",
+    "Somut bir soruyla bitirdim."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 ---
 
