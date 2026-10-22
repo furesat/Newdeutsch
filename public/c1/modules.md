@@ -3009,6 +3009,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Sunum yapma, fikir savunma, karşı çıkma ve spontane cevap üretme becerisi geliştirmek.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Einstieg, Gliederung, iki ana nokta ve Fazit'ten oluşan 2 dakikalık bir sunum yapmak; karşı görüşü önce kabul edip sonra nazik ama net itiraz etmek; beklenmedik bir soruya dört adımla (soruyu çerçevele, geçici pozisyon, gerekçe + örnek, toparla) cevap vermek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 7.1 — Kısa Sunum Yapısı
@@ -3038,27 +3044,42 @@ Sunum şablonu: Konu → neden önemli → 2 ana nokta → örnek → sonuç. C1
 > – „Zum Schluss ziehe ich ein kurzes Fazit.“ So wissen alle, wo du gerade bist. = “Son olarak kısa bir sonuç çıkaracağım.” Böylece herkes nerede olduğunu bilir.
 
 📖 **OKUMA METNİ**
-*Örnek kısa sunum (yaklaşık 2 dakika) — yapıya dikkat et:*
+Sunumun beş bölümünü (Einstieg, Gliederung, Punkt 1, Punkt 2, Fazit) bul ve geçiş ifadelerini işaretle.
+```c1-activity
+{
+  "id": "c1-7-1-reading",
+  "kind": "choice",
+  "title": "7.1 · Sunumun yapısı",
+  "prompt": "Bu kısa sunum hakkında hangisi doğru?",
+  "stimulusDe": "(Einstieg) Ich möchte heute über das Homeoffice sprechen – ein Thema, das seit einigen Jahren fast alle Beschäftigten im Büro betrifft.\n\n(Gliederung) Zunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Risiken, und zum Schluss ziehe ich ein kurzes Fazit.\n\n(Punkt 1) Ein klarer Vorteil ist die gewonnene Zeit: Wer nicht pendeln muss, spart in größeren Städten oft eine Stunde pro Tag.\n\n(Punkt 2) Ein Risiko sehe ich dagegen in der Isolation. Wenn Teams sich kaum noch treffen, leidet häufig der informelle Austausch.\n\n(Fazit) Zusammenfassend würde ich sagen: Eine Mischung aus Büro- und Homeoffice-Tagen verbindet die Vorteile beider Modelle.",
+  "options": [
+    "Die Gliederung kommt erst nach dem ersten Punkt, damit das Publikum neugierig bleibt.",
+    "Die Gliederung im zweiten Satz kündigt Vorteile, Risiken und Fazit an; das Fazit verbindet beide Punkte, ohne ein neues Argument zu bringen.",
+    "Der Sprecher nennt im Fazit ein drittes Argument, um überzeugender zu wirken."
+  ],
+  "correct": 1,
+  "explanation": "*Zunächst … anschließend … zum Schluss* ikinci cümlede yolu gösteriyor. Fazit karma modeli öneriyor; yeni argüman yok.",
+  "listen": false
+}
+```
 
-> *(Einstieg) Ich möchte heute über das Homeoffice sprechen – ein Thema, das seit einigen Jahren fast alle Beschäftigten im Büro betrifft.*
->
-> *(Gliederung) Zunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Risiken, und zum Schluss ziehe ich ein kurzes Fazit.*
->
-> *(Punkt 1) Ein klarer Vorteil ist die gewonnene Zeit: Wer nicht pendeln muss, spart in größeren Städten oft eine Stunde pro Tag.*
->
-> *(Punkt 2) Ein Risiko sehe ich dagegen in der Isolation. Wenn Teams sich kaum noch treffen, leidet häufig der informelle Austausch.*
->
-> *(Fazit) Zusammenfassend würde ich sagen: Eine Mischung aus Büro- und Homeoffice-Tagen verbindet die Vorteile beider Modelle.*
-
-**Sorular:**
-1. Konuşmacı ana noktalarını nerede duyuruyor? → ______
-2. Birinci nokta hangi örnekle destekleniyor? → ______
-3. Sonuçta yeni bir argüman var mı? → ______
-
-**Cevap:**
-1) İkinci cümlede: *Zunächst gehe ich auf … ein, anschließend …, zum Schluss …*
-2) İşe gidip gelme süresinden kazanılan zaman (büyük şehirlerde günde yaklaşık bir saat).
-3) Hayır; iki noktayı toparlayan bir öneri var (karma model).
+```c1-activity
+{
+  "id": "c1-7-1-listening",
+  "kind": "choice",
+  "title": "7.1 · Dinle: sunum geri bildirimi",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Hoca sunum için neyi en önemli iyileştirme olarak görüyor?",
+  "options": [
+    "Mehr Folien mit Zahlen zeigen.",
+    "Eine hörbare Gliederung am Anfang und klare Übergänge zwischen den Punkten.",
+    "Schneller sprechen, damit mehr Inhalt in zwei Minuten passt."
+  ],
+  "correct": 1,
+  "explanation": "Hoca içeriği iyi buluyor ama dinleyicinin nerede olduğunu bilmediğini söylüyor: başta *Gliederung* ve noktalar arasında *Mein zweiter Punkt …* gibi geçişler. Hız ve slayt önerilmiyor.",
+  "listen": true,
+  "stimulusDe": "Inhaltlich war Ihre Präsentation stark, Ihre Beispiele aus dem Hotel waren sehr anschaulich. Mein wichtigster Hinweis betrifft die Struktur. Am Anfang haben Sie sofort mit dem ersten Beispiel begonnen, ohne zu sagen, wohin die Reise geht. Deshalb wusste das Publikum nie genau, wo Sie gerade stehen. Nennen Sie nach dem Einstieg kurz Ihre Gliederung, und markieren Sie die Übergänge hörbar, zum Beispiel mit: Mein zweiter Punkt betrifft … Schneller sprechen müssen Sie übrigens nicht, im Gegenteil: Kurze Pausen helfen dem Publikum."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Sunum şablonunu sırala: Fazit · Einstieg · Punkt 2 · Gliederung · Punkt 1
@@ -3080,13 +3101,63 @@ Sunum şablonu: Konu → neden önemli → 2 ana nokta → örnek → sonuç. C1
 7) Konu net değil, dolgu kelimeler (*ja, also, halt*) var, Gliederung yok.
 8) *Damit komme ich zu einem Punkt, der oft übersehen wird: …*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Telefonda kronometre aç ve 2 dakikalık bir sunum yap: “Sollte es in Österreich mehr autofreie Innenstädte geben?” Einstieg, Gliederung, iki nokta ve Fazit'i duyulur şekilde kullan; kaydet ve dolgu kelimelerini say.
+```c1-activity
+{
+  "id": "c1-7-1-writing",
+  "kind": "output",
+  "title": "7.1 · Sunum notları",
+  "prompt": "“Sollten Hotels auf Einwegplastik verzichten?” konusunda 2 dakikalık bir sunumun konuşma metnini 90–130 Almanca kelimeyle yaz. Beş bölüm: *Ich möchte heute über … sprechen*, *Zunächst … anschließend … zum Schluss …*, *Ein Vorteil ist …*, *Ein Risiko sehe ich …*, *Zusammenfassend würde ich sagen …*. Rakam uydurma.",
+  "modelDe": "Ich möchte heute über die Frage sprechen, ob Hotels auf Einwegplastik verzichten sollten.\n\nZunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Schwierigkeiten, und zum Schluss ziehe ich ein kurzes Fazit.\n\nEin klarer Vorteil ist, dass deutlich weniger Müll entsteht, etwa wenn Shampoo in Spendern statt in kleinen Flaschen angeboten wird. Viele Gäste nehmen das außerdem positiv wahr.\n\nEin Risiko sehe ich dagegen in den Kosten der Umstellung und in Hygienefragen, zum Beispiel beim Frühstücksbuffet.\n\nZusammenfassend würde ich sagen: Ein schrittweiser Verzicht ist sinnvoll, wenn man mit einfachen Bereichen wie dem Badezimmer beginnt.",
+  "rubric": [
+    "Beş bölüm net ve duyulur.",
+    "Gliederung ikinci cümlede.",
+    "Her noktada bir örnek var.",
+    "Fazit yeni argüman getirmiyor."
+  ],
+  "minWords": 90
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-7-1-speaking",
+  "kind": "output",
+  "title": "7.1 · Konuş: 2 dakikalık sunum",
+  "prompt": "Kronometreyle 120 saniyelik bir sunum yap: “Sollte es mehr autofreie Innenstädte geben?” Einstieg, Gliederung, iki nokta ve Fazit duyulur olsun; *ähm, also, halt* gibi dolgu kelimelerden kaçın. Mikrofon yoksa 80–110 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich möchte heute über autofreie Innenstädte sprechen, ein Thema, das in vielen Städten diskutiert wird. Zunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Nachteile, und zum Schluss ziehe ich ein kurzes Fazit. Ein klarer Vorteil ist die bessere Luft und mehr Platz für Fußgänger, Cafés und Grünflächen. Mein zweiter Punkt betrifft die Nachteile: Geschäfte befürchten weniger Kundschaft, und für Menschen mit eingeschränkter Mobilität wird der Weg schwieriger. Zusammenfassend würde ich sagen: Autofreie Zonen sind sinnvoll, wenn gute öffentliche Verkehrsmittel und Ausnahmen für Lieferungen und Menschen mit Behinderung geplant werden.",
+  "rubric": [
+    "Gliederung'u duyurdum.",
+    "Geçişler duyulur.",
+    "Dolgu kelime az.",
+    "Fazit iki noktayı topluyor."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [... hakkında konuşmak istiyorum] → *Ich möchte über ... sprechen* · [önce ... değineceğim] → *Zunächst gehe ich auf ... ein* · [son olarak bir sonuç çıkarıyorum] → *Zum Schluss ziehe ich ein Fazit*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki üniversite seminerlerinde kısa sunum (*Referat*) çok yaygındır; C1 sözlü sınavlarında da genellikle bir sunum (monolog) bölümü bulunur. Süre ve görev biçimi sınava göre değişir; güncel formatı ilgili kurumun resmî model sınavından kontrol et.
 
-🎯 **MİNİ GÖREV:** “Sollte Deutsch schon im Kindergarten verpflichtend gefördert werden?” konusunda 2 dakikalık sunumun konuşma notlarını yaz: 5 başlık, her birine tek bir anahtar cümle.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-7-1-transfer",
+  "kind": "output",
+  "title": "7.1 · Ekip toplantısı",
+  "prompt": "Ekip toplantısında 90 saniyede yeni bir öneriyi (örneğin otel resepsiyonunda dijital bekleme listesi) sunacaksın. Konuşma metnini 80–110 Almanca kelimeyle yaz: Einstieg, Gliederung, fayda, olası sorun + çözüm, Fazit ve somut bir sonraki adım. Rakam uydurma.",
+  "modelDe": "Ich möchte euch kurz einen Vorschlag für die Rezeption vorstellen. Zunächst erkläre ich die Idee, dann gehe ich auf ein mögliches Problem ein, und zum Schluss schlage ich einen nächsten Schritt vor. Die Idee ist eine digitale Warteliste: Gäste hinterlassen ihre Nummer und bekommen eine Nachricht, sobald ihr Zimmer fertig ist. So müssen sie nicht in der Lobby warten. Ein mögliches Problem ist, dass nicht alle Gäste ein Handy dabeihaben; für sie bleibt die bisherige Liste. Zusammenfassend würde ich sagen, dass sich ein Test lohnt. Mein Vorschlag: Wir probieren es zwei Wochen lang aus und besprechen dann die Erfahrungen.",
+  "rubric": [
+    "Kısa giriş ve Gliederung var.",
+    "Fayda ve sorun + çözüm dengeli.",
+    "Somut bir sonraki adım önerdim.",
+    "Ekip içi du/ihr tonu tutarlı."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 7.2 — Tartışmada Karşı Çıkma
@@ -3116,27 +3187,42 @@ C1 tartışma dili sert değildir. Önce karşı tarafın noktasını tanı, son
 > – Da bin ich nur teilweise einverstanden. In den Pausen ja, im Unterricht nur mit klaren Regeln. = Buna sadece kısmen katılıyorum. Teneffüste evet, derste sadece net kurallarla.
 
 📖 **OKUMA METNİ**
-*Bir tartışma programından kısa bir bölüm:*
+İtirazın adımlarını bul: kabul, karşı görüş, gerekçe ve kısmi uzlaşma.
+```c1-activity
+{
+  "id": "c1-7-2-reading",
+  "kind": "choice",
+  "title": "7.2 · Nazik itiraz",
+  "prompt": "Lindner'in tartışma stratejisi için hangisi doğru?",
+  "stimulusDe": "Moderatorin: Frau Huber, Sie fordern ein generelles Handyverbot an Schulen. Warum?\n\nHuber: Weil die Kinder sich nicht mehr konzentrieren können. Das ist doch offensichtlich.\n\nLindner: Ich verstehe Ihre Sorge, allerdings sehe ich das etwas anders. Ein Verbot löst das Problem nicht, es verschiebt es nur nach Hause.\n\nHuber: Aber irgendwo muss man doch anfangen!\n\nLindner: Da bin ich ganz bei Ihnen. Man darf nur nicht vergessen, dass Medienkompetenz ebenfalls gelernt werden muss – und zwar am besten in der Schule.",
+  "options": [
+    "Er ignoriert das Argument von Frau Huber und bringt sofort ein neues Thema.",
+    "Er erkennt die Sorge an, widerspricht mit „allerdings“, begründet und gibt ihr anschließend teilweise recht.",
+    "Er stimmt Frau Huber vollständig zu, um keinen Konflikt zu erzeugen."
+  ],
+  "correct": 1,
+  "explanation": "*Ich verstehe Ihre Sorge, allerdings …* → gerekçe (yasak sorunu eve kaydırır) → *Da bin ich ganz bei Ihnen* kısmi uzlaşma; ardından kendi noktasını (medya yetkinliği) tekrar vurguluyor.",
+  "listen": false
+}
+```
 
-> *Moderatorin: Frau Huber, Sie fordern ein generelles Handyverbot an Schulen. Warum?*
->
-> *Huber: Weil die Kinder sich nicht mehr konzentrieren können. Das ist doch offensichtlich.*
->
-> *Lindner: Ich verstehe Ihre Sorge, allerdings sehe ich das etwas anders. Ein Verbot löst das Problem nicht, es verschiebt es nur nach Hause.*
->
-> *Huber: Aber irgendwo muss man doch anfangen!*
->
-> *Lindner: Da bin ich ganz bei Ihnen. Man darf nur nicht vergessen, dass Medienkompetenz ebenfalls gelernt werden muss – und zwar am besten in der Schule.*
-
-**Sorular:**
-1. Lindner itirazına nasıl başlıyor? → ______
-2. Lindner'in ana karşı argümanı nedir? → ______
-3. Lindner nerede karşı tarafa kısmen hak veriyor? → ______
-
-**Cevap:**
-1) Önce endişeyi kabul ediyor: *Ich verstehe Ihre Sorge, allerdings sehe ich das etwas anders.*
-2) Yasak sorunu çözmez, eve kaydırır; ayrıca medya yetkinliği okulda öğrenilmeli.
-3) *Da bin ich ganz bei Ihnen.* — bir yerden başlamak gerektiği konusunda.
+```c1-activity
+{
+  "id": "c1-7-2-listening",
+  "kind": "choice",
+  "title": "7.2 · Dinle: toplantıda itiraz",
+  "prompt": "Metni önce ekran metnini açmadan dinle. İkinci konuşmacı ne öneriyor?",
+  "options": [
+    "Die Spätschicht ganz abzuschaffen.",
+    "Die neue Regel zuerst in einer Abteilung zu testen und nach einem Monat zu bewerten.",
+    "Die Entscheidung der Geschäftsführung zu überlassen und nichts zu ändern."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı amacı kabul ediyor (*nachvollziehbar*), itiraz ediyor (*allerdings*), gerekçe veriyor (çocuk bakımı) ve uzlaşma öneriyor: önce tek bölümde dene, bir ay sonra değerlendir.",
+  "listen": true,
+  "stimulusDe": "Ich finde es nachvollziehbar, dass wir die Schichten gerechter verteilen wollen. Allerdings sehe ich bei der Idee, dass alle zwingend zwei Spätschichten pro Woche übernehmen, ein Problem. Man darf nicht vergessen, dass einige Kolleginnen und Kollegen am Abend Kinder betreuen müssen. Mein Vorschlag wäre daher, die neue Regel zunächst nur in einer Abteilung zu testen. Nach einem Monat könnten wir gemeinsam bewerten, ob sie funktioniert, und sie dann eventuell anpassen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Bu itirazı yumuşat: *Nein, das ist völlig falsch.*
@@ -3158,13 +3244,63 @@ C1 tartışma dili sert değildir. Önce karşı tarafın noktasını tanı, son
 7) *Lassen Sie mich bitte kurz ausreden.*
 8) *Vielleicht können wir uns darauf einigen, dass klare Regeln wichtiger sind als ein totales Verbot.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Sesli oyna: Biri “Homeoffice sollte für alle Pflicht werden” diyor. 60 saniyede kibar ama net itiraz et: önce kabul (*nachvollziehbar*), sonra *allerdings*, sonra *Man darf nicht vergessen …*, sonunda uzlaşma önerisi.
+```c1-activity
+{
+  "id": "c1-7-2-writing",
+  "kind": "output",
+  "title": "7.2 · Yazılı karşı görüş",
+  "prompt": "Bir arkadaşın “Für alle Studierenden sollte es eine Anwesenheitspflicht geben” diyor. 70–100 Almanca kelimeyle kibar bir karşı görüş yaz: kabul (*nachvollziehbar*) → itiraz (*allerdings*) → gerekçe → örnek → uzlaşma önerisi.",
+  "modelDe": "Dein Argument ist nachvollziehbar: Wer regelmäßig in der Vorlesung sitzt, verpasst weniger und bleibt eher am Ball. Allerdings sehe ich eine allgemeine Anwesenheitspflicht kritisch. Viele Studierende arbeiten neben dem Studium oder betreuen Angehörige und können nicht jeden Termin wahrnehmen. Eine Kollegin von mir hat zum Beispiel nur dank aufgezeichneter Vorlesungen ihr Studium neben einem Teilzeitjob geschafft. Man darf außerdem nicht vergessen, dass Anwesenheit allein noch kein Lernen garantiert. Ein Kompromiss wäre, die Pflicht auf Seminare mit Diskussionen zu beschränken.",
+  "rubric": [
+    "Önce karşı tarafı kabul ettim.",
+    "*Allerdings* ile net itiraz ettim.",
+    "Gerekçe ve örnek var.",
+    "Uygulanabilir bir uzlaşma önerdim."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-7-2-speaking",
+  "kind": "output",
+  "title": "7.2 · Konuş: itiraz et",
+  "prompt": "Biri “Homeoffice sollte für alle Pflicht werden” diyor. 60–90 saniye veya 60–90 Almanca kelimeyle kibar ama net itiraz et: kabul → *allerdings* → *Man darf nicht vergessen, dass …* → uzlaşma önerisi. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich kann gut nachvollziehen, dass viele die Vorteile des Homeoffice schätzen, etwa die gesparte Zeit. Allerdings sehe ich eine allgemeine Pflicht kritisch. Man darf nicht vergessen, dass nicht jeder zu Hause einen ruhigen Arbeitsplatz hat, und manche Tätigkeiten, zum Beispiel an der Rezeption, lassen sich gar nicht von zu Hause erledigen. Außerdem leidet der Austausch im Team, wenn man sich kaum noch sieht. Ein Kompromiss wäre aus meiner Sicht, dass jeder selbst zwei Homeoffice-Tage pro Woche wählen kann, sofern die Arbeit das zulässt.",
+  "rubric": [
+    "Önce kabul ettim.",
+    "İtirazım net ama kibar.",
+    "Gerekçem somut.",
+    "Uzlaşma önerisiyle bitirdim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [Bunu biraz farklı görüyorum] → *Ich sehe das etwas anders* · [Buna sadece kısmen katılıyorum] → *Da bin ich nur teilweise einverstanden* · [Kısaca araya girebilir miyim?] → *Darf ich kurz einhaken?*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da tartışma üslubu genelde dolaylı ve kibardır; *Da muss ich leider widersprechen* veya *Ich würde das ein bisschen anders sehen* gibi yumuşatılmış ifadeler doğrudan *Das stimmt nicht*'ten daha iyi karşılanır. Resmî ortamda karşı tarafa *Frau/Herr + soyadı* ile hitap edilir.
 
-🎯 **MİNİ GÖREV:** Sınıf arkadaşın “Für alle Studierenden sollte es eine Anwesenheitspflicht geben” diyor. Ona yazılı olarak 6–8 cümlelik kibar bir karşı görüş yaz: kabul → itiraz → gerekçe → örnek → uzlaşma.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-7-2-transfer",
+  "kind": "output",
+  "title": "7.2 · Sözü almak ve korumak",
+  "prompt": "Bir tartışmada sözün kesiliyor ve sen de başka birinin sözünü nazikçe almak istiyorsun. 60–90 Almanca kelimeyle kısa bir diyalog bölümü yaz: sözün kesildiğinde ne dersin (*Lassen Sie mich bitte kurz ausreden*), sonra başkasının sözünü nazikçe nasıl alırsın (*Darf ich kurz einhaken?*) ve kısa bir itirazla bitir.",
+  "modelDe": "Ich: Meiner Meinung nach sollten Supermärkte länger geöffnet haben, weil viele erst spät von der Arbeit kommen …\nHerr Berger: Das ist doch völlig unnötig!\nIch: Lassen Sie mich bitte kurz ausreden. Ich wollte noch ergänzen, dass gerade Schichtarbeiter davon profitieren würden.\nHerr Berger: Aber die Angestellten …\nFrau Koç: Darf ich kurz einhaken? Ich verstehe beide Seiten. Allerdings sollte man nicht vergessen, dass längere Öffnungszeiten auch längere Schichten für das Personal bedeuten. Vielleicht wäre ein langer Einkaufsabend pro Woche ein guter Kompromiss.",
+  "rubric": [
+    "Sözümü kibarca korudum.",
+    "Sözü nazikçe aldım.",
+    "İtiraz gerekçeli.",
+    "Ton saygılı kaldı."
+  ],
+  "minWords": 60
+}
+```
 
 ---
 ## 📗 Lektion 7.3 — Spontane Cevap ve Zaman Kazanma
@@ -3194,25 +3330,42 @@ C1’de hemen mükemmel cevap vermek zorunda değilsin. Önce soruyu çerçevele
 > – Ich müsste darüber genauer nachdenken, aber ein Punkt ist sicher: Kinder brauchen eine Beziehung zu einem Menschen. = Bunu daha detaylı düşünmem gerekir ama bir nokta kesin: Çocukların bir insanla ilişkiye ihtiyacı var.
 
 📖 **OKUMA METNİ**
-*Spontan cevap için dört adımlık bir yöntem:*
+Spontan cevap yönteminin dört adımını ve her adımın faydasını bul.
+```c1-activity
+{
+  "id": "c1-7-3-reading",
+  "kind": "choice",
+  "title": "7.3 · Dört adım",
+  "prompt": "Metne göre hangisi doğru?",
+  "stimulusDe": "Erstens: Die Frage aufnehmen. Wer die Frage kurz wiederholt oder einordnet („Wenn ich es richtig verstanden habe …“), gewinnt Zeit und zeigt, dass er zugehört hat.\n\nZweitens: Eine vorläufige Position nennen. „Spontan würde ich sagen …“ signalisiert, dass man sich festlegt, aber offen bleibt.\n\nDrittens: Einen Grund und ein Beispiel liefern. Eine einzige gut erklärte Begründung wirkt überzeugender als fünf halbe.\n\nViertens: Den Bogen zurückschlagen – etwa mit „Deshalb würde ich sagen …“. So endet die Antwort klar statt zu verpuffen.",
+  "options": [
+    "Man sollte möglichst viele Gründe nennen, damit die Antwort vollständig wirkt.",
+    "Wer die Frage kurz einordnet, gewinnt Zeit; eine gut erklärte Begründung überzeugt mehr als mehrere halbe, und am Ende kehrt man zur Position zurück.",
+    "Eine vorläufige Position ist gefährlich, weil man sie später nicht mehr ändern darf."
+  ],
+  "correct": 1,
+  "explanation": "Metin: soruyu çerçevelemek zaman kazandırır; *eine einzige gut erklärte Begründung* daha ikna edici; *Deshalb würde ich sagen* ile kapanış. *Spontan würde ich sagen* pozisyonun açık kalabileceğini gösterir.",
+  "listen": false
+}
+```
 
-> *Erstens: Die Frage aufnehmen. Wer die Frage kurz wiederholt oder einordnet („Wenn ich es richtig verstanden habe …“), gewinnt Zeit und zeigt, dass er zugehört hat.*
->
-> *Zweitens: Eine vorläufige Position nennen. „Spontan würde ich sagen …“ signalisiert, dass man sich festlegt, aber offen bleibt.*
->
-> *Drittens: Einen Grund und ein Beispiel liefern. Eine einzige gut erklärte Begründung wirkt überzeugender als fünf halbe.*
->
-> *Viertens: Den Bogen zurückschlagen – etwa mit „Deshalb würde ich sagen …“. So endet die Antwort klar statt zu verpuffen.*
-
-**Sorular:**
-1. Soruyu tekrar etmenin iki faydası nedir? → ______
-2. *Spontan würde ich sagen* neyi işaret eder? → ______
-3. Metne göre kaç gerekçe yeterli? → ______
-
-**Cevap:**
-1) Zaman kazandırır ve dinlediğini gösterir.
-2) Bir pozisyon aldığını ama fikrini değiştirmeye açık olduğunu.
-3) İyi açıklanmış tek bir gerekçe, birçok yarım gerekçeden daha ikna edicidir.
+```c1-activity
+{
+  "id": "c1-7-3-listening",
+  "kind": "choice",
+  "title": "7.3 · Dinle: spontan cevap",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının pozisyonu nedir?",
+  "options": [
+    "Kinder sollten ab 16 auf keinen Fall wählen dürfen.",
+    "Eher ja, wenn die Schulen politische Bildung früher anbieten.",
+    "Sie hat keine Meinung, weil das Thema zu kompliziert ist."
+  ],
+  "correct": 1,
+  "explanation": "Dört adım: çerçeveleme (*Wenn ich die Frage richtig verstehe*), geçici pozisyon (*Spontan würde ich sagen: eher ja*), gerekçe + örnek, *Deshalb … sofern …* koşullu kapanış.",
+  "listen": true,
+  "stimulusDe": "Wenn ich die Frage richtig verstehe, geht es darum, ob man das Wahlalter allgemein auf sechzehn senken sollte. Spontan würde ich sagen: eher ja. Mein wichtigster Grund ist, dass viele Entscheidungen, zum Beispiel beim Klima oder bei der Bildung, gerade junge Menschen lange betreffen. In meinem Umfeld habe ich erlebt, dass Sechzehnjährige sich sehr ernsthaft mit Politik beschäftigen, wenn sie in der Schule gut darauf vorbereitet werden. Deshalb würde ich sagen: Ein Wahlrecht ab sechzehn ist sinnvoll, sofern politische Bildung früher in den Unterricht kommt."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Zaman kazanma ifadesi yaz (3 farklı).
@@ -3234,37 +3387,121 @@ C1’de hemen mükemmel cevap vermek zorunda değilsin. Önce soruyu çerçevele
 7) *Da bin ich mir ehrlich gesagt nicht sicher, aber ich vermute, dass …*
 8) Kontrol: çerçeve → geçici pozisyon → gerekçe + örnek → *Deshalb …* ile kapanış.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Aşağıdaki soruları rastgele seç, 5 saniye düşün, sonra 45 saniye cevap ver: *Sollte man Plastiksackerl verbieten?* · *Ist Social Media gut für die Demokratie?* · *Sollten Kinder ab 16 wählen dürfen?* Dört adımı kullan.
+```c1-activity
+{
+  "id": "c1-7-3-writing",
+  "kind": "output",
+  "title": "7.3 · Yazılı spontan cevap",
+  "prompt": "Bu soruya dört adımlı bir cevap yaz (60–90 Almanca kelime): *Sollten Hausaufgaben abgeschafft werden?* Adımlar: *Wenn ich die Frage richtig verstehe …* → *Spontan würde ich sagen …* → bir gerekçe + bir örnek → *Deshalb würde ich sagen …*",
+  "modelDe": "Wenn ich die Frage richtig verstehe, geht es darum, ob Schülerinnen und Schüler gar keine Hausaufgaben mehr bekommen sollten. Spontan würde ich sagen: nicht ganz abschaffen, aber deutlich reduzieren. Mein wichtigster Grund ist, dass Kinder zu Hause sehr unterschiedliche Bedingungen haben. Ein Kind mit eigenem Schreibtisch und Eltern, die helfen können, hat einen klaren Vorteil gegenüber einem Kind, das sich ein kleines Zimmer mit Geschwistern teilt. Deshalb würde ich sagen: Übungsphasen sollten möglichst in der Schule stattfinden, und zu Hause sollte nur kurz wiederholt werden.",
+  "rubric": [
+    "Soruyu çerçeveledim.",
+    "Geçici pozisyonum net.",
+    "Tek ama iyi açıklanmış gerekçe + örnek.",
+    "*Deshalb* ile toparladım."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-7-3-speaking",
+  "kind": "output",
+  "title": "7.3 · Konuş: beklenmedik soru",
+  "prompt": "Bir soru seç: *Sollte man Plastiksackerl verbieten?* · *Ist Social Media gut für die Demokratie?* · *Sollten Hotels Haustiere erlauben?* 5 saniye düşün, sonra 45–60 saniye dört adımla cevap ver. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Wenn ich die Frage richtig verstehe, geht es darum, ob Hotels Gäste mit Haustieren aufnehmen sollten. Spontan würde ich sagen: ja, aber nicht in allen Zimmern. Mein wichtigster Grund ist, dass viele Menschen nur dann verreisen können, wenn ihr Hund mitkommen darf. Gleichzeitig gibt es Gäste mit Allergien. In einem Hotel, das ich kenne, gibt es deshalb eigene Zimmer für Tiere. Deshalb würde ich sagen: Haustiere ja, wenn es klare Regeln und getrennte Zimmer gibt.",
+  "rubric": [
+    "Soruyu çerçeveleyerek başladım.",
+    "Pozisyonum net ama açık.",
+    "Gerekçe + örnek var.",
+    "Net bir kapanış yaptım."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [Bu ilginç bir soru] → *Das ist eine interessante Frage* · [doğru anladıysam] → *Wenn ich es richtig verstanden habe* · [spontan olarak derdim ki] → *Spontan würde ich sagen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da 16 yaşındakiler genel seçimlerde oy kullanabilir; bu yüzden *Wählen mit 16* konusu tartışma sorularında sık geçer. Sözlü sınavda sınav görevlisi bilerek beklenmedik bir soru sorabilir — sessiz kalmak yerine zaman kazanma kalıplarını kullanmak olumlu değerlendirilir.
 
-🎯 **MİNİ GÖREV:** Kendine 5 beklenmedik soru yaz (iş, şehir, eğitim, çevre, teknoloji). Her birine dört adımlı 30 saniyelik cevap ver ve kendini kaydet.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-7-3-transfer",
+  "kind": "output",
+  "title": "7.3 · Mülakat sorusu",
+  "prompt": "Bir iş görüşmesinde beklenmedik bir soru geliyor: *Was würden Sie tun, wenn ein Gast sich lautstark über sein Zimmer beschwert?* 70–100 Almanca kelimeyle dört adımlı bir cevap yaz (Sie). Kendi deneyiminden kısa bir örnek ver; şirket kuralı uydurma.",
+  "modelDe": "Wenn ich die Frage richtig verstehe, möchten Sie wissen, wie ich mit einer akuten Beschwerde umgehe. Spontan würde ich sagen: zuerst ruhig zuhören und den Gast nicht unterbrechen. Wer sich ernst genommen fühlt, beruhigt sich meist schneller. In meinem letzten Job hat sich ein Gast zum Beispiel über Lärm beschwert; ich habe mich entschuldigt, das Problem notiert und ihm noch am selben Abend ein ruhigeres Zimmer angeboten. Deshalb würde ich sagen: Zuhören, eine konkrete Lösung anbieten und später nachfragen, ob alles in Ordnung ist.",
+  "rubric": [
+    "Soruyu kendi sözlerimle çerçeveledim.",
+    "Net bir yaklaşım söyledim.",
+    "Somut bir deneyim örneği verdim.",
+    "Resmî Sie üslubu tutarlı."
+  ],
+  "minWords": 70
+}
+```
 
 ---
-## 📝 MODÜL 7 TESTİ (100 puan)
-1. (10) Kısa sunumun beş bölümünü sırala ve her biri için birer Almanca kalıp ver.
-2. (10) Gliederung cümlesi yaz: *Digitalisierung in der Verwaltung* — avantajlar, riskler, sonuç.
-3. (10) Bu girişi düzelt: *Ja, also, ähm, ich rede jetzt halt über Tourismus.*
-4. (10) Bu itirazı kibar hale getir: *Das ist Unsinn, Sie haben keine Ahnung.*
-5. (10) *Ihr Punkt ist nachvollziehbar, allerdings …* ile itiraz et: *Alle Geschäfte sollten um 18 Uhr schließen.*
-6. (10) Sözün kesildiğinde ne dersin? Sen birinin sözünü nazikçe nasıl alırsın? (iki cümle)
-7. (15) Spontan soruya dört adımlı cevap yaz: *Sollten Hausaufgaben abgeschafft werden?*
-8. (15) “Sollte Wien mehr Fußgängerzonen bekommen?” konusunda 80–100 kelimelik konuşma metni yaz (Einstieg → Gliederung → 2 nokta → Fazit).
-9. (10) *Keine Ahnung* ve *Das stimmt nicht* yerine C1 düzeyinde iki alternatif yaz.
+## 📝 MODÜL 7 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) Einstieg (*Ich möchte heute über … sprechen*) → Gliederung (*Zunächst … anschließend … zum Schluss …*) → Punkt 1 (*Ein Vorteil ist …*) → Punkt 2 (*Ein Risiko sehe ich …*) → Fazit (*Zusammenfassend würde ich sagen …*).
-2) *Zunächst gehe ich auf die Vorteile der digitalen Verwaltung ein, anschließend auf mögliche Risiken, und zum Schluss ziehe ich ein Fazit.*
-3) *Ich möchte heute über den Tourismus in Österreich sprechen.*
-4) *Da muss ich leider widersprechen.* / *Ich sehe das etwas anders.*
-5) *Ihr Punkt ist nachvollziehbar, allerdings brauchen viele Berufstätige längere Öffnungszeiten.*
-6) *Lassen Sie mich bitte kurz ausreden.* · *Darf ich kurz einhaken?*
-7) Kontrol: soruyu çerçeveleme → geçici pozisyon (*Spontan würde ich sagen …*) → gerekçe + örnek → *Deshalb …*
-8) Kontrol: beş bölüm duyulur; geçiş ifadeleri; dolgu kelime yok; net sonuç.
-9) *Da bin ich mir nicht sicher, aber ich vermute …* · *Das sehe ich etwas anders.*
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-7-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 7 · Sunum girişini değerlendir",
+  "prompt": "Bu sunum girişinde ne eksik?",
+  "options": [
+    "Eine Gliederung, die dem Publikum sagt, welche Punkte folgen.",
+    "Ein Fazit am Anfang, damit das Publikum das Ergebnis schon kennt.",
+    "Mehr Füllwörter, damit der Vortrag natürlicher klingt."
+  ],
+  "correct": 0,
+  "explanation": "Konuşmacı konuyu tanıtıyor ve doğrudan ilk örneğe geçiyor; hangi noktaların geleceğini söyleyen bir Gliederung yok. Dolgu kelimeler zaten var ve azaltılmalı.",
+  "listen": false,
+  "stimulusDe": "Ja, also, ich möchte heute über Fußgängerzonen in Wien sprechen. Ähm, letzte Woche war ich zum Beispiel in der Mariahilfer Straße, und da war es echt voll, aber halt auch irgendwie angenehm, weil keine Autos fahren …"
+}
+```
+
+```c1-activity
+{
+  "id": "c1-7-test-writing",
+  "kind": "output",
+  "title": "Kapitel 7 · Konuşma metni",
+  "prompt": "“Sollte Wien mehr Fußgängerzonen bekommen?” konusunda 80–110 Almanca kelimelik bir konuşma metni yaz: Einstieg → Gliederung → iki nokta → Fazit. Geçiş ifadelerini kullan, dolgu kelime yazma; istatistik uydurma.",
+  "modelDe": "Ich möchte heute über die Frage sprechen, ob Wien mehr Fußgängerzonen bekommen sollte. Zunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Probleme, und zum Schluss ziehe ich ein kurzes Fazit. Ein klarer Vorteil ist die höhere Lebensqualität: Ohne Autos wird es leiser, und Menschen verweilen länger auf Plätzen und in Geschäften. Mein zweiter Punkt betrifft die Probleme: Anrainer brauchen Zufahrt, und Lieferungen müssen weiterhin möglich sein. Zusammenfassend würde ich sagen: Mehr Fußgängerzonen sind sinnvoll, wenn Lieferzeiten und Ausnahmen für Anrainer von Anfang an mitgeplant werden.",
+  "rubric": [
+    "Beş bölüm duyulur.",
+    "Gliederung'da geçiş ifadeleri var.",
+    "Dolgu kelime yok.",
+    "Fazit net; rakam uydurmadım."
+  ],
+  "minWords": 80
+}
+```
+
+```c1-activity
+{
+  "id": "c1-7-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 7 · İtiraz + spontan cevap",
+  "prompt": "Biri “Alle Geschäfte sollten um 18 Uhr schließen” diyor. 90 saniye veya 70–100 Almanca kelimeyle cevap ver: önce kibarca itiraz et (kabul → *allerdings* → gerekçe), sonra moderatörün spontane sorusuna *(Und was wäre Ihr Kompromiss?)* dört adımla cevap ver. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ihr Punkt ist nachvollziehbar, denn auch die Beschäftigten im Handel brauchen einen geregelten Feierabend. Allerdings brauchen viele Berufstätige längere Öffnungszeiten, weil sie selbst erst nach achtzehn Uhr von der Arbeit kommen. Zu Ihrer Frage nach einem Kompromiss: Wenn ich Sie richtig verstehe, suchen Sie eine Lösung, die beiden Seiten gerecht wird. Spontan würde ich sagen: ein bis zwei lange Einkaufsabende pro Woche. In einigen Städten funktioniert das bereits gut. Deshalb würde ich sagen: kein generelles Ende um achtzehn Uhr, aber klare Grenzen.",
+  "rubric": [
+    "İtirazı kabulle başlattım.",
+    "Gerekçem somut.",
+    "Spontan soruya dört adımla cevap verdim.",
+    "Ton kibar ve net."
+  ],
+  "minWords": 70,
+  "seconds": 90
+}
+```
 
 ---
 
