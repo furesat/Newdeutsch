@@ -5010,6 +5010,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Avusturya’da üniversite, kurum ve resmi yazışmalarda C1 düzeyi iletişim kurmak.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Hocaya, öğrenci işlerine veya bir kuruma konu satırı, unvanlı hitap, kısa bağlam, net rica ve ek bilgisiyle resmî e-posta yazmak; Sprechstunde'de durumunu açıklayıp dolaylı soru ve anlama kontrolü kullanmak; resmî yazıları (Bescheid, form açıklaması) anlayıp sade dille aktarmak ve gerektiğinde ek süre istemek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 11.1 — Üniversite E-postası
@@ -5039,28 +5045,42 @@ Resmi e-posta yapısı: konu satırı → hitap → kısa bağlam → net talep 
 > – Klar und früh: „Könnten Sie mir bitte mitteilen, ob meine Unterlagen vollständig sind?“ Und vergiss die Matrikelnummer im Betreff nicht. = Net ve erken: “Belgelerimin eksiksiz olup olmadığını bana bildirebilir misiniz?” Konu satırına öğrenci numarasını da unutma.
 
 📖 **OKUMA METNİ**
-> *Betreff: Anerkennung von Lehrveranstaltungen – Matrikelnummer 12345678*
->
-> *Sehr geehrte Frau Mag. Leitner,*
->
-> *ich studiere seit diesem Wintersemester im Bachelorstudium Wirtschaftswissenschaften und wende mich an Sie, weil ich mir zwei Lehrveranstaltungen aus meinem Studium in Istanbul anerkennen lassen möchte. Die Zeugnisse und Kursbeschreibungen finden Sie im Anhang.*
->
-> *Könnten Sie mir bitte mitteilen, ob die Unterlagen vollständig sind und bis wann ich mit einer Entscheidung rechnen kann?*
->
-> *Für Ihre Rückmeldung danke ich Ihnen im Voraus.*
->
-> *Mit freundlichen Grüßen*
-> *Elif Demir*
+E-postanın parçalarını işaretle: konu satırı, hitap, bağlam, rica, ekler, kapanış.
+```c1-activity
+{
+  "id": "c1-11-1-reading",
+  "kind": "choice",
+  "title": "11.1 · Resmî e-postanın yapısı",
+  "prompt": "Bu e-posta için hangisi doğru?",
+  "stimulusDe": "Betreff: Anerkennung von Lehrveranstaltungen – Matrikelnummer 12345678\n\nSehr geehrte Frau Mag. Leitner,\n\nich studiere seit diesem Wintersemester im Bachelorstudium Wirtschaftswissenschaften und wende mich an Sie, weil ich mir zwei Lehrveranstaltungen aus meinem Studium in Istanbul anerkennen lassen möchte. Die Zeugnisse und Kursbeschreibungen finden Sie im Anhang.\n\nKönnten Sie mir bitte mitteilen, ob die Unterlagen vollständig sind und bis wann ich mit einer Entscheidung rechnen kann?\n\nFür Ihre Rückmeldung danke ich Ihnen im Voraus.\n\nMit freundlichen Grüßen Elif Demir",
+  "options": [
+    "Die Bitte steht erst im letzten Satz nach den Grußformeln.",
+    "Nach einem kurzen Kontext folgt sofort eine klare Bitte; die Unterlagen werden mit „finden Sie im Anhang“ angekündigt.",
+    "Die Verfasserin nennt keinen Grund für ihre E-Mail."
+  ],
+  "correct": 1,
+  "explanation": "Bağlam (*wende mich an Sie, weil …*) → ek bilgisi (*im Anhang*) → net rica (*Könnten Sie mir bitte mitteilen, ob … und bis wann …*). Konu satırında konu ve Matrikelnummer var.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Konu satırında hangi iki bilgi var? → ______
-2. Yazar ne istiyor? Bu rica e-postanın neresinde? → ______
-3. Ekler hangi kalıpla belirtiliyor? → ______
-
-**Cevap:**
-1) Konu (*Anerkennung von Lehrveranstaltungen*) ve öğrenci numarası (*Matrikelnummer*).
-2) Belgelerin eksiksiz olup olmadığını ve kararın ne zaman çıkacağını öğrenmek; rica ikinci paragrafta, kısa bağlamın hemen ardından.
-3) *Die Zeugnisse … finden Sie im Anhang.*
+```c1-activity
+{
+  "id": "c1-11-1-listening",
+  "kind": "choice",
+  "title": "11.1 · Dinle: öğrenci işleri",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Görevli öğrenciye ne tavsiye ediyor?",
+  "options": [
+    "Die Unterlagen persönlich ohne Termin vorbeizubringen.",
+    "In der E-Mail die Matrikelnummer in den Betreff zu schreiben und die Kursbeschreibungen als PDF anzuhängen.",
+    "Erst im nächsten Semester zu schreiben."
+  ],
+  "correct": 1,
+  "explanation": "Görevli iki şey söylüyor: konu satırına *Matrikelnummer*, ekler PDF. Randevusuz gelme veya bekleme önerilmiyor.",
+  "listen": true,
+  "stimulusDe": "Grüß Gott, Sie wollen sich also Kurse aus Ihrem früheren Studium anerkennen lassen. Am schnellsten geht das per E-Mail an unser Studienservice. Bitte schreiben Sie Ihre Matrikelnummer gleich in den Betreff, sonst können wir Ihre Anfrage nicht zuordnen. Hängen Sie die Zeugnisse und die Kursbeschreibungen als PDF an, am besten in einer Datei. Wenn Unterlagen nicht auf Deutsch oder Englisch sind, brauchen wir zusätzlich eine beglaubigte Übersetzung."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Net bir konu satırı yaz: Sınav tarihinin değiştirilmesi için rica.
@@ -5082,13 +5102,63 @@ Resmi e-posta yapısı: konu satırı → hitap → kısa bağlam → net talep 
 7) *Ich erlaube mir, an meine E-Mail vom 3. März zu erinnern.*
 8) *Vielen Dank für Ihre Unterstützung. Mit freundlichen Grüßen*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir arkadaşına, öğrenci işlerine nasıl e-posta yazacağını anlat: konu satırı, hitap, bağlam, rica, ekler, kapanış — her adım için bir Almanca örnek ver.
+```c1-activity
+{
+  "id": "c1-11-1-writing",
+  "kind": "output",
+  "title": "11.1 · Resmî e-posta",
+  "prompt": "Kurgusal bir durum için (ders tanınması, sınav tarihi veya kayıt sorunu) 80–110 Almanca kelimelik resmî bir e-posta yaz: konu satırı (*Betreff: …*), unvanlı hitap, bağlam, net rica, ek bilgisi ve kapanış. Gerçek bir kurum kuralı uydurma.",
+  "modelDe": "Betreff: Frage zum Prüfungstermin – Matrikelnummer 12345678\n\nSehr geehrter Herr Prof. Huber,\n\nich besuche in diesem Semester Ihre Vorlesung „Einführung in die Volkswirtschaft“ und wende mich an Sie, weil sich der erste Prüfungstermin mit einer Pflichtprüfung in einem anderen Fach überschneidet. Die Bestätigung des Studienservice über beide Termine finden Sie im Anhang.\n\nKönnten Sie mir bitte mitteilen, ob es möglich ist, die Prüfung am zweiten Termin abzulegen, ohne dass dies als Wiederholung gezählt wird?\n\nFür Ihre Rückmeldung danke ich Ihnen im Voraus.\n\nMit freundlichen Grüßen\nElif Demir",
+  "rubric": [
+    "Konu satırı ve unvanlı hitap var.",
+    "Bağlam kısa, rica net.",
+    "Ek bilgisi var.",
+    "Kural uydurmadım; soru olarak sordum."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-11-1-speaking",
+  "kind": "output",
+  "title": "11.1 · Konuş: nasıl yazılır?",
+  "prompt": "60 saniyede bir arkadaşına (du) öğrenci işlerine nasıl e-posta yazacağını anlat: konu satırı, hitap, bağlam, rica, ekler, kapanış — her adım için bir Almanca örnek ver. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Wenn du dem Studienservice schreibst, fang mit einem klaren Betreff an, zum Beispiel: Anerkennung von Kursen, Matrikelnummer. Dann kommt die Anrede: Sehr geehrte Damen und Herren. Erklär in einem Satz, worum es geht, und formulier deine Bitte direkt danach, etwa: Könnten Sie mir bitte mitteilen, ob … Schreib dazu, was im Anhang ist. Zum Schluss bedankst du dich und schreibst: Mit freundlichen Grüßen.",
+  "rubric": [
+    "Altı adımı sırayla anlattım.",
+    "Her adım için örnek verdim.",
+    "Arkadaşa du ile konuştum.",
+    "Açıklama kısa ve net."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [size şu konuda yazıyorum] → *ich wende mich an Sie, weil …* · [ekte bulabilirsiniz] → *im Anhang finden Sie …* · [… hatırlatmak isterim] → *ich erlaube mir, an … zu erinnern*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da unvanlar hitapta önemlidir: *Sehr geehrte Frau Mag. Leitner*, *Sehr geehrter Herr Dr. Gruber*, *Sehr geehrte Frau Professorin Huber*. Unvanı biliyorsan yaz; atlamak soğuk ya da dikkatsiz görünebilir. Derslere üniversitede genelde *Lehrveranstaltung* (kısaca *LV*) denir.
 
-🎯 **MİNİ GÖREV:** Gerçek ya da kurgusal bir durum için (ders tanınması, sınav tarihi, kayıt sorunu) 120 kelimelik resmî bir e-posta yaz: konu satırı, unvanlı hitap, bağlam, net rica, ek bilgisi ve kapanış.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-11-1-transfer",
+  "kind": "output",
+  "title": "11.1 · Hatırlatma",
+  "prompt": "10 Ocak'ta gönderdiğin e-postaya cevap gelmedi. 50–80 Almanca kelimelik kibar bir hatırlatma e-postası yaz: konu satırı, hitap, ilk e-postanın tarihi (*Ich erlaube mir, an meine E-Mail vom 10. Jänner zu erinnern*), kısa tekrar, rica ve kapanış. Baskıcı olma.",
+  "modelDe": "Betreff: Erinnerung – Anerkennung von Lehrveranstaltungen, Matrikelnummer 12345678\n\nSehr geehrte Frau Mag. Leitner,\n\nich erlaube mir, an meine E-Mail vom 10. Jänner zu erinnern, in der ich um die Anerkennung von zwei Lehrveranstaltungen gebeten habe. Die Unterlagen sende ich Ihnen zur Sicherheit noch einmal im Anhang.\n\nKönnten Sie mir bitte kurz mitteilen, ob meine Anfrage bereits bearbeitet wird?\n\nMit freundlichen Grüßen\nElif Demir",
+  "rubric": [
+    "İlk e-postanın tarihini verdim.",
+    "Kısa tekrar ve rica var.",
+    "Ton kibar, baskısız.",
+    "Konu satırı net."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 11.2 — Danışmanlık Görüşmesi ve Sprechstunde
@@ -5120,17 +5190,42 @@ Görüşmede önce bağlam, sonra sorun, sonra net soru ver: *Ich studiere derze
 > – Genau. Nur die Bestätigung kommt später. = Aynen. Sadece onay belgesi sonra gelecek.
 
 📖 **OKUMA METNİ**
-> *Hinweise zur Sprechstunde: Die Sprechstunde findet während des Semesters jeden Dienstag von 10 bis 11 Uhr statt. Eine Anmeldung per E-Mail ist erforderlich; bitte nennen Sie dabei kurz Ihr Anliegen. In der vorlesungsfreien Zeit sind Termine nur nach Vereinbarung möglich. Fragen zur Anerkennung von Prüfungen richten Sie bitte direkt an das Studienservice.*
+Danışma saatine dair bilgileri çıkar: ne zaman, nasıl kayıt, ders olmayan dönem, hangi sorular başka yere?
+```c1-activity
+{
+  "id": "c1-11-2-reading",
+  "kind": "choice",
+  "title": "11.2 · Sprechstunde bilgisi",
+  "prompt": "Bu bilgilere göre hangisi doğru?",
+  "stimulusDe": "Hinweise zur Sprechstunde: Die Sprechstunde findet während des Semesters jeden Dienstag von 10 bis 11 Uhr statt. Eine Anmeldung per E-Mail ist erforderlich; bitte nennen Sie dabei kurz Ihr Anliegen. In der vorlesungsfreien Zeit sind Termine nur nach Vereinbarung möglich. Fragen zur Anerkennung von Prüfungen richten Sie bitte direkt an das Studienservice.",
+  "options": [
+    "Man kann in der vorlesungsfreien Zeit jeden Dienstag ohne Anmeldung kommen.",
+    "Man muss sich per E-Mail mit kurzem Anliegen anmelden; Fragen zur Anerkennung gehen direkt an das Studienservice.",
+    "Die Sprechstunde ist nur für Fragen zur Anerkennung von Prüfungen gedacht."
+  ],
+  "correct": 1,
+  "explanation": "*Eine Anmeldung per E-Mail ist erforderlich; bitte nennen Sie … Ihr Anliegen.* Ders olmayan dönemde yalnızca *nach Vereinbarung*. Tanınma soruları *Studienservice*'e.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Danışma saatine gitmeden önce ne yapmak gerekiyor? → ______
-2. Ders olmayan dönemde durum nasıl? → ______
-3. Tanınma (*Anerkennung*) sorularıyla kime başvurulmalı? → ______
-
-**Cevap:**
-1) E-postayla kayıt olmak ve konuyu kısaca belirtmek.
-2) Randevu yalnızca anlaşarak (*nach Vereinbarung*) verilir.
-3) Doğrudan öğrenci işlerine (*Studienservice*).
+```c1-activity
+{
+  "id": "c1-11-2-listening",
+  "kind": "choice",
+  "title": "11.2 · Dinle: danışma görüşmesi",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Öğrenci görüşmenin sonunda neyi kontrol ediyor?",
+  "options": [
+    "Ob die Seminararbeit auch auf Englisch geschrieben werden darf.",
+    "Ob er das Thema noch eingrenzen und bis Ende November eine Gliederung schicken soll.",
+    "Ob die Professorin seine Arbeit selbst schreibt."
+  ],
+  "correct": 1,
+  "explanation": "Anlama kontrolü: *Habe ich Sie richtig verstanden, dass ich das Thema noch eingrenzen und Ihnen bis Ende November eine Gliederung schicken soll?* İngilizce sorulmuyor.",
+  "listen": true,
+  "stimulusDe": "Professorin: Kommen Sie herein. Worum geht es?\nStudent: Danke, dass Sie Zeit haben. Es geht um meine Seminararbeit über Mehrsprachigkeit in Wiener Schulen. Ich wollte fragen, ob das Thema in dieser Form passt.\nProfessorin: Grundsätzlich ja, aber es ist noch zu breit. Konzentrieren Sie sich am besten auf eine Schulstufe.\nStudent: Verstehe. Habe ich Sie richtig verstanden, dass ich das Thema noch eingrenzen und Ihnen bis Ende November eine Gliederung schicken soll?\nProfessorin: Genau, das wäre ideal."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Görüşmeyi başlat: konu = Bachelor tezi için danışman arıyorsun. *Mein Anliegen betrifft …*
@@ -5152,13 +5247,63 @@ Görüşmede önce bağlam, sonra sorun, sonra net soru ver: *Ich studiere derze
 7) *Können Sie mir sagen, wo ich das Formular finde?*
 8) *Vielen Dank für Ihre Zeit und die hilfreichen Informationen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyelik bir danışma görüşmesini canlandır (iki rolü de sen söyle): açılış, konu, bir dolaylı soru, bir anlama kontrolü (*Habe ich Sie richtig verstanden, dass …?*), kapanış.
+```c1-activity
+{
+  "id": "c1-11-2-writing",
+  "kind": "output",
+  "title": "11.2 · Kayıt e-postası + sorular",
+  "prompt": "Bir danışma saatine hazırlan: hocaya 50–80 Almanca kelimelik kayıt e-postası yaz (konu + kısa açıklama), sonra görüşmede soracağın üç soruyu dolaylı soru olarak ekle (*Könnten Sie mir sagen, …? Ich wüsste gern, ob …*).",
+  "modelDe": "Betreff: Anmeldung zur Sprechstunde am Dienstag – Seminararbeit\n\nSehr geehrte Frau Prof. Wagner,\n\nich würde gern am kommenden Dienstag in Ihre Sprechstunde kommen, um das Thema meiner Seminararbeit zu besprechen.\n\nMeine Fragen wären:\n1. Könnten Sie mir sagen, ob das Thema in dieser Form passt?\n2. Ich wüsste gern, wie viele Quellen Sie mindestens erwarten.\n3. Könnten Sie mir sagen, bis wann ich die Gliederung abgeben soll?\n\nMit freundlichen Grüßen\nCan Yılmaz",
+  "rubric": [
+    "Konu ve kısa açıklama var.",
+    "Üç dolaylı soru doğru fiil sırasıyla.",
+    "Ton resmî.",
+    "E-posta kısa."
+  ],
+  "minWords": 50
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-11-2-speaking",
+  "kind": "output",
+  "title": "11.2 · Konuş: danışma görüşmesi",
+  "prompt": "90 saniyelik bir danışma görüşmesini canlandır (sen öğrencisin): açılış, konu, bir dolaylı soru, bir anlama kontrolü (*Habe ich Sie richtig verstanden, dass …?*), kapanış. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Guten Tag, Frau Professor Wagner, danke, dass Sie sich Zeit nehmen. Ich komme wegen meiner Seminararbeit über Tourismus und Klimawandel in Tirol. Ich wollte fragen, ob ich auch Interviews mit Hotelbetreibern als Quelle verwenden darf. Könnten Sie mir außerdem sagen, wie lang die Arbeit ungefähr sein sollte? … Habe ich Sie richtig verstanden, dass die Interviews erlaubt sind, wenn ich sie genau dokumentiere, und dass etwa zwanzig Seiten reichen? Vielen Dank, das hilft mir sehr. Ich schicke Ihnen die Gliederung bis Ende des Monats.",
+  "rubric": [
+    "Açılış ve konu net.",
+    "Dolaylı soru doğru.",
+    "Anlama kontrolü yaptım.",
+    "Somut bir sonraki adımla kapattım."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [konum … ile ilgili] → *mein Anliegen betrifft …* · [sizi doğru anladıysam …] → *habe ich Sie richtig verstanden, dass …?* · [sonradan teslim etmek] → *nachreichen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya üniversitelerinde öğrenci işleri birimine çoğu zaman *das Studienservice* denir (Avusturya'da nötr artikel yaygındır; Almanya'da *der Service*). Danışma saatinde hocaya unvanıyla hitap et: *Frau Professorin*, *Herr Doktor*.
 
-🎯 **MİNİ GÖREV:** Bir danışma saatine hazırlan: önce hocaya 80 kelimelik kayıt e-postası yaz (konu + kısa açıklama), sonra görüşmede soracağın üç soruyu dolaylı soru olarak yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-11-2-transfer",
+  "kind": "output",
+  "title": "11.2 · Görüşme özeti",
+  "prompt": "Danışma görüşmesinden sonra hocaya 50–80 Almanca kelimelik kısa bir teşekkür ve özet e-postası yaz: görüşmede ne kararlaştırıldı, ne zamana kadar ne yapacaksın. Görüşmede söylenmeyen bir kural ekleme.",
+  "modelDe": "Betreff: Zusammenfassung unserer Sprechstunde vom Dienstag\n\nSehr geehrte Frau Prof. Wagner,\n\nvielen Dank für das hilfreiche Gespräch am Dienstag. Wie besprochen, grenze ich mein Thema auf die Volksschulen ein und schicke Ihnen bis Ende November eine Gliederung. Außerdem prüfe ich die von Ihnen empfohlenen Studien zur Mehrsprachigkeit.\n\nFalls ich etwas falsch verstanden habe, freue ich mich über einen kurzen Hinweis.\n\nMit freundlichen Grüßen\nCan Yılmaz",
+  "rubric": [
+    "Kararları doğru özetledim.",
+    "Tarih ve görevim net.",
+    "Yanlış anlama ihtimaline yer bıraktım.",
+    "Kural eklemedim."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 11.3 — Bürokratik Dil ve Belgeler
@@ -5188,17 +5333,42 @@ Resmi dilde fiiller sıkça nominal veya passiv gelir: *Der Antrag ist fristgere
 > – Gute Idee. Aber zuerst reichst du alles ein, was du schon hast. = İyi fikir. Ama önce elindeki her şeyi teslim et.
 
 📖 **OKUMA METNİ**
-> *Für die Zulassung zum Masterstudium sind folgende Unterlagen erforderlich: ein Abschlusszeugnis des Bachelorstudiums, ein Nachweis über Deutschkenntnisse auf Niveau C1 sowie ein gültiger Reisepass. Unterlagen in anderen Sprachen als Deutsch oder Englisch sind mit beglaubigter Übersetzung vorzulegen. Fehlende Unterlagen sind innerhalb von vier Wochen nachzureichen. Nicht fristgerecht eingereichte Anträge können nicht berücksichtigt werden.*
+Resmî yazıdaki gerekli belgeleri, koşulları ve süreleri listele; *sind … vorzulegen / nachzureichen* yapısını bul.
+```c1-activity
+{
+  "id": "c1-11-3-reading",
+  "kind": "choice",
+  "title": "11.3 · Bürokratik dil",
+  "prompt": "Bu bilgiye göre hangisi doğru?",
+  "stimulusDe": "Für die Zulassung zum Masterstudium sind folgende Unterlagen erforderlich: ein Abschlusszeugnis des Bachelorstudiums, ein Nachweis über Deutschkenntnisse auf Niveau C1 sowie ein gültiger Reisepass. Unterlagen in anderen Sprachen als Deutsch oder Englisch sind mit beglaubigter Übersetzung vorzulegen. Fehlende Unterlagen sind innerhalb von vier Wochen nachzureichen. Nicht fristgerecht eingereichte Anträge können nicht berücksichtigt werden.",
+  "options": [
+    "Ein Zeugnis auf Türkisch kann ohne Übersetzung eingereicht werden.",
+    "Fehlende Unterlagen müssen innerhalb von vier Wochen nachgereicht werden, sonst kann der Antrag nicht berücksichtigt werden.",
+    "Ein Nachweis über Deutschkenntnisse ist nicht erforderlich."
+  ],
+  "correct": 1,
+  "explanation": "*sind … nachzureichen* = sonradan teslim edilmeleri gerekir; *Nicht fristgerecht eingereichte Anträge können nicht berücksichtigt werden.* Türkçe belge için *beglaubigte Übersetzung* gerekli; C1 belgesi gerekli.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Hangi üç belge gerekli? → ______
-2. Türkçe bir diploma için ne yapılmalı? → ______
-3. *sind … nachzureichen* ne anlama gelir? → ______
-
-**Cevap:**
-1) Lisans diploması, C1 düzeyinde Almanca belgesi, geçerli pasaport.
-2) Onaylı (yeminli/noter onaylı) çevirisiyle birlikte sunulmalı (*mit beglaubigter Übersetzung*).
-3) Sonradan teslim edilmeleri gerekir (*müssen nachgereicht werden*).
+```c1-activity
+{
+  "id": "c1-11-3-listening",
+  "kind": "choice",
+  "title": "11.3 · Dinle: Bescheid'i açıkla",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Arkadaş ne yapmalı?",
+  "options": [
+    "Nichts, weil der Bescheid nur eine Information ist.",
+    "Innerhalb von zwei Wochen den fehlenden Sprachnachweis nachreichen oder, wenn das nicht geht, rechtzeitig um eine Fristverlängerung bitten.",
+    "Sofort einen neuen Antrag für ein anderes Studium stellen."
+  ],
+  "correct": 1,
+  "explanation": "Açıklayan kişi sade dille anlatıyor: eksik belge iki hafta içinde, olmazsa süre dolmadan *Fristverlängerung* iste. Yeni başvuru veya beklemek önerilmiyor.",
+  "listen": true,
+  "stimulusDe": "Schau, ich erklär dir kurz, was in deinem Bescheid steht. Dein Antrag auf Zulassung ist grundsätzlich in Ordnung, aber dein Sprachnachweis fehlt noch. Den musst du innerhalb von zwei Wochen nachreichen. Wenn du die Frist versäumst, wird der Antrag nicht weiter bearbeitet. Falls deine Prüfung erst später stattfindet, schreib dem Studienservice unbedingt vor Ablauf der Frist und bitte um eine Verlängerung. Leg am besten die Anmeldebestätigung zur Prüfung bei."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Sade Almancaya çevir: *Der Antrag ist fristgerecht einzureichen.*
@@ -5220,37 +5390,121 @@ Resmi dilde fiiller sıkça nominal veya passiv gelir: *Der Antrag ist fristgere
 7) Resmî karar/yazı: *Den Bescheid über meine Zulassung habe ich gestern erhalten.*
 8) “Uygun olanı işaretleyiniz.”
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir arkadaşına bir resmî yazıyı (okuma metni) sade Almancayla açıkla: *Du musst … · Du brauchst … · Wenn du die Frist versäumst, …*
+```c1-activity
+{
+  "id": "c1-11-3-writing",
+  "kind": "output",
+  "title": "11.3 · Ek süre talebi",
+  "prompt": "Bir belgeyi süresinde teslim edemeyeceksin. 80–110 Almanca kelimelik resmî bir e-posta yaz: konu satırı, hitap, kısa sebep, net talep (*Wäre es möglich, … / Ich ersuche um …*), önerdiğin yeni tarih, ek bilgisi ve kapanış. Hak iddia etme; ricada bulun.",
+  "modelDe": "Betreff: Ersuchen um Fristverlängerung – Sprachnachweis, Matrikelnummer 12345678\n\nSehr geehrte Damen und Herren,\n\nlaut Ihrem Bescheid vom 3. Oktober soll ich meinen Nachweis über Deutschkenntnisse auf Niveau C1 bis 17. Oktober nachreichen. Leider findet meine Prüfung erst am 25. Oktober statt, und das Zeugnis wird voraussichtlich zwei Wochen später ausgestellt.\n\nIch ersuche Sie daher um eine Verlängerung der Frist bis 15. November. Die Anmeldebestätigung zur Prüfung finden Sie im Anhang.\n\nFür Ihr Verständnis danke ich Ihnen im Voraus.\n\nMit freundlichen Grüßen\nElif Demir",
+  "rubric": [
+    "Konu, hitap ve sebep net.",
+    "Talep ve yeni tarih belli.",
+    "Ek bilgisi var.",
+    "Ton kibar, baskısız."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-11-3-speaking",
+  "kind": "output",
+  "title": "11.3 · Konuş: sade dille açıkla",
+  "prompt": "60 saniyede bir arkadaşına (du) okuma metnindeki resmî yazıyı sade Almancayla açıkla: *Du brauchst … · Wenn deine Unterlagen nicht auf Deutsch sind, … · Wenn du die Frist versäumst, …* Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Also, für das Masterstudium brauchst du drei Dinge: dein Bachelorzeugnis, einen Nachweis, dass du Deutsch auf C1 kannst, und einen gültigen Reisepass. Wenn dein Zeugnis auf Türkisch ist, musst du eine beglaubigte Übersetzung dazulegen. Falls etwas fehlt, hast du vier Wochen Zeit, es nachzureichen. Wenn du die Frist versäumst, wird dein Antrag leider nicht berücksichtigt.",
+  "rubric": [
+    "Üç belgeyi doğru söyledim.",
+    "Çeviri koşulunu açıkladım.",
+    "Süreyi ve sonucunu söyledim.",
+    "Sade dil, du."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [süresi içinde] → *fristgerecht* · [sonradan teslim edilmeli] → *ist nachzureichen* · [süreyi kaçırmak] → *eine Frist versäumen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da yeni bir eve taşındığında üç gün içinde ikamet kaydı yaptırman gerekir: *der Meldezettel* (adres kaydı belgesi). Resmî yazılarda *ersuchen um* (= rica etmek, talep etmek) ve *das Ansuchen* (= başvuru) kelimelerine de sık rastlarsın.
 
-🎯 **MİNİ GÖREV:** Gerçek ya da kurgusal bir resmî yazıyı (*Bescheid*, kayıt bilgisi, form açıklaması) 120 kelimeyle özetle: ne gerekiyor, son tarih ne, süre kaçırılırsa ne olur? Sonra bir cümlelik ek süre talebi yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-11-3-transfer",
+  "kind": "output",
+  "title": "11.3 · Kurum yazısını özetle",
+  "prompt": "Kurgusal bir resmî yazıyı (örnek: bir kursa kayıt için istenen belgeler) 50–80 Almanca kelimeyle özetle: ne gerekiyor, son tarih ne, süre kaçırılırsa ne olur? Sonra tek cümlelik bir ek süre talebi ekle. Gerçek kurum kuralı uydurma.",
+  "modelDe": "Für die Anmeldung zum Deutschkurs braucht man ein ausgefülltes Formular, eine Kopie des Reisepasses und einen Nachweis über den Wohnsitz. Die Unterlagen müssen bis 30. September eingereicht werden. Wer die Frist versäumt, kann erst im nächsten Semester einen Platz bekommen. Bitte um Verlängerung: Wäre es möglich, den Wohnsitznachweis bis 10. Oktober nachzureichen, da ich erst Ende September umziehe?",
+  "rubric": [
+    "Gerekenleri listeledim.",
+    "Son tarih ve sonucu net.",
+    "Ek süre talebim kibar ve gerekçeli.",
+    "Kural uydurmadım; kurgusal kaldım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
-## 📝 MODÜL 11 TESTİ (100 puan)
-1. (10) Konu satırı ve unvanlı hitap yaz: Dr. Gruber'e (erkek) staj belgesi hakkında yazıyorsun.
-2. (10) Çok gündelik metni resmî yap: *Hi, kann ich die Prüfung später machen? Danke!*
-3. (10) Hatırlatma cümlesi yaz: 10 Ocak'ta gönderdiğin e-postaya cevap gelmedi.
-4. (10) Danışma saatinde dolaylı soru: *Wo muss ich das Formular abgeben?*
-5. (10) Anlama kontrolü cümlesi yaz: Hoca, ödevin 20 sayfa olması gerektiğini söyledi.
-6. (10) Sade Almancaya çevir: *Die Unterlagen sind bis spätestens 1. März vorzulegen.*
-7. (10) *einreichen*, *beantragen*, *nachreichen*: her biriyle birer cümle kur.
-8. (20) 120 kelimelik resmî e-posta yaz: Bir belgeyi süresinde teslim edemeyeceksin ve ek süre istiyorsun (sebep, talep, yeni tarih, ek bilgisi, kapanış).
-9. (10) *Meldezettel* ve *Bescheid* nedir? Türkçe açıkla.
+## 📝 MODÜL 11 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Betreff: Frage zur Praktikumsbestätigung* · *Sehr geehrter Herr Dr. Gruber,*
-2) *Sehr geehrte Damen und Herren, wäre es möglich, die Prüfung zu einem späteren Termin abzulegen? Vielen Dank im Voraus. Mit freundlichen Grüßen*
-3) *Ich erlaube mir, an meine E-Mail vom 10. Jänner zu erinnern.* (Avusturya'da *Jänner*, Almanya'da *Januar*)
-4) *Könnten Sie mir sagen, wo ich das Formular abgeben muss?*
-5) *Habe ich Sie richtig verstanden, dass die Arbeit 20 Seiten lang sein muss?*
-6) *Sie müssen die Unterlagen spätestens am 1. März abgeben.*
-7) Kontrol: *einreichen* = belge teslim etmek, *beantragen* = resmî olarak talep etmek, *nachreichen* = eksik belgeyi sonradan teslim etmek.
-8) Kontrol: konu satırı, unvanlı hitap, kısa sebep, net talep (*Wäre es möglich, … / Ich ersuche um …*), yeni tarih, *im Anhang*, teşekkür ve *Mit freundlichen Grüßen*; baskıcı ton yok.
-9) *Meldezettel*: Avusturya'da ikamet adresi kaydı (taşındıktan sonra üç gün içinde). *Bescheid*: kurumdan gelen resmî karar yazısı.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-11-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 11 · Resmî yazıyı anla",
+  "prompt": "Bu bilgiye göre Ayşe ne yapmalı?",
+  "options": [
+    "Sie muss nichts tun, weil sie schon an der alten Adresse gemeldet ist.",
+    "Sie muss sich nach dem Umzug an der neuen Adresse anmelden; die genaue Frist und die Unterlagen soll sie beim Meldeamt oder auf der offiziellen Seite prüfen.",
+    "Sie bekommt ihren Meldezettel automatisch vom Vermieter."
+  ],
+  "correct": 1,
+  "explanation": "Metin taşındıktan sonra yeni adreste kayıt gerektiğini söylüyor (*Meldezettel*: Avusturya'da ikamet kaydı). Süre ve belgeler için resmî kaynağa bakılmalı; ev sahibi bunu otomatik yapmıyor. *Bescheid* ise kurumdan gelen resmî karar yazısıdır.",
+  "listen": false,
+  "stimulusDe": "Hinweis für neue Mieterinnen und Mieter:\n\nWer in eine neue Wohnung zieht, muss sich an der neuen Adresse anmelden. Dafür ist ein Meldezettel auszufüllen, der auch von der Unterkunftgeberin oder dem Unterkunftgeber zu unterschreiben ist. Die Anmeldung erfolgt beim zuständigen Meldeamt. Die geltende Frist und die erforderlichen Unterlagen entnehmen Sie bitte den Informationen der Behörde."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-11-test-writing",
+  "kind": "output",
+  "title": "Kapitel 11 · Resmî e-posta",
+  "prompt": "90–120 Almanca kelimelik resmî bir e-posta yaz: Dr. Gruber'e (erkek) staj belgen (*Praktikumsbestätigung*) hakkında yazıyorsun; belge üniversiteye son tarihte teslim edilmeli ama henüz gelmedi. Konu satırı, unvanlı hitap, bağlam, net rica, tarih, ek bilgisi ve kapanış olsun. Baskıcı ton yok.",
+  "modelDe": "Betreff: Bitte um Praktikumsbestätigung – Praktikum Juli bis August\n\nSehr geehrter Herr Dr. Gruber,\n\nich habe von Juli bis August ein Praktikum in Ihrer Abteilung absolviert und möchte mich noch einmal herzlich für die lehrreiche Zeit bedanken. Für die Anrechnung im Studium muss ich die Praktikumsbestätigung bis 15. Dezember beim Studienservice einreichen. Leider habe ich die Bestätigung bisher noch nicht erhalten.\n\nWäre es möglich, mir das Dokument bis Ende November zukommen zu lassen? Eine Vorlage der Universität finden Sie im Anhang; sie kann Ihnen die Arbeit vielleicht erleichtern.\n\nFür Ihre Unterstützung danke ich Ihnen im Voraus.\n\nMit freundlichen Grüßen\nElif Demir",
+  "rubric": [
+    "Konu satırı ve unvanlı hitap doğru.",
+    "Bağlam ve son tarih net.",
+    "Rica kibar ve tarihli.",
+    "Ek bilgisi ve kapanış var."
+  ],
+  "minWords": 90
+}
+```
+
+```c1-activity
+{
+  "id": "c1-11-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 11 · Telefonla kurum",
+  "prompt": "Rol oyunu: öğrenci işlerini arıyorsun; bir Bescheid aldın ama bir cümleyi anlamadın (*Die Unterlagen sind bis spätestens 1. März vorzulegen*). 90 saniye veya 60–90 Almanca kelimeyle kendini tanıt, durumu açıkla, bir dolaylı soru sor ve anlama kontrolüyle bitir. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Guten Tag, mein Name ist Elif Demir, meine Matrikelnummer ist 12345678. Ich habe gestern einen Bescheid zu meiner Zulassung bekommen und hätte eine kurze Frage dazu. Dort steht, dass die Unterlagen bis spätestens 1. März vorzulegen sind. Könnten Sie mir sagen, ob ich die Unterlagen auch per E-Mail schicken kann oder ob ich sie persönlich abgeben muss? … Habe ich Sie richtig verstanden, dass ein Scan per E-Mail reicht, aber die beglaubigte Übersetzung im Original vorbeigebracht werden muss? Vielen Dank für Ihre Hilfe.",
+  "rubric": [
+    "Kendimi ve numaramı söyledim.",
+    "Durumu kısa açıkladım.",
+    "Dolaylı soru doğru.",
+    "Anlama kontrolüyle bitirdim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
