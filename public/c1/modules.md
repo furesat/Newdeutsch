@@ -6012,6 +6012,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Hassas toplumsal konularda tarafsız, analitik ve C1 düzeyi dil kullanmak.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Göç, uyum, iklim ve tartışmalı toplumsal konularda genelleme yapmadan, ölçülü ve saygılı konuşmak; sorumluluğu birey, devlet ve şirket düzeyinde ayırmak; iki görüşü Konjunktiv I ile tarafsız aktarıp kendi değerlendirmeni ölçülü dille eklemek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 13.1 — Göç, Uyum ve Kimlik
@@ -6041,17 +6047,42 @@ Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als eins
 > – Und das ist keine Einbahnstraße – die Gesellschaft muss auch Teilhabe ermöglichen. = Ve bu tek yönlü bir yol değil — toplum da katılımı mümkün kılmalı.
 
 📖 **OKUMA METNİ**
-> *Integration wird in öffentlichen Debatten häufig auf Sprachkenntnisse reduziert. Sprache ist zweifellos ein Schlüssel, doch gesellschaftliche Teilhabe umfasst mehr: Zugang zu Bildung und Arbeit, soziale Kontakte und die Möglichkeit, das Zusammenleben mitzugestalten. Fachleute betonen daher, dass Integration ein wechselseitiger Prozess ist. Sie gelingt eher, wenn Zugewanderte Angebote nutzen und die aufnehmende Gesellschaft Vorurteile abbaut und Chancen eröffnet.*
+Metnin eleştirdiği indirgemeyi ve önerdiği daha geniş tanımı bul; *wechselseitig* kelimesine dikkat et.
+```c1-activity
+{
+  "id": "c1-13-1-reading",
+  "kind": "choice",
+  "title": "13.1 · Uyum: geniş tanım",
+  "prompt": "Metnin ana fikri hangisi?",
+  "stimulusDe": "Integration wird in öffentlichen Debatten häufig auf Sprachkenntnisse reduziert. Sprache ist zweifellos ein Schlüssel, doch gesellschaftliche Teilhabe umfasst mehr: Zugang zu Bildung und Arbeit, soziale Kontakte und die Möglichkeit, das Zusammenleben mitzugestalten. Fachleute betonen daher, dass Integration ein wechselseitiger Prozess ist. Sie gelingt eher, wenn Zugewanderte Angebote nutzen und die aufnehmende Gesellschaft Vorurteile abbaut und Chancen eröffnet.",
+  "options": [
+    "Integration bedeutet vor allem, perfekt Deutsch zu sprechen.",
+    "Sprache ist ein Schlüssel, aber Integration umfasst auch Bildung, Arbeit, Kontakte und Mitgestaltung und ist ein wechselseitiger Prozess.",
+    "Integration ist allein Aufgabe der aufnehmenden Gesellschaft."
+  ],
+  "correct": 1,
+  "explanation": "Metin uyumun dile indirgenmesini eleştiriyor (*häufig … reduziert*), katılımın daha geniş olduğunu ve iki tarafın katkısını (*wechselseitig*) vurguluyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metne göre uyum tartışmalarında sık yapılan indirgeme ne? → ______
-2. Toplumsal katılım dilin dışında neleri kapsıyor? → ______
-3. *wechselseitig* bu metinde ne anlama geliyor? → ______
-
-**Cevap:**
-1) Uyumu yalnızca dil bilgisine indirgemek.
-2) Eğitim ve işe erişim, sosyal ilişkiler, birlikte yaşamı şekillendirebilme imkânı.
-3) Karşılıklı: hem göç edenlerin hem de kabul eden toplumun katkısı gerekiyor.
+```c1-activity
+{
+  "id": "c1-13-1-listening",
+  "kind": "choice",
+  "title": "13.1 · Dinle: kişisel deneyim",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacıya göre ona en çok ne yardım etti?",
+  "options": [
+    "Ein Kurs über österreichische Geschichte.",
+    "Der Chor in ihrer Gemeinde, weil sie dort nicht nur Deutsch geübt, sondern auch Freundschaften geschlossen hat.",
+    "Dass sie nur noch Deutsch und nie mehr Türkisch gesprochen hat."
+  ],
+  "correct": 1,
+  "explanation": "*nicht nur …, sondern auch …* yapısı: koro hem dil pratiği hem arkadaşlık. Konuşmacı genelleme yapmıyor (*für mich persönlich*) ve anadilini bırakmadığını söylüyor.",
+  "listen": true,
+  "stimulusDe": "Für mich persönlich war der Deutschkurs wichtig, aber er war nicht der Wendepunkt. Wirklich angekommen habe ich mich erst gefühlt, als mich eine Nachbarin in den Chor unserer Gemeinde mitgenommen hat. Dort habe ich nicht nur Deutsch geübt, sondern auch Freundschaften geschlossen, die bis heute halten. Meine Kinder sprechen übrigens zu Hause weiter Türkisch, und das sehe ich nicht als Widerspruch. Ich glaube, jeder Weg ist anders, aber Begegnungen auf Augenhöhe helfen fast immer."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Genellemeyi düzelt: *Alle Migranten wollen sich nicht integrieren.*
@@ -6073,13 +6104,63 @@ Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als eins
 7) *Sprachkenntnisse sind ein zentraler, aber nicht der einzige Schlüssel zu gesellschaftlicher Teilhabe.*
 8) Kendisi ya da en az bir ebeveyni başka bir ülkede doğmuş kişiler (istatistik ve resmî dilde kullanılan ifade).
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „Was bedeutet Integration für dich?“ — kendi deneyiminden bir örnek ver, genellemelerden kaçın, *nicht nur …, sondern auch …* kullan.
+```c1-activity
+{
+  "id": "c1-13-1-writing",
+  "kind": "output",
+  "title": "13.1 · Görüş paragrafı",
+  "prompt": "„Integration – Aufgabe der Zugewanderten oder der ganzen Gesellschaft?“ konusunda 80–110 Almanca kelimelik bir görüş paragrafı yaz: iki tarafın rolünü göster, genelleme yapma (*alle, immer* yerine *viele, häufig*), somut bir örnek ver. İstatistik uydurma.",
+  "modelDe": "Integration wird oft als Aufgabe beschrieben, die vor allem Zugewanderte erfüllen müssen. Meiner Ansicht nach ist sie jedoch nicht nur eine Bringschuld der Einzelnen, sondern eine Aufgabe der ganzen Gesellschaft. Zugewanderte können Sprachkurse besuchen, sich über Regeln informieren und Kontakte suchen. Die aufnehmende Gesellschaft wiederum kann Zugänge öffnen, zum Beispiel durch eine schnellere Anerkennung von Abschlüssen. Ein Beispiel aus meinem Umfeld: Ein ausgebildeter Krankenpfleger arbeitete jahrelang als Reinigungskraft, weil sein Diplom nicht anerkannt wurde. Integration gelingt eher, wenn beide Seiten ihren Teil beitragen.",
+  "rubric": [
+    "İki tarafın rolü var.",
+    "Genelleme yapmadım.",
+    "Somut bir örnek verdim.",
+    "İstatistik uydurmadım."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-13-1-speaking",
+  "kind": "output",
+  "title": "13.1 · Konuş: uyum ne demek?",
+  "prompt": "90 saniye konuş: „Was bedeutet Integration für dich?“ — kendi deneyiminden (veya tanıdığın birinden) bir örnek ver, genellemelerden kaçın, *nicht nur …, sondern auch …* kullan. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Für mich bedeutet Integration nicht nur, die Sprache zu lernen, sondern auch, am Leben in der Umgebung teilzunehmen. Als ich nach Salzburg gekommen bin, konnte ich schon ganz gut Deutsch, aber ich kannte niemanden. Erst als ich in der Arbeit Kolleginnen gefunden habe, mit denen ich auch privat etwas unternehme, habe ich mich zu Hause gefühlt. Ich würde aber nicht sagen, dass das für alle gleich ist. Manche finden über Vereine Anschluss, andere über die Schule ihrer Kinder.",
+  "rubric": [
+    "Kendi deneyimimden örnek verdim.",
+    "*nicht nur …, sondern auch* kullandım.",
+    "Genelleme yapmadım.",
+    "Saygılı ve ölçülü konuştum."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [katılım] → *die Teilhabe* · [karşılıklı] → *wechselseitig* · [bu kadar genel doğru değil] → *das stimmt so pauschal nicht*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da uyum alanındaki merkezî kurum *ÖIF* (*Österreichischer Integrationsfonds*); Almanca kursları ve *Werte- und Orientierungskurse* sunar. Resmî istatistiklerde *Menschen mit Migrationshintergrund* ifadesi kullanılır.
 
-🎯 **MİNİ GÖREV:** 120 kelimelik bir görüş paragrafı yaz: „Integration – Aufgabe der Zugewanderten oder der ganzen Gesellschaft?“ İki tarafın rolünü göster, genelleme yapma, somut bir örnek ver.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-13-1-transfer",
+  "kind": "output",
+  "title": "13.1 · Genellemeye nazik cevap",
+  "prompt": "Bir iş arkadaşın (du) “Die Ausländer wollen sich doch gar nicht integrieren” diyor. 50–80 Almanca kelimeyle sakin ve saygılı bir cevap yaz: genellemeyi fark ettir, somut bir örnek ver, açık bir soru sor. Suçlayıcı olma.",
+  "modelDe": "Ich verstehe, dass du vielleicht schlechte Erfahrungen gemacht hast. Aber „die Ausländer“ gibt es so ja nicht, die Menschen sind sehr unterschiedlich. Ich kenne zum Beispiel viele, die neben der Arbeit abends Deutschkurse besuchen, obwohl sie müde sind. Manchmal fehlen auch einfach Gelegenheiten, Leute kennenzulernen. Was genau hast du denn erlebt? Vielleicht können wir darüber in Ruhe reden.",
+  "rubric": [
+    "Genellemeyi nazikçe fark ettirdim.",
+    "Somut bir örnek verdim.",
+    "Açık bir soru sordum.",
+    "Suçlamadım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 13.2 — İklim, Tüketim ve Sorumluluk
@@ -6109,17 +6190,42 @@ Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als eins
 > – Also Einzelne, Staat und Wirtschaft gemeinsam. = Yani bireyler, devlet ve ekonomi birlikte.
 
 📖 **OKUMA METNİ**
-> *Wer trägt die Verantwortung für den Klimaschutz? Häufig wird die Frage so gestellt, als müsse man sich zwischen Einzelnen, Staat und Wirtschaft entscheiden. Tatsächlich greifen die Ebenen ineinander: Individuelle Entscheidungen, etwa für Bahn statt Flugzeug, entfalten vor allem dann Wirkung, wenn klimafreundliche Alternativen günstig und verfügbar sind. Dafür wiederum braucht es politische Rahmenbedingungen und Unternehmen, die ihre Produktion umstellen. Appelle an das Gewissen allein reichen daher kaum aus.*
+Sorumluluğun üç düzeyini (birey, devlet, şirket) ve bunların nasıl iç içe geçtiğini bul.
+```c1-activity
+{
+  "id": "c1-13-2-reading",
+  "kind": "choice",
+  "title": "13.2 · Sorumluluk düzeyleri",
+  "prompt": "Metnin ana fikri hangisi?",
+  "stimulusDe": "Wer trägt die Verantwortung für den Klimaschutz? Häufig wird die Frage so gestellt, als müsse man sich zwischen Einzelnen, Staat und Wirtschaft entscheiden. Tatsächlich greifen die Ebenen ineinander: Individuelle Entscheidungen, etwa für Bahn statt Flugzeug, entfalten vor allem dann Wirkung, wenn klimafreundliche Alternativen günstig und verfügbar sind. Dafür wiederum braucht es politische Rahmenbedingungen und Unternehmen, die ihre Produktion umstellen. Appelle an das Gewissen allein reichen daher kaum aus.",
+  "options": [
+    "Nur der Staat ist für den Klimaschutz verantwortlich.",
+    "Einzelne, Staat und Wirtschaft greifen ineinander; individuelle Entscheidungen wirken vor allem, wenn klimafreundliche Alternativen günstig und verfügbar sind.",
+    "Appelle an das Gewissen reichen völlig aus, um das Verhalten zu ändern."
+  ],
+  "correct": 1,
+  "explanation": "*Tatsächlich greifen die Ebenen ineinander*; bireysel kararlar alternatifler *günstig und verfügbar* olunca etkili. Son cümle: vicdana çağrı tek başına yetmez.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metin hangi yaygın yanlış soru sorma biçimini eleştiriyor? → ______
-2. Bireysel kararlar ne zaman etkili olur? → ______
-3. Sonuç cümlesi ne söylüyor? → ______
-
-**Cevap:**
-1) Sorumluluğu birey, devlet ve ekonomi arasından yalnızca birine yüklemeyi.
-2) İklim dostu alternatifler ucuz ve ulaşılabilir olduğunda.
-3) Yalnızca vicdana seslenmek pek yeterli olmaz.
+```c1-activity
+{
+  "id": "c1-13-2-listening",
+  "kind": "choice",
+  "title": "13.2 · Dinle: tartışma",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı otelin rolünü nasıl görüyor?",
+  "options": [
+    "Das Hotel kann nichts tun, weil nur die Politik zuständig ist.",
+    "Das Hotel kann Gästen die Anreise mit der Bahn erleichtern, etwa durch einen Abholdienst vom Bahnhof, aber ohne Bahnverbindung bleibt das schwierig.",
+    "Das Hotel sollte Gäste, die mit dem Auto kommen, nicht mehr aufnehmen."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı üç düzeyi ayırıyor: misafir (seçim), otel (istasyondan servis), politika (bağlantılar). Yasak önermiyor.",
+  "listen": true,
+  "stimulusDe": "Ich halte es für zu einfach, die Verantwortung nur bei den Gästen zu sehen. Natürlich kann jeder selbst entscheiden, ob er mit dem Auto oder mit dem Zug anreist. Aber wir als Hotel können es den Gästen leichter machen, zum Beispiel mit einem Abholdienst vom Bahnhof oder mit einem Rabatt für Bahnreisende. Gleichzeitig ist klar: Wenn der letzte Zug ins Tal um sechs Uhr abends fährt, hilft auch der beste Abholdienst wenig. Dafür braucht es die Politik."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Sorumluluğu ayır (üç cümle): birey, devlet, şirket.
@@ -6141,13 +6247,63 @@ Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als eins
 7) *Der Einfluss Einzelner ist begrenzt, aber nicht bedeutungslos.*
 8) *Für große Unternehmen sollten verbindliche Regeln zur Reduktion von Emissionen gelten.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „Kann ich als Einzelne/r etwas für das Klima tun?“ — birey, devlet ve şirket sorumluluğunu ayrı ayrı ele al, bir somut örnek ver.
+```c1-activity
+{
+  "id": "c1-13-2-writing",
+  "kind": "output",
+  "title": "13.2 · Yorum yaz",
+  "prompt": "„Sollte Fliegen teurer werden?“ konusunda 80–110 Almanca kelimelik bir yorum yaz: en az iki tarafın görüşünü ver, sorumluluğu birey/devlet/şirket olarak ayır ve ölçülü bir sonuçla bitir. Vergi oranı veya fiyat uydurma.",
+  "modelDe": "Die Frage, ob Fliegen teurer werden sollte, wird kontrovers diskutiert. Befürworter argumentieren, dass niedrige Ticketpreise die tatsächlichen Umweltkosten nicht abbilden und Menschen dadurch kaum Anreize haben, auf die Bahn umzusteigen. Gegner betonen hingegen, dass höhere Preise vor allem Menschen mit wenig Geld treffen würden, etwa Familien, die Verwandte im Ausland besuchen. Meiner Einschätzung nach reicht es nicht, nur an Einzelne zu appellieren: Der Staat müsste gleichzeitig in schnelle Bahnverbindungen investieren, und Airlines sollten klimafreundlichere Technologien entwickeln. Höhere Preise sind daher nur sinnvoll, wenn es echte Alternativen gibt.",
+  "rubric": [
+    "İki taraf da var.",
+    "Üç düzeyi ayırdım.",
+    "Sonuç ölçülü ve koşullu.",
+    "Fiyat uydurmadım."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-13-2-speaking",
+  "kind": "output",
+  "title": "13.2 · Konuş: birey ne yapabilir?",
+  "prompt": "90 saniye konuş: „Kann ich als Einzelne/r etwas für das Klima tun?“ — birey, devlet ve şirket sorumluluğunu ayrı ayrı ele al, bir somut örnek ver. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich glaube, als Einzelne kann ich durchaus etwas tun, aber nicht alles. Ich fahre zum Beispiel mit dem Rad zur Arbeit und kaufe öfter regionale Produkte. Das funktioniert aber nur, weil es in meiner Stadt sichere Radwege gibt, und dafür ist die Politik zuständig. Auch Unternehmen tragen Verantwortung, etwa wenn sie Verpackungen reduzieren oder Mitarbeitenden ein Jobticket anbieten. Deshalb würde ich sagen: Persönliche Entscheidungen zählen, aber sie wirken am stärksten, wenn Staat und Wirtschaft die richtigen Bedingungen schaffen.",
+  "rubric": [
+    "Üç düzeyi ayrı ele aldım.",
+    "Somut bir örnek verdim.",
+    "Ölçülü bir sonuçla bitirdim.",
+    "Akıcı konuştum."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [sürdürülebilirlik] → *die Nachhaltigkeit* · [çerçeve koşulları] → *die Rahmenbedingungen* · [bağlayıcı kurallar] → *verbindliche Regeln*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da somut örnekler: *das Klimaticket* (tüm ülkede toplu taşıma için yıllık bilet) ve 2025'ten beri tek kullanımlık plastik şişe ve kutular için depozito (*das Einwegpfand*). Tartışmalarda bu tür örnekler argümanı güçlendirir.
 
-🎯 **MİNİ GÖREV:** 120 kelimelik bir yorum yaz: „Sollte Fliegen teurer werden?“ — en az iki tarafın görüşünü ver, bir Avusturya örneği kullan ve ölçülü bir sonuçla bitir.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-13-2-transfer",
+  "kind": "output",
+  "title": "13.2 · Ekip önerisi",
+  "prompt": "Otel ekibine (du/ihr) 50–80 Almanca kelimelik kısa bir mesaj yaz: iş yerinde atığı azaltmak için iki somut öneri, kimin ne yapabileceği ve neden önemli olduğu. Ahlak dersi verme; rakam uydurma.",
+  "modelDe": "Hallo zusammen,\n\nmir ist aufgefallen, dass wir beim Frühstück sehr viele kleine Marmeladeportionen wegwerfen. Mein Vorschlag: Wir probieren einen Monat lang Gläser mit Löffeln am Buffet aus. Außerdem könnten wir in der Küche eine Liste führen, welche Speisen oft übrig bleiben, damit wir besser planen. Die Küche könnte die Liste führen, und das Service-Team gibt Rückmeldung von den Gästen. Was haltet ihr davon?\n\nLiebe Grüße",
+  "rubric": [
+    "İki somut öneri verdim.",
+    "Görev dağılımı net.",
+    "Ahlak dersi vermedim.",
+    "Rakam uydurmadım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 13.3 — Etik ve Politik Nötrlük
@@ -6177,17 +6333,42 @@ C1’de hassas konularda dil çok önemlidir: *Ich möchte keine pauschale Aussa
 > – Darüber kann man reden. Ich würde das jedenfalls differenzierter sehen als „alles auf“ oder „alles zu“. = Bunu konuşabiliriz. Ben her hâlükârda “her şey açık” ya da “her şey kapalı”dan daha farklılaştırılmış bakardım.
 
 📖 **OKUMA METNİ**
-> *Kaum ein Thema wird in Österreich so regelmäßig diskutiert wie die Sonntagsöffnung. Befürworterinnen und Befürworter verweisen auf die Wünsche von Kundschaft und Tourismus sowie auf die Konkurrenz durch den Onlinehandel. Gegnerinnen und Gegner halten dagegen, dass ein gemeinsamer freier Tag für Familien, Vereine und den gesellschaftlichen Zusammenhalt wichtig sei. Eine sachliche Debatte erkennt beide Anliegen an und fragt, unter welchen Bedingungen Ausnahmen ethisch und sozial vertretbar wären.*
+İki tarafın gerekçelerini ayır ve metnin önerdiği “sachliche Debatte” ölçütünü bul.
+```c1-activity
+{
+  "id": "c1-13-3-reading",
+  "kind": "choice",
+  "title": "13.3 · Tarafsız tartışma",
+  "prompt": "Metne göre nesnel bir tartışma nasıl olmalı?",
+  "stimulusDe": "Kaum ein Thema wird in Österreich so regelmäßig diskutiert wie die Sonntagsöffnung. Befürworterinnen und Befürworter verweisen auf die Wünsche von Kundschaft und Tourismus sowie auf die Konkurrenz durch den Onlinehandel. Gegnerinnen und Gegner halten dagegen, dass ein gemeinsamer freier Tag für Familien, Vereine und den gesellschaftlichen Zusammenhalt wichtig sei. Eine sachliche Debatte erkennt beide Anliegen an und fragt, unter welchen Bedingungen Ausnahmen ethisch und sozial vertretbar wären.",
+  "options": [
+    "Sie sollte die Position der Gegner als unrealistisch abweisen.",
+    "Sie erkennt beide Anliegen an und fragt, unter welchen Bedingungen Ausnahmen ethisch und sozial vertretbar wären.",
+    "Sie sollte das Thema vermeiden, weil es zu umstritten ist."
+  ],
+  "correct": 1,
+  "explanation": "Son cümle: *Eine sachliche Debatte erkennt beide Anliegen an und fragt, unter welchen Bedingungen …*. Metin iki tarafı da aktarıyor; karşı görüşü Konjunktiv I ile veriyor (*wichtig sei*).",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Pazar açılışını savunanlar hangi üç gerekçeyi gösteriyor? → ______
-2. Karşı çıkanlar neyi önemli buluyor? → ______
-3. Metne göre “nesnel” bir tartışma nasıl olmalı? → ______
-
-**Cevap:**
-1) Müşterilerin istekleri, turizm ve online ticaretin rekabeti.
-2) Aileler, dernekler ve toplumsal birlik için ortak bir tatil gününü.
-3) İki tarafın kaygısını da kabul edip hangi koşullarda istisnaların savunulabilir olacağını sormalı.
+```c1-activity
+{
+  "id": "c1-13-3-listening",
+  "kind": "choice",
+  "title": "13.3 · Dinle: moderatör",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Moderatör tartışmayı nasıl özetliyor?",
+  "options": [
+    "Er erklärt, dass die Befürworter recht haben.",
+    "Er fasst beide Positionen mit Konjunktiv I zusammen, nennt einen gemeinsamen Punkt und fragt nach einem möglichen Kompromiss.",
+    "Er beendet die Diskussion, weil man sich nicht einigen kann."
+  ],
+  "correct": 1,
+  "explanation": "Moderatör taraf tutmuyor: *Die einen sagen, … sei …; die anderen betonen, … müsse …*; ortak nokta (*Einig sind sich beide Seiten …*) ve uzlaşma sorusu.",
+  "listen": true,
+  "stimulusDe": "Ich fasse kurz zusammen. Die einen sagen, mehr Videoüberwachung auf öffentlichen Plätzen sei nötig, weil sich viele Menschen am Abend unsicher fühlten. Die anderen betonen, die Privatsphäre müsse geschützt bleiben, und Kameras allein verhinderten keine Straftaten. Einig sind sich beide Seiten, dass sich alle in der Stadt sicher fühlen sollen. Meine Frage an Sie beide: Unter welchen Bedingungen wäre eine Überwachung für Sie vertretbar?"
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Yumuşak bir giriş yaz: *Ich möchte keine pauschale Aussage treffen, aber …*
@@ -6209,37 +6390,121 @@ C1’de hassas konularda dil çok önemlidir: *Ich möchte keine pauschale Aussa
 7) *Die Gegner sagen, der Sonntag sei wichtig.*
 8) *Beide Seiten haben nachvollziehbare Argumente. Meiner Einschätzung nach wären begrenzte Ausnahmen ein vertretbarer Weg.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyede tartışmalı bir konuyu (pazar açılışı, video gözetim, dört günlük çalışma haftası) tarafsız bir moderatör gibi sun: iki taraf, ortak nokta, olası uzlaşma.
+```c1-activity
+{
+  "id": "c1-13-3-writing",
+  "kind": "output",
+  "title": "13.3 · Dengeli metin",
+  "prompt": "Tartışmalı bir konu seç (pazar açılışı, video gözetim, dört günlük çalışma haftası) ve 80–110 Almanca kelimelik dengeli bir metin yaz: konuyu tanıt, iki tarafı Konjunktiv I ile aktar, ortak noktayı belirt ve kendi değerlendirmeni ölçülü dille (*Meiner Einschätzung nach …*) ekle. İstatistik uydurma.",
+  "modelDe": "Die Vier-Tage-Woche wird derzeit in vielen Betrieben diskutiert. Befürworter sagen, die Beschäftigten seien ausgeruhter und arbeiteten dadurch konzentrierter. Außerdem werde der Beruf für junge Fachkräfte attraktiver. Kritiker wenden ein, nicht jede Branche könne die Arbeit auf vier Tage verteilen, etwa die Pflege oder der Handel. Zudem bestehe die Gefahr, dass die einzelnen Arbeitstage zu lang würden. Einig sind sich beide Seiten, dass gute Arbeitsbedingungen wichtig sind. Meiner Einschätzung nach lohnt es sich, das Modell in geeigneten Bereichen zu testen, statt es pauschal einzuführen oder abzulehnen.",
+  "rubric": [
+    "Konuyu tarafsız tanıttım.",
+    "İki taraf Konjunktiv I ile.",
+    "Ortak noktayı belirttim.",
+    "Değerlendirmem ölçülü."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-13-3-speaking",
+  "kind": "output",
+  "title": "13.3 · Konuş: moderatör ol",
+  "prompt": "90 saniyede tartışmalı bir konuyu tarafsız bir moderatör gibi sun: iki taraf (Konjunktiv I), ortak nokta, olası uzlaşma sorusu. Kendi görüşünü söyleme. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Herzlich willkommen zu unserer Diskussion über die Sonntagsöffnung. Die Befürworterinnen und Befürworter sagen, viele Kundinnen und Kunden wünschten sich mehr Flexibilität, und der Tourismus würde davon profitieren. Außerdem sei der Onlinehandel ohnehin rund um die Uhr geöffnet. Die Gegnerinnen und Gegner betonen, ein gemeinsamer freier Tag sei für Familien und Vereine wichtig. Einig sind sich beide Seiten, dass die Beschäftigten fair behandelt werden müssen. Meine Frage an Sie: Unter welchen Bedingungen wären Ausnahmen für Sie vertretbar?",
+  "rubric": [
+    "İki tarafı Konjunktiv I ile aktardım.",
+    "Ortak noktayı söyledim.",
+    "Uzlaşma sorusu sordum.",
+    "Kendi görüşümü katmadım."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [tartmak] → *abwägen* · [etik olarak savunulabilir] → *ethisch vertretbar* · [ben buna daha farklılaştırılmış bakardım] → *ich würde das differenzierter sehen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da dükkânlar pazar günleri genellikle kapalıdır; istisnalar örneğin tren istasyonlarında ve bazı turistik bölgelerde vardır. Avusturya'nın uzlaşma kültürü de bilinir: işveren ve çalışan temsilcilerinin birlikte karar aldığı *Sozialpartnerschaft* (ör. Wirtschaftskammer, ÖGB, Arbeiterkammer).
 
-🎯 **MİNİ GÖREV:** Tartışmalı bir konu seç ve 120 kelimelik dengeli bir metin yaz: konuyu tanıt, iki tarafı Konjunktiv I ile aktar, kendi değerlendirmeni ölçülü bir dille ekle.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-13-3-transfer",
+  "kind": "output",
+  "title": "13.3 · Saygılı itiraz",
+  "prompt": "Bir forumda biri “Wer gegen Videoüberwachung ist, hat etwas zu verbergen” yazmış. 50–80 Almanca kelimeyle saygılı bir itiraz yaz: kaygıyı kabul et, *Da bin ich anderer Meinung, denn …* ile itiraz et, bir gerekçe ve bir uzlaşma önerisi ver. Küçümseyici dil kullanma.",
+  "modelDe": "Ich kann verstehen, dass dir Sicherheit auf öffentlichen Plätzen wichtig ist, das geht mir genauso. Da bin ich aber anderer Meinung, denn Privatsphäre ist kein Zeichen dafür, dass man etwas verbergen möchte. Die meisten Menschen wollen einfach nicht ständig beobachtet werden. Ein Kompromiss wäre vielleicht, Kameras nur an wenigen besonders gefährdeten Orten einzusetzen und die Aufnahmen nach kurzer Zeit zu löschen.",
+  "rubric": [
+    "Kaygıyı kabul ettim.",
+    "İtirazım gerekçeli.",
+    "Uzlaşma önerdim.",
+    "Küçümseyici dil yok."
+  ],
+  "minWords": 50
+}
+```
 
 ---
-## 📝 MODÜL 13 TESTİ (100 puan)
-1. (10) Genellemeyi düzelt: *Alle jungen Leute sind nur am Handy.*
-2. (10) *nicht …, sondern …* ile uyumu tanımla.
-3. (10) Sorumluluğu üç düzeye ayır (birey, devlet, şirket) — konu: plastik atık.
-4. (10) Slogan → C1: *Schluss mit dem Auto in der Stadt!*
-5. (10) *abwägen* ve *ethisch vertretbar* ile birer cümle.
-6. (10) Karşı görüşe saygılı itiraz yaz (*Da bin ich anderer Meinung, denn …*).
-7. (10) İki görüşü Konjunktiv I ile aktar (pazar açılışı).
-8. (20) 120 kelimelik dengeli yorum: „Sollte das Klimaticket für alle Jugendlichen kostenlos sein?“ — iki taraf, bir somut argüman her biri için, ölçülü sonuç.
-9. (10) *Sozialpartnerschaft* nedir? Türkçe kısaca açıkla.
+## 📝 MODÜL 13 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Viele junge Menschen verbringen viel Zeit am Smartphone, nutzen es aber auf sehr unterschiedliche Weise.*
-2) *Integration ist nicht nur Anpassung, sondern ein wechselseitiger Prozess der Teilhabe.*
-3) Kontrol: birey (tüketim), devlet (kurallar/depozito), şirket (ambalaj) ayrı ayrı.
-4) *Eine Verringerung des Autoverkehrs in Innenstädten könnte die Lebensqualität deutlich erhöhen.*
-5) *Wir müssen Kosten und Nutzen sorgfältig abwägen.* · *Das ist nur unter bestimmten Bedingungen ethisch vertretbar.*
-6) Kontrol: karşı görüş kabul edilmiş, gerekçe verilmiş, küçümseyici dil yok.
-7) *Befürworter sagen, die Kundschaft wünsche längere Öffnungszeiten. Gegner betonen, ein gemeinsamer Ruhetag sei wichtig.*
-8) Kontrol: *einerseits/andererseits* veya *zwar … aber*, somut örnek, Konjunktiv I ya da kaynak, *Meiner Einschätzung nach …* ile ölçülü sonuç.
-9) Avusturya'da işveren ve çalışan temsilcilerinin (ör. Wirtschaftskammer, ÖGB, Arbeiterkammer) ekonomi ve çalışma politikasında birlikte uzlaşma arayışı.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-13-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 13 · Ölçülü dil",
+  "prompt": "Bu üç cümleden hangisi C1 düzeyinde ölçülü ve genelleme yapmayan bir ifade?",
+  "options": [
+    "„Alle jungen Leute sind nur am Handy und interessieren sich für nichts.“",
+    "„Viele junge Menschen verbringen viel Zeit am Smartphone, nutzen es aber auf sehr unterschiedliche Weise.“",
+    "„Schluss mit dem Handy für Jugendliche!“"
+  ],
+  "correct": 1,
+  "explanation": "*Viele … auf sehr unterschiedliche Weise* genelleme yapmıyor ve ayrım gözetiyor. A mutlak genelleme (*alle, nur, nichts*), C bir slogan; ikisi de nesnel tartışmaya uygun değil.",
+  "listen": false,
+  "stimulusDe": "Drei Aussagen aus einer Diskussion über Jugendliche und Smartphones:\n\nA: Alle jungen Leute sind nur am Handy und interessieren sich für nichts.\n\nB: Viele junge Menschen verbringen viel Zeit am Smartphone, nutzen es aber auf sehr unterschiedliche Weise.\n\nC: Schluss mit dem Handy für Jugendliche!"
+}
+```
+
+```c1-activity
+{
+  "id": "c1-13-test-writing",
+  "kind": "output",
+  "title": "Kapitel 13 · Dengeli yorum",
+  "prompt": "100–130 Almanca kelimelik dengeli bir yorum yaz: „Sollte das Klimaticket für alle Jugendlichen kostenlos sein?“ İki taraf, her biri için bir somut argüman, en az bir Konjunktiv I aktarımı ve *Meiner Einschätzung nach …* ile ölçülü sonuç. Güncel fiyatı veya mevcut indirimleri uydurma; gerekirse “aktuelle Preise prüfen” de.",
+  "modelDe": "Ob das Klimaticket für alle Jugendlichen kostenlos sein sollte, wird zunehmend diskutiert. Befürworter sagen, ein Gratisticket gewöhne junge Menschen früh an den öffentlichen Verkehr und entlaste Familien finanziell. Ein konkretes Argument: Jugendliche aus ländlichen Regionen könnten leichter Ausbildungsplätze und Freizeitangebote in der Stadt erreichen. Kritiker wenden ein, die Kosten müssten von allen Steuerzahlern getragen werden, auch dort, wo kaum Busse fahren. Ein Gratisticket nütze wenig, wenn das Angebot vor Ort fehle. Wie hoch die Kosten genau wären, müsste man anhand aktueller Preise prüfen. Meiner Einschätzung nach wäre ein kostenloses Ticket sinnvoll, wenn gleichzeitig der Ausbau von Verbindungen auf dem Land vorangetrieben wird.",
+  "rubric": [
+    "İki taraf ve her biri için somut argüman var.",
+    "Konjunktiv I ile aktardım.",
+    "Sonuç ölçülü.",
+    "Fiyat uydurmadım."
+  ],
+  "minWords": 100
+}
+```
+
+```c1-activity
+{
+  "id": "c1-13-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 13 · Moderasyon + görüş",
+  "prompt": "90 saniye veya 60–90 Almanca kelimeyle konuş: önce “Plastikverpackungen im Supermarkt” konusunda sorumluluğu birey, devlet ve şirket olarak ayır; sonra bir karşı görüşü saygıyla (*Da bin ich anderer Meinung, denn …*) cevapla ve ölçülü bir sonuçla bitir. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Beim Thema Plastikverpackungen sehe ich drei Ebenen. Als Kundin kann ich zum Beispiel eigene Taschen mitnehmen und unverpacktes Obst kaufen. Der Staat kann Regeln für Verpackungen und Pfandsysteme festlegen. Und die Supermärkte selbst entscheiden, wie viel sie verpacken. Manche sagen, das sei allein Sache der Konsumenten. Da bin ich anderer Meinung, denn ohne passende Angebote im Regal haben Kundinnen oft gar keine Wahl. Meiner Einschätzung nach wirkt es am meisten, wenn alle drei Ebenen zusammenarbeiten.",
+  "rubric": [
+    "Üç düzeyi ayırdım.",
+    "Karşı görüşe saygılı itiraz ettim.",
+    "Somut örnek verdim.",
+    "Ölçülü bir sonuçla bitirdim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
