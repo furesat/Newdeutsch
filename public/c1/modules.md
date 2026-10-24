@@ -4510,6 +4510,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Akademik Almancanın yoğun yapılarını çözmek ve kontrollü üretmek.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Fiil ağırlıklı cümleleri bei/nach/zur/aufgrund ile isimleştirerek rapor diline dönüştürmek; süreç (wird) ve sonuç (ist) Passiv'ini ve modal Passiv'i doğru kullanmak; kısa Partizip yapılarını anlamak, yan cümleye çevirmek ve okunabilirliği koruyarak kendin kurmak.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 10.1 — Nominalstil: Fiilden İsme
@@ -4539,21 +4545,42 @@ Verbalstil: *Wenn man neue Regeln einführt, entstehen Kosten.* Nominalstil: *Di
 > – Nein, nur dort, wo es Sinn ergibt. Drei Substantive hintereinander liest niemand gern. = Hayır, sadece mantıklı olduğu yerde. Art arda üç ismi kimse okumak istemez.
 
 📖 **OKUMA METNİ**
-*Aynı bilgi önce fiil ağırlıklı, sonra isim ağırlıklı:*
+Verbalstil ve Nominalstil versiyonlarını karşılaştır; hangi bağlaç hangi edata dönüştü?
+```c1-activity
+{
+  "id": "c1-10-1-reading",
+  "kind": "choice",
+  "title": "10.1 · Fiilden isme",
+  "prompt": "Hangi eşleştirme metne göre doğru?",
+  "stimulusDe": "(Verbalstil) Wenn ein Unternehmen neue Arbeitszeiten einführt, muss es die Mitarbeitenden rechtzeitig informieren. Nachdem man die Pläne vorgestellt hatte, wurden viele Fragen gestellt. Um die Akzeptanz zu erhöhen, beschloss die Firma, das Modell zunächst zu testen.\n\n(Nominalstil) Bei der Einführung neuer Arbeitszeiten ist eine rechtzeitige Information der Mitarbeitenden erforderlich. Nach der Vorstellung der Pläne wurden viele Fragen gestellt. Zur Erhöhung der Akzeptanz beschloss die Firma eine Testphase.",
+  "options": [
+    "„wenn“ → „zur“, „nachdem“ → „bei“, „um … zu“ → „nach“",
+    "„wenn“ → „bei“, „nachdem“ → „nach“, „um … zu“ → „zur“",
+    "„wenn“ → „aufgrund“, „nachdem“ → „trotz“, „um … zu“ → „während“"
+  ],
+  "correct": 1,
+  "explanation": "*Wenn ein Unternehmen … einführt* → *Bei der Einführung*; *Nachdem man … vorgestellt hatte* → *Nach der Vorstellung*; *Um die Akzeptanz zu erhöhen* → *Zur Erhöhung der Akzeptanz*.",
+  "listen": false
+}
+```
 
-> *(Verbalstil) Wenn ein Unternehmen neue Arbeitszeiten einführt, muss es die Mitarbeitenden rechtzeitig informieren. Nachdem man die Pläne vorgestellt hatte, wurden viele Fragen gestellt. Um die Akzeptanz zu erhöhen, beschloss die Firma, das Modell zunächst zu testen.*
->
-> *(Nominalstil) Bei der Einführung neuer Arbeitszeiten ist eine rechtzeitige Information der Mitarbeitenden erforderlich. Nach der Vorstellung der Pläne wurden viele Fragen gestellt. Zur Erhöhung der Akzeptanz beschloss die Firma eine Testphase.*
-
-**Sorular:**
-1. *wenn*, *nachdem* ve *um … zu* ikinci versiyonda hangi edatlara dönüştü? → ______
-2. Hangi versiyon konuşmaya, hangisi rapora daha uygun? → ______
-3. *einführen* fiilinin isim hâli nedir ve hangi artikeli alır? → ______
-
-**Cevap:**
-1) *wenn* → *bei*, *nachdem* → *nach*, *um … zu* → *zur*.
-2) Fiil ağırlıklı versiyon konuşmaya, isim ağırlıklı versiyon rapor ve resmî metne uygundur.
-3) *die Einführung* (*-ung* ile biten isimler her zaman *die* alır).
+```c1-activity
+{
+  "id": "c1-10-1-listening",
+  "kind": "choice",
+  "title": "10.1 · Dinle: sözlü → yazılı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı kendi sözlü açıklamasını rapor diline nasıl çeviriyor?",
+  "options": [
+    "„Wegen der Umstellung des Systems kommt es bis Mittwoch zu Wartezeiten.“",
+    "„Weil wir das System umstellen, müssen die Gäste halt ein bisschen warten.“",
+    "„Das System wird vielleicht irgendwann umgestellt.“"
+  ],
+  "correct": 0,
+  "explanation": "Konuşmacı önce gündelik dille (*weil wir umstellen …*), sonra rapor için isimleştirerek söylüyor: *Aufgrund der Umstellung … kommt es … zu Wartezeiten.* Kayıtta *aufgrund* geçiyor; A aynı yapıyı *wegen* ile veriyor ve anlam aynı.",
+  "listen": true,
+  "stimulusDe": "Also, im Team sage ich das einfach so: Weil wir gerade das Kassensystem umstellen, müssen die Gäste bis Mittwoch ein bisschen länger warten. Für den Bericht an die Geschäftsleitung formuliere ich es anders: Aufgrund der Umstellung des Kassensystems kommt es bis Mittwoch zu längeren Wartezeiten. Zur Verkürzung der Wartezeiten wird am Abend eine zusätzliche Kollegin eingesetzt."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. İsimleştir (artikeliyle): *einführen, verbessern, berücksichtigen, entscheiden, untersuchen*
@@ -4575,13 +4602,63 @@ Verbalstil: *Wenn man neue Regeln einführt, entstehen Kosten.* Nominalstil: *Di
 7) *Die Befragung wurde im Frühjahr durchgeführt.*
 8) *Es wird überprüft, ob die Vorschriften der Behörde eingehalten werden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede işyerinde son zamanlarda değişen bir şeyi anlat — konuşurken fiil ağırlıklı (*weil, wenn, damit*). Sonra aynı içeriği iki cümlelik rapor diliyle tekrar et (*aufgrund, bei, zur*).
+```c1-activity
+{
+  "id": "c1-10-1-writing",
+  "kind": "output",
+  "title": "10.1 · E-postadan rapora",
+  "prompt": "Ekip içi bu notu yönetime gidecek 50–80 Almanca kelimelik kısa bir rapor paragrafına çevir (Nominalstil): *Weil viele Gäste spät anreisen, haben wir den Check-in bis 23 Uhr verlängert. Nachdem wir das zwei Wochen getestet hatten, waren die Gäste zufriedener. Um das dauerhaft zu machen, brauchen wir eine zusätzliche Nachtkraft.* En az dört isimleştirme (*aufgrund, nach, zur, bei* …) kullan; okunabilir kalsın.",
+  "modelDe": "Aufgrund der zunehmend späten Anreise vieler Gäste wurde der Check-in bis 23 Uhr verlängert. Nach einer zweiwöchigen Testphase zeigte sich eine höhere Zufriedenheit der Gäste. Zur dauerhaften Umsetzung dieser Lösung ist die Einstellung einer zusätzlichen Nachtkraft erforderlich. Bei einer Zustimmung der Geschäftsleitung könnte die Stelle ab dem nächsten Monat besetzt werden.",
+  "rubric": [
+    "En az dört isimleştirme var.",
+    "İçerik değişmedi.",
+    "Art arda üç Genitiv yok.",
+    "Metin okunabilir."
+  ],
+  "minWords": 50
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-10-1-speaking",
+  "kind": "output",
+  "title": "10.1 · Konuş: iki dil",
+  "prompt": "60 saniyede işyerinde değişen bir şeyi önce gündelik dille (*weil, wenn, damit*) anlat; sonra aynı içeriği iki cümlelik rapor diliyle (*aufgrund, bei, zur*) tekrar et. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Bei uns im Restaurant hat sich etwas geändert: Weil immer mehr Gäste vegetarisch essen, haben wir drei neue Gerichte auf die Karte gesetzt. Damit die Küche nicht überlastet ist, bereiten wir die Saucen schon am Vormittag vor. Im Bericht würde ich sagen: Aufgrund der steigenden Nachfrage nach vegetarischen Gerichten wurde die Speisekarte erweitert. Zur Entlastung der Küche erfolgt die Vorbereitung der Saucen bereits am Vormittag.",
+  "rubric": [
+    "Önce gündelik dil kullandım.",
+    "Sonra isimleştirerek tekrarladım.",
+    "İki versiyon aynı içeriği taşıyor.",
+    "Rapor cümleleri kısa ve net."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [… sırasında / -dığında] → *bei + Dat.* · [… için (amaç)] → *zur/zum + isim* · [… rağmen] → *trotz + Gen.*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya resmî dili (*Amtsdeutsch*) isim ağırlıklıdır ve kendine özgü kelimeleri vardır: başvuru için *das Ansuchen* (*ein Ansuchen um Förderung einbringen*) — Almanya'da daha çok *der Antrag* (*einen Antrag auf Förderung stellen*). Belediye ve resmî daireden gelen yazılarda bu yapıları tanıman gerekir.
 
-🎯 **MİNİ GÖREV:** Ekibinde yapılan bir değişikliği önce 120 kelimelik gündelik bir e-postayla anlat, sonra aynı içeriği yönetime gidecek kısa bir rapor paragrafına (*Nominalstil*) dönüştür. En az dört isimleştirme kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-10-1-transfer",
+  "kind": "output",
+  "title": "10.1 · Ağır Nominalstil'i çöz",
+  "prompt": "Bu resmî cümleyi bir misafire veya arkadaşa anlatır gibi 40–70 Almanca kelimelik sade bir dile çevir (fiil ağırlıklı, *weil, wenn, damit* ile): *Aufgrund der Durchführung von Sanierungsarbeiten im Wellnessbereich ist eine Nutzung des Schwimmbads bis zur Fertigstellung der Arbeiten nicht möglich. Zur Vermeidung von Unannehmlichkeiten wird um Verständnis gebeten.*",
+  "modelDe": "Im Wellnessbereich wird gerade renoviert. Deshalb kannst du das Schwimmbad leider nicht benutzen, bis die Arbeiten fertig sind. Das Hotel bittet um Verständnis, weil es die Unannehmlichkeiten möglichst klein halten möchte. Wenn du schwimmen willst, frag am besten an der Rezeption, wann es wieder offen ist.",
+  "rubric": [
+    "Tüm isimleştirmeleri fiile çevirdim.",
+    "Anlam değişmedi.",
+    "Dil sade ve doğal.",
+    "Gereksiz bilgi eklemedim."
+  ],
+  "minWords": 40
+}
+```
 
 ---
 ## 📗 Lektion 10.2 — Passiv: Süreç ve Sonuç
@@ -4611,17 +4688,42 @@ Vorgangspassiv: *Die Regel wird geändert* = süreç. Zustandspassiv: *Die Regel
 > – Also „ist geschlossen“ ist der Zustand und „wird abgesperrt“ ist der Vorgang. = Yani “kapalı” durum, “kapatılıyor” süreç.
 
 📖 **OKUMA METNİ**
-> *Wie entsteht in Österreich ein Bundesgesetz? Zunächst wird ein Gesetzesentwurf im Nationalrat eingebracht und in einem Ausschuss beraten. Danach wird im Plenum darüber abgestimmt. Anschließend befasst sich der Bundesrat mit dem Beschluss. Schließlich wird das Gesetz vom Bundespräsidenten beurkundet und im Bundesgesetzblatt kundgemacht. Ist das Gesetz kundgemacht, ist das Verfahren abgeschlossen.*
+Süreci anlatan adımları sırala; hangi cümleler süreç (wird), hangisi sonuç (ist) bildiriyor?
+```c1-activity
+{
+  "id": "c1-10-2-reading",
+  "kind": "choice",
+  "title": "10.2 · Passiv: süreç ve sonuç",
+  "prompt": "Metin için hangisi doğru?",
+  "stimulusDe": "Wie entsteht in Österreich ein Bundesgesetz? Zunächst wird ein Gesetzesentwurf im Nationalrat eingebracht und in einem Ausschuss beraten. Danach wird im Plenum darüber abgestimmt. Anschließend befasst sich der Bundesrat mit dem Beschluss. Schließlich wird das Gesetz vom Bundespräsidenten beurkundet und im Bundesgesetzblatt kundgemacht. Ist das Gesetz kundgemacht, ist das Verfahren abgeschlossen.",
+  "options": [
+    "„Wird … kundgemacht“ beschreibt einen Zustand, „ist … kundgemacht“ den Vorgang.",
+    "Das Passiv wird verwendet, weil der Ablauf wichtiger ist als die handelnden Personen; „ist … kundgemacht“ beschreibt das Ergebnis.",
+    "Der Text nennt in jedem Satz, wer genau handelt."
+  ],
+  "correct": 1,
+  "explanation": "Süreç anlatıldığı için Passiv: *wird eingebracht, wird abgestimmt, wird … kundgemacht* (Vorgangspassiv). *Ist das Gesetz kundgemacht* sonuç/durum (Zustandspassiv). Yapan yalnızca bir kez *vom Bundespräsidenten* ile veriliyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metinde neden neredeyse hiç kişi öznesi yok? → ______
-2. *wird … kundgemacht* ile *ist … kundgemacht* arasındaki fark ne? → ______
-3. *vom Bundespräsidenten* neden *von* ile? → ______
-
-**Cevap:**
-1) Çünkü süreç anlatılıyor; kimin yaptığı ikinci plandadır — Passiv'in tipik kullanımı.
-2) *wird kundgemacht* = süreç (Vorgangspassiv), *ist kundgemacht* = sonuç/durum (Zustandspassiv).
-3) İşi yapan bir kişi/kurum belirtiliyor → *von + Dativ*.
+```c1-activity
+{
+  "id": "c1-10-2-listening",
+  "kind": "choice",
+  "title": "10.2 · Dinle: şikâyet süreci",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Bir şikâyet hangi sırayla işleniyor?",
+  "options": [
+    "Sie wird zuerst an die Geschäftsleitung geschickt und erst nach einem Monat beantwortet.",
+    "Sie wird erfasst, der zuständigen Abteilung weitergeleitet, innerhalb von 48 Stunden beantwortet und danach im Teamgespräch besprochen.",
+    "Sie wird nur mündlich besprochen und nicht schriftlich festgehalten."
+  ],
+  "correct": 1,
+  "explanation": "Adımlar Passiv ile: *wird … erfasst → weitergeleitet → muss … beantwortet werden → wird … besprochen*. *Ist die Beschwerde erledigt* sonuç.",
+  "listen": true,
+  "stimulusDe": "Wie wird bei uns eine Beschwerde bearbeitet? Zuerst wird sie an der Rezeption im System erfasst. Danach wird sie an die zuständige Abteilung weitergeleitet, also zum Beispiel an die Haustechnik oder an die Küche. Die Beschwerde muss innerhalb von achtundvierzig Stunden beantwortet werden. Ist die Beschwerde erledigt, wird der Fall im nächsten Teamgespräch kurz besprochen, damit ähnliche Probleme vermieden werden."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Passiv (Präsens): *Die Firma testet das neue System.*
@@ -4643,13 +4745,63 @@ Vorgangspassiv: *Die Regel wird geändert* = süreç. Zustandspassiv: *Die Regel
 7) *Hier wird nicht geraucht.*
 8) *Das Problem lässt sich lösen.* / *Das Problem ist lösbar.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir yemeğin nasıl yapıldığını Passiv ile anlat. Örnek: *Für ein Wiener Schnitzel wird das Fleisch dünn geklopft, gesalzen, in Mehl, Ei und Bröseln gewendet und in Fett herausgebacken.*
+```c1-activity
+{
+  "id": "c1-10-2-writing",
+  "kind": "output",
+  "title": "10.2 · Süreç anlat",
+  "prompt": "İşyerindeki bir süreci (ör. check-in, sipariş, kayıp eşya) 70–100 Almanca kelimeyle Passiv kullanarak adım adım anlat. En az bir Zustandspassiv (*ist … erledigt*) ve bir modal Passiv (*muss … werden*) kullan; yapan kişiyi yalnızca önemliyse *von* ile ver.",
+  "modelDe": "Wie wird bei uns ein Fundstück behandelt? Zuerst wird der Gegenstand vom Zimmerservice an der Rezeption abgegeben. Dort wird er mit Datum, Zimmernummer und Fundort im System erfasst. Wertvolle Gegenstände wie Schmuck oder Handys müssen sofort im Safe eingeschlossen werden. Danach wird der Gast, wenn möglich, per E-Mail informiert. Wird das Fundstück abgeholt, muss der Empfang mit einer Unterschrift bestätigt werden. Ist der Gegenstand nach sechs Monaten noch nicht abgeholt, wird er gemäß unseren internen Regeln weitergegeben.",
+  "rubric": [
+    "Adımlar sıralı ve Passiv.",
+    "Zustandspassiv ve modal Passiv var.",
+    "*von* yalnızca gerektiğinde.",
+    "Kural uydurmadım; genel kaldım."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-10-2-speaking",
+  "kind": "output",
+  "title": "10.2 · Konuş: tarif",
+  "prompt": "60 saniyede bir yemeğin nasıl yapıldığını Passiv ile anlat (ör. *Für einen Kaiserschmarrn wird zuerst …*). En az beş Passiv fiili kullan. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Für einen Kaiserschmarrn werden zuerst Mehl, Milch, Eier und eine Prise Zucker zu einem glatten Teig verrührt. Danach wird das Eiweiß getrennt geschlagen und vorsichtig untergehoben. Dann wird der Teig in einer Pfanne mit Butter gebacken, bis die Unterseite goldbraun ist. Anschließend wird er gewendet und mit zwei Gabeln in kleine Stücke gerissen. Zum Schluss wird der Schmarrn mit Staubzucker bestreut und mit Zwetschkenröster serviert.",
+  "rubric": [
+    "En az beş Passiv fiili kullandım.",
+    "Adımlar sıralı.",
+    "Geçiş ifadeleri var.",
+    "Doğal bir tempoda konuştum."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [… tarafından (kişi)] → *von + Dat.* · [… yoluyla / sebebiyle] → *durch + Akk.* · [… yapılabilir] → *lässt sich … / ist …bar*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da resmî olarak yayımlamak *kundmachen*, duyuru *die Kundmachung* denir (Almanya'da daha çok *bekanntmachen / die Bekanntmachung*). Belediye panolarında ve apartman girişlerinde *Kundmachung* başlıklı duyurular sık görülür ve genelde Passiv ile yazılır: *Die Wasserversorgung wird am Dienstag unterbrochen.*
 
-🎯 **MİNİ GÖREV:** İşyerindeki bir süreci (ör. bir şikâyetin işlenmesi, check-in, sipariş) 120 kelimeyle Passiv kullanarak adım adım anlat; en az bir Zustandspassiv ve bir modal Passiv kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-10-2-transfer",
+  "kind": "output",
+  "title": "10.2 · Misafir bilgisi",
+  "prompt": "Otel odası için 50–80 Almanca kelimelik kısa bir bilgi notu yaz (Sie, misafire): havlu değişimi, oda temizliği ve kahvaltı bilgisi. Passiv ve modal Passiv kullan (*Handtücher werden …, Der Zimmerschlüssel muss … abgegeben werden*). Saat ve kurallar örnek olsun, gerçek bir otel adı verme.",
+  "modelDe": "Liebe Gäste,\n\nIhr Zimmer wird täglich zwischen 10 und 14 Uhr gereinigt. Handtücher, die gewechselt werden sollen, können einfach auf den Boden gelegt werden; Handtücher am Haken werden weiter verwendet. Das Frühstück wird von 7 bis 10.30 Uhr im Restaurant serviert. Bei der Abreise muss der Zimmerschlüssel an der Rezeption abgegeben werden.\n\nWir wünschen Ihnen einen angenehmen Aufenthalt.",
+  "rubric": [
+    "Passiv ve modal Passiv var.",
+    "Bilgi açık ve kısa.",
+    "Resmî Sie üslubu.",
+    "Gerçek otel adı vermedim."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 10.3 — Partizipialkonstruktionen
@@ -4679,17 +4831,42 @@ Partizipial yapı relative cümleyi yoğunlaştırır: *Die Studie, die 2025 ver
 > – Lieber nicht. Beim Sprechen nimmst du den Relativsatz. Beim Lesen musst du die Konstruktion aber schnell auflösen können. = Pek değil. Konuşurken yan cümleyi kullan. Ama okurken bu yapıyı hızla çözebilmelisin.
 
 📖 **OKUMA METNİ**
-> *Eine kürzlich veröffentlichte Untersuchung einer österreichischen Hochschule zeigt, dass die seit Jahren steigenden Mieten vor allem die in Ballungsräumen lebenden Studierenden belasten. Die bisher ergriffenen Maßnahmen gelten als unzureichend. Die Autorinnen und Autoren nennen mehrere zu berücksichtigende Faktoren, darunter die Zahl der verfügbaren Wohnheimplätze.*
+Her Partizip yapısını bul ve yan cümleye çevir; hangisi etken (-end), hangisi edilgen (-t/-en), hangisi gereklilik (zu …-end)?
+```c1-activity
+{
+  "id": "c1-10-3-reading",
+  "kind": "choice",
+  "title": "10.3 · Partizip yapıları",
+  "prompt": "*zu berücksichtigende Faktoren* ne demektir?",
+  "stimulusDe": "Eine kürzlich veröffentlichte Untersuchung einer österreichischen Hochschule zeigt, dass die seit Jahren steigenden Mieten vor allem die in Ballungsräumen lebenden Studierenden belasten. Die bisher ergriffenen Maßnahmen gelten als unzureichend. Die Autorinnen und Autoren nennen mehrere zu berücksichtigende Faktoren, darunter die Zahl der verfügbaren Wohnheimplätze.",
+  "options": [
+    "Faktoren, die bereits berücksichtigt wurden.",
+    "Faktoren, die berücksichtigt werden müssen.",
+    "Faktoren, die selbst etwas berücksichtigen."
+  ],
+  "correct": 1,
+  "explanation": "*zu + Partizip I* (*zu berücksichtigend*) gereklilik bildirir: *die berücksichtigt werden müssen*. *bisher ergriffene Maßnahmen* edilgen ve geçmiş (*die ergriffen wurden*), *steigende Mieten* etken (*die steigen*).",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. *die seit Jahren steigenden Mieten* yan cümleyle nasıl söylenir? → ______
-2. *die in Ballungsräumen lebenden Studierenden* yan cümleyle nasıl söylenir? → ______
-3. *zu berücksichtigende Faktoren* ne anlama gelir? → ______
-
-**Cevap:**
-1) *die Mieten, die seit Jahren steigen*
-2) *die Studierenden, die in Ballungsräumen leben*
-3) Dikkate alınması gereken faktörler (*Faktoren, die berücksichtigt werden müssen*).
+```c1-activity
+{
+  "id": "c1-10-3-listening",
+  "kind": "choice",
+  "title": "10.3 · Dinle: yoğun haber",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Bahsedilen çalışma ne gösteriyor?",
+  "options": [
+    "Dass in Ferienorten lebende Familien seltener Urlaub machen.",
+    "Dass viele in der Saison beschäftigte Arbeitskräfte keine bezahlbare Wohnung in der Nähe finden.",
+    "Dass Touristen weniger Geld ausgeben als früher."
+  ],
+  "correct": 1,
+  "explanation": "*die in der Saison beschäftigten Arbeitskräfte* = sezonda çalışan işçiler; sorun yakında uygun konut bulamamaları. *die vorgeschlagenen Maßnahmen* = önerilen önlemler.",
+  "listen": true,
+  "stimulusDe": "Eine vor kurzem veröffentlichte Studie zeigt, dass viele der in der Saison beschäftigten Arbeitskräfte in Tourismusorten keine leistbare Wohnung in der Nähe ihres Arbeitsplatzes finden. Die Autoren verweisen auf die stark gestiegenen Mieten und auf die wachsende Zahl an Ferienwohnungen. Zu den vorgeschlagenen Maßnahmen gehören gemeinsam von Gemeinden und Betrieben finanzierte Mitarbeiterhäuser."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Doğru Partizip'i yaz: *die (steigen) Preise* / *das (veröffentlichen) Buch*
@@ -4711,37 +4888,121 @@ Partizipial yapı relative cümleyi yoğunlaştırır: *Die Studie, die 2025 ver
 7) *Die Veranstaltung wurde von einer Initiative organisiert, die im letzten Jahr gegründet wurde. Sie war ein Erfolg.*
 8) Örnek: *Die ständig wachsende Zahl der Fahrgäste überlastet die vor Jahrzehnten gebauten Linien.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Okuma metnini yüksek sesle oku, sonra her Partizip yapısını yan cümleye çevirerek aynı içeriği 60 saniyede kendi sözlerinle anlat.
+```c1-activity
+{
+  "id": "c1-10-3-writing",
+  "kind": "output",
+  "title": "10.3 · Yan cümleden Partizip'e",
+  "prompt": "Bu cümleleri Partizip yapılarıyla 40–70 Almanca kelimelik bir paragrafta birleştir; artikel ile isim arasında beş kelimeden uzun yapı kurma: *Die Studie wurde im Mai veröffentlicht. Sie untersucht Pendler, die täglich mehr als eine Stunde fahren. Die Probleme, die gelöst werden müssen, betreffen vor allem den ländlichen Raum. Die Maßnahmen, die bisher getroffen wurden, reichen nicht aus.*",
+  "modelDe": "Die im Mai veröffentlichte Studie untersucht Pendlerinnen und Pendler, die täglich mehr als eine Stunde unterwegs sind. Die zu lösenden Probleme betreffen vor allem den ländlichen Raum. Die bisher getroffenen Maßnahmen reichen nach Ansicht der Autoren nicht aus. Sie empfehlen deshalb einen besser getakteten Busverkehr.",
+  "rubric": [
+    "En az üç Partizip yapısı kurdum.",
+    "Yapılar kısa (beş kelimeden az).",
+    "Anlam değişmedi.",
+    "Bir uzun yan cümleyi bilinçli olarak korudum."
+  ],
+  "minWords": 40
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-10-3-speaking",
+  "kind": "output",
+  "title": "10.3 · Konuş: çöz ve anlat",
+  "prompt": "Okuma metnini yüksek sesle oku, sonra her Partizip yapısını yan cümleye çevirerek aynı içeriği 60 saniyede kendi sözlerinle anlat. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Eine Untersuchung einer österreichischen Hochschule, die vor kurzem veröffentlicht wurde, zeigt Folgendes: Die Mieten, die seit Jahren steigen, belasten vor allem Studierende, die in großen Städten wohnen. Die Maßnahmen, die man bisher ergriffen hat, reichen laut der Studie nicht aus. Die Autoren nennen mehrere Faktoren, die man berücksichtigen muss, zum Beispiel die Zahl der freien Plätze in Studentenheimen.",
+  "rubric": [
+    "Tüm Partizip yapılarını yan cümleye çevirdim.",
+    "İçerik doğru.",
+    "Kaynağı belirttim.",
+    "Akıcı konuştum."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [-an/-en (eşzamanlı, aktif)] → *Partizip I: steigend* · [-ılmış (tamamlanmış, pasif)] → *Partizip II: veröffentlicht* · [-ılması gereken] → *zu + Partizip I: die zu lösenden Probleme*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya haberlerinde yasa değişikliği için sık sık *die Novelle* kelimesi geçer ve genelde Partizip yapısıyla gelir: *die vom Nationalrat beschlossene Novelle* (= Ulusal Meclis'in kabul ettiği değişiklik). Bu tür başlıkları okurken artikel → isim hilesini kullan.
 
-🎯 **MİNİ GÖREV:** Okuduğun bir haberi 120 kelimeyle özetle: en az üç Partizip yapısı kullan, ama hiçbiri artikel ile isim arasında beş kelimeden uzun olmasın.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-10-3-transfer",
+  "kind": "output",
+  "title": "10.3 · Kısa özet",
+  "prompt": "Bu dersteki dinleme metnini (sezon işçileri ve konut) 50–80 Almanca kelimeyle özetle: en az üç kısa Partizip yapısı kullan ve kaynağı belirt; sonunda kendi değerlendirmeni ayrı bir cümleyle ekle.",
+  "modelDe": "Einer kürzlich veröffentlichten Studie zufolge finden viele in der Saison beschäftigte Arbeitskräfte keine leistbare Wohnung in der Nähe ihres Arbeitsplatzes. Als Ursachen nennen die Autoren die stark gestiegenen Mieten und die wachsende Zahl an Ferienwohnungen. Vorgeschlagen werden gemeinsam finanzierte Mitarbeiterhäuser. Meiner Meinung nach wäre das eine sinnvolle Lösung, weil Betriebe sonst kaum Personal finden.",
+  "rubric": [
+    "En az üç Partizip yapısı var.",
+    "Kaynak belirtilmiş.",
+    "Değerlendirmem ayrı.",
+    "Yapılar okunabilir."
+  ],
+  "minWords": 50
+}
+```
 
 ---
-## 📝 MODÜL 10 TESTİ (100 puan)
-1. (10) İsimleştir: *Wenn man die Ergebnisse vergleicht, …* / *Weil die Nachfrage gesunken ist, …*
-2. (10) *zur/zum* ile yaz: *Um Kosten zu sparen, wird das Licht automatisch ausgeschaltet.*
-3. (10) Passiv Präteritum ve Perfekt: *Man eröffnete das Museum im Jahr 2014.*
-4. (10) Modal Passiv: *Man kann den Antrag online stellen.*
-5. (10) *wird* mi *ist* mi? *Das Geschäft ___ jeden Abend um 18 Uhr geschlossen.* (süreç) / *Am Sonntag ___ das Geschäft geschlossen.* (durum)
-6. (10) Partizip yap: *die Studie, die im Mai veröffentlicht wurde* / *die Probleme, die gelöst werden müssen*
-7. (10) Yan cümleye çevir: *die in Österreich lebenden Studierenden*
-8. (20) 100–120 kelimelik kısa bir rapor yaz: “Einführung einer Vier-Tage-Woche in einem Betrieb” — en az iki isimleştirme, iki Passiv, bir Partizip yapısı; ama metin okunabilir kalsın.
-9. (10) *das Ansuchen* ve *die Kundmachung* ne demektir? Almanya'da hangi kelimeler daha yaygındır?
+## 📝 MODÜL 10 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Beim Vergleich der Ergebnisse …* / *Aufgrund der gesunkenen Nachfrage …*
-2) *Zur Einsparung von Kosten wird das Licht automatisch ausgeschaltet.*
-3) *Das Museum wurde im Jahr 2014 eröffnet.* / *Das Museum ist im Jahr 2014 eröffnet worden.*
-4) *Der Antrag kann online gestellt werden.*
-5) *wird* (süreç) / *ist* (durum)
-6) *die im Mai veröffentlichte Studie* / *die zu lösenden Probleme*
-7) *die Studierenden, die in Österreich leben*
-8) Kontrol: isimleştirme ve Passiv doğru çekimli, Partizip yapısı kısa; art arda üç Genitiv yok; yapan kişi gerekiyorsa *von* ile verilmiş.
-9) *das Ansuchen* = başvuru (Almanya: *der Antrag*); *die Kundmachung* = resmî duyuru/ilan (Almanya: *die Bekanntmachung*).
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-10-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 10 · Resmî duyuru",
+  "prompt": "Bu Kundmachung'a göre hangisi doğru?",
+  "options": [
+    "Das Hallenbad ist ab sofort dauerhaft geschlossen.",
+    "Während der Sanierung kann das Hallenbad nicht benutzt werden; Ansuchen um Rückerstattung von Saisonkarten müssen bis 31. März gestellt werden.",
+    "Die Gemeinde erstattet alle Eintrittskarten automatisch."
+  ],
+  "correct": 1,
+  "explanation": "*Aufgrund der Durchführung von Sanierungsarbeiten … ist eine Benützung … nicht möglich* (geçici); *Ansuchen … sind bis 31. März … einzubringen* (başvuru gerekiyor, otomatik değil). *Kundmachung* = resmî duyuru (Almanya: *Bekanntmachung*), *Ansuchen* = başvuru (Almanya: *Antrag*).",
+  "listen": false,
+  "stimulusDe": "KUNDMACHUNG\n\nAufgrund der Durchführung von Sanierungsarbeiten ist eine Benützung des Hallenbads vom 1. Februar bis zur Fertigstellung der Arbeiten nicht möglich. Bereits gelöste Saisonkarten werden anteilig rückerstattet. Entsprechende Ansuchen sind bis 31. März beim Gemeindeamt einzubringen. Die Wiedereröffnung wird gesondert kundgemacht."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-10-test-writing",
+  "kind": "output",
+  "title": "Kapitel 10 · Kısa rapor",
+  "prompt": "“Einführung einer Vier-Tage-Woche in einem Betrieb” konusunda 70–100 Almanca kelimelik kısa bir rapor yaz: en az iki isimleştirme, iki Passiv (biri modal), bir Partizip yapısı. Metin okunabilir kalsın; sonuç veya rakam uydurma, sonuçların henüz değerlendirilmediğini söyleyebilirsin.",
+  "modelDe": "Zur Verbesserung der Arbeitszufriedenheit wurde im Betrieb im Frühjahr eine Vier-Tage-Woche eingeführt. Die wöchentliche Arbeitszeit wurde dabei nicht verkürzt, sondern auf vier Tage verteilt. Nach einer dreimonatigen Testphase äußerten sich die beteiligten Mitarbeitenden überwiegend positiv. Allerdings muss die Besetzung am Freitag noch besser geplant werden, da es in einzelnen Abteilungen zu Engpässen kam. Eine abschließende Bewertung der Ergebnisse kann erst nach Ende des Jahres vorgenommen werden. Bis dahin wird das Modell in allen Abteilungen beibehalten.",
+  "rubric": [
+    "İki isimleştirme var.",
+    "İki Passiv (biri modal) var.",
+    "Bir Partizip yapısı var.",
+    "Metin okunabilir; sonuç uydurmadım."
+  ],
+  "minWords": 70
+}
+```
+
+```c1-activity
+{
+  "id": "c1-10-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 10 · Resmî dili sözlü aktar",
+  "prompt": "Bir misafir yukarıdaki Kundmachung'u anlamıyor. 90 saniye veya 60–90 Almanca kelimeyle ona sade dille (fiil ağırlıklı) açıkla: ne oluyor, ne kadar sürüyor, sezon kartı için ne yapması gerekiyor. Ardından tek bir cümleyle aynı bilgiyi resmî bir dilde (Nominalstil + Passiv) tekrar et. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Das Hallenbad wird ab dem ersten Februar renoviert. Solange die Arbeiten dauern, können Sie dort leider nicht schwimmen. Wann es wieder öffnet, gibt die Gemeinde später bekannt. Wenn Sie schon eine Saisonkarte haben, bekommen Sie einen Teil des Geldes zurück. Dafür müssen Sie aber bis Ende März beim Gemeindeamt einen Antrag stellen. Offiziell würde man sagen: Für die Dauer der Sanierung ist das Hallenbad geschlossen, und Ansuchen um Rückerstattung müssen bis 31. März eingebracht werden.",
+  "rubric": [
+    "Sade dille doğru açıkladım.",
+    "Süre ve başvuruyu söyledim.",
+    "Resmî cümle isimleştirme + Passiv içeriyor.",
+    "Bilgi eklemedim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
