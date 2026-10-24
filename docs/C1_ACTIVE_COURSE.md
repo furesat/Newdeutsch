@@ -1,6 +1,6 @@
 # C1: Kapitel für Kapitel, aktive Produktion
 
-Status: Kapitel 1 und 2 umgesetzt. Kapitel 3–14 weiterhin vorhandener Markdown-Kurs; deren aktive Überarbeitung folgt einzeln. Keine automatische Freigabe/Merge.
+Status: alle 14 Kapitel umgesetzt (Kapitel 1–2 am 2026-10-22, Kapitel 3–14 am 2026-10-24). Lehrer-Review der neuen deutschen Texte steht aus (to verify).
 
 ## Ziel und didaktische Grundlage
 
@@ -34,6 +34,27 @@ Produktionszyklus: eigene erste Antwort → Beispiel + optionales KI-Feedback �
 
 Neue eigene Lese- und Hörtexte, je fünf aktive Aufgaben pro Lektion, drei Abschlussaufgaben (`c1-2-*`). Wörtertabellen, Dialoge, kontrollierte Übungen mit Lösungsschlüssel, Karten und Österreich-Hinweise bleiben erhalten. Keine Live-Variante (kein neues Szenario); Sprechaufgaben mit Aufnahme oder schriftlicher Antwort. Der klassische 100-Punkte-Test von Modul 2 ist durch die aktiven Abschlussaufgaben ersetzt.
 
+## Kapitel 3–14 (2026-10-24)
+
+Gleiches Format wie Kapitel 2: je Lektion eigener Lese- und Hörtext mit begründeten Auswahlaufgaben, Schreiben, Sprechen (Aufnahme oder schriftlich) und Transfer; drei Abschlussaufgaben pro Kapitel (`c1-N-*`). Leseaufgaben nutzen meist den vorhandenen geprüften Lesetext der Lektion; Hörtexte, Modelle und Transferaufgaben sind neu. Wörtertabellen, Dialoge, kontrollierte Übungen mit Lösungsschlüssel, Karten und Österreich-Hinweise bleiben; die klassischen 100-Punkte-Tests sind durch die aktiven Abschlussaufgaben ersetzt. Kein Live-Szenario.
+
+| Kapitel | Schwerpunkt | Abschluss |
+|---|---|---|
+| 3 | These, Argumentkette, Gegenargument (*Zwar … jedoch*), Empfehlung | Leserbrief / Stellungnahme / mündliche Position |
+| 4 | Kernaussage, Haltung, Implizites, Zusammenfassung | Kernaussage erkennen, Zusammenfassung, mündliche Wiedergabe |
+| 5 | Hörstrategie, Diskussionen, Fachvortrag, Notizen | Leitner-Vortrag, Notizen → Zusammenfassung, Rückfrage |
+| 6 | Stellungnahme, Erörterung, sachliche Beschwerde (Hausverwaltung) | Lücken einer Beschwerde, Stellungnahme, telefonische Beschwerde |
+| 7 | Präsentation (Gliederung), höflicher Widerspruch, spontane Antwort in vier Schritten | Einleitung prüfen, Redetext, Widerspruch + spontane Antwort |
+| 8 | Strukturmarker, Ursache/Folge/Zweck/Bedingung, Kontrast/Einschränkung (*leistbar*) | Verbstellung, Konnektorenkette, mündliche Stellungnahme |
+| 9 | Konjunktiv II höflich/hypothetisch, Konjunktiv I indirekte Rede, Quellen (*laut, zufolge, soll, will*) | indirekte Frage (*dabeihätte/dabeihabe*), Nachricht, Beschwerde weitergeben |
+| 10 | Nominalstil, Vorgangs-/Zustands-/Modalpassiv, Partizipialattribute | Kundmachung lesen, Kurzbericht, Amtsdeutsch mündlich vereinfachen |
+| 11 | formelle Uni-/Behörden-Mail, Sprechstunde, Bescheid, Fristverlängerung | Meldezettel-Hinweis, Mail an Dr. Gruber, Anruf beim Studienservice |
+| 12 | Algorithmen, Content-Briefing, KI-Leitfaden | entgeltliche Einschaltung erkennen, Kommentar KI-Kennzeichnung, Strategie mündlich |
+| 13 | Integration ohne Verallgemeinerung, Verantwortungsebenen, neutrale Moderation | maßvolle Aussage, Kommentar Klimaticket, Moderation + Widerspruch |
+| 14 | Prüfungsstrategien, Plan + Einleitung, 30-Tage-System | ÖSD/Goethe-Hinweis, Stellungnahme KI im Unterricht, Bewerbungsgespräch |
+
+Keine Behauptungen zu Preisen, Fristen, Gesetzen oder Prüfungsdauer; wo nötig steht der Verweis auf die offizielle Stelle. Neue Namen in Hörtexten (Ayşe, Thomas) sind in `src/content/speakerGenders.ts` eingetragen.
+
 ## Architektur
 
 - Gesamter Inhalt bleibt in `public/c1/modules.md`. Fenced `c1-activity` JSON wird mit `src/content/c1activities.ts` validiert; keine vollständigen Unterrichtstexte in TypeScript.
@@ -49,14 +70,14 @@ Neue eigene Lese- und Hörtexte, je fünf aktive Aufgaben pro Lektion, drei Absc
 
 Echte KI-Gespräche benötigen das bereits konfigurierte Gemini-Live-Modell, Berechtigung, Netzwerk, Mikrofon und freie Sitzungsquote. Die bisherigen täglichen Grenzen werden nicht geändert. KI-Feedback benötigt die bestehende Server-Konfiguration. Es wird nur auf ausdrücklichen Button-Klick angefordert. Ohne KI funktioniert Modellvergleich/Selbstprüfung; ohne Mikrofon die schriftliche Antwort. Hörtexte sind vorhandene TTS-Ausgabe, keine geprüften originalen Hörprüfungen. Echte Live-Verbindungen wurden in dieser Entwicklung nicht end-to-end getestet.
 
-## Nächste Kapitel
+## Nächste Schritte
 
-Je Durchlauf genau das nächste Kapitel in der bestehenden Reihenfolge überarbeiten: 2 Satzarchitektur; 3 Argumentation; 4 Textanalyse; 5 anspruchsvolles Hören; 6 Schreiben; 7 Präsentation und spontane Antwort; 8 Kohärenz; 9 indirekte Rede; 10 akademischer Stil; 11 Institutionen und Korrespondenz; 12 Medien/KI; 13 Gesellschaft und Ethik; 14 integrierte Wiederholung. Thema und vorhandene geprüfte Worttabellen erhalten; anspruchsvolle neue Originaltexte, echte eigene Produktion und Transfer ergänzen. Keine pauschale Generierung derselben Vorlage für alle Kapitel.
-
-Als Nächstes Kapitel 3 (Argumentation): These und Argumentkette, Gegenargument und Widerlegung, Synthese und Empfehlung. Reuse activity parser/UI/store; bei neuen Aufgabentypen nur die erforderliche Erweiterung.
+Ein menschlicher Deutschlehrer liest die neuen Texte der Kapitel 3–14 (to verify). Danach gezielte Korrekturen statt Neugenerierung. Neue Aufgabentypen nur bei Bedarf, mit Erweiterung von Parser/UI/Store.
 
 ## Verifikation
 
-Vitest: Inhaltsschema/18 eindeutige Aufgaben, Wortumfang der Modelle, Kapitelparser/Abschnitte, Auswahl-Wiederholung, verborgene Hörtranskripte, Erstproduktion vor Modell, Überarbeitung/Kriterien, Abschluss-Gate, Vokabelaudit, UI-Sprachen, bestehendes KI-Feedback und Live-Szenarien. `npm run build` führt TypeScript und Vite/PWA aus.
+Vitest: Inhaltsschema/18 eindeutige Aufgaben pro Kapitel (1–14), Wortumfang der Modelle, Kapitelparser/Abschnitte, Auswahl-Wiederholung, verborgene Hörtranskripte, Erstproduktion vor Modell, Überarbeitung/Kriterien, Abschluss-Gate, Vokabelaudit, UI-Sprachen, bestehendes KI-Feedback und Live-Szenarien. `npm run build` führt TypeScript und Vite/PWA aus.
 
 Chromium: TR/DE/EN; 390px und 1440px; Auswahl-Gates, freie Antwort/Überarbeitung, Persistenz nach Reload, Live-nicht-konfiguriert mit schriftlichem Rückfall; keine Pageerrors oder horizontale Überläufe. Auth-Endpunkt dabei kontrolliert ohne AI/Live bereitgestellt; keine Behauptung über produktive API-Verfügbarkeit.
+
+Kapitel 3–14: LanguageTool (lokal) über alle neuen deutschen Texte (zwei echte Korrekturen, sonst Namen/Austriazismen); Chromium 390 tr / 1440 de für Lektionen 14.2, 8.3 und Test 11 ohne Pageerrors oder Überlauf.

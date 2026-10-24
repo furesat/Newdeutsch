@@ -1033,6 +1033,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Tez, gerekçe, örnek, karşı argüman ve sentezle C1 düzeyinde fikir savunmak.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Net bir tezi gerekçe ve somut örnekle desteklemek; karşı görüşü adil aktarıp sınırlamak; tartışmayı yeni argüman eklemeden olgun bir sonuca ve uygulanabilir bir öneriye bağlamak.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 3.1 — Tez Cümlesi ve Argüman Zinciri
@@ -1060,19 +1066,42 @@ C1 argüman zinciri: Tez → gerekçe → örnek → sonuç. Örnek: *Ich vertre
 > – Ein zentrales Argument lautet, dass Pendelzeiten wegfallen. Dies lässt sich daran erkennen, dass viele Beschäftigte am Land täglich über eine Stunde unterwegs sind. = Temel bir argüman, işe gidip gelme sürelerinin ortadan kalkmasıdır. Bu, kırsalda yaşayan birçok çalışanın her gün bir saatten fazla yolda olmasından anlaşılır.
 
 📖 **OKUMA METNİ**
-> *Ich vertrete die Auffassung, dass das österreichische Klimaticket ein sinnvolles Instrument der Verkehrspolitik ist. Ein zentrales Argument lautet, dass ein einziges Ticket für alle öffentlichen Verkehrsmittel den Umstieg vom Auto erleichtert. Dies lässt sich daran erkennen, dass Pendlerinnen und Pendler nicht mehr mehrere Tarife vergleichen müssen. Ein Beispiel: Wer in Salzburg wohnt und in Linz arbeitet, braucht für Zug und Stadtbus nur noch eine Karte. Daraus ergibt sich, dass der öffentliche Verkehr vor allem für Vielfahrende attraktiver wird.*
+Önce tezi, sonra gerekçeyi ve örneği bul. Örneğin gerekçeyi gerçekten destekleyip desteklemediğine bak.
+```c1-activity
+{
+  "id": "c1-3-1-reading",
+  "kind": "choice",
+  "title": "3.1 · Argüman zincirini oku",
+  "prompt": "Metindeki örnek hangi işlevi görüyor?",
+  "stimulusDe": "Ich vertrete die Auffassung, dass das österreichische Klimaticket ein sinnvolles Instrument der Verkehrspolitik ist. Ein zentrales Argument lautet, dass ein einziges Ticket für alle öffentlichen Verkehrsmittel den Umstieg vom Auto erleichtert. Dies lässt sich daran erkennen, dass Pendlerinnen und Pendler nicht mehr mehrere Tarife vergleichen müssen. Ein Beispiel: Wer in Salzburg wohnt und in Linz arbeitet, braucht für Zug und Stadtbus nur noch eine Karte. Daraus ergibt sich, dass der öffentliche Verkehr vor allem für Vielfahrende attraktiver wird.",
+  "options": [
+    "Es zeigt, dass das Ticket für alle Menschen billiger ist als ein Auto.",
+    "Es macht konkret, warum ein einziges Ticket den Umstieg für Pendelnde erleichtert.",
+    "Es widerlegt die These, weil Salzburg und Linz zu weit auseinander liegen."
+  ],
+  "correct": 1,
+  "explanation": "Örnek, gerekçeyi (tek bilet geçişi kolaylaştırır) somutlaştırıyor: aynı kişi tren ve şehir otobüsü için tek kart kullanıyor. Metin fiyat karşılaştırması yapmıyor; örnek tezi çürütmüyor, destekliyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metnin tezi hangi cümlede? → ______
-2. Gerekçe nedir? → ______
-3. Örnek ne gösteriyor? → ______
-4. Sonuç hangi kalıpla bağlanıyor? → ______
-
-**Cevap:**
-1) İlk cümle: *Ich vertrete die Auffassung, dass ...*
-2) Tek bir biletin arabadan toplu taşımaya geçişi kolaylaştırması.
-3) Salzburg–Linz arasında gidip gelen biri tren ve şehir otobüsü için tek kart kullanır; gerekçe somutlaşır.
-4) *Daraus ergibt sich, dass ...*
+```c1-activity
+{
+  "id": "c1-3-1-listening",
+  "kind": "choice",
+  "title": "3.1 · Dinle: tez ve gerekçe",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının tezi ve gerekçesi hangisi?",
+  "options": [
+    "Mehr Teilzeitstellen schaden dem Team, weil niemand mehr erreichbar ist.",
+    "Feste Ansprechzeiten für Teilzeitkräfte verbessern die Abstimmung, weil Rückfragen gebündelt werden.",
+    "Teilzeitkräfte sollten nur am Vormittag arbeiten, damit die Rezeption leerer ist."
+  ],
+  "correct": 1,
+  "explanation": "Tez: *Ich vertrete die Auffassung, dass …* sabit görüşme saatleri. Gerekçe: soruların toplanması. Örnek: Dienstag 10–11 Uhr. Konuşmacı yarı zamanlı çalışmayı eleştirmiyor.",
+  "listen": true,
+  "stimulusDe": "Ich vertrete die Auffassung, dass Kolleginnen und Kollegen in Teilzeit feste Ansprechzeiten im Team bekommen sollten. Ein zentrales Argument lautet, dass Rückfragen dann gebündelt werden, statt den ganzen Tag verteilt aufzutauchen. Das lässt sich gut an unserer Rezeption erkennen: Seit unsere Kollegin dienstags von zehn bis elf fix für Fragen zur Abrechnung erreichbar ist, landen deutlich weniger Notizen ohne Antwort im Übergabebuch. Daraus ergibt sich nicht, dass Teilzeit die Abstimmung erschwert. Im Gegenteil: Mit klaren Zeiten wird sie berechenbarer. Ich schlage daher vor, das Modell auch in anderen Abteilungen auszuprobieren."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Zinciri sırala: (A) *Dies zeigt sich etwa an …* (B) *Ich vertrete die Auffassung, dass …* (C) *Daraus ergibt sich …* (D) *Ein zentrales Argument lautet …*
@@ -1094,13 +1123,63 @@ C1 argüman zinciri: Tez → gerekçe → örnek → sonuç. Örnek: *Ich vertre
 7) *Zahlreiche Studierende berichten, dass sie dieses Angebot regelmäßig nutzen.* — kim, ne kadar, nerede sorularına cevap ver; gerçek bir veri varsa kaynağıyla birlikte kullan, rakam uydurma.
 8) Öğrenci cevabı. Kontrol: dört halka sırayla var mı, her cümle bir öncekine bağlanıyor mu?
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Toplu taşıma ücretsiz olmalı mı?” Önce tezini söyle, sonra bir gerekçe ve bir örnek ver, *Daraus ergibt sich* ile bitir.
+```c1-activity
+{
+  "id": "c1-3-1-writing",
+  "kind": "output",
+  "title": "3.1 · Dört halkalı paragraf",
+  "prompt": "“Otelde vardiya planı en az iki hafta önceden açıklanmalı mı?” sorusuna 80–110 Almanca kelimelik bir paragraf yaz. Dört halkayı kullan: tez (*Ich vertrete die Auffassung, dass …*), gerekçe (*Ein zentrales Argument lautet …*), örnek (*Das lässt sich daran erkennen, dass …*), sonuç (*Daraus ergibt sich …*). Rakam veya araştırma sonucu uydurma; örneğin kendi deneyiminden ya da varsayımsal olabilir.",
+  "modelDe": "Ich vertrete die Auffassung, dass Dienstpläne mindestens zwei Wochen im Voraus feststehen sollten. Ein zentrales Argument lautet, dass Beschäftigte nur so Termine außerhalb der Arbeit verlässlich planen können. Das lässt sich daran erkennen, dass Arzttermine oder Kurse oft Wochen vorher vereinbart werden müssen. Wer seinen Plan erst wenige Tage vorher bekommt, muss solche Termine verschieben oder kurzfristig Dienste tauschen. Das belastet nicht nur die Einzelnen, sondern auch das Team. Daraus ergibt sich, dass ein früher Dienstplan die Zufriedenheit erhöht und spontane Tauschwünsche verringert. Kurzfristige Änderungen bleiben bei Krankheit natürlich trotzdem möglich.",
+  "rubric": [
+    "Tezimi ilk cümlede açık bir pozisyon olarak koydum.",
+    "Gerekçe tezi gerçekten destekliyor.",
+    "Örnek somut ve uydurma rakam içermiyor.",
+    "Sonuç yalnız söylenenlerden çıkıyor."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-3-1-speaking",
+  "kind": "output",
+  "title": "3.1 · Konuş: tez–gerekçe–örnek",
+  "prompt": "120 saniye veya 70–100 Almanca kelimeyle konuş: “Toplu taşıma ücretsiz olmalı mı?” Önce tezini söyle, sonra bir gerekçe ve bir örnek ver, *Daraus ergibt sich* ile bitir. Rakam uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich vertrete die Auffassung, dass der öffentliche Verkehr nicht völlig kostenlos sein sollte, aber deutlich günstiger werden müsste. Ein zentrales Argument lautet, dass Busse und Bahnen auch Geld für Wartung und Personal brauchen. Wenn die Einnahmen ganz wegfallen, muss der Staat diese Kosten übernehmen, und dann fehlt das Geld womöglich beim Ausbau. Das lässt sich gut am Land erkennen: Dort fehlt oft nicht ein billiges Ticket, sondern überhaupt eine regelmäßige Verbindung. Daraus ergibt sich für mich, dass ein günstiges Ticket und ein besseres Angebot zusammen wichtiger sind als ein Nulltarif.",
+  "rubric": [
+    "Tezimi net söyledim ve sonra değiştirmedim.",
+    "Gerekçe ve örnek birbirine bağlı.",
+    "*Daraus ergibt sich* gerçekten bir sonuç verdi.",
+    "Rakam veya kaynak uydurmadım."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [Şu görüşü savunuyorum] → *Ich vertrete die Auffassung, dass ...* · [temel bir argüman şudur] → *Ein zentrales Argument lautet ...* · [buradan şu sonuç çıkar] → *Daraus ergibt sich ...*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da kamusal tartışmalarda (ör. *Klimaticket*, *Pendlerpauschale*, kırsal–kent ulaşımı) Viyana ile eyaletler arasındaki fark sık kullanılan bir gerekçedir. Örnek verirken somut bir bölge adı (Salzburg, Tirol, Waldviertel) argümanı inandırıcı yapar.
 
-🎯 **MİNİ GÖREV:** “Üniversitede yoklama zorunluluğu kaldırılmalı mı?” sorusuna 100 kelimelik bir paragraf yaz. Tam olarak dört halka kullan ve her halkanın kalıbının altını çiz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-3-1-transfer",
+  "kind": "output",
+  "title": "3.1 · Okul konseyine görüş",
+  "prompt": "Bir velisi olarak okul konseyine (Schulforum) Sie ile kısa bir görüş e-postası yaz: “Ödevler hafta sonları yasaklanmalı mı?” 90–120 Almanca kelime. Tez, gerekçe, örnek ve sonuç olsun; konseyden somut bir şey rica et. Okul kuralı veya yasal hak uydurma.",
+  "modelDe": "Sehr geehrte Mitglieder des Schulforums,\n\nich vertrete die Auffassung, dass Hausübungen am Wochenende nicht verboten, aber deutlich begrenzt werden sollten. Ein zentrales Argument lautet, dass Kinder Zeit brauchen, um sich zu erholen und Interessen außerhalb der Schule nachzugehen. Das lässt sich daran erkennen, dass viele Familien das Wochenende für gemeinsame Aktivitäten oder Vereinssport nutzen. Gleichzeitig kann eine kurze Wiederholung vor einer Schularbeit sinnvoll sein. Daraus ergibt sich für mich, dass klare Obergrenzen hilfreicher wären als ein vollständiges Verbot. Ich würde mich freuen, wenn das Schulforum diesen Vorschlag in der nächsten Sitzung bespricht.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Dört halka açıkça görülüyor.",
+    "Konseyden somut ve yapılabilir bir şey rica ettim.",
+    "Kural veya hak uydurmadım.",
+    "Resmî Sie üslubu tutarlı."
+  ],
+  "minWords": 90
+}
+```
 
 ---
 ## 📗 Lektion 3.2 — Karşı Argüman ve Çürütme
@@ -1128,17 +1207,42 @@ C1’de karşı argümanı zayıf göstermeden aktarmak gerekir. Formül: *Zwar 
 > – Mag sein, aber man darf die Menschen ohne Busanschluss nicht außer Acht lassen. = Olabilir, ama otobüs bağlantısı olmayan insanları göz ardı etmemek gerekir.
 
 📖 **OKUMA METNİ**
-> *Befürworter des Homeoffice betonen die gewonnene Zeit. Dem lässt sich entgegenhalten, dass der informelle Austausch im Büro verloren geht. Zwar können Videokonferenzen viele Besprechungen ersetzen, jedoch entstehen spontane Ideen häufig im persönlichen Gespräch. Dieses Argument überzeugt allerdings nur teilweise: Viele Teams treffen sich inzwischen gezielt an festen Bürotagen. Wer die Debatte fair führen will, darf daher weder die Vorteile noch die Nachteile außer Acht lassen.*
+Karşı argümanın nasıl adilce aktarıldığını ve yazarın onu nasıl sınırladığını takip et.
+```c1-activity
+{
+  "id": "c1-3-2-reading",
+  "kind": "choice",
+  "title": "3.2 · Karşı argümana nasıl cevap veriliyor?",
+  "prompt": "Yazar karşı argümanla nasıl başa çıkıyor?",
+  "stimulusDe": "Befürworter des Homeoffice betonen die gewonnene Zeit. Dem lässt sich entgegenhalten, dass der informelle Austausch im Büro verloren geht. Zwar können Videokonferenzen viele Besprechungen ersetzen, jedoch entstehen spontane Ideen häufig im persönlichen Gespräch. Dieses Argument überzeugt allerdings nur teilweise: Viele Teams treffen sich inzwischen gezielt an festen Bürotagen. Wer die Debatte fair führen will, darf daher weder die Vorteile noch die Nachteile außer Acht lassen.",
+  "options": [
+    "Er weist das Argument vollständig zurück, weil Videokonferenzen alles ersetzen.",
+    "Er erkennt es teilweise an und zeigt, wie feste Bürotage den Verlust abschwächen.",
+    "Er übernimmt das Argument und fordert, das Homeoffice abzuschaffen."
+  ],
+  "correct": 1,
+  "explanation": "*Zwar … jedoch* karşı argümanın geçerli kısmını kabul eder; *überzeugt allerdings nur teilweise* sınırlamayı, sabit ofis günleri çözümü verir. A *jedoch entstehen spontane Ideen* ile, C son cümleyle çelişiyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Karşı argüman nedir? → ______
-2. Yazar karşı argümana nasıl cevap veriyor? → ______
-3. Son cümlenin işlevi ne? → ______
-
-**Cevap:**
-1) Ofisteki gayriresmî fikir alışverişinin kaybolması.
-2) Kısmen kabul ediyor, sonra sabit ofis günleriyle bu kaybın azaltılabildiğini söylüyor.
-3) Adil bir tartışma için iki tarafın da dikkate alınması gerektiği sonucunu veriyor.
+```c1-activity
+{
+  "id": "c1-3-2-listening",
+  "kind": "choice",
+  "title": "3.2 · Dinle: adil itiraz",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının tutumu hangisi?",
+  "options": [
+    "Sie lehnt Online-Check-in ab, weil ältere Gäste damit nicht umgehen können.",
+    "Sie unterstützt Online-Check-in, will aber den persönlichen Empfang als Option behalten.",
+    "Sie meint, der persönliche Empfang sei überflüssig, weil er Zeit kostet."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı karşı görüşü (*Dem lässt sich entgegenhalten …*) adilce aktarıyor, ama sonunda dijital check-in'i destekliyor ve kişisel karşılamayı seçenek olarak tutuyor.",
+  "listen": true,
+  "stimulusDe": "Befürworter des Online-Check-ins betonen, dass Gäste bei der Ankunft nicht mehr an der Rezeption warten müssen. Dem lässt sich entgegenhalten, dass gerade ältere Gäste oder Menschen ohne Smartphone dadurch ausgeschlossen werden könnten. Dieses Argument nehme ich ernst. Zwar gilt es nicht für alle, jedoch wäre es unfair, die Gruppe einfach zu übersehen. Ich halte den Online-Check-in trotzdem für sinnvoll, sofern niemand dazu gezwungen wird. Wer lieber persönlich empfangen werden möchte, sollte diese Möglichkeit weiterhin haben. So gewinnen wir Zeit, ohne jemanden zurückzulassen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. *Zwar ... jedoch* ile birleştir: *Die Wohnung ist günstig. Sie liegt weit vom Zentrum.*
@@ -1160,13 +1264,63 @@ C1’de karşı argümanı zayıf göstermeden aktarmak gerekir. Formül: *Zwar 
 7) B → C → A
 8) *Dieses Argument überzeugt nur teilweise, weil es die Kosten nicht berücksichtigt.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: “Evden çalışma herkese hak olarak verilmeli mi?” Karşı görüşü *Dem lässt sich entgegenhalten* ile adilce aktar, *Zwar … jedoch* ile sınırla, kendi pozisyonuna dön.
+```c1-activity
+{
+  "id": "c1-3-2-writing",
+  "kind": "output",
+  "title": "3.2 · Karşı görüşü adilce yanıtla",
+  "prompt": "Bir meslektaşın ekip toplantısında şunu söyledi: *Wir sollten Trinkgeld nicht mehr teilen, jeder soll behalten, was er bekommt.* 80–110 Almanca kelimeyle cevap ver (du/ihr): önce onun argümanını adilce özetle, sonra *Zwar … jedoch* ile sınırla ve kendi pozisyonunu gerekçelendir. Kimseyi suçlama; mevcut otel kuralını uydurma.",
+  "modelDe": "Ich verstehe dein Argument: Wer besonders freundlich ist und viel Trinkgeld bekommt, möchte diese Leistung auch selbst spüren. Zwar ist das nachvollziehbar, jedoch arbeiten viele Kolleginnen und Kollegen im Hintergrund, ohne direkt Gäste zu sehen. Ohne Housekeeping und Küche hätten die Gäste an der Rezeption kaum einen Grund, Trinkgeld zu geben. Dem lässt sich zwar entgegenhalten, dass nicht alle gleich viel beitragen. Trotzdem halte ich eine gemeinsame Verteilung für fairer. Wir könnten aber besprechen, ob ein kleiner Teil bei der Person bleibt, die das Trinkgeld bekommen hat.",
+  "rubric": [
+    "Karşı görüşü çarpıtmadan özetledim.",
+    "*Zwar … jedoch* ile geçerli kısmı kabul edip sınırladım.",
+    "Kendi pozisyonumu gerekçeyle verdim.",
+    "Uzlaşma için somut bir öneri ekledim."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-3-2-speaking",
+  "kind": "output",
+  "title": "3.2 · Konuş: itiraz et",
+  "prompt": "120 saniye veya 70–100 Almanca kelimeyle konuş: “Evden çalışma herkese hak olarak verilmeli mi?” Karşı görüşü *Dem lässt sich entgegenhalten* ile adilce aktar, *Zwar … jedoch* ile sınırla ve kendi pozisyonuna dön. Yasal hak uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Viele sagen, dass Homeoffice allen Beschäftigten zustehen sollte, weil es Zeit und Wege spart. Dem lässt sich entgegenhalten, dass es in vielen Berufen gar nicht möglich ist, etwa an der Rezeption oder in der Pflege. Zwar profitieren Büroangestellte deutlich davon, jedoch würde ein allgemeines Recht hier Erwartungen wecken, die nicht alle erfüllen können. Ich bin deshalb dafür, Homeoffice dort zu ermöglichen, wo die Tätigkeit es zulässt, und es fair zu regeln. Wer nicht von zu Hause arbeiten kann, sollte dafür andere Formen der Flexibilität bekommen.",
+  "rubric": [
+    "Karşı görüşü adil aktardım.",
+    "Sınırlamayı gerekçeyle yaptım.",
+    "Pozisyonum sonunda açık.",
+    "Hukuki hak iddiası uydurmadım."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [Buna karşı şu söylenebilir] → *Dem lässt sich entgegenhalten, dass ...* · [Gerçi ..., ancak ...] → *Zwar ..., jedoch ...* · [göz ardı etmemek] → *nicht außer Acht lassen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya iş ve üniversite kültüründe doğrudan “Das ist falsch.” demek sert algılanabilir. *Da muss ich leider widersprechen* ya da *Das sehe ich etwas anders* gibi yumuşak girişler, ardından gelen net karşı argümanı daha kabul edilebilir kılar.
 
-🎯 **MİNİ GÖREV:** Bir gazete yorumuna 100 kelimelik cevap yaz: önce yazarın argümanını adilce özetle, sonra *Zwar … jedoch* ile sınırla ve kendi pozisyonunu gerekçelendir.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-3-2-transfer",
+  "kind": "output",
+  "title": "3.2 · Okur mektubu: yoruma cevap",
+  "prompt": "Bir gazete yorumunda “Şehir merkezlerinde arabalar tamamen yasaklanmalı” deniyor. 80–120 Almanca kelimelik okur mektubu yaz: önce yazarın argümanını adilce özetle, sonra *Zwar … jedoch* ile sınırla, kendi pozisyonunu gerekçelendir ve somut bir alternatif öner. Rakam uydurma.",
+  "modelDe": "Der Autor fordert, Autos aus den Innenstädten vollständig zu verbannen, weil dadurch Lärm und Abgase deutlich zurückgingen. Zwar teile ich das Ziel einer ruhigeren und sichereren Innenstadt, jedoch übersieht der Vorschlag Menschen, die auf ein Auto angewiesen sind, etwa ältere Personen oder Handwerksbetriebe. Ein vollständiges Verbot würde diese Gruppen besonders hart treffen. Sinnvoller erscheint mir, den Durchgangsverkehr zu reduzieren und Ausnahmen klar zu regeln. Gleichzeitig müsste der öffentliche Verkehr zu Randzeiten besser ausgebaut werden. Erst dann wäre ein weitergehender Schritt für die meisten Menschen zumutbar.",
+  "rubric": [
+    "Yazarın argümanını adil özetledim.",
+    "Sınırlamam somut gruplara dayanıyor.",
+    "Alternatif öneri uygulanabilir.",
+    "Rakam veya kaynak uydurmadım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 3.3 — Sonuç, Sentez ve Tavsiye
@@ -1194,17 +1348,42 @@ C1 sonuç paragrafı: sadece “bu yüzden katılıyorum” değildir. Kısa sen
 > – Das ist zu vage. Besser: Unter Abwägung der Argumente erscheint ein Verbot im Unterricht sinnvoll, in den Pausen jedoch nicht. = Bu çok belirsiz. Daha iyisi: Argümanlar tartıldığında derste yasak mantıklı görünüyor, teneffüste ise değil.
 
 📖 **OKUMA METNİ**
-> *Zusammenfassend lässt sich sagen, dass digitale Geräte im Unterricht sowohl Chancen als auch Risiken bieten. Unter Abwägung der Argumente erscheint ein generelles Verbot jedoch wenig zielführend, da Schülerinnen und Schüler den verantwortungsvollen Umgang ohnehin lernen müssen. Es wäre empfehlenswert, klare Regeln für einzelne Unterrichtsphasen festzulegen und Lehrkräfte entsprechend zu schulen. Langfristig betrachtet stärkt ein solcher Ansatz die Medienkompetenz mehr als ein bloßes Verbot.*
+Paragrafın tarttığı iki tarafı, vardığı pozisyonu ve önerinin ne kadar somut olduğunu bul.
+```c1-activity
+{
+  "id": "c1-3-3-reading",
+  "kind": "choice",
+  "title": "3.3 · Sentez ve öneri",
+  "prompt": "Hangi ifade metnin sonucunu doğru aktarıyor?",
+  "stimulusDe": "Zusammenfassend lässt sich sagen, dass digitale Geräte im Unterricht sowohl Chancen als auch Risiken bieten. Unter Abwägung der Argumente erscheint ein generelles Verbot jedoch wenig zielführend, da Schülerinnen und Schüler den verantwortungsvollen Umgang ohnehin lernen müssen. Es wäre empfehlenswert, klare Regeln für einzelne Unterrichtsphasen festzulegen und Lehrkräfte entsprechend zu schulen. Langfristig betrachtet stärkt ein solcher Ansatz die Medienkompetenz mehr als ein bloßes Verbot.",
+  "options": [
+    "Digitale Geräte sollten im Unterricht verboten werden, weil die Risiken überwiegen.",
+    "Statt eines Verbots sollen klare Regeln für einzelne Phasen und geschulte Lehrkräfte die Medienkompetenz stärken.",
+    "Lehrkräfte sollen selbst entscheiden, ob Geräte überhaupt im Unterricht vorkommen."
+  ],
+  "correct": 1,
+  "explanation": "*Unter Abwägung der Argumente* genel yasağı reddediyor; *Es wäre empfehlenswert …* iki somut öneri veriyor; *Langfristig betrachtet* gerekçeyi bağlıyor. C metinde yok.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Paragraf hangi iki tarafı tartıyor? → ______
-2. Yazarın vardığı pozisyon nedir? → ______
-3. Öneri ne kadar somut? → ______
-
-**Cevap:**
-1) Dijital cihazların fırsatları ve riskleri.
-2) Genel bir yasak pek amaca uygun değil.
-3) Somut: ders aşamaları için net kurallar + öğretmenlerin eğitimi.
+```c1-activity
+{
+  "id": "c1-3-3-listening",
+  "kind": "choice",
+  "title": "3.3 · Dinle: toplantı kapanışı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı toplantıyı nasıl kapatıyor?",
+  "options": [
+    "Sie fasst beide Seiten zusammen und schlägt einen dreimonatigen Versuch mit Auswertung vor.",
+    "Sie bringt ein neues Argument zu den Kosten und vertagt die Entscheidung.",
+    "Sie entscheidet sofort, die Frühstückszeit dauerhaft zu verlängern."
+  ],
+  "correct": 0,
+  "explanation": "Kapanış sentez (*Zusammenfassend*), pozisyon (*Unter Abwägung …*) ve somut öneriden (*drei Monate … auswerten*) oluşuyor; yeni argüman eklenmiyor.",
+  "listen": true,
+  "stimulusDe": "Zusammenfassend lässt sich sagen, dass eine längere Frühstückszeit am Wochenende vielen Gästen entgegenkommt, für die Küche aber zusätzliche Arbeit bedeutet. Unter Abwägung der Argumente halte ich einen Versuch trotzdem für sinnvoll. Es wäre empfehlenswert, die Frühstückszeit zunächst drei Monate lang samstags und sonntags bis halb elf zu verlängern. In dieser Zeit sollten wir festhalten, wie viele Gäste später kommen und wie sich die Belastung in der Küche verändert. Danach entscheiden wir gemeinsam, ob wir die Regelung beibehalten."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Zayıf sonucu güçlendir: *Deshalb finde ich das gut.*
@@ -1226,43 +1405,133 @@ C1 sonuç paragrafı: sadece “bu yüzden katılıyorum” değildir. Kısa sen
 7) B → C → A
 8) *Unter Abwägung der Argumente erscheint diese Maßnahme langfristig sinnvoll.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyelik bir kapanış konuşması yap (konu: okullarda telefon kuralları): kısa sentez → pozisyon → somut öneri. *Zusammenfassend*, *Unter Abwägung der Argumente* ve *Es wäre empfehlenswert* kullan.
+```c1-activity
+{
+  "id": "c1-3-3-writing",
+  "kind": "output",
+  "title": "3.3 · Zayıf sonucu yeniden yaz",
+  "prompt": "Bu zayıf sonuç paragrafını 60–100 Almanca kelimelik olgun bir sonuca dönüştür: *Also, das ist ein schwieriges Thema. Man muss etwas machen. Ich finde es gut.* Konu: otelde plastik şişe yerine su istasyonları. Sentez + pozisyon + en az bir somut öneri; yeni argüman ekleme, rakam uydurma.",
+  "modelDe": "Zusammenfassend lässt sich sagen, dass Wasserstationen Plastikmüll vermeiden, für Gäste aber zunächst ungewohnt sein können. Unter Abwägung der Argumente halte ich die Umstellung dennoch für sinnvoll, weil der Nutzen für die Umwelt dauerhaft ist und sich Gewohnheiten ändern lassen. Es wäre empfehlenswert, die Stationen gut sichtbar aufzustellen und auf jedem Zimmer eine wiederverwendbare Flasche bereitzustellen. Zusätzlich könnte ein kurzer Hinweis beim Check-in erklären, wo sich die nächste Station befindet.",
+  "rubric": [
+    "Sentez iki tarafı da kapsıyor.",
+    "Pozisyonum gerekçeli ve net.",
+    "Öneri somut ve uygulanabilir.",
+    "Yeni argüman eklemedim."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-3-3-speaking",
+  "kind": "output",
+  "title": "3.3 · Konuş: kapanış konuşması",
+  "prompt": "60–120 saniye veya 70–100 Almanca kelimeyle okullarda cep telefonu kuralları hakkında bir kapanış konuşması yap: kısa sentez → pozisyon → somut öneri. *Zusammenfassend*, *Unter Abwägung der Argumente* ve *Es wäre empfehlenswert* kullan. Yeni argüman ekleme. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Zusammenfassend lässt sich sagen, dass Handys im Unterricht ablenken können, gleichzeitig aber auch nützliche Werkzeuge sind. Unter Abwägung der Argumente halte ich ein vollständiges Verbot für wenig hilfreich, weil Jugendliche einen bewussten Umgang lernen sollten. Es wäre empfehlenswert, dass jede Schule gemeinsam mit Eltern und Schülern feste Zeiten festlegt, in denen Handys ausgeschaltet bleiben. In Projektphasen könnten sie dagegen gezielt eingesetzt werden. So bleibt die Konzentration geschützt, ohne digitale Kompetenzen zu vernachlässigen.",
+  "rubric": [
+    "Sentez kısa ve dengeli.",
+    "Pozisyon gerekçeli.",
+    "Öneri kim, ne zaman, nasıl sorularını cevaplıyor.",
+    "Yeni argüman eklemedim."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [özetle söylenebilir ki] → *zusammenfassend lässt sich sagen* · [argümanlar tartıldığında] → *unter Abwägung der Argumente* · [tavsiye edilir] → *es wäre empfehlenswert*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da sınav ve üniversite metinlerinde öneri genellikle Konjunktiv II ile yumuşatılır: *Es wäre sinnvoll ...*, *Man sollte überlegen, ob ...*. Emir gibi duran *Man muss ...* resmi metinde fazla sert kalır.
 
-🎯 **MİNİ GÖREV:** Modül 3'te yazdığın paragraflardan birine 70 kelimelik bir sonuç paragrafı ekle: sentez + pozisyon + en az bir somut öneri. Yeni argüman ekleme.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-3-3-transfer",
+  "kind": "output",
+  "title": "3.3 · Yönetime tavsiye notu",
+  "prompt": "Otel yönetimine (Sie) 80–120 Almanca kelimelik bir tavsiye notu yaz: ekip, vardiya devrinin yazılı mı sözlü mü yapılacağını tartıştı. İki tarafı kısaca topla, pozisyonunu ver ve bir deneme süresiyle somut bir öneri sun. Yeni argüman ekleme; rakam uydurma.",
+  "modelDe": "Sehr geehrte Frau Berger,\n\nin unserer Teamsitzung haben wir besprochen, ob die Schichtübergabe künftig schriftlich oder mündlich erfolgen soll. Zusammenfassend lässt sich sagen, dass eine schriftliche Übergabe nachvollziehbarer ist, während das persönliche Gespräch Rückfragen sofort klärt. Unter Abwägung der Argumente halte ich eine Kombination für am sinnvollsten. Es wäre empfehlenswert, offene Punkte schriftlich festzuhalten und sie bei jedem Schichtwechsel in fünf Minuten kurz gemeinsam durchzugehen. Ich schlage vor, dieses Vorgehen zunächst einen Monat lang zu testen und danach im Team zu bewerten.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "İki tarafı kısa ve adil topladım.",
+    "Pozisyonum net.",
+    "Deneme süresiyle somut bir öneri verdim.",
+    "Resmî Sie üslubu tutarlı; yeni argüman yok."
+  ],
+  "minWords": 80
+}
+```
 
 ---
-## 📝 MODÜL 3 TESTİ (100 puan)
-1. (10) Argüman zincirinin dört halkasını sırayla yaz ve her biri için bir kalıp ver.
-2. (10) Teze çevir: *Ich finde das Klimaticket super.*
-3. (10) Şu teze bir gerekçe ve *Dies lässt sich daran erkennen, dass ...* ile bir örnek yaz: *Ich vertrete die Auffassung, dass Sprachkurse am Arbeitsplatz gefördert werden sollten.*
-4. (10) *Zwar ... jedoch* ile birleştir: *Das Studium im Ausland ist teuer. Es eröffnet neue berufliche Chancen.*
-5. (10) Karşı argümanı adil biçimde yaz (*Dem lässt sich entgegenhalten, dass ...*): konu “dört günlük çalışma haftası”.
-6. (15) 80–100 kelimelik bir Stellungnahme yaz (konu: üniversitede yoklama zorunluluğu): tez, gerekçe, örnek, karşı argüman, sonuç.
-7. (15) Zayıf sonuç paragrafını yeniden yaz: *Also, das ist ein schwieriges Thema. Man muss etwas machen. Ich finde es gut.*
-8. (10) Hatayı bul ve açıkla: *Zusammenfassend lässt sich sagen, dass außerdem die Umwelt profitiert.*
-9. (10) Avusturya'daki tartışma kültürüne uygun, yumuşak bir itiraz girişi ve ardından net bir karşı argüman yaz.
+## 📝 MODÜL 3 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) Tez (*Ich vertrete die Auffassung, dass ...*) → gerekçe (*Ein zentrales Argument lautet ...*) → örnek (*Dies lässt sich daran erkennen, dass ...*) → sonuç (*Daraus ergibt sich ...*).
-2) *Ich vertrete die Auffassung, dass das Klimaticket ein sinnvolles Angebot für Pendlerinnen und Pendler ist.*
-3) Kontrol: gerekçe tezi destekliyor (5), örnek somut ve uydurma rakam içermiyor (5).
-4) *Zwar ist das Studium im Ausland teuer, jedoch eröffnet es neue berufliche Chancen.*
-5) Örnek: *Dem lässt sich entgegenhalten, dass nicht jede Branche die Arbeitszeit ohne Personalmangel verkürzen kann.*
-6) Kontrol: beş unsurun her biri 3 puan; bağlantı kalıpları ve fiil sırası doğru olmalı.
-7) Örnek: *Zusammenfassend lässt sich sagen, dass die Maßnahme Vor- und Nachteile hat. Unter Abwägung der Argumente erscheint sie jedoch sinnvoll. Es wäre empfehlenswert, sie zunächst ein Jahr lang zu testen.*
-8) Sonuçta yeni, daha önce tartışılmamış bir argüman veriliyor; sonuç yalnız tartışılanları toparlamalı.
-9) Örnek: *Da muss ich leider widersprechen: Die Kosten werden in dieser Rechnung nicht berücksichtigt.*
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-3-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 3 · Argümanın yapısını oku",
+  "prompt": "Bu Stellungnahme'de hangi unsur eksik ya da zayıf?",
+  "options": [
+    "Es fehlt eine klare These.",
+    "Das Gegenargument wird nur behauptet, aber nicht begründet beantwortet.",
+    "Es gibt kein Beispiel für das zentrale Argument."
+  ],
+  "correct": 1,
+  "explanation": "Tez (*Ich vertrete die Auffassung*), gerekçe ve örnek (*Teamtage*) var. Karşı argüman *Zwar* ile anılıyor ama *jedoch* kısmı sadece *das ist kein Problem* diyor; gerekçe yok.",
+  "listen": false,
+  "stimulusDe": "Ich vertrete die Auffassung, dass Unternehmen ihren Beschäftigten eine Vier-Tage-Woche anbieten sollten. Ein zentrales Argument lautet, dass ausgeruhte Beschäftigte konzentrierter arbeiten. Das lässt sich daran erkennen, dass viele nach einem langen Wochenende mit neuen Ideen zurückkommen. Zwar befürchten manche Betriebe, dass Kundinnen und Kunden an einem Tag niemanden erreichen, jedoch ist das kein Problem. Daraus ergibt sich, dass die Vier-Tage-Woche allen nützt."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-3-test-writing",
+  "kind": "output",
+  "title": "Kapitel 3 · Stellungnahme",
+  "prompt": "100–140 Almanca kelimelik bir Stellungnahme yaz: “Üniversitede derslere devam zorunluluğu kaldırılmalı mı?” Tez, gerekçe, örnek, adil karşı argüman (*Zwar … jedoch*) ve sentezli sonuç olsun. Üniversite kuralı veya rakam uydurma.",
+  "modelDe": "Ich vertrete die Auffassung, dass eine allgemeine Anwesenheitspflicht an Universitäten abgeschafft werden sollte. Ein zentrales Argument lautet, dass erwachsene Studierende selbst entscheiden können, wie sie am besten lernen. Das lässt sich daran erkennen, dass viele neben dem Studium arbeiten und Inhalte zum Teil auch mit Skripten oder Aufzeichnungen erarbeiten. Zwar betonen Lehrende zu Recht, dass Diskussionen im Seminar nicht ersetzt werden können, jedoch gilt das nicht für jede Vorlesung. In Lehrveranstaltungen, die vom Austausch leben, kann Anwesenheit daher sinnvoll bleiben. Zusammenfassend lässt sich sagen, dass eine generelle Pflicht wenig zielführend ist. Es wäre empfehlenswert, Anwesenheit nur dort zu verlangen, wo die Lehrform es tatsächlich erfordert.",
+  "rubric": [
+    "Beş unsur da var ve bağlantılı.",
+    "Karşı argümanı gerekçeyle sınırladım.",
+    "Sonuç yeni argüman getirmiyor.",
+    "Kural veya rakam uydurmadım."
+  ],
+  "minWords": 100
+}
+```
+
+```c1-activity
+{
+  "id": "c1-3-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 3 · Spontan karşı çıkış",
+  "prompt": "Ekipte du kullanılıyor. Biri şöyle diyor: *Gästebewertungen im Internet sind sowieso unfair, wir sollten sie ignorieren.* 120 saniye veya 80–120 Almanca kelimeyle cevap ver: haklı olduğu noktayı kabul et, *Dem lässt sich entgegenhalten* ile itiraz et, bir örnek ver ve somut bir öneriyle bitir. Rakam uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich verstehe, warum du das so siehst: Manche Bewertungen sind tatsächlich übertrieben oder beziehen sich auf Dinge, die wir nicht beeinflussen können, zum Beispiel das Wetter. Dem lässt sich entgegenhalten, dass viele zukünftige Gäste diese Bewertungen lesen, bevor sie buchen. Wenn wir gar nicht reagieren, entsteht leicht der Eindruck, dass uns Kritik egal ist. Ein Beispiel: Wenn mehrere Gäste das langsame WLAN erwähnen, ist das ein Hinweis, den wir ernst nehmen sollten. Ich schlage deshalb vor, dass wir einmal pro Woche die neuen Bewertungen durchgehen, wiederkehrende Punkte sammeln und auf sachliche Kritik kurz und freundlich antworten.",
+  "rubric": [
+    "Haklı noktayı açıkça kabul ettim.",
+    "İtirazım gerekçeli.",
+    "Örnek iddiamı destekliyor.",
+    "Öneri somut ve uygulanabilir."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 ---
 
 # 🎓 MODÜL 4 — Akademik Okuma ve Metin Analizi (Lesen & Textanalyse)
 
 **Modül hedefi:** Uzun metinlerde ana fikir, yazar tavrı, argüman akışı ve ima edilen anlamı çözmek.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Uzun bir metinde önce yapıyı, sonra ayrıntıyı okumak; yazarın tavrını değerlendirme sözcüklerinden çıkarmak; bir metni tez, kanıt, itiraz ve sonuç olarak haritalayıp kendi görüşünü karıştırmadan özetlemek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -1291,21 +1560,42 @@ Skimming = metni hızlıca genel fikir için okumak. Scanning = belirli bilgi ar
 > – Dann suchst du gezielt nach Zahlen – den Rest des Abschnitts musst du dafür nicht verstehen. = O zaman hedefli olarak rakam ararsın; bunun için paragrafın geri kalanını anlaman gerekmez.
 
 📖 **OKUMA METNİ**
-> *Lesen im digitalen Zeitalter*
->
-> *Viele Menschen lesen heute mehr als je zuvor – allerdings vor allem kurze Texte auf dem Bildschirm. Forschende unterscheiden dabei zwischen oberflächlichem Überfliegen und vertieftem Lesen. Beim Überfliegen erfasst man rasch die Kernaussage, übersieht jedoch leicht Einschränkungen und Gegenargumente. Vertieftes Lesen hingegen erfordert Zeit und Konzentration, ermöglicht aber ein kritisches Urteil. Für Studierende bedeutet das: Beide Techniken haben ihren Platz. Wer einen Fachartikel zunächst überfliegt, um seine Struktur zu erkennen, und erst danach gezielt einzelne Abschnitte genau liest, arbeitet effizienter als jemand, der von der ersten bis zur letzten Zeile gleich langsam liest.*
+Önce metni hızlıca gözden geçirip ana fikri bul; sonra yalnızca soruyu cevaplamak için gereken bölümü dikkatle oku.
+```c1-activity
+{
+  "id": "c1-4-1-reading",
+  "kind": "choice",
+  "title": "4.1 · Ana fikir (Kernaussage)",
+  "prompt": "Metnin ana fikrini en iyi hangi seçenek veriyor?",
+  "stimulusDe": "Lesen im digitalen Zeitalter\n\nViele Menschen lesen heute mehr als je zuvor – allerdings vor allem kurze Texte auf dem Bildschirm. Forschende unterscheiden dabei zwischen oberflächlichem Überfliegen und vertieftem Lesen. Beim Überfliegen erfasst man rasch die Kernaussage, übersieht jedoch leicht Einschränkungen und Gegenargumente. Vertieftes Lesen hingegen erfordert Zeit und Konzentration, ermöglicht aber ein kritisches Urteil. Für Studierende bedeutet das: Beide Techniken haben ihren Platz. Wer einen Fachartikel zunächst überfliegt, um seine Struktur zu erkennen, und erst danach gezielt einzelne Abschnitte genau liest, arbeitet effizienter als jemand, der von der ersten bis zur letzten Zeile gleich langsam liest.",
+  "options": [
+    "Überfliegen ist veraltet; nur vertieftes Lesen führt zu einem kritischen Urteil.",
+    "Beide Lesetechniken haben ihren Platz; wer zuerst die Struktur überfliegt und dann gezielt genau liest, arbeitet effizienter.",
+    "Studierende lesen heute weniger als früher, weil sie nur noch kurze Bildschirmtexte kennen."
+  ],
+  "correct": 1,
+  "explanation": "Son iki cümle ana fikri veriyor: *Beide Techniken haben ihren Platz* ve önerilen sıra. A ilk tekniği reddediyor; C metinde yok (metin *mehr als je zuvor* diyor).",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metnin ana fikri (Kernaussage) nedir? → ______
-2. Hızlı göz gezdirmenin riski nedir? → ______
-3. Yazar öğrencilere hangi sırayı öneriyor? → ______
-4. Scanning sorusu: Metinde bir rakam veya yıl var mı? → ______
-
-**Cevap:**
-1) Hızlı okuma ve derin okumanın ikisinin de yeri var; doğru sırayla birleştirmek en verimlisi.
-2) Kısıtlamaları ve karşı argümanları gözden kaçırmak.
-3) Önce yapıyı görmek için göz gezdirmek, sonra seçili bölümleri dikkatle okumak.
-4) Hayır — bu yüzden bu soruyu bütün metni okumadan, hızlı tarayarak cevaplayabilirsin.
+```c1-activity
+{
+  "id": "c1-4-1-listening",
+  "kind": "choice",
+  "title": "4.1 · Dinle: önemli bilgiyi süz",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Sonraki vardiya için gerçekten önemli olan bilgi hangisi?",
+  "options": [
+    "Das Frühstücksbuffet war heute besonders gut besucht.",
+    "Zimmer 412 hat einen Wasserschaden; bis zur Kontrolle durch die Technik darf es nicht vergeben werden.",
+    "Die neue Kaffeemaschine soll im Frühling geliefert werden."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı önemsiz ayrıntılardan sonra *Wichtig für euch ist …* diyerek tek eylem gerektiren bilgiyi veriyor. Dinlerken bu sinyal cümlelerine dikkat et.",
+  "listen": true,
+  "stimulusDe": "Kurz zum heutigen Tag: Das Frühstück war gut besucht, die Kaffeemaschine hat wieder ein wenig gestreikt, und eine Reisegruppe aus Linz hat sich für den Service bedankt. Die neue Maschine soll übrigens im Frühling kommen. Wichtig für euch ist aber vor allem eines: In Zimmer 412 hat es am Nachmittag einen Wasserschaden im Bad gegeben. Die Technik schaut sich das morgen um acht Uhr an. Bis dahin darf das Zimmer auf keinen Fall vergeben werden, auch nicht bei einer kurzfristigen Anfrage. Ich habe es im System gesperrt, aber bitte kontrolliert das noch einmal, bevor ihr Zimmer zuteilt."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Skimming mi, scanning mi? “Toplantı hangi gün?”
@@ -1327,13 +1617,63 @@ Skimming = metni hızlıca genel fikir için okumak. Scanning = belirli bilgi ar
 7) Detay — ana fikri destekleyen bir bilgi.
 8) *das Urteil* = yargı, değerlendirme (*kritisch* ve “düşünme” bağlamından).
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye: Okuma metnini hiç bakmadan özetle. *Die Kernaussage lautet ...*, *Im ersten Abschnitt ...*, *Abschließend ...* kullan.
+```c1-activity
+{
+  "id": "c1-4-1-writing",
+  "kind": "output",
+  "title": "4.1 · Bir paragrafta özet",
+  "prompt": "Okuma metnini (Lesen im digitalen Zeitalter) metne bakmadan 60–90 Almanca kelimeyle özetle. *Die Kernaussage lautet …* ile başla, iki okuma tekniğini ve önerilen sırayı ver. Kendi görüşünü ekleme; metinde olmayan araştırma sonucu uydurma.",
+  "modelDe": "Die Kernaussage lautet, dass sowohl das Überfliegen als auch das vertiefte Lesen ihren Platz haben. Im ersten Teil beschreibt der Text, dass viele Menschen heute vor allem kurze Texte am Bildschirm lesen. Beim Überfliegen erkennt man schnell die Hauptaussage, übersieht aber leicht Einschränkungen. Vertieftes Lesen kostet mehr Zeit, ermöglicht jedoch ein kritisches Urteil. Abschließend empfiehlt der Text Studierenden, einen Fachartikel zuerst zu überfliegen und danach ausgewählte Abschnitte genau zu lesen.",
+  "rubric": [
+    "Ana fikri ilk cümlede verdim.",
+    "İki tekniği ve önerilen sırayı doğru aktardım.",
+    "Kendi görüşümü eklemedim.",
+    "Metinde olmayan bilgiyi uydurmadım."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-4-1-speaking",
+  "kind": "output",
+  "title": "4.1 · Konuş: duyduğunu aktar",
+  "prompt": "Bugün okuduğun veya dinlediğin bir haberi (Almanca ya da Türkçe) bir arkadaşına (du) 120 saniye veya 60–90 Almanca kelimeyle aktar: *Die Kernaussage ist …*, *Im ersten Teil …*, *Abschließend …* kullan ve kendi yorumunu açıkça ayır (*Ich persönlich finde …*). Haber yoksa varsayımsal bir haber kullan ve bunu söyle. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich habe heute einen kurzen Bericht über Nachtzüge gelesen. Die Kernaussage ist, dass immer mehr Menschen für Reisen innerhalb Europas wieder den Zug statt des Flugzeugs wählen. Im ersten Teil ging es um neue Verbindungen, im zweiten um Probleme wie ausgebuchte Schlafwagen. Abschließend hieß es, dass das Angebot langsamer wächst als die Nachfrage. Ich persönlich finde die Entwicklung gut, aber ich würde gern genauer wissen, wie sich die Preise entwickeln.",
+  "rubric": [
+    "Ana fikri ayrıntılardan önce verdim.",
+    "Bölümleri sırayla aktardım.",
+    "Kendi yorumumu açıkça ayırdım.",
+    "Emin olmadığım ayrıntıyı uydurmadım."
+  ],
+  "minWords": 60,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [ana ifade] → *die Kernaussage* · [gözden geçirmek] → *überfliegen* · [hedefli aramak] → *gezielt suchen*
 
 🇦🇹 **AVUSTURYA NOTU:** ÖSD C1 sınavının okuma bölümünde metinler çoğu zaman Avusturya gazetelerinin üslubuna benzer; *Bundesland, Gemeinde, Matura* gibi Avusturya'ya özgü kelimeler çıkabilir. Bunları bilmesen de bağlamdan anlam çıkarmak puan kaybettirmez.
 
-🎯 **MİNİ GÖREV:** Avusturya'da yayımlanan bir haber sitesinden kısa bir makale seç. 2 dakikada göz gezdir ve ana fikri tek cümlede yaz; sonra metni dikkatle oku ve cümleni düzelt.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-4-1-transfer",
+  "kind": "output",
+  "title": "4.1 · Uzun e-postayı kısalt",
+  "prompt": "Yöneticine (Sie) hafta sonu toplantısındaki uzun bir tartışmayı 80–110 Almanca kelimeyle özetleyeceksin: ekip yeni rezervasyon yazılımını görüştü, iki kişi eğitim istiyor, karar gelecek hafta verilecek. Önce ana fikir, sonra en önemli iki nokta, sonunda yöneticinin yapması gereken tek şey. Toplantıda olmayan bilgiyi ekleme.",
+  "modelDe": "Sehr geehrter Herr Wimmer,\n\nhier eine kurze Zusammenfassung unserer Besprechung vom Samstag. Die Kernaussage: Das Team steht der neuen Reservierungssoftware grundsätzlich positiv gegenüber, möchte sie aber nicht ohne Vorbereitung einführen. Zwei Punkte waren besonders wichtig. Erstens wünschen sich zwei Kolleginnen eine Schulung, bevor sie selbstständig damit arbeiten. Zweitens soll geklärt werden, wie bestehende Buchungen übertragen werden. Eine Entscheidung wurde noch nicht getroffen; sie ist für nächste Woche geplant. Von Ihnen bräuchten wir bis dahin nur eine Rückmeldung, ob ein Schulungstermin möglich ist.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Ana fikri en başta verdim.",
+    "Yalnızca en önemli iki noktayı seçtim.",
+    "Yöneticinin yapacağı tek şeyi açıkça yazdım.",
+    "Toplantıda olmayan bilgi eklemedim."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 4.2 — Yazar Tavrı ve Değerlendirme Dili
@@ -1361,19 +1701,42 @@ Yazar her zaman “Ich finde” demez. Tavır; sıfat, bağlaç ve seçilen fiil
 > – Eher ambivalent: Sie befürwortet das Ziel, stellt aber die Umsetzung infrage. = Daha çok ikircikli: Hedefi destekliyor ama uygulamayı sorguluyor.
 
 📖 **OKUMA METNİ**
-> *Die geplante Digitalisierung der Behördenwege ist grundsätzlich begrüßenswert. Wer einmal stundenlang auf einem Amt gewartet hat, weiß, wie viel Zeit sich dadurch sparen ließe. Allerdings erscheint es fraglich, ob ältere Menschen ohne Internetzugang ausreichend berücksichtigt werden. Bedenklich ist zudem, dass der Zeitplan äußerst knapp bemessen ist. Überzeugend wäre die Reform erst dann, wenn parallel weiterhin persönliche Beratung angeboten würde.*
+Değerlendirme kelimelerini işaretle: hangileri olumlu, hangileri eleştirel? Yazarın tavrı bu kelimelerin dengesinden çıkar.
+```c1-activity
+{
+  "id": "c1-4-2-reading",
+  "kind": "choice",
+  "title": "4.2 · Yazarın tavrı",
+  "prompt": "Yazarın reforma karşı tavrını en iyi hangi seçenek anlatıyor?",
+  "stimulusDe": "Die geplante Digitalisierung der Behördenwege ist grundsätzlich begrüßenswert. Wer einmal stundenlang auf einem Amt gewartet hat, weiß, wie viel Zeit sich dadurch sparen ließe. Allerdings erscheint es fraglich, ob ältere Menschen ohne Internetzugang ausreichend berücksichtigt werden. Bedenklich ist zudem, dass der Zeitplan äußerst knapp bemessen ist. Überzeugend wäre die Reform erst dann, wenn parallel weiterhin persönliche Beratung angeboten würde.",
+  "options": [
+    "Sie lehnt die Digitalisierung ab, weil Behörden persönlich bleiben sollen.",
+    "Sie begrüßt das Ziel, kritisiert aber die Umsetzung und knüpft ihre Zustimmung an eine Bedingung.",
+    "Sie unterstützt die Reform ohne Einschränkungen, weil sie Zeit spart."
+  ],
+  "correct": 1,
+  "explanation": "*grundsätzlich begrüßenswert* hedefe destek; *fraglich, bedenklich, äußerst knapp* uygulamaya eleştiri; *Überzeugend wäre … erst dann, wenn …* koşul. Tavır ikircikli (ambivalent).",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Yazarın genel tavrı nedir? → ______
-2. Hangi kelimeler olumlu değerlendirme gösteriyor? → ______
-3. Hangi kelimeler eleştiri gösteriyor? → ______
-4. Yazar hangi şartla reformu ikna edici bulur? → ______
-
-**Cevap:**
-1) İkircikli (ambivalent): hedefi destekliyor, uygulamayı eleştiriyor.
-2) *begrüßenswert*, (şartlı) *überzeugend*.
-3) *fraglich*, *bedenklich*, *äußerst knapp*.
-4) Yüz yüze danışmanlık da sunulmaya devam ederse (*wenn ... angeboten würde*).
+```c1-activity
+{
+  "id": "c1-4-2-listening",
+  "kind": "choice",
+  "title": "4.2 · Dinle: mesafeli dil",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı yeni tadilat planı hakkında ne düşünüyor?",
+  "options": [
+    "Sie ist begeistert und will sofort mit dem Umbau beginnen.",
+    "Sie hält die Idee für reizvoll, bezweifelt aber den Zeitplan und fordert zuerst eine Kostenschätzung.",
+    "Sie lehnt den Umbau ab, weil die Lobby schon modern genug ist."
+  ],
+  "correct": 1,
+  "explanation": "*durchaus reizvoll* olumlu; *ich habe Zweifel*, *wirkt etwas optimistisch* mesafeli eleştiri; *Bevor wir … zustimmen, bräuchte ich …* koşul.",
+  "listen": true,
+  "stimulusDe": "Die Idee, die Lobby in einen offenen Arbeitsbereich mit Café umzugestalten, finde ich durchaus reizvoll. Gerade Gäste, die länger bleiben, würden davon profitieren. Ich habe allerdings Zweifel am Zeitplan. Drei Wochen für den gesamten Umbau wirken auf mich etwas optimistisch, zumal der Betrieb weiterlaufen soll. Außerdem ist bisher nicht klar, was das Projekt insgesamt kosten wird. Bevor wir zustimmen, bräuchte ich eine realistische Kostenschätzung und einen Plan, wie wir die Gäste während der Bauphase informieren."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Olumlu mu, olumsuz mu? *problematisch · begrüßenswert · fraglich · überzeugend · bedenklich*
@@ -1395,13 +1758,63 @@ Yazar her zaman “Ich finde” demez. Tavır; sıfat, bağlaç ve seçilen fiil
 7) *Der Autor befürwortet strengere Regeln.*
 8) *Die Regierung plant eine neue Steuer, deren soziale Folgen bislang kaum bedacht wurden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye: Okuma metnindeki yazarın tavrını anlat ve gerekçelendir. *Die Autorin steht ... gegenüber*, *Sie stellt ... infrage*, *Ihre Haltung ist eher ambivalent, weil ...* kullan.
+```c1-activity
+{
+  "id": "c1-4-2-writing",
+  "kind": "output",
+  "title": "4.2 · Tavrı gerekçelendir",
+  "prompt": "Okuma metnindeki yazarın tavrını 70–100 Almanca kelimeyle değerlendir: *Die Autorin steht … gegenüber*, *Sie stellt … infrage*, *Ihre Haltung ist eher ambivalent, weil …* kullan. Her iddiayı metinden bir kelimeyle destekle. Kendi görüşünü en sona ayrı bir cümle olarak ekleyebilirsin.",
+  "modelDe": "Die Autorin steht der Digitalisierung der Behördenwege grundsätzlich positiv gegenüber. Das zeigt sich am Wort „begrüßenswert“ und am Hinweis auf die gesparte Wartezeit. Gleichzeitig stellt sie infrage, ob ältere Menschen ohne Internetzugang ausreichend berücksichtigt werden, und bezeichnet den Zeitplan als „äußerst knapp“. Ihre Haltung ist daher eher ambivalent, weil sie das Ziel unterstützt, die Umsetzung aber kritisch sieht. Überzeugend wäre die Reform für sie erst mit zusätzlicher persönlicher Beratung. Ich persönlich halte diese Bedingung für berechtigt.",
+  "rubric": [
+    "Tavrı tek kelimeyle değil, dengeyle tarif ettim.",
+    "Her iddiamı metinden bir kelimeyle destekledim.",
+    "Yazarın koşulunu doğru aktardım.",
+    "Kendi görüşümü yazarınkinden ayırdım."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-4-2-speaking",
+  "kind": "output",
+  "title": "4.2 · Konuş: dengeli değerlendirme",
+  "prompt": "Yaşadığın şehirde yeni bir uygulama (örneğin bisiklet yolu, park ücreti, yeni otobüs hattı) hakkında 120 saniye veya 70–100 Almanca kelimeyle dengeli bir değerlendirme yap. En az iki olumlu (*begrüßenswert, sinnvoll*) ve iki eleştirel ifade (*fraglich, bedenklich*) kullan; tavrını *Meine Haltung ist eher …* ile özetle. Rakam veya resmi bilgi uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Die neue Buslinie zwischen dem Bahnhof und dem Krankenhaus halte ich grundsätzlich für begrüßenswert. Vor allem für ältere Menschen ist eine direkte Verbindung sinnvoll. Fraglich erscheint mir allerdings, ob der Takt am Abend ausreicht, denn viele Beschäftigte haben Schichtdienst. Bedenklich finde ich außerdem, dass es an der neuen Haltestelle keinen Unterstand gibt. Meine Haltung ist daher eher positiv mit Einschränkungen: Die Idee ist gut, bei der Umsetzung müsste die Stadt aber nachbessern.",
+  "rubric": [
+    "Olumlu ve eleştirel ifadeleri dengeli kullandım.",
+    "Her değerlendirmeyi bir nedene bağladım.",
+    "Tavrımı sonunda tek cümlede özetledim.",
+    "Resmi bilgi veya rakam uydurmadım."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [... karşı eleştirel] → *kritisch gegenüber + Dat.* · [desteklemek] → *befürworten* · [sorgulamak] → *infrage stellen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya basınında yorumlar (*Kommentar*, *Gastkommentar*) haberlerden ayrı işaretlenir. Sınavda da metnin haber mi yoksa yorum mu olduğunu ayırt etmek, yazar tavrı sorularını doğru cevaplamanın ilk adımıdır.
 
-🎯 **MİNİ GÖREV:** Bir gazete yorumundan değerlendirme kelimelerini (*fraglich, begrüßenswert, bedenklich* …) topla, olumlu/olumsuz diye iki listeye ayır ve yazarın tavrını 3 cümleyle özetle.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-4-2-transfer",
+  "kind": "output",
+  "title": "4.2 · Bir değerlendirmeye nazik cevap",
+  "prompt": "Bir misafir internette otel hakkında ikircikli bir yorum yazmış: oda temiz ve personel yardımsever, ama kahvaltı saatleri kısa ve otopark pahalı. Otel adına 80–110 Almanca kelimelik bir cevap yaz (Sie): olumlu noktalara teşekkür et, eleştiriyi ciddiye al, savunmaya geçmeden somut bir adım söyle. Otelin gerçekte yapmadığı bir değişikliği vaat etme.",
+  "modelDe": "Sehr geehrter Gast,\n\nvielen Dank für Ihre ausführliche Bewertung. Es freut uns sehr, dass Ihnen die Sauberkeit des Zimmers und die Hilfsbereitschaft unseres Teams positiv aufgefallen sind. Ihre Kritik an den Frühstückszeiten und den Parkgebühren nehmen wir ernst. Wir werden Ihre Rückmeldung in unserer nächsten Teambesprechung ansprechen und prüfen, ob eine längere Frühstückszeit am Wochenende möglich ist. Zu den Parkgebühren können wir Ihnen bei einem nächsten Aufenthalt gern Alternativen in der Umgebung nennen. Wir würden uns freuen, Sie wieder bei uns begrüßen zu dürfen.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Olumlu noktalara somut teşekkür ettim.",
+    "Eleştiriyi savunmaya geçmeden kabul ettim.",
+    "Vaat değil, gerçekçi bir sonraki adım söyledim.",
+    "Resmî ve sıcak bir üslup kullandım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 4.3 — Metin Haritası Çıkarma
@@ -1429,21 +1842,42 @@ Metin haritası şu sorularla çıkarılır: Yazar ne iddia ediyor? Hangi gerek�
 > – Die steht meist im letzten Abschnitt. Achte nur darauf, sie nicht mit deiner eigenen Meinung zu verwechseln. = O genellikle son paragrafta olur. Sadece onu kendi fikrinle karıştırmamaya dikkat et.
 
 📖 **OKUMA METNİ**
-> *Mehrsprachigkeit als Ressource*
->
-> *(1) Mehrsprachige Kinder werden in der Schule oft als Problemfall betrachtet. Diese Sichtweise greift jedoch zu kurz. (2) Zahlreiche Untersuchungen belegen, dass das frühe Wechseln zwischen Sprachen die Aufmerksamkeit und das flexible Denken fördern kann. (3) So berichten Lehrkräfte, dass mehrsprachige Schülerinnen und Schüler Grammatikregeln oft schneller vergleichen und benennen. (4) Ein häufiger Einwand lautet, dass die Bildungssprache Deutsch dadurch zu kurz komme. (5) Dieser Einwand ist ernst zu nehmen; er spricht aber eher für gezielte Sprachförderung als gegen die Erstsprache. (6) Daraus folgt, dass Schulen Mehrsprachigkeit als Ressource nutzen und zugleich die Bildungssprache systematisch fördern sollten.*
+Her cümlenin numarasını not al ve görevini belirle: tez, kanıt, örnek, itiraz, cevap, sonuç.
+```c1-activity
+{
+  "id": "c1-4-3-reading",
+  "kind": "choice",
+  "title": "4.3 · Metin haritası",
+  "prompt": "Hangi metin haritası doğru?",
+  "stimulusDe": "Mehrsprachigkeit als Ressource\n\n(1) Mehrsprachige Kinder werden in der Schule oft als Problemfall betrachtet. Diese Sichtweise greift jedoch zu kurz. (2) Zahlreiche Untersuchungen belegen, dass das frühe Wechseln zwischen Sprachen die Aufmerksamkeit und das flexible Denken fördern kann. (3) So berichten Lehrkräfte, dass mehrsprachige Schülerinnen und Schüler Grammatikregeln oft schneller vergleichen und benennen. (4) Ein häufiger Einwand lautet, dass die Bildungssprache Deutsch dadurch zu kurz komme. (5) Dieser Einwand ist ernst zu nehmen; er spricht aber eher für gezielte Sprachförderung als gegen die Erstsprache. (6) Daraus folgt, dass Schulen Mehrsprachigkeit als Ressource nutzen und zugleich die Bildungssprache systematisch fördern sollten.",
+  "options": [
+    "These (1) · Beleg (2) · Beispiel (3) · Einwand (4) · Antwort auf den Einwand (5) · Schlussfolgerung (6)",
+    "These (2) · Beispiel (1) · Einwand (3) · Schlussfolgerung (5) · Beleg (6)",
+    "These (6) · Einwand (1) · Beleg (4) · Beispiel (5)"
+  ],
+  "correct": 0,
+  "explanation": "(1) tezi kurar (*greift zu kurz*), (2) araştırmalara dayanan kanıt, (3) öğretmen gözlemiyle örnek, (4) *Ein häufiger Einwand*, (5) itiraza cevap, (6) *Daraus folgt* ile sonuç.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Tez hangi cümlede? → ______
-2. Kanıt (Beleg) ve örnek hangi cümlelerde? → ______
-3. İtiraz (Einwand) nedir ve yazar ona nasıl cevap veriyor? → ______
-4. Çıkarım (Schlussfolgerung) nedir? → ______
-
-**Cevap:**
-1) (1): Çok dilli çocukları sorun olarak görmek yetersiz bir bakış.
-2) Kanıt (2) araştırmalar; örnek (3) öğretmenlerin gözlemi.
-3) (4) Almanca eğitim dilinin geri kalması; (5) bunun ana dile karşı değil, hedefli dil desteği lehine bir argüman olduğunu söylüyor.
-4) (6) Okullar çok dilliliği kaynak olarak kullanmalı ve eğitim dilini sistematik olarak desteklemeli.
+```c1-activity
+{
+  "id": "c1-4-3-listening",
+  "kind": "choice",
+  "title": "4.3 · Dinle: kısa sunum",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı itiraza nasıl cevap veriyor?",
+  "options": [
+    "Sie bestreitet, dass die Einarbeitung länger dauert.",
+    "Sie räumt ein, dass die Einarbeitung länger dauert, sieht darin aber eine Investition, weil Mitarbeitende länger bleiben.",
+    "Sie schlägt vor, auf Lehrlinge ganz zu verzichten."
+  ],
+  "correct": 1,
+  "explanation": "Yapı: tez → kanıt (*In unserem Betrieb …*) → itiraz (*Man könnte einwenden …*) → kısmi kabul ve cevap (*Das stimmt, aber …*) → sonuç.",
+  "listen": true,
+  "stimulusDe": "Meine These lautet, dass Hotels mehr Lehrlinge ausbilden sollten, statt nur fertige Fachkräfte zu suchen. Als Beleg möchte ich unsere eigenen Erfahrungen anführen: Von den Lehrlingen, die bei uns ausgebildet wurden, arbeiten mehrere bis heute im Haus. Man könnte einwenden, dass die Einarbeitung von Lehrlingen deutlich mehr Zeit kostet. Das stimmt, aber ich sehe darin eher eine Investition, denn wer im eigenen Betrieb gelernt hat, kennt die Abläufe und bleibt oft länger. Daraus folgt für mich, dass wir jedes Jahr mindestens einen Ausbildungsplatz anbieten sollten."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Metin haritasının beş sorusunu sırayla yaz.
@@ -1465,45 +1899,133 @@ Metin haritası şu sorularla çıkarılır: Yazar ne iddia ediyor? Hangi gerek�
 7) Hayır — metin Türkçe ders önermiyor; bu okuyucunun kendi çıkarımı.
 8) Örnek: *Der Autor betrachtet Mehrsprachigkeit als Ressource, da sie das flexible Denken fördert. Den Einwand, Deutsch komme zu kurz, beantwortet er mit gezielter Sprachförderung. Schulen sollten daher beides verbinden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 2 dakika: Okuma metnini metin haritasıyla sözlü özetle. *Die These lautet ...*, *Als Beleg führt der Autor ... an*, *Ein möglicher Einwand ist ...*, *Der Autor kommt zu dem Schluss, dass ...*
+```c1-activity
+{
+  "id": "c1-4-3-writing",
+  "kind": "output",
+  "title": "4.3 · Haritadan özet",
+  "prompt": "Okuma metnini (Mehrsprachigkeit als Ressource) metin haritasıyla 70–100 Almanca kelimeyle özetle: *Die These lautet …*, *Als Beleg führt der Autor … an*, *Ein möglicher Einwand ist …*, *Der Autor kommt zu dem Schluss, dass …* Kendi görüşünü ekleme.",
+  "modelDe": "Die These lautet, dass mehrsprachige Kinder in der Schule zu Unrecht als Problemfall betrachtet werden. Als Beleg führt der Autor Untersuchungen an, nach denen der Wechsel zwischen Sprachen Aufmerksamkeit und flexibles Denken fördern kann. Ein Beispiel liefern Lehrkräfte, die beobachten, dass mehrsprachige Kinder Grammatikregeln schneller vergleichen. Ein möglicher Einwand ist, dass die Bildungssprache Deutsch zu kurz kommen könnte. Der Autor nimmt diesen Einwand ernst, sieht darin aber ein Argument für gezielte Sprachförderung. Er kommt zu dem Schluss, dass Schulen Mehrsprachigkeit nutzen und gleichzeitig die Bildungssprache fördern sollten.",
+  "rubric": [
+    "Her unsuru doğru kalıpla verdim.",
+    "Yazarın itiraza cevabını atlamadım.",
+    "Kendi görüşümü eklemedim.",
+    "Sıra metnin mantığını izliyor."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-4-3-speaking",
+  "kind": "output",
+  "title": "4.3 · Konuş: haritayla anlat",
+  "prompt": "Kendi seçtiğin bir konuda (örneğin “Otelde çok dilli personel avantaj mı?”) 120 saniye veya 80–110 Almanca kelimelik kısa bir sunum yap: tez, kanıt veya örnek, olası itiraz, itiraza cevap, sonuç. Rakam veya araştırma uydurma; örnek kendi deneyiminden olabilir. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Meine These lautet, dass mehrsprachige Beschäftigte für ein Hotel ein echter Vorteil sind. Als Beispiel kann ich aus meiner eigenen Erfahrung sagen, dass Gäste oft entspannter sind, wenn sie ein Problem in ihrer Sprache schildern können. Ein möglicher Einwand ist, dass alle im Team trotzdem gut Deutsch sprechen müssen, damit die Zusammenarbeit funktioniert. Das stimmt, aber das eine schließt das andere nicht aus. Ich komme daher zu dem Schluss, dass Hotels Mehrsprachigkeit gezielt nutzen und gleichzeitig Deutschkurse für das Team anbieten sollten.",
+  "rubric": [
+    "Beş unsur da açıkça var.",
+    "İtiraza gerçek bir cevap verdim.",
+    "Örnek iddiamı destekliyor.",
+    "Araştırma veya rakam uydurmadım."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [tez] → *die These* · [kanıt] → *der Beleg* · [itiraz] → *der Einwand*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da Türkçe, *Muttersprachlicher Unterricht* adıyla bazı okullarda isteğe bağlı ders olarak sunulabilir; ayrıntılar okula ve eyalete göre değişir; güncel bilgi için okulun ya da eyaletin sitesine bak. Böyle bir konuda metin okurken bilgiyi kendi deneyiminden değil metinden almaya dikkat et.
 
-🎯 **MİNİ GÖREV:** Okuduğun bir Almanca makale için bir metin haritası tablosu çiz (These · Beleg · Beispiel · Einwand · Schlussfolgerung) ve 60 kelimelik özetini yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-4-3-transfer",
+  "kind": "output",
+  "title": "4.3 · Makale için not kartı",
+  "prompt": "Ekip için bir eğitimde kullanılacak kısa bir not kartı yaz: okuduğun (veya dinlediğin) bir makaleyi tez, kanıt, örnek, itiraz ve sonuç başlıklarıyla 80–110 Almanca kelimede özetle. Gerçek bir makale kullanıyorsan uydurma ayrıntı ekleme; yoksa varsayımsal bir metin olduğunu belirt.",
+  "modelDe": "Notizkarte zum Artikel „Pausen im Schichtdienst“ (fiktives Beispiel)\n\nThese: Regelmäßige kurze Pausen verbessern die Konzentration im Schichtdienst mehr als eine einzige lange Pause.\nBeleg: Der Artikel verweist auf Befragungen von Beschäftigten, die sich nach kurzen Pausen weniger erschöpft fühlten.\nBeispiel: An einer Hotelrezeption werden zwei Pausen zu je zehn Minuten eingeplant.\nEinwand: Kurze Pausen lassen sich bei hohem Andrang schwer einhalten.\nAntwort: Feste Zeiten im Dienstplan machen sie verbindlicher.\nSchlussfolgerung: Betriebe sollten kurze Pausen fest einplanen und ihre Wirkung im Team besprechen.",
+  "rubric": [
+    "Beş başlığın hepsini doldurdum.",
+    "Her başlık tek bir fikir içeriyor.",
+    "Varsayımsal metni açıkça belirttim.",
+    "Kendi yorumumu karıştırmadım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
-## 📝 MODÜL 4 TESTİ (100 puan)
-> *Immer mehr Hochschulen setzen auf hybride Lehrveranstaltungen. Befürworter verweisen auf die größere Flexibilität für berufstätige Studierende. Allerdings zeigen erste Erfahrungen, dass Diskussionen online oft weniger lebendig verlaufen. Zudem erscheint fraglich, ob alle Studierenden über eine stabile Internetverbindung verfügen. Die Autorin plädiert daher für ein ausgewogenes Modell: Vorlesungen online, Seminare vor Ort.*
+## 📝 MODÜL 4 TESTİ (aktif performans kontrolü)
 
-1. (10) Metnin ana fikrini (Kernaussage) bir Almanca cümleyle yaz.
-2. (10) Scanning: Metinde destekçilerin gerekçesi nedir?
-3. (10) Dönüm noktası bağlacını bul ve işlevini açıkla.
-4. (10) Yazarın eleştirisini gösteren iki kelime/ifade yaz.
-5. (10) Yazarın tavrı nedir: destekliyor, karşı, ikircikli? Gerekçelendir.
-6. (15) Metin haritası çıkar: These, Beleg/Argument, Einwand, Schlussfolgerung.
-7. (15) Metni 40–50 kelimelik Almanca bir özet olarak yaz.
-8. (10) Bu cümle metinde var mı? *Hybride Lehre sollte verboten werden.* Açıkla.
-9. (10) *Lehrveranstaltung* ve *Seminar* kelimelerini Türkçe açıkla; Avusturya üniversitelerinde *LV* kısaltmasının ne anlama geldiğini yaz.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Die Autorin spricht sich für ein ausgewogenes hybrides Modell aus.*
-2) Çalışan öğrenciler için daha fazla esneklik.
-3) *Allerdings* — olumlu görüşten eleştiriye geçiş.
-4) *weniger lebendig*, *erscheint fraglich*.
-5) İkircikli/dengeli: avantajı kabul ediyor, sorunları belirtiyor, orta yol öneriyor.
-6) These: dengeli model gerekli · Argument: esneklik · Einwand: daha az canlı tartışma, internet erişimi · Schlussfolgerung: ders anlatımları çevrimiçi, seminerler yüz yüze. (Her biri 3–4 puan)
-7) Kontrol: ana fikir + bir gerekçe + bir itiraz + sonuç; kendi fikrini ekleme.
-8) Hayır — yazar yasak değil, karma model öneriyor; bu bir yanlış çıkarım.
-9) *Lehrveranstaltung* = ders (genel ad), *Seminar* = küçük gruplu tartışmalı ders; *LV* = *Lehrveranstaltung* kısaltması.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+```c1-activity
+{
+  "id": "c1-4-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 4 · Kernaussage ve tavır",
+  "prompt": "Hangi seçenek metnin Kernaussage'ını ve yazarın tavrını doğru veriyor?",
+  "options": [
+    "Die Autorin lehnt hybride Lehre ab und fordert, alle Lehrveranstaltungen wieder vor Ort abzuhalten.",
+    "Die Autorin sieht Vor- und Nachteile und plädiert für ein ausgewogenes Modell: Vorlesungen online, Seminare vor Ort.",
+    "Die Autorin hält hybride Lehre für unproblematisch, weil alle Studierenden eine stabile Internetverbindung haben."
+  ],
+  "correct": 1,
+  "explanation": "*Befürworter verweisen auf …* avantajı, *Allerdings … weniger lebendig* ve *erscheint fraglich* eleştiriyi, *plädiert daher für ein ausgewogenes Modell* sonucu veriyor. Tavır dengeli; C *erscheint fraglich* ile çelişiyor.",
+  "listen": false,
+  "stimulusDe": "Immer mehr Hochschulen setzen auf hybride Lehrveranstaltungen. Befürworter verweisen auf die größere Flexibilität für berufstätige Studierende. Allerdings zeigen erste Erfahrungen, dass Diskussionen online oft weniger lebendig verlaufen. Zudem erscheint fraglich, ob alle Studierenden über eine stabile Internetverbindung verfügen. Die Autorin plädiert daher für ein ausgewogenes Modell: Vorlesungen online, Seminare vor Ort."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-4-test-writing",
+  "kind": "output",
+  "title": "Kapitel 4 · Metin haritası ve özet",
+  "prompt": "Yukarıdaki metni (hibrit dersler) 80–120 Almanca kelimeyle işle: önce kısa bir metin haritası ver (These · Argument · Einwand · Schlussfolgerung), sonra 3–4 cümlelik bir özet yaz. Kendi görüşünü en sona ayrı bir cümle olarak ekleyebilirsin; metinde olmayan bilgiyi ekleme.",
+  "modelDe": "These: Hochschulen sollten ein ausgewogenes hybrides Modell wählen.\nArgument: Hybride Lehre bietet berufstätigen Studierenden mehr Flexibilität.\nEinwand: Online verlaufen Diskussionen oft weniger lebendig, und nicht alle haben eine stabile Internetverbindung.\nSchlussfolgerung: Vorlesungen sollen online, Seminare vor Ort stattfinden.\n\nZusammenfassung: Die Kernaussage des Textes lautet, dass hybride Lehre Chancen und Grenzen hat. Für Berufstätige ist sie flexibler, doch Diskussionen leiden online, und der Zugang zum Internet ist nicht für alle gesichert. Die Autorin schlägt deshalb vor, Vorlesungen online und Seminare in Präsenz anzubieten. Ich halte diesen Kompromiss für nachvollziehbar.",
+  "rubric": [
+    "Haritanın dört başlığı da doğru.",
+    "Özette ana fikri ilk cümlede verdim.",
+    "Metinde olmayan bilgi eklemedim.",
+    "Kendi görüşümü yazarınkinden ayırdım."
+  ],
+  "minWords": 80
+}
+```
+
+```c1-activity
+{
+  "id": "c1-4-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 4 · Duyduğunu özetle ve değerlendir",
+  "prompt": "Bir toplantıda yöneticin uzun bir duyuru yaptı: yeni bir vardiya modeli deneniyor; avantajı daha düzenli boş günler, dezavantajı bazı uzun vardiyalar; ekipten iki hafta içinde geri bildirim isteniyor. Bir meslektaşına (du) 120 saniye veya 80–110 Almanca kelimeyle önce özetle (*Die Kernaussage war …*), sonra kendi değerlendirmeni ayrı ver ve ondan ne yapmasını istediğini söyle. Duyuruda olmayan ayrıntı ekleme. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Du hast die Besprechung verpasst, deshalb kurz das Wichtigste. Die Kernaussage war, dass wir ein neues Schichtmodell testen. Der Vorteil ist, dass wir regelmäßiger freie Tage bekommen. Der Nachteil sind einige längere Schichten. Die Leitung möchte innerhalb von zwei Wochen eine Rückmeldung vom ganzen Team. Ich persönlich finde die regelmäßigen freien Tage gut, bin aber skeptisch, ob die langen Schichten an der Rezeption gut machbar sind. Kannst du deine Erfahrungen bis nächste Woche aufschreiben? Dann können wir unsere Rückmeldung gemeinsam formulieren.",
+  "rubric": [
+    "Özeti değerlendirmeden önce ve ayrı verdim.",
+    "Avantaj ve dezavantajı doğru aktardım.",
+    "Duyuruda olmayan bilgi eklemedim.",
+    "Karşı taraftan somut bir şey istedim."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 ---
 
 # 🎓 MODÜL 5 — Dinleme: Ders, Tartışma ve Röportaj Anlama (Hören auf C1)
 
 **Modül hedefi:** Uzun konuşmalarda yapı, vurgu, ima ve konuşmacı tutumunu anlayabilmek.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Bir dersin veya tartışmanın yapısını sinyal kelimelerden izlemek; birden çok konuşmacının pozisyonunu ve kısmi kabullerini ayırmak; dinlerken kısa notlar alıp bunlardan düzenli bir sözlü ya da yazılı cevap üretmek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -1532,25 +2054,42 @@ Dinlerken her kelimeyi değil, sinyal kelimelerini yakala: *erstens, außerdem, 
 > – Die Kosten. Im weiteren Verlauf kamen dann Beispiele aus Wien und Graz. = Maliyetleri. İlerleyen kısımda da Viyana ve Graz'dan örnekler geldi.
 
 📖 **OKUMA METNİ**
-*Dinleme ipucu: Önce ekrana bakmadan her satırın 🔊 düğmesine bas ve dinle; soruları cevapladıktan sonra metni oku.*
+Bu derste iki metni de önce ekran metnini açmadan dinle. Sinyal kelimelere dikkat et: *Zunächst*, *vor allem*, *Im weiteren Verlauf*, *Zusammenfassend*.
+```c1-activity
+{
+  "id": "c1-5-1-reading",
+  "kind": "choice",
+  "title": "5.1 · Dinle: dersin yapısı",
+  "prompt": "Öğretim üyesi neyi özellikle vurguluyor?",
+  "stimulusDe": "Guten Morgen. Unser Thema heute ist die sogenannte Gentrifizierung. Zunächst möchte ich den Begriff klären: Gemeint ist die Aufwertung eines Stadtviertels, durch die ärmere Bewohnerinnen und Bewohner verdrängt werden. Ich möchte dabei vor allem eines hervorheben: Der Prozess verläuft meist schleichend und wird oft erst bemerkt, wenn die Mieten bereits stark gestiegen sind. Im weiteren Verlauf schauen wir uns zwei Beispiele an – ein ehemaliges Arbeiterviertel und ein neues Stadtentwicklungsgebiet. Zusammenfassend lässt sich schon jetzt sagen: Gentrifizierung hat Gewinner und Verlierer, und die Stadtpolitik kann den Prozess zumindest steuern.",
+  "options": [
+    "Dass Gentrifizierung immer von der Stadtpolitik geplant wird.",
+    "Dass der Prozess meist schleichend verläuft und oft erst bei stark gestiegenen Mieten bemerkt wird.",
+    "Dass in neuen Stadtentwicklungsgebieten keine Verdrängung stattfindet."
+  ],
+  "correct": 1,
+  "explanation": "*Ich möchte dabei vor allem eines hervorheben* vurguyu tanıtıyor. A metinde yok (politika süreci *steuern* edebilir, planlamaz); C hakkında ders henüz bir şey söylemiyor, sadece örnek olarak anıyor.",
+  "listen": true
+}
+```
 
-> *Guten Morgen. Unser Thema heute ist die sogenannte Gentrifizierung.*
-> *Zunächst möchte ich den Begriff klären: Gemeint ist die Aufwertung eines Stadtviertels, durch die ärmere Bewohnerinnen und Bewohner verdrängt werden.*
-> *Ich möchte dabei vor allem eines hervorheben: Der Prozess verläuft meist schleichend und wird oft erst bemerkt, wenn die Mieten bereits stark gestiegen sind.*
-> *Im weiteren Verlauf schauen wir uns zwei Beispiele an – ein ehemaliges Arbeiterviertel und ein neues Stadtentwicklungsgebiet.*
-> *Zusammenfassend lässt sich schon jetzt sagen: Gentrifizierung hat Gewinner und Verlierer, und die Stadtpolitik kann den Prozess zumindest steuern.*
-
-**Sorular:**
-1. Dersin konusu nedir? → ______
-2. Kavram nasıl tanımlanıyor? → ______
-3. Öğretim üyesi neyi özellikle vurguluyor? → ______
-4. Hangi sinyal kelimeleri dersin yapısını gösteriyor? → ______
-
-**Cevap:**
-1) Gentrifikasyon (soylulaştırma).
-2) Bir semtin değer kazanması ve bunun sonucunda yoksul sakinlerin yerinden edilmesi.
-3) Sürecin yavaş ilerlediğini ve çoğu zaman kiralar çok artınca fark edildiğini.
-4) *Zunächst*, *vor allem ... hervorheben*, *Im weiteren Verlauf*, *Zusammenfassend*.
+```c1-activity
+{
+  "id": "c1-5-1-listening",
+  "kind": "choice",
+  "title": "5.1 · Dinle: eğitim girişi",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Eğitimin ikinci bölümünde ne yapılacak?",
+  "options": [
+    "Die Teilnehmenden üben schwierige Gespräche in Rollenspielen.",
+    "Es werden die rechtlichen Grundlagen des Beschwerdemanagements erklärt.",
+    "Die Teilnehmenden schreiben Antworten auf Online-Bewertungen."
+  ],
+  "correct": 0,
+  "explanation": "Yapı: *Zunächst* (tanım) → *Danach* (üç adımlı model) → *Im zweiten Teil* (rol oyunları) → *Zum Schluss* (soru). Hukuki temeller ve çevrim içi yorumlar anılmıyor.",
+  "listen": true,
+  "stimulusDe": "Herzlich willkommen zu unserer kurzen Schulung zum Thema Beschwerden an der Rezeption. Zunächst klären wir, was eine Beschwerde von einer einfachen Frage unterscheidet. Danach stelle ich Ihnen ein Modell in drei Schritten vor: zuhören, das Problem in eigenen Worten wiederholen und einen konkreten nächsten Schritt anbieten. Besonders hervorheben möchte ich den zweiten Schritt, denn er wird in der Praxis am häufigsten übersprungen. Im zweiten Teil der Schulung üben Sie das Modell in kurzen Rollenspielen. Zum Schluss bleibt Zeit für Ihre Fragen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Sinyal kelimeyi işleviyle eşleştir: *zunächst · außerdem · jedoch · zusammenfassend* → giriş / ekleme / karşıtlık / özet
@@ -1572,13 +2111,63 @@ Dinlerken her kelimeyi değil, sinyal kelimelerini yakala: *erstens, außerdem, 
 7) *Gentrifizierung bedeutet die Aufwertung eines Viertels, die zur Verdrängung ärmerer Bewohner führt.*
 8) *Zusammenfassend hat Gentrifizierung Gewinner und Verlierer, kann aber politisch gesteuert werden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Dersi bir kez dinle, sadece 5 madde not al, sonra 60 saniyede notlarından anlat. *Zunächst ...*, *Hervorgehoben wurde ...*, *Zusammenfassend ...* kullan.
+```c1-activity
+{
+  "id": "c1-5-1-writing",
+  "kind": "output",
+  "title": "5.1 · Notlardan özet",
+  "prompt": "Eğitim girişini (Dinle: eğitim girişi) bir kez daha dinle, en fazla beş Almanca madde not al ve notlarından 60–90 Almanca kelimelik bir özet yaz. *Zunächst …*, *Hervorgehoben wurde …*, *Abschließend …* kullan. Duymadığın ayrıntı ekleme.",
+  "modelDe": "Die Schulung behandelt Beschwerden an der Rezeption. Zunächst wird geklärt, wie sich eine Beschwerde von einer einfachen Frage unterscheidet. Danach wird ein Modell in drei Schritten vorgestellt: zuhören, das Problem mit eigenen Worten wiederholen und einen konkreten nächsten Schritt anbieten. Hervorgehoben wurde der zweite Schritt, weil er in der Praxis oft übersprungen wird. Im zweiten Teil üben die Teilnehmenden das Modell in Rollenspielen. Abschließend gibt es Zeit für Fragen.",
+  "rubric": [
+    "Yalnızca not aldığım maddelerden yazdım.",
+    "Yapıyı sinyal kelimelerle sırayla verdim.",
+    "Vurgulanan noktayı doğru aktardım.",
+    "Duymadığım ayrıntı eklemedim."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-5-1-speaking",
+  "kind": "output",
+  "title": "5.1 · Konuş: notlarından anlat",
+  "prompt": "Gentrifikasyon dersini bir kez daha dinle, yalnızca beş madde not al ve notlarına bakarak 120 saniye veya 60–90 Almanca kelimeyle anlat. *Zunächst …*, *Hervorgehoben wurde …*, *Zusammenfassend …* kullan. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "In der Vorlesung ging es um Gentrifizierung. Zunächst wurde der Begriff geklärt: Ein Stadtviertel wird aufgewertet, und ärmere Bewohnerinnen und Bewohner werden dadurch verdrängt. Hervorgehoben wurde, dass dieser Prozess meist schleichend verläuft und oft erst auffällt, wenn die Mieten schon stark gestiegen sind. Danach wurden zwei Beispiele angekündigt, ein früheres Arbeiterviertel und ein neues Stadtentwicklungsgebiet. Zusammenfassend hieß es, dass es Gewinner und Verlierer gibt und die Stadtpolitik den Prozess steuern kann.",
+  "rubric": [
+    "Notlarımdan, ezberlemeden konuştum.",
+    "Tanım, vurgu ve sonuç sırası doğru.",
+    "Sinyal kelimeleri yerinde kullandım.",
+    "Derste olmayan bir şey eklemedim."
+  ],
+  "minWords": 60,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [öncelikle] → *zunächst* · [ilerleyen kısımda] → *im weiteren Verlauf* · [vurgulamak] → *hervorheben*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya üniversitelerinde ders anlatımı (*Vorlesung*, VO) çoğu zaman kayıt altına alınır ve ders platformuna yüklenir; ayrıntılar üniversiteye göre değişir. Hocalar dinleyiciye sık sık *Sie* ile hitap eder; ders dili Standart Almanca'dır ama örnekler ve espriler Avusturya ağzıyla gelebilir.
 
-🎯 **MİNİ GÖREV:** Almanca bir podcast ya da ders kaydından 3 dakika dinle. Konu → 3 ana nokta → örnek → sonuç şablonuyla not al ve 60 kelimelik özet yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-5-1-transfer",
+  "kind": "output",
+  "title": "5.1 · Kaçırılan sunumu aktar",
+  "prompt": "Bir meslektaşın (du) bir eğitim sunumunu kaçırdı. Senin notların: *Thema: Allergene im Frühstücksbuffet · 14 Hauptallergene kennzeichnen · Schilder am Buffet · bei Fragen Küche anrufen, nicht raten · Schulung im Mai*. Bu notlardan 80–110 Almanca kelimelik bir mesaj yaz. Notta olmayan bilgi ekleme; emin olmadığın şeyi soru olarak bırak.",
+  "modelDe": "Hallo Selin, du hast die Präsentation am Montag verpasst, deshalb kurz das Wichtigste. Thema waren die Allergene beim Frühstücksbuffet. Zunächst ging es darum, dass die 14 Hauptallergene gekennzeichnet werden müssen. Dafür bekommt das Buffet neue Schilder. Besonders betont wurde, dass wir bei Fragen von Gästen nicht raten, sondern immer in der Küche nachfragen. Abschließend wurde eine Schulung im Mai angekündigt. Den genauen Termin habe ich mir leider nicht notiert; frag am besten noch einmal bei der Leitung nach. Liebe Grüße",
+  "rubric": [
+    "Yalnızca notlardaki bilgiyi kullandım.",
+    "En önemli kuralı vurguladım.",
+    "Eksik bilgiyi uydurmak yerine açıkça belirttim.",
+    "Arkadaşça ama net bir mesaj yazdım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 5.2 — Tartışma ve Görüş Ayrılığı Dinleme
@@ -1606,26 +2195,42 @@ C1 dinlemede konuşmacı bazen doğrudan karşı çıkmaz: *Das mag stimmen, all
 > – Sie hat ihre frühere Aussage relativiert: Nicht „sofort“, sondern „schrittweise“. = Önceki ifadesini yumuşattı: “hemen” değil, “adım adım”.
 
 📖 **OKUMA METNİ**
-*Dinleme ipucu: Önce ekrana bakmadan her satırın 🔊 düğmesine bas ve dinle; soruları cevapladıktan sonra metni oku.*
+Önce ekran metnini açmadan dinle. Her konuşmacının pozisyonunu ve kısmen kabul ettiği noktayı ayrı not al: *Das mag stimmen*, *Ich räume ein*, *Da widerspreche ich nicht grundsätzlich*.
+```c1-activity
+{
+  "id": "c1-5-2-reading",
+  "kind": "choice",
+  "title": "5.2 · Dinle: iki pozisyon",
+  "prompt": "Hangi ifade Novak'ın tutumunu doğru veriyor?",
+  "stimulusDe": "Moderator: Frau Berger, brauchen wir ein Tempolimit von 100 auf der Autobahn? Berger: Ganz klar ja. Weniger Tempo heißt weniger Emissionen und weniger Unfälle. Moderator: Herr Novak, Sie sind skeptisch? Novak: Das mag für die Emissionen stimmen, allerdings ist der Effekt kleiner, als oft behauptet wird. Berger: Ich räume ein, dass ein Tempolimit allein nicht reicht. Es wäre aber ein schneller erster Schritt. Novak: Da widerspreche ich nicht grundsätzlich – nur sollte man zuerst den öffentlichen Verkehr ausbauen.",
+  "options": [
+    "Er lehnt ein Tempolimit grundsätzlich ab, weil es keine Emissionen spart.",
+    "Er hält den Effekt für kleiner als behauptet und würde zuerst den öffentlichen Verkehr ausbauen.",
+    "Er unterstützt ein Tempolimit von 100 ohne Einschränkungen."
+  ],
+  "correct": 1,
+  "explanation": "*Das mag … stimmen, allerdings …* kısmi kabul; *Da widerspreche ich nicht grundsätzlich – nur …* önceliğe itiraz. Novak ilkesel olarak karşı değil.",
+  "listen": true
+}
+```
 
-> *Moderator: Frau Berger, brauchen wir ein Tempolimit von 100 auf der Autobahn?*
-> *Berger: Ganz klar ja. Weniger Tempo heißt weniger Emissionen und weniger Unfälle.*
-> *Moderator: Herr Novak, Sie sind skeptisch?*
-> *Novak: Das mag für die Emissionen stimmen, allerdings ist der Effekt kleiner, als oft behauptet wird.*
-> *Berger: Ich räume ein, dass ein Tempolimit allein nicht reicht. Es wäre aber ein schneller erster Schritt.*
-> *Novak: Da widerspreche ich nicht grundsätzlich – nur sollte man zuerst den öffentlichen Verkehr ausbauen.*
-
-**Sorular:**
-1. Berger'in pozisyonu nedir? → ______
-2. Novak hangi noktada kısmen katılıyor? → ______
-3. Berger neyi kabul ediyor (*einräumen*)? → ______
-4. Novak'ın son cümlesi tam itiraz mı? → ______
-
-**Cevap:**
-1) Otoyolda 100 km/s hız sınırını destekliyor.
-2) Emisyonların azalacağını kabul ediyor (*Das mag ... stimmen*), ama etkinin abartıldığını söylüyor.
-3) Hız sınırının tek başına yetmeyeceğini.
-4) Hayır — ilkesel olarak itiraz etmiyor, sadece öncelik sırası konusunda farklı düşünüyor.
+```c1-activity
+{
+  "id": "c1-5-2-listening",
+  "kind": "choice",
+  "title": "5.2 · Dinle: ekip tartışması",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Hangi konuda iki konuşmacı sonunda aynı fikirde?",
+  "options": [
+    "Dass die Rezeption nachts ganz geschlossen werden sollte.",
+    "Dass eine telefonische Rufbereitschaft für Notfälle nötig ist.",
+    "Dass Gäste nachts nicht mehr anreisen dürfen."
+  ],
+  "correct": 1,
+  "explanation": "Lena gece resepsiyonunu kapatmak istiyor, Daniel itiraz ediyor; Lena *Da gebe ich dir recht* ile acil durum için telefonla ulaşılabilirliği kabul ediyor. A yalnız Lena'nın başlangıç pozisyonu.",
+  "listen": true,
+  "stimulusDe": "Lena: Ich finde, wir sollten die Rezeption zwischen Mitternacht und sechs Uhr schließen. In dieser Zeit kommen kaum Gäste an.\nDaniel: Das mag für die meisten Nächte stimmen, allerdings haben wir immer wieder späte Anreisen nach Flugverspätungen.\nLena: Dafür könnten wir einen Schlüsselsafe mit Code einrichten.\nDaniel: Ich räume ein, dass das für die Anreise funktioniert. Aber was passiert, wenn nachts jemand krank wird oder ein Feueralarm losgeht?\nLena: Da gebe ich dir recht. Für Notfälle müsste auf jeden Fall jemand telefonisch erreichbar sein.\nDaniel: Dann sind wir uns zumindest in diesem Punkt einig."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Tam katılım mı, kısmi katılım mı, itiraz mı? *Das mag stimmen, allerdings ...*
@@ -1647,13 +2252,63 @@ C1 dinlemede konuşmacı bazen doğrudan karşı çıkmaz: *Das mag stimmen, all
 7) Berger: für · Novak: teilweise (Emissionen ja, Priorität öffentlicher Verkehr).
 8) *Ich stimme ihm teilweise zu, widerspreche aber seinen Schlussfolgerungen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Tartışmayı dinle ve 90 saniyede iki konuşmacının pozisyonunu aktar: *Frau Berger ist der Meinung, dass ...*, *Herr Novak räumt ein, dass ..., widerspricht aber ...*
+```c1-activity
+{
+  "id": "c1-5-2-writing",
+  "kind": "output",
+  "title": "5.2 · İki pozisyonu yazılı aktar",
+  "prompt": "Ekip tartışmasını (Lena ve Daniel) 70–100 Almanca kelimeyle yöneticin için özetle. Her pozisyonu, en güçlü argümanı ve ortak noktayı ver: *Lena ist der Meinung, dass …*, *Daniel räumt ein, dass …, widerspricht aber …*, *Einig sind sich beide darin, dass …* Kendi görüşünü ekleme.",
+  "modelDe": "Lena ist der Meinung, dass die Rezeption zwischen Mitternacht und sechs Uhr geschlossen werden sollte, weil in dieser Zeit kaum Gäste ankommen. Für späte Anreisen schlägt sie einen Schlüsselsafe mit Code vor. Daniel weist darauf hin, dass es nach Flugverspätungen immer wieder späte Anreisen gibt. Er räumt ein, dass der Schlüsselsafe dafür eine Lösung sein könnte, widerspricht aber mit Blick auf Notfälle wie Krankheit oder Feueralarm. Einig sind sich beide darin, dass nachts zumindest jemand telefonisch erreichbar sein muss.",
+  "rubric": [
+    "Her pozisyonu doğru kişiye bağladım.",
+    "Kısmi kabulü (*einräumen*) doğru aktardım.",
+    "Ortak noktayı açıkça yazdım.",
+    "Kendi görüşümü eklemedim."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-5-2-speaking",
+  "kind": "output",
+  "title": "5.2 · Konuş: tartışmayı aktar",
+  "prompt": "Tempolimit tartışmasını bir kez daha dinle ve 120 saniye veya 60–90 Almanca kelimeyle iki konuşmacının pozisyonunu aktar: *Frau Berger ist der Meinung, dass …*, *Herr Novak räumt ein, dass …, widerspricht aber …* Sonunda tek cümleyle hangi noktada yaklaştıklarını söyle. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Frau Berger ist der Meinung, dass ein Tempolimit von 100 auf der Autobahn nötig ist, weil es Emissionen und Unfälle verringert. Sie räumt allerdings ein, dass ein Tempolimit allein nicht ausreicht, sieht darin aber einen schnellen ersten Schritt. Herr Novak räumt ein, dass weniger Tempo die Emissionen senken kann, hält den Effekt aber für kleiner als behauptet. Er widerspricht nicht grundsätzlich, möchte aber zuerst den öffentlichen Verkehr ausbauen. Angenähert haben sich beide darin, dass mehrere Maßnahmen nötig sind.",
+  "rubric": [
+    "İki pozisyonu karıştırmadan aktardım.",
+    "Kısmi kabulleri doğru fiillerle verdim.",
+    "Yakınlaşma noktasını doğru buldum.",
+    "Tartışmada olmayan argüman eklemedim."
+  ],
+  "minWords": 60,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [katılmak] → *zustimmen* · [itiraz etmek] → *widersprechen* · [kabul etmek] → *einräumen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da otoyolda genel hız sınırı 130 km/s'dir; 100 km/s önerisi zaman zaman kamuoyunda tartışılır. Radyo tartışmalarında (*Diskussionssendung*) konuşmacılar çoğunlukla nazik ve dolaylı itiraz eder; *Das mag sein, aber ...* kalıbını yakalamak, tutumu doğru anlamanın anahtarıdır.
 
-🎯 **MİNİ GÖREV:** Almanca bir tartışma programından 5 dakika dinle. Her konuşmacı için bir satır yaz: pozisyon + en güçlü argüman + kısmi kabul (varsa).
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-5-2-transfer",
+  "kind": "output",
+  "title": "5.2 · Toplantı tutanağı",
+  "prompt": "Bir veli toplantısında iki görüş vardı: biri okul gezisinin ücretini düşürmek için gezi süresini kısaltmak istiyor, diğeri bunun yerine dayanışma fonu öneriyor; sonunda karar bir sonraki toplantıya kaldı. 80–110 Almanca kelimelik nesnel bir tutanak (Protokoll) yaz: pozisyonlar, argümanlar, kısmi kabul ve açık kalan nokta. Kimsenin adını uydurma; *eine Mutter / ein Vater* gibi ifadeler kullan.",
+  "modelDe": "Protokoll des Elternabends, Tagesordnungspunkt Schulausflug\n\nEine Mutter schlug vor, den Ausflug von drei auf zwei Tage zu verkürzen, damit die Kosten für alle Familien sinken. Ein Vater räumte ein, dass die Kosten für manche Familien eine Belastung sind, widersprach aber dem Vorschlag, weil das Programm dann stark gekürzt werden müsste. Er regte stattdessen einen Solidaritätsfonds an, in den Familien freiwillig einzahlen können. Mehrere Anwesende unterstützten beide Ideen teilweise. Eine Entscheidung wurde nicht getroffen; der Punkt wird beim nächsten Elternabend erneut besprochen.",
+  "rubric": [
+    "Pozisyonları nesnel ve kişisel yorumsuz aktardım.",
+    "Kısmi kabulü doğru gösterdim.",
+    "Açık kalan noktayı belirttim.",
+    "İsim veya karar uydurmadım."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 5.3 — Not Alma ve Cevap Üretme
@@ -1681,25 +2336,42 @@ Not alma şablonu: Konu → 3 ana nokta → örnek → sonuç. Sınavda cevap ya
 > – Dann formulierst du ganze Sätze: Die Sprecherin betont, dass ... Ein Beispiel hierfür ist ... = Sonra tam cümle kurarsın: Konuşmacı şunu vurguluyor ... Buna bir örnek ...
 
 📖 **OKUMA METNİ**
-*Dinleme ipucu: Önce ekrana bakmadan her satırın 🔊 düğmesine bas ve dinle; soruları cevapladıktan sonra metni oku.*
+Önce ekran metnini açmadan dinle ve yalnızca Almanca kısa maddeler not al. Sonra notlarına bakarak cevapla.
+```c1-activity
+{
+  "id": "c1-5-3-reading",
+  "kind": "choice",
+  "title": "5.3 · Dinle: ana mesaj",
+  "prompt": "Konuşmacının ana mesajı ve sonucu hangisi?",
+  "stimulusDe": "Viele denken, Ehrenamt sei vor allem etwas für Pensionistinnen und Pensionisten. Tatsächlich engagieren sich in Österreich Menschen jeden Alters freiwillig – bei der Feuerwehr, im Rettungsdienst oder in Sportvereinen. Die Kernaussage meines Beitrags lautet: Ehrenamt ist kein Hobby am Rand, sondern eine tragende Säule der Gesellschaft. Ein Beispiel hierfür sind die freiwilligen Feuerwehren, die in vielen Gemeinden den Brandschutz sichern. Daraus folgt, dass der Staat Freiwillige besser unterstützen sollte – etwa durch Weiterbildung und Versicherungsschutz.",
+  "options": [
+    "Ehrenamt ist vor allem ein Hobby für Pensionistinnen und Pensionisten.",
+    "Ehrenamt ist eine tragende Säule der Gesellschaft; der Staat sollte Freiwillige besser unterstützen.",
+    "Freiwillige Feuerwehren sollten durch Berufsfeuerwehren ersetzt werden."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı yaygın düşünceyi (*Viele denken …*) düzeltiyor; *Die Kernaussage … lautet* ana mesajı, *Daraus folgt* sonucu veriyor. Örnek (gönüllü itfaiye) sonucu destekliyor, değiştirilmesini önermiyor.",
+  "listen": true
+}
+```
 
-> *Viele denken, Ehrenamt sei vor allem etwas für Pensionistinnen und Pensionisten.*
-> *Tatsächlich engagieren sich in Österreich Menschen jeden Alters freiwillig – bei der Feuerwehr, im Rettungsdienst oder in Sportvereinen.*
-> *Die Kernaussage meines Beitrags lautet: Ehrenamt ist kein Hobby am Rand, sondern eine tragende Säule der Gesellschaft.*
-> *Ein Beispiel hierfür sind die freiwilligen Feuerwehren, die in vielen Gemeinden den Brandschutz sichern.*
-> *Daraus folgt, dass der Staat Freiwillige besser unterstützen sollte – etwa durch Weiterbildung und Versicherungsschutz.*
-
-**Sorular:**
-1. Konuşmacı hangi yaygın düşünceyi düzeltiyor? → ______
-2. Ana mesaj (Kernaussage) nedir? → ______
-3. Verilen örnek nedir? → ______
-4. Konuşmacı hangi sonucu çıkarıyor? → ______
-
-**Cevap:**
-1) Gönüllülüğün sadece emekliler için olduğu düşüncesini.
-2) Gönüllülük toplumun taşıyıcı bir direği.
-3) Birçok belediyede yangından korunmayı sağlayan gönüllü itfaiyeler.
-4) Devlet gönüllüleri eğitim ve sigorta ile daha iyi desteklemeli.
+```c1-activity
+{
+  "id": "c1-5-3-listening",
+  "kind": "choice",
+  "title": "5.3 · Dinle: telefon mesajı",
+  "prompt": "Metni önce ekran metnini açmadan dinle ve not al. Arayan kişi ne istiyor?",
+  "options": [
+    "Er möchte seine Buchung stornieren, weil der Termin abgesagt wurde.",
+    "Er möchte für seine Gruppe ein späteres Abendessen und einen Raum für eine Besprechung am Donnerstag.",
+    "Er fragt, ob Haustiere im Hotel erlaubt sind."
+  ],
+  "correct": 1,
+  "explanation": "Mesajda iki istek var: akşam yemeğinin 20 Uhr'a kaydırılması ve perşembe sabahı toplantı odası. İptal veya evcil hayvan anılmıyor.",
+  "listen": true,
+  "stimulusDe": "Grüß Gott, hier spricht Thomas Huber von der Firma Alpentech. Wir haben für nächste Woche zwölf Zimmer bei Ihnen gebucht. Ich hätte zwei Anliegen. Erstens kommen wir am Mittwoch später an als geplant, deshalb würden wir das gemeinsame Abendessen gern von 18 auf 20 Uhr verschieben. Zweitens bräuchten wir am Donnerstagvormittag einen Raum für etwa zwölf Personen mit Beamer. Wenn das möglich ist, schicken Sie mir bitte ein Angebot per E-Mail. Meine Nummer ist null-sechs-sechs-vier, eins-zwei-drei, vier-fünf-sechs-sieben. Vielen Dank und auf Wiederhören."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Not şablonunu doldur: Konu → 3 ana nokta → örnek → sonuç.
@@ -1721,51 +2393,133 @@ Not alma şablonu: Konu → 3 ana nokta → örnek → sonuç. Sınavda cevap ya
 7) *Der Staat sollte Freiwillige unterstützen, weil viele wichtige Aufgaben wie der Brandschutz von ihnen getragen werden. Deshalb sollten sie Weiterbildung und Versicherungsschutz erhalten.* (Yazılı cevapta tek başına *Weil …* cümlesi C1 için fazla konuşma dilidir.)
 8) b) — kısa, anahtar kelimeli, oklu; a) cümle yazmak zaman kaybettirir.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Metni dinle, sadece Almanca madde not al, sonra notlarına bakarak 60 saniyede cevap ver: “Was ist die Kernaussage und welches Beispiel nennt die Sprecherin?”
+```c1-activity
+{
+  "id": "c1-5-3-writing",
+  "kind": "output",
+  "title": "5.3 · Notlardan resmî cevap",
+  "prompt": "Telefon mesajını not alarak dinle ve Bay Huber'e (Sie) 80–110 Almanca kelimelik bir e-posta yaz: iki isteği tekrar et, birini onayla (akşam yemeği 20 Uhr mümkün), diğeri için bir soru sor (oda için kesin saat). Fiyat veya oda adı uydurma.",
+  "modelDe": "Sehr geehrter Herr Huber,\n\nvielen Dank für Ihre Nachricht. Gern bestätige ich Ihnen, dass wir das gemeinsame Abendessen am Mittwoch auf 20 Uhr verschieben können. Für Donnerstagvormittag haben wir grundsätzlich einen Raum für zwölf Personen mit Beamer verfügbar. Damit ich Ihnen ein passendes Angebot schicken kann, teilen Sie mir bitte noch mit, von wann bis wann Sie den Raum benötigen und ob Sie Getränke oder einen Imbiss wünschen. Sobald ich Ihre Angaben habe, sende ich Ihnen das Angebot per E-Mail.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "İki isteği doğru anladım ve tekrarladım.",
+    "Onayı ve açık soruyu ayırdım.",
+    "Fiyat veya ayrıntı uydurmadım.",
+    "Resmî Sie üslubu ve kapanış doğru."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-5-3-speaking",
+  "kind": "output",
+  "title": "5.3 · Konuş: notlarından cevap",
+  "prompt": "Gönüllülük metnini dinle, yalnızca Almanca madde not al ve notlarına bakarak 120 saniye veya 60–90 Almanca kelimeyle cevap ver: “Was ist die Kernaussage, welches Beispiel wird genannt, und was folgt daraus?” Sonunda kendi görüşünü bir cümleyle ayrı ekle. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Die Sprecherin korrigiert zunächst die verbreitete Meinung, Ehrenamt sei vor allem etwas für Pensionistinnen und Pensionisten. Die Kernaussage lautet, dass Ehrenamt eine tragende Säule der Gesellschaft ist. Als Beispiel nennt sie die freiwilligen Feuerwehren, die in vielen Gemeinden den Brandschutz sichern. Daraus folgt für sie, dass der Staat Freiwillige besser unterstützen sollte, etwa durch Weiterbildung und Versicherungsschutz. Ich persönlich halte vor allem die Weiterbildung für wichtig.",
+  "rubric": [
+    "Kernaussage, örnek ve sonucu ayrı verdim.",
+    "Notlarımdan konuştum.",
+    "Kendi görüşümü konuşmacınınkinden ayırdım.",
+    "Metinde olmayan bilgi eklemedim."
+  ],
+  "minWords": 60,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [madde notlar] → *Stichpunkte* · [ana mesaj] → *Kernaussage* · [buradan çıkar] → *daraus folgt*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da emekliye *Pensionist/Pensionistin* denir (Almanya'da daha çok *Rentner/Rentnerin*). Gönüllü itfaiye (*Freiwillige Feuerwehr*) birçok küçük yerleşimde toplum hayatının merkezindedir; dinleme metinlerinde sık geçer.
 
-🎯 **MİNİ GÖREV:** Bir Almanca radyo haberini dinle, 6 Almanca madde not al ve notlarından 80 kelimelik bir özet yaz. Kişi zamirlerinin konuşmacıyla uyumunu kontrol et.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-5-3-transfer",
+  "kind": "output",
+  "title": "5.3 · Sesli mesaj bırak",
+  "prompt": "Bir iş görüşmesi için insan kaynaklarından gelen sesli mesajı kaçırdın; kendi notların: *Termin Di 10 Uhr → geht nicht (Frühschicht) · Alternative? · Unterlagen: Zeugnisse mitbringen*. Geri arayıp karşılaşamadığın için 60–90 Almanca kelimelik bir sesli mesaj (Sie) bırak: kim olduğunu söyle, sorunu açıkla, alternatif öner, belgeleri getireceğini onayla, numaranı ver (uydurma bir örnek numara kullan).",
+  "modelDe": "Guten Tag, hier spricht Ayşe Demir. Ich rufe wegen des Vorstellungsgesprächs am Dienstag um zehn Uhr zurück. Vielen Dank für die Einladung, ich freue mich sehr darüber. Leider habe ich an diesem Vormittag Frühschicht und kann den Termin deshalb nicht wahrnehmen. Wäre ein Termin am Nachmittag oder am Mittwochvormittag möglich? Die Zeugnisse bringe ich selbstverständlich mit. Sie erreichen mich unter null-sechs-sechs-null, eins-eins-zwei, drei-drei-vier. Vielen Dank und auf Wiederhören.",
+  "rubric": [
+    "Kim olduğumu ve neden aradığımı başta söyledim.",
+    "Sorunu ve alternatifi net verdim.",
+    "Notlardaki her maddeye değindim.",
+    "Telefonda anlaşılır kısa cümleler kullandım."
+  ],
+  "minWords": 60
+}
+```
 
 ---
-## 📝 MODÜL 5 TESTİ (100 puan)
-*Önce her satırı 🔊 ile dinle, sonra soruları cevapla.*
+## 📝 MODÜL 5 TESTİ (aktif performans kontrolü)
 
-> *Moderatorin: Herr Leitner, Sie forschen zu Homeoffice. Wie fällt Ihre Bilanz aus?*
-> *Leitner: Zunächst einmal überwiegend positiv. Die Beschäftigten sparen Wegzeit und arbeiten oft konzentrierter.*
-> *Moderatorin: Kritiker sagen, die Teams wachsen auseinander.*
-> *Leitner: Das mag stimmen, allerdings vor allem dort, wo es keine festen Bürotage gibt.*
-> *Leitner: Zusammenfassend würde ich sagen: Homeoffice funktioniert, wenn klare Regeln vereinbart werden.*
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
 
-1. (10) Konuşmanın konusu nedir?
-2. (10) Leitner'in genel değerlendirmesi nedir?
-3. (10) İki olumlu etki yaz.
-4. (10) *Das mag stimmen, allerdings ...* — Leitner eleştiriye katılıyor mu? Açıkla.
-5. (10) Hangi sinyal kelimeleri yapıyı gösteriyor? İki tane yaz.
-6. (15) Konuşmayı 5 Almanca madde not hâline getir.
-7. (15) Notlarından 50–60 kelimelik bir Almanca özet yaz (*Der Experte betont, dass ...*).
-8. (10) *einräumen* veya *relativieren* ile Leitner'in tutumunu anlatan bir cümle kur.
-9. (10) Avusturya'da emekliye ne denir, Almanya'da hangi kelime daha yaygındır?
+```c1-activity
+{
+  "id": "c1-5-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 5 · Dinle: röportaj",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Leitner'in eleştiriye cevabı hangisi?",
+  "options": [
+    "Er weist die Kritik zurück, weil Teams im Homeoffice nie auseinanderwachsen.",
+    "Er räumt ein, dass Teams auseinanderwachsen können, vor allem ohne feste Bürotage, und relativiert die Kritik damit.",
+    "Er stimmt der Kritik vollständig zu und rät von Homeoffice ab."
+  ],
+  "correct": 1,
+  "explanation": "*Das mag stimmen, allerdings vor allem dort, wo …* kısmi kabul + sınırlama. Sonuç: *Homeoffice funktioniert, wenn klare Regeln vereinbart werden.*",
+  "listen": true,
+  "stimulusDe": "Moderatorin: Herr Leitner, Sie forschen zu Homeoffice. Wie fällt Ihre Bilanz aus?\nLeitner: Zunächst einmal überwiegend positiv. Die Beschäftigten sparen Wegzeit und arbeiten oft konzentrierter.\nModeratorin: Kritiker sagen, die Teams wachsen auseinander.\nLeitner: Das mag stimmen, allerdings vor allem dort, wo es keine festen Bürotage gibt.\nLeitner: Zusammenfassend würde ich sagen: Homeoffice funktioniert, wenn klare Regeln vereinbart werden."
+}
+```
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) Evden çalışma (Homeoffice) araştırmasının sonuçları.
-2) Çoğunlukla olumlu.
-3) Yol süresinden tasarruf, daha yoğunlaşarak çalışma.
-4) Kısmen: eleştiriyi kabul ediyor ama sadece sabit ofis günü olmayan yerler için geçerli olduğunu söylüyor.
-5) *Zunächst*, *allerdings*, *Zusammenfassend*.
-6) Örnek: *Homeoffice-Bilanz: positiv · Wegzeit ↓ · Konzentration ↑ · Kritik: Teams entfremden → v. a. ohne Bürotage · Fazit: klare Regeln*
-7) Kontrol: konu + değerlendirme + iki etki + kısmi itiraz + sonuç; zamirler doğru.
-8) Örnek: *Leitner räumt ein, dass Teams auseinanderwachsen können, relativiert die Kritik aber.*
-9) *Pensionist/Pensionistin* — Almanya'da *Rentner/Rentnerin*.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+```c1-activity
+{
+  "id": "c1-5-test-writing",
+  "kind": "output",
+  "title": "Kapitel 5 · Notlar ve özet",
+  "prompt": "Leitner röportajını dinle; önce en fazla beş Almanca madde not al, sonra notlarından 70–100 Almanca kelimelik bir özet yaz (*Der Experte betont, dass …*, *Er räumt ein, dass …*). Notlarını ve özetini birlikte gir. Röportajda olmayan bilgi ekleme.",
+  "modelDe": "Notizen: Homeoffice-Bilanz überwiegend positiv · Wegzeit gespart · konzentrierter · Kritik: Teams wachsen auseinander → v. a. ohne Bürotage · Fazit: klare Regeln\n\nIm Interview zieht der Forscher Leitner eine überwiegend positive Bilanz zum Homeoffice. Der Experte betont, dass Beschäftigte Wegzeit sparen und oft konzentrierter arbeiten. Auf die Kritik, Teams würden auseinanderwachsen, reagiert er differenziert. Er räumt ein, dass dieses Risiko besteht, sieht es aber vor allem dort, wo es keine festen Bürotage gibt. Abschließend fasst er zusammen, dass Homeoffice funktioniert, wenn klare Regeln vereinbart werden.",
+  "rubric": [
+    "Notlarım kısa ve Almanca.",
+    "Özet notlarımdan çıkıyor.",
+    "Kısmi kabulü doğru aktardım.",
+    "Röportajda olmayan bilgi eklemedim."
+  ],
+  "minWords": 70
+}
+```
+
+```c1-activity
+{
+  "id": "c1-5-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 5 · Dinlediğine cevap ver",
+  "prompt": "Leitner röportajını dinledikten sonra bir meslektaşın (du) soruyor: *Und, was sagt der Experte? Sollten wir mehr Homeoffice machen?* 120 saniye veya 80–110 Almanca kelimeyle önce röportajı özetle, sonra kendi görüşünü ayrı ver ve bir soruyla bitir. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Der Experte, Herr Leitner, sieht Homeoffice überwiegend positiv. Er sagt, dass Beschäftigte Wegzeit sparen und oft konzentrierter arbeiten. Die Kritik, dass Teams auseinanderwachsen, nimmt er ernst, meint aber, dass das vor allem passiert, wenn es keine festen Bürotage gibt. Sein Fazit ist, dass Homeoffice mit klaren Regeln funktioniert. Für uns an der Rezeption ist das natürlich nur begrenzt möglich. Ich könnte mir aber vorstellen, dass Aufgaben wie Abrechnungen oder Reservierungsanfragen teilweise von zu Hause erledigt werden. Was meinst du, welche Aufgaben würden sich bei uns dafür eignen?",
+  "rubric": [
+    "Önce yalnızca röportajı aktardım.",
+    "Kendi görüşümü açıkça ayırdım.",
+    "Görüşümü kendi iş bağlamına uyarladım.",
+    "Somut bir soruyla bitirdim."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 ---
 
 # 🎓 MODÜL 6 — C1 Yazma: Erörterung, Stellungnahme, Leserbrief (Schreiben auf C1)
 
 **Modül hedefi:** Sınav ve üniversite düzeyinde yapılandırılmış, tutarlı ve ikna edici metinler yazmak.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Giriş, pozisyon, gerekçe, karşı görüş ve sonuçtan oluşan bir Stellungnahme yazmak; bir konuyu iki yönlü tartıp ayrımlı bir sonuca bağlamak; duygusal bir şikâyeti nesnel, somut ve net talepli resmî bir mektuba dönüştürmek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -1794,27 +2548,42 @@ Stellungnahme yapısı: 1) Konuyu tanıt, 2) pozisyonunu belirt, 3) iki gerekçe
 > – Genau, dann zwei Gründe, ein Gegenargument und abschließend dein Fazit – jeweils ein eigener Absatz. = Aynen, sonra iki gerekçe, bir karşı argüman ve sonunda vardığın sonuç; her biri ayrı paragraf.
 
 📖 **OKUMA METNİ**
-*Örnek metin (Mustertext) — paragraf işlevlerine dikkat et:*
+Örnek metnin paragraflarını işlevlerine göre işaretle: giriş, pozisyon ve gerekçeler, karşı argüman, sonuç.
+```c1-activity
+{
+  "id": "c1-6-1-reading",
+  "kind": "choice",
+  "title": "6.1 · Paragraf işlevleri",
+  "prompt": "Bu Stellungnahme'nin yapısı için hangi ifade doğru?",
+  "stimulusDe": "(Einleitung) Immer mehr Unternehmen in Österreich beschäftigen Mitarbeitende, deren Erstsprache nicht Deutsch ist. Einleitend lässt sich daher fragen, ob Arbeitgeber Sprachkurse während der Arbeitszeit anbieten sollten.\n\n(Position + Gründe) Meines Erachtens sprechen gute Gründe dafür. Dafür spricht vor allem, dass bessere Sprachkenntnisse Missverständnisse im Arbeitsalltag verringern. Darüber hinaus fühlen sich Beschäftigte stärker eingebunden, was ihre Motivation erhöht.\n\n(Gegenargument) Zwar entstehen dem Unternehmen zunächst Kosten, jedoch dürften sich diese langfristig durch weniger Fehler auszahlen.\n\n(Schluss) Abschließend möchte ich betonen, dass Sprachkurse am Arbeitsplatz eine Investition in Zusammenarbeit und Qualität sind.",
+  "options": [
+    "Die Position wird erst im Schluss genannt, damit die Leserin selbst urteilen kann.",
+    "Die Position steht im zweiten Absatz; das Gegenargument wird mit „Zwar … jedoch“ begrenzt, und der Schluss bringt kein neues Argument.",
+    "Der Text nennt drei Gegenargumente und widerlegt jedes einzeln."
+  ],
+  "correct": 1,
+  "explanation": "*Meines Erachtens sprechen gute Gründe dafür* ikinci paragrafta; tek karşı argüman (maliyet) *Zwar … jedoch* ile sınırlanıyor; sonuç yalnızca pozisyonu toparlıyor.",
+  "listen": false
+}
+```
 
-> *(Einleitung) Immer mehr Unternehmen in Österreich beschäftigen Mitarbeitende, deren Erstsprache nicht Deutsch ist. Einleitend lässt sich daher fragen, ob Arbeitgeber Sprachkurse während der Arbeitszeit anbieten sollten.*
->
-> *(Position + Gründe) Meines Erachtens sprechen gute Gründe dafür. Dafür spricht vor allem, dass bessere Sprachkenntnisse Missverständnisse im Arbeitsalltag verringern. Darüber hinaus fühlen sich Beschäftigte stärker eingebunden, was ihre Motivation erhöht.*
->
-> *(Gegenargument) Zwar entstehen dem Unternehmen zunächst Kosten, jedoch dürften sich diese langfristig durch weniger Fehler auszahlen.*
->
-> *(Schluss) Abschließend möchte ich betonen, dass Sprachkurse am Arbeitsplatz eine Investition in Zusammenarbeit und Qualität sind.*
-
-**Sorular:**
-1. Yazar pozisyonunu hangi paragrafta ve hangi kalıpla veriyor? → ______
-2. İki gerekçe nedir? → ______
-3. Karşı argüman nasıl sınırlandırılıyor? → ______
-4. Sonuç paragrafında yeni bir argüman var mı? → ______
-
-**Cevap:**
-1) İkinci paragraf: *Meines Erachtens sprechen gute Gründe dafür.*
-2) Daha az yanlış anlaşılma; daha fazla aidiyet ve motivasyon.
-3) *Zwar ... jedoch* ile: maliyet var ama uzun vadede karşılığını verir.
-4) Hayır — sadece pozisyon güçlü bir cümleyle toparlanıyor.
+```c1-activity
+{
+  "id": "c1-6-1-listening",
+  "kind": "choice",
+  "title": "6.1 · Dinle: yazma danışmanlığı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Danışman öğrencinin taslağı için en önemli değişikliği ne olarak görüyor?",
+  "options": [
+    "Mehr Fremdwörter verwenden, damit der Text akademischer klingt.",
+    "Die eigene Position früher und klarer nennen und das neue Argument aus dem Schluss in den Hauptteil verschieben.",
+    "Das Gegenargument streichen, weil es die eigene Position schwächt."
+  ],
+  "correct": 1,
+  "explanation": "Danışman iki şeyi söylüyor: pozisyon ancak sonda geliyor ve sonuçta yeni bir argüman var. Yabancı kelime veya karşı argümanı silmek önerilmiyor; tersine karşı argüman *gut gelungen*.",
+  "listen": true,
+  "stimulusDe": "Ich habe Ihren Entwurf gelesen, und die Grundidee ist überzeugend. Das Gegenargument zu den Kosten haben Sie sogar sehr gut eingebaut. Zwei Dinge würde ich aber ändern. Erstens erfährt man Ihre eigene Position erst ganz am Ende. Für eine Stellungnahme sollte sie spätestens im zweiten Absatz klar formuliert sein. Zweitens bringen Sie im Schluss plötzlich ein neues Argument, nämlich die Umwelt. Dieses Argument gehört in den Hauptteil. Der Schluss sollte nur noch bündeln, was Sie gezeigt haben. Wenn Sie diese beiden Punkte überarbeiten, ist der Text deutlich stärker."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Stellungnahme'nin beş adımını sırala.
@@ -1836,13 +2605,63 @@ Stellungnahme yapısı: 1) Konuyu tanıt, 2) pozisyonunu belirt, 3) iki gerekçe
 7) Sonuçta yeni konu (*Mensa*) açılmış; sil ve pozisyonu toparla: *Abschließend möchte ich betonen, dass kostenlose Beratung eine sinnvolle Investition ist.*
 8) *Darüber hinaus ist zu berücksichtigen, dass ...* / *Ein weiterer Grund besteht darin, dass ...*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Yazmadan önce 60 saniye sesli plan yap: “Einleitend … Meines Erachtens … Dafür spricht … Zwar … jedoch … Abschließend …”. Sonra yaz.
+```c1-activity
+{
+  "id": "c1-6-1-writing",
+  "kind": "output",
+  "title": "6.1 · Kısa Stellungnahme",
+  "prompt": "“Otellerde çalışanlara ücretsiz Almanca kursu verilmeli mi?” sorusuna 80–120 Almanca kelimelik bir Stellungnahme yaz. Beş adım: *Einleitend …*, *Meines Erachtens …*, *Dafür spricht vor allem, dass …* / *Darüber hinaus …*, *Zwar … jedoch …*, *Abschließend …*. Her adımı ayrı paragraf yap; rakam veya yasal kural uydurma.",
+  "modelDe": "Einleitend stellt sich die Frage, ob Hotels ihren Beschäftigten kostenlose Deutschkurse anbieten sollten.\n\nMeines Erachtens sprechen gute Gründe dafür. Dafür spricht vor allem, dass Gäste und Kollegen besser verstanden werden und weniger Missverständnisse entstehen. Darüber hinaus fühlen sich Beschäftigte, die sich sicher ausdrücken können, im Team stärker eingebunden.\n\nZwar verursachen solche Kurse Kosten und Arbeitszeit fällt aus, jedoch dürften sich diese Ausgaben durch eine bessere Zusammenarbeit und zufriedenere Gäste auszahlen.\n\nAbschließend möchte ich betonen, dass Deutschkurse keine freiwillige Zusatzleistung sind, sondern eine Investition in die Qualität des Hauses.",
+  "rubric": [
+    "Beş adımın her biri ayrı paragrafta.",
+    "Pozisyonum ikinci paragrafta açık.",
+    "Karşı argümanı adilce sınırladım.",
+    "Sonuçta yeni argüman yok."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-6-1-speaking",
+  "kind": "output",
+  "title": "6.1 · Konuş: sesli plan",
+  "prompt": "Yazmadan önce sesli plan yap: “Sollten Hotels Mitarbeiterwohnungen anbieten?” 120 saniye veya 70–100 Almanca kelimeyle beş adımı söyle: *Einleitend …*, *Meines Erachtens …*, *Dafür spricht …*, *Zwar … jedoch …*, *Abschließend …*. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Einleitend stellt sich die Frage, ob Hotels ihren Beschäftigten Wohnungen anbieten sollten. Meines Erachtens ist das vor allem in Tourismusregionen sinnvoll. Dafür spricht vor allem, dass Wohnungen dort oft knapp und teuer sind und viele Saisonkräfte sonst keine Unterkunft finden. Darüber hinaus wird der Arbeitsweg kürzer. Zwar entstehen dem Betrieb Kosten für Kauf oder Miete, jedoch lassen sich dadurch leichter Mitarbeitende gewinnen. Abschließend möchte ich betonen, dass gute Unterkünfte ein wichtiges Argument im Wettbewerb um Personal sind.",
+  "rubric": [
+    "Beş adımı sırayla söyledim.",
+    "Gerekçeler pozisyonumu destekliyor.",
+    "Karşı argümanı adilce sınırladım.",
+    "Sonuç yeni argüman getirmiyor."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [giriş olarak] → *einleitend* · [bana göre] → *meines Erachtens* · [bunun lehine şu var] → *dafür spricht*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki ÖSD C1 yazma bölümünde metin türü (Stellungnahme, Beschwerde, Leserbrief) ve okuyucu net verilir; puanlamada içerik, metin yapısı ve dil doğruluğu gibi ölçütlere bakılır; güncel ölçütleri ÖSD'nin resmî model sınavından kontrol et. Bu yüzden her paragrafın işlevi açıkça görünmeli.
 
-🎯 **MİNİ GÖREV:** “Üniversiteler ücretsiz psikolojik danışmanlık sunmalı mı?” konusunda 180–200 kelimelik bir Stellungnahme yaz. Beş adımı ayrı paragraflarla göster.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-6-1-transfer",
+  "kind": "output",
+  "title": "6.1 · Forum gönderisi",
+  "prompt": "Bir şehir forumunda “Belediye kütüphaneleri pazar günleri de açık olmalı mı?” sorusuna 90–130 Almanca kelimelik bir Stellungnahme yaz (hitapsız veya *Liebe Forumsmitglieder*). Beş adımı kullan; belediye kararları veya rakam uydurma.",
+  "modelDe": "Liebe Forumsmitglieder,\n\neinleitend stellt sich die Frage, ob die städtischen Bibliotheken auch am Sonntag geöffnet sein sollten.\n\nMeines Erachtens wäre das ein Gewinn für die Stadt. Dafür spricht vor allem, dass viele Berufstätige unter der Woche keine Zeit haben, die Bibliothek zu besuchen. Darüber hinaus bieten Bibliotheken einen ruhigen Ort zum Lernen, den gerade Studierende und Schüler am Wochenende brauchen.\n\nZwar müssten zusätzliche Dienste organisiert werden, jedoch könnte man zunächst mit einzelnen Sonntagen im Monat beginnen.\n\nAbschließend möchte ich betonen, dass eine Bibliothek nur dann allen offensteht, wenn sie auch zu passenden Zeiten geöffnet ist.",
+  "rubric": [
+    "Beş adımı paragraflarla gösterdim.",
+    "Gerekçeler somut gruplara dayanıyor.",
+    "Karşı argümana uygulanabilir bir cevap verdim.",
+    "Karar veya rakam uydurmadım."
+  ],
+  "minWords": 90
+}
+```
 
 ---
 ## 📗 Lektion 6.2 — Erörterung: Pro-Contra ve Tartma
@@ -1870,27 +2689,42 @@ Erörterung’da amaç “liste” değil tartmadır. Her pro/contra maddesi aç
 > – Genau – und begründen, warum. Unter Berücksichtigung aller Punkte kommst du zu einem differenzierten Urteil. = Aynen, ve nedenini gerekçelendirmek. Tüm noktaları dikkate alarak nüanslı bir yargıya varırsın.
 
 📖 **OKUMA METNİ**
-*Örnek metin — “Sollen Prüfungen an Universitäten online stattfinden?”*
+İki tarafın argümanlarını ayrı ayrı say; sonra sonucun tek taraflı mı yoksa ayrımlı mı olduğunu bul.
+```c1-activity
+{
+  "id": "c1-6-2-reading",
+  "kind": "choice",
+  "title": "6.2 · Erörterung'un sonucu",
+  "prompt": "Metnin sonucu hangisi?",
+  "stimulusDe": "Die Frage, ob Prüfungen online stattfinden sollen, wird seit einigen Jahren kontrovers diskutiert und muss differenziert betrachtet werden.\n\nEinerseits sparen Studierende Zeit und Kosten für die Anreise, was besonders Berufstätigen und Studierenden mit Kindern zugutekommt. Zudem lassen sich Online-Prüfungen flexibler organisieren.\n\nAndererseits ist die Gefahr von Täuschungsversuchen größer, und nicht alle verfügen über eine stabile Internetverbindung oder einen ruhigen Arbeitsplatz. Dadurch können ungleiche Bedingungen entstehen.\n\nUnter Berücksichtigung dieser Punkte überwiegen meines Erachtens die Vorteile bei schriftlichen Hausarbeiten und offenen Aufgaben, während bei klassischen Wissensprüfungen die Präsenzform fairer bleibt.",
+  "options": [
+    "Online-Prüfungen sollten ganz abgeschafft werden, weil Täuschung leichter ist.",
+    "Bei Hausarbeiten und offenen Aufgaben überwiegen die Vorteile, bei klassischen Wissensprüfungen bleibt die Präsenzform fairer.",
+    "Alle Prüfungen sollten online stattfinden, weil Studierende Zeit und Kosten sparen."
+  ],
+  "correct": 1,
+  "explanation": "*Unter Berücksichtigung dieser Punkte* sonucu tanıtıyor ve sınav türüne göre ayrım yapıyor (*während …*). A ve C tek taraflı.",
+  "listen": false
+}
+```
 
-> *Die Frage, ob Prüfungen online stattfinden sollen, wird seit einigen Jahren kontrovers diskutiert und muss differenziert betrachtet werden.*
->
-> *Einerseits sparen Studierende Zeit und Kosten für die Anreise, was besonders Berufstätigen und Studierenden mit Kindern zugutekommt. Zudem lassen sich Online-Prüfungen flexibler organisieren.*
->
-> *Andererseits ist die Gefahr von Täuschungsversuchen größer, und nicht alle verfügen über eine stabile Internetverbindung oder einen ruhigen Arbeitsplatz. Dadurch können ungleiche Bedingungen entstehen.*
->
-> *Unter Berücksichtigung dieser Punkte überwiegen meines Erachtens die Vorteile bei schriftlichen Hausarbeiten und offenen Aufgaben, während bei klassischen Wissensprüfungen die Präsenzform fairer bleibt.*
-
-**Sorular:**
-1. Giriş cümlesi neden tartışmayı “differenziert” sunuyor? → ______
-2. Pro tarafında iki argüman nedir? → ______
-3. Contra tarafında iki argüman nedir? → ______
-4. Sonuç tek taraflı mı? → ______
-
-**Cevap:**
-1) Soruya basit evet/hayır cevabı olmadığını, tartılması gerektiğini gösteriyor.
-2) Zaman ve maliyet tasarrufu; daha esnek organizasyon.
-3) Kopya riski; eşit olmayan teknik ve ortam koşulları.
-4) Hayır — sınav türüne göre ayrım yapıyor: ödev ve açık uçlu görevlerde online, klasik bilgi sınavlarında yüz yüze.
+```c1-activity
+{
+  "id": "c1-6-2-listening",
+  "kind": "choice",
+  "title": "6.2 · Dinle: iki yönlü değerlendirme",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının sonucu hangisi?",
+  "options": [
+    "Selbstbedienungskassen sollten sofort in allen Filialen eingeführt werden.",
+    "Selbstbedienungskassen sind sinnvoll, wenn daneben mindestens eine bediente Kasse bleibt.",
+    "Selbstbedienungskassen schaden vor allem den Beschäftigten und sollten verboten werden."
+  ],
+  "correct": 1,
+  "explanation": "*Einerseits* (kısa bekleme) ve *Andererseits* (yaşlı müşteriler, iş yerleri) tartılıyor; sonuç koşullu: *sofern … mindestens eine bediente Kasse*.",
+  "listen": true,
+  "stimulusDe": "Die Frage, ob Supermärkte mehr Selbstbedienungskassen einführen sollten, lässt sich nicht pauschal beantworten. Einerseits verkürzen sie die Wartezeit, besonders für Kundinnen und Kunden mit wenigen Artikeln. Zudem können die Beschäftigten sich stärker um Beratung kümmern. Andererseits fühlen sich ältere Menschen mit der Technik oft allein gelassen, und es besteht die Sorge, dass Arbeitsplätze verloren gehen. Unter Berücksichtigung dieser Punkte halte ich Selbstbedienungskassen für sinnvoll, sofern in jeder Filiale mindestens eine bediente Kasse erhalten bleibt."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. *einerseits ... andererseits* ile bir cümle kur: Smartphone im Unterricht.
@@ -1912,13 +2746,63 @@ Erörterung’da amaç “liste” değil tartmadır. Her pro/contra maddesi aç
 7) *Unter Abwägung der Argumente überwiegen die Nachteile, sofern keine klaren Regeln bestehen.*
 8) *Unter Berücksichtigung aller Punkte überwiegen die Vorteile.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 2 dakika: “Online sınavlar” konusunda sesli Erörterung yap: giriş → *einerseits* → *andererseits* → *Unter Berücksichtigung ... überwiegen ...*
+```c1-activity
+{
+  "id": "c1-6-2-writing",
+  "kind": "output",
+  "title": "6.2 · Erörterung yaz",
+  "prompt": "“Öğrenciler ödevlerde yapay zekâ kullanabilmeli mi?” konusunda 100–140 Almanca kelimelik bir Erörterung yaz: nötr giriş, en az iki pro (*Einerseits … Zudem …*), iki contra (*Andererseits … Dadurch …*), gerekçeli ve mümkünse ayrımlı bir sonuç (*Unter Berücksichtigung dieser Punkte …*). Araştırma veya kural uydurma.",
+  "modelDe": "Die Frage, ob Schülerinnen und Schüler bei Hausübungen künstliche Intelligenz nutzen dürfen, wird derzeit kontrovers diskutiert.\n\nEinerseits können KI-Werkzeuge beim Recherchieren und Strukturieren helfen, besonders wenn jemand nicht weiß, wie er anfangen soll. Zudem lernen junge Menschen so einen Umgang mit Technik, der später im Beruf erwartet wird.\n\nAndererseits besteht die Gefahr, dass Texte einfach übernommen werden und das eigene Denken zu kurz kommt. Dadurch wird es für Lehrkräfte außerdem schwerer, Leistungen fair zu beurteilen.\n\nUnter Berücksichtigung dieser Punkte halte ich KI für zulässig, wenn ihr Einsatz offengelegt wird. Bei Aufgaben, die eigenes Schreiben prüfen sollen, sollte sie dagegen nicht verwendet werden.",
+  "rubric": [
+    "Giriş tarafsız ve soruyu açıyor.",
+    "İki pro ve iki contra var.",
+    "Sonuç gerekçeli ve ayrımlı.",
+    "Kural veya araştırma uydurmadım."
+  ],
+  "minWords": 100
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-6-2-speaking",
+  "kind": "output",
+  "title": "6.2 · Konuş: sesli Erörterung",
+  "prompt": "120 saniye veya 80–110 Almanca kelimeyle “Otellerde check-in tamamen dijital olmalı mı?” konusunda sesli Erörterung yap: giriş → *einerseits* → *andererseits* → *Unter Berücksichtigung … überwiegen …* Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Die Frage, ob der Check-in in Hotels vollständig digital ablaufen sollte, muss differenziert betrachtet werden. Einerseits sparen Gäste Zeit, und das Team an der Rezeption hat mehr Raum für persönliche Anliegen. Zudem lassen sich viele Daten schon vor der Anreise erfassen. Andererseits wünschen sich manche Gäste ausdrücklich einen persönlichen Empfang, und bei technischen Problemen braucht es trotzdem jemanden vor Ort. Unter Berücksichtigung dieser Punkte überwiegen für mich die Vorteile eines digitalen Angebots, solange der persönliche Check-in als Alternative erhalten bleibt.",
+  "rubric": [
+    "Giriş tarafsız.",
+    "Her iki tarafı da gerekçelendirdim.",
+    "Sonuç tartmadan çıkıyor.",
+    "Bağlaçları doğru yerde kullandım."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [bir yandan ... diğer yandan] → *einerseits ... andererseits* · [ağır basmak] → *überwiegen* · [dikkate alındığında] → *unter Berücksichtigung*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki lise bitirme sınavında (*Matura*) da Erörterung tipi metinler yazılır; bu yüzden Avusturyalı okurlar bu yapıya çok alışkındır. Dengeli tartma ve net bir sonuç beklenir.
 
-🎯 **MİNİ GÖREV:** “Öğrenciler ödevlerde yapay zekâ kullanabilmeli mi?” konusunda 200 kelimelik bir Erörterung yaz. En az iki pro, iki contra ve gerekçeli bir sonuç olsun.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-6-2-transfer",
+  "kind": "output",
+  "title": "6.2 · Karar notu",
+  "prompt": "Ekibin yöneticisi senden (Sie) bir karar notu istiyor: “Otel restoranı pazartesi günleri kapalı kalsın mı?” 90–130 Almanca kelimeyle pro ve contra'yı tart, ayrımlı bir öneri ver (örneğin sezona göre). Satış rakamı uydurma; gerekirse “verilere bakmak gerekir” de.",
+  "modelDe": "Sehr geehrte Frau Steiner,\n\nSie haben mich gebeten, die Frage eines Ruhetags am Montag abzuwägen.\n\nEinerseits würde ein fester Ruhetag dem Küchenteam planbare Erholung ermöglichen und die Personalplanung erleichtern. Zudem sind Montage nach meiner Beobachtung eher ruhig.\n\nAndererseits verlieren wir an diesem Tag Gäste, die im Hotel übernachten und abends nicht ausgehen möchten. Dadurch könnte die Zufriedenheit in Bewertungen sinken.\n\nUnter Berücksichtigung dieser Punkte schlage ich einen Ruhetag in der Nebensaison vor, während das Restaurant in der Hauptsaison durchgehend geöffnet bleibt. Bevor wir entscheiden, sollten wir allerdings die tatsächlichen Montagsumsätze prüfen.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Pro ve contra dengeli.",
+    "Öneri ayrımlı ve uygulanabilir.",
+    "Rakam uydurmadım; veri ihtiyacını belirttim.",
+    "Resmî Sie üslubu tutarlı."
+  ],
+  "minWords": 90
+}
+```
 
 ---
 ## 📗 Lektion 6.3 — Leserbrief ve Resmi Şikâyet
@@ -1946,28 +2830,42 @@ Leserbrief yapısı: hitap → makaleye referans → ana görüş → gerekçele
 > – Mit großem Interesse habe ich Ihren Artikel gelesen … Dann deine Sicht, deine Gründe und am Ende eine klare Bitte. = “Makalenizi büyük ilgiyle okudum” ile … Sonra kendi bakışın, gerekçelerin ve en sonda net bir rica.
 
 📖 **OKUMA METNİ**
-*Örnek resmî şikâyet (Beschwerde):*
+Resmî şikâyetin parçalarını bul: konu, somut bilgiler (tarih, ne oldu, ne yapıldı), etkisi ve net talep.
+```c1-activity
+{
+  "id": "c1-6-3-reading",
+  "kind": "choice",
+  "title": "6.3 · Nesnel şikâyet",
+  "prompt": "Bu şikâyeti etkili yapan nedir?",
+  "stimulusDe": "Sehr geehrte Damen und Herren,\n\nhiermit möchte ich mich über die wiederholten Ausfälle der Heizung in meiner Wohnung (Top 7) beschweren. Seit dem 3. November funktioniert die Heizung nur unregelmäßig, obwohl ich die Hausverwaltung bereits zweimal telefonisch informiert habe.\n\nIch möchte darauf hinweisen, dass die Temperatur in der Wohnung inzwischen nachts unter 16 Grad fällt. Ich ersuche Sie daher, die Reparatur bis spätestens Ende dieser Woche zu veranlassen, und bitte um eine schriftliche Stellungnahme zum weiteren Vorgehen.\n\nMit freundlichen Grüßen Ayşe Demir",
+  "options": [
+    "Die Verfasserin droht mit einem Anwalt und verlangt eine Mietminderung.",
+    "Sie nennt Datum, bisherige Meldungen und Auswirkung sachlich und formuliert eine klare Bitte mit Frist.",
+    "Sie beschreibt vor allem ihren Ärger, damit die Hausverwaltung die Dringlichkeit versteht."
+  ],
+  "correct": 1,
+  "explanation": "Somut bilgiler (3 Kasım, iki telefon, 16 derecenin altı) ve *Ich ersuche Sie … bis spätestens Ende dieser Woche* net talep. Mektupta tehdit veya duygusal dil yok.",
+  "listen": false
+}
+```
 
-> *Sehr geehrte Damen und Herren,*
->
-> *hiermit möchte ich mich über die wiederholten Ausfälle der Heizung in meiner Wohnung (Top 7) beschweren. Seit dem 3. November funktioniert die Heizung nur unregelmäßig, obwohl ich die Hausverwaltung bereits zweimal telefonisch informiert habe.*
->
-> *Ich möchte darauf hinweisen, dass die Temperatur in der Wohnung inzwischen nachts unter 16 Grad fällt. Ich ersuche Sie daher, die Reparatur bis spätestens Ende dieser Woche zu veranlassen, und bitte um eine schriftliche Stellungnahme zum weiteren Vorgehen.*
->
-> *Mit freundlichen Grüßen*
-> *Ayşe Demir*
-
-**Sorular:**
-1. Şikâyet konusu nedir? → ______
-2. Hangi somut bilgiler veriliyor? → ______
-3. Yazar ne talep ediyor? → ______
-4. Ton nasıl: duygusal mı, nesnel mi? → ______
-
-**Cevap:**
-1) Dairedeki kaloriferin tekrar tekrar arızalanması.
-2) Tarih (3 Kasım), iki telefon bildirimi, gece sıcaklığının 16 derecenin altına düşmesi.
-3) Hafta sonuna kadar onarım ve yazılı açıklama.
-4) Nesnel — olay, kanıt ve net talep.
+```c1-activity
+{
+  "id": "c1-6-3-listening",
+  "kind": "choice",
+  "title": "6.3 · Dinle: telefon şikâyeti",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının talebi hangisi?",
+  "options": [
+    "Sie möchte sofort aus dem Vertrag aussteigen.",
+    "Sie bittet um eine Lösung bis Freitag und um eine schriftliche Bestätigung des Termins.",
+    "Sie verlangt eine Entschuldigung des Technikers."
+  ],
+  "correct": 1,
+  "explanation": "Sorun, tarih ve şimdiye kadar yapılanlar nesnel aktarılıyor; talep: *bis Freitag* çözüm ve *schriftlich bestätigen*. Sözleşme feshi veya özür istemiyor.",
+  "listen": true,
+  "stimulusDe": "Guten Tag, hier spricht Ayşe Demir aus der Wohnung Top 12. Ich rufe an, weil der Lift in unserem Haus seit drei Wochen außer Betrieb ist. Ich habe das bereits am Ersten des Monats per E-Mail gemeldet und letzte Woche noch einmal angerufen. Ich möchte darauf hinweisen, dass im vierten Stock eine ältere Nachbarin wohnt, die die Treppen kaum bewältigen kann. Ich ersuche Sie daher, die Reparatur bis Freitag zu veranlassen, und bitte Sie, mir den Termin des Technikers schriftlich zu bestätigen. Vielen Dank."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Leserbrief yapısını sırala: kapanış · makaleye referans · hitap · gerekçeler · ana görüş · talep
@@ -1989,43 +2887,133 @@ Leserbrief yapısı: hitap → makaleye referans → ana görüş → gerekçele
 7) b)
 8) Bir kurumdan ya da gazeteden resmî açıklama/cevap beklendiğinde.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Telefonla şikâyet rol oyunu: 60 saniyede sorunu, tarihi ve talebini nesnel bir tonla anlat. *Ich rufe an, weil ...*, *Ich möchte darauf hinweisen, dass ...*, *Ich ersuche Sie, ...*
+```c1-activity
+{
+  "id": "c1-6-3-writing",
+  "kind": "output",
+  "title": "6.3 · Duygusal metni nesnelleştir",
+  "prompt": "Bu e-postayı Hausverwaltung'a gönderilecek 90–120 Almanca kelimelik resmî bir şikâyete dönüştür (Sie): *Euer Hausmeister ist eine Katastrophe! Der Müllraum stinkt seit Wochen und keiner macht was!!!* Ekleyebileceğin bilgiler: iki hafta önce telefonla bildirildi, yaz sıcağı, kapı kilitlenmiyor. Hitap, somut bilgi, etki, net talep + süre ve kapanış olsun; suçlama veya tehdit yok.",
+  "modelDe": "Sehr geehrte Damen und Herren,\n\nhiermit möchte ich Sie auf einen Missstand im Müllraum unseres Hauses aufmerksam machen. Seit etwa drei Wochen ist dort ein starker Geruch wahrzunehmen, der sich bei den aktuellen Temperaturen deutlich verstärkt hat. Zudem lässt sich die Tür des Müllraums nicht mehr abschließen. Ich habe das Problem bereits vor zwei Wochen telefonisch gemeldet, bisher jedoch keine Rückmeldung erhalten. Ich ersuche Sie daher, den Raum bis Ende nächster Woche reinigen und das Schloss reparieren zu lassen. Über eine kurze schriftliche Bestätigung des weiteren Vorgehens würde ich mich freuen.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Duygusal ifadeleri nesnel bilgilere çevirdim.",
+    "Tarih, önceki bildirim ve etki var.",
+    "Net talep ve süre verdim.",
+    "Suçlama veya tehdit kullanmadım."
+  ],
+  "minWords": 90
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-6-3-speaking",
+  "kind": "output",
+  "title": "6.3 · Konuş: telefonla şikâyet",
+  "prompt": "Rol oyunu: bir internet sağlayıcısını arıyorsun; bağlantın bir haftadır her akşam kesiliyor. 120 saniye veya 70–100 Almanca kelimeyle sorunu, tarihi, şimdiye kadar yaptıklarını ve talebini nesnel bir tonla anlat. *Ich rufe an, weil …*, *Ich möchte darauf hinweisen, dass …*, *Ich ersuche Sie, …* kullan. Sözleşme hakkı uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Guten Tag, mein Name ist Ayşe Demir, meine Kundennummer habe ich hier. Ich rufe an, weil meine Internetverbindung seit einer Woche jeden Abend zwischen acht und zehn Uhr ausfällt. Ich habe den Router bereits mehrmals neu gestartet und die Kabel überprüft, leider ohne Erfolg. Ich möchte darauf hinweisen, dass ich in dieser Zeit für meine Weiterbildung online sein muss. Ich ersuche Sie daher, die Leitung zu überprüfen, und bitte um einen Termin mit einem Techniker noch in dieser Woche.",
+  "rubric": [
+    "Sorunu, zamanı ve önceki adımları söyledim.",
+    "Etkisini nesnel anlattım.",
+    "Talebim net ve zamanlı.",
+    "Ton sakin ve kibar."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [bu yazıyla ...] → *hiermit möchte ich ...* · [büyük ilgiyle okudum] → *mit großem Interesse habe ich gelesen* · [açıklama rica ediyorum] → *ich bitte um Stellungnahme*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da apartman dairesi numarası genellikle *Top* ile belirtilir (*Stiege 2, Top 7*). Resmî yazışmada *ersuchen* (rica etmek) Almanya'dakinden daha sık kullanılır; kiracı sorunlarında muhatap çoğu zaman *Hausverwaltung*'dur.
 
-🎯 **MİNİ GÖREV:** Ya bir gazete makalesine Leserbrief ya da kiracı olarak Hausverwaltung'a resmî şikâyet yaz (150–180 kelime). Hitap, somut bilgi, net talep ve kapanış olsun.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-6-3-transfer",
+  "kind": "output",
+  "title": "6.3 · Okur mektubu",
+  "prompt": "Yerel bir gazetede “Mahallede yeni otopark için park alanı kaldırılacak” haberi çıktı. 90–130 Almanca kelimelik bir Leserbrief yaz: habere atıf, pozisyon, iki gerekçe, karşı tarafın haklı bir noktası ve somut bir öneri. Hitap *Sehr geehrte Redaktion*; isim ve yer uydurmak yerine genel kal.",
+  "modelDe": "Sehr geehrte Redaktion,\n\nmit Interesse habe ich Ihren Bericht über die geplante Tiefgarage gelesen, für die ein Teil des Parks in unserem Viertel weichen soll. Ich halte dieses Vorhaben für den falschen Weg. Erstens ist der Park der einzige größere Grünraum, in dem Kinder in der Nähe spielen können. Zweitens kühlt er das Viertel an heißen Sommertagen spürbar ab. Zwar ist die Parkplatznot für viele Anrainer ein echtes Problem, jedoch sollte sie nicht auf Kosten der Grünfläche gelöst werden. Ich schlage vor, zunächst zu prüfen, ob bestehende Garagen in der Umgebung abends stärker genutzt werden können.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Habere açıkça atıf yaptım.",
+    "Pozisyon ve iki gerekçe net.",
+    "Karşı tarafın haklı noktasını kabul ettim.",
+    "Somut ve uygulanabilir bir öneri verdim."
+  ],
+  "minWords": 90
+}
+```
 
 ---
-## 📝 MODÜL 6 TESTİ (100 puan)
-1. (10) Stellungnahme'nin beş adımını yaz ve her adım için bir kalıp ver.
-2. (10) Bu girişi nötr ve C1'e uygun yap: *Homeoffice ist super und alle sollten es machen!*
-3. (10) *Dafür spricht vor allem, dass ...* ve *Darüber hinaus ...* ile iki gerekçe yaz (konu: Homeoffice).
-4. (10) *einerseits ... andererseits* ve *überwiegen* kullanarak üç cümlelik bir tartma paragrafı yaz (konu: Studiengebühren).
-5. (10) Bu sonuçtaki iki hatayı bul: *Abschließend: Es gibt Vor- und Nachteile. Außerdem ist das Wetter wichtig.*
-6. (15) 150–180 kelimelik bir Stellungnahme yaz: “Sollten Supermärkte am Sonntag öffnen dürfen?”
-7. (15) Hausverwaltung'a 120 kelimelik resmî şikâyet yaz (konu: asansör üç haftadır arızalı).
-8. (10) Duygusal cümleyi nesnelleştir: *Ihr Service ist eine Katastrophe!*
-9. (10) Avusturya'da *Top 7* ve *ersuchen* ne anlama gelir?
+## 📝 MODÜL 6 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) Giriş (*Einleitend ...*) → pozisyon (*Meines Erachtens ...*) → gerekçeler (*Dafür spricht ...*) → karşı görüş (*Zwar ... jedoch ...*) → sonuç (*Abschließend ...*).
-2) *Einleitend stellt sich die Frage, ob Homeoffice für alle Beschäftigten ermöglicht werden sollte.*
-3) Örnek: *Dafür spricht vor allem, dass Pendelzeiten entfallen. Darüber hinaus können viele konzentrierter arbeiten.*
-4) Kontrol: iki taraf + gerekçeli ağırlık (*Insgesamt überwiegen ...*).
-5) Pozisyon yok (sadece “avantaj ve dezavantaj var”); yeni ve alakasız konu (*Wetter*).
-6) Kontrol: beş adım (her biri 3 puan); paragraf yapısı; bağlaç çeşitliliği.
-7) Kontrol: hitap, olay + tarih, etkisi, net talep + süre, kapanış; nesnel ton.
-8) *Mit Ihrem Service bin ich leider sehr unzufrieden.*
-9) *Top 7* = 7 numaralı daire; *ersuchen* = (resmî) rica etmek.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-6-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 6 · Zayıf noktayı bul",
+  "prompt": "Bu Hausverwaltung'a yazılmış şikâyet taslağında hangi sorun var?",
+  "options": [
+    "Es fehlen ein konkretes Datum und eine klare Bitte mit Frist.",
+    "Die Anrede ist zu formell für eine Hausverwaltung.",
+    "Der Text ist zu kurz, weil eine Beschwerde mindestens zwei Seiten haben muss."
+  ],
+  "correct": 0,
+  "explanation": "Taslak sorunu ve öfkeyi anlatıyor ama ne zamandan beri olduğu ve ne istendiği belirsiz (*Bitte kümmern Sie sich darum*). Resmî hitap uygun; uzunluk kuralı yok.",
+  "listen": false,
+  "stimulusDe": "Sehr geehrte Damen und Herren,\n\nder Lift in unserem Haus funktioniert schon wieder nicht. Das ist wirklich ärgerlich, weil man ständig die Treppen benutzen muss, auch mit Einkäufen. Viele Nachbarn sind ebenfalls unzufrieden. Bitte kümmern Sie sich darum.\n\nMit freundlichen Grüßen"
+}
+```
+
+```c1-activity
+{
+  "id": "c1-6-test-writing",
+  "kind": "output",
+  "title": "Kapitel 6 · Stellungnahme",
+  "prompt": "110–150 Almanca kelimelik bir Stellungnahme yaz: “Sollten Supermärkte am Sonntag öffnen dürfen?” Beş adımı paragraflarla göster: giriş, pozisyon, iki gerekçe, karşı görüş (*Zwar … jedoch*), sonuç. Yasal durumu veya rakam uydurma.",
+  "modelDe": "Einleitend stellt sich die Frage, ob Supermärkte auch am Sonntag geöffnet haben dürfen.\n\nMeines Erachtens sollte der Sonntag grundsätzlich ein Ruhetag für den Handel bleiben. Dafür spricht vor allem, dass viele Beschäftigte im Handel ohnehin unregelmäßige Arbeitszeiten haben und der Sonntag oft der einzige gemeinsame freie Tag mit der Familie ist. Darüber hinaus gibt dieser Tag dem Wochenrhythmus eine Pause, die vielen Menschen guttut.\n\nZwar wäre eine Sonntagsöffnung für Berufstätige mit wenig Zeit bequem, jedoch lässt sich der Einkauf in den meisten Fällen gut auf andere Tage verlegen. Für Notfälle gibt es zudem Geschäfte an Bahnhöfen.\n\nAbschließend möchte ich betonen, dass Bequemlichkeit nicht wichtiger sein sollte als die Erholung der Beschäftigten.",
+  "rubric": [
+    "Beş adım paragraflarla ayrılmış.",
+    "Pozisyon açık ve gerekçeli.",
+    "Karşı görüşü adilce sınırladım.",
+    "Sonuç yeni argüman getirmiyor; uydurma bilgi yok."
+  ],
+  "minWords": 110
+}
+```
+
+```c1-activity
+{
+  "id": "c1-6-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 6 · Sözlü şikâyet",
+  "prompt": "Rol oyunu: Hausverwaltung'u arıyorsun; asansör üç haftadır arızalı. 120 saniye veya 70–100 Almanca kelimeyle sorunu, tarihi, önceki bildirimini, etkisini ve talebini (süreyle) nesnel bir tonla anlat. Kiracı hakkı uydurma. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Guten Tag, hier spricht Ayşe Demir aus der Wohnung Top 7 in der Gartengasse. Ich rufe an, weil der Lift in unserem Haus seit drei Wochen außer Betrieb ist. Ich habe den Ausfall bereits am Ersten des Monats per E-Mail gemeldet, aber bisher keine Antwort erhalten. Ich möchte darauf hinweisen, dass mehrere ältere Bewohnerinnen und Bewohner ihre Wohnungen kaum noch verlassen können. Ich ersuche Sie daher, die Reparatur bis Ende dieser Woche zu veranlassen, und bitte um eine kurze schriftliche Bestätigung des Termins.",
+  "rubric": [
+    "Sorunu ve süreyi baştan söyledim.",
+    "Önceki bildirimi ve etkisini verdim.",
+    "Net talep ve süre koydum.",
+    "Sakin ve nesnel kaldım."
+  ],
+  "minWords": 70,
+  "seconds": 120
+}
+```
 
 ---
 
 # 🎓 MODÜL 7 — C1 Konuşma: Sunum, Tartışma ve Spontane Cevap (Sprechen auf C1)
 
 **Modül hedefi:** Sunum yapma, fikir savunma, karşı çıkma ve spontane cevap üretme becerisi geliştirmek.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Einstieg, Gliederung, iki ana nokta ve Fazit'ten oluşan 2 dakikalık bir sunum yapmak; karşı görüşü önce kabul edip sonra nazik ama net itiraz etmek; beklenmedik bir soruya dört adımla (soruyu çerçevele, geçici pozisyon, gerekçe + örnek, toparla) cevap vermek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -2056,27 +3044,42 @@ Sunum şablonu: Konu → neden önemli → 2 ana nokta → örnek → sonuç. C1
 > – „Zum Schluss ziehe ich ein kurzes Fazit.“ So wissen alle, wo du gerade bist. = “Son olarak kısa bir sonuç çıkaracağım.” Böylece herkes nerede olduğunu bilir.
 
 📖 **OKUMA METNİ**
-*Örnek kısa sunum (yaklaşık 2 dakika) — yapıya dikkat et:*
+Sunumun beş bölümünü (Einstieg, Gliederung, Punkt 1, Punkt 2, Fazit) bul ve geçiş ifadelerini işaretle.
+```c1-activity
+{
+  "id": "c1-7-1-reading",
+  "kind": "choice",
+  "title": "7.1 · Sunumun yapısı",
+  "prompt": "Bu kısa sunum hakkında hangisi doğru?",
+  "stimulusDe": "(Einstieg) Ich möchte heute über das Homeoffice sprechen – ein Thema, das seit einigen Jahren fast alle Beschäftigten im Büro betrifft.\n\n(Gliederung) Zunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Risiken, und zum Schluss ziehe ich ein kurzes Fazit.\n\n(Punkt 1) Ein klarer Vorteil ist die gewonnene Zeit: Wer nicht pendeln muss, spart in größeren Städten oft eine Stunde pro Tag.\n\n(Punkt 2) Ein Risiko sehe ich dagegen in der Isolation. Wenn Teams sich kaum noch treffen, leidet häufig der informelle Austausch.\n\n(Fazit) Zusammenfassend würde ich sagen: Eine Mischung aus Büro- und Homeoffice-Tagen verbindet die Vorteile beider Modelle.",
+  "options": [
+    "Die Gliederung kommt erst nach dem ersten Punkt, damit das Publikum neugierig bleibt.",
+    "Die Gliederung im zweiten Satz kündigt Vorteile, Risiken und Fazit an; das Fazit verbindet beide Punkte, ohne ein neues Argument zu bringen.",
+    "Der Sprecher nennt im Fazit ein drittes Argument, um überzeugender zu wirken."
+  ],
+  "correct": 1,
+  "explanation": "*Zunächst … anschließend … zum Schluss* ikinci cümlede yolu gösteriyor. Fazit karma modeli öneriyor; yeni argüman yok.",
+  "listen": false
+}
+```
 
-> *(Einstieg) Ich möchte heute über das Homeoffice sprechen – ein Thema, das seit einigen Jahren fast alle Beschäftigten im Büro betrifft.*
->
-> *(Gliederung) Zunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Risiken, und zum Schluss ziehe ich ein kurzes Fazit.*
->
-> *(Punkt 1) Ein klarer Vorteil ist die gewonnene Zeit: Wer nicht pendeln muss, spart in größeren Städten oft eine Stunde pro Tag.*
->
-> *(Punkt 2) Ein Risiko sehe ich dagegen in der Isolation. Wenn Teams sich kaum noch treffen, leidet häufig der informelle Austausch.*
->
-> *(Fazit) Zusammenfassend würde ich sagen: Eine Mischung aus Büro- und Homeoffice-Tagen verbindet die Vorteile beider Modelle.*
-
-**Sorular:**
-1. Konuşmacı ana noktalarını nerede duyuruyor? → ______
-2. Birinci nokta hangi örnekle destekleniyor? → ______
-3. Sonuçta yeni bir argüman var mı? → ______
-
-**Cevap:**
-1) İkinci cümlede: *Zunächst gehe ich auf … ein, anschließend …, zum Schluss …*
-2) İşe gidip gelme süresinden kazanılan zaman (büyük şehirlerde günde yaklaşık bir saat).
-3) Hayır; iki noktayı toparlayan bir öneri var (karma model).
+```c1-activity
+{
+  "id": "c1-7-1-listening",
+  "kind": "choice",
+  "title": "7.1 · Dinle: sunum geri bildirimi",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Hoca sunum için neyi en önemli iyileştirme olarak görüyor?",
+  "options": [
+    "Mehr Folien mit Zahlen zeigen.",
+    "Eine hörbare Gliederung am Anfang und klare Übergänge zwischen den Punkten.",
+    "Schneller sprechen, damit mehr Inhalt in zwei Minuten passt."
+  ],
+  "correct": 1,
+  "explanation": "Hoca içeriği iyi buluyor ama dinleyicinin nerede olduğunu bilmediğini söylüyor: başta *Gliederung* ve noktalar arasında *Mein zweiter Punkt …* gibi geçişler. Hız ve slayt önerilmiyor.",
+  "listen": true,
+  "stimulusDe": "Inhaltlich war Ihre Präsentation stark, Ihre Beispiele aus dem Hotel waren sehr anschaulich. Mein wichtigster Hinweis betrifft die Struktur. Am Anfang haben Sie sofort mit dem ersten Beispiel begonnen, ohne zu sagen, wohin die Reise geht. Deshalb wusste das Publikum nie genau, wo Sie gerade stehen. Nennen Sie nach dem Einstieg kurz Ihre Gliederung, und markieren Sie die Übergänge hörbar, zum Beispiel mit: Mein zweiter Punkt betrifft … Schneller sprechen müssen Sie übrigens nicht, im Gegenteil: Kurze Pausen helfen dem Publikum."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Sunum şablonunu sırala: Fazit · Einstieg · Punkt 2 · Gliederung · Punkt 1
@@ -2098,13 +3101,63 @@ Sunum şablonu: Konu → neden önemli → 2 ana nokta → örnek → sonuç. C1
 7) Konu net değil, dolgu kelimeler (*ja, also, halt*) var, Gliederung yok.
 8) *Damit komme ich zu einem Punkt, der oft übersehen wird: …*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Telefonda kronometre aç ve 2 dakikalık bir sunum yap: “Sollte es in Österreich mehr autofreie Innenstädte geben?” Einstieg, Gliederung, iki nokta ve Fazit'i duyulur şekilde kullan; kaydet ve dolgu kelimelerini say.
+```c1-activity
+{
+  "id": "c1-7-1-writing",
+  "kind": "output",
+  "title": "7.1 · Sunum notları",
+  "prompt": "“Sollten Hotels auf Einwegplastik verzichten?” konusunda 2 dakikalık bir sunumun konuşma metnini 90–130 Almanca kelimeyle yaz. Beş bölüm: *Ich möchte heute über … sprechen*, *Zunächst … anschließend … zum Schluss …*, *Ein Vorteil ist …*, *Ein Risiko sehe ich …*, *Zusammenfassend würde ich sagen …*. Rakam uydurma.",
+  "modelDe": "Ich möchte heute über die Frage sprechen, ob Hotels auf Einwegplastik verzichten sollten.\n\nZunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Schwierigkeiten, und zum Schluss ziehe ich ein kurzes Fazit.\n\nEin klarer Vorteil ist, dass deutlich weniger Müll entsteht, etwa wenn Shampoo in Spendern statt in kleinen Flaschen angeboten wird. Viele Gäste nehmen das außerdem positiv wahr.\n\nEin Risiko sehe ich dagegen in den Kosten der Umstellung und in Hygienefragen, zum Beispiel beim Frühstücksbuffet.\n\nZusammenfassend würde ich sagen: Ein schrittweiser Verzicht ist sinnvoll, wenn man mit einfachen Bereichen wie dem Badezimmer beginnt.",
+  "rubric": [
+    "Beş bölüm net ve duyulur.",
+    "Gliederung ikinci cümlede.",
+    "Her noktada bir örnek var.",
+    "Fazit yeni argüman getirmiyor."
+  ],
+  "minWords": 90
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-7-1-speaking",
+  "kind": "output",
+  "title": "7.1 · Konuş: 2 dakikalık sunum",
+  "prompt": "Kronometreyle 120 saniyelik bir sunum yap: “Sollte es mehr autofreie Innenstädte geben?” Einstieg, Gliederung, iki nokta ve Fazit duyulur olsun; *ähm, also, halt* gibi dolgu kelimelerden kaçın. Mikrofon yoksa 80–110 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich möchte heute über autofreie Innenstädte sprechen, ein Thema, das in vielen Städten diskutiert wird. Zunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Nachteile, und zum Schluss ziehe ich ein kurzes Fazit. Ein klarer Vorteil ist die bessere Luft und mehr Platz für Fußgänger, Cafés und Grünflächen. Mein zweiter Punkt betrifft die Nachteile: Geschäfte befürchten weniger Kundschaft, und für Menschen mit eingeschränkter Mobilität wird der Weg schwieriger. Zusammenfassend würde ich sagen: Autofreie Zonen sind sinnvoll, wenn gute öffentliche Verkehrsmittel und Ausnahmen für Lieferungen und Menschen mit Behinderung geplant werden.",
+  "rubric": [
+    "Gliederung'u duyurdum.",
+    "Geçişler duyulur.",
+    "Dolgu kelime az.",
+    "Fazit iki noktayı topluyor."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 🧠 **KARTLAR:** [... hakkında konuşmak istiyorum] → *Ich möchte über ... sprechen* · [önce ... değineceğim] → *Zunächst gehe ich auf ... ein* · [son olarak bir sonuç çıkarıyorum] → *Zum Schluss ziehe ich ein Fazit*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki üniversite seminerlerinde kısa sunum (*Referat*) çok yaygındır; C1 sözlü sınavlarında da genellikle bir sunum (monolog) bölümü bulunur. Süre ve görev biçimi sınava göre değişir; güncel formatı ilgili kurumun resmî model sınavından kontrol et.
 
-🎯 **MİNİ GÖREV:** “Sollte Deutsch schon im Kindergarten verpflichtend gefördert werden?” konusunda 2 dakikalık sunumun konuşma notlarını yaz: 5 başlık, her birine tek bir anahtar cümle.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-7-1-transfer",
+  "kind": "output",
+  "title": "7.1 · Ekip toplantısı",
+  "prompt": "Ekip toplantısında 90 saniyede yeni bir öneriyi (örneğin otel resepsiyonunda dijital bekleme listesi) sunacaksın. Konuşma metnini 80–110 Almanca kelimeyle yaz: Einstieg, Gliederung, fayda, olası sorun + çözüm, Fazit ve somut bir sonraki adım. Rakam uydurma.",
+  "modelDe": "Ich möchte euch kurz einen Vorschlag für die Rezeption vorstellen. Zunächst erkläre ich die Idee, dann gehe ich auf ein mögliches Problem ein, und zum Schluss schlage ich einen nächsten Schritt vor. Die Idee ist eine digitale Warteliste: Gäste hinterlassen ihre Nummer und bekommen eine Nachricht, sobald ihr Zimmer fertig ist. So müssen sie nicht in der Lobby warten. Ein mögliches Problem ist, dass nicht alle Gäste ein Handy dabeihaben; für sie bleibt die bisherige Liste. Zusammenfassend würde ich sagen, dass sich ein Test lohnt. Mein Vorschlag: Wir probieren es zwei Wochen lang aus und besprechen dann die Erfahrungen.",
+  "rubric": [
+    "Kısa giriş ve Gliederung var.",
+    "Fayda ve sorun + çözüm dengeli.",
+    "Somut bir sonraki adım önerdim.",
+    "Ekip içi du/ihr tonu tutarlı."
+  ],
+  "minWords": 80
+}
+```
 
 ---
 ## 📗 Lektion 7.2 — Tartışmada Karşı Çıkma
@@ -2134,27 +3187,42 @@ C1 tartışma dili sert değildir. Önce karşı tarafın noktasını tanı, son
 > – Da bin ich nur teilweise einverstanden. In den Pausen ja, im Unterricht nur mit klaren Regeln. = Buna sadece kısmen katılıyorum. Teneffüste evet, derste sadece net kurallarla.
 
 📖 **OKUMA METNİ**
-*Bir tartışma programından kısa bir bölüm:*
+İtirazın adımlarını bul: kabul, karşı görüş, gerekçe ve kısmi uzlaşma.
+```c1-activity
+{
+  "id": "c1-7-2-reading",
+  "kind": "choice",
+  "title": "7.2 · Nazik itiraz",
+  "prompt": "Lindner'in tartışma stratejisi için hangisi doğru?",
+  "stimulusDe": "Moderatorin: Frau Huber, Sie fordern ein generelles Handyverbot an Schulen. Warum?\n\nHuber: Weil die Kinder sich nicht mehr konzentrieren können. Das ist doch offensichtlich.\n\nLindner: Ich verstehe Ihre Sorge, allerdings sehe ich das etwas anders. Ein Verbot löst das Problem nicht, es verschiebt es nur nach Hause.\n\nHuber: Aber irgendwo muss man doch anfangen!\n\nLindner: Da bin ich ganz bei Ihnen. Man darf nur nicht vergessen, dass Medienkompetenz ebenfalls gelernt werden muss – und zwar am besten in der Schule.",
+  "options": [
+    "Er ignoriert das Argument von Frau Huber und bringt sofort ein neues Thema.",
+    "Er erkennt die Sorge an, widerspricht mit „allerdings“, begründet und gibt ihr anschließend teilweise recht.",
+    "Er stimmt Frau Huber vollständig zu, um keinen Konflikt zu erzeugen."
+  ],
+  "correct": 1,
+  "explanation": "*Ich verstehe Ihre Sorge, allerdings …* → gerekçe (yasak sorunu eve kaydırır) → *Da bin ich ganz bei Ihnen* kısmi uzlaşma; ardından kendi noktasını (medya yetkinliği) tekrar vurguluyor.",
+  "listen": false
+}
+```
 
-> *Moderatorin: Frau Huber, Sie fordern ein generelles Handyverbot an Schulen. Warum?*
->
-> *Huber: Weil die Kinder sich nicht mehr konzentrieren können. Das ist doch offensichtlich.*
->
-> *Lindner: Ich verstehe Ihre Sorge, allerdings sehe ich das etwas anders. Ein Verbot löst das Problem nicht, es verschiebt es nur nach Hause.*
->
-> *Huber: Aber irgendwo muss man doch anfangen!*
->
-> *Lindner: Da bin ich ganz bei Ihnen. Man darf nur nicht vergessen, dass Medienkompetenz ebenfalls gelernt werden muss – und zwar am besten in der Schule.*
-
-**Sorular:**
-1. Lindner itirazına nasıl başlıyor? → ______
-2. Lindner'in ana karşı argümanı nedir? → ______
-3. Lindner nerede karşı tarafa kısmen hak veriyor? → ______
-
-**Cevap:**
-1) Önce endişeyi kabul ediyor: *Ich verstehe Ihre Sorge, allerdings sehe ich das etwas anders.*
-2) Yasak sorunu çözmez, eve kaydırır; ayrıca medya yetkinliği okulda öğrenilmeli.
-3) *Da bin ich ganz bei Ihnen.* — bir yerden başlamak gerektiği konusunda.
+```c1-activity
+{
+  "id": "c1-7-2-listening",
+  "kind": "choice",
+  "title": "7.2 · Dinle: toplantıda itiraz",
+  "prompt": "Metni önce ekran metnini açmadan dinle. İkinci konuşmacı ne öneriyor?",
+  "options": [
+    "Die Spätschicht ganz abzuschaffen.",
+    "Die neue Regel zuerst in einer Abteilung zu testen und nach einem Monat zu bewerten.",
+    "Die Entscheidung der Geschäftsführung zu überlassen und nichts zu ändern."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı amacı kabul ediyor (*nachvollziehbar*), itiraz ediyor (*allerdings*), gerekçe veriyor (çocuk bakımı) ve uzlaşma öneriyor: önce tek bölümde dene, bir ay sonra değerlendir.",
+  "listen": true,
+  "stimulusDe": "Ich finde es nachvollziehbar, dass wir die Schichten gerechter verteilen wollen. Allerdings sehe ich bei der Idee, dass alle zwingend zwei Spätschichten pro Woche übernehmen, ein Problem. Man darf nicht vergessen, dass einige Kolleginnen und Kollegen am Abend Kinder betreuen müssen. Mein Vorschlag wäre daher, die neue Regel zunächst nur in einer Abteilung zu testen. Nach einem Monat könnten wir gemeinsam bewerten, ob sie funktioniert, und sie dann eventuell anpassen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Bu itirazı yumuşat: *Nein, das ist völlig falsch.*
@@ -2176,13 +3244,63 @@ C1 tartışma dili sert değildir. Önce karşı tarafın noktasını tanı, son
 7) *Lassen Sie mich bitte kurz ausreden.*
 8) *Vielleicht können wir uns darauf einigen, dass klare Regeln wichtiger sind als ein totales Verbot.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Sesli oyna: Biri “Homeoffice sollte für alle Pflicht werden” diyor. 60 saniyede kibar ama net itiraz et: önce kabul (*nachvollziehbar*), sonra *allerdings*, sonra *Man darf nicht vergessen …*, sonunda uzlaşma önerisi.
+```c1-activity
+{
+  "id": "c1-7-2-writing",
+  "kind": "output",
+  "title": "7.2 · Yazılı karşı görüş",
+  "prompt": "Bir arkadaşın “Für alle Studierenden sollte es eine Anwesenheitspflicht geben” diyor. 70–100 Almanca kelimeyle kibar bir karşı görüş yaz: kabul (*nachvollziehbar*) → itiraz (*allerdings*) → gerekçe → örnek → uzlaşma önerisi.",
+  "modelDe": "Dein Argument ist nachvollziehbar: Wer regelmäßig in der Vorlesung sitzt, verpasst weniger und bleibt eher am Ball. Allerdings sehe ich eine allgemeine Anwesenheitspflicht kritisch. Viele Studierende arbeiten neben dem Studium oder betreuen Angehörige und können nicht jeden Termin wahrnehmen. Eine Kollegin von mir hat zum Beispiel nur dank aufgezeichneter Vorlesungen ihr Studium neben einem Teilzeitjob geschafft. Man darf außerdem nicht vergessen, dass Anwesenheit allein noch kein Lernen garantiert. Ein Kompromiss wäre, die Pflicht auf Seminare mit Diskussionen zu beschränken.",
+  "rubric": [
+    "Önce karşı tarafı kabul ettim.",
+    "*Allerdings* ile net itiraz ettim.",
+    "Gerekçe ve örnek var.",
+    "Uygulanabilir bir uzlaşma önerdim."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-7-2-speaking",
+  "kind": "output",
+  "title": "7.2 · Konuş: itiraz et",
+  "prompt": "Biri “Homeoffice sollte für alle Pflicht werden” diyor. 60–90 saniye veya 60–90 Almanca kelimeyle kibar ama net itiraz et: kabul → *allerdings* → *Man darf nicht vergessen, dass …* → uzlaşma önerisi. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ich kann gut nachvollziehen, dass viele die Vorteile des Homeoffice schätzen, etwa die gesparte Zeit. Allerdings sehe ich eine allgemeine Pflicht kritisch. Man darf nicht vergessen, dass nicht jeder zu Hause einen ruhigen Arbeitsplatz hat, und manche Tätigkeiten, zum Beispiel an der Rezeption, lassen sich gar nicht von zu Hause erledigen. Außerdem leidet der Austausch im Team, wenn man sich kaum noch sieht. Ein Kompromiss wäre aus meiner Sicht, dass jeder selbst zwei Homeoffice-Tage pro Woche wählen kann, sofern die Arbeit das zulässt.",
+  "rubric": [
+    "Önce kabul ettim.",
+    "İtirazım net ama kibar.",
+    "Gerekçem somut.",
+    "Uzlaşma önerisiyle bitirdim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [Bunu biraz farklı görüyorum] → *Ich sehe das etwas anders* · [Buna sadece kısmen katılıyorum] → *Da bin ich nur teilweise einverstanden* · [Kısaca araya girebilir miyim?] → *Darf ich kurz einhaken?*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da tartışma üslubu genelde dolaylı ve kibardır; *Da muss ich leider widersprechen* veya *Ich würde das ein bisschen anders sehen* gibi yumuşatılmış ifadeler doğrudan *Das stimmt nicht*'ten daha iyi karşılanır. Resmî ortamda karşı tarafa *Frau/Herr + soyadı* ile hitap edilir.
 
-🎯 **MİNİ GÖREV:** Sınıf arkadaşın “Für alle Studierenden sollte es eine Anwesenheitspflicht geben” diyor. Ona yazılı olarak 6–8 cümlelik kibar bir karşı görüş yaz: kabul → itiraz → gerekçe → örnek → uzlaşma.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-7-2-transfer",
+  "kind": "output",
+  "title": "7.2 · Sözü almak ve korumak",
+  "prompt": "Bir tartışmada sözün kesiliyor ve sen de başka birinin sözünü nazikçe almak istiyorsun. 60–90 Almanca kelimeyle kısa bir diyalog bölümü yaz: sözün kesildiğinde ne dersin (*Lassen Sie mich bitte kurz ausreden*), sonra başkasının sözünü nazikçe nasıl alırsın (*Darf ich kurz einhaken?*) ve kısa bir itirazla bitir.",
+  "modelDe": "Ich: Meiner Meinung nach sollten Supermärkte länger geöffnet haben, weil viele erst spät von der Arbeit kommen …\nHerr Berger: Das ist doch völlig unnötig!\nIch: Lassen Sie mich bitte kurz ausreden. Ich wollte noch ergänzen, dass gerade Schichtarbeiter davon profitieren würden.\nHerr Berger: Aber die Angestellten …\nFrau Koç: Darf ich kurz einhaken? Ich verstehe beide Seiten. Allerdings sollte man nicht vergessen, dass längere Öffnungszeiten auch längere Schichten für das Personal bedeuten. Vielleicht wäre ein langer Einkaufsabend pro Woche ein guter Kompromiss.",
+  "rubric": [
+    "Sözümü kibarca korudum.",
+    "Sözü nazikçe aldım.",
+    "İtiraz gerekçeli.",
+    "Ton saygılı kaldı."
+  ],
+  "minWords": 60
+}
+```
 
 ---
 ## 📗 Lektion 7.3 — Spontane Cevap ve Zaman Kazanma
@@ -2212,25 +3330,42 @@ C1’de hemen mükemmel cevap vermek zorunda değilsin. Önce soruyu çerçevele
 > – Ich müsste darüber genauer nachdenken, aber ein Punkt ist sicher: Kinder brauchen eine Beziehung zu einem Menschen. = Bunu daha detaylı düşünmem gerekir ama bir nokta kesin: Çocukların bir insanla ilişkiye ihtiyacı var.
 
 📖 **OKUMA METNİ**
-*Spontan cevap için dört adımlık bir yöntem:*
+Spontan cevap yönteminin dört adımını ve her adımın faydasını bul.
+```c1-activity
+{
+  "id": "c1-7-3-reading",
+  "kind": "choice",
+  "title": "7.3 · Dört adım",
+  "prompt": "Metne göre hangisi doğru?",
+  "stimulusDe": "Erstens: Die Frage aufnehmen. Wer die Frage kurz wiederholt oder einordnet („Wenn ich es richtig verstanden habe …“), gewinnt Zeit und zeigt, dass er zugehört hat.\n\nZweitens: Eine vorläufige Position nennen. „Spontan würde ich sagen …“ signalisiert, dass man sich festlegt, aber offen bleibt.\n\nDrittens: Einen Grund und ein Beispiel liefern. Eine einzige gut erklärte Begründung wirkt überzeugender als fünf halbe.\n\nViertens: Den Bogen zurückschlagen – etwa mit „Deshalb würde ich sagen …“. So endet die Antwort klar statt zu verpuffen.",
+  "options": [
+    "Man sollte möglichst viele Gründe nennen, damit die Antwort vollständig wirkt.",
+    "Wer die Frage kurz einordnet, gewinnt Zeit; eine gut erklärte Begründung überzeugt mehr als mehrere halbe, und am Ende kehrt man zur Position zurück.",
+    "Eine vorläufige Position ist gefährlich, weil man sie später nicht mehr ändern darf."
+  ],
+  "correct": 1,
+  "explanation": "Metin: soruyu çerçevelemek zaman kazandırır; *eine einzige gut erklärte Begründung* daha ikna edici; *Deshalb würde ich sagen* ile kapanış. *Spontan würde ich sagen* pozisyonun açık kalabileceğini gösterir.",
+  "listen": false
+}
+```
 
-> *Erstens: Die Frage aufnehmen. Wer die Frage kurz wiederholt oder einordnet („Wenn ich es richtig verstanden habe …“), gewinnt Zeit und zeigt, dass er zugehört hat.*
->
-> *Zweitens: Eine vorläufige Position nennen. „Spontan würde ich sagen …“ signalisiert, dass man sich festlegt, aber offen bleibt.*
->
-> *Drittens: Einen Grund und ein Beispiel liefern. Eine einzige gut erklärte Begründung wirkt überzeugender als fünf halbe.*
->
-> *Viertens: Den Bogen zurückschlagen – etwa mit „Deshalb würde ich sagen …“. So endet die Antwort klar statt zu verpuffen.*
-
-**Sorular:**
-1. Soruyu tekrar etmenin iki faydası nedir? → ______
-2. *Spontan würde ich sagen* neyi işaret eder? → ______
-3. Metne göre kaç gerekçe yeterli? → ______
-
-**Cevap:**
-1) Zaman kazandırır ve dinlediğini gösterir.
-2) Bir pozisyon aldığını ama fikrini değiştirmeye açık olduğunu.
-3) İyi açıklanmış tek bir gerekçe, birçok yarım gerekçeden daha ikna edicidir.
+```c1-activity
+{
+  "id": "c1-7-3-listening",
+  "kind": "choice",
+  "title": "7.3 · Dinle: spontan cevap",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının pozisyonu nedir?",
+  "options": [
+    "Kinder sollten ab 16 auf keinen Fall wählen dürfen.",
+    "Eher ja, wenn die Schulen politische Bildung früher anbieten.",
+    "Sie hat keine Meinung, weil das Thema zu kompliziert ist."
+  ],
+  "correct": 1,
+  "explanation": "Dört adım: çerçeveleme (*Wenn ich die Frage richtig verstehe*), geçici pozisyon (*Spontan würde ich sagen: eher ja*), gerekçe + örnek, *Deshalb … sofern …* koşullu kapanış.",
+  "listen": true,
+  "stimulusDe": "Wenn ich die Frage richtig verstehe, geht es darum, ob man das Wahlalter allgemein auf sechzehn senken sollte. Spontan würde ich sagen: eher ja. Mein wichtigster Grund ist, dass viele Entscheidungen, zum Beispiel beim Klima oder bei der Bildung, gerade junge Menschen lange betreffen. In meinem Umfeld habe ich erlebt, dass Sechzehnjährige sich sehr ernsthaft mit Politik beschäftigen, wenn sie in der Schule gut darauf vorbereitet werden. Deshalb würde ich sagen: Ein Wahlrecht ab sechzehn ist sinnvoll, sofern politische Bildung früher in den Unterricht kommt."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Zaman kazanma ifadesi yaz (3 farklı).
@@ -2252,43 +3387,133 @@ C1’de hemen mükemmel cevap vermek zorunda değilsin. Önce soruyu çerçevele
 7) *Da bin ich mir ehrlich gesagt nicht sicher, aber ich vermute, dass …*
 8) Kontrol: çerçeve → geçici pozisyon → gerekçe + örnek → *Deshalb …* ile kapanış.
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Aşağıdaki soruları rastgele seç, 5 saniye düşün, sonra 45 saniye cevap ver: *Sollte man Plastiksackerl verbieten?* · *Ist Social Media gut für die Demokratie?* · *Sollten Kinder ab 16 wählen dürfen?* Dört adımı kullan.
+```c1-activity
+{
+  "id": "c1-7-3-writing",
+  "kind": "output",
+  "title": "7.3 · Yazılı spontan cevap",
+  "prompt": "Bu soruya dört adımlı bir cevap yaz (60–90 Almanca kelime): *Sollten Hausaufgaben abgeschafft werden?* Adımlar: *Wenn ich die Frage richtig verstehe …* → *Spontan würde ich sagen …* → bir gerekçe + bir örnek → *Deshalb würde ich sagen …*",
+  "modelDe": "Wenn ich die Frage richtig verstehe, geht es darum, ob Schülerinnen und Schüler gar keine Hausaufgaben mehr bekommen sollten. Spontan würde ich sagen: nicht ganz abschaffen, aber deutlich reduzieren. Mein wichtigster Grund ist, dass Kinder zu Hause sehr unterschiedliche Bedingungen haben. Ein Kind mit eigenem Schreibtisch und Eltern, die helfen können, hat einen klaren Vorteil gegenüber einem Kind, das sich ein kleines Zimmer mit Geschwistern teilt. Deshalb würde ich sagen: Übungsphasen sollten möglichst in der Schule stattfinden, und zu Hause sollte nur kurz wiederholt werden.",
+  "rubric": [
+    "Soruyu çerçeveledim.",
+    "Geçici pozisyonum net.",
+    "Tek ama iyi açıklanmış gerekçe + örnek.",
+    "*Deshalb* ile toparladım."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-7-3-speaking",
+  "kind": "output",
+  "title": "7.3 · Konuş: beklenmedik soru",
+  "prompt": "Bir soru seç: *Sollte man Plastiksackerl verbieten?* · *Ist Social Media gut für die Demokratie?* · *Sollten Hotels Haustiere erlauben?* 5 saniye düşün, sonra 45–60 saniye dört adımla cevap ver. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Wenn ich die Frage richtig verstehe, geht es darum, ob Hotels Gäste mit Haustieren aufnehmen sollten. Spontan würde ich sagen: ja, aber nicht in allen Zimmern. Mein wichtigster Grund ist, dass viele Menschen nur dann verreisen können, wenn ihr Hund mitkommen darf. Gleichzeitig gibt es Gäste mit Allergien. In einem Hotel, das ich kenne, gibt es deshalb eigene Zimmer für Tiere. Deshalb würde ich sagen: Haustiere ja, wenn es klare Regeln und getrennte Zimmer gibt.",
+  "rubric": [
+    "Soruyu çerçeveleyerek başladım.",
+    "Pozisyonum net ama açık.",
+    "Gerekçe + örnek var.",
+    "Net bir kapanış yaptım."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [Bu ilginç bir soru] → *Das ist eine interessante Frage* · [doğru anladıysam] → *Wenn ich es richtig verstanden habe* · [spontan olarak derdim ki] → *Spontan würde ich sagen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da 16 yaşındakiler genel seçimlerde oy kullanabilir; bu yüzden *Wählen mit 16* konusu tartışma sorularında sık geçer. Sözlü sınavda sınav görevlisi bilerek beklenmedik bir soru sorabilir — sessiz kalmak yerine zaman kazanma kalıplarını kullanmak olumlu değerlendirilir.
 
-🎯 **MİNİ GÖREV:** Kendine 5 beklenmedik soru yaz (iş, şehir, eğitim, çevre, teknoloji). Her birine dört adımlı 30 saniyelik cevap ver ve kendini kaydet.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-7-3-transfer",
+  "kind": "output",
+  "title": "7.3 · Mülakat sorusu",
+  "prompt": "Bir iş görüşmesinde beklenmedik bir soru geliyor: *Was würden Sie tun, wenn ein Gast sich lautstark über sein Zimmer beschwert?* 70–100 Almanca kelimeyle dört adımlı bir cevap yaz (Sie). Kendi deneyiminden kısa bir örnek ver; şirket kuralı uydurma.",
+  "modelDe": "Wenn ich die Frage richtig verstehe, möchten Sie wissen, wie ich mit einer akuten Beschwerde umgehe. Spontan würde ich sagen: zuerst ruhig zuhören und den Gast nicht unterbrechen. Wer sich ernst genommen fühlt, beruhigt sich meist schneller. In meinem letzten Job hat sich ein Gast zum Beispiel über Lärm beschwert; ich habe mich entschuldigt, das Problem notiert und ihm noch am selben Abend ein ruhigeres Zimmer angeboten. Deshalb würde ich sagen: Zuhören, eine konkrete Lösung anbieten und später nachfragen, ob alles in Ordnung ist.",
+  "rubric": [
+    "Soruyu kendi sözlerimle çerçeveledim.",
+    "Net bir yaklaşım söyledim.",
+    "Somut bir deneyim örneği verdim.",
+    "Resmî Sie üslubu tutarlı."
+  ],
+  "minWords": 70
+}
+```
 
 ---
-## 📝 MODÜL 7 TESTİ (100 puan)
-1. (10) Kısa sunumun beş bölümünü sırala ve her biri için birer Almanca kalıp ver.
-2. (10) Gliederung cümlesi yaz: *Digitalisierung in der Verwaltung* — avantajlar, riskler, sonuç.
-3. (10) Bu girişi düzelt: *Ja, also, ähm, ich rede jetzt halt über Tourismus.*
-4. (10) Bu itirazı kibar hale getir: *Das ist Unsinn, Sie haben keine Ahnung.*
-5. (10) *Ihr Punkt ist nachvollziehbar, allerdings …* ile itiraz et: *Alle Geschäfte sollten um 18 Uhr schließen.*
-6. (10) Sözün kesildiğinde ne dersin? Sen birinin sözünü nazikçe nasıl alırsın? (iki cümle)
-7. (15) Spontan soruya dört adımlı cevap yaz: *Sollten Hausaufgaben abgeschafft werden?*
-8. (15) “Sollte Wien mehr Fußgängerzonen bekommen?” konusunda 80–100 kelimelik konuşma metni yaz (Einstieg → Gliederung → 2 nokta → Fazit).
-9. (10) *Keine Ahnung* ve *Das stimmt nicht* yerine C1 düzeyinde iki alternatif yaz.
+## 📝 MODÜL 7 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) Einstieg (*Ich möchte heute über … sprechen*) → Gliederung (*Zunächst … anschließend … zum Schluss …*) → Punkt 1 (*Ein Vorteil ist …*) → Punkt 2 (*Ein Risiko sehe ich …*) → Fazit (*Zusammenfassend würde ich sagen …*).
-2) *Zunächst gehe ich auf die Vorteile der digitalen Verwaltung ein, anschließend auf mögliche Risiken, und zum Schluss ziehe ich ein Fazit.*
-3) *Ich möchte heute über den Tourismus in Österreich sprechen.*
-4) *Da muss ich leider widersprechen.* / *Ich sehe das etwas anders.*
-5) *Ihr Punkt ist nachvollziehbar, allerdings brauchen viele Berufstätige längere Öffnungszeiten.*
-6) *Lassen Sie mich bitte kurz ausreden.* · *Darf ich kurz einhaken?*
-7) Kontrol: soruyu çerçeveleme → geçici pozisyon (*Spontan würde ich sagen …*) → gerekçe + örnek → *Deshalb …*
-8) Kontrol: beş bölüm duyulur; geçiş ifadeleri; dolgu kelime yok; net sonuç.
-9) *Da bin ich mir nicht sicher, aber ich vermute …* · *Das sehe ich etwas anders.*
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-7-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 7 · Sunum girişini değerlendir",
+  "prompt": "Bu sunum girişinde ne eksik?",
+  "options": [
+    "Eine Gliederung, die dem Publikum sagt, welche Punkte folgen.",
+    "Ein Fazit am Anfang, damit das Publikum das Ergebnis schon kennt.",
+    "Mehr Füllwörter, damit der Vortrag natürlicher klingt."
+  ],
+  "correct": 0,
+  "explanation": "Konuşmacı konuyu tanıtıyor ve doğrudan ilk örneğe geçiyor; hangi noktaların geleceğini söyleyen bir Gliederung yok. Dolgu kelimeler zaten var ve azaltılmalı.",
+  "listen": false,
+  "stimulusDe": "Ja, also, ich möchte heute über Fußgängerzonen in Wien sprechen. Ähm, letzte Woche war ich zum Beispiel in der Mariahilfer Straße, und da war es echt voll, aber halt auch irgendwie angenehm, weil keine Autos fahren …"
+}
+```
+
+```c1-activity
+{
+  "id": "c1-7-test-writing",
+  "kind": "output",
+  "title": "Kapitel 7 · Konuşma metni",
+  "prompt": "“Sollte Wien mehr Fußgängerzonen bekommen?” konusunda 80–110 Almanca kelimelik bir konuşma metni yaz: Einstieg → Gliederung → iki nokta → Fazit. Geçiş ifadelerini kullan, dolgu kelime yazma; istatistik uydurma.",
+  "modelDe": "Ich möchte heute über die Frage sprechen, ob Wien mehr Fußgängerzonen bekommen sollte. Zunächst gehe ich auf die Vorteile ein, anschließend auf mögliche Probleme, und zum Schluss ziehe ich ein kurzes Fazit. Ein klarer Vorteil ist die höhere Lebensqualität: Ohne Autos wird es leiser, und Menschen verweilen länger auf Plätzen und in Geschäften. Mein zweiter Punkt betrifft die Probleme: Anrainer brauchen Zufahrt, und Lieferungen müssen weiterhin möglich sein. Zusammenfassend würde ich sagen: Mehr Fußgängerzonen sind sinnvoll, wenn Lieferzeiten und Ausnahmen für Anrainer von Anfang an mitgeplant werden.",
+  "rubric": [
+    "Beş bölüm duyulur.",
+    "Gliederung'da geçiş ifadeleri var.",
+    "Dolgu kelime yok.",
+    "Fazit net; rakam uydurmadım."
+  ],
+  "minWords": 80
+}
+```
+
+```c1-activity
+{
+  "id": "c1-7-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 7 · İtiraz + spontan cevap",
+  "prompt": "Biri “Alle Geschäfte sollten um 18 Uhr schließen” diyor. 90 saniye veya 70–100 Almanca kelimeyle cevap ver: önce kibarca itiraz et (kabul → *allerdings* → gerekçe), sonra moderatörün spontane sorusuna *(Und was wäre Ihr Kompromiss?)* dört adımla cevap ver. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Ihr Punkt ist nachvollziehbar, denn auch die Beschäftigten im Handel brauchen einen geregelten Feierabend. Allerdings brauchen viele Berufstätige längere Öffnungszeiten, weil sie selbst erst nach achtzehn Uhr von der Arbeit kommen. Zu Ihrer Frage nach einem Kompromiss: Wenn ich Sie richtig verstehe, suchen Sie eine Lösung, die beiden Seiten gerecht wird. Spontan würde ich sagen: ein bis zwei lange Einkaufsabende pro Woche. In einigen Städten funktioniert das bereits gut. Deshalb würde ich sagen: kein generelles Ende um achtzehn Uhr, aber klare Grenzen.",
+  "rubric": [
+    "İtirazı kabulle başlattım.",
+    "Gerekçem somut.",
+    "Spontan soruya dört adımla cevap verdim.",
+    "Ton kibar ve net."
+  ],
+  "minWords": 70,
+  "seconds": 90
+}
+```
 
 ---
 
 # 🎓 MODÜL 8 — Redemittel ve Bağlaç Sistemi (Diskursmarker & Kohärenz)
 
 **Modül hedefi:** Metni ve konuşmayı bağlaçlarla mantıklı, akıcı ve C1 düzeyinde kurmak.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Metni yapı kurucu ifadelerle (Im Folgenden, Darüber hinaus, Im Gegensatz dazu, Abschließend) taşımak; neden, sonuç, amaç ve koşulu doğru bağlaç ve fiil sırasıyla ilişkilendirmek; zıtlık, sınırlama ve vurguyu (zwar … aber, allerdings, hingegen, dennoch, insbesondere) olgun biçimde kullanmak.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -2319,21 +3544,42 @@ C1 metin okurun elinden tutar. Bağlaçlar sadece süs değil, düşünce yönle
 > – Dann „Im Gegensatz dazu …“. Aber Achtung: Nach diesen Ausdrücken steht das Verb direkt dahinter. = O zaman “Buna karşılık …”. Ama dikkat: Bu ifadelerden sonra fiil hemen arkasından gelir.
 
 📖 **OKUMA METNİ**
-*Önce bağlaçsız, sonra bağlaçlı aynı paragraf:*
+Bağlaçsız ve bağlaçlı versiyonu karşılaştır; her yapı kurucu ifadenin işlevini (giriş, ekleme, karşıtlık, sonuç) bul.
+```c1-activity
+{
+  "id": "c1-8-1-reading",
+  "kind": "choice",
+  "title": "8.1 · Yapı kurucu ifadeler",
+  "prompt": "İkinci versiyon için hangisi doğru?",
+  "stimulusDe": "(ohne Signale) Viele Städte führen Leihfahrräder ein. Sie sind günstig. Die Wartung ist teuer. Manche Städte haben die Systeme wieder abgeschafft.\n\n(mit Signalen) Im Folgenden geht es um Leihfahrräder, die viele Städte inzwischen anbieten. Für Nutzerinnen und Nutzer sind sie vor allem günstig. Darüber hinaus entlasten sie den öffentlichen Verkehr zu Stoßzeiten. Im Gegensatz dazu stehen die hohen Wartungskosten, die einige Städte dazu bewogen haben, ihre Systeme wieder abzuschaffen. Abschließend lässt sich festhalten, dass Leihfahrräder nur mit solider Finanzierung langfristig funktionieren.",
+  "options": [
+    "„Im Gegensatz dazu“ verbindet zwei Vorteile für Nutzerinnen und Nutzer.",
+    "„Darüber hinaus“ fügt einen weiteren Vorteil hinzu, „Im Gegensatz dazu“ stellt die Wartungskosten den Vorteilen gegenüber.",
+    "„Abschließend“ leitet ein neues Argument gegen Leihfahrräder ein."
+  ],
+  "correct": 1,
+  "explanation": "*Darüber hinaus* ekleme yapıyor (toplu taşımayı rahatlatma); *Im Gegensatz dazu* avantajları maliyetle karşılaştırıyor; *Abschließend* sonucu topluyor, yeni argüman getirmiyor.",
+  "listen": false
+}
+```
 
-> *(ohne Signale) Viele Städte führen Leihfahrräder ein. Sie sind günstig. Die Wartung ist teuer. Manche Städte haben die Systeme wieder abgeschafft.*
->
-> *(mit Signalen) Im Folgenden geht es um Leihfahrräder, die viele Städte inzwischen anbieten. Für Nutzerinnen und Nutzer sind sie vor allem günstig. Darüber hinaus entlasten sie den öffentlichen Verkehr zu Stoßzeiten. Im Gegensatz dazu stehen die hohen Wartungskosten, die einige Städte dazu bewogen haben, ihre Systeme wieder abzuschaffen. Abschließend lässt sich festhalten, dass Leihfahrräder nur mit solider Finanzierung langfristig funktionieren.*
-
-**Sorular:**
-1. İkinci versiyonda kaç tane yapı kurucu ifade var? Hangileri? → ______
-2. *Im Gegensatz dazu* hangi iki fikri karşılaştırıyor? → ______
-3. Hangi cümle tamamen yeni bir bilgi ekliyor? → ______
-
-**Cevap:**
-1) Dört: *Im Folgenden, Darüber hinaus, Im Gegensatz dazu, Abschließend*.
-2) Kullanıcı için avantajlar ↔ şehirler için yüksek bakım maliyeti.
-3) *Darüber hinaus entlasten sie den öffentlichen Verkehr zu Stoßzeiten.*
+```c1-activity
+{
+  "id": "c1-8-1-listening",
+  "kind": "choice",
+  "title": "8.1 · Dinle: bir sunumun akışı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının sonucu hangisi?",
+  "options": [
+    "Coworking-Räume sollten in kleinen Orten gar nicht gefördert werden.",
+    "Ein Coworking-Raum lohnt sich in kleinen Orten vor allem, wenn er mit anderen Angeboten kombiniert wird.",
+    "Coworking-Räume sind überall günstiger als ein Büro in der Stadt."
+  ],
+  "correct": 1,
+  "explanation": "Yapı: *Im Folgenden* (konu) → *Darüber hinaus* (ek avantaj) → *Im Gegensatz dazu* (az kullanıcı) → *Abschließend* (başka hizmetlerle birleştirme önerisi).",
+  "listen": true,
+  "stimulusDe": "Im Folgenden geht es um Coworking-Räume in kleineren Gemeinden. Für Menschen, die im Homeoffice arbeiten, bieten sie vor allem einen ruhigen Arbeitsplatz außerhalb der eigenen Wohnung. Darüber hinaus fallen lange Fahrten in die Stadt weg. Im Gegensatz dazu steht das Problem, dass es in kleinen Orten oft zu wenige Nutzerinnen und Nutzer gibt, um die Kosten zu decken. Abschließend lässt sich festhalten, dass solche Räume vor allem dann funktionieren, wenn sie mit anderen Angeboten kombiniert werden, etwa mit einer Bibliothek oder einem Café."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Fiil sırasını düzelt: *Darüber hinaus die Finanzierung spielt eine Rolle.*
@@ -2355,13 +3601,63 @@ C1 metin okurun elinden tutar. Bağlaçlar sadece süs değil, düşünce yönle
 7) *Es ist billig und schnell. Darüber hinaus ist es bequem.* (veya *zudem*, *ferner*)
 8) *Damit komme ich zum nächsten Punkt.* / *Ein weiterer Aspekt ist …*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: “Leihfahrräder in meiner Stadt – sinnvoll oder nicht?” *Im Folgenden – Darüber hinaus – Im Gegensatz dazu – Abschließend* sırasıyla dört işareti duyulur şekilde kullan.
+```c1-activity
+{
+  "id": "c1-8-1-writing",
+  "kind": "output",
+  "title": "8.1 · Paragraf kur",
+  "prompt": "“Sollten Museen einmal pro Monat gratis sein?” konusunda 70–100 Almanca kelimelik bir paragraf yaz. *Im Folgenden – Darüber hinaus – Im Gegensatz dazu – Abschließend* ifadelerini bu sırayla kullan; her birinden sonra çekimli fiil ikinci pozisyonda olsun. Rakam uydurma.",
+  "modelDe": "Im Folgenden geht es um die Frage, ob Museen einmal pro Monat freien Eintritt anbieten sollten. Ein solcher Tag ermöglicht vor allem Familien und Menschen mit wenig Geld einen Museumsbesuch. Darüber hinaus kommen dadurch Besucherinnen und Besucher, die sonst nie ein Museum betreten würden. Im Gegensatz dazu stehen die Einnahmeverluste, die gerade kleine Häuser schwer ausgleichen können. Abschließend lässt sich festhalten, dass ein Gratistag sinnvoll ist, wenn öffentliche Stellen die fehlenden Einnahmen zumindest teilweise übernehmen.",
+  "rubric": [
+    "Dört ifadeyi sırayla kullandım.",
+    "Fiil ikinci pozisyonda.",
+    "Karşıtlık gerçekten karşıt bir fikir.",
+    "Sonuç yeni argüman getirmiyor."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-8-1-speaking",
+  "kind": "output",
+  "title": "8.1 · Konuş: dört işaret",
+  "prompt": "60 saniye konuş: “Leihfahrräder in meiner Stadt – sinnvoll oder nicht?” *Im Folgenden – Darüber hinaus – Im Gegensatz dazu – Abschließend* duyulur olsun. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Im Folgenden geht es um Leihfahrräder in meiner Stadt. Für viele Menschen sind sie eine praktische Lösung für kurze Wege, zum Beispiel vom Bahnhof zur Arbeit. Darüber hinaus müssen sie sich nicht um Reparaturen kümmern. Im Gegensatz dazu stehen die Räder oft ungeordnet auf Gehwegen und behindern Fußgänger. Abschließend lässt sich festhalten, dass Leihfahrräder sinnvoll sind, wenn es feste Abstellplätze gibt.",
+  "rubric": [
+    "Dört işareti duyulur kullandım.",
+    "Fiil sırası doğru.",
+    "Bir örnek verdim.",
+    "Net bir sonuçla bitirdim."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [bundan sonra] → *im Folgenden* · [bunun ötesinde] → *darüber hinaus* · [buna karşılık] → *im Gegensatz dazu*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'daki üniversite ve resmî metinlerde *zudem, ferner, darüber hinaus* gibi bağlaçlar sık görülür; gündelik konuşmada ise *außerdem* ve *und dann* daha doğaldır. Sınav metninde aynı bağlacı üst üste kullanmamak önemlidir.
 
-🎯 **MİNİ GÖREV:** “Sollten Museen einmal pro Monat gratis sein?” konusunda 6 cümlelik bir paragraf yaz; en az dört farklı yapı kurucu ifade kullan ve altını çiz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-8-1-transfer",
+  "kind": "output",
+  "title": "8.1 · Ekip e-postasını yapılandır",
+  "prompt": "Bu dağınık notları ekibe gönderilecek 60–90 Almanca kelimelik düzenli bir e-postaya çevir (du/ihr): *neue Kaffeemaschine im Pausenraum – schneller – auch Tee möglich – aber teuer – Reinigung jeden Tag nötig – Vorschlag: Liste für Reinigung.* En az dört yapı kurucu ifade kullan.",
+  "modelDe": "Hallo zusammen,\n\nim Folgenden möchte ich kurz die neue Kaffeemaschine im Pausenraum vorstellen. Sie ist vor allem deutlich schneller als die alte. Darüber hinaus kann man damit auch Tee zubereiten. Im Gegensatz dazu stehen die höheren Kosten und der Aufwand, denn die Maschine muss jeden Tag gereinigt werden. Abschließend schlage ich vor, eine Liste aufzuhängen, in die sich jede und jeder für einen Reinigungstag einträgt.\n\nLiebe Grüße",
+  "rubric": [
+    "Notları mantıklı bir sıraya koydum.",
+    "En az dört yapı kurucu ifade var.",
+    "Ekip içi du/ihr üslubu tutarlı.",
+    "Somut bir öneriyle bitirdim."
+  ],
+  "minWords": 60
+}
+```
 
 ---
 ## 📗 Lektion 8.2 — Sebep, Sonuç, Amaç ve Koşul
@@ -2391,19 +3687,42 @@ Bağlaç sistemi C1’de neden-sonuç zincirini görünür yapar: *Aufgrund ... 
 > – Vorausgesetzt, dass genug gebaut wird, ja. = Yeterince inşa edilmesi şartıyla, evet.
 
 📖 **OKUMA METNİ**
-*Bir neden-sonuç zinciri:*
+Neden-sonuç zincirini çıkar: neden, sonuç, amaç ve koşulu ayrı ayrı bul.
+```c1-activity
+{
+  "id": "c1-8-2-reading",
+  "kind": "choice",
+  "title": "8.2 · Neden-sonuç zinciri",
+  "prompt": "Metindeki ilişkiler için hangisi doğru?",
+  "stimulusDe": "Aufgrund der steigenden Energiepreise haben viele Haushalte im vergangenen Winter weniger geheizt. Infolgedessen ist der Gasverbrauch deutlich zurückgegangen. Damit diese Entwicklung nicht auf Kosten der Gesundheit geht, fordern Fachleute gezielte Unterstützung für einkommensschwache Haushalte. Vorausgesetzt, dass diese Hilfe schnell ankommt, könnte der Staat Energie sparen und zugleich soziale Härten abfedern.",
+  "options": [
+    "„Infolgedessen“ nennt das Ziel der Fachleute.",
+    "„Aufgrund“ nennt die Ursache, „infolgedessen“ die Folge, „damit“ das Ziel und „vorausgesetzt, dass“ die Bedingung.",
+    "„Vorausgesetzt, dass“ beschreibt die Ursache der hohen Energiepreise."
+  ],
+  "correct": 1,
+  "explanation": "Neden: *aufgrund der steigenden Energiepreise*; sonuç: *infolgedessen* tüketim düştü; amaç: *damit* sağlık zarar görmesin; koşul: *vorausgesetzt, dass* yardım hızlı ulaşırsa.",
+  "listen": false
+}
+```
 
-> *Aufgrund der steigenden Energiepreise haben viele Haushalte im vergangenen Winter weniger geheizt. Infolgedessen ist der Gasverbrauch deutlich zurückgegangen. Damit diese Entwicklung nicht auf Kosten der Gesundheit geht, fordern Fachleute gezielte Unterstützung für einkommensschwache Haushalte. Vorausgesetzt, dass diese Hilfe schnell ankommt, könnte der Staat Energie sparen und zugleich soziale Härten abfedern.*
-
-**Sorular:**
-1. Neden (Ursache) hangisi, sonuç (Folge) hangisi? → ______
-2. *damit* cümlesi neyi ifade ediyor? → ______
-3. Son cümledeki koşul nedir? → ______
-
-**Cevap:**
-1) Neden: artan enerji fiyatları. Sonuç: daha az ısınma → gaz tüketiminin düşmesi.
-2) Amacı: gelişmenin sağlık pahasına olmaması.
-3) Yardımın hızlı ulaşması.
+```c1-activity
+{
+  "id": "c1-8-2-listening",
+  "kind": "choice",
+  "title": "8.2 · Dinle: gecikme zinciri",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacıya göre yeni sistem hangi koşulla işe yarar?",
+  "options": [
+    "Wenn alle Fahrgäste ein eigenes Auto haben.",
+    "Wenn die Informationen auch auf dem Bahnsteig angezeigt werden und nicht nur in der App.",
+    "Wenn die Züge in Zukunft gar nicht mehr verspätet sind."
+  ],
+  "correct": 1,
+  "explanation": "Zincir: *aufgrund* (inşaat) → *infolgedessen* (kaçan aktarmalar) → *damit* (bilgilendirme amacı) → *vorausgesetzt, dass* bilgiler perondaki ekranlarda da gösterilir.",
+  "listen": true,
+  "stimulusDe": "Aufgrund der Bauarbeiten auf der Weststrecke kommt es derzeit zu häufigen Verspätungen. Infolgedessen verpassen viele Pendlerinnen und Pendler ihren Anschlussbus. Damit sie rechtzeitig umplanen können, will der Verkehrsverbund künftig in Echtzeit über Verspätungen informieren. Vorausgesetzt, dass diese Informationen nicht nur in der App, sondern auch auf den Anzeigen am Bahnsteig erscheinen, könnte das System vielen Fahrgästen helfen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. *weil* yerine *aufgrund + Genitiv* kullan: *Weil das Wetter schlecht war, fiel das Konzert aus.*
@@ -2425,13 +3744,63 @@ Bağlaç sistemi C1’de neden-sonuç zincirini görünür yapar: *Aufgrund ... 
 7) Özne aynıysa *um … zu* daha doğaldır: *Ich spare Geld, um ein Auto zu kaufen.* (*damit* de dilbilgisel olarak mümkün ama hantal.)
 8) Örnek: *Aufgrund des Personalmangels … Infolgedessen … Damit … Vorausgesetzt, dass …*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir sorunu zincir hâlinde anlat (örnek: toplu taşımada gecikmeler): *Aufgrund … – Infolgedessen … – Damit … – Vorausgesetzt, dass …*
+```c1-activity
+{
+  "id": "c1-8-2-writing",
+  "kind": "output",
+  "title": "8.2 · Neden, sonuç, amaç, koşul",
+  "prompt": "“Warum ziehen viele junge Menschen in die Stadt?” sorusuna 70–100 Almanca kelimelik bir paragrafla cevap ver. *aufgrund + Genitiv*, *infolgedessen*, *damit* ve *vorausgesetzt, dass* en az birer kez olsun; fiil sırasına dikkat et. İstatistik uydurma.",
+  "modelDe": "Aufgrund der besseren Ausbildungs- und Arbeitsmöglichkeiten ziehen viele junge Menschen in die Stadt. Infolgedessen fehlen in manchen ländlichen Gemeinden Fachkräfte, und Vereine finden kaum noch Nachwuchs. Damit junge Menschen in ihrer Region bleiben, versuchen einige Gemeinden, mit günstigen Wohnungen und schnellem Internet attraktiver zu werden. Vorausgesetzt, dass es außerdem gute Verbindungen mit öffentlichen Verkehrsmitteln gibt, könnten auch Arbeitsplätze in der Stadt vom Land aus erreichbar sein. So müsste nicht jede berufliche Entscheidung auch einen Umzug bedeuten.",
+  "rubric": [
+    "Dört ilişkiyi açıkça kurdum.",
+    "*aufgrund* + Genitiv doğru.",
+    "*damit* ve *vorausgesetzt, dass* ile fiil sonda.",
+    "Rakam uydurmadım."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-8-2-speaking",
+  "kind": "output",
+  "title": "8.2 · Konuş: zincir",
+  "prompt": "60 saniyede bir iş sorununu zincir hâlinde anlat (örnek: resepsiyonda uzun bekleme süreleri): *Aufgrund … – Infolgedessen … – Damit … – Vorausgesetzt, dass …* Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Aufgrund mehrerer Krankenstände ist die Rezeption am Nachmittag oft nur mit einer Person besetzt. Infolgedessen müssen Gäste beim Check-in teilweise lange warten und sind schon bei der Ankunft unzufrieden. Damit sich das ändert, schlagen wir vor, dass eine Kollegin aus dem Reservierungsbüro zwischen drei und fünf Uhr aushilft. Vorausgesetzt, dass sie vorher kurz eingeschult wird, könnte das die Wartezeit deutlich verkürzen.",
+  "rubric": [
+    "Dört ilişkiyi sırayla kurdum.",
+    "Fiil sırası doğru.",
+    "Önerim somut.",
+    "Ton nesnel."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [nedeniyle] → *aufgrund + Gen.* · [bunun sonucunda] → *infolgedessen* · [şartıyla] → *vorausgesetzt, dass*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da *leistbar* (uygun fiyatlı, karşılanabilir) kelimesi konut tartışmalarında çok yaygındır; Almanya'da daha çok *bezahlbar* denir. Viyana belediye konutları (*Gemeindebau*) da bu tartışmaların klasik örneğidir.
 
-🎯 **MİNİ GÖREV:** “Warum ziehen viele junge Menschen in die Stadt?” sorusuna 120 kelimelik bir paragrafla cevap ver; dört bağlaç türünü (neden, sonuç, amaç, koşul) en az birer kez kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-8-2-transfer",
+  "kind": "output",
+  "title": "8.2 · Yöneticiye kısa gerekçe",
+  "prompt": "Yöneticine (Sie) yeni bir çalışma planı önerisi için 60–90 Almanca kelimelik bir gerekçe yaz: neden (örnek: kahvaltıda yoğunluk), sonuç, amaç ve koşul. *Aufgrund, infolgedessen, damit, vorausgesetzt, dass* kullan; rakam uydurma.",
+  "modelDe": "Sehr geehrter Herr Wallner,\n\naufgrund der hohen Auslastung am Wochenende ist das Frühstücksteam zwischen acht und zehn Uhr stark überlastet. Infolgedessen werden Tische langsamer abgeräumt, und einige Gäste haben sich bereits beschwert. Damit wir den Service verbessern können, schlage ich vor, an Samstagen und Sonntagen eine zusätzliche Halbtagskraft einzuplanen. Vorausgesetzt, dass das Budget es zulässt, könnten wir diese Lösung zunächst einen Monat lang testen.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Neden ve sonuç net.",
+    "Amaç ve koşul doğru bağlaçla.",
+    "Resmî Sie üslubu.",
+    "Rakam uydurmadım."
+  ],
+  "minWords": 60
+}
+```
 
 ---
 ## 📗 Lektion 8.3 — Zıtlık, Sınırlama ve Vurgu
@@ -2461,19 +3830,42 @@ Zıtlık bağlaçları metne derinlik verir. *aber* yerine bağlama göre *jedoc
 > – „Insbesondere“. Aber nicht in jedem Satz, sonst verliert es seine Wirkung. = “Insbesondere”. Ama her cümlede değil, yoksa etkisini kaybeder.
 
 📖 **OKUMA METNİ**
-*Bir görüş yazısından (Kommentar) alıntı:*
+Görüş yazısında yazarın karşı görüşü nasıl kabul ettiğini ve yine de pozisyonunu nasıl koruduğunu bul.
+```c1-activity
+{
+  "id": "c1-8-3-reading",
+  "kind": "choice",
+  "title": "8.3 · Zıtlık ve vurgu",
+  "prompt": "Yazarın pozisyonu için hangisi doğru?",
+  "stimulusDe": "Die Einführung einer Citymaut ist zweifellos unpopulär. Dennoch spricht vieles dafür. Insbesondere in Innenstädten, die unter Lärm und Abgasen leiden, könnte sie den Verkehr spürbar verringern. Allerdings müsste das Geld konsequent in den öffentlichen Verkehr fließen. Während Befürworter auf Städte wie Stockholm verweisen, warnen Gegner hingegen vor sozialer Ungleichheit. Nichtsdestotrotz bleibt die Maut ein Instrument, über das ernsthaft diskutiert werden sollte.",
+  "options": [
+    "Der Autor lehnt die Citymaut ab, weil sie unpopulär ist.",
+    "Der Autor räumt ein, dass die Maut unpopulär ist, hält sie aber für diskussionswürdig, wenn das Geld in den öffentlichen Verkehr fließt.",
+    "Der Autor beschreibt nur die Position der Gegner."
+  ],
+  "correct": 1,
+  "explanation": "*zweifellos unpopulär. Dennoch spricht vieles dafür* → kabul + pozisyon; *Allerdings müsste …* koşul; *Nichtsdestotrotz bleibt …* sonuç.",
+  "listen": false
+}
+```
 
-> *Die Einführung einer Citymaut ist zweifellos unpopulär. Dennoch spricht vieles dafür. Insbesondere in Innenstädten, die unter Lärm und Abgasen leiden, könnte sie den Verkehr spürbar verringern. Allerdings müsste das Geld konsequent in den öffentlichen Verkehr fließen. Während Befürworter auf Städte wie Stockholm verweisen, warnen Gegner hingegen vor sozialer Ungleichheit. Nichtsdestotrotz bleibt die Maut ein Instrument, über das ernsthaft diskutiert werden sollte.*
-
-**Sorular:**
-1. Yazar hangi kalıpla karşı görüşe rağmen pozisyonunu koruyor? → ______
-2. *Allerdings* ne tür bir sınırlama getiriyor? → ______
-3. *hingegen* hangi iki grubu karşılaştırıyor? → ______
-
-**Cevap:**
-1) *Dennoch spricht vieles dafür* ve sonda *Nichtsdestotrotz bleibt …*
-2) Bir koşul: paranın toplu taşımaya aktarılması gerekir.
-3) Destekçiler ↔ karşı çıkanlar.
+```c1-activity
+{
+  "id": "c1-8-3-listening",
+  "kind": "choice",
+  "title": "8.3 · Dinle: yorum",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Yorumcunun pozisyonu hangisi?",
+  "options": [
+    "Ein Verbot von Kurzstreckenflügen ist sinnvoll, insbesondere wenn eine gute Bahnverbindung existiert.",
+    "Kurzstreckenflüge sollten ohne Ausnahme erhalten bleiben.",
+    "Die Bahn ist grundsätzlich langsamer und daher keine Alternative."
+  ],
+  "correct": 0,
+  "explanation": "*Zwar … aber* kabul, *insbesondere* vurgu (iyi tren bağlantısı), *hingegen* karşı grup, *Dennoch* pozisyon. Sonuç: koşullu yasak.",
+  "listen": true,
+  "stimulusDe": "Ein Verbot von Kurzstreckenflügen klingt zwar radikal, aber es ist durchaus sinnvoll. Insbesondere auf Strecken, für die es eine schnelle Bahnverbindung von wenigen Stunden gibt, lassen sich viele Flüge ersetzen. Kritiker weisen hingegen darauf hin, dass Umsteigeverbindungen für Langstreckenreisende schwieriger werden. Dieser Einwand ist berechtigt, allerdings ließe er sich durch bessere Zugverbindungen zu den Flughäfen lösen. Dennoch sollte das Verbot nur dort gelten, wo die Bahn tatsächlich eine Alternative ist."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. *aber* yerine *dennoch* kullan: *Es regnet, aber wir gehen spazieren.*
@@ -2495,43 +3887,133 @@ Zıtlık bağlaçları metne derinlik verir. *aber* yerine bağlama göre *jedoc
 7) *Nichtsdestotrotz bleibt das Thema für die Zukunft der Stadt zentral.*
 8) *Das ist eines der wichtigsten Probleme.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: “Sollte in Innenstädten eine Citymaut eingeführt werden?” Kullan: *zwar … aber, allerdings, hingegen, dennoch, insbesondere.*
+```c1-activity
+{
+  "id": "c1-8-3-writing",
+  "kind": "output",
+  "title": "8.3 · Görüş paragrafı",
+  "prompt": "“Sollten Supermärkte am Sonntag öffnen dürfen?” konusunda 80–110 Almanca kelimelik bir görüş paragrafı yaz. En az bir *zwar … aber*, bir *allerdings*, bir *hingegen*, bir *dennoch* ve bir *insbesondere* kullan. Yasal durumu uydurma.",
+  "modelDe": "Eine Öffnung der Supermärkte am Sonntag wäre zwar für manche Kundinnen und Kunden bequem, aber ich halte sie nicht für notwendig. Insbesondere für die Beschäftigten im Handel ist der Sonntag oft der einzige Tag, an dem die ganze Familie freihat. Befürworter verweisen hingegen auf Berufstätige, die unter der Woche kaum Zeit zum Einkaufen haben. Dieses Argument ist nachvollziehbar, allerdings lassen sich Einkäufe meist gut auf den Samstag verlegen. Dennoch könnte man über Ausnahmen für kleine Geschäfte an Bahnhöfen oder in Tourismusorten nachdenken.",
+  "rubric": [
+    "Beş bağlacın hepsini doğru kullandım.",
+    "*Dennoch* ve *allerdings* sonrası fiil ikinci pozisyonda.",
+    "Pozisyonum net.",
+    "Yasal bilgi uydurmadım."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-8-3-speaking",
+  "kind": "output",
+  "title": "8.3 · Konuş: Citymaut",
+  "prompt": "60–90 saniye konuş: “Sollte in Innenstädten eine Citymaut eingeführt werden?” Kullan: *zwar … aber, allerdings, hingegen, dennoch, insbesondere.* Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Eine Citymaut ist zwar bei vielen Autofahrern unbeliebt, aber ich halte sie für ein wirksames Mittel. Insbesondere in Innenstädten mit viel Stau und Lärm könnte sie den Verkehr verringern. Gegner betonen hingegen, dass sie Menschen mit wenig Geld stärker belastet. Das ist ein ernstzunehmender Einwand, allerdings könnte man Ausnahmen für Anrainer und Pflegedienste vorsehen. Dennoch funktioniert eine Maut nur, wenn das eingenommene Geld konsequent in den öffentlichen Verkehr fließt.",
+  "rubric": [
+    "Beş bağlacı duyulur kullandım.",
+    "Karşı görüşü adilce aktardım.",
+    "Koşul belirttim.",
+    "Net bir pozisyonla bitirdim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [yine de] → *dennoch* · [ancak (sınırlama)] → *allerdings* · [buna karşın / öte yandan] → *hingegen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya basınındaki yorum yazılarında (*Kommentar*, *Gastkommentar*) bu karşıtlık bağlaçları çok sık geçer; gazete yorumlarını okumak bu yapıları bağlam içinde görmenin iyi bir yoludur.
 
-🎯 **MİNİ GÖREV:** Kısa bir görüş yazısı yaz (120 kelime): “Sollten Supermärkte am Sonntag öffnen dürfen?” En az bir *zwar … aber*, bir *allerdings*, bir *dennoch* ve bir *insbesondere* kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-8-3-transfer",
+  "kind": "output",
+  "title": "8.3 · Değerlendirme yanıtı",
+  "prompt": "Otelin internet sayfasında bir misafir “Das Frühstück war gut, aber teuer, aber das Personal war nett” yazmış. Otel adına 60–90 Almanca kelimelik kibar bir yanıt yaz (Sie): *zwar … aber*, *allerdings*, *insbesondere* ve *dennoch* kullan; fiyat veya indirim uydurma.",
+  "modelDe": "Sehr geehrter Gast,\n\nvielen Dank für Ihre Bewertung. Es freut uns, dass Ihnen das Frühstück geschmeckt hat und Sie sich insbesondere von unserem Team gut betreut gefühlt haben. Ihr Hinweis auf den Preis ist zwar nicht angenehm zu lesen, aber er ist für uns wertvoll. Unser Frühstück wird allerdings überwiegend mit regionalen Produkten zubereitet, was sich im Preis widerspiegelt. Dennoch nehmen wir Ihre Rückmeldung ernst und prüfen, ob wir zusätzlich ein kleineres Frühstück anbieten können.\n\nMit freundlichen Grüßen",
+  "rubric": [
+    "Dört bağlacı doğru kullandım.",
+    "*aber* tekrarı yok.",
+    "Ton kibar ve resmî.",
+    "Fiyat veya indirim uydurmadım."
+  ],
+  "minWords": 60
+}
+```
 
 ---
-## 📝 MODÜL 8 TESTİ (100 puan)
-1. (10) Fiil sırasını düzelt: *Darüber hinaus die Kosten sind gestiegen.* / *Dennoch wir bleiben optimistisch.*
-2. (10) *im Folgenden – darüber hinaus – im Gegensatz dazu – abschließend*: her biri için bir örnek cümle yaz.
-3. (10) *weil* yerine *aufgrund + Genitiv*: *Weil die Nachfrage hoch ist, steigen die Preise.*
-4. (10) Amaç (*damit*) mı sonuç (*sodass*) mı? Boşluğu doldur: *Die Stadt baut mehr Radwege, ___ weniger Menschen mit dem Auto fahren.* (amaç)
-5. (10) *vorausgesetzt, dass* ile koşul cümlesi kur (konu: dört günlük çalışma haftası).
-6. (10) *aber* tekrarını gider: *Das Angebot ist gut, aber teuer, aber beliebt.*
-7. (15) Neden → sonuç → amaç → koşul zinciriyle 5–6 cümlelik bir paragraf yaz: “Personalmangel in der Pflege”.
-8. (15) 100 kelimelik görüş paragrafı yaz: “Sollten Kurzstreckenflüge verboten werden?” — en az iki zıtlık bağlacı + bir vurgu bağlacı.
-9. (10) *bezahlbar* ve *leistbar* arasındaki farkı açıkla.
+## 📝 MODÜL 8 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Darüber hinaus sind die Kosten gestiegen.* / *Dennoch bleiben wir optimistisch.*
-2) Kontrol: her ifadeden sonra çekimli fiil hemen ikinci pozisyonda; *abschließend* sonda.
-3) *Aufgrund der hohen Nachfrage steigen die Preise.*
-4) *damit*
-5) *Eine Vier-Tage-Woche kann funktionieren, vorausgesetzt, dass die Arbeit gut organisiert ist.*
-6) *Das Angebot ist gut; es ist zwar teuer, dennoch ist es beliebt.* (veya *allerdings*)
-7) Kontrol: *aufgrund / infolgedessen / damit / vorausgesetzt, dass* doğru fiil sırasıyla.
-8) Kontrol: *zwar … aber / allerdings / hingegen / dennoch* + *insbesondere*; net pozisyon ve sonuç.
-9) İkisi de “uygun fiyatlı, karşılanabilir” demektir; *leistbar* Avusturya'da, *bezahlbar* Almanya'da daha yaygındır.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-8-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 8 · Bağlaç ve fiil sırası",
+  "prompt": "Bu paragrafta hangi cümle doğru?",
+  "options": [
+    "„Darüber hinaus die Mieten sind gestiegen.“",
+    "„Aufgrund der hohen Mieten suchen viele Familien eine leistbare Wohnung am Stadtrand.“",
+    "„Dennoch wir bleiben in der Innenstadt.“"
+  ],
+  "correct": 1,
+  "explanation": "*Aufgrund* + Genitiv doğru ve fiil ikinci pozisyonda. A ve C'de bağlaçtan sonra fiil ikinci pozisyonda olmalı: *Darüber hinaus sind die Mieten gestiegen.* / *Dennoch bleiben wir …* *leistbar* Avusturya'da yaygındır, Almanya'da daha çok *bezahlbar* denir.",
+  "listen": false,
+  "stimulusDe": "Wohnen in der Stadt\n\nDarüber hinaus die Mieten sind gestiegen. Aufgrund der hohen Mieten suchen viele Familien eine leistbare Wohnung am Stadtrand. Dennoch wir bleiben in der Innenstadt."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-8-test-writing",
+  "kind": "output",
+  "title": "Kapitel 8 · Bağlaç zinciri",
+  "prompt": "“Personalmangel in der Pflege” konusunda 70–100 Almanca kelimelik bir paragraf yaz: neden → sonuç → amaç → koşul zinciri (*aufgrund, infolgedessen, damit, vorausgesetzt, dass*) ve en az bir zıtlık bağlacı (*allerdings* veya *hingegen*) ve bir vurgu bağlacı (*insbesondere*). İstatistik uydurma.",
+  "modelDe": "Aufgrund der alternden Bevölkerung steigt der Bedarf an Pflege seit Jahren. Gleichzeitig verlassen viele Fachkräfte den Beruf wegen hoher Belastung. Infolgedessen müssen die verbleibenden Pflegekräfte noch mehr Aufgaben übernehmen, insbesondere in Nachtdiensten. Damit der Beruf wieder attraktiver wird, fordern Fachleute bessere Arbeitszeiten und mehr Ausbildungsplätze. Ausländische Fachkräfte könnten ebenfalls helfen, allerdings dauert die Anerkennung ihrer Abschlüsse oft lange. Vorausgesetzt, dass diese Verfahren schneller werden, könnte sich die Lage in einigen Jahren spürbar entspannen.",
+  "rubric": [
+    "Neden, sonuç, amaç ve koşul net.",
+    "Zıtlık ve vurgu bağlacı var.",
+    "Fiil sırası her yerde doğru.",
+    "Rakam uydurmadım."
+  ],
+  "minWords": 70
+}
+```
+
+```c1-activity
+{
+  "id": "c1-8-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 8 · Sözlü görüş",
+  "prompt": "90 saniye veya 60–90 Almanca kelimeyle konuş: “Sollten Kurzstreckenflüge verboten werden?” Bir yapı kurucu ifadeyle başla (*Im Folgenden …*), en az iki zıtlık bağlacı ve bir vurgu bağlacı kullan, *Abschließend* ile bitir. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Im Folgenden geht es um die Frage, ob Kurzstreckenflüge verboten werden sollten. Ein Verbot wirkt zwar streng, aber es könnte viel bewirken, insbesondere auf Strecken mit einer guten Bahnverbindung. Kritiker betonen hingegen, dass manche Regionen ohne Flughafen schlecht erreichbar sind. Dieser Einwand ist berechtigt, allerdings ließe er sich mit Ausnahmen lösen. Abschließend lässt sich festhalten, dass ein Verbot dort sinnvoll ist, wo die Bahn eine echte Alternative bietet.",
+  "rubric": [
+    "Yapı kurucu ifadeyle başlayıp bitirdim.",
+    "İki zıtlık ve bir vurgu bağlacı var.",
+    "Fiil sırası doğru.",
+    "Net bir pozisyon aldım."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
 # 🎓 MODÜL 9 — Konjunktiv I, Konjunktiv II ve Dolaylı Anlatım (Konjunktiv & indirekte Rede)
 
 **Modül hedefi:** Nazik, varsayımsal ve dolaylı anlatım yapılarını akademik ve resmi bağlamda kullanmak.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Konjunktiv II ile nazik rica, öneri ve varsayım kurmak; başkasının sözünü Konjunktiv I (gerekirse Konjunktiv II) ile tarafsız aktarmak; haberde ve akademik metinde kaynak (laut, zufolge) ve mesafe (soll, will) belirterek bilgi ile kendi görüşünü ayırmak.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -2562,17 +4044,42 @@ Konjunktiv II kibar ve varsayımsal dilin temelidir. *Ich will* serttir, *Ich w�
 > – An deiner Stelle würde ich noch ein Foto vom Thermostat mitschicken. = Senin yerinde olsam termostatın fotoğrafını da eklerdim.
 
 📖 **OKUMA METNİ**
-> *Was wäre, wenn die Innenstädte autofrei wären? Viele Fachleute meinen, die Luft wäre deutlich sauberer und der Lärm ginge zurück. Auf den frei gewordenen Flächen könnte man Bäume pflanzen, Radwege bauen oder Cafés einrichten. Allerdings müsste der öffentliche Verkehr zuverlässig funktionieren, sonst hätten vor allem Pendlerinnen und Pendler das Nachsehen. Auch der Handel hätte Bedenken: Wenn Kundschaft nicht mehr mit dem Auto käme, würden manche Geschäfte Umsatz verlieren. Es wäre daher sinnvoll, ein solches Modell zunächst in einem einzelnen Bezirk zu testen.*
+Metindeki tüm Konjunktiv II biçimlerini işaretle; hangileri varsayım, hangisi öneri bildiriyor?
+```c1-activity
+{
+  "id": "c1-9-1-reading",
+  "kind": "choice",
+  "title": "9.1 · Varsayım ve öneri",
+  "prompt": "Metin için hangisi doğru?",
+  "stimulusDe": "Was wäre, wenn die Innenstädte autofrei wären? Viele Fachleute meinen, die Luft wäre deutlich sauberer und der Lärm ginge zurück. Auf den frei gewordenen Flächen könnte man Bäume pflanzen, Radwege bauen oder Cafés einrichten. Allerdings müsste der öffentliche Verkehr zuverlässig funktionieren, sonst hätten vor allem Pendlerinnen und Pendler das Nachsehen. Auch der Handel hätte Bedenken: Wenn Kundschaft nicht mehr mit dem Auto käme, würden manche Geschäfte Umsatz verlieren. Es wäre daher sinnvoll, ein solches Modell zunächst in einem einzelnen Bezirk zu testen.",
+  "options": [
+    "Die Innenstadt ist bereits autofrei, und der Text berichtet über die Ergebnisse.",
+    "Der Text beschreibt eine hypothetische autofreie Innenstadt und schlägt mit „Es wäre daher sinnvoll …“ einen Test in einem Bezirk vor.",
+    "Der Text fordert, alle Geschäfte in der Innenstadt zu schließen."
+  ],
+  "correct": 1,
+  "explanation": "*wäre, ginge zurück, könnte, müsste, hätten, käme, würden* hepsi Konjunktiv II: gerçek değil, varsayım. Öneri: *Es wäre daher sinnvoll, … zu testen.*",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metin gerçek bir durumu mu, varsayımı mı anlatıyor? Hangi biçimler bunu gösteriyor? → ______
-2. Hangi iki grup endişe duyabilir? → ______
-3. Yazarın önerisi hangi kalıpla ifade ediliyor? → ______
-
-**Cevap:**
-1) Varsayım: *wäre, ginge zurück, könnte, müsste, hätten, käme, würden* — hepsi Konjunktiv II.
-2) İşe gidip gelenler (*Pendlerinnen und Pendler*) ve ticaret (*der Handel*, dükkânlar).
-3) *Es wäre daher sinnvoll, … zu testen.*
+```c1-activity
+{
+  "id": "c1-9-1-listening",
+  "kind": "choice",
+  "title": "9.1 · Dinle: nazik rica",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Arayan kişi ne rica ediyor?",
+  "options": [
+    "Dass die Hausverwaltung sofort die Miete senkt.",
+    "Dass ein Techniker die Heizung noch diese Woche überprüft und sie vorher kurz Bescheid bekommt.",
+    "Dass sie in eine andere Wohnung ziehen darf."
+  ],
+  "correct": 1,
+  "explanation": "*Könnten Sie … schicken?*, *Ich wäre Ihnen dankbar, wenn …*, *Es wäre sehr hilfreich, wenn …* — rica teknisyen ve önceden haber verilmesi. Kira indirimi veya taşınma yok.",
+  "listen": true,
+  "stimulusDe": "Guten Tag, hier spricht Elif Kaya aus der Wohnung Top 4. Ich rufe wegen der Heizung an, die seit gestern nur noch lauwarm ist. Könnten Sie bitte noch in dieser Woche einen Techniker schicken? Ich wäre Ihnen sehr dankbar, wenn Sie mir den Termin vorher kurz mitteilen würden, weil ich tagsüber arbeite. Es wäre auch hilfreich, wenn der Techniker mich vor seinem Besuch anrufen könnte. Vielen Dank im Voraus."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Kibar yap: *Ich will einen Termin.*
@@ -2594,13 +4101,63 @@ Konjunktiv II kibar ve varsayımsal dilin temelidir. *Ich will* serttir, *Ich w�
 7) *Es wäre sinnvoll, flexible Arbeitszeiten zunächst in einem Team zu testen.*
 8) *Er tut so, als ob er alles wüsste.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniye konuş: „Was wäre, wenn es in deiner Stadt keine Autos mehr gäbe?“ En az bir *wäre*, bir *hätte*, bir *könnte* ve bir *würde* kullan.
+```c1-activity
+{
+  "id": "c1-9-1-writing",
+  "kind": "output",
+  "title": "9.1 · Nazik e-posta",
+  "prompt": "Ev yönetimine (*Hausverwaltung*) 70–100 Almanca kelimelik nazik bir e-posta yaz: sorun (örnek: merdiven ışığı bir haftadır yanmıyor), rica, son tarih ve teşekkür. En az dört Konjunktiv II kalıbı kullan (*Könnten Sie …, Ich wäre Ihnen dankbar, wenn …, Es wäre schön, wenn …, Würden Sie …*). Kiracı hakkı uydurma.",
+  "modelDe": "Sehr geehrte Damen und Herren,\n\nich möchte Sie darauf hinweisen, dass das Licht im Stiegenhaus zwischen dem zweiten und dritten Stock seit etwa einer Woche nicht mehr funktioniert. Am Abend ist es dort sehr dunkel, was besonders für ältere Bewohner gefährlich sein könnte. Könnten Sie bitte veranlassen, dass die Lampe bis Ende nächster Woche repariert wird? Ich wäre Ihnen außerdem dankbar, wenn Sie die Hausbewohner kurz über den Termin informieren würden.\n\nVielen Dank im Voraus und freundliche Grüße",
+  "rubric": [
+    "Sorun somut.",
+    "En az dört Konjunktiv II kalıbı var.",
+    "Son tarih belirttim.",
+    "Ton nazik; hak uydurmadım."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-9-1-speaking",
+  "kind": "output",
+  "title": "9.1 · Konuş: Was wäre, wenn …",
+  "prompt": "60 saniye konuş: „Was wäre, wenn es in deiner Stadt keine Autos mehr gäbe?“ En az bir *wäre*, bir *hätte*, bir *könnte* ve bir *würde* kullan. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Wenn es in meiner Stadt keine Autos mehr gäbe, wäre es vor allem viel ruhiger. Kinder könnten auf der Straße spielen, und man würde öfter mit dem Rad fahren. Für ältere Menschen wäre es allerdings schwieriger, wenn sie nicht mehr mit dem Auto zum Arzt kommen könnten. Deshalb hätte ich gern mehr kleine Busse, die regelmäßig durch alle Viertel fahren. Insgesamt würde ich so eine Stadt aber gern einmal ausprobieren.",
+  "rubric": [
+    "Dört Konjunktiv II biçimini kullandım.",
+    "Varsayımı gerçekten ayırdım.",
+    "Bir sorun ve çözüm söyledim.",
+    "Akıcı bir sonuçla bitirdim."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [keşke … olsaydı] → *Wenn … doch nur … hätte/wäre* · [senin yerinde olsam] → *An deiner Stelle würde ich …* · [… olsaydınız minnettar olurum] → *Ich wäre Ihnen dankbar, wenn …*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da günlük konuşmada *würde* yerine sık sık *täte* duyarsın: *Ich tät sagen, …* (= *Ich würde sagen, …*), *Tätst du mir helfen?* Bu konuşma dilidir; resmî e-postada ve sınavda *würde / könnte* kullan.
 
-🎯 **MİNİ GÖREV:** Ev yönetimine (*Hausverwaltung*) 120 kelimelik nazik bir şikâyet e-postası yaz: sorun, rica, son tarih ve teşekkür. En az dört Konjunktiv II kalıbı kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-9-1-transfer",
+  "kind": "output",
+  "title": "9.1 · Misafire alternatif öner",
+  "prompt": "Bir misafir istediği oda tipini alamıyor. Resepsiyondan 50–80 Almanca kelimeyle nazik ve varsayımsal alternatifler sun (Sie, misafirle konuşma): *Wir könnten Ihnen …, Wäre es für Sie in Ordnung, wenn …, Falls Sie möchten, würden wir …*. Fiyat veya indirim uydurma.",
+  "modelDe": "Es tut mir leid, ein Zimmer mit Seeblick ist für heute leider nicht mehr frei. Wir könnten Ihnen aber ein ruhiges Zimmer zum Garten anbieten. Wäre es für Sie in Ordnung, wenn Sie heute dort übernachten? Falls Sie möchten, würden wir Sie morgen gern in ein Zimmer mit Seeblick umziehen lassen, sobald eines frei wird. Ich würde Ihnen dann rechtzeitig Bescheid geben.",
+  "rubric": [
+    "Sorunu nazikçe açıkladım.",
+    "En az üç Konjunktiv II kalıbı var.",
+    "Somut alternatifler sundum.",
+    "Fiyat uydurmadım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 9.2 — Konjunktiv I: Dolaylı Anlatım
@@ -2631,21 +4188,42 @@ Konjunktiv I özellikle haber, akademik özet ve rapor dilinde kullanılır: *Di
 > – Weil „wir sollen“ genauso aussieht wie der Indikativ. Dann nimmt man den Konjunktiv II. = Çünkü “wir sollen” Indikativ ile aynı görünüyor. O zaman Konjunktiv II kullanılır.
 
 📖 **OKUMA METNİ**
-*Önce doğrudan, sonra dolaylı anlatım:*
+Doğrudan ve dolaylı versiyonu karşılaştır; zamir, fiil ve kip nasıl değişiyor?
+```c1-activity
+{
+  "id": "c1-9-2-reading",
+  "kind": "choice",
+  "title": "9.2 · Doğrudan → dolaylı",
+  "prompt": "Neden *sie sollen* yerine *sie sollten* kullanılıyor?",
+  "stimulusDe": "(direkt) Die Bürgermeisterin einer Kleinstadt erklärte: „Wir bauen in den nächsten drei Jahren 200 neue Wohnungen. Die Mieten sollen bezahlbar bleiben. Ich bin zuversichtlich, dass wir das schaffen.“\n\n(indirekt) Die Bürgermeisterin einer Kleinstadt erklärte, die Stadt baue in den nächsten drei Jahren 200 neue Wohnungen. Die Mieten sollten bezahlbar bleiben. Sie sei zuversichtlich, dass man das schaffe.",
+  "options": [
+    "Weil „sollten“ höflicher klingt.",
+    "Weil der Konjunktiv I „sie sollen“ mit dem Indikativ identisch ist und deshalb der Konjunktiv II als Ersatz dient.",
+    "Weil die Bürgermeisterin über die Vergangenheit spricht."
+  ],
+  "correct": 1,
+  "explanation": "Konjunktiv I çoğulda Indikativ ile aynıysa (*sie sollen*), dolaylı anlatımı göstermek için Konjunktiv II (*sollten*) kullanılır. *baue* ve *sei* ise Indikativ'den farklı olduğu için Konjunktiv I kalır.",
+  "listen": false
+}
+```
 
-> *(direkt) Die Bürgermeisterin einer Kleinstadt erklärte: „Wir bauen in den nächsten drei Jahren 200 neue Wohnungen. Die Mieten sollen bezahlbar bleiben. Ich bin zuversichtlich, dass wir das schaffen.“*
->
-> *(indirekt) Die Bürgermeisterin einer Kleinstadt erklärte, die Stadt baue in den nächsten drei Jahren 200 neue Wohnungen. Die Mieten sollten bezahlbar bleiben. Sie sei zuversichtlich, dass man das schaffe.*
-
-**Sorular:**
-1. *wir bauen* neden *die Stadt baue* oldu? → ______
-2. *sollen* neden *sollten* oldu? → ______
-3. *ich bin* hangi biçime dönüştü? → ______
-
-**Cevap:**
-1) Konuşan kişi değişti (*wir* → *die Stadt*) ve Konjunktiv I 3. tekil şahıs *baue* Indikativ'den farklıdır.
-2) *sie sollen* Konjunktiv I'de de *sollen* olurdu (Indikativ ile aynı); bu yüzden Konjunktiv II *sollten* kullanılır.
-3) *sie sei* (Konjunktiv I).
+```c1-activity
+{
+  "id": "c1-9-2-listening",
+  "kind": "choice",
+  "title": "9.2 · Dinle: toplantıyı aktar",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Müdür toplantıda ne söylemiş?",
+  "options": [
+    "Dass das Team ab Juni weniger Urlaub bekommt.",
+    "Dass das neue Buchungssystem im Mai kommt, es Schulungen gibt und das Team Fragen vorher sammeln solle.",
+    "Dass sie selbst keine Erfahrung mit dem System habe und es deshalb nicht einführen wolle."
+  ],
+  "correct": 1,
+  "explanation": "Aktarım: *komme im Mai, es gebe … Schulungen, wir sollten Fragen … sammeln, sie sei zuversichtlich* — hepsi Konjunktiv I/II ile aktarılmış.",
+  "listen": true,
+  "stimulusDe": "Du warst ja gestern nicht bei der Besprechung, deshalb erzähle ich dir kurz, was die Chefin gesagt hat. Sie meinte, das neue Buchungssystem komme schon im Mai. Es gebe vorher zwei kurze Schulungen, die während der Arbeitszeit stattfänden. Wir sollten unsere Fragen schon jetzt sammeln und ihr bis Ende der Woche schicken. Außerdem sagte sie, sie sei zuversichtlich, dass die Umstellung ohne große Probleme klappe."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Konjunktiv I yaz (er/sie): *kommt, hat, kann, ist, wird*
@@ -2667,13 +4245,63 @@ Konjunktiv I özellikle haber, akademik özet ve rapor dilinde kullanılır: *Di
 7) *Er sagte, ich solle ihn anrufen.*
 8) *Das Unternehmen kündigte an, es werde die Preise senken.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede, katılmadığın bir toplantıyı bir iş arkadaşından duymuşsun gibi aktar: *Sie hat gesagt, … sei / habe / werde … · Er meinte, wir sollten …*
+```c1-activity
+{
+  "id": "c1-9-2-writing",
+  "kind": "output",
+  "title": "9.2 · Röportajı habere çevir",
+  "prompt": "Bu doğrudan alıntıları 60–90 Almanca kelimelik kısa bir habere çevir; tüm alıntılar dolaylı anlatımda olsun (Konjunktiv I, gerekirse Konjunktiv II):\nDie Schulleiterin: „Wir eröffnen im Herbst eine neue Bibliothek. Die Schüler können dort auch nachmittags lernen.“\nEin Schüler: „Ich freue mich sehr, weil ich zu Hause keinen ruhigen Platz habe.“\nDer Bürgermeister: „Die Gemeinde übernimmt einen Teil der Kosten.“",
+  "modelDe": "An der örtlichen Mittelschule entsteht eine neue Bibliothek. Die Schulleiterin erklärte, man eröffne sie im Herbst. Die Schülerinnen und Schüler könnten dort auch am Nachmittag lernen. Ein Schüler sagte, er freue sich sehr darüber, weil er zu Hause keinen ruhigen Platz habe. Auch die Gemeinde unterstützt das Projekt: Der Bürgermeister betonte, die Gemeinde übernehme einen Teil der Kosten. Wie hoch dieser Anteil sein werde, sagte er nicht.",
+  "rubric": [
+    "Tüm alıntılar dolaylı.",
+    "Zamirler doğru değişti (wir → man/sie, ich → er).",
+    "*könnten* gibi Konjunktiv II yedeğini doğru kullandım.",
+    "Haber dili nesnel."
+  ],
+  "minWords": 60
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-9-2-speaking",
+  "kind": "output",
+  "title": "9.2 · Konuş: duyduğunu aktar",
+  "prompt": "Katılmadığın bir toplantıyı bir iş arkadaşından duymuşsun gibi 60 saniyede aktar: *Sie hat gesagt, … sei / habe / werde … · Er meinte, wir sollten …* Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich war bei der Teambesprechung nicht dabei, aber meine Kollegin hat mir alles erzählt. Der Küchenchef hat gesagt, die Sommerkarte werde nächste Woche eingeführt. Er meinte, wir sollten die neuen Gerichte vorher einmal probieren, damit wir die Gäste gut beraten können. Außerdem habe die Geschäftsleitung entschieden, dass es im Juli einen Teamausflug gebe. Ob alle mitkommen könnten, sei aber noch nicht klar.",
+  "rubric": [
+    "Kaynağı söyledim (*meine Kollegin*).",
+    "Konjunktiv I ve gerektiğinde II kullandım.",
+    "Zamirleri doğru değiştirdim.",
+    "Kendi yorumumu karıştırmadım."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [… olduğunu söyledi] → *er sagte, er sei …* · [… yapmam gerektiğini söyledi] → *er sagte, ich solle …* · [… olup olmadığını sordu] → *sie fragte, ob …*
 
 🇦🇹 **AVUSTURYA NOTU:** Günlük konuşmada (Viyana'da da) çoğu kişi *Er hat gesagt, dass er kommt* der, yani Indikativ kullanır. Konjunktiv I ise ORF haberlerinde, gazetelerde ve resmî tutanaklarda karşına çıkar; yazılı C1 metinlerinde senden de beklenir.
 
-🎯 **MİNİ GÖREV:** Üç cümlelik bir röportajı (kendin uydur: bir müdür, bir öğrenci, bir doktor) 120 kelimelik kısa bir habere çevir; tüm alıntılar dolaylı anlatımda olsun.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-9-2-transfer",
+  "kind": "output",
+  "title": "9.2 · Misafir şikâyetini ilet",
+  "prompt": "Gece vardiyasında bir misafir telefonla şikâyet etti. Sabah vardiyasına 50–80 Almanca kelimelik bir devir notu yaz (du/ihr): misafirin söylediklerini dolaylı anlatımla aktar (*Der Gast sagte, …*), ne yaptığını Indikativ ile yaz ve bir rica ekle.",
+  "modelDe": "Hallo ihr,\n\nkurz zu Zimmer 215: Der Gast rief um ein Uhr nachts an. Er sagte, im Nebenzimmer sei es seit Stunden sehr laut, und er könne nicht schlafen. Er habe schon zweimal geklopft, aber niemand habe reagiert. Ich habe die Gäste im Nebenzimmer angerufen, danach war es ruhig. Könnt ihr bitte heute Vormittag beim Gast nachfragen, ob alles in Ordnung ist?\n\nDanke und liebe Grüße",
+  "rubric": [
+    "Misafirin sözleri dolaylı.",
+    "Kendi yaptıklarımı Indikativ ile yazdım.",
+    "Ekip içi du/ihr üslubu.",
+    "Net bir rica var."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 9.3 — Medyada ve Akademik Yazıda Aktarım
@@ -2703,17 +4331,42 @@ C1’de kaynaklı ifade güven yaratır. *Man sagt* zayıftır. Daha iyi: *Der S
 > – Dann zum Beispiel: „Die Autorin vertritt hingegen die Ansicht, Teamarbeit leide darunter.“ Deine eigene Meinung kommt erst danach. = O zaman örneğin: “Yazar ise ekip çalışmasının bundan zarar gördüğü görüşünü savunuyor.” Kendi fikrin ancak ondan sonra gelir.
 
 📖 **OKUMA METNİ**
-> *Einem Bericht der Lokalzeitung zufolge soll der Bau der neuen Brücke deutlich teurer werden als geplant. Laut Stadtverwaltung liegen die Mehrkosten bei rund zwölf Prozent. Der zuständige Stadtrat will von den Problemen erst im Frühjahr erfahren haben. Kritikerinnen und Kritiker behaupten hingegen, die Planung sei von Anfang an unrealistisch gewesen. Ein Gutachten der örtlichen Fachhochschule legt nahe, dass vor allem gestiegene Materialpreise die Ursache sind.*
+Kaynağı belli bilgiyi, doğrulanmamış bilgiyi (*soll*) ve kişinin kendi iddiasını (*will*) ayır.
+```c1-activity
+{
+  "id": "c1-9-3-reading",
+  "kind": "choice",
+  "title": "9.3 · Kaynak ve mesafe",
+  "prompt": "Metin için hangisi doğru?",
+  "stimulusDe": "Einem Bericht der Lokalzeitung zufolge soll der Bau der neuen Brücke deutlich teurer werden als geplant. Laut Stadtverwaltung liegen die Mehrkosten bei rund zwölf Prozent. Der zuständige Stadtrat will von den Problemen erst im Frühjahr erfahren haben. Kritikerinnen und Kritiker behaupten hingegen, die Planung sei von Anfang an unrealistisch gewesen. Ein Gutachten der örtlichen Fachhochschule legt nahe, dass vor allem gestiegene Materialpreise die Ursache sind.",
+  "options": [
+    "„Laut Stadtverwaltung“ zeigt, dass die Zeitung die Mehrkosten selbst berechnet hat.",
+    "„Soll … teurer werden“ gibt eine nicht bestätigte Information wieder, „will … erfahren haben“ eine Behauptung des Stadtrats über sich selbst.",
+    "„Will … erfahren haben“ bedeutet, dass der Stadtrat es erst in Zukunft erfahren möchte."
+  ],
+  "correct": 1,
+  "explanation": "*soll*: başkaları söylüyor, doğrulanmamış. *will … haben*: kişi kendisi hakkında iddia ediyor; yazar mesafeli. *laut Stadtverwaltung*: kaynak belli.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Hangi bilgi doğrudan bir kurum tarafından veriliyor? → ______
-2. *will … erfahren haben* ne anlatıyor? → ______
-3. *soll … teurer werden* ile *liegen … bei zwölf Prozent* arasındaki fark ne? → ______
-
-**Cevap:**
-1) Ek maliyetin yaklaşık %12 olduğu (*Laut Stadtverwaltung*).
-2) Bunu meclis üyesi kendisi iddia ediyor; gazeteci doğruluğunu üstlenmiyor.
-3) *soll* duyuma dayalı, doğrulanmamış bilgi; *laut Stadtverwaltung … liegen* kaynağı belli, Indikativ ile verilen bilgi.
+```c1-activity
+{
+  "id": "c1-9-3-listening",
+  "kind": "choice",
+  "title": "9.3 · Dinle: radyo haberi",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Hangi bilgi doğrulanmış (kaynağı belli)?",
+  "options": [
+    "Dass der Betreiber den Lift absichtlich nicht repariert habe.",
+    "Dass die Seilbahn laut Betreiber wegen eines technischen Defekts bis Freitag geschlossen bleibt.",
+    "Dass Touristen ihr Geld zurückbekommen."
+  ],
+  "correct": 1,
+  "explanation": "*Laut Betreiber* kaynak belli. *Anrainern zufolge soll …* doğrulanmamış; geri ödeme hiç söylenmiyor.",
+  "listen": true,
+  "stimulusDe": "Laut Betreiber bleibt die Seilbahn auf den Hausberg wegen eines technischen Defekts bis Freitag geschlossen. Einigen Anrainern zufolge soll es schon seit Wochen Probleme mit der Anlage gegeben haben. Der Betreiber weist das zurück: Die regelmäßigen Prüfungen seien ohne Befund gewesen. Ein Sprecher der Gemeinde sagte, man stehe in engem Kontakt mit dem Unternehmen und werde die Bevölkerung informieren, sobald die Bahn wieder fahre."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. *zufolge* ile yeniden yaz: *Laut der Studie steigt die Nachfrage.*
@@ -2735,43 +4388,133 @@ C1’de kaynaklı ifade güven yaratır. *Man sagt* zayıftır. Daha iyi: *Der S
 7) *Die Autorin vertritt die Ansicht, soziale Medien schadeten Jugendlichen.* (*sie schaden* = Indikativ → Konjunktiv II *schadeten*; veya *…, dass soziale Medien Jugendlichen schaden.*) *Meiner Einschätzung nach trifft das nur teilweise zu.*
 8) *Die Autoren betonen, die Ergebnisse seien vorläufig.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bugün okuduğun ya da duyduğun bir haberi aktar: en az bir *laut*, bir *zufolge*, bir *soll* ve bir Konjunktiv I kullan; sonunda kendi görüşünü ayrıca belirt.
+```c1-activity
+{
+  "id": "c1-9-3-writing",
+  "kind": "output",
+  "title": "9.3 · Kaynaklı haber",
+  "prompt": "Kurgusal bir yerel olay hakkında 80–110 Almanca kelimelik kısa bir haber yaz (örnek: bir şehir parkının yenilenmesi). En az bir *laut*, bir *zufolge*, bir *soll* ve iki Konjunktiv I kullan; son cümlede kendi değerlendirmeni ayrı ve açıkça belirt. Gerçek kurum adı uydurma.",
+  "modelDe": "Der Stadtpark im Osten der Stadt soll im kommenden Jahr umfassend erneuert werden. Laut Gemeinde sind neue Spielplätze, mehr Bänke und eine bessere Beleuchtung geplant. Einem Bericht der Bezirkszeitung zufolge soll ein Teil der alten Bäume gefällt werden. Eine Sprecherin der Gemeinde erklärte hingegen, man ersetze nur kranke Bäume und pflanze mehr neue, als gefällt würden. Anrainer betonten, sie wünschten sich vor allem einen ruhigen Bereich ohne Lärm. Meiner Einschätzung nach sollte die Gemeinde die Pläne öffentlich vorstellen, bevor gebaut wird.",
+  "rubric": [
+    "Kaynaklar net.",
+    "*soll* doğrulanmamış bilgi için.",
+    "En az iki Konjunktiv I var.",
+    "Kendi değerlendirmem ayrı."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-9-3-speaking",
+  "kind": "output",
+  "title": "9.3 · Konuş: haberi aktar",
+  "prompt": "60–90 saniyede yakın zamanda duyduğun bir haberi (veya kurgusal bir haberi) aktar: en az bir *laut*, bir *zufolge*, bir *soll* ve bir Konjunktiv I kullan; sonunda kendi görüşünü *Ich persönlich finde …* ile ayrıca belirt. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich habe heute gelesen, dass in unserer Region ein neues Ausbildungszentrum für Tourismus entstehen soll. Laut Landesregierung sollen dort vor allem Köchinnen und Rezeptionisten ausgebildet werden. Einem Zeitungsbericht zufolge soll der Bau schon im Frühling beginnen. Ein Hotelier sagte, das Zentrum sei dringend nötig, weil viele Betriebe kaum noch Personal fänden. Ich persönlich finde die Idee gut, allerdings sollten auch Deutschkurse für ausländische Fachkräfte angeboten werden.",
+  "rubric": [
+    "Kaynakları belirttim.",
+    "*soll* ve Konjunktiv I'i doğru kullandım.",
+    "Görüşümü ayrı söyledim.",
+    "Akıcı ve nesnel kaldım."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [… olduğu söyleniyor (doğrulanmamış)] → *soll … sein/haben* · [kendi iddiasına göre] → *will … haben* · [… olduğuna işaret ediyor] → *legt nahe, dass …*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya haberlerinde kaynak çoğu zaman *wie die APA berichtet* (Austria Presse Agentur) ya da *laut Statistik Austria* diye verilir. Avusturya'da yazdığın bir ödevde veya raporda istatistik kullanıyorsan kaynağı bu şekilde açıkça belirt.
 
-🎯 **MİNİ GÖREV:** Okuduğun bir makaleyi 120 kelimeyle özetle: en az iki kaynak ifadesi (*laut, zufolge, die Autorin betont …*), en az iki Konjunktiv I ve ayrı bir paragrafta kendi değerlendirmen.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-9-3-transfer",
+  "kind": "output",
+  "title": "9.3 · Makale özeti",
+  "prompt": "Okuduğun bir makaleyi (veya bu dersteki köprü haberini) 60–90 Almanca kelimeyle özetle: en az iki kaynak ifadesi (*laut, zufolge, die Autorin betont …*), en az iki Konjunktiv I ve ayrı bir paragrafta kendi değerlendirmen.",
+  "modelDe": "Einem Bericht der Lokalzeitung zufolge wird der Bau der neuen Brücke deutlich teurer als geplant. Laut Stadtverwaltung liegen die Mehrkosten bei rund zwölf Prozent. Der zuständige Stadtrat erklärte, er habe erst im Frühjahr von den Problemen erfahren. Kritiker meinen hingegen, die Planung sei von Anfang an unrealistisch gewesen.\n\nMeiner Einschätzung nach zeigt der Fall, dass große Bauprojekte regelmäßiger öffentlich überprüft werden sollten.",
+  "rubric": [
+    "Kaynakları belirttim.",
+    "En az iki Konjunktiv I var.",
+    "Özet nesnel.",
+    "Değerlendirmem ayrı paragrafta."
+  ],
+  "minWords": 60
+}
+```
 
 ---
-## 📝 MODÜL 9 TESTİ (100 puan)
-1. (10) Kibar yap: *Geben Sie mir die Unterlagen.* / *Ich will mit der Chefin sprechen.*
-2. (10) Gerçek dışı koşul (şimdi): *Ich habe kein Auto, deshalb fahre ich mit dem Zug.*
-3. (10) Gerçek dışı koşul (geçmiş): *Wir haben das Angebot nicht gelesen und deshalb zu viel bezahlt.*
-4. (10) Dolaylı yap: *Die Ärztin sagt: „Der Patient ist stabil und kann morgen nach Hause.“*
-5. (10) Dolaylı yap: *Die Mitarbeiter sagen: „Wir haben zu wenig Zeit.“* — hangi Konjunktiv, neden?
-6. (10) Dolaylı yap: *Der Beamte fragt mich: „Haben Sie Ihren Ausweis dabei?“* / *Er sagt: „Warten Sie draußen!“*
-7. (10) *sollen* ve *wollen* ile birer “mesafeli” cümle yaz ve anlam farkını açıkla.
-8. (20) 100–120 kelimelik kısa bir haber yaz (konu serbest, kurgusal): en az bir *laut*, bir *zufolge*, bir *soll* ve iki Konjunktiv I.
-9. (10) *Ich tät sagen, …* ne demektir? Resmî bir metinde nasıl yazılır?
+## 📝 MODÜL 9 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Könnten Sie mir bitte die Unterlagen geben?* / *Ich würde gern mit der Chefin sprechen.*
-2) *Wenn ich ein Auto hätte, würde ich nicht mit dem Zug fahren.*
-3) *Wenn wir das Angebot gelesen hätten, hätten wir nicht zu viel bezahlt.*
-4) *Die Ärztin sagt, der Patient sei stabil und könne morgen nach Hause.*
-5) *Die Mitarbeiter sagen, sie hätten zu wenig Zeit.* — Konjunktiv II, çünkü Konjunktiv I *sie haben* Indikativ ile aynıdır.
-6) *Der Beamte fragt mich, ob ich meinen Ausweis dabeihätte.* (*dabeihabe* da doğru: Konjunktiv I burada Indikativ ile aynı) / *Er sagt, ich solle draußen warten.*
-7) *Der Manager soll Fehler gemacht haben.* (başkaları söylüyor, doğrulanmamış) / *Der Manager will keine Fehler gemacht haben.* (kendisi iddia ediyor, yazar şüpheli)
-8) Kontrol: kaynaklar net, aktarılan bilgi Konjunktiv I'de, doğrulanmamış bilgi *soll* ile; kendi yorumu ayrı.
-9) Avusturya/Bavyera konuşma dilinde *täte* = *würde*: “Şöyle derdim …”. Resmî metinde: *Ich würde sagen, …* veya daha nesnel *Meines Erachtens …*
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-9-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 9 · Dolaylı anlatım",
+  "prompt": "Memurun sözlerini aktaran hangi cümle doğru?",
+  "options": [
+    "„Der Beamte fragte mich, ob ich meinen Ausweis dabeihätte, und sagte, ich solle draußen warten.“",
+    "„Der Beamte fragte mich, haben Sie Ihren Ausweis dabei, und sagte, warten Sie draußen.“",
+    "„Der Beamte fragte mich, ob er seinen Ausweis dabeihabe, und sagte, er warte draußen.“"
+  ],
+  "correct": 0,
+  "explanation": "Soru *ob* ile, emir *sollen* ile aktarılır; zamir *ich* olarak değişir. *dabeihätte* (Konjunktiv II) veya *dabeihabe* (Konjunktiv I, burada Indikativ ile aynı) ikisi de kabul edilir. B doğrudan anlatım; C'de zamir yanlış.",
+  "listen": false,
+  "stimulusDe": "Der Beamte fragt mich: „Haben Sie Ihren Ausweis dabei?“ Dann sagt er: „Warten Sie bitte draußen!“"
+}
+```
+
+```c1-activity
+{
+  "id": "c1-9-test-writing",
+  "kind": "output",
+  "title": "Kapitel 9 · Kısa haber",
+  "prompt": "90–120 Almanca kelimelik kısa bir haber yaz (konu serbest, kurgusal): en az bir *laut*, bir *zufolge*, bir *soll*, bir *will … haben* ve iki Konjunktiv I. Kaynaklar net olsun, kendi yorumun ayrı cümlede. Gerçek kişi veya kurum uydurma.",
+  "modelDe": "In einem Salzburger Vorort soll im Sommer ein neues Freibad eröffnet werden. Laut Gemeinde sind die Bauarbeiten bereits zu drei Vierteln abgeschlossen. Einem Bericht der Bezirkszeitung zufolge sollen die Kosten allerdings deutlich höher liegen als geplant. Der Bürgermeister will von diesen Zahlen erst aus der Zeitung erfahren haben. Er betonte, die Gemeinde habe den Bau stets genau kontrolliert und man werde die Rechnungen nun prüfen. Eine Anrainerin sagte, sie freue sich trotzdem auf das Bad, weil es in der Umgebung kaum Schwimmmöglichkeiten gebe. Meiner Einschätzung nach sollte die Gemeinde die Kosten offenlegen, bevor sie über weitere Projekte entscheidet.",
+  "rubric": [
+    "Kaynaklar ve mesafe (soll, will) doğru.",
+    "En az iki Konjunktiv I var.",
+    "Haber dili nesnel.",
+    "Yorumum ayrı cümlede."
+  ],
+  "minWords": 90
+}
+```
+
+```c1-activity
+{
+  "id": "c1-9-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 9 · Nazik rica + aktarım",
+  "prompt": "Rol oyunu: yöneticini arıyorsun. 90 saniye veya 60–90 Almanca kelimeyle önce bir müşterinin dünkü şikâyetini dolaylı anlatımla aktar, sonra Konjunktiv II ile nazik bir rica ve bir öneri ekle. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Guten Morgen, Frau Berger. Ich wollte Ihnen kurz von einer Beschwerde berichten. Gestern sagte ein Gast, das Frühstück sei schon um halb zehn fast leer gewesen, und er habe kaum noch Brot bekommen. Er meinte, das sei bereits das zweite Mal gewesen. Könnten wir besprechen, ob die Küche am Wochenende etwas mehr vorbereiten könnte? Es wäre vielleicht auch sinnvoll, wenn jemand ab neun Uhr regelmäßig nachfüllen würde.",
+  "rubric": [
+    "Şikâyeti dolaylı aktardım.",
+    "Konjunktiv II ile nazik rica ettim.",
+    "Somut bir öneri verdim.",
+    "Ton resmî (Sie)."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
 # 🎓 MODÜL 10 — Nominalstil, Passiv ve Partizipialkonstruktionen (Akademik Stil)
 
 **Modül hedefi:** Akademik Almancanın yoğun yapılarını çözmek ve kontrollü üretmek.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Fiil ağırlıklı cümleleri bei/nach/zur/aufgrund ile isimleştirerek rapor diline dönüştürmek; süreç (wird) ve sonuç (ist) Passiv'ini ve modal Passiv'i doğru kullanmak; kısa Partizip yapılarını anlamak, yan cümleye çevirmek ve okunabilirliği koruyarak kendin kurmak.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -2802,21 +4545,42 @@ Verbalstil: *Wenn man neue Regeln einführt, entstehen Kosten.* Nominalstil: *Di
 > – Nein, nur dort, wo es Sinn ergibt. Drei Substantive hintereinander liest niemand gern. = Hayır, sadece mantıklı olduğu yerde. Art arda üç ismi kimse okumak istemez.
 
 📖 **OKUMA METNİ**
-*Aynı bilgi önce fiil ağırlıklı, sonra isim ağırlıklı:*
+Verbalstil ve Nominalstil versiyonlarını karşılaştır; hangi bağlaç hangi edata dönüştü?
+```c1-activity
+{
+  "id": "c1-10-1-reading",
+  "kind": "choice",
+  "title": "10.1 · Fiilden isme",
+  "prompt": "Hangi eşleştirme metne göre doğru?",
+  "stimulusDe": "(Verbalstil) Wenn ein Unternehmen neue Arbeitszeiten einführt, muss es die Mitarbeitenden rechtzeitig informieren. Nachdem man die Pläne vorgestellt hatte, wurden viele Fragen gestellt. Um die Akzeptanz zu erhöhen, beschloss die Firma, das Modell zunächst zu testen.\n\n(Nominalstil) Bei der Einführung neuer Arbeitszeiten ist eine rechtzeitige Information der Mitarbeitenden erforderlich. Nach der Vorstellung der Pläne wurden viele Fragen gestellt. Zur Erhöhung der Akzeptanz beschloss die Firma eine Testphase.",
+  "options": [
+    "„wenn“ → „zur“, „nachdem“ → „bei“, „um … zu“ → „nach“",
+    "„wenn“ → „bei“, „nachdem“ → „nach“, „um … zu“ → „zur“",
+    "„wenn“ → „aufgrund“, „nachdem“ → „trotz“, „um … zu“ → „während“"
+  ],
+  "correct": 1,
+  "explanation": "*Wenn ein Unternehmen … einführt* → *Bei der Einführung*; *Nachdem man … vorgestellt hatte* → *Nach der Vorstellung*; *Um die Akzeptanz zu erhöhen* → *Zur Erhöhung der Akzeptanz*.",
+  "listen": false
+}
+```
 
-> *(Verbalstil) Wenn ein Unternehmen neue Arbeitszeiten einführt, muss es die Mitarbeitenden rechtzeitig informieren. Nachdem man die Pläne vorgestellt hatte, wurden viele Fragen gestellt. Um die Akzeptanz zu erhöhen, beschloss die Firma, das Modell zunächst zu testen.*
->
-> *(Nominalstil) Bei der Einführung neuer Arbeitszeiten ist eine rechtzeitige Information der Mitarbeitenden erforderlich. Nach der Vorstellung der Pläne wurden viele Fragen gestellt. Zur Erhöhung der Akzeptanz beschloss die Firma eine Testphase.*
-
-**Sorular:**
-1. *wenn*, *nachdem* ve *um … zu* ikinci versiyonda hangi edatlara dönüştü? → ______
-2. Hangi versiyon konuşmaya, hangisi rapora daha uygun? → ______
-3. *einführen* fiilinin isim hâli nedir ve hangi artikeli alır? → ______
-
-**Cevap:**
-1) *wenn* → *bei*, *nachdem* → *nach*, *um … zu* → *zur*.
-2) Fiil ağırlıklı versiyon konuşmaya, isim ağırlıklı versiyon rapor ve resmî metne uygundur.
-3) *die Einführung* (*-ung* ile biten isimler her zaman *die* alır).
+```c1-activity
+{
+  "id": "c1-10-1-listening",
+  "kind": "choice",
+  "title": "10.1 · Dinle: sözlü → yazılı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı kendi sözlü açıklamasını rapor diline nasıl çeviriyor?",
+  "options": [
+    "„Wegen der Umstellung des Systems kommt es bis Mittwoch zu Wartezeiten.“",
+    "„Weil wir das System umstellen, müssen die Gäste halt ein bisschen warten.“",
+    "„Das System wird vielleicht irgendwann umgestellt.“"
+  ],
+  "correct": 0,
+  "explanation": "Konuşmacı önce gündelik dille (*weil wir umstellen …*), sonra rapor için isimleştirerek söylüyor: *Aufgrund der Umstellung … kommt es … zu Wartezeiten.* Kayıtta *aufgrund* geçiyor; A aynı yapıyı *wegen* ile veriyor ve anlam aynı.",
+  "listen": true,
+  "stimulusDe": "Also, im Team sage ich das einfach so: Weil wir gerade das Kassensystem umstellen, müssen die Gäste bis Mittwoch ein bisschen länger warten. Für den Bericht an die Geschäftsleitung formuliere ich es anders: Aufgrund der Umstellung des Kassensystems kommt es bis Mittwoch zu längeren Wartezeiten. Zur Verkürzung der Wartezeiten wird am Abend eine zusätzliche Kollegin eingesetzt."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. İsimleştir (artikeliyle): *einführen, verbessern, berücksichtigen, entscheiden, untersuchen*
@@ -2838,13 +4602,63 @@ Verbalstil: *Wenn man neue Regeln einführt, entstehen Kosten.* Nominalstil: *Di
 7) *Die Befragung wurde im Frühjahr durchgeführt.*
 8) *Es wird überprüft, ob die Vorschriften der Behörde eingehalten werden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede işyerinde son zamanlarda değişen bir şeyi anlat — konuşurken fiil ağırlıklı (*weil, wenn, damit*). Sonra aynı içeriği iki cümlelik rapor diliyle tekrar et (*aufgrund, bei, zur*).
+```c1-activity
+{
+  "id": "c1-10-1-writing",
+  "kind": "output",
+  "title": "10.1 · E-postadan rapora",
+  "prompt": "Ekip içi bu notu yönetime gidecek 50–80 Almanca kelimelik kısa bir rapor paragrafına çevir (Nominalstil): *Weil viele Gäste spät anreisen, haben wir den Check-in bis 23 Uhr verlängert. Nachdem wir das zwei Wochen getestet hatten, waren die Gäste zufriedener. Um das dauerhaft zu machen, brauchen wir eine zusätzliche Nachtkraft.* En az dört isimleştirme (*aufgrund, nach, zur, bei* …) kullan; okunabilir kalsın.",
+  "modelDe": "Aufgrund der zunehmend späten Anreise vieler Gäste wurde der Check-in bis 23 Uhr verlängert. Nach einer zweiwöchigen Testphase zeigte sich eine höhere Zufriedenheit der Gäste. Zur dauerhaften Umsetzung dieser Lösung ist die Einstellung einer zusätzlichen Nachtkraft erforderlich. Bei einer Zustimmung der Geschäftsleitung könnte die Stelle ab dem nächsten Monat besetzt werden.",
+  "rubric": [
+    "En az dört isimleştirme var.",
+    "İçerik değişmedi.",
+    "Art arda üç Genitiv yok.",
+    "Metin okunabilir."
+  ],
+  "minWords": 50
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-10-1-speaking",
+  "kind": "output",
+  "title": "10.1 · Konuş: iki dil",
+  "prompt": "60 saniyede işyerinde değişen bir şeyi önce gündelik dille (*weil, wenn, damit*) anlat; sonra aynı içeriği iki cümlelik rapor diliyle (*aufgrund, bei, zur*) tekrar et. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Bei uns im Restaurant hat sich etwas geändert: Weil immer mehr Gäste vegetarisch essen, haben wir drei neue Gerichte auf die Karte gesetzt. Damit die Küche nicht überlastet ist, bereiten wir die Saucen schon am Vormittag vor. Im Bericht würde ich sagen: Aufgrund der steigenden Nachfrage nach vegetarischen Gerichten wurde die Speisekarte erweitert. Zur Entlastung der Küche erfolgt die Vorbereitung der Saucen bereits am Vormittag.",
+  "rubric": [
+    "Önce gündelik dil kullandım.",
+    "Sonra isimleştirerek tekrarladım.",
+    "İki versiyon aynı içeriği taşıyor.",
+    "Rapor cümleleri kısa ve net."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [… sırasında / -dığında] → *bei + Dat.* · [… için (amaç)] → *zur/zum + isim* · [… rağmen] → *trotz + Gen.*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya resmî dili (*Amtsdeutsch*) isim ağırlıklıdır ve kendine özgü kelimeleri vardır: başvuru için *das Ansuchen* (*ein Ansuchen um Förderung einbringen*) — Almanya'da daha çok *der Antrag* (*einen Antrag auf Förderung stellen*). Belediye ve resmî daireden gelen yazılarda bu yapıları tanıman gerekir.
 
-🎯 **MİNİ GÖREV:** Ekibinde yapılan bir değişikliği önce 120 kelimelik gündelik bir e-postayla anlat, sonra aynı içeriği yönetime gidecek kısa bir rapor paragrafına (*Nominalstil*) dönüştür. En az dört isimleştirme kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-10-1-transfer",
+  "kind": "output",
+  "title": "10.1 · Ağır Nominalstil'i çöz",
+  "prompt": "Bu resmî cümleyi bir misafire veya arkadaşa anlatır gibi 40–70 Almanca kelimelik sade bir dile çevir (fiil ağırlıklı, *weil, wenn, damit* ile): *Aufgrund der Durchführung von Sanierungsarbeiten im Wellnessbereich ist eine Nutzung des Schwimmbads bis zur Fertigstellung der Arbeiten nicht möglich. Zur Vermeidung von Unannehmlichkeiten wird um Verständnis gebeten.*",
+  "modelDe": "Im Wellnessbereich wird gerade renoviert. Deshalb kannst du das Schwimmbad leider nicht benutzen, bis die Arbeiten fertig sind. Das Hotel bittet um Verständnis, weil es die Unannehmlichkeiten möglichst klein halten möchte. Wenn du schwimmen willst, frag am besten an der Rezeption, wann es wieder offen ist.",
+  "rubric": [
+    "Tüm isimleştirmeleri fiile çevirdim.",
+    "Anlam değişmedi.",
+    "Dil sade ve doğal.",
+    "Gereksiz bilgi eklemedim."
+  ],
+  "minWords": 40
+}
+```
 
 ---
 ## 📗 Lektion 10.2 — Passiv: Süreç ve Sonuç
@@ -2874,17 +4688,42 @@ Vorgangspassiv: *Die Regel wird geändert* = süreç. Zustandspassiv: *Die Regel
 > – Also „ist geschlossen“ ist der Zustand und „wird abgesperrt“ ist der Vorgang. = Yani “kapalı” durum, “kapatılıyor” süreç.
 
 📖 **OKUMA METNİ**
-> *Wie entsteht in Österreich ein Bundesgesetz? Zunächst wird ein Gesetzesentwurf im Nationalrat eingebracht und in einem Ausschuss beraten. Danach wird im Plenum darüber abgestimmt. Anschließend befasst sich der Bundesrat mit dem Beschluss. Schließlich wird das Gesetz vom Bundespräsidenten beurkundet und im Bundesgesetzblatt kundgemacht. Ist das Gesetz kundgemacht, ist das Verfahren abgeschlossen.*
+Süreci anlatan adımları sırala; hangi cümleler süreç (wird), hangisi sonuç (ist) bildiriyor?
+```c1-activity
+{
+  "id": "c1-10-2-reading",
+  "kind": "choice",
+  "title": "10.2 · Passiv: süreç ve sonuç",
+  "prompt": "Metin için hangisi doğru?",
+  "stimulusDe": "Wie entsteht in Österreich ein Bundesgesetz? Zunächst wird ein Gesetzesentwurf im Nationalrat eingebracht und in einem Ausschuss beraten. Danach wird im Plenum darüber abgestimmt. Anschließend befasst sich der Bundesrat mit dem Beschluss. Schließlich wird das Gesetz vom Bundespräsidenten beurkundet und im Bundesgesetzblatt kundgemacht. Ist das Gesetz kundgemacht, ist das Verfahren abgeschlossen.",
+  "options": [
+    "„Wird … kundgemacht“ beschreibt einen Zustand, „ist … kundgemacht“ den Vorgang.",
+    "Das Passiv wird verwendet, weil der Ablauf wichtiger ist als die handelnden Personen; „ist … kundgemacht“ beschreibt das Ergebnis.",
+    "Der Text nennt in jedem Satz, wer genau handelt."
+  ],
+  "correct": 1,
+  "explanation": "Süreç anlatıldığı için Passiv: *wird eingebracht, wird abgestimmt, wird … kundgemacht* (Vorgangspassiv). *Ist das Gesetz kundgemacht* sonuç/durum (Zustandspassiv). Yapan yalnızca bir kez *vom Bundespräsidenten* ile veriliyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metinde neden neredeyse hiç kişi öznesi yok? → ______
-2. *wird … kundgemacht* ile *ist … kundgemacht* arasındaki fark ne? → ______
-3. *vom Bundespräsidenten* neden *von* ile? → ______
-
-**Cevap:**
-1) Çünkü süreç anlatılıyor; kimin yaptığı ikinci plandadır — Passiv'in tipik kullanımı.
-2) *wird kundgemacht* = süreç (Vorgangspassiv), *ist kundgemacht* = sonuç/durum (Zustandspassiv).
-3) İşi yapan bir kişi/kurum belirtiliyor → *von + Dativ*.
+```c1-activity
+{
+  "id": "c1-10-2-listening",
+  "kind": "choice",
+  "title": "10.2 · Dinle: şikâyet süreci",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Bir şikâyet hangi sırayla işleniyor?",
+  "options": [
+    "Sie wird zuerst an die Geschäftsleitung geschickt und erst nach einem Monat beantwortet.",
+    "Sie wird erfasst, der zuständigen Abteilung weitergeleitet, innerhalb von 48 Stunden beantwortet und danach im Teamgespräch besprochen.",
+    "Sie wird nur mündlich besprochen und nicht schriftlich festgehalten."
+  ],
+  "correct": 1,
+  "explanation": "Adımlar Passiv ile: *wird … erfasst → weitergeleitet → muss … beantwortet werden → wird … besprochen*. *Ist die Beschwerde erledigt* sonuç.",
+  "listen": true,
+  "stimulusDe": "Wie wird bei uns eine Beschwerde bearbeitet? Zuerst wird sie an der Rezeption im System erfasst. Danach wird sie an die zuständige Abteilung weitergeleitet, also zum Beispiel an die Haustechnik oder an die Küche. Die Beschwerde muss innerhalb von achtundvierzig Stunden beantwortet werden. Ist die Beschwerde erledigt, wird der Fall im nächsten Teamgespräch kurz besprochen, damit ähnliche Probleme vermieden werden."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Passiv (Präsens): *Die Firma testet das neue System.*
@@ -2906,13 +4745,63 @@ Vorgangspassiv: *Die Regel wird geändert* = süreç. Zustandspassiv: *Die Regel
 7) *Hier wird nicht geraucht.*
 8) *Das Problem lässt sich lösen.* / *Das Problem ist lösbar.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir yemeğin nasıl yapıldığını Passiv ile anlat. Örnek: *Für ein Wiener Schnitzel wird das Fleisch dünn geklopft, gesalzen, in Mehl, Ei und Bröseln gewendet und in Fett herausgebacken.*
+```c1-activity
+{
+  "id": "c1-10-2-writing",
+  "kind": "output",
+  "title": "10.2 · Süreç anlat",
+  "prompt": "İşyerindeki bir süreci (ör. check-in, sipariş, kayıp eşya) 70–100 Almanca kelimeyle Passiv kullanarak adım adım anlat. En az bir Zustandspassiv (*ist … erledigt*) ve bir modal Passiv (*muss … werden*) kullan; yapan kişiyi yalnızca önemliyse *von* ile ver.",
+  "modelDe": "Wie wird bei uns ein Fundstück behandelt? Zuerst wird der Gegenstand vom Zimmerservice an der Rezeption abgegeben. Dort wird er mit Datum, Zimmernummer und Fundort im System erfasst. Wertvolle Gegenstände wie Schmuck oder Handys müssen sofort im Safe eingeschlossen werden. Danach wird der Gast, wenn möglich, per E-Mail informiert. Wird das Fundstück abgeholt, muss der Empfang mit einer Unterschrift bestätigt werden. Ist der Gegenstand nach sechs Monaten noch nicht abgeholt, wird er gemäß unseren internen Regeln weitergegeben.",
+  "rubric": [
+    "Adımlar sıralı ve Passiv.",
+    "Zustandspassiv ve modal Passiv var.",
+    "*von* yalnızca gerektiğinde.",
+    "Kural uydurmadım; genel kaldım."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-10-2-speaking",
+  "kind": "output",
+  "title": "10.2 · Konuş: tarif",
+  "prompt": "60 saniyede bir yemeğin nasıl yapıldığını Passiv ile anlat (ör. *Für einen Kaiserschmarrn wird zuerst …*). En az beş Passiv fiili kullan. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Für einen Kaiserschmarrn werden zuerst Mehl, Milch, Eier und eine Prise Zucker zu einem glatten Teig verrührt. Danach wird das Eiweiß getrennt geschlagen und vorsichtig untergehoben. Dann wird der Teig in einer Pfanne mit Butter gebacken, bis die Unterseite goldbraun ist. Anschließend wird er gewendet und mit zwei Gabeln in kleine Stücke gerissen. Zum Schluss wird der Schmarrn mit Staubzucker bestreut und mit Zwetschkenröster serviert.",
+  "rubric": [
+    "En az beş Passiv fiili kullandım.",
+    "Adımlar sıralı.",
+    "Geçiş ifadeleri var.",
+    "Doğal bir tempoda konuştum."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [… tarafından (kişi)] → *von + Dat.* · [… yoluyla / sebebiyle] → *durch + Akk.* · [… yapılabilir] → *lässt sich … / ist …bar*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da resmî olarak yayımlamak *kundmachen*, duyuru *die Kundmachung* denir (Almanya'da daha çok *bekanntmachen / die Bekanntmachung*). Belediye panolarında ve apartman girişlerinde *Kundmachung* başlıklı duyurular sık görülür ve genelde Passiv ile yazılır: *Die Wasserversorgung wird am Dienstag unterbrochen.*
 
-🎯 **MİNİ GÖREV:** İşyerindeki bir süreci (ör. bir şikâyetin işlenmesi, check-in, sipariş) 120 kelimeyle Passiv kullanarak adım adım anlat; en az bir Zustandspassiv ve bir modal Passiv kullan.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-10-2-transfer",
+  "kind": "output",
+  "title": "10.2 · Misafir bilgisi",
+  "prompt": "Otel odası için 50–80 Almanca kelimelik kısa bir bilgi notu yaz (Sie, misafire): havlu değişimi, oda temizliği ve kahvaltı bilgisi. Passiv ve modal Passiv kullan (*Handtücher werden …, Der Zimmerschlüssel muss … abgegeben werden*). Saat ve kurallar örnek olsun, gerçek bir otel adı verme.",
+  "modelDe": "Liebe Gäste,\n\nIhr Zimmer wird täglich zwischen 10 und 14 Uhr gereinigt. Handtücher, die gewechselt werden sollen, können einfach auf den Boden gelegt werden; Handtücher am Haken werden weiter verwendet. Das Frühstück wird von 7 bis 10.30 Uhr im Restaurant serviert. Bei der Abreise muss der Zimmerschlüssel an der Rezeption abgegeben werden.\n\nWir wünschen Ihnen einen angenehmen Aufenthalt.",
+  "rubric": [
+    "Passiv ve modal Passiv var.",
+    "Bilgi açık ve kısa.",
+    "Resmî Sie üslubu.",
+    "Gerçek otel adı vermedim."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 10.3 — Partizipialkonstruktionen
@@ -2942,17 +4831,42 @@ Partizipial yapı relative cümleyi yoğunlaştırır: *Die Studie, die 2025 ver
 > – Lieber nicht. Beim Sprechen nimmst du den Relativsatz. Beim Lesen musst du die Konstruktion aber schnell auflösen können. = Pek değil. Konuşurken yan cümleyi kullan. Ama okurken bu yapıyı hızla çözebilmelisin.
 
 📖 **OKUMA METNİ**
-> *Eine kürzlich veröffentlichte Untersuchung einer österreichischen Hochschule zeigt, dass die seit Jahren steigenden Mieten vor allem die in Ballungsräumen lebenden Studierenden belasten. Die bisher ergriffenen Maßnahmen gelten als unzureichend. Die Autorinnen und Autoren nennen mehrere zu berücksichtigende Faktoren, darunter die Zahl der verfügbaren Wohnheimplätze.*
+Her Partizip yapısını bul ve yan cümleye çevir; hangisi etken (-end), hangisi edilgen (-t/-en), hangisi gereklilik (zu …-end)?
+```c1-activity
+{
+  "id": "c1-10-3-reading",
+  "kind": "choice",
+  "title": "10.3 · Partizip yapıları",
+  "prompt": "*zu berücksichtigende Faktoren* ne demektir?",
+  "stimulusDe": "Eine kürzlich veröffentlichte Untersuchung einer österreichischen Hochschule zeigt, dass die seit Jahren steigenden Mieten vor allem die in Ballungsräumen lebenden Studierenden belasten. Die bisher ergriffenen Maßnahmen gelten als unzureichend. Die Autorinnen und Autoren nennen mehrere zu berücksichtigende Faktoren, darunter die Zahl der verfügbaren Wohnheimplätze.",
+  "options": [
+    "Faktoren, die bereits berücksichtigt wurden.",
+    "Faktoren, die berücksichtigt werden müssen.",
+    "Faktoren, die selbst etwas berücksichtigen."
+  ],
+  "correct": 1,
+  "explanation": "*zu + Partizip I* (*zu berücksichtigend*) gereklilik bildirir: *die berücksichtigt werden müssen*. *bisher ergriffene Maßnahmen* edilgen ve geçmiş (*die ergriffen wurden*), *steigende Mieten* etken (*die steigen*).",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. *die seit Jahren steigenden Mieten* yan cümleyle nasıl söylenir? → ______
-2. *die in Ballungsräumen lebenden Studierenden* yan cümleyle nasıl söylenir? → ______
-3. *zu berücksichtigende Faktoren* ne anlama gelir? → ______
-
-**Cevap:**
-1) *die Mieten, die seit Jahren steigen*
-2) *die Studierenden, die in Ballungsräumen leben*
-3) Dikkate alınması gereken faktörler (*Faktoren, die berücksichtigt werden müssen*).
+```c1-activity
+{
+  "id": "c1-10-3-listening",
+  "kind": "choice",
+  "title": "10.3 · Dinle: yoğun haber",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Bahsedilen çalışma ne gösteriyor?",
+  "options": [
+    "Dass in Ferienorten lebende Familien seltener Urlaub machen.",
+    "Dass viele in der Saison beschäftigte Arbeitskräfte keine bezahlbare Wohnung in der Nähe finden.",
+    "Dass Touristen weniger Geld ausgeben als früher."
+  ],
+  "correct": 1,
+  "explanation": "*die in der Saison beschäftigten Arbeitskräfte* = sezonda çalışan işçiler; sorun yakında uygun konut bulamamaları. *die vorgeschlagenen Maßnahmen* = önerilen önlemler.",
+  "listen": true,
+  "stimulusDe": "Eine vor kurzem veröffentlichte Studie zeigt, dass viele der in der Saison beschäftigten Arbeitskräfte in Tourismusorten keine leistbare Wohnung in der Nähe ihres Arbeitsplatzes finden. Die Autoren verweisen auf die stark gestiegenen Mieten und auf die wachsende Zahl an Ferienwohnungen. Zu den vorgeschlagenen Maßnahmen gehören gemeinsam von Gemeinden und Betrieben finanzierte Mitarbeiterhäuser."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Doğru Partizip'i yaz: *die (steigen) Preise* / *das (veröffentlichen) Buch*
@@ -2974,43 +4888,133 @@ Partizipial yapı relative cümleyi yoğunlaştırır: *Die Studie, die 2025 ver
 7) *Die Veranstaltung wurde von einer Initiative organisiert, die im letzten Jahr gegründet wurde. Sie war ein Erfolg.*
 8) Örnek: *Die ständig wachsende Zahl der Fahrgäste überlastet die vor Jahrzehnten gebauten Linien.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Okuma metnini yüksek sesle oku, sonra her Partizip yapısını yan cümleye çevirerek aynı içeriği 60 saniyede kendi sözlerinle anlat.
+```c1-activity
+{
+  "id": "c1-10-3-writing",
+  "kind": "output",
+  "title": "10.3 · Yan cümleden Partizip'e",
+  "prompt": "Bu cümleleri Partizip yapılarıyla 40–70 Almanca kelimelik bir paragrafta birleştir; artikel ile isim arasında beş kelimeden uzun yapı kurma: *Die Studie wurde im Mai veröffentlicht. Sie untersucht Pendler, die täglich mehr als eine Stunde fahren. Die Probleme, die gelöst werden müssen, betreffen vor allem den ländlichen Raum. Die Maßnahmen, die bisher getroffen wurden, reichen nicht aus.*",
+  "modelDe": "Die im Mai veröffentlichte Studie untersucht Pendlerinnen und Pendler, die täglich mehr als eine Stunde unterwegs sind. Die zu lösenden Probleme betreffen vor allem den ländlichen Raum. Die bisher getroffenen Maßnahmen reichen nach Ansicht der Autoren nicht aus. Sie empfehlen deshalb einen besser getakteten Busverkehr.",
+  "rubric": [
+    "En az üç Partizip yapısı kurdum.",
+    "Yapılar kısa (beş kelimeden az).",
+    "Anlam değişmedi.",
+    "Bir uzun yan cümleyi bilinçli olarak korudum."
+  ],
+  "minWords": 40
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-10-3-speaking",
+  "kind": "output",
+  "title": "10.3 · Konuş: çöz ve anlat",
+  "prompt": "Okuma metnini yüksek sesle oku, sonra her Partizip yapısını yan cümleye çevirerek aynı içeriği 60 saniyede kendi sözlerinle anlat. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Eine Untersuchung einer österreichischen Hochschule, die vor kurzem veröffentlicht wurde, zeigt Folgendes: Die Mieten, die seit Jahren steigen, belasten vor allem Studierende, die in großen Städten wohnen. Die Maßnahmen, die man bisher ergriffen hat, reichen laut der Studie nicht aus. Die Autoren nennen mehrere Faktoren, die man berücksichtigen muss, zum Beispiel die Zahl der freien Plätze in Studentenheimen.",
+  "rubric": [
+    "Tüm Partizip yapılarını yan cümleye çevirdim.",
+    "İçerik doğru.",
+    "Kaynağı belirttim.",
+    "Akıcı konuştum."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [-an/-en (eşzamanlı, aktif)] → *Partizip I: steigend* · [-ılmış (tamamlanmış, pasif)] → *Partizip II: veröffentlicht* · [-ılması gereken] → *zu + Partizip I: die zu lösenden Probleme*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya haberlerinde yasa değişikliği için sık sık *die Novelle* kelimesi geçer ve genelde Partizip yapısıyla gelir: *die vom Nationalrat beschlossene Novelle* (= Ulusal Meclis'in kabul ettiği değişiklik). Bu tür başlıkları okurken artikel → isim hilesini kullan.
 
-🎯 **MİNİ GÖREV:** Okuduğun bir haberi 120 kelimeyle özetle: en az üç Partizip yapısı kullan, ama hiçbiri artikel ile isim arasında beş kelimeden uzun olmasın.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-10-3-transfer",
+  "kind": "output",
+  "title": "10.3 · Kısa özet",
+  "prompt": "Bu dersteki dinleme metnini (sezon işçileri ve konut) 50–80 Almanca kelimeyle özetle: en az üç kısa Partizip yapısı kullan ve kaynağı belirt; sonunda kendi değerlendirmeni ayrı bir cümleyle ekle.",
+  "modelDe": "Einer kürzlich veröffentlichten Studie zufolge finden viele in der Saison beschäftigte Arbeitskräfte keine leistbare Wohnung in der Nähe ihres Arbeitsplatzes. Als Ursachen nennen die Autoren die stark gestiegenen Mieten und die wachsende Zahl an Ferienwohnungen. Vorgeschlagen werden gemeinsam finanzierte Mitarbeiterhäuser. Meiner Meinung nach wäre das eine sinnvolle Lösung, weil Betriebe sonst kaum Personal finden.",
+  "rubric": [
+    "En az üç Partizip yapısı var.",
+    "Kaynak belirtilmiş.",
+    "Değerlendirmem ayrı.",
+    "Yapılar okunabilir."
+  ],
+  "minWords": 50
+}
+```
 
 ---
-## 📝 MODÜL 10 TESTİ (100 puan)
-1. (10) İsimleştir: *Wenn man die Ergebnisse vergleicht, …* / *Weil die Nachfrage gesunken ist, …*
-2. (10) *zur/zum* ile yaz: *Um Kosten zu sparen, wird das Licht automatisch ausgeschaltet.*
-3. (10) Passiv Präteritum ve Perfekt: *Man eröffnete das Museum im Jahr 2014.*
-4. (10) Modal Passiv: *Man kann den Antrag online stellen.*
-5. (10) *wird* mi *ist* mi? *Das Geschäft ___ jeden Abend um 18 Uhr geschlossen.* (süreç) / *Am Sonntag ___ das Geschäft geschlossen.* (durum)
-6. (10) Partizip yap: *die Studie, die im Mai veröffentlicht wurde* / *die Probleme, die gelöst werden müssen*
-7. (10) Yan cümleye çevir: *die in Österreich lebenden Studierenden*
-8. (20) 100–120 kelimelik kısa bir rapor yaz: “Einführung einer Vier-Tage-Woche in einem Betrieb” — en az iki isimleştirme, iki Passiv, bir Partizip yapısı; ama metin okunabilir kalsın.
-9. (10) *das Ansuchen* ve *die Kundmachung* ne demektir? Almanya'da hangi kelimeler daha yaygındır?
+## 📝 MODÜL 10 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Beim Vergleich der Ergebnisse …* / *Aufgrund der gesunkenen Nachfrage …*
-2) *Zur Einsparung von Kosten wird das Licht automatisch ausgeschaltet.*
-3) *Das Museum wurde im Jahr 2014 eröffnet.* / *Das Museum ist im Jahr 2014 eröffnet worden.*
-4) *Der Antrag kann online gestellt werden.*
-5) *wird* (süreç) / *ist* (durum)
-6) *die im Mai veröffentlichte Studie* / *die zu lösenden Probleme*
-7) *die Studierenden, die in Österreich leben*
-8) Kontrol: isimleştirme ve Passiv doğru çekimli, Partizip yapısı kısa; art arda üç Genitiv yok; yapan kişi gerekiyorsa *von* ile verilmiş.
-9) *das Ansuchen* = başvuru (Almanya: *der Antrag*); *die Kundmachung* = resmî duyuru/ilan (Almanya: *die Bekanntmachung*).
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-10-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 10 · Resmî duyuru",
+  "prompt": "Bu Kundmachung'a göre hangisi doğru?",
+  "options": [
+    "Das Hallenbad ist ab sofort dauerhaft geschlossen.",
+    "Während der Sanierung kann das Hallenbad nicht benutzt werden; Ansuchen um Rückerstattung von Saisonkarten müssen bis 31. März gestellt werden.",
+    "Die Gemeinde erstattet alle Eintrittskarten automatisch."
+  ],
+  "correct": 1,
+  "explanation": "*Aufgrund der Durchführung von Sanierungsarbeiten … ist eine Benützung … nicht möglich* (geçici); *Ansuchen … sind bis 31. März … einzubringen* (başvuru gerekiyor, otomatik değil). *Kundmachung* = resmî duyuru (Almanya: *Bekanntmachung*), *Ansuchen* = başvuru (Almanya: *Antrag*).",
+  "listen": false,
+  "stimulusDe": "KUNDMACHUNG\n\nAufgrund der Durchführung von Sanierungsarbeiten ist eine Benützung des Hallenbads vom 1. Februar bis zur Fertigstellung der Arbeiten nicht möglich. Bereits gelöste Saisonkarten werden anteilig rückerstattet. Entsprechende Ansuchen sind bis 31. März beim Gemeindeamt einzubringen. Die Wiedereröffnung wird gesondert kundgemacht."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-10-test-writing",
+  "kind": "output",
+  "title": "Kapitel 10 · Kısa rapor",
+  "prompt": "“Einführung einer Vier-Tage-Woche in einem Betrieb” konusunda 70–100 Almanca kelimelik kısa bir rapor yaz: en az iki isimleştirme, iki Passiv (biri modal), bir Partizip yapısı. Metin okunabilir kalsın; sonuç veya rakam uydurma, sonuçların henüz değerlendirilmediğini söyleyebilirsin.",
+  "modelDe": "Zur Verbesserung der Arbeitszufriedenheit wurde im Betrieb im Frühjahr eine Vier-Tage-Woche eingeführt. Die wöchentliche Arbeitszeit wurde dabei nicht verkürzt, sondern auf vier Tage verteilt. Nach einer dreimonatigen Testphase äußerten sich die beteiligten Mitarbeitenden überwiegend positiv. Allerdings muss die Besetzung am Freitag noch besser geplant werden, da es in einzelnen Abteilungen zu Engpässen kam. Eine abschließende Bewertung der Ergebnisse kann erst nach Ende des Jahres vorgenommen werden. Bis dahin wird das Modell in allen Abteilungen beibehalten.",
+  "rubric": [
+    "İki isimleştirme var.",
+    "İki Passiv (biri modal) var.",
+    "Bir Partizip yapısı var.",
+    "Metin okunabilir; sonuç uydurmadım."
+  ],
+  "minWords": 70
+}
+```
+
+```c1-activity
+{
+  "id": "c1-10-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 10 · Resmî dili sözlü aktar",
+  "prompt": "Bir misafir yukarıdaki Kundmachung'u anlamıyor. 90 saniye veya 60–90 Almanca kelimeyle ona sade dille (fiil ağırlıklı) açıkla: ne oluyor, ne kadar sürüyor, sezon kartı için ne yapması gerekiyor. Ardından tek bir cümleyle aynı bilgiyi resmî bir dilde (Nominalstil + Passiv) tekrar et. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Das Hallenbad wird ab dem ersten Februar renoviert. Solange die Arbeiten dauern, können Sie dort leider nicht schwimmen. Wann es wieder öffnet, gibt die Gemeinde später bekannt. Wenn Sie schon eine Saisonkarte haben, bekommen Sie einen Teil des Geldes zurück. Dafür müssen Sie aber bis Ende März beim Gemeindeamt einen Antrag stellen. Offiziell würde man sagen: Für die Dauer der Sanierung ist das Hallenbad geschlossen, und Ansuchen um Rückerstattung müssen bis 31. März eingebracht werden.",
+  "rubric": [
+    "Sade dille doğru açıkladım.",
+    "Süre ve başvuruyu söyledim.",
+    "Resmî cümle isimleştirme + Passiv içeriyor.",
+    "Bilgi eklemedim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
 # 🎓 MODÜL 11 — Üniversite, Bürokrasi ve Resmi Yazışma (Studium, Behörden & formelle Kommunikation)
 
 **Modül hedefi:** Avusturya’da üniversite, kurum ve resmi yazışmalarda C1 düzeyi iletişim kurmak.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Hocaya, öğrenci işlerine veya bir kuruma konu satırı, unvanlı hitap, kısa bağlam, net rica ve ek bilgisiyle resmî e-posta yazmak; Sprechstunde'de durumunu açıklayıp dolaylı soru ve anlama kontrolü kullanmak; resmî yazıları (Bescheid, form açıklaması) anlayıp sade dille aktarmak ve gerektiğinde ek süre istemek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -3041,28 +5045,42 @@ Resmi e-posta yapısı: konu satırı → hitap → kısa bağlam → net talep 
 > – Klar und früh: „Könnten Sie mir bitte mitteilen, ob meine Unterlagen vollständig sind?“ Und vergiss die Matrikelnummer im Betreff nicht. = Net ve erken: “Belgelerimin eksiksiz olup olmadığını bana bildirebilir misiniz?” Konu satırına öğrenci numarasını da unutma.
 
 📖 **OKUMA METNİ**
-> *Betreff: Anerkennung von Lehrveranstaltungen – Matrikelnummer 12345678*
->
-> *Sehr geehrte Frau Mag. Leitner,*
->
-> *ich studiere seit diesem Wintersemester im Bachelorstudium Wirtschaftswissenschaften und wende mich an Sie, weil ich mir zwei Lehrveranstaltungen aus meinem Studium in Istanbul anerkennen lassen möchte. Die Zeugnisse und Kursbeschreibungen finden Sie im Anhang.*
->
-> *Könnten Sie mir bitte mitteilen, ob die Unterlagen vollständig sind und bis wann ich mit einer Entscheidung rechnen kann?*
->
-> *Für Ihre Rückmeldung danke ich Ihnen im Voraus.*
->
-> *Mit freundlichen Grüßen*
-> *Elif Demir*
+E-postanın parçalarını işaretle: konu satırı, hitap, bağlam, rica, ekler, kapanış.
+```c1-activity
+{
+  "id": "c1-11-1-reading",
+  "kind": "choice",
+  "title": "11.1 · Resmî e-postanın yapısı",
+  "prompt": "Bu e-posta için hangisi doğru?",
+  "stimulusDe": "Betreff: Anerkennung von Lehrveranstaltungen – Matrikelnummer 12345678\n\nSehr geehrte Frau Mag. Leitner,\n\nich studiere seit diesem Wintersemester im Bachelorstudium Wirtschaftswissenschaften und wende mich an Sie, weil ich mir zwei Lehrveranstaltungen aus meinem Studium in Istanbul anerkennen lassen möchte. Die Zeugnisse und Kursbeschreibungen finden Sie im Anhang.\n\nKönnten Sie mir bitte mitteilen, ob die Unterlagen vollständig sind und bis wann ich mit einer Entscheidung rechnen kann?\n\nFür Ihre Rückmeldung danke ich Ihnen im Voraus.\n\nMit freundlichen Grüßen Elif Demir",
+  "options": [
+    "Die Bitte steht erst im letzten Satz nach den Grußformeln.",
+    "Nach einem kurzen Kontext folgt sofort eine klare Bitte; die Unterlagen werden mit „finden Sie im Anhang“ angekündigt.",
+    "Die Verfasserin nennt keinen Grund für ihre E-Mail."
+  ],
+  "correct": 1,
+  "explanation": "Bağlam (*wende mich an Sie, weil …*) → ek bilgisi (*im Anhang*) → net rica (*Könnten Sie mir bitte mitteilen, ob … und bis wann …*). Konu satırında konu ve Matrikelnummer var.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Konu satırında hangi iki bilgi var? → ______
-2. Yazar ne istiyor? Bu rica e-postanın neresinde? → ______
-3. Ekler hangi kalıpla belirtiliyor? → ______
-
-**Cevap:**
-1) Konu (*Anerkennung von Lehrveranstaltungen*) ve öğrenci numarası (*Matrikelnummer*).
-2) Belgelerin eksiksiz olup olmadığını ve kararın ne zaman çıkacağını öğrenmek; rica ikinci paragrafta, kısa bağlamın hemen ardından.
-3) *Die Zeugnisse … finden Sie im Anhang.*
+```c1-activity
+{
+  "id": "c1-11-1-listening",
+  "kind": "choice",
+  "title": "11.1 · Dinle: öğrenci işleri",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Görevli öğrenciye ne tavsiye ediyor?",
+  "options": [
+    "Die Unterlagen persönlich ohne Termin vorbeizubringen.",
+    "In der E-Mail die Matrikelnummer in den Betreff zu schreiben und die Kursbeschreibungen als PDF anzuhängen.",
+    "Erst im nächsten Semester zu schreiben."
+  ],
+  "correct": 1,
+  "explanation": "Görevli iki şey söylüyor: konu satırına *Matrikelnummer*, ekler PDF. Randevusuz gelme veya bekleme önerilmiyor.",
+  "listen": true,
+  "stimulusDe": "Grüß Gott, Sie wollen sich also Kurse aus Ihrem früheren Studium anerkennen lassen. Am schnellsten geht das per E-Mail an unser Studienservice. Bitte schreiben Sie Ihre Matrikelnummer gleich in den Betreff, sonst können wir Ihre Anfrage nicht zuordnen. Hängen Sie die Zeugnisse und die Kursbeschreibungen als PDF an, am besten in einer Datei. Wenn Unterlagen nicht auf Deutsch oder Englisch sind, brauchen wir zusätzlich eine beglaubigte Übersetzung."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Net bir konu satırı yaz: Sınav tarihinin değiştirilmesi için rica.
@@ -3084,13 +5102,63 @@ Resmi e-posta yapısı: konu satırı → hitap → kısa bağlam → net talep 
 7) *Ich erlaube mir, an meine E-Mail vom 3. März zu erinnern.*
 8) *Vielen Dank für Ihre Unterstützung. Mit freundlichen Grüßen*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir arkadaşına, öğrenci işlerine nasıl e-posta yazacağını anlat: konu satırı, hitap, bağlam, rica, ekler, kapanış — her adım için bir Almanca örnek ver.
+```c1-activity
+{
+  "id": "c1-11-1-writing",
+  "kind": "output",
+  "title": "11.1 · Resmî e-posta",
+  "prompt": "Kurgusal bir durum için (ders tanınması, sınav tarihi veya kayıt sorunu) 80–110 Almanca kelimelik resmî bir e-posta yaz: konu satırı (*Betreff: …*), unvanlı hitap, bağlam, net rica, ek bilgisi ve kapanış. Gerçek bir kurum kuralı uydurma.",
+  "modelDe": "Betreff: Frage zum Prüfungstermin – Matrikelnummer 12345678\n\nSehr geehrter Herr Prof. Huber,\n\nich besuche in diesem Semester Ihre Vorlesung „Einführung in die Volkswirtschaft“ und wende mich an Sie, weil sich der erste Prüfungstermin mit einer Pflichtprüfung in einem anderen Fach überschneidet. Die Bestätigung des Studienservice über beide Termine finden Sie im Anhang.\n\nKönnten Sie mir bitte mitteilen, ob es möglich ist, die Prüfung am zweiten Termin abzulegen, ohne dass dies als Wiederholung gezählt wird?\n\nFür Ihre Rückmeldung danke ich Ihnen im Voraus.\n\nMit freundlichen Grüßen\nElif Demir",
+  "rubric": [
+    "Konu satırı ve unvanlı hitap var.",
+    "Bağlam kısa, rica net.",
+    "Ek bilgisi var.",
+    "Kural uydurmadım; soru olarak sordum."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-11-1-speaking",
+  "kind": "output",
+  "title": "11.1 · Konuş: nasıl yazılır?",
+  "prompt": "60 saniyede bir arkadaşına (du) öğrenci işlerine nasıl e-posta yazacağını anlat: konu satırı, hitap, bağlam, rica, ekler, kapanış — her adım için bir Almanca örnek ver. Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Wenn du dem Studienservice schreibst, fang mit einem klaren Betreff an, zum Beispiel: Anerkennung von Kursen, Matrikelnummer. Dann kommt die Anrede: Sehr geehrte Damen und Herren. Erklär in einem Satz, worum es geht, und formulier deine Bitte direkt danach, etwa: Könnten Sie mir bitte mitteilen, ob … Schreib dazu, was im Anhang ist. Zum Schluss bedankst du dich und schreibst: Mit freundlichen Grüßen.",
+  "rubric": [
+    "Altı adımı sırayla anlattım.",
+    "Her adım için örnek verdim.",
+    "Arkadaşa du ile konuştum.",
+    "Açıklama kısa ve net."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [size şu konuda yazıyorum] → *ich wende mich an Sie, weil …* · [ekte bulabilirsiniz] → *im Anhang finden Sie …* · [… hatırlatmak isterim] → *ich erlaube mir, an … zu erinnern*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da unvanlar hitapta önemlidir: *Sehr geehrte Frau Mag. Leitner*, *Sehr geehrter Herr Dr. Gruber*, *Sehr geehrte Frau Professorin Huber*. Unvanı biliyorsan yaz; atlamak soğuk ya da dikkatsiz görünebilir. Derslere üniversitede genelde *Lehrveranstaltung* (kısaca *LV*) denir.
 
-🎯 **MİNİ GÖREV:** Gerçek ya da kurgusal bir durum için (ders tanınması, sınav tarihi, kayıt sorunu) 120 kelimelik resmî bir e-posta yaz: konu satırı, unvanlı hitap, bağlam, net rica, ek bilgisi ve kapanış.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-11-1-transfer",
+  "kind": "output",
+  "title": "11.1 · Hatırlatma",
+  "prompt": "10 Ocak'ta gönderdiğin e-postaya cevap gelmedi. 50–80 Almanca kelimelik kibar bir hatırlatma e-postası yaz: konu satırı, hitap, ilk e-postanın tarihi (*Ich erlaube mir, an meine E-Mail vom 10. Jänner zu erinnern*), kısa tekrar, rica ve kapanış. Baskıcı olma.",
+  "modelDe": "Betreff: Erinnerung – Anerkennung von Lehrveranstaltungen, Matrikelnummer 12345678\n\nSehr geehrte Frau Mag. Leitner,\n\nich erlaube mir, an meine E-Mail vom 10. Jänner zu erinnern, in der ich um die Anerkennung von zwei Lehrveranstaltungen gebeten habe. Die Unterlagen sende ich Ihnen zur Sicherheit noch einmal im Anhang.\n\nKönnten Sie mir bitte kurz mitteilen, ob meine Anfrage bereits bearbeitet wird?\n\nMit freundlichen Grüßen\nElif Demir",
+  "rubric": [
+    "İlk e-postanın tarihini verdim.",
+    "Kısa tekrar ve rica var.",
+    "Ton kibar, baskısız.",
+    "Konu satırı net."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 11.2 — Danışmanlık Görüşmesi ve Sprechstunde
@@ -3122,17 +5190,42 @@ Görüşmede önce bağlam, sonra sorun, sonra net soru ver: *Ich studiere derze
 > – Genau. Nur die Bestätigung kommt später. = Aynen. Sadece onay belgesi sonra gelecek.
 
 📖 **OKUMA METNİ**
-> *Hinweise zur Sprechstunde: Die Sprechstunde findet während des Semesters jeden Dienstag von 10 bis 11 Uhr statt. Eine Anmeldung per E-Mail ist erforderlich; bitte nennen Sie dabei kurz Ihr Anliegen. In der vorlesungsfreien Zeit sind Termine nur nach Vereinbarung möglich. Fragen zur Anerkennung von Prüfungen richten Sie bitte direkt an das Studienservice.*
+Danışma saatine dair bilgileri çıkar: ne zaman, nasıl kayıt, ders olmayan dönem, hangi sorular başka yere?
+```c1-activity
+{
+  "id": "c1-11-2-reading",
+  "kind": "choice",
+  "title": "11.2 · Sprechstunde bilgisi",
+  "prompt": "Bu bilgilere göre hangisi doğru?",
+  "stimulusDe": "Hinweise zur Sprechstunde: Die Sprechstunde findet während des Semesters jeden Dienstag von 10 bis 11 Uhr statt. Eine Anmeldung per E-Mail ist erforderlich; bitte nennen Sie dabei kurz Ihr Anliegen. In der vorlesungsfreien Zeit sind Termine nur nach Vereinbarung möglich. Fragen zur Anerkennung von Prüfungen richten Sie bitte direkt an das Studienservice.",
+  "options": [
+    "Man kann in der vorlesungsfreien Zeit jeden Dienstag ohne Anmeldung kommen.",
+    "Man muss sich per E-Mail mit kurzem Anliegen anmelden; Fragen zur Anerkennung gehen direkt an das Studienservice.",
+    "Die Sprechstunde ist nur für Fragen zur Anerkennung von Prüfungen gedacht."
+  ],
+  "correct": 1,
+  "explanation": "*Eine Anmeldung per E-Mail ist erforderlich; bitte nennen Sie … Ihr Anliegen.* Ders olmayan dönemde yalnızca *nach Vereinbarung*. Tanınma soruları *Studienservice*'e.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Danışma saatine gitmeden önce ne yapmak gerekiyor? → ______
-2. Ders olmayan dönemde durum nasıl? → ______
-3. Tanınma (*Anerkennung*) sorularıyla kime başvurulmalı? → ______
-
-**Cevap:**
-1) E-postayla kayıt olmak ve konuyu kısaca belirtmek.
-2) Randevu yalnızca anlaşarak (*nach Vereinbarung*) verilir.
-3) Doğrudan öğrenci işlerine (*Studienservice*).
+```c1-activity
+{
+  "id": "c1-11-2-listening",
+  "kind": "choice",
+  "title": "11.2 · Dinle: danışma görüşmesi",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Öğrenci görüşmenin sonunda neyi kontrol ediyor?",
+  "options": [
+    "Ob die Seminararbeit auch auf Englisch geschrieben werden darf.",
+    "Ob er das Thema noch eingrenzen und bis Ende November eine Gliederung schicken soll.",
+    "Ob die Professorin seine Arbeit selbst schreibt."
+  ],
+  "correct": 1,
+  "explanation": "Anlama kontrolü: *Habe ich Sie richtig verstanden, dass ich das Thema noch eingrenzen und Ihnen bis Ende November eine Gliederung schicken soll?* İngilizce sorulmuyor.",
+  "listen": true,
+  "stimulusDe": "Professorin: Kommen Sie herein. Worum geht es?\nStudent: Danke, dass Sie Zeit haben. Es geht um meine Seminararbeit über Mehrsprachigkeit in Wiener Schulen. Ich wollte fragen, ob das Thema in dieser Form passt.\nProfessorin: Grundsätzlich ja, aber es ist noch zu breit. Konzentrieren Sie sich am besten auf eine Schulstufe.\nStudent: Verstehe. Habe ich Sie richtig verstanden, dass ich das Thema noch eingrenzen und Ihnen bis Ende November eine Gliederung schicken soll?\nProfessorin: Genau, das wäre ideal."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Görüşmeyi başlat: konu = Bachelor tezi için danışman arıyorsun. *Mein Anliegen betrifft …*
@@ -3154,13 +5247,63 @@ Görüşmede önce bağlam, sonra sorun, sonra net soru ver: *Ich studiere derze
 7) *Können Sie mir sagen, wo ich das Formular finde?*
 8) *Vielen Dank für Ihre Zeit und die hilfreichen Informationen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyelik bir danışma görüşmesini canlandır (iki rolü de sen söyle): açılış, konu, bir dolaylı soru, bir anlama kontrolü (*Habe ich Sie richtig verstanden, dass …?*), kapanış.
+```c1-activity
+{
+  "id": "c1-11-2-writing",
+  "kind": "output",
+  "title": "11.2 · Kayıt e-postası + sorular",
+  "prompt": "Bir danışma saatine hazırlan: hocaya 50–80 Almanca kelimelik kayıt e-postası yaz (konu + kısa açıklama), sonra görüşmede soracağın üç soruyu dolaylı soru olarak ekle (*Könnten Sie mir sagen, …? Ich wüsste gern, ob …*).",
+  "modelDe": "Betreff: Anmeldung zur Sprechstunde am Dienstag – Seminararbeit\n\nSehr geehrte Frau Prof. Wagner,\n\nich würde gern am kommenden Dienstag in Ihre Sprechstunde kommen, um das Thema meiner Seminararbeit zu besprechen.\n\nMeine Fragen wären:\n1. Könnten Sie mir sagen, ob das Thema in dieser Form passt?\n2. Ich wüsste gern, wie viele Quellen Sie mindestens erwarten.\n3. Könnten Sie mir sagen, bis wann ich die Gliederung abgeben soll?\n\nMit freundlichen Grüßen\nCan Yılmaz",
+  "rubric": [
+    "Konu ve kısa açıklama var.",
+    "Üç dolaylı soru doğru fiil sırasıyla.",
+    "Ton resmî.",
+    "E-posta kısa."
+  ],
+  "minWords": 50
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-11-2-speaking",
+  "kind": "output",
+  "title": "11.2 · Konuş: danışma görüşmesi",
+  "prompt": "90 saniyelik bir danışma görüşmesini canlandır (sen öğrencisin): açılış, konu, bir dolaylı soru, bir anlama kontrolü (*Habe ich Sie richtig verstanden, dass …?*), kapanış. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Guten Tag, Frau Professor Wagner, danke, dass Sie sich Zeit nehmen. Ich komme wegen meiner Seminararbeit über Tourismus und Klimawandel in Tirol. Ich wollte fragen, ob ich auch Interviews mit Hotelbetreibern als Quelle verwenden darf. Könnten Sie mir außerdem sagen, wie lang die Arbeit ungefähr sein sollte? … Habe ich Sie richtig verstanden, dass die Interviews erlaubt sind, wenn ich sie genau dokumentiere, und dass etwa zwanzig Seiten reichen? Vielen Dank, das hilft mir sehr. Ich schicke Ihnen die Gliederung bis Ende des Monats.",
+  "rubric": [
+    "Açılış ve konu net.",
+    "Dolaylı soru doğru.",
+    "Anlama kontrolü yaptım.",
+    "Somut bir sonraki adımla kapattım."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [konum … ile ilgili] → *mein Anliegen betrifft …* · [sizi doğru anladıysam …] → *habe ich Sie richtig verstanden, dass …?* · [sonradan teslim etmek] → *nachreichen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya üniversitelerinde öğrenci işleri birimine çoğu zaman *das Studienservice* denir (Avusturya'da nötr artikel yaygındır; Almanya'da *der Service*). Danışma saatinde hocaya unvanıyla hitap et: *Frau Professorin*, *Herr Doktor*.
 
-🎯 **MİNİ GÖREV:** Bir danışma saatine hazırlan: önce hocaya 80 kelimelik kayıt e-postası yaz (konu + kısa açıklama), sonra görüşmede soracağın üç soruyu dolaylı soru olarak yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-11-2-transfer",
+  "kind": "output",
+  "title": "11.2 · Görüşme özeti",
+  "prompt": "Danışma görüşmesinden sonra hocaya 50–80 Almanca kelimelik kısa bir teşekkür ve özet e-postası yaz: görüşmede ne kararlaştırıldı, ne zamana kadar ne yapacaksın. Görüşmede söylenmeyen bir kural ekleme.",
+  "modelDe": "Betreff: Zusammenfassung unserer Sprechstunde vom Dienstag\n\nSehr geehrte Frau Prof. Wagner,\n\nvielen Dank für das hilfreiche Gespräch am Dienstag. Wie besprochen, grenze ich mein Thema auf die Volksschulen ein und schicke Ihnen bis Ende November eine Gliederung. Außerdem prüfe ich die von Ihnen empfohlenen Studien zur Mehrsprachigkeit.\n\nFalls ich etwas falsch verstanden habe, freue ich mich über einen kurzen Hinweis.\n\nMit freundlichen Grüßen\nCan Yılmaz",
+  "rubric": [
+    "Kararları doğru özetledim.",
+    "Tarih ve görevim net.",
+    "Yanlış anlama ihtimaline yer bıraktım.",
+    "Kural eklemedim."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 11.3 — Bürokratik Dil ve Belgeler
@@ -3190,17 +5333,42 @@ Resmi dilde fiiller sıkça nominal veya passiv gelir: *Der Antrag ist fristgere
 > – Gute Idee. Aber zuerst reichst du alles ein, was du schon hast. = İyi fikir. Ama önce elindeki her şeyi teslim et.
 
 📖 **OKUMA METNİ**
-> *Für die Zulassung zum Masterstudium sind folgende Unterlagen erforderlich: ein Abschlusszeugnis des Bachelorstudiums, ein Nachweis über Deutschkenntnisse auf Niveau C1 sowie ein gültiger Reisepass. Unterlagen in anderen Sprachen als Deutsch oder Englisch sind mit beglaubigter Übersetzung vorzulegen. Fehlende Unterlagen sind innerhalb von vier Wochen nachzureichen. Nicht fristgerecht eingereichte Anträge können nicht berücksichtigt werden.*
+Resmî yazıdaki gerekli belgeleri, koşulları ve süreleri listele; *sind … vorzulegen / nachzureichen* yapısını bul.
+```c1-activity
+{
+  "id": "c1-11-3-reading",
+  "kind": "choice",
+  "title": "11.3 · Bürokratik dil",
+  "prompt": "Bu bilgiye göre hangisi doğru?",
+  "stimulusDe": "Für die Zulassung zum Masterstudium sind folgende Unterlagen erforderlich: ein Abschlusszeugnis des Bachelorstudiums, ein Nachweis über Deutschkenntnisse auf Niveau C1 sowie ein gültiger Reisepass. Unterlagen in anderen Sprachen als Deutsch oder Englisch sind mit beglaubigter Übersetzung vorzulegen. Fehlende Unterlagen sind innerhalb von vier Wochen nachzureichen. Nicht fristgerecht eingereichte Anträge können nicht berücksichtigt werden.",
+  "options": [
+    "Ein Zeugnis auf Türkisch kann ohne Übersetzung eingereicht werden.",
+    "Fehlende Unterlagen müssen innerhalb von vier Wochen nachgereicht werden, sonst kann der Antrag nicht berücksichtigt werden.",
+    "Ein Nachweis über Deutschkenntnisse ist nicht erforderlich."
+  ],
+  "correct": 1,
+  "explanation": "*sind … nachzureichen* = sonradan teslim edilmeleri gerekir; *Nicht fristgerecht eingereichte Anträge können nicht berücksichtigt werden.* Türkçe belge için *beglaubigte Übersetzung* gerekli; C1 belgesi gerekli.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Hangi üç belge gerekli? → ______
-2. Türkçe bir diploma için ne yapılmalı? → ______
-3. *sind … nachzureichen* ne anlama gelir? → ______
-
-**Cevap:**
-1) Lisans diploması, C1 düzeyinde Almanca belgesi, geçerli pasaport.
-2) Onaylı (yeminli/noter onaylı) çevirisiyle birlikte sunulmalı (*mit beglaubigter Übersetzung*).
-3) Sonradan teslim edilmeleri gerekir (*müssen nachgereicht werden*).
+```c1-activity
+{
+  "id": "c1-11-3-listening",
+  "kind": "choice",
+  "title": "11.3 · Dinle: Bescheid'i açıkla",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Arkadaş ne yapmalı?",
+  "options": [
+    "Nichts, weil der Bescheid nur eine Information ist.",
+    "Innerhalb von zwei Wochen den fehlenden Sprachnachweis nachreichen oder, wenn das nicht geht, rechtzeitig um eine Fristverlängerung bitten.",
+    "Sofort einen neuen Antrag für ein anderes Studium stellen."
+  ],
+  "correct": 1,
+  "explanation": "Açıklayan kişi sade dille anlatıyor: eksik belge iki hafta içinde, olmazsa süre dolmadan *Fristverlängerung* iste. Yeni başvuru veya beklemek önerilmiyor.",
+  "listen": true,
+  "stimulusDe": "Schau, ich erklär dir kurz, was in deinem Bescheid steht. Dein Antrag auf Zulassung ist grundsätzlich in Ordnung, aber dein Sprachnachweis fehlt noch. Den musst du innerhalb von zwei Wochen nachreichen. Wenn du die Frist versäumst, wird der Antrag nicht weiter bearbeitet. Falls deine Prüfung erst später stattfindet, schreib dem Studienservice unbedingt vor Ablauf der Frist und bitte um eine Verlängerung. Leg am besten die Anmeldebestätigung zur Prüfung bei."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Sade Almancaya çevir: *Der Antrag ist fristgerecht einzureichen.*
@@ -3222,43 +5390,133 @@ Resmi dilde fiiller sıkça nominal veya passiv gelir: *Der Antrag ist fristgere
 7) Resmî karar/yazı: *Den Bescheid über meine Zulassung habe ich gestern erhalten.*
 8) “Uygun olanı işaretleyiniz.”
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir arkadaşına bir resmî yazıyı (okuma metni) sade Almancayla açıkla: *Du musst … · Du brauchst … · Wenn du die Frist versäumst, …*
+```c1-activity
+{
+  "id": "c1-11-3-writing",
+  "kind": "output",
+  "title": "11.3 · Ek süre talebi",
+  "prompt": "Bir belgeyi süresinde teslim edemeyeceksin. 80–110 Almanca kelimelik resmî bir e-posta yaz: konu satırı, hitap, kısa sebep, net talep (*Wäre es möglich, … / Ich ersuche um …*), önerdiğin yeni tarih, ek bilgisi ve kapanış. Hak iddia etme; ricada bulun.",
+  "modelDe": "Betreff: Ersuchen um Fristverlängerung – Sprachnachweis, Matrikelnummer 12345678\n\nSehr geehrte Damen und Herren,\n\nlaut Ihrem Bescheid vom 3. Oktober soll ich meinen Nachweis über Deutschkenntnisse auf Niveau C1 bis 17. Oktober nachreichen. Leider findet meine Prüfung erst am 25. Oktober statt, und das Zeugnis wird voraussichtlich zwei Wochen später ausgestellt.\n\nIch ersuche Sie daher um eine Verlängerung der Frist bis 15. November. Die Anmeldebestätigung zur Prüfung finden Sie im Anhang.\n\nFür Ihr Verständnis danke ich Ihnen im Voraus.\n\nMit freundlichen Grüßen\nElif Demir",
+  "rubric": [
+    "Konu, hitap ve sebep net.",
+    "Talep ve yeni tarih belli.",
+    "Ek bilgisi var.",
+    "Ton kibar, baskısız."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-11-3-speaking",
+  "kind": "output",
+  "title": "11.3 · Konuş: sade dille açıkla",
+  "prompt": "60 saniyede bir arkadaşına (du) okuma metnindeki resmî yazıyı sade Almancayla açıkla: *Du brauchst … · Wenn deine Unterlagen nicht auf Deutsch sind, … · Wenn du die Frist versäumst, …* Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Also, für das Masterstudium brauchst du drei Dinge: dein Bachelorzeugnis, einen Nachweis, dass du Deutsch auf C1 kannst, und einen gültigen Reisepass. Wenn dein Zeugnis auf Türkisch ist, musst du eine beglaubigte Übersetzung dazulegen. Falls etwas fehlt, hast du vier Wochen Zeit, es nachzureichen. Wenn du die Frist versäumst, wird dein Antrag leider nicht berücksichtigt.",
+  "rubric": [
+    "Üç belgeyi doğru söyledim.",
+    "Çeviri koşulunu açıkladım.",
+    "Süreyi ve sonucunu söyledim.",
+    "Sade dil, du."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [süresi içinde] → *fristgerecht* · [sonradan teslim edilmeli] → *ist nachzureichen* · [süreyi kaçırmak] → *eine Frist versäumen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da yeni bir eve taşındığında üç gün içinde ikamet kaydı yaptırman gerekir: *der Meldezettel* (adres kaydı belgesi). Resmî yazılarda *ersuchen um* (= rica etmek, talep etmek) ve *das Ansuchen* (= başvuru) kelimelerine de sık rastlarsın.
 
-🎯 **MİNİ GÖREV:** Gerçek ya da kurgusal bir resmî yazıyı (*Bescheid*, kayıt bilgisi, form açıklaması) 120 kelimeyle özetle: ne gerekiyor, son tarih ne, süre kaçırılırsa ne olur? Sonra bir cümlelik ek süre talebi yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-11-3-transfer",
+  "kind": "output",
+  "title": "11.3 · Kurum yazısını özetle",
+  "prompt": "Kurgusal bir resmî yazıyı (örnek: bir kursa kayıt için istenen belgeler) 50–80 Almanca kelimeyle özetle: ne gerekiyor, son tarih ne, süre kaçırılırsa ne olur? Sonra tek cümlelik bir ek süre talebi ekle. Gerçek kurum kuralı uydurma.",
+  "modelDe": "Für die Anmeldung zum Deutschkurs braucht man ein ausgefülltes Formular, eine Kopie des Reisepasses und einen Nachweis über den Wohnsitz. Die Unterlagen müssen bis 30. September eingereicht werden. Wer die Frist versäumt, kann erst im nächsten Semester einen Platz bekommen. Bitte um Verlängerung: Wäre es möglich, den Wohnsitznachweis bis 10. Oktober nachzureichen, da ich erst Ende September umziehe?",
+  "rubric": [
+    "Gerekenleri listeledim.",
+    "Son tarih ve sonucu net.",
+    "Ek süre talebim kibar ve gerekçeli.",
+    "Kural uydurmadım; kurgusal kaldım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
-## 📝 MODÜL 11 TESTİ (100 puan)
-1. (10) Konu satırı ve unvanlı hitap yaz: Dr. Gruber'e (erkek) staj belgesi hakkında yazıyorsun.
-2. (10) Çok gündelik metni resmî yap: *Hi, kann ich die Prüfung später machen? Danke!*
-3. (10) Hatırlatma cümlesi yaz: 10 Ocak'ta gönderdiğin e-postaya cevap gelmedi.
-4. (10) Danışma saatinde dolaylı soru: *Wo muss ich das Formular abgeben?*
-5. (10) Anlama kontrolü cümlesi yaz: Hoca, ödevin 20 sayfa olması gerektiğini söyledi.
-6. (10) Sade Almancaya çevir: *Die Unterlagen sind bis spätestens 1. März vorzulegen.*
-7. (10) *einreichen*, *beantragen*, *nachreichen*: her biriyle birer cümle kur.
-8. (20) 120 kelimelik resmî e-posta yaz: Bir belgeyi süresinde teslim edemeyeceksin ve ek süre istiyorsun (sebep, talep, yeni tarih, ek bilgisi, kapanış).
-9. (10) *Meldezettel* ve *Bescheid* nedir? Türkçe açıkla.
+## 📝 MODÜL 11 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Betreff: Frage zur Praktikumsbestätigung* · *Sehr geehrter Herr Dr. Gruber,*
-2) *Sehr geehrte Damen und Herren, wäre es möglich, die Prüfung zu einem späteren Termin abzulegen? Vielen Dank im Voraus. Mit freundlichen Grüßen*
-3) *Ich erlaube mir, an meine E-Mail vom 10. Jänner zu erinnern.* (Avusturya'da *Jänner*, Almanya'da *Januar*)
-4) *Könnten Sie mir sagen, wo ich das Formular abgeben muss?*
-5) *Habe ich Sie richtig verstanden, dass die Arbeit 20 Seiten lang sein muss?*
-6) *Sie müssen die Unterlagen spätestens am 1. März abgeben.*
-7) Kontrol: *einreichen* = belge teslim etmek, *beantragen* = resmî olarak talep etmek, *nachreichen* = eksik belgeyi sonradan teslim etmek.
-8) Kontrol: konu satırı, unvanlı hitap, kısa sebep, net talep (*Wäre es möglich, … / Ich ersuche um …*), yeni tarih, *im Anhang*, teşekkür ve *Mit freundlichen Grüßen*; baskıcı ton yok.
-9) *Meldezettel*: Avusturya'da ikamet adresi kaydı (taşındıktan sonra üç gün içinde). *Bescheid*: kurumdan gelen resmî karar yazısı.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-11-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 11 · Resmî yazıyı anla",
+  "prompt": "Bu bilgiye göre Ayşe ne yapmalı?",
+  "options": [
+    "Sie muss nichts tun, weil sie schon an der alten Adresse gemeldet ist.",
+    "Sie muss sich nach dem Umzug an der neuen Adresse anmelden; die genaue Frist und die Unterlagen soll sie beim Meldeamt oder auf der offiziellen Seite prüfen.",
+    "Sie bekommt ihren Meldezettel automatisch vom Vermieter."
+  ],
+  "correct": 1,
+  "explanation": "Metin taşındıktan sonra yeni adreste kayıt gerektiğini söylüyor (*Meldezettel*: Avusturya'da ikamet kaydı). Süre ve belgeler için resmî kaynağa bakılmalı; ev sahibi bunu otomatik yapmıyor. *Bescheid* ise kurumdan gelen resmî karar yazısıdır.",
+  "listen": false,
+  "stimulusDe": "Hinweis für neue Mieterinnen und Mieter:\n\nWer in eine neue Wohnung zieht, muss sich an der neuen Adresse anmelden. Dafür ist ein Meldezettel auszufüllen, der auch von der Unterkunftgeberin oder dem Unterkunftgeber zu unterschreiben ist. Die Anmeldung erfolgt beim zuständigen Meldeamt. Die geltende Frist und die erforderlichen Unterlagen entnehmen Sie bitte den Informationen der Behörde."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-11-test-writing",
+  "kind": "output",
+  "title": "Kapitel 11 · Resmî e-posta",
+  "prompt": "90–120 Almanca kelimelik resmî bir e-posta yaz: Dr. Gruber'e (erkek) staj belgen (*Praktikumsbestätigung*) hakkında yazıyorsun; belge üniversiteye son tarihte teslim edilmeli ama henüz gelmedi. Konu satırı, unvanlı hitap, bağlam, net rica, tarih, ek bilgisi ve kapanış olsun. Baskıcı ton yok.",
+  "modelDe": "Betreff: Bitte um Praktikumsbestätigung – Praktikum Juli bis August\n\nSehr geehrter Herr Dr. Gruber,\n\nich habe von Juli bis August ein Praktikum in Ihrer Abteilung absolviert und möchte mich noch einmal herzlich für die lehrreiche Zeit bedanken. Für die Anrechnung im Studium muss ich die Praktikumsbestätigung bis 15. Dezember beim Studienservice einreichen. Leider habe ich die Bestätigung bisher noch nicht erhalten.\n\nWäre es möglich, mir das Dokument bis Ende November zukommen zu lassen? Eine Vorlage der Universität finden Sie im Anhang; sie kann Ihnen die Arbeit vielleicht erleichtern.\n\nFür Ihre Unterstützung danke ich Ihnen im Voraus.\n\nMit freundlichen Grüßen\nElif Demir",
+  "rubric": [
+    "Konu satırı ve unvanlı hitap doğru.",
+    "Bağlam ve son tarih net.",
+    "Rica kibar ve tarihli.",
+    "Ek bilgisi ve kapanış var."
+  ],
+  "minWords": 90
+}
+```
+
+```c1-activity
+{
+  "id": "c1-11-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 11 · Telefonla kurum",
+  "prompt": "Rol oyunu: öğrenci işlerini arıyorsun; bir Bescheid aldın ama bir cümleyi anlamadın (*Die Unterlagen sind bis spätestens 1. März vorzulegen*). 90 saniye veya 60–90 Almanca kelimeyle kendini tanıt, durumu açıkla, bir dolaylı soru sor ve anlama kontrolüyle bitir. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Guten Tag, mein Name ist Elif Demir, meine Matrikelnummer ist 12345678. Ich habe gestern einen Bescheid zu meiner Zulassung bekommen und hätte eine kurze Frage dazu. Dort steht, dass die Unterlagen bis spätestens 1. März vorzulegen sind. Könnten Sie mir sagen, ob ich die Unterlagen auch per E-Mail schicken kann oder ob ich sie persönlich abgeben muss? … Habe ich Sie richtig verstanden, dass ein Scan per E-Mail reicht, aber die beglaubigte Übersetzung im Original vorbeigebracht werden muss? Vielen Dank für Ihre Hilfe.",
+  "rubric": [
+    "Kendimi ve numaramı söyledim.",
+    "Durumu kısa açıkladım.",
+    "Dolaylı soru doğru.",
+    "Anlama kontrolüyle bitirdim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
 # 🎓 MODÜL 12 — Medya, Dijital Dünya ve İçerik Üretimi (Medien, KI & Content)
 
 **Modül hedefi:** Sosyal medya, yapay zeka, veri, algoritma ve içerik üretimi hakkında C1 düzeyinde konuşmak/yazmak.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Algoritmaların dikkat ve görünürlüğe etkisini iki yönlü ve ölçülü tartışmak; bir içerik stratejisini hedef kitle, katma değer, format ve başarı ölçütüyle profesyonel dilde sunmak; yapay zekânın fayda ve risklerini etik açıdan dengeli anlatıp iş yeri için somut kurallar önermek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -3289,17 +5547,42 @@ Bu temada iyi argüman: teknoloji ne iyi ne kötü; kullanım biçimi, güç ili
 > – Genau. Deshalb folge ich bewusst auch Accounts, die anderer Meinung sind als ich. = Aynen. Bu yüzden bilinçli olarak benden farklı düşünen hesapları da takip ediyorum.
 
 📖 **OKUMA METNİ**
-> *Algorithmen sozialer Netzwerke sind weder neutral noch grundsätzlich schädlich. Sie werten aus, welche Beiträge wir ansehen, liken oder teilen, und schlagen uns darauf aufbauend ähnliche Inhalte vor. Das erleichtert die Orientierung in einer unüberschaubaren Menge an Informationen. Zugleich belohnen viele Systeme vor allem Inhalte, die starke Gefühle auslösen, weil diese die Aufmerksamkeit länger binden. Kritikerinnen und Kritiker fordern daher mehr Transparenz darüber, nach welchen Kriterien Inhalte sichtbar werden.*
+Metnin iki tarafını ayır: algoritmaların faydası ve riski; sonunda kim ne talep ediyor?
+```c1-activity
+{
+  "id": "c1-12-1-reading",
+  "kind": "choice",
+  "title": "12.1 · Algoritmaların iki yüzü",
+  "prompt": "Metnin tutumu hangisi?",
+  "stimulusDe": "Algorithmen sozialer Netzwerke sind weder neutral noch grundsätzlich schädlich. Sie werten aus, welche Beiträge wir ansehen, liken oder teilen, und schlagen uns darauf aufbauend ähnliche Inhalte vor. Das erleichtert die Orientierung in einer unüberschaubaren Menge an Informationen. Zugleich belohnen viele Systeme vor allem Inhalte, die starke Gefühle auslösen, weil diese die Aufmerksamkeit länger binden. Kritikerinnen und Kritiker fordern daher mehr Transparenz darüber, nach welchen Kriterien Inhalte sichtbar werden.",
+  "options": [
+    "Algorithmen sind grundsätzlich schädlich und sollten verboten werden.",
+    "Algorithmen erleichtern die Orientierung, bevorzugen aber oft emotionale Inhalte; deshalb wird mehr Transparenz gefordert.",
+    "Algorithmen sind völlig neutral und zeigen allen dieselben Inhalte."
+  ],
+  "correct": 1,
+  "explanation": "*weder neutral noch grundsätzlich schädlich*: ölçülü tutum. Fayda: yön bulma; risk: güçlü duygu uyandıran içeriklerin ödüllendirilmesi; talep: *mehr Transparenz*.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metne göre algoritmaların olumlu tarafı ne? → ______
-2. Hangi içerikler özellikle öne çıkarılıyor ve neden? → ______
-3. Eleştirmenler ne talep ediyor? → ______
-
-**Cevap:**
-1) Çok büyük bilgi miktarı içinde yön bulmayı kolaylaştırıyorlar.
-2) Güçlü duygular uyandıran içerikler, çünkü dikkati daha uzun süre tutuyorlar.
-3) İçeriklerin hangi ölçütlere göre görünür olduğu konusunda daha fazla şeffaflık.
+```c1-activity
+{
+  "id": "c1-12-1-listening",
+  "kind": "choice",
+  "title": "12.1 · Dinle: podcast",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı kendi akışını nasıl değiştirmiş?",
+  "options": [
+    "Sie hat alle sozialen Netzwerke gelöscht.",
+    "Sie folgt bewusst auch Quellen mit anderen Meinungen und schaltet die automatische Wiedergabe aus.",
+    "Sie bezahlt dafür, dass ihr weniger Werbung angezeigt wird."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı iki somut adım anlatıyor: farklı görüşlü kaynakları takip etmek ve otomatik oynatmayı kapatmak. Silme veya ödeme yok.",
+  "listen": true,
+  "stimulusDe": "Mir ist irgendwann aufgefallen, dass mein Feed fast nur noch aus Beiträgen bestand, die meine eigene Meinung bestätigt haben. Das war bequem, aber auch ein bisschen unheimlich. Seitdem folge ich bewusst ein paar Medien und Personen, die die Dinge anders sehen als ich. Außerdem habe ich die automatische Wiedergabe von Videos ausgeschaltet, weil ich sonst abends eine Stunde länger am Handy hänge, als ich eigentlich will. Ganz verlassen möchte ich die sozialen Netzwerke aber nicht, dafür sind sie mir für Nachrichten aus meiner Heimat zu wichtig."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Almanca tanımla (bir cümle): *die Reichweite*
@@ -3321,13 +5604,63 @@ Bu temada iyi argüman: teknoloji ne iyi ne kötü; kullanım biçimi, güç ili
 7) Örnek: *Eine Filterblase entsteht, wenn man fast nur noch Inhalte sieht, die die eigene Meinung bestätigen.*
 8) *Algorithmen bestimmen maßgeblich mit, welche Themen gesellschaftlich sichtbar werden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „Sollten Plattformen offenlegen, wie ihre Algorithmen funktionieren?“ — bir avantaj, bir risk, bir öneri; en az bir *einerseits … andererseits*.
+```c1-activity
+{
+  "id": "c1-12-1-writing",
+  "kind": "output",
+  "title": "12.1 · Görüş paragrafı",
+  "prompt": "„Bestimmen Algorithmen, was wir denken?“ konusunda 80–110 Almanca kelimelik bir görüş paragrafı yaz: iki tarafı da göster (*einerseits … andererseits*), kendi pozisyonunu net yaz, mutlak ifadelerden (*immer, nie, alle*) kaçın. Araştırma sonucu uydurma.",
+  "modelDe": "Die Frage, ob Algorithmen bestimmen, was wir denken, lässt sich nicht einfach mit Ja oder Nein beantworten. Einerseits wählen sie aus, welche Beiträge wir sehen, und verstärken häufig Inhalte, die uns ohnehin gefallen. Dadurch kann der Eindruck entstehen, die eigene Meinung werde von fast allen geteilt. Andererseits entscheiden wir selbst, wem wir folgen, und nutzen meist auch andere Quellen wie Gespräche oder Zeitungen. Meiner Ansicht nach beeinflussen Algorithmen unser Denken durchaus, aber sie bestimmen es nicht. Entscheidend ist, wie bewusst wir mit ihnen umgehen.",
+  "rubric": [
+    "İki taraf da var.",
+    "Pozisyonum net.",
+    "Mutlak ifadeden kaçındım.",
+    "Araştırma uydurmadım."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-12-1-speaking",
+  "kind": "output",
+  "title": "12.1 · Konuş: şeffaflık",
+  "prompt": "90 saniye konuş: „Sollten Plattformen offenlegen, wie ihre Algorithmen funktionieren?“ — bir avantaj, bir risk, bir öneri; en az bir *einerseits … andererseits*. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich finde, Plattformen sollten zumindest grundsätzlich offenlegen, nach welchen Kriterien Inhalte angezeigt werden. Einerseits könnten Nutzerinnen und Nutzer dann besser verstehen, warum sie bestimmte Beiträge sehen, und bewusster entscheiden. Andererseits besteht das Risiko, dass manche Akteure dieses Wissen ausnutzen, um ihre Inhalte künstlich nach oben zu bringen. Mein Vorschlag wäre daher, die wichtigsten Kriterien verständlich zu erklären und unabhängigen Fachleuten einen genaueren Einblick zu geben.",
+  "rubric": [
+    "Bir avantaj ve bir risk söyledim.",
+    "*einerseits … andererseits* kullandım.",
+    "Somut bir öneri verdim.",
+    "Ölçülü konuştum."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [erişim] → *die Reichweite* · [filtre balonu] → *die Filterblase* · [kullanım davranışı] → *das Nutzungsverhalten*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da bir sosyal medya gönderisine ya da forum yorumuna sık sık *das Posting* denir (*Danke für dein Posting!*); Almanya'da daha çok *der Beitrag* veya *der Post* duyulur. Resmî metinde her iki ülkede de *der Beitrag* en güvenli seçimdir.
 
-🎯 **MİNİ GÖREV:** 120 kelimelik bir görüş paragrafı yaz: „Bestimmen Algorithmen, was wir denken?“ — iki tarafı da göster, kendi pozisyonunu net yaz, mutlak ifadelerden kaçın.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-12-1-transfer",
+  "kind": "output",
+  "title": "12.1 · Arkadaşa tavsiye",
+  "prompt": "Bir arkadaşın (du) her gece saatlerce video izlediğini ve uyuyamadığını yazıyor. 50–80 Almanca kelimeyle anlayışlı bir cevap yaz: durumu kabul et, algoritmanın rolünü kısaca açıkla ve iki somut öneri ver. Tıbbi tavsiye verme.",
+  "modelDe": "Das kenne ich gut, du bist damit wirklich nicht allein. Viele Apps sind so gebaut, dass immer sofort das nächste Video kommt, deshalb fällt das Aufhören so schwer. Vielleicht hilft es dir, die automatische Wiedergabe auszuschalten und das Handy abends außerhalb des Schlafzimmers zu laden. Du könntest auch eine Zeitgrenze in den Einstellungen festlegen. Probier es doch eine Woche lang aus und erzähl mir dann, wie es war.",
+  "rubric": [
+    "Durumu kabul ettim.",
+    "Algoritmanın rolünü sade anlattım.",
+    "İki somut öneri verdim.",
+    "Tıbbi tavsiye vermedim."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 12.2 — Profesyonel İçerik Stratejisi Dili
@@ -3357,17 +5690,42 @@ C1’de “güzel içerik” değil, strateji konuşulur: hedef kitle, değer ö
 > – Nicht nur an Likes, sondern an Anfragen und Buchungen über den Link im Profil. = Sadece beğenilerle değil, profildeki bağlantı üzerinden gelen sorular ve rezervasyonlarla.
 
 📖 **OKUMA METNİ**
-> *Kurzbriefing: Ziel der Kampagne ist es, die Bekanntheit des Hotels bei Paaren zwischen 25 und 35 Jahren zu steigern. Im Mittelpunkt stehen authentische Einblicke in den Alltag am See statt perfekt inszenierter Werbebilder. Jeder Beitrag soll einen klaren Mehrwert bieten, etwa einen Wandertipp oder ein regionales Rezept, und mit einer konkreten Handlungsaufforderung enden. Gemessen wird der Erfolg an der Interaktionsrate sowie an der Zahl der Buchungsanfragen.*
+Brifingi parçalarına ayır: hedef, hedef kitle, içerik yaklaşımı, katma değer, başarı ölçütü.
+```c1-activity
+{
+  "id": "c1-12-2-reading",
+  "kind": "choice",
+  "title": "12.2 · İçerik brifingi",
+  "prompt": "Brifinge göre hangisi doğru?",
+  "stimulusDe": "Kurzbriefing: Ziel der Kampagne ist es, die Bekanntheit des Hotels bei Paaren zwischen 25 und 35 Jahren zu steigern. Im Mittelpunkt stehen authentische Einblicke in den Alltag am See statt perfekt inszenierter Werbebilder. Jeder Beitrag soll einen klaren Mehrwert bieten, etwa einen Wandertipp oder ein regionales Rezept, und mit einer konkreten Handlungsaufforderung enden. Gemessen wird der Erfolg an der Interaktionsrate sowie an der Zahl der Buchungsanfragen.",
+  "options": [
+    "Die Kampagne soll vor allem mit perfekt inszenierten Werbebildern arbeiten.",
+    "Jeder Beitrag soll einen konkreten Mehrwert bieten und mit einer Handlungsaufforderung enden; gemessen wird an Interaktionen und Buchungsanfragen.",
+    "Die Zielgruppe sind Familien mit kleinen Kindern."
+  ],
+  "correct": 1,
+  "explanation": "*authentische Einblicke … statt perfekt inszenierter Werbebilder*; *Mehrwert, etwa einen Wandertipp* + *Handlungsaufforderung*; ölçüt: *Interaktionsrate* ve *Buchungsanfragen*. Hedef kitle 25–35 yaş çiftler.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Hedef kitle kim? → ______
-2. Gönderiler nasıl olmalı? → ______
-3. Başarı hangi iki ölçütle değerlendiriliyor? → ______
-
-**Cevap:**
-1) 25–35 yaş arası çiftler.
-2) Kusursuz reklam görüntüleri yerine samimi, gerçek kesitler; her biri somut bir fayda (ipucu, tarif) sunmalı ve net bir harekete geçirme çağrısıyla bitmeli.
-3) Etkileşim oranı ve rezervasyon talebi sayısı.
+```c1-activity
+{
+  "id": "c1-12-2-listening",
+  "kind": "choice",
+  "title": "12.2 · Dinle: müşteri toplantısı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Ajans çalışanı başarıyı nasıl ölçmeyi öneriyor?",
+  "options": [
+    "Nur an der Zahl der Follower.",
+    "An den Anmeldungen über den Link in den Beiträgen und an den Fragen, die per Nachricht kommen.",
+    "An der Zahl der Likes in der ersten Stunde."
+  ],
+  "correct": 1,
+  "explanation": "*Follower allein sagen wenig*; önerilen ölçütler: bağlantı üzerinden kayıtlar ve mesajla gelen sorular.",
+  "listen": true,
+  "stimulusDe": "Für eure Sprachschule würde ich eine klare Zielgruppe vorschlagen: Berufstätige zwischen fünfundzwanzig und vierzig, die in Graz arbeiten und ihr Deutsch für den Job verbessern wollen. Den Mehrwert sehe ich in kurzen Videos mit typischen Sätzen aus dem Büroalltag. Bei der Messung würde ich nicht auf die Followerzahl schauen, denn Follower allein sagen wenig. Viel aussagekräftiger sind die Anmeldungen über den Link in den Beiträgen und die Fragen, die per Nachricht kommen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Hedef kitleyi bir cümleyle tanımla (bir Viyana kafesi için).
@@ -3389,13 +5747,63 @@ C1’de “güzel içerik” değil, strateji konuşulur: hedef kitle, değer ö
 7) *Wir messen den Erfolg nicht nur an der Reichweite, sondern auch an der Zahl der Anfragen.*
 8) *Es wäre sinnvoll, zunächst zwei Formate zu testen und danach die Ergebnisse zu vergleichen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyede bir müşteriye (otel, kafe, kurs) içerik stratejisini sun: hedef kitle → katma değer → format → başarı ölçütü. Konuşurken *Zielgruppe, Mehrwert, Positionierung, Reichweite* kelimelerini kullan.
+```c1-activity
+{
+  "id": "c1-12-2-writing",
+  "kind": "output",
+  "title": "12.2 · Brifing yaz",
+  "prompt": "Kurgusal bir marka (kafe, kurs, otel) için 70–100 Almanca kelimelik kısa bir içerik brifingi yaz: hedef, hedef kitle, katma değer, iki format örneği ve başarı ölçütü. *Zielgruppe, Mehrwert, Reichweite, Handlungsaufforderung* kullan; rakam vaadi verme.",
+  "modelDe": "Kurzbriefing: Ziel ist es, das neue Frühstücksangebot des Cafés bei Studierenden in der Umgebung bekannt zu machen. Die Zielgruppe sind junge Menschen zwischen 19 und 28, die günstig und in Ruhe frühstücken möchten. Den Mehrwert bieten wir mit praktischen Inhalten statt reiner Werbung: kurze Lerntipps für die Prüfungszeit und einfache Rezepte zum Nachmachen. Geplant sind wöchentliche Kurzvideos und eine Story-Reihe mit Fragen der Community. Jeder Beitrag endet mit einer Handlungsaufforderung, etwa einem Gutschein-Code. Gemessen wird der Erfolg an der Reichweite und an den eingelösten Codes.",
+  "rubric": [
+    "Hedef ve hedef kitle somut.",
+    "Katma değer ve iki format var.",
+    "Ölçüt net.",
+    "Rakam vaadi vermedim."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-12-2-speaking",
+  "kind": "output",
+  "title": "12.2 · Konuş: strateji sunumu",
+  "prompt": "90 saniyede bir müşteriye (Sie) içerik stratejisini sun: hedef kitle → katma değer → format → başarı ölçütü. *Zielgruppe, Mehrwert, Positionierung, Reichweite* kelimelerini kullan. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Für Ihr Hotel schlage ich vor, die Positionierung als ruhiger Rückzugsort am See zu stärken. Unsere Zielgruppe sind Paare zwischen dreißig und fünfzig, die Erholung abseits großer Städte suchen. Der Mehrwert liegt in echten Einblicken: Wanderwege in der Umgebung, Gerichte aus der Region und kurze Porträts Ihres Teams. Als Formate empfehle ich wöchentliche Reels und einen monatlichen Newsletter. Statt nur auf die Reichweite zu achten, würde ich den Erfolg vor allem an den Buchungsanfragen über die Website messen.",
+  "rubric": [
+    "Dört adımı sırayla sundum.",
+    "Dört terimi doğru kullandım.",
+    "Resmî Sie üslubu.",
+    "Ölçüt anlamlı."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [hedef kitle] → *die Zielgruppe* · [katma değer] → *der Mehrwert* · [harekete geçirme çağrısı] → *die Handlungsaufforderung*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da ücretli içerik ve iş birlikleri açıkça işaretlenmelidir; gazetelerde ve dergilerde bunun için tipik Avusturya ifadesi *entgeltliche Einschaltung* (= ücretli ilan) kullanılır. Sosyal medyada da *Werbung* / *Anzeige* etiketini atlamamak gerekir.
 
-🎯 **MİNİ GÖREV:** Gerçek ya da kurgusal bir marka için 120 kelimelik kısa bir içerik brifingi yaz: hedef, hedef kitle, katma değer, iki format örneği ve başarı ölçütü.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-12-2-transfer",
+  "kind": "output",
+  "title": "12.2 · Gönderi metni",
+  "prompt": "Brifingine uygun tek bir gönderi metni yaz (40–70 Almanca kelime): somut bir katma değer (ipucu veya tarif), samimi bir ton (du) ve sonda net bir harekete geçirme çağrısı. Abartılı reklam dilinden (*das Beste überhaupt!!!*) kaçın.",
+  "modelDe": "Prüfungsstress? Unser Tipp für heute: Lern in Blöcken von 25 Minuten und mach danach fünf Minuten Pause, am besten weg vom Bildschirm. Wer dazu einen ruhigen Platz und einen guten Kaffee braucht, findet beides bei uns in der Wickenburggasse. Zeig an der Kassa einfach den Code LERNEN, dann bekommst du diese Woche ein Kipferl dazu.",
+  "rubric": [
+    "Somut bir ipucu verdim.",
+    "Ton samimi ama abartısız.",
+    "Net bir çağrıyla bitirdim.",
+    "Metin kısa."
+  ],
+  "minWords": 40
+}
+```
 
 ---
 ## 📗 Lektion 12.3 — Yapay Zeka, Veri ve Etik
@@ -3425,17 +5833,42 @@ AI tartışmasında C1 denge: verimlilik + risk + etik + düzenleme. *KI kann Pr
 > – Genau. Die Verantwortung für die Antwort bleibt bei dir, nicht bei der Maschine. = Aynen. Cevabın sorumluluğu sende kalır, makinede değil.
 
 📖 **OKUMA METNİ**
-> *Künstliche Intelligenz kann Routineaufgaben deutlich beschleunigen: Sie fasst Texte zusammen, formuliert Entwürfe und erkennt Muster in großen Datenmengen. Zugleich wirft ihr Einsatz grundlegende Fragen auf. Wer haftet, wenn ein System falsche Auskünfte gibt? Welche Daten wurden für das Training verwendet? Und wie lässt sich verhindern, dass bestehende Vorurteile automatisiert werden? Fachleute sind sich weitgehend einig, dass es klarer Regeln bedarf, sofern die Technologie Vertrauen gewinnen soll.*
+Metindeki faydaları ve soruları ayır; yazarın sonucunu hangi koşul cümlesi taşıyor?
+```c1-activity
+{
+  "id": "c1-12-3-reading",
+  "kind": "choice",
+  "title": "12.3 · Yapay zekâ ve etik",
+  "prompt": "Metnin sonucu hangisi?",
+  "stimulusDe": "Künstliche Intelligenz kann Routineaufgaben deutlich beschleunigen: Sie fasst Texte zusammen, formuliert Entwürfe und erkennt Muster in großen Datenmengen. Zugleich wirft ihr Einsatz grundlegende Fragen auf. Wer haftet, wenn ein System falsche Auskünfte gibt? Welche Daten wurden für das Training verwendet? Und wie lässt sich verhindern, dass bestehende Vorurteile automatisiert werden? Fachleute sind sich weitgehend einig, dass es klarer Regeln bedarf, sofern die Technologie Vertrauen gewinnen soll.",
+  "options": [
+    "KI sollte nicht mehr eingesetzt werden, weil sie Fehler macht.",
+    "Fachleute sind sich weitgehend einig, dass klare Regeln nötig sind, wenn die Technologie Vertrauen gewinnen soll.",
+    "KI löst alle Probleme mit Vorurteilen automatisch."
+  ],
+  "correct": 1,
+  "explanation": "*Es bedarf klarer Regeln, sofern die Technologie Vertrauen gewinnen soll* = güven kazanması için açık kurallar gerekir. Metin yasak önermiyor; önyargıların otomatikleşmesini risk olarak soruyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metin yapay zekânın hangi üç faydasını sayıyor? → ______
-2. Hangi üç soru soruluyor? → ______
-3. *es bedarf klarer Regeln* ne anlama gelir? → ______
-
-**Cevap:**
-1) Metinleri özetlemek, taslak yazmak, büyük veri yığınlarında örüntü tanımak.
-2) Yanlış bilgide kim sorumlu? Eğitimde hangi veriler kullanıldı? Var olan önyargıların otomatikleşmesi nasıl önlenir?
-3) Açık kurallara ihtiyaç vardır (*bedürfen* + Genitiv, resmî üslup).
+```c1-activity
+{
+  "id": "c1-12-3-listening",
+  "kind": "choice",
+  "title": "12.3 · Dinle: ekip toplantısı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Yönetici yapay zekâ kullanımı için hangi kuralı koyuyor?",
+  "options": [
+    "KI darf überhaupt nicht verwendet werden.",
+    "KI darf für Entwürfe genutzt werden, aber keine Gästedaten dürfen eingegeben werden und jede Antwort wird vor dem Versand geprüft.",
+    "Alle Antworten an Gäste werden ab sofort automatisch von KI verschickt."
+  ],
+  "correct": 1,
+  "explanation": "Kurallar: taslak için evet; misafir verisi girilmez; gönderimden önce bir kişi kontrol eder. Tam yasak veya otomatik gönderim yok.",
+  "listen": true,
+  "stimulusDe": "Ich weiß, dass einige von euch schon KI-Programme nutzen, um Antworten auf Bewertungen vorzubereiten. Das ist grundsätzlich in Ordnung und spart Zeit. Ich möchte aber zwei klare Regeln festlegen. Erstens: Gib niemals Namen, Buchungsnummern oder andere Daten von Gästen in so ein Programm ein. Zweitens: Keine Antwort geht hinaus, ohne dass ein Mensch sie gelesen und gegebenenfalls korrigiert hat. Die Verantwortung für den Text bleibt bei uns, nicht beim Programm."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Fayda + risk cümlesi kur: *KI kann …, wirft jedoch …*
@@ -3457,43 +5890,133 @@ AI tartışmasında C1 denge: verimlilik + risk + etik + düzenleme. *KI kann Pr
 7) *Es bedarf klarer Regeln für den Umgang mit Kundendaten.*
 8) *Darf ein Unternehmen Bewerbungen automatisch vorsortieren lassen, wenn niemand nachvollziehen kann, nach welchen Kriterien das geschieht?*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „KI am Arbeitsplatz – Chance oder Risiko?“ Kendi işinden somut bir örnek ver, bir fayda ve bir risk söyle, sonunda bir kural öner.
+```c1-activity
+{
+  "id": "c1-12-3-writing",
+  "kind": "output",
+  "title": "12.3 · KI-Leitfaden",
+  "prompt": "İş yerin için 70–100 Almanca kelimelik kısa bir *KI-Leitfaden* yaz: neye izin var, neye yok, veriler nasıl korunur, sorumluluk kimde? *dürfen, sofern, es bedarf* kullan. Yasa veya şirket politikası uydurma.",
+  "modelDe": "KI-Leitfaden für unser Team\n\nKI-Programme dürfen für Entwürfe, Übersetzungen und Zusammenfassungen verwendet werden, sofern keine personenbezogenen Daten eingegeben werden. Namen, Buchungsnummern, Adressen oder Gesundheitsangaben von Gästen sind tabu. Jeder Text, der mit Hilfe von KI entsteht, muss vor dem Versand von einer Person geprüft werden; die Verantwortung bleibt immer beim Team. Bei Unsicherheiten bedarf es einer kurzen Rücksprache mit der Abteilungsleitung. Neue Programme dürfen erst nach Freigabe durch die IT eingesetzt werden.",
+  "rubric": [
+    "İzinler ve yasaklar net.",
+    "Veri koruması somut.",
+    "Sorumluluk belirtilmiş.",
+    "Politika veya yasa uydurmadım."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-12-3-speaking",
+  "kind": "output",
+  "title": "12.3 · Konuş: fırsat mı risk mi?",
+  "prompt": "90 saniye konuş: „KI am Arbeitsplatz – Chance oder Risiko?“ Kendi işinden somut bir örnek ver, bir fayda ve bir risk söyle, sonunda bir kural öner. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "In meinem Job an der Rezeption sehe ich KI eher als Chance, allerdings mit Grenzen. Ein konkretes Beispiel: Wenn ein Gast auf Italienisch schreibt, hilft mir ein Übersetzungsprogramm, schnell eine höfliche Antwort zu formulieren. Das spart Zeit und der Gast fühlt sich verstanden. Das Risiko sehe ich darin, dass Fehler unbemerkt bleiben oder vertrauliche Daten in fremde Systeme gelangen. Deshalb würde ich eine einfache Regel vorschlagen: KI darf helfen, aber jede Nachricht wird von uns gelesen, bevor sie verschickt wird.",
+  "rubric": [
+    "Somut bir iş örneği verdim.",
+    "Bir fayda ve bir risk söyledim.",
+    "Uygulanabilir bir kural önerdim.",
+    "Ölçülü konuştum."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [kişisel veriler] → *personenbezogene Daten* · [… riskini taşır] → *birgt das Risiko, dass …* · [… gerekir (resmî)] → *es bedarf + Gen.*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da kişisel verilerin korunmasını denetleyen kurum *die Datenschutzbehörde*'dir; temel kural AB genelinde geçerli *DSGVO*'dur (Datenschutz-Grundverordnung). Yapay zekâ için de AB düzeyinde ortak kurallar vardır (*KI-Verordnung*); bunlar Avusturya'da da geçerlidir.
 
-🎯 **MİNİ GÖREV:** İş yerin için 120 kelimelik kısa bir „KI-Leitfaden“ yaz: neye izin var, neye yok, veriler nasıl korunur, sorumluluk kimde?
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-12-3-transfer",
+  "kind": "output",
+  "title": "12.3 · Misafire açıklama",
+  "prompt": "Bir misafir (Sie) otelin yapay zekâ ile yazılmış cevaplar gönderip göndermediğini soruyor ve verilerinden endişeli. 50–80 Almanca kelimeyle dürüst, sakin bir cevap yaz: nasıl kullanılıyor, misafir verileri nasıl korunuyor, kim sorumlu. Teknik terim veya yasa uydurma.",
+  "modelDe": "Vielen Dank für Ihre offene Frage. Wir nutzen KI-Programme manchmal, um Antworten zu formulieren oder Texte zu übersetzen. Dabei geben wir jedoch keine persönlichen Daten unserer Gäste ein. Jede Nachricht wird von einer Mitarbeiterin oder einem Mitarbeiter gelesen und gegebenenfalls angepasst, bevor sie verschickt wird. Die Verantwortung für unsere Antworten tragen also immer wir selbst. Wenn Sie weitere Fragen haben, melden Sie sich jederzeit gern.",
+  "rubric": [
+    "Dürüst ve sakin cevap verdim.",
+    "Veri korumasını somut anlattım.",
+    "Sorumluluğu belirttim.",
+    "Yasa uydurmadım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
-## 📝 MODÜL 12 TESTİ (100 puan)
-1. (10) İki kavramı Almanca tanımla: *die Reichweite*, *die Filterblase*.
-2. (10) Perfekt yaz: *Sie postet ein Video. / Wir teilen den Beitrag. / Er lädt die App herunter.*
-3. (10) Dengeli cümle: *einerseits … andererseits* (konu: sosyal medya ve yalnızlık).
-4. (10) Hedef kitle + katma değer: bir Graz dil kursunun Instagram hesabı için iki cümle.
-5. (10) Profesyonel hedef yaz (*viral gehen* yerine), Nominalstil ile.
-6. (10) Fayda + risk: *KI kann …, wirft jedoch …*
-7. (10) *sofern* ve *es bedarf* ile birer cümle.
-8. (20) 120 kelimelik görüş yazısı: „Sollte KI-generierter Inhalt immer gekennzeichnet werden?“ — iki taraf, net pozisyon, somut örnek, sonuç.
-9. (10) *entgeltliche Einschaltung* ne demektir, nerede görülür?
+## 📝 MODÜL 12 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Die Reichweite gibt an, wie viele Menschen einen Inhalt sehen.* · *Eine Filterblase entsteht, wenn man vor allem Inhalte sieht, die die eigene Meinung bestätigen.*
-2) *Sie hat ein Video gepostet. / Wir haben den Beitrag geteilt. / Er hat die App heruntergeladen.*
-3) *Einerseits verbinden soziale Medien Menschen über große Entfernungen, andererseits können sie das Gefühl der Einsamkeit verstärken.*
-4) Kontrol: hedef kitle somut (yaş, yer, ihtiyaç), katma değer net (*bietet einen Mehrwert, weil …*).
-5) *Ziel ist der Aufbau einer aktiven Community / die Steigerung der Kursanmeldungen.*
-6) *KI kann Übersetzungen beschleunigen, wirft jedoch Fragen nach Qualität und Datenschutz auf.*
-7) *…, sofern die Daten anonymisiert werden.* · *Es bedarf klarer Regeln für die Kennzeichnung.*
-8) Kontrol: *einerseits/andererseits* veya *zwar … aber*, somut örnek, ölçülü ifade, net sonuç (*Abschließend …*).
-9) Avusturya'da ücretli ilan/sponsorlu içerik işareti; gazete, dergi ve web sitelerinde görülür.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-12-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 12 · Reklamı tanı",
+  "prompt": "Bu metin hakkında hangisi doğru?",
+  "options": [
+    "Es handelt sich um einen unabhängigen Testbericht der Redaktion.",
+    "Der Hinweis „Entgeltliche Einschaltung“ zeigt, dass der Text bezahlte Werbung ist; Aussagen wie „spart bis zu zwei Stunden“ sind Werbeversprechen und keine geprüften Fakten.",
+    "Der Text ist eine offizielle Mitteilung einer Behörde."
+  ],
+  "correct": 1,
+  "explanation": "*Entgeltliche Einschaltung* Avusturya'da ücretli ilan/sponsorlu içerik işaretidir; gazete, dergi ve web sitelerinde görülür. Bu yüzden metindeki iddialar reklam vaadi olarak okunmalı.",
+  "listen": false,
+  "stimulusDe": "Entgeltliche Einschaltung\n\nMit „SchreibKlar“ gelingen Ihre E-Mails im Handumdrehen! Die neue KI-App formuliert Ihre Nachrichten auf Wunsch formell oder locker und spart Ihnen bis zu zwei Stunden pro Woche. Jetzt 30 Tage kostenlos testen!"
+}
+```
+
+```c1-activity
+{
+  "id": "c1-12-test-writing",
+  "kind": "output",
+  "title": "Kapitel 12 · Görüş yazısı",
+  "prompt": "100–130 Almanca kelimelik bir görüş yazısı yaz: „Sollte KI-generierter Inhalt immer gekennzeichnet werden?“ İki taraf (*einerseits/andererseits* veya *zwar … aber*), net pozisyon, somut bir örnek ve *Abschließend …* ile sonuç. Yasa uydurma.",
+  "modelDe": "Immer mehr Texte, Bilder und Videos im Netz entstehen mit Hilfe künstlicher Intelligenz. Sollte das stets gekennzeichnet werden? Einerseits haben Leserinnen und Leser ein berechtigtes Interesse daran zu wissen, ob ein Foto echt ist oder ein Bericht von einem Menschen geprüft wurde. Das gilt besonders für Nachrichten und Werbung. Andererseits wird KI heute oft nur für kleine Aufgaben genutzt, etwa zur Rechtschreibprüfung, und eine Kennzeichnung jedes einzelnen Textes wäre kaum umsetzbar. Ein realistisches Beispiel: Ein vollständig erzeugtes Bild eines Politikers sollte klar markiert sein, eine korrigierte E-Mail dagegen nicht. Abschließend halte ich eine Kennzeichnungspflicht für sinnvoll, wenn Inhalte überwiegend von KI erzeugt wurden.",
+  "rubric": [
+    "İki taraf da var.",
+    "Pozisyonum net ve ayrımlı.",
+    "Somut bir örnek verdim.",
+    "*Abschließend* ile bitirdim; yasa uydurmadım."
+  ],
+  "minWords": 100
+}
+```
+
+```c1-activity
+{
+  "id": "c1-12-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 12 · Sözlü sunum",
+  "prompt": "90 saniye veya 60–90 Almanca kelimeyle Graz'daki kurgusal bir dil kursunun Instagram hesabı için kısa bir strateji sun: hedef kitle, katma değer, bir format, profesyonel bir hedef (*viral gehen* yerine Nominalstil ile) ve bir risk. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Für den Instagram-Kanal der Sprachschule schlage ich als Zielgruppe Zugewanderte zwischen zwanzig und vierzig vor, die in Graz leben und Deutsch für Beruf und Alltag brauchen. Den Mehrwert bieten kurze Videos mit typischen Situationen, etwa beim Arzt oder auf dem Amt. Als Format eignen sich wöchentliche Reels mit Untertiteln. Unser Ziel ist nicht, viral zu gehen, sondern der Aufbau einer aktiven Community und die Steigerung der Kursanmeldungen. Ein Risiko sehe ich darin, dass zu viel Werbung die Glaubwürdigkeit schwächt.",
+  "rubric": [
+    "Hedef kitle somut.",
+    "Katma değer ve format var.",
+    "Hedef Nominalstil ile.",
+    "Bir risk söyledim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
 # 🎓 MODÜL 13 — Toplum, Kültür, Etik ve Politika Dili (Gesellschaft, Kultur & Ethik)
 
 **Modül hedefi:** Hassas toplumsal konularda tarafsız, analitik ve C1 düzeyi dil kullanmak.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Göç, uyum, iklim ve tartışmalı toplumsal konularda genelleme yapmadan, ölçülü ve saygılı konuşmak; sorumluluğu birey, devlet ve şirket düzeyinde ayırmak; iki görüşü Konjunktiv I ile tarafsız aktarıp kendi değerlendirmeni ölçülü dille eklemek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -3524,17 +6047,42 @@ Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als eins
 > – Und das ist keine Einbahnstraße – die Gesellschaft muss auch Teilhabe ermöglichen. = Ve bu tek yönlü bir yol değil — toplum da katılımı mümkün kılmalı.
 
 📖 **OKUMA METNİ**
-> *Integration wird in öffentlichen Debatten häufig auf Sprachkenntnisse reduziert. Sprache ist zweifellos ein Schlüssel, doch gesellschaftliche Teilhabe umfasst mehr: Zugang zu Bildung und Arbeit, soziale Kontakte und die Möglichkeit, das Zusammenleben mitzugestalten. Fachleute betonen daher, dass Integration ein wechselseitiger Prozess ist. Sie gelingt eher, wenn Zugewanderte Angebote nutzen und die aufnehmende Gesellschaft Vorurteile abbaut und Chancen eröffnet.*
+Metnin eleştirdiği indirgemeyi ve önerdiği daha geniş tanımı bul; *wechselseitig* kelimesine dikkat et.
+```c1-activity
+{
+  "id": "c1-13-1-reading",
+  "kind": "choice",
+  "title": "13.1 · Uyum: geniş tanım",
+  "prompt": "Metnin ana fikri hangisi?",
+  "stimulusDe": "Integration wird in öffentlichen Debatten häufig auf Sprachkenntnisse reduziert. Sprache ist zweifellos ein Schlüssel, doch gesellschaftliche Teilhabe umfasst mehr: Zugang zu Bildung und Arbeit, soziale Kontakte und die Möglichkeit, das Zusammenleben mitzugestalten. Fachleute betonen daher, dass Integration ein wechselseitiger Prozess ist. Sie gelingt eher, wenn Zugewanderte Angebote nutzen und die aufnehmende Gesellschaft Vorurteile abbaut und Chancen eröffnet.",
+  "options": [
+    "Integration bedeutet vor allem, perfekt Deutsch zu sprechen.",
+    "Sprache ist ein Schlüssel, aber Integration umfasst auch Bildung, Arbeit, Kontakte und Mitgestaltung und ist ein wechselseitiger Prozess.",
+    "Integration ist allein Aufgabe der aufnehmenden Gesellschaft."
+  ],
+  "correct": 1,
+  "explanation": "Metin uyumun dile indirgenmesini eleştiriyor (*häufig … reduziert*), katılımın daha geniş olduğunu ve iki tarafın katkısını (*wechselseitig*) vurguluyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metne göre uyum tartışmalarında sık yapılan indirgeme ne? → ______
-2. Toplumsal katılım dilin dışında neleri kapsıyor? → ______
-3. *wechselseitig* bu metinde ne anlama geliyor? → ______
-
-**Cevap:**
-1) Uyumu yalnızca dil bilgisine indirgemek.
-2) Eğitim ve işe erişim, sosyal ilişkiler, birlikte yaşamı şekillendirebilme imkânı.
-3) Karşılıklı: hem göç edenlerin hem de kabul eden toplumun katkısı gerekiyor.
+```c1-activity
+{
+  "id": "c1-13-1-listening",
+  "kind": "choice",
+  "title": "13.1 · Dinle: kişisel deneyim",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacıya göre ona en çok ne yardım etti?",
+  "options": [
+    "Ein Kurs über österreichische Geschichte.",
+    "Der Chor in ihrer Gemeinde, weil sie dort nicht nur Deutsch geübt, sondern auch Freundschaften geschlossen hat.",
+    "Dass sie nur noch Deutsch und nie mehr Türkisch gesprochen hat."
+  ],
+  "correct": 1,
+  "explanation": "*nicht nur …, sondern auch …* yapısı: koro hem dil pratiği hem arkadaşlık. Konuşmacı genelleme yapmıyor (*für mich persönlich*) ve anadilini bırakmadığını söylüyor.",
+  "listen": true,
+  "stimulusDe": "Für mich persönlich war der Deutschkurs wichtig, aber er war nicht der Wendepunkt. Wirklich angekommen habe ich mich erst gefühlt, als mich eine Nachbarin in den Chor unserer Gemeinde mitgenommen hat. Dort habe ich nicht nur Deutsch geübt, sondern auch Freundschaften geschlossen, die bis heute halten. Meine Kinder sprechen übrigens zu Hause weiter Türkisch, und das sehe ich nicht als Widerspruch. Ich glaube, jeder Weg ist anders, aber Begegnungen auf Augenhöhe helfen fast immer."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Genellemeyi düzelt: *Alle Migranten wollen sich nicht integrieren.*
@@ -3556,13 +6104,63 @@ Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als eins
 7) *Sprachkenntnisse sind ein zentraler, aber nicht der einzige Schlüssel zu gesellschaftlicher Teilhabe.*
 8) Kendisi ya da en az bir ebeveyni başka bir ülkede doğmuş kişiler (istatistik ve resmî dilde kullanılan ifade).
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „Was bedeutet Integration für dich?“ — kendi deneyiminden bir örnek ver, genellemelerden kaçın, *nicht nur …, sondern auch …* kullan.
+```c1-activity
+{
+  "id": "c1-13-1-writing",
+  "kind": "output",
+  "title": "13.1 · Görüş paragrafı",
+  "prompt": "„Integration – Aufgabe der Zugewanderten oder der ganzen Gesellschaft?“ konusunda 80–110 Almanca kelimelik bir görüş paragrafı yaz: iki tarafın rolünü göster, genelleme yapma (*alle, immer* yerine *viele, häufig*), somut bir örnek ver. İstatistik uydurma.",
+  "modelDe": "Integration wird oft als Aufgabe beschrieben, die vor allem Zugewanderte erfüllen müssen. Meiner Ansicht nach ist sie jedoch nicht nur eine Bringschuld der Einzelnen, sondern eine Aufgabe der ganzen Gesellschaft. Zugewanderte können Sprachkurse besuchen, sich über Regeln informieren und Kontakte suchen. Die aufnehmende Gesellschaft wiederum kann Zugänge öffnen, zum Beispiel durch eine schnellere Anerkennung von Abschlüssen. Ein Beispiel aus meinem Umfeld: Ein ausgebildeter Krankenpfleger arbeitete jahrelang als Reinigungskraft, weil sein Diplom nicht anerkannt wurde. Integration gelingt eher, wenn beide Seiten ihren Teil beitragen.",
+  "rubric": [
+    "İki tarafın rolü var.",
+    "Genelleme yapmadım.",
+    "Somut bir örnek verdim.",
+    "İstatistik uydurmadım."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-13-1-speaking",
+  "kind": "output",
+  "title": "13.1 · Konuş: uyum ne demek?",
+  "prompt": "90 saniye konuş: „Was bedeutet Integration für dich?“ — kendi deneyiminden (veya tanıdığın birinden) bir örnek ver, genellemelerden kaçın, *nicht nur …, sondern auch …* kullan. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Für mich bedeutet Integration nicht nur, die Sprache zu lernen, sondern auch, am Leben in der Umgebung teilzunehmen. Als ich nach Salzburg gekommen bin, konnte ich schon ganz gut Deutsch, aber ich kannte niemanden. Erst als ich in der Arbeit Kolleginnen gefunden habe, mit denen ich auch privat etwas unternehme, habe ich mich zu Hause gefühlt. Ich würde aber nicht sagen, dass das für alle gleich ist. Manche finden über Vereine Anschluss, andere über die Schule ihrer Kinder.",
+  "rubric": [
+    "Kendi deneyimimden örnek verdim.",
+    "*nicht nur …, sondern auch* kullandım.",
+    "Genelleme yapmadım.",
+    "Saygılı ve ölçülü konuştum."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [katılım] → *die Teilhabe* · [karşılıklı] → *wechselseitig* · [bu kadar genel doğru değil] → *das stimmt so pauschal nicht*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da uyum alanındaki merkezî kurum *ÖIF* (*Österreichischer Integrationsfonds*); Almanca kursları ve *Werte- und Orientierungskurse* sunar. Resmî istatistiklerde *Menschen mit Migrationshintergrund* ifadesi kullanılır.
 
-🎯 **MİNİ GÖREV:** 120 kelimelik bir görüş paragrafı yaz: „Integration – Aufgabe der Zugewanderten oder der ganzen Gesellschaft?“ İki tarafın rolünü göster, genelleme yapma, somut bir örnek ver.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-13-1-transfer",
+  "kind": "output",
+  "title": "13.1 · Genellemeye nazik cevap",
+  "prompt": "Bir iş arkadaşın (du) “Die Ausländer wollen sich doch gar nicht integrieren” diyor. 50–80 Almanca kelimeyle sakin ve saygılı bir cevap yaz: genellemeyi fark ettir, somut bir örnek ver, açık bir soru sor. Suçlayıcı olma.",
+  "modelDe": "Ich verstehe, dass du vielleicht schlechte Erfahrungen gemacht hast. Aber „die Ausländer“ gibt es so ja nicht, die Menschen sind sehr unterschiedlich. Ich kenne zum Beispiel viele, die neben der Arbeit abends Deutschkurse besuchen, obwohl sie müde sind. Manchmal fehlen auch einfach Gelegenheiten, Leute kennenzulernen. Was genau hast du denn erlebt? Vielleicht können wir darüber in Ruhe reden.",
+  "rubric": [
+    "Genellemeyi nazikçe fark ettirdim.",
+    "Somut bir örnek verdim.",
+    "Açık bir soru sordum.",
+    "Suçlamadım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 13.2 — İklim, Tüketim ve Sorumluluk
@@ -3592,17 +6190,42 @@ Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als eins
 > – Also Einzelne, Staat und Wirtschaft gemeinsam. = Yani bireyler, devlet ve ekonomi birlikte.
 
 📖 **OKUMA METNİ**
-> *Wer trägt die Verantwortung für den Klimaschutz? Häufig wird die Frage so gestellt, als müsse man sich zwischen Einzelnen, Staat und Wirtschaft entscheiden. Tatsächlich greifen die Ebenen ineinander: Individuelle Entscheidungen, etwa für Bahn statt Flugzeug, entfalten vor allem dann Wirkung, wenn klimafreundliche Alternativen günstig und verfügbar sind. Dafür wiederum braucht es politische Rahmenbedingungen und Unternehmen, die ihre Produktion umstellen. Appelle an das Gewissen allein reichen daher kaum aus.*
+Sorumluluğun üç düzeyini (birey, devlet, şirket) ve bunların nasıl iç içe geçtiğini bul.
+```c1-activity
+{
+  "id": "c1-13-2-reading",
+  "kind": "choice",
+  "title": "13.2 · Sorumluluk düzeyleri",
+  "prompt": "Metnin ana fikri hangisi?",
+  "stimulusDe": "Wer trägt die Verantwortung für den Klimaschutz? Häufig wird die Frage so gestellt, als müsse man sich zwischen Einzelnen, Staat und Wirtschaft entscheiden. Tatsächlich greifen die Ebenen ineinander: Individuelle Entscheidungen, etwa für Bahn statt Flugzeug, entfalten vor allem dann Wirkung, wenn klimafreundliche Alternativen günstig und verfügbar sind. Dafür wiederum braucht es politische Rahmenbedingungen und Unternehmen, die ihre Produktion umstellen. Appelle an das Gewissen allein reichen daher kaum aus.",
+  "options": [
+    "Nur der Staat ist für den Klimaschutz verantwortlich.",
+    "Einzelne, Staat und Wirtschaft greifen ineinander; individuelle Entscheidungen wirken vor allem, wenn klimafreundliche Alternativen günstig und verfügbar sind.",
+    "Appelle an das Gewissen reichen völlig aus, um das Verhalten zu ändern."
+  ],
+  "correct": 1,
+  "explanation": "*Tatsächlich greifen die Ebenen ineinander*; bireysel kararlar alternatifler *günstig und verfügbar* olunca etkili. Son cümle: vicdana çağrı tek başına yetmez.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metin hangi yaygın yanlış soru sorma biçimini eleştiriyor? → ______
-2. Bireysel kararlar ne zaman etkili olur? → ______
-3. Sonuç cümlesi ne söylüyor? → ______
-
-**Cevap:**
-1) Sorumluluğu birey, devlet ve ekonomi arasından yalnızca birine yüklemeyi.
-2) İklim dostu alternatifler ucuz ve ulaşılabilir olduğunda.
-3) Yalnızca vicdana seslenmek pek yeterli olmaz.
+```c1-activity
+{
+  "id": "c1-13-2-listening",
+  "kind": "choice",
+  "title": "13.2 · Dinle: tartışma",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı otelin rolünü nasıl görüyor?",
+  "options": [
+    "Das Hotel kann nichts tun, weil nur die Politik zuständig ist.",
+    "Das Hotel kann Gästen die Anreise mit der Bahn erleichtern, etwa durch einen Abholdienst vom Bahnhof, aber ohne Bahnverbindung bleibt das schwierig.",
+    "Das Hotel sollte Gäste, die mit dem Auto kommen, nicht mehr aufnehmen."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı üç düzeyi ayırıyor: misafir (seçim), otel (istasyondan servis), politika (bağlantılar). Yasak önermiyor.",
+  "listen": true,
+  "stimulusDe": "Ich halte es für zu einfach, die Verantwortung nur bei den Gästen zu sehen. Natürlich kann jeder selbst entscheiden, ob er mit dem Auto oder mit dem Zug anreist. Aber wir als Hotel können es den Gästen leichter machen, zum Beispiel mit einem Abholdienst vom Bahnhof oder mit einem Rabatt für Bahnreisende. Gleichzeitig ist klar: Wenn der letzte Zug ins Tal um sechs Uhr abends fährt, hilft auch der beste Abholdienst wenig. Dafür braucht es die Politik."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Sorumluluğu ayır (üç cümle): birey, devlet, şirket.
@@ -3624,13 +6247,63 @@ Bu temada dikkat: Genelleme yapma. C1 cümle: *Integration sollte nicht als eins
 7) *Der Einfluss Einzelner ist begrenzt, aber nicht bedeutungslos.*
 8) *Für große Unternehmen sollten verbindliche Regeln zur Reduktion von Emissionen gelten.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „Kann ich als Einzelne/r etwas für das Klima tun?“ — birey, devlet ve şirket sorumluluğunu ayrı ayrı ele al, bir somut örnek ver.
+```c1-activity
+{
+  "id": "c1-13-2-writing",
+  "kind": "output",
+  "title": "13.2 · Yorum yaz",
+  "prompt": "„Sollte Fliegen teurer werden?“ konusunda 80–110 Almanca kelimelik bir yorum yaz: en az iki tarafın görüşünü ver, sorumluluğu birey/devlet/şirket olarak ayır ve ölçülü bir sonuçla bitir. Vergi oranı veya fiyat uydurma.",
+  "modelDe": "Die Frage, ob Fliegen teurer werden sollte, wird kontrovers diskutiert. Befürworter argumentieren, dass niedrige Ticketpreise die tatsächlichen Umweltkosten nicht abbilden und Menschen dadurch kaum Anreize haben, auf die Bahn umzusteigen. Gegner betonen hingegen, dass höhere Preise vor allem Menschen mit wenig Geld treffen würden, etwa Familien, die Verwandte im Ausland besuchen. Meiner Einschätzung nach reicht es nicht, nur an Einzelne zu appellieren: Der Staat müsste gleichzeitig in schnelle Bahnverbindungen investieren, und Airlines sollten klimafreundlichere Technologien entwickeln. Höhere Preise sind daher nur sinnvoll, wenn es echte Alternativen gibt.",
+  "rubric": [
+    "İki taraf da var.",
+    "Üç düzeyi ayırdım.",
+    "Sonuç ölçülü ve koşullu.",
+    "Fiyat uydurmadım."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-13-2-speaking",
+  "kind": "output",
+  "title": "13.2 · Konuş: birey ne yapabilir?",
+  "prompt": "90 saniye konuş: „Kann ich als Einzelne/r etwas für das Klima tun?“ — birey, devlet ve şirket sorumluluğunu ayrı ayrı ele al, bir somut örnek ver. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich glaube, als Einzelne kann ich durchaus etwas tun, aber nicht alles. Ich fahre zum Beispiel mit dem Rad zur Arbeit und kaufe öfter regionale Produkte. Das funktioniert aber nur, weil es in meiner Stadt sichere Radwege gibt, und dafür ist die Politik zuständig. Auch Unternehmen tragen Verantwortung, etwa wenn sie Verpackungen reduzieren oder Mitarbeitenden ein Jobticket anbieten. Deshalb würde ich sagen: Persönliche Entscheidungen zählen, aber sie wirken am stärksten, wenn Staat und Wirtschaft die richtigen Bedingungen schaffen.",
+  "rubric": [
+    "Üç düzeyi ayrı ele aldım.",
+    "Somut bir örnek verdim.",
+    "Ölçülü bir sonuçla bitirdim.",
+    "Akıcı konuştum."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [sürdürülebilirlik] → *die Nachhaltigkeit* · [çerçeve koşulları] → *die Rahmenbedingungen* · [bağlayıcı kurallar] → *verbindliche Regeln*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da somut örnekler: *das Klimaticket* (tüm ülkede toplu taşıma için yıllık bilet) ve 2025'ten beri tek kullanımlık plastik şişe ve kutular için depozito (*das Einwegpfand*). Tartışmalarda bu tür örnekler argümanı güçlendirir.
 
-🎯 **MİNİ GÖREV:** 120 kelimelik bir yorum yaz: „Sollte Fliegen teurer werden?“ — en az iki tarafın görüşünü ver, bir Avusturya örneği kullan ve ölçülü bir sonuçla bitir.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-13-2-transfer",
+  "kind": "output",
+  "title": "13.2 · Ekip önerisi",
+  "prompt": "Otel ekibine (du/ihr) 50–80 Almanca kelimelik kısa bir mesaj yaz: iş yerinde atığı azaltmak için iki somut öneri, kimin ne yapabileceği ve neden önemli olduğu. Ahlak dersi verme; rakam uydurma.",
+  "modelDe": "Hallo zusammen,\n\nmir ist aufgefallen, dass wir beim Frühstück sehr viele kleine Marmeladenportionen wegwerfen. Mein Vorschlag: Wir probieren einen Monat lang Gläser mit Löffeln am Buffet aus. Außerdem könnten wir in der Küche eine Liste führen, welche Speisen oft übrig bleiben, damit wir besser planen. Die Küche könnte die Liste führen, und das Service-Team gibt Rückmeldung von den Gästen. Was haltet ihr davon?\n\nLiebe Grüße",
+  "rubric": [
+    "İki somut öneri verdim.",
+    "Görev dağılımı net.",
+    "Ahlak dersi vermedim.",
+    "Rakam uydurmadım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 13.3 — Etik ve Politik Nötrlük
@@ -3660,17 +6333,42 @@ C1’de hassas konularda dil çok önemlidir: *Ich möchte keine pauschale Aussa
 > – Darüber kann man reden. Ich würde das jedenfalls differenzierter sehen als „alles auf“ oder „alles zu“. = Bunu konuşabiliriz. Ben her hâlükârda “her şey açık” ya da “her şey kapalı”dan daha farklılaştırılmış bakardım.
 
 📖 **OKUMA METNİ**
-> *Kaum ein Thema wird in Österreich so regelmäßig diskutiert wie die Sonntagsöffnung. Befürworterinnen und Befürworter verweisen auf die Wünsche von Kundschaft und Tourismus sowie auf die Konkurrenz durch den Onlinehandel. Gegnerinnen und Gegner halten dagegen, dass ein gemeinsamer freier Tag für Familien, Vereine und den gesellschaftlichen Zusammenhalt wichtig sei. Eine sachliche Debatte erkennt beide Anliegen an und fragt, unter welchen Bedingungen Ausnahmen ethisch und sozial vertretbar wären.*
+İki tarafın gerekçelerini ayır ve metnin önerdiği “sachliche Debatte” ölçütünü bul.
+```c1-activity
+{
+  "id": "c1-13-3-reading",
+  "kind": "choice",
+  "title": "13.3 · Tarafsız tartışma",
+  "prompt": "Metne göre nesnel bir tartışma nasıl olmalı?",
+  "stimulusDe": "Kaum ein Thema wird in Österreich so regelmäßig diskutiert wie die Sonntagsöffnung. Befürworterinnen und Befürworter verweisen auf die Wünsche von Kundschaft und Tourismus sowie auf die Konkurrenz durch den Onlinehandel. Gegnerinnen und Gegner halten dagegen, dass ein gemeinsamer freier Tag für Familien, Vereine und den gesellschaftlichen Zusammenhalt wichtig sei. Eine sachliche Debatte erkennt beide Anliegen an und fragt, unter welchen Bedingungen Ausnahmen ethisch und sozial vertretbar wären.",
+  "options": [
+    "Sie sollte die Position der Gegner als unrealistisch abweisen.",
+    "Sie erkennt beide Anliegen an und fragt, unter welchen Bedingungen Ausnahmen ethisch und sozial vertretbar wären.",
+    "Sie sollte das Thema vermeiden, weil es zu umstritten ist."
+  ],
+  "correct": 1,
+  "explanation": "Son cümle: *Eine sachliche Debatte erkennt beide Anliegen an und fragt, unter welchen Bedingungen …*. Metin iki tarafı da aktarıyor; karşı görüşü Konjunktiv I ile veriyor (*wichtig sei*).",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Pazar açılışını savunanlar hangi üç gerekçeyi gösteriyor? → ______
-2. Karşı çıkanlar neyi önemli buluyor? → ______
-3. Metne göre “nesnel” bir tartışma nasıl olmalı? → ______
-
-**Cevap:**
-1) Müşterilerin istekleri, turizm ve online ticaretin rekabeti.
-2) Aileler, dernekler ve toplumsal birlik için ortak bir tatil gününü.
-3) İki tarafın kaygısını da kabul edip hangi koşullarda istisnaların savunulabilir olacağını sormalı.
+```c1-activity
+{
+  "id": "c1-13-3-listening",
+  "kind": "choice",
+  "title": "13.3 · Dinle: moderatör",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Moderatör tartışmayı nasıl özetliyor?",
+  "options": [
+    "Er erklärt, dass die Befürworter recht haben.",
+    "Er fasst beide Positionen mit Konjunktiv I zusammen, nennt einen gemeinsamen Punkt und fragt nach einem möglichen Kompromiss.",
+    "Er beendet die Diskussion, weil man sich nicht einigen kann."
+  ],
+  "correct": 1,
+  "explanation": "Moderatör taraf tutmuyor: *Die einen sagen, … sei …; die anderen betonen, … müsse …*; ortak nokta (*Einig sind sich beide Seiten …*) ve uzlaşma sorusu.",
+  "listen": true,
+  "stimulusDe": "Ich fasse kurz zusammen. Die einen sagen, mehr Videoüberwachung auf öffentlichen Plätzen sei nötig, weil sich viele Menschen am Abend unsicher fühlten. Die anderen betonen, die Privatsphäre müsse geschützt bleiben, und Kameras allein verhinderten keine Straftaten. Einig sind sich beide Seiten, dass sich alle in der Stadt sicher fühlen sollen. Meine Frage an Sie beide: Unter welchen Bedingungen wäre eine Überwachung für Sie vertretbar?"
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Yumuşak bir giriş yaz: *Ich möchte keine pauschale Aussage treffen, aber …*
@@ -3692,43 +6390,133 @@ C1’de hassas konularda dil çok önemlidir: *Ich möchte keine pauschale Aussa
 7) *Die Gegner sagen, der Sonntag sei wichtig.*
 8) *Beide Seiten haben nachvollziehbare Argumente. Meiner Einschätzung nach wären begrenzte Ausnahmen ein vertretbarer Weg.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyede tartışmalı bir konuyu (pazar açılışı, video gözetim, dört günlük çalışma haftası) tarafsız bir moderatör gibi sun: iki taraf, ortak nokta, olası uzlaşma.
+```c1-activity
+{
+  "id": "c1-13-3-writing",
+  "kind": "output",
+  "title": "13.3 · Dengeli metin",
+  "prompt": "Tartışmalı bir konu seç (pazar açılışı, video gözetim, dört günlük çalışma haftası) ve 80–110 Almanca kelimelik dengeli bir metin yaz: konuyu tanıt, iki tarafı Konjunktiv I ile aktar, ortak noktayı belirt ve kendi değerlendirmeni ölçülü dille (*Meiner Einschätzung nach …*) ekle. İstatistik uydurma.",
+  "modelDe": "Die Vier-Tage-Woche wird derzeit in vielen Betrieben diskutiert. Befürworter sagen, die Beschäftigten seien ausgeruhter und arbeiteten dadurch konzentrierter. Außerdem werde der Beruf für junge Fachkräfte attraktiver. Kritiker wenden ein, nicht jede Branche könne die Arbeit auf vier Tage verteilen, etwa die Pflege oder der Handel. Zudem bestehe die Gefahr, dass die einzelnen Arbeitstage zu lang würden. Einig sind sich beide Seiten, dass gute Arbeitsbedingungen wichtig sind. Meiner Einschätzung nach lohnt es sich, das Modell in geeigneten Bereichen zu testen, statt es pauschal einzuführen oder abzulehnen.",
+  "rubric": [
+    "Konuyu tarafsız tanıttım.",
+    "İki taraf Konjunktiv I ile.",
+    "Ortak noktayı belirttim.",
+    "Değerlendirmem ölçülü."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-13-3-speaking",
+  "kind": "output",
+  "title": "13.3 · Konuş: moderatör ol",
+  "prompt": "90 saniyede tartışmalı bir konuyu tarafsız bir moderatör gibi sun: iki taraf (Konjunktiv I), ortak nokta, olası uzlaşma sorusu. Kendi görüşünü söyleme. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Herzlich willkommen zu unserer Diskussion über die Sonntagsöffnung. Die Befürworterinnen und Befürworter sagen, viele Kundinnen und Kunden wünschten sich mehr Flexibilität, und der Tourismus würde davon profitieren. Außerdem sei der Onlinehandel ohnehin rund um die Uhr geöffnet. Die Gegnerinnen und Gegner betonen, ein gemeinsamer freier Tag sei für Familien und Vereine wichtig. Einig sind sich beide Seiten, dass die Beschäftigten fair behandelt werden müssen. Meine Frage an Sie: Unter welchen Bedingungen wären Ausnahmen für Sie vertretbar?",
+  "rubric": [
+    "İki tarafı Konjunktiv I ile aktardım.",
+    "Ortak noktayı söyledim.",
+    "Uzlaşma sorusu sordum.",
+    "Kendi görüşümü katmadım."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [tartmak] → *abwägen* · [etik olarak savunulabilir] → *ethisch vertretbar* · [ben buna daha farklılaştırılmış bakardım] → *ich würde das differenzierter sehen*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da dükkânlar pazar günleri genellikle kapalıdır; istisnalar örneğin tren istasyonlarında ve bazı turistik bölgelerde vardır. Avusturya'nın uzlaşma kültürü de bilinir: işveren ve çalışan temsilcilerinin birlikte karar aldığı *Sozialpartnerschaft* (ör. Wirtschaftskammer, ÖGB, Arbeiterkammer).
 
-🎯 **MİNİ GÖREV:** Tartışmalı bir konu seç ve 120 kelimelik dengeli bir metin yaz: konuyu tanıt, iki tarafı Konjunktiv I ile aktar, kendi değerlendirmeni ölçülü bir dille ekle.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-13-3-transfer",
+  "kind": "output",
+  "title": "13.3 · Saygılı itiraz",
+  "prompt": "Bir forumda biri “Wer gegen Videoüberwachung ist, hat etwas zu verbergen” yazmış. 50–80 Almanca kelimeyle saygılı bir itiraz yaz: kaygıyı kabul et, *Da bin ich anderer Meinung, denn …* ile itiraz et, bir gerekçe ve bir uzlaşma önerisi ver. Küçümseyici dil kullanma.",
+  "modelDe": "Ich kann verstehen, dass dir Sicherheit auf öffentlichen Plätzen wichtig ist, das geht mir genauso. Da bin ich aber anderer Meinung, denn Privatsphäre ist kein Zeichen dafür, dass man etwas verbergen möchte. Die meisten Menschen wollen einfach nicht ständig beobachtet werden. Ein Kompromiss wäre vielleicht, Kameras nur an wenigen besonders gefährdeten Orten einzusetzen und die Aufnahmen nach kurzer Zeit zu löschen.",
+  "rubric": [
+    "Kaygıyı kabul ettim.",
+    "İtirazım gerekçeli.",
+    "Uzlaşma önerdim.",
+    "Küçümseyici dil yok."
+  ],
+  "minWords": 50
+}
+```
 
 ---
-## 📝 MODÜL 13 TESTİ (100 puan)
-1. (10) Genellemeyi düzelt: *Alle jungen Leute sind nur am Handy.*
-2. (10) *nicht …, sondern …* ile uyumu tanımla.
-3. (10) Sorumluluğu üç düzeye ayır (birey, devlet, şirket) — konu: plastik atık.
-4. (10) Slogan → C1: *Schluss mit dem Auto in der Stadt!*
-5. (10) *abwägen* ve *ethisch vertretbar* ile birer cümle.
-6. (10) Karşı görüşe saygılı itiraz yaz (*Da bin ich anderer Meinung, denn …*).
-7. (10) İki görüşü Konjunktiv I ile aktar (pazar açılışı).
-8. (20) 120 kelimelik dengeli yorum: „Sollte das Klimaticket für alle Jugendlichen kostenlos sein?“ — iki taraf, bir somut argüman her biri için, ölçülü sonuç.
-9. (10) *Sozialpartnerschaft* nedir? Türkçe kısaca açıkla.
+## 📝 MODÜL 13 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Viele junge Menschen verbringen viel Zeit am Smartphone, nutzen es aber auf sehr unterschiedliche Weise.*
-2) *Integration ist nicht nur Anpassung, sondern ein wechselseitiger Prozess der Teilhabe.*
-3) Kontrol: birey (tüketim), devlet (kurallar/depozito), şirket (ambalaj) ayrı ayrı.
-4) *Eine Verringerung des Autoverkehrs in Innenstädten könnte die Lebensqualität deutlich erhöhen.*
-5) *Wir müssen Kosten und Nutzen sorgfältig abwägen.* · *Das ist nur unter bestimmten Bedingungen ethisch vertretbar.*
-6) Kontrol: karşı görüş kabul edilmiş, gerekçe verilmiş, küçümseyici dil yok.
-7) *Befürworter sagen, die Kundschaft wünsche längere Öffnungszeiten. Gegner betonen, ein gemeinsamer Ruhetag sei wichtig.*
-8) Kontrol: *einerseits/andererseits* veya *zwar … aber*, somut örnek, Konjunktiv I ya da kaynak, *Meiner Einschätzung nach …* ile ölçülü sonuç.
-9) Avusturya'da işveren ve çalışan temsilcilerinin (ör. Wirtschaftskammer, ÖGB, Arbeiterkammer) ekonomi ve çalışma politikasında birlikte uzlaşma arayışı.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-13-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 13 · Ölçülü dil",
+  "prompt": "Bu üç cümleden hangisi C1 düzeyinde ölçülü ve genelleme yapmayan bir ifade?",
+  "options": [
+    "„Alle jungen Leute sind nur am Handy und interessieren sich für nichts.“",
+    "„Viele junge Menschen verbringen viel Zeit am Smartphone, nutzen es aber auf sehr unterschiedliche Weise.“",
+    "„Schluss mit dem Handy für Jugendliche!“"
+  ],
+  "correct": 1,
+  "explanation": "*Viele … auf sehr unterschiedliche Weise* genelleme yapmıyor ve ayrım gözetiyor. A mutlak genelleme (*alle, nur, nichts*), C bir slogan; ikisi de nesnel tartışmaya uygun değil.",
+  "listen": false,
+  "stimulusDe": "Drei Aussagen aus einer Diskussion über Jugendliche und Smartphones:\n\nA: Alle jungen Leute sind nur am Handy und interessieren sich für nichts.\n\nB: Viele junge Menschen verbringen viel Zeit am Smartphone, nutzen es aber auf sehr unterschiedliche Weise.\n\nC: Schluss mit dem Handy für Jugendliche!"
+}
+```
+
+```c1-activity
+{
+  "id": "c1-13-test-writing",
+  "kind": "output",
+  "title": "Kapitel 13 · Dengeli yorum",
+  "prompt": "100–130 Almanca kelimelik dengeli bir yorum yaz: „Sollte das Klimaticket für alle Jugendlichen kostenlos sein?“ İki taraf, her biri için bir somut argüman, en az bir Konjunktiv I aktarımı ve *Meiner Einschätzung nach …* ile ölçülü sonuç. Güncel fiyatı veya mevcut indirimleri uydurma; gerekirse “aktuelle Preise prüfen” de.",
+  "modelDe": "Ob das Klimaticket für alle Jugendlichen kostenlos sein sollte, wird zunehmend diskutiert. Befürworter sagen, ein Gratisticket gewöhne junge Menschen früh an den öffentlichen Verkehr und entlaste Familien finanziell. Ein konkretes Argument: Jugendliche aus ländlichen Regionen könnten leichter Ausbildungsplätze und Freizeitangebote in der Stadt erreichen. Kritiker wenden ein, die Kosten müssten von allen Steuerzahlern getragen werden, auch dort, wo kaum Busse fahren. Ein Gratisticket nütze wenig, wenn das Angebot vor Ort fehle. Wie hoch die Kosten genau wären, müsste man anhand aktueller Preise prüfen. Meiner Einschätzung nach wäre ein kostenloses Ticket sinnvoll, wenn gleichzeitig der Ausbau von Verbindungen auf dem Land vorangetrieben wird.",
+  "rubric": [
+    "İki taraf ve her biri için somut argüman var.",
+    "Konjunktiv I ile aktardım.",
+    "Sonuç ölçülü.",
+    "Fiyat uydurmadım."
+  ],
+  "minWords": 100
+}
+```
+
+```c1-activity
+{
+  "id": "c1-13-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 13 · Moderasyon + görüş",
+  "prompt": "90 saniye veya 60–90 Almanca kelimeyle konuş: önce “Plastikverpackungen im Supermarkt” konusunda sorumluluğu birey, devlet ve şirket olarak ayır; sonra bir karşı görüşü saygıyla (*Da bin ich anderer Meinung, denn …*) cevapla ve ölçülü bir sonuçla bitir. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Beim Thema Plastikverpackungen sehe ich drei Ebenen. Als Kundin kann ich zum Beispiel eigene Taschen mitnehmen und unverpacktes Obst kaufen. Der Staat kann Regeln für Verpackungen und Pfandsysteme festlegen. Und die Supermärkte selbst entscheiden, wie viel sie verpacken. Manche sagen, das sei allein Sache der Konsumenten. Da bin ich anderer Meinung, denn ohne passende Angebote im Regal haben Kundinnen oft gar keine Wahl. Meiner Einschätzung nach wirkt es am meisten, wenn alle drei Ebenen zusammenarbeiten.",
+  "rubric": [
+    "Üç düzeyi ayırdım.",
+    "Karşı görüşe saygılı itiraz ettim.",
+    "Somut örnek verdim.",
+    "Ölçülü bir sonuçla bitirdim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
 # 🎓 MODÜL 14 — C1 Tekrar ve Sınav Simülasyonu (Prüfungstraining & Wiederholung)
 
 **Modül hedefi:** Tüm C1 becerilerini sınav formatında birleştirmek ve kişisel çalışma sistemine dönüştürmek.
+
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Okuma ve dinlemede sinyal kelimelerle (jedoch, vielmehr, zwar … aber) doğru cevabı gerekçelendirmek; yazma ve konuşma görevlerini plan, süre ve kontrol listesiyle yönetmek; kendi 30 günlük C1 çalışma sistemini dört beceri ve hata defteriyle kurmak. Bu Kapitel tüm kursun tekrarıdır; resmî sınav değildir.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
 
 ---
 
@@ -3759,24 +6547,42 @@ Sınavda önce soru tipi okunur. Okumada anahtar kelimeler işaretlenir; dinleme
 > – Beim ersten Hören die Hauptaussage, beim zweiten die Details. Und bei Multiple Choice hilft das Ausschlussverfahren. = İlk dinlemede ana fikir, ikincide ayrıntılar. Çoktan seçmelide de eleme yöntemi işe yarar.
 
 📖 **OKUMA METNİ**
-*Sınav tarzı kısa metin + soru (özgün alıştırma):*
+Sınav tarzı metni oku; doğru cevabı gösteren sinyal kelimeleri (*jedoch, zwar … aber, vielmehr*) işaretle.
+```c1-activity
+{
+  "id": "c1-14-1-reading",
+  "kind": "choice",
+  "title": "14.1 · Sınav tarzı okuma",
+  "prompt": "Hangi ifade metne uygun?",
+  "stimulusDe": "Homeoffice galt lange als Privileg weniger Branchen. Inzwischen arbeiten deutlich mehr Beschäftigte zumindest teilweise von zu Hause aus. Die Erwartung, dass dadurch automatisch die Zufriedenheit steigt, hat sich jedoch nur bedingt erfüllt. Zwar schätzen viele die gewonnene Zeit; entscheidend dafür, ob Menschen gern in ihrem Job bleiben, ist aber offenbar weniger der Arbeitsort als vielmehr die Qualität der Zusammenarbeit.",
+  "options": [
+    "Homeoffice macht alle Beschäftigten zufriedener.",
+    "Für die Zufriedenheit ist die Zusammenarbeit wichtiger als der Arbeitsort.",
+    "Homeoffice ist weiterhin nur in wenigen Branchen möglich."
+  ],
+  "correct": 1,
+  "explanation": "*jedoch … nur bedingt erfüllt* beklentinin tam karşılanmadığını, *weniger … als vielmehr* asıl belirleyiciyi gösteriyor. A aşırı genelleme (*alle*), C *Inzwischen arbeiten deutlich mehr Beschäftigte* ile çelişiyor.",
+  "listen": false
+}
+```
 
-> *Homeoffice galt lange als Privileg weniger Branchen. Inzwischen arbeiten deutlich mehr Beschäftigte zumindest teilweise von zu Hause aus. Die Erwartung, dass dadurch automatisch die Zufriedenheit steigt, hat sich jedoch nur bedingt erfüllt. Zwar schätzen viele die gewonnene Zeit; entscheidend dafür, ob Menschen gern in ihrem Job bleiben, ist aber offenbar weniger der Arbeitsort als vielmehr die Qualität der Zusammenarbeit.*
->
-> *Welche Aussage entspricht dem Text?*
-> *a) Homeoffice macht alle Beschäftigten zufriedener.*
-> *b) Für die Zufriedenheit ist die Zusammenarbeit wichtiger als der Arbeitsort.*
-> *c) Homeoffice ist weiterhin nur in wenigen Branchen möglich.*
-
-**Sorular:**
-1. Doğru cevap hangisi? → ______
-2. Hangi sinyal kelimeler doğru cevabı gösteriyor? → ______
-3. a) ve c) neden yanlış? → ______
-
-**Cevap:**
-1) b)
-2) *jedoch* (beklentinin karşılanmadığını gösterir) ve *vielmehr* (asıl belirleyici olanı tanıtır).
-3) a) *nur bedingt erfüllt* ile çelişiyor (*alle* aşırı genelleme); c) *inzwischen deutlich mehr Beschäftigte* ile çelişiyor.
+```c1-activity
+{
+  "id": "c1-14-1-listening",
+  "kind": "choice",
+  "title": "14.1 · Sınav tarzı dinleme",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının tutumu hangisi?",
+  "options": [
+    "Sie lehnt Nachtzüge ab, weil sie zu langsam sind.",
+    "Sie ist grundsätzlich positiv, sieht aber im Preis und in der geringen Zahl an Verbindungen ein Problem.",
+    "Sie hält Nachtzüge für die günstigste Art zu reisen."
+  ],
+  "correct": 1,
+  "explanation": "*Grundsätzlich finde ich … eine gute Idee* olumlu tutum; *Allerdings* ve *Solange …* ile iki sorun: fiyat ve az bağlantı. Ucuz olduğunu söylemiyor, tersine.",
+  "listen": true,
+  "stimulusDe": "Grundsätzlich finde ich Nachtzüge eine sehr gute Idee. Man steigt abends ein, schläft und kommt morgens ausgeruht in einer anderen Stadt an. Für viele Strecken ersetzen sie einen Flug und eine Hotelnacht zugleich. Allerdings sind die Tickets, vor allem für ein eigenes Abteil, oft deutlich teurer als ein Flug. Und solange es nur wenige Verbindungen gibt, sind die Plätze schnell ausgebucht. Wenn die Politik Nachtzüge ernsthaft fördern will, muss sie genau an diesen beiden Punkten ansetzen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Bu sinyal kelimelerin işlevini yaz: *jedoch, vielmehr, folglich, zudem, allerdings*
@@ -3798,13 +6604,63 @@ Sınavda önce soru tipi okunur. Okumada anahtar kelimeler işaretlenir; dinleme
 7) *aber*'den sonraki kısım ağır basar: *Zwar ist es teuer, aber es lohnt sich.* → asıl mesaj: değer.
 8) Örnek: *1. Aufgaben lesen, Schlüsselwörter markieren. 2. Text überfliegen, Signalwörter suchen. 3. Gezielt Details prüfen, Ausschlussverfahren nutzen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir arkadaşına okuma ve dinleme sınavında hangi stratejiyi kullanacağını anlat: *Zuerst …, danach …, zum Schluss …*
+```c1-activity
+{
+  "id": "c1-14-1-writing",
+  "kind": "output",
+  "title": "14.1 · Hata analizi",
+  "prompt": "Bir okuma görevinde yanlış cevap seçtin. 50–80 Almanca kelimeyle kısa bir hata analizi yaz: hangi cevabı seçtin, neden yanlıştı, hangi sinyal kelimeyi kaçırdın, bir dahaki sefere ne yapacaksın? (Bu dersteki dinleme metnini örnek alabilirsin.)",
+  "modelDe": "Ich habe Antwort c gewählt, weil die Sprecherin über den Preis von Flügen gesprochen hat und ich das Wort „Flug“ wiedererkannt habe. Tatsächlich hat sie aber gesagt, dass Nachtzüge oft teurer sind. Das Signalwort „allerdings“ habe ich überhört; danach kamen genau die Probleme. Beim nächsten Mal achte ich stärker auf Wörter wie „allerdings“, „jedoch“ oder „solange“ und wähle nicht automatisch die Antwort mit den Wörtern, die ich gehört habe.",
+  "rubric": [
+    "Seçtiğim cevabı ve hatayı söyledim.",
+    "Kaçırdığım sinyal kelimeyi buldum.",
+    "Somut bir strateji yazdım.",
+    "Analiz kısa ve dürüst."
+  ],
+  "minWords": 50
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-14-1-speaking",
+  "kind": "output",
+  "title": "14.1 · Konuş: strateji anlat",
+  "prompt": "60 saniyede bir arkadaşına (du) okuma ve dinleme sınavında hangi stratejiyi kullanacağını anlat: *Zuerst …, danach …, zum Schluss …* Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Zuerst lese ich die Fragen, bevor ich den Text lese oder höre, damit ich weiß, worauf ich achten muss. Danach lese ich den Text einmal schnell für die Hauptidee und markiere Signalwörter wie „jedoch“, „allerdings“ oder „vielmehr“. Beim Hören konzentriere ich mich auf die Haltung der Sprecher und nicht auf jedes einzelne Wort. Zum Schluss prüfe ich, ob meine Antwort wirklich dem Text entspricht oder nur ähnliche Wörter enthält.",
+  "rubric": [
+    "Üç adımı sırayla anlattım.",
+    "Sinyal kelimelerden bahsettim.",
+    "Arkadaşa du ile konuştum.",
+    "Strateji uygulanabilir."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [eleme yöntemi] → *das Ausschlussverfahren* · [sinyal kelime] → *das Signalwort* · [aksine / daha ziyade] → *vielmehr*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da Almanca yeterlilik için sık kullanılan sınavlardan biri Avusturya kökenli *ÖSD* (*Österreichisches Sprachdiplom Deutsch*) sınavlarıdır; Goethe sınavları da yaygındır. Hangi sınavın ve seviyenin istendiğini (üniversite, işveren, resmî kurum) mutlaka kurumun kendi sayfasından kontrol et. Sınav bölümlerinin süreleri ve formatı için de resmî model testlere bak.
 
-🎯 **MİNİ GÖREV:** Gerçek bir C1 model testinden (ÖSD veya Goethe) bir okuma bölümünü süre tutarak çöz; sonra her yanlış cevap için “Neden yanlış seçtim?” sorusuna bir cümle yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-14-1-transfer",
+  "kind": "output",
+  "title": "14.1 · Model test planı",
+  "prompt": "Resmî bir C1 model testinden (ÖSD veya Goethe; ilgili kurumun sayfasından) bir okuma bölümünü süre tutarak çözmeyi planla. 50–80 Almanca kelimeyle planını yaz: ne zaman, ne kadar süre, sonra yanlışları nasıl analiz edeceksin. Sınav süresi veya puan uydurma; resmî sayfaya bakacağını belirt.",
+  "modelDe": "Am Samstagvormittag löse ich den Leseteil eines offiziellen Modelltests. Die genaue Zeit für diesen Teil schaue ich vorher auf der Seite des Prüfungsanbieters nach und stelle mir einen Timer. Danach vergleiche ich meine Antworten mit dem Lösungsschlüssel. Für jede falsche Antwort schreibe ich einen Satz: Warum habe ich falsch gewählt, und welches Signalwort habe ich übersehen? Die häufigsten Fehler trage ich in mein Fehlerheft ein.",
+  "rubric": [
+    "Zaman ve yöntem net.",
+    "Resmî kaynağa bakacağımı söyledim.",
+    "Hata analizi planı var.",
+    "Süre/puan uydurmadım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 14.2 — Yazma ve Konuşma Simülasyonu
@@ -3834,22 +6690,42 @@ Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber
 > – Zuerst fünf Minuten Gliederung, am Ende Zeit für die Kontrolle: Verbposition, Artikel, Kommas. = Önce beş dakika plan, sonda kontrol için zaman: fiil yeri, artikeller, virgüller.
 
 📖 **OKUMA METNİ**
-*Bir görüş yazısı (Stellungnahme) için örnek plan ve giriş:*
+Plan ve girişi incele: kaç bölüm var, giriş hangi üç işlevi taşıyor, hangi Passiv yapıları var?
+```c1-activity
+{
+  "id": "c1-14-2-reading",
+  "kind": "choice",
+  "title": "14.2 · Plan ve giriş",
+  "prompt": "Bu giriş hakkında hangisi doğru?",
+  "stimulusDe": "Thema: „Sollten Universitäten Anwesenheitspflicht einführen?“\n\nGliederung: 1. Einleitung (Relevanz) – 2. Pro: Austausch im Seminar – 3. Contra: Berufstätige Studierende – 4. Abwägung – 5. Fazit\n\nEinleitung: Die Frage, ob Studierende zur Anwesenheit verpflichtet werden sollten, wird an vielen Hochschulen kontrovers diskutiert. Im Folgenden werden zunächst die Argumente für eine Anwesenheitspflicht dargestellt, bevor auf mögliche Nachteile eingegangen wird. Abschließend soll eine begründete Einschätzung gegeben werden.",
+  "options": [
+    "Die Einleitung nennt bereits das Fazit und alle Gegenargumente im Detail.",
+    "Die Einleitung zeigt die Relevanz des Themas, kündigt den Aufbau an und verspricht eine begründete Einschätzung am Ende.",
+    "Die Einleitung enthält keine Passivkonstruktionen."
+  ],
+  "correct": 1,
+  "explanation": "Üç işlev: tartışmalı olduğu (*kontrovers diskutiert*), yapı (*Im Folgenden werden zunächst … dargestellt, bevor …*), sonuç vaadi (*Abschließend soll … gegeben werden*). Üç Passiv yapısı var.",
+  "listen": false
+}
+```
 
-> *Thema: „Sollten Universitäten Anwesenheitspflicht einführen?“*
-> *Gliederung: 1. Einleitung (Relevanz) – 2. Pro: Austausch im Seminar – 3. Contra: Berufstätige Studierende – 4. Abwägung – 5. Fazit*
->
-> *Einleitung: Die Frage, ob Studierende zur Anwesenheit verpflichtet werden sollten, wird an vielen Hochschulen kontrovers diskutiert. Im Folgenden werden zunächst die Argumente für eine Anwesenheitspflicht dargestellt, bevor auf mögliche Nachteile eingegangen wird. Abschließend soll eine begründete Einschätzung gegeben werden.*
-
-**Sorular:**
-1. Planda kaç bölüm var ve sıra mantıklı mı? → ______
-2. Girişte hangi üç işlev var? → ______
-3. Girişte hangi C1 yapıları kullanılmış? → ______
-
-**Cevap:**
-1) Beş bölüm; giriş → lehine → aleyhine → tartma → sonuç, mantıklı bir sıra.
-2) Konunun önemi (tartışmalı oluşu), metnin yapısının duyurulması, sonuçta bir değerlendirme yapılacağının belirtilmesi.
-3) *Im Folgenden werden … dargestellt* (Passiv), *bevor auf … eingegangen wird* (öznesiz Passiv), *soll … gegeben werden* (modal Passiv).
+```c1-activity
+{
+  "id": "c1-14-2-listening",
+  "kind": "choice",
+  "title": "14.2 · Dinle: sınav öncesi tavsiye",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Öğretmen yazma görevi için zamanı nasıl bölmeyi öneriyor?",
+  "options": [
+    "Sofort mit dem Schreiben beginnen und am Ende keine Zeit für die Kontrolle lassen.",
+    "Einige Minuten planen, den Großteil schreiben und am Ende mit einer persönlichen Checkliste korrigieren.",
+    "Zuerst einen vollständigen Entwurf schreiben und ihn dann komplett neu abschreiben."
+  ],
+  "correct": 1,
+  "explanation": "Öğretmen üç aşama öneriyor: kısa plan, yazma, kişisel kontrol listesiyle son kontrol. Metni baştan yazmak önerilmiyor (*dafür reicht die Zeit nicht*).",
+  "listen": true,
+  "stimulusDe": "Ein Tipp für den Schreibteil: Fangt nicht sofort an zu schreiben. Nehmt euch ein paar Minuten für einen kurzen Plan mit Einleitung, zwei Argumenten, einem Gegenargument und einem Fazit. Dann schreibt ihr zügig, ohne jeden Satz dreimal zu überlegen. Einen kompletten Entwurf neu abzuschreiben, dafür reicht die Zeit nicht. Lasst euch aber am Ende ein paar Minuten für die Kontrolle mit eurer persönlichen Checkliste: Verbstellung, Artikel, Konnektoren und die geforderte Wortzahl."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Konu için beş maddelik bir plan yaz: „Sollte es in Städten ein Tempolimit von 30 km/h geben?“
@@ -3871,13 +6747,63 @@ Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber
 7) *Ich verstehe Ihren Standpunkt, sehe das aber etwas anders, weil …*
 8) Örnek: *Verb an zweiter Stelle bzw. am Ende? Artikel und Endungen? Kommas vor Nebensätzen? Wiederholungen vermieden? Fazit vorhanden?*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Süre tut: 1 dakika hazırlık, 3 dakika konuş — „Sollten Universitäten Anwesenheitspflicht einführen?“ İskelet: giriş, iki argüman + örnek, karşı argüman, sonuç. Kaydet ve dinle: duraklamalar nerede?
+```c1-activity
+{
+  "id": "c1-14-2-writing",
+  "kind": "output",
+  "title": "14.2 · Plan + giriş",
+  "prompt": "„Tempo 30 in Städten?“ konusu için önce beş maddelik bir plan (*Gliederung*), sonra 50–80 Almanca kelimelik bir giriş paragrafı yaz: konunun önemi, metnin yapısı (Passiv ile: *Im Folgenden werden …*) ve sonuç vaadi. Rakam uydurma.",
+  "modelDe": "Gliederung: 1. Einleitung – 2. Pro: Sicherheit und Lärm – 3. Contra: längere Fahrzeiten – 4. Abwägung – 5. Fazit\n\nEinleitung: Ob in Städten flächendeckend Tempo 30 gelten sollte, wird in vielen Gemeinden heftig diskutiert. Im Folgenden werden zunächst die Argumente für eine Temporeduktion dargestellt, bevor auf mögliche Nachteile für Pendler und den öffentlichen Verkehr eingegangen wird. Abschließend soll eine begründete Einschätzung gegeben werden.",
+  "rubric": [
+    "Plan beş bölümlü ve mantıklı.",
+    "Giriş üç işlevi taşıyor.",
+    "En az iki Passiv yapısı var.",
+    "Rakam uydurmadım."
+  ],
+  "minWords": 50
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-14-2-speaking",
+  "kind": "output",
+  "title": "14.2 · Konuş: süreli monolog",
+  "prompt": "Süre tut: 1 dakika hazırlık, sonra 2–3 dakika konuş (en az 120 saniye): „Sollten Universitäten Anwesenheitspflicht einführen?“ İskelet: giriş, iki argüman + örnek, karşı argüman, sonuç. Kaydet ve dinle. Mikrofon yoksa 90–120 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich möchte heute über die Frage sprechen, ob Universitäten eine Anwesenheitspflicht einführen sollten. Zunächst nenne ich zwei Argumente dafür, dann ein Gegenargument, und zum Schluss gebe ich meine Einschätzung. Für eine Pflicht spricht vor allem, dass Seminare vom Austausch leben. Wenn nur die Hälfte da ist, kommt keine echte Diskussion zustande. Außerdem lernen viele besser, wenn sie regelmäßig vor Ort sind, zum Beispiel weil sie Fragen direkt stellen können. Andererseits arbeiten viele Studierende neben dem Studium oder betreuen Kinder; für sie wäre eine strenge Pflicht kaum machbar. Zusammenfassend würde ich sagen: Eine Anwesenheitspflicht ist in Seminaren sinnvoll, in großen Vorlesungen dagegen nicht.",
+  "rubric": [
+    "İskeleti tamamen kullandım.",
+    "Argümanlar örnekli.",
+    "Karşı argüman adil.",
+    "Süreyi doğru kullandım."
+  ],
+  "minWords": 90,
+  "seconds": 180
+}
+```
 
 🧠 **KARTLAR:** [taslak/plan] → *die Gliederung* · [geçiş] → *die Überleitung* · [sonuç çıkarmak] → *ein Fazit ziehen*
 
 🇦🇹 **AVUSTURYA NOTU:** Sözlü sınavda Avusturya'ya özgü kelimeler (*Jänner*, *heuer*, *Matura*, *Erdäpfel*) doğru kullanıldığında hata sayılmaz; standart Almancanın Avusturya varyantıdır. Yine de bir metin içinde tutarlı kalmaya çalış.
 
-🎯 **MİNİ GÖREV:** 40 dakikada süre tutarak 200–250 kelimelik bir görüş yazısı yaz („Tempo 30 in Städten?“): 5 dakika plan, 30 dakika yazma, 5 dakika kontrol listesiyle düzeltme.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-14-2-transfer",
+  "kind": "output",
+  "title": "14.2 · Kişisel kontrol listesi",
+  "prompt": "Kendi yazma hatalarına göre 40–70 Almanca kelimelik kişisel bir kontrol listesi (*Checkliste*) yaz: en az beş madde, her biri somut bir kontrol (fiil sırası, artikel, bağlaç, kayıt, kelime sayısı …). Genel ifadeler yerine kendi sık hatalarını yaz.",
+  "modelDe": "Meine Checkliste für Texte:\n1. Steht nach „deshalb“, „allerdings“ und „dennoch“ das Verb an zweiter Stelle?\n2. Steht das Verb im Nebensatz nach „weil“, „dass“ und „obwohl“ am Ende?\n3. Habe ich die Artikel neuer Nomen nachgeschlagen?\n4. Passt das Register: keine Wörter wie „halt“ oder „echt“ in formellen Texten?\n5. Habe ich mindestens zwei verschiedene Konnektoren verwendet?\n6. Stimmt die geforderte Wortzahl?",
+  "rubric": [
+    "En az beş somut madde var.",
+    "Kendi sık hatalarımı yazdım.",
+    "Maddeler kontrol edilebilir.",
+    "Liste kısa ve net."
+  ],
+  "minWords": 40
+}
+```
 
 ---
 ## 📗 Lektion 14.3 — 30 Günlük C1 Drill Sistemi
@@ -3907,17 +6833,42 @@ Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber
 > – Genau. Und jeden Abend fünf Minuten Fehleranalyse: Welche drei Fehler mache ich immer wieder? = Aynen. Her akşam beş dakika hata analizi: Hangi üç hatayı tekrar tekrar yapıyorum?
 
 📖 **OKUMA METNİ**
-> *Wer sein Deutsch vom B2- auf das C1-Niveau bringen möchte, braucht weniger zusätzliche Lernzeit als ein klares System. Entscheidend ist, dass jede Woche alle vier Fertigkeiten vorkommen und regelmäßig eigene Texte entstehen, die anschließend korrigiert werden. Ein Fehlerheft hilft dabei, wiederkehrende Probleme sichtbar zu machen. Statt jeden Tag ein neues Thema zu beginnen, ist es sinnvoller, einen Themenbereich eine Woche lang aus verschiedenen Perspektiven zu bearbeiten.*
+Metne göre C1'e giden yolda en önemli şey ne? Hata defteri ve konu seçimi için ne öneriliyor?
+```c1-activity
+{
+  "id": "c1-14-3-reading",
+  "kind": "choice",
+  "title": "14.3 · Çalışma sistemi",
+  "prompt": "Metnin önerisi hangisi?",
+  "stimulusDe": "Wer sein Deutsch vom B2- auf das C1-Niveau bringen möchte, braucht weniger zusätzliche Lernzeit als ein klares System. Entscheidend ist, dass jede Woche alle vier Fertigkeiten vorkommen und regelmäßig eigene Texte entstehen, die anschließend korrigiert werden. Ein Fehlerheft hilft dabei, wiederkehrende Probleme sichtbar zu machen. Statt jeden Tag ein neues Thema zu beginnen, ist es sinnvoller, einen Themenbereich eine Woche lang aus verschiedenen Perspektiven zu bearbeiten.",
+  "options": [
+    "Jeden Tag ein neues Thema beginnen, damit es nicht langweilig wird.",
+    "Ein klares System mit allen vier Fertigkeiten, eigenen korrigierten Texten, einem Fehlerheft und einem Themenbereich pro Woche.",
+    "Vor allem die tägliche Lernzeit deutlich erhöhen."
+  ],
+  "correct": 1,
+  "explanation": "*braucht weniger zusätzliche Lernzeit als ein klares System*; dört beceri, düzeltilmiş kendi metinler, *Fehlerheft*, bir konuyu bir hafta boyunca farklı açılardan çalışmak.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metne göre en önemli şey ne: daha fazla zaman mı, sistem mi? → ______
-2. Hata defteri neye yarar? → ______
-3. Metin konu seçimi için ne öneriyor? → ______
-
-**Cevap:**
-1) Net bir sistem.
-2) Tekrarlayan sorunları görünür kılar.
-3) Her gün yeni konu yerine bir konuyu bir hafta boyunca farklı açılardan çalışmak.
+```c1-activity
+{
+  "id": "c1-14-3-listening",
+  "kind": "choice",
+  "title": "14.3 · Dinle: öğrenci deneyimi",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Öğrenci planında neyi değiştirdi ve neden?",
+  "options": [
+    "Er lernt jetzt nur noch Grammatik, weil Sprechen zu schwer ist.",
+    "Er hat die täglichen Einheiten auf zwanzig Minuten verkürzt und dafür jeden Tag gesprochen, weil die langen Einheiten nicht durchzuhalten waren.",
+    "Er hat das Fehlerheft abgeschafft, weil es zu viel Arbeit war."
+  ],
+  "correct": 1,
+  "explanation": "Öğrenci iki saatlik oturumları sürdüremediğini söylüyor; yerine her gün 20 dakika ve günlük konuşma. Hata defterini sürdürüyor.",
+  "listen": true,
+  "stimulusDe": "Am Anfang hatte ich mir vorgenommen, jeden Abend zwei Stunden zu lernen. Das habe ich genau vier Tage durchgehalten. Dann habe ich meinen Plan geändert: Jetzt lerne ich jeden Tag nur zwanzig Minuten, aber dafür wirklich jeden Tag, und ich spreche dabei immer mindestens fünf Minuten laut. Am Sonntag schaue ich in mein Fehlerheft und wiederhole die drei häufigsten Fehler der Woche. So bleibt es machbar, und ich merke trotzdem Fortschritte."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Kendi günlük 60 dakikalık planını yaz (okuma, dinleme, konuşma/yazma, hata analizi).
@@ -3939,38 +6890,121 @@ Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber
 7) *Ich lerne mit einer Partnerin.* / *Ich setze mir kleine Tagesziele.*
 8) Örnek: *Sprechdauer ohne lange Pausen, Fehlerzahl pro Text, Ergebnis einer Probeprüfung.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyede kendi 30 günlük planını anlat: hedef, günlük rutin, ölçüt. Bu uygulamada *Hata Defteri* ve *Sprechen* bölümünü planına nasıl katacağını da söyle.
+```c1-activity
+{
+  "id": "c1-14-3-writing",
+  "kind": "output",
+  "title": "14.3 · 30 günlük plan",
+  "prompt": "Önümüzdeki 30 gün için 70–100 Almanca kelimelik bir çalışma planı yaz: hedef, haftalık yapı (dört beceri), günlük süre, hata defteri ve ilerlemeyi nasıl ölçeceğin. Bu uygulamadaki *Hata Defteri* ve *Sprechen* bölümlerini nasıl kullanacağını da ekle. Gerçekçi ol.",
+  "modelDe": "Mein Ziel für die nächsten 30 Tage ist es, in formellen E-Mails und kurzen Stellungnahmen sicherer zu werden. Ich lerne jeden Tag etwa 25 Minuten. Jede Woche bearbeite ich ein Thema aus verschiedenen Perspektiven: montags lesen, dienstags hören, mittwochs und donnerstags schreiben, freitags sprechen. Meine Texte lasse ich korrigieren und trage wiederkehrende Fehler in die Hata Defteri ein, die ich am Wochenende wiederhole. Im Sprechen-Bereich mache ich jeden Tag eine kurze Übung. Nach 30 Tagen vergleiche ich meinen ersten mit meinem letzten Text.",
+  "rubric": [
+    "Hedef somut.",
+    "Dört beceri haftalık planda.",
+    "Hata defteri ve ölçüt var.",
+    "Plan gerçekçi."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-14-3-speaking",
+  "kind": "output",
+  "title": "14.3 · Konuş: planını anlat",
+  "prompt": "90 saniyede kendi 30 günlük planını anlat: hedef, günlük rutin, ölçüt; *Hata Defteri* ve *Sprechen* bölümünü planına nasıl katacağını da söyle. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Mein Ziel ist es, in einem Monat bei spontanen Antworten flüssiger zu werden. Deshalb mache ich jeden Morgen vor der Arbeit zehn Minuten im Sprechen-Bereich, zum Beispiel Reflex-Übungen. Am Abend lese ich einen kurzen Zeitungsartikel und fasse ihn in drei Sätzen laut zusammen. Fehler aus den Übungen landen automatisch in der Hata Defteri, die ich jeden Sonntag durchgehe. Als Messung nehme ich am ersten und am letzten Tag dieselbe Zwei-Minuten-Antwort auf und vergleiche, wie oft ich zögere.",
+  "rubric": [
+    "Hedefimi söyledim.",
+    "Günlük rutin somut.",
+    "Uygulamadaki bölümleri dahil ettim.",
+    "Ölçülebilir bir ölçüt verdim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [hata analizi] → *die Fehleranalyse* · [hedefli geri bildirim] → *gezieltes Feedback* · [günlük rutin] → *die tägliche Routine*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da Almanca konuşma pratiği için *Volkshochschule* (VHS) kursları ve birçok şehirde düzenlenen *Sprachcafés* iyi bir fırsattır. Gerçek konuşma ortamı, uygulamadaki çalışmayı tamamlar.
 
-🎯 **MİNİ GÖREV:** Önümüzdeki 30 gün için bir tablo hazırla (gün, beceri, görev, süre, hata notu) ve ilk haftayı uygula; hafta sonunda en sık üç hatanı yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-14-3-transfer",
+  "kind": "output",
+  "title": "14.3 · Haftalık değerlendirme",
+  "prompt": "Planının ilk haftasından sonra 50–80 Almanca kelimelik kısa bir değerlendirme yaz: ne işe yaradı, ne yaramadı, en sık üç hatan ve ikinci hafta için bir değişiklik.",
+  "modelDe": "Nach der ersten Woche kann ich sagen, dass die kurzen täglichen Einheiten gut funktionieren. Schwieriger war es, am Freitag nach der Spätschicht noch zu sprechen. Meine drei häufigsten Fehler waren die Verbstellung nach „deshalb“, der Dativ nach „mit“ und ein zu lockeres Register in E-Mails. In der zweiten Woche verschiebe ich das Sprechen auf den Samstagvormittag und schreibe die drei Fehler auf einen Zettel neben meinen Laptop.",
+  "rubric": [
+    "Olumlu ve olumsuz yanı söyledim.",
+    "Üç somut hata var.",
+    "Bir değişiklik planladım.",
+    "Değerlendirme dürüst."
+  ],
+  "minWords": 50
+}
+```
 
 ---
-## 📝 MODÜL 14 TESTİ (100 puan)
-*Bu test bütün C1 kursunun kısa bir tekrarıdır.*
-1. (10) Kayıt (Modül 1): *Hey, schick mir mal die Unterlagen!* → resmî e-posta cümlesi.
-2. (10) Argüman (Modül 3): *zwar … aber* ile bir görüş cümlesi (konu: dört günlük çalışma haftası).
-3. (10) Bağlaçlar (Modül 8): *aufgrund* ve *infolgedessen* ile birer cümle.
-4. (10) Dolaylı anlatım (Modül 9): *Die Ministerin sagte: „Wir haben die Situation unter Kontrolle.“*
-5. (10) Nominalstil (Modül 10): *Weil die Preise gestiegen sind, kaufen viele Menschen weniger.*
-6. (10) Passiv (Modül 10): *Man muss den Antrag bis Freitag einreichen.*
-7. (10) Resmî dil (Modül 11): Ek süre talep eden tek bir cümle.
-8. (20) 150 kelimelik görüş yazısı: „Sollte KI im Unterricht erlaubt sein?“ — plan, iki argüman, karşı argüman, sonuç; en az bir Konjunktiv II, bir Passiv, bir kaynak ifadesi (*laut / zufolge*).
-9. (10) *ÖSD* nedir? Hangi seviyenin istendiğini nereden kontrol etmelisin?
+## 📝 MODÜL 14 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Könnten Sie mir bitte die Unterlagen zukommen lassen?*
-2) *Eine Vier-Tage-Woche ist zwar nicht in jeder Branche umsetzbar, aber sie kann die Zufriedenheit deutlich erhöhen.*
-3) *Aufgrund der hohen Nachfrage steigen die Preise.* · *Infolgedessen müssen viele Familien sparen.*
-4) *Die Ministerin sagte, man habe die Situation unter Kontrolle.* (*wir haben* = Indikativ → *sie hätten* da mümkün)
-5) *Aufgrund der gestiegenen Preise kaufen viele Menschen weniger.*
-6) *Der Antrag muss bis Freitag eingereicht werden.*
-7) *Hiermit ersuche ich höflich um eine Verlängerung der Frist bis zum 15. März.*
-8) Kontrol: net yapı, *einerseits/andererseits* veya *zwar … aber*, istenen üç yapı doğru, ölçülü sonuç, kontrol listesine göre düzeltilmiş.
-9) *Österreichisches Sprachdiplom Deutsch*, Avusturya kökenli Almanca sınavları; istenen sınav ve seviye her zaman ilgili kurumun (üniversite, işveren, resmî daire) kendi sayfasından kontrol edilmeli.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-14-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 14 · Kurs tekrarı: okuma",
+  "prompt": "Bu metne göre bir C1 belgesi için ne yapılmalı?",
+  "options": [
+    "Man sollte einfach irgendein C1-Zertifikat ablegen, weil alle überall gleich anerkannt werden.",
+    "Man sollte bei der jeweiligen Stelle nachfragen, welche Prüfung und welches Niveau sie verlangt, bevor man sich anmeldet.",
+    "Man braucht kein Zertifikat, wenn man in Österreich lebt."
+  ],
+  "correct": 1,
+  "explanation": "Metin *zwar … jedoch* ile tüm belgelerin her yerde aynı kabul edilmediğini söylüyor ve kuruma önceden sorulmasını öneriyor. *ÖSD* = Österreichisches Sprachdiplom Deutsch, Avusturya kökenli Almanca sınavları; istenen sınav ve seviye her zaman ilgili kurumun (üniversite, işveren, resmî daire) kendi sayfasından kontrol edilmeli.",
+  "listen": false,
+  "stimulusDe": "Wer ein C1-Zertifikat braucht, hat in Österreich mehrere Möglichkeiten, etwa die Prüfungen des ÖSD oder des Goethe-Instituts. Zwar sind diese Zertifikate weit verbreitet, jedoch entscheidet jede Stelle selbst, welche Nachweise sie akzeptiert. Eine Universität kann andere Anforderungen haben als ein Arbeitgeber oder eine Behörde. Es ist daher ratsam, vor der Anmeldung direkt bei der jeweiligen Stelle nachzufragen."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-14-test-writing",
+  "kind": "output",
+  "title": "Kapitel 14 · Görüş yazısı",
+  "prompt": "110–140 Almanca kelimelik bir görüş yazısı yaz: „Sollte KI im Unterricht erlaubt sein?“ Plan → giriş → iki argüman → karşı argüman → sonuç. En az bir Konjunktiv II, bir Passiv, bir kaynak ifadesi (*laut / zufolge*, genel kaynak; araştırma sonucu uydurma) ve bir *zwar … aber* kullan.",
+  "modelDe": "Ob künstliche Intelligenz im Unterricht erlaubt sein sollte, wird derzeit an vielen Schulen diskutiert. Im Folgenden werden zunächst Argumente dafür genannt, bevor auf die Risiken eingegangen wird.\n\nFür einen erlaubten Einsatz spricht vor allem, dass Schülerinnen und Schüler den verantwortungsvollen Umgang mit KI ohnehin lernen müssen. Laut vielen Lehrkräften gelingt das am besten, wenn er im Unterricht begleitet wird. Darüber hinaus könnten KI-Werkzeuge beim Üben helfen, etwa indem sie zusätzliche Aufgaben erklären.\n\nZwar besteht die Gefahr, dass Hausübungen einfach erzeugt werden, aber diese Gefahr lässt sich durch andere Aufgabenformate verringern, zum Beispiel durch mündliche Präsentationen.\n\nAbschließend halte ich einen erlaubten, aber klar geregelten Einsatz für sinnvoll. Es wäre wichtig, dass jede Schule gemeinsam mit den Lernenden Regeln festlegt.",
+  "rubric": [
+    "Yapı tam ve paragraflı.",
+    "Konjunktiv II, Passiv ve kaynak ifadesi var.",
+    "*zwar … aber* ile karşı argüman.",
+    "Sonuç ölçülü; araştırma uydurmadım."
+  ],
+  "minWords": 110
+}
+```
+
+```c1-activity
+{
+  "id": "c1-14-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 14 · Kurs tekrarı: konuşma",
+  "prompt": "Rol oyunu: bir iş görüşmesindesin. 120 saniye veya 80–110 Almanca kelimeyle şu üç şeyi yap: (1) kendini resmî kayıtta kısaca tanıt, (2) *Wie würden Sie mit einem unzufriedenen Gast umgehen?* sorusuna dört adımla (çerçevele, pozisyon, gerekçe + örnek, toparla) cevap ver, (3) kibar bir soru sor (Konjunktiv II). Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Guten Tag, mein Name ist Elif Demir. Ich arbeite seit vier Jahren an der Rezeption eines Hotels in Salzburg und habe davor in Istanbul Tourismus studiert. Zu Ihrer Frage: Wenn ich Sie richtig verstehe, möchten Sie wissen, wie ich in einer schwierigen Situation reagiere. Spontan würde ich sagen: zuerst ruhig zuhören. Ein Gast hat sich zum Beispiel einmal über Baulärm beschwert; ich habe mich entschuldigt und ihm sofort ein Zimmer zum Garten angeboten. Deshalb würde ich sagen: zuhören, eine konkrete Lösung anbieten und später nachfragen. Darf ich auch eine Frage stellen? Könnten Sie mir sagen, wie die Einarbeitung in den ersten Wochen aussehen würde?",
+  "rubric": [
+    "Resmî bir tanıtım yaptım.",
+    "Dört adımlı cevap verdim.",
+    "Somut bir örnek var.",
+    "Konjunktiv II ile kibar soru sordum."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 ---
 
