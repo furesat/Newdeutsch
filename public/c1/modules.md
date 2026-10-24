@@ -5512,6 +5512,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Sosyal medya, yapay zeka, veri, algoritma ve içerik üretimi hakkında C1 düzeyinde konuşmak/yazmak.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Algoritmaların dikkat ve görünürlüğe etkisini iki yönlü ve ölçülü tartışmak; bir içerik stratejisini hedef kitle, katma değer, format ve başarı ölçütüyle profesyonel dilde sunmak; yapay zekânın fayda ve risklerini etik açıdan dengeli anlatıp iş yeri için somut kurallar önermek.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 12.1 — Algoritmalar ve Sosyal Medya
@@ -5541,17 +5547,42 @@ Bu temada iyi argüman: teknoloji ne iyi ne kötü; kullanım biçimi, güç ili
 > – Genau. Deshalb folge ich bewusst auch Accounts, die anderer Meinung sind als ich. = Aynen. Bu yüzden bilinçli olarak benden farklı düşünen hesapları da takip ediyorum.
 
 📖 **OKUMA METNİ**
-> *Algorithmen sozialer Netzwerke sind weder neutral noch grundsätzlich schädlich. Sie werten aus, welche Beiträge wir ansehen, liken oder teilen, und schlagen uns darauf aufbauend ähnliche Inhalte vor. Das erleichtert die Orientierung in einer unüberschaubaren Menge an Informationen. Zugleich belohnen viele Systeme vor allem Inhalte, die starke Gefühle auslösen, weil diese die Aufmerksamkeit länger binden. Kritikerinnen und Kritiker fordern daher mehr Transparenz darüber, nach welchen Kriterien Inhalte sichtbar werden.*
+Metnin iki tarafını ayır: algoritmaların faydası ve riski; sonunda kim ne talep ediyor?
+```c1-activity
+{
+  "id": "c1-12-1-reading",
+  "kind": "choice",
+  "title": "12.1 · Algoritmaların iki yüzü",
+  "prompt": "Metnin tutumu hangisi?",
+  "stimulusDe": "Algorithmen sozialer Netzwerke sind weder neutral noch grundsätzlich schädlich. Sie werten aus, welche Beiträge wir ansehen, liken oder teilen, und schlagen uns darauf aufbauend ähnliche Inhalte vor. Das erleichtert die Orientierung in einer unüberschaubaren Menge an Informationen. Zugleich belohnen viele Systeme vor allem Inhalte, die starke Gefühle auslösen, weil diese die Aufmerksamkeit länger binden. Kritikerinnen und Kritiker fordern daher mehr Transparenz darüber, nach welchen Kriterien Inhalte sichtbar werden.",
+  "options": [
+    "Algorithmen sind grundsätzlich schädlich und sollten verboten werden.",
+    "Algorithmen erleichtern die Orientierung, bevorzugen aber oft emotionale Inhalte; deshalb wird mehr Transparenz gefordert.",
+    "Algorithmen sind völlig neutral und zeigen allen dieselben Inhalte."
+  ],
+  "correct": 1,
+  "explanation": "*weder neutral noch grundsätzlich schädlich*: ölçülü tutum. Fayda: yön bulma; risk: güçlü duygu uyandıran içeriklerin ödüllendirilmesi; talep: *mehr Transparenz*.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metne göre algoritmaların olumlu tarafı ne? → ______
-2. Hangi içerikler özellikle öne çıkarılıyor ve neden? → ______
-3. Eleştirmenler ne talep ediyor? → ______
-
-**Cevap:**
-1) Çok büyük bilgi miktarı içinde yön bulmayı kolaylaştırıyorlar.
-2) Güçlü duygular uyandıran içerikler, çünkü dikkati daha uzun süre tutuyorlar.
-3) İçeriklerin hangi ölçütlere göre görünür olduğu konusunda daha fazla şeffaflık.
+```c1-activity
+{
+  "id": "c1-12-1-listening",
+  "kind": "choice",
+  "title": "12.1 · Dinle: podcast",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacı kendi akışını nasıl değiştirmiş?",
+  "options": [
+    "Sie hat alle sozialen Netzwerke gelöscht.",
+    "Sie folgt bewusst auch Quellen mit anderen Meinungen und schaltet die automatische Wiedergabe aus.",
+    "Sie bezahlt dafür, dass ihr weniger Werbung angezeigt wird."
+  ],
+  "correct": 1,
+  "explanation": "Konuşmacı iki somut adım anlatıyor: farklı görüşlü kaynakları takip etmek ve otomatik oynatmayı kapatmak. Silme veya ödeme yok.",
+  "listen": true,
+  "stimulusDe": "Mir ist irgendwann aufgefallen, dass mein Feed fast nur noch aus Beiträgen bestand, die meine eigene Meinung bestätigt haben. Das war bequem, aber auch ein bisschen unheimlich. Seitdem folge ich bewusst ein paar Medien und Personen, die die Dinge anders sehen als ich. Außerdem habe ich die automatische Wiedergabe von Videos ausgeschaltet, weil ich sonst abends eine Stunde länger am Handy hänge, als ich eigentlich will. Ganz verlassen möchte ich die sozialen Netzwerke aber nicht, dafür sind sie mir für Nachrichten aus meiner Heimat zu wichtig."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Almanca tanımla (bir cümle): *die Reichweite*
@@ -5573,13 +5604,63 @@ Bu temada iyi argüman: teknoloji ne iyi ne kötü; kullanım biçimi, güç ili
 7) Örnek: *Eine Filterblase entsteht, wenn man fast nur noch Inhalte sieht, die die eigene Meinung bestätigen.*
 8) *Algorithmen bestimmen maßgeblich mit, welche Themen gesellschaftlich sichtbar werden.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „Sollten Plattformen offenlegen, wie ihre Algorithmen funktionieren?“ — bir avantaj, bir risk, bir öneri; en az bir *einerseits … andererseits*.
+```c1-activity
+{
+  "id": "c1-12-1-writing",
+  "kind": "output",
+  "title": "12.1 · Görüş paragrafı",
+  "prompt": "„Bestimmen Algorithmen, was wir denken?“ konusunda 80–110 Almanca kelimelik bir görüş paragrafı yaz: iki tarafı da göster (*einerseits … andererseits*), kendi pozisyonunu net yaz, mutlak ifadelerden (*immer, nie, alle*) kaçın. Araştırma sonucu uydurma.",
+  "modelDe": "Die Frage, ob Algorithmen bestimmen, was wir denken, lässt sich nicht einfach mit Ja oder Nein beantworten. Einerseits wählen sie aus, welche Beiträge wir sehen, und verstärken häufig Inhalte, die uns ohnehin gefallen. Dadurch kann der Eindruck entstehen, die eigene Meinung werde von fast allen geteilt. Andererseits entscheiden wir selbst, wem wir folgen, und nutzen meist auch andere Quellen wie Gespräche oder Zeitungen. Meiner Ansicht nach beeinflussen Algorithmen unser Denken durchaus, aber sie bestimmen es nicht. Entscheidend ist, wie bewusst wir mit ihnen umgehen.",
+  "rubric": [
+    "İki taraf da var.",
+    "Pozisyonum net.",
+    "Mutlak ifadeden kaçındım.",
+    "Araştırma uydurmadım."
+  ],
+  "minWords": 80
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-12-1-speaking",
+  "kind": "output",
+  "title": "12.1 · Konuş: şeffaflık",
+  "prompt": "90 saniye konuş: „Sollten Plattformen offenlegen, wie ihre Algorithmen funktionieren?“ — bir avantaj, bir risk, bir öneri; en az bir *einerseits … andererseits*. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich finde, Plattformen sollten zumindest grundsätzlich offenlegen, nach welchen Kriterien Inhalte angezeigt werden. Einerseits könnten Nutzerinnen und Nutzer dann besser verstehen, warum sie bestimmte Beiträge sehen, und bewusster entscheiden. Andererseits besteht das Risiko, dass manche Akteure dieses Wissen ausnutzen, um ihre Inhalte künstlich nach oben zu bringen. Mein Vorschlag wäre daher, die wichtigsten Kriterien verständlich zu erklären und unabhängigen Fachleuten einen genaueren Einblick zu geben.",
+  "rubric": [
+    "Bir avantaj ve bir risk söyledim.",
+    "*einerseits … andererseits* kullandım.",
+    "Somut bir öneri verdim.",
+    "Ölçülü konuştum."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [erişim] → *die Reichweite* · [filtre balonu] → *die Filterblase* · [kullanım davranışı] → *das Nutzungsverhalten*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da bir sosyal medya gönderisine ya da forum yorumuna sık sık *das Posting* denir (*Danke für dein Posting!*); Almanya'da daha çok *der Beitrag* veya *der Post* duyulur. Resmî metinde her iki ülkede de *der Beitrag* en güvenli seçimdir.
 
-🎯 **MİNİ GÖREV:** 120 kelimelik bir görüş paragrafı yaz: „Bestimmen Algorithmen, was wir denken?“ — iki tarafı da göster, kendi pozisyonunu net yaz, mutlak ifadelerden kaçın.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-12-1-transfer",
+  "kind": "output",
+  "title": "12.1 · Arkadaşa tavsiye",
+  "prompt": "Bir arkadaşın (du) her gece saatlerce video izlediğini ve uyuyamadığını yazıyor. 50–80 Almanca kelimeyle anlayışlı bir cevap yaz: durumu kabul et, algoritmanın rolünü kısaca açıkla ve iki somut öneri ver. Tıbbi tavsiye verme.",
+  "modelDe": "Das kenne ich gut, du bist damit wirklich nicht allein. Viele Apps sind so gebaut, dass immer sofort das nächste Video kommt, deshalb fällt das Aufhören so schwer. Vielleicht hilft es dir, die automatische Wiedergabe auszuschalten und das Handy abends außerhalb des Schlafzimmers zu laden. Du könntest auch eine Zeitgrenze in den Einstellungen festlegen. Probier es doch eine Woche lang aus und erzähl mir dann, wie es war.",
+  "rubric": [
+    "Durumu kabul ettim.",
+    "Algoritmanın rolünü sade anlattım.",
+    "İki somut öneri verdim.",
+    "Tıbbi tavsiye vermedim."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 12.2 — Profesyonel İçerik Stratejisi Dili
@@ -5609,17 +5690,42 @@ C1’de “güzel içerik” değil, strateji konuşulur: hedef kitle, değer ö
 > – Nicht nur an Likes, sondern an Anfragen und Buchungen über den Link im Profil. = Sadece beğenilerle değil, profildeki bağlantı üzerinden gelen sorular ve rezervasyonlarla.
 
 📖 **OKUMA METNİ**
-> *Kurzbriefing: Ziel der Kampagne ist es, die Bekanntheit des Hotels bei Paaren zwischen 25 und 35 Jahren zu steigern. Im Mittelpunkt stehen authentische Einblicke in den Alltag am See statt perfekt inszenierter Werbebilder. Jeder Beitrag soll einen klaren Mehrwert bieten, etwa einen Wandertipp oder ein regionales Rezept, und mit einer konkreten Handlungsaufforderung enden. Gemessen wird der Erfolg an der Interaktionsrate sowie an der Zahl der Buchungsanfragen.*
+Brifingi parçalarına ayır: hedef, hedef kitle, içerik yaklaşımı, katma değer, başarı ölçütü.
+```c1-activity
+{
+  "id": "c1-12-2-reading",
+  "kind": "choice",
+  "title": "12.2 · İçerik brifingi",
+  "prompt": "Brifinge göre hangisi doğru?",
+  "stimulusDe": "Kurzbriefing: Ziel der Kampagne ist es, die Bekanntheit des Hotels bei Paaren zwischen 25 und 35 Jahren zu steigern. Im Mittelpunkt stehen authentische Einblicke in den Alltag am See statt perfekt inszenierter Werbebilder. Jeder Beitrag soll einen klaren Mehrwert bieten, etwa einen Wandertipp oder ein regionales Rezept, und mit einer konkreten Handlungsaufforderung enden. Gemessen wird der Erfolg an der Interaktionsrate sowie an der Zahl der Buchungsanfragen.",
+  "options": [
+    "Die Kampagne soll vor allem mit perfekt inszenierten Werbebildern arbeiten.",
+    "Jeder Beitrag soll einen konkreten Mehrwert bieten und mit einer Handlungsaufforderung enden; gemessen wird an Interaktionen und Buchungsanfragen.",
+    "Die Zielgruppe sind Familien mit kleinen Kindern."
+  ],
+  "correct": 1,
+  "explanation": "*authentische Einblicke … statt perfekt inszenierter Werbebilder*; *Mehrwert, etwa einen Wandertipp* + *Handlungsaufforderung*; ölçüt: *Interaktionsrate* ve *Buchungsanfragen*. Hedef kitle 25–35 yaş çiftler.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Hedef kitle kim? → ______
-2. Gönderiler nasıl olmalı? → ______
-3. Başarı hangi iki ölçütle değerlendiriliyor? → ______
-
-**Cevap:**
-1) 25–35 yaş arası çiftler.
-2) Kusursuz reklam görüntüleri yerine samimi, gerçek kesitler; her biri somut bir fayda (ipucu, tarif) sunmalı ve net bir harekete geçirme çağrısıyla bitmeli.
-3) Etkileşim oranı ve rezervasyon talebi sayısı.
+```c1-activity
+{
+  "id": "c1-12-2-listening",
+  "kind": "choice",
+  "title": "12.2 · Dinle: müşteri toplantısı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Ajans çalışanı başarıyı nasıl ölçmeyi öneriyor?",
+  "options": [
+    "Nur an der Zahl der Follower.",
+    "An den Anmeldungen über den Link in den Beiträgen und an den Fragen, die per Nachricht kommen.",
+    "An der Zahl der Likes in der ersten Stunde."
+  ],
+  "correct": 1,
+  "explanation": "*Follower allein sagen wenig*; önerilen ölçütler: bağlantı üzerinden kayıtlar ve mesajla gelen sorular.",
+  "listen": true,
+  "stimulusDe": "Für eure Sprachschule würde ich eine klare Zielgruppe vorschlagen: Berufstätige zwischen fünfundzwanzig und vierzig, die in Graz arbeiten und ihr Deutsch für den Job verbessern wollen. Den Mehrwert sehe ich in kurzen Videos mit typischen Sätzen aus dem Büroalltag. Bei der Messung würde ich nicht auf die Followerzahl schauen, denn Follower allein sagen wenig. Viel aussagekräftiger sind die Anmeldungen über den Link in den Beiträgen und die Fragen, die per Nachricht kommen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Hedef kitleyi bir cümleyle tanımla (bir Viyana kafesi için).
@@ -5641,13 +5747,63 @@ C1’de “güzel içerik” değil, strateji konuşulur: hedef kitle, değer ö
 7) *Wir messen den Erfolg nicht nur an der Reichweite, sondern auch an der Zahl der Anfragen.*
 8) *Es wäre sinnvoll, zunächst zwei Formate zu testen und danach die Ergebnisse zu vergleichen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyede bir müşteriye (otel, kafe, kurs) içerik stratejisini sun: hedef kitle → katma değer → format → başarı ölçütü. Konuşurken *Zielgruppe, Mehrwert, Positionierung, Reichweite* kelimelerini kullan.
+```c1-activity
+{
+  "id": "c1-12-2-writing",
+  "kind": "output",
+  "title": "12.2 · Brifing yaz",
+  "prompt": "Kurgusal bir marka (kafe, kurs, otel) için 70–100 Almanca kelimelik kısa bir içerik brifingi yaz: hedef, hedef kitle, katma değer, iki format örneği ve başarı ölçütü. *Zielgruppe, Mehrwert, Reichweite, Handlungsaufforderung* kullan; rakam vaadi verme.",
+  "modelDe": "Kurzbriefing: Ziel ist es, das neue Frühstücksangebot des Cafés bei Studierenden in der Umgebung bekannt zu machen. Die Zielgruppe sind junge Menschen zwischen 19 und 28, die günstig und in Ruhe frühstücken möchten. Den Mehrwert bieten wir mit praktischen Inhalten statt reiner Werbung: kurze Lerntipps für die Prüfungszeit und einfache Rezepte zum Nachmachen. Geplant sind wöchentliche Kurzvideos und eine Story-Reihe mit Fragen der Community. Jeder Beitrag endet mit einer Handlungsaufforderung, etwa einem Gutschein-Code. Gemessen wird der Erfolg an der Reichweite und an den eingelösten Codes.",
+  "rubric": [
+    "Hedef ve hedef kitle somut.",
+    "Katma değer ve iki format var.",
+    "Ölçüt net.",
+    "Rakam vaadi vermedim."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-12-2-speaking",
+  "kind": "output",
+  "title": "12.2 · Konuş: strateji sunumu",
+  "prompt": "90 saniyede bir müşteriye (Sie) içerik stratejisini sun: hedef kitle → katma değer → format → başarı ölçütü. *Zielgruppe, Mehrwert, Positionierung, Reichweite* kelimelerini kullan. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Für Ihr Hotel schlage ich vor, die Positionierung als ruhiger Rückzugsort am See zu stärken. Unsere Zielgruppe sind Paare zwischen dreißig und fünfzig, die Erholung abseits großer Städte suchen. Der Mehrwert liegt in echten Einblicken: Wanderwege in der Umgebung, Gerichte aus der Region und kurze Porträts Ihres Teams. Als Formate empfehle ich wöchentliche Reels und einen monatlichen Newsletter. Statt nur auf die Reichweite zu achten, würde ich den Erfolg vor allem an den Buchungsanfragen über die Website messen.",
+  "rubric": [
+    "Dört adımı sırayla sundum.",
+    "Dört terimi doğru kullandım.",
+    "Resmî Sie üslubu.",
+    "Ölçüt anlamlı."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [hedef kitle] → *die Zielgruppe* · [katma değer] → *der Mehrwert* · [harekete geçirme çağrısı] → *die Handlungsaufforderung*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da ücretli içerik ve iş birlikleri açıkça işaretlenmelidir; gazetelerde ve dergilerde bunun için tipik Avusturya ifadesi *entgeltliche Einschaltung* (= ücretli ilan) kullanılır. Sosyal medyada da *Werbung* / *Anzeige* etiketini atlamamak gerekir.
 
-🎯 **MİNİ GÖREV:** Gerçek ya da kurgusal bir marka için 120 kelimelik kısa bir içerik brifingi yaz: hedef, hedef kitle, katma değer, iki format örneği ve başarı ölçütü.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-12-2-transfer",
+  "kind": "output",
+  "title": "12.2 · Gönderi metni",
+  "prompt": "Brifingine uygun tek bir gönderi metni yaz (40–70 Almanca kelime): somut bir katma değer (ipucu veya tarif), samimi bir ton (du) ve sonda net bir harekete geçirme çağrısı. Abartılı reklam dilinden (*das Beste überhaupt!!!*) kaçın.",
+  "modelDe": "Prüfungsstress? Unser Tipp für heute: Lern in Blöcken von 25 Minuten und mach danach fünf Minuten Pause, am besten weg vom Bildschirm. Wer dazu einen ruhigen Platz und einen guten Kaffee braucht, findet beides bei uns in der Wickenburggasse. Zeig an der Kassa einfach den Code LERNEN, dann bekommst du diese Woche ein Kipferl dazu.",
+  "rubric": [
+    "Somut bir ipucu verdim.",
+    "Ton samimi ama abartısız.",
+    "Net bir çağrıyla bitirdim.",
+    "Metin kısa."
+  ],
+  "minWords": 40
+}
+```
 
 ---
 ## 📗 Lektion 12.3 — Yapay Zeka, Veri ve Etik
@@ -5677,17 +5833,42 @@ AI tartışmasında C1 denge: verimlilik + risk + etik + düzenleme. *KI kann Pr
 > – Genau. Die Verantwortung für die Antwort bleibt bei dir, nicht bei der Maschine. = Aynen. Cevabın sorumluluğu sende kalır, makinede değil.
 
 📖 **OKUMA METNİ**
-> *Künstliche Intelligenz kann Routineaufgaben deutlich beschleunigen: Sie fasst Texte zusammen, formuliert Entwürfe und erkennt Muster in großen Datenmengen. Zugleich wirft ihr Einsatz grundlegende Fragen auf. Wer haftet, wenn ein System falsche Auskünfte gibt? Welche Daten wurden für das Training verwendet? Und wie lässt sich verhindern, dass bestehende Vorurteile automatisiert werden? Fachleute sind sich weitgehend einig, dass es klarer Regeln bedarf, sofern die Technologie Vertrauen gewinnen soll.*
+Metindeki faydaları ve soruları ayır; yazarın sonucunu hangi koşul cümlesi taşıyor?
+```c1-activity
+{
+  "id": "c1-12-3-reading",
+  "kind": "choice",
+  "title": "12.3 · Yapay zekâ ve etik",
+  "prompt": "Metnin sonucu hangisi?",
+  "stimulusDe": "Künstliche Intelligenz kann Routineaufgaben deutlich beschleunigen: Sie fasst Texte zusammen, formuliert Entwürfe und erkennt Muster in großen Datenmengen. Zugleich wirft ihr Einsatz grundlegende Fragen auf. Wer haftet, wenn ein System falsche Auskünfte gibt? Welche Daten wurden für das Training verwendet? Und wie lässt sich verhindern, dass bestehende Vorurteile automatisiert werden? Fachleute sind sich weitgehend einig, dass es klarer Regeln bedarf, sofern die Technologie Vertrauen gewinnen soll.",
+  "options": [
+    "KI sollte nicht mehr eingesetzt werden, weil sie Fehler macht.",
+    "Fachleute sind sich weitgehend einig, dass klare Regeln nötig sind, wenn die Technologie Vertrauen gewinnen soll.",
+    "KI löst alle Probleme mit Vorurteilen automatisch."
+  ],
+  "correct": 1,
+  "explanation": "*Es bedarf klarer Regeln, sofern die Technologie Vertrauen gewinnen soll* = güven kazanması için açık kurallar gerekir. Metin yasak önermiyor; önyargıların otomatikleşmesini risk olarak soruyor.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metin yapay zekânın hangi üç faydasını sayıyor? → ______
-2. Hangi üç soru soruluyor? → ______
-3. *es bedarf klarer Regeln* ne anlama gelir? → ______
-
-**Cevap:**
-1) Metinleri özetlemek, taslak yazmak, büyük veri yığınlarında örüntü tanımak.
-2) Yanlış bilgide kim sorumlu? Eğitimde hangi veriler kullanıldı? Var olan önyargıların otomatikleşmesi nasıl önlenir?
-3) Açık kurallara ihtiyaç vardır (*bedürfen* + Genitiv, resmî üslup).
+```c1-activity
+{
+  "id": "c1-12-3-listening",
+  "kind": "choice",
+  "title": "12.3 · Dinle: ekip toplantısı",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Yönetici yapay zekâ kullanımı için hangi kuralı koyuyor?",
+  "options": [
+    "KI darf überhaupt nicht verwendet werden.",
+    "KI darf für Entwürfe genutzt werden, aber keine Gästedaten dürfen eingegeben werden und jede Antwort wird vor dem Versand geprüft.",
+    "Alle Antworten an Gäste werden ab sofort automatisch von KI verschickt."
+  ],
+  "correct": 1,
+  "explanation": "Kurallar: taslak için evet; misafir verisi girilmez; gönderimden önce bir kişi kontrol eder. Tam yasak veya otomatik gönderim yok.",
+  "listen": true,
+  "stimulusDe": "Ich weiß, dass einige von euch schon KI-Programme nutzen, um Antworten auf Bewertungen vorzubereiten. Das ist grundsätzlich in Ordnung und spart Zeit. Ich möchte aber zwei klare Regeln festlegen. Erstens: Gib niemals Namen, Buchungsnummern oder andere Daten von Gästen in so ein Programm ein. Zweitens: Keine Antwort geht hinaus, ohne dass ein Mensch sie gelesen und gegebenenfalls korrigiert hat. Die Verantwortung für den Text bleibt bei uns, nicht beim Programm."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Fayda + risk cümlesi kur: *KI kann …, wirft jedoch …*
@@ -5709,37 +5890,121 @@ AI tartışmasında C1 denge: verimlilik + risk + etik + düzenleme. *KI kann Pr
 7) *Es bedarf klarer Regeln für den Umgang mit Kundendaten.*
 8) *Darf ein Unternehmen Bewerbungen automatisch vorsortieren lassen, wenn niemand nachvollziehen kann, nach welchen Kriterien das geschieht?*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniye konuş: „KI am Arbeitsplatz – Chance oder Risiko?“ Kendi işinden somut bir örnek ver, bir fayda ve bir risk söyle, sonunda bir kural öner.
+```c1-activity
+{
+  "id": "c1-12-3-writing",
+  "kind": "output",
+  "title": "12.3 · KI-Leitfaden",
+  "prompt": "İş yerin için 70–100 Almanca kelimelik kısa bir *KI-Leitfaden* yaz: neye izin var, neye yok, veriler nasıl korunur, sorumluluk kimde? *dürfen, sofern, es bedarf* kullan. Yasa veya şirket politikası uydurma.",
+  "modelDe": "KI-Leitfaden für unser Team\n\nKI-Programme dürfen für Entwürfe, Übersetzungen und Zusammenfassungen verwendet werden, sofern keine personenbezogenen Daten eingegeben werden. Namen, Buchungsnummern, Adressen oder Gesundheitsangaben von Gästen sind tabu. Jeder Text, der mit Hilfe von KI entsteht, muss vor dem Versand von einer Person geprüft werden; die Verantwortung bleibt immer beim Team. Bei Unsicherheiten bedarf es einer kurzen Rücksprache mit der Abteilungsleitung. Neue Programme dürfen erst nach Freigabe durch die IT eingesetzt werden.",
+  "rubric": [
+    "İzinler ve yasaklar net.",
+    "Veri koruması somut.",
+    "Sorumluluk belirtilmiş.",
+    "Politika veya yasa uydurmadım."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-12-3-speaking",
+  "kind": "output",
+  "title": "12.3 · Konuş: fırsat mı risk mi?",
+  "prompt": "90 saniye konuş: „KI am Arbeitsplatz – Chance oder Risiko?“ Kendi işinden somut bir örnek ver, bir fayda ve bir risk söyle, sonunda bir kural öner. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "In meinem Job an der Rezeption sehe ich KI eher als Chance, allerdings mit Grenzen. Ein konkretes Beispiel: Wenn ein Gast auf Italienisch schreibt, hilft mir ein Übersetzungsprogramm, schnell eine höfliche Antwort zu formulieren. Das spart Zeit und der Gast fühlt sich verstanden. Das Risiko sehe ich darin, dass Fehler unbemerkt bleiben oder vertrauliche Daten in fremde Systeme gelangen. Deshalb würde ich eine einfache Regel vorschlagen: KI darf helfen, aber jede Nachricht wird von uns gelesen, bevor sie verschickt wird.",
+  "rubric": [
+    "Somut bir iş örneği verdim.",
+    "Bir fayda ve bir risk söyledim.",
+    "Uygulanabilir bir kural önerdim.",
+    "Ölçülü konuştum."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [kişisel veriler] → *personenbezogene Daten* · [… riskini taşır] → *birgt das Risiko, dass …* · [… gerekir (resmî)] → *es bedarf + Gen.*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da kişisel verilerin korunmasını denetleyen kurum *die Datenschutzbehörde*'dir; temel kural AB genelinde geçerli *DSGVO*'dur (Datenschutz-Grundverordnung). Yapay zekâ için de AB düzeyinde ortak kurallar vardır (*KI-Verordnung*); bunlar Avusturya'da da geçerlidir.
 
-🎯 **MİNİ GÖREV:** İş yerin için 120 kelimelik kısa bir „KI-Leitfaden“ yaz: neye izin var, neye yok, veriler nasıl korunur, sorumluluk kimde?
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-12-3-transfer",
+  "kind": "output",
+  "title": "12.3 · Misafire açıklama",
+  "prompt": "Bir misafir (Sie) otelin yapay zekâ ile yazılmış cevaplar gönderip göndermediğini soruyor ve verilerinden endişeli. 50–80 Almanca kelimeyle dürüst, sakin bir cevap yaz: nasıl kullanılıyor, misafir verileri nasıl korunuyor, kim sorumlu. Teknik terim veya yasa uydurma.",
+  "modelDe": "Vielen Dank für Ihre offene Frage. Wir nutzen KI-Programme manchmal, um Antworten zu formulieren oder Texte zu übersetzen. Dabei geben wir jedoch keine persönlichen Daten unserer Gäste ein. Jede Nachricht wird von einer Mitarbeiterin oder einem Mitarbeiter gelesen und gegebenenfalls angepasst, bevor sie verschickt wird. Die Verantwortung für unsere Antworten tragen also immer wir selbst. Wenn Sie weitere Fragen haben, melden Sie sich jederzeit gern.",
+  "rubric": [
+    "Dürüst ve sakin cevap verdim.",
+    "Veri korumasını somut anlattım.",
+    "Sorumluluğu belirttim.",
+    "Yasa uydurmadım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
-## 📝 MODÜL 12 TESTİ (100 puan)
-1. (10) İki kavramı Almanca tanımla: *die Reichweite*, *die Filterblase*.
-2. (10) Perfekt yaz: *Sie postet ein Video. / Wir teilen den Beitrag. / Er lädt die App herunter.*
-3. (10) Dengeli cümle: *einerseits … andererseits* (konu: sosyal medya ve yalnızlık).
-4. (10) Hedef kitle + katma değer: bir Graz dil kursunun Instagram hesabı için iki cümle.
-5. (10) Profesyonel hedef yaz (*viral gehen* yerine), Nominalstil ile.
-6. (10) Fayda + risk: *KI kann …, wirft jedoch …*
-7. (10) *sofern* ve *es bedarf* ile birer cümle.
-8. (20) 120 kelimelik görüş yazısı: „Sollte KI-generierter Inhalt immer gekennzeichnet werden?“ — iki taraf, net pozisyon, somut örnek, sonuç.
-9. (10) *entgeltliche Einschaltung* ne demektir, nerede görülür?
+## 📝 MODÜL 12 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Die Reichweite gibt an, wie viele Menschen einen Inhalt sehen.* · *Eine Filterblase entsteht, wenn man vor allem Inhalte sieht, die die eigene Meinung bestätigen.*
-2) *Sie hat ein Video gepostet. / Wir haben den Beitrag geteilt. / Er hat die App heruntergeladen.*
-3) *Einerseits verbinden soziale Medien Menschen über große Entfernungen, andererseits können sie das Gefühl der Einsamkeit verstärken.*
-4) Kontrol: hedef kitle somut (yaş, yer, ihtiyaç), katma değer net (*bietet einen Mehrwert, weil …*).
-5) *Ziel ist der Aufbau einer aktiven Community / die Steigerung der Kursanmeldungen.*
-6) *KI kann Übersetzungen beschleunigen, wirft jedoch Fragen nach Qualität und Datenschutz auf.*
-7) *…, sofern die Daten anonymisiert werden.* · *Es bedarf klarer Regeln für die Kennzeichnung.*
-8) Kontrol: *einerseits/andererseits* veya *zwar … aber*, somut örnek, ölçülü ifade, net sonuç (*Abschließend …*).
-9) Avusturya'da ücretli ilan/sponsorlu içerik işareti; gazete, dergi ve web sitelerinde görülür.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-12-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 12 · Reklamı tanı",
+  "prompt": "Bu metin hakkında hangisi doğru?",
+  "options": [
+    "Es handelt sich um einen unabhängigen Testbericht der Redaktion.",
+    "Der Hinweis „Entgeltliche Einschaltung“ zeigt, dass der Text bezahlte Werbung ist; Aussagen wie „spart bis zu zwei Stunden“ sind Werbeversprechen und keine geprüften Fakten.",
+    "Der Text ist eine offizielle Mitteilung einer Behörde."
+  ],
+  "correct": 1,
+  "explanation": "*Entgeltliche Einschaltung* Avusturya'da ücretli ilan/sponsorlu içerik işaretidir; gazete, dergi ve web sitelerinde görülür. Bu yüzden metindeki iddialar reklam vaadi olarak okunmalı.",
+  "listen": false,
+  "stimulusDe": "Entgeltliche Einschaltung\n\nMit „SchreibKlar“ gelingen Ihre E-Mails im Handumdrehen! Die neue KI-App formuliert Ihre Nachrichten auf Wunsch formell oder locker und spart Ihnen bis zu zwei Stunden pro Woche. Jetzt 30 Tage kostenlos testen!"
+}
+```
+
+```c1-activity
+{
+  "id": "c1-12-test-writing",
+  "kind": "output",
+  "title": "Kapitel 12 · Görüş yazısı",
+  "prompt": "100–130 Almanca kelimelik bir görüş yazısı yaz: „Sollte KI-generierter Inhalt immer gekennzeichnet werden?“ İki taraf (*einerseits/andererseits* veya *zwar … aber*), net pozisyon, somut bir örnek ve *Abschließend …* ile sonuç. Yasa uydurma.",
+  "modelDe": "Immer mehr Texte, Bilder und Videos im Netz entstehen mit Hilfe künstlicher Intelligenz. Sollte das stets gekennzeichnet werden? Einerseits haben Leserinnen und Leser ein berechtigtes Interesse daran zu wissen, ob ein Foto echt ist oder ein Bericht von einem Menschen geprüft wurde. Das gilt besonders für Nachrichten und Werbung. Andererseits wird KI heute oft nur für kleine Aufgaben genutzt, etwa zur Rechtschreibprüfung, und eine Kennzeichnung jedes einzelnen Textes wäre kaum umsetzbar. Ein realistisches Beispiel: Ein vollständig erzeugtes Bild eines Politikers sollte klar markiert sein, eine korrigierte E-Mail dagegen nicht. Abschließend halte ich eine Kennzeichnungspflicht für sinnvoll, wenn Inhalte überwiegend von KI erzeugt wurden.",
+  "rubric": [
+    "İki taraf da var.",
+    "Pozisyonum net ve ayrımlı.",
+    "Somut bir örnek verdim.",
+    "*Abschließend* ile bitirdim; yasa uydurmadım."
+  ],
+  "minWords": 100
+}
+```
+
+```c1-activity
+{
+  "id": "c1-12-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 12 · Sözlü sunum",
+  "prompt": "90 saniye veya 60–90 Almanca kelimeyle Graz'daki kurgusal bir dil kursunun Instagram hesabı için kısa bir strateji sun: hedef kitle, katma değer, bir format, profesyonel bir hedef (*viral gehen* yerine Nominalstil ile) ve bir risk. Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Für den Instagram-Kanal der Sprachschule schlage ich als Zielgruppe Zugewanderte zwischen zwanzig und vierzig vor, die in Graz leben und Deutsch für Beruf und Alltag brauchen. Den Mehrwert bieten kurze Videos mit typischen Situationen, etwa beim Arzt oder auf dem Amt. Als Format eignen sich wöchentliche Reels mit Untertiteln. Unser Ziel ist nicht, viral zu gehen, sondern der Aufbau einer aktiven Community und die Steigerung der Kursanmeldungen. Ein Risiko sehe ich darin, dass zu viel Werbung die Glaubwürdigkeit schwächt.",
+  "rubric": [
+    "Hedef kitle somut.",
+    "Katma değer ve format var.",
+    "Hedef Nominalstil ile.",
+    "Bir risk söyledim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 ---
 
