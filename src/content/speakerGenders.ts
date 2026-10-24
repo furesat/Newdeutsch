@@ -19,8 +19,8 @@ const MALE = new Set([
 ]);
 // Konuşmacı olmayan ama kendini tanıtan adlar (A1 örnekleri, Goethe sınavı dinleme metinleri).
 // Deniz, Alex gibi iki cinsiyette de kullanılan adlar bilerek yok — meslek ipucu karar verir.
-const FEMALE_NAMES = new Set([...FEMALE, 'Sara', 'Elif', 'Mira', 'Maria', 'Julia', 'Hana', 'Emma', 'Sina', 'Anna']);
-const MALE_NAMES = new Set([...MALE, 'Tom', 'Paul', 'Pablo', 'Martin']);
+const FEMALE_NAMES = new Set([...FEMALE, 'Sara', 'Elif', 'Ayşe', 'Mira', 'Maria', 'Julia', 'Hana', 'Emma', 'Sina', 'Anna']);
+const MALE_NAMES = new Set([...MALE, 'Tom', 'Paul', 'Pablo', 'Martin', 'Thomas']);
 const MALE_JOBS = new Set([
   'Koch', 'Student', 'Lehrer', 'Arzt', 'Verkäufer', 'Kellner', 'Ingenieur', 'Krankenpfleger', 'Designer',
   'Programmierer', 'Mechaniker', 'Fahrer', 'Friseur', 'Polizist', 'Bäcker', 'Creator', 'Schaffner', 'Apotheker',

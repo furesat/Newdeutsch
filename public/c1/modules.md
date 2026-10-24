@@ -2974,7 +2974,7 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
   "kind": "output",
   "title": "Kapitel 6 · Stellungnahme",
   "prompt": "110–150 Almanca kelimelik bir Stellungnahme yaz: “Sollten Supermärkte am Sonntag öffnen dürfen?” Beş adımı paragraflarla göster: giriş, pozisyon, iki gerekçe, karşı görüş (*Zwar … jedoch*), sonuç. Yasal durumu veya rakam uydurma.",
-  "modelDe": "Einleitend stellt sich die Frage, ob Supermärkte auch am Sonntag öffnen dürfen sollten.\n\nMeines Erachtens sollte der Sonntag grundsätzlich ein Ruhetag für den Handel bleiben. Dafür spricht vor allem, dass viele Beschäftigte im Handel ohnehin unregelmäßige Arbeitszeiten haben und der Sonntag oft der einzige gemeinsame freie Tag mit der Familie ist. Darüber hinaus gibt dieser Tag dem Wochenrhythmus eine Pause, die vielen Menschen guttut.\n\nZwar wäre eine Sonntagsöffnung für Berufstätige mit wenig Zeit bequem, jedoch lässt sich der Einkauf in den meisten Fällen gut auf andere Tage verlegen. Für Notfälle gibt es zudem Geschäfte an Bahnhöfen.\n\nAbschließend möchte ich betonen, dass Bequemlichkeit nicht wichtiger sein sollte als die Erholung der Beschäftigten.",
+  "modelDe": "Einleitend stellt sich die Frage, ob Supermärkte auch am Sonntag geöffnet haben dürfen.\n\nMeines Erachtens sollte der Sonntag grundsätzlich ein Ruhetag für den Handel bleiben. Dafür spricht vor allem, dass viele Beschäftigte im Handel ohnehin unregelmäßige Arbeitszeiten haben und der Sonntag oft der einzige gemeinsame freie Tag mit der Familie ist. Darüber hinaus gibt dieser Tag dem Wochenrhythmus eine Pause, die vielen Menschen guttut.\n\nZwar wäre eine Sonntagsöffnung für Berufstätige mit wenig Zeit bequem, jedoch lässt sich der Einkauf in den meisten Fällen gut auf andere Tage verlegen. Für Notfälle gibt es zudem Geschäfte an Bahnhöfen.\n\nAbschließend möchte ich betonen, dass Bequemlichkeit nicht wichtiger sein sollte als die Erholung der Beschäftigten.",
   "rubric": [
     "Beş adım paragraflarla ayrılmış.",
     "Pozisyon açık ve gerekçeli.",
@@ -6294,7 +6294,7 @@ Sorumluluğun üç düzeyini (birey, devlet, şirket) ve bunların nasıl iç i�
   "kind": "output",
   "title": "13.2 · Ekip önerisi",
   "prompt": "Otel ekibine (du/ihr) 50–80 Almanca kelimelik kısa bir mesaj yaz: iş yerinde atığı azaltmak için iki somut öneri, kimin ne yapabileceği ve neden önemli olduğu. Ahlak dersi verme; rakam uydurma.",
-  "modelDe": "Hallo zusammen,\n\nmir ist aufgefallen, dass wir beim Frühstück sehr viele kleine Marmeladeportionen wegwerfen. Mein Vorschlag: Wir probieren einen Monat lang Gläser mit Löffeln am Buffet aus. Außerdem könnten wir in der Küche eine Liste führen, welche Speisen oft übrig bleiben, damit wir besser planen. Die Küche könnte die Liste führen, und das Service-Team gibt Rückmeldung von den Gästen. Was haltet ihr davon?\n\nLiebe Grüße",
+  "modelDe": "Hallo zusammen,\n\nmir ist aufgefallen, dass wir beim Frühstück sehr viele kleine Marmeladenportionen wegwerfen. Mein Vorschlag: Wir probieren einen Monat lang Gläser mit Löffeln am Buffet aus. Außerdem könnten wir in der Küche eine Liste führen, welche Speisen oft übrig bleiben, damit wir besser planen. Die Küche könnte die Liste führen, und das Service-Team gibt Rückmeldung von den Gästen. Was haltet ihr davon?\n\nLiebe Grüße",
   "rubric": [
     "İki somut öneri verdim.",
     "Görev dağılımı net.",
