@@ -6512,6 +6512,12 @@ Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama
 
 **Modül hedefi:** Tüm C1 becerilerini sınav formatında birleştirmek ve kişisel çalışma sistemine dönüştürmek.
 
+**Çalışma düzeni:** 3 ders × 2 oturum. İlk oturumda açıklama, okuma, dinleme ve yazma; ikinci oturumda konuşma, düzeltme ve yeni duruma aktarım. Önerilen süre ders başına toplam 60–90 dakika; bir hız sınavı değildir.
+
+**Kapitel sonunda yapabileceklerin:** Okuma ve dinlemede sinyal kelimelerle (jedoch, vielmehr, zwar … aber) doğru cevabı gerekçelendirmek; yazma ve konuşma görevlerini plan, süre ve kontrol listesiyle yönetmek; kendi 30 günlük C1 çalışma sistemini dört beceri ve hata defteriyle kurmak. Bu Kapitel tüm kursun tekrarıdır; resmî sınav değildir.
+
+**Değerlendirme:** Okuma ve dinlemede gerekçeli doğru cevap. Üretim görevlerinde ilk cevap → olası model / isteğe bağlı AI geri bildirimi → kendi geliştirilmiş cevabın → ölçüt kontrolü. Ölçütler öz değerlendirmedir; resmî C1 puanı verilmez. Mikrofon kullanamıyorsan konuşma görevini yazılı yapabilirsin. Dinleme sesleri mevcut TTS üzerinden oluşturulur; gerçek sınav kaydı değildir.
+
 ---
 
 ## 📗 Lektion 14.1 — Okuma ve Dinleme Simülasyonu
@@ -6541,24 +6547,42 @@ Sınavda önce soru tipi okunur. Okumada anahtar kelimeler işaretlenir; dinleme
 > – Beim ersten Hören die Hauptaussage, beim zweiten die Details. Und bei Multiple Choice hilft das Ausschlussverfahren. = İlk dinlemede ana fikir, ikincide ayrıntılar. Çoktan seçmelide de eleme yöntemi işe yarar.
 
 📖 **OKUMA METNİ**
-*Sınav tarzı kısa metin + soru (özgün alıştırma):*
+Sınav tarzı metni oku; doğru cevabı gösteren sinyal kelimeleri (*jedoch, zwar … aber, vielmehr*) işaretle.
+```c1-activity
+{
+  "id": "c1-14-1-reading",
+  "kind": "choice",
+  "title": "14.1 · Sınav tarzı okuma",
+  "prompt": "Hangi ifade metne uygun?",
+  "stimulusDe": "Homeoffice galt lange als Privileg weniger Branchen. Inzwischen arbeiten deutlich mehr Beschäftigte zumindest teilweise von zu Hause aus. Die Erwartung, dass dadurch automatisch die Zufriedenheit steigt, hat sich jedoch nur bedingt erfüllt. Zwar schätzen viele die gewonnene Zeit; entscheidend dafür, ob Menschen gern in ihrem Job bleiben, ist aber offenbar weniger der Arbeitsort als vielmehr die Qualität der Zusammenarbeit.",
+  "options": [
+    "Homeoffice macht alle Beschäftigten zufriedener.",
+    "Für die Zufriedenheit ist die Zusammenarbeit wichtiger als der Arbeitsort.",
+    "Homeoffice ist weiterhin nur in wenigen Branchen möglich."
+  ],
+  "correct": 1,
+  "explanation": "*jedoch … nur bedingt erfüllt* beklentinin tam karşılanmadığını, *weniger … als vielmehr* asıl belirleyiciyi gösteriyor. A aşırı genelleme (*alle*), C *Inzwischen arbeiten deutlich mehr Beschäftigte* ile çelişiyor.",
+  "listen": false
+}
+```
 
-> *Homeoffice galt lange als Privileg weniger Branchen. Inzwischen arbeiten deutlich mehr Beschäftigte zumindest teilweise von zu Hause aus. Die Erwartung, dass dadurch automatisch die Zufriedenheit steigt, hat sich jedoch nur bedingt erfüllt. Zwar schätzen viele die gewonnene Zeit; entscheidend dafür, ob Menschen gern in ihrem Job bleiben, ist aber offenbar weniger der Arbeitsort als vielmehr die Qualität der Zusammenarbeit.*
->
-> *Welche Aussage entspricht dem Text?*
-> *a) Homeoffice macht alle Beschäftigten zufriedener.*
-> *b) Für die Zufriedenheit ist die Zusammenarbeit wichtiger als der Arbeitsort.*
-> *c) Homeoffice ist weiterhin nur in wenigen Branchen möglich.*
-
-**Sorular:**
-1. Doğru cevap hangisi? → ______
-2. Hangi sinyal kelimeler doğru cevabı gösteriyor? → ______
-3. a) ve c) neden yanlış? → ______
-
-**Cevap:**
-1) b)
-2) *jedoch* (beklentinin karşılanmadığını gösterir) ve *vielmehr* (asıl belirleyici olanı tanıtır).
-3) a) *nur bedingt erfüllt* ile çelişiyor (*alle* aşırı genelleme); c) *inzwischen deutlich mehr Beschäftigte* ile çelişiyor.
+```c1-activity
+{
+  "id": "c1-14-1-listening",
+  "kind": "choice",
+  "title": "14.1 · Sınav tarzı dinleme",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Konuşmacının tutumu hangisi?",
+  "options": [
+    "Sie lehnt Nachtzüge ab, weil sie zu langsam sind.",
+    "Sie ist grundsätzlich positiv, sieht aber im Preis und in der geringen Zahl an Verbindungen ein Problem.",
+    "Sie hält Nachtzüge für die günstigste Art zu reisen."
+  ],
+  "correct": 1,
+  "explanation": "*Grundsätzlich finde ich … eine gute Idee* olumlu tutum; *Allerdings* ve *Solange …* ile iki sorun: fiyat ve az bağlantı. Ucuz olduğunu söylemiyor, tersine.",
+  "listen": true,
+  "stimulusDe": "Grundsätzlich finde ich Nachtzüge eine sehr gute Idee. Man steigt abends ein, schläft und kommt morgens ausgeruht in einer anderen Stadt an. Für viele Strecken ersetzen sie einen Flug und eine Hotelnacht zugleich. Allerdings sind die Tickets, vor allem für ein eigenes Abteil, oft deutlich teurer als ein Flug. Und solange es nur wenige Verbindungen gibt, sind die Plätze schnell ausgebucht. Wenn die Politik Nachtzüge ernsthaft fördern will, muss sie genau an diesen beiden Punkten ansetzen."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Bu sinyal kelimelerin işlevini yaz: *jedoch, vielmehr, folglich, zudem, allerdings*
@@ -6580,13 +6604,63 @@ Sınavda önce soru tipi okunur. Okumada anahtar kelimeler işaretlenir; dinleme
 7) *aber*'den sonraki kısım ağır basar: *Zwar ist es teuer, aber es lohnt sich.* → asıl mesaj: değer.
 8) Örnek: *1. Aufgaben lesen, Schlüsselwörter markieren. 2. Text überfliegen, Signalwörter suchen. 3. Gezielt Details prüfen, Ausschlussverfahren nutzen.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 60 saniyede bir arkadaşına okuma ve dinleme sınavında hangi stratejiyi kullanacağını anlat: *Zuerst …, danach …, zum Schluss …*
+```c1-activity
+{
+  "id": "c1-14-1-writing",
+  "kind": "output",
+  "title": "14.1 · Hata analizi",
+  "prompt": "Bir okuma görevinde yanlış cevap seçtin. 50–80 Almanca kelimeyle kısa bir hata analizi yaz: hangi cevabı seçtin, neden yanlıştı, hangi sinyal kelimeyi kaçırdın, bir dahaki sefere ne yapacaksın? (Bu dersteki dinleme metnini örnek alabilirsin.)",
+  "modelDe": "Ich habe Antwort c gewählt, weil die Sprecherin über den Preis von Flügen gesprochen hat und ich das Wort „Flug“ wiedererkannt habe. Tatsächlich hat sie aber gesagt, dass Nachtzüge oft teurer sind. Das Signalwort „allerdings“ habe ich überhört; danach kamen genau die Probleme. Beim nächsten Mal achte ich stärker auf Wörter wie „allerdings“, „jedoch“ oder „solange“ und wähle nicht automatisch die Antwort mit den Wörtern, die ich gehört habe.",
+  "rubric": [
+    "Seçtiğim cevabı ve hatayı söyledim.",
+    "Kaçırdığım sinyal kelimeyi buldum.",
+    "Somut bir strateji yazdım.",
+    "Analiz kısa ve dürüst."
+  ],
+  "minWords": 50
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-14-1-speaking",
+  "kind": "output",
+  "title": "14.1 · Konuş: strateji anlat",
+  "prompt": "60 saniyede bir arkadaşına (du) okuma ve dinleme sınavında hangi stratejiyi kullanacağını anlat: *Zuerst …, danach …, zum Schluss …* Mikrofon yoksa 50–80 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Zuerst lese ich die Fragen, bevor ich den Text lese oder höre, damit ich weiß, worauf ich achten muss. Danach lese ich den Text einmal schnell für die Hauptidee und markiere Signalwörter wie „jedoch“, „allerdings“ oder „vielmehr“. Beim Hören konzentriere ich mich auf die Haltung der Sprecher und nicht auf jedes einzelne Wort. Zum Schluss prüfe ich, ob meine Antwort wirklich dem Text entspricht oder nur ähnliche Wörter enthält.",
+  "rubric": [
+    "Üç adımı sırayla anlattım.",
+    "Sinyal kelimelerden bahsettim.",
+    "Arkadaşa du ile konuştum.",
+    "Strateji uygulanabilir."
+  ],
+  "minWords": 50,
+  "seconds": 60
+}
+```
 
 🧠 **KARTLAR:** [eleme yöntemi] → *das Ausschlussverfahren* · [sinyal kelime] → *das Signalwort* · [aksine / daha ziyade] → *vielmehr*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da Almanca yeterlilik için sık kullanılan sınavlardan biri Avusturya kökenli *ÖSD* (*Österreichisches Sprachdiplom Deutsch*) sınavlarıdır; Goethe sınavları da yaygındır. Hangi sınavın ve seviyenin istendiğini (üniversite, işveren, resmî kurum) mutlaka kurumun kendi sayfasından kontrol et. Sınav bölümlerinin süreleri ve formatı için de resmî model testlere bak.
 
-🎯 **MİNİ GÖREV:** Gerçek bir C1 model testinden (ÖSD veya Goethe) bir okuma bölümünü süre tutarak çöz; sonra her yanlış cevap için “Neden yanlış seçtim?” sorusuna bir cümle yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-14-1-transfer",
+  "kind": "output",
+  "title": "14.1 · Model test planı",
+  "prompt": "Resmî bir C1 model testinden (ÖSD veya Goethe; ilgili kurumun sayfasından) bir okuma bölümünü süre tutarak çözmeyi planla. 50–80 Almanca kelimeyle planını yaz: ne zaman, ne kadar süre, sonra yanlışları nasıl analiz edeceksin. Sınav süresi veya puan uydurma; resmî sayfaya bakacağını belirt.",
+  "modelDe": "Am Samstagvormittag löse ich den Leseteil eines offiziellen Modelltests. Die genaue Zeit für diesen Teil schaue ich vorher auf der Seite des Prüfungsanbieters nach und stelle mir einen Timer. Danach vergleiche ich meine Antworten mit dem Lösungsschlüssel. Für jede falsche Antwort schreibe ich einen Satz: Warum habe ich falsch gewählt, und welches Signalwort habe ich übersehen? Die häufigsten Fehler trage ich in mein Fehlerheft ein.",
+  "rubric": [
+    "Zaman ve yöntem net.",
+    "Resmî kaynağa bakacağımı söyledim.",
+    "Hata analizi planı var.",
+    "Süre/puan uydurmadım."
+  ],
+  "minWords": 50
+}
+```
 
 ---
 ## 📗 Lektion 14.2 — Yazma ve Konuşma Simülasyonu
@@ -6616,22 +6690,42 @@ Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber
 > – Zuerst fünf Minuten Gliederung, am Ende Zeit für die Kontrolle: Verbposition, Artikel, Kommas. = Önce beş dakika plan, sonda kontrol için zaman: fiil yeri, artikeller, virgüller.
 
 📖 **OKUMA METNİ**
-*Bir görüş yazısı (Stellungnahme) için örnek plan ve giriş:*
+Plan ve girişi incele: kaç bölüm var, giriş hangi üç işlevi taşıyor, hangi Passiv yapıları var?
+```c1-activity
+{
+  "id": "c1-14-2-reading",
+  "kind": "choice",
+  "title": "14.2 · Plan ve giriş",
+  "prompt": "Bu giriş hakkında hangisi doğru?",
+  "stimulusDe": "Thema: „Sollten Universitäten Anwesenheitspflicht einführen?“\n\nGliederung: 1. Einleitung (Relevanz) – 2. Pro: Austausch im Seminar – 3. Contra: Berufstätige Studierende – 4. Abwägung – 5. Fazit\n\nEinleitung: Die Frage, ob Studierende zur Anwesenheit verpflichtet werden sollten, wird an vielen Hochschulen kontrovers diskutiert. Im Folgenden werden zunächst die Argumente für eine Anwesenheitspflicht dargestellt, bevor auf mögliche Nachteile eingegangen wird. Abschließend soll eine begründete Einschätzung gegeben werden.",
+  "options": [
+    "Die Einleitung nennt bereits das Fazit und alle Gegenargumente im Detail.",
+    "Die Einleitung zeigt die Relevanz des Themas, kündigt den Aufbau an und verspricht eine begründete Einschätzung am Ende.",
+    "Die Einleitung enthält keine Passivkonstruktionen."
+  ],
+  "correct": 1,
+  "explanation": "Üç işlev: tartışmalı olduğu (*kontrovers diskutiert*), yapı (*Im Folgenden werden zunächst … dargestellt, bevor …*), sonuç vaadi (*Abschließend soll … gegeben werden*). Üç Passiv yapısı var.",
+  "listen": false
+}
+```
 
-> *Thema: „Sollten Universitäten Anwesenheitspflicht einführen?“*
-> *Gliederung: 1. Einleitung (Relevanz) – 2. Pro: Austausch im Seminar – 3. Contra: Berufstätige Studierende – 4. Abwägung – 5. Fazit*
->
-> *Einleitung: Die Frage, ob Studierende zur Anwesenheit verpflichtet werden sollten, wird an vielen Hochschulen kontrovers diskutiert. Im Folgenden werden zunächst die Argumente für eine Anwesenheitspflicht dargestellt, bevor auf mögliche Nachteile eingegangen wird. Abschließend soll eine begründete Einschätzung gegeben werden.*
-
-**Sorular:**
-1. Planda kaç bölüm var ve sıra mantıklı mı? → ______
-2. Girişte hangi üç işlev var? → ______
-3. Girişte hangi C1 yapıları kullanılmış? → ______
-
-**Cevap:**
-1) Beş bölüm; giriş → lehine → aleyhine → tartma → sonuç, mantıklı bir sıra.
-2) Konunun önemi (tartışmalı oluşu), metnin yapısının duyurulması, sonuçta bir değerlendirme yapılacağının belirtilmesi.
-3) *Im Folgenden werden … dargestellt* (Passiv), *bevor auf … eingegangen wird* (öznesiz Passiv), *soll … gegeben werden* (modal Passiv).
+```c1-activity
+{
+  "id": "c1-14-2-listening",
+  "kind": "choice",
+  "title": "14.2 · Dinle: sınav öncesi tavsiye",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Öğretmen yazma görevi için zamanı nasıl bölmeyi öneriyor?",
+  "options": [
+    "Sofort mit dem Schreiben beginnen und am Ende keine Zeit für die Kontrolle lassen.",
+    "Einige Minuten planen, den Großteil schreiben und am Ende mit einer persönlichen Checkliste korrigieren.",
+    "Zuerst einen vollständigen Entwurf schreiben und ihn dann komplett neu abschreiben."
+  ],
+  "correct": 1,
+  "explanation": "Öğretmen üç aşama öneriyor: kısa plan, yazma, kişisel kontrol listesiyle son kontrol. Metni baştan yazmak önerilmiyor (*dafür reicht die Zeit nicht*).",
+  "listen": true,
+  "stimulusDe": "Ein Tipp für den Schreibteil: Fangt nicht sofort an zu schreiben. Nehmt euch ein paar Minuten für einen kurzen Plan mit Einleitung, zwei Argumenten, einem Gegenargument und einem Fazit. Dann schreibt ihr zügig, ohne jeden Satz dreimal zu überlegen. Einen kompletten Entwurf neu abzuschreiben, dafür reicht die Zeit nicht. Lasst euch aber am Ende ein paar Minuten für die Kontrolle mit eurer persönlichen Checkliste: Verbstellung, Artikel, Konnektoren und die geforderte Wortzahl."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Konu için beş maddelik bir plan yaz: „Sollte es in Städten ein Tempolimit von 30 km/h geben?“
@@ -6653,13 +6747,63 @@ Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber
 7) *Ich verstehe Ihren Standpunkt, sehe das aber etwas anders, weil …*
 8) Örnek: *Verb an zweiter Stelle bzw. am Ende? Artikel und Endungen? Kommas vor Nebensätzen? Wiederholungen vermieden? Fazit vorhanden?*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** Süre tut: 1 dakika hazırlık, 3 dakika konuş — „Sollten Universitäten Anwesenheitspflicht einführen?“ İskelet: giriş, iki argüman + örnek, karşı argüman, sonuç. Kaydet ve dinle: duraklamalar nerede?
+```c1-activity
+{
+  "id": "c1-14-2-writing",
+  "kind": "output",
+  "title": "14.2 · Plan + giriş",
+  "prompt": "„Tempo 30 in Städten?“ konusu için önce beş maddelik bir plan (*Gliederung*), sonra 50–80 Almanca kelimelik bir giriş paragrafı yaz: konunun önemi, metnin yapısı (Passiv ile: *Im Folgenden werden …*) ve sonuç vaadi. Rakam uydurma.",
+  "modelDe": "Gliederung: 1. Einleitung – 2. Pro: Sicherheit und Lärm – 3. Contra: längere Fahrzeiten – 4. Abwägung – 5. Fazit\n\nEinleitung: Ob in Städten flächendeckend Tempo 30 gelten sollte, wird in vielen Gemeinden heftig diskutiert. Im Folgenden werden zunächst die Argumente für eine Temporeduktion dargestellt, bevor auf mögliche Nachteile für Pendler und den öffentlichen Verkehr eingegangen wird. Abschließend soll eine begründete Einschätzung gegeben werden.",
+  "rubric": [
+    "Plan beş bölümlü ve mantıklı.",
+    "Giriş üç işlevi taşıyor.",
+    "En az iki Passiv yapısı var.",
+    "Rakam uydurmadım."
+  ],
+  "minWords": 50
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-14-2-speaking",
+  "kind": "output",
+  "title": "14.2 · Konuş: süreli monolog",
+  "prompt": "Süre tut: 1 dakika hazırlık, sonra 2–3 dakika konuş (en az 120 saniye): „Sollten Universitäten Anwesenheitspflicht einführen?“ İskelet: giriş, iki argüman + örnek, karşı argüman, sonuç. Kaydet ve dinle. Mikrofon yoksa 90–120 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Ich möchte heute über die Frage sprechen, ob Universitäten eine Anwesenheitspflicht einführen sollten. Zunächst nenne ich zwei Argumente dafür, dann ein Gegenargument, und zum Schluss gebe ich meine Einschätzung. Für eine Pflicht spricht vor allem, dass Seminare vom Austausch leben. Wenn nur die Hälfte da ist, kommt keine echte Diskussion zustande. Außerdem lernen viele besser, wenn sie regelmäßig vor Ort sind, zum Beispiel weil sie Fragen direkt stellen können. Andererseits arbeiten viele Studierende neben dem Studium oder betreuen Kinder; für sie wäre eine strenge Pflicht kaum machbar. Zusammenfassend würde ich sagen: Eine Anwesenheitspflicht ist in Seminaren sinnvoll, in großen Vorlesungen dagegen nicht.",
+  "rubric": [
+    "İskeleti tamamen kullandım.",
+    "Argümanlar örnekli.",
+    "Karşı argüman adil.",
+    "Süreyi doğru kullandım."
+  ],
+  "minWords": 90,
+  "seconds": 180
+}
+```
 
 🧠 **KARTLAR:** [taslak/plan] → *die Gliederung* · [geçiş] → *die Überleitung* · [sonuç çıkarmak] → *ein Fazit ziehen*
 
 🇦🇹 **AVUSTURYA NOTU:** Sözlü sınavda Avusturya'ya özgü kelimeler (*Jänner*, *heuer*, *Matura*, *Erdäpfel*) doğru kullanıldığında hata sayılmaz; standart Almancanın Avusturya varyantıdır. Yine de bir metin içinde tutarlı kalmaya çalış.
 
-🎯 **MİNİ GÖREV:** 40 dakikada süre tutarak 200–250 kelimelik bir görüş yazısı yaz („Tempo 30 in Städten?“): 5 dakika plan, 30 dakika yazma, 5 dakika kontrol listesiyle düzeltme.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-14-2-transfer",
+  "kind": "output",
+  "title": "14.2 · Kişisel kontrol listesi",
+  "prompt": "Kendi yazma hatalarına göre 40–70 Almanca kelimelik kişisel bir kontrol listesi (*Checkliste*) yaz: en az beş madde, her biri somut bir kontrol (fiil sırası, artikel, bağlaç, kayıt, kelime sayısı …). Genel ifadeler yerine kendi sık hatalarını yaz.",
+  "modelDe": "Meine Checkliste für Texte:\n1. Steht nach „deshalb“, „allerdings“ und „dennoch“ das Verb an zweiter Stelle?\n2. Steht das Verb im Nebensatz nach „weil“, „dass“ und „obwohl“ am Ende?\n3. Habe ich die Artikel neuer Nomen nachgeschlagen?\n4. Passt das Register: keine Wörter wie „halt“ oder „echt“ in formellen Texten?\n5. Habe ich mindestens zwei verschiedene Konnektoren verwendet?\n6. Stimmt die geforderte Wortzahl?",
+  "rubric": [
+    "En az beş somut madde var.",
+    "Kendi sık hatalarımı yazdım.",
+    "Maddeler kontrol edilebilir.",
+    "Liste kısa ve net."
+  ],
+  "minWords": 40
+}
+```
 
 ---
 ## 📗 Lektion 14.3 — 30 Günlük C1 Drill Sistemi
@@ -6689,17 +6833,42 @@ Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber
 > – Genau. Und jeden Abend fünf Minuten Fehleranalyse: Welche drei Fehler mache ich immer wieder? = Aynen. Her akşam beş dakika hata analizi: Hangi üç hatayı tekrar tekrar yapıyorum?
 
 📖 **OKUMA METNİ**
-> *Wer sein Deutsch vom B2- auf das C1-Niveau bringen möchte, braucht weniger zusätzliche Lernzeit als ein klares System. Entscheidend ist, dass jede Woche alle vier Fertigkeiten vorkommen und regelmäßig eigene Texte entstehen, die anschließend korrigiert werden. Ein Fehlerheft hilft dabei, wiederkehrende Probleme sichtbar zu machen. Statt jeden Tag ein neues Thema zu beginnen, ist es sinnvoller, einen Themenbereich eine Woche lang aus verschiedenen Perspektiven zu bearbeiten.*
+Metne göre C1'e giden yolda en önemli şey ne? Hata defteri ve konu seçimi için ne öneriliyor?
+```c1-activity
+{
+  "id": "c1-14-3-reading",
+  "kind": "choice",
+  "title": "14.3 · Çalışma sistemi",
+  "prompt": "Metnin önerisi hangisi?",
+  "stimulusDe": "Wer sein Deutsch vom B2- auf das C1-Niveau bringen möchte, braucht weniger zusätzliche Lernzeit als ein klares System. Entscheidend ist, dass jede Woche alle vier Fertigkeiten vorkommen und regelmäßig eigene Texte entstehen, die anschließend korrigiert werden. Ein Fehlerheft hilft dabei, wiederkehrende Probleme sichtbar zu machen. Statt jeden Tag ein neues Thema zu beginnen, ist es sinnvoller, einen Themenbereich eine Woche lang aus verschiedenen Perspektiven zu bearbeiten.",
+  "options": [
+    "Jeden Tag ein neues Thema beginnen, damit es nicht langweilig wird.",
+    "Ein klares System mit allen vier Fertigkeiten, eigenen korrigierten Texten, einem Fehlerheft und einem Themenbereich pro Woche.",
+    "Vor allem die tägliche Lernzeit deutlich erhöhen."
+  ],
+  "correct": 1,
+  "explanation": "*braucht weniger zusätzliche Lernzeit als ein klares System*; dört beceri, düzeltilmiş kendi metinler, *Fehlerheft*, bir konuyu bir hafta boyunca farklı açılardan çalışmak.",
+  "listen": false
+}
+```
 
-**Sorular:**
-1. Metne göre en önemli şey ne: daha fazla zaman mı, sistem mi? → ______
-2. Hata defteri neye yarar? → ______
-3. Metin konu seçimi için ne öneriyor? → ______
-
-**Cevap:**
-1) Net bir sistem.
-2) Tekrarlayan sorunları görünür kılar.
-3) Her gün yeni konu yerine bir konuyu bir hafta boyunca farklı açılardan çalışmak.
+```c1-activity
+{
+  "id": "c1-14-3-listening",
+  "kind": "choice",
+  "title": "14.3 · Dinle: öğrenci deneyimi",
+  "prompt": "Metni önce ekran metnini açmadan dinle. Öğrenci planında neyi değiştirdi ve neden?",
+  "options": [
+    "Er lernt jetzt nur noch Grammatik, weil Sprechen zu schwer ist.",
+    "Er hat die täglichen Einheiten auf zwanzig Minuten verkürzt und dafür jeden Tag gesprochen, weil die langen Einheiten nicht durchzuhalten waren.",
+    "Er hat das Fehlerheft abgeschafft, weil es zu viel Arbeit war."
+  ],
+  "correct": 1,
+  "explanation": "Öğrenci iki saatlik oturumları sürdüremediğini söylüyor; yerine her gün 20 dakika ve günlük konuşma. Hata defterini sürdürüyor.",
+  "listen": true,
+  "stimulusDe": "Am Anfang hatte ich mir vorgenommen, jeden Abend zwei Stunden zu lernen. Das habe ich genau vier Tage durchgehalten. Dann habe ich meinen Plan geändert: Jetzt lerne ich jeden Tag nur zwanzig Minuten, aber dafür wirklich jeden Tag, und ich spreche dabei immer mindestens fünf Minuten laut. Am Sonntag schaue ich in mein Fehlerheft und wiederhole die drei häufigsten Fehler der Woche. So bleibt es machbar, und ich merke trotzdem Fortschritte."
+}
+```
 
 ✍️ **ALIŞTIRMALAR**
 1. Kendi günlük 60 dakikalık planını yaz (okuma, dinleme, konuşma/yazma, hata analizi).
@@ -6721,38 +6890,121 @@ Yazmada 5 dakika plan, 30-40 dakika yazı, 5-10 dakika kontrol. Konuşmada ezber
 7) *Ich lerne mit einer Partnerin.* / *Ich setze mir kleine Tagesziele.*
 8) Örnek: *Sprechdauer ohne lange Pausen, Fehlerzahl pro Text, Ergebnis einer Probeprüfung.*
 
-🗣️ **KONUŞMA ALIŞTIRMASI:** 90 saniyede kendi 30 günlük planını anlat: hedef, günlük rutin, ölçüt. Bu uygulamada *Hata Defteri* ve *Sprechen* bölümünü planına nasıl katacağını da söyle.
+```c1-activity
+{
+  "id": "c1-14-3-writing",
+  "kind": "output",
+  "title": "14.3 · 30 günlük plan",
+  "prompt": "Önümüzdeki 30 gün için 70–100 Almanca kelimelik bir çalışma planı yaz: hedef, haftalık yapı (dört beceri), günlük süre, hata defteri ve ilerlemeyi nasıl ölçeceğin. Bu uygulamadaki *Hata Defteri* ve *Sprechen* bölümlerini nasıl kullanacağını da ekle. Gerçekçi ol.",
+  "modelDe": "Mein Ziel für die nächsten 30 Tage ist es, in formellen E-Mails und kurzen Stellungnahmen sicherer zu werden. Ich lerne jeden Tag etwa 25 Minuten. Jede Woche bearbeite ich ein Thema aus verschiedenen Perspektiven: montags lesen, dienstags hören, mittwochs und donnerstags schreiben, freitags sprechen. Meine Texte lasse ich korrigieren und trage wiederkehrende Fehler in die Hata Defteri ein, die ich am Wochenende wiederhole. Im Sprechen-Bereich mache ich jeden Tag eine kurze Übung. Nach 30 Tagen vergleiche ich meinen ersten mit meinem letzten Text.",
+  "rubric": [
+    "Hedef somut.",
+    "Dört beceri haftalık planda.",
+    "Hata defteri ve ölçüt var.",
+    "Plan gerçekçi."
+  ],
+  "minWords": 70
+}
+```
+
+🗣️ **KONUŞMA ALIŞTIRMASI**
+```c1-activity
+{
+  "id": "c1-14-3-speaking",
+  "kind": "output",
+  "title": "14.3 · Konuş: planını anlat",
+  "prompt": "90 saniyede kendi 30 günlük planını anlat: hedef, günlük rutin, ölçüt; *Hata Defteri* ve *Sprechen* bölümünü planına nasıl katacağını da söyle. Mikrofon yoksa 60–90 Almanca kelimeyle yazılı cevap ver.",
+  "modelDe": "Mein Ziel ist es, in einem Monat bei spontanen Antworten flüssiger zu werden. Deshalb mache ich jeden Morgen vor der Arbeit zehn Minuten im Sprechen-Bereich, zum Beispiel Reflex-Übungen. Am Abend lese ich einen kurzen Zeitungsartikel und fasse ihn in drei Sätzen laut zusammen. Fehler aus den Übungen landen automatisch in der Hata Defteri, die ich jeden Sonntag durchgehe. Als Messung nehme ich am ersten und am letzten Tag dieselbe Zwei-Minuten-Antwort auf und vergleiche, wie oft ich zögere.",
+  "rubric": [
+    "Hedefimi söyledim.",
+    "Günlük rutin somut.",
+    "Uygulamadaki bölümleri dahil ettim.",
+    "Ölçülebilir bir ölçüt verdim."
+  ],
+  "minWords": 60,
+  "seconds": 90
+}
+```
 
 🧠 **KARTLAR:** [hata analizi] → *die Fehleranalyse* · [hedefli geri bildirim] → *gezieltes Feedback* · [günlük rutin] → *die tägliche Routine*
 
 🇦🇹 **AVUSTURYA NOTU:** Avusturya'da Almanca konuşma pratiği için *Volkshochschule* (VHS) kursları ve birçok şehirde düzenlenen *Sprachcafés* iyi bir fırsattır. Gerçek konuşma ortamı, uygulamadaki çalışmayı tamamlar.
 
-🎯 **MİNİ GÖREV:** Önümüzdeki 30 gün için bir tablo hazırla (gün, beceri, görev, süre, hata notu) ve ilk haftayı uygula; hafta sonunda en sık üç hatanı yaz.
+🎯 **MİNİ GÖREV**
+```c1-activity
+{
+  "id": "c1-14-3-transfer",
+  "kind": "output",
+  "title": "14.3 · Haftalık değerlendirme",
+  "prompt": "Planının ilk haftasından sonra 50–80 Almanca kelimelik kısa bir değerlendirme yaz: ne işe yaradı, ne yaramadı, en sık üç hatan ve ikinci hafta için bir değişiklik.",
+  "modelDe": "Nach der ersten Woche kann ich sagen, dass die kurzen täglichen Einheiten gut funktionieren. Schwieriger war es, am Freitag nach der Spätschicht noch zu sprechen. Meine drei häufigsten Fehler waren die Verbstellung nach „deshalb“, der Dativ nach „mit“ und ein zu lockeres Register in E-Mails. In der zweiten Woche verschiebe ich das Sprechen auf den Samstagvormittag und schreibe die drei Fehler auf einen Zettel neben meinen Laptop.",
+  "rubric": [
+    "Olumlu ve olumsuz yanı söyledim.",
+    "Üç somut hata var.",
+    "Bir değişiklik planladım.",
+    "Değerlendirme dürüst."
+  ],
+  "minWords": 50
+}
+```
 
 ---
-## 📝 MODÜL 14 TESTİ (100 puan)
-*Bu test bütün C1 kursunun kısa bir tekrarıdır.*
-1. (10) Kayıt (Modül 1): *Hey, schick mir mal die Unterlagen!* → resmî e-posta cümlesi.
-2. (10) Argüman (Modül 3): *zwar … aber* ile bir görüş cümlesi (konu: dört günlük çalışma haftası).
-3. (10) Bağlaçlar (Modül 8): *aufgrund* ve *infolgedessen* ile birer cümle.
-4. (10) Dolaylı anlatım (Modül 9): *Die Ministerin sagte: „Wir haben die Situation unter Kontrolle.“*
-5. (10) Nominalstil (Modül 10): *Weil die Preise gestiegen sind, kaufen viele Menschen weniger.*
-6. (10) Passiv (Modül 10): *Man muss den Antrag bis Freitag einreichen.*
-7. (10) Resmî dil (Modül 11): Ek süre talep eden tek bir cümle.
-8. (20) 150 kelimelik görüş yazısı: „Sollte KI im Unterricht erlaubt sein?“ — plan, iki argüman, karşı argüman, sonuç; en az bir Konjunktiv II, bir Passiv, bir kaynak ifadesi (*laut / zufolge*).
-9. (10) *ÖSD* nedir? Hangi seviyenin istendiğini nereden kontrol etmelisin?
+## 📝 MODÜL 14 TESTİ (aktif performans kontrolü)
 
-**CEVAP ANAHTARI / DEĞERLENDİRME**
-1) *Könnten Sie mir bitte die Unterlagen zukommen lassen?*
-2) *Eine Vier-Tage-Woche ist zwar nicht in jeder Branche umsetzbar, aber sie kann die Zufriedenheit deutlich erhöhen.*
-3) *Aufgrund der hohen Nachfrage steigen die Preise.* · *Infolgedessen müssen viele Familien sparen.*
-4) *Die Ministerin sagte, man habe die Situation unter Kontrolle.* (*wir haben* = Indikativ → *sie hätten* da mümkün)
-5) *Aufgrund der gestiegenen Preise kaufen viele Menschen weniger.*
-6) *Der Antrag muss bis Freitag eingereicht werden.*
-7) *Hiermit ersuche ich höflich um eine Verlängerung der Frist bis zum 15. März.*
-8) Kontrol: net yapı, *einerseits/andererseits* veya *zwar … aber*, istenen üç yapı doğru, ölçülü sonuç, kontrol listesine göre düzeltilmiş.
-9) *Österreichisches Sprachdiplom Deutsch*, Avusturya kökenli Almanca sınavları; istenen sınav ve seviye her zaman ilgili kurumun (üniversite, işveren, resmî daire) kendi sayfasından kontrol edilmeli.
-**Puanlama:** 90–100 çok güçlü · 75–89 iyi ama stil çalışmalı · 60–74 yapı var, C1 yoğunluğu eksik · <60 modülü tekrar et.
+Bu Kapitel sonu performans kontrolünde üç aktif görev kullanılır. Uygulama resmî sınav puanı üretmez. Anlama sorusu nesnel; iki üretim görevi örnek ve ölçütle öz değerlendirilir. İlk cevabını üretmeden modeli açamazsın.
+
+```c1-activity
+{
+  "id": "c1-14-test-reading",
+  "kind": "choice",
+  "title": "Kapitel 14 · Kurs tekrarı: okuma",
+  "prompt": "Bu metne göre bir C1 belgesi için ne yapılmalı?",
+  "options": [
+    "Man sollte einfach irgendein C1-Zertifikat ablegen, weil alle überall gleich anerkannt werden.",
+    "Man sollte bei der jeweiligen Stelle nachfragen, welche Prüfung und welches Niveau sie verlangt, bevor man sich anmeldet.",
+    "Man braucht kein Zertifikat, wenn man in Österreich lebt."
+  ],
+  "correct": 1,
+  "explanation": "Metin *zwar … jedoch* ile tüm belgelerin her yerde aynı kabul edilmediğini söylüyor ve kuruma önceden sorulmasını öneriyor. *ÖSD* = Österreichisches Sprachdiplom Deutsch, Avusturya kökenli Almanca sınavları; istenen sınav ve seviye her zaman ilgili kurumun (üniversite, işveren, resmî daire) kendi sayfasından kontrol edilmeli.",
+  "listen": false,
+  "stimulusDe": "Wer ein C1-Zertifikat braucht, hat in Österreich mehrere Möglichkeiten, etwa die Prüfungen des ÖSD oder des Goethe-Instituts. Zwar sind diese Zertifikate weit verbreitet, jedoch entscheidet jede Stelle selbst, welche Nachweise sie akzeptiert. Eine Universität kann andere Anforderungen haben als ein Arbeitgeber oder eine Behörde. Es ist daher ratsam, vor der Anmeldung direkt bei der jeweiligen Stelle nachzufragen."
+}
+```
+
+```c1-activity
+{
+  "id": "c1-14-test-writing",
+  "kind": "output",
+  "title": "Kapitel 14 · Görüş yazısı",
+  "prompt": "110–140 Almanca kelimelik bir görüş yazısı yaz: „Sollte KI im Unterricht erlaubt sein?“ Plan → giriş → iki argüman → karşı argüman → sonuç. En az bir Konjunktiv II, bir Passiv, bir kaynak ifadesi (*laut / zufolge*, genel kaynak; araştırma sonucu uydurma) ve bir *zwar … aber* kullan.",
+  "modelDe": "Ob künstliche Intelligenz im Unterricht erlaubt sein sollte, wird derzeit an vielen Schulen diskutiert. Im Folgenden werden zunächst Argumente dafür genannt, bevor auf die Risiken eingegangen wird.\n\nFür einen erlaubten Einsatz spricht vor allem, dass Schülerinnen und Schüler den verantwortungsvollen Umgang mit KI ohnehin lernen müssen. Laut vielen Lehrkräften gelingt das am besten, wenn er im Unterricht begleitet wird. Darüber hinaus könnten KI-Werkzeuge beim Üben helfen, etwa indem sie zusätzliche Aufgaben erklären.\n\nZwar besteht die Gefahr, dass Hausübungen einfach erzeugt werden, aber diese Gefahr lässt sich durch andere Aufgabenformate verringern, zum Beispiel durch mündliche Präsentationen.\n\nAbschließend halte ich einen erlaubten, aber klar geregelten Einsatz für sinnvoll. Es wäre wichtig, dass jede Schule gemeinsam mit den Lernenden Regeln festlegt.",
+  "rubric": [
+    "Yapı tam ve paragraflı.",
+    "Konjunktiv II, Passiv ve kaynak ifadesi var.",
+    "*zwar … aber* ile karşı argüman.",
+    "Sonuç ölçülü; araştırma uydurmadım."
+  ],
+  "minWords": 110
+}
+```
+
+```c1-activity
+{
+  "id": "c1-14-test-speaking",
+  "kind": "output",
+  "title": "Kapitel 14 · Kurs tekrarı: konuşma",
+  "prompt": "Rol oyunu: bir iş görüşmesindesin. 120 saniye veya 80–110 Almanca kelimeyle şu üç şeyi yap: (1) kendini resmî kayıtta kısaca tanıt, (2) *Wie würden Sie mit einem unzufriedenen Gast umgehen?* sorusuna dört adımla (çerçevele, pozisyon, gerekçe + örnek, toparla) cevap ver, (3) kibar bir soru sor (Konjunktiv II). Mikrofon yoksa yazılı cevap ver.",
+  "modelDe": "Guten Tag, mein Name ist Elif Demir. Ich arbeite seit vier Jahren an der Rezeption eines Hotels in Salzburg und habe davor in Istanbul Tourismus studiert. Zu Ihrer Frage: Wenn ich Sie richtig verstehe, möchten Sie wissen, wie ich in einer schwierigen Situation reagiere. Spontan würde ich sagen: zuerst ruhig zuhören. Ein Gast hat sich zum Beispiel einmal über Baulärm beschwert; ich habe mich entschuldigt und ihm sofort ein Zimmer zum Garten angeboten. Deshalb würde ich sagen: zuhören, eine konkrete Lösung anbieten und später nachfragen. Darf ich auch eine Frage stellen? Könnten Sie mir sagen, wie die Einarbeitung in den ersten Wochen aussehen würde?",
+  "rubric": [
+    "Resmî bir tanıtım yaptım.",
+    "Dört adımlı cevap verdim.",
+    "Somut bir örnek var.",
+    "Konjunktiv II ile kibar soru sordum."
+  ],
+  "minWords": 80,
+  "seconds": 120
+}
+```
 
 ---
 
