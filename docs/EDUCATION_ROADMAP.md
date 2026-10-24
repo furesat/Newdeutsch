@@ -36,7 +36,7 @@ Status values: `open` · `PR` · `needs owner` · `needs expert` · `merged`.
 | 22 | §7.1 | CI workflow (lint, test, vocabulary, build); owner: make it a required check on main | PR #225 |
 | 23 | P2-05 | Local learning metrics (privacy-first) on Profile: first-try unassisted rate, help rate, delayed success, productions, per-skill; XP/streak kept apart. No server analytics | PR |
 | 24 | P2-01 | Reading/listening variety per module | open, needs expert |
-| 25 | P3-01 | B2 bridge course + C1 modules 2–14 active tasks | open (after pilot evidence) |
-| 26 | P3-02 | Review of branch codex/goethe-b1-20-visual-exams | open |
+| 25 | P3-01 | B2 bridge course (open, after pilot evidence); C1 chapters 2–14 active tasks | C1 merged (#265 chapter 2, #266 chapters 3–14); B2 open |
+| 26 | P3-02 | Review of branch codex/goethe-b1-20-visual-exams | merged (docs/GOETHE_B1_BRANCH_REVIEW.md; content replaced by 20 hand-written tests) |
 
 The pilot (§10.4), the teacher review (§10.3) and the live checks (U-01…U-18) need people and real devices. Code alone cannot close them.
