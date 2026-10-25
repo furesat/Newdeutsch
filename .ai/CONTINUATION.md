@@ -1,8 +1,8 @@
 st: stable
 phase: split
-last: "B1 practice phase 1: Pekiştirme blocks at the end of every lesson in b1-m01–b1-m03"
+last: "B1 practice phase 2: Pekiştirme blocks at the end of every lesson in b1-m04–b1-m06"
 chg:
-- f: src/content/b1/{m01,m02,m03}.ts, src/test/practice-kinds.test.tsx
+- f: src/content/b1/{m04,m05,m06}.ts, src/test/practice-kinds.test.tsx
   a: add
   n: Pekiştirme block per lesson (last block)
 vfy:
@@ -10,7 +10,7 @@ vfy:
   r: pass
 pr: "Greptile reviews every PR (owner added it 2026-10-25) — read its threads before merging and fix valid findings; one PR at a time on main; owner 2026-10-25: no Codex review and no PR watching/check-ins (token cost) — run lint/test/vocab/build locally, merge when CI is green"
 next:
-- "On devam: B1 practice phase 2 — b1-m04–b1-m06 Pekiştirme blocks (append at lesson end, blockgen pattern; add ids to the B1 it.each in practice-kinds.test.tsx); then b1-m07–m09, m10–m13; docs/A1_A2_PRACTICE_PLAN.md item 10"
+- "On devam: B1 practice phase 3 — b1-m07–b1-m09 Pekiştirme blocks (append at lesson end, blockgen pattern; add ids to the B1 it.each in practice-kinds.test.tsx); then b1-m10–m13; docs/A1_A2_PRACTICE_PLAN.md item 10"
 - "Teacher-review key pass is complete (A1/A2/B1/C1 lessons + tests, Goethe A1/A2/B1). Remaining items need a human German teacher (TEACHER_REVIEW.md: estMinutes, exam-word blocks, gold-standard lessons, reading/listening variety)"
 - "Owner: Supabase 0003/0004/0005 applied live on 2026-10-22 (backup schema backup.*_20261022; docs/SUPABASE_HARDENING.md); still open: drop the 6 old device_* policies in the SQL editor, enable leaked password protection, decide LAB_ACCESS_CODE (unset = open mode), song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main; later delete legacy device rows"
 - "Codex branch codex/goethe-b1-20-visual-exams (#192) stays untouched; its content is fully superseded — owner may close #192"
