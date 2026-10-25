@@ -2,6 +2,7 @@
 // Kural: hata → ertesi gün sorulur; doğru → 3 gün sonra tekrar; üst üste 2 doğru → çözüldü.
 // Yanlış → sayaç sıfırlanır, ertesi güne döner. Saf fonksiyonlar (Dexie kv: mistakes:<profileId>).
 import type { Exercise } from '@/types/content';
+import { spotCorrected } from '@/lib/spot';
 
 export type MistakeSource = 'lesson' | 'quiz' | 'exam' | 'song' | 'writing' | 'chat' | 'article';
 
@@ -192,6 +193,13 @@ export function mistakeSummary(item: MistakeItem): { prompt: string; answer: str
     }
     case 'dictation':
       return { prompt: item.tr ?? '', answer: item.answer };
+    case 'spot':
+      return { prompt: stripMd(item.sentence), answer: spotCorrected(item) };
+    case 'sort':
+      return {
+        prompt: stripMd(item.promptMd ?? item.buckets.join(' / ')),
+        answer: item.buckets.map((b, i) => `${b}: ${item.items.filter((x) => x.bucket === i).map((x) => x.text).join(', ')}`).join(' · '),
+      };
     case 'fix':
       return { prompt: item.wrong, answer: item.correct };
   }

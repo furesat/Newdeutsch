@@ -1,0 +1,80 @@
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { ExerciseItemView } from '@/features/exercise/ExerciseItem';
+import { COURSE } from '@/content/course';
+import { COURSE_A2 } from '@/content/a2';
+import { COURSE_B1 } from '@/content/b1';
+import type { Exercise, SortItems, SpotError } from '@/types/content';
+import { checkSpot, sortIsValid, spotCorrected, spotIsValid, spotTokens } from '@/lib/spot';
+
+vi.mock('@/lib/sync', async (orig) => ({ ...(await orig<typeof import('@/lib/sync')>()), triggerSync: vi.fn() }));
+vi.mock('@/lib/db', async (orig) => ({ ...(await orig<typeof import('@/lib/db')>()), saveProgress: vi.fn(async () => undefined) }));
+
+const allItems = (): Exercise[] =>
+  [COURSE, COURSE_A2, COURSE_B1].flatMap((c) =>
+    c.modules.flatMap((m) => [
+      ...m.test.items,
+      ...m.lessons.flatMap((l) => l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items : []))),
+    ]),
+  );
+
+describe('spot / sort helpers', () => {
+  const item: SpotError = { kind: 'spot', sentence: 'Ich komme aus die Türkei.', wrongIndex: 3, fix: 'der' };
+  it('tokenizes with punctuation kept apart', () => {
+    expect(spotTokens('Hallo Mert! „Guten Morgen!“').map((t) => t.word)).toEqual(['Hallo', 'Mert', 'Guten', 'Morgen']);
+  });
+  it('builds the corrected sentence and checks index + correction', () => {
+    expect(spotCorrected(item)).toBe('Ich komme aus der Türkei.');
+    expect(checkSpot(item, 3, 'der')).toBe(true);
+    expect(checkSpot(item, 3, 'die')).toBe(false);
+    expect(checkSpot(item, 2, 'der')).toBe(false);
+  });
+});
+
+describe('content: every spot and sort item is valid', () => {
+  it('all courses', () => {
+    for (const it of allItems()) {
+      if (it.kind === 'spot') expect(spotIsValid(it), it.sentence).toBe(true);
+      if (it.kind === 'sort') expect(sortIsValid(it), it.promptMd).toBe(true);
+    }
+  });
+  it('topic 1 (A1 m01, A2 a2-m01): each lesson has a spot and a sort item', () => {
+    for (const m of [COURSE.modules.find((x) => x.id === 'm01')!, COURSE_A2.modules.find((x) => x.id === 'a2-m01')!]) {
+      for (const l of m.lessons) {
+        const kinds = new Set(l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items.map((i) => i.kind) : [])));
+        expect(kinds.has('spot'), l.id).toBe(true);
+        expect(kinds.has('sort'), l.id).toBe(true);
+      }
+    }
+  });
+});
+
+describe('UI', () => {
+  it('spot: tap the wrong word, type the fix, check', () => {
+    const onDone = vi.fn();
+    render(<ExerciseItemView item={{ kind: 'spot', sentence: 'Ich heißt Gülben.', wrongIndex: 1, fix: 'heiße' }} onDone={onDone} />);
+    fireEvent.click(screen.getByRole('button', { name: 'heißt' }));
+    const input = screen.getByRole('textbox');
+    fireEvent.change(input, { target: { value: 'heiße' } });
+    fireEvent.click(screen.getByRole('button', { name: /Kontrol et/ }));
+    expect(screen.getByText(/Harika, doğru/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Devam/ }));
+    expect(onDone).toHaveBeenCalledWith(true);
+  });
+
+  it('sort: place every item, wrong placement is marked wrong', () => {
+    const onDone = vi.fn();
+    const item: SortItems = { kind: 'sort', buckets: ['A', 'B'], items: [{ text: 'x1', bucket: 0 }, { text: 'x2', bucket: 0 }, { text: 'y1', bucket: 1 }] };
+    render(<ExerciseItemView item={item} onDone={onDone} />);
+    const check = screen.getByRole('button', { name: /Kontrol et/ });
+    expect(check).toBeDisabled();
+    for (const [w, b] of [['x1', 'A'], ['x2', 'B'], ['y1', 'B']] as const) {
+      fireEvent.click(screen.getByRole('button', { name: w }));
+      fireEvent.click(screen.getByRole('button', { name: b }));
+    }
+    fireEvent.click(check);
+    expect(screen.getByText(/Yanlış/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Devam/ }));
+    expect(onDone).toHaveBeenCalledWith(false);
+  });
+});

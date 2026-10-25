@@ -2,12 +2,13 @@ import { createContext, useContext, useEffect, useId, useMemo, useRef, useState 
 import { getLang, translate, type MessageKey } from '@/i18n';
 
 /** Alıştırma arayüz metni (dil değişince sayfa yeniden açıldığında güncellenir). */
-const tt = (key: MessageKey) => translate(getLang(), key);
+const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 import { motion } from 'framer-motion';
 import { Check, X, Volume2, Lightbulb, Turtle } from 'lucide-react';
-import type { Exercise, DialogueComplete } from '@/types/content';
+import type { Exercise, DialogueComplete, SortItems, SpotError } from '@/types/content';
 import { isBlankLine } from '@/types/content';
 import { checkAnswer, sameSentence } from '@/lib/answer';
+import { checkSpot, spotCorrected, spotTokens } from '@/lib/spot';
 import { Button } from '@/components/ui/primitives';
 import { MarkdownLite } from '@/components/ui/MarkdownLite';
 import { SpeakButton } from '@/components/ui/SpeakButton';
@@ -509,6 +510,179 @@ function OrderItem({ item, onDone }: { item: Extract<Exercise, { kind: 'order' }
   );
 }
 
+// ── Hata avcısı: yanlış kelimeyi bul, düzelt ──────────────────────────
+function SpotItem({ item, onDone }: { item: SpotError; onDone: ItemProps['onDone'] }) {
+  const tokens = useMemo(() => spotTokens(item.sentence), [item]);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [fix, setFix] = useState('');
+  const inputId = useId();
+  return (
+    <Shell
+      canSubmit={picked !== null && fix.trim().length > 0}
+      evaluate={() => ({ correct: checkSpot(item, picked, fix), correctText: spotCorrected(item) })}
+      explanation={item.explanation}
+      onDone={onDone}
+    >
+      {(submitted) => (
+        <div className="space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('ex.spotTitle')}</p>
+          {item.promptMd && <MarkdownLite text={item.promptMd} className="text-sm font-medium" />}
+          <p className="text-xs text-muted">{tt('ex.spotHint')}</p>
+          <div lang="de" className="flex flex-wrap gap-1.5 rounded-xl bg-surface-2 p-3">
+            {tokens.map((t, i) => {
+              const isPicked = picked === i;
+              const ok = submitted && i === item.wrongIndex;
+              const bad = submitted && isPicked && i !== item.wrongIndex;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  disabled={submitted}
+                  aria-pressed={isPicked}
+                  onClick={() => {
+                    setPicked(i);
+                    setFix(t.word);
+                  }}
+                  className={cn(
+                    'rounded-lg border px-2.5 py-1.5 text-base font-medium transition-colors',
+                    !isPicked && !ok && 'border-border bg-surface hover:bg-surface-2',
+                    isPicked && !submitted && 'border-primary bg-primary-soft',
+                    ok && 'border-teal bg-teal/15 text-teal',
+                    bad && 'border-danger bg-danger/15 text-danger line-through',
+                  )}
+                >
+                  {t.lead}
+                  {ok ? (
+                    <>
+                      <span className="line-through opacity-70">{t.word}</span> → {item.fix}
+                    </>
+                  ) : (
+                    t.word
+                  )}
+                  {t.trail}
+                </button>
+              );
+            })}
+          </div>
+          {picked !== null && (
+            <div className="space-y-1">
+              <label htmlFor={inputId} className="text-xs font-semibold text-muted">
+                {tt('ex.spotFix')}
+              </label>
+              <input
+                id={inputId}
+                lang="de"
+                value={fix}
+                disabled={submitted}
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                onChange={(e) => setFix(e.target.value)}
+                className="input"
+              />
+            </div>
+          )}
+        </div>
+      )}
+    </Shell>
+  );
+}
+
+// ── Kategorilere ayır ─────────────────────────────────────────────────
+function SortItemView({ item, onDone }: { item: SortItems; onDone: ItemProps['onDone'] }) {
+  const pool = useMemo(() => shuffle(item.items.map((x, i) => ({ ...x, i }))), [item]);
+  const [sel, setSel] = useState<number | null>(null);
+  const [placed, setPlaced] = useState<Record<number, number>>({});
+  const unplaced = pool.filter((p) => placed[p.i] === undefined);
+  return (
+    <Shell
+      canSubmit={Object.keys(placed).length === item.items.length}
+      evaluate={() => ({
+        correct: item.items.every((x, i) => placed[i] === x.bucket),
+        correctText: item.buckets.map((b, bi) => `${b}: ${item.items.filter((x) => x.bucket === bi).map((x) => x.text).join(', ')}`).join(' · '),
+      })}
+      explanation={item.explanation}
+      onDone={onDone}
+    >
+      {(submitted) => (
+        <div className="space-y-3">
+          {item.promptMd && <MarkdownLite text={item.promptMd} className="text-sm font-medium" />}
+          <p className="text-xs text-muted">{tt('ex.sortHint')}</p>
+          <div className="flex min-h-[44px] flex-wrap gap-2">
+            {unplaced.map((p) => (
+              <button
+                key={p.i}
+                type="button"
+                disabled={submitted}
+                aria-pressed={sel === p.i}
+                onClick={() => setSel(p.i)}
+                className={cn(
+                  'rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors',
+                  sel === p.i ? 'border-primary bg-primary-soft' : 'border-border bg-surface hover:bg-surface-2',
+                )}
+              >
+                {p.text}
+              </button>
+            ))}
+          </div>
+          <div className={cn('grid gap-2', item.buckets.length === 2 ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-3')}>
+            {item.buckets.map((b, bi) => (
+              <div key={bi} className="rounded-xl border border-border bg-surface-2 p-2">
+                <button
+                  type="button"
+                  disabled={submitted || sel === null}
+                  onClick={() => {
+                    if (sel === null) return;
+                    setPlaced((m) => ({ ...m, [sel]: bi }));
+                    setSel(null);
+                  }}
+                  className={cn(
+                    'mb-2 w-full rounded-lg border px-2 py-2 text-sm font-bold',
+                    sel !== null && !submitted ? 'border-primary bg-primary-soft' : 'border-border bg-surface',
+                  )}
+                >
+                  {b}
+                </button>
+                <div className="flex flex-wrap gap-1.5">
+                  {pool
+                    .filter((p) => placed[p.i] === bi)
+                    .map((p) => {
+                      const ok = submitted && p.bucket === bi;
+                      const bad = submitted && p.bucket !== bi;
+                      return (
+                        <button
+                          key={p.i}
+                          type="button"
+                          disabled={submitted}
+                          aria-label={tt('ex.sortUndo', { w: p.text })}
+                          onClick={() =>
+                            setPlaced((m) => {
+                              const next = { ...m };
+                              delete next[p.i];
+                              return next;
+                            })
+                          }
+                          className={cn(
+                            'rounded-md border px-2 py-1 text-sm',
+                            !submitted && 'border-info bg-info/10',
+                            ok && 'border-teal bg-teal/15 text-teal',
+                            bad && 'border-danger bg-danger/15 text-danger',
+                          )}
+                        >
+                          {p.text}
+                        </button>
+                      );
+                    })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </Shell>
+  );
+}
+
 // ── Dialogue complete ─────────────────────────────────────────────────
 function DialogueCompleteItem({ item, onDone }: { item: DialogueComplete; onDone: ItemProps['onDone'] }) {
   const blanks = item.lines.filter(isBlankLine);
@@ -584,6 +758,10 @@ function ExerciseSwitch({ item, onDone, shuffleSeed }: ItemProps) {
       return <OrderItem item={item} onDone={onDone} />;
     case 'dialogue-complete':
       return <DialogueCompleteItem item={item} onDone={onDone} />;
+    case 'spot':
+      return <SpotItem item={item} onDone={onDone} />;
+    case 'sort':
+      return <SortItemView item={item} onDone={onDone} />;
     case 'translate':
       return (
         <TextInputItem
