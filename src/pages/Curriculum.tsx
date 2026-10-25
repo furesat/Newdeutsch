@@ -1,7 +1,7 @@
 import { isModuleOpen } from '@/lib/moduleAccess';
 import { Link } from 'react-router-dom';
 import { Lock, Check, ArrowRight } from 'lucide-react';
-import { COURSE, COURSE_A2, COURSE_B1, moduleProgressPct } from '@/content/course';
+import { COURSE, COURSE_A2, COURSE_B1, COURSE_EN_A1, contentLangOf, hasCourseInLang, moduleProgressPct } from '@/content/course';
 import type { Course } from '@/types/content';
 import { useC1 } from '@/content/c1';
 import { useStore } from '@/store/useStore';
@@ -16,7 +16,9 @@ import { SceneImage } from '@/components/ui/SceneImage';
 
 export default function Curriculum() {
   const level = useStore((s) => s.settings.level);
+  const courseLang = useStore((s) => s.settings.courseLang);
   const setSettings = useStore((s) => s.setSettings);
+  const a1 = courseLang === 'en' ? COURSE_EN_A1 : COURSE;
   const { t } = useT();
   const camTop = useCamUI();
 
@@ -24,7 +26,7 @@ export default function Curriculum() {
     <div className="pb-4">
       <PageHeader
         title={t('nav.curriculum')}
-        subtitle={level === 'C1' ? t('curriculum.subC1') : level === 'B1' ? t('curriculum.subB1', { n: COURSE_B1.modules.length }) : level === 'A2' ? t('curriculum.subA2', { n: COURSE_A2.modules.length }) : t('curriculum.subA1', { n: COURSE.modules.length })}
+        subtitle={level === 'C1' ? t('curriculum.subC1') : level === 'B1' ? t('curriculum.subB1', { n: COURSE_B1.modules.length }) : level === 'A2' ? t('curriculum.subA2', { n: COURSE_A2.modules.length }) : t('curriculum.subA1', { n: a1.modules.length })}
       />
 
       {camTop && (
@@ -54,7 +56,13 @@ export default function Curriculum() {
         ))}
       </div>
 
-      {level === 'C1' ? <C1List /> : <CourseList course={level === 'A2' ? COURSE_A2 : level === 'B1' ? COURSE_B1 : COURSE} />}
+      {courseLang === 'en' && (
+        <p className="mx-4 mb-3 rounded-xl bg-surface-2 px-3 py-2 text-sm text-muted" role="note">
+          {hasCourseInLang(level, 'en') ? t('curriculum.enPartial', { n: a1.modules.length }) : t('curriculum.trOnly')}
+        </p>
+      )}
+
+      {level === 'C1' ? <C1List /> : <CourseList course={level === 'A2' ? COURSE_A2 : level === 'B1' ? COURSE_B1 : a1} />}
     </div>
   );
 }
@@ -76,7 +84,7 @@ function CourseList({ course }: { course: Course }) {
 
           return (
             <li key={m.id}>
-              <Link to={`/module/${m.id}`} aria-label={t('mod.aria', { t: lang === 'tr' ? m.title : m.titleDe })}>
+              <Link to={`/module/${m.id}`} aria-label={t('mod.aria', { t: lang === contentLangOf(m.id) ? m.title : m.titleDe })}>
                 <div className="flex items-center gap-3">
                   {cam && moduleThumb(m.id) ? (
                     <SceneImage
@@ -112,8 +120,8 @@ function CourseList({ course }: { course: Course }) {
                         <span className="text-xs font-semibold text-muted">{t('mod.n', { n: m.order })}</span>
                         {complete && <span className="text-[10px] font-bold uppercase text-teal">{t('mod.done')}</span>}
                       </div>
-                      <p className={cn('truncate font-bold', !unlocked && 'text-muted')} lang={lang === 'tr' ? undefined : 'de'}>{lang === 'tr' ? m.title : m.titleDe}</p>
-                      <p className="truncate text-xs text-muted">{lang === 'tr' ? m.titleDe : m.title} · {t('mod.lessons', { n: m.lessons.length })}</p>
+                      <p className={cn('truncate font-bold', !unlocked && 'text-muted')} lang={lang === contentLangOf(m.id) ? undefined : 'de'}>{lang === contentLangOf(m.id) ? m.title : m.titleDe}</p>
+                      <p className="truncate text-xs text-muted">{lang === contentLangOf(m.id) ? m.titleDe : m.title} · {t('mod.lessons', { n: m.lessons.length })}</p>
                       {unlocked && pct > 0 && <ProgressBar value={pct} className="mt-1.5 h-1.5" />}
                     </div>
                     {!unlocked && <span className="shrink-0 text-xs text-muted">{t('mod.preview')}</span>}

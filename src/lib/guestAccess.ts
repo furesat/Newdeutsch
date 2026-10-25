@@ -1,11 +1,13 @@
 // Misafir modu: kurs sırasındaki ilk 3 ders + bir Goethe A1 deneme sınavı. Geri kalan her şey hesap ister.
-import { COURSE } from '@/content/course';
+import { COURSE, COURSE_EN_A1 } from '@/content/course';
 import { GOETHE_TESTS } from '@/content/goetheTests';
 
 export const GUEST_LESSON_COUNT = 3;
-export const GUEST_LESSONS: string[] = COURSE.modules.flatMap((m) => m.lessons.map((l) => l.id)).slice(0, GUEST_LESSON_COUNT);
+const firstLessons = (modules: typeof COURSE.modules) => modules.flatMap((m) => m.lessons.map((l) => l.id)).slice(0, GUEST_LESSON_COUNT);
+/** Her kurs dilinde (Türkçe ve İngilizce anlatım) kursun ilk 3 dersi. */
+export const GUEST_LESSONS: string[] = [...firstLessons(COURSE.modules), ...firstLessons(COURSE_EN_A1.modules)];
 export const GUEST_GOETHE_TEST = GOETHE_TESTS[0].id;
-const GUEST_MODULES = new Set(COURSE.modules.filter((m) => m.lessons.some((l) => GUEST_LESSONS.includes(l.id))).map((m) => m.id));
+const GUEST_MODULES = new Set([...COURSE.modules, ...COURSE_EN_A1.modules].filter((m) => m.lessons.some((l) => GUEST_LESSONS.includes(l.id))).map((m) => m.id));
 
 /** Misafir bu adresi açabilir mi? (Ana sayfa, kurulum, müfredat listesi, ayarlar serbest.) */
 export function guestCanOpen(pathname: string, search = ''): boolean {

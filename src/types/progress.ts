@@ -98,11 +98,14 @@ export interface Profile {
 
 /** Kurs seviyesi: A1 (sıfırdan) veya doğrudan C1 (ileri). */
 export type CourseLevel = 'A1' | 'A2' | 'B1' | 'C1';
+/** Derslerin anlatım dili (profil başına). Yoksa 'tr'. */
+export type CourseLang = 'tr' | 'en';
 
 export interface ProfileLearningSettings {
   favorites: string[];
   savedWords: SavedWord[];
   level: CourseLevel;
+  courseLang?: CourseLang;
 }
 
 export interface Settings {
@@ -120,6 +123,7 @@ export interface Settings {
   savedWords: SavedWord[]; // 📚 zengin kelime haznesi (her yerden eklenen kelimeler)
   reduceMotion: boolean;
   level: CourseLevel; // aktif kurs seviyesi (A1 | A2 | C1) — uygulama buna göre açılır
+  courseLang?: CourseLang; // derslerin anlatım dili (profil başına; yoksa tr)
   profiles: Profile[];
   activeProfileId: string;
 }
@@ -155,6 +159,7 @@ export const defaultProfileLearningSettings: ProfileLearningSettings = {
   favorites: [],
   savedWords: [],
   level: 'A1',
+  courseLang: 'tr',
 };
 
 export const defaultSettings: Settings = {

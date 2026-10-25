@@ -121,24 +121,45 @@ function nounOf(w: PracticeWord): string | null {
 
 type Kind = 'de-tr' | 'tr-de' | 'listen' | 'article';
 
-function exerciseFor(w: PracticeWord, kind: Kind, pool: PracticeWord[], rnd: () => number): Exercise {
+// Soru yönergeleri kursun anlatım dilinde (İngilizce anlatımlı kursta İngilizce).
+const PROMPTS = {
+  tr: {
+    article: (noun: string, tr: string) => `Artikel hangisi? **${noun}** (${tr})`,
+    toDe: (tr: string) => `Almancası hangisi? **${tr}**`,
+    listen: '🎧 Dinle: Ne duydun?',
+    meaning: (de: string) => `Anlamı hangisi? **${de}**`,
+    match: 'Kelimeyi anlamıyla eşleştir.',
+    sort: 'Artikel grupla: her ismi doğru kutuya koy.',
+  },
+  en: {
+    article: (noun: string, tr: string) => `Which article? **${noun}** (${tr})`,
+    toDe: (tr: string) => `What is the German for **${tr}**?`,
+    listen: '🎧 Listen: what did you hear?',
+    meaning: (de: string) => `What does **${de}** mean?`,
+    match: 'Match each word with its meaning.',
+    sort: 'Sort by article: put each noun in the right box.',
+  },
+};
+type Prompts = (typeof PROMPTS)['tr'];
+
+function exerciseFor(w: PracticeWord, kind: Kind, pool: PracticeWord[], rnd: () => number, P: Prompts = PROMPTS.tr): Exercise {
   const trs = pool.filter((p) => p.tr !== w.tr).map((p) => p.tr);
   const des = pool.filter((p) => p.de !== w.de).map((p) => p.de);
   if (kind === 'article') {
     const noun = nounOf(w)!;
     const opts: Article[] = ['der', 'die', 'das'];
-    return { kind: 'mc', promptMd: `Artikel hangisi? **${noun}** (${w.tr})`, options: opts, correctIndex: opts.indexOf(w.article!) };
+    return { kind: 'mc', promptMd: P.article(noun, w.tr), options: opts, correctIndex: opts.indexOf(w.article!) };
   }
   if (kind === 'tr-de') {
     const o = options(w.de, des, rnd);
-    return { kind: 'mc', promptMd: `Almancası hangisi? **${w.tr}**`, ...o };
+    return { kind: 'mc', promptMd: P.toDe(w.tr), ...o };
   }
   if (kind === 'listen') {
     const o = options(w.tr, trs, rnd);
-    return { kind: 'mc', promptMd: '🎧 Dinle: Ne duydun?', audioText: w.de, ...o };
+    return { kind: 'mc', promptMd: P.listen, audioText: w.de, ...o };
   }
   const o = options(w.tr, trs, rnd);
-  return { kind: 'mc', promptMd: `Anlamı hangisi? **${w.de}**`, ...o };
+  return { kind: 'mc', promptMd: P.meaning(w.de), ...o };
 }
 
 /**
@@ -159,6 +180,7 @@ export function buildPracticeRound(
   if (own.length < 4) return { items: [], keys: [] };
 
   const weight = (w: PracticeWord) => wordPriority(store[w.key], now);
+  const P = PROMPTS[course.lang ?? 'tr'];
 
   // Artikel gruplama için isimler önce ayrılır (her artikelden ≤ 2; üç artikel de yoksa gruplama yok),
   // böylece diğer sorular onları tüketmez.
@@ -190,7 +212,7 @@ export function buildPracticeRound(
     const candidates = kinds.filter((k) => k !== last && (k !== 'article' || nounOf(w)));
     const kind = candidates[(i + Math.floor(rnd() * candidates.length)) % candidates.length];
     last = kind;
-    items.push(exerciseFor(w, kind, pool, rnd));
+    items.push(exerciseFor(w, kind, pool, rnd, P));
     keys.push([w.key]);
   });
 
@@ -203,7 +225,7 @@ export function buildPracticeRound(
   if (matchWords.length >= 3) {
     items.splice(Math.min(5, items.length), 0, {
       kind: 'match',
-      promptMd: 'Kelimeyi anlamıyla eşleştir.',
+      promptMd: P.match,
       pairs: matchWords.map((w) => ({ left: w.de, right: w.tr })),
     });
     keys.splice(Math.min(5, keys.length), 0, matchWords.map((w) => w.key));
@@ -213,7 +235,7 @@ export function buildPracticeRound(
     const order = shuffle(sortWords, rnd);
     items.push({
       kind: 'sort',
-      promptMd: 'Artikel grupla: her ismi doğru kutuya koy.',
+      promptMd: P.sort,
       buckets: ARTICLES,
       items: order.map((w) => ({ text: `${nounOf(w)} (${w.tr})`, bucket: ARTICLES.indexOf(w.article!) })),
     });

@@ -10,7 +10,7 @@ import { useT, type MessageKey } from '@/i18n';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { X, ArrowLeft, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
-import { getLesson, nextModuleOf } from '@/content/course';
+import { contentLangOf, getLesson, nextModuleOf } from '@/content/course';
 import type { Block } from '@/types/content';
 import {
   VocabBlockView,
@@ -61,9 +61,9 @@ function BlockView({ block, moduleId, source, blockKey, legacyKeys, onContinue }
   return (
     <div className="space-y-5">
       {block.type === 'vocab' && <VocabBlockView block={block} moduleId={moduleId} />}
-      {block.type === 'grammar' && <GrammarBlockView block={block} source={source} />}
-      {block.type === 'dialogue' && <DialogueBlockView block={block} source={source} />}
-      {block.type === 'reading' && <ReadingBlockView block={block} source={source} />}
+      {block.type === 'grammar' && <GrammarBlockView block={block} source={source} lang={contentLangOf(moduleId)} />}
+      {block.type === 'dialogue' && <DialogueBlockView block={block} source={source} lang={contentLangOf(moduleId)} />}
+      {block.type === 'reading' && <ReadingBlockView block={block} source={source} lang={contentLangOf(moduleId)} />}
       {block.type === 'culture' && <CultureNoteView block={block} />}
       {block.type === 'flashcards' && <FlashcardBlockView block={block} />}
       {block.type === 'speaking' && <SpeakingBlockView block={block} speakKey={blockKey} />}

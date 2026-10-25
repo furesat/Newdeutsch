@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { CourseLangPicker } from '@/features/course/CourseLangPicker';
+import type { CourseLang } from '@/types/progress';
 import { getLang, translate, useT } from '@/i18n';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -63,7 +65,10 @@ export default function Onboarding() {
   const [initial] = useState(() => backfillJourney(profileId, { level: currentLevel, dailyGoalMinutes: 20 }));
   const [journey, setJourney] = useState<JourneyProfile | null>(null);
   const cam = useCamUI();
-  const { t } = useT();
+  const { t, lang } = useT();
+  const storedCourseLang = useStore((s) => s.settings.courseLang);
+  // Varsayılan: kayıtlı seçim İngilizceyse ya da arayüz İngilizceyse İngilizce anlatım, değilse Türkçe.
+  const [courseLang, setCourseLang] = useState<CourseLang>(() => (storedCourseLang === 'en' || lang === 'en' ? 'en' : 'tr'));
 
   const steps = [
     {
@@ -88,7 +93,7 @@ export default function Onboarding() {
 
   function start() {
     if (!journey) return;
-    setSettings({ level: courseLevelFor(journey.currentLevel) });
+    setSettings({ level: courseLevelFor(journey.currentLevel), courseLang });
     finish(journey.dailyGoalMinutes);
     navigate('/app', { replace: true });
   }
@@ -126,6 +131,12 @@ export default function Onboarding() {
                 {cam ? <CamHero step={stepIdx} /> : <div className="mb-6 text-7xl">{steps[stepIdx].emoji}</div>}
                 <h1 className={cn('font-extrabold', cam ? 'text-[30px] leading-9 tracking-tight' : 'text-2xl')}>{steps[stepIdx].title}</h1>
                 <p className="mx-auto mt-3 max-w-sm text-muted">{steps[stepIdx].body}</p>
+                {stepIdx === 1 && (
+                  <div className="mx-auto mt-6 max-w-sm text-left">
+                    <p className="mb-2 text-sm font-semibold">{t('cl.title')}</p>
+                    <CourseLangPicker value={courseLang} onChange={setCourseLang} />
+                  </div>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
