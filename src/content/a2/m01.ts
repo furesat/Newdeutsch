@@ -103,6 +103,19 @@ export const a2m01: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Geçen hafta sonunu sırayla anlat: zuerst … / dann … / danach …',
+          modelPhrases: [
+            'Zuerst habe ich eingekauft. = Önce alışveriş yaptım.',
+            'Dann habe ich gekocht. = Sonra yemek pişirdim.',
+            'Danach bin ich spazieren gegangen. = Ondan sonra yürüyüşe çıktım.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Dünü 5 cümleyle yaz: en az 2 ayrılabilen fiil (eingekauft, angerufen …) ve zuerst/dann/danach kullan.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla',
           items: [
@@ -148,19 +161,6 @@ export const a2m01: Module = {
               answer: 'Ich habe meine Mutter angerufen.',
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Geçen hafta sonunu sırayla anlat: zuerst … / dann … / danach …',
-          modelPhrases: [
-            'Zuerst habe ich eingekauft. = Önce alışveriş yaptım.',
-            'Dann habe ich gekocht. = Sonra yemek pişirdim.',
-            'Danach bin ich spazieren gegangen. = Ondan sonra yürüyüşe çıktım.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Dünü 5 cümleyle yaz: en az 2 ayrılabilen fiil (eingekauft, angerufen …) ve zuerst/dann/danach kullan.',
         },
       ],
     },
@@ -269,6 +269,26 @@ export const a2m01: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Çocukluğunu 3 cümleyle anlat: Als Kind war ich … / Wir hatten … / Ich musste/wollte …',
+          modelPhrases: [
+            'Als Kind war ich sehr neugierig. = Çocukken çok meraklıydım.',
+            'Wir hatten einen kleinen Hund. = Küçük bir köpeğimiz vardı.',
+            'Ich wollte Pilot werden. = Pilot olmak istiyordum.',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Avusturya’da konuşma dili',
+          bodyMd:
+            'Güney Almanca ve Avusturya’da konuşurken *sein* fiilinin de Perfekt’i sık duyulur: **Ich bin krank gewesen.** (= Ich war krank.) İkisi de doğru; yazıda ve sınavda **war** daha yaygındır.',
+        },
+        {
+          type: 'task',
+          instruction: 'Eskiden ve bugün: "Früher war/hatte/konnte ich …, heute …" kalıbıyla 4 karşılaştırma cümlesi yaz.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla',
           items: [
@@ -313,26 +333,6 @@ export const a2m01: Module = {
               blanks: [{ answer: 'war' }, { answer: 'hatte' }],
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Çocukluğunu 3 cümleyle anlat: Als Kind war ich … / Wir hatten … / Ich musste/wollte …',
-          modelPhrases: [
-            'Als Kind war ich sehr neugierig. = Çocukken çok meraklıydım.',
-            'Wir hatten einen kleinen Hund. = Küçük bir köpeğimiz vardı.',
-            'Ich wollte Pilot werden. = Pilot olmak istiyordum.',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Avusturya’da konuşma dili',
-          bodyMd:
-            'Güney Almanca ve Avusturya’da konuşurken *sein* fiilinin de Perfekt’i sık duyulur: **Ich bin krank gewesen.** (= Ich war krank.) İkisi de doğru; yazıda ve sınavda **war** daha yaygındır.',
-        },
-        {
-          type: 'task',
-          instruction: 'Eskiden ve bugün: "Früher war/hatte/konnte ich …, heute …" kalıbıyla 4 karşılaştırma cümlesi yaz.',
         },
       ],
     },
@@ -431,6 +431,27 @@ export const a2m01: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Kısa özgeçmişini 4 cümlede anlat: doğum yılı/yeri, okul, eğitim/iş, şimdi (seit).',
+          modelPhrases: [
+            'Ich bin 1995 in Ankara geboren. = 1995’te Ankara’da doğdum.',
+            'Nach der Schule habe ich eine Ausbildung gemacht. = Okuldan sonra meslek eğitimi aldım.',
+            'Vor zwei Jahren bin ich nach Österreich gekommen. = İki yıl önce Avusturya’ya geldim.',
+            'Seit einem Jahr arbeite ich in Salzburg. = Bir yıldır Salzburg’da çalışıyorum.',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Lebenslauf (özgeçmiş)',
+          bodyMd:
+            'Almanca konuşulan ülkelerde özgeçmiş (**Lebenslauf**) genellikle tablo şeklindedir: en yeni deneyim en üstte, tarihler solda (ör. *09/2022 – heute*). İş görüşmesinde ise hayat hikâyeni **eskiden yeniye** doğru anlatırsın.',
+        },
+        {
+          type: 'task',
+          instruction: 'Kendi Lebenslauf’unu 6 satırda yaz: yıl + ne yaptın (Perfekt). Son satır: "Seit … arbeite/lerne/wohne ich …".',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla',
           items: [
@@ -476,27 +497,6 @@ export const a2m01: Module = {
               explanation: 'vor fünf Jahren gekommen + seitdem hier → beş yıldır orada.',
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Kısa özgeçmişini 4 cümlede anlat: doğum yılı/yeri, okul, eğitim/iş, şimdi (seit).',
-          modelPhrases: [
-            'Ich bin 1995 in Ankara geboren. = 1995’te Ankara’da doğdum.',
-            'Nach der Schule habe ich eine Ausbildung gemacht. = Okuldan sonra meslek eğitimi aldım.',
-            'Vor zwei Jahren bin ich nach Österreich gekommen. = İki yıl önce Avusturya’ya geldim.',
-            'Seit einem Jahr arbeite ich in Salzburg. = Bir yıldır Salzburg’da çalışıyorum.',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Lebenslauf (özgeçmiş)',
-          bodyMd:
-            'Almanca konuşulan ülkelerde özgeçmiş (**Lebenslauf**) genellikle tablo şeklindedir: en yeni deneyim en üstte, tarihler solda (ör. *09/2022 – heute*). İş görüşmesinde ise hayat hikâyeni **eskiden yeniye** doğru anlatırsın.',
-        },
-        {
-          type: 'task',
-          instruction: 'Kendi Lebenslauf’unu 6 satırda yaz: yıl + ne yaptın (Perfekt). Son satır: "Seit … arbeite/lerne/wohne ich …".',
         },
       ],
     },

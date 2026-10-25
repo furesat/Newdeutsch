@@ -43,12 +43,12 @@ describe('content: every spot and sort item is valid', () => {
     ['m01', 'a2-m01', ['spot', 'sort']],
     ['m02', 'a2-m02', ['spot', 'sort', 'speak']],
     ['m03', 'a2-m03', ['spot', 'sort', 'speak']],
-  ['m04', 'a2-m04', ['spot', 'sort', 'speak']],
-  ['m05', 'a2-m05', ['spot', 'sort', 'speak']],
-  ['m06', 'a2-m06', ['spot', 'sort', 'speak']],
-  ['m07', 'a2-m07', ['spot', 'sort', 'speak']],
-  ['m08', 'a2-m08', ['spot', 'sort', 'speak']],
-  ['m09', 'a2-m09', ['spot', 'sort', 'speak']],
+    ['m04', 'a2-m04', ['spot', 'sort', 'speak']],
+    ['m05', 'a2-m05', ['spot', 'sort', 'speak']],
+    ['m06', 'a2-m06', ['spot', 'sort', 'speak']],
+    ['m07', 'a2-m07', ['spot', 'sort', 'speak']],
+    ['m08', 'a2-m08', ['spot', 'sort', 'speak']],
+    ['m09', 'a2-m09', ['spot', 'sort', 'speak']],
   ];
   it.each(TOPICS)('topic %s / %s: each lesson has the new kinds', (a1, a2, need) => {
     for (const m of [COURSE.modules.find((x) => x.id === a1)!, COURSE_A2.modules.find((x) => x.id === a2)!]) {
@@ -63,6 +63,16 @@ describe('content: every spot and sort item is valid', () => {
       expect(it.text.trim().length, it.text).toBeGreaterThan(3);
       expect(it.tr.trim().length, it.text).toBeGreaterThan(3);
       expect(it.tr, it.text).not.toBe(it.text);
+      // Yazılı cevapta tire yazılmak zorunda kalınmasın.
+      expect(it.text, it.text).not.toMatch(/[–—]/);
+    }
+  });
+  // Yazma taslakları ders + adım indeksiyle saklanır (lessonId#step): pekiştirme blokları
+  // dersin sonuna eklenir ki önceki blokların indeksleri (ve kayıtlı taslaklar) kaymasın.
+  it('practice blocks come last in their lesson', () => {
+    for (const c of [COURSE, COURSE_A2, COURSE_B1]) for (const m of c.modules) for (const l of m.lessons) {
+      const i = l.blocks.findIndex((b) => b.type === 'exercise' && b.title?.startsWith('Pekiştirme'));
+      if (i >= 0) expect(i, l.id).toBe(l.blocks.length - 1);
     }
   });
 });

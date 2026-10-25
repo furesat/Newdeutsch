@@ -102,6 +102,30 @@ export const m07: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Kendi evini "Es gibt …" ve "Die Wohnung hat …" ile 4 cümlede anlat.',
+          modelPhrases: ['Es gibt zwei Zimmer. = İki oda var.', 'Die Wohnung hat eine Küche und ein Bad. = Dairede bir mutfak ve bir banyo var.', 'Es gibt auch einen Balkon. = Ayrıca bir balkon var.', 'Es gibt keinen Garten. = Bahçe yok.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Kaç odası var?', back: 'Wie viele Zimmer hat die Wohnung?' },
+            { front: 'bir balkon var', back: 'Es gibt einen Balkon' },
+            { front: 'bahçe yok', back: 'keinen Garten' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'WG & oda sayısı',
+          bodyMd:
+            'İlanlarda oda sayısı verilir (örn. "2-Zimmer-Wohnung"); mutfak ayrı sayılır. **WG (Wohngemeinschaft)** = ev arkadaşlığıyla paylaşımlı daire; öğrenciler için yaygın ve ekonomik.',
+        },
+        {
+          type: 'task',
+          instruction: 'Hayalindeki daireyi 5 cümleyle anlat (odalar + balkon/bahçe + büyük/küçük).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -144,30 +168,6 @@ export const m07: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Kendi evini "Es gibt …" ve "Die Wohnung hat …" ile 4 cümlede anlat.',
-          modelPhrases: ['Es gibt zwei Zimmer. = İki oda var.', 'Die Wohnung hat eine Küche und ein Bad. = Dairede bir mutfak ve bir banyo var.', 'Es gibt auch einen Balkon. = Ayrıca bir balkon var.', 'Es gibt keinen Garten. = Bahçe yok.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Kaç odası var?', back: 'Wie viele Zimmer hat die Wohnung?' },
-            { front: 'bir balkon var', back: 'Es gibt einen Balkon' },
-            { front: 'bahçe yok', back: 'keinen Garten' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'WG & oda sayısı',
-          bodyMd:
-            'İlanlarda oda sayısı verilir (örn. "2-Zimmer-Wohnung"); mutfak ayrı sayılır. **WG (Wohngemeinschaft)** = ev arkadaşlığıyla paylaşımlı daire; öğrenciler için yaygın ve ekonomik.',
-        },
-        {
-          type: 'task',
-          instruction: 'Hayalindeki daireyi 5 cümleyle anlat (odalar + balkon/bahçe + büyük/küçük).',
         },
       ],
     },
@@ -274,6 +274,30 @@ export const m07: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Odandaki 5 eşyayı say ve her birinin hangi odada olduğunu "ist im/in der …" ile söyle.',
+          modelPhrases: ['Der Tisch ist in der Küche. = Masa mutfakta.', 'Das Bett ist im Schlafzimmer. = Yatak yatak odasında.', 'Der Fernseher ist im Wohnzimmer. = Televizyon oturma odasında.', 'Der Schrank ist im Schlafzimmer. = Dolap yatak odasında.', 'Der Kühlschrank ist in der Küche. = Buzdolabı mutfakta.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Masa nerede?', back: 'Wo ist der Tisch?' },
+            { front: 'mutfakta', back: 'in der Küche' },
+            { front: 'oturma odasında', back: 'im Wohnzimmer' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'möbliert / unmöbliert',
+          bodyMd:
+            'Birçok kiralık daire **mobilyasız (unmöbliert)** verilir — bazen mutfak bile dahil olmaz. İlanlarda **"möbliert"** (mobilyalı) / **"teilmöbliert"** (kısmen mobilyalı) ifadelerine dikkat et.',
+        },
+        {
+          type: 'task',
+          instruction: 'Odanı betimleyen 5 cümle yaz (eşyalar + yerleri + büyük/küçük/aydınlık).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -318,30 +342,6 @@ export const m07: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Odandaki 5 eşyayı say ve her birinin hangi odada olduğunu "ist im/in der …" ile söyle.',
-          modelPhrases: ['Der Tisch ist in der Küche. = Masa mutfakta.', 'Das Bett ist im Schlafzimmer. = Yatak yatak odasında.', 'Der Fernseher ist im Wohnzimmer. = Televizyon oturma odasında.', 'Der Schrank ist im Schlafzimmer. = Dolap yatak odasında.', 'Der Kühlschrank ist in der Küche. = Buzdolabı mutfakta.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Masa nerede?', back: 'Wo ist der Tisch?' },
-            { front: 'mutfakta', back: 'in der Küche' },
-            { front: 'oturma odasında', back: 'im Wohnzimmer' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'möbliert / unmöbliert',
-          bodyMd:
-            'Birçok kiralık daire **mobilyasız (unmöbliert)** verilir — bazen mutfak bile dahil olmaz. İlanlarda **"möbliert"** (mobilyalı) / **"teilmöbliert"** (kısmen mobilyalı) ifadelerine dikkat et.',
-        },
-        {
-          type: 'task',
-          instruction: 'Odanı betimleyen 5 cümle yaz (eşyalar + yerleri + büyük/küçük/aydınlık).',
         },
       ],
     },
@@ -436,6 +436,30 @@ export const m07: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Bir ev sahibini aradığını canlandır: selam → kira sor → m² sor → mobilya sor.',
+          modelPhrases: ['Ich rufe wegen der Wohnung an. = Daire için arıyorum.', 'Wie hoch ist die Miete? = Kira ne kadar?', 'Ist die Wohnung möbliert? = Daire eşyalı mı?'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Kira ne kadar?', back: 'Wie hoch ist die Miete?' },
+            { front: 'depozito', back: 'die Kaution' },
+            { front: 'aylık', back: 'pro Monat' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Meldezettel & yurt',
+          bodyMd:
+            'Yeni adrese taşınınca **3 iş günü içinde** belediyeye kayıt = **Meldezettel/Anmeldung** (yasal zorunluluk). Öğrenciler için **Studierendenheim** (yurt) ve **WG** ekonomik seçeneklerdir.',
+        },
+        {
+          type: 'task',
+          instruction: 'Kendi hayalî kiralık ilanını Almanca yaz (m², kira, kat, mobilya durumu, konum).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -479,30 +503,6 @@ export const m07: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Bir ev sahibini aradığını canlandır: selam → kira sor → m² sor → mobilya sor.',
-          modelPhrases: ['Ich rufe wegen der Wohnung an. = Daire için arıyorum.', 'Wie hoch ist die Miete? = Kira ne kadar?', 'Ist die Wohnung möbliert? = Daire eşyalı mı?'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Kira ne kadar?', back: 'Wie hoch ist die Miete?' },
-            { front: 'depozito', back: 'die Kaution' },
-            { front: 'aylık', back: 'pro Monat' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Meldezettel & yurt',
-          bodyMd:
-            'Yeni adrese taşınınca **3 iş günü içinde** belediyeye kayıt = **Meldezettel/Anmeldung** (yasal zorunluluk). Öğrenciler için **Studierendenheim** (yurt) ve **WG** ekonomik seçeneklerdir.',
-        },
-        {
-          type: 'task',
-          instruction: 'Kendi hayalî kiralık ilanını Almanca yaz (m², kira, kat, mobilya durumu, konum).',
         },
       ],
     },

@@ -122,6 +122,30 @@ export const m05: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Bir kahvaltı tabağı düşün; "Ich esse/trinke …" diye 5 şey söyle (doğru artikellerle).',
+          modelPhrases: ['Ich esse ein Ei und Brot. = Bir yumurta ve ekmek yerim.', 'Ich trinke einen Kaffee. = Bir kahve içerim.', 'Ich esse kein Fleisch. = Et yemem.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Bir kahve istiyorum', back: 'Ich möchte einen Kaffee.' },
+            { front: 'Bir su alayım', back: 'Ich nehme ein Wasser.' },
+            { front: 'Et yemiyorum', back: 'Ich esse kein Fleisch.' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Avusturya yiyecek adları',
+          bodyMd:
+            '**Erdäpfel** (patates), **Paradeiser** (domates), **Marille** (kayısı), **Topfen** (lor), **Semmel** (sandviç ekmeği), **Palatschinke** (krep). Markette/menüde bunları görürsün.',
+        },
+        {
+          type: 'task',
+          instruction: '"Mein Frühstück" — kahvaltıda yiyip içtiklerini 4 cümleyle yaz (doğru Akkusativ).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -165,30 +189,6 @@ export const m05: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Bir kahvaltı tabağı düşün; "Ich esse/trinke …" diye 5 şey söyle (doğru artikellerle).',
-          modelPhrases: ['Ich esse ein Ei und Brot. = Bir yumurta ve ekmek yerim.', 'Ich trinke einen Kaffee. = Bir kahve içerim.', 'Ich esse kein Fleisch. = Et yemem.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Bir kahve istiyorum', back: 'Ich möchte einen Kaffee.' },
-            { front: 'Bir su alayım', back: 'Ich nehme ein Wasser.' },
-            { front: 'Et yemiyorum', back: 'Ich esse kein Fleisch.' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Avusturya yiyecek adları',
-          bodyMd:
-            '**Erdäpfel** (patates), **Paradeiser** (domates), **Marille** (kayısı), **Topfen** (lor), **Semmel** (sandviç ekmeği), **Palatschinke** (krep). Markette/menüde bunları görürsün.',
-        },
-        {
-          type: 'task',
-          instruction: '"Mein Frühstück" — kahvaltıda yiyip içtiklerini 4 cümleyle yaz (doğru Akkusativ).',
         },
       ],
     },
@@ -294,6 +294,30 @@ export const m05: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Garson + müşteri rolünü tek başına oynayarak 6 satırlık bir sipariş diyaloğu söyle.',
+          modelPhrases: ['Was möchten Sie bestellen? = Ne sipariş etmek istersiniz?', 'Ich möchte eine Suppe, bitte. = Bir çorba istiyorum, lütfen.', 'Die Rechnung, bitte! Stimmt so. = Hesap, lütfen! Üstü kalsın.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Hesap, lütfen', back: 'Die Rechnung, bitte' },
+            { front: 'Üstü kalsın', back: 'Stimmt so' },
+            { front: 'Başka bir şey?', back: 'Sonst noch etwas?' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Viyana kahve kültürü',
+          bodyMd:
+            '**Melange** (sütlü), **Verlängerter** (uzun), **Brauner** (az sütlü), **Einspänner** (kremalı). Bahşiş âdettir; toplamı yukarı yuvarlar, garsona **doğrudan** ödeyip "Stimmt so" dersin.',
+        },
+        {
+          type: 'task',
+          instruction: 'Bir Viyana kafesinde geçen 8 satırlık bir sipariş diyaloğu yaz (Melange + Kuchen + hesap + "Stimmt so").',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -336,30 +360,6 @@ export const m05: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Garson + müşteri rolünü tek başına oynayarak 6 satırlık bir sipariş diyaloğu söyle.',
-          modelPhrases: ['Was möchten Sie bestellen? = Ne sipariş etmek istersiniz?', 'Ich möchte eine Suppe, bitte. = Bir çorba istiyorum, lütfen.', 'Die Rechnung, bitte! Stimmt so. = Hesap, lütfen! Üstü kalsın.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Hesap, lütfen', back: 'Die Rechnung, bitte' },
-            { front: 'Üstü kalsın', back: 'Stimmt so' },
-            { front: 'Başka bir şey?', back: 'Sonst noch etwas?' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Viyana kahve kültürü',
-          bodyMd:
-            '**Melange** (sütlü), **Verlängerter** (uzun), **Brauner** (az sütlü), **Einspänner** (kremalı). Bahşiş âdettir; toplamı yukarı yuvarlar, garsona **doğrudan** ödeyip "Stimmt so" dersin.',
-        },
-        {
-          type: 'task',
-          instruction: 'Bir Viyana kafesinde geçen 8 satırlık bir sipariş diyaloğu yaz (Melange + Kuchen + hesap + "Stimmt so").',
         },
       ],
     },
@@ -439,6 +439,30 @@ export const m05: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Sevdiğin/sevmediğin 3 yiyeceği "Ich esse gern/nicht gern …" ile söyle.',
+          modelPhrases: ['Ich esse gern Fisch. = Balık yemeyi severim.', 'Ich esse nicht gern scharf. = Acı yemeyi sevmem.', 'Schokolade schmeckt mir sehr. = Çikolatayı çok severim.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Acıktım', back: 'Ich habe Hunger' },
+            { front: 'Çok lezzetli', back: 'sehr lecker' },
+            { front: 'Beğendin mi?', back: 'Schmeckt es dir?' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Mahlzeit & tatlılar',
+          bodyMd:
+            'Sofrada **"Mahlzeit!"** veya **"Guten Appetit!"** (afiyet olsun) denir. Avusturya tatlıları: **Sachertorte, Apfelstrudel, Kaiserschmarrn** — menüde görürsün.',
+        },
+        {
+          type: 'task',
+          instruction: 'Sevdiğin bir yemeği anlatan 3 cümle yaz (ad + neden seversin + "schmeckt gut").',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -471,7 +495,7 @@ export const m05: Module = {
             },
             {
               kind: 'speak',
-              text: 'Schmeckt es dir? – Ja, sehr lecker!',
+              text: 'Schmeckt es dir? Ja, sehr lecker!',
               tr: 'Beğendin mi? – Evet, çok lezzetli!',
             },
             {
@@ -481,30 +505,6 @@ export const m05: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Sevdiğin/sevmediğin 3 yiyeceği "Ich esse gern/nicht gern …" ile söyle.',
-          modelPhrases: ['Ich esse gern Fisch. = Balık yemeyi severim.', 'Ich esse nicht gern scharf. = Acı yemeyi sevmem.', 'Schokolade schmeckt mir sehr. = Çikolatayı çok severim.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Acıktım', back: 'Ich habe Hunger' },
-            { front: 'Çok lezzetli', back: 'sehr lecker' },
-            { front: 'Beğendin mi?', back: 'Schmeckt es dir?' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Mahlzeit & tatlılar',
-          bodyMd:
-            'Sofrada **"Mahlzeit!"** veya **"Guten Appetit!"** (afiyet olsun) denir. Avusturya tatlıları: **Sachertorte, Apfelstrudel, Kaiserschmarrn** — menüde görürsün.',
-        },
-        {
-          type: 'task',
-          instruction: 'Sevdiğin bir yemeği anlatan 3 cümle yaz (ad + neden seversin + "schmeckt gut").',
         },
       ],
     },

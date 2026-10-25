@@ -104,6 +104,19 @@ export const a2m04: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Bugün giydiklerini 3 cümleyle anlat (Ich trage den/die/das … + sıfat).',
+          modelPhrases: [
+            'Ich trage den blauen Pullover. = Mavi kazağı giyiyorum.',
+            'Die schwarze Hose ist sehr bequem. = Siyah pantolon çok rahat.',
+            'Heute trage ich die neuen Schuhe. = Bugün yeni ayakkabıları giyiyorum.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Dolabından 5 parçayı yaz: "der/die/das + renk/sıfat + isim" (ör. der warme Mantel).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -147,19 +160,6 @@ export const a2m04: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Bugün giydiklerini 3 cümleyle anlat (Ich trage den/die/das … + sıfat).',
-          modelPhrases: [
-            'Ich trage den blauen Pullover. = Mavi kazağı giyiyorum.',
-            'Die schwarze Hose ist sehr bequem. = Siyah pantolon çok rahat.',
-            'Heute trage ich die neuen Schuhe. = Bugün yeni ayakkabıları giyiyorum.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Dolabından 5 parçayı yaz: "der/die/das + renk/sıfat + isim" (ör. der warme Mantel).',
         },
       ],
     },
@@ -254,6 +254,26 @@ export const a2m04: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Mağazada ne aradığını, nasıl olması gerektiğini ve nasıl ödeyeceğini söyle.',
+          modelPhrases: [
+            'Ich suche einen warmen Mantel. = Sıcak bir palto arıyorum.',
+            'Er soll nicht zu teuer sein. = Çok pahalı olmamalı.',
+            'Kann ich mit Karte bezahlen? = Kartla ödeyebilir miyim?',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Dükkân saatleri ve nakit',
+          bodyMd:
+            'Avusturya ve Almanya’da mağazalar **pazar günü genellikle kapalıdır**; istasyon ve havalimanı dükkânları istisnadır. Avusturya’da cumartesi kapanış saatleri de hafta içinden erkendir. Nakit (**bar**) hâlâ çok yaygındır; küçük kafelerde kart kabul edilip edilmediğini sormak iyi olur: *Kann ich mit Karte zahlen?*',
+        },
+        {
+          type: 'task',
+          instruction: 'Bir indirim ilanı yaz (3 ürün + sıfat + fiyat + açılış saatleri). Sıfat eklerine dikkat et.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -297,26 +317,6 @@ export const a2m04: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Mağazada ne aradığını, nasıl olması gerektiğini ve nasıl ödeyeceğini söyle.',
-          modelPhrases: [
-            'Ich suche einen warmen Mantel. = Sıcak bir palto arıyorum.',
-            'Er soll nicht zu teuer sein. = Çok pahalı olmamalı.',
-            'Kann ich mit Karte bezahlen? = Kartla ödeyebilir miyim?',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Dükkân saatleri ve nakit',
-          bodyMd:
-            'Avusturya ve Almanya’da mağazalar **pazar günü genellikle kapalıdır**; istasyon ve havalimanı dükkânları istisnadır. Avusturya’da cumartesi kapanış saatleri de hafta içinden erkendir. Nakit (**bar**) hâlâ çok yaygındır; küçük kafelerde kart kabul edilip edilmediğini sormak iyi olur: *Kann ich mit Karte zahlen?*',
-        },
-        {
-          type: 'task',
-          instruction: 'Bir indirim ilanı yaz (3 ürün + sıfat + fiyat + açılış saatleri). Sıfat eklerine dikkat et.',
         },
       ],
     },
@@ -413,6 +413,26 @@ export const a2m04: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Mağazada bir ürünü iade et: sorun + ne zaman aldın + ne istiyorsun.',
+          modelPhrases: [
+            'Das Handy funktioniert nicht. = Telefon çalışmıyor.',
+            'Ich habe es letzte Woche gekauft. = Onu geçen hafta aldım.',
+            'Kann ich es umtauschen? = Değiştirebilir miyim?',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'İade ve cayma hakkı',
+          bodyMd:
+            'Kusurlu (bozuk) ürün için satıcıya karşı yasal hakların vardır; **Kassenbon**’u sakla. Mağazadan alınıp **kusursuz** olan bir ürünü geri almak ise çoğu zaman mağazanın kendi kuralına bağlıdır. İnternet alışverişinde AB’de genellikle **14 gün cayma hakkı** vardır (Avusturya: *Rücktrittsrecht*, Almanya: *Widerrufsrecht*); ayrıntıları satıcının koşullarından kontrol et.',
+        },
+        {
+          type: 'task',
+          instruction: 'Bir online mağazaya kısa şikâyet e-postası yaz: hitap, ne sipariş ettin, sorun ne, ne istiyorsun, kapanış.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -457,26 +477,6 @@ export const a2m04: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Mağazada bir ürünü iade et: sorun + ne zaman aldın + ne istiyorsun.',
-          modelPhrases: [
-            'Das Handy funktioniert nicht. = Telefon çalışmıyor.',
-            'Ich habe es letzte Woche gekauft. = Onu geçen hafta aldım.',
-            'Kann ich es umtauschen? = Değiştirebilir miyim?',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'İade ve cayma hakkı',
-          bodyMd:
-            'Kusurlu (bozuk) ürün için satıcıya karşı yasal hakların vardır; **Kassenbon**’u sakla. Mağazadan alınıp **kusursuz** olan bir ürünü geri almak ise çoğu zaman mağazanın kendi kuralına bağlıdır. İnternet alışverişinde AB’de genellikle **14 gün cayma hakkı** vardır (Avusturya: *Rücktrittsrecht*, Almanya: *Widerrufsrecht*); ayrıntıları satıcının koşullarından kontrol et.',
-        },
-        {
-          type: 'task',
-          instruction: 'Bir online mağazaya kısa şikâyet e-postası yaz: hitap, ne sipariş ettin, sorun ne, ne istiyorsun, kapanış.',
         },
       ],
     },

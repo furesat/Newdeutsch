@@ -105,6 +105,19 @@ export const a2m05: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Kendini nasıl hissettiğini ve neren ağrıdığını 3 cümleyle söyle.',
+          modelPhrases: [
+            'Ich fühle mich heute müde. = Bugün kendimi yorgun hissediyorum.',
+            'Mir tut der Kopf weh. = Başım ağrıyor.',
+            'Ich glaube, ich habe mich erkältet. = Sanırım üşüttüm.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Geçen sefer hasta olduğunda ne oldu? 4 cümle yaz: Ich habe mich … / Mir hat … wehgetan / Ich musste …',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -148,19 +161,6 @@ export const a2m05: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Kendini nasıl hissettiğini ve neren ağrıdığını 3 cümleyle söyle.',
-          modelPhrases: [
-            'Ich fühle mich heute müde. = Bugün kendimi yorgun hissediyorum.',
-            'Mir tut der Kopf weh. = Başım ağrıyor.',
-            'Ich glaube, ich habe mich erkältet. = Sanırım üşüttüm.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Geçen sefer hasta olduğunda ne oldu? 4 cümle yaz: Ich habe mich … / Mir hat … wehgetan / Ich musste …',
         },
       ],
     },
@@ -256,6 +256,26 @@ export const a2m05: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Telefonda doktordan randevu al: sorunun ne, ne zamandan beri, ne zaman gelebilirsin.',
+          modelPhrases: [
+            'Ich möchte bitte einen Termin. = Bir randevu almak istiyorum lütfen.',
+            'Ich habe seit zwei Tagen Fieber. = İki gündür ateşim var.',
+            'Geht es morgen Vormittag? = Yarın öğleden önce olur mu?',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'e-card, 1450 ve acil numaralar',
+          bodyMd:
+            'Avusturya’da sigorta kartının adı **e-card**’dır; Almanya’da **Gesundheitskarte**. Avusturya’da gece veya hafta sonu "doktora gitmeli miyim?" diye emin değilsen sağlık danışma hattı **1450**’yi arayabilirsin. Hayati acil durumda Avrupa genelinde **112**; Avusturya’da ambulans ayrıca **144**. Bu bilgiler dil öğrenimi içindir; sağlık kararları için doktora danış.',
+        },
+        {
+          type: 'task',
+          instruction: 'Doktorun sana söylediği 3 öneriyi bir arkadaşına aktar: "Die Ärztin sagt, ich soll …".',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -268,7 +288,7 @@ export const a2m05: Module = {
             {
               kind: 'spot',
               sentence: 'Der Arzt sagt, ich sollen viel trinken.',
-              wrongIndex: 5,
+              wrongIndex: 4,
               fix: 'soll',
               explanation: 'ich soll (er soll).',
             },
@@ -298,26 +318,6 @@ export const a2m05: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Telefonda doktordan randevu al: sorunun ne, ne zamandan beri, ne zaman gelebilirsin.',
-          modelPhrases: [
-            'Ich möchte bitte einen Termin. = Bir randevu almak istiyorum lütfen.',
-            'Ich habe seit zwei Tagen Fieber. = İki gündür ateşim var.',
-            'Geht es morgen Vormittag? = Yarın öğleden önce olur mu?',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'e-card, 1450 ve acil numaralar',
-          bodyMd:
-            'Avusturya’da sigorta kartının adı **e-card**’dır; Almanya’da **Gesundheitskarte**. Avusturya’da gece veya hafta sonu "doktora gitmeli miyim?" diye emin değilsen sağlık danışma hattı **1450**’yi arayabilirsin. Hayati acil durumda Avrupa genelinde **112**; Avusturya’da ambulans ayrıca **144**. Bu bilgiler dil öğrenimi içindir; sağlık kararları için doktora danış.',
-        },
-        {
-          type: 'task',
-          instruction: 'Doktorun sana söylediği 3 öneriyi bir arkadaşına aktar: "Die Ärztin sagt, ich soll …".',
         },
       ],
     },
@@ -414,6 +414,19 @@ export const a2m05: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Bir arkadaşın stresli ve yorgun. Ona 3 farklı kalıpla tavsiye ver.',
+          modelPhrases: [
+            'Du solltest früher ins Bett gehen. = Daha erken yatmalısın.',
+            'Wie wäre es mit Yoga? = Yogaya ne dersin?',
+            'Am besten machst du jeden Tag einen Spaziergang. = En iyisi her gün yürüyüşe çık.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Kendi haftalık spor/sağlık planını yaz (4 cümle) ve kendine bir tavsiye ekle: "Ich sollte …".',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -457,19 +470,6 @@ export const a2m05: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Bir arkadaşın stresli ve yorgun. Ona 3 farklı kalıpla tavsiye ver.',
-          modelPhrases: [
-            'Du solltest früher ins Bett gehen. = Daha erken yatmalısın.',
-            'Wie wäre es mit Yoga? = Yogaya ne dersin?',
-            'Am besten machst du jeden Tag einen Spaziergang. = En iyisi her gün yürüyüşe çık.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Kendi haftalık spor/sağlık planını yaz (4 cümle) ve kendine bir tavsiye ekle: "Ich sollte …".',
         },
       ],
     },

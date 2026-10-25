@@ -111,6 +111,30 @@ export const m08: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Mahallendeki 5 yeri "In der Nähe gibt es …" ile say.',
+          modelPhrases: ['In der Nähe gibt es einen Supermarkt. = Yakında bir süpermarket var.', 'Es gibt auch eine Apotheke. = Ayrıca bir eczane var.', 'Der Park ist in der Nähe. = Park yakında.', 'Es gibt auch eine Bank. = Ayrıca bir banka var.', 'Das Kino ist in der Nähe. = Sinema yakında.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Eczane nerede?', back: 'Wo ist die Apotheke?' },
+            { front: 'yakında', back: 'in der Nähe' },
+            { front: 'Burada … var mı?', back: 'Gibt es hier …?' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Apotheke & Trafik',
+          bodyMd:
+            'Eczane = **Apotheke** (yeşil "A" tabelası). Nöbetçi eczane = **Bereitschaftsapotheke**. Postane = **Post**; bazı işlemler **Trafik/Tabak-Trafik** denen küçük bayilerde de yapılır (bilet, pul).',
+        },
+        {
+          type: 'task',
+          instruction: 'Yaşadığın yeri "zentral mi" anlat: 4 cümlede yakındaki yerleri say.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -154,30 +178,6 @@ export const m08: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Mahallendeki 5 yeri "In der Nähe gibt es …" ile say.',
-          modelPhrases: ['In der Nähe gibt es einen Supermarkt. = Yakında bir süpermarket var.', 'Es gibt auch eine Apotheke. = Ayrıca bir eczane var.', 'Der Park ist in der Nähe. = Park yakında.', 'Es gibt auch eine Bank. = Ayrıca bir banka var.', 'Das Kino ist in der Nähe. = Sinema yakında.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Eczane nerede?', back: 'Wo ist die Apotheke?' },
-            { front: 'yakında', back: 'in der Nähe' },
-            { front: 'Burada … var mı?', back: 'Gibt es hier …?' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Apotheke & Trafik',
-          bodyMd:
-            'Eczane = **Apotheke** (yeşil "A" tabelası). Nöbetçi eczane = **Bereitschaftsapotheke**. Postane = **Post**; bazı işlemler **Trafik/Tabak-Trafik** denen küçük bayilerde de yapılır (bilet, pul).',
-        },
-        {
-          type: 'task',
-          instruction: 'Yaşadığın yeri "zentral mi" anlat: 4 cümlede yakındaki yerleri say.',
         },
       ],
     },
@@ -283,6 +283,30 @@ export const m08: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Günlük ulaşımını anlat: "Ich fahre mit …" + süre ("Die Fahrt dauert …").',
+          modelPhrases: ['Ich fahre mit der U-Bahn. = Metroyla giderim.', 'Die Fahrt dauert zwanzig Minuten. = Yolculuk yirmi dakika sürer.', 'Am Wochenende gehe ich zu Fuß. = Hafta sonu yürüyerek giderim.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Metroyla gidiyorum', back: 'Ich fahre mit der U-Bahn' },
+            { front: 'yürüyerek', back: 'zu Fuß' },
+            { front: 'aktarma yapmak', back: 'umsteigen' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Wiener Linien & ÖBB',
+          bodyMd:
+            'Viyana toplu taşıması = **Wiener Linien** (U-Bahn, Straßenbahn/"Bim", Bus). Ülke geneli tren = **ÖBB**. Kartlar: **Jahreskarte/365-Euro-Ticket** (Viyana), **Klimaticket** (tüm ülke). Biletsiz binmek = **Schwarzfahren** (ağır cezası var!).',
+        },
+        {
+          type: 'task',
+          instruction: 'Evden üniversiteye/işe gidişini 4 cümleyle anlat (araç + aktarma + süre).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -326,30 +350,6 @@ export const m08: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Günlük ulaşımını anlat: "Ich fahre mit …" + süre ("Die Fahrt dauert …").',
-          modelPhrases: ['Ich fahre mit der U-Bahn. = Metroyla giderim.', 'Die Fahrt dauert zwanzig Minuten. = Yolculuk yirmi dakika sürer.', 'Am Wochenende gehe ich zu Fuß. = Hafta sonu yürüyerek giderim.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Metroyla gidiyorum', back: 'Ich fahre mit der U-Bahn' },
-            { front: 'yürüyerek', back: 'zu Fuß' },
-            { front: 'aktarma yapmak', back: 'umsteigen' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Wiener Linien & ÖBB',
-          bodyMd:
-            'Viyana toplu taşıması = **Wiener Linien** (U-Bahn, Straßenbahn/"Bim", Bus). Ülke geneli tren = **ÖBB**. Kartlar: **Jahreskarte/365-Euro-Ticket** (Viyana), **Klimaticket** (tüm ülke). Biletsiz binmek = **Schwarzfahren** (ağır cezası var!).',
-        },
-        {
-          type: 'task',
-          instruction: 'Evden üniversiteye/işe gidişini 4 cümleyle anlat (araç + aktarma + süre).',
         },
       ],
     },
@@ -446,6 +446,30 @@ export const m08: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Evinden en yakın markete giden yolu emir kipiyle tarif et (geradeaus, links/rechts, abbiegen).',
+          modelPhrases: ['Gehen Sie geradeaus. = Düz gidin.', 'Biegen Sie an der Ampel rechts ab. = Trafik ışığından sağa dönün.', 'Der Supermarkt ist an der Ecke. = Süpermarket köşede.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Düz gidin', back: 'Gehen Sie geradeaus' },
+            { front: 'Sağa dönün', back: 'Biegen Sie rechts ab' },
+            { front: 'Gara nasıl giderim?', back: 'Wie komme ich zum Bahnhof?' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Yol sorma nezaketi',
+          bodyMd:
+            'Adres sorarken Avusturyalılar kibarca **"Grüß Gott, ich suche …"** diye başlar. "Entschuldigung, wo ist …?" kalıbı her yerde işe yarar.',
+        },
+        {
+          type: 'task',
+          instruction: 'Birine evine nasıl geleceğini anlatan 4 adımlık bir yön tarifi yaz (emir kipiyle).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -488,30 +512,6 @@ export const m08: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Evinden en yakın markete giden yolu emir kipiyle tarif et (geradeaus, links/rechts, abbiegen).',
-          modelPhrases: ['Gehen Sie geradeaus. = Düz gidin.', 'Biegen Sie an der Ampel rechts ab. = Trafik ışığından sağa dönün.', 'Der Supermarkt ist an der Ecke. = Süpermarket köşede.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Düz gidin', back: 'Gehen Sie geradeaus' },
-            { front: 'Sağa dönün', back: 'Biegen Sie rechts ab' },
-            { front: 'Gara nasıl giderim?', back: 'Wie komme ich zum Bahnhof?' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Yol sorma nezaketi',
-          bodyMd:
-            'Adres sorarken Avusturyalılar kibarca **"Grüß Gott, ich suche …"** diye başlar. "Entschuldigung, wo ist …?" kalıbı her yerde işe yarar.',
-        },
-        {
-          type: 'task',
-          instruction: 'Birine evine nasıl geleceğini anlatan 4 adımlık bir yön tarifi yaz (emir kipiyle).',
         },
       ],
     },
