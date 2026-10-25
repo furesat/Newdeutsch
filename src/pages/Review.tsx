@@ -20,6 +20,7 @@ import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_FOCUS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
 import { vocabImage } from '@/content/vocabImages';
+import { contentLangOf } from '@/content/course';
 import { MistakesBanner } from '@/features/mistakes/useMistakes';
 import { recordObjective } from '@/features/exercise/evidenceSource';
 import { levelOfModuleId } from '@/lib/vocabulary';
@@ -180,7 +181,7 @@ export default function Review() {
             transition={{ duration: 0.45 }}
           >
             <div className="review-face absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-surface p-6 text-center shadow-soft [backface-visibility:hidden]">
-              <span className="text-xs font-semibold uppercase tracking-wide text-muted">{t('review.front')}</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted">{t(contentLangOf(card.moduleId) === 'en' ? 'review.frontEn' : 'review.front')}</span>
               {vocabImage(card.back) && (
                 <img
                   src={vocabImage(card.back)}

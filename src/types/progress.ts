@@ -19,6 +19,8 @@ export interface SavedWord {
   wordType?: string; // isim | fiil | sıfat | zarf | bağlaç | …
   example?: { de: string; tr: string }; // örnek cümle
   status?: 'complete' | 'incomplete'; // invalid legacy entries are hidden from normal practice
+  /** 'en': anlam İngilizce (İngilizce anlatımlı kurstan kaydedildi); yoksa Türkçe. */
+  meaningLang?: 'en';
 }
 
 export interface SrsCard {

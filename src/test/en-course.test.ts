@@ -20,6 +20,10 @@ describe('English-medium course', () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^en-m\d\d/);
   });
+  it('has no "translate into Turkish" items (the UI label would say Turkish)', () => {
+    const json = JSON.stringify(COURSE_EN_A1);
+    expect(json).not.toContain('"direction":"de-tr"');
+  });
   it('stays out of the Turkish dictionary', () => {
     expect(getDictionary().some((e) => e.tr === 'Nice to meet you!')).toBe(false);
   });

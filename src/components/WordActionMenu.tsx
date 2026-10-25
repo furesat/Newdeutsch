@@ -17,6 +17,7 @@ export interface WordActionMenuState {
   example?: { de: string; tr: string };
   wordType?: string;
   level?: string;
+  meaningLang?: 'en';
   isFavorite: boolean;
   position?: { x: number; y: number };
 }

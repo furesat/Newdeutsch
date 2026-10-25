@@ -29,6 +29,7 @@ import { cardFromVocabItem } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { TappableText } from '@/components/ui/TappableText';
+import { contentLangOf } from '@/content/course';
 import type { CourseLang } from '@/types/progress';
 import { safeVocabularyId } from '@/lib/vocabulary';
 import { vocabImage } from '@/content/vocabImages';
@@ -86,6 +87,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
       source: `A1 · ${moduleId}`,
       level: 'A1',
       example: item.example,
+      meaningLang: contentLangOf(moduleId) === 'en' ? 'en' : undefined,
     });
     void upsertCards([cardFromVocabItem(item, moduleId)]);
   }
@@ -113,13 +115,13 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
               onContextMenu={(e) => {
                 e.preventDefault();
                 cancelLongPress();
-                setMenuWord({ de: it.de, tr: it.tr, pron: it.pron, article: it.article, source: `A1 · ${moduleId}`, example: it.example, level: 'A1', isFavorite: fav });
+                setMenuWord({ de: it.de, tr: it.tr, pron: it.pron, article: it.article, source: `A1 · ${moduleId}`, example: it.example, level: 'A1', meaningLang: contentLangOf(moduleId) === 'en' ? 'en' : undefined, isFavorite: fav });
               }}
               onPointerDown={(e) => {
                 if (e.pointerType === 'mouse' && e.button !== 0) return;
                 cancelLongPress();
                 longPressTimer.current = window.setTimeout(
-                  () => setMenuWord({ de: it.de, tr: it.tr, pron: it.pron, article: it.article, source: `A1 · ${moduleId}`, example: it.example, level: 'A1', isFavorite: fav }),
+                  () => setMenuWord({ de: it.de, tr: it.tr, pron: it.pron, article: it.article, source: `A1 · ${moduleId}`, example: it.example, level: 'A1', meaningLang: contentLangOf(moduleId) === 'en' ? 'en' : undefined, isFavorite: fav }),
                   450,
                 );
               }}

@@ -239,7 +239,7 @@ export default function Vocabulary() {
                   )}
                 >
                   <Card className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center [backface-visibility:hidden]">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('voc.trMeaning')}</span>
+                    <span className="text-xs font-semibold uppercase tracking-wide text-muted">{tt(current.meaningLang === 'en' ? 'voc.enMeaning' : 'voc.trMeaning')}</span>
                     <span className="text-3xl font-extrabold">{current.tr ?? '—'}</span>
                     <span className="mt-2 flex items-center gap-1 text-xs text-muted">
                       <RotateCcw size={13} /> {tt('voc.tapDe')}

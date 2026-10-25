@@ -3,7 +3,7 @@
 import type { SpeakerGender } from '@/lib/azureSpeech';
 
 const FEMALE = new Set([
-  'Gülben', 'Aylin', 'Lena', 'Frau Yılmaz', 'Resi', 'Walburga', 'Wiebke', 'Vroni', 'Traudl', 'Theres', 'Roswitha', 'Rosl',
+  'Gülben', 'Aylin', 'Lena', 'Emma', 'Frau Yılmaz', 'Resi', 'Walburga', 'Wiebke', 'Vroni', 'Traudl', 'Theres', 'Roswitha', 'Rosl',
   'Ottilie', 'Mirzl', 'Mirl', 'Liesl', 'Kunigunde', 'Kathi', 'Irmgard', 'Hedwig', 'Hedi', 'Hannelore', 'Gundula',
   'Gretl', 'Frieda', 'Fini', 'Burgi',
   // Goethe B1 dinleme metinleri
@@ -15,7 +15,7 @@ const MALE = new Set([
   'Sixtus', 'Seppi', 'Rupert', 'Quirin', 'Ottokar', 'Maxl', 'Lorenz', 'Loisl', 'Leopold', 'Korbinian', 'Kilian',
   'Engelbert', 'Balthasar', 'Alois', 'Ferdl', 'Anselm',
   // Goethe B1 dinleme metinleri
-  'Lukas', 'Oliver', 'Murat', 'Daniel', 'Malik', 'Felix', 'Robin', 'Cem', 'Martin', 'Vater', 'Opa', 'Enkel',
+  'Lukas', 'Tom', 'Oliver', 'Murat', 'Daniel', 'Malik', 'Felix', 'Robin', 'Cem', 'Martin', 'Vater', 'Opa', 'Enkel',
 ]);
 // Konuşmacı olmayan ama kendini tanıtan adlar (A1 örnekleri, Goethe sınavı dinleme metinleri).
 // Deniz, Alex gibi iki cinsiyette de kullanılan adlar bilerek yok — meslek ipucu karar verir.
