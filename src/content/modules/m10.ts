@@ -311,7 +311,7 @@ export const m10: Module = {
               kind: 'sort',
               promptMd: 'studieren mi, lernen mi?',
               buckets: ['studieren', 'lernen'],
-              items: [{ text: 'Ich ___ Informatik an der Uni.', bucket: 0 }, { text: 'Sie ___ Medizin in Wien.', bucket: 0 }, { text: 'Er möchte Jura ___.', bucket: 0 }, { text: 'Ich ___ Deutsch.', bucket: 1 }, { text: 'Wir ___ für die Prüfung.', bucket: 1 }, { text: 'Die Kinder ___ in der Schule lesen.', bucket: 1 }],
+              items: [{ text: 'Ich ___ Informatik an der Uni.', bucket: 0 }, { text: 'Sie ___ Medizin in Wien.', bucket: 0 }, { text: 'Er möchte Jura ___.', bucket: 0 }, { text: 'Ich ___ jeden Tag 20 neue Wörter.', bucket: 1 }, { text: 'Wir ___ für die Prüfung.', bucket: 1 }, { text: 'Die Kinder ___ in der Schule lesen.', bucket: 1 }],
               explanation: 'studieren = üniversitede bölüm okumak; lernen = öğrenmek, ders çalışmak.',
             },
             {
