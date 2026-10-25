@@ -101,6 +101,51 @@ export const a2m07: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Şimdiki zaman mı, geçmiş mi?',
+              buckets: ['Präsens', 'Präteritum'],
+              items: [{ text: 'ich kann', bucket: 0 }, { text: 'ich muss', bucket: 0 }, { text: 'ich darf', bucket: 0 }, { text: 'ich will', bucket: 0 }, { text: 'ich konnte', bucket: 1 }, { text: 'ich musste', bucket: 1 }, { text: 'ich durfte', bucket: 1 }, { text: 'ich wollte', bucket: 1 }],
+              explanation: 'Präteritum: umlaut düşer, -te eklenir (können → konnte).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Früher könnte ich nicht schwimmen.',
+              wrongIndex: 1,
+              fix: 'konnte',
+              explanation: 'Geçmiş: konnte (könnte = -abilirdim, kibar/varsayım).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Als Kind musst ich früh aufstehen.',
+              wrongIndex: 2,
+              fix: 'musste',
+              explanation: 'Geçmiş: ich musste.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wir dürften in der Schule keine Handys benutzen.',
+              wrongIndex: 1,
+              fix: 'durften',
+              explanation: 'Geçmiş: wir durften (umlaut yok).',
+            },
+            {
+              kind: 'speak',
+              text: 'In der Schule musste ich jeden Tag Hausaufgaben machen.',
+              tr: 'Okulda her gün ödev yapmak zorundaydım.',
+            },
+            {
+              kind: 'speak',
+              text: 'Als Kind konnte ich gut rechnen.',
+              tr: 'Çocukken iyi hesap yapabiliyordum.',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Okul yıllarını anlat: en sevdiğin ders, yapabildiğin, yapmak zorunda olduğun ve izin verilmeyen bir şey.',
           modelPhrases: [
@@ -204,6 +249,51 @@ export const a2m07: Module = {
             { kind: 'order', promptMd: '„Daha çok kelime öğrenmek için diziler izliyorum.“', words: ['Ich', 'sehe', 'Serien,', 'um', 'mehr', 'Wörter', 'zu', 'lernen.'], answer: 'Ich sehe Serien, um mehr Wörter zu lernen.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Kurs hangi günlerde?', audioText: 'Der Kurs ist am Dienstag und am Donnerstag von sechs bis acht Uhr.', options: ['Salı ve perşembe', 'Pazartesi ve çarşamba', 'Sadece cumartesi'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Ich besuche einen Abendkurs an der Volkshochschule. Im Juni möchte ich das A2-Zertifikat machen.', statement: 'Fini macht einen Kurs am Vormittag.', answer: false, explanation: 'Abendkurs = akşam kursu → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'um … zu doğru kurulmuş mu?',
+              buckets: ['doğru', 'yanlış'],
+              items: [{ text: 'um Deutsch zu lernen', bucket: 0 }, { text: 'um in Wien zu arbeiten', bucket: 0 }, { text: 'um mich anzumelden', bucket: 0 }, { text: 'um zu Deutsch lernen', bucket: 1 }, { text: 'um in Wien arbeiten zu', bucket: 1 }, { text: 'um mich zu anmelden', bucket: 1 }],
+              explanation: 'zu + mastar en sonda; ayrılabilen fiilde zu araya girer: anzumelden.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich lerne jeden Tag, um die Prüfung zu besteht.',
+              wrongIndex: 8,
+              fix: 'bestehen',
+              explanation: 'zu + mastar: zu bestehen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich lerne Deutsch, damit in Wien zu arbeiten.',
+              wrongIndex: 3,
+              fix: 'um',
+              explanation: 'zu + mastar ile amaç: um … zu.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Sie spart Geld, um einen Kurs zu bezahlt.',
+              wrongIndex: 7,
+              fix: 'bezahlen',
+              explanation: 'zu + mastar: zu bezahlen.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich lerne Deutsch, um in Österreich zu arbeiten.',
+              tr: 'Avusturya’da çalışmak için Almanca öğreniyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich rufe an, um mich anzumelden.',
+              tr: 'Kayıt olmak için arıyorum.',
+              fromMemory: true,
+            },
           ],
         },
         {
@@ -319,6 +409,53 @@ export const a2m07: Module = {
             { kind: 'order', promptMd: '„Bu yüzden her kelimeyi artikeliyle öğreniyorum.“', words: ['Deshalb', 'lerne', 'ich', 'jedes', 'Wort', 'mit', 'Artikel.'], answer: 'Deshalb lerne ich jedes Wort mit Artikel.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Kişi neden her gün kart çalışıyor?', audioText: 'Ich vergesse neue Wörter sehr schnell, deshalb lerne ich jeden Tag mit Karten.', options: ['Kelimeleri çabuk unuttuğu için', 'Sınavı yarın olduğu için', 'Öğretmeni istediği için'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Lernen Sie jeden Tag ein bisschen, nicht einmal pro Woche viel.', statement: 'Man soll nur einmal pro Woche lernen.', answer: false, explanation: 'her gün biraz → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'deshalb mı, trotzdem mi?',
+              buckets: ['deshalb', 'trotzdem'],
+              items: [{ text: 'Ich lerne jeden Tag, ___ spreche ich schon gut.', bucket: 0 }, { text: 'Ich höre deutsche Podcasts, ___ verstehe ich mehr.', bucket: 0 }, { text: 'Die Prüfung ist bald, ___ lerne ich viel.', bucket: 0 }, { text: 'Der Kurs ist teuer, ___ mache ich ihn.', bucket: 1 }, { text: 'Ich war müde, ___ habe ich gelernt.', bucket: 1 }, { text: 'Ich habe wenig Zeit, ___ lerne ich jeden Tag.', bucket: 1 }],
+              explanation: 'deshalb = bu yüzden (beklenen sonuç); trotzdem = yine de (beklenmeyen sonuç).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich bin müde, trotzdem lernt ich weiter.',
+              wrongIndex: 4,
+              fix: 'lerne',
+              explanation: 'ich lerne; trotzdem’den sonra fiil hemen gelir.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Der Kurs war schwer, deshalb habe ich ihn bestanden.',
+              wrongIndex: 4,
+              fix: 'trotzdem',
+              explanation: 'Zor olmasına rağmen geçtim → trotzdem.',
+            },
+            {
+              kind: 'spot',
+              promptMd: 'Sonuç mantıklı olmalı.',
+              sentence: 'Ich übe jeden Tag, deshalb mache ich wenig Fortschritte.',
+              wrongIndex: 7,
+              fix: 'große',
+              alts: ['viele', 'gute'],
+              explanation: 'Her gün çalışmanın beklenen sonucu: große Fortschritte.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich habe wenig Zeit, trotzdem lerne ich jeden Tag.',
+              tr: 'Az vaktim var, yine de her gün öğreniyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Deshalb lerne ich jeden Tag.',
+              tr: 'Bu yüzden her gün öğreniyorum.',
+              fromMemory: true,
+            },
           ],
         },
         {
