@@ -114,6 +114,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-25 — Grammar Bank phase 3: eight missing topics (78 total)
+
+chg:
+- f: src/content/grammarBank/{added,extrasAdded,index}.ts, src/test/grammar-bank.test.tsx, docs/GRAMMAR_BANK.md
+  a: add
+  n: Zahlen, welch-/was für ein, Possessivpronomen, da-/wo-Wörter, lassen, hin/her, Wortbildung, es-Korrelat — full row format + 4-question practice, examples, related topics, course links, 4 new tables
+vfy:
+- c: npm run lint / npm test / npm run validate:vocabulary / npm run build
+  r: pass
+
 ## 2026-10-25 — Grammar Bank phase 2: A2–C1 practice sets and links
 
 chg:
