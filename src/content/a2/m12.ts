@@ -124,6 +124,50 @@ export const a2m12: Module = {
           type: 'task',
           instruction: 'Kendi "Tagesmenü"nü yaz (başlangıç, ana yemek, vejetaryen seçenek, tatlı) ve garsonla 4 cümlelik bir sipariş diyaloğu kur.',
         },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Sipariş mi, öneri isteme mi?',
+              buckets: ['sipariş / istek', 'öneri isteme'],
+              items: [{ text: 'Ich würde gern den Fisch probieren.', bucket: 0 }, { text: 'Ich hätte gern ein Wasser.', bucket: 0 }, { text: 'Ich würde lieber draußen sitzen.', bucket: 0 }, { text: 'Was würden Sie empfehlen?', bucket: 1 }, { text: 'Was können Sie empfehlen?', bucket: 1 }, { text: 'Was ist heute besonders gut?', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich würde gern den Fisch probiere.',
+              wrongIndex: 5,
+              fix: 'probieren',
+              explanation: 'würde + mastar sonda: probieren.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Was würdest Sie empfehlen?',
+              wrongIndex: 1,
+              fix: 'würden',
+              explanation: 'Sie → würden.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich würde lieber drinnen sitzt.',
+              wrongIndex: 4,
+              fix: 'sitzen',
+              explanation: 'würde + mastar: sitzen.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich würde gern die Suppe probieren.',
+              tr: 'Çorbayı denemek isterim.',
+            },
+            {
+              kind: 'speak',
+              text: 'Was würden Sie empfehlen?',
+              tr: 'Ne önerirsiniz?',
+              fromMemory: true,
+            },
+          ],
+        },
       ],
     },
     {
@@ -232,6 +276,50 @@ export const a2m12: Module = {
           type: 'task',
           instruction: 'En sevdiğin yemeğin tarifini yaz: malzeme listesi + 4 adım (Sie-emir kipi) + bir Relativsatz.',
         },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'İlgi zamiri (Nominativ): ismin cinsiyeti',
+              buckets: ['der', 'die', 'das'],
+              items: [{ text: 'der Kuchen, ___ hier steht', bucket: 0 }, { text: 'der Salat, ___ sehr gesund ist', bucket: 0 }, { text: 'die Suppe, ___ heiß ist', bucket: 1 }, { text: 'die Torte, ___ gut schmeckt', bucket: 1 }, { text: 'das Rezept, ___ einfach ist', bucket: 2 }, { text: 'das Brot, ___ frisch ist', bucket: 2 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Das ist das Rezept, der meine Oma immer gekocht hat.',
+              wrongIndex: 4,
+              fix: 'das',
+              explanation: 'das Rezept → das (ilgi zamiri ismin cinsiyetini alır).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Der Kuchen, der ich gebacken habe, ist für dich.',
+              wrongIndex: 2,
+              fix: 'den',
+              explanation: 'Yan cümlede nesne (Akkusativ): den ich gebacken habe.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Das ist der Salat, der sehr gesund sind.',
+              wrongIndex: 7,
+              fix: 'ist',
+              explanation: 'der Salat tekil → ist (sonda).',
+            },
+            {
+              kind: 'speak',
+              text: 'Das ist das Rezept, das meine Oma immer gekocht hat.',
+              tr: 'Bu, büyükannemin hep pişirdiği tarif.',
+            },
+            {
+              kind: 'speak',
+              text: 'Das ist der Kuchen, den ich gebacken habe.',
+              tr: 'Bu, benim yaptığım pasta.',
+              fromMemory: true,
+            },
+          ],
+        },
       ],
     },
     {
@@ -338,6 +426,50 @@ export const a2m12: Module = {
         {
           type: 'task',
           instruction: 'Komşularına kısa bir davet yaz (ne, ne zaman, nerede, ne getirsinler, ne zamana kadar cevap versinler) ve birinin ret cevabını da yaz.',
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Davete evet mi, hayır mı?',
+              buckets: ['kabul', 'ret'],
+              items: [{ text: 'Danke für die Einladung, ich komme gern!', bucket: 0 }, { text: 'Da bin ich gern dabei.', bucket: 0 }, { text: 'Super, ich freue mich!', bucket: 0 }, { text: 'Ich würde gern kommen, aber ich kann leider nicht.', bucket: 1 }, { text: 'Leider habe ich am Samstag keine Zeit.', bucket: 1 }, { text: 'Tut mir leid, an dem Tag bin ich verreist.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Soll ich etwas mitbringe?',
+              wrongIndex: 3,
+              fix: 'mitbringen',
+              explanation: 'soll + mastar: mitbringen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Danke für der Einladung!',
+              wrongIndex: 2,
+              fix: 'die',
+              explanation: 'für + Akkusativ: für die Einladung.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Es wäre schön, wenn wir uns bald sehe.',
+              wrongIndex: 7,
+              fix: 'sehen',
+              explanation: 'wir sehen; wenn-cümlesinde fiil sonda.',
+            },
+            {
+              kind: 'speak',
+              text: 'Danke für die Einladung, ich komme gern!',
+              tr: 'Davet için teşekkürler, memnuniyetle gelirim!',
+            },
+            {
+              kind: 'speak',
+              text: 'Soll ich etwas mitbringen?',
+              tr: 'Bir şey getireyim mi?',
+              fromMemory: true,
+            },
+          ],
         },
       ],
     },

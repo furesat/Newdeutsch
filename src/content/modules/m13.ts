@@ -123,6 +123,50 @@ export const m13: Module = {
           type: 'task',
           instruction: 'Geçen hafta sonunu Perfekt’le (sadece "haben" fiilleriyle) 4 cümlede anlat.',
         },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Partizip II hangi kalıpta?',
+              buckets: ['ge…t', 'ge…en', 'ge- yok'],
+              items: [{ text: 'machen → gemacht', bucket: 0 }, { text: 'kaufen → gekauft', bucket: 0 }, { text: 'essen → gegessen', bucket: 1 }, { text: 'trinken → getrunken', bucket: 1 }, { text: 'besuchen → besucht', bucket: 2 }, { text: 'bezahlen → bezahlt', bucket: 2 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich habe Pizza geesst.',
+              wrongIndex: 3,
+              fix: 'gegessen',
+              explanation: 'essen düzensiz: gegessen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wir haben das Museum gebesucht.',
+              wrongIndex: 4,
+              fix: 'besucht',
+              explanation: 'be- ile başlayan fiilde ge- yok: besucht.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Er hat einen Kaffee getrinkt.',
+              wrongIndex: 4,
+              fix: 'getrunken',
+              explanation: 'trinken düzensiz: getrunken.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich habe am Wochenende meine Familie besucht.',
+              tr: 'Hafta sonu ailemi ziyaret ettim.',
+            },
+            {
+              kind: 'speak',
+              text: 'Was hast du gestern gemacht?',
+              tr: 'Dün ne yaptın?',
+              fromMemory: true,
+            },
+          ],
+        },
       ],
     },
     {
@@ -224,6 +268,50 @@ export const m13: Module = {
           type: 'task',
           instruction: 'Bir geziyi 5 cümlede anlat; en az 2 "sein" ve 2 "haben" Perfekt cümlesi kur.',
         },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Perfekt: sein mi, haben mı?',
+              buckets: ['sein', 'haben'],
+              items: [{ text: 'gegangen', bucket: 0 }, { text: 'gefahren', bucket: 0 }, { text: 'gekommen', bucket: 0 }, { text: 'geblieben', bucket: 0 }, { text: 'gekauft', bucket: 1 }, { text: 'gegessen', bucket: 1 }, { text: 'gesehen', bucket: 1 }, { text: 'getrunken', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich habe nach Wien gefahren.',
+              wrongIndex: 1,
+              fix: 'bin',
+              explanation: 'fahren yer değiştirme → bin gefahren.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Sie ist um 8 Uhr angekommt.',
+              wrongIndex: 5,
+              fix: 'angekommen',
+              explanation: 'ankommen → angekommen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Bist du gestern ins Kino gegeht?',
+              wrongIndex: 5,
+              fix: 'gegangen',
+              explanation: 'gehen düzensiz: gegangen.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich bin mit dem Zug nach Graz gefahren.',
+              tr: 'Trenle Graz’a gittim.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wann bist du angekommen?',
+              tr: 'Ne zaman vardın?',
+              fromMemory: true,
+            },
+          ],
+        },
       ],
     },
     {
@@ -324,6 +412,51 @@ export const m13: Module = {
         {
           type: 'task',
           instruction: 'Gelecek hafta için bir randevu/buluşma ayarladığın 6 satırlık bir yazışma yaz.',
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'am mı, um mu?',
+              buckets: ['am', 'um'],
+              items: [{ text: '___ Montag', bucket: 0 }, { text: '___ Wochenende', bucket: 0 }, { text: '___ dritten Mai', bucket: 0 }, { text: '___ 15 Uhr', bucket: 1 }, { text: '___ halb neun', bucket: 1 }, { text: '___ 8 Uhr', bucket: 1 }],
+              explanation: 'Gün ve tarih → am; saat → um.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Der Termin ist um Freitag.',
+              wrongIndex: 3,
+              fix: 'am',
+              explanation: 'Gün: am Freitag.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wir treffen uns am 10 Uhr.',
+              wrongIndex: 3,
+              fix: 'um',
+              explanation: 'Saat: um 10 Uhr.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Am Montag passen mir.',
+              wrongIndex: 2,
+              fix: 'passt',
+              explanation: 'Es passt mir (tekil).',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich möchte einen Termin vereinbaren.',
+              tr: 'Bir randevu ayarlamak istiyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wann passt es dir?',
+              tr: 'Sana ne zaman uyar?',
+              fromMemory: true,
+            },
+          ],
         },
       ],
     },

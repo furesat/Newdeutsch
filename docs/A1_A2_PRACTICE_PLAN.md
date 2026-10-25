@@ -21,6 +21,7 @@ Rules: `spot` has exactly one wrong word and one correction (`alts` for other co
 5. **done** — topics 6–7: A1 m06 (kostet/kosten, quantities + paying, clothes shop) and A2 a2-m06 (weil/denn, dass, wenn + verb-first main clause); A1 m07 (es gibt + Akkusativ, im / in der, flat ad + rent) and A2 a2-m07 (modal Präteritum, um … zu, deshalb/trotzdem) — same block.
 6. **done** — topics 8–9: A1 m08 (es gibt + places, mit dem/der, Sie-imperative directions) and A2 a2-m08 (wohin/wo, zuerst/dann + verb second, Perfekt sein/haben); A1 m09 (gern, wie oft, invitations) and A2 a2-m09 (Komparativ als / so … wie, Superlativ, opinions with gefallen) — same block.
 7. **done** — topics 10–11: A1 m10 (arbeiten bei/in/im + müssen/können, studieren vs. lernen, möchten/wollen + denn) and A2 a2-m10 (indirect W-questions, Konjunktiv II politeness, ob); A1 m11 (body plurals, tut/tun weh + Schmerzen, doctor appointment) and A2 a2-m11 (als/wenn, connector groups, man sollte / müssen / dass) — same block, now appended at the end of each lesson.
-8. Topics 12–14: A1 m12–m14 and A2 a2-m12–a2-m13, same block pattern; smart practice also generates article `sort` rounds from lesson nouns.
+8. **done** — topics 12–14: A1 m12 (weather, im/am, brauchen/anziehen + Akkusativ), A2 a2-m12 (würde, Relativsatz, invitations), A1 m13 (Perfekt haben/sein, am/um + Termin), A2 a2-m13 (mixed review: Dativ/Perfekt, verb position, polite/compare/plan), A1 m14 (mixed review + exam parts) — every A1/A2 lesson now has a Pekiştirme block.
+9. Next: smart practice generates article `sort` rounds from lesson nouns, same block pattern; smart practice also generates article `sort` rounds from lesson nouns.
 
 A human German teacher should read the new items (to verify).
