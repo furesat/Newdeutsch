@@ -21,7 +21,11 @@ export function spotCorrected(item: Pick<SpotError, 'sentence' | 'wrongIndex' | 
 
 /** Doğru kelime seçildi ve düzeltme doğru mu? */
 export function checkSpot(item: SpotError, pickedIndex: number | null, correction: string): boolean {
-  return pickedIndex === item.wrongIndex && checkAnswer(correction, item.fix, item.alts);
+  if (pickedIndex !== item.wrongIndex) return false;
+  // checkAnswer tolerates missing umlauts (lasst ≈ lässt); retyping the wrong word unchanged must never pass.
+  const wrong = spotTokens(item.sentence)[item.wrongIndex]?.word ?? '';
+  if (correction.trim().toLocaleLowerCase('de') === wrong.toLocaleLowerCase('de')) return false;
+  return checkAnswer(correction, item.fix, item.alts);
 }
 
 /** İçerik doğrulaması (testlerde): indeks geçerli, düzeltme farklı. */

@@ -30,6 +30,12 @@ describe('spot / sort helpers', () => {
     expect(checkSpot(item, 3, 'die')).toBe(false);
     expect(checkSpot(item, 2, 'der')).toBe(false);
   });
+  it('never accepts the unchanged wrong word, even when only an umlaut differs', () => {
+    const umlaut: SpotError = { kind: 'spot', sentence: 'Er lasst sein Fahrrad reparieren.', wrongIndex: 1, fix: 'lässt' };
+    expect(checkSpot(umlaut, 1, 'lasst')).toBe(false);
+    expect(checkSpot(umlaut, 1, 'lässt')).toBe(true);
+    expect(checkSpot(umlaut, 1, 'laesst')).toBe(true);
+  });
 });
 
 describe('content: every spot and sort item is valid', () => {

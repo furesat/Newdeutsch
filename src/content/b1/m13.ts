@@ -291,7 +291,8 @@ export const b1m13: Module = {
               sentence: 'Ich lerne Deutsch, denn ich in Wien arbeiten möchte.',
               wrongIndex: 3,
               fix: 'weil',
-              explanation: 'Fiil sonda → weil (denn ile normal sıra gelir).',
+              alts: ['da'],
+              explanation: 'Fiil sonda → weil (veya da); denn ile normal sıra gelir.',
             },
             {
               kind: 'spot',
