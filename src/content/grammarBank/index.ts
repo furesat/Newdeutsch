@@ -4,11 +4,27 @@ import { B1_BANK } from './b1';
 import { B2_BANK } from './b2';
 import { C1_BANK } from './c1';
 import { BANK_TABLES } from './tables';
+import { A1_EXTRAS } from './extrasA1';
+import type { TopicExtras } from './types';
 import type { BankTopic, GrammarCategory, GrammarLevel } from './types';
 
 export { GRAMMAR_LEVELS, GRAMMAR_CATEGORIES } from './types';
 export type { BankTopic, GrammarCategory, GrammarLevel } from './types';
-export const GRAMMAR_BANK: BankTopic[] = [...A1_BANK, ...A2_BANK, ...B1_BANK, ...B2_BANK, ...C1_BANK].map((topic) => BANK_TABLES[topic.id] ? { ...topic, block: { ...topic.block, tables: BANK_TABLES[topic.id] } } : topic);
+const EXTRAS: Record<string, TopicExtras> = { ...A1_EXTRAS };
+
+function enrich(topic: BankTopic): BankTopic {
+  const extra = EXTRAS[topic.id];
+  const withTables = BANK_TABLES[topic.id] ? { ...topic, block: { ...topic.block, tables: BANK_TABLES[topic.id] } } : topic;
+  if (!extra) return withTables;
+  return {
+    ...withTables,
+    checks: [topic.check, ...(extra.checks ?? [])],
+    moreExamples: (extra.examples ?? []).map(([de, tr]) => ({ de, tr })),
+    related: extra.related ?? [],
+    modules: extra.modules ?? [],
+  };
+}
+export const GRAMMAR_BANK: BankTopic[] = [...A1_BANK, ...A2_BANK, ...B1_BANK, ...B2_BANK, ...C1_BANK].map(enrich);
 
 // Searches headings, including German terminology. The lesson prose is deliberately not indexed.
 export function normalizeGrammarTitle(text: string): string {

@@ -1,5 +1,5 @@
 import { GRAMMAR } from '@/content/grammar';
-import type { BankTopic, GrammarCategory } from './types';
+import { withDefaults, type BankTopic, type GrammarCategory } from './types';
 
 type Foundation = [string, GrammarCategory, string, string, string, string, string[], string, string];
 const foundations: Foundation[] = [
@@ -33,5 +33,5 @@ const foundations: Foundation[] = [
 export const A1_BANK: BankTopic[] = foundations.map(([id, category, formula, steps, story, prompt, options, answer, explanation]) => {
   const original = GRAMMAR.find((g) => g.id === id);
   if (!original) throw new Error(`Missing grammar foundation: ${id}`);
-  return { ...original, level: 'A1', category, formula, steps: steps.split('|'), story, check: { prompt, options, answer, explanation } };
+  return withDefaults({ ...original, level: 'A1', category, formula, steps: steps.split('|'), story, check: { prompt, options, answer, explanation } });
 });

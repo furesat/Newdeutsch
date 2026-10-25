@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { GRAMMAR, grammarById } from '@/content/grammar';
+import { getModule } from '@/content/course';
 import { GRAMMAR_BANK, GRAMMAR_LEVELS, findGrammarTopics } from '@/content/grammarBank';
 import { setLang } from '@/i18n';
 import { tr } from '@/i18n/tr';
@@ -36,10 +37,25 @@ describe('Grammar Bank content', () => {
       expect(g.story.length, g.id).toBeGreaterThan(90);
       expect(g.steps.length, g.id).toBeGreaterThanOrEqual(3);
       expect(g.block.examples.length, g.id).toBeGreaterThan(0);
-      expect(g.check.options.filter((o) => o === g.check.answer), g.id).toHaveLength(1);
-      expect(new Set(g.check.options).size, g.id).toBe(g.check.options.length);
-      expect(g.check.explanation.length, g.id).toBeGreaterThan(20);
+      expect(g.checks[0], g.id).toBe(g.check);
+      for (const c of g.checks) {
+        expect(c.options.filter((o) => o === c.answer), `${g.id} ${c.prompt}`).toHaveLength(1);
+        expect(new Set(c.options).size, `${g.id} ${c.prompt}`).toBe(c.options.length);
+        expect(c.explanation.length, `${g.id} ${c.prompt}`).toBeGreaterThan(20);
+      }
+      expect(new Set(g.checks.map((c) => c.prompt)).size, g.id).toBe(g.checks.length);
+      for (const id of g.related) expect(GRAMMAR_BANK.some((x) => x.id === id && x.id !== g.id), `${g.id} → ${id}`).toBe(true);
+      for (const id of g.modules) expect(getModule(id), `${g.id} → ${id}`).toBeTruthy();
+      for (const ex of g.moreExamples) expect(ex.de && ex.tr, g.id).toBeTruthy();
       for (const table of g.block.tables ?? []) for (const row of table.rows) expect(row.length, g.id).toBe(table.headers.length);
+    }
+  });
+
+  it('A1 topics have a practice set, more examples, related topics and course links', () => {
+    for (const g of GRAMMAR_BANK.filter((x) => x.level === 'A1')) {
+      expect(g.checks.length, g.id).toBeGreaterThanOrEqual(4);
+      expect(g.moreExamples.length, g.id).toBeGreaterThanOrEqual(2);
+      expect(g.related.length, g.id).toBeGreaterThan(0);
     }
   });
 
@@ -104,14 +120,34 @@ describe('Grammar Bank page', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Sie' }));
     fireEvent.click(screen.getByRole('button', { name: 'Cevabı kontrol et' }));
     expect(screen.getByText('Doğru. Mantığını da kontrol et.')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Düzenli Fiil Çekimi/ }));
+    fireEvent.click(document.getElementById('toggle-3.2')!);
     expect(screen.getByRole('button', { name: 'Cevabı kontrol et' })).toBeDisabled();
+  });
+
+  it('walks through the whole practice set, scores it and links related topics and course modules', () => {
+    openPage('/grammar?topic=3.3');
+    const topic = GRAMMAR_BANK.find((g) => g.id === '3.3')!;
+    expect(screen.getByText(`Soru 1/${topic.checks.length}`)).toBeInTheDocument();
+    topic.checks.forEach((c, i) => {
+      fireEvent.click(screen.getByRole('radio', { name: i === 0 ? c.options.find((o) => o !== c.answer)! : c.answer }));
+      fireEvent.click(screen.getByRole('button', { name: 'Cevabı kontrol et' }));
+      fireEvent.click(screen.getByRole('button', { name: i + 1 < topic.checks.length ? 'Sonraki soru' : 'Sonucu gör' }));
+    });
+    expect(screen.getByText(`${topic.checks.length - 1}/${topic.checks.length} doğru`)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Baştan başla' }));
+    expect(screen.getByText(`Soru 1/${topic.checks.length}`)).toBeInTheDocument();
+    expect(screen.getByText(topic.moreExamples[0].de)).toBeInTheDocument();
+    const course = screen.getByRole('heading', { name: 'Kursta bu konu' }).parentElement!;
+    expect(within(course).getAllByRole('link')[0]).toHaveAttribute('href', `/module/${topic.modules[0]}`);
+    const related = screen.getByRole('heading', { name: 'İlgili konular' }).parentElement!;
+    fireEvent.click(within(related).getAllByRole('button')[0]);
+    expect(screen.getByTestId('location')).toHaveTextContent(`topic=${topic.related[0]}`);
   });
 
   it('supports browser Back between topics and clears an open topic when filtering', () => {
     openPage();
     fireEvent.click(screen.getByRole('button', { name: /Şahıs Zamirleri/ }));
-    fireEvent.click(screen.getByRole('button', { name: /Düzenli Fiil Çekimi/ }));
+    fireEvent.click(document.getElementById('toggle-3.2')!);
     fireEvent.click(screen.getByRole('button', { name: 'History back' }));
     expect(screen.getByRole('region', { name: /Şahıs Zamirleri/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'C1' }));

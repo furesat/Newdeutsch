@@ -114,6 +114,18 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-25 — Grammar Bank phase 1: practice sets, related topics, course links (A1)
+
+chg:
+- f: src/content/grammarBank/{types,index,a1,extrasA1}.ts, src/pages/Grammar.tsx, src/i18n/{tr,de,en}.ts, src/test/grammar-bank.test.tsx, docs/GRAMMAR_BANK.md
+  a: add
+  n: BankTopic checks[]/moreExamples/related/modules; one-question-at-a-time practice with score + restart; more examples with audio; related topic buttons; "Kursta bu konu" module links; A1 25 topics × 3 new checks, 2 examples, links
+vfy:
+- c: npm run lint / npm test / npm run validate:vocabulary / npm run build
+  r: pass
+- c: Chromium 390 / 1440 /grammar?topic=3.3
+  r: pass (no page errors, no overflow)
+
 ## 2026-10-25 — B1 practice phase 4: b1-m10–b1-m13 (all B1 lessons covered)
 
 chg:
