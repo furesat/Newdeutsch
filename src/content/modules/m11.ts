@@ -109,6 +109,50 @@ export const m11: Module = {
           type: 'task',
           instruction: '8 vücut bölümünü artikeli + çoğuluyla bir liste hâlinde yaz.',
         },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Tekil mi, çoğul mu?',
+              buckets: ['tekil', 'çoğul'],
+              items: [{ text: 'der Kopf', bucket: 0 }, { text: 'die Hand', bucket: 0 }, { text: 'der Fuß', bucket: 0 }, { text: 'die Köpfe', bucket: 1 }, { text: 'die Hände', bucket: 1 }, { text: 'die Füße', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich habe zwei Hand.',
+              wrongIndex: 3,
+              fix: 'Hände',
+              explanation: 'die Hand → zwei Hände.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich habe zwei Auge.',
+              wrongIndex: 3,
+              fix: 'Augen',
+              explanation: 'das Auge → zwei Augen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Mein Nase ist kalt.',
+              wrongIndex: 0,
+              fix: 'Meine',
+              explanation: 'die Nase → meine Nase.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich habe zwei Augen und eine Nase.',
+              tr: 'İki gözüm ve bir burnum var.',
+            },
+            {
+              kind: 'speak',
+              text: 'Meine Hände sind kalt.',
+              tr: 'Ellerim soğuk.',
+              fromMemory: true,
+            },
+          ],
+        },
       ],
     },
     {
@@ -221,6 +265,51 @@ export const m11: Module = {
           type: 'task',
           instruction: 'Hasta olduğun bir günü anlatan 4 cümle yaz (şikâyetler + ne yaptığın).',
         },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'tut weh mi, tun weh mi?',
+              buckets: ['tut weh', 'tun weh'],
+              items: [{ text: 'Mein Kopf ___.', bucket: 0 }, { text: 'Mein Bauch ___.', bucket: 0 }, { text: 'Mein Hals ___.', bucket: 0 }, { text: 'Meine Füße ___.', bucket: 1 }, { text: 'Meine Augen ___.', bucket: 1 }, { text: 'Meine Beine ___.', bucket: 1 }],
+              explanation: 'Tekil → tut weh; çoğul → tun weh.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Meine Füße tut weh.',
+              wrongIndex: 2,
+              fix: 'tun',
+              explanation: 'die Füße çoğul → tun weh.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Mein Bauch tun weh.',
+              wrongIndex: 2,
+              fix: 'tut',
+              explanation: 'der Bauch tekil → tut weh.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich hat Halsschmerzen.',
+              wrongIndex: 1,
+              fix: 'habe',
+              explanation: 'ich habe (er hat): Ich habe Halsschmerzen.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich habe Kopfschmerzen und Fieber.',
+              tr: 'Başım ağrıyor ve ateşim var.',
+            },
+            {
+              kind: 'speak',
+              text: 'Mein Hals tut weh.',
+              tr: 'Boğazım ağrıyor.',
+              fromMemory: true,
+            },
+          ],
+        },
       ],
     },
     {
@@ -320,6 +409,50 @@ export const m11: Module = {
         {
           type: 'task',
           instruction: 'Doktor randevusu + muayene içeren 6 satırlık bir diyalog yaz (şikâyet + randevu saati + "Gute Besserung").',
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Bunu kim söyler?',
+              buckets: ['Hasta', 'Doktor'],
+              items: [{ text: 'Ich brauche einen Termin.', bucket: 0 }, { text: 'Ich habe seit zwei Tagen Halsschmerzen.', bucket: 0 }, { text: 'Kann ich heute kommen?', bucket: 0 }, { text: 'Was fehlt Ihnen?', bucket: 1 }, { text: 'Machen Sie bitte den Mund auf.', bucket: 1 }, { text: 'Gute Besserung!', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich brauche ein Termin.',
+              wrongIndex: 2,
+              fix: 'einen',
+              explanation: 'der Termin → einen Termin.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich habe seit zwei Tag Halsschmerzen.',
+              wrongIndex: 4,
+              fix: 'Tagen',
+              explanation: 'seit + Dativ çoğul: seit zwei Tagen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Was fehlt Sie?',
+              wrongIndex: 2,
+              fix: 'Ihnen',
+              explanation: 'fehlen + Dativ: Was fehlt Ihnen?',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich brauche bitte einen Termin für heute.',
+              tr: 'Bugün için bir randevuya ihtiyacım var.',
+            },
+            {
+              kind: 'speak',
+              text: 'Was fehlt Ihnen?',
+              tr: 'Şikâyetiniz nedir?',
+              fromMemory: true,
+            },
+          ],
         },
       ],
     },

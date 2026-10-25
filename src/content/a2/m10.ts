@@ -112,6 +112,50 @@ export const a2m10: Module = {
           type: 'task',
           instruction: 'Bir bankaya gitmeden önce sormak istediğin 4 soruyu dolaylı soru olarak yaz.',
         },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Dolaylı soruda fiil sonda mı?',
+              buckets: ['doğru', 'yanlış'],
+              items: [{ text: 'Können Sie mir sagen, wo der Geldautomat ist?', bucket: 0 }, { text: 'Wissen Sie, wann die Bank öffnet?', bucket: 0 }, { text: 'Ich möchte wissen, wie viel die Karte kostet.', bucket: 0 }, { text: 'Können Sie mir sagen, wo ist der Geldautomat?', bucket: 1 }, { text: 'Wissen Sie, wann öffnet die Bank?', bucket: 1 }, { text: 'Ich möchte wissen, wie viel kostet die Karte.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Können Sie mir sagen, wo die Bank sind?',
+              wrongIndex: 7,
+              fix: 'ist',
+              explanation: 'die Bank tekil → ist (sonda).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wissen Sie, wann der Schalter öffnen?',
+              wrongIndex: 5,
+              fix: 'öffnet',
+              explanation: 'der Schalter → öffnet (sonda).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich möchte wissen, was ein Konto kostest.',
+              wrongIndex: 6,
+              fix: 'kostet',
+              explanation: 'ein Konto → kostet.',
+            },
+            {
+              kind: 'speak',
+              text: 'Können Sie mir sagen, wo der Geldautomat ist?',
+              tr: 'Bankamatiğin nerede olduğunu söyleyebilir misiniz?',
+            },
+            {
+              kind: 'speak',
+              text: 'Wissen Sie, wann die Bank öffnet?',
+              tr: 'Bankanın ne zaman açıldığını biliyor musunuz?',
+              fromMemory: true,
+            },
+          ],
+        },
       ],
     },
     {
@@ -228,6 +272,50 @@ export const a2m10: Module = {
           type: 'task',
           instruction: 'Bir resmi daireye kısa bir e-posta yaz (Sehr geehrte Damen und Herren, …): randevu iste ve hangi belgelerin gerektiğini dolaylı soruyla sor.',
         },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Kibar mı, doğrudan mı?',
+              buckets: ['kibar', 'doğrudan'],
+              items: [{ text: 'Könnten Sie mir helfen?', bucket: 0 }, { text: 'Ich hätte gern einen Termin.', bucket: 0 }, { text: 'Würden Sie das bitte wiederholen?', bucket: 0 }, { text: 'Helfen Sie mir!', bucket: 1 }, { text: 'Ich will einen Termin.', bucket: 1 }, { text: 'Wiederholen Sie das!', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Könntest Sie mir bitte helfen?',
+              wrongIndex: 0,
+              fix: 'Könnten',
+              explanation: 'Sie → Könnten Sie …?',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich hätte gern ein Termin.',
+              wrongIndex: 3,
+              fix: 'einen',
+              explanation: 'der Termin → einen Termin.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wäre es möglich, dass ich das Formular morgen bringen?',
+              wrongIndex: 8,
+              fix: 'bringe',
+              explanation: 'ich bringe; dass-cümlesinde fiil sonda.',
+            },
+            {
+              kind: 'speak',
+              text: 'Könnten Sie mir bitte helfen?',
+              tr: 'Bana yardım edebilir miydiniz?',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich hätte gern einen Termin.',
+              tr: 'Bir randevu almak istiyorum.',
+              fromMemory: true,
+            },
+          ],
+        },
       ],
     },
     {
@@ -332,6 +420,51 @@ export const a2m10: Module = {
         {
           type: 'task',
           instruction: 'Bir servise (internet, telefon ya da ev sahibi) 5–6 cümlelik kibar bir şikâyet e-postası yaz: sorun, ne zamandan beri, bir "ob" sorusu, bir "Könnten Sie …?" ricası.',
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'ob mu, soru kelimesi mi?',
+              buckets: ['ob', 'wo / wann / was'],
+              items: [{ text: 'Ich möchte wissen, ___ meine Geldbörse hier ist. (evet/hayır)', bucket: 0 }, { text: 'Können Sie mir sagen, ___ der Techniker heute kommt? (evet/hayır)', bucket: 0 }, { text: 'Ich weiß nicht, ___ das Paket schon da ist. (evet/hayır)', bucket: 0 }, { text: 'Ich möchte wissen, ___ ich sie abholen kann. (nerede)', bucket: 1 }, { text: 'Wissen Sie, ___ der Techniker kommt? (saat kaçta)', bucket: 1 }, { text: 'Ich weiß nicht, ___ das kostet. (ne)', bucket: 1 }],
+              explanation: 'Evet/hayır sorusu dolaylı olunca ob; diğerlerinde soru kelimesi kalır.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich möchte wissen, wenn meine Geldbörse hier ist.',
+              wrongIndex: 3,
+              fix: 'ob',
+              explanation: 'Evet/hayır sorusu: ob.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Können Sie mir sagen, ob der Techniker heute kommen?',
+              wrongIndex: 8,
+              fix: 'kommt',
+              explanation: 'der Techniker → kommt (sonda).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich weiß nicht, ob das Paket schon da sind.',
+              wrongIndex: 8,
+              fix: 'ist',
+              explanation: 'das Paket → ist.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich möchte wissen, ob meine Geldbörse hier ist.',
+              tr: 'Cüzdanımın burada olup olmadığını öğrenmek istiyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Können Sie mir sagen, ob der Techniker heute kommt?',
+              tr: 'Teknisyenin bugün gelip gelmeyeceğini söyleyebilir misiniz?',
+              fromMemory: true,
+            },
+          ],
         },
       ],
     },
