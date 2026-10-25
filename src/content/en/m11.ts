@@ -480,7 +480,7 @@ export const enM11: Module = {
           austria: true,
           title: 'Apotheke and Notdienst',
           bodyMd:
-            'Pharmacies are marked with a red **A**. At night and at weekends one pharmacy in the area is on duty (**Apotheken-Notdienst** / *Bereitschaftsdienst*); a sign on every pharmacy door shows which one. Pharmacists in Austria often give advice for small problems — you can simply describe your symptoms.',
+            'Look for the word **Apotheke** on the sign. At night and at weekends one pharmacy in the area is on duty (**Apotheken-Notdienst** / *Bereitschaftsdienst*); a sign on every pharmacy door shows which one. Pharmacists in Austria often give advice for small problems — you can simply describe your symptoms.',
         },
         {
           type: 'task',

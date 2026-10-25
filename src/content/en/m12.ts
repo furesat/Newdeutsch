@@ -36,7 +36,7 @@ export const enM12: Module = {
             { de: 'kalt', tr: 'cold', pron: 'kalt' },
             { de: 'heiß', tr: 'hot', pron: 'hice' },
             { de: 'bewölkt', tr: 'cloudy', pron: 'beh-VURLKT' },
-            { de: 'der Grad', tr: 'the degree', pron: 'dair GRAHT', article: 'der', plural: 'die Grad' },
+            { de: 'der Grad', tr: 'the degree', pron: 'dair GRAHT', article: 'der' },
           ],
         },
         {
