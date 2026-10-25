@@ -114,6 +114,11 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-25 — Grammar Bank full-suite verification
+
+- Restored 121 original missing local checkout files and verified Git blob SHAs; no repository asset replacements.
+- Removed unnecessary fixed sleeps from placement.test.tsx while preserving both blocks, result and apply assertions. Standard `npm test`: 161 files / 1186 tests passed.
+
 ## 2026-10-25 — A1–C1 Grammar Bank
 
 - Existing `/grammar` expanded to 70 topics; source `src/content/grammarBank/` with level files, typed authoring rows and reference tables. Existing `GRAMMAR`/`grammarById` IDs preserved for lesson links.

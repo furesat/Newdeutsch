@@ -50,7 +50,8 @@ TR/DE/EN `/grammar` title, description and existing OG/Twitter metadata source w
 - Grammar + metadata + smoke run: 62 tests passed.
 - Grammar + native menu + placement follow-up: 16 tests passed. This includes the navigation-label assertion updated after the rename.
 - Real Chromium flow: 320, 390 and 1440 px; no horizontal page overflow; title search, both explanation panels, wrong/correct answers and retry, TR/DE/EN labels, direct topic links and refresh; no page JavaScript errors. Audio service output itself was not exercised.
-- First whole-suite run: 1178 passed, 8 failed. One failure was the old native-menu grammar label (fixed and rechecked). Placement timed out under the full parallel run and passed in isolation. Six remaining assertions depend on files missing from the reconstructed local checkout: `supabase/migrations/0003_academy.sql`, `docs/CONTENT_RIGHTS.md`, landing/screen photos, and `public/images/vocab/`. These assets are not changed or removed by this patch. No placeholder assets, disabled assertions or test skips were used to manufacture a green full-suite result.
+- Final whole-suite run: **161 files and 1186 tests passed**, with the standard `npm test` command. The incomplete local checkout was restored with 121 original repository files (landing/screen/vocabulary images, the content-rights manifest and the academy migration); every restored file was verified against its Git blob SHA. Those files already exist in GitHub and are not additions or changes in this PR.
+- Placement regression: removed ten unnecessary 260 ms sleeps from the UI test. The component advances synchronously; the existing awaited answer-button queries and final result assertions still verify both level blocks and the applied result. This removes 2.6 seconds of artificial delay without raising timeouts, skipping tests or changing application behavior.
 - `git diff --check`: passed for the delivered files.
 
 ## Reference context
