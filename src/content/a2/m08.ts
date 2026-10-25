@@ -101,6 +101,51 @@ export const a2m08: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Wohin? mı, Wo? mu?',
+              buckets: ['Wohin?', 'Wo?'],
+              items: [{ text: 'nach Wien', bucket: 0 }, { text: 'in die Türkei', bucket: 0 }, { text: 'ins Kino', bucket: 0 }, { text: 'in Wien', bucket: 1 }, { text: 'in der Türkei', bucket: 1 }, { text: 'im Kino', bucket: 1 }],
+              explanation: 'Yön: nach / in + Akkusativ; yer: in + Dativ.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Morgen fahre ich in Wien.',
+              wrongIndex: 3,
+              fix: 'nach',
+              explanation: 'Artikelsiz şehre gidiş: nach Wien.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wir fliegen nach die Türkei.',
+              wrongIndex: 2,
+              fix: 'in',
+              explanation: 'Artikelli ülke: in die Türkei.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich gehe jetzt zu Hause.',
+              wrongIndex: 3,
+              fix: 'nach',
+              explanation: 'Eve gidiş: nach Hause; evde olmak: zu Hause.',
+            },
+            {
+              kind: 'speak',
+              text: 'Im Sommer fahren wir in die Schweiz.',
+              tr: 'Yazın İsviçre’ye gidiyoruz.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wohin fährst du im Urlaub?',
+              tr: 'Tatilde nereye gidiyorsun?',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Bir yıl içinde nereye gitmek istediğini mevsim mevsim anlat (nach / in / an / zu / auf).',
           modelPhrases: [
@@ -207,6 +252,50 @@ export const a2m08: Module = {
             { kind: 'order', promptMd: '„En sonunda gece yarısı vardı.“', words: ['Zum', 'Schluss', 'ist', 'sie', 'um', 'Mitternacht', 'angekommen.'], answer: 'Zum Schluss ist sie um Mitternacht angekommen.' },
             { kind: 'mc', promptMd: '🎧 Dinle (anons): Tren kaç dakika gecikmeli?', audioText: 'Achtung bitte: Der Zug nach Wien hat heute etwa zwanzig Minuten Verspätung.', options: ['Yaklaşık 20 dakika', 'Yaklaşık 2 dakika', 'Yaklaşık 12 dakika'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Dann hat sie in Salzburg den Anschluss verpasst. Die nächste Verbindung ist erst eine Stunde später gefahren.', statement: 'Resi hat den Anschluss in Salzburg erreicht.', answer: false, explanation: 'verpasst = kaçırdı → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Sıra kelimesinden sonra fiil gelir. Doğru mu?',
+              buckets: ['doğru', 'yanlış'],
+              items: [{ text: 'Zuerst kaufe ich ein Ticket.', bucket: 0 }, { text: 'Dann steige ich in Linz um.', bucket: 0 }, { text: 'Danach fahre ich nach Wien.', bucket: 0 }, { text: 'Zuerst ich kaufe ein Ticket.', bucket: 1 }, { text: 'Dann ich steige in Linz um.', bucket: 1 }, { text: 'Danach ich fahre nach Wien.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Zuerst kauft ich eine Fahrkarte.',
+              wrongIndex: 1,
+              fix: 'kaufe',
+              explanation: 'ich kaufe.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Zum Schluss kommen ich in Graz an.',
+              wrongIndex: 2,
+              fix: 'komme',
+              explanation: 'ich komme … an.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wann fahrt der nächste Zug?',
+              wrongIndex: 1,
+              fix: 'fährt',
+              explanation: 'der Zug → fährt.',
+            },
+            {
+              kind: 'speak',
+              text: 'Zuerst fahre ich nach Linz, dann steige ich um.',
+              tr: 'Önce Linz’e gidiyorum, sonra aktarma yapıyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wann fährt der nächste Zug nach Wien?',
+              tr: 'Viyana’ya bir sonraki tren ne zaman kalkıyor?',
+              fromMemory: true,
+            },
           ],
         },
         {
@@ -321,6 +410,51 @@ export const a2m08: Module = {
             { kind: 'order', promptMd: '„Plajın hemen yanında bir tatil dairesinde kalıyoruz.“', words: ['Wir', 'wohnen', 'in', 'einer', 'Ferienwohnung', 'direkt', 'am', 'Strand.'], answer: 'Wir wohnen in einer Ferienwohnung direkt am Strand.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Kaç gece kalacaklar?', audioText: 'Ich möchte ein Doppelzimmer für drei Nächte reservieren, mit Frühstück bitte.', options: ['Üç gece', 'İki gece', 'Bir hafta'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Gestern haben wir eine Bootstour zu einer kleinen Insel gemacht. Das Wetter ist super!', statement: 'Das Wetter ist schlecht.', answer: false, explanation: 'super = harika → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Perfekt: sein mi, haben mı?',
+              buckets: ['sein', 'haben'],
+              items: [{ text: 'geflogen', bucket: 0 }, { text: 'gefahren', bucket: 0 }, { text: 'angekommen', bucket: 0 }, { text: 'geblieben', bucket: 0 }, { text: 'gebucht', bucket: 1 }, { text: 'besichtigt', bucket: 1 }, { text: 'gegessen', bucket: 1 }, { text: 'fotografiert', bucket: 1 }],
+              explanation: 'Yer değiştirme (ve bleiben) → sein; diğerleri → haben.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wir haben nach Kreta geflogen.',
+              wrongIndex: 1,
+              fix: 'sind',
+              explanation: 'fliegen yer değiştirme → sind geflogen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich bin ein Zimmer gebucht.',
+              wrongIndex: 1,
+              fix: 'habe',
+              explanation: 'buchen → habe gebucht.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wir haben das Museum gebesichtigt.',
+              wrongIndex: 4,
+              fix: 'besichtigt',
+              explanation: 'be- ile başlayan fiilde ge- yok: besichtigt.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wir sind mit dem Zug nach Salzburg gefahren.',
+              tr: 'Trenle Salzburg’a gittik.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich habe ein Zimmer gebucht.',
+              tr: 'Bir oda ayırttım.',
+              fromMemory: true,
+            },
           ],
         },
         {

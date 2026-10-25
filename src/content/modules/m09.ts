@@ -112,6 +112,50 @@ export const m09: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Seviyor mu, sevmiyor mu?',
+              buckets: ['seviyor', 'sevmiyor'],
+              items: [{ text: 'Ich lese gern.', bucket: 0 }, { text: 'Ich tanze sehr gern.', bucket: 0 }, { text: 'Ich mache gern Sport.', bucket: 0 }, { text: 'Ich koche nicht gern.', bucket: 1 }, { text: 'Ich schwimme nicht so gern.', bucket: 1 }, { text: 'Ich spiele nicht gern Fußball.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich liest gern Bücher.',
+              wrongIndex: 1,
+              fix: 'lese',
+              explanation: 'ich lese (er liest).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Was macht du gern?',
+              wrongIndex: 1,
+              fix: 'machst',
+              explanation: 'du machst.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Mein Bruder schwimmen gern.',
+              wrongIndex: 2,
+              fix: 'schwimmt',
+              explanation: 'mein Bruder (er) → schwimmt.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich höre gern Musik.',
+              tr: 'Müzik dinlemeyi severim.',
+            },
+            {
+              kind: 'speak',
+              text: 'Was machst du gern?',
+              tr: 'Ne yapmayı seversin?',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: '4 hobini "Ich … gern" ile say; birini "nicht gern" yap.',
           modelPhrases: ['Ich mache gern Videos. = Video çekmeyi severim.', 'Ich reise sehr gern. = Seyahat etmeyi çok severim.', 'Ich koche nicht gern. = Yemek yapmayı sevmem.', 'Ich lese gern. = Kitap okumayı severim.'],
@@ -207,6 +251,50 @@ export const m09: Module = {
             { kind: 'order', promptMd: '„Ne sıklıkla spor yapıyorsun?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'oft', 'machst', 'du', 'Sport?'], answer: 'Wie oft machst du Sport?' },
             { kind: 'mc', promptMd: '🎧 Dinle: Ne sıklıkla yüzüyor?', audioText: 'Ich gehe zweimal pro Woche schwimmen.', options: ['Haftada bir kez', 'Haftada iki kez', 'Her gün'], correctIndex: 1 },
             { kind: 'tf', textDe: 'Am Wochenende schlafe ich normalerweise lange.', statement: 'Am Wochenende steht die Person normalerweise früh auf.', answer: false, explanation: 'lange schlafen = geç saate kadar uyumak → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Sık mı, seyrek mi?',
+              buckets: ['sık', 'seyrek'],
+              items: [{ text: 'oft', bucket: 0 }, { text: 'immer', bucket: 0 }, { text: 'jeden Tag', bucket: 0 }, { text: 'selten', bucket: 1 }, { text: 'nie', bucket: 1 }, { text: 'einmal im Monat', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich mache dreimal in Woche Sport.',
+              wrongIndex: 3,
+              fix: 'pro',
+              explanation: 'Haftada üç kez: dreimal pro Woche.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Am Wochenende geht ich oft ins Kino.',
+              wrongIndex: 2,
+              fix: 'gehe',
+              explanation: 'ich gehe; zaman başta → fiil 2. sırada.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wie viel machst du Sport?',
+              wrongIndex: 1,
+              fix: 'oft',
+              explanation: 'Sıklık sorusu: Wie oft …?',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich gehe zweimal pro Woche schwimmen.',
+              tr: 'Haftada iki kez yüzmeye giderim.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wie oft machst du Sport?',
+              tr: 'Ne sıklıkla spor yapıyorsun?',
+              fromMemory: true,
+            },
           ],
         },
         {
@@ -328,6 +416,50 @@ export const m09: Module = {
             { kind: 'order', promptMd: '„Ne zaman buluşuyoruz?“ — kelimeleri doğru sıraya diz.', words: ['Wann', 'treffen', 'wir', 'uns?'], answer: 'Wann treffen wir uns?' },
             { kind: 'mc', promptMd: '🎧 Dinle: Sinema hangi gün?', audioText: 'Hast du am Freitag Zeit? Wir gehen ins Kino.', options: ['Cumartesi', 'Perşembe', 'Cuma'], correctIndex: 2 },
             { kind: 'tf', textDe: 'Ich habe leider keine Zeit, ich muss arbeiten.', statement: 'Die Person kommt mit ins Kino.', answer: false, explanation: 'keine Zeit = vakti yok → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Daveti kabul mü, ret mi?',
+              buckets: ['kabul', 'ret'],
+              items: [{ text: 'Ja, gern!', bucket: 0 }, { text: 'Klar, gute Idee!', bucket: 0 }, { text: 'Super, ich komme mit.', bucket: 0 }, { text: 'Nein, leider nicht.', bucket: 1 }, { text: 'Ich habe keine Zeit.', bucket: 1 }, { text: 'Tut mir leid, ich kann nicht.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Hast du Lust, ins Kino zu gehst?',
+              wrongIndex: 6,
+              fix: 'gehen',
+              explanation: 'zu + mastar: zu gehen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Möchtest du am Samstag Fußball spielst?',
+              wrongIndex: 5,
+              fix: 'spielen',
+              explanation: 'möchtest + mastar sonda: spielen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Nein, leider nicht. Ich habe kein Zeit.',
+              wrongIndex: 5,
+              fix: 'keine',
+              explanation: 'die Zeit → keine Zeit.',
+            },
+            {
+              kind: 'speak',
+              text: 'Hast du am Samstag Zeit?',
+              tr: 'Cumartesi vaktin var mı?',
+            },
+            {
+              kind: 'speak',
+              text: 'Möchtest du ins Kino gehen?',
+              tr: 'Sinemaya gitmek ister misin?',
+              fromMemory: true,
+            },
           ],
         },
         {
