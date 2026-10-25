@@ -104,6 +104,51 @@ export const a2m04: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Sıfat hangi eki alır?',
+              buckets: ['-e', '-en'],
+              items: [{ text: 'der rot_ Pullover', bucket: 0 }, { text: 'die blau_ Hose', bucket: 0 }, { text: 'das weiß_ Hemd', bucket: 0 }, { text: 'den rot_ Pullover (Akk.)', bucket: 1 }, { text: 'die schwarz_ Schuhe (çoğul)', bucket: 1 }, { text: 'mit dem grün_ Schal', bucket: 1 }],
+              explanation: 'der/die/das sonrası tekilde -e; eril Akkusativ, çoğul ve Dativ -en.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich nehme den blaue Pullover.',
+              wrongIndex: 3,
+              fix: 'blauen',
+              explanation: 'Eril Akkusativ: den blauen Pullover.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Die schwarzen Hose gefällt mir.',
+              wrongIndex: 1,
+              fix: 'schwarze',
+              explanation: 'die Hose (tekil, Nominativ) → die schwarze Hose.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Der Pullover ist rote.',
+              wrongIndex: 3,
+              fix: 'rot',
+              explanation: 'Fiilden sonra sıfat ek almaz: ist rot.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wie gefällt dir das grüne Kleid?',
+              tr: 'Yeşil elbiseyi nasıl buldun?',
+            },
+            {
+              kind: 'speak',
+              text: 'Kann ich die blaue Hose anprobieren?',
+              tr: 'Mavi pantolonu deneyebilir miyim?',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Bugün giydiklerini 3 cümleyle anlat (Ich trage den/die/das … + sıfat).',
           modelPhrases: [
@@ -206,6 +251,51 @@ export const a2m04: Module = {
             { kind: 'order', promptMd: '„Daha ucuz bir çantanız var mı?“', words: ['Haben', 'Sie', 'eine', 'billigere', 'Tasche?'], answer: 'Haben Sie eine billigere Tasche?' },
             { kind: 'mc', promptMd: '🎧 Dinle: Mont ne kadar?', audioText: 'Mit dem Rabatt kostet der Mantel nur noch 96 Euro.', options: ['96 €', '69 €', '106 €'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Das Kaufhaus ist am Samstag bis 18 Uhr geöffnet. Am Sonntag ist es geschlossen.', statement: 'Am Sonntag kann man im Kaufhaus einkaufen.', answer: false, explanation: 'Sonntag geschlossen → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'ein + sıfat (Nominativ): hangi ek?',
+              buckets: ['-er', '-es', '-e'],
+              items: [{ text: 'ein warm_ Mantel', bucket: 0 }, { text: 'ein schön_ Rock', bucket: 0 }, { text: 'ein klein_ Geschenk', bucket: 1 }, { text: 'ein neu_ Handy', bucket: 1 }, { text: 'eine weiß_ Bluse', bucket: 2 }, { text: 'eine bunt_ Tasche', bucket: 2 }],
+              explanation: 'ein + eril: -er (ein warmer Mantel), nötr: -es (ein kleines Geschenk), eine + dişil: -e.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich suche einen warmer Mantel.',
+              wrongIndex: 3,
+              fix: 'warmen',
+              explanation: 'Eril Akkusativ: einen warmen Mantel.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Das ist ein schöne Geschenk.',
+              wrongIndex: 3,
+              fix: 'schönes',
+              explanation: 'das Geschenk → ein schönes Geschenk.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Sie trägt eine neuer Jacke.',
+              wrongIndex: 3,
+              fix: 'neue',
+              explanation: 'die Jacke → eine neue Jacke.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich suche einen warmen Mantel für den Winter.',
+              tr: 'Kış için sıcak bir mont arıyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Kann ich mit Karte zahlen?',
+              tr: 'Kartla ödeyebilir miyim?',
+              fromMemory: true,
+            },
           ],
         },
         {
@@ -320,6 +410,52 @@ export const a2m04: Module = {
             { kind: 'order', promptMd: '„Bir ürün için şikâyette bulunmak istiyorum.“', words: ['Ich', 'möchte', 'etwas', 'reklamieren.'], answer: 'Ich möchte etwas reklamieren.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Müşteri ne istiyor?', audioText: 'Ich möchte die Schuhe zurückgeben und hätte gern mein Geld zurück.', options: ['Parasını geri istiyor', 'Başka bir numara istiyor', 'Tamir istiyor'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Gestern ist das Paket angekommen, aber die Jacke ist grün und in Größe L.', statement: 'Die Jacke hat die richtige Farbe.', answer: false, explanation: 'Mavi istedi, yeşil geldi → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Şikâyetin hangi adımı?',
+              buckets: ['1. sorun', '2. kanıt', '3. istek'],
+              items: [{ text: 'Der Reißverschluss ist kaputt.', bucket: 0 }, { text: 'Das Handy funktioniert nicht.', bucket: 0 }, { text: 'Hier ist der Kassenbon.', bucket: 1 }, { text: 'Ich habe die Rechnung dabei.', bucket: 1 }, { text: 'Ich möchte die Jacke umtauschen.', bucket: 2 }, { text: 'Ich hätte gern mein Geld zurück.', bucket: 2 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich habe ein Problem mit dem neue Handy.',
+              wrongIndex: 6,
+              fix: 'neuen',
+              explanation: 'Dativ’de sıfat hep -en: mit dem neuen Handy.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich möchte die Jacke umtauscht.',
+              wrongIndex: 4,
+              fix: 'umtauschen',
+              explanation: 'möchte + mastar sonda: umtauschen.',
+            },
+            {
+              kind: 'spot',
+              promptMd: 'Ürünün sorununu anlatıyorsun.',
+              sentence: 'Das Kabel ist von Anfang an ganz.',
+              wrongIndex: 6,
+              fix: 'kaputt',
+              alts: ['defekt'],
+              explanation: 'ganz = sağlam; şikâyet için kaputt / defekt.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich möchte die Hose zurückgeben. Hier ist der Kassenbon.',
+              tr: 'Pantolonu iade etmek istiyorum. Fiş burada.',
+            },
+            {
+              kind: 'speak',
+              text: 'Kann ich das umtauschen?',
+              tr: 'Bunu değiştirebilir miyim?',
+              fromMemory: true,
+            },
           ],
         },
         {

@@ -122,6 +122,51 @@ export const m05: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Ich nehme …: Akkusativ’de hangi artikel?',
+              buckets: ['einen', 'eine', 'ein'],
+              items: [{ text: 'Salat', bucket: 0 }, { text: 'Kaffee', bucket: 0 }, { text: 'Apfel', bucket: 0 }, { text: 'Suppe', bucket: 1 }, { text: 'Pizza', bucket: 1 }, { text: 'Banane', bucket: 1 }, { text: 'Ei', bucket: 2 }, { text: 'Bier', bucket: 2 }],
+              explanation: 'Akkusativ’de yalnız eril değişir: einen Salat; eine Suppe; ein Ei.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich nehme ein Salat.',
+              wrongIndex: 2,
+              fix: 'einen',
+              explanation: 'der Salat → Akkusativ einen Salat.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich möchte einen Suppe.',
+              wrongIndex: 2,
+              fix: 'eine',
+              explanation: 'die Suppe → eine Suppe.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich möchtest einen Tee.',
+              wrongIndex: 1,
+              fix: 'möchte',
+              explanation: 'ich möchte, du möchtest.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich möchte bitte einen Kaffee und ein Stück Kuchen.',
+              tr: 'Bir kahve ve bir dilim pasta istiyorum lütfen.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich nehme einen Salat.',
+              tr: 'Bir salata alıyorum.',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Bir kahvaltı tabağı düşün; "Ich esse/trinke …" diye 5 şey söyle (doğru artikellerle).',
           modelPhrases: ['Ich esse ein Ei und Brot. = Bir yumurta ve ekmek yerim.', 'Ich trinke einen Kaffee. = Bir kahve içerim.', 'Ich esse kein Fleisch. = Et yemem.'],
@@ -249,6 +294,50 @@ export const m05: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Bunu kim söyler?',
+              buckets: ['Garson', 'Misafir'],
+              items: [{ text: 'Was darf es sein?', bucket: 0 }, { text: 'Was möchten Sie trinken?', bucket: 0 }, { text: 'Zusammen oder getrennt?', bucket: 0 }, { text: 'Die Rechnung, bitte!', bucket: 1 }, { text: 'Ich nehme die Suppe.', bucket: 1 }, { text: 'Stimmt so.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich esse keine Fisch.',
+              wrongIndex: 2,
+              fix: 'keinen',
+              explanation: 'der Fisch → keinen Fisch.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich möchte bezahlt.',
+              wrongIndex: 2,
+              fix: 'bezahlen',
+              explanation: 'möchte + mastar: bezahlen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich nehme der Schnitzel.',
+              wrongIndex: 2,
+              fix: 'das',
+              explanation: 'das Schnitzel → Ich nehme das Schnitzel.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich möchte bitte bezahlen.',
+              tr: 'Ödemek istiyorum lütfen.',
+            },
+            {
+              kind: 'speak',
+              text: 'Was möchten Sie trinken?',
+              tr: 'Ne içmek istersiniz?',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Garson + müşteri rolünü tek başına oynayarak 6 satırlık bir sipariş diyaloğu söyle.',
           modelPhrases: ['Was möchten Sie bestellen? = Ne sipariş etmek istersiniz?', 'Ich möchte eine Suppe, bitte. = Bir çorba istiyorum, lütfen.', 'Die Rechnung, bitte! Stimmt so. = Hesap, lütfen! Üstü kalsın.'],
@@ -347,6 +436,50 @@ export const m05: Module = {
             { kind: 'order', promptMd: '„Çorbayı beğendin mi?“ — kelimeleri doğru sıraya diz.', words: ['Schmeckt', 'dir', 'die', 'Suppe?'], answer: 'Schmeckt dir die Suppe?' },
             { kind: 'mc', promptMd: '🎧 Dinle: Çorba nasıl?', audioText: 'Die Suppe ist sehr scharf, aber lecker.', options: ['Tuzlu ve soğuk', 'Tatlı ama lezzetsiz', 'Acı ama lezzetli'], correctIndex: 2 },
             { kind: 'tf', textDe: 'Ich habe Durst. Ich möchte ein Wasser.', statement: 'Die Person hat Hunger.', answer: false, explanation: 'Durst = susuzluk, Hunger = açlık → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Beğeni mi, beğenmeme mi?',
+              buckets: ['olumlu', 'olumsuz'],
+              items: [{ text: 'Das schmeckt sehr gut.', bucket: 0 }, { text: 'Sehr lecker!', bucket: 0 }, { text: 'Ich esse gern Fisch.', bucket: 0 }, { text: 'Ich mag keinen Käse.', bucket: 1 }, { text: 'Das schmeckt nicht gut.', bucket: 1 }, { text: 'Ich esse nicht gern Fleisch.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich bin Hunger.',
+              wrongIndex: 1,
+              fix: 'habe',
+              explanation: 'Almancada: Ich habe Hunger / Durst.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Der Kuchen schmecken gut.',
+              wrongIndex: 2,
+              fix: 'schmeckt',
+              explanation: 'der Kuchen (tekil) → schmeckt.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich magst Käse.',
+              wrongIndex: 1,
+              fix: 'mag',
+              explanation: 'mögen: ich mag, du magst.',
+            },
+            {
+              kind: 'speak',
+              text: 'Schmeckt es dir? – Ja, sehr lecker!',
+              tr: 'Beğendin mi? – Evet, çok lezzetli!',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich habe Durst.',
+              tr: 'Susadım.',
+              fromMemory: true,
+            },
           ],
         },
         {
