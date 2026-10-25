@@ -5,12 +5,15 @@ import { B2_BANK } from './b2';
 import { C1_BANK } from './c1';
 import { BANK_TABLES } from './tables';
 import { A1_EXTRAS } from './extrasA1';
+import { A2_EXTRAS } from './extrasA2';
+import { B1_EXTRAS } from './extrasB1';
+import { B2_C1_EXTRAS } from './extrasB2C1';
 import type { TopicExtras } from './types';
 import type { BankTopic, GrammarCategory, GrammarLevel } from './types';
 
 export { GRAMMAR_LEVELS, GRAMMAR_CATEGORIES } from './types';
 export type { BankTopic, GrammarCategory, GrammarLevel } from './types';
-const EXTRAS: Record<string, TopicExtras> = { ...A1_EXTRAS };
+const EXTRAS: Record<string, TopicExtras> = { ...A1_EXTRAS, ...A2_EXTRAS, ...B1_EXTRAS, ...B2_C1_EXTRAS };
 
 function enrich(topic: BankTopic): BankTopic {
   const extra = EXTRAS[topic.id];

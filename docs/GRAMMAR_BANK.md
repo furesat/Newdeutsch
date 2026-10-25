@@ -21,10 +21,8 @@ The explanations and questions are newly authored in Turkish, consistent with th
 ## Development phases (Claude, from 2026-10-25)
 
 1. ✅ Practice sets and links: every topic has `checks` (the original check first, then extras), shown one question at a time with a score at the end; `moreExamples` (with audio); `related` bank topics (open in place, new history entry); `modules` = course modules where the topic is practised (links to /module/:id). Extras live in `extras<Level>.ts` keyed by topic id and are merged in `index.ts`; the A1 reference blocks shared with the course stay unchanged. A1: all 25 topics have 4 questions, 2 more examples and related topics; 24 have course links (3.15 Akkusativ pronouns has no single module that teaches it, so no link). Practice options are shown in a stable per-attempt shuffled order (`shuffleMc`), answers compared as text. Opening a related topic clears search/level/category filters so it is always visible, and adds a history entry.
-2. A2 topics (14): same enrichment + course links (a2-mNN).
-3. B1 topics (12): same + b1-mNN links.
-4. B2 (11) and C1 (8): same (no course modules; C1 links to /c1 later if useful).
-5. Missing topics and tables (e.g. numbers/clock, da-/wo-words, lassen, Partizip I/II as adjectives at B1, modal particles at A2/B1), each with the full row format.
+2. ✅ A2 (14), B1 (12), B2 (11) and C1 (8) topics: same enrichment (`extrasA2.ts`, `extrasB1.ts`, `extrasB2C1.ts`) — 4 questions, 2 more examples, related topics; course links where a module teaches the topic (A2 a2-mNN, B1 b1-mNN; B2 topics link the B1 module where their basis is taught; indefinite pronouns and most C1 topics have no module). All 70 topics now have a 4-question practice set.
+3. Missing topics and tables (e.g. numbers/clock, da-/wo-words, lassen, Partizip I/II as adjectives at B1, modal particles at A2/B1), each with the full row format.
 
 ## Behavior
 
