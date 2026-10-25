@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { Copy, Plus, Star, Volume2, X } from 'lucide-react';
 import type { Article } from '@/types/content';
 import { speak, ttsSupported } from '@/lib/tts';
@@ -56,7 +57,9 @@ export function WordActionMenu({
     void navigator.clipboard?.writeText(text);
   }
 
-  return (
+  // Portal: Cam kartları backdrop-filter kullanır; bu, içindeki fixed öğeleri kartın içine hapseder
+  // (karartma yalnız balonu kaplar, menü komşu balonun arkasında kalır). Menü her zaman body'de çizilir.
+  return createPortal(
     <div
       className={cn(
         'fixed z-50',
@@ -169,6 +172,7 @@ export function WordActionMenu({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
