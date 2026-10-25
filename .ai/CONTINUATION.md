@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "Greptile fixes for practice phases 4–6: Pekiştirme blocks moved to the end of each lesson (writing drafts keyed lessonId#step no longer shift), a2-m05 spot index, ambiguous spot items get a meaning prompt, no dash in speak targets"
+last: "Greptile fixes for practice phases 4–6: Pekiştirme blocks moved to the end of each lesson (writing drafts keyed lessonId#step no longer shift), a2-m05 spot index, ambiguous spot items get a meaning prompt, no dash in speak targets; drafts from the temporary layout adopted via src/lib/lessonKeys.ts"
 chg:
 - f: src/content/modules/m01–m09.ts, src/content/a2/m01–m09.ts, src/test/practice-kinds.test.tsx
   a: add

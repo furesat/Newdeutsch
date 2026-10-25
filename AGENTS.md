@@ -117,7 +117,7 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 chg:
 - f: src/content/modules/m01–m09.ts, src/content/a2/m01–m09.ts, src/test/practice-kinds.test.tsx
   a: fix
-  n: Pekiştirme blocks moved to the end of each lesson — writing drafts are keyed lessonId#step, so blocks inserted earlier hid saved drafts; guard test (practice block last, no dash in speak targets); a2-m05 spot index; meaning prompts for ambiguous spot items (anstehen/aufrufen, in Wien, deshalb/trotzdem, nie/oft)
+  n: Pekiştirme blocks moved to the end of each lesson — writing drafts are keyed lessonId#step, so blocks inserted earlier hid saved drafts; guard test (practice block last, no dash in speak targets); a2-m05 spot index; meaning prompts for ambiguous spot items (anstehen/aufrufen, in Wien, deshalb/trotzdem, nie/oft); drafts saved under the temporary layout are adopted from the old key (src/lib/lessonKeys.ts legacyBlockKeys + outputs adoptLegacyOutput, newest wins)
 vfy:
 - c: npm run lint / npm test / npm run validate:vocabulary / npm run build
   r: pass

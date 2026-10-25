@@ -4,9 +4,11 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { EvidenceStore } from '@/lib/evidence';
 import { emptyEvidenceStore } from '@/lib/evidence';
-import { emptyOutputStore, markSelfChecked, normalizeOutputStore, saveOutputDraft, type OutputStore } from '@/lib/outputs';
+import { adoptLegacyOutput, emptyOutputStore, markSelfChecked, normalizeOutputStore, saveOutputDraft, type OutputStore } from '@/lib/outputs';
 import { TaskBlockView } from '@/features/lesson/blocks';
 import { levelOfTaskKey } from '@/features/lesson/WritingTask';
+import { legacyBlockKeys } from '@/lib/lessonKeys';
+import { COURSE, getLesson } from '@/content/course';
 import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
 
 const box = vi.hoisted(() => ({ outputs: null as unknown as OutputStore, evidence: null as unknown as EvidenceStore }));
@@ -110,6 +112,31 @@ describe('writing task', () => {
     await flush();
     await flush();
     expect(screen.queryByRole('button', { name: /geri bildirim/i })).toBeNull();
+  });
+});
+
+describe('drafts saved while practice blocks sat before speaking', () => {
+  it('maps the moved steps of shifted lessons to their old key', () => {
+    const l = getLesson('m01-l1')!.lesson;
+    const task = l.blocks.findIndex((b) => b.type === 'task');
+    expect(legacyBlockKeys('m01', l, task)).toEqual([`m01-l1#${task + 1}`]);
+    expect(legacyBlockKeys('m01', l, 0)).toEqual([]);
+    expect(legacyBlockKeys('m10', COURSE.modules.find((m) => m.id === 'm10')!.lessons[0], task)).toEqual([]);
+  });
+  it('adopts the newer draft and drops the old key', () => {
+    const old = saveOutputDraft(emptyOutputStore(), 'k#12', 'Ich heiße Mert.', 5);
+    const moved = adoptLegacyOutput(old, 'k#11', ['k#12']);
+    expect(moved.items['k#11']?.text).toBe('Ich heiße Mert.');
+    expect(moved.items['k#12']).toBeUndefined();
+    const both = saveOutputDraft(old, 'k#11', 'Neuer Text.', 9);
+    expect(adoptLegacyOutput(both, 'k#11', ['k#12'])).toBe(both);
+  });
+  it('the writing task shows a draft saved under the old key', async () => {
+    box.outputs = saveOutputDraft(emptyOutputStore(), 'a2-m01-l1#8', 'Ich war im Kino.', 1);
+    render(<TaskBlockView block={block} taskKey="a2-m01-l1#7" legacyKeys={['a2-m01-l1#8']} />);
+    await flush();
+    expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe('Ich war im Kino.');
+    expect(box.outputs.items['a2-m01-l1#7']?.text).toBe('Ich war im Kino.');
   });
 });
 
