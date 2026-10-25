@@ -17,6 +17,24 @@ export interface BankTopic extends GrammarTopic {
   steps: string[];
   story: string;
   check: GrammarCheck;
+  /** Practice set shown one question at a time: `check` first, then the extras. */
+  checks: GrammarCheck[];
+  /** Examples beyond the reference block (the A1 block is shared with the course and stays unchanged). */
+  moreExamples: { de: string; tr: string }[];
+  /** Bank topic ids worth reading next. */
+  related: string[];
+  /** Course module ids (A1 mNN, A2 a2-mNN, B1 b1-mNN) where the topic is practised. */
+  modules: string[];
+}
+export interface TopicExtras {
+  examples?: [string, string][];
+  checks?: GrammarCheck[];
+  related?: string[];
+  modules?: string[];
+}
+/** Fills the derived fields; extras are merged later in index.ts. */
+export function withDefaults(t: Omit<BankTopic, 'checks' | 'moreExamples' | 'related' | 'modules'>): BankTopic {
+  return { ...t, checks: [t.check], moreExamples: [], related: [], modules: [] };
 }
 
 // Compact authoring format; answers are literal text, never display positions.
@@ -28,9 +46,9 @@ export type LessonRow = [
 ];
 export function topicFromRow(r: LessonRow): BankTopic {
   const [id, level, category, title, explanationMd, formula, steps, story, examples, pitfalls, prompt, options, answer, feedback] = r;
-  return {
+  return withDefaults({
     id, level, category, title, formula, steps: steps.split('|'), story,
     block: { type: 'grammar', title, explanationMd, examples: examples.map(([de, tr]) => ({ de, tr })), pitfalls },
     check: { prompt, options, answer, explanation: feedback },
-  };
+  });
 }

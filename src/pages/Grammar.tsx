@@ -4,39 +4,84 @@ import { BookOpen, ChevronDown, ChevronRight, Search, Shapes, Sigma, MessageCirc
 import { useT } from '@/i18n';
 import { GRAMMAR_BANK, GRAMMAR_CATEGORIES, GRAMMAR_LEVELS, findGrammarTopics, type BankTopic, type GrammarCategory, type GrammarLevel } from '@/content/grammarBank';
 import { GrammarBlockView } from '@/features/lesson/blocks';
+import { SpeakButton } from '@/components/ui/SpeakButton';
+import { getModule } from '@/content/course';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, EmptyState } from '@/components/ui/primitives';
 import { cn } from '@/lib/utils';
+import { mcSeed, randomSeed, shuffleMc } from '@/lib/mcShuffle';
 
 type ReadingMode = 'both' | 'formula' | 'story';
 
-function QuickCheck({ topic }: { topic: BankTopic }) {
+function Practice({ topic }: { topic: BankTopic }) {
   const { t } = useT();
+  const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState('');
   const [checked, setChecked] = useState(false);
-  const correct = choice === topic.check.answer;
+  const [score, setScore] = useState(0);
+  const [seed, setSeed] = useState(randomSeed);
+  const total = topic.checks.length;
+  const done = index >= total;
+  const check = topic.checks[Math.min(index, total - 1)];
+  // Content lists the answer first; show a stable per-attempt order. Answers are compared as text.
+  const options = useMemo(
+    () => shuffleMc(check.options.length, check.options.indexOf(check.answer), mcSeed(seed, index, check.prompt)).order.map((i) => check.options[i]),
+    [check, seed, index],
+  );
+  const correct = choice === check.answer;
+  function submit() {
+    setChecked(true);
+    if (correct) setScore((n) => n + 1);
+  }
+  function next() {
+    setIndex((i) => i + 1);
+    setChoice('');
+    setChecked(false);
+  }
+  function restart() {
+    setIndex(0);
+    setChoice('');
+    setChecked(false);
+    setScore(0);
+    setSeed(randomSeed());
+  }
   return (
     <Card className="space-y-3 bg-surface-2">
-      <h4 className="font-bold">{t('gram.check')}</h4>
-      <fieldset className="space-y-2" disabled={checked} lang="tr">
-        <legend className="mb-2 text-sm font-medium">{topic.check.prompt}</legend>
-        {topic.check.options.map((option) => (
-          <label key={option} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border border-border px-3 py-3 text-sm', choice === option && 'border-primary bg-primary/10')}>
-            <input type="radio" name={`grammar-${topic.id}`} value={option} checked={choice === option} onChange={() => setChoice(option)} className="mt-0.5 h-4 w-4 shrink-0 accent-primary" />
-            <span className="min-w-0 break-words">{option}</span>
-          </label>
-        ))}
-      </fieldset>
-      {!checked ? (
-        <Button size="sm" disabled={!choice} onClick={() => setChecked(true)}>{t('gram.checkAnswer')}</Button>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h4 className="font-bold">{t('gram.check')}</h4>
+        {total > 1 && !done && <span className="text-xs text-muted">{t('gram.question', { i: index + 1, n: total })}</span>}
+      </div>
+      {done ? (
+        <div role="status" className="space-y-3">
+          <p className="font-bold">{t('gram.score', { n: score, total })}</p>
+          <Button size="sm" variant="secondary" onClick={restart}>{t('gram.restart')}</Button>
+        </div>
       ) : (
         <>
-          <div role="status" className="space-y-1 text-sm">
-            <p className="font-bold">{t(correct ? 'gram.correct' : 'gram.tryAgain')}</p>
-            {!correct && <p>{t('gram.answer')}: <strong>{topic.check.answer}</strong></p>}
-            <p lang="tr">{topic.check.explanation}</p>
-          </div>
-          <Button size="sm" variant="secondary" onClick={() => { setChoice(''); setChecked(false); }}>{t('gram.retry')}</Button>
+          <fieldset className="space-y-2" disabled={checked} lang="tr">
+            <legend className="mb-2 text-sm font-medium">{check.prompt}</legend>
+            {options.map((option) => (
+              <label key={option} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border border-border px-3 py-3 text-sm', choice === option && 'border-primary bg-primary/10')}>
+                <input type="radio" name={`grammar-${topic.id}-${index}`} value={option} checked={choice === option} onChange={() => setChoice(option)} className="mt-0.5 h-4 w-4 shrink-0 accent-primary" />
+                <span className="min-w-0 break-words">{option}</span>
+              </label>
+            ))}
+          </fieldset>
+          {!checked ? (
+            <Button size="sm" disabled={!choice} onClick={submit}>{t('gram.checkAnswer')}</Button>
+          ) : (
+            <>
+              <div role="status" className="space-y-1 text-sm">
+                <p className="font-bold">{t(correct ? 'gram.correct' : 'gram.tryAgain')}</p>
+                {!correct && <p>{t('gram.answer')}: <strong>{check.answer}</strong></p>}
+                <p lang="tr">{check.explanation}</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {total > 1 && <Button size="sm" onClick={next}>{index + 1 < total ? t('gram.next') : t('gram.finish')}</Button>}
+                <Button size="sm" variant="secondary" onClick={() => { setChoice(''); setChecked(false); if (correct) setScore((n) => n - 1); }}>{t('gram.retry')}</Button>
+              </div>
+            </>
+          )}
         </>
       )}
       <p className="text-xs text-muted">{t('gram.practiceNote')}</p>
@@ -44,7 +89,47 @@ function QuickCheck({ topic }: { topic: BankTopic }) {
   );
 }
 
-function TopicLesson({ topic, mode }: { topic: BankTopic; mode: ReadingMode }) {
+function TopicLinks({ topic, onOpen }: { topic: BankTopic; onOpen: (id: string) => void }) {
+  const { t } = useT();
+  const related = topic.related.map((id) => GRAMMAR_BANK.find((g) => g.id === id)).filter((g): g is BankTopic => !!g);
+  const modules = topic.modules.map((id) => getModule(id)).filter((m): m is NonNullable<ReturnType<typeof getModule>> => !!m);
+  if (!related.length && !modules.length) return null;
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {related.length > 0 && (
+        <section aria-labelledby={`related-${topic.id}`} className="min-w-0">
+          <h4 id={`related-${topic.id}`} className="mb-2 text-sm font-bold">{t('gram.related')}</h4>
+          <ul className="flex flex-wrap gap-2">
+            {related.map((g) => (
+              <li key={g.id}>
+                <button type="button" onClick={() => onOpen(g.id)} className="min-h-11 rounded-xl border border-border bg-surface px-3 py-2 text-left text-sm hover:bg-surface-2">
+                  <span className="mr-1 text-xs font-bold text-primary">{g.level}</span><span lang="tr">{g.title}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {modules.length > 0 && (
+        <section aria-labelledby={`course-${topic.id}`} className="min-w-0">
+          <h4 id={`course-${topic.id}`} className="mb-2 text-sm font-bold">{t('gram.inCourse')}</h4>
+          <ul className="space-y-2">
+            {modules.map((m) => (
+              <li key={m.id}>
+                <Link to={`/module/${m.id}`} className="flex min-h-11 items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm hover:bg-surface-2">
+                  <span className="min-w-0 flex-1" lang="tr">{m.title}</span>
+                  <ChevronRight size={16} aria-hidden className="shrink-0 text-muted" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function TopicLesson({ topic, mode, onOpen }: { topic: BankTopic; mode: ReadingMode; onOpen: (id: string) => void }) {
   const { t } = useT();
   return (
     <div className="space-y-5 border-t border-border p-4 sm:p-5">
@@ -66,7 +151,21 @@ function TopicLesson({ topic, mode }: { topic: BankTopic; mode: ReadingMode }) {
         )}
       </div>
       <div lang="tr"><GrammarBlockView block={topic.block} /></div>
-      <QuickCheck key={topic.id} topic={topic} />
+      {topic.moreExamples.length > 0 && (
+        <section aria-labelledby={`more-${topic.id}`}>
+          <h4 id={`more-${topic.id}`} className="mb-2 text-sm font-bold">{t('gram.moreExamples')}</h4>
+          <ul className="space-y-2">
+            {topic.moreExamples.map((ex) => (
+              <li key={ex.de} className="flex items-start gap-2 rounded-xl bg-surface-2 px-3 py-2">
+                <SpeakButton text={ex.de} />
+                <span className="min-w-0"><span className="block break-words font-medium" lang="de">{ex.de}</span><span className="block break-words text-sm text-muted" lang="tr">{ex.tr}</span></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <Practice key={topic.id} topic={topic} />
+      <TopicLinks topic={topic} onOpen={onOpen} />
     </div>
   );
 }
@@ -100,6 +199,15 @@ export default function Grammar() {
       if (filter) next.delete('topic');
       return next;
     }, { replace: key !== 'topic' });
+  }
+  // Related topics may sit outside the current filters: clear them so the destination is visible.
+  function openTopic(id: string) {
+    setParams((old) => {
+      const next = new URLSearchParams(old);
+      for (const key of ['q', 'level', 'category']) next.delete(key);
+      next.set('topic', id);
+      return next;
+    });
   }
   function reset() {
     setParams((old) => {
@@ -184,7 +292,7 @@ export default function Grammar() {
                             <ChevronDown size={18} aria-hidden className={cn('shrink-0 text-muted transition-transform motion-reduce:transition-none', open && 'rotate-180')} />
                           </button>
                         </h3>
-                        <div id={`lesson-${topic.id}`} role="region" aria-labelledby={`toggle-${topic.id}`} hidden={!open}>{open && <TopicLesson topic={topic} mode={mode} />}</div>
+                        <div id={`lesson-${topic.id}`} role="region" aria-labelledby={`toggle-${topic.id}`} hidden={!open}>{open && <TopicLesson topic={topic} mode={mode} onOpen={openTopic} />}</div>
                       </li>
                     );
                   })}
