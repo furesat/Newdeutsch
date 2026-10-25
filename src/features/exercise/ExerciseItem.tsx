@@ -5,7 +5,8 @@ import { getLang, translate, type MessageKey } from '@/i18n';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 import { motion } from 'framer-motion';
 import { Check, X, Volume2, Lightbulb, Turtle } from 'lucide-react';
-import type { Exercise, DialogueComplete, SortItems, SpotError } from '@/types/content';
+import type { Exercise, DialogueComplete, SortItems, SpeakItem, SpotError } from '@/types/content';
+import { PronunciationFeedback, PronunciationMicButton, usePronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { isBlankLine } from '@/types/content';
 import { checkAnswer, sameSentence } from '@/lib/answer';
 import { checkSpot, spotCorrected, spotTokens } from '@/lib/spot';
@@ -683,6 +684,63 @@ function SortItemView({ item, onDone }: { item: SortItems; onDone: ItemProps['on
   );
 }
 
+// ── Dinle ve söyle ────────────────────────────────────────────────────
+/** Telaffuz puanı bu eşiğin üstündeyse cevap doğru sayılır (kelime eşleşmesi kaba olduğu için yumuşak). */
+export const SPEAK_PASS = 60;
+
+function SpeakItemView({ item, onDone }: { item: SpeakItem; onDone: ItemProps['onDone'] }) {
+  const pron = usePronunciationPractice(item.text);
+  const [typed, setTyped] = useState(false);
+  if (!pron.supported || typed) {
+    // Mikrofon/konuşma tanıma yoksa: aynı cümleyi yazarak üret (nesnel kontrol).
+    return (
+      <TextInputItem
+        prompt={
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('ex.speakTypeTitle')}</p>
+            <p className="text-lg font-semibold">{item.tr}</p>
+          </div>
+        }
+        answer={item.text}
+        audioText={item.fromMemory ? undefined : item.text}
+        onDone={onDone}
+      />
+    );
+  }
+  const done = pron.score !== null;
+  const passed = done && (pron.score ?? 0) >= SPEAK_PASS;
+  const showText = !item.fromMemory || done;
+  return (
+    <div className="space-y-3">
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt(item.fromMemory ? 'ex.speakMemoryTitle' : 'ex.speakTitle')}</p>
+      <p className="text-sm text-muted">{item.tr}</p>
+      <div className="flex items-center gap-3 rounded-xl bg-surface-2 p-3">
+        {showText ? (
+          <>
+            <SpeakButton text={item.text} size={18} />
+            <p lang="de" className="flex-1 text-lg font-semibold">
+              {item.text}
+            </p>
+          </>
+        ) : (
+          <p className="flex-1 text-sm text-muted">{tt('ex.speakMemoryHint')}</p>
+        )}
+        <PronunciationMicButton state={pron} />
+      </div>
+      <PronunciationFeedback state={pron} />
+      {done ? (
+        <Button full size="lg" onClick={() => onDone(passed)}>
+          {tt('ex.continue')}
+        </Button>
+      ) : (
+        <button type="button" onClick={() => setTyped(true)} className="w-full text-center text-sm font-medium text-muted underline">
+          {tt('ex.speakTypeInstead')}
+        </button>
+      )}
+    </div>
+  );
+}
+
 // ── Dialogue complete ─────────────────────────────────────────────────
 function DialogueCompleteItem({ item, onDone }: { item: DialogueComplete; onDone: ItemProps['onDone'] }) {
   const blanks = item.lines.filter(isBlankLine);
@@ -762,6 +820,8 @@ function ExerciseSwitch({ item, onDone, shuffleSeed }: ItemProps) {
       return <SpotItem item={item} onDone={onDone} />;
     case 'sort':
       return <SortItemView item={item} onDone={onDone} />;
+    case 'speak':
+      return <SpeakItemView item={item} onDone={onDone} />;
     case 'translate':
       return (
         <TextInputItem

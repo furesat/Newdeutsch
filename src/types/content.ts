@@ -124,7 +124,8 @@ export type Exercise =
   | TrueFalse
   | Dictation
   | SpotError
-  | SortItems;
+  | SortItems
+  | SpeakItem;
 
 export type ExerciseKind = Exercise['kind'];
 
@@ -202,6 +203,15 @@ export interface SortItems {
   buckets: string[];
   items: { text: string; bucket: number }[];
   explanation?: string;
+}
+
+/** Dinle ve söyle: cümleyi sesli söyle; telaffuz kontrolü varsa puanlanır, yoksa yazarak cevap verilir. */
+export interface SpeakItem {
+  kind: 'speak';
+  text: string; // Almanca hedef cümle
+  tr: string;
+  /** true: önce yalnız Türkçe görünür, cümle hafızadan söylenir (sonra açılır). */
+  fromMemory?: boolean;
 }
 
 export interface ExerciseBlock {

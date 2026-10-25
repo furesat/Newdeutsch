@@ -200,6 +200,8 @@ export function mistakeSummary(item: MistakeItem): { prompt: string; answer: str
         prompt: stripMd(item.promptMd ?? item.buckets.join(' / ')),
         answer: item.buckets.map((b, i) => `${b}: ${item.items.filter((x) => x.bucket === i).map((x) => x.text).join(', ')}`).join(' · '),
       };
+    case 'speak':
+      return { prompt: item.tr, answer: item.text };
     case 'fix':
       return { prompt: item.wrong, answer: item.correct };
   }
