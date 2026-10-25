@@ -115,15 +115,15 @@ export const enM14: Module = {
           items: [
             {
               kind: 'sort',
-              promptMd: 'Which rule does the sentence show?',
-              buckets: ['verb second', 'verb at the end', 'accusative den/einen'],
+              promptMd: 'What stands at the end of the sentence?',
+              buckets: ['infinitive (modal verb)', 'participle (Perfekt)', 'separable prefix'],
               items: [
-                { text: 'Morgen fahre ich nach Wien.', bucket: 0 },
-                { text: 'Am Abend koche ich.', bucket: 0 },
-                { text: 'Ich kann gut schwimmen.', bucket: 1 },
+                { text: 'Ich kann gut schwimmen.', bucket: 0 },
+                { text: 'Wir müssen heute arbeiten.', bucket: 0 },
                 { text: 'Ich habe Pizza gegessen.', bucket: 1 },
-                { text: 'Ich kaufe einen Tisch.', bucket: 2 },
-                { text: 'Siehst du den Bus?', bucket: 2 },
+                { text: 'Sie ist nach Wien gefahren.', bucket: 1 },
+                { text: 'Ich stehe um sieben auf.', bucket: 2 },
+                { text: 'Ich rufe dich morgen an.', bucket: 2 },
               ],
             },
             {

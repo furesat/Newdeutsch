@@ -392,7 +392,7 @@ export const enM13: Module = {
           type: 'grammar',
           title: '🟦 Dates: am ersten Mai — and polite questions',
           explanationMd:
-            'For a date, German uses an **ordinal number with -en after am**: *am **ersten** Mai, am **zweiten**, am **dritten**, am **siebten**, am **zwanzigsten*** (1–19 add **-ten**, from 20 add **-sten**; irregular: ersten, dritten, siebten). Written: *am 1. Mai* — the dot means "-th". Polite questions for appointments: **Passt es Ihnen am Dienstag?** (Does Tuesday suit you?) **Haben Sie am Freitag Zeit?** **Geht es um zehn Uhr?** To move or cancel: *Ich muss den Termin leider **absagen** / **verschieben**.*',
+            'For a date, German uses an **ordinal number with -en after am**: *am **ersten** Mai, am **zweiten**, am **dritten**, am **siebten**, am **zwanzigsten*** (1–19 add **-ten**, from 20 add **-sten**; irregular: ersten, dritten, siebten, and achten with only one t). Written: *am 1. Mai* — the dot means "-th". Polite questions for appointments: **Passt es Ihnen am Dienstag?** (Does Tuesday suit you?) **Haben Sie am Freitag Zeit?** **Geht es um zehn Uhr?** To move or cancel: *Ich muss den Termin leider **absagen** / **verschieben**.*',
           tables: [
             {
               headers: ['Written', 'Spoken'],
