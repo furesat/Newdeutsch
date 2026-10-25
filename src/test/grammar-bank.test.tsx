@@ -144,6 +144,27 @@ describe('Grammar Bank page', () => {
     expect(screen.getByTestId('location')).toHaveTextContent(`topic=${topic.related[0]}`);
   });
 
+  it('opens a related topic outside the active level filter', () => {
+    openPage('/grammar?topic=3.11&level=A1');
+    const related = screen.getByRole('heading', { name: 'İlgili konular' }).parentElement!;
+    fireEvent.click(within(related).getByRole('button', { name: /Konjunktiv II/ }));
+    expect(screen.getByTestId('location')).not.toHaveTextContent('level=');
+    expect(screen.getByRole('region', { name: /Konjunktiv II · Kibar/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'History back' }));
+    expect(screen.getByTestId('location')).toHaveTextContent('level=A1');
+  });
+
+  it('does not always show the answer first', () => {
+    const firsts = new Set<boolean>();
+    for (let i = 0; i < 12; i++) {
+      const { unmount } = openPage('/grammar?topic=3.2');
+      const radios = screen.getAllByRole('radio');
+      firsts.add((radios[0] as HTMLInputElement).value === GRAMMAR_BANK.find((g) => g.id === '3.2')!.check.answer);
+      unmount();
+    }
+    expect(firsts.has(false)).toBe(true);
+  });
+
   it('supports browser Back between topics and clears an open topic when filtering', () => {
     openPage();
     fireEvent.click(screen.getByRole('button', { name: /Şahıs Zamirleri/ }));

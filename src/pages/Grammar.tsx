@@ -9,6 +9,7 @@ import { getModule } from '@/content/course';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, EmptyState } from '@/components/ui/primitives';
 import { cn } from '@/lib/utils';
+import { mcSeed, randomSeed, shuffleMc } from '@/lib/mcShuffle';
 
 type ReadingMode = 'both' | 'formula' | 'story';
 
@@ -18,9 +19,15 @@ function Practice({ topic }: { topic: BankTopic }) {
   const [choice, setChoice] = useState('');
   const [checked, setChecked] = useState(false);
   const [score, setScore] = useState(0);
+  const [seed, setSeed] = useState(randomSeed);
   const total = topic.checks.length;
   const done = index >= total;
   const check = topic.checks[Math.min(index, total - 1)];
+  // Content lists the answer first; show a stable per-attempt order. Answers are compared as text.
+  const options = useMemo(
+    () => shuffleMc(check.options.length, check.options.indexOf(check.answer), mcSeed(seed, index, check.prompt)).order.map((i) => check.options[i]),
+    [check, seed, index],
+  );
   const correct = choice === check.answer;
   function submit() {
     setChecked(true);
@@ -36,6 +43,7 @@ function Practice({ topic }: { topic: BankTopic }) {
     setChoice('');
     setChecked(false);
     setScore(0);
+    setSeed(randomSeed());
   }
   return (
     <Card className="space-y-3 bg-surface-2">
@@ -52,7 +60,7 @@ function Practice({ topic }: { topic: BankTopic }) {
         <>
           <fieldset className="space-y-2" disabled={checked} lang="tr">
             <legend className="mb-2 text-sm font-medium">{check.prompt}</legend>
-            {check.options.map((option) => (
+            {options.map((option) => (
               <label key={option} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border border-border px-3 py-3 text-sm', choice === option && 'border-primary bg-primary/10')}>
                 <input type="radio" name={`grammar-${topic.id}-${index}`} value={option} checked={choice === option} onChange={() => setChoice(option)} className="mt-0.5 h-4 w-4 shrink-0 accent-primary" />
                 <span className="min-w-0 break-words">{option}</span>
@@ -192,6 +200,15 @@ export default function Grammar() {
       return next;
     }, { replace: key !== 'topic' });
   }
+  // Related topics may sit outside the current filters: clear them so the destination is visible.
+  function openTopic(id: string) {
+    setParams((old) => {
+      const next = new URLSearchParams(old);
+      for (const key of ['q', 'level', 'category']) next.delete(key);
+      next.set('topic', id);
+      return next;
+    });
+  }
   function reset() {
     setParams((old) => {
       const next = new URLSearchParams(old);
@@ -275,7 +292,7 @@ export default function Grammar() {
                             <ChevronDown size={18} aria-hidden className={cn('shrink-0 text-muted transition-transform motion-reduce:transition-none', open && 'rotate-180')} />
                           </button>
                         </h3>
-                        <div id={`lesson-${topic.id}`} role="region" aria-labelledby={`toggle-${topic.id}`} hidden={!open}>{open && <TopicLesson topic={topic} mode={mode} onOpen={(id) => update('topic', id)} />}</div>
+                        <div id={`lesson-${topic.id}`} role="region" aria-labelledby={`toggle-${topic.id}`} hidden={!open}>{open && <TopicLesson topic={topic} mode={mode} onOpen={openTopic} />}</div>
                       </li>
                     );
                   })}
