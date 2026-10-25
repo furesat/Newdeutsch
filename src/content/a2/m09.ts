@@ -102,6 +102,50 @@ export const a2m09: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Komparativ’de umlaut var mı?',
+              buckets: ['umlaut yok', 'umlaut var'],
+              items: [{ text: 'schnell → schneller', bucket: 0 }, { text: 'billig → billiger', bucket: 0 }, { text: 'langsam → langsamer', bucket: 0 }, { text: 'alt → älter', bucket: 1 }, { text: 'groß → größer', bucket: 1 }, { text: 'jung → jünger', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Kino ist teurer wie Fernsehen.',
+              wrongIndex: 3,
+              fix: 'als',
+              explanation: 'Komparativ + als: teurer als.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Mein Bruder ist alter als ich.',
+              wrongIndex: 3,
+              fix: 'älter',
+              explanation: 'alt → älter (umlaut).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Lesen ist so spannend als ein Film.',
+              wrongIndex: 4,
+              fix: 'wie',
+              explanation: 'Eşitlik: so … wie.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich finde Bücher spannender als Filme.',
+              tr: 'Kitapları filmlerden daha heyecanlı buluyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Was machst du lieber: lesen oder fernsehen?',
+              tr: 'Neyi daha çok seversin: okumayı mı, televizyon izlemeyi mi?',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'İki boş zaman etkinliğini karşılaştır: hangisi daha ucuz, daha eğlenceli, hangisini daha çok seviyorsun?',
           modelPhrases: [
@@ -206,6 +250,51 @@ export const a2m09: Module = {
             { kind: 'order', promptMd: '„Bu yıllardır izlediğim en iyi dizi.“', words: ['Das', 'ist', 'die', 'beste', 'Serie', 'seit', 'Jahren.'], answer: 'Das ist die beste Serie seit Jahren.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Kişi haberleri en çok nereden takip ediyor?', audioText: 'Zeitung lese ich kaum, die Nachrichten höre ich am meisten im Radio.', options: ['Radyodan', 'Gazeteden', 'Televizyondan'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Das Handy ist am beliebtesten, 40 Personen lesen die Nachrichten dort. Nur 6 Personen lesen noch eine gedruckte Zeitung.', statement: 'Die meisten lesen eine gedruckte Zeitung.', answer: false, explanation: 'sadece 6 kişi → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Superlativ: hangi biçim?',
+              buckets: ['am …sten', 'der/die/das …ste'],
+              items: [{ text: 'Diese Serie ist am spannendsten.', bucket: 0 }, { text: 'Am liebsten sehe ich Krimis.', bucket: 0 }, { text: 'Der Film war am lustigsten.', bucket: 0 }, { text: 'Das ist die beste Serie.', bucket: 1 }, { text: 'Ich sehe den lustigsten Film.', bucket: 1 }, { text: 'Das ist das schönste Lied.', bucket: 1 }],
+              explanation: 'Yalnız / fiille → am …sten; isimden önce → artikel + …ste(n).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Diese Serie ist am spannendste.',
+              wrongIndex: 4,
+              fix: 'spannendsten',
+              explanation: 'am + -sten: am spannendsten.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Das ist der beste Serie.',
+              wrongIndex: 2,
+              fix: 'die',
+              explanation: 'die Serie → die beste Serie.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Das ist das guteste Buch.',
+              wrongIndex: 3,
+              fix: 'beste',
+              explanation: 'gut düzensiz: besser, am besten, das beste.',
+            },
+            {
+              kind: 'speak',
+              text: 'Am liebsten sehe ich Krimis.',
+              tr: 'En çok polisiye izlerim.',
+            },
+            {
+              kind: 'speak',
+              text: 'Was ist deine Lieblingsserie?',
+              tr: 'En sevdiğin dizi ne?',
+              fromMemory: true,
+            },
           ],
         },
         {
@@ -318,6 +407,50 @@ export const a2m09: Module = {
             { kind: 'order', promptMd: '„Biletler geçen yıldan daha pahalıydı.“', words: ['Die', 'Karten', 'waren', 'teurer', 'als', 'letztes', 'Jahr.'], answer: 'Die Karten waren teurer als letztes Jahr.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Kişi gösteri hakkında ne düşünüyor?', audioText: 'Meiner Meinung nach war die Vorstellung zu lang, aber die Musik war toll.', options: ['Çok uzundu ama müzik harikaydı', 'Kısa ve sıkıcıydı', 'Her şey mükemmeldi'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Am besten hat mir ein kleines Bild vom Mönchsberg gefallen. Der Eintritt war für Studierende günstiger.', statement: 'Für Studierende war der Eintritt teurer.', answer: false, explanation: 'günstiger = daha ucuz → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Olumlu mu, olumsuz mu?',
+              buckets: ['olumlu', 'olumsuz'],
+              items: [{ text: 'Das Konzert hat mir sehr gut gefallen.', bucket: 0 }, { text: 'Die Musik war super.', bucket: 0 }, { text: 'Meiner Meinung nach war es toll.', bucket: 0 }, { text: 'Es war mir zu laut.', bucket: 1 }, { text: 'Die Ausstellung hat mir nicht so gut gefallen.', bucket: 1 }, { text: 'Die Karten waren zu teuer.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Mir haben das Konzert gut gefallen.',
+              wrongIndex: 1,
+              fix: 'hat',
+              explanation: 'das Konzert tekil → hat … gefallen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich hat der Film gut gefallen.',
+              wrongIndex: 0,
+              fix: 'Mir',
+              explanation: 'gefallen + Dativ: Mir hat der Film gefallen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Das sehe ich anderes.',
+              wrongIndex: 3,
+              fix: 'anders',
+              explanation: 'Kalıp: Das sehe ich anders.',
+            },
+            {
+              kind: 'speak',
+              text: 'Meiner Meinung nach war das Konzert zu laut.',
+              tr: 'Bence konser fazla gürültülüydü.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wie hat dir der Film gefallen?',
+              tr: 'Filmi beğendin mi?',
+              fromMemory: true,
+            },
           ],
         },
         {
