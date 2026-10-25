@@ -102,6 +102,51 @@ export const m02: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Sayının sonu nasıl yazılır?',
+              buckets: ['-zig', '-ßig', '-zehn'],
+              items: [{ text: 'zwanzig', bucket: 0 }, { text: 'vierzig', bucket: 0 }, { text: 'sechzig', bucket: 0 }, { text: 'dreißig', bucket: 1 }, { text: 'dreizehn', bucket: 2 }, { text: 'siebzehn', bucket: 2 }],
+              explanation: 'Onluklar -zig ile biter; tek istisna dreißig (-ßig). 13–19 -zehn ile biter.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich bin dreizig Jahre alt.',
+              wrongIndex: 2,
+              fix: 'dreißig',
+              explanation: '30 = dreißig (ß ile).',
+            },
+            {
+              kind: 'spot',
+              sentence: '45 = vierzigundfünf',
+              wrongIndex: 2,
+              fix: 'fünfundvierzig',
+              explanation: 'Almancada birler önce gelir: fünf + und + vierzig.',
+            },
+            {
+              kind: 'spot',
+              sentence: '17 = siebenzehn',
+              wrongIndex: 2,
+              fix: 'siebzehn',
+              explanation: '17 ve 70’te -en düşer: siebzehn, siebzig.',
+            },
+            {
+              kind: 'speak',
+              text: 'Das kostet neunzehn Euro.',
+              tr: 'Bu on dokuz euro tutuyor.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich bin einundzwanzig Jahre alt.',
+              tr: '21 yaşındayım.',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Doğum yılını, yaşını, ev numaranı ve takipçi sayını yüksek sesle söyle.',
           modelPhrases: ['Ich bin vierundzwanzig. = Yirmi dört yaşındayım.', 'Meine Nummer ist null sechs sechs vier … = Numaram sıfır altı altı dört …', 'Ich habe zweitausend Follower. = İki bin takipçim var.'],
@@ -209,6 +254,52 @@ export const m02: Module = {
             { kind: 'order', promptMd: '„Mesleğin ne?“ — kelimeleri doğru sıraya diz.', words: ['Was', 'machst', 'du', 'beruflich?'], answer: 'Was machst du beruflich?' },
             { kind: 'mc', promptMd: '🎧 Dinle: Kişinin mesleği ne?', audioText: 'Ich bin dreiundzwanzig und ich arbeite als Lehrerin.', options: ['Doktor', 'Öğretmen', 'Satıcı'], correctIndex: 1 },
             { kind: 'tf', textDe: 'Jonas ist Arzt. Er ist vierzig Jahre alt.', statement: 'Jonas ist vierzehn.', answer: false, explanation: 'vierzig = 40, vierzehn = 14 → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'haben fiilinin hangi biçimi?',
+              buckets: ['habe', 'hat', 'haben'],
+              items: [{ text: 'ich', bucket: 0 }, { text: 'er', bucket: 1 }, { text: 'sie (o, kadın)', bucket: 1 }, { text: 'es', bucket: 1 }, { text: 'wir', bucket: 2 }, { text: 'Sie (resmî)', bucket: 2 }],
+              explanation: 'ich habe · er/sie/es hat · wir/sie/Sie haben (du hast, ihr habt).',
+            },
+            {
+              kind: 'spot',
+              promptMd: 'Anna hakkında konuşuyorsun.',
+              sentence: 'Sie ist Lehrer.',
+              wrongIndex: 2,
+              fix: 'Lehrerin',
+              explanation: 'Kadın için meslek -in alır: Lehrerin.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wie alt hast du?',
+              wrongIndex: 2,
+              fix: 'bist',
+              explanation: 'Yaş sein ile sorulur: Wie alt bist du?',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Er habt zwei Kinder.',
+              wrongIndex: 1,
+              fix: 'hat',
+              explanation: 'er/sie/es hat; habt ihr içindir.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich bin vierundzwanzig Jahre alt.',
+              tr: '24 yaşındayım.',
+            },
+            {
+              kind: 'speak',
+              text: 'Was bist du von Beruf?',
+              tr: 'Mesleğin ne? (samimi)',
+              fromMemory: true,
+            },
           ],
         },
         {
@@ -336,6 +427,48 @@ export const m02: Module = {
             { kind: 'order', promptMd: '„Soyadınız nedir?“ — kelimeleri doğru sıraya diz.', words: ['Wie', 'ist', 'Ihr', 'Nachname?'], answer: 'Wie ist Ihr Nachname?' },
             { kind: 'mc', promptMd: '🎧 Dinle: Soyadı hangisi?', audioText: 'Mein Nachname ist Demir. D – E – M – I – R.', options: ['Damir', 'Demirel', 'Demir'], correctIndex: 2 },
             { kind: 'tf', textDe: 'Ich bin ledig und wohne in der Hauptstraße 5.', statement: 'Die Person ist verheiratet.', answer: false, explanation: 'ledig = bekâr → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Samimi mi, resmî mi?',
+              buckets: ['du (samimi)', 'Sie (resmî)'],
+              items: [{ text: 'Wie ist deine Adresse?', bucket: 0 }, { text: 'Wo wohnst du?', bucket: 0 }, { text: 'Wie ist deine Telefonnummer?', bucket: 0 }, { text: 'Wie ist Ihre Adresse?', bucket: 1 }, { text: 'Wo wohnen Sie?', bucket: 1 }, { text: 'Wie ist Ihre E-Mail-Adresse?', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wie ist Ihr Telefonnummer?',
+              wrongIndex: 2,
+              fix: 'Ihre',
+              explanation: 'die Telefonnummer → Ihre Telefonnummer.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wo wohnt du?',
+              wrongIndex: 1,
+              fix: 'wohnst',
+              explanation: 'du → wohnst.',
+            },
+            {
+              kind: 'fill',
+              promptMd: 'Mein ___ ist Yılmaz, mein Vorname ist Elif.',
+              blanks: [{ answer: 'Nachname', alts: ['Familienname'] }],
+            },
+            {
+              kind: 'speak',
+              text: 'Meine E-Mail-Adresse ist elif at mail Punkt com.',
+              tr: 'E-posta adresim elif@mail.com.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wie ist Ihre Telefonnummer?',
+              tr: 'Telefon numaranız ne? (resmî)',
+              fromMemory: true,
+            },
           ],
         },
         {

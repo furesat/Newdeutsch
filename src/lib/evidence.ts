@@ -83,6 +83,8 @@ export function evidenceShape(item: Exercise): { skill: SkillFamily; strength: E
       return { skill: 'grammar-in-context', strength: 'recall' };
     case 'sort':
       return { skill: 'grammar-in-context', strength: 'recognition' };
+    case 'speak':
+      return { skill: 'spoken-production', strength: 'production' };
   }
 }
 

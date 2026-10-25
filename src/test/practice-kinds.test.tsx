@@ -38,13 +38,24 @@ describe('content: every spot and sort item is valid', () => {
       if (it.kind === 'sort') expect(sortIsValid(it), it.promptMd).toBe(true);
     }
   });
-  it('topic 1 (A1 m01, A2 a2-m01): each lesson has a spot and a sort item', () => {
-    for (const m of [COURSE.modules.find((x) => x.id === 'm01')!, COURSE_A2.modules.find((x) => x.id === 'a2-m01')!]) {
+  // Konu konu: her eklenen konunun her dersinde yeni türler bulunur.
+  const TOPICS: [string, string, Exercise['kind'][]][] = [
+    ['m01', 'a2-m01', ['spot', 'sort']],
+    ['m02', 'a2-m02', ['spot', 'sort', 'speak']],
+  ];
+  it.each(TOPICS)('topic %s / %s: each lesson has the new kinds', (a1, a2, need) => {
+    for (const m of [COURSE.modules.find((x) => x.id === a1)!, COURSE_A2.modules.find((x) => x.id === a2)!]) {
       for (const l of m.lessons) {
         const kinds = new Set(l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items.map((i) => i.kind) : [])));
-        expect(kinds.has('spot'), l.id).toBe(true);
-        expect(kinds.has('sort'), l.id).toBe(true);
+        for (const k of need) expect(kinds.has(k), `${l.id} ${k}`).toBe(true);
       }
+    }
+  });
+  it('speak items: German text and a Turkish prompt', () => {
+    for (const it of allItems()) if (it.kind === 'speak') {
+      expect(it.text.trim().length, it.text).toBeGreaterThan(3);
+      expect(it.tr.trim().length, it.text).toBeGreaterThan(3);
+      expect(it.tr, it.text).not.toBe(it.text);
     }
   });
 });
@@ -58,6 +69,16 @@ describe('UI', () => {
     fireEvent.change(input, { target: { value: 'heiße' } });
     fireEvent.click(screen.getByRole('button', { name: /Kontrol et/ }));
     expect(screen.getByText(/Harika, doğru/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Devam/ }));
+    expect(onDone).toHaveBeenCalledWith(true);
+  });
+
+  it('speak: without speech recognition the learner types the sentence instead', () => {
+    const onDone = vi.fn();
+    render(<ExerciseItemView item={{ kind: 'speak', text: 'Wo wohnst du?', tr: 'Nerede oturuyorsun?', fromMemory: true }} onDone={onDone} />);
+    expect(screen.getByText('Nerede oturuyorsun?')).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Wo wohnst du?' } });
+    fireEvent.click(screen.getByRole('button', { name: /Kontrol et/ }));
     fireEvent.click(screen.getByRole('button', { name: /Devam/ }));
     expect(onDone).toHaveBeenCalledWith(true);
   });

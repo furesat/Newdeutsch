@@ -102,6 +102,51 @@ export const a2m02: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'mit + Dativ: hangi artikel?',
+              buckets: ['mit dem', 'mit der', 'mit den (çoğul)'],
+              items: [{ text: 'Bruder', bucket: 0 }, { text: 'Kind', bucket: 0 }, { text: 'Vater', bucket: 0 }, { text: 'Schwester', bucket: 1 }, { text: 'Mutter', bucket: 1 }, { text: 'Freundin', bucket: 1 }, { text: 'Eltern', bucket: 2 }, { text: 'Freunden', bucket: 2 }],
+              explanation: 'der/das → dem, die → der, çoğul → den (+ -n).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich wohne bei meine Eltern.',
+              wrongIndex: 3,
+              fix: 'meinen',
+              explanation: 'bei + Dativ çoğul: bei meinen Eltern.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Am Wochenende fahre ich mit mein Bruder nach Graz.',
+              wrongIndex: 5,
+              fix: 'meinem',
+              explanation: 'mit + Dativ: der Bruder → mit meinem Bruder.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Kannst du mich helfen?',
+              wrongIndex: 2,
+              fix: 'mir',
+              explanation: 'helfen Dativ ister: mir.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich telefoniere jeden Sonntag mit meiner Mutter.',
+              tr: 'Her pazar annemle telefonda konuşurum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Das Buch gehört meinem Bruder.',
+              tr: 'Kitap erkek kardeşime ait.',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Ailenden iki kişiyi anlat: kim, nerede yaşıyor, onunla ne yapıyorsun (mit + Dativ).',
           modelPhrases: [
@@ -212,6 +257,51 @@ export const a2m02: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Kime (Dativ) mi, neyi (Akkusativ) mi?',
+              buckets: ['Dativ (kime?)', 'Akkusativ (neyi?)'],
+              items: [{ text: 'meiner Mutter', bucket: 0 }, { text: 'dem Kind', bucket: 0 }, { text: 'ihm', bucket: 0 }, { text: 'mir', bucket: 0 }, { text: 'eine Torte', bucket: 1 }, { text: 'den Schlüssel', bucket: 1 }, { text: 'ein Buch', bucket: 1 }, { text: 'Blumen', bucket: 1 }],
+              explanation: 'Kişi çoğunlukla Dativ, şey Akkusativ: Ich schenke meiner Mutter eine Torte.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich schenke meine Mutter Blumen.',
+              wrongIndex: 2,
+              fix: 'meiner',
+              explanation: 'kime? → Dativ: meiner Mutter.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Kannst du mich das Foto zeigen?',
+              wrongIndex: 2,
+              fix: 'mir',
+              explanation: 'zeigen: kime → Dativ (mir), neyi → Akkusativ (das Foto).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wir wünschen dich alles Gute.',
+              wrongIndex: 2,
+              fix: 'dir',
+              explanation: 'wünschen: kime → dir.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich schenke meinem Vater ein Buch.',
+              tr: 'Babama bir kitap hediye ediyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Kannst du mir bitte helfen?',
+              tr: 'Bana yardım edebilir misin lütfen?',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Üç kişiye ne hediye edeceğini söyle: Ich schenke meinem/meiner … ein/eine …',
           modelPhrases: [
@@ -316,6 +406,51 @@ export const a2m02: Module = {
             { kind: 'order', promptMd: '„Bir şey getireyim mi?“', words: ['Soll', 'ich', 'etwas', 'mitbringen?'], answer: 'Soll ich etwas mitbringen?' },
             { kind: 'mc', promptMd: '🎧 Dinle: Parti ne zaman?', audioText: 'Die Party ist am zwölften Oktober ab acht Uhr.', options: ['12 Ekim, saat 8’den itibaren', '2 Ekim, saat 8’de', '12 Kasım, saat 18’de'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Am 24. Dezember am Abend bringt das Christkind die Geschenke.', statement: 'In Österreich gibt es die Geschenke am 25. Dezember am Morgen.', answer: false, explanation: '24 Aralık akşamı → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'zum mu, zur mu?',
+              buckets: ['zum (der/das)', 'zur (die)'],
+              items: [{ text: 'Geburtstag', bucket: 0 }, { text: 'Muttertag', bucket: 0 }, { text: 'Jubiläum', bucket: 0 }, { text: 'Hochzeit', bucket: 1 }, { text: 'Geburt', bucket: 1 }, { text: 'Matura', bucket: 1 }],
+              explanation: 'zu + dem = zum (der/das), zu + der = zur (die).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Alles Gute zu Geburtstag!',
+              wrongIndex: 2,
+              fix: 'zum',
+              explanation: 'der Geburtstag → zum Geburtstag.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Mein Geburtstag ist am zwanzigten März.',
+              wrongIndex: 4,
+              fix: 'zwanzigsten',
+              explanation: '20’den sonra -sten: am zwanzigsten.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Herzlichen Glückwunsch zum Hochzeit!',
+              wrongIndex: 2,
+              fix: 'zur',
+              explanation: 'die Hochzeit → zur Hochzeit.',
+            },
+            {
+              kind: 'speak',
+              text: 'Frohe Weihnachten und ein gutes neues Jahr!',
+              tr: 'Mutlu Noeller ve iyi yıllar!',
+            },
+            {
+              kind: 'speak',
+              text: 'Am ersten Mai habe ich frei.',
+              tr: '1 Mayıs’ta izinliyim.',
+              fromMemory: true,
+            },
           ],
         },
         {
