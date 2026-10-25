@@ -31,6 +31,7 @@ const ROUND_WORDS = 10;
 const MATCH_PAIRS = 5;
 const EARLIER_SHARE = 0.3;
 const SORT_PER_ARTICLE = 2;
+const ARTICLES: Article[] = ['der', 'die', 'das'];
 
 export function normalizePracticeStore(v: unknown): PracticeStore {
   if (!v || typeof v !== 'object') return {};
@@ -158,9 +159,25 @@ export function buildPracticeRound(
   if (own.length < 4) return { items: [], keys: [] };
 
   const weight = (w: PracticeWord) => wordPriority(store[w.key], now);
-  const earlierN = earlier.length >= 4 ? Math.round(ROUND_WORDS * EARLIER_SHARE) : 0;
+
+  // Artikel gruplama için isimler önce ayrılır (her artikelden ≤ 2; üç artikel de yoksa gruplama yok),
+  // böylece diğer sorular onları tüketmez.
+  const sortWords: PracticeWord[] = [];
+  const seenNoun = new Set<string>();
+  for (const w of weightedPick([...own, ...earlier].filter((x) => nounOf(x)), weight, own.length + earlier.length, rnd)) {
+    const noun = nounOf(w)!;
+    if (seenNoun.has(noun) || sortWords.filter((x) => x.article === w.article).length >= SORT_PER_ARTICLE) continue;
+    seenNoun.add(noun);
+    sortWords.push(w);
+  }
+  if (!ARTICLES.every((a) => sortWords.some((w) => w.article === a))) sortWords.length = 0;
+  const reserved = new Set(sortWords.map((w) => w.key));
+  const ownLeft = own.filter((w) => !reserved.has(w.key));
+  const earlierLeft = earlier.filter((w) => !reserved.has(w.key));
+
+  const earlierN = earlierLeft.length >= 4 ? Math.round(ROUND_WORDS * EARLIER_SHARE) : 0;
   const picked = shuffle(
-    [...weightedPick(own, weight, ROUND_WORDS - earlierN, rnd), ...weightedPick(earlier, weight, earlierN, rnd)],
+    [...weightedPick(ownLeft, weight, ROUND_WORDS - earlierN, rnd), ...weightedPick(earlierLeft, weight, earlierN, rnd)],
     rnd,
   );
 
@@ -180,7 +197,7 @@ export function buildPracticeRound(
   // Eşleştirme: turda olmayan, önceliği yüksek beş kelime (anlamları birbirinden farklı).
   const used = new Set(picked.map((w) => w.key));
   const seenTr = new Set<string>();
-  const matchWords = weightedPick(own.filter((w) => !used.has(w.key)), weight, own.length, rnd)
+  const matchWords = weightedPick(ownLeft.filter((w) => !used.has(w.key)), weight, own.length, rnd)
     .filter((w) => (seenTr.has(w.tr) ? false : (seenTr.add(w.tr), true)))
     .slice(0, MATCH_PAIRS);
   if (matchWords.length >= 3) {
@@ -192,31 +209,15 @@ export function buildPracticeRound(
     keys.splice(Math.min(5, keys.length), 0, matchWords.map((w) => w.key));
   }
 
-  for (const w of matchWords) used.add(w.key);
-  // Artikel grupla: turda olmayan, önceliği yüksek tekil isimler der / die / das kutularına (her artikelden ≤ 2).
-  const nouns = weightedPick(
-    [...own, ...earlier].filter((w) => !used.has(w.key) && nounOf(w)),
-    weight,
-    own.length + earlier.length,
-    rnd,
-  );
-  const sortWords: PracticeWord[] = [];
-  const seenNoun = new Set<string>();
-  for (const w of nouns) {
-    const noun = nounOf(w)!;
-    if (seenNoun.has(noun) || sortWords.filter((x) => x.article === w.article).length >= SORT_PER_ARTICLE) continue;
-    seenNoun.add(noun);
-    sortWords.push(w);
-  }
-  const ARTICLES: Article[] = ['der', 'die', 'das'];
-  if (ARTICLES.every((a) => sortWords.some((w) => w.article === a))) {
+  if (sortWords.length) {
+    const order = shuffle(sortWords, rnd);
     items.push({
       kind: 'sort',
       promptMd: 'Artikel grupla: her ismi doğru kutuya koy.',
       buckets: ARTICLES,
-      items: shuffle(sortWords, rnd).map((w) => ({ text: `${nounOf(w)} (${w.tr})`, bucket: ARTICLES.indexOf(w.article!) })),
+      items: order.map((w) => ({ text: `${nounOf(w)} (${w.tr})`, bucket: ARTICLES.indexOf(w.article!) })),
     });
-    keys.push(sortWords.map((w) => w.key));
+    keys.push(order.map((w) => w.key));
   }
   return { items, keys };
 }
