@@ -42,7 +42,7 @@ export const enM09: Module = {
           type: 'grammar',
           title: '🟦 spielen or machen? — and lesen, treffen',
           explanationMd:
-            'Games and instruments take **spielen**: *Fußball spielen, Gitarre spielen* — and unlike English there is **no "the"** before instruments. General activity takes **machen**: *Sport machen, Yoga machen*. Some verbs change their vowel with du / er: **lesen → du liest, er liest**; **treffen → du triffst, er trifft**; **fahren → du fährst, er fährt**.',
+            'Games and instruments take **spielen**: *Fußball spielen, Gitarre spielen* — when you name a hobby, Germans usually say it **without "the"** (*Ich spiele Gitarre*; *Ich spiele die Gitarre* is also possible). General activity takes **machen**: *Sport machen, Yoga machen*. Some verbs change their vowel with du / er: **lesen → du liest, er liest**; **treffen → du triffst, er trifft**; **fahren → du fährst, er fährt**.',
           tables: [
             {
               headers: ['', 'lesen', 'treffen', 'fahren'],
@@ -59,7 +59,7 @@ export const enM09: Module = {
             { de: 'Lena liest gern und trifft oft Freunde.', tr: 'Lena likes reading and often meets friends.' },
           ],
           pitfalls: [
-            'Not "Ich spiele die Gitarre" — just "Ich spiele Gitarre".',
+            'Not "Ich mache Gitarre" — instruments and games take spielen.',
             '"hören" = to listen to: Ich höre Musik (no extra word for "to").',
           ],
         },
@@ -97,7 +97,7 @@ export const enM09: Module = {
             {
               kind: 'mc',
               promptMd: '"I play the piano." — which one is correct?',
-              options: ['Ich spiele Klavier.', 'Ich spiele das Klavier.', 'Ich mache Klavier.'],
+              options: ['Ich spiele Klavier.', 'Ich spielen Klavier.', 'Ich mache Klavier.'],
               correctIndex: 0,
             },
             { kind: 'translate', direction: 'tr-de', prompt: '"What do you do in your free time?" (informal)', answer: 'Was machst du in deiner Freizeit', alts: ['Was machst du in deiner Freizeit?', 'Was machst du in der Freizeit?'] },
@@ -536,8 +536,8 @@ export const enM09: Module = {
     passScore: 60,
     items: [
       { kind: 'fill', promptMd: 'Ich ___ Tennis. (spielen)', blanks: [{ answer: 'spiele' }] },
-      { kind: 'fill', promptMd: 'Sie ___ gern Bücher. (lesen)', blanks: [{ answer: 'liest' }] },
-      { kind: 'mc', promptMd: '"I play the guitar."', options: ['Ich spiele Gitarre.', 'Ich spiele die Gitarre.', 'Ich mache Gitarre.'], correctIndex: 0 },
+      { kind: 'fill', promptMd: 'Lena ___ gern Bücher. (lesen)', blanks: [{ answer: 'liest' }] },
+      { kind: 'mc', promptMd: '"I play the guitar."', options: ['Ich spiele Gitarre.', 'Ich spielt Gitarre.', 'Ich mache Gitarre.'], correctIndex: 0 },
       { kind: 'fill', promptMd: 'Wollen wir ___ Theater gehen?', blanks: [{ answer: 'ins' }] },
       { kind: 'order', promptMd: '"Shall we go swimming?"', words: ['schwimmen', 'wir', 'Wollen', 'gehen?'], answer: 'Wollen wir schwimmen gehen?' },
       { kind: 'mc', promptMd: '"Ich muss nicht arbeiten." means …', options: ['I don’t have to work.', 'I mustn’t work.', 'I can’t work.'], correctIndex: 0 },
