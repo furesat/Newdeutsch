@@ -22,6 +22,7 @@ import {
   TaskBlockView,
 } from '@/features/lesson/blocks';
 import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
+import { Warmup } from '@/features/lesson/Warmup';
 import { LessonNotes } from '@/components/ui/LessonNotes';
 import { Button, ProgressBar, EmptyState, Card } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
@@ -193,6 +194,7 @@ export default function LessonPage() {
 
       <div className="grid flex-1 gap-4 px-4 py-5 pb-24 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <main className="min-w-0">
+          {step === 0 && <Warmup key={activeLesson.id} moduleId={activeModule.id} lessonId={activeLesson.id} />}
           <motion.div
             key={step}
             initial={cam ? { opacity: 0, x: 28 } : { opacity: 0, y: 10 }}

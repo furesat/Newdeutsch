@@ -16,7 +16,7 @@ Rules: `spot` has exactly one wrong word and one correction (`alts` for other co
 
 1. **done** — `spot` + `sort` in the engine; topic 1: A1 m01 and A2 a2-m01 get a "Pekiştirme: hatayı bul, grupla" block per lesson (sort ×1–2, spot ×3–4, plus one fill/mc/order).
 2. **done** — `speak` kind + topic 2: A1 m02 (numbers, age/job + haben, contact form) and A2 a2-m02 (Dativ, Dativ + Akkusativ, dates + zum/zur) get a "Pekiştirme: hatayı bul, grupla, söyle" block per lesson (sort, 3 spot, 2 speak — one from memory).
-3. Lesson warm-up: 3 quick retrieval items from earlier lessons before a new lesson (spacing + interleaving, never counted as mastery of the new lesson) + topic 3.
+3. **done** — lesson warm-up (src/lib/warmup.ts, src/features/lesson/Warmup.tsx): on the first step of a lesson, an optional card offers 3 short items from completed earlier lessons of the same course (half from the most recent one, the rest from older lessons; no microphone/dictation items; same choice per day). Skippable, records no evidence or mistakes for the new lesson. Topic 3: A1 m03 (possessives, haben + kein, describing people) and A2 a2-m03 (wo?/wohin?, flat ad + moving, house rules).
 4. Topics 4–14: A1 m03–m14 and A2 a2-m03–a2-m13 one topic per step, same block pattern; smart practice also generates article `sort` rounds from lesson nouns.
 
 A human German teacher should read the new items (to verify).
