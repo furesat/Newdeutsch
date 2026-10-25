@@ -8,16 +8,19 @@ import { A1_EXTRAS } from './extrasA1';
 import { A2_EXTRAS } from './extrasA2';
 import { B1_EXTRAS } from './extrasB1';
 import { B2_C1_EXTRAS } from './extrasB2C1';
+import { ADDED_BANK, ADDED_TABLES } from './added';
+import { ADDED_EXTRAS } from './extrasAdded';
 import type { TopicExtras } from './types';
 import type { BankTopic, GrammarCategory, GrammarLevel } from './types';
 
 export { GRAMMAR_LEVELS, GRAMMAR_CATEGORIES } from './types';
 export type { BankTopic, GrammarCategory, GrammarLevel } from './types';
-const EXTRAS: Record<string, TopicExtras> = { ...A1_EXTRAS, ...A2_EXTRAS, ...B1_EXTRAS, ...B2_C1_EXTRAS };
+const EXTRAS: Record<string, TopicExtras> = { ...A1_EXTRAS, ...A2_EXTRAS, ...B1_EXTRAS, ...B2_C1_EXTRAS, ...ADDED_EXTRAS };
+const TABLES = { ...BANK_TABLES, ...ADDED_TABLES };
 
 function enrich(topic: BankTopic): BankTopic {
   const extra = EXTRAS[topic.id];
-  const withTables = BANK_TABLES[topic.id] ? { ...topic, block: { ...topic.block, tables: BANK_TABLES[topic.id] } } : topic;
+  const withTables = TABLES[topic.id] ? { ...topic, block: { ...topic.block, tables: TABLES[topic.id] } } : topic;
   if (!extra) return withTables;
   return {
     ...withTables,
@@ -27,7 +30,7 @@ function enrich(topic: BankTopic): BankTopic {
     modules: extra.modules ?? [],
   };
 }
-export const GRAMMAR_BANK: BankTopic[] = [...A1_BANK, ...A2_BANK, ...B1_BANK, ...B2_BANK, ...C1_BANK].map(enrich);
+export const GRAMMAR_BANK: BankTopic[] = [...A1_BANK, ...A2_BANK, ...B1_BANK, ...B2_BANK, ...C1_BANK, ...ADDED_BANK].map(enrich);
 
 // Searches headings, including German terminology. The lesson prose is deliberately not indexed.
 export function normalizeGrammarTitle(text: string): string {

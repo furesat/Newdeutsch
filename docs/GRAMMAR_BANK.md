@@ -6,10 +6,10 @@ The existing `/grammar` entry is now a single reference and learning bank. It is
 
 | Suggested stage | Topics | Scope |
 | --- | ---: | --- |
-| A1 | 25 | Personal pronouns, conjugation, sein/haben, articles and plural, basic cases, negation, word order, questions, modals, prefixes, imperative, possessives, prepositions, Perfekt, adjectives, es gibt, conjunctions, time/date, Dativ, war/hatte |
-| A2 | 14 | Two-way prepositions, reflexives, Präteritum, Partizip II, subordinate clauses, comparison, adjective endings, two objects, prepositional verbs, time prepositions, indirect questions, relatives, indefinites, deshalb/trotzdem |
-| B1 | 12 | Genitiv, n-declension, Plusquamperfekt, Futur I, Konjunktiv II, passive, zu-infinitive, purpose/accompaniment, temporal clauses, concession/condition, extended relatives, paired connectors |
-| B2 | 11 | Full adjective tables, passive tenses/state/modals, passive alternatives, Konjunktiv I, unreal past, subjective modals, participles, nominalization, consequence/method/comparison, Genitiv prepositions, Futur II |
+| A1 | 26 | Personal pronouns, conjugation, sein/haben, articles and plural, basic cases, negation, word order, questions, modals, prefixes, imperative, possessives, prepositions, Perfekt, adjectives, es gibt, conjunctions, time/date, Dativ, war/hatte, numbers |
+| A2 | 16 | Two-way prepositions, reflexives, Präteritum, Partizip II, subordinate clauses, comparison, adjective endings, two objects, prepositional verbs, time prepositions, indirect questions, relatives, indefinites, deshalb/trotzdem, welch-/was für ein, possessive pronouns |
+| B1 | 15 | Genitiv, n-declension, Plusquamperfekt, Futur I, Konjunktiv II, passive, zu-infinitive, purpose/accompaniment, temporal clauses, concession/condition, extended relatives, paired connectors, da-/wo-words, lassen, hin/her |
+| B2 | 13 | Full adjective tables, passive tenses/state/modals, passive alternatives, Konjunktiv I, unreal past, subjective modals, participles, nominalization, consequence/method/comparison, Genitiv prepositions, Futur II, word formation, es as placeholder/correlate |
 | C1 | 8 | Field model, Ersatzinfinitiv, extended attributes/Gerundiv, functional verb constructions, focus/negation/particles, cohesion/register, reported-speech time/passive, advanced unreal conditions/comparison |
 
 These are an editorial learning sequence, not a claim that CEFR assigns each structure to exactly one level or an official examination checklist. A topic may be revisited with greater complexity at another stage. The bank is extensible and does not claim to enumerate every possible German construction or lexical exception.
@@ -22,7 +22,8 @@ The explanations and questions are newly authored in Turkish, consistent with th
 
 1. ✅ Practice sets and links: every topic has `checks` (the original check first, then extras), shown one question at a time with a score at the end; `moreExamples` (with audio); `related` bank topics (open in place, new history entry); `modules` = course modules where the topic is practised (links to /module/:id). Extras live in `extras<Level>.ts` keyed by topic id and are merged in `index.ts`; the A1 reference blocks shared with the course stay unchanged. A1: all 25 topics have 4 questions, 2 more examples and related topics; 24 have course links (3.15 Akkusativ pronouns has no single module that teaches it, so no link). Practice options are shown in a stable per-attempt shuffled order (`shuffleMc`), answers compared as text. Opening a related topic clears search/level/category filters so it is always visible, and adds a history entry.
 2. ✅ A2 (14), B1 (12), B2 (11) and C1 (8) topics: same enrichment (`extrasA2.ts`, `extrasB1.ts`, `extrasB2C1.ts`) — 4 questions, 2 more examples, related topics; course links where a module teaches the topic (A2 a2-mNN, B1 b1-mNN; B2 topics link the B1 module where their basis is taught; indefinite pronouns and most C1 topics have no module). All 70 topics now have a 4-question practice set.
-3. Missing topics and tables (e.g. numbers/clock, da-/wo-words, lassen, Partizip I/II as adjectives at B1, modal particles at A2/B1), each with the full row format.
+3. ✅ Missing topics (`added.ts` + `extrasAdded.ts`, tables in `ADDED_TABLES`): A1 Zahlen (numbers, ordinals), A2 welch-/was für ein, isimsiz iyelik (meiner/meins), B1 da-/wo-Wörter, lassen, hin/her, B2 Wortbildung (Komposita + gender suffixes), „es“ (Platzhalter/Korrelat/kişisiz). Bank: 78 topics.
+4. Next ideas: more topics on request (modal particles at A2/B1, Präsens strong-verb table, prepositions by case table), C1 links to /c1 chapters.
 
 ## Behavior
 
