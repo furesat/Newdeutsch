@@ -205,7 +205,7 @@ export const enM08: Module = {
           type: 'grammar',
           title: '🟦 Directions: "Gehen Sie …"',
           explanationMd:
-            'English directions use the plain verb: *Go straight on. Turn left.* German polite directions put the verb first and add **Sie**: **Gehen Sie geradeaus. Gehen Sie links.** With a friend use the **du** form without -st: **Geh geradeaus! Nimm die erste Straße rechts!**',
+            'English directions use the plain verb: *Go straight on. Turn left.* German polite directions put the verb first and add **Sie**: **Gehen Sie geradeaus. Gehen Sie links.** With a friend take the verb stem without -en: **geh(en) → Geh geradeaus!**, **fahr(en) → Fahr bis zur Ampel!** Verbs that change e → i keep the i: **nehmen → du nimmst → Nimm die erste Straße rechts!** (but fahren → Fahr, without ä).',
           tables: [
             {
               headers: ['Sie (formal)', 'du (informal)'],
