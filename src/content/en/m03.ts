@@ -271,7 +271,7 @@ export const enM03: Module = {
           textTr: 'My grandma is eighty, but she is very active. She is short and funny. My grandpa is quiet. He doesn’t talk much, but he is very nice.',
           questions: [
             { q: 'Wie alt ist die Oma?', a: 'Achtzig.' },
-            { q: 'Ist der Opa lustig?', a: 'Nein, er ist ruhig.' },
+            { q: 'Wie ist der Opa?', a: 'Er ist ruhig und sehr nett.' },
             { q: 'Spricht der Opa viel?', a: 'Nein, nicht viel.' },
           ],
         },
