@@ -1,14 +1,14 @@
 st: stable
 phase: split
-last: "A1/A2 practice phase 6: topics 8–9 Pekiştirme blocks (A1 m08/m09, A2 a2-m08/a2-m09)"
+last: "Greptile fixes for practice phases 4–6: Pekiştirme blocks moved to the end of each lesson (writing drafts keyed lessonId#step no longer shift), a2-m05 spot index, ambiguous spot items get a meaning prompt, no dash in speak targets; drafts from the temporary layout adopted via src/lib/lessonKeys.ts"
 chg:
-- f: src/content/modules/{m08,m09}.ts, src/content/a2/{m08,m09}.ts, src/test/practice-kinds.test.tsx
+- f: src/content/modules/m01–m09.ts, src/content/a2/m01–m09.ts, src/test/practice-kinds.test.tsx
   a: add
-  n: Pekiştirme block per lesson
+  n: practice block last in each lesson (guard test); content fixes from Greptile review
 vfy:
 - c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
   r: pass
-pr: "one PR at a time on main; owner 2026-10-25: no Codex review and no PR watching/check-ins (token cost) — run lint/test/vocab/build locally, merge when CI is green"
+pr: "Greptile reviews every PR (owner added it 2026-10-25) — read its threads before merging and fix valid findings; one PR at a time on main; owner 2026-10-25: no Codex review and no PR watching/check-ins (token cost) — run lint/test/vocab/build locally, merge when CI is green"
 next:
 - "On devam: A1/A2 practice phase 7 — topics 10–11 (A1 m10/m11, A2 a2-m10/a2-m11) same block pattern; then two topics per step up to A1 m14 / A2 a2-m13; smart practice article sort rounds; docs/A1_A2_PRACTICE_PLAN.md"
 - "Teacher-review key pass is complete (A1/A2/B1/C1 lessons + tests, Goethe A1/A2/B1). Remaining items need a human German teacher (TEACHER_REVIEW.md: estMinutes, exam-word blocks, gold-standard lessons, reading/listening variety)"
@@ -17,6 +17,7 @@ next:
 - "Wortsuche WIP stays on claude/games-wortsuche — do not touch game branches"
 - "PAUSED by owner: IT-Techniker Akademie Modul 7"
 avoid:
+- "New lesson blocks go at the END of a lesson (blockKey = lessonId#step; inserting earlier shifts saved writing drafts)"
 - "Never copy official Goethe texts or questions — layout only"
 - "Never stack PRs; never merge in parallel"
 - "No live Supabase / Vercel production / user data / API changes without approval"

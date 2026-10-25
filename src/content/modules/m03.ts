@@ -124,6 +124,30 @@ export const m03: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Aile fotoğrafına bakıp "Das ist mein/meine …" diye 5 kişiyi tanıt.',
+          modelPhrases: ['Das ist meine Mutter. = Bu benim annem.', 'Das ist mein Vater. = Bu benim babam.', 'Das ist mein Bruder. = Bu benim erkek kardeşim.', 'Das ist meine Schwester. = Bu benim kız kardeşim.', 'Das ist meine Oma. = Bu benim anneannem.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'annem', back: 'meine Mutter' },
+            { front: 'babam', back: 'mein Vater' },
+            { front: 'Bu benim ailem', back: 'Das ist meine Familie.' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Oma/Opa, Mama/Papa',
+          bodyMd:
+            'Günlük dilde **Oma/Opa** (Großmutter/Großvater yerine), **Mama/Papa** (Mutter/Vater yerine) çok yaygındır.',
+        },
+        {
+          type: 'task',
+          instruction: 'Ailenden 4 kişiyi tanıtan kısa bir metin yaz (iyelik + isim + bir bilgi).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -167,30 +191,6 @@ export const m03: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Aile fotoğrafına bakıp "Das ist mein/meine …" diye 5 kişiyi tanıt.',
-          modelPhrases: ['Das ist meine Mutter. = Bu benim annem.', 'Das ist mein Vater. = Bu benim babam.', 'Das ist mein Bruder. = Bu benim erkek kardeşim.', 'Das ist meine Schwester. = Bu benim kız kardeşim.', 'Das ist meine Oma. = Bu benim anneannem.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'annem', back: 'meine Mutter' },
-            { front: 'babam', back: 'mein Vater' },
-            { front: 'Bu benim ailem', back: 'Das ist meine Familie.' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Oma/Opa, Mama/Papa',
-          bodyMd:
-            'Günlük dilde **Oma/Opa** (Großmutter/Großvater yerine), **Mama/Papa** (Mutter/Vater yerine) çok yaygındır.',
-        },
-        {
-          type: 'task',
-          instruction: 'Ailenden 4 kişiyi tanıtan kısa bir metin yaz (iyelik + isim + bir bilgi).',
         },
       ],
     },
@@ -266,6 +266,23 @@ export const m03: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: '"Ich habe …" diye kendi kardeş/çocuk durumunu söyle, sonra "keine" ile bir olumsuz cümle kur.',
+          modelPhrases: ['Ich habe einen Bruder. = Bir erkek kardeşim var.', 'Ich habe keine Kinder. = Hiç çocuğum yok.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Kardeşin var mı?', back: 'Hast du Geschwister?' },
+            { front: 'Çocuğum yok', back: 'Ich habe keine Kinder.' },
+            { front: 'tek çocuk', back: 'das Einzelkind' },
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Kendi ailen hakkında 3 cümle: kaç kardeş (var), bir "yok" cümlesi, biri nerede oturuyor.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -309,23 +326,6 @@ export const m03: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: '"Ich habe …" diye kendi kardeş/çocuk durumunu söyle, sonra "keine" ile bir olumsuz cümle kur.',
-          modelPhrases: ['Ich habe einen Bruder. = Bir erkek kardeşim var.', 'Ich habe keine Kinder. = Hiç çocuğum yok.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Kardeşin var mı?', back: 'Hast du Geschwister?' },
-            { front: 'Çocuğum yok', back: 'Ich habe keine Kinder.' },
-            { front: 'tek çocuk', back: 'das Einzelkind' },
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Kendi ailen hakkında 3 cümle: kaç kardeş (var), bir "yok" cümlesi, biri nerede oturuyor.',
         },
       ],
     },
@@ -428,6 +428,30 @@ export const m03: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Bir aile üyeni 3 cümleyle tanıt: ad → yaş/meslek → bir özellik (sıfat).',
+          modelPhrases: ['Das ist meine Schwester. = Bu benim kız kardeşim.', 'Sie ist Studentin. = O (kız) üniversite öğrencisi.', 'Sie ist sehr lustig. = O çok neşeli.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Bu kim?', back: 'Wer ist das?' },
+            { front: 'O çok kibar', back: 'Er/Sie ist sehr nett.' },
+            { front: 'komik', back: 'lustig' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Darf ich vorstellen?',
+          bodyMd:
+            'Tanıştırırken Avusturya’da sıkça **"Darf ich vorstellen? Das ist …"** (Tanıştırabilir miyim? Bu …) kalıbı kullanılır — kibar ve yaygındır.',
+        },
+        {
+          type: 'task',
+          instruction: 'Bir arkadaşını/aile üyeni tanıtan 4 cümlelik bir "tanışma postu" yaz (ad + ilişki + meslek + özellik).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -470,30 +494,6 @@ export const m03: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Bir aile üyeni 3 cümleyle tanıt: ad → yaş/meslek → bir özellik (sıfat).',
-          modelPhrases: ['Das ist meine Schwester. = Bu benim kız kardeşim.', 'Sie ist Studentin. = O (kız) üniversite öğrencisi.', 'Sie ist sehr lustig. = O çok neşeli.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Bu kim?', back: 'Wer ist das?' },
-            { front: 'O çok kibar', back: 'Er/Sie ist sehr nett.' },
-            { front: 'komik', back: 'lustig' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Darf ich vorstellen?',
-          bodyMd:
-            'Tanıştırırken Avusturya’da sıkça **"Darf ich vorstellen? Das ist …"** (Tanıştırabilir miyim? Bu …) kalıbı kullanılır — kibar ve yaygındır.',
-        },
-        {
-          type: 'task',
-          instruction: 'Bir arkadaşını/aile üyeni tanıtan 4 cümlelik bir "tanışma postu" yaz (ad + ilişki + meslek + özellik).',
         },
       ],
     },

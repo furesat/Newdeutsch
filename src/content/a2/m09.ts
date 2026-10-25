@@ -102,6 +102,19 @@ export const a2m09: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'İki boş zaman etkinliğini karşılaştır: hangisi daha ucuz, daha eğlenceli, hangisini daha çok seviyorsun?',
+          modelPhrases: [
+            'Kino ist billiger als ein Konzert. = Sinema konserden daha ucuz.',
+            'Wandern ist gesünder als Fernsehen. = Yürüyüş televizyon izlemekten daha sağlıklı.',
+            'Ich lese gern, aber ich koche lieber. = Okumayı seviyorum ama yemek yapmayı daha çok seviyorum.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Kendini bir aile üyesi ya da arkadaşınla 5 cümleyle karşılaştır (älter, größer, lieber, so … wie).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -144,19 +157,6 @@ export const a2m09: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'İki boş zaman etkinliğini karşılaştır: hangisi daha ucuz, daha eğlenceli, hangisini daha çok seviyorsun?',
-          modelPhrases: [
-            'Kino ist billiger als ein Konzert. = Sinema konserden daha ucuz.',
-            'Wandern ist gesünder als Fernsehen. = Yürüyüş televizyon izlemekten daha sağlıklı.',
-            'Ich lese gern, aber ich koche lieber. = Okumayı seviyorum ama yemek yapmayı daha çok seviyorum.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Kendini bir aile üyesi ya da arkadaşınla 5 cümleyle karşılaştır (älter, größer, lieber, so … wie).',
         },
       ],
     },
@@ -253,6 +253,26 @@ export const a2m09: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Medya alışkanlıklarını anlat: en çok neyi, en sevdiğin dizi/film/kitap ne ve neden?',
+          modelPhrases: [
+            'Am meisten nutze ich das Handy. = En çok cep telefonunu kullanıyorum.',
+            'Meine Lieblingsserie ist eine Krimiserie. = En sevdiğim dizi bir polisiye.',
+            'Das ist der lustigste Film, den ich kenne. = Bu bildiğim en komik film.',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Avusturya’da yayın ve medya',
+          bodyMd:
+            'Avusturya’nın kamu yayıncısı **ORF**’tur (ORF 1, ORF 2, radyo Ö1 ve Ö3 gibi). 2024’ten beri hane başına **ORF-Beitrag** ödenir; Almanya’daki karşılığı **Rundfunkbeitrag**. Tutar ve muafiyet koşulları için resmi sayfayı kontrol et. Dil öğrenirken **Almanca altyazılı** izlemek, sesi ve yazıyı aynı anda gördüğün için iyi bir yöntemdir.',
+        },
+        {
+          type: 'task',
+          instruction: 'Küçük bir anket yaz: 4 soru (Was liest du am liebsten? …) ve kendi cevapların (Superlativ ile).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -296,26 +316,6 @@ export const a2m09: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Medya alışkanlıklarını anlat: en çok neyi, en sevdiğin dizi/film/kitap ne ve neden?',
-          modelPhrases: [
-            'Am meisten nutze ich das Handy. = En çok cep telefonunu kullanıyorum.',
-            'Meine Lieblingsserie ist eine Krimiserie. = En sevdiğim dizi bir polisiye.',
-            'Das ist der lustigste Film, den ich kenne. = Bu bildiğim en komik film.',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Avusturya’da yayın ve medya',
-          bodyMd:
-            'Avusturya’nın kamu yayıncısı **ORF**’tur (ORF 1, ORF 2, radyo Ö1 ve Ö3 gibi). 2024’ten beri hane başına **ORF-Beitrag** ödenir; Almanya’daki karşılığı **Rundfunkbeitrag**. Tutar ve muafiyet koşulları için resmi sayfayı kontrol et. Dil öğrenirken **Almanca altyazılı** izlemek, sesi ve yazıyı aynı anda gördüğün için iyi bir yöntemdir.',
-        },
-        {
-          type: 'task',
-          instruction: 'Küçük bir anket yaz: 4 soru (Was liest du am liebsten? …) ve kendi cevapların (Superlativ ile).',
         },
       ],
     },
@@ -410,6 +410,20 @@ export const a2m09: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Son gittiğin bir etkinliği (film, konser, maç, sergi) değerlendir: ne beğendin, ne beğenmedin, öncekiyle karşılaştır.',
+          modelPhrases: [
+            'Letzte Woche war ich im Kino. = Geçen hafta sinemadaydım.',
+            'Mir hat die Musik am besten gefallen. = En çok müziği beğendim.',
+            'Meiner Meinung nach war der Film zu lang. = Bence film çok uzundu.',
+            'Das Buch war besser als der Film. = Kitap filmden daha iyiydi.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Bir film ya da konser için 5–6 cümlelik kısa bir yorum (Kommentar) yaz: Meiner Meinung nach …, am besten …, besser als …',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -452,20 +466,6 @@ export const a2m09: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Son gittiğin bir etkinliği (film, konser, maç, sergi) değerlendir: ne beğendin, ne beğenmedin, öncekiyle karşılaştır.',
-          modelPhrases: [
-            'Letzte Woche war ich im Kino. = Geçen hafta sinemadaydım.',
-            'Mir hat die Musik am besten gefallen. = En çok müziği beğendim.',
-            'Meiner Meinung nach war der Film zu lang. = Bence film çok uzundu.',
-            'Das Buch war besser als der Film. = Kitap filmden daha iyiydi.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Bir film ya da konser için 5–6 cümlelik kısa bir yorum (Kommentar) yaz: Meiner Meinung nach …, am besten …, besser als …',
         },
       ],
     },

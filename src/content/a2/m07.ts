@@ -101,6 +101,20 @@ export const a2m07: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Okul yıllarını anlat: en sevdiğin ders, yapabildiğin, yapmak zorunda olduğun ve izin verilmeyen bir şey.',
+          modelPhrases: [
+            'Mein Lieblingsfach war Geschichte. = En sevdiğim ders tarihti.',
+            'Ich konnte gut Fußball spielen. = İyi futbol oynayabiliyordum.',
+            'Wir mussten eine Uniform tragen. = Üniforma giymek zorundaydık.',
+            'Wir durften im Unterricht nicht essen. = Derste yemek yememize izin yoktu.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Okul zamanın hakkında 5 cümle yaz; konnte, musste, durfte ve wollte’yi en az birer kez kullan.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -144,20 +158,6 @@ export const a2m07: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Okul yıllarını anlat: en sevdiğin ders, yapabildiğin, yapmak zorunda olduğun ve izin verilmeyen bir şey.',
-          modelPhrases: [
-            'Mein Lieblingsfach war Geschichte. = En sevdiğim ders tarihti.',
-            'Ich konnte gut Fußball spielen. = İyi futbol oynayabiliyordum.',
-            'Wir mussten eine Uniform tragen. = Üniforma giymek zorundaydık.',
-            'Wir durften im Unterricht nicht essen. = Derste yemek yememize izin yoktu.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Okul zamanın hakkında 5 cümle yaz; konnte, musste, durfte ve wollte’yi en az birer kez kullan.',
         },
       ],
     },
@@ -252,6 +252,26 @@ export const a2m07: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Neden Almanca öğrendiğini ve bunun için neler yaptığını "um … zu" ile anlat.',
+          modelPhrases: [
+            'Ich lerne Deutsch, um in Salzburg zu arbeiten. = Salzburg’da çalışmak için Almanca öğreniyorum.',
+            'Ich höre Podcasts, um besser zu verstehen. = Daha iyi anlamak için podcast dinliyorum.',
+            'Ich mache einen Kurs, um mich auf die Prüfung vorzubereiten. = Sınava hazırlanmak için kurs yapıyorum.',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Avusturya’da dil kursu ve sınav',
+          bodyMd:
+            'Avusturya’da Almanca kursları **Volkshochschule (VHS)**, dil okulları ve dernekler tarafından verilir. Oturum için istenen dil belgeleri ve uyum sınavları **ÖIF** (Österreichischer Integrationsfonds) üzerinden düzenlenir; ÖSD ve Goethe sertifikaları da yaygındır. Hangi belgenin, hangi seviyede istendiği ve kurs desteği kişiye göre değişir: güncel bilgiyi resmi sayfalardan kontrol et. Okul sisteminde lise bitirme sınavı Avusturya’da **Matura**, Almanya’da **Abitur** diye geçer.',
+        },
+        {
+          type: 'task',
+          instruction: 'Almanca öğrenme amaçlarını 4 cümleyle yaz; her cümlede "um … zu" kullan.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -295,26 +315,6 @@ export const a2m07: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Neden Almanca öğrendiğini ve bunun için neler yaptığını "um … zu" ile anlat.',
-          modelPhrases: [
-            'Ich lerne Deutsch, um in Salzburg zu arbeiten. = Salzburg’da çalışmak için Almanca öğreniyorum.',
-            'Ich höre Podcasts, um besser zu verstehen. = Daha iyi anlamak için podcast dinliyorum.',
-            'Ich mache einen Kurs, um mich auf die Prüfung vorzubereiten. = Sınava hazırlanmak için kurs yapıyorum.',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Avusturya’da dil kursu ve sınav',
-          bodyMd:
-            'Avusturya’da Almanca kursları **Volkshochschule (VHS)**, dil okulları ve dernekler tarafından verilir. Oturum için istenen dil belgeleri ve uyum sınavları **ÖIF** (Österreichischer Integrationsfonds) üzerinden düzenlenir; ÖSD ve Goethe sertifikaları da yaygındır. Hangi belgenin, hangi seviyede istendiği ve kurs desteği kişiye göre değişir: güncel bilgiyi resmi sayfalardan kontrol et. Okul sisteminde lise bitirme sınavı Avusturya’da **Matura**, Almanya’da **Abitur** diye geçer.',
-        },
-        {
-          type: 'task',
-          instruction: 'Almanca öğrenme amaçlarını 4 cümleyle yaz; her cümlede "um … zu" kullan.',
         },
       ],
     },
@@ -412,6 +412,19 @@ export const a2m07: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Almancayı nasıl öğrendiğini anlat: bir zorluk + "deshalb" ile çözümün, bir zorluk + "trotzdem".',
+          modelPhrases: [
+            'Ich arbeite viel, deshalb lerne ich im Bus. = Çok çalışıyorum, bu yüzden otobüste öğreniyorum.',
+            'Die Artikel sind schwer, trotzdem lerne ich sie. = Artikeller zor, yine de öğreniyorum.',
+            'Ich spreche laut mit, um die Aussprache zu üben. = Telaffuzu çalışmak için sesli tekrar ediyorum.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Kendin için 4 öğrenme ipucu yaz: 2 cümlede "deshalb", 2 cümlede "trotzdem" kullan.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -438,7 +451,7 @@ export const a2m07: Module = {
             },
             {
               kind: 'spot',
-              promptMd: 'Sonuç mantıklı olmalı.',
+              promptMd: 'Anlam: „Her gün çalışıyorum, bu yüzden büyük ilerleme kaydediyorum.“',
               sentence: 'Ich übe jeden Tag, deshalb mache ich wenig Fortschritte.',
               wrongIndex: 7,
               fix: 'große',
@@ -457,19 +470,6 @@ export const a2m07: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Almancayı nasıl öğrendiğini anlat: bir zorluk + "deshalb" ile çözümün, bir zorluk + "trotzdem".',
-          modelPhrases: [
-            'Ich arbeite viel, deshalb lerne ich im Bus. = Çok çalışıyorum, bu yüzden otobüste öğreniyorum.',
-            'Die Artikel sind schwer, trotzdem lerne ich sie. = Artikeller zor, yine de öğreniyorum.',
-            'Ich spreche laut mit, um die Aussprache zu üben. = Telaffuzu çalışmak için sesli tekrar ediyorum.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Kendin için 4 öğrenme ipucu yaz: 2 cümlede "deshalb", 2 cümlede "trotzdem" kullan.',
         },
       ],
     },

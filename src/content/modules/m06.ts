@@ -102,6 +102,30 @@ export const m06: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: '5 ürün düşün, her biri için "Was kostet …?" sor ve hayalî bir fiyat söyle.',
+          modelPhrases: ['Was kostet das Brot? = Ekmek ne kadar?', 'Das kostet zwei Euro fünfzig. = İki euro elli (cent) tutuyor.', 'Das ist zu teuer. = Bu çok pahalı.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Bu kaça?', back: 'Was kostet das?' },
+            { front: 'çok pahalı', back: 'zu teuer' },
+            { front: 'indirim', back: 'das Sonderangebot' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Market zincirleri',
+          bodyMd:
+            'Avusturya market zincirleri: **Billa, Spar, Hofer** (Aldi), **Lidl, Penny**. **Pazar günleri marketler kapalıdır** — alışverişini cumartesiye kadar yap. Bazı şişe/kutularda **Pfand** (depozito) olabilir.',
+        },
+        {
+          type: 'task',
+          instruction: 'Bir market fişi hayal et; 5 ürün + fiyatlarını Almanca yaz, toplamı söyle.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -146,30 +170,6 @@ export const m06: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: '5 ürün düşün, her biri için "Was kostet …?" sor ve hayalî bir fiyat söyle.',
-          modelPhrases: ['Was kostet das Brot? = Ekmek ne kadar?', 'Das kostet zwei Euro fünfzig. = İki euro elli (cent) tutuyor.', 'Das ist zu teuer. = Bu çok pahalı.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Bu kaça?', back: 'Was kostet das?' },
-            { front: 'çok pahalı', back: 'zu teuer' },
-            { front: 'indirim', back: 'das Sonderangebot' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Market zincirleri',
-          bodyMd:
-            'Avusturya market zincirleri: **Billa, Spar, Hofer** (Aldi), **Lidl, Penny**. **Pazar günleri marketler kapalıdır** — alışverişini cumartesiye kadar yap. Bazı şişe/kutularda **Pfand** (depozito) olabilir.',
-        },
-        {
-          type: 'task',
-          instruction: 'Bir market fişi hayal et; 5 ürün + fiyatlarını Almanca yaz, toplamı söyle.',
         },
       ],
     },
@@ -261,6 +261,30 @@ export const m06: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Kasada ödeme diyaloğunu canlandır: sipariş → toplam → ödeme şekli.',
+          modelPhrases: ['Ich möchte ein Kilo Äpfel. = Bir kilo elma istiyorum.', 'Wie viel macht das? = Ne kadar tuttu?', 'Mit Karte, bitte. = Kartla, lütfen.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Toplam ne kadar?', back: 'Wie viel macht das?' },
+            { front: 'Nakit mi kartla mı?', back: 'Bar oder mit Karte?' },
+            { front: 'bir kilo', back: 'ein Kilo' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Sackerl & nakit',
+          bodyMd:
+            'Poşet = **Sackerl** (Almanya: Tüte/Beutel). Çoğu markette poşet ücretlidir; bez çanta tercih edilir. Kartla ödeme yaygındır ama küçük dükkânlar için biraz **nakit (bar)** bulundur.',
+        },
+        {
+          type: 'task',
+          instruction: '4 üründen oluşan bir alışverişin tam kasa diyaloğunu yaz (miktar + toplam + ödeme).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -303,30 +327,6 @@ export const m06: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Kasada ödeme diyaloğunu canlandır: sipariş → toplam → ödeme şekli.',
-          modelPhrases: ['Ich möchte ein Kilo Äpfel. = Bir kilo elma istiyorum.', 'Wie viel macht das? = Ne kadar tuttu?', 'Mit Karte, bitte. = Kartla, lütfen.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Toplam ne kadar?', back: 'Wie viel macht das?' },
-            { front: 'Nakit mi kartla mı?', back: 'Bar oder mit Karte?' },
-            { front: 'bir kilo', back: 'ein Kilo' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Sackerl & nakit',
-          bodyMd:
-            'Poşet = **Sackerl** (Almanya: Tüte/Beutel). Çoğu markette poşet ücretlidir; bez çanta tercih edilir. Kartla ödeme yaygındır ama küçük dükkânlar için biraz **nakit (bar)** bulundur.',
-        },
-        {
-          type: 'task',
-          instruction: '4 üründen oluşan bir alışverişin tam kasa diyaloğunu yaz (miktar + toplam + ödeme).',
         },
       ],
     },
@@ -422,6 +422,30 @@ export const m06: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Bir mağaza diyaloğu canlandır: ne aradığın → beden → deneme → "passt".',
+          modelPhrases: ['Ich suche eine Jacke. = Bir ceket arıyorum.', 'Welche Größe haben Sie? – Größe M. = Hangi bedensiniz? – M beden.', 'Das passt gut! = İyi oldu / çok yakıştı!'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Bunu deneyebilir miyim?', back: 'Kann ich das anprobieren?' },
+            { front: 'beden', back: 'die Größe' },
+            { front: 'İyi oldu', back: 'Das passt gut.' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Beden sistemi',
+          bodyMd:
+            'Avrupa beden sistemi kullanılır (36/38/40; ayakkabı 37/38/39). Mağazada **"Kann ich Ihnen helfen?"** çok duyulur; sadece bakıyorsan kibarca *"Danke, ich schaue nur."* diyebilirsin.',
+        },
+        {
+          type: 'task',
+          instruction: 'Bir giysi alışverişini anlatan 5 cümle yaz (ne aradın, beden, renk, denedin, aldın mı).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -465,30 +489,6 @@ export const m06: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Bir mağaza diyaloğu canlandır: ne aradığın → beden → deneme → "passt".',
-          modelPhrases: ['Ich suche eine Jacke. = Bir ceket arıyorum.', 'Welche Größe haben Sie? – Größe M. = Hangi bedensiniz? – M beden.', 'Das passt gut! = İyi oldu / çok yakıştı!'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Bunu deneyebilir miyim?', back: 'Kann ich das anprobieren?' },
-            { front: 'beden', back: 'die Größe' },
-            { front: 'İyi oldu', back: 'Das passt gut.' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Beden sistemi',
-          bodyMd:
-            'Avrupa beden sistemi kullanılır (36/38/40; ayakkabı 37/38/39). Mağazada **"Kann ich Ihnen helfen?"** çok duyulur; sadece bakıyorsan kibarca *"Danke, ich schaue nur."* diyebilirsin.',
-        },
-        {
-          type: 'task',
-          instruction: 'Bir giysi alışverişini anlatan 5 cümle yaz (ne aradın, beden, renk, denedin, aldın mı).',
         },
       ],
     },

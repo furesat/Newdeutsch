@@ -1,5 +1,6 @@
 import { useGoBack } from '@/lib/navHistory';
 import { SkillStatus } from '@/components/ui/SkillStatus';
+import { legacyBlockKeys } from '@/lib/lessonKeys';
 import { useEvidenceStore } from '@/features/exercise/useEvidence';
 import { evidenceFor, summarize } from '@/lib/evidence';
 import { levelOfModuleId } from '@/lib/vocabulary';
@@ -55,7 +56,7 @@ const BLOCK_KIND: Record<Block['type'], { label: MessageKey; icon: LucideIcon }>
 /** Kendi sabit başlığı olan bloklarda tür etiketi tekrar edilmez. */
 const OWN_HEADING = new Set<Block['type']>(['dialogue', 'flashcards', 'speaking', 'task', 'culture']);
 
-function BlockView({ block, moduleId, source, blockKey, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; source: string; blockKey: string; onContinue: () => void }) {
+function BlockView({ block, moduleId, source, blockKey, legacyKeys, onContinue }: { block: Exclude<Block, { type: 'exercise' }>; moduleId: string; source: string; blockKey: string; legacyKeys: string[]; onContinue: () => void }) {
   const { t } = useT();
   return (
     <div className="space-y-5">
@@ -66,7 +67,7 @@ function BlockView({ block, moduleId, source, blockKey, onContinue }: { block: E
       {block.type === 'culture' && <CultureNoteView block={block} />}
       {block.type === 'flashcards' && <FlashcardBlockView block={block} />}
       {block.type === 'speaking' && <SpeakingBlockView block={block} speakKey={blockKey} />}
-      {block.type === 'task' && <TaskBlockView block={block} taskKey={blockKey} />}
+      {block.type === 'task' && <TaskBlockView block={block} taskKey={blockKey} legacyKeys={legacyKeys} />}
       <Button full size="lg" onClick={onContinue}>
         {t('lesson.continue')} <ArrowRight size={18} />
       </Button>
@@ -230,7 +231,7 @@ export default function LessonPage() {
               </div>
             ) : (
               <EvidenceSourceProvider value={{ source: 'lesson', ref: activeLesson.id, level: levelOfModuleId(activeModule.id) }}>
-                <BlockView block={current} moduleId={activeModule.id} source={`${activeModule.title} · Eğitim ifadeleri`} blockKey={`${activeLesson.id}#${step}`} onContinue={next} />
+                <BlockView block={current} moduleId={activeModule.id} source={`${activeModule.title} · Eğitim ifadeleri`} blockKey={`${activeLesson.id}#${step}`} legacyKeys={legacyBlockKeys(activeModule.id, activeLesson, step)} onContinue={next} />
               </EvidenceSourceProvider>
             )}
           </motion.div>

@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check, PencilLine } from 'lucide-react';
 import { loadOutputs, updateOutputs } from '@/lib/db';
-import { markSelfChecked, saveOutputDraft, saveRevision, wordCountOf, type LearnerOutput } from '@/lib/outputs';
+import { adoptLegacyOutput, markSelfChecked, saveOutputDraft, saveRevision, wordCountOf, type LearnerOutput } from '@/lib/outputs';
 import { recordSelfReport, useEvidenceSource } from '@/features/exercise/evidenceSource';
 import { Button } from '@/components/ui/primitives';
 import { AiFeedback } from '@/features/speaking/AiFeedback';
@@ -19,7 +19,7 @@ export function levelOfTaskKey(taskKey: string): LessonLevel {
 const CHECKS: MessageKey[] = ['wt.check.task', 'wt.check.verb', 'wt.check.nouns', 'wt.check.punct', 'wt.check.phrase'];
 type Phase = 'write' | 'check' | 'revise' | 'done';
 
-export function WritingTask({ taskKey, instruction }: { taskKey: string; instruction: string }) {
+export function WritingTask({ taskKey, instruction, legacyKeys }: { taskKey: string; instruction: string; legacyKeys?: string[] }) {
   const { t } = useT();
   const profileId = useStore((s) => s.settings.activeProfileId);
   const evidence = useEvidenceSource();
@@ -33,7 +33,9 @@ export function WritingTask({ taskKey, instruction }: { taskKey: string; instruc
 
   useEffect(() => {
     let alive = true;
+    const legacy = legacyKeys ?? [];
     void loadOutputs(profileId)
+      .then((s) => (adoptLegacyOutput(s, taskKey, legacy) === s ? s : updateOutputs((x) => adoptLegacyOutput(x, taskKey, legacy), profileId)))
       .then((s) => {
         if (!alive) return;
         const o = s.items[taskKey] ?? null;

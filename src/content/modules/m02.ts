@@ -102,6 +102,30 @@ export const m02: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Doğum yılını, yaşını, ev numaranı ve takipçi sayını yüksek sesle söyle.',
+          modelPhrases: ['Ich bin vierundzwanzig. = Yirmi dört yaşındayım.', 'Meine Nummer ist null sechs sechs vier … = Numaram sıfır altı altı dört …', 'Ich habe zweitausend Follower. = İki bin takipçim var.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: '21', back: 'einundzwanzig' },
+            { front: '47', back: 'siebenundvierzig' },
+            { front: '30', back: 'dreißig' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Numaralar & ayraçlar',
+          bodyMd:
+            'Avusturya cep numaraları **0660/0664/0699/0676** ile başlar, ülke kodu **+43**. Resmî yazıda büyük sayılarda binlik ayıracı **nokta**, ondalıkta **virgül** (1.000,50).',
+        },
+        {
+          type: 'task',
+          instruction: '5 farklı sayıyı (yaş, fiyat, yıl, telefon, posta kodu) içeren kısa bir paragraf yaz.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -145,30 +169,6 @@ export const m02: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Doğum yılını, yaşını, ev numaranı ve takipçi sayını yüksek sesle söyle.',
-          modelPhrases: ['Ich bin vierundzwanzig. = Yirmi dört yaşındayım.', 'Meine Nummer ist null sechs sechs vier … = Numaram sıfır altı altı dört …', 'Ich habe zweitausend Follower. = İki bin takipçim var.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: '21', back: 'einundzwanzig' },
-            { front: '47', back: 'siebenundvierzig' },
-            { front: '30', back: 'dreißig' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Numaralar & ayraçlar',
-          bodyMd:
-            'Avusturya cep numaraları **0660/0664/0699/0676** ile başlar, ülke kodu **+43**. Resmî yazıda büyük sayılarda binlik ayıracı **nokta**, ondalıkta **virgül** (1.000,50).',
-        },
-        {
-          type: 'task',
-          instruction: '5 farklı sayıyı (yaş, fiyat, yıl, telefon, posta kodu) içeren kısa bir paragraf yaz.',
         },
       ],
     },
@@ -257,6 +257,22 @@ export const m02: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: '"Ich bin … Jahre alt und ich bin … von Beruf." cümlesini kendinle doldur.',
+          modelPhrases: ['Ich bin 24 Jahre alt. = 24 yaşındayım.', 'Ich bin Content Creatorin von Beruf. = Mesleğim içerik üreticiliği.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Kaç yaşındasın?', back: 'Wie alt bist du?' },
+            { front: 'İçerik üreticisiyim', back: 'Ich bin Content Creatorin.' },
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Üç farklı kişiyi tanıt (ad + yaş + meslek): "Das ist … . Er/Sie ist … Jahre alt und … ."',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -301,22 +317,6 @@ export const m02: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: '"Ich bin … Jahre alt und ich bin … von Beruf." cümlesini kendinle doldur.',
-          modelPhrases: ['Ich bin 24 Jahre alt. = 24 yaşındayım.', 'Ich bin Content Creatorin von Beruf. = Mesleğim içerik üreticiliği.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Kaç yaşındasın?', back: 'Wie alt bist du?' },
-            { front: 'İçerik üreticisiyim', back: 'Ich bin Content Creatorin.' },
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Üç farklı kişiyi tanıt (ad + yaş + meslek): "Das ist … . Er/Sie ist … Jahre alt und … ."',
         },
       ],
     },
@@ -430,6 +430,30 @@ export const m02: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Sınav 1. bölümü provası — adını hecele + numaranı söyle.',
+          modelPhrases: ['Mein Nachname ist Yılmaz: Y-I-L-M-A-Z. = Soyadım Yılmaz: Y-I-L-M-A-Z.', 'Meine Nummer ist 0664 321 55 67. = Numaram 0664 321 55 67.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Posta kodu', back: 'die Postleitzahl (PLZ)' },
+            { front: '@', back: 'at' },
+            { front: '. (nokta)', back: 'Punkt' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Posta kodu & Meldezettel',
+          bodyMd:
+            'Viyana posta kodları **1xxx** ile başlar (1010 = 1. Bezirk/merkez). Avusturya’da yeni adrese taşınınca **3 iş günü içinde** belediyeye kayıt (**Meldezettel/Anmeldung**) zorunludur — formlarda en çok karşına çıkacak belge budur.',
+        },
+        {
+          type: 'task',
+          instruction: 'Kendi gerçek/hayalî kayıt formunu baştan sona Almanca doldur (8 alan).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -470,30 +494,6 @@ export const m02: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Sınav 1. bölümü provası — adını hecele + numaranı söyle.',
-          modelPhrases: ['Mein Nachname ist Yılmaz: Y-I-L-M-A-Z. = Soyadım Yılmaz: Y-I-L-M-A-Z.', 'Meine Nummer ist 0664 321 55 67. = Numaram 0664 321 55 67.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Posta kodu', back: 'die Postleitzahl (PLZ)' },
-            { front: '@', back: 'at' },
-            { front: '. (nokta)', back: 'Punkt' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Posta kodu & Meldezettel',
-          bodyMd:
-            'Viyana posta kodları **1xxx** ile başlar (1010 = 1. Bezirk/merkez). Avusturya’da yeni adrese taşınınca **3 iş günü içinde** belediyeye kayıt (**Meldezettel/Anmeldung**) zorunludur — formlarda en çok karşına çıkacak belge budur.',
-        },
-        {
-          type: 'task',
-          instruction: 'Kendi gerçek/hayalî kayıt formunu baştan sona Almanca doldur (8 alan).',
         },
       ],
     },

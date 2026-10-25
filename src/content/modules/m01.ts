@@ -147,6 +147,30 @@ export const m01: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Şablonu farklı kişilerle yüksek sesle tekrarla; isim ve selamı değiştir (Hallo/Servus/Grüß dich).',
+          modelPhrases: ['Hallo, Mert! Wie geht’s? = Merhaba Mert! Nasılsın?', 'Gut, danke. Und dir? = İyiyim, teşekkürler. Ya sen?', 'Servus! Bis später! = Selam! Sonra görüşürüz!'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Nasılsınız? (resmî)', back: 'Wie geht es Ihnen?' },
+            { front: 'İyi günler dilerim', back: 'Schönen Tag noch!' },
+            { front: '🇦🇹 selam = hoşça kal', back: 'Servus' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Grüß Gott & Servus',
+          bodyMd:
+            'Avusturya’da gündüz selam neredeyse her yerde **"Grüß Gott"**tur (dinî değil, kalıplaşmış bir nezakettir). Gençler arası **"Servus"** çok yaygın. Vedada **"Pfiat di"** (≈ Tanrı’ya emanet ol) tipik Avusturya’dır.',
+        },
+        {
+          type: 'task',
+          instruction: 'Sabah/öğlen/akşam için 3 ayrı selam içeren 3 kısa story metni yaz (örn. "Guten Morgen! Heute lerne ich Deutsch.").',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla',
           items: [
@@ -195,30 +219,6 @@ export const m01: Module = {
               explanation: 'Ihnen → resmî hitap.',
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Şablonu farklı kişilerle yüksek sesle tekrarla; isim ve selamı değiştir (Hallo/Servus/Grüß dich).',
-          modelPhrases: ['Hallo, Mert! Wie geht’s? = Merhaba Mert! Nasılsın?', 'Gut, danke. Und dir? = İyiyim, teşekkürler. Ya sen?', 'Servus! Bis später! = Selam! Sonra görüşürüz!'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Nasılsınız? (resmî)', back: 'Wie geht es Ihnen?' },
-            { front: 'İyi günler dilerim', back: 'Schönen Tag noch!' },
-            { front: '🇦🇹 selam = hoşça kal', back: 'Servus' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Grüß Gott & Servus',
-          bodyMd:
-            'Avusturya’da gündüz selam neredeyse her yerde **"Grüß Gott"**tur (dinî değil, kalıplaşmış bir nezakettir). Gençler arası **"Servus"** çok yaygın. Vedada **"Pfiat di"** (≈ Tanrı’ya emanet ol) tipik Avusturya’dır.',
-        },
-        {
-          type: 'task',
-          instruction: 'Sabah/öğlen/akşam için 3 ayrı selam içeren 3 kısa story metni yaz (örn. "Guten Morgen! Heute lerne ich Deutsch.").',
         },
       ],
     },
@@ -334,6 +334,30 @@ export const m01: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Aynanın karşısında kendini tanıt, sonra adını harf harf hecele (buchstabieren).',
+          modelPhrases: ['Ich heiße Gülben. = Benim adım Gülben.', 'Ich bin Content Creatorin. = İçerik üreticisiyim.', 'G – Ü – L – B – E – N. = G – Ü – L – B – E – N (harf harf).'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Adın ne? (samimi)', back: 'Wie heißt du?' },
+            { front: 'Benim adım …', back: 'Mein Name ist …' },
+            { front: 'Tanıştığımıza memnun oldum', back: 'Schön, dich kennenzulernen.' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Unvanlar',
+          bodyMd:
+            'Resmî tanışmada **unvan + soyadı** önemlidir (Herr/Frau + Nachname). Avusturya’da akademik unvanlar (Mag., Dr., DI) günlük hitapta bile kullanılabilir; emin değilsen Herr/Frau + soyadı güvenlidir.',
+        },
+        {
+          type: 'task',
+          instruction: 'Sınavdaki gibi 4 cümlelik bir kendini tanıtma metni yaz: ad + bir cümle daha (yaş/şehir).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla',
           items: [
@@ -377,30 +401,6 @@ export const m01: Module = {
               blanks: [{ answer: 'heißen', alts: ['heissen'] }],
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Aynanın karşısında kendini tanıt, sonra adını harf harf hecele (buchstabieren).',
-          modelPhrases: ['Ich heiße Gülben. = Benim adım Gülben.', 'Ich bin Content Creatorin. = İçerik üreticisiyim.', 'G – Ü – L – B – E – N. = G – Ü – L – B – E – N (harf harf).'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Adın ne? (samimi)', back: 'Wie heißt du?' },
-            { front: 'Benim adım …', back: 'Mein Name ist …' },
-            { front: 'Tanıştığımıza memnun oldum', back: 'Schön, dich kennenzulernen.' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Unvanlar',
-          bodyMd:
-            'Resmî tanışmada **unvan + soyadı** önemlidir (Herr/Frau + Nachname). Avusturya’da akademik unvanlar (Mag., Dr., DI) günlük hitapta bile kullanılabilir; emin değilsen Herr/Frau + soyadı güvenlidir.',
-        },
-        {
-          type: 'task',
-          instruction: 'Sınavdaki gibi 4 cümlelik bir kendini tanıtma metni yaz: ad + bir cümle daha (yaş/şehir).',
         },
       ],
     },
@@ -514,6 +514,30 @@ export const m01: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Şu 4 soruyu kendine sorup yüksek sesle cevapla.',
+          modelPhrases: ['Wie heißt du? = Adın ne?', 'Woher kommst du? = Nerelisin?', 'Wo wohnst du? = Nerede oturuyorsun?', 'Welche Sprachen sprichst du? = Hangi dilleri konuşuyorsun?'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Türkiye’denim', back: 'Ich komme aus der Türkei.' },
+            { front: 'Viyana’da oturuyorum', back: 'Ich wohne in Wien.' },
+            { front: 'Hangi dilleri konuşuyorsun?', back: 'Welche Sprachen sprichst du?' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Sohbet başlatıcı',
+          bodyMd:
+            'Avusturya’da "Woher kommst du?" çok sorulur ve nazik bir sohbet başlatıcıdır. Türkiye’den geldiğini söylemek genelde sıcak karşılanır; İzmir/İstanbul gibi şehir adı eklemek sohbeti kolaylaştırır.',
+        },
+        {
+          type: 'task',
+          instruction: 'Okuma metnini örnek alarak KENDİ tanıtım paragrafını yaz (ad + köken + şehir + diller + hedef).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla',
           items: [
@@ -558,30 +582,6 @@ export const m01: Module = {
               correctIndex: 0,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Şu 4 soruyu kendine sorup yüksek sesle cevapla.',
-          modelPhrases: ['Wie heißt du? = Adın ne?', 'Woher kommst du? = Nerelisin?', 'Wo wohnst du? = Nerede oturuyorsun?', 'Welche Sprachen sprichst du? = Hangi dilleri konuşuyorsun?'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Türkiye’denim', back: 'Ich komme aus der Türkei.' },
-            { front: 'Viyana’da oturuyorum', back: 'Ich wohne in Wien.' },
-            { front: 'Hangi dilleri konuşuyorsun?', back: 'Welche Sprachen sprichst du?' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Sohbet başlatıcı',
-          bodyMd:
-            'Avusturya’da "Woher kommst du?" çok sorulur ve nazik bir sohbet başlatıcıdır. Türkiye’den geldiğini söylemek genelde sıcak karşılanır; İzmir/İstanbul gibi şehir adı eklemek sohbeti kolaylaştırır.',
-        },
-        {
-          type: 'task',
-          instruction: 'Okuma metnini örnek alarak KENDİ tanıtım paragrafını yaz (ad + köken + şehir + diller + hedef).',
         },
       ],
     },

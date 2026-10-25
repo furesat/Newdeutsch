@@ -31,6 +31,21 @@ function cap(items: Record<string, LearnerOutput>): Record<string, LearnerOutput
   return Object.fromEntries(keep.map((k) => [k, items[k]]));
 }
 
+/**
+ * Bir taslak eski bir anahtar altında kaldıysa (ders blokları yer değiştirdiyse) en yenisini
+ * güncel anahtara taşır; eski anahtar silinir. Değişiklik yoksa aynı store döner.
+ */
+export function adoptLegacyOutput(store: OutputStore, key: string, legacyKeys: string[]): OutputStore {
+  const cur = store.items[key];
+  const best = legacyKeys
+    .filter((k) => k !== key && store.items[k])
+    .sort((a, b) => store.items[b].updatedAt - store.items[a].updatedAt)[0];
+  if (!best || (cur && cur.updatedAt >= store.items[best].updatedAt)) return store;
+  const items = { ...store.items, [key]: store.items[best] };
+  delete items[best];
+  return { v: 1, items };
+}
+
 export function saveOutputDraft(store: OutputStore, key: string, text: string, now: number = Date.now()): OutputStore {
   const prev = store.items[key];
   const clean = text.slice(0, MAX_OUTPUT_CHARS);

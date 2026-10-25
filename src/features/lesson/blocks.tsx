@@ -413,14 +413,14 @@ function FlipCard({ front, back }: { front: string; back: string }) {
   );
 }
 
-export function TaskBlockView({ block, taskKey }: { block: TaskBlock; taskKey?: string }) {
+export function TaskBlockView({ block, taskKey, legacyKeys }: { block: TaskBlock; taskKey?: string; legacyKeys?: string[] }) {
   return (
     <section className="rounded-2xl border border-primary/30 bg-primary-soft p-4">
       <div className="mb-1 flex items-center gap-2 font-bold text-primary">
         <Target size={18} /> {tt('blk.task')}
       </div>
       <p className="text-sm">{block.instruction}</p>
-      {taskKey && <WritingTask taskKey={taskKey} instruction={block.instruction} />}
+      {taskKey && <WritingTask taskKey={taskKey} instruction={block.instruction} legacyKeys={legacyKeys} />}
     </section>
   );
 }

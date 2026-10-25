@@ -112,6 +112,30 @@ export const m09: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: '4 hobini "Ich … gern" ile say; birini "nicht gern" yap.',
+          modelPhrases: ['Ich mache gern Videos. = Video çekmeyi severim.', 'Ich reise sehr gern. = Seyahat etmeyi çok severim.', 'Ich koche nicht gern. = Yemek yapmayı sevmem.', 'Ich lese gern. = Kitap okumayı severim.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Ne yapmayı seversin?', back: 'Was machst du gern?' },
+            { front: 'Video çekmeyi severim', back: 'Ich mache gern Videos' },
+            { front: 'pek sevmem', back: 'nicht so gern' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'wandern & Ski fahren',
+          bodyMd:
+            'Avusturyalılar doğayı çok sever: **wandern** (dağ/doğa yürüyüşü) ve kışın **Ski fahren** (kayak) çok yaygındır. "Heuer gehe ich oft wandern" (heuer = bu yıl).',
+        },
+        {
+          type: 'task',
+          instruction: 'Hobilerini anlatan 5 cümlelik bir "tanışma postu" yaz (gern/sehr gern/nicht gern karışık).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -154,30 +178,6 @@ export const m09: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: '4 hobini "Ich … gern" ile say; birini "nicht gern" yap.',
-          modelPhrases: ['Ich mache gern Videos. = Video çekmeyi severim.', 'Ich reise sehr gern. = Seyahat etmeyi çok severim.', 'Ich koche nicht gern. = Yemek yapmayı sevmem.', 'Ich lese gern. = Kitap okumayı severim.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Ne yapmayı seversin?', back: 'Was machst du gern?' },
-            { front: 'Video çekmeyi severim', back: 'Ich mache gern Videos' },
-            { front: 'pek sevmem', back: 'nicht so gern' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'wandern & Ski fahren',
-          bodyMd:
-            'Avusturyalılar doğayı çok sever: **wandern** (dağ/doğa yürüyüşü) ve kışın **Ski fahren** (kayak) çok yaygındır. "Heuer gehe ich oft wandern" (heuer = bu yıl).',
-        },
-        {
-          type: 'task',
-          instruction: 'Hobilerini anlatan 5 cümlelik bir "tanışma postu" yaz (gern/sehr gern/nicht gern karışık).',
         },
       ],
     },
@@ -254,6 +254,30 @@ export const m09: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: '3 aktivitenin sıklığını söyle (jeden Tag / …mal pro Woche / manchmal).',
+          modelPhrases: ['Ich mache jeden Tag Sport. = Her gün spor yaparım.', 'Ich gehe zweimal pro Woche schwimmen. = Haftada iki kez yüzmeye giderim.', 'Ich reise manchmal. = Bazen seyahat ederim.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Ne sıklıkla?', back: 'Wie oft?' },
+            { front: 'haftada iki kez', back: 'zweimal pro Woche' },
+            { front: 'her gün', back: 'jeden Tag' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Hafta sonu',
+          bodyMd:
+            'Hafta sonu = **das Wochenende**; "am Wochenende" = hafta sonu. Pazar günü çoğu yer kapalı olduğu için sosyal/doğa aktiviteleri (wandern, kahve, gezi) hafta sonuna yoğunlaşır.',
+        },
+        {
+          type: 'task',
+          instruction: 'Haftalık rutinini sıklık ifadeleriyle 5 cümlede anlat.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -296,30 +320,6 @@ export const m09: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: '3 aktivitenin sıklığını söyle (jeden Tag / …mal pro Woche / manchmal).',
-          modelPhrases: ['Ich mache jeden Tag Sport. = Her gün spor yaparım.', 'Ich gehe zweimal pro Woche schwimmen. = Haftada iki kez yüzmeye giderim.', 'Ich reise manchmal. = Bazen seyahat ederim.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Ne sıklıkla?', back: 'Wie oft?' },
-            { front: 'haftada iki kez', back: 'zweimal pro Woche' },
-            { front: 'her gün', back: 'jeden Tag' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Hafta sonu',
-          bodyMd:
-            'Hafta sonu = **das Wochenende**; "am Wochenende" = hafta sonu. Pazar günü çoğu yer kapalı olduğu için sosyal/doğa aktiviteleri (wandern, kahve, gezi) hafta sonuna yoğunlaşır.',
-        },
-        {
-          type: 'task',
-          instruction: 'Haftalık rutinini sıklık ifadeleriyle 5 cümlede anlat.',
         },
       ],
     },
@@ -419,6 +419,30 @@ export const m09: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Bir arkadaşını hafta sonu bir etkinliğe davet et; hem davet hem cevap repliklerini söyle.',
+          modelPhrases: ['Hast du am Samstag Zeit? = Cumartesi vaktin var mı?', 'Möchtest du ins Kino gehen? = Sinemaya gitmek ister misin?', 'Ja, gern! Wann treffen wir uns? = Evet, memnuniyetle! Ne zaman buluşalım?'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'Sinemaya gitmek ister misin?', back: 'Möchtest du ins Kino gehen?' },
+            { front: 'Memnuniyetle!', back: 'Gern!' },
+            { front: 'Maalesef olmaz', back: 'Leider nicht' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Auf einen Kaffee gehen',
+          bodyMd:
+            'Buluşma için kafe kültürü merkezîdir — *"Gehen wir auf einen Kaffee?"* (bir kahveye gidelim mi?) çok doğal bir davettir. "Auf einen Kaffee/ein Bier gehen" kalıbı yaygındır.',
+        },
+        {
+          type: 'task',
+          instruction: 'Bir arkadaşına davet mesajı + onun cevabı şeklinde 4 satırlık bir yazışma yaz.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -461,30 +485,6 @@ export const m09: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Bir arkadaşını hafta sonu bir etkinliğe davet et; hem davet hem cevap repliklerini söyle.',
-          modelPhrases: ['Hast du am Samstag Zeit? = Cumartesi vaktin var mı?', 'Möchtest du ins Kino gehen? = Sinemaya gitmek ister misin?', 'Ja, gern! Wann treffen wir uns? = Evet, memnuniyetle! Ne zaman buluşalım?'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'Sinemaya gitmek ister misin?', back: 'Möchtest du ins Kino gehen?' },
-            { front: 'Memnuniyetle!', back: 'Gern!' },
-            { front: 'Maalesef olmaz', back: 'Leider nicht' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Auf einen Kaffee gehen',
-          bodyMd:
-            'Buluşma için kafe kültürü merkezîdir — *"Gehen wir auf einen Kaffee?"* (bir kahveye gidelim mi?) çok doğal bir davettir. "Auf einen Kaffee/ein Bier gehen" kalıbı yaygındır.',
-        },
-        {
-          type: 'task',
-          instruction: 'Bir arkadaşına davet mesajı + onun cevabı şeklinde 4 satırlık bir yazışma yaz.',
         },
       ],
     },

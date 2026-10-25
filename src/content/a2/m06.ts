@@ -103,6 +103,19 @@ export const a2m06: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'İşini (ya da hayalindeki işi) anlat ve en az 2 kez "weil" kullan.',
+          modelPhrases: [
+            'Ich arbeite als Krankenpfleger. = Hasta bakıcı olarak çalışıyorum.',
+            'Ich mag meinen Beruf, weil ich Menschen helfe. = Mesleğimi seviyorum çünkü insanlara yardım ediyorum.',
+            'Manchmal ist es anstrengend, weil ich nachts arbeiten muss. = Bazen yorucu çünkü geceleri çalışmak zorundayım.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'İşinin 2 iyi ve 2 zor yanını yaz; her cümlede "weil" kullan.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -145,19 +158,6 @@ export const a2m06: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'İşini (ya da hayalindeki işi) anlat ve en az 2 kez "weil" kullan.',
-          modelPhrases: [
-            'Ich arbeite als Krankenpfleger. = Hasta bakıcı olarak çalışıyorum.',
-            'Ich mag meinen Beruf, weil ich Menschen helfe. = Mesleğimi seviyorum çünkü insanlara yardım ediyorum.',
-            'Manchmal ist es anstrengend, weil ich nachts arbeiten muss. = Bazen yorucu çünkü geceleri çalışmak zorundayım.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'İşinin 2 iyi ve 2 zor yanını yaz; her cümlede "weil" kullan.',
         },
       ],
     },
@@ -252,6 +252,26 @@ export const a2m06: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Bir iş görüşmesinde kendini tanıt: deneyimin, dil bilgin ve neden bu işi istediğin (dass, weil).',
+          modelPhrases: [
+            'Ich habe zwei Jahre Erfahrung im Verkauf. = Satışta iki yıl deneyimim var.',
+            'Ich glaube, dass ich gut ins Team passe. = Ekibe iyi uyacağımı düşünüyorum.',
+            'Ich möchte hier arbeiten, weil mich die Stelle interessiert. = Burada çalışmak istiyorum çünkü pozisyon ilgimi çekiyor.',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Başvuru belgeleri',
+          bodyMd:
+            'Almanca konuşulan ülkelerde başvuru genelde **Anschreiben** (ön yazı) + **Lebenslauf** (tablo şeklinde özgeçmiş) + varsa diplomalar/iş belgelerinden (**Zeugnisse**) oluşur. Görüşmede dakiklik çok önemlidir; birkaç dakika erken gitmek iyi bir izlenim bırakır. Sözleşmede **befristet** (süreli) ve **unbefristet** (süresiz) farkına dikkat et.',
+        },
+        {
+          type: 'task',
+          instruction: 'Hayalindeki işin ilanını 4 cümleyle yaz, sonra "Ich glaube, dass …" ile neden bu iş için uygun olduğunu 2 cümleyle söyle.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -295,26 +315,6 @@ export const a2m06: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Bir iş görüşmesinde kendini tanıt: deneyimin, dil bilgin ve neden bu işi istediğin (dass, weil).',
-          modelPhrases: [
-            'Ich habe zwei Jahre Erfahrung im Verkauf. = Satışta iki yıl deneyimim var.',
-            'Ich glaube, dass ich gut ins Team passe. = Ekibe iyi uyacağımı düşünüyorum.',
-            'Ich möchte hier arbeiten, weil mich die Stelle interessiert. = Burada çalışmak istiyorum çünkü pozisyon ilgimi çekiyor.',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Başvuru belgeleri',
-          bodyMd:
-            'Almanca konuşulan ülkelerde başvuru genelde **Anschreiben** (ön yazı) + **Lebenslauf** (tablo şeklinde özgeçmiş) + varsa diplomalar/iş belgelerinden (**Zeugnisse**) oluşur. Görüşmede dakiklik çok önemlidir; birkaç dakika erken gitmek iyi bir izlenim bırakır. Sözleşmede **befristet** (süreli) ve **unbefristet** (süresiz) farkına dikkat et.',
-        },
-        {
-          type: 'task',
-          instruction: 'Hayalindeki işin ilanını 4 cümleyle yaz, sonra "Ich glaube, dass …" ile neden bu iş için uygun olduğunu 2 cümleyle söyle.',
         },
       ],
     },
@@ -407,6 +407,26 @@ export const a2m06: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'İş yerinde 3 durum için ne yapacağını "wenn" ile söyle (geç kalırsan, hasta olursan, bir şey bozulursa).',
+          modelPhrases: [
+            'Wenn ich zu spät komme, sage ich sofort Bescheid. = Geç kalırsam hemen haber veririm.',
+            'Wenn ich krank bin, rufe ich vor der Arbeit an. = Hasta olursam işten önce ararım.',
+            'Wenn der Drucker nicht funktioniert, frage ich einen Kollegen. = Yazıcı çalışmazsa bir iş arkadaşına sorarım.',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Hastalık bildirimi (Krankenstand)',
+          bodyMd:
+            'Avusturya’da hastalık izni **Krankenstand**, Almanya’da **Krankmeldung** diye geçer. Genel kural: hasta olduğunda **iş başlamadan önce** işverene haber verirsin. Kaçıncı günden itibaren doktor raporu gerektiği iş sözleşmesine ve işyeri kurallarına göre değişir; kendi sözleşmene bak ya da işvereninle konuş.',
+        },
+        {
+          type: 'task',
+          instruction: 'Yeni gelen bir iş arkadaşı için 4 maddelik "wenn …, dann …" kural listesi yaz.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -449,26 +469,6 @@ export const a2m06: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'İş yerinde 3 durum için ne yapacağını "wenn" ile söyle (geç kalırsan, hasta olursan, bir şey bozulursa).',
-          modelPhrases: [
-            'Wenn ich zu spät komme, sage ich sofort Bescheid. = Geç kalırsam hemen haber veririm.',
-            'Wenn ich krank bin, rufe ich vor der Arbeit an. = Hasta olursam işten önce ararım.',
-            'Wenn der Drucker nicht funktioniert, frage ich einen Kollegen. = Yazıcı çalışmazsa bir iş arkadaşına sorarım.',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Hastalık bildirimi (Krankenstand)',
-          bodyMd:
-            'Avusturya’da hastalık izni **Krankenstand**, Almanya’da **Krankmeldung** diye geçer. Genel kural: hasta olduğunda **iş başlamadan önce** işverene haber verirsin. Kaçıncı günden itibaren doktor raporu gerektiği iş sözleşmesine ve işyeri kurallarına göre değişir; kendi sözleşmene bak ya da işvereninle konuş.',
-        },
-        {
-          type: 'task',
-          instruction: 'Yeni gelen bir iş arkadaşı için 4 maddelik "wenn …, dann …" kural listesi yaz.',
         },
       ],
     },

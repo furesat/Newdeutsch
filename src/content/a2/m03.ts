@@ -100,6 +100,19 @@ export const a2m03: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Odanı anlat: 4 eşya ve yerleri (steht / liegt / hängt + Dativ).',
+          modelPhrases: [
+            'Mein Bett steht am Fenster. = Yatağım pencerenin yanında.',
+            'Auf dem Tisch liegt mein Laptop. = Masanın üstünde dizüstü bilgisayarım duruyor.',
+            'An der Wand hängt ein Foto. = Duvarda bir fotoğraf asılı.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Hayalindeki salonu planla: 5 eşyayı nereye koyacağını "Ich stelle/lege/hänge … in/an/auf + Akkusativ" ile yaz.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -143,19 +156,6 @@ export const a2m03: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Odanı anlat: 4 eşya ve yerleri (steht / liegt / hängt + Dativ).',
-          modelPhrases: [
-            'Mein Bett steht am Fenster. = Yatağım pencerenin yanında.',
-            'Auf dem Tisch liegt mein Laptop. = Masanın üstünde dizüstü bilgisayarım duruyor.',
-            'An der Wand hängt ein Foto. = Duvarda bir fotoğraf asılı.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Hayalindeki salonu planla: 5 eşyayı nereye koyacağını "Ich stelle/lege/hänge … in/an/auf + Akkusativ" ile yaz.',
         },
       ],
     },
@@ -255,6 +255,26 @@ export const a2m03: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Bir ev ilanını arayıp 3 soru sor: kira, yan giderler, ne zamandan itibaren boş.',
+          modelPhrases: [
+            'Wie hoch ist die Miete? = Kira ne kadar?',
+            'Sind die Nebenkosten inklusive? = Yan giderler dahil mi?',
+            'Ab wann ist die Wohnung frei? = Daire ne zamandan itibaren boş?',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Betriebskosten ve Hauptmietzins',
+          bodyMd:
+            'Avusturya ilanlarında yan giderler çoğunlukla **Betriebskosten (BK)** diye geçer; çıplak kira için de **Hauptmietzins** denir. Almanya’da aynı şeyler **Nebenkosten** ve **Kaltmiete** olarak yazılır. Taşınınca yeni adresini kısa süre içinde **Meldezettel** ile belediyeye bildirmen gerekir (süreyi resmî sayfadan kontrol et).',
+        },
+        {
+          type: 'task',
+          instruction: 'Kendi dairen için kısa bir ilan yaz (oda sayısı, m², kat, kira, ne zamandan boş), kısaltmaları kullan.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -298,26 +318,6 @@ export const a2m03: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Bir ev ilanını arayıp 3 soru sor: kira, yan giderler, ne zamandan itibaren boş.',
-          modelPhrases: [
-            'Wie hoch ist die Miete? = Kira ne kadar?',
-            'Sind die Nebenkosten inklusive? = Yan giderler dahil mi?',
-            'Ab wann ist die Wohnung frei? = Daire ne zamandan itibaren boş?',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Betriebskosten ve Hauptmietzins',
-          bodyMd:
-            'Avusturya ilanlarında yan giderler çoğunlukla **Betriebskosten (BK)** diye geçer; çıplak kira için de **Hauptmietzins** denir. Almanya’da aynı şeyler **Nebenkosten** ve **Kaltmiete** olarak yazılır. Taşınınca yeni adresini kısa süre içinde **Meldezettel** ile belediyeye bildirmen gerekir (süreyi resmî sayfadan kontrol et).',
-        },
-        {
-          type: 'task',
-          instruction: 'Kendi dairen için kısa bir ilan yaz (oda sayısı, m², kat, kira, ne zamandan boş), kısaltmaları kullan.',
         },
       ],
     },
@@ -413,6 +413,26 @@ export const a2m03: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Komşuna kibarca bir rica/şikâyet söyle ve ona bir konuda yardım teklif et.',
+          modelPhrases: [
+            'Entschuldigung, könnten Sie bitte etwas leiser sein? = Affedersiniz, biraz daha sessiz olabilir misiniz?',
+            'Kann ich Ihnen mit den Taschen helfen? = Çantalarla size yardım edebilir miyim?',
+            'Wo muss man hier den Müll hinbringen? = Burada çöpü nereye götürmek gerekiyor?',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Çöp ayrıştırma ve sessizlik saatleri',
+          bodyMd:
+            'Almanya ve Avusturya’da çöp ayrıştırmak günlük hayatın parçasıdır: **Papier**, **Plastik/Verpackung** (Avusturya’da çoğu yerde *Gelber Sack/Gelbe Tonne*), **Bio** ve **Restmüll**. Cam şişeler sokaktaki konteynerlere atılır. Gece sessizliği ve kurallar binadan binaya değişir; geçerli olanı binanın **Hausordnung**’unda bulursun.',
+        },
+        {
+          type: 'task',
+          instruction: 'Kendi binan için 5 maddelik bir Hausordnung yaz: man muss / man darf nicht / man soll / man kann.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -456,26 +476,6 @@ export const a2m03: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Komşuna kibarca bir rica/şikâyet söyle ve ona bir konuda yardım teklif et.',
-          modelPhrases: [
-            'Entschuldigung, könnten Sie bitte etwas leiser sein? = Affedersiniz, biraz daha sessiz olabilir misiniz?',
-            'Kann ich Ihnen mit den Taschen helfen? = Çantalarla size yardım edebilir miyim?',
-            'Wo muss man hier den Müll hinbringen? = Burada çöpü nereye götürmek gerekiyor?',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Çöp ayrıştırma ve sessizlik saatleri',
-          bodyMd:
-            'Almanya ve Avusturya’da çöp ayrıştırmak günlük hayatın parçasıdır: **Papier**, **Plastik/Verpackung** (Avusturya’da çoğu yerde *Gelber Sack/Gelbe Tonne*), **Bio** ve **Restmüll**. Cam şişeler sokaktaki konteynerlere atılır. Gece sessizliği ve kurallar binadan binaya değişir; geçerli olanı binanın **Hausordnung**’unda bulursun.',
-        },
-        {
-          type: 'task',
-          instruction: 'Kendi binan için 5 maddelik bir Hausordnung yaz: man muss / man darf nicht / man soll / man kann.',
         },
       ],
     },

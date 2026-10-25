@@ -101,6 +101,20 @@ export const a2m08: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Bir yıl içinde nereye gitmek istediğini mevsim mevsim anlat (nach / in / an / zu / auf).',
+          modelPhrases: [
+            'Im Frühling fahre ich nach Wien. = İlkbaharda Viyana’ya gidiyorum.',
+            'Im Sommer fliege ich in die Türkei. = Yazın Türkiye’ye uçuyorum.',
+            'Im Herbst fahre ich an den See. = Sonbaharda göle gidiyorum.',
+            'Im Winter fahre ich zu meinen Freunden in die Berge. = Kışın dağlara arkadaşlarımın yanına gidiyorum.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Hayalindeki tatili 5 cümleyle yaz: en az 3 farklı edat kullan (nach, in, an, zu, auf).',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -113,6 +127,7 @@ export const a2m08: Module = {
             },
             {
               kind: 'spot',
+              promptMd: 'Anlam: „Yarın Viyana’ya gidiyorum.“',
               sentence: 'Morgen fahre ich in Wien.',
               wrongIndex: 3,
               fix: 'nach',
@@ -144,20 +159,6 @@ export const a2m08: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Bir yıl içinde nereye gitmek istediğini mevsim mevsim anlat (nach / in / an / zu / auf).',
-          modelPhrases: [
-            'Im Frühling fahre ich nach Wien. = İlkbaharda Viyana’ya gidiyorum.',
-            'Im Sommer fliege ich in die Türkei. = Yazın Türkiye’ye uçuyorum.',
-            'Im Herbst fahre ich an den See. = Sonbaharda göle gidiyorum.',
-            'Im Winter fahre ich zu meinen Freunden in die Berge. = Kışın dağlara arkadaşlarımın yanına gidiyorum.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Hayalindeki tatili 5 cümleyle yaz: en az 3 farklı edat kullan (nach, in, an, zu, auf).',
         },
       ],
     },
@@ -255,6 +256,27 @@ export const a2m08: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Evden işe (ya da kursa) yolunu sıralayarak anlat: zuerst, dann, danach, zum Schluss.',
+          modelPhrases: [
+            'Zuerst gehe ich zur Haltestelle. = Önce durağa gidiyorum.',
+            'Dann fahre ich zehn Minuten mit dem Bus. = Sonra otobüsle on dakika gidiyorum.',
+            'Danach steige ich in die S-Bahn um. = Ondan sonra banliyö trenine aktarma yapıyorum.',
+            'Zum Schluss gehe ich fünf Minuten zu Fuß. = En sonunda beş dakika yürüyorum.',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Avusturya’da yolculuk',
+          bodyMd:
+            'Avusturya’da otoyol ve hızlı yollarda araba ile gitmek için **Vignette** (otoyol pulu, bugün dijital olarak da alınabiliyor) gerekir. Trenlerde ÖBB’nin indirim kartı **Vorteilscard**, tüm ülkede toplu taşıma için yıllık **KlimaTicket Ö** vardır. Fiyatlar ve koşullar değişebildiği için güncel bilgiyi ÖBB / resmi sayfalardan kontrol et. Almanya’da araba için otoyol pulu yoktur; bölgesel trenler ve toplu taşıma için aylık **Deutschlandticket** vardır.',
+        },
+        {
+          type: 'task',
+          instruction: 'Kötü giden bir yolculuğu 5 cümleyle yaz (gecikme, aktarma, trafik); zuerst, dann, danach, zum Schluss kullan.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -297,27 +319,6 @@ export const a2m08: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Evden işe (ya da kursa) yolunu sıralayarak anlat: zuerst, dann, danach, zum Schluss.',
-          modelPhrases: [
-            'Zuerst gehe ich zur Haltestelle. = Önce durağa gidiyorum.',
-            'Dann fahre ich zehn Minuten mit dem Bus. = Sonra otobüsle on dakika gidiyorum.',
-            'Danach steige ich in die S-Bahn um. = Ondan sonra banliyö trenine aktarma yapıyorum.',
-            'Zum Schluss gehe ich fünf Minuten zu Fuß. = En sonunda beş dakika yürüyorum.',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Avusturya’da yolculuk',
-          bodyMd:
-            'Avusturya’da otoyol ve hızlı yollarda araba ile gitmek için **Vignette** (otoyol pulu, bugün dijital olarak da alınabiliyor) gerekir. Trenlerde ÖBB’nin indirim kartı **Vorteilscard**, tüm ülkede toplu taşıma için yıllık **KlimaTicket Ö** vardır. Fiyatlar ve koşullar değişebildiği için güncel bilgiyi ÖBB / resmi sayfalardan kontrol et. Almanya’da araba için otoyol pulu yoktur; bölgesel trenler ve toplu taşıma için aylık **Deutschlandticket** vardır.',
-        },
-        {
-          type: 'task',
-          instruction: 'Kötü giden bir yolculuğu 5 cümleyle yaz (gecikme, aktarma, trafik); zuerst, dann, danach, zum Schluss kullan.',
         },
       ],
     },
@@ -413,6 +414,20 @@ export const a2m08: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Son tatilini anlat: nereye, nasıl gittin, nerede kaldın, ne yaptın (Perfekt).',
+          modelPhrases: [
+            'Letzten Sommer bin ich nach Izmir geflogen. = Geçen yaz İzmir’e uçtum.',
+            'Wir haben in einer kleinen Pension gewohnt. = Küçük bir pansiyonda kaldık.',
+            'Wir haben die Altstadt besichtigt. = Eski şehri gezdik.',
+            'Am letzten Tag sind wir lange am Strand geblieben. = Son gün plajda uzun süre kaldık.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Bir arkadaşına tatilden 5–6 cümlelik bir kartpostal yaz (Liebe … / Lieber …, viele Grüße aus …); en az 4 Perfekt cümlesi kullan.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -456,20 +471,6 @@ export const a2m08: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Son tatilini anlat: nereye, nasıl gittin, nerede kaldın, ne yaptın (Perfekt).',
-          modelPhrases: [
-            'Letzten Sommer bin ich nach Izmir geflogen. = Geçen yaz İzmir’e uçtum.',
-            'Wir haben in einer kleinen Pension gewohnt. = Küçük bir pansiyonda kaldık.',
-            'Wir haben die Altstadt besichtigt. = Eski şehri gezdik.',
-            'Am letzten Tag sind wir lange am Strand geblieben. = Son gün plajda uzun süre kaldık.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Bir arkadaşına tatilden 5–6 cümlelik bir kartpostal yaz (Liebe … / Lieber …, viele Grüße aus …); en az 4 Perfekt cümlesi kullan.',
         },
       ],
     },

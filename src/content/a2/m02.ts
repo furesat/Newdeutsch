@@ -102,6 +102,19 @@ export const a2m02: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Ailenden iki kişiyi anlat: kim, nerede yaşıyor, onunla ne yapıyorsun (mit + Dativ).',
+          modelPhrases: [
+            'Meine Schwester wohnt in Wien. = Kız kardeşim Viyana’da oturuyor.',
+            'Ich telefoniere oft mit ihr. = Onunla sık telefonlaşıyorum.',
+            'Am Wochenende fahre ich zu meinen Eltern. = Hafta sonu aileme gidiyorum.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Aile ağacını çiz ve 5 cümle yaz: "Das ist … Ich wohne bei / fahre zu / spiele mit …".',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -145,19 +158,6 @@ export const a2m02: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Ailenden iki kişiyi anlat: kim, nerede yaşıyor, onunla ne yapıyorsun (mit + Dativ).',
-          modelPhrases: [
-            'Meine Schwester wohnt in Wien. = Kız kardeşim Viyana’da oturuyor.',
-            'Ich telefoniere oft mit ihr. = Onunla sık telefonlaşıyorum.',
-            'Am Wochenende fahre ich zu meinen Eltern. = Hafta sonu aileme gidiyorum.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Aile ağacını çiz ve 5 cümle yaz: "Das ist … Ich wohne bei / fahre zu / spiele mit …".',
         },
       ],
     },
@@ -257,6 +257,19 @@ export const a2m02: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Üç kişiye ne hediye edeceğini söyle: Ich schenke meinem/meiner … ein/eine …',
+          modelPhrases: [
+            'Ich schenke meinem Vater einen Schal. = Babama bir atkı hediye ediyorum.',
+            'Ich schenke meiner Freundin eine Kette. = Kız arkadaşıma bir kolye hediye ediyorum.',
+            'Meinen Kindern schenke ich ein Spiel. = Çocuklarıma bir oyun hediye ediyorum.',
+          ],
+        },
+        {
+          type: 'task',
+          instruction: 'Bir arkadaşına kısa tebrik kartı yaz (4–5 cümle): hitap, tebrik, dilek (Ich wünsche dir …), hediye, selam.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -300,19 +313,6 @@ export const a2m02: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Üç kişiye ne hediye edeceğini söyle: Ich schenke meinem/meiner … ein/eine …',
-          modelPhrases: [
-            'Ich schenke meinem Vater einen Schal. = Babama bir atkı hediye ediyorum.',
-            'Ich schenke meiner Freundin eine Kette. = Kız arkadaşıma bir kolye hediye ediyorum.',
-            'Meinen Kindern schenke ich ein Spiel. = Çocuklarıma bir oyun hediye ediyorum.',
-          ],
-        },
-        {
-          type: 'task',
-          instruction: 'Bir arkadaşına kısa tebrik kartı yaz (4–5 cümle): hitap, tebrik, dilek (Ich wünsche dir …), hediye, selam.',
         },
       ],
     },
@@ -409,6 +409,26 @@ export const a2m02: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Arkadaşını doğum günü partine davet et: gün, saat, yer ve ne getirebileceği.',
+          modelPhrases: [
+            'Am Freitag feiere ich meinen Geburtstag. = Cuma günü doğum günümü kutluyorum.',
+            'Die Feier ist am zehnten Mai ab sieben Uhr. = Kutlama 10 Mayıs’ta saat yediden itibaren.',
+            'Du kannst gern einen Kuchen mitbringen. = İstersen bir kek getirebilirsin.',
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Nikolaus ve Krampus',
+          bodyMd:
+            'Avusturya’da **6 Aralık**’ta **Nikolaus** çocuklara mandalina, ceviz ve çikolata getirir. Bir gün önce (5 Aralık) bazı yerlerde korkutucu kostümlü **Krampus** yürüyüşleri olur. Noel hediyelerini ise 24 Aralık akşamı **Christkind** getirir (Almanya’nın bazı bölgelerinde *Weihnachtsmann*).',
+        },
+        {
+          type: 'task',
+          instruction: 'Bir partiye yazılı davet yaz (gün ve tarih "am …ten", saat, yer, "Kommst du?") ve bir de kibarca reddeden cevap yaz.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -452,26 +472,6 @@ export const a2m02: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Arkadaşını doğum günü partine davet et: gün, saat, yer ve ne getirebileceği.',
-          modelPhrases: [
-            'Am Freitag feiere ich meinen Geburtstag. = Cuma günü doğum günümü kutluyorum.',
-            'Die Feier ist am zehnten Mai ab sieben Uhr. = Kutlama 10 Mayıs’ta saat yediden itibaren.',
-            'Du kannst gern einen Kuchen mitbringen. = İstersen bir kek getirebilirsin.',
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Nikolaus ve Krampus',
-          bodyMd:
-            'Avusturya’da **6 Aralık**’ta **Nikolaus** çocuklara mandalina, ceviz ve çikolata getirir. Bir gün önce (5 Aralık) bazı yerlerde korkutucu kostümlü **Krampus** yürüyüşleri olur. Noel hediyelerini ise 24 Aralık akşamı **Christkind** getirir (Almanya’nın bazı bölgelerinde *Weihnachtsmann*).',
-        },
-        {
-          type: 'task',
-          instruction: 'Bir partiye yazılı davet yaz (gün ve tarih "am …ten", saat, yer, "Kommst du?") ve bir de kibarca reddeden cevap yaz.',
         },
       ],
     },

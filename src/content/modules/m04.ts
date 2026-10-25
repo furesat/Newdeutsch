@@ -99,6 +99,30 @@ export const m04: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Telefonundaki saate bakıp günlük dilde söyle (her saat başı tekrar et).',
+          modelPhrases: ['Es ist halb sechs. = Saat beş buçuk.', 'Es ist Viertel nach acht. = Sekizi çeyrek geçiyor.', 'Es ist Viertel vor zehn. = Ona çeyrek var.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: '3:30', back: 'halb vier' },
+            { front: '3:45', back: 'Viertel vor vier' },
+            { front: 'Saat kaç?', back: 'Wie spät ist es?' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Yerel saat varyantları',
+          bodyMd:
+            'Avusturya/Güney Almanya’da bazen "viertel vier" (=3:15) ve "drei viertel vier" (=3:45) duyulur. Sınavlar için standart **Viertel nach/vor**’a bağlı kal.',
+        },
+        {
+          type: 'task',
+          instruction: 'Bir günlük programını saatlerle yaz (kalkış, iş başı, öğle, akşam) — günlük saat ifadeleriyle.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -142,30 +166,6 @@ export const m04: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Telefonundaki saate bakıp günlük dilde söyle (her saat başı tekrar et).',
-          modelPhrases: ['Es ist halb sechs. = Saat beş buçuk.', 'Es ist Viertel nach acht. = Sekizi çeyrek geçiyor.', 'Es ist Viertel vor zehn. = Ona çeyrek var.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: '3:30', back: 'halb vier' },
-            { front: '3:45', back: 'Viertel vor vier' },
-            { front: 'Saat kaç?', back: 'Wie spät ist es?' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Yerel saat varyantları',
-          bodyMd:
-            'Avusturya/Güney Almanya’da bazen "viertel vier" (=3:15) ve "drei viertel vier" (=3:45) duyulur. Sınavlar için standart **Viertel nach/vor**’a bağlı kal.',
-        },
-        {
-          type: 'task',
-          instruction: 'Bir günlük programını saatlerle yaz (kalkış, iş başı, öğle, akşam) — günlük saat ifadeleriyle.',
         },
       ],
     },
@@ -277,6 +277,23 @@ export const m04: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Sabah rutinini ayrılabilen fiillerle anlat (einkaufen, anrufen, fernsehen, aufräumen).',
+          modelPhrases: ['Ich stehe um sieben Uhr auf. = Saat yedide kalkarım.', 'Ich kaufe im Supermarkt ein. = Süpermarketten alışveriş yaparım.', 'Am Abend sehe ich fern. = Akşamları televizyon izlerim.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: '7’de kalkarım', back: 'Ich stehe um 7 Uhr auf.' },
+            { front: 'Seni ararım', back: 'Ich rufe dich an.' },
+            { front: 'TV izlerim', back: 'Ich sehe fern.' },
+          ],
+        },
+        {
+          type: 'task',
+          instruction: '"Mein Tag" başlıklı 5 cümlelik bir metin yaz; en az 3 ayrılabilen fiil kullan.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -289,6 +306,7 @@ export const m04: Module = {
             },
             {
               kind: 'spot',
+              promptMd: 'Anlam: „Saat yedide kalkıyorum.“',
               sentence: 'Ich stehe um sieben Uhr an.',
               wrongIndex: 5,
               fix: 'auf',
@@ -296,6 +314,7 @@ export const m04: Module = {
             },
             {
               kind: 'spot',
+              promptMd: 'Anlam: „Yarın seni arıyorum.“',
               sentence: 'Ich rufe dich morgen auf.',
               wrongIndex: 4,
               fix: 'an',
@@ -320,23 +339,6 @@ export const m04: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Sabah rutinini ayrılabilen fiillerle anlat (einkaufen, anrufen, fernsehen, aufräumen).',
-          modelPhrases: ['Ich stehe um sieben Uhr auf. = Saat yedide kalkarım.', 'Ich kaufe im Supermarkt ein. = Süpermarketten alışveriş yaparım.', 'Am Abend sehe ich fern. = Akşamları televizyon izlerim.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: '7’de kalkarım', back: 'Ich stehe um 7 Uhr auf.' },
-            { front: 'Seni ararım', back: 'Ich rufe dich an.' },
-            { front: 'TV izlerim', back: 'Ich sehe fern.' },
-          ],
-        },
-        {
-          type: 'task',
-          instruction: '"Mein Tag" başlıklı 5 cümlelik bir metin yaz; en az 3 ayrılabilen fiil kullan.',
         },
       ],
     },
@@ -433,6 +435,30 @@ export const m04: Module = {
           ],
         },
         {
+          type: 'speaking',
+          prompt: 'Gününü gün bölümlerine göre anlat; her cümlede bir sıklık zarfı (oft/manchmal/immer) kullan.',
+          modelPhrases: ['Am Morgen trinke ich immer Kaffee. = Sabahları hep kahve içerim.', 'Am Nachmittag mache ich oft Sport. = Öğleden sonra sık sık spor yaparım.', 'Am Abend koche ich manchmal. = Akşamları bazen yemek yaparım.'],
+        },
+        {
+          type: 'flashcards',
+          cards: [
+            { front: 'her gün', back: 'jeden Tag' },
+            { front: 'bazen', back: 'manchmal' },
+            { front: 'Sabah kahve içerim', back: 'Am Morgen trinke ich Kaffee.' },
+          ],
+        },
+        {
+          type: 'culture',
+          austria: true,
+          title: 'Mahlzeit!',
+          bodyMd:
+            'Öğle yemeği genelde 12–13 arası, akşam yemeği erken (18–19) olabilir. **"Mahlzeit!"** iş yerinde öğle vakti söylenen kısa bir nezaket/selamdır.',
+        },
+        {
+          type: 'task',
+          instruction: '"Mein Tag" metnini gün bölümleri + sıklık zarflarıyla 6 cümleye genişlet.',
+        },
+        {
           type: 'exercise',
           title: 'Pekiştirme: hatayı bul, grupla, söyle',
           items: [
@@ -459,11 +485,11 @@ export const m04: Module = {
             },
             {
               kind: 'spot',
-              promptMd: 'Cümle kendi içinde çelişiyor.',
+              promptMd: 'Anlam: „Sık sık kahve içerim, her gün içerim.“',
               sentence: 'Ich trinke nie Kaffee, ich trinke ihn jeden Tag.',
               wrongIndex: 2,
               fix: 'oft',
-              alts: ['immer', 'gern'],
+              alts: ['immer'],
               explanation: 'jeden Tag ile nie (asla) çelişir.',
             },
             {
@@ -484,30 +510,6 @@ export const m04: Module = {
               fromMemory: true,
             },
           ],
-        },
-        {
-          type: 'speaking',
-          prompt: 'Gününü gün bölümlerine göre anlat; her cümlede bir sıklık zarfı (oft/manchmal/immer) kullan.',
-          modelPhrases: ['Am Morgen trinke ich immer Kaffee. = Sabahları hep kahve içerim.', 'Am Nachmittag mache ich oft Sport. = Öğleden sonra sık sık spor yaparım.', 'Am Abend koche ich manchmal. = Akşamları bazen yemek yaparım.'],
-        },
-        {
-          type: 'flashcards',
-          cards: [
-            { front: 'her gün', back: 'jeden Tag' },
-            { front: 'bazen', back: 'manchmal' },
-            { front: 'Sabah kahve içerim', back: 'Am Morgen trinke ich Kaffee.' },
-          ],
-        },
-        {
-          type: 'culture',
-          austria: true,
-          title: 'Mahlzeit!',
-          bodyMd:
-            'Öğle yemeği genelde 12–13 arası, akşam yemeği erken (18–19) olabilir. **"Mahlzeit!"** iş yerinde öğle vakti söylenen kısa bir nezaket/selamdır.',
-        },
-        {
-          type: 'task',
-          instruction: '"Mein Tag" metnini gün bölümleri + sıklık zarflarıyla 6 cümleye genişlet.',
         },
       ],
     },
