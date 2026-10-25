@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CourseLangPicker } from '@/features/course/CourseLangPicker';
 import { AiAccessCard } from '@/features/speaking/AiAccessCard';
 import { LANG_NAMES, UI_LANGS, getLang, setLang, translate, useT, type MessageKey } from '@/i18n';
 import { Link, useNavigate } from 'react-router-dom';
@@ -275,6 +276,12 @@ export default function Settings() {
             </button>
           ))}
         </div>
+      </Card>
+
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('cl.title')}</h2>
+      <Card className="mb-4">
+        <p className="mb-2 text-sm text-muted">{t('cl.hint')}</p>
+        <CourseLangPicker value={settings.courseLang ?? 'tr'} onChange={(v) => setSettings({ courseLang: v })} />
       </Card>
 
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('set.learning')}</h2>

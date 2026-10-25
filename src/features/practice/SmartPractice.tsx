@@ -3,7 +3,7 @@ import { EvidenceSourceProvider } from '@/features/exercise/evidenceSource';
 import { levelOfModuleId } from '@/lib/vocabulary';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Brain, RotateCcw, X } from 'lucide-react';
-import { courseForLevel, courseOfModule } from '@/content/course';
+import { contentLangOf, courseForLevel, courseOfModule } from '@/content/course';
 import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
 import { ScoreGauge } from '@/components/ui/LineArt';
 import { Button, Card } from '@/components/ui/primitives';
@@ -129,23 +129,24 @@ export function SmartPractice({ moduleId, onClose }: { moduleId: string; onClose
 export function useSmartPracticeTask(): { to: string; label: string; done: boolean } | null {
   const { t, lang } = useT();
   const level = useStore((s) => s.settings.level);
+  const courseLang = useStore((s) => s.settings.courseLang);
   const profileId = useStore((s) => s.settings.activeProfileId);
   const unlockedModules = useStore((s) => s.progress.unlockedModules);
   const completedLessons = useStore((s) => s.progress.completedLessons);
   const store = useLiveQuery(() => loadPractice(profileId), [profileId]);
   return useMemo(() => {
-    const course = courseForLevel(level);
+    const course = courseForLevel(level, courseLang);
     if (!course || !store) return null;
     const pick = pickPracticeModule(course, studiedModuleIds(course, { unlockedModules, completedLessons }), store);
     if (!pick) return null;
     const m = course.modules.find((x) => x.id === pick.moduleId)!;
-    const title = lang === 'tr' ? m.title : m.titleDe;
+    const title = lang === contentLangOf(m.id) ? m.title : m.titleDe;
     return {
       to: `/module/${m.id}?practice=1`,
       label: pick.weak > 0 ? t('sp.taskWeak', { m: title, n: pick.weak }) : t('sp.task', { m: title }),
       done: practiceDoneToday(store),
     };
-  }, [level, store, unlockedModules, completedLessons, lang, t]);
+  }, [level, courseLang, store, unlockedModules, completedLessons, lang, t]);
 }
 
 /** Klasik ana sayfa için kart. */

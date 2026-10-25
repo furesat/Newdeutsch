@@ -7,6 +7,9 @@ export interface Course {
   id: string;
   level: 'A1' | 'A2' | 'B1';
   title: string;
+  /** Anlatım dili: 'tr' (varsayılan) Türkçe konuşanlar, 'en' İngilizce konuşanlar için yazılmış kurs.
+   *  'en' kursunda içerikteki `tr` alanları öğrencinin dilindeki (İngilizce) anlamı taşır. */
+  lang?: 'tr' | 'en';
   modules: Module[];
 }
 

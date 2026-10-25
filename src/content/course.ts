@@ -20,6 +20,7 @@ import { m13 } from './modules/m13';
 import { m14 } from './modules/m14';
 import { COURSE_A2 } from './a2';
 import { COURSE_B1 } from './b1';
+import { COURSE_EN_A1 } from './en';
 
 export const COURSE: Course = {
   id: 'a1',
@@ -28,19 +29,34 @@ export const COURSE: Course = {
   modules: [foundations, m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14],
 };
 
-export { COURSE_A2, COURSE_B1 };
+export { COURSE_A2, COURSE_B1, COURSE_EN_A1 };
 
-/** Ders dosyalarıyla yazılmış kurslar (C1 ayrı: public/c1 markdown). /module ve /lesson rotaları hepsini açar. */
-export const TYPED_COURSES: Course[] = [COURSE, COURSE_A2, COURSE_B1];
+/** Ders dosyalarıyla yazılmış kurslar (C1 ayrı: public/c1 markdown). /module ve /lesson rotaları hepsini açar.
+ *  İngilizce konuşanlar için yazılmış kurslar (lang 'en', modül id'leri en-…) de buradadır. */
+export const TYPED_COURSES: Course[] = [COURSE, COURSE_A2, COURSE_B1, COURSE_EN_A1];
 
-/** Aktif seviyenin ders kursu (C1 → undefined). */
-export function courseForLevel(level: string): Course | undefined {
-  return TYPED_COURSES.find((c) => c.level === level);
+/** Kurs dilinde yazılmış bir sürümü olan seviyeler; diğerleri şimdilik Türkçe anlatımla açılır. */
+export function hasCourseInLang(level: string, lang: 'tr' | 'en' | undefined): boolean {
+  return (lang ?? 'tr') === 'tr' || TYPED_COURSES.some((c) => c.level === level && c.lang === lang);
+}
+
+/** Aktif seviyenin ders kursu (C1 → undefined). Kurs dili 'en' ise o dilde yazılmış sürüm (yoksa Türkçe). */
+export function courseForLevel(level: string, lang: 'tr' | 'en' = 'tr'): Course | undefined {
+  const own = (c: Course) => (c.lang ?? 'tr') === 'tr';
+  return (
+    (lang === 'en' ? TYPED_COURSES.find((c) => c.level === level && c.lang === 'en') : undefined) ??
+    TYPED_COURSES.find((c) => c.level === level && own(c))
+  );
 }
 
 /** Modülün ait olduğu kurs (bilinmeyen id → A1). */
 export function courseOfModule(id: string): Course {
   return TYPED_COURSES.find((c) => c.modules.some((m) => m.id === id)) ?? COURSE;
+}
+
+/** Modülün anlatım dili (başlık ve açıklamalar bu dilde yazılmıştır). */
+export function contentLangOf(moduleId: string): 'tr' | 'en' {
+  return courseOfModule(moduleId).lang ?? 'tr';
 }
 
 export function getModule(id: string): Module | undefined {

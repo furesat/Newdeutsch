@@ -35,7 +35,8 @@ export default function Dashboard() {
 
   // A1 ilerleme
   const moduleLock = useStore((s) => s.settings.moduleLock);
-  const course = courseForLevel(level) ?? COURSE;
+  const courseLang = useStore((s) => s.settings.courseLang);
+  const course = courseForLevel(level, courseLang) ?? COURSE;
   const allLessons = useMemo(() => course.modules.flatMap((m) => m.lessons.map((l) => ({ m, l }))), [course]);
   const a1Done = allLessons.filter(({ l }) => progress.completedLessons[l.id]).length;
   const a1Pct = Math.round((a1Done / allLessons.length) * 100);

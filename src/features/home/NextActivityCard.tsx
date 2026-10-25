@@ -19,6 +19,7 @@ export function NextActivityCard({ className }: { className?: string }) {
   const { t } = useT();
   const progress = useStore((s) => s.progress);
   const level = useStore((s) => s.settings.level);
+  const courseLang = useStore((s) => s.settings.courseLang);
   const moduleLock = useStore((s) => s.settings.moduleLock);
   const profileId = useStore((s) => s.settings.activeProfileId);
   const dueCards = useLiveQuery(() => countDue(), [profileId], 0);
@@ -26,7 +27,7 @@ export function NextActivityCard({ className }: { className?: string }) {
   const journey = useJourney();
   const evidence = useEvidenceStore();
   const [skip, setSkip] = useState<string[]>([]);
-  const course = level === 'C1' ? undefined : courseForLevel(level) ?? COURSE;
+  const course = level === 'C1' ? undefined : courseForLevel(level, courseLang) ?? COURSE;
 
   const list = useMemo(
     () =>

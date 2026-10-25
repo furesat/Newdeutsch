@@ -51,8 +51,11 @@ const A1_MODULE_THUMBS: Record<string, string> = {
 };
 
 /** A1 modülünün konu görseli (yoksa undefined). */
+/** İngilizce anlatımlı A1 modülleri (en-m01) Türkçe A1'deki aynı konunun görselini kullanır. */
+const sceneId = (moduleId: string) => moduleId.replace(/^en-/, '');
+
 export function moduleThumb(moduleId: string): string | undefined {
-  const name = A1_MODULE_THUMBS[moduleId];
+  const name = A1_MODULE_THUMBS[sceneId(moduleId)];
   return name ? `${thumbs}${name}.avif` : undefined;
 }
 
@@ -76,7 +79,7 @@ const MODULE_HERO: Record<string, string> = {
 };
 
 export function moduleHero(moduleId: string): string | undefined {
-  return MODULE_HERO[moduleId] ?? moduleThumb(moduleId);
+  return MODULE_HERO[sceneId(moduleId)] ?? moduleThumb(moduleId);
 }
 
 // Dikey (portre) sahneler — public/images/portraits/ (900×1600 webp). Kırparken yüz üst üçte birde.

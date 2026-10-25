@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { COURSE } from '@/content/course';
+import { COURSE, COURSE_EN_A1 } from '@/content/course';
 import { GOETHE_TESTS } from '@/content/goetheTests';
 import { GUEST_LESSONS, GUEST_GOETHE_TEST, guestCanOpen } from '@/lib/guestAccess';
 import { __setAuthState, authErrorCode, getAuthState, isGuest, oauthProviders, passkeyEnabled } from '@/lib/auth';
@@ -15,11 +15,13 @@ afterEach(() => {
 
 describe('guest access', () => {
   const all = COURSE.modules.flatMap((m) => m.lessons.map((l) => l.id));
+  const allEn = COURSE_EN_A1.modules.flatMap((m) => m.lessons.map((l) => l.id));
   it('opens exactly the first three lessons in course order and the first Goethe mock test', () => {
-    expect(GUEST_LESSONS).toEqual(all.slice(0, 3));
+    expect(GUEST_LESSONS).toEqual([...all.slice(0, 3), ...allEn.slice(0, 3)]);
     expect(GUEST_GOETHE_TEST).toBe(GOETHE_TESTS[0].id);
     for (const id of GUEST_LESSONS) expect(guestCanOpen(`/lesson/${id}`)).toBe(true);
     expect(guestCanOpen(`/lesson/${all[3]}`)).toBe(false);
+    expect(guestCanOpen(`/lesson/${allEn[3]}`)).toBe(false);
   });
   it('allows home/curriculum/settings and the Goethe mode, blocks the rest', () => {
     expect(guestCanOpen('/')).toBe(true);

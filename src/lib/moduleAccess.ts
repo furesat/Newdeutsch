@@ -14,7 +14,8 @@ export function isModuleOpen(
   moduleId: string,
 ): boolean {
   // Üst seviye kursların ilk modülü (a2-m01 …) kilitte de açık: A1'i bitirmek şart değil.
-  return !moduleLockOn(settings) || progress.unlockedModules.includes(moduleId) || /^[a-z]\d-m01$/.test(moduleId);
+  // İngilizce anlatımlı A1'in başlangıç modülleri (en-m00, en-m01) Türkçe A1'deki m00/m01 gibi hep açık.
+  return !moduleLockOn(settings) || progress.unlockedModules.includes(moduleId) || /^[a-z]\d-m01$/.test(moduleId) || /^en-m0[01]$/.test(moduleId);
 }
 
 /** Pratik araçları (Artikel, Yolda Almanca) için modüller: açık olanlar + dersi bitirilmiş olanlar. */

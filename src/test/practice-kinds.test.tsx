@@ -4,6 +4,7 @@ import { ExerciseItemView } from '@/features/exercise/ExerciseItem';
 import { COURSE } from '@/content/course';
 import { COURSE_A2 } from '@/content/a2';
 import { COURSE_B1 } from '@/content/b1';
+import { COURSE_EN_A1 } from '@/content/en';
 import type { Exercise, SortItems, SpotError } from '@/types/content';
 import { checkSpot, sortIsValid, spotCorrected, spotIsValid, spotTokens } from '@/lib/spot';
 
@@ -11,7 +12,7 @@ vi.mock('@/lib/sync', async (orig) => ({ ...(await orig<typeof import('@/lib/syn
 vi.mock('@/lib/db', async (orig) => ({ ...(await orig<typeof import('@/lib/db')>()), saveProgress: vi.fn(async () => undefined) }));
 
 const allItems = (): Exercise[] =>
-  [COURSE, COURSE_A2, COURSE_B1].flatMap((c) =>
+  [COURSE, COURSE_A2, COURSE_B1, COURSE_EN_A1].flatMap((c) =>
     c.modules.flatMap((m) => [
       ...m.test.items,
       ...m.lessons.flatMap((l) => l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items : []))),
@@ -69,6 +70,14 @@ describe('content: every spot and sort item is valid', () => {
       }
     }
   });
+  it('English course: every lesson ends with a practice block that has the new kinds', () => {
+    for (const m of COURSE_EN_A1.modules) for (const l of m.lessons) {
+      const last = l.blocks[l.blocks.length - 1];
+      expect(last.type === 'exercise' && last.title?.startsWith('Practice:'), l.id).toBe(true);
+      const kinds = new Set(last.type === 'exercise' ? last.items.map((i) => i.kind) : []);
+      for (const k of ['spot', 'sort', 'speak'] as const) expect(kinds.has(k), `${l.id} ${k}`).toBe(true);
+    }
+  });
   it('speak items: German text and a Turkish prompt', () => {
     for (const it of allItems()) if (it.kind === 'speak') {
       expect(it.text.trim().length, it.text).toBeGreaterThan(3);
@@ -81,8 +90,8 @@ describe('content: every spot and sort item is valid', () => {
   // Yazma taslakları ders + adım indeksiyle saklanır (lessonId#step): pekiştirme blokları
   // dersin sonuna eklenir ki önceki blokların indeksleri (ve kayıtlı taslaklar) kaymasın.
   it('practice blocks come last in their lesson', () => {
-    for (const c of [COURSE, COURSE_A2, COURSE_B1]) for (const m of c.modules) for (const l of m.lessons) {
-      const i = l.blocks.findIndex((b) => b.type === 'exercise' && b.title?.startsWith('Pekiştirme'));
+    for (const c of [COURSE, COURSE_A2, COURSE_B1, COURSE_EN_A1]) for (const m of c.modules) for (const l of m.lessons) {
+      const i = l.blocks.findIndex((b) => b.type === 'exercise' && /^(Pekiştirme|Practice:)/.test(b.title ?? ''));
       if (i >= 0) expect(i, l.id).toBe(l.blocks.length - 1);
     }
   });

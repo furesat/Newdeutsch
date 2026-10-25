@@ -1,0 +1,13 @@
+import type { Course } from '@/types/content';
+import { enM00 } from './m00';
+import { enM01 } from './m01';
+
+// English-medium A1 course — written for English speakers, not translated from the Turkish course.
+// Module ids en-mNN; `tr` fields carry the English meaning (Course.lang = 'en').
+export const COURSE_EN_A1: Course = {
+  id: 'a1-en',
+  level: 'A1',
+  lang: 'en',
+  title: 'Deutsch da! A1 (English)',
+  modules: [enM00, enM01],
+};

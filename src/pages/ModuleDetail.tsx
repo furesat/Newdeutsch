@@ -9,7 +9,7 @@ import { formatPct, useT } from '@/i18n';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, Lock, Check, Play, ClipboardCheck, X, RotateCcw, Target, Clock, ArrowRight } from 'lucide-react';
-import { getModule, moduleProgressPct, nextModuleOf } from '@/content/course';
+import { contentLangOf, getModule, moduleProgressPct, nextModuleOf } from '@/content/course';
 import type { Module } from '@/types/content';
 import { useCamUI } from '@/lib/camUI';
 import { isModuleOpen } from '@/lib/moduleAccess';
@@ -89,7 +89,7 @@ function ModuleDetailInner({ id }: { id: string }) {
             aria-label={t('mod.close')} className="rounded-full p-1.5 hover:bg-surface-2">
             <X size={22} />
           </button>
-          <h1 className="text-lg font-bold">{lang === 'tr' ? module.test.title : t('mod.testN', { n: module.order })}</h1>
+          <h1 className="text-lg font-bold">{lang === contentLangOf(module.id) ? module.test.title : t('mod.testN', { n: module.order })}</h1>
         </header>
         {result === null ? (
           <MistakeSourceProvider value={{ source: 'quiz', ref: module.id, label: module.test.title }}>
@@ -152,8 +152,8 @@ function ModuleDetailInner({ id }: { id: string }) {
 
       <div className="mb-4">
         <p className="text-sm font-semibold text-primary">{t('mod.n', { n: module.order })}</p>
-        <h1 className="text-2xl font-extrabold">{lang === 'tr' ? module.title : module.titleDe}</h1>
-        <p className="text-muted">{lang === 'tr' ? module.titleDe : module.title}</p>
+        <h1 className="text-2xl font-extrabold">{lang === contentLangOf(module.id) ? module.title : module.titleDe}</h1>
+        <p className="text-muted">{lang === contentLangOf(module.id) ? module.titleDe : module.title}</p>
         <p className="mt-2 rounded-xl bg-surface-2 p-3 text-sm">⭐ {module.goal}</p>
         {unlocked && <ProgressBar value={pct} className="mt-3" />}
       </div>
@@ -213,7 +213,7 @@ function ModuleDetailInner({ id }: { id: string }) {
             <ClipboardCheck size={20} />
           </div>
           <div className="flex-1">
-            <p className="font-bold">{lang === 'tr' ? module.test.title : t('mod.testN', { n: module.order })}</p>
+            <p className="font-bold">{lang === contentLangOf(module.id) ? module.test.title : t('mod.testN', { n: module.order })}</p>
             <p className="text-xs text-muted">
               {t('mod.testMeta', { n: module.test.items.length, p: module.test.passScore })}
               {bestScore !== undefined && t('mod.bestInline', { p: bestScore })}
@@ -339,8 +339,8 @@ function CamModule({
           {thumb && <SceneImage src={thumb} eager className="h-24 w-24 shrink-0 rounded-[22px] ring-1 ring-white/25" imgClassName={isPortrait(thumb) ? PORTRAIT_FOCUS : undefined} />}
           <div className="min-w-0">
             <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/70">{t('mod.n', { n: module.order })}</p>
-            <h1 className="text-[26px] font-bold leading-tight">{lang === 'tr' ? module.title : module.titleDe}</h1>
-            <p className="text-[14px] text-white/80">{lang === 'tr' ? module.titleDe : module.title}</p>
+            <h1 className="text-[26px] font-bold leading-tight">{lang === contentLangOf(module.id) ? module.title : module.titleDe}</h1>
+            <p className="text-[14px] text-white/80">{lang === contentLangOf(module.id) ? module.titleDe : module.title}</p>
             <p className="mt-1 flex items-center gap-3 text-[12px] text-white/70">
               <span>{t('mod.lessons', { n: module.lessons.length })}</span>
               <span className="flex items-center gap-1"><Clock size={12} aria-hidden /> ~{minutes} {t('unit.min')}</span>
@@ -423,7 +423,7 @@ function CamModule({
             <ClipboardCheck size={20} aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 id="test-title" className="truncate text-[16px] font-bold">{lang === 'tr' ? module.test.title : t('mod.testN', { n: module.order })}</h2>
+            <h2 id="test-title" className="truncate text-[16px] font-bold">{lang === contentLangOf(module.id) ? module.test.title : t('mod.testN', { n: module.order })}</h2>
             <p className="text-[12px] text-muted">
               {t('mod.testMeta', { n: module.test.items.length, p: module.test.passScore })}
             </p>
