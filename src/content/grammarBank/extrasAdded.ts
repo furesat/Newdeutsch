@@ -35,7 +35,7 @@ export const ADDED_EXTRAS: Record<string, TopicExtras> = {
     examples: [['Womit fährst du zur Arbeit? – Mit dem Rad.', 'İşe neyle gidiyorsun? – Bisikletle.'], ['Erinnerst du dich daran?', 'Bunu hatırlıyor musun?']],
     checks: [
       { prompt: 'Ich warte auf meine Schwester. → Ich warte ___.', options: ['auf sie', 'darauf', 'worauf'], answer: 'auf sie', explanation: 'Kişi için edat + zamir: auf sie.' },
-      { prompt: '___ denkst du? – An die Prüfung.', options: ['Woran', 'An was', 'Daran'], answer: 'Woran', explanation: 'Şey hakkında soru: wo + r + an → woran.' },
+      { prompt: '___ denkst du? – An die Prüfung.', options: ['Woran', 'Worauf', 'Daran'], answer: 'Woran', explanation: 'Şey hakkında soru: wo + r + an → woran.' },
       { prompt: 'Ich freue mich ___, dass du kommst.', options: ['darauf', 'auf das', 'worauf'], answer: 'darauf', explanation: 'da-Wort ardından gelen dass-cümlesini önceden işaret eder.' },
     ],
     related: ['verben-mit-praepositionen', 'reflexive-verben', 'es-korrelat'],

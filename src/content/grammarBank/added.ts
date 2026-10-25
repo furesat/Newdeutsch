@@ -22,7 +22,7 @@ const rows: LessonRow[] = [
     'İsmi tekrar etmeden iyelik söylerken iyelik sözcüğü **kendi başına** durur ve **der/die/das ekini** taşır: Ist das dein Schlüssel? – Ja, das ist **meiner**. Ist das deine Tasche? – Ja, **meine**. Ist das dein Handy? – Ja, **meins** (yazıda meines).\n\nHâl de değişir: Ich habe meinen Schirm vergessen. Kannst du mir **deinen** leihen? Dativ: Mit **meinem** fahren wir. Aynı mantık **keiner, keine, keins** ve **einer, eine, eins** için de geçerlidir: Hast du einen Stift? – Ja, ich habe **einen**.',
     'mein- + der/die/das eki (isim olmadan)', 'İsmi bul ve cinsiyetini belirle: der Schlüssel.|İsimsiz iyelik: mein + er → meiner.|Hâl değişirse eki değiştir: Akkusativ meinen.',
     'Kafede iki şemsiye kapıda duruyor. “Das ist mein Schirm” yerine kısaca “Das ist meiner” dersin. İsim söylenmediği için cinsiyet bilgisi ekle taşınır; dinleyen kişi -er’den erkil bir ismi kastettiğini anlar.',
-    [['Das ist nicht mein Platz, das ist Ihrer.', 'Bu benim yerim değil, sizin.'], ['Mein Akku ist leer. Kann ich deins benutzen?', 'Şarjım bitti. Seninkini kullanabilir miyim?']],
+    [['Das ist nicht mein Platz, das ist Ihrer.', 'Bu benim yerim değil, sizin.'], ['Mein Handy ist leer. Kann ich deins benutzen?', 'Telefonumun şarjı bitti. Seninkini (telefonunu) kullanabilir miyim?']],
     ['İsim yokken mein değil meiner/meins: “Das ist mein” eksik kalır.', 'Nötrde konuşmada meins, yazıda meines.'],
     'Ist das dein Kuli? – Ja, das ist ___.', ['meiner', 'mein', 'meine'], 'meiner', 'der Kuli eril, isim tekrarlanmıyor: meiner.'],
   ['pronominaladverbien', 'B1', 'sentence', 'da- / wo-Wörter · darauf, worauf, damit',
