@@ -79,7 +79,10 @@ export function evidenceShape(item: Exercise): { skill: SkillFamily; strength: E
       return item.direction === 'tr-de' ? { skill: 'vocabulary-recall', strength: 'recall' } : { skill: 'reading', strength: 'recall' };
     case 'order':
     case 'dialogue-complete':
+    case 'spot':
       return { skill: 'grammar-in-context', strength: 'recall' };
+    case 'sort':
+      return { skill: 'grammar-in-context', strength: 'recognition' };
   }
 }
 

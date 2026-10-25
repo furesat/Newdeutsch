@@ -122,7 +122,9 @@ export type Exercise =
   | WordOrder
   | DialogueComplete
   | TrueFalse
-  | Dictation;
+  | Dictation
+  | SpotError
+  | SortItems;
 
 export type ExerciseKind = Exercise['kind'];
 
@@ -178,6 +180,28 @@ export interface Dictation {
   audioText: string; // TTS okur
   answer: string;
   tr?: string;
+}
+
+/** Hata avcısı: cümlede tek yanlış kelime var; öğrenci onu bulur ve düzeltir. */
+export interface SpotError {
+  kind: 'spot';
+  promptMd?: string;
+  /** Hatalı cümle; kelimeler boşlukla ayrılır (noktalama kelimeye bitişik kalabilir). */
+  sentence: string;
+  /** Yanlış kelimenin boşlukla bölünmüş sıradaki yeri (0'dan). */
+  wrongIndex: number;
+  /** Doğru kelime (noktalama olmadan). */
+  fix: string;
+  alts?: string[];
+  explanation?: string;
+}
+/** Kategorilere ayır: her öğe bir kutuya (ör. der/die/das, resmî/samimi). */
+export interface SortItems {
+  kind: 'sort';
+  promptMd?: string;
+  buckets: string[];
+  items: { text: string; bucket: number }[];
+  explanation?: string;
 }
 
 export interface ExerciseBlock {

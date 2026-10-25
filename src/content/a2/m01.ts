@@ -103,6 +103,53 @@ export const a2m01: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Perfekt’te haben mı, sein mi?',
+              buckets: ['haben', 'sein'],
+              items: [{ text: 'einkaufen', bucket: 0 }, { text: 'anrufen', bucket: 0 }, { text: 'schreiben', bucket: 0 }, { text: 'finden', bucket: 0 }, { text: 'aufstehen', bucket: 1 }, { text: 'fahren', bucket: 1 }, { text: 'passieren', bucket: 1 }, { text: 'ankommen', bucket: 1 }],
+              explanation: 'Yer değiştirme ve durum değişimi sein alır (aufstehen, fahren, ankommen, passieren); diğerleri haben.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich habe heute um sechs Uhr aufgestanden.',
+              wrongIndex: 1,
+              fix: 'bin',
+              explanation: 'aufstehen → ich bin aufgestanden (durum değişimi).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wir haben im Supermarkt geeinkauft.',
+              wrongIndex: 4,
+              fix: 'eingekauft',
+              explanation: 'Ayrılabilen fiil: ein + ge + kauft → eingekauft.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Hast du die E-Mail schon geschreibt?',
+              wrongIndex: 5,
+              fix: 'geschrieben',
+              explanation: 'schreiben düzensiz: geschrieben.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich habe meinen Schlüssel gevergessen.',
+              wrongIndex: 4,
+              fix: 'vergessen',
+              explanation: 'ver- ile başlayan fiiller ge- almaz: vergessen.',
+            },
+            {
+              kind: 'order',
+              promptMd: '„Annemi aradım.“ — kelimeleri sıraya diz.',
+              words: ['Ich', 'habe', 'meine', 'Mutter', 'angerufen.'],
+              answer: 'Ich habe meine Mutter angerufen.',
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Geçen hafta sonunu sırayla anlat: zuerst … / dann … / danach …',
           modelPhrases: [
@@ -222,6 +269,52 @@ export const a2m01: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Präteritum mu, Perfekt mi?',
+              buckets: ['Präteritum', 'Perfekt'],
+              items: [{ text: 'ich war', bucket: 0 }, { text: 'wir hatten', bucket: 0 }, { text: 'sie konnte', bucket: 0 }, { text: 'er musste', bucket: 0 }, { text: 'ich bin gefahren', bucket: 1 }, { text: 'wir haben gegessen', bucket: 1 }, { text: 'sie hat angerufen', bucket: 1 }],
+              explanation: 'sein, haben ve modal fiiller konuşmada da çoğunlukla Präteritum; diğer fiiller Perfekt.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Als Kind konnt ich gut schwimmen.',
+              wrongIndex: 2,
+              fix: 'konnte',
+              explanation: 'können → ich konnte (umlaut düşer, -te eklenir).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Früher müsste ich jeden Tag früh aufstehen.',
+              wrongIndex: 1,
+              fix: 'musste',
+              explanation: 'Geçmiş: musste. müsste farklı anlamdadır (… gerekirdi).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Letztes Jahr hattet ich wenig Zeit.',
+              wrongIndex: 2,
+              fix: 'hatte',
+              explanation: 'ich hatte; hattet ihr içindir.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Er durften nicht mitkommen.',
+              wrongIndex: 1,
+              fix: 'durfte',
+              explanation: 'er durfte (ich ve er/sie/es aynı, sonda ek yok).',
+            },
+            {
+              kind: 'fill',
+              promptMd: 'Gestern ___ ich müde und ___ keine Lust. (sein, haben)',
+              blanks: [{ answer: 'war' }, { answer: 'hatte' }],
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Çocukluğunu 3 cümleyle anlat: Als Kind war ich … / Wir hatten … / Ich musste/wollte …',
           modelPhrases: [
@@ -335,6 +428,53 @@ export const a2m01: Module = {
             { kind: 'order', promptMd: '„1996’da İzmir’de doğdum.“', words: ['Ich', 'bin', '1996', 'in', 'Izmir', 'geboren.'], answer: 'Ich bin 1996 in Izmir geboren.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Kişi ne zamandan beri otelde çalışıyor?', audioText: 'Ich arbeite seit zwei Jahren in einem Hotel.', options: ['İki yıldır', 'İki yıl önce bıraktı', 'İki aydır'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Mert hat eine Ausbildung als Koch gemacht und 2017 seine Prüfung bestanden.', statement: 'Mert hat Medizin studiert.', answer: false, explanation: 'Ausbildung als Koch = aşçılık eğitimi → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Türkçe ifade hangi edatla söylenir?',
+              buckets: ['vor', 'seit', 'nach'],
+              items: [{ text: 'iki yıl önce', bucket: 0 }, { text: 'bir hafta önce', bucket: 0 }, { text: 'üç aydır', bucket: 1 }, { text: '2020’den beri', bucket: 1 }, { text: 'dersten sonra', bucket: 2 }, { text: 'işten sonra', bucket: 2 }],
+              explanation: 'vor = … önce · seit = -den beri / -dir (hâlâ sürüyor) · nach = -den sonra.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich lerne seit zwei Jahre Deutsch.',
+              wrongIndex: 4,
+              fix: 'Jahren',
+              explanation: 'seit + Dativ çoğul: seit zwei Jahren.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich arbeite vor 2023 in diesem Hotel.',
+              wrongIndex: 2,
+              fix: 'seit',
+              explanation: 'Hâlâ sürüyor ve fiil şimdiki zaman → seit 2023.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich bin in 2015 nach Österreich gekommen.',
+              wrongIndex: 2,
+              fix: 'im Jahr',
+              explanation: 'Almancada „in 2015“ denmez: im Jahr 2015 ya da sadece 2015.',
+            },
+            {
+              kind: 'fill',
+              promptMd: 'Ich wohne ___ drei Jahren in Salzburg. ___ der Arbeit gehe ich oft spazieren.',
+              blanks: [{ answer: 'seit' }, { answer: 'Nach' }],
+            },
+            {
+              kind: 'mc',
+              promptMd: '🎧 Dinle: Konuşmacı ne zamandan beri Viyana’da?',
+              audioText: 'Ich bin vor fünf Jahren nach Wien gekommen und wohne seitdem hier.',
+              options: ['Beş yıldır', 'Beş yıl önce gitti, artık orada değil', 'Beş ay sonra gidecek'],
+              correctIndex: 0,
+              explanation: 'vor fünf Jahren gekommen + seitdem hier → beş yıldır orada.',
+            },
           ],
         },
         {
