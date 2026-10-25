@@ -27,7 +27,7 @@ export const randomSeed = () => Math.floor(Math.random() * 0x100000000) >>> 0;
 export const mcContentKey = (item: Pick<MultipleChoice, 'promptMd' | 'options' | 'audioText'>) =>
   [item.promptMd, item.audioText ?? '', ...item.options].join('␞');
 
-function mulberry32(seed: number): () => number {
+export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;

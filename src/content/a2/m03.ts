@@ -100,6 +100,51 @@ export const a2m03: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'wo? mu (durum), wohin? mu (hareket)?',
+              buckets: ['wo? (Dativ)', 'wohin? (Akkusativ)'],
+              items: [{ text: 'auf dem Tisch', bucket: 0 }, { text: 'an der Wand', bucket: 0 }, { text: 'im Schrank', bucket: 0 }, { text: 'auf den Tisch', bucket: 1 }, { text: 'an die Wand', bucket: 1 }, { text: 'in den Schrank', bucket: 1 }],
+              explanation: 'Durum (wo?) → Dativ; yön/hareket (wohin?) → Akkusativ.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Das Bild hängt an die Wand.',
+              wrongIndex: 4,
+              fix: 'der',
+              explanation: 'hängt = asılı duruyor (wo?) → an der Wand.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich stelle die Lampe auf dem Tisch.',
+              wrongIndex: 5,
+              fix: 'den',
+              explanation: 'stellen = koymak (wohin?) → auf den Tisch.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Das Buch legt auf dem Sofa.',
+              wrongIndex: 2,
+              fix: 'liegt',
+              explanation: 'Durum: liegen (yatay duruyor); legen = koymak.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich lege das Handy auf den Tisch.',
+              tr: 'Telefonu masanın üstüne koyuyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Der Schlüssel liegt auf dem Tisch.',
+              tr: 'Anahtar masanın üstünde duruyor.',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Odanı anlat: 4 eşya ve yerleri (steht / liegt / hängt + Dativ).',
           modelPhrases: [
@@ -207,6 +252,51 @@ export const a2m03: Module = {
             { kind: 'order', promptMd: '„Daireyi görmek ister misiniz?“', words: ['Möchten', 'Sie', 'die', 'Wohnung', 'besichtigen?'], answer: 'Möchten Sie die Wohnung besichtigen?' },
             { kind: 'mc', promptMd: '🎧 Dinle: Daire kaçıncı katta?', audioText: 'Die Wohnung liegt im vierten Stock, es gibt aber einen Aufzug.', options: ['4. katta', '14. katta', 'Zemin katta'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Helle 2-Zi.-Wohnung, 54 m², ab 1. März frei. Keine Haustiere.', statement: 'In der Wohnung darf man einen Hund haben.', answer: false, explanation: 'Keine Haustiere = evcil hayvan yok → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Perfekt’te sein mi, haben mi?',
+              buckets: ['sein', 'haben'],
+              items: [{ text: 'umziehen', bucket: 0 }, { text: 'einziehen', bucket: 0 }, { text: 'ausziehen', bucket: 0 }, { text: 'mieten', bucket: 1 }, { text: 'renovieren', bucket: 1 }, { text: 'unterschreiben', bucket: 1 }],
+              explanation: 'Yer değiştirme bildiren umziehen/einziehen/ausziehen sein alır.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wir haben letzte Woche umgezogen.',
+              wrongIndex: 1,
+              fix: 'sind',
+              explanation: 'umziehen → wir sind umgezogen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Die Wohnung liegt im zwei Stock.',
+              wrongIndex: 4,
+              fix: 'zweiten',
+              explanation: 'Kat: im zweiten Stock (sıra sayısı).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wie hoch ist der Miete?',
+              wrongIndex: 3,
+              fix: 'die',
+              explanation: 'die Miete.',
+            },
+            {
+              kind: 'speak',
+              text: 'Sind die Nebenkosten inklusive?',
+              tr: 'Ek masraflar dahil mi?',
+            },
+            {
+              kind: 'speak',
+              text: 'Ab wann ist die Wohnung frei?',
+              tr: 'Daire ne zamandan itibaren boş?',
+              fromMemory: true,
+            },
           ],
         },
         {
@@ -320,6 +410,51 @@ export const a2m03: Module = {
             { kind: 'order', promptMd: '„Avluda futbol oynanmaz.“', words: ['Im', 'Hof', 'darf', 'man', 'nicht', 'Fußball', 'spielen.'], answer: 'Im Hof darf man nicht Fußball spielen.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Çamaşır makinesi ne zaman kullanılamaz?', audioText: 'Die Waschmaschine im Keller darf man am Sonntag nicht benutzen.', options: ['Pazar günü', 'Cumartesi günü', 'Akşamları'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Von 22 bis 6 Uhr ist Nachtruhe. Bitte hören Sie in dieser Zeit keine laute Musik.', statement: 'Um 23 Uhr darf man laute Musik hören.', answer: false, explanation: '23 Uhr gece sessizliği içinde → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Tipik bir Hausordnung: zorunlu mu, yasak mı?',
+              buckets: ['man muss …', 'man darf nicht …'],
+              items: [{ text: 'den Müll trennen', bucket: 0 }, { text: 'die Haustür schließen', bucket: 0 }, { text: 'ab 22 Uhr leise sein', bucket: 0 }, { text: 'im Hof Fußball spielen', bucket: 1 }, { text: 'im Stiegenhaus rauchen', bucket: 1 }, { text: 'Fahrräder in den Flur stellen', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Im Hof darf man nicht Fußball spielt.',
+              wrongIndex: 6,
+              fix: 'spielen',
+              explanation: 'Modal fiilden sonra mastar sonda: … spielen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Man müssen den Müll trennen.',
+              wrongIndex: 1,
+              fix: 'muss',
+              explanation: 'man, er gibi çekilir: man muss.',
+            },
+            {
+              kind: 'spot',
+              promptMd: 'Komşun çok gürültü yapıyor.',
+              sentence: 'Entschuldigung, könnten Sie bitte etwas lauter sein?',
+              wrongIndex: 5,
+              fix: 'leiser',
+              explanation: 'leiser = daha sessiz; lauter = daha yüksek sesli.',
+            },
+            {
+              kind: 'speak',
+              text: 'Entschuldigung, könnten Sie bitte etwas leiser sein?',
+              tr: 'Affedersiniz, biraz daha sessiz olabilir misiniz?',
+            },
+            {
+              kind: 'speak',
+              text: 'Kann ich Ihnen helfen?',
+              tr: 'Size yardım edebilir miyim?',
+              fromMemory: true,
+            },
           ],
         },
         {
