@@ -15,7 +15,8 @@ der/die/das and cases English lacks, verb endings English lost, verb-second word
 
 ## Phases
 1. ✅ Infrastructure + en-m00 (sounds, cognates, false friends, numbers, du/Sie) + en-m01 (greetings, heißen/sein, aus/in, verb second).
-2. Meaning-language labels that still say "Turkish" (review card, vocabulary meaning, ex.toTr, settings/onboarding hints); en-m02.
-3. en-m03 … en-m14, one or two modules per phase; then A2/B1.
+2. ✅ Meaning-language labels: saved words carry `meaningLang: 'en'` (lesson vocab + word popups), Review card front and Wortschatz flashcard say "English"; Settings/Onboarding hints mention the course language; en-m02 (letter names, phone/e-mail, haben + einen, am + date, years, questions without "do", forms/addresses). Voice-gender guards cover the EN course.
+3. en-m03 … en-m14, one or two modules per phase; then A2/B1. Open: Yolda Almanca (/unterwegs) still lists only the Turkish course (an English meaning voice would need an en-GB voice in api/tts — server change, to decide).
+- Known limit: saved words dedupe by German key, so saving the same word from both courses keeps the latest meaning.
 
 Human teacher review of the new German/English texts: to verify.
