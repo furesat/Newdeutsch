@@ -1,13 +1,31 @@
 st: stable
-phase: split
-last: "English-medium course phase 7: en-m11 Body, Health and the Doctor + en-m12 Weather, Seasons and Clothes"
+phase: done
+last: "A1–C1 Grammar Bank: 70 topics on existing /grammar, dual explanations, heading search, filters, shareable topic links and local mini-checks"
 chg:
-- f: src/content/en/{index,m11,m12}.ts
+- f: src/content/grammarBank/, src/content/grammar.ts, src/pages/Grammar.tsx
   a: add
-  n: two modules written for English speakers (practice block last in every lesson)
+  n: "25 existing A1 references preserved; 45 authored A2–C1 topics; formula/steps, verbal explanation, examples, tables, pitfalls and explained checks"
+- f: src/i18n/{tr,de,en}.ts, src/lib/pageMeta.ts
+  a: edit
+  n: "Grammar Bank UI/navigation labels and A1–C1 metadata"
+- f: src/test/grammar-bank.test.tsx, src/test/{smoke,native-home}.test.tsx
+  a: test
+  n: "content integrity, search/filters, radio checks/retry, URL/history, i18n and updated navigation expectations"
 vfy:
-- c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
+- c: "npm run lint; npm run build; npm run validate:vocabulary"
   r: pass
+- c: "npm test -- src/test/grammar-bank.test.tsx src/test/page-meta.test.ts src/test/smoke.test.tsx"
+  r: pass
+- c: "npm test -- src/test/grammar-bank.test.tsx src/test/native-home.test.tsx src/test/placement.test.tsx"
+  r: pass
+- c: "Chromium: 320/390/1440px, search, views, wrong/right check/retry, TR/DE/EN, deep-link refresh, no JS errors or horizontal page overflow"
+  r: pass
+- c: "npm test (whole suite)"
+  r: fail
+  n: "1178 passed/8 failed on first full run: one renamed-navigation assertion fixed and passes; placement timeout passes in isolated follow-up; six missing-checkout asset/docs/migration assertions remain, see docs/GRAMMAR_BANK.md. No fake fixtures or test skips added."
+- c: "git diff --check"
+  r: pass
+route: "Existing /grammar; sitemap/robots checked, same sitemap entry; query parameters do not introduce routes"
 pr: "Greptile reviews every PR (owner added it 2026-10-25) — read its threads before merging and fix valid findings; one PR at a time on main; owner 2026-10-25: no Codex review and no PR watching/check-ins (token cost) — run lint/test/vocab/build locally, merge when CI is green"
 next:
 - "On devam: English course phase 8 (docs/EN_COURSE.md): en-m13 Reisen & Termine + en-m14 Wiederholung & Prüfung → English A1 complete. Then (owner 2026-10-25) Turkish-course gaps, B1 practice b1-m10–b1-m13 first. Do NOT touch the grammar page (/grammar, src/content/grammar.ts, src/pages/Grammar.tsx): owner 2026-10-25 — Codex is building the Grammatik bank"

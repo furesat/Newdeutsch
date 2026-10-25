@@ -80,6 +80,6 @@ describe('sayfa render (db-free)', () => {
 
   it('Grammar referansı render olur', () => {
     wrap(<Grammar />);
-    expect(screen.getByText('Dil Bilgisi')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Gramer Bankası' })).toBeInTheDocument();
   });
 });

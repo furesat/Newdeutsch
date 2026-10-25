@@ -99,9 +99,9 @@ export const PAGE_META: Record<string, RouteMeta> = {
     en: { title: "German on the go: hands-free listening | Deutsch da!", description: "Listen to the vocabulary and dialogues of your lessons on the go with headphones: German, pause, Turkish." },
   },
   '/grammar': {
-    tr: { title: "Almanca dil bilgisi | Deutsch da!", description: "A1 Almanca dil bilgisi konularını Türkçe açıklamalar ve örneklerle incele." },
-    de: { title: "Deutsche Grammatik | Deutsch da!", description: "Entdecke die deutsche A1-Grammatik mit türkischen Erklärungen und Beispielen." },
-    en: { title: "German grammar | Deutsch da!", description: "Explore A1 German grammar with Turkish explanations and examples." },
+    tr: { title: "Gramer Bankası A1–C1 | Deutsch da!", description: "Almanca gramer konularını tek yerde ara: A1–C1 seviye etiketleri, Türkçe sözel anlatım, adım adım formüller, tablolar, sesli örnekler ve kısa pratik." },
+    de: { title: "Grammatikbank A1–C1 | Deutsch da!", description: "Deutsche Grammatik nach Themen: Niveaufilter A1–C1, türkische Erklärungen, Formeln, Tabellen, Audiobeispiele und kurze Übungen an einem Ort." },
+    en: { title: "Grammar Bank A1–C1 | Deutsch da!", description: "Find German grammar by topic: A1–C1 level filters, Turkish explanations, step-by-step formulas, tables, audio examples and short practice in one place." },
   },
   '/exam': {
     tr: { title: "Almanca sınav provası | Deutsch da!", description: "A1, A2 ve B1 düzeylerinde özgün sınav denemeleriyle dinleme, okuma, yazma ve konuşma çalış." },

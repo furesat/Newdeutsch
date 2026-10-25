@@ -16,7 +16,7 @@ describe('iOS Cam tasarımı parçaları', () => {
         <More />
       </MemoryRouter>,
     );
-    for (const name of ['Müzik ile Almanca', 'Kelime Haznesi', 'Sözlük', 'Dil Bilgisi', 'Profil', 'Ayarlar']) {
+    for (const name of ['Müzik ile Almanca', 'Kelime Haznesi', 'Sözlük', 'Gramer Bankası', 'Profil', 'Ayarlar']) {
       expect(screen.getByRole('link', { name: new RegExp(name) })).toBeInTheDocument();
     }
   });

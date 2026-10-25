@@ -158,7 +158,7 @@ export const GRAMMAR: GrammarTopic[] = [
     block: {
       type: 'grammar',
       title: 'Çoğul (Plural)',
-      explanationMd: 'Çoğulda artikel her zaman **die** olur; kelimenin sonu değişir. 5 ana grup:',
+      explanationMd: 'Çoğulun sözlük biçiminde (Nominativ) belirli artikel **die** olur; diğer hâllerde değişebilir (Dativ: den, Genitiv: der). Kelimenin çoğul biçimini birlikte öğren. 5 ana grup:',
       tables: [
         {
           headers: ['Grup', 'Ek', 'Örnek'],
@@ -231,7 +231,7 @@ export const GRAMMAR: GrammarTopic[] = [
       type: 'grammar',
       title: 'Cümle Yapısı ve Kelime Sırası',
       explanationMd:
-        'Almancanın kalbi: **Çekimli fiil her zaman 2. sırada.** Başa başka bir şey gelse bile fiil 2. kalır, özne fiilden sonra gelir. Evet/Hayır sorusunda fiil en başta; W-sorusunda soru kelimesi + fiil + özne.',
+        'Normal bildirme ana cümlesinde **çekimli fiil 2. öge konumunda** yer alır. Bu, ikinci kelime demek değildir: Am Abend tek bir zaman ögesidir. Başa başka bir öge gelse bile fiil 2. kalır, özne çoğunlukla fiilden sonra gelir. Evet/Hayır sorusunda fiil en başta; W-sorusunda soru kelimesi + fiil + özne.',
       tables: [
         {
           headers: ['Tür', 'Örnek'],
@@ -314,7 +314,7 @@ export const GRAMMAR: GrammarTopic[] = [
       type: 'grammar',
       title: 'Ayrılabilen Fiiller (Trennbare Verben)',
       explanationMd:
-        'Bazı fiillerin önünde bir **ön ek** vardır (auf-, ein-, an-, mit-, fern-, zu-...). Cümlede ön ek ayrılır ve **sona** gider. Modal ile veya Perfekt ile ayrılmaz.',
+        'Bazı fiillerin önünde ayrılabilen bir **ön ek** vardır (auf-, ein-, an-, mit-, fern-, zu-...). Basit ana cümlede ön ek ayrılır ve **sona** gider: Ich rufe dich an. Modal ile mastar birleşik kalır: Ich kann dich anrufen. Perfektte ön ek Partizip II içinde kalır: Ich habe dich angerufen. Bağlaçlı basit yan cümlede çekimli fiil birleşir: weil ich dich anrufe.',
       tables: [
         {
           headers: ['Fiil', 'Anlam', 'Örnek'],
