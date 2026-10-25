@@ -440,10 +440,10 @@ export const m13: Module = {
             },
             {
               kind: 'spot',
-              sentence: 'Am Montag passen mir.',
+              sentence: 'Am Montag passen es mir.',
               wrongIndex: 2,
               fix: 'passt',
-              explanation: 'Es passt mir (tekil).',
+              explanation: 'es (tekil) → Am Montag passt es mir.',
             },
             {
               kind: 'speak',

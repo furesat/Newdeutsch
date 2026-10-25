@@ -431,12 +431,12 @@ export const m12: Module = {
             },
             {
               kind: 'spot',
-              promptMd: 'Hava soğuk.',
+              promptMd: 'Anlam: „Hava soğuk, bu yüzden bere lazım.“',
               sentence: 'Es ist kalt, also brauche ich eine Sonnenbrille.',
               wrongIndex: 7,
               fix: 'Mütze',
-              alts: ['Jacke'],
-              explanation: 'Soğukta: eine Mütze / eine Jacke.',
+              alts: ['Haube', 'Wollmütze'],
+              explanation: 'Bere: die Mütze (Avusturya’da die Haube).',
             },
             {
               kind: 'speak',
