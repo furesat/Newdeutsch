@@ -55,7 +55,7 @@ describe('content: every spot and sort item is valid', () => {
     ['m13', 'a2-m13', ['spot', 'sort', 'speak']],
     ['m14', 'a2-m13', ['spot', 'sort', 'speak']],
   ];
-  it.each(['b1-m01', 'b1-m02', 'b1-m03', 'b1-m04', 'b1-m05', 'b1-m06'])('B1 %s: each lesson has the new kinds', (id) => {
+  it.each(['b1-m01', 'b1-m02', 'b1-m03', 'b1-m04', 'b1-m05', 'b1-m06', 'b1-m07', 'b1-m08', 'b1-m09'])('B1 %s: each lesson has the new kinds', (id) => {
     for (const l of COURSE_B1.modules.find((x) => x.id === id)!.lessons) {
       const kinds = new Set(l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items.map((i) => i.kind) : [])));
       for (const k of ['spot', 'sort', 'speak'] as const) expect(kinds.has(k), `${l.id} ${k}`).toBe(true);
