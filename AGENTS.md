@@ -51,6 +51,7 @@ No status dumps, file-by-file lists, full logs, or "no change in X" notes — de
 ### i18n (çok dilli — dile dokunan her task'ta)
 
 - Yeni/değişen metin → DE/EN/TR üçü için de çeviri üret. Bir dili eksik bırakma.
+- Kapsam: arayüz metinleri (src/i18n). Ders/alıştırma içeriği (src/content/**, public/c1, alıştırma yönergeleri, akıllı pratik soruları) bilerek yalnız Türkçedir — kurs Türkçe konuşanlar için; buna çeviri ekleme.
 - Var olmayan çeviri key'ine atıfta bulunma; key yapısını/isimlerini mevcut desene göre tut.
 - Internal enum değerleri İngilizce kalır — enumları çevirme.
 - Dile özgü biçimi (tarih, sayı, para, çoğul) her dile uygula.

@@ -142,10 +142,10 @@ export const b1m05: Module = {
             },
             {
               kind: 'spot',
-              sentence: 'Das ist Mert’s Haushaltsbuch.',
-              wrongIndex: 2,
-              fix: 'Merts',
-              explanation: 'Almancada özel isim + s, kesme işareti yok: Merts.',
+              sentence: 'Die Kosten des Vertrag sind zu hoch.',
+              wrongIndex: 3,
+              fix: 'Vertrags',
+              explanation: 'Eril Genitiv -s alır: des Vertrags.',
             },
             {
               kind: 'speak',
