@@ -4,6 +4,8 @@ import { enM01 } from './m01';
 import { enM02 } from './m02';
 import { enM03 } from './m03';
 import { enM04 } from './m04';
+import { enM05 } from './m05';
+import { enM06 } from './m06';
 
 // English-medium A1 course — written for English speakers, not translated from the Turkish course.
 // Module ids en-mNN; `tr` fields carry the English meaning (Course.lang = 'en').
@@ -12,5 +14,5 @@ export const COURSE_EN_A1: Course = {
   level: 'A1',
   lang: 'en',
   title: 'Deutsch da! A1 (English)',
-  modules: [enM00, enM01, enM02, enM03, enM04],
+  modules: [enM00, enM01, enM02, enM03, enM04, enM05, enM06],
 };
