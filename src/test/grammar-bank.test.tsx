@@ -51,8 +51,8 @@ describe('Grammar Bank content', () => {
     }
   });
 
-  it('A1 topics have a practice set, more examples, related topics and course links', () => {
-    for (const g of GRAMMAR_BANK.filter((x) => x.level === 'A1')) {
+  it.each(GRAMMAR_LEVELS)('%s topics have a practice set, more examples and related topics', (level) => {
+    for (const g of GRAMMAR_BANK.filter((x) => x.level === level)) {
       expect(g.checks.length, g.id).toBeGreaterThanOrEqual(4);
       expect(g.moreExamples.length, g.id).toBeGreaterThanOrEqual(2);
       expect(g.related.length, g.id).toBeGreaterThan(0);

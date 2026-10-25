@@ -1,20 +1,20 @@
 st: stable
 phase: split
-last: "Grammar Bank phase 1: practice sets (checks[]), more examples, related topics, course-module links; A1 topics enriched"
+last: "Grammar Bank phase 2: all 70 topics have 4-question practice sets, more examples, related topics and course links where taught"
 chg:
-- f: src/content/grammarBank/{types,index,a1,extrasA1}.ts, src/pages/Grammar.tsx
+- f: src/content/grammarBank/{extrasA2,extrasB1,extrasB2C1,index}.ts
   a: add
-  n: "extras keyed by topic id merged in index.ts; A1 course reference blocks unchanged"
-- f: src/i18n/{tr,de,en}.ts, src/test/grammar-bank.test.tsx, docs/GRAMMAR_BANK.md
-  a: add
-  n: "gram.question/next/finish/score/restart/moreExamples/related/inCourse"
+  n: "A2–C1 enrichment"
+- f: src/test/grammar-bank.test.tsx, docs/GRAMMAR_BANK.md, AGENTS.md
+  a: docs
+  n: "completeness test per level; phase list"
 vfy:
 - c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
   r: pass
 route: "No route change; /grammar remains in the existing sitemap; robots/metadata unchanged in this follow-up"
 pr: "Greptile reviews every PR (owner added it 2026-10-25) — read its threads before merging and fix valid findings; one PR at a time on main; owner 2026-10-25: no Codex review and no PR watching/check-ins (token cost) — run lint/test/vocab/build locally, merge when CI is green"
 next:
-- "On devam: Grammar Bank phase 2 (docs/GRAMMAR_BANK.md): src/content/grammarBank/extrasA2.ts for the 14 A2 topics (3 checks, 2 examples, related, a2-mNN modules), merge in index.ts, extend the A1 completeness test to A2; then B1, B2+C1, missing topics"
+- "On devam: Grammar Bank phase 3 (docs/GRAMMAR_BANK.md): missing topics in the full row format (A1 numbers/clock + letters, A2 da-/wo-words, lassen, modal particles basics, B1 Partizip adjectives already covered at B2 → check overlap first) + tables (Präsens strong verbs, prepositions by case); each new topic needs checks + extras + related"
 - "Teacher-review key pass is complete (A1/A2/B1/C1 lessons + tests, Goethe A1/A2/B1). Remaining items need a human German teacher (TEACHER_REVIEW.md: estMinutes, exam-word blocks, gold-standard lessons, reading/listening variety)"
 - "Owner: Supabase 0003/0004/0005 applied live on 2026-10-22 (backup schema backup.*_20261022; docs/SUPABASE_HARDENING.md); still open: drop the 6 old device_* policies in the SQL editor, enable leaked password protection, decide LAB_ACCESS_CODE (unset = open mode), song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main; later delete legacy device rows"
 - "Codex branch codex/goethe-b1-20-visual-exams (#192) stays untouched; its content is fully superseded — owner may close #192"
