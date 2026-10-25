@@ -112,6 +112,50 @@ export const a2m13: Module = {
           type: 'task',
           instruction: 'Liesl’in e-postasına 4–5 cümleyle cevap yaz: pazar kahvaltısını kabul et, saat ve buluşma yeri öner.',
         },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Edat hangi hâli ister?',
+              buckets: ['+ Dativ', '+ Akkusativ'],
+              items: [{ text: 'mit', bucket: 0 }, { text: 'bei', bucket: 0 }, { text: 'seit', bucket: 0 }, { text: 'zu', bucket: 0 }, { text: 'für', bucket: 1 }, { text: 'ohne', bucket: 1 }, { text: 'durch', bucket: 1 }, { text: 'gegen', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich fahre mit meinem neue Fahrrad.',
+              wrongIndex: 4,
+              fix: 'neuen',
+              explanation: 'Dativ’de sıfat -en: mit meinem neuen Fahrrad.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich wohne seit drei Jahre in Wien.',
+              wrongIndex: 4,
+              fix: 'Jahren',
+              explanation: 'seit + Dativ çoğul: seit drei Jahren.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wir sind ein schönes Hotel gebucht.',
+              wrongIndex: 1,
+              fix: 'haben',
+              explanation: 'buchen → haben gebucht.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich wohne seit zwei Jahren in Österreich.',
+              tr: 'İki yıldır Avusturya’da yaşıyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Mit wem bist du gefahren?',
+              tr: 'Kiminle gittin?',
+              fromMemory: true,
+            },
+          ],
+        },
       ],
     },
     {
@@ -214,6 +258,51 @@ export const a2m13: Module = {
         {
           type: 'task',
           instruction: 'Bir arkadaşının telesekreterine bırakacağın mesajı yaz: neden arıyorsun, saat ve yer değişikliği, bir "ob" sorusu.',
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Bağlaçtan sonra fiil nerede?',
+              buckets: ['özne + fiil', 'fiil hemen', 'fiil sonda'],
+              items: [{ text: 'oder', bucket: 0 }, { text: 'sondern', bucket: 0 }, { text: 'und', bucket: 0 }, { text: 'dann', bucket: 1 }, { text: 'danach', bucket: 1 }, { text: 'deshalb', bucket: 1 }, { text: 'als', bucket: 2 }, { text: 'ob', bucket: 2 }, { text: 'weil', bucket: 2 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich weiß nicht, ob der Zug pünktlich kommen.',
+              wrongIndex: 7,
+              fix: 'kommt',
+              explanation: 'der Zug → kommt (sonda).',
+            },
+            {
+              kind: 'spot',
+              promptMd: 'Anlam: „Tren gecikti, bu yüzden geç kaldım.“',
+              sentence: 'Der Zug hatte Verspätung, trotzdem bin ich zu spät gekommen.',
+              wrongIndex: 4,
+              fix: 'deshalb',
+              explanation: 'Beklenen sonuç: deshalb.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wenn ich gestern in Wien ankam, hat es geregnet.',
+              wrongIndex: 0,
+              fix: 'Als',
+              explanation: 'Geçmişte bir kez: als.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich weiß nicht, ob der Zug pünktlich kommt.',
+              tr: 'Trenin zamanında gelip gelmeyeceğini bilmiyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Der Zug hat Verspätung, deshalb nehme ich den Bus.',
+              tr: 'Tren gecikmeli, bu yüzden otobüse biniyorum.',
+              fromMemory: true,
+            },
+          ],
         },
       ],
     },
@@ -327,6 +416,50 @@ export const a2m13: Module = {
         {
           type: 'task',
           instruction: 'İki metin yaz: (1) Bir arkadaşa 20–30 kelimelik kısa mesaj: buluşmaya geç kalıyorsun, neden ve ne zaman geleceksin. (2) Kurs öğretmenine 30–40 kelimelik e-posta: gelemeyeceksin, neden, bir rica.',
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Bu cümle ne yapıyor?',
+              buckets: ['kibar rica', 'karşılaştırma', 'öneri / plan'],
+              items: [{ text: 'Könnten Sie mir helfen?', bucket: 0 }, { text: 'Ich hätte gern einen Termin.', bucket: 0 }, { text: 'Der Zug ist schneller als der Bus.', bucket: 1 }, { text: 'Ich fahre am liebsten mit dem Rad.', bucket: 1 }, { text: 'Wollen wir zusammen kochen?', bucket: 2 }, { text: 'Wie wäre es mit Samstag?', bucket: 2 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Der Zug ist schnell als der Bus.',
+              wrongIndex: 3,
+              fix: 'schneller',
+              explanation: 'Karşılaştırma: schneller als.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich fahre am liebste mit dem Rad.',
+              wrongIndex: 3,
+              fix: 'liebsten',
+              explanation: 'am liebsten.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wie wäre es mit ein Picknick?',
+              wrongIndex: 4,
+              fix: 'einem',
+              explanation: 'mit + Dativ: mit einem Picknick.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wie wäre es mit Samstag um zehn?',
+              tr: 'Cumartesi saat ona ne dersin?',
+            },
+            {
+              kind: 'speak',
+              text: 'Wollen wir zusammen kochen?',
+              tr: 'Birlikte yemek yapalım mı?',
+              fromMemory: true,
+            },
+          ],
         },
       ],
     },

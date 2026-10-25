@@ -91,6 +91,50 @@ export const m14: Module = {
           type: 'task',
           instruction: 'Kendini anlatan 8 cümlelik bir metin yaz; içinde en az 1 modal, 1 ayrılabilen fiil, 1 Akkusativ ve 1 Perfekt cümlesi olsun.',
         },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Artikel hangisi?',
+              buckets: ['der', 'die', 'das'],
+              items: [{ text: 'Tisch', bucket: 0 }, { text: 'Apfel', bucket: 0 }, { text: 'Lampe', bucket: 1 }, { text: 'Tasche', bucket: 1 }, { text: 'Buch', bucket: 2 }, { text: 'Auto', bucket: 2 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich lerne seit zwei Monate Deutsch.',
+              wrongIndex: 4,
+              fix: 'Monaten',
+              explanation: 'seit + Dativ çoğul: seit zwei Monaten.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Kannst du mir helfe?',
+              wrongIndex: 3,
+              fix: 'helfen',
+              explanation: 'kannst + mastar: helfen.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich habe ein Fahrrad und eine Hund.',
+              wrongIndex: 5,
+              fix: 'einen',
+              explanation: 'der Hund → Akkusativ einen Hund.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich komme aus der Türkei und wohne jetzt in Salzburg.',
+              tr: 'Türkiye’denim ve şimdi Salzburg’da yaşıyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Kannst du mir bitte helfen?',
+              tr: 'Bana yardım eder misin lütfen?',
+              fromMemory: true,
+            },
+          ],
+        },
       ],
     },
     {
@@ -176,6 +220,50 @@ export const m14: Module = {
         {
           type: 'task',
           instruction: 'Sınav sekmesinde tam bir A1 provası yap; zayıf çıktığın bölümün modülüne dönüp tekrar et. Sonra Profil’deki ⭐ Can-Do listesini işaretle.',
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Sınavın hangi bölümü?',
+              buckets: ['Hören', 'Lesen', 'Schreiben', 'Sprechen'],
+              items: [{ text: 'Durchsage am Bahnhof', bucket: 0 }, { text: 'Nachricht auf dem Anrufbeantworter', bucket: 0 }, { text: 'Anzeige in der Zeitung', bucket: 1 }, { text: 'Schild im Kaufhaus', bucket: 1 }, { text: 'Formular ausfüllen', bucket: 2 }, { text: 'kurze E-Mail', bucket: 2 }, { text: 'sich vorstellen', bucket: 3 }, { text: 'um etwas bitten', bucket: 3 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Lieber Anna, vielen Dank für die Einladung.',
+              wrongIndex: 0,
+              fix: 'Liebe',
+              explanation: 'Kadına hitap: Liebe Anna.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich kann leider nicht kommen, ich muss arbeitet.',
+              wrongIndex: 7,
+              fix: 'arbeiten',
+              explanation: 'muss + mastar: arbeiten.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Viele Grüß und bis bald!',
+              wrongIndex: 1,
+              fix: 'Grüße',
+              explanation: 'Kapanış: Viele Grüße.',
+            },
+            {
+              kind: 'speak',
+              text: 'Können Sie das bitte wiederholen?',
+              tr: 'Bunu tekrar eder misiniz lütfen?',
+            },
+            {
+              kind: 'speak',
+              text: 'Wie schreibt man das?',
+              tr: 'Bu nasıl yazılır?',
+              fromMemory: true,
+            },
+          ],
         },
       ],
     },
