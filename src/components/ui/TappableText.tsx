@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
-import { getDictionary } from '@/content/course';
+import { getCourseDictionary } from '@/content/course';
+import type { CourseLang } from '@/types/progress';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { safeVocabularyId } from '@/lib/vocabulary';
@@ -28,7 +29,7 @@ type DictionaryIndex = {
   phrases: TappableDictionaryHit[];
 };
 
-let _dictIndex: DictionaryIndex | null = null;
+const _dictIndex: Partial<Record<CourseLang, DictionaryIndex>> = {};
 
 const cleanWord = (tok: string) => tok.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
 const keyOf = (w: string) => w.toLowerCase();
@@ -39,10 +40,10 @@ function addHit(index: DictionaryIndex, key: string, hit: TappableDictionaryHit)
   if (key && !index.singles.has(key)) index.singles.set(key, hit);
 }
 
-function dictIndex(): DictionaryIndex {
-  if (!_dictIndex) {
+function dictIndex(lang: CourseLang): DictionaryIndex {
+  if (!_dictIndex[lang]) {
     const index: DictionaryIndex = { singles: new Map(), phrases: [] };
-    for (const d of getDictionary()) {
+    for (const d of getCourseDictionary(lang)) {
       const canonicalWords = wordsOf(d.de);
       if (!canonicalWords.length) continue;
       const hit: TappableDictionaryHit = {
@@ -61,20 +62,20 @@ function dictIndex(): DictionaryIndex {
       addHit(index, d.de.replace(/^(der|die|das)\s/, '').trim().toLowerCase(), hit);
     }
     index.phrases.sort((a, b) => b.words.length - a.words.length);
-    _dictIndex = index;
+    _dictIndex[lang] = index;
   }
-  return _dictIndex;
+  return _dictIndex[lang]!;
 }
 
-function dictLookup(key: string): TappableDictionaryHit | undefined {
-  return dictIndex().singles.get(key);
+function dictLookup(key: string, lang: CourseLang): TappableDictionaryHit | undefined {
+  return dictIndex(lang).singles.get(key);
 }
 
-function matchPhrase(tokens: string[], start: number): { hit: TappableDictionaryHit; end: number } | undefined {
+function matchPhrase(tokens: string[], start: number, lang: CourseLang): { hit: TappableDictionaryHit; end: number } | undefined {
   const first = cleanWord(tokens[start]);
   if (!first) return undefined;
 
-  for (const hit of dictIndex().phrases) {
+  for (const hit of dictIndex(lang).phrases) {
     if (hit.words[0] !== keyOf(first)) continue;
     let tokenIndex = start;
     let wordIndex = 0;
@@ -103,11 +104,14 @@ export function TappableText({
   glossary,
   source,
   className,
+  lang = 'tr',
 }: {
   text: string;
   glossary?: Record<string, string>;
   source?: string;
   className?: string;
+  /** Kurs anlatım dili: 'en' derslerinde anlamlar İngilizce kurs sözlüğünden gelir. */
+  lang?: CourseLang;
 }) {
   const saveWord = useStore((s) => s.saveWord);
   const removeWord = useStore((s) => s.removeWord);
@@ -148,7 +152,7 @@ export function TappableText({
     const w = cleanWord(word);
     if (w.length < 2 || TURKISH_CHARS.test(w)) return;
     const key = keyOf(w);
-    const hit = dictLookup(key);
+    const hit = dictLookup(key, lang);
     const tr = (glossary && glossary[key]) || hit?.tr;
     if (!tr?.trim()) return;
     setMenu({
@@ -185,7 +189,7 @@ export function TappableText({
   const nodes = [];
   for (let i = 0; i < tokens.length;) {
     const tok = tokens[i];
-    const phrase = matchPhrase(tokens, i);
+    const phrase = matchPhrase(tokens, i, lang);
     if (phrase) {
       const label = tokens.slice(i, phrase.end).join('');
       const saved = isSaved(phrase.hit.de);
@@ -224,7 +228,7 @@ export function TappableText({
       continue;
     }
     const key = keyOf(w);
-    const hit = dictLookup(key);
+    const hit = dictLookup(key, lang);
     const known = !!((glossary && glossary[key]) || hit);
     if (!known) {
       nodes.push(<span key={i}>{tok}</span>);

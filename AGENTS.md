@@ -122,7 +122,7 @@ chg:
   n: Course.lang; COURSE_EN_A1 written for English speakers (sounds/cognates/false friends/numbers/du-Sie; greetings, heißen/sein, aus/in, verb second); profile-scoped courseLang (default tr)
 - f: src/features/course/CourseLangPicker.tsx, src/pages/{Onboarding,Settings,Curriculum,ModuleDetail,Dashboard}.tsx, src/features/{home/NextActivityCard,practice/SmartPractice}.tsx, src/lib/{guestAccess,moduleAccess,scenes,smartPractice}.ts, src/i18n/{tr,de,en}.ts
   a: add
-  n: course language picker; curriculum/home/practice follow it; guests get first 3 lessons per course language; EN smart practice prompts
+  n: course language picker; curriculum/home/practice follow it; guests get first 3 lessons per course language; EN smart practice prompts; word popups (TappableText lang) use getCourseDictionary(en), Turkish Sözlük untouched
 vfy:
 - c: npm run lint / npm test / npm run validate:vocabulary / npm run build
   r: pass

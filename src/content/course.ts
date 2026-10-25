@@ -167,6 +167,41 @@ function addExerciseDictionaryEntries(
   }
 }
 
+// Eğitim dokümanlarında zaten Türkçe karşılığı bulunan Almanca örnekleri,
+// diyalogları, okuma parçalarını, flashcardları ve çeviri/dinleme alıştırmalarını
+// "phrase" olarak sözlüğe eklenebilir hale getir. Bu otomatik kelime bölme
+// yapmaz; yalnızca mevcut Almanca↔Türkçe eşleşmeleri kullanır.
+function addEducationEntries(out: DictionaryEntry[], seen: Set<string>, modules: Module[], sourceSuffix: string) {
+  for (const module of modules) {
+    const sourceTitle = `${module.title} · ${sourceSuffix}`;
+    for (const lesson of module.lessons) {
+      for (const block of lesson.blocks) {
+        if (block.type === 'grammar') {
+          for (const example of block.examples) addEducationDictionaryEntry(out, seen, { de: example.de, tr: example.tr }, module.id, sourceTitle);
+          for (const table of block.tables ?? []) {
+            const trIndex = table.headers.findIndex((h) => /türkçe/i.test(h));
+            const deIndex = trIndex === 0 ? 1 : 0;
+            if (trIndex >= 0) {
+              for (const row of table.rows) {
+                if (row[deIndex] && row[trIndex]) addEducationDictionaryEntry(out, seen, { de: row[deIndex], tr: row[trIndex] }, module.id, sourceTitle);
+              }
+            }
+          }
+        } else if (block.type === 'dialogue') {
+          for (const line of block.lines) addEducationDictionaryEntry(out, seen, { de: line.de, tr: line.tr }, module.id, sourceTitle);
+        } else if (block.type === 'reading' && block.textTr) {
+          addEducationDictionaryEntry(out, seen, { de: block.textDe, tr: block.textTr }, module.id, sourceTitle);
+        } else if (block.type === 'flashcards') {
+          for (const card of block.cards) addEducationDictionaryEntry(out, seen, { de: card.back, tr: card.front }, module.id, sourceTitle);
+        } else if (block.type === 'exercise') {
+          for (const exercise of block.items) addExerciseDictionaryEntries(out, seen, exercise, module.id, sourceTitle);
+        }
+      }
+    }
+    for (const exercise of module.test.items) addExerciseDictionaryEntries(out, seen, exercise, module.id, sourceTitle);
+  }
+}
+
 /** Flattened, de-duplicated vocabulary across all modules (for Sözlük). */
 export function getDictionary(): DictionaryEntry[] {
   if (_dict) return _dict;
@@ -201,39 +236,26 @@ export function getDictionary(): DictionaryEntry[] {
   for (const item of C1_VOCABULARY) {
     addDictionaryEntry(out, seen, item, 'c1', item.source);
   }
-  // Eğitim dokümanlarında zaten Türkçe karşılığı bulunan Almanca örnekleri,
-  // diyalogları, okuma parçalarını, flashcardları ve çeviri/dinleme alıştırmalarını
-  // "phrase" olarak sözlüğe eklenebilir hale getir. Bu otomatik kelime bölme
-  // yapmaz; yalnızca mevcut Almanca↔Türkçe eşleşmeleri kullanır.
-  for (const module of COURSE.modules) {
-    const sourceTitle = `${module.title} · Eğitim ifadeleri`;
-    for (const lesson of module.lessons) {
-      for (const block of lesson.blocks) {
-        if (block.type === 'grammar') {
-          for (const example of block.examples) addEducationDictionaryEntry(out, seen, { de: example.de, tr: example.tr }, module.id, sourceTitle);
-          for (const table of block.tables ?? []) {
-            const trIndex = table.headers.findIndex((h) => /türkçe/i.test(h));
-            const deIndex = trIndex === 0 ? 1 : 0;
-            if (trIndex >= 0) {
-              for (const row of table.rows) {
-                if (row[deIndex] && row[trIndex]) addEducationDictionaryEntry(out, seen, { de: row[deIndex], tr: row[trIndex] }, module.id, sourceTitle);
-              }
-            }
-          }
-        } else if (block.type === 'dialogue') {
-          for (const line of block.lines) addEducationDictionaryEntry(out, seen, { de: line.de, tr: line.tr }, module.id, sourceTitle);
-        } else if (block.type === 'reading' && block.textTr) {
-          addEducationDictionaryEntry(out, seen, { de: block.textDe, tr: block.textTr }, module.id, sourceTitle);
-        } else if (block.type === 'flashcards') {
-          for (const card of block.cards) addEducationDictionaryEntry(out, seen, { de: card.back, tr: card.front }, module.id, sourceTitle);
-        } else if (block.type === 'exercise') {
-          for (const exercise of block.items) addExerciseDictionaryEntries(out, seen, exercise, module.id, sourceTitle);
-        }
-      }
-    }
-    for (const exercise of module.test.items) addExerciseDictionaryEntries(out, seen, exercise, module.id, sourceTitle);
-  }
+  addEducationEntries(out, seen, COURSE.modules, 'Eğitim ifadeleri');
   _dict = out;
+  return out;
+}
+
+let _dictEn: DictionaryEntry[] | null = null;
+/** Kelime menüsü için İngilizce anlatımlı kursun sözlüğü (anlamlar İngilizce); Türkçe Sözlük'e karışmaz. */
+export function getCourseDictionary(lang: 'tr' | 'en'): DictionaryEntry[] {
+  if (lang === 'tr') return getDictionary();
+  if (_dictEn) return _dictEn;
+  const seen = new Set<string>();
+  const out: DictionaryEntry[] = [];
+  for (const module of COURSE_EN_A1.modules)
+    for (const lesson of module.lessons)
+      for (const block of lesson.blocks) {
+        if (block.type !== 'vocab') continue;
+        for (const item of block.items) addDictionaryEntry(out, seen, item, module.id, module.title);
+      }
+  addEducationEntries(out, seen, COURSE_EN_A1.modules, 'Lesson phrases');
+  _dictEn = out;
   return out;
 }
 

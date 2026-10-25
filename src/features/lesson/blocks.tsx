@@ -29,6 +29,7 @@ import { cardFromVocabItem } from '@/lib/cards';
 import { upsertCards } from '@/lib/db';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
 import { TappableText } from '@/components/ui/TappableText';
+import type { CourseLang } from '@/types/progress';
 import { safeVocabularyId } from '@/lib/vocabulary';
 import { vocabImage } from '@/content/vocabImages';
 import { dialogueSpeakerGender, textGender } from '@/content/speakerGenders';
@@ -211,7 +212,7 @@ function TableView({ table }: { table: GrammarTable }) {
   );
 }
 
-export function GrammarBlockView({ block, source }: { block: GrammarBlock; source?: string }) {
+export function GrammarBlockView({ block, source, lang }: { block: GrammarBlock; source?: string; lang?: CourseLang }) {
   return (
     <section className="space-y-3">
       <h3 className="flex items-center gap-2 text-lg font-bold text-info">
@@ -225,7 +226,7 @@ export function GrammarBlockView({ block, source }: { block: GrammarBlock; sourc
             <div key={i} className="flex flex-wrap items-start gap-2">
               <SpeakButton text={ex.de} size={16} />
               <div className="min-w-0 flex-1">
-                <div className="font-medium"><TappableText text={ex.de} source={source} /></div>
+                <div className="font-medium"><TappableText text={ex.de} source={source} lang={lang} /></div>
                 <TranslationText>{ex.tr}</TranslationText>
               </div>
               <PronunciationPractice
@@ -258,7 +259,7 @@ export function GrammarBlockView({ block, source }: { block: GrammarBlock; sourc
   );
 }
 
-export function DialogueBlockView({ block, source }: { block: DialogueBlock; source?: string }) {
+export function DialogueBlockView({ block, source, lang }: { block: DialogueBlock; source?: string; lang?: CourseLang }) {
   const speakers = [...new Set(block.lines.map((l) => l.speaker))];
   const accent = useStore((s) => s.settings.ttsAccent);
   const vary = useStore((s) => s.settings.ttsVariety !== false);
@@ -294,7 +295,7 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
                   <span lang="de" className="text-[11px] font-bold uppercase tracking-wide text-muted">{l.speaker}</span>
                   <SpeakButton text={l.de} voice={voices[l.speaker]} size={15} className="-my-1 -mr-1.5" />
                 </div>
-                <div lang="de" className="font-medium"><TappableText text={l.de} source={source} /></div>
+                <div lang="de" className="font-medium"><TappableText text={l.de} source={source} lang={lang} /></div>
                 <TranslationText>{l.tr}</TranslationText>
                 <PronunciationPractice
                   text={l.de}
@@ -311,7 +312,7 @@ export function DialogueBlockView({ block, source }: { block: DialogueBlock; sou
   );
 }
 
-export function ReadingBlockView({ block, source }: { block: ReadingBlock; source?: string }) {
+export function ReadingBlockView({ block, source, lang }: { block: ReadingBlock; source?: string; lang?: CourseLang }) {
   // Okuma anlamayı ölçer: çeviri her zaman dokunarak açılır (genel "çeviriyi göster" ayarından bağımsız).
   const [trSeen, setTrSeen] = useState(false);
   return (
@@ -322,7 +323,7 @@ export function ReadingBlockView({ block, source }: { block: ReadingBlock; sourc
       <Card className="space-y-2">
         <div className="flex items-start gap-2">
           <SpeakButton text={block.textDe} size={16} />
-          <p className="font-medium leading-relaxed"><TappableText text={block.textDe} source={source} /></p>
+          <p className="font-medium leading-relaxed"><TappableText text={block.textDe} source={source} lang={lang} /></p>
         </div>
         {block.textTr && <TranslationText alwaysAsk onReveal={() => setTrSeen(true)}>{block.textTr}</TranslationText>}
         {block.textDe.length <= 180 && (
