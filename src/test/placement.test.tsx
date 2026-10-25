@@ -1,6 +1,6 @@
 // P1-03: optional, short, adaptive placement check with its own item bank. Result is an
 // estimate per skill (never an official level); learners can skip it or ignore the result.
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PLACEMENT_ITEMS, PLACEMENT_LEVELS } from '@/content/placement';
 import { estimatePlacement, nextPlacementStep, type PlacementAnswer } from '@/lib/placement';
@@ -75,7 +75,6 @@ describe('placement UI', () => {
       fireEvent.click(await screen.findByRole('button', { name: it.item.options[it.item.correctIndex] }));
       fireEvent.click(screen.getByRole('button', { name: 'Kontrol et' }));
       fireEvent.click(screen.getByRole('button', { name: 'Devam' }));
-      await act(async () => new Promise((r) => setTimeout(r, 260)));
     }
     // A2 block: answer everything wrong → stop.
     for (const it of PLACEMENT_ITEMS.filter((i) => i.level === 'A2')) {
@@ -83,7 +82,6 @@ describe('placement UI', () => {
       fireEvent.click(await screen.findByRole('button', { name: wrong }));
       fireEvent.click(screen.getByRole('button', { name: 'Kontrol et' }));
       fireEvent.click(screen.getByRole('button', { name: 'Devam' }));
-      await act(async () => new Promise((r) => setTimeout(r, 260)));
     }
     expect(await screen.findByText(/Tahminin/)).toBeInTheDocument();
     expect(screen.getByText((_, el) => el?.tagName === 'LI' && el.textContent === 'Konuşma: ölçülmedi')).toBeInTheDocument();

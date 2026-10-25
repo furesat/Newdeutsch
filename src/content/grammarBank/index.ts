@@ -1,0 +1,23 @@
+import { A1_BANK } from './a1';
+import { A2_BANK } from './a2';
+import { B1_BANK } from './b1';
+import { B2_BANK } from './b2';
+import { C1_BANK } from './c1';
+import { BANK_TABLES } from './tables';
+import type { BankTopic, GrammarCategory, GrammarLevel } from './types';
+
+export { GRAMMAR_LEVELS, GRAMMAR_CATEGORIES } from './types';
+export type { BankTopic, GrammarCategory, GrammarLevel } from './types';
+export const GRAMMAR_BANK: BankTopic[] = [...A1_BANK, ...A2_BANK, ...B1_BANK, ...B2_BANK, ...C1_BANK].map((topic) => BANK_TABLES[topic.id] ? { ...topic, block: { ...topic.block, tables: BANK_TABLES[topic.id] } } : topic);
+
+// Searches headings, including German terminology. The lesson prose is deliberately not indexed.
+export function normalizeGrammarTitle(text: string): string {
+  return text.toLocaleLowerCase('tr').replace(/ß/g, 'ss').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+export function findGrammarTopics(query: string, level: GrammarLevel | 'all' = 'all', category: GrammarCategory | 'all' = 'all'): BankTopic[] {
+  const words = normalizeGrammarTitle(query).split(' ').filter(Boolean);
+  return GRAMMAR_BANK.filter((g) => {
+    const title = normalizeGrammarTitle(`${g.title} ${g.block.title}`);
+    return (level === 'all' || g.level === level) && (category === 'all' || g.category === category) && words.every((word) => title.includes(word));
+  });
+}
