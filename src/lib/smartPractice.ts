@@ -30,6 +30,7 @@ export interface PracticeRound {
 const ROUND_WORDS = 10;
 const MATCH_PAIRS = 5;
 const EARLIER_SHARE = 0.3;
+const SORT_PER_ARTICLE = 2;
 
 export function normalizePracticeStore(v: unknown): PracticeStore {
   if (!v || typeof v !== 'object') return {};
@@ -140,7 +141,7 @@ function exerciseFor(w: PracticeWord, kind: Kind, pool: PracticeWord[], rnd: () 
 }
 
 /**
- * Bir tur: ~10 kelime sorusu (yaklaşık %30'u önceki modüllerden) + bir eşleştirme.
+ * Bir tur: ~10 kelime sorusu (yaklaşık %30'u önceki modüllerden) + bir eşleştirme + sonda artikel gruplama.
  * Soru tipleri art arda tekrar etmez; artikel sorusu yalnız tekil, artikelli isimlerde.
  */
 export function buildPracticeRound(
@@ -189,6 +190,33 @@ export function buildPracticeRound(
       pairs: matchWords.map((w) => ({ left: w.de, right: w.tr })),
     });
     keys.splice(Math.min(5, keys.length), 0, matchWords.map((w) => w.key));
+  }
+
+  for (const w of matchWords) used.add(w.key);
+  // Artikel grupla: turda olmayan, önceliği yüksek tekil isimler der / die / das kutularına (her artikelden ≤ 2).
+  const nouns = weightedPick(
+    [...own, ...earlier].filter((w) => !used.has(w.key) && nounOf(w)),
+    weight,
+    own.length + earlier.length,
+    rnd,
+  );
+  const sortWords: PracticeWord[] = [];
+  const seenNoun = new Set<string>();
+  for (const w of nouns) {
+    const noun = nounOf(w)!;
+    if (seenNoun.has(noun) || sortWords.filter((x) => x.article === w.article).length >= SORT_PER_ARTICLE) continue;
+    seenNoun.add(noun);
+    sortWords.push(w);
+  }
+  const ARTICLES: Article[] = ['der', 'die', 'das'];
+  if (ARTICLES.every((a) => sortWords.some((w) => w.article === a))) {
+    items.push({
+      kind: 'sort',
+      promptMd: 'Artikel grupla: her ismi doğru kutuya koy.',
+      buckets: ARTICLES,
+      items: shuffle(sortWords, rnd).map((w) => ({ text: `${nounOf(w)} (${w.tr})`, bucket: ARTICLES.indexOf(w.article!) })),
+    });
+    keys.push(sortWords.map((w) => w.key));
   }
   return { items, keys };
 }

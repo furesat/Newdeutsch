@@ -10,6 +10,7 @@ import {
   wordPriority,
   type PracticeStore,
 } from '@/lib/smartPractice';
+import { sortIsValid } from '@/lib/spot';
 
 function seeded(seed: number) {
   return () => {
@@ -33,6 +34,9 @@ describe('akıllı pratik', () => {
           expect(it.correctIndex).toBeGreaterThanOrEqual(0);
           expect(new Set(it.options).size).toBe(it.options.length);
           expect(it.options.length).toBeGreaterThanOrEqual(2);
+        } else if (it.kind === 'sort') {
+          expect(sortIsValid(it)).toBe(true);
+          expect(it.buckets).toEqual(['der', 'die', 'das']);
         } else {
           expect(it.kind).toBe('match');
         }
@@ -47,6 +51,27 @@ describe('akıllı pratik', () => {
         expect(it.options).toEqual(['der', 'die', 'das']);
         expect(it.promptMd).not.toMatch(/\*\*(Eltern|Geschwister|Großeltern)\*\*/);
       }
+    }
+  });
+
+  it('article sort round: singular nouns with their real article, no word twice in a round', () => {
+    for (let s = 1; s < 20; s++) {
+      const round = buildPracticeRound(COURSE, 'm03', {}, 0, seeded(s));
+      const i = round.items.findIndex((x) => x.kind === 'sort');
+      expect(i, `seed ${s}`).toBe(round.items.length - 1);
+      const sort = round.items[i];
+      if (sort.kind !== 'sort') continue;
+      const words = moduleWords(COURSE.modules.find((m) => m.id === 'm03')!).concat(
+        COURSE.modules.slice(0, 3).flatMap((m) => moduleWords(m)),
+      );
+      for (const [j, item] of sort.items.entries()) {
+        const key = round.keys[i][j] ?? '';
+        expect(key).toBeTruthy();
+        const noun = item.text.split(' (')[0];
+        expect(noun).not.toMatch(/^(Eltern|Geschwister|Großeltern)$/);
+        expect(words.some((w) => w.article === sort.buckets[item.bucket] && w.de.startsWith(`${w.article} ${noun}`))).toBe(true);
+      }
+      expect(new Set(round.keys.flat()).size).toBe(round.keys.flat().length);
     }
   });
 
