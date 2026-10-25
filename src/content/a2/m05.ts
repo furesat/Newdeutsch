@@ -105,6 +105,51 @@ export const a2m05: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'mich mi, mir mi?',
+              buckets: ['mich', 'mir'],
+              items: [{ text: 'Ich fühle ___ nicht gut.', bucket: 0 }, { text: 'Ich habe ___ erkältet.', bucket: 0 }, { text: 'Ich ruhe ___ aus.', bucket: 0 }, { text: '___ tut der Kopf weh.', bucket: 1 }, { text: '___ ist kalt.', bucket: 1 }, { text: 'Kannst du ___ helfen?', bucket: 1 }],
+              explanation: 'Dönüşlü fiillerin çoğu Akkusativ (mich); wehtun, kalt sein, helfen Dativ (mir).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich fühle mir nicht gut.',
+              wrongIndex: 2,
+              fix: 'mich',
+              explanation: 'sich fühlen → ich fühle mich.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Mir tut die Füße weh.',
+              wrongIndex: 1,
+              fix: 'tun',
+              explanation: 'Çoğul (die Füße) → tun … weh.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich bin mich erkältet.',
+              wrongIndex: 1,
+              fix: 'habe',
+              explanation: 'Dönüşlü fiiller Perfekt’te haben alır: Ich habe mich erkältet.',
+            },
+            {
+              kind: 'speak',
+              text: 'Mir tut der Rücken weh.',
+              tr: 'Sırtım ağrıyor.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich fühle mich nicht gut.',
+              tr: 'Kendimi iyi hissetmiyorum.',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'Kendini nasıl hissettiğini ve neren ağrıdığını 3 cümleyle söyle.',
           modelPhrases: [
@@ -208,6 +253,50 @@ export const a2m05: Module = {
             { kind: 'order', promptMd: '„İki gün evde kalmam gerekiyor.“', words: ['Ich', 'soll', 'zwei', 'Tage', 'zu', 'Hause', 'bleiben.'], answer: 'Ich soll zwei Tage zu Hause bleiben.' },
             { kind: 'mc', promptMd: '🎧 Dinle: İlaç ne zaman alınmalı?', audioText: 'Nehmen Sie die Tabletten zweimal täglich nach dem Essen.', options: ['Günde iki kez, yemekten sonra', 'Günde üç kez, yemekten önce', 'Sadece akşam'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Termine nur nach telefonischer Anmeldung. Bitte bringen Sie Ihre Versicherungskarte mit.', statement: 'Man kann ohne Anruf einen Termin bekommen.', answer: false, explanation: 'nur nach telefonischer Anmeldung → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Emir kipi: hangi biçim?',
+              buckets: ['Sie', 'du', 'ihr'],
+              items: [{ text: 'Nehmen Sie die Tabletten!', bucket: 0 }, { text: 'Bleiben Sie im Bett!', bucket: 0 }, { text: 'Trink viel Wasser!', bucket: 1 }, { text: 'Ruh dich aus!', bucket: 1 }, { text: 'Trinkt viel Tee!', bucket: 2 }, { text: 'Geht früh schlafen!', bucket: 2 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Der Arzt sagt, ich sollen viel trinken.',
+              wrongIndex: 5,
+              fix: 'soll',
+              explanation: 'ich soll (er soll).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Nimmst die Tabletten dreimal täglich!',
+              wrongIndex: 0,
+              fix: 'Nimm',
+              explanation: 'du-emri: Nimm! (zamir ve -st yok).',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ruh mich aus!',
+              wrongIndex: 1,
+              fix: 'dich',
+              explanation: 'du-emri: Ruh dich aus!',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich möchte bitte einen Termin für morgen.',
+              tr: 'Yarın için bir randevu istiyorum lütfen.',
+            },
+            {
+              kind: 'speak',
+              text: 'Soll ich morgen wiederkommen?',
+              tr: 'Yarın tekrar geleyim mi?',
+              fromMemory: true,
+            },
           ],
         },
         {
@@ -322,6 +411,51 @@ export const a2m05: Module = {
             { kind: 'order', promptMd: '„Neden bizimle koşuya gelmiyorsun?“', words: ['Warum', 'gehst', 'du', 'nicht', 'mit', 'uns', 'joggen?'], answer: 'Warum gehst du nicht mit uns joggen?' },
             { kind: 'mc', promptMd: '🎧 Dinle: Maç nasıl bitti?', audioText: 'Leider haben wir das Spiel zwei zu drei verloren.', options: ['2-3 kaybettiler', '3-2 kazandılar', 'Berabere'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Letzten Sonntag haben sie leider 1:2 verloren, aber Jonas hat ein Tor geschossen.', statement: 'Jonas hat kein Tor geschossen.', answer: false, explanation: 'ein Tor geschossen → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Tavsiye mi, zorunluluk mu?',
+              buckets: ['tavsiye', 'zorunluluk'],
+              items: [{ text: 'Du solltest mehr schlafen.', bucket: 0 }, { text: 'Wie wäre es mit Yoga?', bucket: 0 }, { text: 'Am besten gehst du spazieren.', bucket: 0 }, { text: 'Du musst die Tabletten nehmen.', bucket: 1 }, { text: 'Im Kurs muss man pünktlich sein.', bucket: 1 }, { text: 'Ihr müsst morgen arbeiten.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              promptMd: 'Arkadaşına kibarca tavsiye ver.',
+              sentence: 'Du sollst mehr Sport machen.',
+              wrongIndex: 1,
+              fix: 'solltest',
+              explanation: 'Kibar tavsiye: Du solltest …',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wie wäre es mit ein Spaziergang?',
+              wrongIndex: 4,
+              fix: 'einem',
+              explanation: 'mit + Dativ: mit einem Spaziergang.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ihr solltet mehr Wasser trinkt.',
+              wrongIndex: 4,
+              fix: 'trinken',
+              explanation: 'Modal fiilden sonra mastar: trinken.',
+            },
+            {
+              kind: 'speak',
+              text: 'Du solltest früher ins Bett gehen.',
+              tr: 'Daha erken yatmalısın.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wie wäre es mit einem Spaziergang?',
+              tr: 'Bir yürüyüşe ne dersin?',
+              fromMemory: true,
+            },
           ],
         },
         {

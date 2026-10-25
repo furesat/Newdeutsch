@@ -43,6 +43,8 @@ describe('content: every spot and sort item is valid', () => {
     ['m01', 'a2-m01', ['spot', 'sort']],
     ['m02', 'a2-m02', ['spot', 'sort', 'speak']],
     ['m03', 'a2-m03', ['spot', 'sort', 'speak']],
+  ['m04', 'a2-m04', ['spot', 'sort', 'speak']],
+  ['m05', 'a2-m05', ['spot', 'sort', 'speak']],
   ];
   it.each(TOPICS)('topic %s / %s: each lesson has the new kinds', (a1, a2, need) => {
     for (const m of [COURSE.modules.find((x) => x.id === a1)!, COURSE_A2.modules.find((x) => x.id === a2)!]) {
