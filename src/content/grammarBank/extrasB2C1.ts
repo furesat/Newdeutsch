@@ -1,7 +1,7 @@
 import type { TopicExtras } from './types';
 
 // B2 and C1 enrichment: more examples, a longer practice set and related topics.
-// The course has no B2 modules yet, so these topics carry no module links.
+// The course has no B2/C1 modules; some topics link to B1 modules where their basics are taught.
 export const B2_C1_EXTRAS: Record<string, TopicExtras> = {
   'adjektive-vollstaendig': {
     examples: [['Bei schönem Wetter sitzen wir draußen.', 'Hava güzel olunca dışarıda oturuyoruz.'], ['Trotz des starken Regens fuhren wir los.', 'Şiddetli yağmura rağmen yola çıktık.']],
@@ -35,7 +35,7 @@ export const B2_C1_EXTRAS: Record<string, TopicExtras> = {
     examples: [['Der Minister sagte, er habe keine Zeit.', 'Bakan vakti olmadığını söyledi.'], ['Sie berichtet, das Projekt sei erfolgreich.', 'Projenin başarılı olduğunu bildiriyor.']],
     checks: [
       { prompt: 'Er sagt, er ___ morgen. (kommen, Konjunktiv I)', options: ['komme', 'kommt', 'käme'], answer: 'komme', explanation: 'Konjunktiv I, er: kök + -e → komme.' },
-      { prompt: 'Sie sagen, sie ___ keine Zeit. (haben)', options: ['hätten', 'haben', 'habe'], answer: 'hätten', explanation: 'sie haben (Konj. I) indikativle aynı → Konjunktiv II’ye geçilir: hätten.' },
+      { prompt: 'Die Gäste sagen, sie ___ keine Zeit. (haben)', options: ['hätten', 'haben', 'habe'], answer: 'hätten', explanation: 'sie haben (Konj. I) indikativle aynı → Konjunktiv II’ye geçilir: hätten.' },
       { prompt: 'Er sagt, er ___ Arzt. (sein)', options: ['sei', 'ist', 'wäre'], answer: 'sei', explanation: 'sein’in Konjunktiv I biçimi: er sei.' },
     ],
     related: ['indirekte-rede-zeit', 'konjunktiv-zwei'],
@@ -82,7 +82,7 @@ export const B2_C1_EXTRAS: Record<string, TopicExtras> = {
     examples: [['Er sprach so leise, dass niemand ihn verstand.', 'O kadar alçak sesle konuştu ki kimse onu anlamadı.'], ['Sie tut so, als ob sie nichts wüsste.', 'Hiçbir şey bilmiyormuş gibi davranıyor.']],
     checks: [
       { prompt: 'Man lernt eine Sprache, ___ man sie jeden Tag benutzt.', options: ['indem', 'sodass', 'als ob'], answer: 'indem', explanation: 'Yöntem (nasıl?): indem = …arak.' },
-      { prompt: 'Er ging weg, ___ jemand es merkte.', options: ['ohne dass', 'indem', 'sodass'], answer: 'ohne dass', explanation: 'Özne farklı ve beklenen şey olmuyor: ohne dass (kimse fark etmeden).' },
+      { prompt: 'Er ging weg, ___ jemand es merkte. (kimse fark etmeden)', options: ['ohne dass', 'indem', 'sodass'], answer: 'ohne dass', explanation: 'Özne farklı ve beklenen şey olmuyor: ohne dass (kimse fark etmeden).' },
       { prompt: 'Er tut so, als ob er krank ___.', options: ['wäre', 'ist', 'sei gewesen'], answer: 'wäre', explanation: 'als ob genellikle Konjunktiv II ile: wäre.' },
     ],
     related: ['paarige-konnektoren', 'irreale-kondition-vergleich', 'zweck-und-begleitung'],
@@ -120,7 +120,7 @@ export const B2_C1_EXTRAS: Record<string, TopicExtras> = {
     examples: [['Ich habe nicht kommen können.', 'Gelemedim.'], ['…, weil sie das Auto hat reparieren lassen.', '…, çünkü arabayı tamir ettirdi.']],
     checks: [
       { prompt: 'Er hat gestern arbeiten ___. (müssen)', options: ['müssen', 'gemusst', 'musste'], answer: 'müssen', explanation: 'Mastarla birlikte modal Perfekt’te mastar olarak kalır (Ersatzinfinitiv).' },
-      { prompt: 'Yan cümle: …, dass er nicht ___ kommen können.', options: ['hat', 'haben', 'hatte'], answer: 'hat', explanation: 'Ersatzinfinitiv’de yardımcı fiil fiil grubunun başına geçer: hat kommen können.' },
+      { prompt: 'Yan cümle, Perfekt: …, dass er nicht ___ kommen können.', options: ['hat', 'haben', 'hatte'], answer: 'hat', explanation: 'Ersatzinfinitiv’de yardımcı fiil fiil grubunun başına geçer: hat kommen können.' },
       { prompt: 'Ich habe das Fahrrad reparieren ___.', options: ['lassen', 'gelassen', 'lasse'], answer: 'lassen', explanation: 'lassen + mastar: Perfekt’te de lassen (çift mastar).' },
     ],
     related: ['satzklammer-felder', 'konjunktiv-zwei-vergangenheit', '3.11'],
@@ -129,7 +129,7 @@ export const B2_C1_EXTRAS: Record<string, TopicExtras> = {
   'erweiterte-attribute': {
     examples: [['der seit Jahren leer stehende Laden', 'yıllardır boş duran dükkân'], ['die von der Stadt geplante Brücke', 'belediyenin planladığı köprü']],
     checks: [
-      { prompt: '“der gestern gekaufte Tisch” = ?', options: ['der Tisch, den ich gestern gekauft habe', 'der Tisch, der gestern kauft', 'der Tisch, der gekauft wird'], answer: 'der Tisch, den ich gestern gekauft habe', explanation: 'Partizip II genişletilmiş sıfat = ilgi cümlesinin kısaltması.' },
+      { prompt: '“der gestern gekaufte Tisch” = ?', options: ['der Tisch, der gestern gekauft wurde', 'der Tisch, der gestern kauft', 'der Tisch, der gekauft wird'], answer: 'der Tisch, der gestern gekauft wurde', explanation: 'Partizip II genişletilmiş sıfat = ilgi cümlesinin kısaltması.' },
       { prompt: '“die zu zahlende Gebühr” = ?', options: ['ödenmesi gereken ücret', 'ödenmiş ücret', 'ödeyen ücret'], answer: 'ödenmesi gereken ücret', explanation: 'zu + Partizip I (Gerundiv) = yapılması gereken.' },
       { prompt: 'der in Wien ___ Künstler (leben; yaşayan)', options: ['lebende', 'gelebte', 'lebend'], answer: 'lebende', explanation: 'Partizip I + sıfat eki: der in Wien lebende Künstler.' },
     ],
@@ -167,7 +167,7 @@ export const B2_C1_EXTRAS: Record<string, TopicExtras> = {
     checks: [
       { prompt: 'Doğrudan: „Ich bin gestern gekommen.“ → Er sagt, er ___ gestern gekommen.', options: ['sei', 'ist', 'wäre gewesen'], answer: 'sei', explanation: 'Geçmiş dolaylı anlatım: Konjunktiv I yardımcı fiil + Partizip II → sei gekommen.' },
       { prompt: 'Doğrudan: „Ich werde anrufen.“ → Sie sagt, sie ___ anrufen.', options: ['werde', 'würde', 'wird'], answer: 'werde', explanation: 'Gelecek: werde + mastar (Konjunktiv I).' },
-      { prompt: 'Doğrudan: „Wir haben Zeit.“ → Sie sagen, sie ___ Zeit.', options: ['hätten', 'haben', 'habe'], answer: 'hätten', explanation: 'Konjunktiv I indikatifle aynıysa Konjunktiv II kullanılır: hätten.' },
+      { prompt: 'Doğrudan: „Wir haben Zeit.“ → Die Kollegen sagen, sie ___ Zeit.', options: ['hätten', 'haben', 'habe'], answer: 'hätten', explanation: 'Konjunktiv I indikatifle aynıysa Konjunktiv II kullanılır: hätten.' },
     ],
     related: ['konjunktiv-eins', 'zustandspassiv'],
   },
