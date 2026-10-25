@@ -103,6 +103,50 @@ export const a2m06: Module = {
           ],
         },
         {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'Fiil nereye gider?',
+              buckets: ['weil → fiil sonda', 'denn → fiil 2. sırada'],
+              items: [{ text: '…, weil das Team nett ist.', bucket: 0 }, { text: '…, weil ich viel lerne.', bucket: 0 }, { text: '…, weil die Arbeit Spaß macht.', bucket: 0 }, { text: '…, denn das Team ist nett.', bucket: 1 }, { text: '…, denn ich lerne viel.', bucket: 1 }, { text: '…, denn die Arbeit macht Spaß.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich lerne Deutsch, weil ich in Wien arbeiten möchtest.',
+              wrongIndex: 8,
+              fix: 'möchte',
+              explanation: 'ich möchte (du möchtest); weil-cümlesinde de fiil özneye göre çekimlenir.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich bin müde, weil ich viel gearbeitet hat.',
+              wrongIndex: 7,
+              fix: 'habe',
+              explanation: 'ich habe … gearbeitet; weil-cümlesinde yardımcı fiil sonda.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich mag meinen Job, denn die Kollegen ist nett.',
+              wrongIndex: 7,
+              fix: 'sind',
+              explanation: 'die Kollegen çoğul → sind.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich arbeite gern im Hotel, weil ich gern mit Menschen spreche.',
+              tr: 'Otelde çalışmayı seviyorum, çünkü insanlarla konuşmayı seviyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Warum magst du deinen Job?',
+              tr: 'İşini neden seviyorsun?',
+              fromMemory: true,
+            },
+          ],
+        },
+        {
           type: 'speaking',
           prompt: 'İşini (ya da hayalindeki işi) anlat ve en az 2 kez "weil" kullan.',
           modelPhrases: [
@@ -205,6 +249,51 @@ export const a2m06: Module = {
             { kind: 'order', promptMd: '„İlanda bir resepsiyonist aradıkları yazıyor.“', words: ['In', 'der', 'Anzeige', 'steht,', 'dass', 'sie', 'eine', 'Rezeptionistin', 'suchen.'], answer: 'In der Anzeige steht, dass sie eine Rezeptionistin suchen.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Pozisyon ne zaman başlıyor?', audioText: 'Wir suchen ab dem ersten Juni eine Verkäuferin in Teilzeit.', options: ['1 Haziran', '1 Temmuz', 'Hemen'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Sie sind freundlich, zuverlässig und können auch am Wochenende arbeiten.', statement: 'Am Wochenende muss man nie arbeiten.', answer: false, explanation: 'auch am Wochenende → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'dass mı, weil mi?',
+              buckets: ['dass', 'weil'],
+              items: [{ text: 'Ich glaube, ___ die Stelle gut ist.', bucket: 0 }, { text: 'Ich hoffe, ___ ich den Job bekomme.', bucket: 0 }, { text: 'Ich weiß, ___ das schwer ist.', bucket: 0 }, { text: 'Ich bewerbe mich, ___ ich Erfahrung habe.', bucket: 1 }, { text: 'Ich bin nervös, ___ das Gespräch morgen ist.', bucket: 1 }, { text: 'Ich lerne Deutsch, ___ ich es im Job brauche.', bucket: 1 }],
+              explanation: 'glauben / hoffen / wissen → dass (içerik); sebep → weil.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich glaube, dass ich gut ins Team passen.',
+              wrongIndex: 7,
+              fix: 'passe',
+              explanation: 'ich passe; dass-cümlesinde fiil sonda ama yine çekimli.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich hoffe, weil Sie mich einladen.',
+              wrongIndex: 2,
+              fix: 'dass',
+              explanation: 'hoffen + dass: Ich hoffe, dass …',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Ich finde, dass die Arbeitszeiten flexibel ist.',
+              wrongIndex: 6,
+              fix: 'sind',
+              explanation: 'die Arbeitszeiten çoğul → sind.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich glaube, dass ich gut ins Team passe.',
+              tr: 'Ekibe iyi uyacağımı düşünüyorum.',
+            },
+            {
+              kind: 'speak',
+              text: 'Ich hoffe, dass ich die Stelle bekomme.',
+              tr: 'Umarım işi alırım.',
+              fromMemory: true,
+            },
           ],
         },
         {
@@ -315,6 +404,50 @@ export const a2m06: Module = {
             { kind: 'order', promptMd: '„Sorun olursa beni her zaman arayabilirsin.“', words: ['Wenn', 'du', 'Probleme', 'hast,', 'kannst', 'du', 'mich', 'immer', 'anrufen.'], answer: 'Wenn du Probleme hast, kannst du mich immer anrufen.' },
             { kind: 'mc', promptMd: '🎧 Dinle: Kişi ne zaman otelde olacak?', audioText: 'Wenn der nächste Zug pünktlich ist, bin ich um halb neun da.', options: ['8:30', '9:30', '8:00'], correctIndex: 0 },
             { kind: 'tf', textDe: 'Wenn Sie Urlaub möchten, sprechen Sie bitte zwei Wochen vorher mit Ihrer Chefin.', statement: 'Man kann Urlaub ohne Gespräch nehmen.', answer: false, explanation: 'iki hafta önce şefle konuşmak gerekiyor → falsch.' },
+          ],
+        },
+        {
+          type: 'exercise',
+          title: 'Pekiştirme: hatayı bul, grupla, söyle',
+          items: [
+            {
+              kind: 'sort',
+              promptMd: 'wenn-cümlesi başta: ana cümle fiille başlar. Doğru mu?',
+              buckets: ['doğru', 'yanlış'],
+              items: [{ text: 'Wenn ich krank bin, rufe ich an.', bucket: 0 }, { text: 'Wenn der Bus Verspätung hat, schreibe ich eine Nachricht.', bucket: 0 }, { text: 'Wenn ich Fragen habe, frage ich die Chefin.', bucket: 0 }, { text: 'Wenn ich krank bin, ich rufe an.', bucket: 1 }, { text: 'Wenn es regnet, ich nehme den Bus.', bucket: 1 }, { text: 'Wenn ich Zeit habe, ich helfe gern.', bucket: 1 }],
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wenn ich krank bin, ruft ich den Chef an.',
+              wrongIndex: 4,
+              fix: 'rufe',
+              explanation: 'ich rufe … an.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wenn ich zu spät kommen, sage ich Bescheid.',
+              wrongIndex: 4,
+              fix: 'komme',
+              explanation: 'ich komme; wenn-cümlesinde fiil sonda.',
+            },
+            {
+              kind: 'spot',
+              sentence: 'Wenn ich Urlaub möchte, muss ich ihn früh beantragt.',
+              wrongIndex: 8,
+              fix: 'beantragen',
+              explanation: 'muss + mastar: beantragen.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wenn ich krank bin, rufe ich vor der Arbeit an.',
+              tr: 'Hasta olduğumda işten önce ararım.',
+            },
+            {
+              kind: 'speak',
+              text: 'Wenn ich Fragen habe, frage ich meine Kollegin.',
+              tr: 'Sorum olduğunda meslektaşıma sorarım.',
+              fromMemory: true,
+            },
           ],
         },
         {
