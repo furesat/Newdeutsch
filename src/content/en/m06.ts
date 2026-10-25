@@ -352,7 +352,7 @@ export const enM06: Module = {
             {
               kind: 'spot',
               promptMd: 'Meaning: "The jacket is too expensive."',
-              sentence: 'Die Jacke ist sehr billig.',
+              sentence: 'Die Jacke ist zu billig.',
               wrongIndex: 4,
               fix: 'teuer',
               explanation: 'expensive = teuer, cheap = billig.',
