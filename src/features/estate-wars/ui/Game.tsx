@@ -1,7 +1,7 @@
 // Estate Wars — in-game screen: players bar, board, context actions, sheets and overlays.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume2, VolumeX, ZoomIn, ZoomOut, Lock, WifiOff, Trophy } from 'lucide-react';
-import { fromPublicView, netWorth, type LogEntry } from '../engine';
+import { fromPublicView, netWorth, themeText, type LogEntry, type MapTheme } from '../engine';
 import { useAnimations } from '../animations/useAnimations';
 import { play, setSoundOn, soundOn, unlockAudio } from '../audio/sound';
 import type { RoomApi } from '../realtime/useRoom';
@@ -167,7 +167,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
       {/* sheets */}
       {sheet === 'portfolio' && <PortfolioSheet g={g} onClose={close} onOpen={(i) => setSheet({ tile: i })} />}
       {sheet === 'trade' && <TradeSheet g={g} onClose={close} />}
-      {sheet === 'log' && <LogSheet log={view.log} onClose={close} />}
+      {sheet === 'log' && <LogSheet log={view.log} theme={view.settings.mapTheme} onClose={close} />}
       {sheet === 'react' && (
         <Sheet title="Tepki gönder" onClose={close}>
           <div className="grid grid-cols-6 gap-2">
@@ -236,7 +236,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
               {anim.card.seat !== undefined ? ` · ${view.players[anim.card.seat]?.name}` : ''}
             </p>
             <h3 className="ew-display mt-2 text-2xl font-bold">{anim.card.title}</h3>
-            <p className="mt-3 text-[16px] leading-relaxed">{anim.card.text}</p>
+            <p className="mt-3 text-[16px] leading-relaxed">{themeText(anim.card.text, view.settings.mapTheme)}</p>
             <p className="mt-4 text-xs font-bold opacity-60">Kapatmak için dokun</p>
           </div>
         </div>
@@ -270,14 +270,14 @@ function NavBtn({ label, icon, onClick, badge, disabled }: { label: string; icon
   );
 }
 
-function LogSheet({ log, onClose }: { log: LogEntry[]; onClose: () => void }) {
+function LogSheet({ log, onClose, theme }: { log: LogEntry[]; onClose: () => void; theme?: MapTheme }) {
   return (
     <Sheet title="Oyun geçmişi" onClose={onClose}>
       <ol className="flex flex-col gap-1.5">
         {[...log].reverse().map((e) => (
           <li key={e.seq} className="rounded-xl bg-white/5 px-3 py-2 text-[14px] leading-snug">
             <span className="mr-2 text-[11px] font-bold text-[var(--ew-muted)]">{new Date(e.at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}</span>
-            {e.text}
+            {themeText(e.text, theme)}
           </li>
         ))}
       </ol>
