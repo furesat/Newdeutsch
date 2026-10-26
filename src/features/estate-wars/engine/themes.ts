@@ -75,6 +75,8 @@ const CATEGORIES: Record<MapTheme, Partial<Record<GroupId, string>>> = {
 /** Fallback to classic labels for games created before regional boards existed. */
 export function themeTile(index: number, selected?: MapTheme): Tile {
   const base = tile(index);
+  // Existing saved tables did not have mapTheme: retain their exact historic names.
+  if (!selected) return base;
   const named = PLACES[mapTheme(selected)][index];
   return named ? { ...base, name: named[0], short: named[1] } : base;
 }
@@ -93,11 +95,11 @@ const originalToIndex = new Map(originals.map((t) => [t.name, t.index]));
 /** Map historic server logs to the chosen board, without changing game rules or saved games. */
 export function themeText(text: string, selected?: MapTheme): string {
   const human = text
-    .replace(/Sıra (.+?) adlı oyuncuda\./g, (_match, name: string) => `Sıra ${nameLocative(name)}! 🎲`)
     .replace(/İlk sıra (.+?) adlı oyuncuda\./g, (_match, name: string) => `İlk zar ${nameLocative(name)}! 🎲`)
+    .replace(/Sıra (.+?) adlı oyuncuda\./g, (_match, name: string) => `Sıra ${nameLocative(name)}! 🎲`)
     .replace(/ hapse girdi \(Hapse Gir karesi\)\./g, ' hapse girdi! 🚓')
     .replace(/ adlı oyuncuya/g, ' oyuncusuna');
-  return human.replace(namePattern, (name) => themeTile(originalToIndex.get(name)!, selected).name);
+  return selected ? human.replace(namePattern, (name) => themeTile(originalToIndex.get(name)!, selected).name) : human;
 }
 
 /** Natural Turkish: Furkan'da, Gülben'de, Mert'te, Ayşe'de. */
