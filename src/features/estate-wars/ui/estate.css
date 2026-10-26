@@ -1,10 +1,11 @@
 /* Estate Wars — own look, scoped under .ew (loaded only with the game chunk). */
 .ew {
-  --ew-felt-1: #0f4a40;
-  --ew-felt-2: #072822;
-  --ew-paper: #f7f0df;
-  --ew-paper-2: #efe4c9;
-  --ew-ink: #1d2230;
+  --ew-felt-1: #13705c;
+  --ew-felt-2: #08392f;
+  --ew-paper: #fbfbf3;
+  --ew-paper-2: #cfe8d1;
+  --ew-board: #cde6cf;
+  --ew-ink: #111418;
   --ew-ink-soft: #5b5f6b;
   --ew-gold: #f0b94e;
   --ew-gold-2: #c98a1c;
@@ -220,7 +221,7 @@
   margin: 0 auto;
   border-radius: 14px;
   padding: 6px;
-  background: linear-gradient(145deg, #6b4a2a, #3e2814 60%, #2a1a0c);
+  background: linear-gradient(145deg, #8a5a2e, #5a3415 55%, #3a200b);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 2px 0 rgba(255, 255, 255, 0.12) inset, 0 -3px 0 rgba(0, 0, 0, 0.4) inset;
 }
 .ew-board {
@@ -229,8 +230,9 @@
   gap: 1px;
   width: 100%;
   height: 100%;
-  background: #b9a77f;
-  border-radius: 9px;
+  background: #1b1b1b;
+  border: 2px solid #1b1b1b;
+  border-radius: 6px;
   overflow: hidden;
 }
 .ew-tile {
@@ -251,8 +253,13 @@
   filter: brightness(0.94);
 }
 .ew-tile-name {
-  font-weight: 800;
-  white-space: nowrap;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: manual;
   max-width: 100%;
   padding: 0 1px;
 }
@@ -371,7 +378,7 @@
   }
 }
 .ew-corner {
-  background: radial-gradient(circle at 50% 40%, #fffaf0, var(--ew-paper-2));
+  background: var(--ew-board);
   font-size: calc(var(--ew-u) * 0.3);
 }
 .ew-center {
@@ -384,26 +391,34 @@
   justify-content: center;
   gap: calc(var(--ew-u) * 0.3);
   background:
-    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.9), transparent 70%),
-    linear-gradient(135deg, #f4ead3, #e8dab8);
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.55), transparent 65%),
+    var(--ew-board);
   color: var(--ew-ink);
   overflow: hidden;
 }
+/* Diagonal red ribbon with white lettering (own wordmark, classic board-game feel). */
 .ew-logo {
   font-family: 'Fredoka', 'Nunito', sans-serif;
   font-weight: 700;
-  font-size: calc(var(--ew-u) * 1.05);
-  line-height: 0.95;
+  font-size: calc(var(--ew-u) * 0.6);
+  line-height: 1;
   text-align: center;
-  color: #1d2a2a;
-  transform: rotate(-8deg);
-  text-shadow: 0 2px 0 #fff, 0 4px 0 rgba(0, 0, 0, 0.12);
+  color: #fff;
+  margin: calc(var(--ew-u) * 0.2) 0 calc(var(--ew-u) * 0.9);
+  padding: calc(var(--ew-u) * 0.16) calc(var(--ew-u) * 0.5);
+  background: linear-gradient(180deg, #ff3b30, #d0121b);
+  border: calc(var(--ew-u) * 0.07) solid #fff;
+  outline: calc(var(--ew-u) * 0.05) solid #1b1b1b;
+  border-radius: 4px;
+  transform: rotate(-24deg);
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
 }
 .ew-logo span {
-  display: block;
-  color: #c9261c;
-  font-size: 1.25em;
-  letter-spacing: 0.04em;
+  color: #fee612;
+  margin-left: 0.25em;
 }
 .ew-deck {
   display: grid;
@@ -418,12 +433,14 @@
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25), 3px 5px 0 -1px rgba(255, 255, 255, 0.6), 3px 5px 0 0 rgba(0, 0, 0, 0.2);
 }
 .ew-deck-chance {
-  background: linear-gradient(135deg, #f2913d, #d4561c);
-  transform: rotate(-12deg);
+  background: linear-gradient(135deg, #ffa53d, #f26a1b);
+  border: 2px dashed rgba(255, 255, 255, 0.85);
+  transform: rotate(-45deg);
 }
 .ew-deck-community {
-  background: linear-gradient(135deg, #3fa5e6, #2056a8);
-  transform: rotate(12deg);
+  background: linear-gradient(135deg, #5cc8ff, #1f7fd6);
+  border: 2px dashed rgba(255, 255, 255, 0.85);
+  transform: rotate(-45deg);
 }
 .ew-ticker {
   max-width: 86%;
@@ -431,10 +448,10 @@
   font-size: calc(var(--ew-u) * 0.3);
   font-weight: 700;
   text-align: center;
-  color: #2e3340;
+  color: #14361f;
 }
 
-/* ——— pawns ——— */
+/* ——— pawns: polished metal tokens on a coloured base ——— */
 .ew-pawn {
   position: absolute;
   z-index: 5;
@@ -444,9 +461,11 @@
   border-radius: 999px;
   display: grid;
   place-items: center;
-  color: #fff;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75), transparent 38%), var(--pawn);
-  box-shadow: 0 0 0 2px #fff, 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 14px rgba(0, 0, 0, 0.45);
+  color: #3b414c;
+  background:
+    radial-gradient(circle at 32% 26%, #ffffff 0, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(145deg, #f4f6f9, #b7bec9 48%, #7d8593 100%);
+  box-shadow: 0 0 0 calc(var(--ew-u) * 0.09) var(--pawn), 0 0 0 calc(var(--ew-u) * 0.13) #fff, 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 14px rgba(0, 0, 0, 0.45);
   transition: left 0.24s cubic-bezier(0.3, 0.7, 0.4, 1), top 0.24s cubic-bezier(0.3, 0.7, 0.4, 1);
   pointer-events: none;
 }
@@ -470,7 +489,7 @@
   }
 }
 .ew-pawn-active {
-  box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--ew-gold), 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 calc(var(--ew-u) * 0.09) var(--pawn), 0 0 0 calc(var(--ew-u) * 0.13) #fff, 0 0 0 calc(var(--ew-u) * 0.22) var(--ew-gold), 0 8px 18px rgba(0, 0, 0, 0.5);
 }
 
 /* ——— dice ——— */
