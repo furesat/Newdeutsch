@@ -130,9 +130,16 @@ export function createEstateService(deps: ServiceDeps) {
     const roomId = String(body.roomId ?? '');
     const invite = String(body.invite ?? '');
     if (!ID_RE.test(roomId) || !TOKEN_RE.test(invite)) return err(400, 'Davet bağlantısı geçersiz.');
+    // The browser may bring its own seat key: a retried join (lost response) then finds its seat again.
+    const clientToken = typeof body.token === 'string' && TOKEN_RE.test(body.token) ? body.token : null;
     for (let attempt = 0; attempt < 3; attempt++) {
       const rec = await deps.store.load(roomId);
       if (!rec) return err(404, 'Oda bulunamadı.');
+      if (clientToken) {
+        const hash = await sha256(clientToken);
+        const seated = rec.seats.find((x) => x.tokenHash === hash);
+        if (seated) return { status: 200, body: { ...view(rec, seated.seat), token: clientToken } };
+      }
       if (rec.inviteHash !== (await sha256(invite))) return err(403, 'Bu davet kullanılmış ya da geçersiz. Ev sahibinden yeni bağlantı iste.');
       let next: { state: GameState; seat: number };
       try {
@@ -140,7 +147,7 @@ export function createEstateService(deps: ServiceDeps) {
       } catch (e) {
         return err(400, errorMessage(e));
       }
-      const token = randomToken();
+      const token = clientToken ?? randomToken();
       const res = await deps.store.join(roomId, {
         expectedVersion: rec.version,
         inviteHash: rec.inviteHash!,

@@ -35,13 +35,23 @@ export class ApiError extends Error {
 }
 
 const ENDPOINT = '/api/estate';
+const DEADLINE_MS = 12_000;
 
 async function post<T>(body: Record<string, unknown>, tries = 3): Promise<T> {
   let lastErr: unknown;
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      const data = (await r.json().catch(() => ({}))) as Record<string, unknown>;
+      // A stalled request (network switch) is aborted and retried instead of blocking polling forever.
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), DEADLINE_MS);
+      let r: Response;
+      let data: Record<string, unknown>;
+      try {
+        r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal });
+        data = (await r.json().catch(() => ({}))) as Record<string, unknown>;
+      } finally {
+        clearTimeout(timer);
+      }
       if (!r.ok) {
         const snap = typeof data.version === 'number' && data.view ? (data as unknown as RoomSnapshot) : undefined;
         throw new ApiError(r.status, String(data.error ?? 'Sunucu hatası.'), snap);
@@ -59,8 +69,9 @@ async function post<T>(body: Record<string, unknown>, tries = 3): Promise<T> {
 
 export const api = {
   create: (name: string, pawn: string) => post<RoomSnapshot & { token: string; invite: string }>({ action: 'create', name, pawn }, 1),
-  join: (roomId: string, invite: string, name: string, pawn: string) =>
-    post<RoomSnapshot & { token: string }>({ action: 'join', roomId, invite, name, pawn }, 1),
+  // The seat key is generated here and kept until the join is confirmed, so a lost response can be retried.
+  join: (roomId: string, invite: string, name: string, pawn: string, token: string) =>
+    post<RoomSnapshot & { token: string }>({ action: 'join', roomId, invite, name, pawn, token }),
   peek: (roomId: string, invite: string) => post<{ host: string; taken: string[] }>({ action: 'peek', roomId, invite }, 2),
   state: (roomId: string, token: string) => post<RoomSnapshot>({ action: 'state', roomId, token }),
   command: (roomId: string, token: string, baseVersion: number, action: Action, commandId: string) =>
@@ -92,22 +103,36 @@ export interface SeatSession {
 
 const KEY = 'estate-wars:sessions:v1';
 
+// Tab-local copy: with blocked or full storage the seat still works in this tab.
+let memory: SeatSession[] | null = null;
+
 function readAll(): SeatSession[] {
   try {
     const raw = localStorage.getItem(KEY);
     const list = raw ? (JSON.parse(raw) as SeatSession[]) : [];
-    return Array.isArray(list) ? list.filter((x) => x && typeof x.roomId === 'string' && typeof x.token === 'string') : [];
+    const valid = Array.isArray(list) ? list.filter((x) => x && typeof x.roomId === 'string' && typeof x.token === 'string') : [];
+    return memory ?? valid;
   } catch {
-    return [];
+    return memory ?? [];
   }
 }
 
 function writeAll(list: SeatSession[]): void {
+  const next = list.slice(0, 12);
   try {
-    localStorage.setItem(KEY, JSON.stringify(list.slice(0, 12)));
+    localStorage.setItem(KEY, JSON.stringify(next));
+    memory = null;
   } catch {
-    // Private mode: the seat lives only in this tab.
+    memory = next;
   }
+}
+
+export function newSeatToken(): string {
+  const b = new Uint8Array(32);
+  crypto.getRandomValues(b);
+  let s = '';
+  for (const x of b) s += String.fromCharCode(x);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
 export const sessions = {

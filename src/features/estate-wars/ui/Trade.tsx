@@ -1,5 +1,5 @@
 // Estate Wars — trade composer, incoming offer and counter offer.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Check, Ticket, X } from 'lucide-react';
 import { GROUP_COLORS, canDo, card, describeSide, groupBuildings, ownedBy, tile, type TradeSide } from '../engine';
 import { money } from './format';
@@ -118,6 +118,14 @@ export function TradeSheet({ g, onClose }: { g: GameCtx; onClose: () => void }) 
   const [get, setGet] = useState<TradeSide>(empty);
   const action = useMemo(() => ({ type: 'PROPOSE_TRADE' as const, to: other, give, get, counterOf: composing?.counterOf }), [other, give, get, composing]);
   const can = canDo(g.eng, g.me, action);
+  // Offer accepted / rejected / withdrawn meanwhile → back to an empty composer instead of a blank sheet.
+  useEffect(() => {
+    if (!t && !composing) {
+      setGive(empty());
+      setGet(empty());
+      setComposing({});
+    }
+  }, [t, composing]);
 
   const startCounter = () => {
     if (!t) return;

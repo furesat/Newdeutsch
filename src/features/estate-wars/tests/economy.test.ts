@@ -52,6 +52,16 @@ describe('auction', () => {
     expect(prop(s, 3).owner).toBeNull();
   });
 
+  it('a standing bid reserves cash: lifting a mortgage cannot overdraw it', () => {
+    let s = act(act(started(), 0, { type: 'ROLL' }, [1, 2]), 0, { type: 'DECLINE' });
+    s.players[1].cash = 150;
+    own(s, 1, [1]);
+    prop(s, 1).mortgaged = true;
+    s.mortgageChoices = [{ seat: 1, tile: 1 }];
+    s = act(s, 1, { type: 'BID', amount: 130 });
+    expect(() => act(s, 1, { type: 'MORTGAGE_CHOICE', tile: 1, lift: true })).toThrow(/ayırman/);
+  });
+
   it('cannot bid above cash, cannot pass while highest, the declining player may bid', () => {
     let s = auction();
     expect(() => act(s, 1, { type: 'BID', amount: 2000 })).toThrow(/nakdini/);
@@ -171,6 +181,18 @@ describe('buildings', () => {
     expect(cash(s, 1)).toBe(1440);
     expect(s.bank.houses).toBe(0);
     expect(s.phase).toEqual({ kind: 'awaitRoll' });
+  });
+
+  it('a hotel auction never awards a house after the target lost one', () => {
+    let s = own(own(started(), 0, [1, 3], 4), 1, [6, 8, 9], 4);
+    s.bank.hotels = 1;
+    s = act(s, 0, { type: 'BUILD', tile: 1 });
+    expect(s.phase.kind).toBe('auction');
+    s = act(s, 0, { type: 'BID', amount: 60 });
+    s = act(s, 0, { type: 'SELL_BUILDING', tile: 1 });
+    s = act(s, 1, { type: 'PASS_AUCTION' });
+    expect(prop(s, 1).houses).toBe(3);
+    expect(s.bank.hotels).toBe(1);
   });
 
   it('a mortgaged lot in the group blocks building', () => {

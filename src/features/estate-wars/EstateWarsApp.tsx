@@ -6,9 +6,11 @@ import { sessions, type SeatSession } from './realtime/api';
 import { useRoom } from './realtime/useRoom';
 import { Game } from './ui/Game';
 import { HomeScreen, JoinScreen, LobbyScreen, Logo } from './ui/Screens';
+import { MOTION_PREF, MotionContext, readMotion } from './ui/motion';
 import './ui/estate.css';
 
 const FONTS_ID = 'estate-wars-fonts';
+
 
 function useFonts() {
   useEffect(() => {
@@ -85,16 +87,27 @@ export default function EstateWarsApp() {
     };
   }, []);
 
-  let motion: 'reduce' | 'full' = 'full';
-  try {
-    motion = localStorage.getItem('estate-wars:motion') === 'reduce' ? 'reduce' : 'full';
-  } catch {
-    // ignore
-  }
+  const [reduced, setReducedState] = useState(readMotion);
+  const motion = useMemo(
+    () => ({
+      reduced,
+      setReduced: (v: boolean) => {
+        setReducedState(v);
+        try {
+          localStorage.setItem(MOTION_PREF, v ? 'reduce' : 'full');
+        } catch {
+          // ignore
+        }
+      },
+    }),
+    [reduced],
+  );
 
   return (
-    <main className="ew" data-motion={motion}>
-      {route ? <Room key={route.roomId} roomId={route.roomId} invite={route.invite} go={go} /> : <HomeScreen go={go} />}
-    </main>
+    <MotionContext.Provider value={motion}>
+      <main className="ew" data-motion={reduced ? 'reduce' : 'full'}>
+        {route ? <Room key={route.roomId} roomId={route.roomId} invite={route.invite} go={go} /> : <HomeScreen go={go} />}
+      </main>
+    </MotionContext.Provider>
   );
 }

@@ -12,10 +12,10 @@ import { PawnIcon } from './icons';
 import { PortfolioSheet, PropertySheet, type GameCtx } from './Manage';
 import { Sheet } from './Sheet';
 import { TradeSheet } from './Trade';
+import { useReducedMotion } from './motion';
 
 const REACTIONS = ['😂', '😡', '😎', '💸', '❤️', '👀'];
 const PHRASES = ['Kiramı öde bakalım!', 'Bu arsayı istiyorum.', 'Ticaret yapalım.', 'Bittin sen!', 'Şanslıymışsın.', 'Sıra sende!'];
-const MOTION_PREF = 'estate-wars:motion';
 
 type SheetKind = null | 'portfolio' | 'trade' | 'log' | 'settings' | 'react' | { tile: number };
 
@@ -37,21 +37,13 @@ function useBoardSize(ref: React.RefObject<HTMLDivElement>, zoom: number) {
   return size;
 }
 
-function readMotion(): boolean {
-  try {
-    return localStorage.getItem(MOTION_PREF) === 'reduce';
-  } catch {
-    return false;
-  }
-}
-
 export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => void; onResign: () => void }) {
   const snap = room.snap!;
   const view = snap.view;
   const me = snap.seat;
   const eng = useMemo(() => fromPublicView(view), [view]);
   const g: GameCtx = { view, eng, me, busy: room.busy, send: room.send };
-  const [reduced, setReduced] = useState(readMotion);
+  const { reduced, setReduced } = useReducedMotion();
   const { anim, dismissCard } = useAnimations(view, room.fresh, reduced);
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [zoom, setZoom] = useState(1);
@@ -205,15 +197,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
               type="button"
               className="ew-ghost justify-between"
               aria-pressed={reduced}
-              onClick={() => {
-                const next = !reduced;
-                setReduced(next);
-                try {
-                  localStorage.setItem(MOTION_PREF, next ? 'reduce' : 'full');
-                } catch {
-                  // ignore
-                }
-              }}
+              onClick={() => setReduced(!reduced)}
             >
               <span>Hareketleri azalt</span>
               <span>{reduced ? 'Açık' : 'Kapalı'}</span>

@@ -61,6 +61,18 @@ describe('rooms', () => {
     expect(t.broadcast).toHaveBeenCalled();
   });
 
+  it('a join retried with the same seat key (lost response) gets the same seat back', async () => {
+    const t = setup();
+    const a = await t.call('create', { name: 'Furkan', pawn: 'rocket' });
+    const token = randomToken();
+    const first = await t.call('join', { roomId: a.body.roomId, invite: a.body.invite, name: 'Gülben', pawn: 'tulip', token });
+    const again = await t.call('join', { roomId: a.body.roomId, invite: a.body.invite, name: 'Gülben', pawn: 'tulip', token });
+    expect(first.status).toBe(200);
+    expect(again.status).toBe(200);
+    expect(again.body.seat).toBe(1);
+    expect((await t.store.load(a.body.roomId as string))!.seats).toHaveLength(2);
+  });
+
   it('the stored state never contains tokens and the view hides deck order', async () => {
     const t = await table();
     const rec = await t.store.load(t.roomId);

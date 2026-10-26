@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, Crown, Link2, Play, Share2, Users } from 'lucide-react';
 import { PAWNS } from '../engine';
-import { ApiError, api, inviteUrl, sessions, type SeatSession } from '../realtime/api';
+import { ApiError, api, inviteUrl, newSeatToken, sessions, type SeatSession } from '../realtime/api';
 import type { RoomApi } from '../realtime/useRoom';
 import { unlockAudio } from '../audio/sound';
 import { PAWN_NAMES, PawnIcon } from './icons';
@@ -171,6 +171,32 @@ export function JoinScreen({ roomId, invite, onJoined, go }: { roomId: string; i
   const [peek, setPeek] = useState<{ host: string; taken: string[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Same seat key for every attempt in this tab (a lost join response can be retried safely).
+  const [seatToken] = useState(() => {
+    const k = `estate-wars:join:${roomId}`;
+    try {
+      const v = sessionStorage.getItem(k);
+      if (v) return v;
+      const t = newSeatToken();
+      sessionStorage.setItem(k, t);
+      return t;
+    } catch {
+      return newSeatToken();
+    }
+  });
+
+  useEffect(() => {
+    // A previous attempt in this tab may already hold the seat (its response got lost): adopt it.
+    api
+      .state(roomId, seatToken)
+      .then((r) => {
+        const s: SeatSession = { roomId, token: seatToken, seat: r.seat, name: r.view.players[r.seat]?.name ?? '', savedAt: Date.now(), status: r.view.status, opponent: r.view.players[0]?.name };
+        sessions.save(s);
+        onJoined(s);
+      })
+      .catch(() => undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [roomId, seatToken]);
 
   useEffect(() => {
     api
@@ -187,7 +213,7 @@ export function JoinScreen({ roomId, invite, onJoined, go }: { roomId: string; i
     setBusy(true);
     setError(null);
     try {
-      const r = await api.join(roomId, invite, name.trim(), pawn);
+      const r = await api.join(roomId, invite, name.trim(), pawn, seatToken);
       rememberName(name.trim());
       const s: SeatSession = { roomId, token: r.token, seat: r.seat, name: name.trim(), savedAt: Date.now(), status: r.view.status, opponent: r.view.players[0]?.name };
       sessions.save(s);

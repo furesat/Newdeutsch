@@ -786,6 +786,8 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
         // The 10 % was paid when the property changed hands; lifting now costs the principal only.
         const cost = mortgageValue(i);
         if (me.cash < cost) fail('cash', 'İpoteği kaldırmak için yeterli paran yok.');
+        // A standing auction bid is committed money.
+        if (ph.kind === 'auction' && ph.highBidder === seat && me.cash - cost < ph.high) fail('cash', 'Açık artırmadaki teklifin için bu parayı ayırman gerekiyor.');
         me.cash -= cost;
         propOf(s, i).mortgaged = false;
         log(c, { kind: 'mortgage', text: `${me.name} devraldığı ${tile(i).name} ipoteğini ${fmt(cost)} ödeyerek kaldırdı.`, seat, tile: i, amount: cost });
@@ -883,6 +885,8 @@ function settleAuction(c: Ctx): void {
   if (!done) return;
   if (ph.highBidder === null) {
     log(c, { kind: 'auction', text: 'Teklif gelmedi; banka elinde tutuyor.' });
+  } else if (s.players[ph.highBidder].cash < ph.high) {
+    log(c, { kind: 'auction', text: `${s.players[ph.highBidder].name} teklifini karşılayamıyor; açık artırma iptal.` });
   } else if (ph.lot.type === 'property') {
     const w = s.players[ph.highBidder];
     w.cash -= ph.high;
@@ -892,7 +896,7 @@ function settleAuction(c: Ctx): void {
   } else {
     const target = ph.targets[String(ph.highBidder)];
     const stockOk = ph.lot.building === 'house' ? s.bank.houses > 0 : s.bank.hotels > 0;
-    if (target !== undefined && stockOk && checkBuild(s, ph.highBidder, target, { ignoreCash: true }).ok) placeBuilding(c, ph.highBidder, target, ph.high);
+    if (target !== undefined && stockOk && buildingCandidates(s, ph.highBidder, ph.lot.building).includes(target)) placeBuilding(c, ph.highBidder, target, ph.high);
     else log(c, { kind: 'auction', text: 'Bina artık kurulamıyor; açık artırma iptal.' });
   }
   proceed(c, ph.then);
