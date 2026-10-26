@@ -224,9 +224,9 @@ export const m02: Module = {
           situation: 'Yaş & meslek',
           register: 'informell',
           lines: [
-            { speaker: 'Wendelin', de: 'Wie alt bist du, Gülben?', tr: 'Kaç yaşındasın, Gülben?' },
+            { speaker: 'Clara', de: 'Wie alt bist du, Gülben?', tr: 'Kaç yaşındasın, Gülben?' },
             { speaker: 'Gülben', de: 'Ich bin vierundzwanzig.', tr: '24 yaşındayım.' },
-            { speaker: 'Wendelin', de: 'Und was machst du beruflich?', tr: 'Ne iş yapıyorsun?' },
+            { speaker: 'Clara', de: 'Und was machst du beruflich?', tr: 'Ne iş yapıyorsun?' },
             { speaker: 'Gülben', de: 'Ich arbeite in der IT und ich bin Content Creatorin.', tr: 'BT’de çalışıyorum ve içerik üreticisiyim.' },
           ],
         },

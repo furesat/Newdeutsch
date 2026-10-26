@@ -114,6 +114,12 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-26 — Gülben dialogue cast
+
+- User preference: Gülben scenes use female dialogue partners, with foreign female names for named peers. Keep names, self-introductions, pronouns, relationship context and TTS gender consistent.
+- Updated 27 of 39 Gülben dialogue blocks across A1/A2/B1; all 39 are covered by `src/test/dialogue-cast.test.ts`.
+- No routes or metadata changed; sitemap and robots inspected.
+
 ## 2026-10-26 — Grammar Bank phase 4: four more topics (82 total)
 
 chg:

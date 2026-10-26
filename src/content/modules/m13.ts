@@ -211,9 +211,9 @@ export const m13: Module = {
           situation: 'Hafta sonu',
           register: 'informell',
           lines: [
-            { speaker: 'Maxl', de: 'Wo warst du am Wochenende?', tr: 'Hafta sonu neredeydin?' },
+            { speaker: 'Mara', de: 'Wo warst du am Wochenende?', tr: 'Hafta sonu neredeydin?' },
             { speaker: 'Gülben', de: 'Ich bin nach Salzburg gefahren.', tr: 'Salzburg’a gittim.' },
-            { speaker: 'Maxl', de: 'Wie bist du gefahren?', tr: 'Nasıl gittin?' },
+            { speaker: 'Mara', de: 'Wie bist du gefahren?', tr: 'Nasıl gittin?' },
             { speaker: 'Gülben', de: 'Mit dem Zug. Ich bin am Sonntag zurückgekommen.', tr: 'Trenle. Pazar günü döndüm.' },
           ],
         },

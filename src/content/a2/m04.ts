@@ -377,9 +377,9 @@ export const a2m04: Module = {
           register: 'formell',
           lines: [
             { speaker: 'Gülben', de: 'Guten Tag, ich möchte etwas reklamieren. Der Wasserkocher funktioniert nicht.', tr: 'İyi günler, bir ürün için şikâyette bulunmak istiyorum. Su ısıtıcısı çalışmıyor.' },
-            { speaker: 'Verkäufer', de: 'Das tut mir leid. Wann haben Sie ihn gekauft?', tr: 'Üzgünüm. Ne zaman aldınız?' },
+            { speaker: 'Verkäuferin', de: 'Das tut mir leid. Wann haben Sie ihn gekauft?', tr: 'Üzgünüm. Ne zaman aldınız?' },
             { speaker: 'Gülben', de: 'Letzte Woche. Hier ist der Kassenbon.', tr: 'Geçen hafta. İşte kasa fişi.' },
-            { speaker: 'Verkäufer', de: 'Danke. Möchten Sie ein neues Gerät oder Ihr Geld zurück?', tr: 'Teşekkürler. Yeni bir cihaz mı istersiniz, paranızı mı?' },
+            { speaker: 'Verkäuferin', de: 'Danke. Möchten Sie ein neues Gerät oder Ihr Geld zurück?', tr: 'Teşekkürler. Yeni bir cihaz mı istersiniz, paranızı mı?' },
             { speaker: 'Gülben', de: 'Ich tausche ihn lieber um. Haben Sie das gleiche Modell noch?', tr: 'Değiştirmeyi tercih ederim. Aynı modelden hâlâ var mı?' },
           ],
         },

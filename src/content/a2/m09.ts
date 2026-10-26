@@ -65,11 +65,11 @@ export const a2m09: Module = {
           situation: 'Hafta sonu planı',
           register: 'informell',
           lines: [
-            { speaker: 'Jonas', de: 'Gehen wir am Samstag ins Kino oder ins Theater?', tr: 'Cumartesi sinemaya mı gidelim, tiyatroya mı?' },
+            { speaker: 'Lena', de: 'Gehen wir am Samstag ins Kino oder ins Theater?', tr: 'Cumartesi sinemaya mı gidelim, tiyatroya mı?' },
             { speaker: 'Gülben', de: 'Ins Kino, das ist billiger als das Theater. Und die Filme sind oft spannender.', tr: 'Sinemaya, tiyatrodan daha ucuz. Hem filmler çoğu zaman daha sürükleyici.' },
-            { speaker: 'Jonas', de: 'Stimmt. Aber ein Konzert finde ich noch besser.', tr: 'Doğru. Ama ben konseri daha da iyi buluyorum.' },
+            { speaker: 'Lena', de: 'Stimmt. Aber ein Konzert finde ich noch besser.', tr: 'Doğru. Ama ben konseri daha da iyi buluyorum.' },
             { speaker: 'Gülben', de: 'Ich auch, aber Konzerte sind so teuer wie ein Wochenende in Wien!', tr: 'Ben de, ama konserler Viyana’da bir hafta sonu kadar pahalı!' },
-            { speaker: 'Jonas', de: 'Dann machen wir am Sonntag einen Spaziergang. Das ist am billigsten.', tr: 'O zaman pazar günü yürüyüş yapalım. En ucuzu o.' },
+            { speaker: 'Lena', de: 'Dann machen wir am Sonntag einen Spaziergang. Das ist am billigsten.', tr: 'O zaman pazar günü yürüyüş yapalım. En ucuzu o.' },
           ],
         },
         {

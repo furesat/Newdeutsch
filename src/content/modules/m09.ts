@@ -75,11 +75,11 @@ export const m09: Module = {
           situation: 'Hobiler',
           register: 'informell',
           lines: [
-            { speaker: 'Poldi', de: 'Was machst du gern in der Freizeit?', tr: 'Boş zamanında ne yapmayı seversin?' },
+            { speaker: 'Nora', de: 'Was machst du gern in der Freizeit?', tr: 'Boş zamanında ne yapmayı seversin?' },
             { speaker: 'Gülben', de: 'Ich mache gern Videos und ich reise sehr gern. Und du?', tr: 'Video çekmeyi ve seyahat etmeyi çok severim. Ya sen?' },
-            { speaker: 'Poldi', de: 'Ich lese gern und ich koche gern.', tr: 'Okumayı ve yemek yapmayı severim.' },
+            { speaker: 'Nora', de: 'Ich lese gern und ich koche gern.', tr: 'Okumayı ve yemek yapmayı severim.' },
             { speaker: 'Gülben', de: 'Machst du auch Sport?', tr: 'Spor da yapar mısın?' },
-            { speaker: 'Poldi', de: 'Nicht so gern.', tr: 'Pek sevmem.' },
+            { speaker: 'Nora', de: 'Nicht so gern.', tr: 'Pek sevmem.' },
           ],
         },
         {

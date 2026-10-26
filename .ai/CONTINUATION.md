@@ -1,17 +1,19 @@
 st: stable
 phase: done
-last: "Grammar Bank phase 4: prepositions by case, Ablaut patterns, modal particles, Mittelfeld/TeKaMoLo (82 topics)"
+last: "Gülben dialogue cast: female partners in all 39 scenes, 27 blocks corrected, consistent pronouns and relationship context"
 chg:
-- f: src/content/grammarBank/{added,extrasAdded}.ts
-  a: add
-  n: "4 rows + extras + 3 tables"
-- f: src/test/grammar-bank.test.tsx, docs/GRAMMAR_BANK.md, AGENTS.md
-  a: docs
-  n: "search tests; phase list + level counts"
+- f: src/content/{modules,a2,b1}/*.ts
+  a: fix
+  n: "Foreign female partners; husband/couple context changed to friends/flatmates"
+- f: src/content/speakerGenders.ts, src/test/dialogue-cast.test.ts, AGENTS.md
+  a: fix
+  n: "Female TTS for Clara/Laura/Mitarbeiterin; full-bank cast regression"
 vfy:
-- c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
+- c: "npm test -- src/test/dialogue-cast.test.ts src/test/speaker-gender.test.ts"
   r: pass
-route: "No route change; /grammar remains in the existing sitemap; robots/metadata unchanged in this follow-up"
+- c: "npm test (163 files / 1202 tests), npm run lint, npm run validate:vocabulary, npm run build, git diff --check"
+  r: pass
+route: "No route or metadata change; existing sitemap/robots inspected"
 pr: "Greptile reviews every PR (owner added it 2026-10-25) — read its threads before merging and fix valid findings; one PR at a time on main; owner 2026-10-25: no Codex review and no PR watching/check-ins (token cost) — run lint/test/vocab/build locally, merge when CI is green"
 next:
 - "On devam: ask the owner what next — English A2 course (docs/EN_COURSE.md), teacher-review items (docs/TEACHER_REVIEW.md), or more Grammar Bank topics (docs/GRAMMAR_BANK.md item 5)"

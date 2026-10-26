@@ -219,10 +219,10 @@ export const b1m03: Module = {
           register: 'informell',
           lines: [
             { speaker: 'Theres', de: 'Leute, wir müssen über die Küche reden. Das Geschirr, um das sich niemand kümmert, steht schon seit Tagen da.', tr: 'Arkadaşlar, mutfak hakkında konuşmalıyız. Kimsenin ilgilenmediği bulaşıklar günlerdir orada duruyor.' },
-            { speaker: 'Lorenz', de: 'Sorry, das war ich. Ich hatte diese Woche Spätdienst.', tr: 'Kusura bakmayın, bendim. Bu hafta geç vardiyadaydım.' },
+            { speaker: 'Julia', de: 'Sorry, das war ich. Ich hatte diese Woche Spätdienst.', tr: 'Kusura bakmayın, bendim. Bu hafta geç vardiyadaydım.' },
             { speaker: 'Theres', de: 'Kein Streit, aber wir brauchen Regeln. Wie wäre ein Putzplan, an den sich alle halten?', tr: 'Kavga değil ama kurallara ihtiyacımız var. Herkesin uyduğu bir temizlik planına ne dersiniz?' },
             { speaker: 'Gülben', de: 'Gute Idee. Wir könnten abwechselnd putzen – jede Woche ist jemand anderer dran.', tr: 'İyi fikir. Sırayla temizleyebiliriz — her hafta başka biri sırada olur.' },
-            { speaker: 'Lorenz', de: 'Einverstanden. Und wer Spätdienst hat, tauscht einfach. Ist das ein Kompromiss, mit dem ihr leben könnt?', tr: 'Kabul. Geç vardiyası olan da değiş tokuş yapar. Bu, sizin için kabul edilebilir bir uzlaşma mı?' },
+            { speaker: 'Julia', de: 'Einverstanden. Und wer Spätdienst hat, tauscht einfach. Ist das ein Kompromiss, mit dem ihr leben könnt?', tr: 'Kabul. Geç vardiyası olan da değiş tokuş yapar. Bu, sizin için kabul edilebilir bir uzlaşma mı?' },
             { speaker: 'Theres', de: 'Ja. Dann vereinbaren wir das so und hängen den Plan an den Kühlschrank.', tr: 'Evet. O zaman böyle kararlaştıralım ve planı buzdolabına asalım.' },
           ],
         },

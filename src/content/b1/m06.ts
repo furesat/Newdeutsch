@@ -372,12 +372,12 @@ export const b1m06: Module = {
           situation: 'Kursta tartışma: Okulda telefon yasağı',
           register: 'informell',
           lines: [
-            { speaker: 'Hartmut', de: 'Unser Thema heute: Sollen Handys in Schulen verboten werden? Worüber sollen wir zuerst sprechen?', tr: 'Bugünkü konumuz: Okullarda telefonlar yasaklanmalı mı? Önce ne hakkında konuşalım?' },
+            { speaker: 'Sabine', de: 'Unser Thema heute: Sollen Handys in Schulen verboten werden? Worüber sollen wir zuerst sprechen?', tr: 'Bugünkü konumuz: Okullarda telefonlar yasaklanmalı mı? Önce ne hakkında konuşalım?' },
             { speaker: 'Gülben', de: 'Über die Konzentration. Ich bin für ein Verbot, weil Kinder sich ohne Handy besser auf den Unterricht konzentrieren können.', tr: 'Konsantrasyon hakkında. Yasaktan yanayım, çünkü çocuklar telefonsuz derse daha iyi konsantre olabiliyor.' },
-            { speaker: 'Mert', de: 'Da muss ich dir widersprechen. Viele Eltern wollen erreichbar sein – darauf sollte man Rücksicht nehmen.', tr: 'Burada sana itiraz etmeliyim. Birçok veli ulaşılabilir olmak istiyor — buna saygı gösterilmeli.' },
+            { speaker: 'Emma', de: 'Da muss ich dir widersprechen. Viele Eltern wollen erreichbar sein – darauf sollte man Rücksicht nehmen.', tr: 'Burada sana itiraz etmeliyim. Birçok veli ulaşılabilir olmak istiyor — buna saygı gösterilmeli.' },
             { speaker: 'Gülben', de: 'Das Argument verstehe ich. Aber im Notfall kann man ja das Sekretariat anrufen.', tr: 'Bu argümanı anlıyorum. Ama acil durumda zaten sekreterliği arayabilirsin.' },
-            { speaker: 'Hartmut', de: 'Gut. Und mit wem habt ihr vorher darüber gesprochen? Hat euch jemand überzeugt?', tr: 'Güzel. Peki daha önce bunu kiminle konuştunuz? Biri sizi ikna etti mi?' },
-            { speaker: 'Mert', de: 'Mit meiner Nichte. Sie sagt, ohne Handy reden in der Pause alle wieder miteinander. Da stimme ich ihr zu.', tr: 'Yeğenimle. Telefonsuz teneffüste herkesin yeniden birbiriyle konuştuğunu söylüyor. Burada ona katılıyorum.' },
+            { speaker: 'Sabine', de: 'Gut. Und mit wem habt ihr vorher darüber gesprochen? Hat euch jemand überzeugt?', tr: 'Güzel. Peki daha önce bunu kiminle konuştunuz? Biri sizi ikna etti mi?' },
+            { speaker: 'Emma', de: 'Mit meiner Nichte. Sie sagt, ohne Handy reden in der Pause alle wieder miteinander. Da stimme ich ihr zu.', tr: 'Yeğenimle. Telefonsuz teneffüste herkesin yeniden birbiriyle konuştuğunu söylüyor. Burada ona katılıyorum.' },
           ],
         },
         {

@@ -66,11 +66,11 @@ export const b1m02: Module = {
           situation: 'İki arkadaş iş ilanlarına bakıyor',
           register: 'informell',
           lines: [
-            { speaker: 'Mert', de: 'Schau mal, das Hotel am See sucht Mitarbeiter für die Rezeption.', tr: 'Bak, göl kenarındaki otel resepsiyon için eleman arıyor.' },
+            { speaker: 'Emma', de: 'Schau mal, das Hotel am See sucht Mitarbeiter für die Rezeption.', tr: 'Bak, göl kenarındaki otel resepsiyon için eleman arıyor.' },
             { speaker: 'Gülben', de: 'Klingt gut! Was sind die Voraussetzungen?', tr: 'Kulağa iyi geliyor! Şartlar neler?' },
-            { speaker: 'Mert', de: 'Gute Deutschkenntnisse, Englisch und man muss flexibel sein – auch am Wochenende.', tr: 'İyi Almanca bilgisi, İngilizce ve esnek olmak gerekiyor — hafta sonları da.' },
+            { speaker: 'Emma', de: 'Gute Deutschkenntnisse, Englisch und man muss flexibel sein – auch am Wochenende.', tr: 'İyi Almanca bilgisi, İngilizce ve esnek olmak gerekiyor — hafta sonları da.' },
             { speaker: 'Gülben', de: 'Ich habe sowieso vor, im Sommer mehr zu arbeiten. Ist es Vollzeit?', tr: 'Zaten yazın daha çok çalışmayı planlıyorum. Tam zamanlı mı?' },
-            { speaker: 'Mert', de: 'Vollzeit oder Teilzeit, steht hier. Versuch doch, gleich morgen anzurufen!', tr: 'Tam ya da yarı zamanlı, burada yazıyor. Hemen yarın aramayı dene!' },
+            { speaker: 'Emma', de: 'Vollzeit oder Teilzeit, steht hier. Versuch doch, gleich morgen anzurufen!', tr: 'Tam ya da yarı zamanlı, burada yazıyor. Hemen yarın aramayı dene!' },
           ],
         },
         {

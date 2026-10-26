@@ -62,11 +62,11 @@ export const a2m03: Module = {
           situation: 'Yeni dairede eşyaları yerleştirirken',
           register: 'informell',
           lines: [
-            { speaker: 'Mert', de: 'Wohin stellen wir das Sofa?', tr: 'Kanepeyi nereye koyalım?' },
+            { speaker: 'Emma', de: 'Wohin stellen wir das Sofa?', tr: 'Kanepeyi nereye koyalım?' },
             { speaker: 'Gülben', de: 'An die Wand, neben das Fenster. Dann ist es hell.', tr: 'Duvara, pencerenin yanına. O zaman aydınlık olur.' },
-            { speaker: 'Mert', de: 'Gut. Und das große Bild?', tr: 'İyi. Ya büyük tablo?' },
+            { speaker: 'Emma', de: 'Gut. Und das große Bild?', tr: 'İyi. Ya büyük tablo?' },
             { speaker: 'Gülben', de: 'Das hängen wir über das Sofa.', tr: 'Onu kanepenin üstüne asalım.' },
-            { speaker: 'Mert', de: 'Wo sind eigentlich die Schrauben? – Ah, sie liegen unter dem Karton.', tr: 'Bu arada vidalar nerede? – Ha, kolinin altındalar.' },
+            { speaker: 'Emma', de: 'Wo sind eigentlich die Schrauben? – Ah, sie liegen unter dem Karton.', tr: 'Bu arada vidalar nerede? – Ha, kolinin altındalar.' },
           ],
         },
         {
@@ -218,11 +218,11 @@ export const a2m03: Module = {
           register: 'formell',
           lines: [
             { speaker: 'Gülben', de: 'Guten Tag, ich rufe wegen der Wohnung in der Bahnhofstraße an. Ist sie noch frei?', tr: 'İyi günler, Bahnhofstraße’deki daire için arıyorum. Hâlâ boş mu?' },
-            { speaker: 'Herr Pichler', de: 'Ja, sie ist ab sofort frei. Drei Zimmer, 68 Quadratmeter, im zweiten Stock.', tr: 'Evet, hemen boş. Üç oda, 68 metrekare, ikinci katta.' },
+            { speaker: 'Frau Pichler', de: 'Ja, sie ist ab sofort frei. Drei Zimmer, 68 Quadratmeter, im zweiten Stock.', tr: 'Evet, hemen boş. Üç oda, 68 metrekare, ikinci katta.' },
             { speaker: 'Gülben', de: 'Wie hoch ist die Miete?', tr: 'Kira ne kadar?' },
-            { speaker: 'Herr Pichler', de: '690 Euro kalt. Die Nebenkosten sind ungefähr 150 Euro, mit Heizung.', tr: 'Masraflar hariç 690 euro. Yan giderler ısınma dahil yaklaşık 150 euro.' },
+            { speaker: 'Frau Pichler', de: '690 Euro kalt. Die Nebenkosten sind ungefähr 150 Euro, mit Heizung.', tr: 'Masraflar hariç 690 euro. Yan giderler ısınma dahil yaklaşık 150 euro.' },
             { speaker: 'Gülben', de: 'Und der Strom?', tr: 'Ya elektrik?' },
-            { speaker: 'Herr Pichler', de: 'Den bezahlen Sie extra. Möchten Sie die Wohnung besichtigen?', tr: 'Onu ayrıca ödersiniz. Daireyi görmek ister misiniz?' },
+            { speaker: 'Frau Pichler', de: 'Den bezahlen Sie extra. Möchten Sie die Wohnung besichtigen?', tr: 'Onu ayrıca ödersiniz. Daireyi görmek ister misiniz?' },
           ],
         },
         {
