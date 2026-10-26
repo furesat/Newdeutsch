@@ -16,14 +16,14 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export const GROUP_COLORS: Record<GroupId, string> = {
-  brown: '#8B5A3C',
-  sky: '#7CC6F2',
-  pink: '#D9539B',
-  orange: '#F2913D',
-  red: '#E0393E',
-  yellow: '#F2CB3D',
-  green: '#2FA36B',
-  navy: '#2C4BA8',
+  brown: '#955436',
+  sky: '#A8DDF7',
+  pink: '#D93A96',
+  orange: '#F7941D',
+  red: '#ED1B24',
+  yellow: '#FEE612',
+  green: '#1FB25A',
+  navy: '#0072BB',
   rail: '#33363F',
   utility: '#8E99AB',
 };

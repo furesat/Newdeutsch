@@ -97,8 +97,8 @@ const BoardTile = memo(function BoardTile({ t, p, ownerColor, u, hl, onTile }: {
     .join(', ');
   const vertical = side === 'left' || side === 'right';
   // Names never break mid-word: shrink the font to the tile's free width instead.
-  const free = vertical ? 1.6 * u * (color ? 0.74 : 1) - (t.kind === 'street' ? 0 : u * 0.5) : u * 0.94;
-  const nameSize = Math.min(u * 0.27, free / (t.short.length * 0.56));
+  const free = vertical ? 1.6 * u * (color ? 0.74 : 1) - (t.kind === 'street' ? 0 : u * 0.66) : u * 0.94;
+  const nameSize = Math.min(u * 0.26, free / (t.short.length * 0.74));
   const pad = color ? (side === 'bottom' ? { paddingTop: '24%' } : side === 'top' ? { paddingBottom: '24%' } : side === 'left' ? { paddingRight: '24%' } : { paddingLeft: '24%' }) : {};
   return (
     <button
@@ -150,19 +150,20 @@ export function Board({ view, size, positions, hops, jumping, highlight, dice, r
           return <BoardTile key={t.index} t={t} p={p} ownerColor={owner} u={u} hl={highlight === t.index} onTile={onTile} />;
         })}
         <div className="ew-center">
-          <div className="flex items-center" style={{ gap: u * 0.45 }}>
-            <div className="ew-deck ew-deck-chance" aria-label={`Şans destesi, ${view.decks.chance} kart`}>ŞANS</div>
-            <div className="ew-logo" aria-hidden>
-              ESTATE
-              <span>WARS</span>
-            </div>
-            <div className="ew-deck ew-deck-community" aria-label={`Topluluk destesi, ${view.decks.community} kart`}>TOPLULUK</div>
+          <div className="ew-deck ew-deck-community absolute" style={{ left: u * 0.9, top: u * 1.1 }} aria-label={`Topluluk destesi, ${view.decks.community} kart`}>
+            TOPLULUK
+          </div>
+          <div className="ew-deck ew-deck-chance absolute" style={{ right: u * 0.9, bottom: u * 1.1 }} aria-label={`Şans destesi, ${view.decks.chance} kart`}>
+            ŞANS ?
+          </div>
+          <div className="ew-logo" aria-hidden>
+            ESTATE<span>WARS</span>
           </div>
           <Dice dice={dice} rolling={rolling} spin={spin} />
           <p className="ew-ticker" aria-live="polite">
             {ticker}
           </p>
-          <div className="flex items-center gap-2 text-[0.7em] font-bold" style={{ fontSize: u * 0.26, color: '#4b4f5b' }}>
+          <div className="flex items-center gap-2 text-[0.7em] font-bold" style={{ fontSize: u * 0.26, color: '#14361f' }}>
             <Car size={u * 0.3} aria-hidden /> Banka: {view.bank.houses} ev · {view.bank.hotels} otel
           </div>
         </div>
