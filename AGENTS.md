@@ -3627,3 +3627,8 @@ Never finish without checking and reporting:
 ## 2026-10-05: vocabulary image production 1–60
 
 Rows 51–60 generated with built-in image_gen and exact Leica prompt blocks. PNG 1024×1024 and blob hashes verified. Identity references remain outside public; named people centred. Images only, no runtime changes. SEO/sitemap/robots inspected, no route change. Build/lint/tests skipped: no code changed. Resume row 61; import new cards via existing scripts/import-vocab-images.mjs before runtime use.
+
+
+## Estate Wars mobile presentation (2026-10-26)
+
+The wooden frame adds 12 px to the board grid; preserve that budget when measuring. Perimeter tracks are 1.9:1. `ui/format.ts` accounts for grid border/gutters for pawn/camera centres. Tile names fit real bounded glyph areas; presentation-only soft hyphens must never change persisted theme names. `BoardZoom.tsx` owns the accessible 100–200% slider; manual zoom is local-only. `Buildings.tsx` renders existing 0–5 house values, without new economy rules. Run `scripts/estate-responsive.mjs` with Playwright for the 9-width/4-map DOM checks and the existing two-context e2e for gameplay. See `docs/estate-wars/MOBILE_FIT_3D.md`. Real iOS Safari is still unverified. Do not merge the feature PR without Furkan's explicit request.

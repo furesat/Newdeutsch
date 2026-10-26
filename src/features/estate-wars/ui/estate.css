@@ -253,12 +253,12 @@
   filter: brightness(0.94);
 }
 .ew-tile-name {
-  font-weight: 900;
-  text-transform: uppercase;
+  font-weight: 800;
+  text-transform: none;
   letter-spacing: 0.01em;
   white-space: normal;
-  word-break: keep-all;
-  overflow-wrap: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
   hyphens: manual;
   max-width: 100%;
   padding: 0 1px;
@@ -305,25 +305,6 @@
   left: 0;
   width: 24%;
   flex-direction: column;
-}
-.ew-house {
-  width: calc(var(--ew-u) * 0.17);
-  height: calc(var(--ew-u) * 0.17);
-  border-radius: 2px;
-  background: linear-gradient(160deg, #6ef29f, #1f9c55);
-  box-shadow: 0 1px 0 #0b4d27, 0 1px 2px rgba(0, 0, 0, 0.4);
-}
-.ew-hotel {
-  width: calc(var(--ew-u) * 0.46);
-  height: calc(var(--ew-u) * 0.2);
-  border-radius: 2px;
-  background: linear-gradient(160deg, #ff8277, #c9261c);
-  box-shadow: 0 1px 0 #5c0c07, 0 1px 3px rgba(0, 0, 0, 0.45);
-}
-.ew-band[data-side='left'] .ew-hotel,
-.ew-band[data-side='right'] .ew-hotel {
-  width: calc(var(--ew-u) * 0.2);
-  height: calc(var(--ew-u) * 0.46);
 }
 .ew-owner {
   position: absolute;
@@ -452,45 +433,27 @@
 }
 
 /* ——— pawns: polished metal tokens on a coloured base ——— */
-.ew-pawn {
-  position: absolute;
-  z-index: 5;
-  width: calc(var(--ew-u) * 0.78);
-  height: calc(var(--ew-u) * 0.78);
-  margin: calc(var(--ew-u) * -0.39) 0 0 calc(var(--ew-u) * -0.39);
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  color: #3b414c;
-  background:
-    radial-gradient(circle at 32% 26%, #ffffff 0, rgba(255, 255, 255, 0) 42%),
-    linear-gradient(145deg, #f4f6f9, #b7bec9 48%, #7d8593 100%);
-  box-shadow: 0 0 0 calc(var(--ew-u) * 0.09) var(--pawn), 0 0 0 calc(var(--ew-u) * 0.13) #fff, 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 14px rgba(0, 0, 0, 0.45);
-  transition: left 0.24s cubic-bezier(0.3, 0.7, 0.4, 1), top 0.24s cubic-bezier(0.3, 0.7, 0.4, 1);
-  pointer-events: none;
-}
-.ew-pawn[data-hop='a'] {
-  animation: ew-hop-a 0.24s ease-out;
-}
-.ew-pawn[data-hop='b'] {
-  animation: ew-hop-b 0.24s ease-out;
-}
-.ew-pawn[data-jump='true'] {
-  transition: left 0.7s cubic-bezier(0.5, -0.3, 0.4, 1.4), top 0.7s cubic-bezier(0.5, -0.3, 0.4, 1.4);
-}
-@keyframes ew-hop-a {
-  50% {
-    transform: translateY(-35%) scale(1.08);
-  }
-}
-@keyframes ew-hop-b {
-  50% {
-    transform: translateY(-35%) scale(1.08);
-  }
-}
-.ew-pawn-active {
-  box-shadow: 0 0 0 calc(var(--ew-u) * 0.09) var(--pawn), 0 0 0 calc(var(--ew-u) * 0.13) #fff, 0 0 0 calc(var(--ew-u) * 0.22) var(--ew-gold), 0 8px 18px rgba(0, 0, 0, 0.5);
-}
+/* The wrapper owns travel; the solid body owns lift and compression. */
+.ew-pawn { position: absolute; z-index: 5; width: calc(var(--ew-u) * .55); height: calc(var(--ew-u) * .55); margin: calc(var(--ew-u) * -.275); pointer-events: none;
+  transition: left .24s cubic-bezier(.3,.7,.4,1), top .24s cubic-bezier(.3,.7,.4,1); }
+.ew-pawn::before { content: ''; position: absolute; inset: 50% -12% -12%; border-radius: 50%; background: #0007; transform: scaleY(.55); }
+.ew-pawn-body { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 42% 42% 48% 48%; color: #fff;
+  background: radial-gradient(ellipse at 30% 16%, #ffffffd9, transparent 45%), var(--pawn);
+  border: 1px solid #ffffffb0; box-shadow: inset 1px 1px 1px #fff9, inset -2px -3px 2px #0005, 0 2px 0 var(--pawn), 0 3px 0 #142b36, 1px 4px 3px #0006; transform: perspective(100px) rotateX(12deg); }
+.ew-pawn-body svg { filter: drop-shadow(0 1px 0 #0008); }
+.ew-pawn-active .ew-pawn-body { outline: 1px solid var(--ew-gold); outline-offset: 1px; }
+.ew-pawn[data-hop='a'] .ew-pawn-body { animation: ew-hop-a .24s ease-out; }
+.ew-pawn[data-hop='b'] .ew-pawn-body { animation: ew-hop-b .24s ease-out; }
+.ew-pawn[data-jump='true'] { transition-duration: .7s; }
+.ew-pawn[data-jump='true'] .ew-pawn-body { animation: ew-hop-a .7s ease-out; }
+@keyframes ew-hop-a { 0%,100% { transform: perspective(100px) rotateX(12deg); } 45% { transform: translateY(-45%) rotate(-7deg) scale(1.08); } 80% { transform: scale(1.08,.9); } }
+@keyframes ew-hop-b { 0%,100% { transform: perspective(100px) rotateX(12deg); } 45% { transform: translateY(-45%) rotate(7deg) scale(1.08); } 80% { transform: scale(1.08,.9); } }
+.ew-buildings { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 0 1px; min-width: 0; min-height: 0; }
+.ew-building { display: block; width: 24%; max-height: 100%; min-width: 0; aspect-ratio: 1; }
+.ew-building-hotel { width: 45%; }
+.ew-band[data-side='left'] .ew-buildings, .ew-band[data-side='right'] .ew-buildings { flex-direction: column; padding: 1px 0; }
+.ew-band[data-side='left'] .ew-building, .ew-band[data-side='right'] .ew-building { width: 100%; height: 24%; }
+.ew-band[data-side='left'] .ew-building-hotel, .ew-band[data-side='right'] .ew-building-hotel { height: 48%; }
 
 /* ——— dice ——— */
 .ew-dice {
@@ -861,7 +824,7 @@
 .ew-board-box::-webkit-scrollbar { display: none; }
 @media (max-width: 767px) and (orientation: portrait) {
   /* A few more pixels of playable board, without clipping its four corners. */
-  .ew.ew-game, .ew .ew-game { padding-left: max(5px, env(safe-area-inset-left)); padding-right: max(5px, env(safe-area-inset-right)); }
+  .ew.ew-game, .ew .ew-game { padding-left: max(2px, env(safe-area-inset-left)); padding-right: max(2px, env(safe-area-inset-right)); }
   .ew-game-main { gap: 5px; }
   .ew-game-side { gap: 5px; }
 }
@@ -912,7 +875,34 @@
 }
 .ew-board-box[data-camera='follow'] { scroll-behavior: smooth; }
 @media (max-width: 767px) and (orientation: portrait) {
-  .ew .ew-board-box { margin: 0 -3px; }
+  .ew .ew-board-box { margin: 0; }
   .ew .ew-game-main header { margin: 0 3px; }
   .ew .ew-game-side nav { gap: 3px; }
 }
+
+
+/* Explicit content boxes prevent flex min-content sizing from escaping a tile. */
+.ew-tile { min-width: 0; min-height: 0; box-sizing: border-box; }
+.ew-tile-content { position: absolute; inset: 1px; display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; padding: 1px; gap: 1px; }
+.ew-tile-content-side { flex-direction: row; }
+.ew-tile-copy { display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0; min-height: 0; justify-content: center; }
+.ew-tile-name { display: block; flex: 1 1 auto; min-height: 0; width: 100%; line-height: 1.08; letter-spacing: 0; align-content: center; }
+.ew-tile-price { flex: 0 0 auto; font-size: calc(var(--ew-u) * .23); line-height: 1.1; }
+.ew-tile-icon { flex: 0 0 auto; width: calc(var(--ew-u) * .34); height: calc(var(--ew-u) * .34); }
+.ew-board-box { min-width: 0; overflow-anchor: none; }
+.ew-board-wrap { box-sizing: border-box; }
+.ew-zoom { position: relative; z-index: 20; flex: 0 0 auto; }
+.ew-zoom > button { min-width: 80px; min-height: 44px; padding: 0 8px; font-size: 12px; }
+.ew-zoom-panel { position: absolute; top: calc(100% + 5px); right: 0; width: min(270px, calc(100vw - 24px)); padding: 14px; border: 1px solid var(--ew-gold); border-radius: 16px; background: rgba(10, 39, 31, .97); backdrop-filter: blur(8px); box-shadow: 0 12px 28px #0006; color: var(--ew-text); }
+.ew-zoom-panel label { display: block; font-size: 14px; }
+.ew-zoom-value, .ew-zoom-ends { display: flex; align-items: center; justify-content: space-between; }
+.ew-zoom-value output { color: var(--ew-gold); font-size: 18px; }
+.ew-zoom-panel input { display: block; width: 100%; min-height: 44px; accent-color: var(--ew-gold); touch-action: pan-y; }
+.ew-zoom-ends { font-size: 11px; }
+.ew-zoom :focus-visible { outline: 2px solid var(--ew-gold); outline-offset: 3px; }
+
+/* Keep an outer lane for pawns on every non-corner tile, separate from label/price and buildings. */
+.ew-tile[data-occupied='true'][data-side='bottom'] .ew-tile-content { bottom: calc(var(--ew-u) * .65); }
+.ew-tile[data-occupied='true'][data-side='top'] .ew-tile-content { top: calc(var(--ew-u) * .65); }
+.ew-tile[data-occupied='true'][data-side='left'] .ew-tile-content { left: calc(var(--ew-u) * .65); }
+.ew-tile[data-occupied='true'][data-side='right'] .ew-tile-content { right: calc(var(--ew-u) * .65); }

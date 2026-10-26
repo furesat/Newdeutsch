@@ -1,33 +1,30 @@
 st: stable
 phase: done
-last: "Estate Wars: private two-player real-time board game at /private/estate-wars (engine, server API, Supabase migration, mobile UI, local server, two-phone e2e, docs/estate-wars/)"
+last: "Estate Wars full-width mobile fit, measured labels, accessible 100–200% slider, CSS resin pawns and SVG houses/hotels"
 chg:
-- f: src/features/estate-wars/**, api/estate.ts, supabase/migrations/0006_estate_wars.sql
-  a: add
-  n: "server-authoritative rules engine + service; secret-guarded estate_* functions; Realtime pings + polling"
-- f: estate-wars.html, src/estate-main.tsx, src/App.tsx, src/lib/pageMeta.ts, vite.config.ts, vercel.json, netlify.toml
-  a: cfg
-  n: "own noindex entry page (rewrite /private/estate-wars/*), App.tsx fallback without auth/layout, SW denylist"
-- f: scripts/estate-local-server.mjs, scripts/estate-e2e.mjs, docs/estate-wars/*
-  a: add
-  n: "local in-memory server, 19-check two-browser match, rules/architecture/db/security/realtime/deploy/test docs"
+- f: src/features/estate-wars/ui/{Game,Board,BoardZoom,Buildings,format}.tsx + estate.css
+  a: fix
+  n: "box model, bounded glyph fitting, pawn lanes, zoom persistence and reduced-motion camera"
+- f: src/features/estate-wars/tests/{mobile-size,turn-ui,pieces}.test.tsx
+  a: test
+  n: "frame regression, zoom keyboard/dismissal, miniature counts and border/gutter coordinates"
+- f: scripts/estate-responsive.mjs, scripts/fixtures/estate-fit.tsx, scripts/estate-e2e.mjs
+  a: test
+  n: "36 layouts x fallback/Nunito; all 40 occupied tiles; camera/landing; current regional-map e2e assertions"
+- f: docs/estate-wars/MOBILE_FIT_3D.md, docs/estate-wars/mobile-fit/*
+  a: docs
+  n: "root causes, reproducible checks, before/after screenshots and hardware limitations"
 vfy:
-- c: "npm run lint / npm test (169 files, 1288) / npm run validate:vocabulary / npm run build"
+- c: "npm run lint; TZ=Europe/Vienna npm test (175 files / 1317 tests); npm run validate:vocabulary; npm run build"
   r: pass
-- c: "node scripts/estate-e2e.mjs against scripts/estate-local-server.mjs"
+- c: "Chromium responsive matrix (9 widths x 4 maps), fallback and Nunito; all 40 tiles; camera/landing/manual zoom/reduced motion"
   r: pass
-- c: "0006_estate_wars.sql on PGlite (secret check, single-use invite, CAS, duplicate, anon blocked)"
+- c: "two independent phone contexts against local estate service: 19 e2e checks"
   r: pass
-- c: "live Supabase + Vercel env, real phones"
+- c: "real iOS Safari/WebKit, live Supabase, low-power hardware"
   r: skip
-env: "ESTATE_SERVER_SECRET (Vercel, server-only) + sha256 row in estate_server_keys; optional ESTATE_SUPABASE_URL / ESTATE_SUPABASE_PUBLISHABLE_KEY"
-db: "0006_estate_wars.sql NOT applied live — needs owner approval (additive only)"
-route: "/private/estate-wars[/room/:id] noindex,nofollow, not in sitemap/robots, no app link; sitemap.xml/robots.txt inspected, unchanged"
-pr: "branch claude/estate-wars-multiplayer-l6y7fy; do not merge without owner"
-next:
-- "Owner: approve applying 0006 live + setting ESTATE_SERVER_SECRET (docs/estate-wars/DEPLOYMENT.md), then play on two real phones"
-- "Later: device-link recovery code for a seat; optional quick mode; 3–4 player UI"
-avoid:
-- "Never decide dice/money/ownership on the client; never ship test dice outside scripts/estate-local-server.mjs"
-- "Never link Estate Wars from Deutsch da! or share its data/auth/progress"
-- "Keep estate_* tables closed to API roles; functions must check the server secret"
+route: "/private/estate-wars unchanged; private/noindex, excluded from sitemap; robots and sitemap inspected"
+pr: "feat/estate-wars-mobile-fit-3d; DO NOT MERGE without Furkan's explicit instruction"
+risk: "Existing nextActivity calendar-day test depends on host timezone; passes Europe/Vienna. Real-device Safari and live infrastructure remain unverified."
+next: ["Inspect PR CI and preview; validate real iPhone Pro Safari gestures/address bar/rotation"]
+avoid: ["No main commits or merge", "Do not alter economy, server rules, save schema, Supabase auth or audio"]

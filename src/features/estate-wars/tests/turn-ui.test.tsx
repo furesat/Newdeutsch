@@ -49,14 +49,25 @@ describe('Estate Wars compact turn UI', () => {
     expect(screen.getByRole('navigation', { name: 'Oyun menüsü' })).toBeInTheDocument();
   });
 
-  it('offers a centred three-stage board zoom without losing the menu', () => {
+  it('offers a keyboard-accessible slider, fit reset and dismissal without losing the menu', () => {
+    localStorage.removeItem('estate-wars:board-zoom');
     render(<Game room={playerRoom(0)} onHome={vi.fn()} onResign={vi.fn()} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Tahtayı yakınlaştır' }));
-    expect(screen.getByText('140%')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Tahtayı yakınlaştır' }));
-    expect(screen.getByText('180%')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Tahtayı ekrana sığdır' }));
-    expect(screen.getByText('100%')).toBeInTheDocument();
+    const trigger = screen.getByRole('button', { name: 'Tahta yakınlaştırma' });
+    fireEvent.click(trigger);
+    const slider = screen.getByRole('slider', { name: 'Tahta yakınlaştırma' });
+    expect(slider).toHaveFocus();
+    expect(slider).toHaveAttribute('step', '5');
+    fireEvent.change(slider, { target: { value: '175' } });
+    expect(localStorage.getItem('estate-wars:board-zoom')).toBe('1.75');
+    expect(trigger).toHaveTextContent('175%');
+    fireEvent.click(screen.getByRole('button', { name: 'Sığdır' }));
+    expect(trigger).toHaveTextContent('100%');
+    fireEvent.keyDown(slider, { key: 'Escape' });
+    expect(screen.queryByRole('slider')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    fireEvent.click(trigger);
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole('slider')).not.toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Oyun menüsü' })).toBeInTheDocument();
   });
 });

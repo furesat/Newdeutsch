@@ -46,8 +46,9 @@ describe('Estate Wars board sizing on narrow portrait phones', () => {
     const { container } = render(<Game room={room()} onHome={vi.fn()} onResign={vi.fn()} />);
     const board = container.querySelector('.ew-board-wrap') as HTMLElement;
     expect(board).toBeTruthy();
-    expect(board.style.width).toBe('364px'); // (360 - 8) + 12px frame
+    expect(board.style.width).toBe('360px'); // (360 - 12) + 12px frame stays inside the viewport
     expect(container.querySelector('.ew-board-box')).toHaveClass('overflow-auto');
     expect(screen.getByRole('navigation', { name: 'Oyun menüsü' })).toBeInTheDocument();
   });
 });
+

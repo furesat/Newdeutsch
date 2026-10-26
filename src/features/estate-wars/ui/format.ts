@@ -15,18 +15,20 @@ export function cell(index: number): { row: number; col: number; side: 'bottom' 
   return { row: index - 29, col: 11, side: 'right' };
 }
 
-const CORNER = 1.6;
+const CORNER = 1.9;
 const TOTAL = CORNER * 2 + 9;
 const edge = (k: number) => (k === 1 ? 0 : CORNER + (k - 2)) / TOTAL;
 const span = (k: number) => (k === 1 || k === 11 ? CORNER : 1) / TOTAL;
 
 /** Tile centre in board fractions (0–1). */
-export function center(index: number): { x: number; y: number } {
+export function center(index: number, size?: number): { x: number; y: number } {
   const { row, col } = cell(index % BOARD_SIZE);
-  return { x: edge(col) + span(col) / 2, y: edge(row) + span(row) / 2 };
+  const axis = (k: number) => size === undefined ? edge(k) + span(k) / 2
+    : (2 + (edge(k) + span(k) / 2) * (size - 14) + k - 1) / size;
+  return { x: axis(col), y: axis(row) };
 }
 
-export const GRID_TEMPLATE = `${CORNER}fr repeat(9, 1fr) ${CORNER}fr`;
+export const GRID_TEMPLATE = `minmax(0, ${CORNER}fr) repeat(9, minmax(0, 1fr)) minmax(0, ${CORNER}fr)`;
 
 export function tileColor(index: number): string | null {
   const t = tile(index);
@@ -50,3 +52,4 @@ export function duration(ms: number): string {
   if (m < 60) return `${m} dk`;
   return `${Math.floor(m / 60)} sa ${m % 60} dk`;
 }
+

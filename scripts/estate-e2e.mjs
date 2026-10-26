@@ -66,7 +66,7 @@ async function closeCard(page) {
   if (await c.isVisible().catch(() => false)) await c.click();
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.ESTATE_BROWSER_EXECUTABLE || undefined });
 const errors = [];
 const mk = async (label) => {
   const ctx = await browser.newContext({ ...devices['iPhone 13'] });
@@ -115,11 +115,11 @@ try {
   await dice(6, 5, 1, 2);
   await click(a, 'Oyunu başlat');
   await a.getByRole('button', { name: 'Zar at' }).waitFor({ timeout: 10_000 });
-  await b.getByText('Furkan oynuyor').waitFor({ timeout: 10_000 });
+  await b.getByLabel('Furkan, şu an oynuyor').waitFor({ timeout: 10_000 });
   ok('game started on both phones, Furkan moves first');
   await shot(a, '02-start-furkan');
 
-  // 4. Furkan rolls 2+4 → Trabzon Meydanı (6), buys it
+  // 4. Furkan rolls 2+4 → Girne Limanı (6), buys it
   await dice(2, 4);
   await click(a, 'Zar at');
   await click(a, 'Satın al');
@@ -127,21 +127,21 @@ try {
   await shot(b, '03-after-buy-gulben');
   await click(a, 'Turu bitir');
 
-  // 5. Gülben rolls 2+6 → Rize (8), buys
+  // 5. Gülben rolls 2+6 → Büyük Han (8), buys
   await dice(2, 6);
   await click(b, 'Zar at');
   await click(b, 'Satın al');
-  await expectCash([a, b], 'Gülben', 1400, 'Gülben buys Rize');
+  await expectCash([a, b], 'Gülben', 1400, 'Gülben buys Büyük Han');
   await click(b, 'Turu bitir');
 
-  // 6. Furkan 1+2 → Ordu (9), buys
+  // 6. Furkan 1+2 → Bellapais (9), buys
   await dice(1, 2);
   await click(a, 'Zar at');
   await click(a, 'Satın al');
-  await expectCash([a, b], 'Furkan', 1280, 'Furkan buys Ordu');
+  await expectCash([a, b], 'Furkan', 1280, 'Furkan buys Bellapais');
   await click(a, 'Turu bitir');
 
-  // 7. Gülben 1+2 → Linz (11), declines → auction, Furkan wins with 50
+  // 7. Gülben 1+2 → Maria Alm (11), declines → auction, Furkan wins with 50
   await dice(1, 2);
   await click(b, 'Zar at');
   await click(b, 'Açık artırma');
@@ -153,11 +153,11 @@ try {
   await click(b, 'Turu bitir');
   ok('auction finished on both phones');
 
-  // 8. Trade: Furkan offers Linz + 200 for Rize; Gülben accepts
+  // 8. Trade: Furkan offers Maria Alm + 200 for Büyük Han; Gülben accepts
   await click(a, 'Ticaret');
-  await sheetBtn(a, /^Linz$/);
+  await sheetBtn(a, /^Maria Alm$/);
   await a.locator('#cash-0').fill('200');
-  await sheetBtn(a, /^Rize$/);
+  await sheetBtn(a, /^Büyük Han$/);
   await click(a, 'Teklifi gönder');
   await a.getByRole('button', { name: 'Kapat' }).click();
   await click(b, 'takas teklif etti');
@@ -168,15 +168,15 @@ try {
 
   // 9. Furkan builds evenly on the sky group (now complete), then mortgages nothing yet
   await click(a, 'Mülklerim');
-  await sheetBtn(a, /Trabzon Meydanı/);
+  await sheetBtn(a, /Girne Limanı/);
   await click(a, 'Ev kur');
   await a.getByRole('button', { name: 'Kapat' }).click();
   await click(a, 'Mülklerim');
-  await sheetBtn(a, /Rize Çay Bahçesi/);
+  await sheetBtn(a, /Büyük Han/);
   await click(a, 'Ev kur');
   await a.getByRole('button', { name: 'Kapat' }).click();
   await click(a, 'Mülklerim');
-  await sheetBtn(a, /Ordu Boztepe/);
+  await sheetBtn(a, /Bellapais Köyü/);
   await click(a, 'Ev kur');
   await expectCash([a, b], 'Furkan', 880, 'three houses built');
   await a.getByRole('button', { name: 'Kapat' }).click();
@@ -212,7 +212,7 @@ try {
 
   // 13. Furkan mortgages Wien Hbf
   await click(a, 'Mülklerim');
-  await sheetBtn(a, /Wien Hauptbahnhof/);
+  await sheetBtn(a, /Wien Hbf/);
   await click(a, 'İpotek et');
   await expectCash([a, b], 'Furkan', 780, 'mortgage');
   await a.getByRole('button', { name: 'Kapat' }).click();
@@ -236,3 +236,4 @@ try {
 } finally {
   await browser.close();
 }
+
