@@ -119,7 +119,7 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 chg:
 - f: docs/LESSON_CONTRACT_AUDIT.md, docs/TEACHER_REVIEW.md
   a: docs
-  n: 12-point contract checked on 9 A1–B1 lessons + C1 chapters 1/7/14; main A1–B1 gaps: no in-lesson transfer task, detail-only reading questions, most items without a reason, heavy early A1 lessons
+  n: 12-point contract checked on 9 A1–B1 lessons + C1 chapters 1/7/14; main gaps: A1–B1 transfer only self-checked, C1 choice retries overwrite first tries, detail-only reading questions, most items without a reason, heavy early A1 lessons
 vfy:
 - c: npm run lint
   r: pass
