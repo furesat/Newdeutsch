@@ -216,7 +216,8 @@ export function play(sfx: Sfx): void {
   if (!soundOn() || soundVolume() === 0) return;
   // No context creation here: remote game events must not violate autoplay rules.
   const c = ctx;
-  if (!c || c.state !== 'running' || !master) return;
+  // Scheduling during resume is valid: the first tapped effect plays when iOS unlocks.
+  if (!c || c.state === 'closed' || !master) return;
   const now = performance.now();
   const cooldown = COOLDOWN[sfx] ?? 0;
   if (cooldown && now - (lastPlayed[sfx] ?? -Infinity) < cooldown) return;
