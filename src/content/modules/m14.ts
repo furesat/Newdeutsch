@@ -190,7 +190,7 @@ export const m14: Module = {
           austria: true,
           title: 'ÖIF Integrationsprüfung',
           bodyMd:
-            'Oturum/vatandaşlık için **ÖIF A1** sınavı, dile ek olarak **Avusturya değerleri ve toplum bilgisi** (Werte- und Orientierungswissen) içerir. ÖIF resmî hazırlık materyalleri ücretsizdir; hedefin oturumsa bu sürüme çalış.',
+            'Avusturya’da oturum ve vatandaşlık süreçlerinde çoğu zaman **ÖIF** (Österreichischer Integrationsfonds) sınavı istenir; ÖIF uyum sınavı dile ek olarak **değerler ve toplum bilgisi** (Werte- und Orientierungswissen) bölümü içerir. Hangi seviyenin ve hangi belgenin istendiği sürece göre değişir: ÖIF sayfasını ve dosyana bakan kurumu kontrol et. ÖIF’in ücretsiz hazırlık materyalleri vardır.',
         },
         {
           type: 'exercise',

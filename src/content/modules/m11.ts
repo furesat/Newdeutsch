@@ -103,7 +103,7 @@ export const m11: Module = {
           austria: true,
           title: 'e-card',
           bodyMd:
-            'Sağlık sigortası kartı = **e-card**’ı her zaman yanında taşı (doktor/eczane için gerekir). Avusturya’da kamu sağlık sigortası kurumu **ÖGK**’dir.',
+            'Sağlık sigortası kartı = **e-card**’ı her zaman yanında taşı (doktor/eczane için gerekir). Avusturya’da çalışanların çoğu için kamu sağlık sigortası kurumu **ÖGK**’dir (memurlar ve serbest çalışanlar için başka kurumlar var).',
         },
         {
           type: 'task',
