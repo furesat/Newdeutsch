@@ -20,6 +20,14 @@ export interface RecallVerdict {
   article?: string;
 }
 
+/** Meanings may list alternatives; German article rules do not apply to translations. */
+export function meaningVerdict(typed: string, meaning: string, lang: 'tr' | 'en' = 'tr'): RecallVerdict {
+  const normalized = meaning.toLocaleLowerCase(lang);
+  const clean = normalized.replace(/\([^)]*\)/g, '').trim();
+  const alternatives = clean.split(/\s*[,;/]\s*/).filter(Boolean);
+  return { kind: checkAnswer(typed.toLocaleLowerCase(lang), normalized, [clean, ...alternatives]) ? 'correct' : 'wrong' };
+}
+
 /**
  * Öğretmen kontrolü: artikel ismin parçasıdır. Kelime doğru ama artikel yoksa kelime hatırlanmış
  * sayılır, artikel ayrıca gösterilir; yanlış artikel bir hatadır.

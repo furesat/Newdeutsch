@@ -1,15 +1,15 @@
 st: stable
-phase: split
-last: "Teacher-review audit §10.3 phases 2–3: vocabulary consistency guard (clean, 2,119 entries) + two C1 Austria notes hedged (Meldezettel deadline, ÖSD scoring promise)"
+phase: done
+last: "German-first lesson and SRS flashcards; learner answers Turkish meanings"
 chg:
-- f: src/test/vocab-consistency.test.ts
-  a: add
-  n: "one article/plural per noun across courses, written article = field, plural with die, no empty meaning"
-- f: public/c1/modules.md, src/test/fact-claims.test.ts, docs/TEACHER_REVIEW.md
+- f: src/lib/{cards,recall}.ts, src/pages/Review.tsx, src/features/lesson/blocks.tsx
   a: fix
-  n: "C1 notes lessons 4.1 + 11.3"
+  n: "German prompt -> meaning; existing schedules/IDs untouched; speaking cards retain German production"
+- f: src/i18n/{tr,de,en}.ts, src/lib/cards.test.ts, src/test/review-recall.test.tsx, AGENTS.md
+  a: edit
+  n: "Meaning-input labels; direction, Turkish casing, English course and audio coverage"
 vfy:
-- c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
+- c: "npm test (165 files / 1218 tests), npm run lint, npm run validate:vocabulary, npm run build"
   r: pass
 route: "No route or metadata change; existing sitemap/robots inspected"
 pr: "Greptile reviews every PR (owner added it 2026-10-25) — read its threads before merging and fix valid findings; one PR at a time on main; owner 2026-10-25: no Codex review and no PR watching/check-ins (token cost) — run lint/test/vocab/build locally, merge when CI is green"

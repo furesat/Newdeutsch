@@ -25,7 +25,8 @@ import { MistakesBanner } from '@/features/mistakes/useMistakes';
 import { recordObjective } from '@/features/exercise/evidenceSource';
 import { levelOfModuleId } from '@/lib/vocabulary';
 
-import { recallVerdict, type RecallVerdict } from '@/lib/recall';
+import { reviewFaces } from '@/lib/cards';
+import { meaningVerdict, recallVerdict, type RecallVerdict } from '@/lib/recall';
 
 // `review-rate-<key>`: iOS Cam temasında dolu renkli düğme (index.css).
 const RATINGS: { key: SrsRating; label: MessageKey; cls: string }[] = [
@@ -120,6 +121,8 @@ export default function Review() {
   }
 
   const card = queue[idx];
+  const faces = reviewFaces(card);
+  const meaningLang = contentLangOf(card.moduleId);
 
   async function rate(rating: SrsRating) {
     haptic(rating === 'again' ? 'warning' : 'light');
@@ -138,8 +141,8 @@ export default function Review() {
   }
 
   function checkTyped() {
-    const verdict = recallVerdict(typed, card.back);
-    // Artikelsiz doğru kelime = kelime hatırlandı; yanlış artikel = hata (öğretmen kontrolü).
+    const verdict = faces.meaningRecall ? meaningVerdict(typed, faces.answer, meaningLang) : recallVerdict(typed, faces.answer);
+    // Meaning recall checks the translation; German production cards retain article feedback.
     const ok = verdict.kind === 'correct' || verdict.kind === 'article-missing';
     setChecked(verdict);
     setFlipped(true);
@@ -154,6 +157,19 @@ export default function Review() {
   const suggested: SrsRating | null = checked === null ? null : checked.kind === 'correct' ? 'good' : checked.kind === 'article-missing' ? 'hard' : 'again';
 
   const progress = (idx / queue.length) * 100;
+  const germanControls = (
+    <div className="flex max-h-36 flex-wrap items-center justify-center gap-2 overflow-y-auto">
+      {card.pron && <span className="basis-full text-sm text-muted">[{card.pron}]</span>}
+      <SpeakButton text={faces.german.replace(/\[.*?\]/g, '')} size={26} />
+      <PronunciationPractice
+        text={faces.german}
+        className="contents"
+        buttonClassName="h-11 w-11"
+        feedbackClassName="basis-full text-left"
+        size={21}
+      />
+    </div>
+  );
 
   return (
     <div className="flex min-h-[calc(100dvh-5rem)] flex-col px-4 pt-7">
@@ -172,7 +188,7 @@ export default function Review() {
               setFlipped((f) => !f);
             }
           }}
-          className="review-card relative mx-auto h-80 w-full max-w-sm cursor-pointer [perspective:1200px]"
+          className="review-card relative mx-auto h-[28rem] w-full max-w-sm cursor-pointer [perspective:1200px]"
           aria-label={t('review.flip')}
         >
           <motion.div
@@ -181,7 +197,7 @@ export default function Review() {
             transition={{ duration: 0.45 }}
           >
             <div className="review-face absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-surface p-6 text-center shadow-soft [backface-visibility:hidden]">
-              <span className="text-xs font-semibold uppercase tracking-wide text-muted">{t(contentLangOf(card.moduleId) === 'en' ? 'review.frontEn' : 'review.front')}</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted">{t(faces.meaningRecall ? 'review.back' : meaningLang === 'en' ? 'review.frontEn' : 'review.front')}</span>
               {vocabImage(card.back) && (
                 <img
                   src={vocabImage(card.back)}
@@ -193,22 +209,16 @@ export default function Review() {
                   className="h-32 w-32 rounded-2xl object-cover"
                 />
               )}
-              <span className="text-2xl font-bold">{card.front}</span>
+              <span lang={faces.meaningRecall ? 'de' : meaningLang} className="text-2xl font-bold">{faces.prompt}</span>
+              {faces.meaningRecall && germanControls}
               <span className="mt-2 flex items-center gap-1 text-xs text-muted">
                 <RotateCcw size={13} /> {t('review.tapHint')}
               </span>
             </div>
             <div className="review-face review-face-back absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-primary/40 bg-primary-soft p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
-              <span className="text-xs font-semibold uppercase tracking-wide text-primary">{t('review.back')}</span>
-              <span className="text-2xl font-bold">{card.back}</span>
-              {card.pron && <span className="text-sm text-muted">[{card.pron}]</span>}
-              <SpeakButton text={card.back.replace(/\[.*?\]/g, '')} size={26} />
-              <PronunciationPractice
-                text={card.back}
-                buttonClassName="mx-auto h-11 w-11"
-                feedbackClassName="max-h-28 overflow-y-auto text-left"
-                size={21}
-              />
+              <span className="text-xs font-semibold uppercase tracking-wide text-primary">{t(faces.meaningRecall ? meaningLang === 'en' ? 'review.frontEn' : 'review.front' : 'review.back')}</span>
+              <span lang={faces.meaningRecall ? meaningLang : 'de'} className="text-2xl font-bold">{faces.answer}</span>
+              {!faces.meaningRecall && germanControls}
             </div>
           </motion.div>
         </div>
@@ -226,11 +236,11 @@ export default function Review() {
             <input
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
-              lang="de"
+              lang={faces.meaningRecall ? meaningLang : 'de'}
               autoComplete="off"
               autoCapitalize="off"
-              aria-label={t('review.typeAria')}
-              placeholder={t('review.typePlaceholder')}
+              aria-label={t(faces.meaningRecall ? meaningLang === 'en' ? 'review.typeMeaningEnAria' : 'review.typeMeaningAria' : 'review.typeAria')}
+              placeholder={t(faces.meaningRecall ? meaningLang === 'en' ? 'review.typeMeaningEnPlaceholder' : 'review.typeMeaningPlaceholder' : 'review.typePlaceholder')}
               className="input min-w-0 flex-1"
             />
             <Button type="submit" variant="secondary" disabled={!typed.trim()}>
@@ -243,10 +253,10 @@ export default function Review() {
             {checked.kind === 'correct'
               ? t('review.typedRight')
               : checked.kind === 'article-missing'
-                ? t('review.typedNoArticle', { a: card.back })
+                ? t('review.typedNoArticle', { a: faces.answer })
                 : checked.kind === 'article-wrong'
-                  ? t('review.typedWrongArticle', { a: card.back })
-                  : t('review.typedWrong', { a: card.back })}
+                  ? t('review.typedWrongArticle', { a: faces.answer })
+                  : t('review.typedWrong', { a: faces.answer })}
           </p>
         )}
         <AnimatePresence mode="wait">

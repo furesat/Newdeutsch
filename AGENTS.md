@@ -114,6 +114,13 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-26 — German-first flashcards
+
+- Lesson flip cards and SRS vocabulary review show German first and ask for the course-language meaning (Turkish by default, English for en-mNN). Audio/pronunciation always target German.
+- Stored SRS front/back, stable IDs and schedules remain unchanged; `reviewFaces` in src/lib/cards.ts handles existing cards. Speaking Lab production cards keep their direction.
+- Translation recall uses meaningVerdict (locale-aware casing and listed meanings); German article grading remains for production cards. Regression tests cover both card surfaces, saved-card compatibility, TR/EN meaning input and Speaking Lab.
+- No public route/SEO/sitemap changes.
+
 ## 2026-10-26 — Teacher review: vocabulary guard + C1 notes
 
 chg:

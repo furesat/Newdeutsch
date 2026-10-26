@@ -368,7 +368,7 @@ export function FlashcardBlockView({ block }: { block: FlashcardBlock }) {
       </h3>
       <div className="grid gap-2">
         {block.cards.map((c, i) => (
-          <FlipCard key={i} front={c.front} back={c.back} />
+          <FlipCard key={i} front={c.back} back={c.front} />
         ))}
       </div>
     </section>
@@ -396,20 +396,20 @@ function FlipCard({ front, back }: { front: string; back: string }) {
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={{ duration: 0.4 }}
       >
-        <div className="absolute inset-0 flex items-center justify-between gap-2 rounded-2xl border border-border bg-surface p-4 [backface-visibility:hidden]">
-          <span className="font-semibold">{front}</span>
-          <RotateCcw size={16} className="text-muted" />
-        </div>
-        <div className="absolute inset-0 flex flex-wrap items-center gap-2 rounded-2xl border border-primary/40 bg-primary-soft p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          <SpeakButton text={back.replace(/\[.*?\]/g, '')} size={16} />
-          <span className="min-w-0 flex-1 font-medium">{back}</span>
+        <div className="absolute inset-0 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border bg-surface p-4 [backface-visibility:hidden]">
+          <span lang="de" className="font-semibold">{front}</span>
+          <SpeakButton text={front.replace(/\[.*?\]/g, '')} size={16} />
           <PronunciationPractice
-            text={back}
+            text={front}
             className="contents"
             buttonClassName="h-8 w-8"
             feedbackClassName="basis-full"
             size={16}
           />
+          <RotateCcw size={16} className="text-muted" />
+        </div>
+        <div className="absolute inset-0 flex flex-wrap items-center gap-2 rounded-2xl border border-primary/40 bg-primary-soft p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+          <span className="min-w-0 flex-1 font-medium">{back}</span>
         </div>
       </motion.div>
     </div>
