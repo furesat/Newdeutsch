@@ -220,9 +220,9 @@ export const a2m02: Module = {
           register: 'informell',
           lines: [
             { speaker: 'Gülben', de: 'Nächste Woche hat meine Mutter Geburtstag. Was soll ich ihr schenken?', tr: 'Gelecek hafta annemin doğum günü. Ona ne hediye etsem?' },
-            { speaker: 'Vinzenz', de: 'Vielleicht ein Buch? Liest sie gern?', tr: 'Belki bir kitap? Okumayı sever mi?' },
+            { speaker: 'Anna', de: 'Vielleicht ein Buch? Liest sie gern?', tr: 'Belki bir kitap? Okumayı sever mi?' },
             { speaker: 'Gülben', de: 'Ja, aber ich habe ihr letztes Jahr schon ein Buch geschenkt.', tr: 'Evet, ama ona geçen yıl zaten kitap hediye ettim.' },
-            { speaker: 'Vinzenz', de: 'Dann schenk ihr doch einen Ausflug! Das ist eine schöne Überraschung.', tr: 'O zaman ona bir gezi hediye et! Güzel bir sürpriz olur.' },
+            { speaker: 'Anna', de: 'Dann schenk ihr doch einen Ausflug! Das ist eine schöne Überraschung.', tr: 'O zaman ona bir gezi hediye et! Güzel bir sürpriz olur.' },
             { speaker: 'Gülben', de: 'Super Idee! Ich zeige dir später die Fotos.', tr: 'Harika fikir! Sana sonra fotoğrafları gösteririm.' },
           ],
         },
@@ -372,11 +372,11 @@ export const a2m02: Module = {
           situation: 'Bir partiye davet',
           register: 'informell',
           lines: [
-            { speaker: 'Jonas', de: 'Am Samstag feiere ich meinen dreißigsten Geburtstag. Kommst du?', tr: 'Cumartesi otuzuncu yaş günümü kutluyorum. Geliyor musun?' },
+            { speaker: 'Lena', de: 'Am Samstag feiere ich meinen dreißigsten Geburtstag. Kommst du?', tr: 'Cumartesi otuzuncu yaş günümü kutluyorum. Geliyor musun?' },
             { speaker: 'Gülben', de: 'Ja, gern! Am wievielten ist das genau?', tr: 'Evet, seve seve! Tam olarak ayın kaçı?' },
-            { speaker: 'Jonas', de: 'Am zwölften Oktober, ab acht Uhr. Die Feier ist bei mir zu Hause.', tr: '12 Ekim’de, saat sekizden itibaren. Kutlama bende, evde.' },
+            { speaker: 'Lena', de: 'Am zwölften Oktober, ab acht Uhr. Die Feier ist bei mir zu Hause.', tr: '12 Ekim’de, saat sekizden itibaren. Kutlama bende, evde.' },
             { speaker: 'Gülben', de: 'Super. Soll ich etwas mitbringen?', tr: 'Süper. Bir şey getireyim mi?' },
-            { speaker: 'Jonas', de: 'Vielleicht einen Salat. Für die Torte sorgt meine Schwester.', tr: 'Belki bir salata. Pastayı kız kardeşim hallediyor.' },
+            { speaker: 'Lena', de: 'Vielleicht einen Salat. Für die Torte sorgt meine Schwester.', tr: 'Belki bir salata. Pastayı kız kardeşim hallediyor.' },
           ],
         },
         {

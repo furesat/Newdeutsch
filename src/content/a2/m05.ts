@@ -67,11 +67,11 @@ export const a2m05: Module = {
           situation: 'İş yerinde, sabah',
           register: 'informell',
           lines: [
-            { speaker: 'Jonas', de: 'Du siehst müde aus. Wie fühlst du dich?', tr: 'Yorgun görünüyorsun. Kendini nasıl hissediyorsun?' },
+            { speaker: 'Lena', de: 'Du siehst müde aus. Wie fühlst du dich?', tr: 'Yorgun görünüyorsun. Kendini nasıl hissediyorsun?' },
             { speaker: 'Gülben', de: 'Nicht so gut. Ich glaube, ich habe mich erkältet. Mir tut der Hals weh.', tr: 'Pek iyi değil. Sanırım üşüttüm. Boğazım ağrıyor.' },
-            { speaker: 'Jonas', de: 'Hast du Fieber?', tr: 'Ateşin var mı?' },
+            { speaker: 'Lena', de: 'Hast du Fieber?', tr: 'Ateşin var mı?' },
             { speaker: 'Gülben', de: 'Ein bisschen. Ich fühle mich auch sehr schwach.', tr: 'Biraz. Kendimi çok halsiz de hissediyorum.' },
-            { speaker: 'Jonas', de: 'Dann geh lieber nach Hause und ruh dich aus!', tr: 'O zaman eve git ve dinlen bence!' },
+            { speaker: 'Lena', de: 'Dann geh lieber nach Hause und ruh dich aus!', tr: 'O zaman eve git ve dinlen bence!' },
           ],
         },
         {

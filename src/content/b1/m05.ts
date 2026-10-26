@@ -62,13 +62,13 @@ export const b1m05: Module = {
         },
         {
           type: 'dialogue',
-          situation: 'Çift, ay sonunda bütçeye bakıyor',
+          situation: 'İki ev arkadaşı ay sonunda bütçeye bakıyor',
           register: 'informell',
           lines: [
             { speaker: 'Gülben', de: 'Schau mal ins Haushaltsbuch: Am Ende des Monats bleiben nur noch 80 Euro.', tr: 'Ev bütçesi defterine bir bak: ayın sonunda yalnızca 80 Euro kalıyor.' },
-            { speaker: 'Mert', de: 'Wo geht denn das ganze Geld hin? Die Miete der Wohnung ist doch gleich geblieben.', tr: 'Bütün para nereye gidiyor? Dairenin kirası aynı kaldı ki.' },
+            { speaker: 'Emma', de: 'Wo geht denn das ganze Geld hin? Die Miete der Wohnung ist doch gleich geblieben.', tr: 'Bütün para nereye gidiyor? Dairenin kirası aynı kaldı ki.' },
             { speaker: 'Gülben', de: 'Ja, aber die Kosten des Autos sind gestiegen – Versicherung, Benzin und die Rate.', tr: 'Evet ama arabanın masrafları arttı — sigorta, benzin ve taksit.' },
-            { speaker: 'Mert', de: 'Und wir geben zu viel für Essen aus, besonders am Wochenende.', tr: 'Bir de yemeğe çok para harcıyoruz, özellikle hafta sonları.' },
+            { speaker: 'Emma', de: 'Und wir geben zu viel für Essen aus, besonders am Wochenende.', tr: 'Bir de yemeğe çok para harcıyoruz, özellikle hafta sonları.' },
             { speaker: 'Gülben', de: 'Dann machen wir ein festes Budget: Ein Teil unseres Einkommens geht jeden Monat direkt auf das Sparkonto.', tr: 'O zaman sabit bir bütçe yapalım: gelirimizin bir kısmı her ay doğrudan birikim hesabına gitsin.' },
           ],
         },

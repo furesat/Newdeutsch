@@ -64,11 +64,11 @@ export const a2m08: Module = {
           situation: 'Tatil planı',
           register: 'informell',
           lines: [
-            { speaker: 'Vinzenz', de: 'Wohin fahrt ihr im Sommer?', tr: 'Yazın nereye gidiyorsunuz?' },
+            { speaker: 'Anna', de: 'Wohin fahrt ihr im Sommer?', tr: 'Yazın nereye gidiyorsunuz?' },
             { speaker: 'Gülben', de: 'Zuerst in die Türkei zu meiner Familie, dann noch eine Woche ans Meer.', tr: 'Önce Türkiye’ye ailemin yanına, sonra bir hafta da denize.' },
-            { speaker: 'Vinzenz', de: 'Schön! Wir bleiben in Österreich. Wir wandern auf eine Hütte in Tirol.', tr: 'Güzel! Biz Avusturya’da kalıyoruz. Tirol’de bir dağ evine yürüyeceğiz.' },
+            { speaker: 'Anna', de: 'Schön! Wir bleiben in Österreich. Wir wandern auf eine Hütte in Tirol.', tr: 'Güzel! Biz Avusturya’da kalıyoruz. Tirol’de bir dağ evine yürüyeceğiz.' },
             { speaker: 'Gülben', de: 'Schlaft ihr auf der Hütte?', tr: 'Dağ evinde mi yatıyorsunuz?' },
-            { speaker: 'Vinzenz', de: 'Ja, zwei Nächte. Und am letzten Tag gehen wir früh auf den Gipfel.', tr: 'Evet, iki gece. Son gün de erkenden zirveye çıkıyoruz.' },
+            { speaker: 'Anna', de: 'Ja, zwei Nächte. Und am letzten Tag gehen wir früh auf den Gipfel.', tr: 'Evet, iki gece. Son gün de erkenden zirveye çıkıyoruz.' },
           ],
         },
         {

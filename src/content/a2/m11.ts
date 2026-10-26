@@ -217,11 +217,11 @@ export const a2m11: Module = {
           situation: 'Yürüyüş yolunda',
           register: 'informell',
           lines: [
-            { speaker: 'Vinzenz', de: 'Schau mal, die Aussicht! Man sieht den ganzen See.', tr: 'Baksana, şu manzaraya! Bütün göl görünüyor.' },
+            { speaker: 'Anna', de: 'Schau mal, die Aussicht! Man sieht den ganzen See.', tr: 'Baksana, şu manzaraya! Bütün göl görünüyor.' },
             { speaker: 'Gülben', de: 'Wunderschön. Aber der Himmel wird dunkel. Sollen wir zurückgehen?', tr: 'Muhteşem. Ama gökyüzü kararıyor. Geri dönelim mi?' },
-            { speaker: 'Vinzenz', de: 'Ja, lieber. Der Weg nach oben ist bei Regen gefährlich, deshalb gehen wir nicht weiter, sondern zurück zur Hütte.', tr: 'Evet, daha iyi. Yukarı giden yol yağmurda tehlikeli, bu yüzden devam etmiyoruz, kulübeye geri dönüyoruz.' },
+            { speaker: 'Anna', de: 'Ja, lieber. Der Weg nach oben ist bei Regen gefährlich, deshalb gehen wir nicht weiter, sondern zurück zur Hütte.', tr: 'Evet, daha iyi. Yukarı giden yol yağmurda tehlikeli, bu yüzden devam etmiyoruz, kulübeye geri dönüyoruz.' },
             { speaker: 'Gülben', de: 'Gut. Ich bin müde, trotzdem war die Wanderung toll.', tr: 'Tamam. Yorgunum ama yine de yürüyüş harikaydı.' },
-            { speaker: 'Vinzenz', de: 'Hörst du die Vögel? Wenn es gleich regnet, sind sie still.', tr: 'Kuşları duyuyor musun? Birazdan yağmur yağınca susarlar.' },
+            { speaker: 'Anna', de: 'Hörst du die Vögel? Wenn es gleich regnet, sind sie still.', tr: 'Kuşları duyuyor musun? Birazdan yağmur yağınca susarlar.' },
           ],
         },
         {

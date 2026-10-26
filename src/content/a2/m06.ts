@@ -371,10 +371,10 @@ export const a2m06: Module = {
           situation: 'Telefonda iş yerine haber verme',
           register: 'formell',
           lines: [
-            { speaker: 'Gülben', de: 'Guten Morgen, Herr Pichler. Hier ist Gülben. Ich habe leider eine Verspätung, weil mein Zug nicht fährt.', tr: 'Günaydın Bay Pichler. Ben Gülben. Maalesef gecikeceğim, çünkü trenim çalışmıyor.' },
-            { speaker: 'Herr Pichler', de: 'Danke, dass Sie Bescheid sagen. Wann können Sie da sein?', tr: 'Haber verdiğiniz için teşekkürler. Ne zaman burada olabilirsiniz?' },
+            { speaker: 'Gülben', de: 'Guten Morgen, Frau Pichler. Hier ist Gülben. Ich habe leider eine Verspätung, weil mein Zug nicht fährt.', tr: 'Günaydın Bayan Pichler. Ben Gülben. Maalesef gecikeceğim, çünkü trenim çalışmıyor.' },
+            { speaker: 'Frau Pichler', de: 'Danke, dass Sie Bescheid sagen. Wann können Sie da sein?', tr: 'Haber verdiğiniz için teşekkürler. Ne zaman burada olabilirsiniz?' },
             { speaker: 'Gülben', de: 'Wenn der nächste Zug pünktlich ist, bin ich um halb neun im Hotel.', tr: 'Bir sonraki tren zamanında olursa sekiz buçukta otelde olurum.' },
-            { speaker: 'Herr Pichler', de: 'In Ordnung. Wenn es länger dauert, rufen Sie bitte noch einmal an.', tr: 'Tamam. Daha uzun sürerse lütfen tekrar arayın.' },
+            { speaker: 'Frau Pichler', de: 'In Ordnung. Wenn es länger dauert, rufen Sie bitte noch einmal an.', tr: 'Tamam. Daha uzun sürerse lütfen tekrar arayın.' },
           ],
         },
         {

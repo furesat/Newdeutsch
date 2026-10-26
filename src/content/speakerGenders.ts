@@ -3,7 +3,7 @@
 import type { SpeakerGender } from '@/lib/azureSpeech';
 
 const FEMALE = new Set([
-  'Gülben', 'Aylin', 'Lena', 'Emma', 'Frau Yılmaz', 'Resi', 'Walburga', 'Wiebke', 'Vroni', 'Traudl', 'Theres', 'Roswitha', 'Rosl',
+  'Clara', 'Laura', 'Gülben', 'Aylin', 'Lena', 'Emma', 'Frau Yılmaz', 'Resi', 'Walburga', 'Wiebke', 'Vroni', 'Traudl', 'Theres', 'Roswitha', 'Rosl',
   'Ottilie', 'Mirzl', 'Mirl', 'Liesl', 'Kunigunde', 'Kathi', 'Irmgard', 'Hedwig', 'Hedi', 'Hannelore', 'Gundula',
   'Gretl', 'Frieda', 'Fini', 'Burgi',
   // Goethe B1 dinleme metinleri
@@ -24,7 +24,7 @@ const MALE_NAMES = new Set([...MALE, 'Tom', 'Paul', 'Pablo', 'Martin', 'Thomas']
 const MALE_JOBS = new Set([
   'Koch', 'Student', 'Lehrer', 'Arzt', 'Verkäufer', 'Kellner', 'Ingenieur', 'Krankenpfleger', 'Designer',
   'Programmierer', 'Mechaniker', 'Fahrer', 'Friseur', 'Polizist', 'Bäcker', 'Creator', 'Schaffner', 'Apotheker',
-  'Moderator',
+  'Moderator', 'Mitarbeiter',
 ]);
 const NOT_FEMININE = new Set(['Martin', 'Kevin', 'Benjamin', 'Berlin', 'Termin', 'Erwin', 'Edwin']);
 

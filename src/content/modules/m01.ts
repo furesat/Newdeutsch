@@ -300,9 +300,9 @@ export const m01: Module = {
           register: 'informell',
           lines: [
             { speaker: 'Gülben', de: 'Hallo! Ich heiße Gülben. Wie heißt du?', tr: 'Merhaba! Adım Gülben. Senin adın ne?' },
-            { speaker: 'Jonas', de: 'Hi Gülben! Ich bin Jonas. Freut mich!', tr: 'Selam Gülben! Ben Jonas. Memnun oldum!' },
+            { speaker: 'Lena', de: 'Hi Gülben! Ich bin Lena. Freut mich!', tr: 'Selam Gülben! Ben Lena. Memnun oldum!' },
             { speaker: 'Gülben', de: 'Freut mich auch. Das ist meine Freundin Aylin.', tr: 'Ben de memnun oldum. Bu arkadaşım Aylin.' },
-            { speaker: 'Jonas', de: 'Hallo Aylin! Schön, dich kennenzulernen.', tr: 'Merhaba Aylin! Tanıştığımıza memnun oldum.' },
+            { speaker: 'Lena', de: 'Hallo Aylin! Schön, dich kennenzulernen.', tr: 'Merhaba Aylin! Tanıştığımıza memnun oldum.' },
           ],
         },
         {
@@ -476,11 +476,11 @@ export const m01: Module = {
           situation: 'Köken ve diller',
           register: 'informell',
           lines: [
-            { speaker: 'Vinzenz', de: 'Woher kommst du, Gülben?', tr: 'Nerelisin, Gülben?' },
+            { speaker: 'Anna', de: 'Woher kommst du, Gülben?', tr: 'Nerelisin, Gülben?' },
             { speaker: 'Gülben', de: 'Ich komme aus der Türkei, aus Izmir. Und du?', tr: 'Türkiye’denim, İzmir’den. Ya sen?' },
-            { speaker: 'Vinzenz', de: 'Ich komme aus Österreich. Wo wohnst du jetzt?', tr: 'Avusturyalıyım. Şimdi nerede oturuyorsun?' },
+            { speaker: 'Anna', de: 'Ich komme aus Österreich. Wo wohnst du jetzt?', tr: 'Avusturyalıyım. Şimdi nerede oturuyorsun?' },
             { speaker: 'Gülben', de: 'Ich wohne in Wien.', tr: 'Viyana’da oturuyorum.' },
-            { speaker: 'Vinzenz', de: 'Und welche Sprachen sprichst du?', tr: 'Hangi dilleri konuşuyorsun?' },
+            { speaker: 'Anna', de: 'Und welche Sprachen sprichst du?', tr: 'Hangi dilleri konuşuyorsun?' },
             { speaker: 'Gülben', de: 'Türkisch, ein bisschen Englisch und ein bisschen Deutsch.', tr: 'Türkçe, biraz İngilizce ve biraz Almanca.' },
           ],
         },

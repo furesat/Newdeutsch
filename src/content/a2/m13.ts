@@ -63,9 +63,9 @@ export const a2m13: Module = {
           situation: 'Sınavdan önce kurs arkadaşlarıyla',
           register: 'informell',
           lines: [
-            { speaker: 'Seppi', de: 'Wie lange dauert der Teil Lesen?', tr: 'Okuma bölümü ne kadar sürüyor?' },
+            { speaker: 'Sofia', de: 'Wie lange dauert der Teil Lesen?', tr: 'Okuma bölümü ne kadar sürüyor?' },
             { speaker: 'Gülben', de: 'Dreißig Minuten für vier Teile. Ich lese immer zuerst die Aufgaben und markiere wichtige Wörter.', tr: 'Dört bölüm için otuz dakika. Ben hep önce görevleri okuyup önemli kelimeleri işaretliyorum.' },
-            { speaker: 'Seppi', de: 'Und wenn ich ein Wort nicht verstehe?', tr: 'Ya bir kelimeyi anlamazsam?' },
+            { speaker: 'Sofia', de: 'Und wenn ich ein Wort nicht verstehe?', tr: 'Ya bir kelimeyi anlamazsam?' },
             { speaker: 'Gülben', de: 'Dann liest du einfach weiter. Oft hilft der Satz danach. Und kreuz am Ende bei jeder Aufgabe etwas an!', tr: 'O zaman okumaya devam et. Çoğu zaman sonraki cümle yardımcı olur. Bir de sonunda her soruda bir şey işaretle!' },
           ],
         },

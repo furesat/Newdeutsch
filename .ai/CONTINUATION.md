@@ -8,10 +8,15 @@ chg:
 - f: src/test/fact-claims.test.ts, docs/TEACHER_REVIEW.md
   a: add
   n: "guard + review row"
+- f: src/content/{modules,a2,b1}/*.ts, src/content/speakerGenders.ts, src/test/dialogue-cast.test.ts
+  a: fix
+  n: "PR #297 (Codex): Gülben's dialogue partners are women in all 39 scenes; female TTS for Clara/Laura"
 vfy:
-- c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
+- c: "npm test -- src/test/dialogue-cast.test.ts src/test/speaker-gender.test.ts"
   r: pass
-route: "No route change; /grammar remains in the existing sitemap; robots/metadata unchanged in this follow-up"
+- c: "npm test (163 files / 1202 tests), npm run lint, npm run validate:vocabulary, npm run build, git diff --check"
+  r: pass
+route: "No route or metadata change; existing sitemap/robots inspected"
 pr: "Greptile reviews every PR (owner added it 2026-10-25) — read its threads before merging and fix valid findings; one PR at a time on main; owner 2026-10-25: no Codex review and no PR watching/check-ins (token cost) — run lint/test/vocab/build locally, merge when CI is green"
 next:
 - "On devam: audit §10.3 phase 2 — item 2 checks by script across A1/A2/B1/EN: same noun with different article/plural in two places, Turkish meaning empty or equal to German, plural given for plural-only nouns; fix real conflicts, guard test"
