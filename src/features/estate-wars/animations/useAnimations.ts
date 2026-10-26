@@ -24,6 +24,11 @@ export interface AnimState {
   floats: Float[];
   confetti: boolean;
   busy: boolean;
+  /** Temporary cinematic focus: camera follows moving pawn, then returns to whole board. */
+  cameraTile: number | null;
+  cameraActive: boolean;
+  landing: number | null;
+  landingBeat: number;
 }
 
 const STEP_MS = 250; // A little slower, so the landing remains a surprise.
@@ -42,6 +47,10 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
     floats: [],
     confetti: view?.status === 'over',
     busy: false,
+    cameraTile: null,
+    cameraActive: false,
+    landing: null,
+    landingBeat: 0,
   }));
   const queue = useRef<LogEntry[]>([]);
   const running = useRef(false);
@@ -66,6 +75,9 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
       rolling: false,
       busy: false,
       highlight: null,
+      cameraTile: null,
+      cameraActive: false,
+      landing: null,
     }));
   }, []);
 
@@ -87,7 +99,7 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
         }
         const seat = e.seat;
         const actor = viewRef.current?.players[seat]?.name ?? 'Piyon';
-        patch({ ticker: `${actor} ilerliyor… 🎲` });
+        patch({ ticker: `${actor} ilerliyor… 🎲`, cameraActive: true, cameraTile: e.from, landing: null });
         if (e.path === 'jump' || e.kind === 'jail') {
           play('jail');
           patch((s) => ({ jumping: s.jumping.map((j, i) => (i === seat ? true : j)) }));
@@ -95,7 +107,10 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
           patch((s) => ({ positions: s.positions.map((p, i) => (i === seat ? e.to! : p)) }));
           await wait(720);
           patch((s) => ({ jumping: s.jumping.map((j, i) => (i === seat ? false : j)) }));
-          patch({ ticker: line, highlight: e.to });
+          play('land');
+          patch((s) => ({ ticker: line, highlight: e.to, cameraTile: e.to!, landing: e.to!, landingBeat: s.landingBeat + 1 }));
+          await wait(680);
+          patch({ landing: null, cameraActive: false, cameraTile: null });
           return;
         }
         const dir = e.path === 'back' ? -1 : 1;
@@ -105,12 +120,16 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
           pos = (pos + dir + BOARD_SIZE) % BOARD_SIZE;
           const p = pos;
           play('step');
-          patch((s) => ({ positions: s.positions.map((x, i) => (i === seat ? p : x)), hops: s.hops.map((h, i) => (i === seat ? h + 1 : h)) }));
+          patch((s) => ({ positions: s.positions.map((x, i) => (i === seat ? p : x)), hops: s.hops.map((h, i) => (i === seat ? h + 1 : h)), cameraTile: p }));
           await wait(STEP_MS);
         }
-        patch({ highlight: e.to });
-        await wait(180); // Reveal the destination only after the last pawn transition completes.
+        // Pawn has finished the last hop, not merely reached its server position.
+        patch((s) => ({ highlight: e.to, cameraTile: e.to!, landing: e.to!, landingBeat: s.landingBeat + 1 }));
+        await wait(170);
+        play('land');
         patch({ ticker: line });
+        await wait(600); // Let the arrival ring and message finish before pulling back.
+        patch({ landing: null, cameraActive: false, cameraTile: null });
         return;
       }
       case 'money': {
