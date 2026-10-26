@@ -824,3 +824,44 @@
     radial-gradient(circle at 80% 13%, rgba(253,176,123,.43), transparent 40%),
     linear-gradient(160deg, #f0dec8, #e3d4d3 57%, #c9d7dd);
 }
+
+/* Turn emphasis replaces the large passive player-status card beneath the board. */
+.ew-player-card { isolation: isolate; transition: box-shadow 180ms ease, border-color 180ms ease; }
+.ew-player-card[data-turn='true'] {
+  border: 2px solid var(--ew-gold);
+  box-shadow: 0 0 0 2px rgba(255, 242, 191, .27), 0 0 24px rgba(255, 211, 117, .55);
+  animation: ew-current-turn 2.1s ease-in-out infinite;
+}
+.ew-player-card[data-turn='false'] { opacity: .88; }
+.ew-turn-indicator {
+  position: absolute;
+  top: -9px;
+  right: 6px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: var(--ew-gold);
+  color: #342410;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .035em;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  pointer-events: none;
+}
+@keyframes ew-current-turn {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(255,242,191,.25), 0 0 12px rgba(255,211,117,.38); }
+  50% { box-shadow: 0 0 0 3px rgba(255,242,191,.47), 0 0 30px rgba(255,211,117,.7); }
+}
+/* Keep both board sides reachable while inspecting a bigger board. */
+.ew-board-box { overscroll-behavior: contain; scrollbar-width: none; }
+.ew-board-box::-webkit-scrollbar { display: none; }
+@media (max-width: 767px) and (orientation: portrait) {
+  /* A few more pixels of playable board, without clipping its four corners. */
+  .ew.ew-game, .ew .ew-game { padding-left: max(5px, env(safe-area-inset-left)); padding-right: max(5px, env(safe-area-inset-right)); }
+  .ew-game-main { gap: 5px; }
+  .ew-game-side { gap: 5px; }
+}
