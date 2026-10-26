@@ -7,7 +7,7 @@ import { play, setSoundOn, soundOn, setSoundVolume, soundVolume, unlockAudio } f
 import type { RoomApi } from '../realtime/useRoom';
 import { ActionPanel } from './ActionPanel';
 import { Board } from './Board';
-import { duration, money } from './format';
+import { center, duration, money } from './format';
 import { PawnIcon } from './icons';
 import { PortfolioSheet, PropertySheet, type GameCtx } from './Manage';
 import { Sheet } from './Sheet';
@@ -50,15 +50,26 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
   const [sound, setSound] = useState(soundOn);
   const [volume, setVolume] = useState(soundVolume);
   const boardBox = useRef<HTMLDivElement>(null);
-  const size = useBoardSize(boardBox, zoom);
+  // In portrait, briefly follow the rolling pawn at 128%, then return to full board.
+  // A player's manual 140/180% zoom is respected instead of being overridden.
+  const followCamera = anim.cameraActive && !reduced;
+  const displayZoom = followCamera && zoom === 1 ? 1.28 : zoom;
+  const size = useBoardSize(boardBox, displayZoom);
   const close = useCallback(() => setSheet(null), []);
   useLayoutEffect(() => {
     const el = boardBox.current;
-    if (!el || zoom <= 1) return;
-    // Zoom toward the centre instead of unexpectedly landing on the top-left corner.
-    el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
-    el.scrollTop = Math.max(0, (el.scrollHeight - el.clientHeight) / 2);
-  }, [zoom, size]);
+    if (!el || displayZoom <= 1) return;
+    const p = anim.cameraTile === null ? { x: .5, y: .5 } : center(anim.cameraTile);
+    const left = Math.max(0, Math.round(p.x * size + 6 - el.clientWidth / 2));
+    const top = Math.max(0, Math.round(p.y * size + 6 - el.clientHeight / 2));
+    // Each visible pawn hop re-centres the camera without jerking the page itself.
+    if (anim.cameraTile !== null && !reduced && typeof el.scrollTo === 'function') {
+      el.scrollTo({ left, top, behavior: 'smooth' });
+    } else {
+      el.scrollLeft = left;
+      el.scrollTop = top;
+    }
+  }, [displayZoom, size, anim.cameraTile, reduced]);
   const [resultOpen, setResultOpen] = useState(true);
 
   // Errors become a short toast.
@@ -125,7 +136,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
         <div className="flex items-center justify-between gap-2 px-1 text-xs font-bold text-[var(--ew-muted)]">
           <span className="flex items-center gap-1.5">
             {room.conn === 'live' ? <span className="ew-pulse-dot" aria-hidden /> : room.conn === 'offline' ? <WifiOff size={12} aria-hidden /> : <span className="h-2 w-2 rounded-full bg-[var(--ew-gold)]" aria-hidden />}
-            {room.conn === 'live' ? 'Canlı' : room.conn === 'offline' ? 'Bağlantı yok — yeniden deneniyor' : 'Senkron'} · Tur {view.turn.number}
+            {room.conn === 'live' ? 'Canlı' : room.conn === 'offline' ? 'Bağlantı yok — yeniden deneniyor' : 'Senkron'} · Tur {view.turn.number}{followCamera ? ' · 🎥 Takip' : ''}
           </span>
           <span className="flex gap-1">
             <button type="button" className="ew-ghost !min-h-[34px] !min-w-[34px] !px-2" onClick={() => setZoom((z) => (z === 1 ? 1.4 : z === 1.4 ? 1.8 : 1))} aria-label={zoom >= 1.8 ? 'Tahtayı ekrana sığdır' : 'Tahtayı yakınlaştır'} title="Tahta yakınlaştırma">
@@ -134,8 +145,8 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
             </button>
           </span>
         </div>
-        <div ref={boardBox} className={`ew-board-box relative min-h-0 flex-1 ${zoom > 1 ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} style={{ touchAction: zoom > 1 ? 'pan-x pan-y' : 'manipulation' }}>
-          <div style={zoom > 1 ? { width: size + 12, height: size + 12 } : undefined}>
+        <div ref={boardBox} className={`ew-board-box relative min-h-0 flex-1 ${displayZoom > 1 ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} data-camera={followCamera ? 'follow' : 'normal'} style={{ touchAction: displayZoom > 1 ? 'pan-x pan-y' : 'manipulation' }}>
+          <div style={displayZoom > 1 ? { width: size + 12, height: size + 12 } : undefined}>
             <Board
               view={view}
               size={size}
@@ -143,6 +154,8 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
               hops={anim.hops}
               jumping={anim.jumping}
               highlight={anim.highlight}
+              landing={anim.landing}
+              landingBeat={anim.landingBeat}
               dice={anim.dice}
               rolling={anim.rolling}
               spin={anim.spin}
