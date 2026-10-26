@@ -453,7 +453,7 @@ export const m07: Module = {
           austria: true,
           title: 'Meldezettel & yurt',
           bodyMd:
-            'Yeni adrese taşınınca **3 iş günü içinde** belediyeye kayıt = **Meldezettel/Anmeldung** (yasal zorunluluk). Öğrenciler için **Studierendenheim** (yurt) ve **WG** ekonomik seçeneklerdir.',
+            'Yeni adrese taşınınca kısa süre içinde belediyeye kayıt = **Meldezettel/Anmeldung** (zorunlu; süreyi resmî sayfadan kontrol et). Öğrenciler için **Studierendenheim** (yurt) ve **WG** ekonomik seçeneklerdir.',
         },
         {
           type: 'task',

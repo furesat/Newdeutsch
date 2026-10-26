@@ -114,6 +114,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-26 — Teacher review: A1 notes without fixed official claims
+
+chg:
+- f: src/content/modules/{m02,m06,m07,m08,m10,m11,m14}.ts, src/test/fact-claims.test.ts, docs/TEACHER_REVIEW.md
+  a: fix
+  n: audit §10.3 item 5 — Meldezettel deadline, Vienna ticket price, Studienbeitrag, ÖIF exam level, ÖGK, Sunday closing, mobile prefixes now hedged / point to official pages
+vfy:
+- c: npm run lint / npm test / npm run validate:vocabulary / npm run build
+  r: pass
+
 ## 2026-10-26 — Grammar Bank phase 4: four more topics (82 total)
 
 chg:

@@ -300,7 +300,7 @@ export const m08: Module = {
           austria: true,
           title: 'Wiener Linien & ÖBB',
           bodyMd:
-            'Viyana toplu taşıması = **Wiener Linien** (U-Bahn, Straßenbahn/"Bim", Bus). Ülke geneli tren = **ÖBB**. Kartlar: **Jahreskarte/365-Euro-Ticket** (Viyana), **Klimaticket** (tüm ülke). Biletsiz binmek = **Schwarzfahren** (ağır cezası var!).',
+            'Viyana toplu taşıması = **Wiener Linien** (U-Bahn, Straßenbahn/"Bim", Bus). Ülke geneli tren = **ÖBB**. Kartlar: **Jahreskarte** (Viyana, yıllık kart), **Klimaticket** (tüm ülke) — güncel fiyatları resmî sayfalardan kontrol et. Biletsiz binmek = **Schwarzfahren** (para cezası var).',
         },
         {
           type: 'task',

@@ -119,7 +119,7 @@ export const m06: Module = {
           austria: true,
           title: 'Market zincirleri',
           bodyMd:
-            'Avusturya market zincirleri: **Billa, Spar, Hofer** (Aldi), **Lidl, Penny**. **Pazar günleri marketler kapalıdır** — alışverişini cumartesiye kadar yap. Bazı şişe/kutularda **Pfand** (depozito) olabilir.',
+            'Avusturya market zincirleri: **Billa, Spar, Hofer** (Aldi), **Lidl, Penny**. **Pazar günleri marketlerin çoğu kapalıdır** (istasyon gibi birkaç yer hariç) — alışverişini cumartesiye kadar yap. Bazı şişe/kutularda **Pfand** (depozito) olabilir.',
         },
         {
           type: 'task',
