@@ -25,7 +25,7 @@ export interface Reply {
 }
 
 export const REACTIONS = ['😂', '😡', '😎', '💸', '❤️', '👀'] as const;
-export const PHRASES = ['Kiramı öde bakalım!', 'Bu arsayı istiyorum.', 'Ticaret yapalım.', 'Bittin sen!', 'Şanslıymışsın.', 'Sıra sende!'] as const;
+export const PHRASES = ['Kiramı öde bakalım! 😂', 'Şu arsaya göz koydum! 👀', 'Bir takas yapalım mı? 🤝', 'Heyecan dorukta! 😎', 'Bugün şanslı günün! 🍀', 'Sıra sende, zarları kap! 🎲'] as const;
 
 const ACTION_TYPES = new Set<Action['type']>([
   'SET_READY', 'START', 'ROLL', 'PAY_JAIL', 'USE_JAIL_CARD', 'BUY', 'DECLINE', 'BID', 'PASS_AUCTION', 'BUILD', 'SELL_BUILDING',
