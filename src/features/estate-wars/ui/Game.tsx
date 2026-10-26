@@ -3,7 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume2, VolumeX, ZoomIn, ZoomOut, Lock, WifiOff, Trophy } from 'lucide-react';
 import { fromPublicView, netWorth, type LogEntry } from '../engine';
 import { useAnimations } from '../animations/useAnimations';
-import { play, setSoundOn, soundOn, unlockAudio } from '../audio/sound';
+import { play, setSoundOn, soundOn, setSoundVolume, soundVolume, unlockAudio } from '../audio/sound';
 import type { RoomApi } from '../realtime/useRoom';
 import { ActionPanel } from './ActionPanel';
 import { Board } from './Board';
@@ -48,6 +48,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [zoom, setZoom] = useState(1);
   const [sound, setSound] = useState(soundOn);
+  const [volume, setVolume] = useState(soundVolume);
   const boardBox = useRef<HTMLDivElement>(null);
   const size = useBoardSize(boardBox, zoom);
   const close = useCallback(() => setSheet(null), []);
@@ -189,10 +190,47 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
       {sheet === 'settings' && (
         <Sheet title="Ayarlar" onClose={close}>
           <div className="flex flex-col gap-2">
-            <button type="button" className="ew-ghost justify-between" aria-pressed={sound} onClick={() => { setSoundOn(!sound); setSound(!sound); }}>
+            <button type="button" className="ew-ghost justify-between" aria-pressed={sound} onClick={() => {
+              const next = !sound;
+              setSoundOn(next);
+              setSound(next);
+              if (next) { unlockAudio(); play('pop'); }
+            }}>
               <span className="flex items-center gap-2">{sound ? <Volume2 size={18} /> : <VolumeX size={18} />} Ses efektleri</span>
               <span>{sound ? 'Açık' : 'Kapalı'}</span>
             </button>
+            <div className="ew-panel flex flex-col gap-2 rounded-xl p-3">
+              <label htmlFor="ew-sfx-volume" className="flex items-center justify-between text-sm font-bold">
+                <span>Efekt ses seviyesi</span>
+                <span className="ew-num">{volume}%</span>
+              </label>
+              <input
+                id="ew-sfx-volume"
+                type="range"
+                min={0}
+                max={100}
+                step={5}
+                value={volume}
+                disabled={!sound}
+                aria-label="Efekt ses seviyesi"
+                style={{ width: '100%', accentColor: 'var(--ew-gold)' }}
+                onChange={(e) => {
+                  const next = Number(e.currentTarget.value);
+                  setVolume(next);
+                  setSoundVolume(next);
+                }}
+                onPointerUp={() => { unlockAudio(); play('pop'); }}
+                onKeyUp={() => { unlockAudio(); play('pop'); }}
+              />
+              <button
+                type="button"
+                className="ew-ghost justify-center"
+                disabled={!sound || volume === 0}
+                onClick={() => { unlockAudio(); play('buy'); }}
+              >
+                <Volume2 size={16} /> Efekti dinle
+              </button>
+            </div>
             <button
               type="button"
               className="ew-ghost justify-between"
