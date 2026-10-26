@@ -147,7 +147,11 @@ export interface LogEntry {
   card?: string;
 }
 
+export type MapTheme = 'mixed' | 'cyprus' | 'austria' | 'istanbul';
+
 export interface Settings {
+  /** Regional display skin shared across the room; older games omit this field. */
+  mapTheme?: MapTheme;
   mode: 'classic';
   startCash: number;
   goSalary: number;
