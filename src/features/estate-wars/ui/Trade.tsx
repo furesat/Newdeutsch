@@ -1,7 +1,7 @@
 // Estate Wars — trade composer, incoming offer and counter offer.
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Check, Ticket, X } from 'lucide-react';
-import { GROUP_COLORS, canDo, card, describeSide, groupBuildings, ownedBy, tile, type TradeSide } from '../engine';
+import { GROUP_COLORS, canDo, card, describeSide, groupBuildings, ownedBy, tile, themeTile, type TradeSide } from '../engine';
 import { money } from './format';
 import type { GameCtx } from './Manage';
 import { Sheet } from './Sheet';
@@ -33,7 +33,7 @@ function SidePicker({ g, seat, side, onChange, title }: { g: GameCtx; seat: numb
       {props.length === 0 && <p className="text-sm text-[var(--ew-muted)]">Mülk yok.</p>}
       <div className="flex flex-wrap gap-2">
         {props.map((i) => {
-          const t = tile(i);
+          const t = themeTile(i, g.view.settings.mapTheme);
           const blocked = t.kind === 'street' && groupBuildings(g.eng, t.group!) > 0;
           const on = side.props.includes(i);
           const mort = g.view.props[String(i)].mortgaged;
@@ -102,7 +102,7 @@ function SideList({ side, g }: { side: TradeSide; g: GameCtx }) {
     items.push(
       <li key={i} className="flex items-center gap-1.5">
         <span className="inline-block h-3 w-3 rounded-sm" style={{ background: tile(i).group ? GROUP_COLORS[tile(i).group!] : '#888' }} />
-        {tile(i).name}
+        {themeTile(i, g.view.settings.mapTheme).name}
         {g.view.props[String(i)].mortgaged ? ' (ipotekli, %10 faiz)' : ''}
       </li>,
     );

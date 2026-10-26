@@ -3,7 +3,7 @@
 // Context is created only by a user gesture (iOS Safari / Chrome autoplay policy).
 
 export type Sfx =
-  | 'dice' | 'step' | 'coinUp' | 'coinDown' | 'buy' | 'build'
+  | 'dice' | 'step' | 'land' | 'coinUp' | 'coinDown' | 'buy' | 'build'
   | 'card' | 'jail' | 'turn' | 'win' | 'bid' | 'pop' | 'error';
 
 const PREF = 'estate-wars:sound';
@@ -243,6 +243,14 @@ export function play(sfx: Sfx): void {
       noise(c, t, 0.015, 0.070, 1100);
       break;
     }
+
+    case 'land':
+      // Short, tactile landing with a golden shimmer, not another generic interface beep.
+      knock(c, t, 188, 0.8);
+      tone(c, 392, t + 0.015, 0.18, { wave: 'triangle', volume: 0.075, end: 270, cutoff: 2400 });
+      bell(c, 1046.5, t + 0.06, 0.105, 0.32, -0.18);
+      bell(c, 1567.9, t + 0.16, 0.078, 0.4, 0.18);
+      break;
 
     case 'coinUp':
       // Coin in hand plus a short upward "earned money" sparkle.

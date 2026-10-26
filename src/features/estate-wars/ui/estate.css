@@ -466,14 +466,14 @@
     radial-gradient(circle at 32% 26%, #ffffff 0, rgba(255, 255, 255, 0) 42%),
     linear-gradient(145deg, #f4f6f9, #b7bec9 48%, #7d8593 100%);
   box-shadow: 0 0 0 calc(var(--ew-u) * 0.09) var(--pawn), 0 0 0 calc(var(--ew-u) * 0.13) #fff, 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 14px rgba(0, 0, 0, 0.45);
-  transition: left 0.17s cubic-bezier(0.3, 0.7, 0.4, 1), top 0.17s cubic-bezier(0.3, 0.7, 0.4, 1);
+  transition: left 0.24s cubic-bezier(0.3, 0.7, 0.4, 1), top 0.24s cubic-bezier(0.3, 0.7, 0.4, 1);
   pointer-events: none;
 }
 .ew-pawn[data-hop='a'] {
-  animation: ew-hop-a 0.17s ease-out;
+  animation: ew-hop-a 0.24s ease-out;
 }
 .ew-pawn[data-hop='b'] {
-  animation: ew-hop-b 0.17s ease-out;
+  animation: ew-hop-b 0.24s ease-out;
 }
 .ew-pawn[data-jump='true'] {
   transition: left 0.7s cubic-bezier(0.5, -0.3, 0.4, 1.4), top 0.7s cubic-bezier(0.5, -0.3, 0.4, 1.4);
@@ -760,4 +760,159 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Each region keeps the same accessible UI but changes the atmosphere of the tabletop. */
+.ew[data-map='cyprus'] {
+  --ew-felt-1: #155c64;
+  --ew-felt-2: #082b3f;
+  --ew-gold: #f5c86f;
+  --ew-gold-2: #d69432;
+}
+.ew[data-map='austria'] {
+  --ew-felt-1: #234b55;
+  --ew-felt-2: #172b3d;
+  --ew-gold: #f2c888;
+  --ew-gold-2: #c3914c;
+}
+.ew[data-map='istanbul'] {
+  --ew-felt-1: #623b65;
+  --ew-felt-2: #292b4e;
+  --ew-gold: #f5c5a8;
+  --ew-gold-2: #d39374;
+}
+.ew[data-map='mixed'] {
+  --ew-felt-1: #13705c;
+  --ew-felt-2: #08392f;
+}
+.ew[data-map='cyprus'] .ew-board-wrap { background: linear-gradient(145deg, #ad8455, #584025 75%); }
+.ew[data-map='austria'] .ew-board-wrap { background: linear-gradient(145deg, #8f9eaa, #344758 75%); }
+.ew[data-map='istanbul'] .ew-board-wrap { background: linear-gradient(145deg, #b28c73, #473a60 75%); }
+.ew-theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+.ew-theme-choice {
+  display: flex; align-items: center; gap: 9px; min-width: 0;
+  border: 1px solid rgba(255,255,255,.14); border-radius: 15px;
+  padding: 12px 9px; text-align: left; color: var(--ew-text);
+  background: rgba(255,255,255,.055); transition: background .15s, border-color .15s;
+}
+.ew-theme-choice[data-active='true'] {
+  border-color: var(--ew-gold); background: rgba(255,255,255,.18);
+  box-shadow: inset 0 0 0 1px var(--ew-gold);
+}
+.ew-theme-choice:focus-visible { outline: 3px solid var(--ew-gold); outline-offset: 2px; }
+.ew-theme-icon { font-size: 28px; flex-shrink: 0; }
+.ew-theme-choice strong { font-size: 13px; line-height: 1.25; }
+.ew-theme-choice small { color: var(--ew-muted); font-size: 10px; line-height: 1.3; margin-top: 3px; }
+
+.ew-map-stamp {
+  border: 1px solid rgba(59, 53, 38, .18); border-radius: 999px;
+  padding: 2px 9px; font-weight: 900; letter-spacing: .02em;
+  font-size: calc(var(--ew-u) * .28); background: rgba(255,255,255,.42); color: #4a514f;
+}
+.ew[data-map='cyprus'] .ew-center {
+  background:
+    radial-gradient(circle at 78% 12%, rgba(255,227,131,.7) 0%, transparent 27%),
+    linear-gradient(160deg, #f1e5c8 0%, #dcead9 49%, #9bd4d4 100%);
+}
+.ew[data-map='austria'] .ew-center {
+  background:
+    linear-gradient(154deg, transparent 48%, rgba(78,113,126,.14) 49%, rgba(78,113,126,.14) 57%, transparent 58%),
+    linear-gradient(30deg, #dce6e9 0%, #f8f5e9 65%, #f2e2c6 100%);
+}
+.ew[data-map='istanbul'] .ew-center {
+  background:
+    radial-gradient(circle at 80% 13%, rgba(253,176,123,.43), transparent 40%),
+    linear-gradient(160deg, #f0dec8, #e3d4d3 57%, #c9d7dd);
+}
+
+/* Turn emphasis replaces the large passive player-status card beneath the board. */
+.ew-player-card { isolation: isolate; transition: box-shadow 180ms ease, border-color 180ms ease; }
+.ew-player-card[data-turn='true'] {
+  border: 2px solid var(--ew-gold);
+  box-shadow: 0 0 0 2px rgba(255, 242, 191, .27), 0 0 24px rgba(255, 211, 117, .55);
+  animation: ew-current-turn 2.1s ease-in-out infinite;
+}
+.ew-player-card[data-turn='false'] { opacity: .88; }
+.ew-turn-indicator {
+  position: absolute;
+  top: -9px;
+  right: 6px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: var(--ew-gold);
+  color: #342410;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .035em;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  pointer-events: none;
+}
+@keyframes ew-current-turn {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(255,242,191,.25), 0 0 12px rgba(255,211,117,.38); }
+  50% { box-shadow: 0 0 0 3px rgba(255,242,191,.47), 0 0 30px rgba(255,211,117,.7); }
+}
+/* Keep both board sides reachable while inspecting a bigger board. */
+.ew-board-box { overscroll-behavior: contain; scrollbar-width: none; }
+.ew-board-box::-webkit-scrollbar { display: none; }
+@media (max-width: 767px) and (orientation: portrait) {
+  /* A few more pixels of playable board, without clipping its four corners. */
+  .ew.ew-game, .ew .ew-game { padding-left: max(5px, env(safe-area-inset-left)); padding-right: max(5px, env(safe-area-inset-right)); }
+  .ew-game-main { gap: 5px; }
+  .ew-game-side { gap: 5px; }
+}
+
+/* Auto-follow destination: visual reward fires only once the pawn finishes moving. */
+.ew-landing-burst {
+  position: absolute;
+  z-index: 7;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(255, 218, 103, .75));
+}
+.ew-landing-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--ew-u) * .9);
+  height: calc(var(--ew-u) * .9);
+  border: calc(var(--ew-u) * .10) solid #ffeb98;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .15);
+  transform: translate(-50%, -50%) scale(.3);
+  animation: ew-landing-pulse 820ms cubic-bezier(.16,.73,.22,1) both;
+}
+.ew-landing-spark {
+  position: absolute;
+  width: calc(var(--ew-u) * .14);
+  height: calc(var(--ew-u) * .14);
+  border-radius: 50%;
+  background: #fff6b6;
+  box-shadow: 0 0 6px #ffc64d;
+  animation: ew-landing-spark 740ms ease-out both;
+}
+.ew-landing-spark-one { --spark-x: calc(var(--ew-u) * -.69); --spark-y: calc(var(--ew-u) * -.52); }
+.ew-landing-spark-two { --spark-x: calc(var(--ew-u) * .60); --spark-y: calc(var(--ew-u) * -.61); animation-delay: 70ms; }
+.ew-landing-spark-three { --spark-x: calc(var(--ew-u) * .46); --spark-y: calc(var(--ew-u) * .65); animation-delay: 120ms; }
+@keyframes ew-landing-pulse {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.30); }
+  22% { opacity: .95; }
+  75% { opacity: .70; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.55); }
+}
+@keyframes ew-landing-spark {
+  0% { opacity: 0; transform: translate(0,0) scale(.4); }
+  24% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(.2); }
+}
+.ew-board-box[data-camera='follow'] { scroll-behavior: smooth; }
+@media (max-width: 767px) and (orientation: portrait) {
+  .ew .ew-board-box { margin: 0 -3px; }
+  .ew .ew-game-main header { margin: 0 3px; }
+  .ew .ew-game-side nav { gap: 3px; }
 }

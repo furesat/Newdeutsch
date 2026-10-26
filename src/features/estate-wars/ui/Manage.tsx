@@ -2,7 +2,9 @@
 import { Building2, Hotel, Landmark, Unlock } from 'lucide-react';
 import {
   GROUP_COLORS,
-  GROUP_NAMES,
+  themeGroupName,
+  themeTile,
+  themeText,
   GROUP_TILES,
   buildingCounts,
   canDo,
@@ -43,7 +45,7 @@ function ActionButton({ g, action, label, reason, tone = 'dark', icon }: { g: Ga
         {icon}
         {label}
       </button>
-      {!allowed && reason && <p className="px-1 text-xs text-[var(--ew-muted)]">{reason}</p>}
+      {!allowed && reason && <p className="px-1 text-xs text-[var(--ew-muted)]">{themeText(reason, g.view.settings.mapTheme)}</p>}
     </div>
   );
 }
@@ -80,7 +82,7 @@ export function PropertyActions({ g, index }: { g: GameCtx; index: number }) {
 }
 
 export function PropertySheet({ g, index, onClose }: { g: GameCtx; index: number; onClose: () => void }) {
-  const t = tile(index);
+  const t = themeTile(index, g.view.settings.mapTheme);
   return (
     <Sheet title={t.name} onClose={onClose}>
       {isOwnable(index) ? (
@@ -144,7 +146,7 @@ export function PortfolioSheet({ g, onClose, onOpen }: { g: GameCtx; onClose: ()
           return (
             <section key={gr} className="ew-panel overflow-hidden">
               <header className="flex items-center justify-between gap-2 px-3 py-2" style={{ borderLeft: `6px solid ${GROUP_COLORS[gr]}` }}>
-                <span className="font-extrabold">{GROUP_NAMES[gr]}</span>
+                <span className="font-extrabold">{themeGroupName(gr, g.view.settings.mapTheme)}</span>
                 <span className="text-xs font-bold text-[var(--ew-muted)]">
                   {owned.length}/{tiles.length} {full && tile(tiles[0]).kind === 'street' ? '· tam grup' : ''}
                 </span>
@@ -155,7 +157,7 @@ export function PortfolioSheet({ g, onClose, onOpen }: { g: GameCtx; onClose: ()
                   return (
                     <li key={i} className="border-t border-white/5">
                       <button type="button" className="flex w-full items-center justify-between gap-2 px-3 py-3 text-left" onClick={() => onOpen(i)}>
-                        <span className="font-bold">{tile(i).name}</span>
+                        <span className="font-bold">{themeTile(i, g.view.settings.mapTheme).name}</span>
                         <span className="flex items-center gap-1 text-xs font-bold">
                           {p.mortgaged && <span className="rounded bg-black/50 px-1.5 py-0.5">İpotekli</span>}
                           {p.houses === 5 ? <span className="rounded bg-red-600 px-1.5 py-0.5">Otel</span> : p.houses > 0 ? <span className="rounded bg-green-600 px-1.5 py-0.5">{p.houses} ev</span> : null}

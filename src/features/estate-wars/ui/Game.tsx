@@ -1,13 +1,13 @@
 // Estate Wars — in-game screen: players bar, board, context actions, sheets and overlays.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume2, VolumeX, ZoomIn, ZoomOut, Lock, WifiOff, Trophy } from 'lucide-react';
-import { fromPublicView, netWorth, type LogEntry } from '../engine';
+import { fromPublicView, netWorth, themeText, type LogEntry, type MapTheme } from '../engine';
 import { useAnimations } from '../animations/useAnimations';
 import { play, setSoundOn, soundOn, setSoundVolume, soundVolume, unlockAudio } from '../audio/sound';
 import type { RoomApi } from '../realtime/useRoom';
 import { ActionPanel } from './ActionPanel';
 import { Board } from './Board';
-import { duration, money } from './format';
+import { center, duration, money } from './format';
 import { PawnIcon } from './icons';
 import { PortfolioSheet, PropertySheet, type GameCtx } from './Manage';
 import { Sheet } from './Sheet';
@@ -15,7 +15,7 @@ import { TradeSheet } from './Trade';
 import { useReducedMotion } from './motion';
 
 const REACTIONS = ['😂', '😡', '😎', '💸', '❤️', '👀'];
-const PHRASES = ['Kiramı öde bakalım!', 'Bu arsayı istiyorum.', 'Ticaret yapalım.', 'Bittin sen!', 'Şanslıymışsın.', 'Sıra sende!'];
+const PHRASES = ['Kiramı öde bakalım! 😂', 'Şu arsaya göz koydum! 👀', 'Bir takas yapalım mı? 🤝', 'Heyecan dorukta! 😎', 'Bugün şanslı günün! 🍀', 'Sıra sende, zarları kap! 🎲'];
 
 type SheetKind = null | 'portfolio' | 'trade' | 'log' | 'settings' | 'react' | { tile: number };
 
@@ -50,8 +50,26 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
   const [sound, setSound] = useState(soundOn);
   const [volume, setVolume] = useState(soundVolume);
   const boardBox = useRef<HTMLDivElement>(null);
-  const size = useBoardSize(boardBox, zoom);
+  // In portrait, briefly follow the rolling pawn at 128%, then return to full board.
+  // A player's manual 140/180% zoom is respected instead of being overridden.
+  const followCamera = anim.cameraActive && !reduced;
+  const displayZoom = followCamera && zoom === 1 ? 1.28 : zoom;
+  const size = useBoardSize(boardBox, displayZoom);
   const close = useCallback(() => setSheet(null), []);
+  useLayoutEffect(() => {
+    const el = boardBox.current;
+    if (!el || displayZoom <= 1) return;
+    const p = anim.cameraTile === null ? { x: .5, y: .5 } : center(anim.cameraTile);
+    const left = Math.max(0, Math.round(p.x * size + 6 - el.clientWidth / 2));
+    const top = Math.max(0, Math.round(p.y * size + 6 - el.clientHeight / 2));
+    // Each visible pawn hop re-centres the camera without jerking the page itself.
+    if (anim.cameraTile !== null && !reduced && typeof el.scrollTo === 'function') {
+      el.scrollTo({ left, top, behavior: 'smooth' });
+    } else {
+      el.scrollLeft = left;
+      el.scrollTop = top;
+    }
+  }, [displayZoom, size, anim.cameraTile, reduced]);
   const [resultOpen, setResultOpen] = useState(true);
 
   // Errors become a short toast.
@@ -74,6 +92,11 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
 
   const incoming = view.trade && view.trade.to === me;
   const over = view.status === 'over';
+  // When the opponent is playing, their highlighted name replaces the giant waiting panel.
+  // Keep the action panel for shared auction decisions and personal mortgage decisions.
+  const passiveTurn = !over && view.turn.seat !== me &&
+    view.phase.kind !== 'auction' &&
+    !view.mortgageChoices.some((choice) => choice.seat === me);
 
   return (
     <div className="ew-safe ew-game" onPointerDown={unlockAudio}>
@@ -84,7 +107,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
             const turn = view.turn.seat === p.seat && view.status === 'playing';
             const fl = anim.floats.filter((f) => f.seat === p.seat);
             return (
-              <div key={p.seat} className={`ew-panel relative flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 ${turn ? 'ew-turn-glow' : ''}`} aria-current={turn ? 'true' : undefined}>
+              <div key={p.seat} className={`ew-panel ew-player-card relative flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 ${turn ? 'ew-turn-glow' : ''}`} data-turn={turn} aria-current={turn ? 'true' : undefined} aria-label={`${p.name}, ${turn ? 'şu an oynuyor' : 'sırasını bekliyor'}`}>
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white" style={{ background: p.color, boxShadow: '0 0 0 2px #fff' }}>
                   <PawnIcon pawn={p.pawn} size={18} />
                 </span>
@@ -99,6 +122,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
                     {money(p.cash)}
                   </p>
                 </div>
+                {turn && <span className="ew-turn-indicator" aria-hidden="true">🎲 SIRA</span>}
                 {fl.map((f) => (
                   <span key={f.id} className="ew-float ew-num" style={{ left: '50%', top: 4, color: f.amount >= 0 ? 'var(--ew-good)' : 'var(--ew-bad)' }}>
                     {f.amount >= 0 ? '+' : '−'}
@@ -112,16 +136,17 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
         <div className="flex items-center justify-between gap-2 px-1 text-xs font-bold text-[var(--ew-muted)]">
           <span className="flex items-center gap-1.5">
             {room.conn === 'live' ? <span className="ew-pulse-dot" aria-hidden /> : room.conn === 'offline' ? <WifiOff size={12} aria-hidden /> : <span className="h-2 w-2 rounded-full bg-[var(--ew-gold)]" aria-hidden />}
-            {room.conn === 'live' ? 'Canlı' : room.conn === 'offline' ? 'Bağlantı yok — yeniden deneniyor' : 'Senkron'} · Tur {view.turn.number}
+            {room.conn === 'live' ? 'Canlı' : room.conn === 'offline' ? 'Bağlantı yok — yeniden deneniyor' : 'Senkron'} · Tur {view.turn.number}{followCamera ? ' · 🎥 Takip' : ''}
           </span>
           <span className="flex gap-1">
-            <button type="button" className="ew-ghost !min-h-[34px] !min-w-[34px] !px-2" onClick={() => setZoom((z) => (z > 1 ? 1 : 1.7))} aria-label={zoom > 1 ? 'Uzaklaştır' : 'Yakınlaştır'}>
-              {zoom > 1 ? <ZoomOut size={16} /> : <ZoomIn size={16} />}
+            <button type="button" className="ew-ghost !min-h-[34px] !min-w-[34px] !px-2" onClick={() => setZoom((z) => (z === 1 ? 1.4 : z === 1.4 ? 1.8 : 1))} aria-label={zoom >= 1.8 ? 'Tahtayı ekrana sığdır' : 'Tahtayı yakınlaştır'} title="Tahta yakınlaştırma">
+              {zoom >= 1.8 ? <ZoomOut size={16} /> : <ZoomIn size={16} />}
+              <span className="text-[10px] font-extrabold tabular-nums">{Math.round(zoom * 100)}%</span>
             </button>
           </span>
         </div>
-        <div ref={boardBox} className={`relative min-h-0 flex-1 ${zoom > 1 ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} style={{ touchAction: zoom > 1 ? 'pan-x pan-y' : 'manipulation' }}>
-          <div style={zoom > 1 ? { width: size + 12, height: size + 12 } : undefined}>
+        <div ref={boardBox} className={`ew-board-box relative min-h-0 flex-1 ${displayZoom > 1 ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} data-camera={followCamera ? 'follow' : 'normal'} style={{ touchAction: displayZoom > 1 ? 'pan-x pan-y' : 'manipulation' }}>
+          <div style={displayZoom > 1 ? { width: size + 12, height: size + 12 } : undefined}>
             <Board
               view={view}
               size={size}
@@ -129,6 +154,8 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
               hops={anim.hops}
               jumping={anim.jumping}
               highlight={anim.highlight}
+              landing={anim.landing}
+              landingBeat={anim.landingBeat}
               dice={anim.dice}
               rolling={anim.rolling}
               spin={anim.spin}
@@ -146,7 +173,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
             <ArrowLeftRight size={18} /> {view.players[view.trade!.from].name} takas teklif etti — incele
           </button>
         )}
-        <div className="ew-panel p-3">
+        {!passiveTurn && <div className="ew-panel p-3">
           {over ? (
             <div className="flex flex-col items-center gap-2 py-1">
               <Trophy className="text-[var(--ew-gold)]" aria-hidden />
@@ -155,7 +182,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
           ) : (
             <ActionPanel g={g} onPortfolio={() => setSheet('portfolio')} animating={anim.busy} onDeed={(i) => setSheet({ tile: i })} />
           )}
-        </div>
+        </div>}
         <nav className="grid grid-cols-5 gap-1.5" aria-label="Oyun menüsü">
           <NavBtn label="Mülklerim" onClick={() => setSheet('portfolio')} icon={<HomeIcon size={20} />} />
           <NavBtn label="Ticaret" onClick={() => setSheet('trade')} icon={<ArrowLeftRight size={20} />} badge={!!incoming} disabled={over} />
@@ -168,7 +195,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
       {/* sheets */}
       {sheet === 'portfolio' && <PortfolioSheet g={g} onClose={close} onOpen={(i) => setSheet({ tile: i })} />}
       {sheet === 'trade' && <TradeSheet g={g} onClose={close} />}
-      {sheet === 'log' && <LogSheet log={view.log} onClose={close} />}
+      {sheet === 'log' && <LogSheet log={view.log} theme={view.settings.mapTheme} onClose={close} />}
       {sheet === 'react' && (
         <Sheet title="Tepki gönder" onClose={close}>
           <div className="grid grid-cols-6 gap-2">
@@ -274,7 +301,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
               {anim.card.seat !== undefined ? ` · ${view.players[anim.card.seat]?.name}` : ''}
             </p>
             <h3 className="ew-display mt-2 text-2xl font-bold">{anim.card.title}</h3>
-            <p className="mt-3 text-[16px] leading-relaxed">{anim.card.text}</p>
+            <p className="mt-3 text-[16px] leading-relaxed">{themeText(anim.card.text, view.settings.mapTheme)}</p>
             <p className="mt-4 text-xs font-bold opacity-60">Kapatmak için dokun</p>
           </div>
         </div>
@@ -308,14 +335,14 @@ function NavBtn({ label, icon, onClick, badge, disabled }: { label: string; icon
   );
 }
 
-function LogSheet({ log, onClose }: { log: LogEntry[]; onClose: () => void }) {
+function LogSheet({ log, onClose, theme }: { log: LogEntry[]; onClose: () => void; theme?: MapTheme }) {
   return (
     <Sheet title="Oyun geçmişi" onClose={onClose}>
       <ol className="flex flex-col gap-1.5">
         {[...log].reverse().map((e) => (
           <li key={e.seq} className="rounded-xl bg-white/5 px-3 py-2 text-[14px] leading-snug">
             <span className="mr-2 text-[11px] font-bold text-[var(--ew-muted)]">{new Date(e.at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}</span>
-            {e.text}
+            {themeText(e.text, theme)}
           </li>
         ))}
       </ol>

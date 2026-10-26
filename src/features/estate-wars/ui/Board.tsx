@@ -1,7 +1,7 @@
 // Estate Wars — the 40-tile board, pawns and the centre (decks, dice, last event).
 import { memo } from 'react';
 import { Car, Gift, HelpCircle, Landmark, Lightbulb, Lock, ParkingCircle, Siren, Train, Droplets, ArrowLeft } from 'lucide-react';
-import { GROUP_COLORS, TILES, type PropState, type PublicState, type Tile } from '../engine';
+import { GROUP_COLORS, TILES, themeTile, themeName, type PropState, type PublicState, type Tile } from '../engine';
 import { GRID_TEMPLATE, cell, center, money } from './format';
 import { PawnIcon } from './icons';
 import { Dice } from './Dice';
@@ -13,6 +13,8 @@ interface Props {
   hops: number[];
   jumping: boolean[];
   highlight: number | null;
+  landing: number | null;
+  landingBeat: number;
   dice: [number, number] | null;
   rolling: boolean;
   spin: number;
@@ -135,7 +137,7 @@ const BoardTile = memo(function BoardTile({ t, p, ownerColor, u, hl, onTile }: {
   );
 });
 
-export function Board({ view, size, positions, hops, jumping, highlight, dice, rolling, spin, ticker, onTile }: Props) {
+export function Board({ view, size, positions, hops, jumping, highlight, landing, landingBeat, dice, rolling, spin, ticker, onTile }: Props) {
   const u = size / 12.2;
   const pawnsAt = new Map<number, number[]>();
   view.players.forEach((p) => {
@@ -146,7 +148,8 @@ export function Board({ view, size, positions, hops, jumping, highlight, dice, r
   return (
     <div className="ew-board-wrap" style={{ width: size + 12, height: size + 12, ['--ew-u' as string]: `${u}px` }}>
       <div className="ew-board" style={{ gridTemplateColumns: GRID_TEMPLATE, gridTemplateRows: GRID_TEMPLATE }} role="group" aria-label="Oyun tahtası">
-        {TILES.map((t) => {
+        {TILES.map((base) => {
+          const t = themeTile(base.index, view.settings.mapTheme);
           const p = view.props[String(t.index)];
           const owner = p?.owner !== null && p?.owner !== undefined ? view.players[p.owner]?.color : undefined;
           return <BoardTile key={t.index} t={t} p={p} ownerColor={owner} u={u} hl={highlight === t.index} onTile={onTile} />;
@@ -161,6 +164,9 @@ export function Board({ view, size, positions, hops, jumping, highlight, dice, r
           <div className="ew-logo" aria-hidden>
             ESTATE<span>WARS</span>
           </div>
+          <div className="ew-map-stamp" aria-label={`Rota: ${themeName(view.settings.mapTheme)}`}>
+            {themeName(view.settings.mapTheme)}
+          </div>
           <Dice dice={dice} rolling={rolling} spin={spin} />
           <p className="ew-ticker" aria-live="polite">
             {ticker}
@@ -171,6 +177,14 @@ export function Board({ view, size, positions, hops, jumping, highlight, dice, r
         </div>
       </div>
       <div className="pointer-events-none absolute" style={{ inset: 6 }}>
+        {landing !== null && (
+          <div key={landingBeat} className="ew-landing-burst" style={{ left: center(landing).x * size, top: center(landing).y * size }} aria-hidden="true">
+            <span className="ew-landing-ring" />
+            <span className="ew-landing-spark ew-landing-spark-one" />
+            <span className="ew-landing-spark ew-landing-spark-two" />
+            <span className="ew-landing-spark ew-landing-spark-three" />
+          </div>
+        )}
         {[...pawnsAt.entries()].flatMap(([pos, seats]) =>
           seats.map((seat, k) => {
             const pl = view.players[seat];
