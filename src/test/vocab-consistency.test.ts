@@ -9,19 +9,21 @@ const items: { where: string; v: VocabItem }[] = TYPED_COURSES.flatMap((c) =>
     m.lessons.flatMap((l) => l.blocks.flatMap((b) => (b.type === 'vocab' ? b.items.map((v) => ({ where: l.id, v })) : [])))));
 const noun = (de: string) => de.trim().replace(/^(der|die|das)\s+/, '');
 const plural = (p: string) => p.trim().replace(/^die\s+/, '');
+// Same spelling, different word: article or plural may differ by meaning (der/die See, Bank → Banken/Bänke).
+const HOMONYMS = new Set(['See', 'Bank', 'Band', 'Leiter', 'Steuer', 'Tor', 'Schild', 'Kiefer', 'Gehalt', 'Erbe', 'Golf', 'Mutter', 'Wort']);
 
 describe('vocabulary consistency across courses', () => {
   it('has entries to check', () => expect(items.length).toBeGreaterThan(2000));
 
   it('gives each noun one article', () => {
     const seen = new Map<string, Set<string>>();
-    for (const { v } of items) if (v.article) seen.set(noun(v.de), (seen.get(noun(v.de)) ?? new Set()).add(v.article));
+    for (const { v } of items) if (v.article && !HOMONYMS.has(noun(v.de))) seen.set(noun(v.de), (seen.get(noun(v.de)) ?? new Set()).add(v.article));
     expect([...seen].filter(([, a]) => a.size > 1).map(([n]) => n)).toEqual([]);
   });
 
   it('gives each noun one plural', () => {
     const seen = new Map<string, Set<string>>();
-    for (const { v } of items) if (v.article && v.plural) seen.set(noun(v.de), (seen.get(noun(v.de)) ?? new Set()).add(plural(v.plural)));
+    for (const { v } of items) if (v.article && v.plural && !HOMONYMS.has(noun(v.de))) seen.set(noun(v.de), (seen.get(noun(v.de)) ?? new Set()).add(plural(v.plural)));
     expect([...seen].filter(([, p]) => p.size > 1).map(([n]) => n)).toEqual([]);
   });
 
