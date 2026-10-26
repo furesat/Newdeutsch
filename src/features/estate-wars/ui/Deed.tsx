@@ -1,9 +1,9 @@
 // Estate Wars — title deed card for streets, stations and companies.
-import { GROUP_COLORS, GROUP_NAMES, RAIL_RENT, mortgageValue, tile, unmortgageCost, type PublicState } from '../engine';
+import { GROUP_COLORS, RAIL_RENT, mortgageValue, themeTile, themeGroupName, unmortgageCost, type PublicState } from '../engine';
 import { money } from './format';
 
 export function Deed({ index, view, compact = false }: { index: number; view: PublicState; compact?: boolean }) {
-  const t = tile(index);
+  const t = themeTile(index, view.settings.mapTheme);
   const p = view.props[String(index)];
   const owner = p && p.owner !== null ? view.players[p.owner] : null;
   const head = t.group ? GROUP_COLORS[t.group] : '#33363F';
@@ -11,7 +11,7 @@ export function Deed({ index, view, compact = false }: { index: number; view: Pu
   return (
     <div className="ew-deed">
       <div className="ew-deed-head" style={{ background: `linear-gradient(135deg, ${head}, ${head}cc)`, color: isLight(head) ? '#111418' : '#fff', textShadow: isLight(head) ? 'none' : undefined }}>
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] opacity-90">{t.group ? GROUP_NAMES[t.group] : 'Tapu'}</p>
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] opacity-90">{t.group ? themeGroupName(t.group, view.settings.mapTheme) : 'Tapu'}</p>
         <h3 className="ew-display text-xl font-bold leading-tight">{t.name}</h3>
         {t.price ? <p className="ew-num text-sm font-bold opacity-95">Fiyat {money(t.price)}</p> : null}
       </div>

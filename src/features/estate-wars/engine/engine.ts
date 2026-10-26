@@ -2,6 +2,7 @@
 // The server is the only caller that persists results; the client uses it read-only (canDo).
 import { BOARD_SIZE, DEFAULT_SETTINGS, GROUP_TILES, JAIL_TILE, OWNABLE, interestOnly, mortgageValue, tile, unmortgageCost } from './board.js';
 import { card, deckCards } from './cards.js';
+import { nameLocative, nameDative } from './themes.js';
 import {
   activeSeats,
   buildingCounts,
@@ -91,7 +92,7 @@ export function createGame(host: { name: string; pawn: string }, now: number, se
     endedAt: null,
     recent: [],
   };
-  log({ s, rng: { int: () => 0 }, now }, { kind: 'info', text: `${name} masayı kurdu.`, seat: 0 });
+  log({ s, rng: { int: () => 0 }, now }, { kind: 'info', text: `${name} masayı kurdu. Hadi bakalım! 🎲`, seat: 0 });
   return s;
 }
 
@@ -106,7 +107,7 @@ export function addPlayer(state: GameState, p: { name: string; pawn: string }, n
   const s = clone(state);
   const seat = s.players.length;
   s.players.push(newPlayer(seat, name, p.pawn, s.settings));
-  log({ s, rng: { int: () => 0 }, now }, { kind: 'info', text: `${name} masaya oturdu.`, seat });
+  log({ s, rng: { int: () => 0 }, now }, { kind: 'info', text: `${name} de masada! Başlasın kapışma. 🤝`, seat });
   return { state: s, seat };
 }
 
@@ -151,7 +152,7 @@ function charge(c: Ctx, debtor: number, creditor: Creditor, amount: number, reas
     proceed(c, then);
     return;
   }
-  const who = creditor === 'bank' ? 'bankaya' : `${nameOf(c, creditor)} adlı oyuncuya`;
+  const who = creditor === 'bank' ? 'bankaya' : nameDative(nameOf(c, creditor));
   if (c.s.players[debtor].cash >= amount) {
     pay(c, debtor, creditor, amount, `${nameOf(c, debtor)} ${who} ${fmt(amount)} ödedi (${reason}).`, rent);
     proceed(c, then);
@@ -179,14 +180,14 @@ function afterMove(c: Ctx): void {
 
 // ——— movement ———
 
-function sendToJail(c: Ctx, seat: number, why: string): void {
+function sendToJail(c: Ctx, seat: number, _why: string): void {
   const p = c.s.players[seat];
   const from = p.position;
   p.position = JAIL_TILE;
   p.inJail = true;
   p.jailTurns = 0;
   if (seat === c.s.turn.seat) c.s.turn.doubles = 0;
-  log(c, { kind: 'jail', text: `${p.name} hapse girdi (${why}).`, seat, from, to: JAIL_TILE, path: 'jump' });
+  log(c, { kind: 'jail', text: `${p.name} hapse girdi! 🚓`, seat, from, to: JAIL_TILE, path: 'jump' });
 }
 
 function leaveJail(c: Ctx, seat: number): void {
@@ -206,7 +207,7 @@ function move(c: Ctx, seat: number, steps: number, rent: RentContext): void {
   const from = p.position;
   const to = (from + steps) % BOARD_SIZE;
   p.position = to;
-  log(c, { kind: 'move', text: `${p.name} ${tile(to).name} karesine ilerledi.`, seat, from, to, path: 'forward' });
+  log(c, { kind: 'move', text: `${p.name}, ${tile(to).name} durağına ulaştı! 📍`, seat, from, to, path: 'forward' });
   if (from + steps >= BOARD_SIZE) passGo(c, seat);
   landOn(c, seat, rent);
 }
@@ -215,7 +216,7 @@ function moveTo(c: Ctx, seat: number, to: number, collectGo: boolean, rent: Rent
   const p = c.s.players[seat];
   const from = p.position;
   p.position = to;
-  log(c, { kind: 'move', text: `${p.name} ${tile(to).name} karesine gitti.`, seat, from, to, path: 'forward' });
+  log(c, { kind: 'move', text: `${p.name}, ${tile(to).name} noktasında! 📍`, seat, from, to, path: 'forward' });
   if (collectGo && to < from) passGo(c, seat);
   landOn(c, seat, rent);
 }
@@ -300,7 +301,7 @@ function drawCard(c: Ctx, seat: number, deck: DeckId): void {
       const from = p.position;
       const to = (from - e.steps + BOARD_SIZE) % BOARD_SIZE;
       p.position = to;
-      log(c, { kind: 'move', text: `${p.name} ${e.steps} kare geri gitti: ${tile(to).name}.`, seat, from, to, path: 'back' });
+      log(c, { kind: 'move', text: `${p.name} biraz geri gitti. Durak: ${tile(to).name}!`, seat, from, to, path: 'back' });
       landOn(c, seat, { dice: c.s.turn.dice });
       return;
     }
@@ -341,7 +342,7 @@ function payEachFrom(c: Ctx, seat: number, others: number[], amount: number, rea
     return;
   }
   if (c.s.players[seat].cash >= amount) {
-    pay(c, seat, first, amount, `${nameOf(c, seat)} ${nameOf(c, first)} adlı oyuncuya ${fmt(amount)} ödedi (${reason}).`);
+    pay(c, seat, first, amount, `${nameOf(c, seat)} ${nameDative(nameOf(c, first))} ${fmt(amount)} ödedi (${reason}).`);
     payEachFrom(c, seat, rest, amount, reason);
   } else charge(c, seat, first, amount, reason, { kind: 'afterMove' });
 }
@@ -356,7 +357,7 @@ function collectEachTo(c: Ctx, seat: number, others: number[], amount: number, r
     charge(c, first, seat, amount, reason, { kind: 'afterMove' });
     return;
   }
-  pay(c, first, seat, amount, `${nameOf(c, first)} ${nameOf(c, seat)} adlı oyuncuya ${fmt(amount)} ödedi (${reason}).`);
+  pay(c, first, seat, amount, `${nameOf(c, first)} ${nameDative(nameOf(c, seat))} ${fmt(amount)} ödedi (${reason}).`);
   collectEachTo(c, seat, rest, amount, reason);
 }
 
@@ -398,7 +399,7 @@ function bankrupt(c: Ctx, seat: number, creditor: Creditor, why: string): void {
     s.winner = left[0] ?? null;
     s.endedAt = c.now;
     s.phase = { kind: 'over' };
-    if (s.winner !== null) log(c, { kind: 'win', text: `${s.players[s.winner].name} oyunu kazandı!`, seat: s.winner });
+    if (s.winner !== null) log(c, { kind: 'win', text: `${s.players[s.winner].name} oyunu kazandı! Tebrikler! 🏆`, seat: s.winner });
     return;
   }
   if (s.turn.seat === seat) endTurn(c);
@@ -417,7 +418,7 @@ function endTurn(c: Ctx): void {
   }
   s.turn = { seat: next, number: s.turn.number + 1, doubles: 0, dice: null };
   s.phase = { kind: 'awaitRoll' };
-  log(c, { kind: 'turn', text: `Sıra ${s.players[next].name} adlı oyuncuda.`, seat: next });
+  log(c, { kind: 'turn', text: `Sıra ${nameLocative(s.players[next].name)}! 🎲`, seat: next });
 }
 
 // ——— trades ———
@@ -441,7 +442,7 @@ function validateSide(s: GameState, seat: number, side: TradeSide): void {
   for (const i of side.props) {
     if (!OWNABLE.includes(i)) fail('trade', 'Geçersiz mülk.');
     const pr = propOf(s, i);
-    if (pr.owner !== seat) fail('trade', `${tile(i).name} artık ${s.players[seat].name} adlı oyuncuya ait değil.`);
+    if (pr.owner !== seat) fail('trade', `${tile(i).name} artık ${nameDative(s.players[seat].name)} ait değil.`);
     if (tile(i).kind === 'street' && groupBuildings(s, groupOf(i)) > 0)
       fail('trade', `${tile(i).name}: renk grubunda bina varken mülk devredilemez. Önce binaları sat.`);
   }
@@ -581,7 +582,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       s.startedAt = now;
       s.turn = { seat: starter, number: 1, doubles: 0, dice: null };
       s.phase = { kind: 'awaitRoll' };
-      log(c, { kind: 'turn', text: `Oyun başladı! İlk sıra ${s.players[starter].name} adlı oyuncuda.`, seat: starter });
+      log(c, { kind: 'turn', text: `Oyun başladı! İlk zar ${nameLocative(s.players[starter].name)}! 🎲`, seat: starter });
       break;
     }
     case 'ROLL': {
@@ -592,7 +593,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       const d = rollDice(rng);
       s.turn.dice = d;
       const isDouble = d[0] === d[1];
-      log(c, { kind: 'dice', text: `${me.name} zar attı: ${d[0]} + ${d[1]}${isDouble ? ' (çift!)' : ''}.`, seat, dice: d });
+      log(c, { kind: 'dice', text: `${me.name} zarları bıraktı: ${d[0]} + ${d[1]}${isDouble ? ' · Çift geldi! 🎉' : ''}`, seat, dice: d });
       if (me.inJail) {
         if (isDouble) {
           leaveJail(c, seat);
@@ -648,7 +649,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       me.cash -= t.price!;
       propOf(s, ph.tile).owner = seat;
       me.stats.bought += 1;
-      log(c, { kind: 'buy', text: `${me.name} ${t.name} mülkünü ${fmt(t.price!)} karşılığında satın aldı.`, seat, tile: ph.tile, amount: t.price });
+      log(c, { kind: 'buy', text: `${me.name}, ${t.name} tapusunu kaptı! ${fmt(t.price!)} ödendi. 🏠`, seat, tile: ph.tile, amount: t.price });
       afterMove(c);
       break;
     }
@@ -674,7 +675,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       }
       ph.high = amount;
       ph.highBidder = seat;
-      log(c, { kind: 'auction', text: `${me.name} ${fmt(amount)} teklif etti.`, seat, amount });
+      log(c, { kind: 'auction', text: `${me.name} masaya ${fmt(amount)} koydu! Kim artırır? 🔨`, seat, amount });
       settleAuction(c);
       break;
     }
@@ -684,7 +685,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       if (ph.passed.includes(seat)) fail('passed', 'Zaten çekildin.');
       if (ph.highBidder === seat) fail('high', 'En yüksek teklif sende; çekilemezsin.');
       ph.passed.push(seat);
-      log(c, { kind: 'auction', text: `${me.name} açık artırmadan çekildi.`, seat });
+      log(c, { kind: 'auction', text: `${me.name} bu tur pas geçti. 👀`, seat });
       settleAuction(c);
       break;
     }
@@ -799,7 +800,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       needPlaying();
       if (ph.kind !== 'debt' || ph.debtor !== seat) fail('phase', 'Ödenecek borcun yok.');
       if (me.cash < ph.amount) fail('cash', `Borcu ödemek için ${fmt(ph.amount - me.cash)} daha gerekiyor.`);
-      const who = ph.creditor === 'bank' ? 'bankaya' : `${nameOf(c, ph.creditor)} adlı oyuncuya`;
+      const who = ph.creditor === 'bank' ? 'bankaya' : nameDative(nameOf(c, ph.creditor));
       pay(c, seat, ph.creditor, ph.amount, `${me.name} ${who} ${fmt(ph.amount)} ödedi (${ph.reason}).`, !!ph.rent);
       proceed(c, ph.then);
       break;
@@ -813,7 +814,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
     }
     case 'RESIGN': {
       needPlaying();
-      log(c, { kind: 'info', text: `${me.name} pes etti.`, seat });
+      log(c, { kind: 'info', text: `${me.name} oyundan çekildi. Güzel maçtı! 🤝`, seat });
       bankrupt(c, seat, 'bank', 'pes etti');
       break;
     }

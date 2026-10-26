@@ -4,6 +4,8 @@
 import { addPlayer, applyAction, createGame, errorMessage, rememberCommand } from '../engine/engine.js';
 import { RuleError, type Action, type GameState, type LogEntry, type Rng } from '../engine/types.js';
 import { toPublicView, type PublicState } from '../engine/view.js';
+import { mapTheme } from '../engine/themes.js';
+import { DEFAULT_SETTINGS } from '../engine/board.js';
 import type { EstateStore, GameRecord } from './store';
 
 export type Broadcast = (topic: string, event: string, payload: Record<string, unknown>) => Promise<void>;
@@ -23,7 +25,7 @@ export interface Reply {
 }
 
 export const REACTIONS = ['😂', '😡', '😎', '💸', '❤️', '👀'] as const;
-export const PHRASES = ['Kiramı öde bakalım!', 'Bu arsayı istiyorum.', 'Ticaret yapalım.', 'Bittin sen!', 'Şanslıymışsın.', 'Sıra sende!'] as const;
+export const PHRASES = ['Kiramı öde bakalım! 😂', 'Şu arsaya göz koydum! 👀', 'Bir takas yapalım mı? 🤝', 'Heyecan dorukta! 😎', 'Bugün şanslı günün! 🍀', 'Sıra sende, zarları kap! 🎲'] as const;
 
 const ACTION_TYPES = new Set<Action['type']>([
   'SET_READY', 'START', 'ROLL', 'PAY_JAIL', 'USE_JAIL_CARD', 'BUY', 'DECLINE', 'BID', 'PASS_AUCTION', 'BUILD', 'SELL_BUILDING',
@@ -114,7 +116,7 @@ export function createEstateService(deps: ServiceDeps) {
   async function create(body: Record<string, unknown>): Promise<Reply> {
     let state: GameState;
     try {
-      state = createGame({ name: String(body.name ?? ''), pawn: String(body.pawn ?? '') }, now());
+      state = createGame({ name: String(body.name ?? ''), pawn: String(body.pawn ?? '') }, now(), { ...DEFAULT_SETTINGS, mapTheme: mapTheme(body.mapTheme) });
     } catch (e) {
       return err(400, errorMessage(e));
     }
