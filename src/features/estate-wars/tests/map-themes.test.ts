@@ -37,7 +37,7 @@ describe('Estate Wars regional boards', () => {
     const state = createGame({ name: 'Furkan', pawn: 'rocket' }, 100, { ...DEFAULT_SETTINGS, mapTheme: 'cyprus' });
     expect(state.settings.mapTheme).toBe('cyprus');
     expect(themeTile(1, state.settings.mapTheme).name).toBe('Lefkoşa Bandabuliya');
-    expect(themeTile(1).name).toBe('Kadıköy Çarşı');
+    expect(themeTile(1).name).toBe('Kars Çarşısı'); // Pre-theme sessions retain their classic board.
     expect(themeGroupName('brown', 'cyprus')).toBe('Lefkoşa');
     expect(themeGroupName('rail')).toBe(GROUP_NAMES.rail);
   });
