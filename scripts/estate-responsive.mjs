@@ -63,7 +63,7 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   let count = 0;
-  for (const width of [320, 360, 375, 390, 402, 430, 440, 768, 1024]) {
+  for (const width of (process.env.ESTATE_FOCUS_ONLY ? [] : [320, 360, 375, 390, 402, 430, 440, 768, 1024])) {
     for (const theme of ['mixed', 'cyprus', 'austria', 'istanbul']) {
       await page.setViewportSize({ width, height: 874 });
       await page.goto(`http://127.0.0.1:${port}/__estate-fit?theme=${theme}`);
@@ -104,6 +104,36 @@ try {
     assert(!problems.length, `402px occupied tile ${position}: ${problems.join(', ')}`);
   }
   console.log('PASS both pawns on each of the 40 tiles, all four edges and corners');
+  {
+    const zoomButton = page.getByRole('button', { name: 'Tahta yakınlaştırma' });
+    await zoomButton.click();
+    const range = page.getByRole('slider');
+    await range.focus(); await page.keyboard.press('End');
+    // A non-focusable percentage/padding tap must remain inside the popover.
+    await page.locator('.ew-zoom-panel output').click();
+    assert(await range.count() === 1, 'inside percentage tap retains panel');
+    const anchor = await page.locator('.ew-board-box').evaluate(async el => {
+      el.scrollLeft = el.scrollWidth - el.clientWidth - 15;
+      el.scrollTop = el.scrollHeight - el.clientHeight - 15;
+      await new Promise(requestAnimationFrame);
+      const extent = el.querySelector('.ew-board-wrap').getBoundingClientRect().width;
+      return { x: (el.scrollLeft + el.clientWidth / 2) / extent, y: (el.scrollTop + el.clientHeight / 2) / extent };
+    });
+    await range.focus();
+    for (let step = 0; step < 10; step++) await page.keyboard.press('ArrowLeft');
+    assert(await range.inputValue() === '150', 'shrink to 150%');
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    const drift = await page.locator('.ew-board-box').evaluate((el, anchor) => {
+      const extent = el.querySelector('.ew-board-wrap').getBoundingClientRect().width;
+      const left = Math.max(0, Math.min(extent - el.clientWidth, anchor.x * extent - el.clientWidth / 2));
+      const top = Math.max(0, Math.min(extent - el.clientHeight, anchor.y * extent - el.clientHeight / 2));
+      return { value: Math.max(Math.abs(left - el.scrollLeft), Math.abs(top - el.scrollTop)), left, top, actualLeft: el.scrollLeft, actualTop: el.scrollTop, extent, width: el.clientWidth, height: el.clientHeight, scrollWidth: el.scrollWidth, outer: el.firstElementChild.getBoundingClientRect().toJSON(), childStyle: el.firstElementChild.getAttribute('style'), anchor }; 
+    }, anchor);
+    assert(drift.value <= 2, `zoom-out centre drift ${JSON.stringify(drift)}`);
+    await page.getByRole('button', { name: 'Sığdır' }).click();
+    await page.keyboard.press('Escape');
+    console.log('PASS inside popover taps and right/bottom pan anchor while shrinking 200% to 150%');
+  }
   // Move across GO: the camera must run and then release to fitted view.
   await page.evaluate(() => window.dispatchEvent(new CustomEvent('estate-fixture-position', { detail: { position: 2, animate: true } })));
   await page.locator('.ew-board-box[data-camera="follow"]').waitFor();

@@ -35,7 +35,7 @@ function useMediaQuery(query: string): boolean {
 }
 
 function useBoardSize(ref: React.RefObject<HTMLDivElement>, zoom: number, widthFirst: boolean) {
-  const [size, setSize] = useState(340);
+  const [baseSize, setBaseSize] = useState(340);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -43,14 +43,14 @@ function useBoardSize(ref: React.RefObject<HTMLDivElement>, zoom: number, widthF
       const w = Math.max(160, el.clientWidth - 12);
       const h = Math.max(160, el.clientHeight - 12);
       const base = widthFirst ? w : Math.min(w, h);
-      setSize(Math.floor(base * zoom));
+      setBaseSize(Math.floor(base));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ref, zoom, widthFirst]);
-  return size;
+  }, [ref, widthFirst]);
+  return Math.floor(baseSize * zoom);
 }
 
 export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => void; onResign: () => void }) {
@@ -67,7 +67,18 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
     try { const z = Number(localStorage.getItem('estate-wars:board-zoom')); return z >= 1 && z <= 2 ? z : 1; } catch { return 1; }
   });
   const [zoomOpen, setZoomOpen] = useState(false);
-  const changeZoom = (z: number) => { setZoom(z); try { localStorage.setItem('estate-wars:board-zoom', String(z)); } catch { /* private browsing */ } };
+  // Capture before React changes the board dimensions; the browser may clamp scroll on shrink.
+  const visibleCenter = useRef({ x: .5, y: .5 });
+  const rememberCenter = (el: HTMLDivElement) => {
+    const extent = el.querySelector('.ew-board-wrap')?.getBoundingClientRect().width;
+    if (extent) visibleCenter.current = { x: (el.scrollLeft + el.clientWidth / 2) / extent, y: (el.scrollTop + el.clientHeight / 2) / extent };
+  };
+  const changeZoom = (z: number) => {
+    if (boardBox.current && zoom > 1) rememberCenter(boardBox.current);
+    else visibleCenter.current = { x: .5, y: .5 };
+    setZoom(z);
+    try { localStorage.setItem('estate-wars:board-zoom', String(z)); } catch { /* private browsing */ }
+  };
   const [sound, setSound] = useState(soundOn);
   const [volume, setVolume] = useState(soundVolume);
   const boardBox = useRef<HTMLDivElement>(null);
@@ -86,8 +97,8 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
     const previous = previousBoard.current;
     previousBoard.current = { size, zoom: displayZoom };
     if (displayZoom <= 1) { el.scrollLeft = 0; el.scrollTop = 0; return; }
-    const x = previous.zoom <= 1 ? .5 : (el.scrollLeft + el.clientWidth / 2) / (previous.size + 12);
-    const y = previous.zoom <= 1 ? .5 : (el.scrollTop + el.clientHeight / 2) / (previous.size + 12);
+    const x = previous.zoom <= 1 ? .5 : visibleCenter.current.x;
+    const y = previous.zoom <= 1 ? .5 : visibleCenter.current.y;
     el.scrollLeft = Math.max(0, x * (size + 12) - el.clientWidth / 2);
     el.scrollTop = Math.max(0, y * (size + 12) - el.clientHeight / 2);
   }, [displayZoom, size]);
@@ -169,7 +180,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
           </span>
           <BoardZoom value={zoom} onChange={changeZoom} open={zoomOpen} onOpenChange={setZoomOpen} />
         </div>
-        <div ref={boardBox} className={`ew-board-box relative min-h-0 flex-1 ${boardScrollable ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} data-camera={followCamera ? 'follow' : 'normal'} style={{ touchAction: boardScrollable ? 'pan-x pan-y' : 'manipulation' }}>
+        <div ref={boardBox} onScroll={e => rememberCenter(e.currentTarget)} className={`ew-board-box relative min-h-0 flex-1 ${boardScrollable ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} data-camera={followCamera ? 'follow' : 'normal'} style={{ touchAction: boardScrollable ? 'pan-x pan-y' : 'manipulation' }}>
           <div style={displayZoom > 1 ? { width: size + 12, height: size + 12 } : undefined}>
             <Board
               view={view}

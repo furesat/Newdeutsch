@@ -57,6 +57,8 @@ describe('Estate Wars compact turn UI', () => {
     const slider = screen.getByRole('slider', { name: 'Tahta yakınlaştırma' });
     expect(slider).toHaveFocus();
     expect(slider).toHaveAttribute('step', '5');
+    fireEvent.blur(slider, { relatedTarget: null });
+    expect(screen.getByRole('slider')).toBeInTheDocument();
     fireEvent.change(slider, { target: { value: '175' } });
     expect(localStorage.getItem('estate-wars:board-zoom')).toBe('1.75');
     expect(trigger).toHaveTextContent('175%');

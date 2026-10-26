@@ -906,3 +906,6 @@
 .ew-tile[data-occupied='true'][data-side='top'] .ew-tile-content { top: calc(var(--ew-u) * .65); }
 .ew-tile[data-occupied='true'][data-side='left'] .ew-tile-content { left: calc(var(--ew-u) * .65); }
 .ew-tile[data-occupied='true'][data-side='right'] .ew-tile-content { right: calc(var(--ew-u) * .65); }
+
+/* Resize coordinates synchronously; travel transitions are for actual pawn moves. */
+.ew-board-wrap[data-resizing='true'] .ew-pawn { transition: none; }

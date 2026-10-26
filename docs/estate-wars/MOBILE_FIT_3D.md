@@ -10,8 +10,8 @@ Branch: `feat/estate-wars-mobile-fit-3d`. Do not merge without Furkan's explicit
 - Percent padding did not reserve the same space as the absolute colour band, especially across differently oriented cells. Absolute content insets now reserve the correct band area on every edge.
 - Character-count font estimates ignored real glyphs, loaded fonts and available height. Labels now measure actual DOM width/height, wrap at spaces and presentation-only syllable hints, and fit through a bounded binary search. No line clamp, ellipsis or hidden replacement name is used. Full names remain in tile accessibility labels, deeds, purchase sheets and logs.
 - The perimeter track ratio is 1.9:1, giving names and prices more vertical room. Pawn and camera coordinates account for the 2 px grid border and ten 1 px gutters.
-- The zoom button opens a compact emerald/gold panel: 100–200%, 5% steps, current value and Sığdır. Manual zoom persists locally; board-only scrolling preserves the visible centre while zooming. Pointer events on the panel cannot select tiles or roll dice. Outside click, focus exit and Escape dismiss it; Escape restores trigger focus.
-- Pawn travel and body lift are separate CSS layers. Coloured resin surfaces, highlights, bevel shading, contact shadow and landing compression preserve every existing pawn icon. Same-cell pawns are offset. An occupied non-corner tile reserves an outer pawn lane, while buildings remain on the inner colour band.
+- The zoom button opens a compact emerald/gold panel: 100–200%, 5% steps, current value and Sığdır. Manual zoom persists locally; board-only scrolling preserves the visible centre while zooming. The visible centre is captured before dimension changes, preventing scroll-clamp drift when zooming out near the right/bottom edges. Pointer events on the panel cannot select tiles or roll dice; taps on its non-focusable output/padding keep it open. Outside click, focus exit and Escape dismiss it; Escape restores trigger focus.
+- Pawn travel and body lift are separate CSS layers. Coloured resin surfaces, highlights, bevel shading, contact shadow and landing compression preserve every existing pawn icon. Same-cell pawns are offset. Board resize updates pawn coordinates synchronously; only actual pawn travel is interpolated, avoiding temporary off-board scroll extents during zoom-out. An occupied non-corner tile reserves an outer pawn lane, while buildings remain on the inner colour band.
 - Green houses and taller red hotels are small SVG miniatures with roof/front/side faces, windows and shadows. Existing `houses` values render 0–4 separate houses or one hotel at 5.
 
 ## Responsive verification
@@ -32,7 +32,7 @@ Chromium with touch/mobile emulation, 874 px viewport height. Each width passed 
 
 Checks use real DOM dimensions and text Range glyph rectangles, not screenshot matching: fitted board bounds/squareness, name scroll extents, glyph containment, neighbouring label intersections, price extents, pawn/building containment, building counts, label/price/building collisions, zoom scroll extents, page width and popover bounds. The script rejects tested label sizes below 4.5 CSS px; narrow phone boards still contain physically small print, so the slider remains useful for inspection.
 
-Two pawns were placed on each of all 40 tiles at 402 px. Follow-camera activation/release, landing effect, persisted manual zoom, 5% keyboard steps, outside/Escape dismissal and OS reduced-motion handling also passed.
+Two pawns were placed on each of all 40 tiles at 402 px. A right/bottom pan followed by 200% → 150% zoom-out and non-focusable inside-popover taps have dedicated browser regressions. Follow-camera activation/release, landing effect, persisted manual zoom, 5% keyboard steps, outside/Escape dismissal and OS reduced-motion handling also passed.
 
 Reproduce with Playwright available, as for the existing estate e2e script:
 

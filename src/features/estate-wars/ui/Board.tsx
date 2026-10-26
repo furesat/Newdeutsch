@@ -162,6 +162,9 @@ const BoardTile = memo(function BoardTile({ t, p, ownerColor, u, hl, occupied, o
 });
 
 export function Board({ view, size, positions, hops, jumping, highlight, landing, landingBeat, dice, rolling, spin, ticker, onTile }: Props) {
+  const previousSize = useRef(size);
+  const resizing = previousSize.current !== size;
+  useLayoutEffect(() => { previousSize.current = size; }, [size]);
   const u = (size - 14) / 12.8;
   const pawnsAt = new Map<number, number[]>();
   view.players.forEach((p) => {
@@ -170,7 +173,7 @@ export function Board({ view, size, positions, hops, jumping, highlight, landing
     pawnsAt.set(pos, [...(pawnsAt.get(pos) ?? []), p.seat]);
   });
   return (
-    <div className="ew-board-wrap" style={{ width: size + 12, height: size + 12, ['--ew-u' as string]: `${u}px` }}>
+    <div className="ew-board-wrap" data-resizing={resizing} style={{ width: size + 12, height: size + 12, ['--ew-u' as string]: `${u}px` }}>
       <div className="ew-board" style={{ gridTemplateColumns: GRID_TEMPLATE, gridTemplateRows: GRID_TEMPLATE }} role="group" aria-label="Oyun tahtası">
         {TILES.map((base) => {
           const t = themeTile(base.index, view.settings.mapTheme);

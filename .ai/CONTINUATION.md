@@ -2,9 +2,9 @@ st: stable
 phase: done
 last: "Estate Wars full-width mobile fit, measured labels, accessible 100–200% slider, CSS resin pawns and SVG houses/hotels"
 chg:
-- f: src/features/estate-wars/ui/{Game,Board,BoardZoom,Buildings,format}.tsx + estate.css
+- f: src/features/estate-wars/ui/{Game,Board,BoardZoom,Buildings}.tsx + format.ts + estate.css
   a: fix
-  n: "box model, bounded glyph fitting, pawn lanes, zoom persistence and reduced-motion camera"
+  n: "box model, bounded glyph fitting, pawn lanes, zoom persistence, pre-resize pan anchor, inside-popover taps, synchronous resize coordinates and reduced-motion camera"
 - f: src/features/estate-wars/tests/{mobile-size,turn-ui,pieces}.test.tsx
   a: test
   n: "frame regression, zoom keyboard/dismissal, miniature counts and border/gutter coordinates"

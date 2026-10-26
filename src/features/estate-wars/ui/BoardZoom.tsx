@@ -20,7 +20,7 @@ export function BoardZoom({ value, onChange, open, onOpenChange }: {
     return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
   }, [open, onOpenChange]);
   return <div ref={root} className="ew-zoom" onClick={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}
-    onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) onOpenChange(false); }}>
+    onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) onOpenChange(false); }}>
     <button ref={trigger} type="button" className="ew-ghost" aria-label="Tahta yakınlaştırma" aria-expanded={open}
       aria-controls={id} onClick={() => onOpenChange(!open)}><ZoomIn size={16} aria-hidden />{Math.round(value * 100)}%</button>
     {open && <div id={id} className="ew-zoom-panel" role="group" aria-labelledby={`${id}-label`}>
