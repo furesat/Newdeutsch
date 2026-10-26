@@ -5,6 +5,7 @@ import { PAWNS } from '../engine';
 import { ApiError, api, inviteUrl, newSeatToken, sessions, type SeatSession } from '../realtime/api';
 import type { RoomApi } from '../realtime/useRoom';
 import { unlockAudio } from '../audio/sound';
+import { MAP_THEMES, type MapTheme } from '../engine';
 import { PAWN_NAMES, PawnIcon } from './icons';
 
 const NAME_KEY = 'estate-wars:name';
@@ -65,7 +66,7 @@ function PawnPicker({ value, onChange, taken = [] }: { value: string; onChange: 
   );
 }
 
-export function HomeScreen({ go }: { go: (path: string) => void }) {
+export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void; theme: MapTheme; setTheme: (v: MapTheme) => void }) {
   const [name, setName] = useState(lastName);
   const [pawn, setPawn] = useState('rocket');
   const [busy, setBusy] = useState(false);
@@ -79,7 +80,7 @@ export function HomeScreen({ go }: { go: (path: string) => void }) {
     setBusy(true);
     setError(null);
     try {
-      const r = await api.create(name.trim(), pawn);
+      const r = await api.create(name.trim(), pawn, theme);
       rememberName(name.trim());
       sessions.save({ roomId: r.roomId, token: r.token, seat: 0, name: name.trim(), invite: r.invite, status: 'lobby' });
       go(`/private/estate-wars/room/${r.roomId}`);
@@ -112,6 +113,28 @@ export function HomeScreen({ go }: { go: (path: string) => void }) {
               Adın
             </label>
             <input id="ew-name" className="ew-input" maxLength={18} autoComplete="nickname" value={name} placeholder="Örn. Furkan" onChange={(e) => setName(e.target.value)} />
+          </div>
+          <div>
+            <p className="ew-label mb-2">Hangi rotada oynayalım? 🌍</p>
+            <div className="ew-theme-grid" role="group" aria-label="Oyun haritası seçimi">
+              {MAP_THEMES.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  className="ew-theme-choice"
+                  data-active={theme === m.id}
+                  aria-pressed={theme === m.id}
+                  onClick={() => setTheme(m.id)}
+                >
+                  <span className="ew-theme-icon" aria-hidden>{m.icon}</span>
+                  <span className="flex flex-col items-start">
+                    <strong>{m.label}</strong>
+                    <small>{m.detail}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-[var(--ew-muted)]">Masayı kurunca rota sabitlenir. İki telefonda da aynı yerler görünür.</p>
           </div>
           <PawnPicker value={pawn} onChange={setPawn} />
           <button type="button" className="ew-btn ew-btn-big" disabled={busy || !name.trim()} onClick={() => void create()}>
@@ -300,7 +323,8 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
       <div className="flex w-full max-w-[440px] flex-col gap-4 py-6">
         <Logo />
         <section className="ew-panel p-4">
-          <h1 className="ew-display mb-3 text-xl font-bold">Masa</h1>
+          <h1 className="ew-display mb-1 text-xl font-bold">Masa</h1>
+          <p className="mb-3 text-sm text-[var(--ew-muted)]">{MAP_THEMES.find((m) => m.id === (v.settings.mapTheme ?? 'mixed'))?.icon} {MAP_THEMES.find((m) => m.id === (v.settings.mapTheme ?? 'mixed'))?.label ?? 'Karışık rota'}</p>
           <ul className="flex flex-col gap-2">
             {Array.from({ length: v.settings.maxPlayers }, (_, i) => v.players[i]).map((p, i) => (
               <li key={i} className="flex items-center gap-3 rounded-2xl bg-white/5 px-3 py-2.5">
