@@ -20,6 +20,7 @@ vi.mock('@/lib/sync', async (orig) => ({ ...(await orig<typeof import('@/lib/syn
 vi.mock('@/features/mistakes/useMistakes', () => ({ MistakesBanner: () => null }));
 
 import Review from '@/pages/Review';
+import { FlashcardBlockView } from '@/features/lesson/blocks';
 
 const view = () =>
   render(
@@ -31,14 +32,45 @@ const flush = () => act(async () => undefined);
 
 beforeEach(() => {
   cleanup();
+  card.moduleId = 'a2-m01';
+  card.front = 'tatil';
   box.evidence = emptyEvidenceStore();
 });
 
 describe('review typed recall', () => {
-  it('correct typed answer with article → check, suggested rating, objective evidence', async () => {
+  it('also shows German first in lesson flashcards', () => {
+    const { container } = render(<FlashcardBlockView block={{ type: 'flashcards', cards: [{ front: 'ev', back: 'das Haus' }] }} />);
+    expect(screen.getByRole('button', { name: 'Kart: das Haus' })).toBeInTheDocument();
+    expect(container.querySelector('[lang="de"]')).toHaveTextContent('das Haus');
+  });
+
+  it('keeps Speaking Lab production cards in their original direction', async () => {
+    card.moduleId = 'speak';
     view();
-    const input = await screen.findByRole('textbox', { name: /Almancasını yaz/ });
-    fireEvent.change(input, { target: { value: 'der urlaub' } });
+    expect(await screen.findByRole('textbox', { name: /Almancasını yaz/ })).toHaveAttribute('lang', 'de');
+    expect(document.querySelector('.review-face')?.textContent).toContain('tatil');
+  });
+
+  it('asks for English meanings in the English-medium course', async () => {
+    card.moduleId = 'en-m01';
+    card.front = 'holiday';
+    view();
+    const input = await screen.findByRole('textbox', { name: /İngilizce anlamını yaz/ });
+    expect(input).toHaveAttribute('lang', 'en');
+    expect(document.querySelector('.review-face')?.textContent).toContain('der Urlaub');
+    fireEvent.change(input, { target: { value: 'holiday' } });
+    fireEvent.click(screen.getByRole('button', { name: /Cevabımı kontrol et/ }));
+    await flush();
+    expect(screen.getByText(/Doğru hatırladın/)).toBeInTheDocument();
+  });
+
+  it('German prompt and Turkish typed meaning → check, rating, objective evidence', async () => {
+    view();
+    const input = await screen.findByRole('textbox', { name: /Türkçe anlamını yaz/ });
+    expect(document.querySelector('.review-face')?.textContent).toContain('der Urlaub');
+    expect(document.querySelector('.review-face')?.textContent).not.toContain('tatil');
+    expect(input).toHaveAttribute('lang', 'tr');
+    fireEvent.change(input, { target: { value: 'tatil' } });
     fireEvent.click(screen.getByRole('button', { name: /Cevabımı kontrol et/ }));
     await flush();
     expect(screen.getByText(/Doğru hatırladın/)).toBeInTheDocument();
@@ -48,7 +80,7 @@ describe('review typed recall', () => {
 
   it('wrong typed answer suggests "again"', async () => {
     view();
-    fireEvent.change(await screen.findByRole('textbox', { name: /Almancasını yaz/ }), { target: { value: 'Reise' } });
+    fireEvent.change(await screen.findByRole('textbox', { name: /Türkçe anlamını yaz/ }), { target: { value: 'Reise' } });
     fireEvent.click(screen.getByRole('button', { name: /Cevabımı kontrol et/ }));
     await flush();
     expect(screen.getByText(/Henüz değil/)).toBeInTheDocument();
@@ -70,22 +102,12 @@ describe('recallAnswers', () => {
     expect(recallAnswers('gehen')).toEqual({ answer: 'gehen', alts: [] });
   });
 
-  it('noun without article: word counts as recalled, article shown, suggested "hard"', async () => {
+  it('does not accept the displayed German word as a Turkish answer', async () => {
     view();
-    fireEvent.change(await screen.findByRole('textbox', { name: /Almancasını yaz/ }), { target: { value: 'Urlaub' } });
+    fireEvent.change(await screen.findByRole('textbox', { name: /Türkçe anlamını yaz/ }), { target: { value: 'der Urlaub' } });
     fireEvent.click(screen.getByRole('button', { name: /Cevabımı kontrol et/ }));
     await flush();
-    expect(screen.getByText(/artikeli de söyle: der Urlaub/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Zor/ })).toHaveAttribute('aria-describedby');
-    expect(box.evidence.items[0]).toMatchObject({ correct: true });
-  });
-
-  it('wrong article is a mistake: suggested "again", evidence not correct', async () => {
-    view();
-    fireEvent.change(await screen.findByRole('textbox', { name: /Almancasını yaz/ }), { target: { value: 'das Urlaub' } });
-    fireEvent.click(screen.getByRole('button', { name: /Cevabımı kontrol et/ }));
-    await flush();
-    expect(screen.getByText(/artikel yanlış/)).toBeInTheDocument();
     expect(box.evidence.items[0]).toMatchObject({ correct: false });
+    expect(screen.getByText(/Henüz değil/)).toHaveTextContent('tatil');
   });
 });

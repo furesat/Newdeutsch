@@ -7,6 +7,17 @@ function slug(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '');
 }
 
+/** Stored cards keep their original sides so existing progress, IDs and backups stay valid. */
+export function reviewFaces(card: SrsCard) {
+  const meaningRecall = !['speak', 'speak-fix', 'speak-replay'].includes(card.moduleId);
+  return {
+    prompt: meaningRecall ? card.back : card.front,
+    answer: meaningRecall ? card.front : card.back,
+    german: card.back,
+    meaningRecall,
+  };
+}
+
 
 export function cardFromVocabItem(item: VocabItem, moduleId: string, now = Date.now()): SrsCard {
   const vocabularyItem = vocabItemToVocabularyItem(item, {
@@ -29,7 +40,7 @@ export function cardFromVocabItem(item: VocabItem, moduleId: string, now = Date.
 
 /**
  * Build SRS cards from a lesson's vocab + flashcard blocks.
- * Cards are front = Türkçe, back = Almanca (with pron) so review tests recall.
+ * Stored sides stay front = meaning, back = German. Review displays German first via reviewFaces.
  */
 export function cardsFromLesson(lesson: Lesson, moduleId: string, now = Date.now()): SrsCard[] {
   const cards: SrsCard[] = [];
