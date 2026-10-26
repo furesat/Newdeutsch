@@ -447,14 +447,14 @@
   color: #fff;
   background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75), transparent 38%), var(--pawn);
   box-shadow: 0 0 0 2px #fff, 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 14px rgba(0, 0, 0, 0.45);
-  transition: left 0.17s cubic-bezier(0.3, 0.7, 0.4, 1), top 0.17s cubic-bezier(0.3, 0.7, 0.4, 1);
+  transition: left 0.24s cubic-bezier(0.3, 0.7, 0.4, 1), top 0.24s cubic-bezier(0.3, 0.7, 0.4, 1);
   pointer-events: none;
 }
 .ew-pawn[data-hop='a'] {
-  animation: ew-hop-a 0.17s ease-out;
+  animation: ew-hop-a 0.24s ease-out;
 }
 .ew-pawn[data-hop='b'] {
-  animation: ew-hop-b 0.17s ease-out;
+  animation: ew-hop-b 0.24s ease-out;
 }
 .ew-pawn[data-jump='true'] {
   transition: left 0.7s cubic-bezier(0.5, -0.3, 0.4, 1.4), top 0.7s cubic-bezier(0.5, -0.3, 0.4, 1.4);
@@ -742,3 +742,45 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Each region keeps the same accessible UI but changes the atmosphere of the tabletop. */
+.ew[data-map='cyprus'] {
+  --ew-felt-1: #155c64;
+  --ew-felt-2: #082b3f;
+  --ew-gold: #f5c86f;
+  --ew-gold-2: #d69432;
+}
+.ew[data-map='austria'] {
+  --ew-felt-1: #234b55;
+  --ew-felt-2: #172b3d;
+  --ew-gold: #f2c888;
+  --ew-gold-2: #c3914c;
+}
+.ew[data-map='istanbul'] {
+  --ew-felt-1: #623b65;
+  --ew-felt-2: #292b4e;
+  --ew-gold: #f5c5a8;
+  --ew-gold-2: #d39374;
+}
+.ew[data-map='mixed'] {
+  --ew-felt-1: #0f4a40;
+  --ew-felt-2: #072822;
+}
+.ew[data-map='cyprus'] .ew-board-wrap { background: linear-gradient(145deg, #ad8455, #584025 75%); }
+.ew[data-map='austria'] .ew-board-wrap { background: linear-gradient(145deg, #8f9eaa, #344758 75%); }
+.ew[data-map='istanbul'] .ew-board-wrap { background: linear-gradient(145deg, #b28c73, #473a60 75%); }
+.ew-theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+.ew-theme-choice {
+  display: flex; align-items: center; gap: 9px; min-width: 0;
+  border: 1px solid rgba(255,255,255,.14); border-radius: 15px;
+  padding: 12px 9px; text-align: left; color: var(--ew-text);
+  background: rgba(255,255,255,.055); transition: background .15s, border-color .15s;
+}
+.ew-theme-choice[data-active='true'] {
+  border-color: var(--ew-gold); background: rgba(255,255,255,.18);
+  box-shadow: inset 0 0 0 1px var(--ew-gold);
+}
+.ew-theme-choice:focus-visible { outline: 3px solid var(--ew-gold); outline-offset: 2px; }
+.ew-theme-icon { font-size: 28px; flex-shrink: 0; }
+.ew-theme-choice strong { font-size: 13px; line-height: 1.25; }
+.ew-theme-choice small { color: var(--ew-muted); font-size: 10px; line-height: 1.3; margin-top: 3px; }
