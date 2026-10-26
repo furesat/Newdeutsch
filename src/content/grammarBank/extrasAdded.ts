@@ -108,7 +108,7 @@ export const ADDED_EXTRAS: Record<string, TopicExtras> = {
     related: ['negation-fokus-partikeln', '3.13', 'kohaesion-register'],
   },
   'mittelfeld-tekamolo': {
-    examples: [['Sie geht heute wegen des Regens mit dem Bus zur Arbeit.', 'Bugün yağmur yüzünden otobüsle işe gidiyor.'], ['Gestern habe ich meiner Mutter Blumen geschenkt.', 'Dün anneme çiçek hediye ettim.']],
+    examples: [['Sie fährt heute wegen des Regens mit dem Bus zur Arbeit.', 'Bugün yağmur yüzünden otobüsle işe gidiyor.'], ['Gestern habe ich meiner Mutter Blumen geschenkt.', 'Dün anneme çiçek hediye ettim.']],
     checks: [
       { prompt: 'Nötr sıra: Ich gebe ___', options: ['dem Kind den Ball', 'den Ball dem Kind', 'dem Ball das Kind'], answer: 'dem Kind den Ball', explanation: 'İki isim nesnede nötr sıra: Dativ (kime) önce, Akkusativ sonra.' },
       { prompt: 'İki zamir: Ich zeige ___ (ihr, es)', options: ['es ihr', 'ihr es', 'sie ihm'], answer: 'es ihr', explanation: 'İki zamirde Akkusativ (es) Dativ’den (ihr) önce gelir.' },
