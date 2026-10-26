@@ -649,7 +649,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       me.cash -= t.price!;
       propOf(s, ph.tile).owner = seat;
       me.stats.bought += 1;
-      log(c, { kind: 'buy', text: `${t.name} artık ${me.name}'in! ${fmt(t.price!)} ödendi. 🏠`, seat, tile: ph.tile, amount: t.price });
+      log(c, { kind: 'buy', text: `${me.name}, ${t.name} tapusunu kaptı! ${fmt(t.price!)} ödendi. 🏠`, seat, tile: ph.tile, amount: t.price });
       afterMove(c);
       break;
     }
