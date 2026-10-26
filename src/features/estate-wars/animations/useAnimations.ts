@@ -1,0 +1,207 @@
+// Estate Wars — turns new log entries into a timeline (dice tumble, pawn steps, money floats, card reveal, sounds).
+// Purely visual: the board always converges to the server snapshot once the queue is empty.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BOARD_SIZE, card, type Card, type LogEntry, type PublicState } from '../engine';
+import { play } from '../audio/sound';
+
+export interface Float {
+  id: number;
+  seat: number;
+  amount: number;
+}
+
+export interface AnimState {
+  positions: number[];
+  hops: number[];
+  jumping: boolean[];
+  dice: [number, number] | null;
+  rolling: boolean;
+  spin: number;
+  ticker: string;
+  highlight: number | null;
+  card: (Card & { seat?: number }) | null;
+  floats: Float[];
+  confetti: boolean;
+  busy: boolean;
+}
+
+const STEP_MS = 170;
+
+export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduced: boolean) {
+  const [st, setSt] = useState<AnimState>(() => ({
+    positions: view?.players.map((p) => p.position) ?? [],
+    hops: view?.players.map(() => 0) ?? [],
+    jumping: view?.players.map(() => false) ?? [],
+    dice: view?.turn.dice ?? null,
+    rolling: false,
+    spin: 0,
+    ticker: view?.log.at(-1)?.text ?? '',
+    highlight: null,
+    card: null,
+    floats: [],
+    confetti: view?.status === 'over',
+    busy: false,
+  }));
+  const queue = useRef<LogEntry[]>([]);
+  const running = useRef(false);
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const cardDone = useRef<(() => void) | null>(null);
+  const floatId = useRef(0);
+  const reducedRef = useRef(reduced);
+  reducedRef.current = reduced;
+
+  const patch = (p: Partial<AnimState> | ((s: AnimState) => Partial<AnimState>)) => setSt((s) => ({ ...s, ...(typeof p === 'function' ? p(s) : p) }));
+  const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, reducedRef.current ? Math.min(ms, 60) : ms));
+
+  const settle = useCallback(() => {
+    const v = viewRef.current;
+    if (!v) return;
+    patch((s) => ({
+      positions: v.players.map((p) => p.position),
+      hops: v.players.map((_, i) => s.hops[i] ?? 0),
+      jumping: v.players.map(() => false),
+      dice: v.turn.dice ?? s.dice,
+      rolling: false,
+      busy: false,
+      highlight: null,
+    }));
+  }, []);
+
+  const step = useCallback(async (e: LogEntry) => {
+    switch (e.kind) {
+      case 'dice':
+        play('dice');
+        patch((s) => ({ dice: e.dice ?? s.dice, rolling: true, spin: s.spin + 1, ticker: e.text }));
+        await wait(950);
+        patch({ rolling: false });
+        return;
+      case 'move':
+      case 'jail': {
+        if (e.seat === undefined || e.to === undefined || e.from === undefined) {
+          patch({ ticker: e.text });
+          await wait(300);
+          return;
+        }
+        const seat = e.seat;
+        patch({ ticker: e.text });
+        if (e.path === 'jump' || e.kind === 'jail') {
+          play('jail');
+          patch((s) => ({ jumping: s.jumping.map((j, i) => (i === seat ? true : j)) }));
+          await wait(30);
+          patch((s) => ({ positions: s.positions.map((p, i) => (i === seat ? e.to! : p)) }));
+          await wait(720);
+          patch((s) => ({ jumping: s.jumping.map((j, i) => (i === seat ? false : j)) }));
+          return;
+        }
+        const dir = e.path === 'back' ? -1 : 1;
+        let pos = e.from;
+        let guard = 0;
+        while (pos !== e.to && guard++ < BOARD_SIZE) {
+          pos = (pos + dir + BOARD_SIZE) % BOARD_SIZE;
+          const p = pos;
+          play('step');
+          patch((s) => ({ positions: s.positions.map((x, i) => (i === seat ? p : x)), hops: s.hops.map((h, i) => (i === seat ? h + 1 : h)) }));
+          await wait(STEP_MS);
+        }
+        patch({ highlight: e.to });
+        await wait(160);
+        return;
+      }
+      case 'money': {
+        const id = ++floatId.current;
+        const floats: Float[] = [];
+        if (e.from !== undefined) floats.push({ id: id * 2, seat: e.from, amount: -(e.amount ?? 0) });
+        if (e.to !== undefined) floats.push({ id: id * 2 + 1, seat: e.to, amount: e.amount ?? 0 });
+        play(e.to !== undefined && e.from === undefined ? 'coinUp' : 'coinDown');
+        patch((s) => ({ floats: [...s.floats, ...floats], ticker: e.text }));
+        setTimeout(() => patch((s) => ({ floats: s.floats.filter((f) => !floats.includes(f)) })), 1700);
+        await wait(380);
+        return;
+      }
+      case 'card': {
+        if (!e.card) return;
+        play('card');
+        const c = card(e.card);
+        patch({ card: { ...c, seat: e.seat }, ticker: e.text });
+        await new Promise<void>((resolve) => {
+          const t = setTimeout(resolve, reducedRef.current ? 1800 : 3200);
+          cardDone.current = () => {
+            clearTimeout(t);
+            resolve();
+          };
+        });
+        cardDone.current = null;
+        patch({ card: null });
+        return;
+      }
+      case 'buy':
+        play('buy');
+        patch({ ticker: e.text, highlight: e.tile ?? null });
+        await wait(500);
+        return;
+      case 'build':
+        play('build');
+        patch({ ticker: e.text, highlight: e.tile ?? null });
+        await wait(400);
+        return;
+      case 'auction':
+        play('bid');
+        patch({ ticker: e.text });
+        await wait(150);
+        return;
+      case 'turn':
+        play('turn');
+        patch({ ticker: e.text, highlight: null });
+        await wait(250);
+        return;
+      case 'win':
+        play('win');
+        patch({ ticker: e.text, confetti: true });
+        return;
+      case 'bankrupt':
+        play('coinDown');
+        patch({ ticker: e.text });
+        await wait(600);
+        return;
+      default:
+        patch({ ticker: e.text });
+        await wait(120);
+    }
+  }, []);
+
+  const run = useCallback(async () => {
+    if (running.current) return;
+    running.current = true;
+    patch({ busy: true });
+    // A long backlog (reconnect after a while) is not replayed step by step.
+    if (queue.current.length > 30) {
+      const last = queue.current.at(-1);
+      queue.current = [];
+      patch({ ticker: last?.text ?? '' });
+    }
+    while (queue.current.length) {
+      const e = queue.current.shift()!;
+      await step(e);
+    }
+    running.current = false;
+    settle();
+  }, [step, settle]);
+
+  useEffect(() => {
+    if (!fresh.length) {
+      if (!running.current) settle();
+      return;
+    }
+    queue.current.push(...fresh);
+    void run();
+  }, [fresh, run, settle]);
+
+  // Players joining in the lobby change the array length.
+  useEffect(() => {
+    if (view && st.positions.length !== view.players.length && !running.current) settle();
+  }, [view, st.positions.length, settle]);
+
+  const dismissCard = useCallback(() => cardDone.current?.(), []);
+  return { anim: st, dismissCard };
+}

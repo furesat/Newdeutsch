@@ -7,6 +7,22 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Estate Wars: own page, never indexed.
+[[redirects]]
+  from = "/private/estate-wars/*"
+  to = "/estate-wars.html"
+  status = 200
+
+[[redirects]]
+  from = "/private/estate-wars"
+  to = "/estate-wars.html"
+  status = 200
+
+[[headers]]
+  for = "/private/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # SPA fallback: every route serves index.html so React Router can handle it.
 [[redirects]]
   from = "/*"

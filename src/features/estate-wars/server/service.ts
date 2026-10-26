@@ -159,6 +159,17 @@ export function createEstateService(deps: ServiceDeps) {
     return err(409, 'Masa şu an meşgul, tekrar dene.');
   }
 
+  /** Invite preview: who is waiting and which pawns are taken (only with a valid, unused invite). */
+  async function peek(body: Record<string, unknown>): Promise<Reply> {
+    const roomId = String(body.roomId ?? '');
+    const invite = String(body.invite ?? '');
+    if (!ID_RE.test(roomId) || !TOKEN_RE.test(invite)) return err(400, 'Davet bağlantısı geçersiz.');
+    const rec = await deps.store.load(roomId);
+    if (!rec) return err(404, 'Oda bulunamadı.');
+    if (rec.inviteHash !== (await sha256(invite))) return err(403, 'Bu davet kullanılmış ya da geçersiz. Ev sahibinden yeni bağlantı iste.');
+    return { status: 200, body: { host: rec.state.players[0]?.name ?? '', taken: rec.state.players.map((p) => p.pawn) } };
+  }
+
   async function state(body: Record<string, unknown>): Promise<Reply> {
     const a = await authed(body);
     if ('status' in a) return a;
@@ -171,32 +182,44 @@ export function createEstateService(deps: ServiceDeps) {
   async function command(body: Record<string, unknown>): Promise<Reply> {
     const a = await authed(body);
     if ('status' in a) return a;
-    const { rec, seat } = a;
+    let { rec } = a;
+    const { seat } = a;
     const commandId = String(body.commandId ?? '');
     const baseVersion = Number(body.baseVersion);
-    const action = body.action as Action | undefined;
-    if (!COMMAND_RE.test(commandId) || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type)) return err(400, 'Geçersiz komut.');
-    if (rec.state.recent.includes(commandId)) return { status: 200, body: { ...view(rec, seat), duplicate: true } };
-    if (baseVersion !== rec.version) return err(409, 'Oyun durumu güncellendi; ekranın yenilendi.', view(rec, seat));
-    let next: GameState;
-    try {
-      next = applyAction(rec.state, seat, action, deps.rng, now());
-    } catch (e) {
-      if (e instanceof RuleError) return err(422, e.message, view(rec, seat));
-      throw e;
+    const action = body.move as Action | undefined;
+    if (!COMMAND_RE.test(commandId) || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type) || !Number.isInteger(baseVersion))
+      return err(400, 'Geçersiz komut.');
+    // A client can never be ahead of the server; a stale one is fine: the command is re-validated
+    // against the newest snapshot (trade accepts carry id + revision, bids must beat the current high).
+    if (baseVersion > rec.version) return err(409, 'Oyun durumu güncellendi; ekranın yenilendi.', view(rec, seat));
+    for (let attempt = 0; attempt < 4; attempt++) {
+      if (rec.state.recent.includes(commandId)) return { status: 200, body: { ...view(rec, seat), duplicate: true } };
+      let next: GameState;
+      try {
+        next = applyAction(rec.state, seat, action, deps.rng, now());
+      } catch (e) {
+        if (e instanceof RuleError) return err(422, e.message, view(rec, seat));
+        throw e;
+      }
+      rememberCommand(next, commandId);
+      const res = await deps.store.commit(rec.id, {
+        expectedVersion: rec.version,
+        state: next,
+        events: newEvents(rec.state, next),
+        command: { id: commandId, seat, type: action.type },
+      });
+      const fresh = await deps.store.load(rec.id);
+      if (!fresh) return err(404, 'Oda bulunamadı.');
+      if (res === 'ok') {
+        await ping(fresh, fresh.version);
+        return { status: 200, body: view(fresh, seat) };
+      }
+      if (res === 'duplicate') return { status: 200, body: { ...view(fresh, seat), duplicate: true } };
+      if (res === 'missing') return err(404, 'Oda bulunamadı.');
+      // conflict: someone else committed first → apply again on top of their state
+      rec = fresh;
     }
-    rememberCommand(next, commandId);
-    const res = await deps.store.commit(rec.id, {
-      expectedVersion: rec.version,
-      state: next,
-      events: newEvents(rec.state, next),
-      command: { id: commandId, seat, type: action.type },
-    });
-    const fresh = (await deps.store.load(rec.id))!;
-    if (res === 'duplicate') return { status: 200, body: { ...view(fresh, seat), duplicate: true } };
-    if (res !== 'ok') return err(409, 'Oyun durumu güncellendi; ekranın yenilendi.', view(fresh, seat));
-    await ping(fresh, fresh.version);
-    return { status: 200, body: view(fresh, seat) };
+    return err(409, 'Masa şu an çok meşgul, tekrar dene.', view(rec, seat));
   }
 
   async function rotateInvite(body: Record<string, unknown>): Promise<Reply> {
@@ -228,6 +251,8 @@ export function createEstateService(deps: ServiceDeps) {
         return create(body);
       case 'join':
         return join(body);
+      case 'peek':
+        return peek(body);
       case 'state':
         return state(body);
       case 'command':

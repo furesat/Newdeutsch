@@ -25,7 +25,7 @@ async function table(faces: number[] = [6, 5, 1, 2]) {
   const guest = { roomId, token: b.body.token as string };
   let version = b.body.version as number;
   const cmd = async (who: Body, action: Body, id = randomToken(12), base?: number) => {
-    const r = await t.call('command', { ...who, commandId: id, baseVersion: base ?? version, action });
+    const r = await t.call('command', { ...who, commandId: id, baseVersion: base ?? version, move: action });
     if (r.status === 200) version = r.body.version as number;
     return r;
   };
@@ -113,19 +113,26 @@ describe('commands', () => {
     t.rng.int = () => 0;
     const id = randomToken(12);
     const first = await t.cmd(t.host, { type: 'ROLL' }, id);
-    const second = await t.call('command', { ...t.host, commandId: id, baseVersion: first.body.version, action: { type: 'ROLL' } });
+    const second = await t.call('command', { ...t.host, commandId: id, baseVersion: first.body.version, move: { type: 'ROLL' } });
     expect(second.status).toBe(200);
     expect(second.body.duplicate).toBe(true);
     expect(second.body.version).toBe(first.body.version);
   });
 
-  it('stale base version is rejected with the fresh view', async () => {
+  it('a stale command is re-validated on the newest state: still legal → applied, no longer legal → 422', async () => {
     const t = await startedTable();
     const old = t.version();
     await t.cmd(t.guest, { type: 'PROPOSE_TRADE', to: 0, give: { cash: 10, props: [], jailCards: [] }, get: { cash: 0, props: [], jailCards: [] } });
     const r = await t.cmd(t.host, { type: 'ROLL' }, undefined, old);
-    expect(r.status).toBe(409);
-    expect(r.body.version).toBe(t.version());
+    expect(r.status).toBe(200);
+    expect(r.body.version).toBe(old + 2);
+    // An accept for an offer revision that was replaced meanwhile is refused.
+    const v = t.version();
+    await t.cmd(t.host, { type: 'END_TURN' }).catch(() => undefined);
+    const stale = await t.cmd(t.host, { type: 'ACCEPT_TRADE', id: 'nope', rev: 1 }, undefined, v);
+    expect(stale.status).toBe(422);
+    // A version from the future is rejected outright.
+    expect((await t.cmd(t.host, { type: 'ROLL' }, undefined, t.version() + 5)).status).toBe(409);
   });
 
   it('rule violations return 422 and change nothing', async () => {
@@ -138,14 +145,24 @@ describe('commands', () => {
     expect((await t.cmd(t.host, { type: 'HACK' } as Body)).status).toBe(400);
   });
 
-  it('simultaneous commits: exactly one wins', async () => {
+  it('simultaneous commands are serialised: each is applied once, on top of the other', async () => {
     const t = await startedTable();
     const base = t.version();
     const [x, y] = await Promise.all([
-      t.call('command', { ...t.host, commandId: randomToken(12), baseVersion: base, action: { type: 'PROPOSE_TRADE', to: 1, give: { cash: 5, props: [], jailCards: [] }, get: { cash: 0, props: [], jailCards: [] } } }),
-      t.call('command', { ...t.guest, commandId: randomToken(12), baseVersion: base, action: { type: 'RESIGN' } }),
+      t.call('command', { ...t.host, commandId: randomToken(12), baseVersion: base, move: { type: 'SELL_ALL_BUILDINGS', group: 'brown' } }),
+      t.call('command', { ...t.guest, commandId: randomToken(12), baseVersion: base, move: { type: 'PROPOSE_TRADE', to: 0, give: { cash: 5, props: [], jailCards: [] }, get: { cash: 0, props: [], jailCards: [] } } }),
     ]);
-    expect([x.status, y.status].sort()).toEqual([200, 409]);
+    expect(x.status).toBe(422); // no buildings — rejected on its own merits
+    expect(y.status).toBe(200);
+    const [p, q] = await Promise.all([
+      t.call('command', { ...t.host, commandId: randomToken(12), baseVersion: base, move: { type: 'ROLL' } }),
+      t.call('command', { ...t.guest, commandId: randomToken(12), baseVersion: base, move: { type: 'CANCEL_TRADE', id: (y.body.view as PublicState).trade!.id } }),
+    ]);
+    expect([p.status, q.status]).toEqual([200, 200]);
+    const rec = await t.store.load(t.roomId);
+    expect(rec!.version).toBe(base + 3);
+    expect(rec!.state.trade).toBeNull();
+    expect(rec!.state.turn.dice).not.toBeNull();
   });
 
   it('reactions are validated and broadcast', async () => {

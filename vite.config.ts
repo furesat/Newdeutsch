@@ -70,6 +70,8 @@ export default defineConfig({
         // /images altındaki fotoğraflar (kelime kartı PNG/WebP vb.) önceden indirilmez — runtime CacheFirst.
         globIgnores: ['images/**'],
         navigateFallback: '/index.html',
+        // Estate Wars has its own page (estate-wars.html via vercel.json); never answer it with the app shell.
+        navigateFallbackDenylist: [/^\/private\/estate-wars/],
         cleanupOutdatedCaches: true,
         // Sahne fotoğrafları önceden indirilmez; ilk görüntülenişte önbelleğe alınır (çevrimdışı da görünür).
         runtimeCaching: [
@@ -95,6 +97,10 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        estate: path.resolve(__dirname, 'estate-wars.html'),
+      },
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],

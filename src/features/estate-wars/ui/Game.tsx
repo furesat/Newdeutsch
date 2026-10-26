@@ -1,0 +1,380 @@
+// Estate Wars — in-game screen: players bar, board, context actions, sheets and overlays.
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume2, VolumeX, ZoomIn, ZoomOut, Lock, WifiOff, Trophy } from 'lucide-react';
+import { fromPublicView, netWorth, type LogEntry } from '../engine';
+import { useAnimations } from '../animations/useAnimations';
+import { play, setSoundOn, soundOn, unlockAudio } from '../audio/sound';
+import type { RoomApi } from '../realtime/useRoom';
+import { ActionPanel } from './ActionPanel';
+import { Board } from './Board';
+import { duration, money } from './format';
+import { PawnIcon } from './icons';
+import { PortfolioSheet, PropertySheet, type GameCtx } from './Manage';
+import { Sheet } from './Sheet';
+import { TradeSheet } from './Trade';
+
+const REACTIONS = ['😂', '😡', '😎', '💸', '❤️', '👀'];
+const PHRASES = ['Kiramı öde bakalım!', 'Bu arsayı istiyorum.', 'Ticaret yapalım.', 'Bittin sen!', 'Şanslıymışsın.', 'Sıra sende!'];
+const MOTION_PREF = 'estate-wars:motion';
+
+type SheetKind = null | 'portfolio' | 'trade' | 'log' | 'settings' | 'react' | { tile: number };
+
+function useBoardSize(ref: React.RefObject<HTMLDivElement>, zoom: number) {
+  const [size, setSize] = useState(340);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const w = el.clientWidth - 12;
+      const h = el.clientHeight - 12;
+      setSize(Math.max(160, Math.floor(Math.min(w, h))) * zoom);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref, zoom]);
+  return size;
+}
+
+function readMotion(): boolean {
+  try {
+    return localStorage.getItem(MOTION_PREF) === 'reduce';
+  } catch {
+    return false;
+  }
+}
+
+export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => void; onResign: () => void }) {
+  const snap = room.snap!;
+  const view = snap.view;
+  const me = snap.seat;
+  const eng = useMemo(() => fromPublicView(view), [view]);
+  const g: GameCtx = { view, eng, me, busy: room.busy, send: room.send };
+  const [reduced, setReduced] = useState(readMotion);
+  const { anim, dismissCard } = useAnimations(view, room.fresh, reduced);
+  const [sheet, setSheet] = useState<SheetKind>(null);
+  const [zoom, setZoom] = useState(1);
+  const [sound, setSound] = useState(soundOn);
+  const boardBox = useRef<HTMLDivElement>(null);
+  const size = useBoardSize(boardBox, zoom);
+  const close = useCallback(() => setSheet(null), []);
+  const [resultOpen, setResultOpen] = useState(true);
+
+  // Errors become a short toast.
+  useEffect(() => {
+    if (!room.error) return;
+    play('error');
+    const t = setTimeout(room.clearError, 4200);
+    return () => clearTimeout(t);
+  }, [room.error, room.clearError]);
+
+  // Incoming trade → gentle sound.
+  const tradeKey = view.trade ? `${view.trade.id}:${view.trade.rev}` : '';
+  useEffect(() => {
+    if (view.trade && view.trade.to === me) play('pop');
+  }, [tradeKey, view.trade, me]);
+
+  const opponentSeat = view.players.find((p) => p.seat !== me)?.seat ?? 1;
+  const presence = snap.presence.find((p) => p.seat === opponentSeat);
+  const offline = presence?.lastSeen ? snap.serverTime - presence.lastSeen > 45_000 : true;
+
+  const incoming = view.trade && view.trade.to === me;
+  const over = view.status === 'over';
+
+  return (
+    <div className="ew-safe ew-game" onPointerDown={unlockAudio}>
+      {/* players + board */}
+      <div className="ew-game-main">
+        <header className="flex items-stretch gap-2">
+          {view.players.map((p) => {
+            const turn = view.turn.seat === p.seat && view.status === 'playing';
+            const fl = anim.floats.filter((f) => f.seat === p.seat);
+            return (
+              <div key={p.seat} className={`ew-panel relative flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 ${turn ? 'ew-turn-glow' : ''}`} aria-current={turn ? 'true' : undefined}>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white" style={{ background: p.color, boxShadow: '0 0 0 2px #fff' }}>
+                  <PawnIcon pawn={p.pawn} size={18} />
+                </span>
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1 truncate text-[13px] font-extrabold">
+                    {p.name}
+                    {p.seat === me && <span className="text-[10px] font-bold text-[var(--ew-muted)]">(sen)</span>}
+                    {p.inJail && <Lock size={12} aria-label="hapiste" />}
+                    {p.seat !== me && offline && !over && <WifiOff size={12} aria-label="bağlantı yok" className="text-[var(--ew-bad)]" />}
+                  </p>
+                  <p className="ew-num ew-display text-lg font-bold leading-none" aria-label={`${p.name} nakit ${money(p.cash)}`}>
+                    {money(p.cash)}
+                  </p>
+                </div>
+                {fl.map((f) => (
+                  <span key={f.id} className="ew-float ew-num" style={{ left: '50%', top: 4, color: f.amount >= 0 ? 'var(--ew-good)' : 'var(--ew-bad)' }}>
+                    {f.amount >= 0 ? '+' : '−'}
+                    {money(Math.abs(f.amount))}
+                  </span>
+                ))}
+              </div>
+            );
+          })}
+        </header>
+        <div className="flex items-center justify-between gap-2 px-1 text-xs font-bold text-[var(--ew-muted)]">
+          <span className="flex items-center gap-1.5">
+            {room.conn === 'live' ? <span className="ew-pulse-dot" aria-hidden /> : room.conn === 'offline' ? <WifiOff size={12} aria-hidden /> : <span className="h-2 w-2 rounded-full bg-[var(--ew-gold)]" aria-hidden />}
+            {room.conn === 'live' ? 'Canlı' : room.conn === 'offline' ? 'Bağlantı yok — yeniden deneniyor' : 'Senkron'} · Tur {view.turn.number}
+          </span>
+          <span className="flex gap-1">
+            <button type="button" className="ew-ghost !min-h-[34px] !min-w-[34px] !px-2" onClick={() => setZoom((z) => (z > 1 ? 1 : 1.7))} aria-label={zoom > 1 ? 'Uzaklaştır' : 'Yakınlaştır'}>
+              {zoom > 1 ? <ZoomOut size={16} /> : <ZoomIn size={16} />}
+            </button>
+          </span>
+        </div>
+        <div ref={boardBox} className={`relative min-h-0 flex-1 ${zoom > 1 ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} style={{ touchAction: zoom > 1 ? 'pan-x pan-y' : 'manipulation' }}>
+          <div style={zoom > 1 ? { width: size + 12, height: size + 12 } : undefined}>
+            <Board
+              view={view}
+              size={size}
+              positions={anim.positions}
+              hops={anim.hops}
+              jumping={anim.jumping}
+              highlight={anim.highlight}
+              dice={anim.dice}
+              rolling={anim.rolling}
+              spin={anim.spin}
+              ticker={anim.ticker}
+              onTile={(i) => setSheet({ tile: i })}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* actions */}
+      <div className="ew-game-side">
+        {incoming && (
+          <button type="button" className="ew-btn w-full animate-pulse" onClick={() => setSheet('trade')}>
+            <ArrowLeftRight size={18} /> {view.players[view.trade!.from].name} takas teklif etti — incele
+          </button>
+        )}
+        <div className="ew-panel p-3">
+          {over ? (
+            <div className="flex flex-col items-center gap-2 py-1">
+              <Trophy className="text-[var(--ew-gold)]" aria-hidden />
+              <p className="ew-display text-lg font-bold">{view.winner !== null ? `${view.players[view.winner].name} kazandı!` : 'Oyun bitti'}</p>
+            </div>
+          ) : (
+            <ActionPanel g={g} onPortfolio={() => setSheet('portfolio')} animating={anim.busy} onDeed={(i) => setSheet({ tile: i })} />
+          )}
+        </div>
+        <nav className="grid grid-cols-5 gap-1.5" aria-label="Oyun menüsü">
+          <NavBtn label="Mülklerim" onClick={() => setSheet('portfolio')} icon={<HomeIcon size={20} />} />
+          <NavBtn label="Ticaret" onClick={() => setSheet('trade')} icon={<ArrowLeftRight size={20} />} badge={!!incoming} disabled={over} />
+          <NavBtn label="Tepki" onClick={() => setSheet('react')} icon={<SmilePlus size={20} />} />
+          <NavBtn label="Geçmiş" onClick={() => setSheet('log')} icon={<History size={20} />} />
+          <NavBtn label="Ayarlar" onClick={() => setSheet('settings')} icon={<Settings2 size={20} />} />
+        </nav>
+      </div>
+
+      {/* sheets */}
+      {sheet === 'portfolio' && <PortfolioSheet g={g} onClose={close} onOpen={(i) => setSheet({ tile: i })} />}
+      {sheet === 'trade' && <TradeSheet g={g} onClose={close} />}
+      {sheet === 'log' && <LogSheet log={view.log} onClose={close} />}
+      {sheet === 'react' && (
+        <Sheet title="Tepki gönder" onClose={close}>
+          <div className="grid grid-cols-6 gap-2">
+            {REACTIONS.map((r) => (
+              <button key={r} type="button" className="ew-ghost !min-h-[56px] text-3xl" aria-label={`Tepki ${r}`} onClick={() => { void room.react(r); close(); }}>
+                {r}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-col gap-2">
+            {PHRASES.map((r) => (
+              <button key={r} type="button" className="ew-ghost justify-start text-left" onClick={() => { void room.react(r); close(); }}>
+                “{r}”
+              </button>
+            ))}
+          </div>
+        </Sheet>
+      )}
+      {sheet === 'settings' && (
+        <Sheet title="Ayarlar" onClose={close}>
+          <div className="flex flex-col gap-2">
+            <button type="button" className="ew-ghost justify-between" aria-pressed={sound} onClick={() => { setSoundOn(!sound); setSound(!sound); }}>
+              <span className="flex items-center gap-2">{sound ? <Volume2 size={18} /> : <VolumeX size={18} />} Ses efektleri</span>
+              <span>{sound ? 'Açık' : 'Kapalı'}</span>
+            </button>
+            <button
+              type="button"
+              className="ew-ghost justify-between"
+              aria-pressed={reduced}
+              onClick={() => {
+                const next = !reduced;
+                setReduced(next);
+                try {
+                  localStorage.setItem(MOTION_PREF, next ? 'reduce' : 'full');
+                } catch {
+                  // ignore
+                }
+              }}
+            >
+              <span>Hareketleri azalt</span>
+              <span>{reduced ? 'Açık' : 'Kapalı'}</span>
+            </button>
+            <p className="mt-2 text-sm text-[var(--ew-muted)]">
+              Oyun sunucuda saklanır: sayfayı kapatsan ya da bağlantın kopsa bile aynı telefondan kaldığın yerden devam edersin. Kurallar: klasik mod (ücretsiz parkta para yok, satın alınmayan arsa açık artırmaya çıkar, oyuncular arası borç yok).
+            </p>
+            <button type="button" className="ew-btn ew-btn-dark mt-2" onClick={onHome}>
+              Ana menüye dön
+            </button>
+            {!over && (
+              <button
+                type="button"
+                className="ew-btn ew-btn-red"
+                onClick={() => {
+                  if (window.confirm('Pes edersen oyunu rakibin kazanır. Emin misin?')) {
+                    onResign();
+                    close();
+                  }
+                }}
+              >
+                Pes et
+              </button>
+            )}
+          </div>
+        </Sheet>
+      )}
+      {typeof sheet === 'object' && sheet !== null && <PropertySheet g={g} index={sheet.tile} onClose={close} />}
+
+      {/* overlays */}
+      {anim.card && (
+        <div className="ew-card-reveal" onClick={dismissCard} role="dialog" aria-label="Çekilen kart">
+          <div className="ew-card text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[0.25em]" style={{ color: anim.card.deck === 'chance' ? '#d4561c' : '#2056a8' }}>
+              {anim.card.deck === 'chance' ? 'Şans' : 'Topluluk'}
+              {anim.card.seat !== undefined ? ` · ${view.players[anim.card.seat]?.name}` : ''}
+            </p>
+            <h3 className="ew-display mt-2 text-2xl font-bold">{anim.card.title}</h3>
+            <p className="mt-3 text-[16px] leading-relaxed">{anim.card.text}</p>
+            <p className="mt-4 text-xs font-bold opacity-60">Kapatmak için dokun</p>
+          </div>
+        </div>
+      )}
+      {room.reactions.map((r, i) => (
+        <div key={r.id} className="ew-reaction" style={{ left: r.seat === me ? '30%' : '70%', top: `${42 + (i % 3) * 6}%` }} aria-live="polite">
+          <div className={`ew-panel px-3 py-2 text-center ${r.r.length <= 2 ? 'text-5xl' : 'text-[15px] font-extrabold'}`}>
+            {r.r.length > 2 && <span className="mr-1 text-xs opacity-70">{view.players[r.seat]?.name}:</span>}
+            {r.r}
+          </div>
+        </div>
+      ))}
+      {room.error && (
+        <div className="ew-toast" role="alert" onClick={room.clearError}>
+          {room.error}
+        </div>
+      )}
+      {over && anim.confetti && <Confetti />}
+      {over && !sheet && resultOpen && <GameOver view={view} me={me} eng={eng} onLog={() => { setResultOpen(false); setSheet('log'); }} onHome={onHome} onClose={() => setResultOpen(false)} />}
+    </div>
+  );
+}
+
+function NavBtn({ label, icon, onClick, badge, disabled }: { label: string; icon: React.ReactNode; onClick: () => void; badge?: boolean; disabled?: boolean }) {
+  return (
+    <button type="button" className="ew-ghost relative flex-col !gap-0.5 !px-1 py-1.5 text-[11px]" onClick={onClick} disabled={disabled}>
+      {icon}
+      <span>{label}</span>
+      {badge && <span className="absolute right-2 top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--ew-bad)]" aria-label="yeni" />}
+    </button>
+  );
+}
+
+function LogSheet({ log, onClose }: { log: LogEntry[]; onClose: () => void }) {
+  return (
+    <Sheet title="Oyun geçmişi" onClose={onClose}>
+      <ol className="flex flex-col gap-1.5">
+        {[...log].reverse().map((e) => (
+          <li key={e.seq} className="rounded-xl bg-white/5 px-3 py-2 text-[14px] leading-snug">
+            <span className="mr-2 text-[11px] font-bold text-[var(--ew-muted)]">{new Date(e.at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}</span>
+            {e.text}
+          </li>
+        ))}
+      </ol>
+    </Sheet>
+  );
+}
+
+function Confetti() {
+  const bits = useMemo(
+    () =>
+      Array.from({ length: 70 }, (_, i) => ({
+        left: Math.random() * 100,
+        delay: Math.random() * 1.5,
+        dur: 2.6 + Math.random() * 2,
+        color: ['#f0b94e', '#ff6b5b', '#3fb6ff', '#49d88b', '#ffffff', '#b98cff'][i % 6],
+      })),
+    [],
+  );
+  return (
+    <div className="pointer-events-none absolute inset-0 z-[45] overflow-hidden" aria-hidden>
+      {bits.map((b, i) => (
+        <span key={i} className="ew-confetti" style={{ left: `${b.left}%`, background: b.color, animationDuration: `${b.dur}s`, animationDelay: `${b.delay}s` }} />
+      ))}
+    </div>
+  );
+}
+
+function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['view']; me: number; eng: GameCtx['eng']; onLog: () => void; onHome: () => void; onClose: () => void }) {
+  const won = view.winner === me;
+  const rows = view.players.map((p) => ({
+    p,
+    worth: netWorth(eng, p.seat),
+    props: Object.values(view.props).filter((x) => x.owner === p.seat).length,
+    hotels: Object.values(view.props).filter((x) => x.owner === p.seat && x.houses === 5).length,
+  }));
+  return (
+    <div className="ew-card-reveal" role="dialog" aria-label="Oyun sonucu">
+      <div className="ew-panel w-full max-w-[420px] p-5 text-center">
+        <Trophy size={44} className="mx-auto text-[var(--ew-gold)]" aria-hidden />
+        <h2 className="ew-display mt-2 text-3xl font-bold">{won ? 'Kazandın!' : view.winner !== null ? `${view.players[view.winner].name} kazandı` : 'Oyun bitti'}</h2>
+        {view.startedAt && view.endedAt && <p className="mt-1 text-sm text-[var(--ew-muted)]">Süre: {duration(view.endedAt - view.startedAt)} · {view.turn.number} tur</p>}
+        <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 text-left text-[13px]">
+          <div className="grid grid-cols-[1.3fr_repeat(2,1fr)] bg-white/5 px-3 py-2 font-extrabold">
+            <span />
+            {rows.map((r) => (
+              <span key={r.p.seat} className="truncate text-right" style={{ color: r.p.color }}>
+                {r.p.name}
+              </span>
+            ))}
+          </div>
+          {[
+            ['Servet', (r: (typeof rows)[number]) => money(r.worth)],
+            ['Nakit', (r: (typeof rows)[number]) => money(r.p.cash)],
+            ['Mülk', (r: (typeof rows)[number]) => String(r.props)],
+            ['Otel', (r: (typeof rows)[number]) => String(r.hotels)],
+            ['Toplanan kira', (r: (typeof rows)[number]) => money(r.p.stats.rentReceived)],
+            ['Takas', (r: (typeof rows)[number]) => String(r.p.stats.trades)],
+          ].map(([label, f]) => (
+            <div key={label as string} className="grid grid-cols-[1.3fr_repeat(2,1fr)] border-t border-white/5 px-3 py-1.5">
+              <span className="text-[var(--ew-muted)]">{label as string}</span>
+              {rows.map((r) => (
+                <span key={r.p.seat} className="ew-num text-right font-bold">
+                  {(f as (r: (typeof rows)[number]) => string)(r)}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <button type="button" className="ew-btn ew-btn-dark" onClick={onLog}>
+            Geçmiş
+          </button>
+          <button type="button" className="ew-btn" onClick={onHome}>
+            Yeni oyun
+          </button>
+        </div>
+        <button type="button" className="mt-2 text-sm font-bold text-[var(--ew-muted)] underline" onClick={onClose}>
+          Tahtaya bak
+        </button>
+      </div>
+    </div>
+  );
+}
+
