@@ -114,6 +114,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-26 — Lesson contract spot check (audit §3.6)
+
+chg:
+- f: docs/LESSON_CONTRACT_AUDIT.md, docs/TEACHER_REVIEW.md
+  a: docs
+  n: 12-point contract checked on 9 A1–B1 lessons + C1 chapters 1/7/14; main A1–B1 gaps: no in-lesson transfer task, detail-only reading questions, most items without a reason, heavy early A1 lessons
+vfy:
+- c: npm run lint
+  r: pass
+
 ## 2026-10-26 — Teacher review: vocabulary guard + C1 notes
 
 chg:

@@ -47,3 +47,4 @@ Each row is one PR.
 - estMinutes of m01 lessons (9 min) look short for the block count; measure with real learners before changing.
 - m01-l2 / m01-l3 also carry large exam-word blocks (l3: 16 extra words); judge whether they belong in later modules (card ids would change across modules).
 - Gold-standard lessons (roadmap 16) and reading/listening variety (roadmap 24).
+- Lesson contract spot check (audit §3.6): docs/LESSON_CONTRACT_AUDIT.md — transfer task missing in A1–B1, detail-only reading questions, ~70 % of items without a reason, early A1 load / estMinutes.
