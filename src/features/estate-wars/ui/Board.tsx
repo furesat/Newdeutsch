@@ -1,7 +1,7 @@
 // Estate Wars — the 40-tile board, pawns and the centre (decks, dice, last event).
 import { memo } from 'react';
 import { Car, Gift, HelpCircle, Landmark, Lightbulb, Lock, ParkingCircle, Siren, Train, Droplets, ArrowLeft } from 'lucide-react';
-import { GROUP_COLORS, TILES, type PropState, type PublicState, type Tile } from '../engine';
+import { GROUP_COLORS, TILES, themeTile, type PropState, type PublicState, type Tile } from '../engine';
 import { GRID_TEMPLATE, cell, center, money } from './format';
 import { PawnIcon } from './icons';
 import { Dice } from './Dice';
@@ -144,7 +144,8 @@ export function Board({ view, size, positions, hops, jumping, highlight, dice, r
   return (
     <div className="ew-board-wrap" style={{ width: size + 12, height: size + 12, ['--ew-u' as string]: `${u}px` }}>
       <div className="ew-board" style={{ gridTemplateColumns: GRID_TEMPLATE, gridTemplateRows: GRID_TEMPLATE }} role="group" aria-label="Oyun tahtası">
-        {TILES.map((t) => {
+        {TILES.map((base) => {
+          const t = themeTile(base.index, view.settings.mapTheme);
           const p = view.props[String(t.index)];
           const owner = p?.owner !== null && p?.owner !== undefined ? view.players[p.owner]?.color : undefined;
           return <BoardTile key={t.index} t={t} p={p} ownerColor={owner} u={u} hl={highlight === t.index} onTile={onTile} />;
