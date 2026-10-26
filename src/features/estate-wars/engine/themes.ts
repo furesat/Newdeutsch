@@ -113,5 +113,6 @@ export function nameDative(name: string): string {
   const trimmed = name.trim();
   const vowels = trimmed.toLocaleLowerCase('tr-TR').match(/[aeıioöuü]/g) ?? [];
   const last = vowels.at(-1) ?? 'a';
-  return `${trimmed}'${'aıou'.includes(last) ? 'a' : 'e'}`;
+  const glide = /[aeıioöuü]$/i.test(trimmed) ? 'y' : '';
+  return `${trimmed}'${glide}${'aıou'.includes(last) ? 'a' : 'e'}`;
 }
