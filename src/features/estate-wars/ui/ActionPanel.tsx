@@ -1,7 +1,7 @@
 // Estate Wars — the context action area: exactly the moves that are legal right now.
 import { useEffect, useState } from 'react';
 import { Dices, Gavel, Lock, Ticket, Wallet, Flag, Home as HomeIcon, Hourglass } from 'lucide-react';
-import { GROUP_COLORS, GROUP_NAMES, canDo, liquidationValue, ownedBy, tile, checkBuild, type Action } from '../engine';
+import { GROUP_COLORS, canDo, liquidationValue, ownedBy, tile, themeTile, themeGroupName, checkBuild, type Action, type MapTheme } from '../engine';
 import { money } from './format';
 import type { GameCtx } from './Manage';
 
@@ -15,8 +15,8 @@ function Btn({ g, action, children, tone = 'gold', big = false, className = '' }
   );
 }
 
-function BuyCard({ index, onDeed }: { index: number; onDeed: () => void }) {
-  const t = tile(index);
+function BuyCard({ index, onDeed, theme }: { index: number; onDeed: () => void; theme?: MapTheme }) {
+  const t = themeTile(index, theme);
   const color = t.group ? GROUP_COLORS[t.group] : '#33363F';
   const rentLine =
     t.kind === 'street' && t.rent
@@ -28,7 +28,7 @@ function BuyCard({ index, onDeed }: { index: number; onDeed: () => void }) {
     <button type="button" onClick={onDeed} className="flex items-stretch overflow-hidden rounded-2xl bg-[var(--ew-paper)] text-left text-[var(--ew-ink)]" aria-label={`${t.name} tapusunu aç`}>
       <span className="w-3 shrink-0" style={{ background: color }} aria-hidden />
       <span className="flex min-w-0 flex-1 flex-col px-3 py-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--ew-ink-soft)]">{t.group ? GROUP_NAMES[t.group] : ''}</span>
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--ew-ink-soft)]">{t.group ? themeGroupName(t.group, theme) : ''}</span>
         <span className="ew-display truncate text-lg font-bold leading-tight">{t.name}</span>
         <span className="truncate text-xs font-bold text-[var(--ew-ink-soft)]">{rentLine}</span>
       </span>
@@ -70,7 +70,7 @@ function AuctionPanel({ g }: { g: GameCtx }) {
             <Gavel size={14} /> Açık artırma
           </p>
           <p className="ew-display text-lg font-bold leading-tight">
-            {ph.lot.type === 'property' ? tile(ph.lot.tile).name : `Bankadaki son ${ph.lot.building === 'house' ? 'ev' : 'otel'}`}
+            {ph.lot.type === 'property' ? themeTile(ph.lot.tile, g.view.settings.mapTheme).name : `Bankadaki son ${ph.lot.building === 'house' ? 'ev' : 'otel'}`}
           </p>
         </div>
         <div className="text-right">
@@ -92,7 +92,7 @@ function AuctionPanel({ g }: { g: GameCtx }) {
               <select className="ew-input mt-1" value={chosen} onChange={(e) => setTarget(Number(e.target.value))}>
                 {candidates.map((i) => (
                   <option key={i} value={i}>
-                    {tile(i).name}
+                    {themeTile(i, g.view.settings.mapTheme).name}
                   </option>
                 ))}
               </select>
@@ -143,7 +143,7 @@ export function ActionPanel({ g, onPortfolio, animating, onDeed }: { g: GameCtx;
     return (
       <div className="flex flex-col gap-2">
         <p className="text-[15px]">
-          <strong>{t.name}</strong> ipotekli olarak sana geçti; %10 faiz ödendi. İpoteği şimdi {money(principal)} ödeyerek kaldırabilir ya da ipotekli tutabilirsin (sonradan kaldırırsan yeniden %10 faiz eklenir).
+          <strong>{themeTile(t.index, v.settings.mapTheme).name}</strong> ipotekli olarak sana geçti; %10 faiz ödendi. İpoteği şimdi {money(principal)} ödeyerek kaldırabilir ya da ipotekli tutabilirsin (sonradan kaldırırsan yeniden %10 faiz eklenir).
         </p>
         <div className="grid grid-cols-2 gap-2">
           <Btn g={g} action={{ type: 'MORTGAGE_CHOICE', tile: myChoice.tile, lift: true }} tone="green">
@@ -195,7 +195,7 @@ export function ActionPanel({ g, onPortfolio, animating, onDeed }: { g: GameCtx;
   }
 
   if (!myTurn) {
-    if (ph.kind === 'buy') return <Waiting text={`${other.name}, ${tile(ph.tile).name} için karar veriyor…`} />;
+    if (ph.kind === 'buy') return <Waiting text={`${other.name}, ${themeTile(ph.tile, v.settings.mapTheme).name} için karar veriyor…`} />;
     return <Waiting text={`${other.name} oynuyor…`} />;
   }
 
@@ -203,7 +203,7 @@ export function ActionPanel({ g, onPortfolio, animating, onDeed }: { g: GameCtx;
     const t = tile(ph.tile);
     return (
       <div className="flex flex-col gap-2">
-        <BuyCard index={ph.tile} onDeed={() => onDeed(ph.tile)} />
+        <BuyCard index={ph.tile} theme={v.settings.mapTheme} onDeed={() => onDeed(ph.tile)} />
         <div className="grid grid-cols-2 gap-2">
           <Btn g={g} action={{ type: 'BUY' }} tone="green">
             Satın al · {money(t.price!)}
