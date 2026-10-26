@@ -64,7 +64,12 @@ export default function Games() {
                 );
                 return (
                   <li key={g.id}>
-                    {ready ? (
+                    {ready && g.href ? (
+                      // Own page (estate-wars.html): full navigation, not an in-app route.
+                      <a href={g.href} className="block h-full rounded-3xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                        {body}
+                      </a>
+                    ) : ready ? (
                       <Link to={`/spiele/${g.id}`} className="block h-full rounded-3xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary">
                         {body}
                       </Link>

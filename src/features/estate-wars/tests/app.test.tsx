@@ -17,11 +17,11 @@ const at = (path: string) =>
   );
 
 describe('Estate Wars shell', () => {
-  it('menu offers create / join without any Deutsch da! branding', () => {
+  it('menu offers create / join and a way back to the games hub', () => {
     at('/private/estate-wars');
     expect(screen.getByRole('heading', { name: 'Yeni oyun oluştur' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Masayı kur/ })).toBeDisabled();
-    expect(document.body.textContent).not.toMatch(/Deutsch da/);
+    expect(screen.getByRole('link', { name: /Diğer oyunlar/ })).toHaveAttribute('href', '/spiele');
   });
 
   it('creating a table stores the seat on this device only and sends the name/pawn', async () => {

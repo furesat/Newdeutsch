@@ -157,6 +157,9 @@ export function HomeScreen({ go }: { go: (path: string) => void }) {
             {error}
           </p>
         )}
+        <a href="/spiele" className="text-center text-sm font-bold text-[var(--ew-muted)] underline">
+          ← Diğer oyunlar
+        </a>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 // DeutschDa games: classic games + mini games. Each game has its own look (font + palette).
 import type { UiLang } from '@/i18n';
 
-export type GameId = 'wortschatz' | 'sprachdetektiv' | 'gluecksrad' | 'galgenmaennchen' | 'wortsuche' | 'kreuzwortraetsel' | 'millionaer' | 'sprachstadt' | 'wortjaeger';
+export type GameId = 'wortschatz' | 'estate-wars' | 'sprachdetektiv' | 'gluecksrad' | 'galgenmaennchen' | 'wortsuche' | 'kreuzwortraetsel' | 'millionaer' | 'sprachstadt' | 'wortjaeger';
 
 export interface GameInfo {
   id: GameId;
@@ -14,6 +14,8 @@ export interface GameInfo {
   colors: { from: string; to: string; accent: string; ink: string };
   title: Record<UiLang, string>;
   text: Record<UiLang, string>;
+  /** Standalone game with its own page (full page load instead of /spiele/:id). */
+  href?: string;
 }
 
 export const GAMES: GameInfo[] = [
@@ -30,6 +32,21 @@ export const GAMES: GameInfo[] = [
       de: 'Jedes Wort ist ein Edelstein: Wiederholen lässt ihn leuchten. 90-Sekunden-Runden, Artikel-Swipe und Wien bei Nacht.',
       en: 'Every word is a gem that shines when you review it. 90-second rounds, article swipes and Vienna at night.',
     },
+  },
+  {
+    id: 'estate-wars',
+    group: 'classic',
+    status: 'ready',
+    levels: '2 kişi',
+    font: { family: 'Lilita One', css: "'Lilita One', 'Fredoka', sans-serif" },
+    colors: { from: '#072822', to: '#0F4A40', accent: '#F0B94E', ink: '#F7F0DF' },
+    title: { tr: 'Estate Wars', de: 'Estate Wars', en: 'Estate Wars' },
+    text: {
+      tr: 'İki telefonda canlı emlak savaşı: arsa al, ev diz, kirayı topla, takas yap. Davet bağlantısıyla bir arkadaşınla oyna.',
+      de: 'Live-Immobilienduell auf zwei Handys: Grundstücke kaufen, Häuser bauen, Miete kassieren, tauschen. Lade jemanden per Link ein.',
+      en: 'A live property duel on two phones: buy lots, build houses, collect rent and trade. Invite a friend with a link.',
+    },
+    href: '/private/estate-wars',
   },
   {
     id: 'gluecksrad',
