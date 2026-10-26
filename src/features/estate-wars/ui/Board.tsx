@@ -13,6 +13,8 @@ interface Props {
   hops: number[];
   jumping: boolean[];
   highlight: number | null;
+  landing: number | null;
+  landingBeat: number;
   dice: [number, number] | null;
   rolling: boolean;
   spin: number;
@@ -135,7 +137,7 @@ const BoardTile = memo(function BoardTile({ t, p, ownerColor, u, hl, onTile }: {
   );
 });
 
-export function Board({ view, size, positions, hops, jumping, highlight, dice, rolling, spin, ticker, onTile }: Props) {
+export function Board({ view, size, positions, hops, jumping, highlight, landing, landingBeat, dice, rolling, spin, ticker, onTile }: Props) {
   const u = size / 12.2;
   const pawnsAt = new Map<number, number[]>();
   view.players.forEach((p) => {
@@ -175,6 +177,14 @@ export function Board({ view, size, positions, hops, jumping, highlight, dice, r
         </div>
       </div>
       <div className="pointer-events-none absolute" style={{ inset: 6 }}>
+        {landing !== null && (
+          <div key={landingBeat} className="ew-landing-burst" style={{ left: center(landing).x * size, top: center(landing).y * size }} aria-hidden="true">
+            <span className="ew-landing-ring" />
+            <span className="ew-landing-spark ew-landing-spark-one" />
+            <span className="ew-landing-spark ew-landing-spark-two" />
+            <span className="ew-landing-spark ew-landing-spark-three" />
+          </div>
+        )}
         {[...pawnsAt.entries()].flatMap(([pos, seats]) =>
           seats.map((seat, k) => {
             const pl = view.players[seat];
