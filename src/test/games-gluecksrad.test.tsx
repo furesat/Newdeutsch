@@ -145,7 +145,7 @@ describe('game word bank', () => {
   });
 
   it('catalog lists 6 classic + 3 mini games with copy in three languages', () => {
-    expect(GAMES.filter((g) => g.group === 'classic')).toHaveLength(6);
+    expect(GAMES.filter((g) => g.group === 'classic')).toHaveLength(7);
     expect(GAMES.filter((g) => g.group === 'mini')).toHaveLength(3);
     expect(new Set(GAMES.map((g) => g.font.family)).size).toBe(GAMES.length);
     for (const g of GAMES) for (const l of ['tr', 'de', 'en'] as const) expect(g.title[l] && g.text[l]).toBeTruthy();

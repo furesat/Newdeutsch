@@ -1,0 +1,3 @@
+/* Utilities for the standalone Estate Wars entry (the learning app's index.css is not loaded there). */
+@tailwind base;
+@tailwind utilities;

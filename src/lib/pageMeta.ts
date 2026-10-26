@@ -193,7 +193,11 @@ const DETECTIVE_META: Record<UiLang, PageMeta> = {
   en: { title: 'Sprachdetektiv | Deutsch da!', description: 'Listen to witnesses, connect clues and practise German comprehension and sentence building in six original cases.' },
 };
 
+// Private standalone game: neutral title (no app brand), never indexed, not in the sitemap.
+const ESTATE_META: PageMeta = { title: 'Estate Wars', description: 'Özel iki kişilik emlak oyunu.' };
+
 export function getPageMeta(pathname: string, lang: UiLang): PageMeta & { noindex: boolean } {
+  if (pathname === '/private/estate-wars' || pathname.startsWith('/private/estate-wars/')) return { ...ESTATE_META, noindex: true };
   if (matchPath({ path: '/spiele/sprachdetektiv', end: true }, pathname)) return { ...DETECTIVE_META[lang], noindex: true };
   const route = Object.keys(PAGE_META).find((path) => matchPath({ path, end: true }, pathname));
   // Unknown paths are redirected to / by App.

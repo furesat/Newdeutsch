@@ -48,6 +48,8 @@ const Settings = lazy(() => import('@/pages/Settings'));
 const Academy = lazy(() => import('@/features/academy/AcademyApp'));
 const Games = lazy(() => import('@/pages/Games'));
 const GamePlay = lazy(() => import('@/pages/GamePlay'));
+// Private standalone game (own look, no Deutsch da! chrome or account); see docs/estate-wars.
+const EstateWars = lazy(() => import('@/features/estate-wars/EstateWarsApp'));
 
 function useTheme() {
   const theme = useStore((s) => s.settings.theme);
@@ -120,6 +122,17 @@ export default function App() {
   useEffect(() => {
     setAzureVoice(useAzure !== false);
   }, [useAzure]);
+
+  // Estate Wars is isolated from the learning app: no login gate, profile, layout or loading brand.
+  if (pathname === '/private/estate-wars' || pathname.startsWith('/private/estate-wars/')) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div className="fixed inset-0 bg-[#072822]" />}>
+          <EstateWars />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
 
   if (!hydrated || auth.status === 'loading') {
     return (
