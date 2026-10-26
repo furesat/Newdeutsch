@@ -114,6 +114,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-10-26 — Teacher review: vocabulary guard + C1 notes
+
+chg:
+- f: src/test/vocab-consistency.test.ts, public/c1/modules.md, src/test/fact-claims.test.ts, docs/TEACHER_REVIEW.md
+  a: fix
+  n: audit §10.3 items 2/5/6 — vocab consistent across courses (guard); C1 Meldezettel deadline and ÖSD scoring promise hedged
+vfy:
+- c: npm run lint / npm test / npm run validate:vocabulary / npm run build
+  r: pass
+
 ## 2026-10-26 — Gülben dialogue cast
 
 - User preference: Gülben scenes use female dialogue partners, with foreign female names for named peers. Keep names, self-introductions, pronouns, relationship context and TTS gender consistent.

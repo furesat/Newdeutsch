@@ -1655,7 +1655,7 @@ Skimming = metni hızlıca genel fikir için okumak. Scanning = belirli bilgi ar
 
 🧠 **KARTLAR:** [ana ifade] → *die Kernaussage* · [gözden geçirmek] → *überfliegen* · [hedefli aramak] → *gezielt suchen*
 
-🇦🇹 **AVUSTURYA NOTU:** ÖSD C1 sınavının okuma bölümünde metinler çoğu zaman Avusturya gazetelerinin üslubuna benzer; *Bundesland, Gemeinde, Matura* gibi Avusturya'ya özgü kelimeler çıkabilir. Bunları bilmesen de bağlamdan anlam çıkarmak puan kaybettirmez.
+🇦🇹 **AVUSTURYA NOTU:** ÖSD C1 sınavının okuma bölümünde metinler çoğu zaman Avusturya gazetelerinin üslubuna benzer; *Bundesland, Gemeinde, Matura* gibi Avusturya'ya özgü kelimeler çıkabilir. Bunları bilmesen de anlamı çoğu zaman bağlamdan çıkarabilirsin.
 
 🎯 **MİNİ GÖREV**
 ```c1-activity
@@ -5428,7 +5428,7 @@ Resmî yazıdaki gerekli belgeleri, koşulları ve süreleri listele; *sind … 
 
 🧠 **KARTLAR:** [süresi içinde] → *fristgerecht* · [sonradan teslim edilmeli] → *ist nachzureichen* · [süreyi kaçırmak] → *eine Frist versäumen*
 
-🇦🇹 **AVUSTURYA NOTU:** Avusturya'da yeni bir eve taşındığında üç gün içinde ikamet kaydı yaptırman gerekir: *der Meldezettel* (adres kaydı belgesi). Resmî yazılarda *ersuchen um* (= rica etmek, talep etmek) ve *das Ansuchen* (= başvuru) kelimelerine de sık rastlarsın.
+🇦🇹 **AVUSTURYA NOTU:** Avusturya'da yeni bir eve taşındığında kısa süre içinde ikamet kaydı yaptırman gerekir: *der Meldezettel* (adres kaydı belgesi; süreyi resmî sayfadan kontrol et: oesterreich.gv.at → Meldezettel). Resmî yazılarda *ersuchen um* (= rica etmek, talep etmek) ve *das Ansuchen* (= başvuru) kelimelerine de sık rastlarsın.
 
 🎯 **MİNİ GÖREV**
 ```c1-activity

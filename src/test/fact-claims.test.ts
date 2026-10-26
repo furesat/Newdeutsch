@@ -8,7 +8,8 @@ const text = JSON.stringify(TYPED_COURSES) + readFileSync('public/c1/modules.md'
 
 describe('course fact claims', () => {
   it.each([
-    ['a fixed Meldezettel deadline', /3 iş günü/],
+    ['a fixed Meldezettel deadline', /3 iş günü|üç gün içinde ikamet/],
+    ['a promise about exam scoring', /puan kaybettirmez/],
     ['the outdated Vienna 365-euro ticket', /365-Euro/],
     ['a fixed university fee', /Studienbeitrag\*\* \(~?€/],
     ['an "ÖIF A1" exam for residence/citizenship', /ÖIF A1/],
