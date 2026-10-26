@@ -10,7 +10,7 @@ export function Deed({ index, view, compact = false }: { index: number; view: Pu
   const level = p?.houses ?? 0;
   return (
     <div className="ew-deed">
-      <div className="ew-deed-head" style={{ background: `linear-gradient(135deg, ${head}, ${head}cc)` }}>
+      <div className="ew-deed-head" style={{ background: `linear-gradient(135deg, ${head}, ${head}cc)`, color: isLight(head) ? '#111418' : '#fff', textShadow: isLight(head) ? 'none' : undefined }}>
         <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] opacity-90">{t.group ? themeGroupName(t.group, view.settings.mapTheme) : 'Tapu'}</p>
         <h3 className="ew-display text-xl font-bold leading-tight">{t.name}</h3>
         {t.price ? <p className="ew-num text-sm font-bold opacity-95">Fiyat {money(t.price)}</p> : null}
@@ -65,4 +65,11 @@ function Row({ label, value, on }: { label: string; value: number; on?: boolean 
       <span className="ew-num font-bold">{money(value)}</span>
     </div>
   );
+}
+
+/** Light group colours (sky, yellow) need dark text for contrast. */
+function isLight(hex: string): boolean {
+  const n = parseInt(hex.slice(1, 7), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return 0.299 * r + 0.587 * g + 0.114 * b > 165;
 }
