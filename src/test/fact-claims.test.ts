@@ -18,7 +18,8 @@ describe('course fact claims', () => {
 
   it('A1 notes point to official pages for registration, fees and the ÖIF exam', () => {
     const notes = (id: string) => JSON.stringify(TYPED_COURSES[0].modules.find((m) => m.id === id));
-    expect(notes('m02')).toContain('süreyi resmî sayfadan kontrol et');
+    expect(notes('m02')).toContain('oesterreich.gv.at → Meldezettel');
+    expect(notes('m07')).toContain('oesterreich.gv.at → Meldezettel');
     expect(notes('m10')).toContain('üniversitenin resmî sayfasını kontrol et');
     expect(notes('m14')).toContain('ÖIF sayfasını ve dosyana bakan kurumu kontrol et');
   });

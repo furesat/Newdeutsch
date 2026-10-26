@@ -447,7 +447,7 @@ export const m02: Module = {
           austria: true,
           title: 'Posta kodu & Meldezettel',
           bodyMd:
-            'Viyana posta kodları **1xxx** ile başlar (1010 = 1. Bezirk/merkez). Avusturya’da yeni adrese taşınınca kısa süre içinde belediyeye kayıt (**Meldezettel/Anmeldung**) yapman gerekir (süreyi resmî sayfadan kontrol et) — formlarda en çok karşına çıkacak belge budur.',
+            'Viyana posta kodları **1xxx** ile başlar (1010 = 1. Bezirk/merkez). Avusturya’da yeni adrese taşınınca kısa süre içinde belediyeye kayıt (**Meldezettel/Anmeldung**) yapman gerekir (süreyi resmî sayfadan kontrol et: oesterreich.gv.at → Meldezettel) — formlarda en çok karşına çıkacak belge budur.',
         },
         {
           type: 'task',
