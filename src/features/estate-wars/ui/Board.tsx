@@ -98,7 +98,9 @@ const BoardTile = memo(function BoardTile({ t, p, ownerColor, u, hl, onTile }: {
   const vertical = side === 'left' || side === 'right';
   // Names never break mid-word: shrink the font to the tile's free width instead.
   const free = vertical ? 1.6 * u * (color ? 0.74 : 1) - (t.kind === 'street' ? 0 : u * 0.66) : u * 0.94;
-  const nameSize = Math.min(u * 0.26, free / (t.short.length * 0.74));
+  // Names wrap at spaces or marked syllable breaks (soft hyphens), never mid-syllable; readable size floor.
+  const longest = Math.max(...t.short.split(/[\s\u00ad]/).map((w) => w.length));
+  const nameSize = Math.max(u * 0.2, Math.min(u * 0.26, free / (longest * 0.7)));
   const pad = color ? (side === 'bottom' ? { paddingTop: '24%' } : side === 'top' ? { paddingBottom: '24%' } : side === 'left' ? { paddingRight: '24%' } : { paddingLeft: '24%' }) : {};
   return (
     <button

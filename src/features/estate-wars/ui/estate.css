@@ -256,7 +256,10 @@
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: manual;
   max-width: 100%;
   padding: 0 1px;
 }
