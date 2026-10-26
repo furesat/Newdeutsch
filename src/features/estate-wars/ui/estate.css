@@ -782,8 +782,8 @@
   --ew-gold-2: #d39374;
 }
 .ew[data-map='mixed'] {
-  --ew-felt-1: #0f4a40;
-  --ew-felt-2: #072822;
+  --ew-felt-1: #13705c;
+  --ew-felt-2: #08392f;
 }
 .ew[data-map='cyprus'] .ew-board-wrap { background: linear-gradient(145deg, #ad8455, #584025 75%); }
 .ew[data-map='austria'] .ew-board-wrap { background: linear-gradient(145deg, #8f9eaa, #344758 75%); }
@@ -864,4 +864,55 @@
   .ew.ew-game, .ew .ew-game { padding-left: max(5px, env(safe-area-inset-left)); padding-right: max(5px, env(safe-area-inset-right)); }
   .ew-game-main { gap: 5px; }
   .ew-game-side { gap: 5px; }
+}
+
+/* Auto-follow destination: visual reward fires only once the pawn finishes moving. */
+.ew-landing-burst {
+  position: absolute;
+  z-index: 7;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(255, 218, 103, .75));
+}
+.ew-landing-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--ew-u) * .9);
+  height: calc(var(--ew-u) * .9);
+  border: calc(var(--ew-u) * .10) solid #ffeb98;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .15);
+  transform: translate(-50%, -50%) scale(.3);
+  animation: ew-landing-pulse 820ms cubic-bezier(.16,.73,.22,1) both;
+}
+.ew-landing-spark {
+  position: absolute;
+  width: calc(var(--ew-u) * .14);
+  height: calc(var(--ew-u) * .14);
+  border-radius: 50%;
+  background: #fff6b6;
+  box-shadow: 0 0 6px #ffc64d;
+  animation: ew-landing-spark 740ms ease-out both;
+}
+.ew-landing-spark-one { --spark-x: calc(var(--ew-u) * -.69); --spark-y: calc(var(--ew-u) * -.52); }
+.ew-landing-spark-two { --spark-x: calc(var(--ew-u) * .60); --spark-y: calc(var(--ew-u) * -.61); animation-delay: 70ms; }
+.ew-landing-spark-three { --spark-x: calc(var(--ew-u) * .46); --spark-y: calc(var(--ew-u) * .65); animation-delay: 120ms; }
+@keyframes ew-landing-pulse {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.30); }
+  22% { opacity: .95; }
+  75% { opacity: .70; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.55); }
+}
+@keyframes ew-landing-spark {
+  0% { opacity: 0; transform: translate(0,0) scale(.4); }
+  24% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(.2); }
+}
+.ew-board-box[data-camera='follow'] { scroll-behavior: smooth; }
+@media (max-width: 767px) and (orientation: portrait) {
+  .ew .ew-board-box { margin: 0 -3px; }
+  .ew .ew-game-main header { margin: 0 3px; }
+  .ew .ew-game-side nav { gap: 3px; }
 }
