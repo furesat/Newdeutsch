@@ -1,20 +1,17 @@
 st: stable
-phase: split
-last: "Teacher-review audit §10.3 phases 2–3: vocabulary consistency guard (clean, 2,119 entries) + two C1 Austria notes hedged (Meldezettel deadline, ÖSD scoring promise)"
+phase: done
+last: "Teacher-review audit §10.3 phase 4: lesson contract (§3.6) spot check on 9 A1–B1 lessons + C1 chapters 1/7/14 → docs/LESSON_CONTRACT_AUDIT.md (report only, no content change)"
 chg:
-- f: src/test/vocab-consistency.test.ts
-  a: add
-  n: "one article/plural per noun across courses, written article = field, plural with die, no empty meaning"
-- f: public/c1/modules.md, src/test/fact-claims.test.ts, docs/TEACHER_REVIEW.md
-  a: fix
-  n: "C1 notes lessons 4.1 + 11.3"
+- f: docs/LESSON_CONTRACT_AUDIT.md, docs/TEACHER_REVIEW.md
+  a: docs
+  n: "12-point table; gaps: objectively checked transfer (A1–B1 task prompts are self-checked), C1 first tries overwritten, gist/intent reading questions, feedback reasons, early A1 load, 2-speaker TTS input"
 vfy:
-- c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
+- c: "npm run lint"
   r: pass
 route: "No route or metadata change; existing sitemap/robots inspected"
 pr: "Greptile reviews every PR (owner added it 2026-10-25) — read its threads before merging and fix valid findings; one PR at a time on main; owner 2026-10-25: no Codex review and no PR watching/check-ins (token cost) — run lint/test/vocab/build locally, merge when CI is green"
 next:
-- "On devam: phase 4 — §3.6 lesson contract spot check on the audit sample (A1/A2/B1 three lessons each, C1 three chapters): list what each lacks; content rewrites need a human teacher"
+- "On devam: ask the owner which LESSON_CONTRACT_AUDIT gap to build first — proposal: an objectively checked transfer item in the next warm-up / module test (point 9; existing task prompts stay), or one gist/intent reading question per A2/B1 text (point 4); m01-l1 Pekiştirme speak items are a small safe fix"
 - "Teacher-review key pass is complete (A1/A2/B1/C1 lessons + tests, Goethe A1/A2/B1). Remaining items need a human German teacher (TEACHER_REVIEW.md: estMinutes, exam-word blocks, gold-standard lessons, reading/listening variety)"
 - "Owner: Supabase 0003/0004/0005 applied live on 2026-10-22 (backup schema backup.*_20261022; docs/SUPABASE_HARDENING.md); still open: drop the 6 old device_* policies in the SQL editor, enable leaked password protection, decide LAB_ACCESS_CODE (unset = open mode), song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main; later delete legacy device rows"
 - "Codex branch codex/goethe-b1-20-visual-exams (#192) stays untouched; its content is fully superseded — owner may close #192"
