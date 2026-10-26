@@ -78,4 +78,42 @@ export const ADDED_EXTRAS: Record<string, TopicExtras> = {
     ],
     related: ['satzklammer-felder', 'passiv', 'infinitiv-zu'],
   },
+  'praepositionen-kasus': {
+    examples: [['Seit einem Jahr wohne ich bei meiner Tante.', 'Bir yıldır teyzemin yanında oturuyorum.'], ['Wir gehen ohne den Hund ins Kino.', 'Köpeği almadan sinemaya gidiyoruz.']],
+    checks: [
+      { prompt: 'Wir gehen heute ___ Arzt. (zu + der Arzt)', options: ['zum', 'zur', 'zu den'], answer: 'zum', explanation: 'zu + Dativ, eril: zu dem → zum Arzt.' },
+      { prompt: 'Ich wohne ___ meiner Tante. (teyzemin yanında)', options: ['bei', 'mit', 'zu'], answer: 'bei', explanation: 'Birinin evinde/yanında bulunmak: bei + Dativ.' },
+      { prompt: 'Er läuft ___ den Park. (parkın içinden geçerek)', options: ['durch', 'mit', 'aus'], answer: 'durch', explanation: 'İçinden geçmek: durch + Akkusativ.' },
+    ],
+    related: ['3.16', 'wechselpraepositionen', 'genitivpraepositionen'],
+    modules: ['m08', 'a2-m03'],
+  },
+  'ablaut-muster': {
+    examples: [['Ich habe meinen Schlüssel verloren.', 'Anahtarımı kaybettim.'], ['Sie sprach lange mit ihrem Chef.', 'Şefiyle uzun süre konuştu.']],
+    checks: [
+      { prompt: 'fliegen → er ___ (Präteritum)', options: ['flog', 'fliegte', 'flug'], answer: 'flog', explanation: 'ie – o – o kalıbı: fliegen – flog – geflogen.' },
+      { prompt: 'helfen → ich habe ___', options: ['geholfen', 'gehelft', 'gehalfen'], answer: 'geholfen', explanation: 'e – a – o kalıbı: helfen – half – geholfen.' },
+      { prompt: 'Hangi fiil ei – ie – ie kalıbına uyar?', options: ['bleiben', 'finden', 'fahren'], answer: 'bleiben', explanation: 'bleiben – blieb – geblieben; finden i-a-u, fahren a-u-a.' },
+    ],
+    related: ['praeteritum', 'partizip-ii', '3.17'],
+    modules: ['a2-m01'],
+  },
+  modalpartikeln: {
+    examples: [['Das ist ja interessant!', 'Bu gerçekten ilginçmiş!'], ['Mach dir keine Sorgen, das klappt schon.', 'Merak etme, olur o iş.']],
+    checks: [
+      { prompt: 'Şaşkınlık: Das ist ___ eine tolle Idee!', options: ['ja', 'mal', 'denn'], answer: 'ja', explanation: 'Şaşkınlık/beğeni bildiren bildirme cümlesinde ja: Das ist ja toll!' },
+      { prompt: 'Merak eden, doğal soru: Woher kommst du ___?', options: ['denn', 'mal', 'ja'], answer: 'denn', explanation: 'Soruda denn ilgili ve samimi bir ton verir.' },
+      { prompt: '„Komm doch mit!“ ne anlatır?', options: ['Samimi bir davet / teşvik', 'Bir yasak', 'Bir soru'], answer: 'Samimi bir davet / teşvik', explanation: 'Emirde doch isteği yumuşatıp teşvik eder.' },
+    ],
+    related: ['negation-fokus-partikeln', '3.13', 'kohaesion-register'],
+  },
+  'mittelfeld-tekamolo': {
+    examples: [['Sie geht heute wegen des Regens mit dem Bus zur Arbeit.', 'Bugün yağmur yüzünden otobüsle işe gidiyor.'], ['Gestern habe ich meiner Mutter Blumen geschenkt.', 'Dün anneme çiçek hediye ettim.']],
+    checks: [
+      { prompt: 'Nötr sıra: Ich gebe ___', options: ['dem Kind den Ball', 'den Ball dem Kind', 'dem Ball das Kind'], answer: 'dem Kind den Ball', explanation: 'İki isim nesnede nötr sıra: Dativ (kime) önce, Akkusativ sonra.' },
+      { prompt: 'İki zamir: Ich zeige ___ (ihr, es)', options: ['es ihr', 'ihr es', 'sie ihm'], answer: 'es ihr', explanation: 'İki zamirde Akkusativ (es) Dativ’den (ihr) önce gelir.' },
+      { prompt: 'Cümleyi vurgusuz olumsuzla: „Ich fahre heute nach Linz.“', options: ['Ich fahre heute nicht nach Linz.', 'Ich fahre heute nach Linz nicht.', 'Nicht ich fahre heute nach Linz.'], answer: 'Ich fahre heute nicht nach Linz.', explanation: 'nicht yön tamamlayıcısından (nach Linz) önce gelir.' },
+    ],
+    related: ['satzklammer-felder', '3.9', 'dativ-akkusativ-objekte'],
+  },
 };

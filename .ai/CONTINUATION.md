@@ -1,20 +1,20 @@
 st: stable
 phase: done
-last: "Grammar Bank phase 3: eight missing topics added (78 topics), each with practice set, examples, related topics, tables"
+last: "Grammar Bank phase 4: prepositions by case, Ablaut patterns, modal particles, Mittelfeld/TeKaMoLo (82 topics)"
 chg:
-- f: src/content/grammarBank/{added,extrasAdded,index}.ts
+- f: src/content/grammarBank/{added,extrasAdded}.ts
   a: add
-  n: "new rows via topicFromRow; ADDED_TABLES merged with BANK_TABLES"
+  n: "4 rows + extras + 3 tables"
 - f: src/test/grammar-bank.test.tsx, docs/GRAMMAR_BANK.md, AGENTS.md
   a: docs
-  n: "search test for new topics; phase list + level counts"
+  n: "search tests; phase list + level counts"
 vfy:
 - c: "npm run lint / npm test / npm run validate:vocabulary / npm run build"
   r: pass
 route: "No route change; /grammar remains in the existing sitemap; robots/metadata unchanged in this follow-up"
 pr: "Greptile reviews every PR (owner added it 2026-10-25) — read its threads before merging and fix valid findings; one PR at a time on main; owner 2026-10-25: no Codex review and no PR watching/check-ins (token cost) — run lint/test/vocab/build locally, merge when CI is green"
 next:
-- "On devam: ask the owner what next — Grammar Bank ideas in docs/GRAMMAR_BANK.md item 4 (modal particles A2/B1, strong-verb and preposition tables, C1 links), English A2 course, or teacher-review items"
+- "On devam: ask the owner what next — English A2 course (docs/EN_COURSE.md), teacher-review items (docs/TEACHER_REVIEW.md), or more Grammar Bank topics (docs/GRAMMAR_BANK.md item 5)"
 - "Teacher-review key pass is complete (A1/A2/B1/C1 lessons + tests, Goethe A1/A2/B1). Remaining items need a human German teacher (TEACHER_REVIEW.md: estMinutes, exam-word blocks, gold-standard lessons, reading/listening variety)"
 - "Owner: Supabase 0003/0004/0005 applied live on 2026-10-22 (backup schema backup.*_20261022; docs/SUPABASE_HARDENING.md); still open: drop the 6 old device_* policies in the SQL editor, enable leaked password protection, decide LAB_ACCESS_CODE (unset = open mode), song licences or VITE_SONGS_AUDIO=off, face consents, lawyer review of /datenschutz, make CI required on main; later delete legacy device rows"
 - "Codex branch codex/goethe-b1-20-visual-exams (#192) stays untouched; its content is fully superseded — owner may close #192"

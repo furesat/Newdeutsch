@@ -66,6 +66,8 @@ describe('Grammar Bank content', () => {
     expect(findGrammarTopics('trotzdem').map((g) => g.id)).toContain('deshalb-trotzdem');
     expect(findGrammarTopics('worauf').map((g) => g.id)).toContain('pronominaladverbien');
     expect(findGrammarTopics('lassen').map((g) => g.id)).toContain('lassen');
+    expect(findGrammarTopics('doch').map((g) => g.id)).toContain('modalpartikeln');
+    expect(findGrammarTopics('TeKaMoLo').map((g) => g.id)).toContain('mittelfeld-tekamolo');
     expect(findGrammarTopics('res eps iyon da asla bulunmaz')).toHaveLength(0);
     const proseOnly = 'Zihninde gerçek dünyadan küçük bir yan yol';
     expect(findGrammarTopics(proseOnly)).toHaveLength(0);
