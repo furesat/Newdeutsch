@@ -1,9 +1,10 @@
 // Estate Wars — the 40-tile board, pawns and the centre (decks, dice, last event).
-import { memo } from 'react';
+import { memo, useLayoutEffect, useRef } from 'react';
 import { Car, Gift, HelpCircle, Landmark, Lightbulb, Lock, ParkingCircle, Siren, Train, Droplets, ArrowLeft } from 'lucide-react';
 import { GROUP_COLORS, TILES, themeTile, themeName, type PropState, type PublicState, type Tile } from '../engine';
 import { GRID_TEMPLATE, cell, center, money } from './format';
 import { PawnIcon } from './icons';
+import { Buildings } from './Buildings';
 import { Dice } from './Dice';
 
 interface Props {
@@ -74,18 +75,45 @@ function Corner({ t, u }: { t: Tile; u: number }) {
   );
 }
 
-function Buildings({ p }: { p: PropState }) {
-  if (p.houses === 5) return <span className="ew-hotel" aria-hidden />;
-  return (
-    <>
-      {Array.from({ length: p.houses }, (_, i) => (
-        <span key={i} className="ew-house" aria-hidden />
-      ))}
-    </>
-  );
+// Optional line-break hints belong to presentation, never the saved map or economy.
+const LABEL_BREAKS: Record<string, string> = {
+  Yeldeğirmeni: 'Yel\u00addeğir\u00admeni', Arabahmet: 'Ara\u00adbahmet',
+  Haydarpaşa: 'Haydar\u00adpaşa', Fenerbahçe: 'Fener\u00adbahçe',
+  Bandabuliya: 'Banda\u00adbuliya', Caddebostan: 'Cadde\u00adbostan',
+  Ringstrasse: 'Ring\u00adstrasse', Schönbrunn: 'Schön\u00adbrunn',
+  Mağusa: 'Ma\u00adğu\u00adsa', Karpaz: 'Kar\u00adpaz', Büyük: 'Bü\u00adyük',
+  Salzburg: 'Salz\u00adburg', Kitzbühel: 'Kitz\u00adbü\u00adhel',
+};
+
+/** Fit the actual glyphs in a bounded name area, including after web fonts load.
+ * No clipping or line clamp: spaces/soft hyphens are preferred; long words can wrap. */
+function TileName({ text, u }: { text: string; u: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let disposed = false;
+    const fit = () => {
+      if (disposed || !el.clientWidth || !el.clientHeight) return;
+      let lo = 3, hi = Math.max(6, u * .28);
+      for (let i = 0; i < 9; i++) {
+        const mid = (lo + hi) / 2;
+        el.style.fontSize = `${mid}px`;
+        if (el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth) lo = mid;
+        else hi = mid;
+      }
+      el.style.fontSize = `${Math.floor(lo * 10) / 10}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    void document.fonts?.ready.then(fit);
+    return () => { disposed = true; observer.disconnect(); };
+  }, [text, u]);
+  return <span ref={ref} className="ew-tile-name" lang="tr">{text.split(' ').map(word => LABEL_BREAKS[word] ?? word).join(' ')}</span>;
 }
 
-const BoardTile = memo(function BoardTile({ t, p, ownerColor, u, hl, onTile }: { t: Tile; p?: PropState; ownerColor?: string; u: number; hl: boolean; onTile: (i: number) => void }) {
+const BoardTile = memo(function BoardTile({ t, p, ownerColor, u, hl, occupied, onTile }: { t: Tile; p?: PropState; ownerColor?: string; u: number; hl: boolean; occupied: boolean; onTile: (i: number) => void }) {
   const { row, col, side } = cell(t.index);
   const color = t.kind === 'street' && t.group ? GROUP_COLORS[t.group] : null;
   const label = [
@@ -98,17 +126,15 @@ const BoardTile = memo(function BoardTile({ t, p, ownerColor, u, hl, onTile }: {
     .filter(Boolean)
     .join(', ');
   const vertical = side === 'left' || side === 'right';
-  // Names never break mid-word: shrink the font to the tile's free width instead.
-  const free = vertical ? 1.6 * u * (color ? 0.74 : 1) - (t.kind === 'street' ? 0 : u * 0.66) : u * 0.94;
-  // Names wrap at spaces or marked syllable breaks (soft hyphens), never mid-syllable; readable size floor.
-  const longest = Math.max(...t.short.split(/[\s\u00ad]/).map((w) => w.length));
-  const nameSize = Math.max(u * 0.2, Math.min(u * 0.26, free / (longest * 0.7)));
-  const pad = color ? (side === 'bottom' ? { paddingTop: '24%' } : side === 'top' ? { paddingBottom: '24%' } : side === 'left' ? { paddingRight: '24%' } : { paddingLeft: '24%' }) : {};
+  const pad = color ? (side === 'bottom' ? { top: '24%' } : side === 'top' ? { bottom: '24%' } : side === 'left' ? { right: '24%' } : { left: '24%' }) : {};
   return (
     <button
       type="button"
+      data-occupied={occupied}
+      data-side={side}
+      data-tile={t.index}
       className={`ew-tile ${side === 'corner' ? 'ew-corner' : ''}`}
-      style={{ gridRow: row, gridColumn: col, ...pad }}
+      style={{ gridRow: row, gridColumn: col }}
       data-hl={hl}
       aria-label={label}
       onClick={() => onTile(t.index)}
@@ -121,12 +147,10 @@ const BoardTile = memo(function BoardTile({ t, p, ownerColor, u, hl, onTile }: {
       {side === 'corner' ? (
         <Corner t={t} u={u} />
       ) : (
-        <span className={`flex ${vertical ? 'flex-row' : 'flex-col'} items-center justify-center`} style={{ gap: u * 0.06 }}>
+        <span className={`ew-tile-content ${vertical ? 'ew-tile-content-side' : ''}`} style={pad}>
           <TileIcon t={t} u={u} />
-          <span className="flex flex-col items-center">
-            <span className="ew-tile-name" style={{ fontSize: nameSize }}>
-              {t.short}
-            </span>
+          <span className="ew-tile-copy">
+            <TileName text={t.short} u={u} />
             {t.price ? <span className="ew-tile-price ew-num">{t.price}</span> : t.tax ? <span className="ew-tile-price ew-num">−{t.tax}</span> : null}
           </span>
         </span>
@@ -138,7 +162,10 @@ const BoardTile = memo(function BoardTile({ t, p, ownerColor, u, hl, onTile }: {
 });
 
 export function Board({ view, size, positions, hops, jumping, highlight, landing, landingBeat, dice, rolling, spin, ticker, onTile }: Props) {
-  const u = size / 12.2;
+  const previousSize = useRef(size);
+  const resizing = previousSize.current !== size;
+  useLayoutEffect(() => { previousSize.current = size; }, [size]);
+  const u = (size - 14) / 12.8;
   const pawnsAt = new Map<number, number[]>();
   view.players.forEach((p) => {
     if (p.bankrupt) return;
@@ -146,13 +173,13 @@ export function Board({ view, size, positions, hops, jumping, highlight, landing
     pawnsAt.set(pos, [...(pawnsAt.get(pos) ?? []), p.seat]);
   });
   return (
-    <div className="ew-board-wrap" style={{ width: size + 12, height: size + 12, ['--ew-u' as string]: `${u}px` }}>
+    <div className="ew-board-wrap" data-resizing={resizing} style={{ width: size + 12, height: size + 12, ['--ew-u' as string]: `${u}px` }}>
       <div className="ew-board" style={{ gridTemplateColumns: GRID_TEMPLATE, gridTemplateRows: GRID_TEMPLATE }} role="group" aria-label="Oyun tahtası">
         {TILES.map((base) => {
           const t = themeTile(base.index, view.settings.mapTheme);
           const p = view.props[String(t.index)];
           const owner = p?.owner !== null && p?.owner !== undefined ? view.players[p.owner]?.color : undefined;
-          return <BoardTile key={t.index} t={t} p={p} ownerColor={owner} u={u} hl={highlight === t.index} onTile={onTile} />;
+          return <BoardTile key={t.index} t={t} p={p} ownerColor={owner} u={u} hl={highlight === t.index} occupied={pawnsAt.has(t.index)} onTile={onTile} />;
         })}
         <div className="ew-center">
           <div className="ew-deck ew-deck-community absolute" style={{ left: u * 0.9, top: u * 1.1 }} aria-label={`Topluluk destesi, ${view.decks.community} kart`}>
@@ -178,7 +205,7 @@ export function Board({ view, size, positions, hops, jumping, highlight, landing
       </div>
       <div className="pointer-events-none absolute" style={{ inset: 6 }}>
         {landing !== null && (
-          <div key={landingBeat} className="ew-landing-burst" style={{ left: center(landing).x * size, top: center(landing).y * size }} aria-hidden="true">
+          <div key={landingBeat} className="ew-landing-burst" style={{ left: center(landing, size).x * size, top: center(landing, size).y * size }} aria-hidden="true">
             <span className="ew-landing-ring" />
             <span className="ew-landing-spark ew-landing-spark-one" />
             <span className="ew-landing-spark ew-landing-spark-two" />
@@ -188,18 +215,25 @@ export function Board({ view, size, positions, hops, jumping, highlight, landing
         {[...pawnsAt.entries()].flatMap(([pos, seats]) =>
           seats.map((seat, k) => {
             const pl = view.players[seat];
-            const c = center(pos);
-            const off = seats.length > 1 ? (k === 0 ? -0.22 : 0.22) * u : 0;
+            const c = center(pos, size);
+            const side = cell(pos).side;
+            // Outer lane is reserved for tokens; coloured bands hold buildings at the inner edge.
+            const lane = .64 * u;
+            const dx = side === 'left' ? -lane : side === 'right' ? lane : 0;
+            const dy = side === 'top' ? -lane : side === 'bottom' ? lane : 0;
+            const off = seats.length > 1 ? (k === 0 ? -0.18 : 0.18) * u : 0;
             return (
               <div
                 key={seat}
                 className={`ew-pawn ${view.turn.seat === seat && view.status === 'playing' ? 'ew-pawn-active' : ''}`}
+                data-tile={pos}
+                data-side={side}
                 data-hop={hops[seat] ? (hops[seat] % 2 ? 'a' : 'b') : '0'}
                 data-jump={jumping[seat] ? 'true' : 'false'}
-                style={{ left: c.x * size + off, top: c.y * size + off, ['--pawn' as string]: pl.color }}
+                style={{ left: c.x * size + dx + (side === 'left' || side === 'right' ? 0 : off), top: c.y * size + dy + (side === 'left' || side === 'right' ? off : 0), ['--pawn' as string]: pl.color }}
                 aria-label={`${pl.name} piyonu`}
               >
-                <PawnIcon pawn={pl.pawn} size={u * 0.48} />
+                <span className="ew-pawn-body"><PawnIcon pawn={pl.pawn} size={u * 0.42} /></span>
               </div>
             );
           }),
@@ -208,3 +242,4 @@ export function Board({ view, size, positions, hops, jumping, highlight, landing
     </div>
   );
 }
+

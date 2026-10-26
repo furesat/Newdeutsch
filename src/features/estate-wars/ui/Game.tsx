@@ -1,12 +1,13 @@
 // Estate Wars — in-game screen: players bar, board, context actions, sheets and overlays.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume2, VolumeX, ZoomIn, ZoomOut, Lock, WifiOff, Trophy } from 'lucide-react';
+import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume2, VolumeX, Lock, WifiOff, Trophy } from 'lucide-react';
 import { fromPublicView, netWorth, themeText, type LogEntry, type MapTheme } from '../engine';
 import { useAnimations } from '../animations/useAnimations';
 import { play, setSoundOn, soundOn, setSoundVolume, soundVolume, unlockAudio } from '../audio/sound';
 import type { RoomApi } from '../realtime/useRoom';
 import { ActionPanel } from './ActionPanel';
 import { Board } from './Board';
+import { BoardZoom } from './BoardZoom';
 import { center, duration, money } from './format';
 import { PawnIcon } from './icons';
 import { PortfolioSheet, PropertySheet, type GameCtx } from './Manage';
@@ -20,8 +21,7 @@ const PHRASES = ['Kiramı öde bakalım! 😂', 'Şu arsaya göz koydum! 👀', 
 type SheetKind = null | 'portfolio' | 'trade' | 'log' | 'settings' | 'react' | { tile: number };
 
 /** On narrow portrait screens the board fills the available WIDTH, even if it needs vertical scrolling. */
-function usePhonePortrait(): boolean {
-  const query = '(max-width: 767px) and (orientation: portrait)';
+function useMediaQuery(query: string): boolean {
   const [portrait, setPortrait] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches);
   useEffect(() => {
     if (typeof window.matchMedia !== 'function') return;
@@ -30,27 +30,27 @@ function usePhonePortrait(): boolean {
     update();
     media.addEventListener?.('change', update);
     return () => media.removeEventListener?.('change', update);
-  }, []);
+  }, [query]);
   return portrait;
 }
 
 function useBoardSize(ref: React.RefObject<HTMLDivElement>, zoom: number, widthFirst: boolean) {
-  const [size, setSize] = useState(340);
+  const [baseSize, setBaseSize] = useState(340);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const measure = () => {
-      const w = Math.max(160, el.clientWidth - 8);
-      const h = Math.max(160, el.clientHeight - 8);
+      const w = Math.max(160, el.clientWidth - 12);
+      const h = Math.max(160, el.clientHeight - 12);
       const base = widthFirst ? w : Math.min(w, h);
-      setSize(Math.floor(base * zoom));
+      setBaseSize(Math.floor(base));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ref, zoom, widthFirst]);
-  return size;
+  }, [ref, widthFirst]);
+  return Math.floor(baseSize * zoom);
 }
 
 export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => void; onResign: () => void }) {
@@ -59,35 +59,57 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
   const me = snap.seat;
   const eng = useMemo(() => fromPublicView(view), [view]);
   const g: GameCtx = { view, eng, me, busy: room.busy, send: room.send };
-  const { reduced, setReduced } = useReducedMotion();
+  const { reduced: manualReduced, setReduced } = useReducedMotion();
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)') || manualReduced;
   const { anim, dismissCard } = useAnimations(view, room.fresh, reduced);
   const [sheet, setSheet] = useState<SheetKind>(null);
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(() => {
+    try { const z = Number(localStorage.getItem('estate-wars:board-zoom')); return z >= 1 && z <= 2 ? z : 1; } catch { return 1; }
+  });
+  const [zoomOpen, setZoomOpen] = useState(false);
+  // Capture before React changes the board dimensions; the browser may clamp scroll on shrink.
+  const visibleCenter = useRef({ x: .5, y: .5 });
+  const rememberCenter = (el: HTMLDivElement) => {
+    const extent = el.querySelector('.ew-board-wrap')?.getBoundingClientRect().width;
+    if (extent) visibleCenter.current = { x: (el.scrollLeft + el.clientWidth / 2) / extent, y: (el.scrollTop + el.clientHeight / 2) / extent };
+  };
+  const changeZoom = (z: number) => {
+    if (boardBox.current && zoom > 1) rememberCenter(boardBox.current);
+    else visibleCenter.current = { x: .5, y: .5 };
+    setZoom(z);
+    try { localStorage.setItem('estate-wars:board-zoom', String(z)); } catch { /* private browsing */ }
+  };
   const [sound, setSound] = useState(soundOn);
   const [volume, setVolume] = useState(soundVolume);
   const boardBox = useRef<HTMLDivElement>(null);
   // In portrait, briefly follow the rolling pawn at 128%, then return to full board.
-  // A player's manual 140/180% zoom is respected instead of being overridden.
-  const portrait = usePhonePortrait();
-  const followCamera = anim.cameraActive && !reduced && portrait;
+  // The player's manual slider zoom is respected instead of being overridden.
+  const portrait = useMediaQuery('(max-width: 767px) and (orientation: portrait)');
+  const followCamera = anim.cameraActive && !reduced && portrait && !zoomOpen;
   const displayZoom = followCamera && zoom === 1 ? 1.28 : zoom;
   const size = useBoardSize(boardBox, displayZoom, portrait);
   const boardScrollable = displayZoom > 1 || portrait;
   const close = useCallback(() => setSheet(null), []);
+  const previousBoard = useRef({ size, zoom: displayZoom });
   useLayoutEffect(() => {
     const el = boardBox.current;
-    if (!el || displayZoom <= 1) return;
-    const p = anim.cameraTile === null ? { x: .5, y: .5 } : center(anim.cameraTile);
+    if (!el) return;
+    const previous = previousBoard.current;
+    previousBoard.current = { size, zoom: displayZoom };
+    if (displayZoom <= 1) { el.scrollLeft = 0; el.scrollTop = 0; return; }
+    const x = previous.zoom <= 1 ? .5 : visibleCenter.current.x;
+    const y = previous.zoom <= 1 ? .5 : visibleCenter.current.y;
+    el.scrollLeft = Math.max(0, x * (size + 12) - el.clientWidth / 2);
+    el.scrollTop = Math.max(0, y * (size + 12) - el.clientHeight / 2);
+  }, [displayZoom, size]);
+  useLayoutEffect(() => {
+    const el = boardBox.current;
+    if (!el || !followCamera || anim.cameraTile === null) return;
+    const p = center(anim.cameraTile, size);
     const left = Math.max(0, Math.round(p.x * size + 6 - el.clientWidth / 2));
     const top = Math.max(0, Math.round(p.y * size + 6 - el.clientHeight / 2));
-    // Each visible pawn hop re-centres the camera without jerking the page itself.
-    if (anim.cameraTile !== null && !reduced && typeof el.scrollTo === 'function') {
-      el.scrollTo({ left, top, behavior: 'smooth' });
-    } else {
-      el.scrollLeft = left;
-      el.scrollTop = top;
-    }
-  }, [displayZoom, size, anim.cameraTile, reduced]);
+    if (typeof el.scrollTo === 'function') el.scrollTo({ left, top, behavior: 'smooth' });
+  }, [size, anim.cameraTile, followCamera]);
   const [resultOpen, setResultOpen] = useState(true);
 
   // Errors become a short toast.
@@ -156,14 +178,9 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
             {room.conn === 'live' ? <span className="ew-pulse-dot" aria-hidden /> : room.conn === 'offline' ? <WifiOff size={12} aria-hidden /> : <span className="h-2 w-2 rounded-full bg-[var(--ew-gold)]" aria-hidden />}
             {room.conn === 'live' ? 'Canlı' : room.conn === 'offline' ? 'Bağlantı yok — yeniden deneniyor' : 'Senkron'} · Tur {view.turn.number}{followCamera ? ' · 🎥 Takip' : ''}
           </span>
-          <span className="flex gap-1">
-            <button type="button" className="ew-ghost !min-h-[34px] !min-w-[34px] !px-2" onClick={() => setZoom((z) => (z === 1 ? 1.4 : z === 1.4 ? 1.8 : 1))} aria-label={zoom >= 1.8 ? 'Tahtayı ekrana sığdır' : 'Tahtayı yakınlaştır'} title="Tahta yakınlaştırma">
-              {zoom >= 1.8 ? <ZoomOut size={16} /> : <ZoomIn size={16} />}
-              <span className="text-[10px] font-extrabold tabular-nums">{Math.round(zoom * 100)}%</span>
-            </button>
-          </span>
+          <BoardZoom value={zoom} onChange={changeZoom} open={zoomOpen} onOpenChange={setZoomOpen} />
         </div>
-        <div ref={boardBox} className={`ew-board-box relative min-h-0 flex-1 ${boardScrollable ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} data-camera={followCamera ? 'follow' : 'normal'} style={{ touchAction: boardScrollable ? 'pan-x pan-y' : 'manipulation' }}>
+        <div ref={boardBox} onScroll={e => rememberCenter(e.currentTarget)} className={`ew-board-box relative min-h-0 flex-1 ${boardScrollable ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} data-camera={followCamera ? 'follow' : 'normal'} style={{ touchAction: boardScrollable ? 'pan-x pan-y' : 'manipulation' }}>
           <div style={displayZoom > 1 ? { width: size + 12, height: size + 12 } : undefined}>
             <Board
               view={view}
@@ -444,4 +461,5 @@ function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['vi
     </div>
   );
 }
+
 
