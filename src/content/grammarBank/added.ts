@@ -60,6 +60,34 @@ const rows: LessonRow[] = [
     [['Es freut mich, dass ihr gekommen seid.', 'Gelmenize sevindim.'], ['Gestern wurde bis Mitternacht getanzt.', 'Dün gece yarısına kadar dans edildi.']],
     ['Platzhalter es ön alan dışında kullanılmaz: Viele Gäste kamen (es yok).', 'Es gibt’teki es her zaman kalır: Hier gibt es …'],
     'Hangi cümlede es düşmelidir?', ['Heute es kamen viele Gäste.', 'Es regnet heute.', 'Heute gibt es Fisch.'], 'Heute es kamen viele Gäste.', 'Ön alan Heute ile doluysa yer tutucu es gerekmez: Heute kamen viele Gäste.'],
+  ['praepositionen-kasus', 'A2', 'modifiers', 'Präpositionen nach Kasus · Hangi edat hangi hâli ister?',
+    'Edatı öğrenirken istediği hâli de birlikte öğren. **Akkusativ**: durch, für, gegen, ohne, um (ve bis). **Dativ**: aus, bei, mit, nach, seit, von, zu (ve gegenüber, ab). **Wechselpräpositionen** (an, auf, hinter, in, neben, über, unter, vor, zwischen): konum (Wo?) → Dativ, hedef (Wohin?) → Akkusativ. **Genitiv** (özellikle yazı dilinde): wegen, trotz, während, statt, innerhalb, außerhalb.\n\nSık kaynaşmalar: **an dem → am, in dem → im, bei dem → beim, von dem → vom, zu dem → zum, zu der → zur, an das → ans, in das → ins**. Kaynaşmış biçim çoğunlukla genel, bilinen bir yer için kullanılır: Ich gehe zum Arzt. Konuşmada wegen ve trotz sık sık Dativ ile duyulur; yazıda Genitiv tercih edilir.',
+    'Edat → hâl → artikel: mit + Dativ → mit dem Bus', 'Edatı listede bul: mit → Dativ.|İsmin cinsiyetini belirle: der Bus.|Artikeli hâle göre çek, gerekirse kaynaştır: mit dem Bus, zum Bahnhof.',
+    'Edatları dört çekmeceli bir dolap gibi düşün: her edat yalnızca bir çekmeceye aittir, dokuz tanesi ise iki çekmece arasında gidip gelir. Ezberlerken edatı tek başına değil çekmecesiyle birlikte söyle: „mit dem“, „für den“, „wegen des“. Böylece cümle kurarken artikel kendiliğinden doğru gelir.',
+    [['Ich fahre mit dem Rad durch den Park.', 'Bisikletle parkın içinden geçiyorum.'], ['Nach dem Essen gehen wir zum Bahnhof.', 'Yemekten sonra istasyona gidiyoruz.']],
+    ['nach + Dativ: nach dem Kurs (nach den Kurs değil).', 'zu + Dativ: zur Arbeit (zu die Arbeit değil).'],
+    'Das Geschenk ist für ___ Vater. (der Vater)', ['meinen', 'meinem', 'mein'], 'meinen', 'für her zaman Akkusativ ister; eril → meinen Vater.'],
+  ['ablaut-muster', 'A2', 'verbs', 'Unregelmäßige Verben · Kök değişim kalıpları (Ablaut)',
+    'Güçlü fiiller Präteritum’da ve Partizip II’de kök ünlüsünü değiştirir. Tek tek ezberlemek yerine **kalıp grupları** hâlinde öğrenmek işi kolaylaştırır: **ei – ie – ie** (bleiben – blieb – geblieben, schreiben – schrieb – geschrieben), **ei – i – i** (reiten – ritt – geritten, schneiden – schnitt – geschnitten), **ie – o – o** (fliegen – flog – geflogen, verlieren – verlor – verloren), **i – a – u** (finden – fand – gefunden, trinken – trank – getrunken), **e – a – o** (helfen – half – geholfen, sprechen – sprach – gesprochen), **a – u – a** (fahren – fuhr – gefahren, tragen – trug – getragen).\n\nKalıplar kesin kural değil, hafıza yardımcısıdır: gehen – ging – gegangen, sein – war – gewesen, tun – tat – getan gibi fiiller ayrı öğrenilir. Güçlü fiillerin Partizip II’si çoğunlukla **ge- + kök + -en** biçimindedir; düzenli fiillerdeki -t ile karıştırma.',
+    'Mastar – Präteritum – Partizip II · kalıp: ei-ie-ie, ie-o-o, i-a-u …', 'Mastarın kök ünlüsüne bak: schreiben → ei.|Kalıbı hatırla: ei – ie – ie.|Biçimleri kur: schrieb, geschrieben (Partizip -en ile).',
+    'Bir şarkının nakaratı gibi: „bleiben, blieb, geblieben – schreiben, schrieb, geschrieben“. Aynı melodiyle söylenen fiilleri grup grup ezberlersen yeni bir fiil duyduğunda onun hangi şarkıya ait olduğunu tahmin edebilirsin.',
+    [['Ich habe den Brief gestern geschrieben.', 'Mektubu dün yazdım.'], ['Wir flogen nach Wien und blieben eine Woche.', 'Viyana’ya uçtuk ve bir hafta kaldık.']],
+    ['Güçlü fiilde Partizip -en ile biter: geschrieben (geschreibt değil).', 'Kalıp her fiile uymaz: gehen – ging – gegangen ayrı öğrenilir.'],
+    'trinken → ich habe ___', ['getrunken', 'getrinkt', 'getranken'], 'getrunken', 'i – a – u kalıbı: trinken – trank – getrunken.'],
+  ['modalpartikeln', 'B1', 'style', 'Modalpartikeln · doch, ja, mal, denn, halt, schon',
+    'Modal parçacıklar cümlenin bilgi içeriğini değil **tonunu** değiştirir; çoğunlukla konuşmada ve çekimli fiilden sonra, vurgusuz durur. **mal** isteği yumuşatır: Kannst du mal kommen? **doch** bir isteği teşvik eder veya bilinen bir şeyi hatırlatır: Komm doch mit! / Das weißt du doch! **ja** şaşkınlık ya da ortak bilinen bir durumu işaret eder: Das ist ja toll! **denn** soruyu ilgili ve doğal yapar: Wie heißt du denn?\n\n**halt / eben** değiştirilemeyen bir durumu kabullenir: Das ist halt so (halt Avusturya ve güney Almanya’da çok yaygın). **schon** güven verir: Das klappt schon. Bu sözcüklerin başka işlevleri de vardır (doch = evet/yine de, ja = evet, denn = çünkü); parçacık anlamını konumu ve vurgusuz söylenişi belli eder.',
+    'Fiil + (zamir) + parçacık + … : Komm doch mal her!', 'Cümlenin amacını belirle: istek mi, şaşkınlık mı, soru mu?|Uygun parçacığı seç: rica → mal/doch, soru → denn, şaşkınlık → ja.|Parçacığı vurgusuz, çekimli fiilden sonra koy.',
+    'Aynı cümleyi farklı yüz ifadeleriyle söylediğini düşün. „Komm her!“ sert bir emirdir; „Komm doch mal her!“ gülümseyerek söylenmiş bir davettir. Modal parçacıklar Almancada yüz ifadesinin ve ses tonunun sözcüklere dökülmüş hâlidir.',
+    [['Setz dich doch!', 'Otursana!'], ['Was machst du denn hier?', 'Senin burada ne işin var? (şaşkın, merak eden ton)']],
+    ['Resmî yazılarda parçacıkları az kullan; konuşma dilinin işaretidir.', 'Soruda denn „çünkü“ demek değildir: Wo wohnst du denn?'],
+    'Kibar, yumuşak rica: Kannst du ___ das Fenster aufmachen?', ['mal', 'denn', 'ja'], 'mal', 'mal isteği yumuşatır: Kannst du mal …?'],
+  ['mittelfeld-tekamolo', 'B1', 'sentence', 'Mittelfeld sırası · TeKaMoLo ve nesnelerin yeri',
+    'Çekimli fiilden sonraki alanda (Mittelfeld) zarflar çoğunlukla **Temporal (ne zaman) – Kausal (neden) – Modal (nasıl) – Lokal (nerede/nereye)** sırasıyla gelir: Ich fahre **morgen wegen der Arbeit mit dem Zug nach Linz**. Bu katı bir kural değil, nötr sıranın hafıza yardımcısıdır; vurgulanan öge başa (Vorfeld) alınabilir.\n\nNesnelerde: iki isim nesnede nötr sıra çoğunlukla **Dativ önce, Akkusativ sonra** (Ich gebe dem Kind das Buch); iki zamirde **Akkusativ önce** (Ich gebe es ihm). Zamirler genellikle isimlerden önce gelir. **nicht** bütün cümleyi olumsuzlarken çoğunlukla zaman zarfından sonra, yön ve sıfat tamamlayıcısından önce durur: Ich fahre heute nicht nach Linz.',
+    'Fiil + Te + Ka + Mo + Lo + … sağ çerçeve', 'Zarfları türlerine ayır: morgen = Te, mit dem Zug = Mo, nach Linz = Lo.|TeKaMoLo sırasına diz.|Vurgulamak istediğin ögeyi başa alabilirsin; çekimli fiil yine 2. sırada kalır.',
+    'Bir yolculuk planı anlatırken önce takvime bakarsın (ne zaman), sonra sebebini söylersin, sonra nasıl gideceğini, en son da varacağın yeri. TeKaMoLo bu doğal anlatım sırasının Almanca cümledeki karşılığıdır.',
+    [['Wir fahren am Samstag mit dem Auto in die Berge.', 'Cumartesi arabayla dağlara gidiyoruz.'], ['Ich habe ihm gestern das Buch gegeben.', 'Dün ona kitabı verdim.']],
+    ['TeKaMoLo nötr sıradır; vurgu için bir öge başa alınabilir.', 'İki zamirde Akkusativ önce: es ihm (ihm es değil).'],
+    'Hangi sıra nötrdür?', ['Ich fahre morgen mit dem Zug nach Graz.', 'Ich fahre nach Graz mit dem Zug morgen.', 'Ich fahre mit dem Zug nach Graz morgen.'], 'Ich fahre morgen mit dem Zug nach Graz.', 'Te (morgen) – Mo (mit dem Zug) – Lo (nach Graz).'],
 ];
 
 export const ADDED_BANK = rows.map(topicFromRow);
@@ -80,5 +108,23 @@ export const ADDED_TABLES: Record<string, GrammarTable[]> = {
   wortbildung: [{ headers: ['Ek', 'Cinsiyet', 'Örnek'], rows: [
     ['-ung', 'die', 'die Wohnung'], ['-heit / -keit', 'die', 'die Freiheit, die Möglichkeit'], ['-schaft', 'die', 'die Freundschaft'], ['-ion / -tät', 'die', 'die Nation, die Universität'],
     ['-chen / -lein', 'das', 'das Mädchen, das Fräulein'], ['-ment / -um', 'das', 'das Dokument, das Zentrum'], ['-ismus / -ling', 'der', 'der Tourismus, der Frühling'],
+  ] }],
+  'praepositionen-kasus': [
+    { headers: ['Hâl', 'Edatlar'], rows: [
+      ['Akkusativ', 'durch, für, gegen, ohne, um, bis'], ['Dativ', 'aus, bei, mit, nach, seit, von, zu, gegenüber, ab'],
+      ['Wo? Dativ / Wohin? Akkusativ', 'an, auf, hinter, in, neben, über, unter, vor, zwischen'], ['Genitiv', 'wegen, trotz, während, statt, innerhalb, außerhalb'],
+    ] },
+    { headers: ['Kaynaşma', 'Açık biçim'], rows: [
+      ['am', 'an dem'], ['im', 'in dem'], ['beim', 'bei dem'], ['vom', 'von dem'], ['zum', 'zu dem'], ['zur', 'zu der'], ['ans', 'an das'], ['ins', 'in das'],
+    ] },
+  ],
+  'ablaut-muster': [{ headers: ['Kalıp', 'Mastar', 'Präteritum', 'Partizip II'], rows: [
+    ['ei – ie – ie', 'bleiben', 'blieb', 'geblieben'], ['ei – ie – ie', 'schreiben', 'schrieb', 'geschrieben'], ['ei – i – i', 'schneiden', 'schnitt', 'geschnitten'],
+    ['ie – o – o', 'fliegen', 'flog', 'geflogen'], ['ie – o – o', 'verlieren', 'verlor', 'verloren'], ['i – a – u', 'finden', 'fand', 'gefunden'],
+    ['i – a – u', 'trinken', 'trank', 'getrunken'], ['e – a – o', 'helfen', 'half', 'geholfen'], ['e – a – o', 'sprechen', 'sprach', 'gesprochen'],
+    ['a – u – a', 'fahren', 'fuhr', 'gefahren'], ['a – u – a', 'tragen', 'trug', 'getragen'], ['ayrı öğren', 'gehen', 'ging', 'gegangen'],
+  ] }],
+  'mittelfeld-tekamolo': [{ headers: ['Te (wann?)', 'Ka (warum?)', 'Mo (wie?)', 'Lo (wo/wohin?)'], rows: [
+    ['morgen', 'wegen der Arbeit', 'mit dem Zug', 'nach Linz'], ['am Samstag', 'wegen des Wetters', 'mit dem Auto', 'in die Berge'],
   ] }],
 };
