@@ -800,7 +800,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       needPlaying();
       if (ph.kind !== 'debt' || ph.debtor !== seat) fail('phase', 'Ödenecek borcun yok.');
       if (me.cash < ph.amount) fail('cash', `Borcu ödemek için ${fmt(ph.amount - me.cash)} daha gerekiyor.`);
-      const who = ph.creditor === 'bank' ? 'bankaya' : `${nameOf(c, ph.creditor)} adlı oyuncuya`;
+      const who = ph.creditor === 'bank' ? 'bankaya' : nameDative(nameOf(c, ph.creditor));
       pay(c, seat, ph.creditor, ph.amount, `${me.name} ${who} ${fmt(ph.amount)} ödedi (${ph.reason}).`, !!ph.rent);
       proceed(c, ph.then);
       break;
