@@ -19,21 +19,37 @@ const PHRASES = ['Kiramı öde bakalım! 😂', 'Şu arsaya göz koydum! 👀', 
 
 type SheetKind = null | 'portfolio' | 'trade' | 'log' | 'settings' | 'react' | { tile: number };
 
-function useBoardSize(ref: React.RefObject<HTMLDivElement>, zoom: number) {
+/** On narrow portrait screens the board fills the available WIDTH, even if it needs vertical scrolling. */
+function usePhonePortrait(): boolean {
+  const query = '(max-width: 767px) and (orientation: portrait)';
+  const [portrait, setPortrait] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const media = window.matchMedia(query);
+    const update = () => setPortrait(media.matches);
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
+  return portrait;
+}
+
+function useBoardSize(ref: React.RefObject<HTMLDivElement>, zoom: number, widthFirst: boolean) {
   const [size, setSize] = useState(340);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const measure = () => {
-      const w = el.clientWidth - 12;
-      const h = el.clientHeight - 12;
-      setSize(Math.max(160, Math.floor(Math.min(w, h))) * zoom);
+      const w = Math.max(160, el.clientWidth - 8);
+      const h = Math.max(160, el.clientHeight - 8);
+      const base = widthFirst ? w : Math.min(w, h);
+      setSize(Math.floor(base * zoom));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ref, zoom]);
+  }, [ref, zoom, widthFirst]);
   return size;
 }
 
@@ -52,9 +68,11 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
   const boardBox = useRef<HTMLDivElement>(null);
   // In portrait, briefly follow the rolling pawn at 128%, then return to full board.
   // A player's manual 140/180% zoom is respected instead of being overridden.
-  const followCamera = anim.cameraActive && !reduced;
+  const portrait = usePhonePortrait();
+  const followCamera = anim.cameraActive && !reduced && portrait;
   const displayZoom = followCamera && zoom === 1 ? 1.28 : zoom;
-  const size = useBoardSize(boardBox, displayZoom);
+  const size = useBoardSize(boardBox, displayZoom, portrait);
+  const boardScrollable = displayZoom > 1 || portrait;
   const close = useCallback(() => setSheet(null), []);
   useLayoutEffect(() => {
     const el = boardBox.current;
@@ -145,7 +163,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
             </button>
           </span>
         </div>
-        <div ref={boardBox} className={`ew-board-box relative min-h-0 flex-1 ${displayZoom > 1 ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} data-camera={followCamera ? 'follow' : 'normal'} style={{ touchAction: displayZoom > 1 ? 'pan-x pan-y' : 'manipulation' }}>
+        <div ref={boardBox} className={`ew-board-box relative min-h-0 flex-1 ${boardScrollable ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} data-camera={followCamera ? 'follow' : 'normal'} style={{ touchAction: boardScrollable ? 'pan-x pan-y' : 'manipulation' }}>
           <div style={displayZoom > 1 ? { width: size + 12, height: size + 12 } : undefined}>
             <Board
               view={view}
