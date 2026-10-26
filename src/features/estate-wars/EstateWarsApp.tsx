@@ -8,6 +8,7 @@ import { Game } from './ui/Game';
 import { HomeScreen, JoinScreen, LobbyScreen, Logo } from './ui/Screens';
 import { MOTION_PREF, MotionContext, readMotion } from './ui/motion';
 import './ui/estate.css';
+import { mapTheme, type MapTheme } from './engine';
 
 const FONTS_ID = 'estate-wars-fonts';
 
@@ -23,11 +24,13 @@ function useFonts() {
   }, []);
 }
 
-function Room({ roomId, invite, go }: { roomId: string; invite: string | null; go: (p: string) => void }) {
+function Room({ roomId, invite, go, onTheme }: { roomId: string; invite: string | null; go: (p: string) => void; onTheme: (theme: MapTheme) => void }) {
   const [session, setSession] = useState<SeatSession | null>(() => sessions.get(roomId) ?? null);
   const [lost, setLost] = useState(false);
   const onLost = useCallback(() => setLost(true), []);
   const room = useRoom(lost ? null : session, onLost);
+  const currentTheme = room.snap?.view.settings.mapTheme;
+  useEffect(() => { if (currentTheme) onTheme(mapTheme(currentTheme)); }, [currentTheme, onTheme]);
 
   if (!session) {
     if (invite) return <JoinScreen roomId={roomId} invite={invite} onJoined={(s) => { setSession(s); go(`/private/estate-wars/room/${roomId}`); }} go={go} />;
@@ -88,6 +91,7 @@ export default function EstateWarsApp() {
   }, []);
 
   const [reduced, setReducedState] = useState(readMotion);
+  const [theme, setTheme] = useState<MapTheme>('mixed');
   const motion = useMemo(
     () => ({
       reduced,
@@ -105,8 +109,8 @@ export default function EstateWarsApp() {
 
   return (
     <MotionContext.Provider value={motion}>
-      <main className="ew" data-motion={reduced ? 'reduce' : 'full'}>
-        {route ? <Room key={route.roomId} roomId={route.roomId} invite={route.invite} go={go} /> : <HomeScreen go={go} />}
+      <main className="ew" data-map={theme} data-motion={reduced ? 'reduce' : 'full'}>
+        {route ? <Room key={route.roomId} roomId={route.roomId} invite={route.invite} go={go} onTheme={setTheme} /> : <HomeScreen go={go} theme={theme} setTheme={setTheme} />}
       </main>
     </MotionContext.Provider>
   );
