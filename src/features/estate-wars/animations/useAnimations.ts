@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BOARD_SIZE, card, type Card, type LogEntry, type PublicState } from '../engine';
 import { play } from '../audio/sound';
+import { themeText } from '../engine/themes';
 
 export interface Float {
   id: number;
@@ -25,7 +26,7 @@ export interface AnimState {
   busy: boolean;
 }
 
-const STEP_MS = 170;
+const STEP_MS = 250; // A little slower, so the landing remains a surprise.
 
 export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduced: boolean) {
   const [st, setSt] = useState<AnimState>(() => ({
@@ -35,7 +36,7 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
     dice: view?.turn.dice ?? null,
     rolling: false,
     spin: 0,
-    ticker: view?.log.at(-1)?.text ?? '',
+    ticker: themeText(view?.log.at(-1)?.text ?? '', view?.settings.mapTheme),
     highlight: null,
     card: null,
     floats: [],
@@ -69,22 +70,24 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
   }, []);
 
   const step = useCallback(async (e: LogEntry) => {
+    const line = themeText(e.text, viewRef.current?.settings.mapTheme);
     switch (e.kind) {
       case 'dice':
         play('dice');
-        patch((s) => ({ dice: e.dice ?? s.dice, rolling: true, spin: s.spin + 1, ticker: e.text }));
+        patch((s) => ({ dice: e.dice ?? s.dice, rolling: true, spin: s.spin + 1, ticker: line }));
         await wait(950);
         patch({ rolling: false });
         return;
       case 'move':
       case 'jail': {
         if (e.seat === undefined || e.to === undefined || e.from === undefined) {
-          patch({ ticker: e.text });
+          patch({ ticker: line });
           await wait(300);
           return;
         }
         const seat = e.seat;
-        patch({ ticker: e.text });
+        const actor = viewRef.current?.players[seat]?.name ?? 'Piyon';
+        patch({ ticker: `${actor} ilerliyor… 🎲` });
         if (e.path === 'jump' || e.kind === 'jail') {
           play('jail');
           patch((s) => ({ jumping: s.jumping.map((j, i) => (i === seat ? true : j)) }));
@@ -92,6 +95,7 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
           patch((s) => ({ positions: s.positions.map((p, i) => (i === seat ? e.to! : p)) }));
           await wait(720);
           patch((s) => ({ jumping: s.jumping.map((j, i) => (i === seat ? false : j)) }));
+          patch({ ticker: line, highlight: e.to });
           return;
         }
         const dir = e.path === 'back' ? -1 : 1;
@@ -105,7 +109,8 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
           await wait(STEP_MS);
         }
         patch({ highlight: e.to });
-        await wait(160);
+        await wait(180); // Reveal the destination only after the last pawn transition completes.
+        patch({ ticker: line });
         return;
       }
       case 'money': {
@@ -114,7 +119,7 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
         if (e.from !== undefined) floats.push({ id: id * 2, seat: e.from, amount: -(e.amount ?? 0) });
         if (e.to !== undefined) floats.push({ id: id * 2 + 1, seat: e.to, amount: e.amount ?? 0 });
         play(e.to !== undefined && e.from === undefined ? 'coinUp' : 'coinDown');
-        patch((s) => ({ floats: [...s.floats, ...floats], ticker: e.text }));
+        patch((s) => ({ floats: [...s.floats, ...floats], ticker: line }));
         setTimeout(() => patch((s) => ({ floats: s.floats.filter((f) => !floats.includes(f)) })), 1700);
         await wait(380);
         return;
@@ -123,7 +128,7 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
         if (!e.card) return;
         play('card');
         const c = card(e.card);
-        patch({ card: { ...c, seat: e.seat }, ticker: e.text });
+        patch({ card: { ...c, seat: e.seat }, ticker: line });
         await new Promise<void>((resolve) => {
           const t = setTimeout(resolve, reducedRef.current ? 1800 : 3200);
           cardDone.current = () => {
@@ -137,35 +142,35 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
       }
       case 'buy':
         play('buy');
-        patch({ ticker: e.text, highlight: e.tile ?? null });
+        patch({ ticker: line, highlight: e.tile ?? null });
         await wait(500);
         return;
       case 'build':
         play('build');
-        patch({ ticker: e.text, highlight: e.tile ?? null });
+        patch({ ticker: line, highlight: e.tile ?? null });
         await wait(400);
         return;
       case 'auction':
         play('bid');
-        patch({ ticker: e.text });
+        patch({ ticker: line });
         await wait(150);
         return;
       case 'turn':
         play('turn');
-        patch({ ticker: e.text, highlight: null });
+        patch({ ticker: line, highlight: null });
         await wait(250);
         return;
       case 'win':
         play('win');
-        patch({ ticker: e.text, confetti: true });
+        patch({ ticker: line, confetti: true });
         return;
       case 'bankrupt':
         play('coinDown');
-        patch({ ticker: e.text });
+        patch({ ticker: line });
         await wait(600);
         return;
       default:
-        patch({ ticker: e.text });
+        patch({ ticker: line });
         await wait(120);
     }
   }, []);
@@ -178,7 +183,7 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
     if (queue.current.length > 30) {
       const last = queue.current.at(-1);
       queue.current = [];
-      patch({ ticker: last?.text ?? '' });
+      patch({ ticker: themeText(last?.text ?? '', viewRef.current?.settings.mapTheme) });
     }
     while (queue.current.length) {
       const e = queue.current.shift()!;
