@@ -450,7 +450,7 @@ export const m10: Module = {
           austria: true,
           title: 'Üniversite yolu',
           bodyMd:
-            'Çoğu Almanca bölüm **B2/C1** ister. Dilin yetmezse hazırlık = **Vorstudienlehrgang (VWU)**. Kayıt = **Inskription**; öğrenci temsilciliği = **ÖH**. AB dışı için harç = **Studienbeitrag** (~€363 + ÖH). Lise diploma **denkliği** şarttır; bazen **Studienberechtigungsprüfung** gerekebilir.',
+            'Çoğu Almanca bölüm **B2/C1** ister. Dilin yetmezse hazırlık = **Vorstudienlehrgang (VWU)**. Kayıt = **Inskription**; öğrenci temsilciliği = **ÖH**. Harç = **Studienbeitrag** (kimin ödediği ve miktar duruma göre değişir; üniversitenin resmî sayfasını kontrol et) + ÖH aidatı. Lise diplomasının tanınması gerekir; bazen **Studienberechtigungsprüfung** gerekebilir.',
         },
         {
           type: 'task',

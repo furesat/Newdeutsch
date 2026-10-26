@@ -119,7 +119,7 @@ export const m02: Module = {
           austria: true,
           title: 'Numaralar & ayraçlar',
           bodyMd:
-            'Avusturya cep numaraları **0660/0664/0699/0676** ile başlar, ülke kodu **+43**. Resmî yazıda büyük sayılarda binlik ayıracı **nokta**, ondalıkta **virgül** (1.000,50).',
+            'Avusturya cep numaraları **06…** ile başlar (ör. 0660, 0664, 0676, 0699), ülke kodu **+43**. Resmî yazıda büyük sayılarda binlik ayıracı **nokta**, ondalıkta **virgül** (1.000,50).',
         },
         {
           type: 'task',
@@ -447,7 +447,7 @@ export const m02: Module = {
           austria: true,
           title: 'Posta kodu & Meldezettel',
           bodyMd:
-            'Viyana posta kodları **1xxx** ile başlar (1010 = 1. Bezirk/merkez). Avusturya’da yeni adrese taşınınca **3 iş günü içinde** belediyeye kayıt (**Meldezettel/Anmeldung**) zorunludur — formlarda en çok karşına çıkacak belge budur.',
+            'Viyana posta kodları **1xxx** ile başlar (1010 = 1. Bezirk/merkez). Avusturya’da yeni adrese taşınınca kısa süre içinde belediyeye kayıt (**Meldezettel/Anmeldung**) yapman gerekir (süreyi resmî sayfadan kontrol et: oesterreich.gv.at → Meldezettel) — formlarda en çok karşına çıkacak belge budur.',
         },
         {
           type: 'task',
