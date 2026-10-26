@@ -81,6 +81,7 @@ export function themeTile(index: number, selected?: MapTheme): Tile {
   return named ? { ...base, name: named[0], short: named[1] } : base;
 }
 export function themeGroupName(group: GroupId, selected?: MapTheme): string {
+  if (!selected) return GROUP_NAMES[group]; // Backward-compatible with pre-theme saved rooms.
   return CATEGORIES[mapTheme(selected)][group] ?? GROUP_NAMES[group];
 }
 export function themeName(selected?: MapTheme): string {
