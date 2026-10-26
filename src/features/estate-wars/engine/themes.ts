@@ -4,7 +4,7 @@ import type { GroupId, MapTheme, Tile } from './types.js';
 
 export const MAP_THEMES: { id: MapTheme; label: string; icon: string; detail: string }[] = [
   { id: 'mixed', label: 'Karışık rota', icon: '🌍', detail: 'KKTC, Avusturya, İstanbul ve biraz sürpriz' },
-  { id: 'cyprus', label: 'Kuzey Kıbrıs', icon: '🌴', detail: 'Girne, Lefkoşa, Mağusa ve sahil kahveleri' },
+  { id: 'cyprus', label: 'KKTC / Kuzey Kıbrıs', icon: '🌴', detail: 'Girne, Lefkoşa, Mağusa ve sahil kahveleri' },
   { id: 'austria', label: 'Avusturya', icon: '🏔️', detail: 'Alpler, şehir meydanları ve Viyana kafeleri' },
   { id: 'istanbul', label: 'İstanbul & Kadıköy', icon: '⛴️', detail: 'Moda, Yeldeğirmeni, vapurlar ve Boğaz' },
 ];
@@ -98,7 +98,7 @@ export function themeText(text: string, selected?: MapTheme): string {
     .replace(/İlk sıra (.+?) adlı oyuncuda\./g, (_match, name: string) => `İlk zar ${nameLocative(name)}! 🎲`)
     .replace(/Sıra (.+?) adlı oyuncuda\./g, (_match, name: string) => `Sıra ${nameLocative(name)}! 🎲`)
     .replace(/ hapse girdi \(Hapse Gir karesi\)\./g, ' hapse girdi! 🚓')
-    .replace(/ adlı oyuncuya/g, ' oyuncusuna');
+    .replace(/([\\p{L}]+) adlı oyuncuya/gu, (_match, name: string) => nameDative(name));
   return selected ? human.replace(namePattern, (name) => themeTile(originalToIndex.get(name)!, selected).name) : human;
 }
 
