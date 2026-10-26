@@ -52,6 +52,13 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
   const boardBox = useRef<HTMLDivElement>(null);
   const size = useBoardSize(boardBox, zoom);
   const close = useCallback(() => setSheet(null), []);
+  useLayoutEffect(() => {
+    const el = boardBox.current;
+    if (!el || zoom <= 1) return;
+    // Zoom toward the centre instead of unexpectedly landing on the top-left corner.
+    el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
+    el.scrollTop = Math.max(0, (el.scrollHeight - el.clientHeight) / 2);
+  }, [zoom, size]);
   const [resultOpen, setResultOpen] = useState(true);
 
   // Errors become a short toast.
@@ -74,6 +81,11 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
 
   const incoming = view.trade && view.trade.to === me;
   const over = view.status === 'over';
+  // When the opponent is playing, their highlighted name replaces the giant waiting panel.
+  // Keep the action panel for shared auction decisions and personal mortgage decisions.
+  const passiveTurn = !over && view.turn.seat !== me &&
+    view.phase.kind !== 'auction' &&
+    !view.mortgageChoices.some((choice) => choice.seat === me);
 
   return (
     <div className="ew-safe ew-game" onPointerDown={unlockAudio}>
@@ -84,7 +96,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
             const turn = view.turn.seat === p.seat && view.status === 'playing';
             const fl = anim.floats.filter((f) => f.seat === p.seat);
             return (
-              <div key={p.seat} className={`ew-panel relative flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 ${turn ? 'ew-turn-glow' : ''}`} aria-current={turn ? 'true' : undefined}>
+              <div key={p.seat} className={`ew-panel ew-player-card relative flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 ${turn ? 'ew-turn-glow' : ''}`} data-turn={turn} aria-current={turn ? 'true' : undefined} aria-label={`${p.name}, ${turn ? 'şu an oynuyor' : 'sırasını bekliyor'}`}>
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white" style={{ background: p.color, boxShadow: '0 0 0 2px #fff' }}>
                   <PawnIcon pawn={p.pawn} size={18} />
                 </span>
@@ -99,6 +111,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
                     {money(p.cash)}
                   </p>
                 </div>
+                {turn && <span className="ew-turn-indicator" aria-hidden="true">🎲 SIRA</span>}
                 {fl.map((f) => (
                   <span key={f.id} className="ew-float ew-num" style={{ left: '50%', top: 4, color: f.amount >= 0 ? 'var(--ew-good)' : 'var(--ew-bad)' }}>
                     {f.amount >= 0 ? '+' : '−'}
@@ -115,12 +128,13 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
             {room.conn === 'live' ? 'Canlı' : room.conn === 'offline' ? 'Bağlantı yok — yeniden deneniyor' : 'Senkron'} · Tur {view.turn.number}
           </span>
           <span className="flex gap-1">
-            <button type="button" className="ew-ghost !min-h-[34px] !min-w-[34px] !px-2" onClick={() => setZoom((z) => (z > 1 ? 1 : 1.7))} aria-label={zoom > 1 ? 'Uzaklaştır' : 'Yakınlaştır'}>
-              {zoom > 1 ? <ZoomOut size={16} /> : <ZoomIn size={16} />}
+            <button type="button" className="ew-ghost !min-h-[34px] !min-w-[34px] !px-2" onClick={() => setZoom((z) => (z === 1 ? 1.4 : z === 1.4 ? 1.8 : 1))} aria-label={zoom >= 1.8 ? 'Tahtayı ekrana sığdır' : 'Tahtayı yakınlaştır'} title="Tahta yakınlaştırma">
+              {zoom >= 1.8 ? <ZoomOut size={16} /> : <ZoomIn size={16} />}
+              <span className="text-[10px] font-extrabold tabular-nums">{Math.round(zoom * 100)}%</span>
             </button>
           </span>
         </div>
-        <div ref={boardBox} className={`relative min-h-0 flex-1 ${zoom > 1 ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} style={{ touchAction: zoom > 1 ? 'pan-x pan-y' : 'manipulation' }}>
+        <div ref={boardBox} className={`ew-board-box relative min-h-0 flex-1 ${zoom > 1 ? 'ew-scroll overflow-auto' : 'grid place-items-center'}`} style={{ touchAction: zoom > 1 ? 'pan-x pan-y' : 'manipulation' }}>
           <div style={zoom > 1 ? { width: size + 12, height: size + 12 } : undefined}>
             <Board
               view={view}
@@ -146,7 +160,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
             <ArrowLeftRight size={18} /> {view.players[view.trade!.from].name} takas teklif etti — incele
           </button>
         )}
-        <div className="ew-panel p-3">
+        {!passiveTurn && <div className="ew-panel p-3">
           {over ? (
             <div className="flex flex-col items-center gap-2 py-1">
               <Trophy className="text-[var(--ew-gold)]" aria-hidden />
@@ -155,7 +169,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
           ) : (
             <ActionPanel g={g} onPortfolio={() => setSheet('portfolio')} animating={anim.busy} onDeed={(i) => setSheet({ tile: i })} />
           )}
-        </div>
+        </div>}
         <nav className="grid grid-cols-5 gap-1.5" aria-label="Oyun menüsü">
           <NavBtn label="Mülklerim" onClick={() => setSheet('portfolio')} icon={<HomeIcon size={20} />} />
           <NavBtn label="Ticaret" onClick={() => setSheet('trade')} icon={<ArrowLeftRight size={20} />} badge={!!incoming} disabled={over} />
