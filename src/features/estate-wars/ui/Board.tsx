@@ -1,7 +1,7 @@
 // Estate Wars — the 40-tile board, pawns and the centre (decks, dice, last event).
 import { memo } from 'react';
 import { Car, Gift, HelpCircle, Landmark, Lightbulb, Lock, ParkingCircle, Siren, Train, Droplets, ArrowLeft } from 'lucide-react';
-import { GROUP_COLORS, TILES, themeTile, type PropState, type PublicState, type Tile } from '../engine';
+import { GROUP_COLORS, TILES, MAP_THEMES, themeTile, themeName, type PropState, type PublicState, type Tile } from '../engine';
 import { GRID_TEMPLATE, cell, center, money } from './format';
 import { PawnIcon } from './icons';
 import { Dice } from './Dice';
@@ -158,6 +158,9 @@ export function Board({ view, size, positions, hops, jumping, highlight, dice, r
               <span>WARS</span>
             </div>
             <div className="ew-deck ew-deck-community" aria-label={`Topluluk destesi, ${view.decks.community} kart`}>TOPLULUK</div>
+          </div>
+          <div className="ew-map-stamp" aria-label={`Rota: ${themeName(view.settings.mapTheme)}`}>
+            {MAP_THEMES.find((m) => m.id === (view.settings.mapTheme ?? 'mixed'))?.icon ?? '🌍'} {themeName(view.settings.mapTheme)}
           </div>
           <Dice dice={dice} rolling={rolling} spin={spin} />
           <p className="ew-ticker" aria-live="polite">
