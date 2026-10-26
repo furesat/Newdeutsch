@@ -163,6 +163,8 @@ export function Board({ view, size, positions, hops, jumping, highlight, dice, r
             ESTATE<span>WARS</span>
           </div>
           <div className="ew-map-stamp" aria-label={`Rota: ${themeName(view.settings.mapTheme)}`}>
+            {themeName(view.settings.mapTheme)}
+          </div>
           <Dice dice={dice} rolling={rolling} spin={spin} />
           <p className="ew-ticker" aria-live="polite">
             {ticker}
