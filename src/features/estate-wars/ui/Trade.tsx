@@ -76,17 +76,20 @@ function OfferView({ g }: { g: GameCtx }) {
   const from = g.view.players[t.from];
   const to = g.view.players[t.to];
   return (
-    <div className="ew-panel p-4">
-      <p className="mb-3 text-sm font-bold text-[var(--ew-muted)]">
-        {t.rev > 1 ? 'Karşı teklif' : 'Teklif'} · {from.name} → {to.name}
+    <div className="ew-panel ew-trade-vs p-3" style={{ '--ew-from': from.color, '--ew-to': to.color } as React.CSSProperties}>
+      <p className="mb-2 text-center text-sm font-bold text-[var(--ew-muted)]">
+        {t.rev > 1 ? `Karşı teklif · ${t.rev}. tur` : 'Teklif'} · {from.name} → {to.name}
       </p>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-2">
-        <div>
+      <div className="ew-trade-vs-grid">
+        <div className="ew-trade-side" data-side="from">
           <p className="ew-label">{from.name} verir</p>
           <SideList side={t.give} g={g} />
         </div>
-        <ArrowLeftRight className="mt-6 opacity-70" aria-hidden />
-        <div>
+        <span className="ew-trade-vs-badge ew-lilita" aria-hidden="true">
+          <ArrowLeftRight size={14} />
+          VS
+        </span>
+        <div className="ew-trade-side" data-side="to">
           <p className="ew-label">{from.name} ister</p>
           <SideList side={t.get} g={g} />
         </div>

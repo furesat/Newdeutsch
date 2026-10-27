@@ -553,10 +553,18 @@
   overflow: hidden;
 }
 .ew-deed-head {
-  padding: 12px 14px;
+  /* Design board 6: the colour band sits inset like a printed title deed. */
+  margin: 8px 8px 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
   text-align: center;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.ew-lilita {
+  font-family: 'Lilita One', 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 .ew-deed-row {
   display: flex;
@@ -566,7 +574,10 @@
   font-size: 14px;
 }
 .ew-deed-row[data-on='true'] {
-  background: rgba(240, 185, 78, 0.28);
+  margin: 0 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: #fff1b0;
   font-weight: 800;
 }
 .ew-card-reveal {
@@ -707,6 +718,64 @@
     transform: translateX(4px);
   }
 }
+
+/* ——— design phase 3: buy card, auction, trade VS, card reveal ——— */
+.ew-buy-card {
+  display: flex; align-items: stretch; overflow: hidden; width: 100%; min-height: 64px; text-align: left;
+  border-radius: 16px; color: var(--ew-ink); background: var(--ew-paper);
+  box-shadow: 0 0 0 2px var(--ew-gold), 0 12px 24px rgba(0, 0, 0, .35);
+}
+.ew-buy-card-band { display: flex; flex-direction: column; justify-content: center; gap: 2px; width: 42%; max-width: 170px; min-width: 0; padding: 8px 12px; }
+.ew-auction-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ew-auction-high {
+  font-size: 30px; line-height: 1; color: var(--ew-gold);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 0 18px rgba(255, 210, 122, .45);
+  animation: ew-pop-in .35s cubic-bezier(.2, .9, .3, 1.4);
+}
+@keyframes ew-pop-in { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+.ew-gavel { transform-origin: 80% 80%; animation: ew-gavel 1.2s ease-in infinite; }
+@keyframes ew-gavel { 0%, 70%, 100% { transform: rotate(-25deg); } 82% { transform: rotate(12deg); } }
+.ew-bid-step {
+  min-height: 44px; border-radius: 12px; font-size: 17px; color: var(--ew-ink);
+  background: var(--ew-paper); box-shadow: 0 4px 0 #bdb49a; touch-action: manipulation;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+.ew-bid-step[data-step='50'] { background: linear-gradient(180deg, #ffe08a, var(--ew-gold)); box-shadow: 0 4px 0 #8a5a09; }
+.ew-bid-step[data-step='100'] { color: #fff; background: linear-gradient(180deg, #57d58f, #2e9e5b); box-shadow: 0 4px 0 #1c6b3c; }
+.ew-bid-step:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
+.ew-bid-step:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ew-trade-vs { overflow: hidden; }
+.ew-trade-vs-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 8px; }
+.ew-trade-side { min-width: 0; padding: 10px; border-radius: 12px; }
+.ew-trade-side[data-side='from'] { background: color-mix(in srgb, var(--ew-from) 22%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ew-from) 55%, transparent); }
+.ew-trade-side[data-side='to'] { background: color-mix(in srgb, var(--ew-to) 22%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ew-to) 55%, transparent); }
+.ew-trade-vs-badge {
+  align-self: center; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 999px;
+  font-size: 17px; line-height: .9; color: #3a2a00; background: var(--ew-gold);
+  box-shadow: 0 0 0 3px #fff, 0 0 20px rgba(245, 197, 66, .7);
+  animation: ew-vs 1.4s ease-in-out infinite;
+}
+@keyframes ew-vs { 0%, 100% { transform: scale(1) rotate(-6deg); } 50% { transform: scale(1.1) rotate(4deg); } }
+.ew-card-rays {
+  position: absolute; left: 50%; top: 50%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(191, 240, 255, .14) 0 7deg, transparent 7deg 24deg);
+  animation: ew-rays 16s linear infinite;
+}
+@keyframes ew-rays { to { transform: rotate(360deg); } }
+.ew-card { position: relative; overflow: hidden; }
+.ew-card[data-deck='chance'] { box-shadow: 0 0 0 4px #f28c28, 0 0 40px 8px rgba(242, 140, 40, .5), 0 30px 60px rgba(0, 0, 0, .55); }
+.ew-card[data-deck='community'] { box-shadow: 0 0 0 4px #6ec1f0, 0 0 40px 8px rgba(110, 193, 240, .5), 0 30px 60px rgba(0, 0, 0, .55); }
+.ew-card-band { margin: -22px -20px 0; padding: 12px 16px; font-size: 20px; letter-spacing: .04em; color: #fff; text-transform: uppercase; }
+.ew-card[data-deck='chance'] .ew-card-band { background: #a8461a; }
+.ew-card[data-deck='community'] .ew-card-band { background: #2056a8; }
+.ew-card-who { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 13px; text-transform: none; letter-spacing: 0; opacity: .9; }
+.ew-card-stamp {
+  display: inline-block; margin-top: 12px; padding: 4px 14px; border: 3px solid; border-radius: 10px;
+  font-size: 26px; transform: rotate(-10deg); animation: ew-stamp 1s ease-out both;
+}
+.ew-card-stamp[data-sign='plus'] { color: #1c7a43; }
+.ew-card-stamp[data-sign='minus'] { color: #c21f35; }
+@keyframes ew-stamp { 0%, 40% { transform: scale(2.2) rotate(-24deg); opacity: 0; } 65% { transform: scale(.92) rotate(-10deg); opacity: 1; } 100% { transform: rotate(-10deg); opacity: 1; } }
 
 .ew-banner {
   /* Ribbon headline (Lilita One) for doubles, rent, auction, start, jail, bankruptcy and the win. */

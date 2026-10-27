@@ -3,6 +3,13 @@ import { BOARD_SIZE, GROUP_COLORS, tile, type PublicState } from '../engine';
 
 export const money = (n: number) => `₺${Math.round(n).toLocaleString('tr-TR')}`;
 
+/** Light group colours (sky, yellow) need dark text for contrast. */
+export function isLight(hex: string): boolean {
+  const n = parseInt(hex.slice(1, 7), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return 0.299 * r + 0.587 * g + 0.114 * b > 165;
+}
+
 /** Grid position of a tile on the 11 × 11 board (1-based rows/cols), GO bottom-right. */
 export function cell(index: number): { row: number; col: number; side: 'bottom' | 'left' | 'top' | 'right' | 'corner' } {
   if (index === 0) return { row: 11, col: 11, side: 'corner' };

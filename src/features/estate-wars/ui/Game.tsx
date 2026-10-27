@@ -334,13 +334,20 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
       {anim.banner && <RibbonBanner key={anim.banner.id} banner={anim.banner} />}
       {anim.card && (
         <div className="ew-card-reveal" onClick={dismissCard} role="dialog" aria-label="Çekilen kart">
-          <div className="ew-card text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.25em]" style={{ color: anim.card.deck === 'chance' ? '#d4561c' : '#2056a8' }}>
+          <span className="ew-card-rays" aria-hidden="true" />
+          <div className="ew-card text-center" data-deck={anim.card.deck}>
+            <p className="ew-card-band ew-lilita">
               {anim.card.deck === 'chance' ? 'Şans' : 'Topluluk'}
-              {anim.card.seat !== undefined ? ` · ${view.players[anim.card.seat]?.name}` : ''}
+              {anim.card.seat !== undefined ? <span className="ew-card-who"> · {view.players[anim.card.seat]?.name}</span> : null}
             </p>
-            <h3 className="ew-display mt-2 text-2xl font-bold">{anim.card.title}</h3>
-            <p className="mt-3 text-[16px] leading-relaxed">{themeText(anim.card.text, view.settings.mapTheme)}</p>
+            <h3 className="ew-lilita mt-3 text-[28px] leading-tight">{anim.card.title}</h3>
+            <p className="mt-2 text-[16px] leading-relaxed">{themeText(anim.card.text, view.settings.mapTheme)}</p>
+            {anim.card.effect.type === 'money' && (
+              <p className="ew-card-stamp ew-lilita ew-num" data-sign={anim.card.effect.amount >= 0 ? 'plus' : 'minus'}>
+                {anim.card.effect.amount >= 0 ? '+' : '−'}
+                {money(Math.abs(anim.card.effect.amount))}
+              </p>
+            )}
             <p className="mt-4 text-xs font-bold opacity-60">Kapatmak için dokun</p>
           </div>
         </div>
