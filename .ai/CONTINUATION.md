@@ -1,6 +1,6 @@
 st: stable
-phase: split
-last: "Estate Wars auction clock (owner request: countdown required) + design phases 1–3 (banners, player rail, deed/buy/auction/trade/card)"
+phase: done
+last: "Estate Wars design rollout complete (4/4: banners, player rail, deed/buy/auction/trade/card, home/lobby/game over) + server auction clock"
 chg:
 - f: src/features/estate-wars/animations/banners.ts, src/features/estate-wars/tests/banners.test.ts
   a: add
@@ -17,6 +17,9 @@ chg:
 - f: src/features/estate-wars/engine/{types,engine}.ts, server/{auctionTimer,service}.ts, realtime/useRoom.ts, ui/{ActionPanel,Game,Manage}.tsx, animations/banners.ts, tests/auction-timer.test.ts, docs/estate-wars/{GAME_RULES,KNOWN_ISSUES}.md
   a: add
   n: "auction phase endsAt (server ms): open +15 s (AUCTION_OPEN_MS), each bid ≥ +10 s (AUCTION_BID_MS); expireAuction() passes everyone still in except the high bidder and settles; runAuctionTimer on every state heartbeat and before each command (CAS, id sys_auction_<version>; clients refused bot_/sys_ ids); late BID/PASS → 409 'Süre doldu'; client polls 1 s during auctions, clockOffset from serverTime, ring + 'Gidiyor, gidiyor…' ≤ 3 s, SATILDI! banner; old saves without endsAt stay untimed; no DB change"
+- f: src/features/estate-wars/ui/{Game,Screens}.tsx, ui/estate.css
+  a: edit
+  n: "game over = spotlight + crowned winner chip on a '1' step, ranking (winner, then net worth, bankrupt last; fixes the old 2-column table with 3–4 players), 'Senin maçın' tiles from real stats (worth, properties, houses·hotels, rent received/paid, trades); home = pawn pedestal + shining 'Masayı kur'; lobby = seat rows with ready pill, dashed waiting slot, shining start when everyone is ready; new class names checked against existing ones (ew-seat-row is LobbySeats' → ew-lobby-seat; ew-float → ew-pedestal-float)"
 vfy:
 - c: "npm run lint; TZ=Europe/Vienna npm test (180 files / 1369 tests); npm run validate:vocabulary; npm run build"
   r: pass
@@ -31,7 +34,7 @@ vfy:
 - c: "node scripts/estate-multiplayer-e2e.mjs (9 checks incl. 2×2 cards without overflow); node scripts/estate-responsive.mjs (36 layouts)"
   r: pass
 next:
-- "phase 4: home/lobby (boards 1/9: big HIZLI start button, pawn pedestal picker, seat readiness) and game-over screen (board 4) using only real end-state stats (cash, properties, houses, rent paid/received)"
+- "open a PR for feat/estate-wars-design-banners when the owner asks; real iOS Safari check of banners/rail/clock still to verify"
 risk:
 - "auction close runs on heartbeats only: with no player polling, an expired auction waits until someone reconnects"
 avoid:

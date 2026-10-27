@@ -418,42 +418,65 @@ function Confetti() {
 
 function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['view']; me: number; eng: GameCtx['eng']; onLog: () => void; onHome: () => void; onClose: () => void }) {
   const won = view.winner === me;
-  const rows = view.players.map((p) => ({
-    p,
-    worth: netWorth(eng, p.seat),
-    props: Object.values(view.props).filter((x) => x.owner === p.seat).length,
-    hotels: Object.values(view.props).filter((x) => x.owner === p.seat && x.houses === 5).length,
-  }));
+  const rows = view.players
+    .map((p) => ({
+      p,
+      worth: netWorth(eng, p.seat),
+      props: Object.values(view.props).filter((x) => x.owner === p.seat).length,
+      houses: Object.values(view.props).filter((x) => x.owner === p.seat && x.houses < 5).reduce((n, x) => n + x.houses, 0),
+      hotels: Object.values(view.props).filter((x) => x.owner === p.seat && x.houses === 5).length,
+    }))
+    // Winner first, then by net worth; bankrupt players last.
+    .sort((a, b) => Number(b.p.seat === view.winner) - Number(a.p.seat === view.winner) || Number(a.p.bankrupt) - Number(b.p.bankrupt) || b.worth - a.worth);
+  const champ = view.winner !== null ? view.players[view.winner] : null;
+  const mine = rows.find((r) => r.p.seat === me) ?? rows[0];
+  const tiles: [string, string][] = [
+    ['Servet', money(mine.worth)],
+    ['Mülk', String(mine.props)],
+    ['Ev · otel', `${mine.houses} · ${mine.hotels}`],
+    ['Toplanan kira', money(mine.p.stats.rentReceived)],
+    ['Ödenen kira', money(mine.p.stats.rentPaid)],
+    ['Takas', String(mine.p.stats.trades)],
+  ];
   return (
-    <div className="ew-card-reveal" role="dialog" aria-label="Oyun sonucu">
-      <div className="ew-panel w-full max-w-[420px] p-5 text-center">
-        <Trophy size={44} className="mx-auto text-[var(--ew-gold)]" aria-hidden />
-        <h2 className="ew-display mt-2 text-3xl font-bold">{won ? 'Kazandın!' : view.winner !== null ? `${view.players[view.winner].name} kazandı` : 'Oyun bitti'}</h2>
-        {view.startedAt && view.endedAt && <p className="mt-1 text-sm text-[var(--ew-muted)]">Süre: {duration(view.endedAt - view.startedAt)} · {view.turn.number} tur</p>}
-        <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 text-left text-[13px]">
-          <div className="grid grid-cols-[1.3fr_repeat(2,1fr)] bg-white/5 px-3 py-2 font-extrabold">
-            <span />
-            {rows.map((r) => (
-              <span key={r.p.seat} className="truncate text-right" style={{ color: r.p.color }}>
-                {r.p.name}
-              </span>
-            ))}
+    <div className="ew-card-reveal ew-victory" role="dialog" aria-label="Oyun sonucu">
+      <span className="ew-victory-spot" aria-hidden="true" />
+      <div className="ew-panel ew-scroll relative max-h-full w-full max-w-[420px] p-5 text-center">
+        {champ ? (
+          <div className="ew-podium" aria-hidden="true">
+            <Trophy size={30} className="ew-podium-crown" />
+            <span className="ew-podium-chip" style={{ '--ew-seat': champ.color } as React.CSSProperties}>
+              <PawnIcon pawn={champ.pawn} size={42} />
+            </span>
+            <span className="ew-podium-step ew-lilita">1</span>
           </div>
-          {[
-            ['Servet', (r: (typeof rows)[number]) => money(r.worth)],
-            ['Nakit', (r: (typeof rows)[number]) => money(r.p.cash)],
-            ['Mülk', (r: (typeof rows)[number]) => String(r.props)],
-            ['Otel', (r: (typeof rows)[number]) => String(r.hotels)],
-            ['Toplanan kira', (r: (typeof rows)[number]) => money(r.p.stats.rentReceived)],
-            ['Takas', (r: (typeof rows)[number]) => String(r.p.stats.trades)],
-          ].map(([label, f]) => (
-            <div key={label as string} className="grid grid-cols-[1.3fr_repeat(2,1fr)] border-t border-white/5 px-3 py-1.5">
-              <span className="text-[var(--ew-muted)]">{label as string}</span>
-              {rows.map((r) => (
-                <span key={r.p.seat} className="ew-num text-right font-bold">
-                  {(f as (r: (typeof rows)[number]) => string)(r)}
-                </span>
-              ))}
+        ) : (
+          <Trophy size={44} className="mx-auto text-[var(--ew-gold)]" aria-hidden />
+        )}
+        <h2 className="ew-lilita mt-3 text-[34px] leading-none">{won ? 'Kazandın!' : view.winner !== null ? `${view.players[view.winner].name} kazandı` : 'Oyun bitti'}</h2>
+        {view.startedAt && view.endedAt && <p className="mt-1 text-sm text-[var(--ew-muted)]">Süre: {duration(view.endedAt - view.startedAt)} · {view.turn.number} tur</p>}
+        <ol className="mt-4 flex flex-col gap-1.5 text-left" aria-label="Sıralama">
+          {rows.map((r, i) => (
+            <li key={r.p.seat} className="ew-rank" data-me={r.p.seat === me || undefined} data-bankrupt={r.p.bankrupt || undefined}>
+              <span className="ew-rank-no ew-lilita">{i + 1}</span>
+              <span className="ew-rank-chip" style={{ '--ew-seat': r.p.color } as React.CSSProperties} aria-hidden="true">
+                <PawnIcon pawn={r.p.pawn} size={16} />
+              </span>
+              <span className="min-w-0 flex-1 truncate font-extrabold">
+                {r.p.name}
+                {r.p.seat === me && <span className="ml-1 text-[11px] text-[var(--ew-muted)]">(sen)</span>}
+                {r.p.bankrupt && <span className="ml-1 text-[11px] text-[var(--ew-muted)]">iflas</span>}
+              </span>
+              <span className="ew-num ew-lilita text-[17px]">{money(r.worth)}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="ew-label mt-4 text-left">{mine.p.seat === me ? 'Senin maçın' : `${mine.p.name} · maç özeti`}</p>
+        <div className="ew-stat-grid">
+          {tiles.map(([label, value]) => (
+            <div key={label} className="ew-stat">
+              <span className="ew-stat-label">{label}</span>
+              <span className="ew-num ew-lilita ew-stat-value">{value}</span>
             </div>
           ))}
         </div>
@@ -461,7 +484,7 @@ function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['vi
           <button type="button" className="ew-btn ew-btn-dark" onClick={onLog}>
             Geçmiş
           </button>
-          <button type="button" className="ew-btn" onClick={onHome}>
+          <button type="button" className="ew-btn ew-shine-btn" onClick={onHome}>
             Yeni oyun
           </button>
         </div>
