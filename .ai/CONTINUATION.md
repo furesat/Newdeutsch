@@ -1,6 +1,6 @@
 st: stable
 phase: done
-last: "Estate Wars 2–4 human/bot participants; four seeded strategic policies; bounded authoritative bot ticks"
+last: "Estate Wars 2–4 human/bot participants; review fixes: reserved bot_ command ids, lobby draft kept on guest updates, jail exit forecast; live DB migration applied"
 chg:
 - f: src/features/estate-wars/engine/{engine,types,view,compat}.ts + bot/*
   a: edit
@@ -14,11 +14,14 @@ chg:
 - f: supabase/migrations/20261026235744_estate_multiplayer_bots.sql
   a: add
   n: "replace two RPCs with compatible signatures/grants/secret guard; live application explicitly delegated to Claude"
+- f: src/features/estate-wars/{server/service.ts,ui/Screens.tsx,engine/bot/planner.ts} + tests
+  a: fix
+  n: "Greptile P1/P2: clients cannot send bot_* command ids (stalled bot ticks); guest join/ready keeps host's unapplied seat edits; jail exit forecast uses a released copy"
 - f: docs/estate-wars/MULTIPLAYER_BOTS.md + multiplayer/* + SUPABASE_CLAUDE_TASK.md
   a: docs
   n: "architecture, reproducible benchmark, screenshots, limitations and exact live DB handoff"
 vfy:
-- c: "npm run lint; TZ=Europe/Vienna npm test (178 files / 1359 tests); npm run validate:vocabulary; npm run build"
+- c: "npm run lint; TZ=Europe/Vienna npm test (178 files / 1362 tests); npm run validate:vocabulary; npm run build"
   r: pass
 - c: "local real-SQL PGlite 8 checks; Chromium multiplayer 9 checks; existing two-human 19 checks"
   r: pass
@@ -28,6 +31,8 @@ vfy:
   r: pass
 - c: "live Supabase / physical iOS Safari / low-power hardware"
   r: skip
+- c: "live Supabase lgdwdovhjdjloswrydvv: migration applied (history version 20261027003209), rollback-only join/invite/bot-seat/secret tests, advisors no new issue"
+  r: pass
 route: "/private/estate-wars unchanged and noindex"
 db: "Claude must verify ESTATE_SUPABASE_URL (fallback VITE_SUPABASE_URL) project before applying the migration; Codex lacked target DB access and did not change live DB"
 pr: "feat/estate-wars-multiplayer-bot-ai; Furkan explicitly authorized merge after checks"

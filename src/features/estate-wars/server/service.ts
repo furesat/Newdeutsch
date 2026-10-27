@@ -201,7 +201,8 @@ export function createEstateService(deps: ServiceDeps) {
     const commandId = String(body.commandId ?? '');
     const baseVersion = Number(body.baseVersion);
     const action = body.move as Action | undefined;
-    if (!COMMAND_RE.test(commandId) || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type) || !Number.isInteger(baseVersion))
+    // `bot_<version>_<seat>` ids belong to the server's bot runner; a client could otherwise pre-claim one and stall every bot tick.
+    if (!COMMAND_RE.test(commandId) || commandId.startsWith('bot_') || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type) || !Number.isInteger(baseVersion))
       return err(400, 'Geçersiz komut.');
     // A client can never be ahead of the server; a stale one is fine: the command is re-validated
     // against the newest snapshot (trade accepts carry id + revision, bids must beat the current high).

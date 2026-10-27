@@ -34,7 +34,9 @@ export function planBotAction(state: GameState, seat: number, rng: Rng): Action 
     }
     if (s.phase.kind !== 'awaitRoll' && s.phase.kind !== 'postRoll') return null;
     if (player.inJail && s.phase.kind === 'awaitRoll') {
-      const lateDanger = strategy.forecast && rentExposure(s, seat, strategy.forecast).expected > 45;
+      // Forecast the board as if released: paying or using a card makes odd sums reachable too.
+      const released: GameState = { ...s, players: s.players.map(p => p.seat === seat ? { ...p, inJail: false } : p) };
+      const lateDanger = strategy.forecast && rentExposure(released, seat, strategy.forecast).expected > 45;
       if (!lateDanger) {
         if (player.jailCards.length) return { type: 'USE_JAIL_CARD' };
         if (player.cash - s.settings.jailFine > reserve(s, seat) && rng.int(100) >= strategy.mistakes) return { type: 'PAY_JAIL' };

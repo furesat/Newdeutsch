@@ -83,6 +83,17 @@ describe('2–4 participant rooms and security', () => {
     const fake = await t.command(t.auth, { type: 'ROLL', seat: after.state.turn.seat, dice: [6, 6] });
     expect(fake.status).toBe(422);
   });
+  it('rejects human commands that claim a server bot command id', async () => {
+    const t = await create(1, 3);
+    await t.command(t.auth, { type: 'SET_READY', ready: true }); await t.command(t.auth, { type: 'START' });
+    const rec = (await t.store.load(t.auth.roomId as string))!;
+    for (let v = rec.version; v < rec.version + 12; v++) {
+      const res = await t.call('command', { ...t.auth, baseVersion: rec.version, commandId: `bot_${v + 1}_1`, move: { type: 'SET_READY', ready: true } });
+      expect(res.status).toBe(400);
+    }
+    t.advance(); await t.call('state', t.auth);
+    expect((await t.store.load(rec.id))!.version).toBe(rec.version + 1);
+  });
   it('old saves remain human, two-seat and round-trip through normalization', () => {
     const old = createGame({ name: 'Old', pawn: 'rocket' }, NOW);
     const migrated = normalizeGameState(JSON.parse(JSON.stringify(old)));

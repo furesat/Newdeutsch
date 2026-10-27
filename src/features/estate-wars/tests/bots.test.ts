@@ -52,6 +52,11 @@ describe('pure lawful bot planning', () => {
     s.phase = { kind: 'debt', debtor: 0, creditor: 1, amount: 100, reason: 'rent', then: { kind: 'afterMove' } };
     expect(plan(s)?.type).toBe('SELL_ALL_BUILDINGS');
   });
+  it('weighs leaving jail with odd sums reachable, not only doubles', () => {
+    // A hotel on an odd-sum target from jail (19 = +9): staying (doubles only) is safe, leaving is not.
+    const s = own(bot('medium'), 1, [19], 5); s.players[0].inJail = true; s.players[0].position = 10; s.players[0].cash = 2000;
+    expect(plan(s)?.type).toBe('ROLL');
+  });
   it('declares unavoidable bankruptcy and selects an escape method in early jail', () => {
     const s = bot(); s.players[0].cash = 0; s.phase = { kind: 'debt', debtor: 0, creditor: 1, amount: 500, reason: 'rent', then: { kind: 'afterMove' } };
     expect(plan(s)).toEqual({ type: 'BANKRUPT' });

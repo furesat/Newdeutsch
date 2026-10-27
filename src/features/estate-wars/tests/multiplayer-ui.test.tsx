@@ -4,7 +4,7 @@ import { addPlayer, applyAction, createGame, DEFAULT_SETTINGS, fromPublicView, t
 import { api } from '../realtime/api';
 import { useRoom, type RoomApi } from '../realtime/useRoom';
 import { Game } from '../ui/Game';
-import { HomeScreen } from '../ui/Screens';
+import { HomeScreen, LobbyScreen } from '../ui/Screens';
 import { TradeSheet } from '../ui/Trade';
 import { NOW, scripted } from './helpers';
 function view() {
@@ -52,6 +52,20 @@ describe('multiplayer UI', () => {
     expect(create).toHaveBeenCalledWith('Host', 'rocket', 'mixed', expect.arrayContaining([
       expect.objectContaining({ kind: 'bot', difficulty: 'very_easy' }), expect.objectContaining({ kind: 'bot', difficulty: 'hard' }),
     ]));
+  });
+  it('keeps the host\'s unapplied seat edits when a guest joins', () => {
+    const lobbyView = (guestJoined: boolean) => {
+      const v = view(); v.status = 'lobby';
+      v.players[1].joined = guestJoined; v.players[2].kind = 'bot'; v.players[2].difficulty = 'medium'; v.players[3].joined = false;
+      return v;
+    };
+    const roomFor = (v: ReturnType<typeof view>, version: number): RoomApi => ({ snap: { roomId: 'abcdefghjk', version, seat: 0, view: v, presence: [], realtime: null, reactions: [], serverTime: NOW }, conn: 'live', error: null, busy: false, fresh: [], reactions: [], send: vi.fn(async () => true), react: vi.fn(async () => {}), refresh: vi.fn(async () => {}), clearError: vi.fn() });
+    const session = { roomId: 'abcdefghjk', token: 'test', seat: 0, name: 'Host', savedAt: NOW };
+    const { rerender } = render(<LobbyScreen room={roomFor(lobbyView(false), 3)} session={session} go={vi.fn()} />);
+    fireEvent.change(document.getElementById('ew-seat-2-difficulty')!, { target: { value: 'hard' } });
+    rerender(<LobbyScreen room={roomFor(lobbyView(true), 4)} session={session} go={vi.fn()} />);
+    expect(document.getElementById('ew-seat-2-difficulty')).toHaveValue('hard');
+    expect(document.getElementById('ew-seat-1-kind')).toBeDisabled();
   });
   it('shows four cards, bot difficulty and no fake offline warnings for bots', () => {
     const v = view(); v.players.slice(1).forEach(p => { p.kind = 'bot'; p.difficulty = 'hard'; });

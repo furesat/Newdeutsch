@@ -290,7 +290,17 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
   const [copied, setCopied] = useState(false);
   const full = v.players.length >= v.settings.maxPlayers && v.players.every(p => p.joined !== false);
   const [draft, setDraft] = useState(() => slotsFromPlayers(v.players, v.settings.maxPlayers));
-  useEffect(() => setDraft(slotsFromPlayers(v.players, v.settings.maxPlayers)), [v.players, v.settings.maxPlayers]);
+  const [edited, setEdited] = useState(false);
+  // A new room version (a guest joins or toggles ready) keeps the host's unapplied seat edits;
+  // only seats now held by joined humans take the server's values.
+  useEffect(() => {
+    const server = slotsFromPlayers(v.players, v.settings.maxPlayers);
+    setDraft(d => !edited || d.length !== server.length ? server
+      : d.map((slot, i) => (v.players[i] && v.players[i].kind !== 'bot' && v.players[i].joined !== false ? server[i] : slot)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [v.players, v.settings.maxPlayers]);
+  const editDraft = (slots: LobbySlot[]) => { setDraft(slots); setEdited(true); };
+  const applySeats = async () => { if (await room.send({ type: 'CONFIGURE_LOBBY', slots: draft })) setEdited(false); };
   const url = invite ? inviteUrl(snap.roomId, invite) : '';
 
   const newInvite = async () => {
@@ -372,8 +382,8 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
         )}
 
         {snap.seat === 0 && <section className="ew-panel flex flex-col gap-3 p-4">
-          <LobbySeats slots={draft} onChange={setDraft} locked={v.players.filter(p => p.kind !== 'bot' && p.joined !== false).map(p => p.seat)} disabled={room.busy} />
-          <button type="button" className="ew-btn ew-btn-dark" disabled={room.busy} onClick={() => void room.send({ type: 'CONFIGURE_LOBBY', slots: draft })}>Koltukları uygula</button>
+          <LobbySeats slots={draft} onChange={editDraft} locked={v.players.filter(p => p.kind !== 'bot' && p.joined !== false).map(p => p.seat)} disabled={room.busy} />
+          <button type="button" className="ew-btn ew-btn-dark" disabled={room.busy} onClick={() => void applySeats()}>Koltukları uygula</button>
         </section>}
         <section className="ew-panel flex flex-col gap-2 p-4">
           <button type="button" className={`ew-btn ${me.ready ? 'ew-btn-dark' : 'ew-btn-green'}`} disabled={room.busy} onClick={() => void room.send({ type: 'SET_READY', ready: !me.ready })}>
