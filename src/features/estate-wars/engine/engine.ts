@@ -24,6 +24,9 @@ import { RuleError, type Action, type Continuation, type Creditor, type DeckId, 
 export const PAWNS = ['rocket', 'crown', 'anchor', 'tulip', 'guitar', 'teapot'] as const;
 export type Pawn = (typeof PAWNS)[number];
 export const SEAT_COLORS = ['#FF6B5B', '#3FB6FF', '#B98CFF', '#4FD18B'];
+/** Auction clock: time to the first bid, and the time left after any bid (going, going, gone). */
+export const AUCTION_OPEN_MS = 15_000;
+export const AUCTION_BID_MS = 10_000;
 const LOG_LIMIT = 400;
 const RECENT_LIMIT = 64;
 
@@ -681,7 +684,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       needTurn();
       if (ph.kind !== 'buy') fail('phase', 'Satın alınacak mülk yok.');
       log(c, { kind: 'auction', text: `${tile(ph.tile).name} açık artırmaya çıktı.`, tile: ph.tile });
-      s.phase = { kind: 'auction', lot: { type: 'property', tile: ph.tile }, high: 0, highBidder: null, passed: [], targets: {}, minBid: 1, then: { kind: 'afterMove' } };
+      s.phase = { kind: 'auction', lot: { type: 'property', tile: ph.tile }, high: 0, highBidder: null, passed: [], targets: {}, minBid: 1, then: { kind: 'afterMove' }, endsAt: now + AUCTION_OPEN_MS };
       break;
     }
     case 'BID': {
@@ -699,6 +702,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       }
       ph.high = amount;
       ph.highBidder = seat;
+      if (ph.endsAt !== undefined) ph.endsAt = Math.max(ph.endsAt, now + AUCTION_BID_MS);
       log(c, { kind: 'auction', text: `${me.name} masaya ${fmt(amount)} koydu! Kim artırır? 🔨`, seat, amount });
       settleAuction(c);
       break;
@@ -733,6 +737,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
           targets: { [String(seat)]: i },
           minBid: tile(i).houseCost!,
           then: { kind: 'resume', phase: ph },
+          endsAt: now + AUCTION_OPEN_MS,
         };
         break;
       }
@@ -925,6 +930,22 @@ function settleAuction(c: Ctx): void {
     else log(c, { kind: 'auction', text: 'Bina artık kurulamıyor; açık artırma iptal.' });
   }
   proceed(c, ph.then);
+}
+
+/**
+ * The server's auction clock: once `endsAt` has passed, everyone still in except the high bidder
+ * withdraws and the auction settles by the usual rules. Returns null when nothing is due
+ * (no auction, no clock on an old save, or time left).
+ */
+export function expireAuction(state: GameState, now: number): GameState | null {
+  const ph = state.phase;
+  if (state.status !== 'playing' || ph.kind !== 'auction' || ph.endsAt === undefined || now < ph.endsAt) return null;
+  const c: Ctx = { s: clone(state), rng: { int: () => 0 }, now };
+  const p = c.s.phase as Extract<Phase, { kind: 'auction' }>;
+  for (const seat of activeSeats(c.s)) if (seat !== p.highBidder && !p.passed.includes(seat)) p.passed.push(seat);
+  log(c, { kind: 'auction', text: p.highBidder === null ? '⏱ Süre doldu!' : `⏱ Süre doldu! Tokmak indi: ${c.s.players[p.highBidder].name}.` });
+  settleAuction(c);
+  return c.s;
 }
 
 /** Would `action` be accepted right now? (client-side button state; the server decides for real). */

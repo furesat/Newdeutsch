@@ -1,7 +1,7 @@
 // Estate Wars — the context action area: exactly the moves that are legal right now.
 import { useEffect, useState } from 'react';
 import { Dices, Gavel, Lock, Ticket, Wallet, Flag, Home as HomeIcon, Hourglass } from 'lucide-react';
-import { GROUP_COLORS, canDo, liquidationValue, ownedBy, tile, themeTile, themeGroupName, checkBuild, type Action, type MapTheme } from '../engine';
+import { AUCTION_BID_MS, AUCTION_OPEN_MS, GROUP_COLORS, canDo, liquidationValue, ownedBy, tile, themeTile, themeGroupName, checkBuild, type Action, type MapTheme } from '../engine';
 import { isLight, money } from './format';
 import type { GameCtx } from './Manage';
 
@@ -52,6 +52,33 @@ function Waiting({ text }: { text: string }) {
   );
 }
 
+/** Seconds left on the server's auction clock (null on old saves without one). */
+function useAuctionClock(endsAt: number | undefined, offset = 0): number | null {
+  const [now, setNow] = useState(() => Date.now() + offset);
+  useEffect(() => {
+    if (endsAt === undefined) return;
+    const t = setInterval(() => setNow(Date.now() + offset), 250);
+    return () => clearInterval(t);
+  }, [endsAt, offset]);
+  return endsAt === undefined ? null : Math.max(0, endsAt - now);
+}
+
+function AuctionClock({ msLeft, total }: { msLeft: number; total: number }) {
+  const secs = Math.ceil(msLeft / 1000);
+  const r = 22, len = 2 * Math.PI * r;
+  const frac = Math.min(1, msLeft / total);
+  const urgent = secs <= 3;
+  return (
+    <div className="ew-auction-clock" data-urgent={urgent} role="timer" aria-label={`Açık artırmada kalan süre ${secs} saniye`}>
+      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r={r} fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.18)" strokeWidth="5" />
+        <circle cx="28" cy="28" r={r} fill="none" stroke={urgent ? '#ff5a6e' : 'var(--ew-gold)'} strokeWidth="5" strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len * (1 - frac)} transform="rotate(-90 28 28)" />
+      </svg>
+      <span className="ew-lilita ew-num" key={secs}>{secs}</span>
+    </div>
+  );
+}
+
 function AuctionPanel({ g }: { g: GameCtx }) {
   const ph = g.view.phase;
   const [bid, setBid] = useState(0);
@@ -59,6 +86,7 @@ function AuctionPanel({ g }: { g: GameCtx }) {
   const high = ph.kind === 'auction' ? ph.high : 0;
   const minBid = ph.kind === 'auction' ? Math.max(ph.minBid, ph.high + 1) : 1;
   useEffect(() => setBid((b) => (b < minBid ? minBid : b)), [minBid]);
+  const msLeft = useAuctionClock(ph.kind === 'auction' ? ph.endsAt : undefined, g.clockOffset);
   if (ph.kind !== 'auction') return null;
   const me = g.view.players[g.me];
   const passed = ph.passed.includes(g.me);
@@ -72,10 +100,12 @@ function AuctionPanel({ g }: { g: GameCtx }) {
   return (
     <div className="flex flex-col gap-2">
       <div className="ew-auction-head">
-        <div className="min-w-0">
+        {msLeft !== null && <AuctionClock msLeft={msLeft} total={ph.highBidder === null ? AUCTION_OPEN_MS : AUCTION_BID_MS} />}
+        <div className="min-w-0 flex-1">
           <p className="ew-label m-0 flex items-center gap-1">
             <Gavel size={14} className="ew-gavel" aria-hidden /> Açık artırma
           </p>
+          {msLeft !== null && msLeft <= 3000 && <p className="ew-going ew-lilita">Gidiyor, gidiyor…</p>}
           <p className="ew-lilita truncate text-lg leading-tight">
             {ph.lot.type === 'property' ? themeTile(ph.lot.tile, g.view.settings.mapTheme).name : `Bankadaki son ${ph.lot.building === 'house' ? 'ev' : 'otel'}`}
           </p>

@@ -25,6 +25,7 @@ export function bannerFor(e: LogEntry, view: PublicState | null): Omit<Banner, '
       if (e.from === undefined || e.to === undefined || !e.amount || !/kira/i.test(e.text)) return null;
       return { title: e.amount >= BIG_RENT ? 'KİRA DARBESİ!' : 'KİRA!', sub: `${name(e.from)} → ${name(e.to)} · ${money(e.amount)}`, tone: 'red' };
     case 'auction':
+      if (/Tokmak indi/.test(e.text)) return { title: 'SATILDI!', sub: e.text.replace(/^⏱\s*/, ''), tone: 'gold' };
       if (!/açık artırma(ya çıktı| başladı)/i.test(e.text)) return null;
       return { title: 'AÇIK ARTIRMA!', sub: e.text, tone: 'gold' };
     case 'turn':

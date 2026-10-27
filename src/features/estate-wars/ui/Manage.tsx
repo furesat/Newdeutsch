@@ -34,6 +34,8 @@ export interface GameCtx {
   me: number;
   busy: boolean;
   send: (a: Action) => Promise<boolean>;
+  /** Server clock minus device clock (ms); countdowns read the server's time. */
+  clockOffset?: number;
 }
 
 function ActionButton({ g, action, label, reason, tone = 'dark', icon }: { g: GameCtx; action: Action; label: string; reason?: string | null; tone?: 'dark' | 'green' | 'red' | 'gold'; icon?: React.ReactNode }) {

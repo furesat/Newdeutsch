@@ -733,6 +733,12 @@
   animation: ew-pop-in .35s cubic-bezier(.2, .9, .3, 1.4);
 }
 @keyframes ew-pop-in { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+.ew-auction-clock { position: relative; flex: none; width: 56px; height: 56px; }
+.ew-auction-clock circle { transition: stroke-dashoffset .25s linear; }
+.ew-auction-clock span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; color: #fff; }
+.ew-auction-clock[data-urgent='true'] span { color: #ffd0d6; animation: ew-tick .5s ease-in-out infinite; }
+@keyframes ew-tick { 50% { transform: scale(1.18); } }
+.ew-going { margin: 0; font-size: 14px; color: #ffb3bd; letter-spacing: .02em; }
 .ew-gavel { transform-origin: 80% 80%; animation: ew-gavel 1.2s ease-in infinite; }
 @keyframes ew-gavel { 0%, 70%, 100% { transform: rotate(-25deg); } 82% { transform: rotate(12deg); } }
 .ew-bid-step {

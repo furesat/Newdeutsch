@@ -118,6 +118,8 @@ export type Phase =
       targets: Record<string, number>;
       minBid: number;
       then: Continuation;
+      /** Server clock (ms) when the auction closes; every bid pushes it out. Older saves have none (no timer). */
+      endsAt?: number;
     }
   | { kind: 'debt'; debtor: number; creditor: Creditor; amount: number; reason: string; then: Continuation; rent?: boolean }
   | { kind: 'postRoll'; canRollAgain: boolean }

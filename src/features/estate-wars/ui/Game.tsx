@@ -60,7 +60,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
   const view = snap.view;
   const me = snap.seat;
   const eng = useMemo(() => fromPublicView(view), [view]);
-  const g: GameCtx = { view, eng, me, busy: room.busy, send: room.send };
+  const g: GameCtx = { view, eng, me, busy: room.busy, send: room.send, clockOffset: room.clockOffset };
   const { reduced: manualReduced, setReduced } = useReducedMotion();
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)') || manualReduced;
   const { anim, dismissCard } = useAnimations(view, room.fresh, reduced);

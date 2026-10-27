@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "Estate Wars design phase 3/4: deed + buy card, auction panel, trade VS, card reveal; phases 1–2 ribbon banners + player rail"
+last: "Estate Wars auction clock (owner request: countdown required) + design phases 1–3 (banners, player rail, deed/buy/auction/trade/card)"
 chg:
 - f: src/features/estate-wars/animations/banners.ts, src/features/estate-wars/tests/banners.test.ts
   a: add
@@ -13,9 +13,12 @@ chg:
   n: "player card → rail: metallic chip ringed in seat colour, Lilita name ribbon (dark ink on all 4 seat colours), white cash plate with bot level; turn = glowing chip (no scale: it overflowed the 2×2 grid); bankrupt greyed; classes ew-player-card/ew-player-grid kept for tests/scripts"
 - f: src/features/estate-wars/ui/{Deed,ActionPanel,Trade,Game}.tsx, ui/estate.css, ui/format.ts
   a: edit
-  n: "inset deed band + 'Tapu senedi' label + highlighted level row; buy card = group-colour band + rent row; auction = big gold high bid + leader + chunky +1/+10/+50/+100 steps (no countdown: engine has no auction timer); trade offer = seat-colour halves + VS badge; card reveal = deck band, rays, stamp only for fixed-amount money cards; isLight moved to format.ts (shared by Deed + BuyCard)"
+  n: "inset deed band + 'Tapu senedi' label + highlighted level row; buy card = group-colour band + rent row; auction = big gold high bid + leader + chunky +1/+10/+50/+100 steps (countdown ring added afterwards, see auction clock entry); trade offer = seat-colour halves + VS badge; card reveal = deck band, rays, stamp only for fixed-amount money cards; isLight moved to format.ts (shared by Deed + BuyCard)"
+- f: src/features/estate-wars/engine/{types,engine}.ts, server/{auctionTimer,service}.ts, realtime/useRoom.ts, ui/{ActionPanel,Game,Manage}.tsx, animations/banners.ts, tests/auction-timer.test.ts, docs/estate-wars/{GAME_RULES,KNOWN_ISSUES}.md
+  a: add
+  n: "auction phase endsAt (server ms): open +15 s (AUCTION_OPEN_MS), each bid ≥ +10 s (AUCTION_BID_MS); expireAuction() passes everyone still in except the high bidder and settles; runAuctionTimer on every state heartbeat and before each command (CAS, id sys_auction_<version>; clients refused bot_/sys_ ids); late BID/PASS → 409 'Süre doldu'; client polls 1 s during auctions, clockOffset from serverTime, ring + 'Gidiyor, gidiyor…' ≤ 3 s, SATILDI! banner; old saves without endsAt stay untimed; no DB change"
 vfy:
-- c: "npm run lint; TZ=Europe/Vienna npm test (179 files / 1365 tests); npm run validate:vocabulary; npm run build"
+- c: "npm run lint; TZ=Europe/Vienna npm test (180 files / 1369 tests); npm run validate:vocabulary; npm run build"
   r: pass
 - c: "node scripts/estate-e2e.mjs against scripts/estate-local-server.mjs (19 checks)"
   r: pass
@@ -23,10 +26,14 @@ vfy:
   r: pass
 - c: "estate-e2e copy with extra screenshots (buy, auction, trade) + injected card reveal 390×844 normal/reduced"
   r: pass
+- c: "estate-e2e copy where Gülben never answers the auction: server clock closes it, Furkan wins on both phones (19/19)"
+  r: pass
 - c: "node scripts/estate-multiplayer-e2e.mjs (9 checks incl. 2×2 cards without overflow); node scripts/estate-responsive.mjs (36 layouts)"
   r: pass
 next:
 - "phase 4: home/lobby (boards 1/9: big HIZLI start button, pawn pedestal picker, seat readiness) and game-over screen (board 4) using only real end-state stats (cash, properties, houses, rent paid/received)"
+risk:
+- "auction close runs on heartbeats only: with no player polling, an expired auction waits until someone reconnects"
 avoid:
 - "no XP, levels, daily streaks, chests, tournaments, skyline score or bank transfers from the design mockups — Estate Wars has no such data and shares nothing with the learning app"
 - "no Monopoly name, logo or mascot"
