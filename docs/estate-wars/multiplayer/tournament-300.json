@@ -1,0 +1,62 @@
+{
+  "seeds": 300,
+  "capActions": 12000,
+  "finished": 299,
+  "capped": 1,
+  "stuck": 0,
+  "invalid": 0,
+  "meanActions": 733,
+  "maxDecisionMs": 97.54675999999927,
+  "elapsedMs": 147986,
+  "difficulties": {
+    "very_easy": {
+      "wins": 6,
+      "actions": 47172,
+      "bids": 5807,
+      "purchases": 752,
+      "buildings": 1027,
+      "trades": 973,
+      "debtRescues": 1314,
+      "monopoliesSum": 52,
+      "winRate": 0.020066889632107024,
+      "meanCash": 8008
+    },
+    "easy": {
+      "wins": 53,
+      "actions": 51777,
+      "bids": 12412,
+      "purchases": 1402,
+      "buildings": 2707,
+      "trades": 2576,
+      "debtRescues": 608,
+      "monopoliesSum": 392,
+      "winRate": 0.17725752508361203,
+      "meanCash": 871
+    },
+    "medium": {
+      "wins": 86,
+      "actions": 60079,
+      "bids": 13895,
+      "purchases": 921,
+      "buildings": 4554,
+      "trades": 833,
+      "debtRescues": 340,
+      "monopoliesSum": 626,
+      "winRate": 0.28762541806020064,
+      "meanCash": 3159
+    },
+    "hard": {
+      "wins": 154,
+      "actions": 60729,
+      "bids": 13949,
+      "purchases": 946,
+      "buildings": 8384,
+      "trades": 1142,
+      "debtRescues": 398,
+      "monopoliesSum": 1158,
+      "winRate": 0.5150501672240803,
+      "meanCash": 845
+    }
+  },
+  "errors": []
+}

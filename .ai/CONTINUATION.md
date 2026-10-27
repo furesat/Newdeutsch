@@ -1,30 +1,36 @@
 st: stable
 phase: done
-last: "Estate Wars full-width mobile fit, measured labels, accessible 100–200% slider, CSS resin pawns and SVG houses/hotels"
+last: "Estate Wars 2–4 human/bot participants; four seeded strategic policies; bounded authoritative bot ticks"
 chg:
-- f: src/features/estate-wars/ui/{Game,Board,BoardZoom,Buildings}.tsx + format.ts + estate.css
-  a: fix
-  n: "box model, bounded glyph fitting, pawn lanes, zoom persistence, pre-resize pan anchor, inside-popover taps, synchronous resize coordinates and reduced-motion camera"
-- f: src/features/estate-wars/tests/{mobile-size,turn-ui,pieces}.test.tsx
-  a: test
-  n: "frame regression, zoom keyboard/dismissal, miniature counts and border/gutter coordinates"
-- f: scripts/estate-responsive.mjs, scripts/fixtures/estate-fit.tsx, scripts/estate-e2e.mjs
-  a: test
-  n: "36 layouts x fallback/Nunito; all 40 occupied tiles; camera/landing; current regional-map e2e assertions"
-- f: docs/estate-wars/MOBILE_FIT_3D.md, docs/estate-wars/mobile-fit/*
+- f: src/features/estate-wars/engine/{engine,types,view,compat}.ts + bot/*
+  a: edit
+  n: "selected seats, legacy defaults, payment continuations, public-information buy/auction/trade/build/debt/jail policy"
+- f: src/features/estate-wars/server/{service,store,supabaseStore,botRunner}.ts
+  a: edit
+  n: "host-only setup, shared human invites, token isolation, one due CAS intent per authenticated heartbeat"
+- f: src/features/estate-wars/ui/{LobbySeats,Screens,Game,Board,Trade}.tsx + estate.css + realtime/*
+  a: edit
+  n: "independent bot profiles, compact four-player grid, third-opponent trades, four pawn positions and visible-client bot polling"
+- f: supabase/migrations/20261026235744_estate_multiplayer_bots.sql
+  a: add
+  n: "replace two RPCs with compatible signatures/grants/secret guard; live application explicitly delegated to Claude"
+- f: docs/estate-wars/MULTIPLAYER_BOTS.md + multiplayer/* + SUPABASE_CLAUDE_TASK.md
   a: docs
-  n: "root causes, reproducible checks, before/after screenshots and hardware limitations"
+  n: "architecture, reproducible benchmark, screenshots, limitations and exact live DB handoff"
 vfy:
-- c: "npm run lint; TZ=Europe/Vienna npm test (175 files / 1317 tests); npm run validate:vocabulary; npm run build"
+- c: "npm run lint; TZ=Europe/Vienna npm test (178 files / 1358 tests); npm run validate:vocabulary; npm run build"
   r: pass
-- c: "Chromium responsive matrix (9 widths x 4 maps), fallback and Nunito; all 40 tiles; camera/landing/manual zoom/reduced motion"
+- c: "local real-SQL PGlite 8 checks; Chromium multiplayer 9 checks; existing two-human 19 checks"
   r: pass
-- c: "two independent phone contexts against local estate service: 19 e2e checks"
+- c: "four-player responsive: 36 layouts, 9 widths, 4 maps; all 40 tiles, zoom/camera/reduced motion"
   r: pass
-- c: "real iOS Safari/WebKit, live Supabase, low-power hardware"
+- c: "300 seeded tournaments: 299 finished, 1 capped at 12000 actions, 0 invalid/stuck; hard 51.5% wins"
+  r: pass
+- c: "live Supabase / physical iOS Safari / low-power hardware"
   r: skip
-route: "/private/estate-wars unchanged; private/noindex, excluded from sitemap; robots and sitemap inspected"
-pr: "feat/estate-wars-mobile-fit-3d; DO NOT MERGE without Furkan's explicit instruction"
-risk: "Existing nextActivity calendar-day test depends on host timezone; passes Europe/Vienna. Real-device Safari and live infrastructure remain unverified."
-next: ["Inspect PR CI and preview; validate real iPhone Pro Safari gestures/address bar/rotation"]
-avoid: ["No main commits or merge", "Do not alter economy, server rules, save schema, Supabase auth or audio"]
+route: "/private/estate-wars unchanged and noindex"
+db: "Claude must verify ESTATE_SUPABASE_URL (fallback VITE_SUPABASE_URL) project before applying the migration; Codex lacked target DB access and did not change live DB"
+pr: "feat/estate-wars-multiplayer-bot-ai; Furkan explicitly authorized merge after checks"
+risk: "One legal long game capped; public forecasts are bounded heuristics; all-hidden humans pause serverless bot ticks until next visible authenticated poll"
+next: ["Inspect PR CI/review and merge on passing checks", "Claude applies migration to verified Estate project", "Verify live Realtime and real iOS Safari"]
+avoid: ["No bot tokens or client bot commands", "Do not alter unrelated Supabase projects", "Do not remove existing tests or premium features"]

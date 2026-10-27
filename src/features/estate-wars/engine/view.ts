@@ -1,11 +1,11 @@
 // Estate Wars — what a player may see. Deck order is secret (no peeking at upcoming cards).
 import type { GameState } from './types';
 
-export type PublicState = Omit<GameState, 'decks' | 'recent'> & { decks: { chance: number; community: number } };
+export type PublicState = Omit<GameState, 'decks' | 'recent' | 'botProgress'> & { decks: { chance: number; community: number } };
 
 export function toPublicView(s: GameState): PublicState {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { decks, recent, ...rest } = s;
+  const { decks, recent, botProgress, ...rest } = s;
   return { ...rest, decks: { chance: decks.chance.length, community: decks.community.length } };
 }
 
@@ -17,3 +17,4 @@ export function fromPublicView(v: PublicState): GameState {
     recent: [],
   };
 }
+

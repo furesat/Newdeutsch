@@ -9,6 +9,7 @@ const require = createRequire(import.meta.url);
 const pw = require('playwright');
 const shots = process.argv[2];
 if (shots) mkdirSync(shots, { recursive: true });
+const participants = process.env.ESTATE_TEST_PLAYERS || '2';
 const fontStyle = process.env.ESTATE_TEST_FONT ? `<style>@font-face { font-family: Nunito; font-weight: 800; src: url(data:font/ttf;base64,${readFileSync(process.env.ESTATE_TEST_FONT).toString('base64')}); }</style>` : '';
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, plugins: [{
   name: 'estate-responsive-fixture',
@@ -66,7 +67,7 @@ try {
   for (const width of (process.env.ESTATE_FOCUS_ONLY ? [] : [320, 360, 375, 390, 402, 430, 440, 768, 1024])) {
     for (const theme of ['mixed', 'cyprus', 'austria', 'istanbul']) {
       await page.setViewportSize({ width, height: 874 });
-      await page.goto(`http://127.0.0.1:${port}/__estate-fit?theme=${theme}`);
+      await page.goto(`http://127.0.0.1:${port}/__estate-fit?theme=${theme}&players=${participants}`);
       await page.locator('.ew-tile-name').first().waitFor();
       await page.evaluate(() => document.fonts.ready);
       await page.locator('.ew-pawn').first().evaluate(async el => { await Promise.all(el.getAnimations().map(a => a.finished.catch(() => {}))); });
@@ -94,7 +95,7 @@ try {
     console.log(`PASS ${width}px: all four maps, glyph bounds, adjacent labels, prices, zoom and dismissal`);
   }
   await page.setViewportSize({ width: 402, height: 874 });
-  await page.goto(`http://127.0.0.1:${port}/__estate-fit?theme=mixed`);
+  await page.goto(`http://127.0.0.1:${port}/__estate-fit?theme=mixed&players=${participants}`);
   await page.locator('.ew-pawn').first().waitFor();
   for (let position = 0; position < 40; position++) {
     await page.evaluate(position => window.dispatchEvent(new CustomEvent('estate-fixture-position', { detail: { position } })), position);
@@ -160,5 +161,5 @@ try {
   assert(await page.locator('.ew-board-box').getAttribute('data-camera') === 'normal', 'reduced-motion camera');
   console.log('PASS auto camera, landing, manual zoom persistence, keyboard steps and reduced motion');
   assert(!errors.length, errors.join('\n'));
-  console.log(`PASS ${count} layouts (${fontStyle ? 'Nunito' : 'system fallback font'}). Chromium/WebKit emulation is not a real iOS device test.`);
+  console.log(`PASS ${count} layouts, ${participants} participants (${fontStyle ? 'Nunito' : 'system fallback font'}). Chromium/WebKit emulation is not a real iOS device test.`);
 } finally { await browser?.close(); await server.close(); }

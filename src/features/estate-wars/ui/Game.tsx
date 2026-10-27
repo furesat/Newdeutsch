@@ -1,6 +1,6 @@
 // Estate Wars — in-game screen: players bar, board, context actions, sheets and overlays.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume2, VolumeX, Lock, WifiOff, Trophy } from 'lucide-react';
+import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume2, VolumeX, Lock, WifiOff, Trophy, Bot } from 'lucide-react';
 import { fromPublicView, netWorth, themeText, type LogEntry, type MapTheme } from '../engine';
 import { useAnimations } from '../animations/useAnimations';
 import { play, setSoundOn, soundOn, setSoundVolume, soundVolume, unlockAudio } from '../audio/sound';
@@ -14,6 +14,7 @@ import { PortfolioSheet, PropertySheet, type GameCtx } from './Manage';
 import { Sheet } from './Sheet';
 import { TradeSheet } from './Trade';
 import { useReducedMotion } from './motion';
+import { BOT_LABELS } from '../engine/bot/types';
 
 const REACTIONS = ['😂', '😡', '😎', '💸', '❤️', '👀'];
 const PHRASES = ['Kiramı öde bakalım! 😂', 'Şu arsaya göz koydum! 👀', 'Bir takas yapalım mı? 🤝', 'Heyecan dorukta! 😎', 'Bugün şanslı günün! 🍀', 'Sıra sende, zarları kap! 🎲'];
@@ -126,9 +127,6 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
     if (view.trade && view.trade.to === me) play('pop');
   }, [tradeKey, view.trade, me]);
 
-  const opponentSeat = view.players.find((p) => p.seat !== me)?.seat ?? 1;
-  const presence = snap.presence.find((p) => p.seat === opponentSeat);
-  const offline = presence?.lastSeen ? snap.serverTime - presence.lastSeen > 45_000 : true;
 
   const incoming = view.trade && view.trade.to === me;
   const over = view.status === 'over';
@@ -142,9 +140,11 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
     <div className="ew-safe ew-game" onPointerDown={unlockAudio}>
       {/* players + board */}
       <div className="ew-game-main">
-        <header className="flex items-stretch gap-2">
+        <header className="ew-player-grid" data-count={view.players.length}>
           {view.players.map((p) => {
             const turn = view.turn.seat === p.seat && view.status === 'playing';
+            const presence = snap.presence.find(x => x.seat === p.seat);
+            const offline = p.kind !== 'bot' && p.seat !== me && (!presence?.lastSeen || snap.serverTime - presence.lastSeen > 45_000);
             const fl = anim.floats.filter((f) => f.seat === p.seat);
             return (
               <div key={p.seat} className={`ew-panel ew-player-card relative flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 ${turn ? 'ew-turn-glow' : ''}`} data-turn={turn} aria-current={turn ? 'true' : undefined} aria-label={`${p.name}, ${turn ? 'şu an oynuyor' : 'sırasını bekliyor'}`}>
@@ -153,11 +153,13 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
                 </span>
                 <div className="min-w-0">
                   <p className="flex items-center gap-1 truncate text-[13px] font-extrabold">
-                    {p.name}
+                    {p.kind === 'bot' && <Bot size={12} aria-label="Bilgisayar" className="shrink-0" />}{p.name}
                     {p.seat === me && <span className="text-[10px] font-bold text-[var(--ew-muted)]">(sen)</span>}
                     {p.inJail && <Lock size={12} aria-label="hapiste" />}
-                    {p.seat !== me && offline && !over && <WifiOff size={12} aria-label="bağlantı yok" className="text-[var(--ew-bad)]" />}
+                    {offline && !over && <WifiOff size={12} aria-label="bağlantı yok" className="text-[var(--ew-bad)]" />}
                   </p>
+                  {p.kind === 'bot' && <small className="ew-bot-level">{BOT_LABELS[p.difficulty ?? 'medium']}</small>}
+                  {p.bankrupt && <small className="ew-bot-level">İflas etti</small>}
                   <p className="ew-num ew-display text-lg font-bold leading-none" aria-label={`${p.name} nakit ${money(p.cash)}`}>
                     {money(p.cash)}
                   </p>
@@ -176,7 +178,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
         <div className="flex items-center justify-between gap-2 px-1 text-xs font-bold text-[var(--ew-muted)]">
           <span className="flex items-center gap-1.5">
             {room.conn === 'live' ? <span className="ew-pulse-dot" aria-hidden /> : room.conn === 'offline' ? <WifiOff size={12} aria-hidden /> : <span className="h-2 w-2 rounded-full bg-[var(--ew-gold)]" aria-hidden />}
-            {room.conn === 'live' ? 'Canlı' : room.conn === 'offline' ? 'Bağlantı yok — yeniden deneniyor' : 'Senkron'} · Tur {view.turn.number}{followCamera ? ' · 🎥 Takip' : ''}
+            {room.conn === 'live' ? 'Canlı' : room.conn === 'offline' ? 'Bağlantı yok — yeniden deneniyor' : 'Senkron'} · Tur {view.turn.number}{followCamera ? ' · 🎥 Takip' : view.players[view.turn.seat]?.kind === 'bot' && !anim.busy ? ' · 🤖 Düşünüyor' : ''}
           </span>
           <BoardZoom value={zoom} onChange={changeZoom} open={zoomOpen} onOpenChange={setZoomOpen} />
         </div>

@@ -1,4 +1,4 @@
-// Estate Wars — private, standalone two-player board game (no Deutsch da! chrome, noindex, own look).
+// Estate Wars — private, standalone 2–4 participant human/bot board game (no Deutsch da! chrome, noindex, own look).
 // Routes: /private/estate-wars (menu) · /private/estate-wars/room/:roomId[?davet=…]
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -115,3 +115,4 @@ export default function EstateWarsApp() {
     </MotionContext.Provider>
   );
 }
+

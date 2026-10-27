@@ -1,8 +1,9 @@
 // Estate Wars — Supabase store. All reads/writes go through SECURITY DEFINER functions
 // (supabase/migrations/0006_estate_wars.sql) that require the server-only ESTATE_SERVER_SECRET;
 // the tables themselves are closed to anon/authenticated (RLS on, no policies, grants revoked).
-import type { GameState, LogEntry } from '../engine/types';
-import type { CommitResult, EstateStore, GameRecord, JoinResult } from './store';
+import { normalizeGameState } from '../engine/compat.js';
+import type { GameState, LogEntry } from '../engine/types.js';
+import type { CommitResult, EstateStore, GameRecord, JoinResult } from './store.js';
 
 export interface SupabaseConfig {
   url: string;
@@ -62,7 +63,7 @@ export class SupabaseStore implements EstateStore {
     return {
       id: row.id,
       version: row.version,
-      state: row.state,
+      state: normalizeGameState(row.state),
       inviteHash: row.invite_hash,
       channel: row.channel,
       seats: (row.seats ?? []).map((x) => ({ seat: x.seat, tokenHash: x.token_hash, lastSeen: x.last_seen ? Date.parse(x.last_seen) : null })),
@@ -128,3 +129,4 @@ export function supabaseBroadcaster(cfg: { url: string; key: string }, fetchImpl
     }
   };
 }
+

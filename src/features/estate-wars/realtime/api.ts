@@ -1,5 +1,5 @@
 // Estate Wars — browser side of /api/estate plus the per-device seat sessions (localStorage).
-import type { Action, PublicState, MapTheme } from '../engine';
+import type { Action, PublicState, MapTheme, LobbySlot } from '../engine';
 
 export interface Presence {
   seat: number;
@@ -68,7 +68,7 @@ async function post<T>(body: Record<string, unknown>, tries = 3): Promise<T> {
 }
 
 export const api = {
-  create: (name: string, pawn: string, mapTheme: MapTheme = 'mixed') => post<RoomSnapshot & { token: string; invite: string }>({ action: 'create', name, pawn, mapTheme }, 1),
+  create: (name: string, pawn: string, mapTheme: MapTheme = 'mixed', slots?: LobbySlot[]) => post<RoomSnapshot & { token: string; invite: string }>({ action: 'create', name, pawn, mapTheme, slots }, 1),
   // The seat key is generated here and kept until the join is confirmed, so a lost response can be retried.
   join: (roomId: string, invite: string, name: string, pawn: string, token: string) =>
     post<RoomSnapshot & { token: string }>({ action: 'join', roomId, invite, name, pawn, token }),
@@ -157,3 +157,4 @@ export const sessions = {
 export function inviteUrl(roomId: string, invite: string): string {
   return `${location.origin}/private/estate-wars/room/${roomId}?davet=${encodeURIComponent(invite)}`;
 }
+

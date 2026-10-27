@@ -1,12 +1,14 @@
 // Estate Wars — entry screen, invite/join form and lobby.
 import { useEffect, useState } from 'react';
 import { Check, Copy, Crown, Link2, Play, Share2, Users } from 'lucide-react';
-import { PAWNS } from '../engine';
+import { PAWNS, SEAT_COLORS, type LobbySlot } from '../engine';
 import { ApiError, api, inviteUrl, newSeatToken, sessions, type SeatSession } from '../realtime/api';
 import type { RoomApi } from '../realtime/useRoom';
 import { unlockAudio } from '../audio/sound';
 import { MAP_THEMES, type MapTheme } from '../engine';
 import { PAWN_NAMES, PawnIcon } from './icons';
+import { LobbySeats, slotsFromPlayers } from './LobbySeats';
+import { BOT_LABELS } from '../engine/bot/types';
 
 const NAME_KEY = 'estate-wars:name';
 
@@ -69,6 +71,7 @@ function PawnPicker({ value, onChange, taken = [] }: { value: string; onChange: 
 export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void; theme: MapTheme; setTheme: (v: MapTheme) => void }) {
   const [name, setName] = useState(lastName);
   const [pawn, setPawn] = useState('rocket');
+  const [slots, setSlots] = useState<LobbySlot[]>([{ kind: 'human' }, { kind: 'human' }]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [link, setLink] = useState('');
@@ -80,7 +83,7 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
     setBusy(true);
     setError(null);
     try {
-      const r = await api.create(name.trim(), pawn, theme);
+      const r = await api.create(name.trim(), pawn, theme, [{ kind: 'human' }, ...slots.slice(1)]);
       rememberName(name.trim());
       sessions.save({ roomId: r.roomId, token: r.token, seat: 0, name: name.trim(), invite: r.invite, status: 'lobby' });
       go(`/private/estate-wars/room/${r.roomId}`);
@@ -104,7 +107,7 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
     <div className="ew-safe ew-scroll flex h-full flex-col items-center">
       <div className="flex w-full max-w-[440px] flex-col gap-5 py-6">
         <Logo big />
-        <p className="text-center text-[15px] text-[var(--ew-muted)]">İki kişilik, gerçek zamanlı emlak savaşı. Arsa al, ev diz, kirayı topla.</p>
+        <p className="text-center text-[15px] text-[var(--ew-muted)]">2–4 katılımcılı, insanlarla veya botlarla gerçek zamanlı emlak savaşı. Arsa al, ev diz, kirayı topla.</p>
 
         <section className="ew-panel flex flex-col gap-4 p-4">
           <h1 className="ew-display text-xl font-bold">Yeni oyun oluştur</h1>
@@ -134,9 +137,10 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-xs text-[var(--ew-muted)]">Masayı kurunca rota sabitlenir. İki telefonda da aynı yerler görünür.</p>
+            <p className="mt-2 text-xs text-[var(--ew-muted)]">Masayı kurunca rota sabitlenir. Tüm cihazlarda aynı yerler görünür.</p>
           </div>
-          <PawnPicker value={pawn} onChange={setPawn} />
+          <PawnPicker value={pawn} onChange={setPawn} taken={slots.filter(s => s.kind === 'bot').map(s => s.pawn!).filter(Boolean)} />
+          <LobbySeats slots={[{ kind: 'human', name, pawn, color: SEAT_COLORS[0] }, ...slots.slice(1)]} onChange={setSlots} disabled={busy} />
           <button type="button" className="ew-btn ew-btn-big" disabled={busy || !name.trim()} onClick={() => void create()}>
             <Crown size={22} /> Masayı kur
           </button>
@@ -284,7 +288,9 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
   const me = v.players[snap.seat];
   const [invite, setInvite] = useState(session.invite ?? '');
   const [copied, setCopied] = useState(false);
-  const full = v.players.length >= v.settings.maxPlayers;
+  const full = v.players.length >= v.settings.maxPlayers && v.players.every(p => p.joined !== false);
+  const [draft, setDraft] = useState(() => slotsFromPlayers(v.players, v.settings.maxPlayers));
+  useEffect(() => setDraft(slotsFromPlayers(v.players, v.settings.maxPlayers)), [v.players, v.settings.maxPlayers]);
   const url = invite ? inviteUrl(snap.roomId, invite) : '';
 
   const newInvite = async () => {
@@ -328,13 +334,13 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
           <ul className="flex flex-col gap-2">
             {Array.from({ length: v.settings.maxPlayers }, (_, i) => v.players[i]).map((p, i) => (
               <li key={i} className="flex items-center gap-3 rounded-2xl bg-white/5 px-3 py-2.5">
-                {p ? (
+                {p && p.joined !== false ? (
                   <>
                     <span className="grid h-10 w-10 place-items-center rounded-full text-white" style={{ background: p.color, boxShadow: '0 0 0 2px #fff' }}>
                       <PawnIcon pawn={p.pawn} size={20} />
                     </span>
                     <span className="flex-1 font-extrabold">
-                      {p.name} {p.seat === snap.seat && <span className="text-xs text-[var(--ew-muted)]">(sen)</span>}
+                      {p.name} {p.kind === 'bot' && <small className="block text-xs text-[var(--ew-muted)]">🤖 Bilgisayar · {BOT_LABELS[p.difficulty ?? 'medium']}</small>} {p.seat === snap.seat && <span className="text-xs text-[var(--ew-muted)]">(sen)</span>}
                     </span>
                     <span className={`text-sm font-bold ${p.ready ? 'text-[var(--ew-good)]' : 'text-[var(--ew-muted)]'}`}>{p.ready ? 'Hazır' : 'Hazırlanıyor'}</span>
                   </>
@@ -349,7 +355,7 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
         {!full && snap.seat === 0 && (
           <section className="ew-panel flex flex-col gap-3 p-4">
             <h2 className="ew-display text-lg font-bold">Rakibini davet et</h2>
-            <p className="text-sm text-[var(--ew-muted)]">Bu bağlantı tek kullanımlıktır: rakibin masaya oturunca geçersiz olur.</p>
+            <p className="text-sm text-[var(--ew-muted)]">Bağlantı yalnızca boş insan koltuklarını doldurur. İnsan koltukları dolunca geçersiz olur.</p>
             {url ? (
               <>
                 <p className="break-all rounded-xl bg-black/30 p-3 text-xs">{url}</p>
@@ -365,14 +371,18 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
           </section>
         )}
 
+        {snap.seat === 0 && <section className="ew-panel flex flex-col gap-3 p-4">
+          <LobbySeats slots={draft} onChange={setDraft} locked={v.players.filter(p => p.kind !== 'bot' && p.joined !== false).map(p => p.seat)} disabled={room.busy} />
+          <button type="button" className="ew-btn ew-btn-dark" disabled={room.busy} onClick={() => void room.send({ type: 'CONFIGURE_LOBBY', slots: draft })}>Koltukları uygula</button>
+        </section>}
         <section className="ew-panel flex flex-col gap-2 p-4">
           <button type="button" className={`ew-btn ${me.ready ? 'ew-btn-dark' : 'ew-btn-green'}`} disabled={room.busy} onClick={() => void room.send({ type: 'SET_READY', ready: !me.ready })}>
             <Check size={18} /> {me.ready ? 'Hazır değilim' : 'Hazırım'}
           </button>
-          <button type="button" className="ew-btn ew-btn-big" disabled={!everyoneReady || room.busy} onClick={() => { unlockAudio(); void room.send({ type: 'START' }); }}>
+          <button type="button" className="ew-btn ew-btn-big" disabled={snap.seat !== 0 || !everyoneReady || room.busy} onClick={() => { unlockAudio(); void room.send({ type: 'START' }); }}>
             <Play size={22} /> Oyunu başlat
           </button>
-          {!everyoneReady && <p className="text-center text-sm text-[var(--ew-muted)]">İki oyuncu da “Hazırım” deyince başlatabilirsiniz. İlk sırayı zar belirler.</p>}
+          {!everyoneReady && <p className="text-center text-sm text-[var(--ew-muted)]">İnsan oyuncular “Hazırım” deyince ev sahibi başlatabilir. Botlar otomatik hazırdır. İlk sırayı zar belirler.</p>}
         </section>
         <button type="button" className="text-sm font-bold text-[var(--ew-muted)] underline" onClick={() => go('/private/estate-wars')}>
           Ana menü
@@ -386,3 +396,4 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
     </div>
   );
 }
+

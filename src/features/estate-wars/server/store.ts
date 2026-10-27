@@ -1,5 +1,6 @@
 // Estate Wars — persistence contract. The snapshot + version row is the single source of truth;
 // every write is a compare-and-set on `version` so concurrent commands can never both apply.
+import { normalizeGameState } from '../engine/compat';
 import type { GameState, LogEntry } from '../engine/types';
 
 export interface SeatRecord {
@@ -56,19 +57,19 @@ export class MemoryStore implements EstateStore {
 
   async load(id: string): Promise<GameRecord | null> {
     const g = this.games.get(id);
-    return g ? clone(g) : null;
+    return g ? { ...clone(g), state: normalizeGameState(clone(g.state)) } : null;
   }
 
   async join(id: string, p: Parameters<EstateStore['join']>[1]): Promise<JoinResult> {
     const g = this.games.get(id);
     if (!g) return 'missing';
     if (!g.inviteHash || g.inviteHash !== p.inviteHash) return 'invite';
-    if (g.seats.some((x) => x.seat === p.seat)) return 'taken';
     if (g.version !== p.expectedVersion) return 'conflict';
+    if (g.seats.some((x) => x.seat === p.seat)) return 'taken';
     g.seats.push({ seat: p.seat, tokenHash: p.tokenHash, lastSeen: this.now() });
     g.state = clone(p.state);
     g.version += 1;
-    g.inviteHash = null;
+    g.inviteHash = hasHumanVacancy(g.state) ? g.inviteHash : null;
     this.pushEvents(id, p.events);
     return 'ok';
   }
@@ -89,7 +90,7 @@ export class MemoryStore implements EstateStore {
 
   async rotateInvite(id: string, inviteHash: string): Promise<boolean> {
     const g = this.games.get(id);
-    if (!g || g.state.status !== 'lobby' || g.seats.length >= g.state.settings.maxPlayers) return false;
+    if (!g || g.state.status !== 'lobby' || !hasHumanVacancy(g.state)) return false;
     g.inviteHash = inviteHash;
     return true;
   }
@@ -108,4 +109,10 @@ export class MemoryStore implements EstateStore {
 
 function clone<T>(v: T): T {
   return JSON.parse(JSON.stringify(v)) as T;
+}
+
+
+/** Legacy snapshots append seats; configured lobbies reserve explicit human vacancies. */
+export function hasHumanVacancy(s: GameState): boolean {
+  return s.status === 'lobby' && (s.players.length < s.settings.maxPlayers || s.players.some(p => p.kind !== 'bot' && p.joined === false));
 }
