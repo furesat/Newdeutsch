@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Game } from '../../src/features/estate-wars/ui/Game';
 import { started } from '../../src/features/estate-wars/tests/helpers';
-import { mapTheme, toPublicView, type LogEntry } from '../../src/features/estate-wars/engine';
+import { mapTheme, toPublicView, SEAT_COLORS, type LogEntry } from '../../src/features/estate-wars/engine';
 import type { RoomApi } from '../../src/features/estate-wars/realtime/useRoom';
 import '../../src/features/estate-wars/ui/tailwind.css';
 import '../../src/features/estate-wars/ui/estate.css';
@@ -13,6 +13,13 @@ for (const [index, property] of Object.entries(state.props)) {
   property.owner = 0;
   property.houses = Number(index) % 6;
 }
+const count = Number(new URLSearchParams(location.search).get('players') || 2);
+if (count === 3 || count === 4) {
+  state.settings.maxPlayers = count;
+  for (let seat = 2; seat < count; seat++) state.players.push({ ...structuredClone(state.players[0]), seat, name: `Bot ${seat}`, pawn: ['rocket', 'tulip', 'crown', 'anchor'][seat], color: SEAT_COLORS[seat] });
+  state.players.slice(1).forEach(p => { p.kind = 'bot'; p.difficulty = 'hard'; });
+}
+state.players.forEach(p => { p.position = 23; });
 state.players[0].position = 23;
 state.players[1].position = 23;
 function Fixture() {

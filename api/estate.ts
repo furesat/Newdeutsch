@@ -1,4 +1,4 @@
-// Estate Wars API (private two-player board game, isolated from Deutsch da!).
+// Estate Wars API (private 2–4 participant human/bot board game, isolated from Deutsch da!).
 // POST { action: 'create' | 'join' | 'state' | 'command' | 'invite' | 'react', ... }
 // Game logic runs here only (src/features/estate-wars/engine); the browser never decides dice, money or ownership.
 // Env (server-only): ESTATE_SERVER_SECRET, optional ESTATE_SUPABASE_URL / ESTATE_SUPABASE_PUBLISHABLE_KEY
@@ -77,3 +77,4 @@ export default async function handler(req: any, res: any): Promise<void> {
     res.status(502).json({ error: 'Sunucuya ulaşılamadı, tekrar dene.' });
   }
 }
+

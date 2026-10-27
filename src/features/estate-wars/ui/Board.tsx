@@ -221,16 +221,18 @@ export function Board({ view, size, positions, hops, jumping, highlight, landing
             const lane = .64 * u;
             const dx = side === 'left' ? -lane : side === 'right' ? lane : 0;
             const dy = side === 'top' ? -lane : side === 'bottom' ? lane : 0;
-            const off = seats.length > 1 ? (k === 0 ? -0.18 : 0.18) * u : 0;
+            const off = seats.length > 2 ? (k % 2 - .5) * .32 * u : seats.length > 1 ? (k - .5) * .36 * u : 0;
+            const depth = seats.length > 2 ? (Math.floor(k / 2) - .5) * .3 * u : 0;
             return (
               <div
                 key={seat}
                 className={`ew-pawn ${view.turn.seat === seat && view.status === 'playing' ? 'ew-pawn-active' : ''}`}
+                data-shared={seats.length}
                 data-tile={pos}
                 data-side={side}
                 data-hop={hops[seat] ? (hops[seat] % 2 ? 'a' : 'b') : '0'}
                 data-jump={jumping[seat] ? 'true' : 'false'}
-                style={{ left: c.x * size + dx + (side === 'left' || side === 'right' ? 0 : off), top: c.y * size + dy + (side === 'left' || side === 'right' ? off : 0), ['--pawn' as string]: pl.color }}
+                style={{ left: c.x * size + dx + (side === 'left' || side === 'right' ? depth : off), top: c.y * size + dy + (side === 'left' || side === 'right' ? off : depth), ['--pawn' as string]: pl.color }}
                 aria-label={`${pl.name} piyonu`}
               >
                 <span className="ew-pawn-body"><PawnIcon pawn={pl.pawn} size={u * 0.42} /></span>

@@ -909,3 +909,12 @@
 
 /* Resize coordinates synchronously; travel transitions are for actual pawn moves. */
 .ew-board-wrap[data-resizing='true'] .ew-pawn { transition: none; }
+
+.ew-seat-editor { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ew-seat-row { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 12px; background: #ffffff08; }
+.ew-player-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex-shrink: 0; }
+.ew-player-grid[data-count='3'] .ew-player-card:last-child { grid-column: span 2; }
+.ew-player-grid[data-count='4'] .ew-player-card, .ew-player-grid[data-count='3'] .ew-player-card { padding-top: 5px; padding-bottom: 5px; }
+.ew-bot-level { display: block; font-size: 9px; line-height: 1.15; color: var(--ew-muted); }
+.ew-pawn[data-shared='3'], .ew-pawn[data-shared='4'] { width: calc(var(--ew-u) * .3); height: calc(var(--ew-u) * .3); margin: calc(var(--ew-u) * -.15); }
+.ew-pawn[data-shared='3'] svg, .ew-pawn[data-shared='4'] svg { width: calc(var(--ew-u) * .24); height: calc(var(--ew-u) * .24); }

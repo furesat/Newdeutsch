@@ -19,7 +19,7 @@ import {
   propOf,
   type RentContext,
 } from './rules.js';
-import { RuleError, type Action, type Continuation, type Creditor, type DeckId, type GameState, type LogEntry, type Phase, type PlayerState, type Rng, type Settings, type TradeOffer, type TradeSide } from './types.js';
+import { RuleError, type Action, type Continuation, type Creditor, type DeckId, type GameState, type LogEntry, type Phase, type PlayerState, type Rng, type Settings, type TradeOffer, type TradeSide, type LobbySlot } from './types.js';
 
 export const PAWNS = ['rocket', 'crown', 'anchor', 'tulip', 'guitar', 'teapot'] as const;
 export type Pawn = (typeof PAWNS)[number];
@@ -68,6 +68,7 @@ function newPlayer(seat: number, name: string, pawn: string, settings: Settings)
 }
 
 export function createGame(host: { name: string; pawn: string }, now: number, settings: Settings = DEFAULT_SETTINGS): GameState {
+  if (!Number.isInteger(settings.maxPlayers) || settings.maxPlayers < 2 || settings.maxPlayers > 4) fail('players', '2–4 oyuncu seç.');
   const name = cleanName(host.name);
   if (!name) fail('name', 'Bir isim yaz.');
   if (!PAWNS.includes(host.pawn as Pawn)) fail('pawn', 'Geçersiz piyon.');
@@ -99,16 +100,48 @@ export function createGame(host: { name: string; pawn: string }, now: number, se
 /** Seat a new player in the lobby (server checks the invite). */
 export function addPlayer(state: GameState, p: { name: string; pawn: string }, now: number): { state: GameState; seat: number } {
   if (state.status !== 'lobby') fail('started', 'Oyun zaten başladı.');
-  if (state.players.length >= state.settings.maxPlayers) fail('full', 'Masa dolu.');
+  const empty = state.players.find(p => p.joined === false && p.kind !== 'bot');
+  if (!empty && state.players.length >= state.settings.maxPlayers) fail('full', 'Masa dolu.');
   const name = cleanName(p.name);
   if (!name) fail('name', 'Bir isim yaz.');
   if (!PAWNS.includes(p.pawn as Pawn)) fail('pawn', 'Geçersiz piyon.');
-  if (state.players.some((x) => x.pawn === p.pawn)) fail('pawn', 'Bu piyon alınmış, başka birini seç.');
+  if (state.players.some((x) => x.joined !== false && x.pawn === p.pawn)) fail('pawn', 'Bu piyon alınmış, başka birini seç.');
   const s = clone(state);
-  const seat = s.players.length;
-  s.players.push(newPlayer(seat, name, p.pawn, s.settings));
+  const seat = empty?.seat ?? s.players.length;
+  const joined = { ...newPlayer(seat, name, p.pawn, s.settings), kind: 'human' as const, joined: true };
+  if (empty) { joined.color = empty.color; s.players[seat] = joined; }
+  else s.players.push(joined);
   log({ s, rng: { int: () => 0 }, now }, { kind: 'info', text: `${name} de masada! Başlasın kapışma. 🤝`, seat });
   return { state: s, seat };
+}
+
+/** Lobby edits preserve occupied human seats and their identity. No seat token exists for a bot. */
+export function configureLobby(state: GameState, seat: number, slots: LobbySlot[], now: number): GameState {
+  if (seat !== 0) fail('host', 'Koltukları yalnızca ev sahibi düzenleyebilir.');
+  if (state.status !== 'lobby') fail('started', 'Oyun başladıktan sonra koltuklar değişmez.');
+  if (!Array.isArray(slots) || slots.length < 2 || slots.length > 4 || slots[0]?.kind !== 'human' || slots.some(slot => !slot || !['human', 'bot'].includes(slot.kind))) fail('slots', 'Ev sahibi dahil 2–4 oyuncu seç.');
+  const s = clone(state);
+  for (const p of s.players) if (p.joined !== false && p.kind !== 'bot' && (!slots[p.seat] || slots[p.seat].kind !== 'human')) fail('occupied', 'Katılmış insan oyuncu kaldırılamaz veya bot yapılamaz.');
+  const takenPawns = new Set(s.players.filter(p => p.joined !== false && p.kind !== 'bot').map(p => p.pawn));
+  const colors = new Set(slots.flatMap((slot, i) => slot.kind === 'human' ? [state.players[i]?.kind !== 'bot' ? state.players[i]?.color ?? SEAT_COLORS[i] : SEAT_COLORS[i]] : []));
+  s.settings.maxPlayers = slots.length;
+  s.players = slots.map((slot, i) => {
+    if (!slot || !['human', 'bot'].includes(slot.kind)) fail('slots', 'Geçersiz koltuk.');
+    const old = state.players[i];
+    if (old && old.joined !== false && old.kind !== 'bot') return clone(old);
+    if (slot.kind === 'human') return { ...newPlayer(i, 'Davet bekleniyor', PAWNS[i], s.settings), kind: 'human', joined: false };
+    if (!['very_easy', 'easy', 'medium', 'hard'].includes(String(slot.difficulty))) fail('difficulty', 'Bot zorluğunu seç.');
+    const pawn = slot.pawn || PAWNS.find(p => !takenPawns.has(p))!;
+    if (!PAWNS.includes(pawn as Pawn) || takenPawns.has(pawn)) fail('pawn', 'Her oyuncunun piyonu farklı olmalı.');
+    const color = slot.color || SEAT_COLORS.find(c => !colors.has(c))!;
+    if (!SEAT_COLORS.includes(color) || colors.has(color)) fail('color', 'Her oyuncunun rengi farklı olmalı.');
+    takenPawns.add(pawn); colors.add(color);
+    return { ...newPlayer(i, cleanName(slot.name) || ['Şaşkın Şakir', 'Acemi Ali', 'Hesapçı Hakan', 'Emlak Kurdu'][i - 1] || 'Emlakçı', pawn, s.settings), color, kind: 'bot', difficulty: slot.difficulty, joined: true, ready: true };
+  });
+  // Changing the lobby invalidates readiness for the host, without changing guests' choices.
+  s.players[0].ready = false;
+  log({ s, now, rng: { int: () => 0 } }, { kind: 'info', text: 'Ev sahibi masa koltuklarını düzenledi.', seat: 0 });
+  return s;
 }
 
 function log(c: Ctx, e: Omit<LogEntry, 'seq' | 'at'>): void {
@@ -165,6 +198,7 @@ function charge(c: Ctx, debtor: number, creditor: Creditor, amount: number, reas
 function proceed(c: Ctx, then: Continuation): void {
   if (c.s.status !== 'playing') return;
   if (then.kind === 'afterMove') afterMove(c);
+  else if (then.kind === 'payments') settlePayments(c, then.payments, then.reason);
   else if (then.kind === 'resume') c.s.phase = then.phase;
   else {
     const seat = c.s.turn.seat;
@@ -331,34 +365,17 @@ function drawCard(c: Ctx, seat: number, deck: DeckId): void {
   }
 }
 
-function payEachFrom(c: Ctx, seat: number, others: number[], amount: number, reason: string): void {
-  if (others.length === 0) {
-    afterMove(c);
-    return;
-  }
-  const [first, ...rest] = others;
-  if (rest.length === 0) {
-    charge(c, seat, first, amount, reason, { kind: 'afterMove' });
-    return;
-  }
-  if (c.s.players[seat].cash >= amount) {
-    pay(c, seat, first, amount, `${nameOf(c, seat)} ${nameDative(nameOf(c, first))} ${fmt(amount)} ödedi (${reason}).`);
-    payEachFrom(c, seat, rest, amount, reason);
-  } else charge(c, seat, first, amount, reason, { kind: 'afterMove' });
+function settlePayments(c: Ctx, payments: { from: number; to: number; amount: number }[], reason: string): void {
+  const [payment, ...rest] = payments;
+  if (!payment) { afterMove(c); return; }
+  if (c.s.players[payment.from].bankrupt || c.s.players[payment.to].bankrupt) { settlePayments(c, rest, reason); return; }
+  charge(c, payment.from, payment.to, payment.amount, reason, { kind: 'payments', payments: rest, reason });
 }
-
+function payEachFrom(c: Ctx, seat: number, others: number[], amount: number, reason: string): void {
+  settlePayments(c, others.map(to => ({ from: seat, to, amount })), reason);
+}
 function collectEachTo(c: Ctx, seat: number, others: number[], amount: number, reason: string): void {
-  if (others.length === 0) {
-    afterMove(c);
-    return;
-  }
-  const [first, ...rest] = others;
-  if (rest.length === 0 || c.s.players[first].cash < amount) {
-    charge(c, first, seat, amount, reason, { kind: 'afterMove' });
-    return;
-  }
-  pay(c, first, seat, amount, `${nameOf(c, first)} ${nameDative(nameOf(c, seat))} ${fmt(amount)} ödedi (${reason}).`);
-  collectEachTo(c, seat, rest, amount, reason);
+  settlePayments(c, others.map(from => ({ from, to: seat, amount })), reason);
 }
 
 // ——— bankruptcy ———
@@ -403,7 +420,12 @@ function bankrupt(c: Ctx, seat: number, creditor: Creditor, why: string): void {
     return;
   }
   if (s.turn.seat === seat) endTurn(c);
-  else if (s.phase.kind === 'debt') proceed(c, s.phase.then);
+  else if (s.phase.kind === 'debt' && s.phase.debtor === seat) proceed(c, s.phase.then);
+  else if (s.phase.kind === 'auction') {
+    if (!s.phase.passed.includes(seat)) s.phase.passed.push(seat);
+    if (s.phase.highBidder === seat) { s.phase.highBidder = null; s.phase.high = 0; }
+    settleAuction(c);
+  }
 }
 
 // ——— turns ———
@@ -531,7 +553,7 @@ const BUILD_PHASES = new Set<Phase['kind']>(['awaitRoll', 'postRoll']);
 const TRADE_ACCEPT_PHASES = new Set<Phase['kind']>(['awaitRoll', 'postRoll', 'debt']);
 
 export function applyAction(state: GameState, seat: number, action: Action, rng: Rng, now: number): GameState {
-  if (!Number.isInteger(seat) || !state.players[seat]) fail('seat', 'Geçersiz oyuncu.');
+  if (!Number.isInteger(seat) || !state.players[seat] || state.players[seat].joined === false) fail('seat', 'Geçersiz oyuncu.');
   const c: Ctx = { s: clone(state), rng, now };
   const s = c.s;
   const me = s.players[seat];
@@ -552,6 +574,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
   };
 
   switch (action.type) {
+    case 'CONFIGURE_LOBBY': return configureLobby(state, seat, action.slots, now);
     case 'SET_READY': {
       if (s.status !== 'lobby') fail('status', 'Oyun başladı.');
       me.ready = !!action.ready;
@@ -560,8 +583,9 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
     }
     case 'START': {
       if (s.status !== 'lobby') fail('status', 'Oyun zaten başladı.');
-      if (s.players.length < 2) fail('players', 'Rakip bekleniyor.');
-      if (!s.players.every((p) => p.ready)) fail('ready', 'İki oyuncu da hazır olmalı.');
+      if (seat !== 0) fail('host', 'Oyunu yalnızca ev sahibi başlatabilir.');
+      if (s.players.length < 2 || s.players.length < s.settings.maxPlayers || s.players.some(p => p.joined === false)) fail('players', 'İnsan oyuncuların katılması bekleniyor.');
+      if (!s.players.every((p) => p.ready)) fail('ready', 'Tüm insan oyuncular hazır olmalı.');
       // Highest opening roll starts; ties roll again.
       let starter = 0;
       for (let round = 0; round < 20; round++) {
@@ -924,3 +948,4 @@ export function errorMessage(e: unknown): string {
 }
 
 export { RuleError };
+

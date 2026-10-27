@@ -111,7 +111,9 @@ function SideList({ side, g }: { side: TradeSide; g: GameCtx }) {
 }
 
 export function TradeSheet({ g, onClose }: { g: GameCtx; onClose: () => void }) {
-  const other = g.view.players.find((p) => p.seat !== g.me && !p.bankrupt)?.seat ?? (g.me === 0 ? 1 : 0);
+  const partners = g.view.players.filter(p => p.seat !== g.me && !p.bankrupt);
+  const [selected, setSelected] = useState(partners[0]?.seat ?? g.me);
+  const other = partners.some(p => p.seat === selected) ? selected : partners[0]?.seat ?? g.me;
   const t = g.view.trade;
   const [composing, setComposing] = useState<null | { counterOf?: string }>(t ? null : {});
   const [give, setGive] = useState<TradeSide>(empty);
@@ -129,6 +131,7 @@ export function TradeSheet({ g, onClose }: { g: GameCtx; onClose: () => void }) 
 
   const startCounter = () => {
     if (!t) return;
+    setSelected(t.from);
     setGive({ ...t.get });
     setGet({ ...t.give });
     setComposing({ counterOf: t.id });
@@ -167,7 +170,7 @@ export function TradeSheet({ g, onClose }: { g: GameCtx; onClose: () => void }) 
           ) : (
             <>
               <p className="text-center text-sm text-[var(--ew-muted)]">{g.view.players[t.to].name} yanıt veriyor…</p>
-              <button type="button" className="ew-btn ew-btn-dark" disabled={g.busy} onClick={() => void g.send({ type: 'CANCEL_TRADE', id: t.id })}>
+              <button type="button" className="ew-btn ew-btn-dark" disabled={g.busy || t.from !== g.me} onClick={() => void g.send({ type: 'CANCEL_TRADE', id: t.id })}>
                 Teklifi geri çek
               </button>
             </>
@@ -176,6 +179,10 @@ export function TradeSheet({ g, onClose }: { g: GameCtx; onClose: () => void }) 
       )}
       {composing && (
         <div className="flex flex-col gap-3">
+          <label className="ew-label" htmlFor="ew-trade-partner">Takas ortağı</label>
+          <select id="ew-trade-partner" className="ew-input" value={other} disabled={!!composing.counterOf} onChange={e => { setSelected(Number(e.target.value)); setGet(empty()); }}>
+            {partners.map(p => <option key={p.seat} value={p.seat}>{p.name}{p.kind === 'bot' ? ' · Bilgisayar' : ''}</option>)}
+          </select>
           {composing.counterOf && <p className="text-sm font-bold text-[var(--ew-gold)]">Karşı teklif: önceki teklif bununla değişir.</p>}
           <SidePicker g={g} seat={g.me} side={give} onChange={setGive} title="Ben veriyorum" />
           <SidePicker g={g} seat={other} side={get} onChange={setGet} title="Karşılığında istiyorum" />
@@ -197,3 +204,4 @@ export function TradeSheet({ g, onClose }: { g: GameCtx; onClose: () => void }) 
     </Sheet>
   );
 }
+

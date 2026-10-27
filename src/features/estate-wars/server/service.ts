@@ -1,12 +1,13 @@
 // Estate Wars — server-authoritative game service (transport-agnostic; api/estate.ts wires it to Vercel).
 // Clients send intents; the server loads the snapshot, validates and applies them with the rules engine,
 // stores the result with a version compare-and-set and pings both phones.
-import { addPlayer, applyAction, createGame, errorMessage, rememberCommand } from '../engine/engine.js';
-import { RuleError, type Action, type GameState, type LogEntry, type Rng } from '../engine/types.js';
+import { addPlayer, applyAction, createGame, configureLobby, errorMessage, rememberCommand } from '../engine/engine.js';
+import { RuleError, type Action, type GameState, type LogEntry, type Rng, type LobbySlot } from '../engine/types.js';
 import { toPublicView, type PublicState } from '../engine/view.js';
 import { mapTheme } from '../engine/themes.js';
 import { DEFAULT_SETTINGS } from '../engine/board.js';
-import type { EstateStore, GameRecord } from './store';
+import type { EstateStore, GameRecord } from './store.js';
+import { nextBotDelay, runBotTick } from './botRunner.js';
 
 export type Broadcast = (topic: string, event: string, payload: Record<string, unknown>) => Promise<void>;
 
@@ -28,7 +29,7 @@ export const REACTIONS = ['😂', '😡', '😎', '💸', '❤️', '👀'] as c
 export const PHRASES = ['Kiramı öde bakalım! 😂', 'Şu arsaya göz koydum! 👀', 'Bir takas yapalım mı? 🤝', 'Heyecan dorukta! 😎', 'Bugün şanslı günün! 🍀', 'Sıra sende, zarları kap! 🎲'] as const;
 
 const ACTION_TYPES = new Set<Action['type']>([
-  'SET_READY', 'START', 'ROLL', 'PAY_JAIL', 'USE_JAIL_CARD', 'BUY', 'DECLINE', 'BID', 'PASS_AUCTION', 'BUILD', 'SELL_BUILDING',
+  'CONFIGURE_LOBBY', 'SET_READY', 'START', 'ROLL', 'PAY_JAIL', 'USE_JAIL_CARD', 'BUY', 'DECLINE', 'BID', 'PASS_AUCTION', 'BUILD', 'SELL_BUILDING',
   'SELL_ALL_BUILDINGS', 'MORTGAGE', 'UNMORTGAGE', 'MORTGAGE_CHOICE', 'PAY_DEBT', 'BANKRUPT', 'RESIGN', 'END_TURN',
   'PROPOSE_TRADE', 'ACCEPT_TRADE', 'REJECT_TRADE', 'CANCEL_TRADE',
 ]);
@@ -107,7 +108,7 @@ export function createEstateService(deps: ServiceDeps) {
     if (!rec) return err(404, 'Oda bulunamadı.');
     const hash = await sha256(token);
     const seat = rec.seats.find((x) => x.tokenHash === hash)?.seat;
-    if (seat === undefined) return err(403, 'Bu odaya erişimin yok.');
+    if (seat === undefined || rec.state.players[seat]?.kind === 'bot' || rec.state.players[seat]?.joined === false) return err(403, 'Bu odaya erişimin yok.');
     return { rec, seat };
   }
 
@@ -116,7 +117,10 @@ export function createEstateService(deps: ServiceDeps) {
   async function create(body: Record<string, unknown>): Promise<Reply> {
     let state: GameState;
     try {
-      state = createGame({ name: String(body.name ?? ''), pawn: String(body.pawn ?? '') }, now(), { ...DEFAULT_SETTINGS, mapTheme: mapTheme(body.mapTheme) });
+      const count = Array.isArray(body.slots) ? body.slots.length : body.maxPlayers === undefined ? 2 : Number(body.maxPlayers);
+      if (!Number.isInteger(count) || count < 2 || count > 4 || (body.slots !== undefined && !Array.isArray(body.slots))) throw new RuleError('players', '2–4 oyuncu seç.');
+      state = createGame({ name: String(body.name ?? ''), pawn: String(body.pawn ?? '') }, now(), { ...DEFAULT_SETTINGS, maxPlayers: count, mapTheme: mapTheme(body.mapTheme) });
+      if (body.slots || count > 2) state = configureLobby(state, 0, (body.slots ?? Array.from({ length: count }, () => ({ kind: 'human' }))) as LobbySlot[], now());
     } catch (e) {
       return err(400, errorMessage(e));
     }
@@ -176,12 +180,13 @@ export function createEstateService(deps: ServiceDeps) {
     const rec = await deps.store.load(roomId);
     if (!rec) return err(404, 'Oda bulunamadı.');
     if (rec.inviteHash !== (await sha256(invite))) return err(403, 'Bu davet kullanılmış ya da geçersiz. Ev sahibinden yeni bağlantı iste.');
-    return { status: 200, body: { host: rec.state.players[0]?.name ?? '', taken: rec.state.players.map((p) => p.pawn) } };
+    return { status: 200, body: { host: rec.state.players[0]?.name ?? '', taken: rec.state.players.filter(p => p.joined !== false).map((p) => p.pawn) } };
   }
 
   async function state(body: Record<string, unknown>): Promise<Reply> {
     const a = await authed(body);
     if ('status' in a) return a;
+    a.rec = await runBotTick(a.rec, deps.store, deps.rng, now(), ping);
     await deps.store.touch(a.rec.id, a.seat).catch(() => undefined);
     const me = a.rec.seats.find((x) => x.seat === a.seat);
     if (me) me.lastSeen = now();
@@ -196,7 +201,8 @@ export function createEstateService(deps: ServiceDeps) {
     const commandId = String(body.commandId ?? '');
     const baseVersion = Number(body.baseVersion);
     const action = body.move as Action | undefined;
-    if (!COMMAND_RE.test(commandId) || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type) || !Number.isInteger(baseVersion))
+    // `bot_<version>_<seat>` ids belong to the server's bot runner; a client could otherwise pre-claim one and stall every bot tick.
+    if (!COMMAND_RE.test(commandId) || commandId.startsWith('bot_') || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type) || !Number.isInteger(baseVersion))
       return err(400, 'Geçersiz komut.');
     // A client can never be ahead of the server; a stale one is fine: the command is re-validated
     // against the newest snapshot (trade accepts carry id + revision, bids must beat the current high).
@@ -209,6 +215,9 @@ export function createEstateService(deps: ServiceDeps) {
       } catch (e) {
         if (e instanceof RuleError) return err(422, e.message, view(rec, seat));
         throw e;
+      }
+      if (next.players.some(p => p.kind === 'bot')) {
+        next.botProgress = { ...(next.botProgress ?? { step: 0, tradeTurns: {}, offers: [] }), nextAt: now() + nextBotDelay(rec.state, next, action) };
       }
       rememberCommand(next, commandId);
       const res = await deps.store.commit(rec.id, {
@@ -281,3 +290,4 @@ export function createEstateService(deps: ServiceDeps) {
 function newEvents(before: GameState, after: GameState): LogEntry[] {
   return after.log.filter((e) => e.seq > before.seq);
 }
+

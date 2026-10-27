@@ -45,7 +45,15 @@ export interface PlayerStats {
   built: number;
 }
 
+export type BotDifficulty = 'very_easy' | 'easy' | 'medium' | 'hard';
+export interface LobbySlot { kind: 'human' | 'bot'; name?: string; pawn?: string; difficulty?: BotDifficulty; color?: string }
+export interface BotProgress { nextAt: number; step: number; tradeTurns: Record<string, number>; offers: string[] }
+
 export interface PlayerState {
+  /** Missing on old saves means a joined human. */
+  kind?: 'human' | 'bot';
+  joined?: boolean;
+  difficulty?: BotDifficulty;
   seat: number;
   name: string;
   pawn: string;
@@ -74,6 +82,7 @@ export type Creditor = number | 'bank';
 /** What happens once a pending payment has been settled. */
 export type Continuation =
   | { kind: 'afterMove' }
+  | { kind: 'payments'; payments: { from: number; to: number; amount: number }[]; reason: string }
   | { kind: 'jailMove'; dice: [number, number] }
   | { kind: 'resume'; phase: Phase };
 
@@ -163,6 +172,8 @@ export interface Settings {
 
 export interface GameState {
   v: 1;
+  /** Server-only scheduling and bounded strategy memory; excluded from public views. */
+  botProgress?: BotProgress;
   settings: Settings;
   status: 'lobby' | 'playing' | 'over';
   players: PlayerState[];
@@ -186,6 +197,7 @@ export interface GameState {
 }
 
 export type Action =
+  | { type: 'CONFIGURE_LOBBY'; slots: LobbySlot[] }
   | { type: 'SET_READY'; ready: boolean }
   | { type: 'START' }
   | { type: 'ROLL' }
@@ -223,3 +235,4 @@ export class RuleError extends Error {
     super(message);
   }
 }
+

@@ -109,7 +109,7 @@ try {
   await C.ctx.close();
 
   // 3. both ready, start (Furkan opens with 11 vs 3)
-  await a.getByText('Gülben').waitFor({ timeout: 8000 });
+  await a.getByText('Gülben', { exact: true }).waitFor({ timeout: 8000 });
   await click(a, 'Hazırım');
   await click(b, 'Hazırım');
   await dice(6, 5, 1, 2);

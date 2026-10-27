@@ -51,7 +51,7 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
       setSnap(next);
     }
     for (const r of next.reactions ?? []) addReaction(r);
-    if (session) sessions.patch(session.roomId, { status: next.view.status, opponent: next.view.players.find((p) => p.seat !== next.seat)?.name, savedAt: Date.now() });
+    if (session) sessions.patch(session.roomId, { status: next.view.status, opponent: next.view.players.filter(p => p.seat !== next.seat && p.joined !== false).map(p => p.name).join(', '), savedAt: Date.now() });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session]);
 
@@ -80,18 +80,22 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
     return p;
   }, [session, adopt, onLost]);
 
+  const botPlaying = snap?.view.status === 'playing' && snap.view.players.some(p => p.kind === 'bot');
+
+  // Restart the heartbeat on START: a lobby Realtime timer may still have 15 seconds left.
   // First load + polling + wake-ups.
   useEffect(() => {
     if (!session) return;
     void refresh();
     let timer: ReturnType<typeof setTimeout>;
+    let stopped = false;
     const loop = () => {
       timer = setTimeout(
         async () => {
           if (document.visibilityState === 'visible') await refresh();
-          loop();
+          if (!stopped) loop();
         },
-        live.current ? POLL_LIVE_MS : POLL_FALLBACK_MS,
+        botPlaying ? 650 : live.current ? POLL_LIVE_MS : POLL_FALLBACK_MS,
       );
     };
     loop();
@@ -102,12 +106,13 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
     window.addEventListener('online', wake);
     window.addEventListener('focus', wake);
     return () => {
+      stopped = true;
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', wake);
       window.removeEventListener('online', wake);
       window.removeEventListener('focus', wake);
     };
-  }, [session, refresh]);
+  }, [session, refresh, botPlaying]);
 
   // Realtime subscription (one per room; cleaned up on leave so reconnects never stack channels).
   const rtKey = snap?.realtime ? `${snap.realtime.url}|${snap.realtime.topic}` : '';
@@ -187,3 +192,4 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
 
   return { snap, conn, error, busy, fresh, reactions, send, react, refresh, clearError: () => setError(null) };
 }
+
