@@ -31,7 +31,7 @@ Trade proposals are limited to one per bot turn, remembered by bounded signature
 
 `server/botRunner.ts` performs at most one due action in an authenticated state request. The client can request state but cannot select a bot action or impersonate a bot seat. The persisted snapshot stores nextAt, step and bounded trade memory; these fields are omitted from public views. Each bot intent has `bot_<version>_<seat>` identity and passes the same compare-and-set commit as human actions. A CAS loser reloads without applying another action in that request. Successful commits use the existing Realtime version broadcast.
 
-Visible clients poll bot games every 650 ms; no permanent server worker or resident interval is required. Due times allow dice, walking/landing, auction and trade decisions to be seen. With all humans disconnected/hidden, play pauses and resumes on the next authenticated visible client request. Refresh/server restart preserves persisted progress. Decision work is bounded by four seats, forty tiles and one/two-roll forecasting; no simulation loop is used in production.
+Visible clients poll bot games every 650 ms; START immediately resets any longer lobby timer, with a fake-timer regression test; no permanent server worker or resident interval is required. Due times allow dice, walking/landing, auction and trade decisions to be seen. With all humans disconnected/hidden, play pauses and resumes on the next authenticated visible client request. Refresh/server restart preserves persisted progress. Decision work is bounded by four seats, forty tiles and one/two-roll forecasting; no simulation loop is used in production.
 
 ## Supabase migration and compatibility
 
@@ -42,7 +42,7 @@ Visible clients poll bot games every 650 ms; no permanent server worker or resid
 ## Verification
 
 - npm run lint: passed.
-- Full npm test with TZ=Europe/Vienna: 178 files / 1358 tests passed, including 16 multiplayer tests. No tests removed or disabled. Native ESM import guard caught and fixed explicit .js extensions throughout the new server module graph.
+- Full npm test with TZ=Europe/Vienna: 178 files / 1359 tests passed, including 16 multiplayer tests. No tests removed or disabled. Native ESM import guard caught and fixed explicit .js extensions throughout the new server module graph.
 - npm run validate:vocabulary: 9 tests passed.
 - npm run build: passed.
 - Local PostgreSQL/PGlite: 8 checks using real migration functions and SupabaseStore, including concurrent joins, token isolation, command deduplication, RLS/anon denial and secret rejection. PGlite is an external test runtime, not an app dependency.

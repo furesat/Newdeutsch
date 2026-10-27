@@ -18,7 +18,7 @@ chg:
   a: docs
   n: "architecture, reproducible benchmark, screenshots, limitations and exact live DB handoff"
 vfy:
-- c: "npm run lint; TZ=Europe/Vienna npm test (178 files / 1358 tests); npm run validate:vocabulary; npm run build"
+- c: "npm run lint; TZ=Europe/Vienna npm test (178 files / 1359 tests); npm run validate:vocabulary; npm run build"
   r: pass
 - c: "local real-SQL PGlite 8 checks; Chromium multiplayer 9 checks; existing two-human 19 checks"
   r: pass

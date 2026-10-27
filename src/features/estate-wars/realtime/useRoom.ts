@@ -80,6 +80,9 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
     return p;
   }, [session, adopt, onLost]);
 
+  const botPlaying = snap?.view.status === 'playing' && snap.view.players.some(p => p.kind === 'bot');
+
+  // Restart the heartbeat on START: a lobby Realtime timer may still have 15 seconds left.
   // First load + polling + wake-ups.
   useEffect(() => {
     if (!session) return;
@@ -92,7 +95,7 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
           if (document.visibilityState === 'visible') await refresh();
           if (!stopped) loop();
         },
-        snapRef.current?.view.status === 'playing' && snapRef.current.view.players.some(p => p.kind === 'bot') ? 650 : live.current ? POLL_LIVE_MS : POLL_FALLBACK_MS,
+        botPlaying ? 650 : live.current ? POLL_LIVE_MS : POLL_FALLBACK_MS,
       );
     };
     loop();
@@ -109,7 +112,7 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
       window.removeEventListener('online', wake);
       window.removeEventListener('focus', wake);
     };
-  }, [session, refresh]);
+  }, [session, refresh, botPlaying]);
 
   // Realtime subscription (one per room; cleaned up on leave so reconnects never stack channels).
   const rtKey = snap?.realtime ? `${snap.realtime.url}|${snap.realtime.topic}` : '';
