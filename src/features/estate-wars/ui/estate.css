@@ -708,6 +708,57 @@
   }
 }
 
+.ew-banner {
+  /* Ribbon headline (Lilita One) for doubles, rent, auction, start, jail, bankruptcy and the win. */
+  position: absolute;
+  left: 0;
+  top: max(64px, calc(env(safe-area-inset-top) + 52px));
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: min(86vw, 520px);
+  padding: 10px 46px 12px max(22px, env(safe-area-inset-left));
+  color: #fff;
+  background: #d7263d;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 50%, 100% 100%, 0 100%);
+  filter: drop-shadow(0 6px 0 #8e1525) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  animation: ew-banner 1.9s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+.ew-banner-gold {
+  color: #3a2a00;
+  background: linear-gradient(180deg, #ffe08a, var(--ew-gold) 60%, var(--ew-gold-2));
+  filter: drop-shadow(0 6px 0 #8a5a09) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45));
+}
+.ew-banner-title {
+  font-family: 'Lilita One', 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(30px, 8vw, 46px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+}
+.ew-banner-sub {
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@keyframes ew-banner {
+  0% { transform: translateX(-105%) rotate(-3deg); }
+  16% { transform: translateX(0) rotate(-3deg) scale(1.04); }
+  24% { transform: translateX(0) rotate(-3deg) scale(1); }
+  84% { transform: translateX(0) rotate(-3deg); opacity: 1; }
+  100% { transform: translateX(-105%) rotate(-3deg); opacity: 0; }
+}
+/* Reduced motion: shown still for its short lifetime instead of jumping to the hidden end frame. */
+.ew[data-motion='reduce'] .ew-banner { animation: none !important; transform: rotate(-3deg); }
+@media (prefers-reduced-motion: reduce) {
+  .ew .ew-banner { animation: none !important; transform: rotate(-3deg); }
+}
+
 .ew[data-motion='reduce'] *,
 .ew[data-motion='reduce'] *::before,
 .ew[data-motion='reduce'] *::after {

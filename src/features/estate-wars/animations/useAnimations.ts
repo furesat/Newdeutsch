@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { BOARD_SIZE, card, type Card, type LogEntry, type PublicState } from '../engine';
 import { play } from '../audio/sound';
 import { themeText } from '../engine/themes';
+import { bannerFor, type Banner } from './banners';
 
 export interface Float {
   id: number;
@@ -29,6 +30,8 @@ export interface AnimState {
   cameraActive: boolean;
   landing: number | null;
   landingBeat: number;
+  /** Ribbon headline for a key moment (doubles, rent, auction, start, jail, bankruptcy, win). */
+  banner: Banner | null;
 }
 
 const STEP_MS = 250; // A little slower, so the landing remains a surprise.
@@ -51,6 +54,7 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
     cameraActive: false,
     landing: null,
     landingBeat: 0,
+    banner: null,
   }));
   const queue = useRef<LogEntry[]>([]);
   const running = useRef(false);
@@ -58,6 +62,7 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
   viewRef.current = view;
   const cardDone = useRef<(() => void) | null>(null);
   const floatId = useRef(0);
+  const bannerId = useRef(0);
   const reducedRef = useRef(reduced);
   reducedRef.current = reduced;
 
@@ -83,6 +88,13 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
 
   const step = useCallback(async (e: LogEntry) => {
     const line = themeText(e.text, viewRef.current?.settings.mapTheme);
+    const b = bannerFor({ ...e, text: line }, viewRef.current);
+    if (b) {
+      // Non-blocking: the headline rides over the timeline and clears itself.
+      const id = ++bannerId.current;
+      patch({ banner: { ...b, id } });
+      setTimeout(() => patch((s) => (s.banner?.id === id ? { banner: null } : {})), reducedRef.current ? 1400 : 1900);
+    }
     switch (e.kind) {
       case 'dice':
         play('dice');

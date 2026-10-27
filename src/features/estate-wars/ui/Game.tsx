@@ -3,6 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume2, VolumeX, Lock, WifiOff, Trophy, Bot } from 'lucide-react';
 import { fromPublicView, netWorth, themeText, type LogEntry, type MapTheme } from '../engine';
 import { useAnimations } from '../animations/useAnimations';
+import { RibbonBanner } from './Banner';
 import { play, setSoundOn, soundOn, setSoundVolume, soundVolume, unlockAudio } from '../audio/sound';
 import type { RoomApi } from '../realtime/useRoom';
 import { ActionPanel } from './ActionPanel';
@@ -330,6 +331,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
       {typeof sheet === 'object' && sheet !== null && <PropertySheet g={g} index={sheet.tile} onClose={close} />}
 
       {/* overlays */}
+      {anim.banner && <RibbonBanner key={anim.banner.id} banner={anim.banner} />}
       {anim.card && (
         <div className="ew-card-reveal" onClick={dismissCard} role="dialog" aria-label="Çekilen kart">
           <div className="ew-card text-center">

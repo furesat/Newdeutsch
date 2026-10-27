@@ -1,41 +1,26 @@
 st: stable
-phase: done
-last: "Estate Wars 2–4 human/bot participants; review fixes: reserved bot_ command ids, lobby draft kept on guest updates, jail exit forecast; live DB migration applied"
+phase: split
+last: "Estate Wars design phase 1/4: ribbon banners (Lilita One) for key table moments, from log entries only"
 chg:
-- f: src/features/estate-wars/engine/{engine,types,view,compat}.ts + bot/*
-  a: edit
-  n: "selected seats, legacy defaults, payment continuations, public-information buy/auction/trade/build/debt/jail policy"
-- f: src/features/estate-wars/server/{service,store,supabaseStore,botRunner}.ts
-  a: edit
-  n: "host-only setup, shared human invites, token isolation, one due CAS intent per authenticated heartbeat"
-- f: src/features/estate-wars/ui/{LobbySeats,Screens,Game,Board,Trade}.tsx + estate.css + realtime/*
-  a: edit
-  n: "independent bot profiles, compact four-player grid, third-opponent trades, four pawn positions and visible-client bot polling"
-- f: supabase/migrations/20261026235744_estate_multiplayer_bots.sql
+- f: src/features/estate-wars/animations/banners.ts, src/features/estate-wars/tests/banners.test.ts
   a: add
-  n: "replace two RPCs with compatible signatures/grants/secret guard; live application explicitly delegated to Claude"
-- f: src/features/estate-wars/{server/service.ts,ui/Screens.tsx,engine/bot/planner.ts} + tests
-  a: fix
-  n: "Greptile P1/P2: clients cannot send bot_* command ids (stalled bot ticks); guest join/ready keeps host's unapplied seat edits; jail exit forecast uses a released copy"
-- f: docs/estate-wars/MULTIPLAYER_BOTS.md + multiplayer/* + SUPABASE_CLAUDE_TASK.md
-  a: docs
-  n: "architecture, reproducible benchmark, screenshots, limitations and exact live DB handoff"
+  n: "bannerFor(entry): movement doubles (not utility rent rolls), player-to-player rent (≥ ₺500 = KİRA DARBESİ!), auction start, game start, jail trip (path jump), bankruptcy, win"
+- f: src/features/estate-wars/animations/useAnimations.ts, src/features/estate-wars/ui/{Banner.tsx,Game.tsx,estate.css}, src/features/estate-wars/EstateWarsApp.tsx
+  a: add
+  n: "non-blocking AnimState.banner (auto-clears 1.9 s / 1.4 s reduced), aria-hidden (ticker stays aria-live), red/gold ribbon CSS, static under reduced motion; Lilita One added to the game font link"
 vfy:
-- c: "npm run lint; TZ=Europe/Vienna npm test (178 files / 1362 tests); npm run validate:vocabulary; npm run build"
+- c: "npm run lint; TZ=Europe/Vienna npm test (179 files / 1365 tests); npm run validate:vocabulary; npm run build"
   r: pass
-- c: "local real-SQL PGlite 8 checks; Chromium multiplayer 9 checks; existing two-human 19 checks"
+- c: "node scripts/estate-e2e.mjs against scripts/estate-local-server.mjs (19 checks)"
   r: pass
-- c: "four-player responsive: 36 layouts, 9 widths, 4 maps; all 40 tiles, zoom/camera/reduced motion"
+- c: "Chromium 390×844 banner render, normal + reduced motion (Lilita loaded, no overflow, no page errors)"
   r: pass
-- c: "300 seeded tournaments: 299 finished, 1 capped at 12000 actions, 0 invalid/stuck; hard 51.5% wins"
-  r: pass
-- c: "live Supabase / physical iOS Safari / low-power hardware"
-  r: skip
-- c: "live Supabase lgdwdovhjdjloswrydvv: migration applied (history version 20261027003209), rollback-only join/invite/bot-seat/secret tests, advisors no new issue"
-  r: pass
-route: "/private/estate-wars unchanged and noindex"
-db: "Claude must verify ESTATE_SUPABASE_URL (fallback VITE_SUPABASE_URL) project before applying the migration; Codex lacked target DB access and did not change live DB"
-pr: "feat/estate-wars-multiplayer-bot-ai; Furkan explicitly authorized merge after checks"
-risk: "One legal long game capped; public forecasts are bounded heuristics; all-hidden humans pause serverless bot ticks until next visible authenticated poll"
-next: ["Inspect PR CI/review and merge on passing checks", "Claude applies migration to verified Estate project", "Verify live Realtime and real iOS Safari"]
-avoid: ["No bot tokens or client bot commands", "Do not alter unrelated Supabase projects", "Do not remove existing tests or premium features"]
+next:
+- "phase 2: player rail as ribbon name tags with pawn chip + money plate (design board 5 'Tahta'), active seat glow; keep 2×2 four-player grid and existing data"
+- "phase 3: deed/buy card + rent table (boards 2/6), auction panel with countdown look (board 8, timing only if the engine has it), trade VS layout (board 7), card reveal with deck colour + stamp (board 12)"
+- "phase 4: home/lobby (boards 1/9: big HIZLI start button, pawn pedestal picker, seat readiness) and game-over screen (board 4) using only real end-state stats (cash, properties, houses, rent paid/received)"
+avoid:
+- "no XP, levels, daily streaks, chests, tournaments, skyline score or bank transfers from the design mockups — Estate Wars has no such data and shares nothing with the learning app"
+- "no Monopoly name, logo or mascot"
+- "game UI stays Turkish-only (own copy, not src/i18n)"
+pr: "design source: claude.ai/artifact/9jjBfwqh87sds8YyrK1Ron (12 boards)"
