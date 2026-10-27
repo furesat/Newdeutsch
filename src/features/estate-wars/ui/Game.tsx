@@ -148,21 +148,21 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
             const offline = p.kind !== 'bot' && p.seat !== me && (!presence?.lastSeen || snap.serverTime - presence.lastSeen > 45_000);
             const fl = anim.floats.filter((f) => f.seat === p.seat);
             return (
-              <div key={p.seat} className={`ew-panel ew-player-card relative flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 ${turn ? 'ew-turn-glow' : ''}`} data-turn={turn} aria-current={turn ? 'true' : undefined} aria-label={`${p.name}, ${turn ? 'şu an oynuyor' : 'sırasını bekliyor'}`}>
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white" style={{ background: p.color, boxShadow: '0 0 0 2px #fff' }}>
-                  <PawnIcon pawn={p.pawn} size={18} />
+              <div key={p.seat} className="ew-player-card ew-rail relative flex min-w-0 flex-1 items-center" style={{ '--ew-seat': p.color } as React.CSSProperties} data-turn={turn} data-bankrupt={p.bankrupt || undefined} aria-current={turn ? 'true' : undefined} aria-label={`${p.name}, ${turn ? 'şu an oynuyor' : 'sırasını bekliyor'}`}>
+                <span className="ew-rail-chip" aria-hidden="true">
+                  <PawnIcon pawn={p.pawn} size={20} />
                 </span>
-                <div className="min-w-0">
-                  <p className="flex items-center gap-1 truncate text-[13px] font-extrabold">
-                    {p.kind === 'bot' && <Bot size={12} aria-label="Bilgisayar" className="shrink-0" />}{p.name}
-                    {p.seat === me && <span className="text-[10px] font-bold text-[var(--ew-muted)]">(sen)</span>}
-                    {p.inJail && <Lock size={12} aria-label="hapiste" />}
-                    {offline && !over && <WifiOff size={12} aria-label="bağlantı yok" className="text-[var(--ew-bad)]" />}
+                <div className="ew-rail-body min-w-0 flex-1">
+                  <p className="ew-rail-tag flex items-center gap-1 truncate">
+                    {p.kind === 'bot' && <Bot size={12} aria-label="Bilgisayar" className="shrink-0" />}<span className="truncate">{p.name}</span>
+                    {p.seat === me && <span className="shrink-0 text-[10px] font-extrabold opacity-75">(sen)</span>}
+                    {p.inJail && <Lock size={12} aria-label="hapiste" className="shrink-0" />}
+                    {offline && !over && <WifiOff size={12} aria-label="bağlantı yok" className="shrink-0" />}
                   </p>
-                  {p.kind === 'bot' && <small className="ew-bot-level">{BOT_LABELS[p.difficulty ?? 'medium']}</small>}
-                  {p.bankrupt && <small className="ew-bot-level">İflas etti</small>}
-                  <p className="ew-num ew-display text-lg font-bold leading-none" aria-label={`${p.name} nakit ${money(p.cash)}`}>
+                  <p className="ew-rail-cash ew-num" aria-label={`${p.name} nakit ${money(p.cash)}`}>
                     {money(p.cash)}
+                    {p.kind === 'bot' && <small className="ew-bot-level">{BOT_LABELS[p.difficulty ?? 'medium']}</small>}
+                    {p.bankrupt && <small className="ew-bot-level">İflas etti</small>}
                   </p>
                 </div>
                 {turn && <span className="ew-turn-indicator" aria-hidden="true">🎲 SIRA</span>}

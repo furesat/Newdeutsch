@@ -1,6 +1,6 @@
 st: stable
 phase: split
-last: "Estate Wars design phase 1/4: ribbon banners (Lilita One) for key table moments, from log entries only"
+last: "Estate Wars design phase 2/4: player rail (pawn chip + seat-colour name ribbon + cash plate); phase 1 ribbon banners"
 chg:
 - f: src/features/estate-wars/animations/banners.ts, src/features/estate-wars/tests/banners.test.ts
   a: add
@@ -8,6 +8,9 @@ chg:
 - f: src/features/estate-wars/animations/useAnimations.ts, src/features/estate-wars/ui/{Banner.tsx,Game.tsx,estate.css}, src/features/estate-wars/EstateWarsApp.tsx
   a: add
   n: "non-blocking AnimState.banner (auto-clears 1.9 s / 1.4 s reduced), aria-hidden (ticker stays aria-live), red/gold ribbon CSS, static under reduced motion; Lilita One added to the game font link"
+- f: src/features/estate-wars/ui/{Game.tsx,estate.css}
+  a: edit
+  n: "player card → rail: metallic chip ringed in seat colour, Lilita name ribbon (dark ink on all 4 seat colours), white cash plate with bot level; turn = glowing chip (no scale: it overflowed the 2×2 grid); bankrupt greyed; classes ew-player-card/ew-player-grid kept for tests/scripts"
 vfy:
 - c: "npm run lint; TZ=Europe/Vienna npm test (179 files / 1365 tests); npm run validate:vocabulary; npm run build"
   r: pass
@@ -15,8 +18,9 @@ vfy:
   r: pass
 - c: "Chromium 390×844 banner render, normal + reduced motion (Lilita loaded, no overflow, no page errors)"
   r: pass
+- c: "node scripts/estate-multiplayer-e2e.mjs (9 checks incl. 2×2 cards without overflow); node scripts/estate-responsive.mjs (36 layouts)"
+  r: pass
 next:
-- "phase 2: player rail as ribbon name tags with pawn chip + money plate (design board 5 'Tahta'), active seat glow; keep 2×2 four-player grid and existing data"
 - "phase 3: deed/buy card + rent table (boards 2/6), auction panel with countdown look (board 8, timing only if the engine has it), trade VS layout (board 7), card reveal with deck colour + stamp (board 12)"
 - "phase 4: home/lobby (boards 1/9: big HIZLI start button, pawn pedestal picker, seat readiness) and game-over screen (board 4) using only real end-state stats (cash, properties, houses, rent paid/received)"
 avoid:
