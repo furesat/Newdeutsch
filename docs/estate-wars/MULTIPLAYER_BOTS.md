@@ -63,7 +63,7 @@ Commands and logs are reproducible with scripts/estate-bot-tournament.mjs, estat
 | Orta | 101 | 33.7% | 5537 | 7778 | 1340 |
 | Akıllı | 138 | 46.0% | 7878 | 7467 | 1202 |
 
-All 300 games finished; none reached the action budget. Zero invalid actions and zero no-action deadlocks. Mean length 636 actions; 129 seconds total simulation time on this host. Maximum observed decision 102.7 ms, including host scheduling/GC. These wall-clock values are not phone benchmarks. Hard's approximate 95% binomial interval is 40.4–51.6%, comfortably above equal-share 25%; the seeded benchmark is evidence of a stronger policy, not a guarantee for an individual game. Mean sampled cash is reported in JSON and is not itself a quality score (the weakest policy hoards cash while losing).
+All 300 games finished; none reached the action budget. Zero invalid actions and zero no-action deadlocks. Mean length 636 actions; 129 seconds total simulation time on this host. Maximum observed decision 102.7 ms, including host scheduling/GC. These wall-clock values are not phone benchmarks. Hard's approximate 95% binomial interval is 40.4–51.6%, comfortably above equal-share 25%; the seeded benchmark is evidence of a stronger policy, not a guarantee for an individual game. Mean sampled cash is reported in JSON and is not itself a quality score.
 
 Buy threshold (2026-10-28): medium/hard bots buy when the estimated value is at least 70 % of the price (was 90 %). With one opponent the old threshold declined ~80 % of offers, so nearly every street went to auction and the same bot often won it for a few lira. Offer acceptance in 2-player games went from 18–20 % to 54–57 %; auctions roughly halved. Hard still wins most (previous run: 154 wins, 51.5 %).
 
