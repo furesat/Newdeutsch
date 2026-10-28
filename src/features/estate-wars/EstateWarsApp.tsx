@@ -2,7 +2,7 @@
 // Routes: /private/estate-wars (menu) · /private/estate-wars/room/:roomId[?davet=…]
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { api, seatTokenFromHash, sessions, type SeatSession } from './realtime/api';
+import { ApiError, api, seatTokenFromHash, sessions, type SeatSession } from './realtime/api';
 import { useRoom } from './realtime/useRoom';
 import { Game } from './ui/Game';
 import { HomeScreen, JoinScreen, LobbyScreen, Logo } from './ui/Screens';
@@ -26,11 +26,14 @@ function useFonts() {
 
 function Room({ roomId, invite, seatToken, go, onTheme }: { roomId: string; invite: string | null; seatToken: string | null; go: (p: string) => void; onTheme: (theme: MapTheme) => void }) {
   const [session, setSession] = useState<SeatSession | null>(() => sessions.get(roomId) ?? null);
-  const [claim, setClaim] = useState<'checking' | 'failed' | null>(() => (seatToken ? 'checking' : null));
+  // The token from a seat link stays in memory only (the hash is dropped at once), so a failed claim can be retried.
+  const [claim, setClaim] = useState<'checking' | 'invalid' | 'offline' | null>(() => (seatToken ? 'checking' : null));
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (seatToken) history.replaceState(history.state, '', location.pathname + location.search);
+  }, [seatToken]);
   useEffect(() => {
     if (!seatToken) return;
-    // Drop the token from the address bar and history before anything else can read or share it.
-    history.replaceState(history.state, '', location.pathname + location.search);
     let cancelled = false;
     api.state(roomId, seatToken).then(
       (snap) => {
@@ -40,23 +43,32 @@ function Room({ roomId, invite, seatToken, go, onTheme }: { roomId: string; invi
         setSession(s);
         setClaim(null);
       },
-      () => { if (!cancelled) setClaim('failed'); },
+      (e) => { if (!cancelled) setClaim(e instanceof ApiError && (e.status === 403 || e.status === 404) ? 'invalid' : 'offline'); },
     );
     return () => { cancelled = true; };
-  }, [roomId, seatToken]);
+  }, [roomId, seatToken, attempt]);
+
+  // While a seat link is being claimed, no old seat of this device keeps polling or sending moves.
+  if (claim === 'checking') return <Message title="Koltuğun açılıyor…" text="Bu cihaza masadaki yerin taşınıyor." go={go} />;
+  if (claim === 'offline')
+    return <Message title="Bağlantı kurulamadı" text="Koltuğun henüz bu cihaza taşınmadı. İnternet bağlantını kontrol edip yeniden dene." go={go} onRetry={() => { setClaim('checking'); setAttempt(n => n + 1); }} />;
+  if (claim === 'invalid')
+    return <Message title="Koltuk bağlantısı açılamadı" text="Bağlantı geçersiz ya da masa artık yok. Diğer cihazındaki oyunun Ayarlar bölümünden yeni bir bağlantı al." go={go} />;
+  if (!session) {
+    if (invite) return <JoinScreen roomId={roomId} invite={invite} onJoined={(s) => { setSession(s); go(`/private/estate-wars/room/${roomId}`); }} go={go} />;
+    return <Message title="Bu masaya bu cihazdan erişimin yok" text="Masaya davet bağlantısıyla, masayı kurduğun cihazdan ya da o cihazdaki Ayarlar → “Başka cihazda devam et” bağlantısıyla girebilirsin. Yeni oyuncuysan ev sahibinden davet bağlantısı iste." go={go} />;
+  }
+  // Keyed by token: a different seat starts from a fresh room state, never a snapshot of the previous seat.
+  return <SeatRoom key={session.token} roomId={roomId} session={session} go={go} onTheme={onTheme} />;
+}
+
+function SeatRoom({ roomId, session, go, onTheme }: { roomId: string; session: SeatSession; go: (p: string) => void; onTheme: (theme: MapTheme) => void }) {
   const [lost, setLost] = useState(false);
   const onLost = useCallback(() => setLost(true), []);
   const room = useRoom(lost ? null : session, onLost);
   const currentTheme = room.snap?.view.settings.mapTheme;
   useEffect(() => { if (currentTheme) onTheme(mapTheme(currentTheme)); }, [currentTheme, onTheme]);
 
-  if (claim === 'checking') return <Message title="Koltuğun açılıyor…" text="Bu cihaza masadaki yerin taşınıyor." go={go} />;
-  if (claim === 'failed' && !session)
-    return <Message title="Koltuk bağlantısı açılamadı" text="Bağlantı geçersiz ya da masa artık yok. Diğer cihazındaki oyunun Ayarlar bölümünden yeni bir bağlantı al." go={go} />;
-  if (!session) {
-    if (invite) return <JoinScreen roomId={roomId} invite={invite} onJoined={(s) => { setSession(s); go(`/private/estate-wars/room/${roomId}`); }} go={go} />;
-    return <Message title="Bu masaya bu cihazdan erişimin yok" text="Masaya davet bağlantısıyla, masayı kurduğun cihazdan ya da o cihazdaki Ayarlar → “Başka cihazda devam et” bağlantısıyla girebilirsin. Yeni oyuncuysan ev sahibinden davet bağlantısı iste." go={go} />;
-  }
   if (lost) return <Message title="Masa bulunamadı" text="Bu masa silinmiş ya da bu cihazın koltuğu artık geçerli değil." go={go} onForget={() => { sessions.remove(roomId); go('/private/estate-wars'); }} />;
   if (!room.snap)
     return (
@@ -71,14 +83,19 @@ function Room({ roomId, invite, seatToken, go, onTheme }: { roomId: string; invi
   return <Game room={room} onHome={() => go('/private/estate-wars')} onResign={() => void room.send({ type: 'RESIGN' })} />;
 }
 
-function Message({ title, text, go, onForget }: { title: string; text: string; go: (p: string) => void; onForget?: () => void }) {
+function Message({ title, text, go, onForget, onRetry }: { title: string; text: string; go: (p: string) => void; onForget?: () => void; onRetry?: () => void }) {
   return (
     <div className="ew-safe grid h-full place-items-center">
       <div className="ew-panel flex max-w-[420px] flex-col gap-3 p-5 text-center">
         <Logo />
         <h1 className="ew-display text-xl font-bold">{title}</h1>
         <p className="text-[15px] text-[var(--ew-muted)]">{text}</p>
-        <button type="button" className="ew-btn" onClick={() => go('/private/estate-wars')}>
+        {onRetry && (
+          <button type="button" className="ew-btn" onClick={onRetry}>
+            Yeniden dene
+          </button>
+        )}
+        <button type="button" className={onRetry ? 'ew-btn ew-btn-dark' : 'ew-btn'} onClick={() => go('/private/estate-wars')}>
           Ana menü
         </button>
         {onForget && (
