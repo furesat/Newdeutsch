@@ -441,7 +441,7 @@ function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['vi
   return (
     <div className="ew-card-reveal ew-victory" role="dialog" aria-label="Oyun sonucu">
       <span className="ew-victory-spot" aria-hidden="true" />
-      <div className="ew-panel ew-scroll relative max-h-full w-full max-w-[420px] p-5 text-center">
+      <div className="ew-panel ew-scroll relative max-h-full w-full max-w-[420px] p-4 text-center min-[360px]:p-5">
         {champ ? (
           <div className="ew-podium" aria-hidden="true">
             <Trophy size={30} className="ew-podium-crown" />
@@ -462,10 +462,11 @@ function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['vi
               <span className="ew-rank-chip" style={{ '--ew-seat': r.p.color } as React.CSSProperties} aria-hidden="true">
                 <PawnIcon pawn={r.p.pawn} size={16} />
               </span>
-              <span className="min-w-0 flex-1 truncate font-extrabold">
-                {r.p.name}
-                {r.p.seat === me && <span className="ml-1 text-[11px] text-[var(--ew-muted)]">(sen)</span>}
-                {r.p.bankrupt && <span className="ml-1 text-[11px] text-[var(--ew-muted)]">iflas</span>}
+              {/* Only the name truncates; the (sen) / iflas tags always stay readable. */}
+              <span className="flex min-w-0 flex-1 items-baseline font-extrabold">
+                <span className="truncate">{r.p.name}</span>
+                {r.p.seat === me && <span className="ml-1 shrink-0 text-[11px] text-[var(--ew-muted)]">(sen)</span>}
+                {r.p.bankrupt && <span className="ml-1 shrink-0 text-[11px] text-[var(--ew-muted)]">iflas</span>}
               </span>
               <span className="ew-num ew-lilita text-[17px]">{money(r.worth)}</span>
             </li>
