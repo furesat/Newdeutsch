@@ -28,7 +28,9 @@ export function planBotAction(state: GameState, seat: number, rng: Rng): Action 
       if (cashAfter < 0) return { type: 'DECLINE' };
       if (difficulty(s, seat) === 'very_easy') return { type: rng.int(100) < 65 ? 'BUY' : 'DECLINE' };
       const keep = reserve(s, seat) * (completion(s, seat, i) ? .45 : 1);
-      const good = cashAfter >= keep && propertyValue(s, seat, i) >= price * .9;
+      // .7: an unowned street declined here usually goes to auction anyway; with one opponent the old .9
+      // made medium/hard bots decline ~80 % of offers (visit weight is low), then win the auction cheap.
+      const good = cashAfter >= keep && propertyValue(s, seat, i) >= price * .7;
       const mistake = rng.int(100) < strategy.mistakes;
       return { type: good !== mistake ? 'BUY' : 'DECLINE' };
     }

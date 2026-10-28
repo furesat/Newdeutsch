@@ -58,18 +58,20 @@ Commands and logs are reproducible with scripts/estate-bot-tournament.mjs, estat
 
 | Level | Wins | Share of completed games | Buildings | Bids | Accepted trades |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Çok Aptal | 6 | 2.0% | 1027 | 5807 | 973 |
-| Aptal | 53 | 17.7% | 2707 | 12412 | 2576 |
-| Orta | 86 | 28.8% | 4554 | 13895 | 833 |
-| Akıllı | 154 | 51.5% | 8384 | 13949 | 1142 |
+| Çok Aptal | 5 | 1.7% | 1079 | 3260 | 812 |
+| Aptal | 56 | 18.7% | 2490 | 7897 | 2083 |
+| Orta | 101 | 33.7% | 5537 | 7778 | 1340 |
+| Akıllı | 138 | 46.0% | 7878 | 7467 | 1202 |
 
-299 games finished; 1 reached the action budget (no fabricated winner). Zero invalid actions and zero no-action deadlocks. Mean length 733 actions including the capped game; 148 seconds total simulation time on this host. Maximum observed decision 97.6 ms, including host scheduling/GC. These wall-clock values are not phone benchmarks. Hard's approximate 95% binomial interval is 45.9–57.1%, comfortably above equal-share 25%; the seeded benchmark is evidence of a stronger policy, not a guarantee for an individual game. Mean sampled cash is reported in JSON and is not itself a quality score (the weakest policy hoards cash while losing).
+All 300 games finished; none reached the action budget. Zero invalid actions and zero no-action deadlocks. Mean length 636 actions; 129 seconds total simulation time on this host. Maximum observed decision 102.7 ms, including host scheduling/GC. These wall-clock values are not phone benchmarks. Hard's approximate 95% binomial interval is 40.4–51.6%, comfortably above equal-share 25%; the seeded benchmark is evidence of a stronger policy, not a guarantee for an individual game. Mean sampled cash is reported in JSON and is not itself a quality score (the weakest policy hoards cash while losing).
+
+Buy threshold (2026-10-28): medium/hard bots buy when the estimated value is at least 70 % of the price (was 90 %). With one opponent the old threshold declined ~80 % of offers, so nearly every street went to auction and the same bot often won it for a few lira. Offer acceptance in 2-player games went from 18–20 % to 54–57 %; auctions roughly halved. Hard still wins most (previous run: 154 wins, 51.5 %).
 
 ## Accessibility, performance and limitations
 
 Existing reduced motion, slider ARIA/keyboard/Escape, 3D CSS/SVG pieces, maps, premium sound/volume and zoom preferences remain. New controls have labels, bots never show false offline status, and polling is deduplicated and stopped on unmount. No AI SDK, WebGL or production dependency was added; the planner is not imported into the browser bundle. The bot indicator uses existing state and does not create an animation render loop.
 
-Real iOS Safari, physical multi-device networking, low-power phone performance, live Supabase Realtime and the production migration remain to be verified. The one capped tournament game remains a long-running legal game, not counted as a finished win. No per-level chat spam was added; existing events plus a compact thinking indicator communicate bot actions. The game remains deliberately Turkish, consistent with its existing independent UI.
+Real iOS Safari, physical multi-device networking, low-power phone performance, live Supabase Realtime and the production migration remain to be verified. No per-level chat spam was added; existing events plus a compact thinking indicator communicate bot actions. The game remains deliberately Turkish, consistent with its existing independent UI.
 
 ## Screenshots
 
