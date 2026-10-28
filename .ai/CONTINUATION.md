@@ -1,16 +1,24 @@
 st: stable
 phase: done
-last: "Estate Wars phone-size check of the new design on main (iPhone SE 320×568, iPhone 13, iPhone 14 Pro Max, Pixel 7) + game-over name fix"
+last: "Estate Wars live bot stall fix (bot command ids shorter than the DB minimum of 8 chars → estate_commit 400 → Bağlantı yok) + phone-size check of the new design on main (iPhone SE 320×568, iPhone 13, iPhone 14 Pro Max, Pixel 7) + game-over name fix"
 chg:
+- f: src/features/estate-wars/server/{botRunner,store,service}.ts
+  a: fix
+  n: "bot ids bot_<version padded to 6>_<seat> (was bot_5_1, rejected by estate_game_commands check ^[A-Za-z0-9_-]{8,64}$ → every bot turn failed live); COMMAND_ID_RE shared in store.ts and enforced by MemoryStore so tests fail like Postgres; store.ts imports .js (now in the api runtime graph)"
 - f: src/features/estate-wars/ui/Game.tsx
   a: fix
   n: "game-over ranking: only the name truncates, (sen)/iflas tags shrink-0; panel p-4 below 360 px (was 'Furkan (…' at 320 px)"
 vfy:
+- c: "npm run lint; TZ=Europe/Vienna npm test (1370); validate:vocabulary; build; estate-multiplayer-e2e (9)"
+  r: pass
+- c: "3 bot tests fail without the botRunner fix (MemoryStore now rejects short ids)"
+  r: pass
 - c: "estate-e2e (19 checks) on iPhone SE, iPhone 13, iPhone 14 Pro Max, Pixel 7 device profiles, screenshots reviewed"
   r: pass
 - c: "npm run lint; vitest src/features/estate-wars (156)"
   r: pass
 next:
+- "after deploy: the stalled live game resumes on the next heartbeat (no DB change needed); confirm on the phone"
 - "real iOS Safari check of banners/rail/auction clock still to verify"
 risk:
 - "320×568 only: board (316 px, sized by width) is taller than its box (≈290 px) so the bottom row sits under the action panel until scrolled; pre-existing (worse before the redesign: 285 px), not changed"

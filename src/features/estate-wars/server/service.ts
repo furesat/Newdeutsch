@@ -6,7 +6,7 @@ import { RuleError, type Action, type GameState, type LogEntry, type Rng, type L
 import { toPublicView, type PublicState } from '../engine/view.js';
 import { mapTheme } from '../engine/themes.js';
 import { DEFAULT_SETTINGS } from '../engine/board.js';
-import type { EstateStore, GameRecord } from './store.js';
+import { COMMAND_ID_RE, type EstateStore, type GameRecord } from './store.js';
 import { nextBotDelay, runBotTick } from './botRunner.js';
 import { runAuctionTimer, SYSTEM_COMMAND_PREFIX } from './auctionTimer.js';
 
@@ -37,7 +37,6 @@ const ACTION_TYPES = new Set<Action['type']>([
 
 const ID_RE = /^[a-z0-9]{10}$/;
 const TOKEN_RE = /^[A-Za-z0-9_-]{32,64}$/;
-const COMMAND_RE = /^[A-Za-z0-9_-]{8,64}$/;
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 
 // ——— crypto helpers (Web Crypto: Node 20+ and browsers) ———
@@ -206,7 +205,7 @@ export function createEstateService(deps: ServiceDeps) {
     const baseVersion = Number(body.baseVersion);
     const action = body.move as Action | undefined;
     // `bot_*` / `sys_*` ids belong to the server (bot runner, auction clock); a client could otherwise pre-claim one and stall it.
-    if (!COMMAND_RE.test(commandId) || commandId.startsWith('bot_') || commandId.startsWith(SYSTEM_COMMAND_PREFIX) || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type) || !Number.isInteger(baseVersion))
+    if (!COMMAND_ID_RE.test(commandId) || commandId.startsWith('bot_') || commandId.startsWith(SYSTEM_COMMAND_PREFIX) || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type) || !Number.isInteger(baseVersion))
       return err(400, 'Geçersiz komut.');
     // A client can never be ahead of the server; a stale one is fine: the command is re-validated
     // against the newest snapshot (trade accepts carry id + revision, bids must beat the current high).

@@ -1,7 +1,10 @@
 // Estate Wars — persistence contract. The snapshot + version row is the single source of truth;
 // every write is a compare-and-set on `version` so concurrent commands can never both apply.
-import { normalizeGameState } from '../engine/compat';
-import type { GameState, LogEntry } from '../engine/types';
+import { normalizeGameState } from '../engine/compat.js';
+import type { GameState, LogEntry } from '../engine/types.js';
+
+/** Mirrors the command_id check on estate_game_commands (supabase/migrations/0006_estate_wars.sql). */
+export const COMMAND_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
 
 export interface SeatRecord {
   seat: number;
@@ -77,6 +80,8 @@ export class MemoryStore implements EstateStore {
   async commit(id: string, p: Parameters<EstateStore['commit']>[1]): Promise<CommitResult> {
     const g = this.games.get(id);
     if (!g) return 'missing';
+    // Same check as estate_game_commands.command_id in Postgres, so tests fail where production would.
+    if (!COMMAND_ID_RE.test(p.command.id)) throw new Error(`command id rejected: ${p.command.id}`);
     if (g.version !== p.expectedVersion) return 'conflict';
     const seen = this.commands.get(id) ?? new Set<string>();
     if (seen.has(p.command.id)) return 'duplicate';
