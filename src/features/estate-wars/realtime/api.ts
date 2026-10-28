@@ -154,6 +154,23 @@ export const sessions = {
   },
 };
 
+/** Seat tokens are 32 random bytes in base64url (newSeatToken). */
+const SEAT_TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
+
+/**
+ * Link that opens the same seat on another device. The token sits in the URL fragment, so it is never
+ * sent to the server or written to request logs; whoever holds the link holds the seat.
+ */
+export function seatLinkUrl(roomId: string, token: string): string {
+  return `${location.origin}/private/estate-wars/room/${roomId}#koltuk=${token}`;
+}
+
+/** The seat token from a `#koltuk=…` fragment, or null when absent or malformed. */
+export function seatTokenFromHash(hash: string): string | null {
+  const token = new URLSearchParams(hash.replace(/^#/, '')).get('koltuk');
+  return token && SEAT_TOKEN_RE.test(token) ? token : null;
+}
+
 export function inviteUrl(roomId: string, invite: string): string {
   return `${location.origin}/private/estate-wars/room/${roomId}?davet=${encodeURIComponent(invite)}`;
 }

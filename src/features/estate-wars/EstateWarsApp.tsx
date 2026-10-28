@@ -2,7 +2,7 @@
 // Routes: /private/estate-wars (menu) · /private/estate-wars/room/:roomId[?davet=…]
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { sessions, type SeatSession } from './realtime/api';
+import { api, seatTokenFromHash, sessions, type SeatSession } from './realtime/api';
 import { useRoom } from './realtime/useRoom';
 import { Game } from './ui/Game';
 import { HomeScreen, JoinScreen, LobbyScreen, Logo } from './ui/Screens';
@@ -24,17 +24,38 @@ function useFonts() {
   }, []);
 }
 
-function Room({ roomId, invite, go, onTheme }: { roomId: string; invite: string | null; go: (p: string) => void; onTheme: (theme: MapTheme) => void }) {
+function Room({ roomId, invite, seatToken, go, onTheme }: { roomId: string; invite: string | null; seatToken: string | null; go: (p: string) => void; onTheme: (theme: MapTheme) => void }) {
   const [session, setSession] = useState<SeatSession | null>(() => sessions.get(roomId) ?? null);
+  const [claim, setClaim] = useState<'checking' | 'failed' | null>(() => (seatToken ? 'checking' : null));
+  useEffect(() => {
+    if (!seatToken) return;
+    // Drop the token from the address bar and history before anything else can read or share it.
+    history.replaceState(history.state, '', location.pathname + location.search);
+    let cancelled = false;
+    api.state(roomId, seatToken).then(
+      (snap) => {
+        if (cancelled) return;
+        const s: SeatSession = { roomId, token: seatToken, seat: snap.seat, name: snap.view.players[snap.seat]?.name ?? 'Oyuncu', status: snap.view.status, savedAt: Date.now() };
+        sessions.save(s);
+        setSession(s);
+        setClaim(null);
+      },
+      () => { if (!cancelled) setClaim('failed'); },
+    );
+    return () => { cancelled = true; };
+  }, [roomId, seatToken]);
   const [lost, setLost] = useState(false);
   const onLost = useCallback(() => setLost(true), []);
   const room = useRoom(lost ? null : session, onLost);
   const currentTheme = room.snap?.view.settings.mapTheme;
   useEffect(() => { if (currentTheme) onTheme(mapTheme(currentTheme)); }, [currentTheme, onTheme]);
 
+  if (claim === 'checking') return <Message title="Koltuğun açılıyor…" text="Bu cihaza masadaki yerin taşınıyor." go={go} />;
+  if (claim === 'failed' && !session)
+    return <Message title="Koltuk bağlantısı açılamadı" text="Bağlantı geçersiz ya da masa artık yok. Diğer cihazındaki oyunun Ayarlar bölümünden yeni bir bağlantı al." go={go} />;
   if (!session) {
     if (invite) return <JoinScreen roomId={roomId} invite={invite} onJoined={(s) => { setSession(s); go(`/private/estate-wars/room/${roomId}`); }} go={go} />;
-    return <Message title="Bu masaya bu cihazdan erişimin yok" text="Masaya ancak davet bağlantısıyla ya da masayı kurduğun cihazdan girebilirsin. Ev sahibinden yeni bir davet bağlantısı iste." go={go} />;
+    return <Message title="Bu masaya bu cihazdan erişimin yok" text="Masaya davet bağlantısıyla, masayı kurduğun cihazdan ya da o cihazdaki Ayarlar → “Başka cihazda devam et” bağlantısıyla girebilirsin. Yeni oyuncuysan ev sahibinden davet bağlantısı iste." go={go} />;
   }
   if (lost) return <Message title="Masa bulunamadı" text="Bu masa silinmiş ya da bu cihazın koltuğu artık geçerli değil." go={go} onForget={() => { sessions.remove(roomId); go('/private/estate-wars'); }} />;
   if (!room.snap)
@@ -72,13 +93,13 @@ function Message({ title, text, go, onForget }: { title: string; text: string; g
 
 export default function EstateWarsApp() {
   useFonts();
-  const { pathname, search } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
   const go = useCallback((p: string) => navigate(p), [navigate]);
   const route = useMemo(() => {
     const m = pathname.match(/^\/private\/estate-wars\/room\/([a-z0-9]{10})\/?$/);
-    return m ? { roomId: m[1], invite: new URLSearchParams(search).get('davet') } : null;
-  }, [pathname, search]);
+    return m ? { roomId: m[1], invite: new URLSearchParams(search).get('davet'), seatToken: seatTokenFromHash(hash) } : null;
+  }, [pathname, search, hash]);
 
   useEffect(() => {
     // Full-screen game: keep the page itself from scrolling or rubber-banding behind it.
@@ -110,7 +131,7 @@ export default function EstateWarsApp() {
   return (
     <MotionContext.Provider value={motion}>
       <main className="ew" data-map={theme} data-motion={reduced ? 'reduce' : 'full'}>
-        {route ? <Room key={route.roomId} roomId={route.roomId} invite={route.invite} go={go} onTheme={setTheme} /> : <HomeScreen go={go} theme={theme} setTheme={setTheme} />}
+        {route ? <Room key={route.roomId} roomId={route.roomId} invite={route.invite} seatToken={route.seatToken} go={go} onTheme={setTheme} /> : <HomeScreen go={go} theme={theme} setTheme={setTheme} />}
       </main>
     </MotionContext.Provider>
   );

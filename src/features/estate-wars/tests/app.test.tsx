@@ -42,6 +42,37 @@ describe('Estate Wars shell', () => {
     expect(screen.getByRole('heading', { name: /erişimin yok/ })).toBeInTheDocument();
   });
 
+  it('a seat link opens the same seat on this device and never sends the fragment as a URL', async () => {
+    const token = 'k'.repeat(43);
+    let calls = 0;
+    const fetchMock = vi.fn(async (url: string, init: RequestInit) => {
+      expect(url).not.toContain(token);
+      expect(JSON.parse(String(init.body))).toMatchObject({ action: 'state', roomId: 'abcdefghjk', token });
+      // Only the claim itself is under test; the room that loads afterwards is answered as gone.
+      if (calls++) return new Response(JSON.stringify({ error: 'Masa bulunamadı.' }), { status: 404 });
+      return new Response(JSON.stringify({ roomId: 'abcdefghjk', seat: 1, version: 3, view: { status: 'lobby', players: [{ name: 'Furkan' }, { name: 'Gülben' }] } }), { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    at(`/private/estate-wars/room/abcdefghjk#koltuk=${token}`);
+    await waitFor(() => expect(JSON.parse(localStorage.getItem('estate-wars:sessions:v1')!)[0]).toMatchObject({ roomId: 'abcdefghjk', token, seat: 1, name: 'Gülben' }));
+    expect(location.hash).not.toContain(token);
+  });
+
+  it('a seat link the server refuses is not saved', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: 'Koltuk bulunamadı.' }), { status: 403 })));
+    at(`/private/estate-wars/room/abcdefghjk#koltuk=${'x'.repeat(43)}`);
+    expect(await screen.findByRole('heading', { name: /Koltuk bağlantısı açılamadı/ })).toBeInTheDocument();
+    expect(localStorage.getItem('estate-wars:sessions:v1')).toBeNull();
+  });
+
+  it('a malformed seat fragment is ignored', () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    at('/private/estate-wars/room/abcdefghjk#koltuk=short');
+    expect(screen.getByRole('heading', { name: /erişimin yok/ })).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('is never indexed and carries no app brand in the title', () => {
     expect(getPageMeta('/private/estate-wars/room/abcdefghjk', 'tr')).toMatchObject({ title: 'Estate Wars', noindex: true });
   });

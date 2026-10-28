@@ -4,6 +4,10 @@
   alanlar (ör. `dice`, `cash`) yok sayılır; eylem türü beyaz listede, gövde ≤ 8 KB.
 - **Kimlik**: masayı kurana/katılana 32 baytlık rastgele oturum anahtarı verilir; sunucu yalnızca SHA-256 özetini saklar.
   Anahtar cihazın `localStorage`'ında (`estate-wars:sessions:v1`) durur. İsim ya da URL kimlik değildir.
+- **Koltuk bağlantısı** (Ayarlar → “Başka cihazda devam et”): aynı anahtarı başka cihaza taşır. Anahtar URL'nin `#koltuk=`
+  parçasındadır; parça tarayıcıdan sunucuya gönderilmez, istek kayıtlarına düşmez. Yeni cihaz anahtarı `state` isteğinin
+  gövdesinde doğrular, kaydeder ve adres çubuğundan/geçmişten hemen siler. Bağlantıyı açan kişi o koltukta oynar; süresi
+  ve tek kullanımı yoktur (anahtarı döndürmek için sunucu değişikliği gerekir). Arayüz bunu bağlantının altında yazar.
 - **Davet**: 32 baytlık rastgele, yalnızca özeti saklanır, **tek kullanımlık** (koltuk dolunca silinir). Bağlantıyı sonradan
   ele geçiren kişi koltuk alamaz. Ev sahibi yeni bağlantı oluşturabilir (eski geçersizleşir).
 - **Oda erişimi**: her istek oda kimliği + oturum anahtarı ister; başka odanın anahtarıyla erişim 403.
