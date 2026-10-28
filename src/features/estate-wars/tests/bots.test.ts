@@ -120,6 +120,14 @@ describe('measurable policy differences', () => {
     const s = own(bot(), 0, [1]); const complete = propertyValue(s, 0, 3); s.props['1'].owner = null;
     expect(complete).toBeGreaterThan(propertyValue(s, 0, 3));
   });
+  it('buys an affordable first street in a two-player game instead of sending it to auction', () => {
+    // Live report: medium bots declined ~80 % of offers with one opponent, then won the auction for ₺11.
+    for (const [level, min] of [['medium', 85], ['hard', 100]] as const) {
+      const s = bot(level); s.phase = { kind: 'buy', tile: 18 }; at(s, 0, 18);
+      const buys = Array.from({ length: 100 }, (_, seed) => plan(s, 0, seed)?.type).filter(type => type === 'BUY').length;
+      expect(buys).toBeGreaterThanOrEqual(min);
+    }
+  });
   it('selected actions stay valid over many ordinary seeded steps', () => {
     for (const level of levels) {
       let s = bot(level); s.players[1].kind = 'bot'; s.players[1].difficulty = level;
