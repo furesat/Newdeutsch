@@ -26,6 +26,8 @@ const POLL_LIVE_MS = 15_000;
 const POLL_FALLBACK_MS = 2_500;
 /** An open auction runs on a server clock: poll fast enough to see it close on time. */
 const POLL_AUCTION_MS = 1_000;
+/** During play, even with Realtime "live", poll well inside the auction's opening window in case a ping is lost. */
+const POLL_PLAYING_MS = 5_000;
 
 type Channel = { unsubscribe: () => unknown };
 type RtClient = { removeChannel: (c: Channel) => unknown };
@@ -87,7 +89,8 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
   }, [session, adopt, onLost]);
 
   const botPlaying = snap?.view.status === 'playing' && snap.view.players.some(p => p.kind === 'bot');
-  const auctionOpen = snap?.view.status === 'playing' && snap.view.phase.kind === 'auction';
+  const playing = snap?.view.status === 'playing';
+  const auctionOpen = playing && snap.view.phase.kind === 'auction';
 
   // Restart the heartbeat on START: a lobby Realtime timer may still have 15 seconds left.
   // First load + polling + wake-ups.
@@ -102,7 +105,7 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
           if (document.visibilityState === 'visible') await refresh();
           if (!stopped) loop();
         },
-        botPlaying ? 650 : auctionOpen ? POLL_AUCTION_MS : live.current ? POLL_LIVE_MS : POLL_FALLBACK_MS,
+        botPlaying ? 650 : auctionOpen ? POLL_AUCTION_MS : live.current ? (playing ? POLL_PLAYING_MS : POLL_LIVE_MS) : POLL_FALLBACK_MS,
       );
     };
     loop();
@@ -119,7 +122,7 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
       window.removeEventListener('online', wake);
       window.removeEventListener('focus', wake);
     };
-  }, [session, refresh, botPlaying, auctionOpen]);
+  }, [session, refresh, botPlaying, auctionOpen, playing]);
 
   // Realtime subscription (one per room; cleaned up on leave so reconnects never stack channels).
   const rtKey = snap?.realtime ? `${snap.realtime.url}|${snap.realtime.topic}` : '';

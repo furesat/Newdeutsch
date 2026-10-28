@@ -187,8 +187,10 @@ export function createEstateService(deps: ServiceDeps) {
   async function state(body: Record<string, unknown>): Promise<Reply> {
     const a = await authed(body);
     if ('status' in a) return a;
-    a.rec = await runAuctionTimer(a.rec, deps.store, now(), ping);
-    a.rec = await runBotTick(a.rec, deps.store, deps.rng, now(), ping);
+    // One clock reading for both: a bot can never act on an auction the timer saw as expired.
+    const t = now();
+    a.rec = await runAuctionTimer(a.rec, deps.store, t, ping);
+    a.rec = await runBotTick(a.rec, deps.store, deps.rng, t, ping);
     await deps.store.touch(a.rec.id, a.seat).catch(() => undefined);
     const me = a.rec.seats.find((x) => x.seat === a.seat);
     if (me) me.lastSeen = now();
@@ -217,7 +219,8 @@ export function createEstateService(deps: ServiceDeps) {
       let next: GameState;
       try {
         // A due auction clock closes first, so a late bid meets the closed auction, not an open one.
-        next = applyAction(expireAuction(rec.state, now()) ?? rec.state, seat, action, deps.rng, now());
+        const t = now();
+        next = applyAction(expireAuction(rec.state, t) ?? rec.state, seat, action, deps.rng, t);
       } catch (e) {
         if (e instanceof RuleError) return err(422, e.message, view(rec, seat));
         throw e;

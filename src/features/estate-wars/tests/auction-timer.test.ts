@@ -63,3 +63,24 @@ describe('auction clock (server)', () => {
     expect(lateBid.status).toBe(422);
   });
 });
+
+describe('auction clock vs bots', () => {
+  it('a bot acts on an open auction but never on one past its deadline', async () => {
+    const { runBotTick } = await import('../server/botRunner');
+    const setup = async () => {
+      const store = new MemoryStore(() => NOW);
+      const s = auction();
+      s.players[1].kind = 'bot'; s.players[1].difficulty = 'hard';
+      await store.create({ id: 'abcdefghjk', state: s, inviteHash: 'x', channel: 'c'.repeat(16), tokenHash: 't' });
+      return { store, rec: (await store.load('abcdefghjk'))! };
+    };
+    const ping = async () => {};
+    const open = await setup();
+    const acted = await runBotTick(open.rec, open.store, scripted([]), NOW + 1000, ping);
+    expect(acted.version).toBe(open.rec.version + 1);
+    const late = await setup();
+    const skipped = await runBotTick(late.rec, late.store, scripted([]), NOW + AUCTION_OPEN_MS, ping);
+    expect(skipped.version).toBe(late.rec.version);
+    expect((await late.store.load('abcdefghjk'))!.version).toBe(late.rec.version);
+  });
+});
