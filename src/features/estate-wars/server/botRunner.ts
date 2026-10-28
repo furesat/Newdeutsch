@@ -49,7 +49,8 @@ export async function runBotTick(rec: GameRecord, store: EstateStore, rng: Rng, 
   for (const seat of botActors(rec.state)) {
     const action = planBotAction(rec.state, seat, seededRng(decisionSeed(rec.id, rec.version, seat)));
     if (!action) continue;
-    const id = `bot_${rec.version}_${seat}`;
+    // Padded: the database requires command ids of at least 8 characters.
+    const id = `bot_${String(rec.version).padStart(6, '0')}_${seat}`;
     const next = applyAction(rec.state, seat, action, rng, now);
     recordBotProgress(rec.state, next, seat, action, now);
     rememberCommand(next, id);
