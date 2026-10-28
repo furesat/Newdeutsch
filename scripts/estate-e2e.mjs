@@ -118,6 +118,23 @@ try {
   await b.getByLabel('Furkan, şu an oynuyor').waitFor({ timeout: 10_000 });
   ok('game started on both phones, Furkan moves first');
   await shot(a, '02-start-furkan');
+  {
+    // Seat link: Furkan continues on a third device.
+    await a.getByRole('button', { name: 'Ayarlar' }).click();
+    await A.ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await a.evaluate(() => { delete Navigator.prototype.share; });
+    await a.getByRole('button', { name: 'Başka cihazda devam et' }).click();
+    const link = await a.evaluate(() => navigator.clipboard.readText());
+    if (!/#koltuk=[A-Za-z0-9_-]{43}$/.test(link)) fail('no seat link: ' + link);
+    const D = await mk('Furkan-2');
+    await D.page.goto(link);
+    await D.page.getByRole('button', { name: 'Zar at' }).waitFor({ timeout: 10_000 });
+    if ((await D.page.evaluate(() => location.hash)).includes('koltuk')) fail('token left in address bar');
+    await shot(D.page, '02b-seat-link');
+    await D.ctx.close();
+    await a.keyboard.press('Escape');
+    ok('seat link opened the same seat on another device');
+  }
 
   // 4. Furkan rolls 2+4 → Girne Limanı (6), buys it
   await dice(2, 4);

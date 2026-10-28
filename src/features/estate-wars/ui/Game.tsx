@@ -4,6 +4,7 @@ import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume
 import { fromPublicView, netWorth, themeText, type LogEntry, type MapTheme } from '../engine';
 import { useAnimations } from '../animations/useAnimations';
 import { RibbonBanner } from './Banner';
+import { DeviceLink } from './DeviceLink';
 import { play, setSoundOn, soundOn, setSoundVolume, soundVolume, unlockAudio } from '../audio/sound';
 import type { RoomApi } from '../realtime/useRoom';
 import { ActionPanel } from './ActionPanel';
@@ -306,8 +307,9 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
               <span>{reduced ? 'Açık' : 'Kapalı'}</span>
             </button>
             <p className="mt-2 text-sm text-[var(--ew-muted)]">
-              Oyun sunucuda saklanır: sayfayı kapatsan ya da bağlantın kopsa bile aynı telefondan kaldığın yerden devam edersin. Kurallar: klasik mod (ücretsiz parkta para yok, satın alınmayan arsa açık artırmaya çıkar, oyuncular arası borç yok).
+              Oyun sunucuda saklanır: sayfayı kapatsan ya da bağlantın kopsa bile aynı cihazdan kaldığın yerden devam edersin; başka bir cihaza geçmek için aşağıdaki bağlantıyı kullan. Kurallar: klasik mod (ücretsiz parkta para yok, satın alınmayan arsa açık artırmaya çıkar, oyuncular arası borç yok).
             </p>
+            {!over && <DeviceLink roomId={snap.roomId} />}
             <button type="button" className="ew-btn ew-btn-dark mt-2" onClick={onHome}>
               Ana menüye dön
             </button>

@@ -1,7 +1,10 @@
 st: stable
 phase: done
-last: "Estate Wars bot buy threshold .9 → .7 (2-player bots sent ~80 % of streets to auction) + Estate Wars live bot stall fix (bot command ids shorter than the DB minimum of 8 chars → estate_commit 400 → Bağlantı yok) + phone-size check of the new design on main (iPhone SE 320×568, iPhone 13, iPhone 14 Pro Max, Pixel 7) + game-over name fix"
+last: "Estate Wars seat link (continue the same seat on another device) + Estate Wars bot buy threshold .9 → .7 (2-player bots sent ~80 % of streets to auction) + Estate Wars live bot stall fix (bot command ids shorter than the DB minimum of 8 chars → estate_commit 400 → Bağlantı yok) + phone-size check of the new design on main (iPhone SE 320×568, iPhone 13, iPhone 14 Pro Max, Pixel 7) + game-over name fix"
 chg:
+- f: src/features/estate-wars/{EstateWarsApp.tsx,realtime/api.ts,ui/DeviceLink.tsx,ui/Game.tsx}, tests/app.test.tsx, scripts/estate-e2e.mjs, docs/estate-wars/{SECURITY,KNOWN_ISSUES}.md
+  a: add
+  n: "Ayarlar → 'Başka cihazda devam et' shares /room/:id#koltuk=<seat token>; fragment never reaches the server; new device verifies via state, saves the session, strips the hash; no expiry/rotation (needs server change, documented); no server/DB change; stale KNOWN_ISSUES lines (live setup, 3–4 players) removed"
 - f: src/features/estate-wars/engine/bot/planner.ts, src/features/estate-wars/tests/bots.test.ts, docs/estate-wars/MULTIPLAYER_BOTS.md, docs/estate-wars/multiplayer/tournament-300.json
   a: fix
   n: "buy when propertyValue ≥ 0.7 × price (was 0.9); 2p buy rate medium/hard 18–20 % → 54–57 %, auctions halved; tournament rerun: hard 138 / medium 101 / easy 56 / very easy 5 of 300, 0 capped/stuck/invalid"
@@ -12,6 +15,8 @@ chg:
   a: fix
   n: "game-over ranking: only the name truncates, (sen)/iflas tags shrink-0; panel p-4 below 360 px (was 'Furkan (…' at 320 px)"
 vfy:
+- c: "npm run lint; TZ=Europe/Vienna npm test (1374); validate:vocabulary; build; estate-e2e (20, new seat-link step on a third browser); multiplayer e2e (9); responsive (36)"
+  r: pass
 - c: "npm run lint; TZ=Europe/Vienna npm test (1371, new 2p buy test fails on the old threshold); build; multiplayer e2e (9); bot tournament 300"
   r: pass
 - c: "npm run lint; TZ=Europe/Vienna npm test (1370); validate:vocabulary; build; estate-multiplayer-e2e (9)"
