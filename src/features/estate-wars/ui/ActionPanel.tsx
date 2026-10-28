@@ -1,8 +1,8 @@
 // Estate Wars — the context action area: exactly the moves that are legal right now.
 import { useEffect, useState } from 'react';
 import { Dices, Gavel, Lock, Ticket, Wallet, Flag, Home as HomeIcon, Hourglass } from 'lucide-react';
-import { GROUP_COLORS, canDo, liquidationValue, ownedBy, tile, themeTile, themeGroupName, checkBuild, type Action, type MapTheme } from '../engine';
-import { money } from './format';
+import { AUCTION_BID_MS, AUCTION_OPEN_MS, GROUP_COLORS, canDo, liquidationValue, ownedBy, tile, themeTile, themeGroupName, checkBuild, type Action, type MapTheme } from '../engine';
+import { isLight, money } from './format';
 import type { GameCtx } from './Manage';
 
 function Btn({ g, action, children, tone = 'gold', big = false, className = '' }: { g: GameCtx; action: Action; children: React.ReactNode; tone?: 'gold' | 'green' | 'red' | 'dark'; big?: boolean; className?: string }) {
@@ -18,21 +18,28 @@ function Btn({ g, action, children, tone = 'gold', big = false, className = '' }
 function BuyCard({ index, onDeed, theme }: { index: number; onDeed: () => void; theme?: MapTheme }) {
   const t = themeTile(index, theme);
   const color = t.group ? GROUP_COLORS[t.group] : '#33363F';
-  const rentLine =
+  const rows: [string, string][] =
     t.kind === 'street' && t.rent
-      ? `Kira ${money(t.rent[0])} · tam grup ${money(t.rent[0] * 2)} · otel ${money(t.rent[5])}`
+      ? [['Kira', money(t.rent[0])], ['Set', money(t.rent[0] * 2)], ['Otel', money(t.rent[5])]]
       : t.kind === 'rail'
-        ? 'Kira ₺25 → 4 garla ₺200'
-        : 'Kira: zar × 4 (iki şirketle × 10)';
+        ? [['1 gar', '₺25'], ['4 gar', '₺200']]
+        : [['1 şirket', 'zar × 4'], ['2 şirket', 'zar × 10']];
   return (
-    <button type="button" onClick={onDeed} className="flex items-stretch overflow-hidden rounded-2xl bg-[var(--ew-paper)] text-left text-[var(--ew-ink)]" aria-label={`${t.name} tapusunu aç`}>
-      <span className="w-3 shrink-0" style={{ background: color }} aria-hidden />
-      <span className="flex min-w-0 flex-1 flex-col px-3 py-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--ew-ink-soft)]">{t.group ? themeGroupName(t.group, theme) : ''}</span>
-        <span className="ew-display truncate text-lg font-bold leading-tight">{t.name}</span>
-        <span className="truncate text-xs font-bold text-[var(--ew-ink-soft)]">{rentLine}</span>
+    <button type="button" onClick={onDeed} className="ew-buy-card" aria-label={`${t.name} tapusunu aç`}>
+      <span className="ew-buy-card-band" style={{ background: color, color: isLight(color) ? '#111418' : '#fff' }}>
+        <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-85">Tapu{t.group ? ` · ${themeGroupName(t.group, theme)}` : ''}</span>
+        <span className="ew-lilita truncate text-[19px] leading-tight">{t.name}</span>
       </span>
-      <span className="flex items-center px-3 text-xs font-extrabold text-[var(--ew-ink-soft)]">Tapu ›</span>
+      <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3 py-2">
+        <span className="flex flex-wrap justify-between gap-x-3 gap-y-0.5 text-xs font-bold text-[var(--ew-ink-soft)]">
+          {rows.map(([k, v]) => (
+            <span key={k} className="whitespace-nowrap">
+              {k} <b className="ew-num text-[var(--ew-ink)]">{v}</b>
+            </span>
+          ))}
+        </span>
+        <span className="text-right text-xs font-extrabold text-[var(--ew-ink-soft)]">Tapu ›</span>
+      </span>
     </button>
   );
 }
@@ -45,6 +52,33 @@ function Waiting({ text }: { text: string }) {
   );
 }
 
+/** Seconds left on the server's auction clock (null on old saves without one). */
+function useAuctionClock(endsAt: number | undefined, offset = 0): number | null {
+  const [now, setNow] = useState(() => Date.now() + offset);
+  useEffect(() => {
+    if (endsAt === undefined) return;
+    const t = setInterval(() => setNow(Date.now() + offset), 250);
+    return () => clearInterval(t);
+  }, [endsAt, offset]);
+  return endsAt === undefined ? null : Math.max(0, endsAt - now);
+}
+
+function AuctionClock({ msLeft, total }: { msLeft: number; total: number }) {
+  const secs = Math.ceil(msLeft / 1000);
+  const r = 22, len = 2 * Math.PI * r;
+  const frac = Math.min(1, msLeft / total);
+  const urgent = secs <= 3;
+  return (
+    <div className="ew-auction-clock" data-urgent={urgent} role="timer" aria-label={`Açık artırmada kalan süre ${secs} saniye`}>
+      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r={r} fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.18)" strokeWidth="5" />
+        <circle cx="28" cy="28" r={r} fill="none" stroke={urgent ? '#ff5a6e' : 'var(--ew-gold)'} strokeWidth="5" strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len * (1 - frac)} transform="rotate(-90 28 28)" />
+      </svg>
+      <span className="ew-lilita ew-num" key={secs}>{secs}</span>
+    </div>
+  );
+}
+
 function AuctionPanel({ g }: { g: GameCtx }) {
   const ph = g.view.phase;
   const [bid, setBid] = useState(0);
@@ -52,6 +86,7 @@ function AuctionPanel({ g }: { g: GameCtx }) {
   const high = ph.kind === 'auction' ? ph.high : 0;
   const minBid = ph.kind === 'auction' ? Math.max(ph.minBid, ph.high + 1) : 1;
   useEffect(() => setBid((b) => (b < minBid ? minBid : b)), [minBid]);
+  const msLeft = useAuctionClock(ph.kind === 'auction' ? ph.endsAt : undefined, g.clockOffset);
   if (ph.kind !== 'auction') return null;
   const me = g.view.players[g.me];
   const passed = ph.passed.includes(g.me);
@@ -64,20 +99,21 @@ function AuctionPanel({ g }: { g: GameCtx }) {
   const bidAction: Action = { type: 'BID', amount: bid, target: isBuilding ? chosen : undefined };
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between gap-2">
-        <div>
+      <div className="ew-auction-head">
+        {msLeft !== null && <AuctionClock msLeft={msLeft} total={ph.highBidder === null ? AUCTION_OPEN_MS : AUCTION_BID_MS} />}
+        <div className="min-w-0 flex-1">
           <p className="ew-label m-0 flex items-center gap-1">
-            <Gavel size={14} /> Açık artırma
+            <Gavel size={14} className="ew-gavel" aria-hidden /> Açık artırma
           </p>
-          <p className="ew-display text-lg font-bold leading-tight">
+          {msLeft !== null && msLeft <= 3000 && <p className="ew-going ew-lilita">Gidiyor, gidiyor…</p>}
+          <p className="ew-lilita truncate text-lg leading-tight">
             {ph.lot.type === 'property' ? themeTile(ph.lot.tile, g.view.settings.mapTheme).name : `Bankadaki son ${ph.lot.building === 'house' ? 'ev' : 'otel'}`}
           </p>
         </div>
         <div className="text-right">
-          <p className="text-xs font-bold text-[var(--ew-muted)]">En yüksek</p>
-          <p className="ew-num ew-display text-xl font-bold text-[var(--ew-gold)]">
-            {ph.highBidder === null ? '—' : `${money(high)} · ${g.view.players[ph.highBidder].name}`}
-          </p>
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[var(--ew-muted)]">En yüksek teklif</p>
+          <p key={high} className="ew-num ew-lilita ew-auction-high">{ph.highBidder === null ? '—' : money(high)}</p>
+          {ph.highBidder !== null && <p className="truncate text-xs font-extrabold">{g.view.players[ph.highBidder].name} önde</p>}
         </div>
       </div>
       {passed ? (
@@ -98,9 +134,9 @@ function AuctionPanel({ g }: { g: GameCtx }) {
               </select>
             </label>
           )}
- <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5">
             {[1, 10, 50, 100].map((d) => (
-              <button key={d} type="button" className="ew-ghost ew-num !min-h-[40px] flex-1 text-sm" onClick={() => setBid(Math.min(me.cash, Math.max(minBid, bid) + (bid < minBid ? 0 : d)))}>
+              <button key={d} type="button" className="ew-bid-step ew-num ew-lilita flex-1" data-step={d} onClick={() => setBid(Math.min(me.cash, Math.max(minBid, bid) + (bid < minBid ? 0 : d)))}>
                 +{d}
               </button>
             ))}

@@ -45,6 +45,13 @@ function PawnPicker({ value, onChange, taken = [] }: { value: string; onChange: 
   return (
     <fieldset>
       <legend className="ew-label">Piyonun</legend>
+      <div className="ew-pedestal" aria-hidden="true">
+        <span className="ew-pedestal-halo" />
+        <span key={value} className="ew-pedestal-chip">
+          <PawnIcon pawn={value} size={40} />
+        </span>
+        <span className="ew-pedestal-name ew-lilita">{PAWN_NAMES[value]}</span>
+      </div>
       <div className="grid grid-cols-6 gap-2">
         {PAWNS.map((p) => {
           const off = taken.includes(p);
@@ -141,7 +148,7 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
           </div>
           <PawnPicker value={pawn} onChange={setPawn} taken={slots.filter(s => s.kind === 'bot').map(s => s.pawn!).filter(Boolean)} />
           <LobbySeats slots={[{ kind: 'human', name, pawn, color: SEAT_COLORS[0] }, ...slots.slice(1)]} onChange={setSlots} disabled={busy} />
-          <button type="button" className="ew-btn ew-btn-big" disabled={busy || !name.trim()} onClick={() => void create()}>
+          <button type="button" className="ew-btn ew-btn-big ew-shine-btn" disabled={busy || !name.trim()} onClick={() => void create()}>
             <Crown size={22} /> Masayı kur
           </button>
         </section>
@@ -343,19 +350,22 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
           <p className="mb-3 text-sm text-[var(--ew-muted)]">{MAP_THEMES.find((m) => m.id === (v.settings.mapTheme ?? 'mixed'))?.icon} {MAP_THEMES.find((m) => m.id === (v.settings.mapTheme ?? 'mixed'))?.label ?? 'Karışık rota'}</p>
           <ul className="flex flex-col gap-2">
             {Array.from({ length: v.settings.maxPlayers }, (_, i) => v.players[i]).map((p, i) => (
-              <li key={i} className="flex items-center gap-3 rounded-2xl bg-white/5 px-3 py-2.5">
+              <li key={i} className="ew-lobby-seat" data-empty={!(p && p.joined !== false) || undefined} data-ready={(p && p.joined !== false && p.ready) || undefined}>
                 {p && p.joined !== false ? (
                   <>
-                    <span className="grid h-10 w-10 place-items-center rounded-full text-white" style={{ background: p.color, boxShadow: '0 0 0 2px #fff' }}>
+                    <span className="ew-rank-chip ew-seat-chip" style={{ '--ew-seat': p.color } as React.CSSProperties} aria-hidden="true">
                       <PawnIcon pawn={p.pawn} size={20} />
                     </span>
                     <span className="flex-1 font-extrabold">
                       {p.name} {p.kind === 'bot' && <small className="block text-xs text-[var(--ew-muted)]">🤖 Bilgisayar · {BOT_LABELS[p.difficulty ?? 'medium']}</small>} {p.seat === snap.seat && <span className="text-xs text-[var(--ew-muted)]">(sen)</span>}
                     </span>
-                    <span className={`text-sm font-bold ${p.ready ? 'text-[var(--ew-good)]' : 'text-[var(--ew-muted)]'}`}>{p.ready ? 'Hazır' : 'Hazırlanıyor'}</span>
+                    <span className="ew-ready-pill" data-ready={p.ready}>{p.ready ? 'Hazır' : 'Hazırlanıyor'}</span>
                   </>
                 ) : (
-                  <span className="flex-1 py-2 text-[var(--ew-muted)]">Rakip bekleniyor…</span>
+                  <>
+                    <span className="ew-seat-empty" aria-hidden="true" />
+                    <span className="flex-1 py-2 font-bold text-[var(--ew-muted)]">Rakip bekleniyor…</span>
+                  </>
                 )}
               </li>
             ))}
@@ -389,7 +399,7 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
           <button type="button" className={`ew-btn ${me.ready ? 'ew-btn-dark' : 'ew-btn-green'}`} disabled={room.busy} onClick={() => void room.send({ type: 'SET_READY', ready: !me.ready })}>
             <Check size={18} /> {me.ready ? 'Hazır değilim' : 'Hazırım'}
           </button>
-          <button type="button" className="ew-btn ew-btn-big" disabled={snap.seat !== 0 || !everyoneReady || room.busy} onClick={() => { unlockAudio(); void room.send({ type: 'START' }); }}>
+          <button type="button" className={`ew-btn ew-btn-big ${everyoneReady ? 'ew-shine-btn' : ''}`} disabled={snap.seat !== 0 || !everyoneReady || room.busy} onClick={() => { unlockAudio(); void room.send({ type: 'START' }); }}>
             <Play size={22} /> Oyunu başlat
           </button>
           {!everyoneReady && <p className="text-center text-sm text-[var(--ew-muted)]">İnsan oyuncular “Hazırım” deyince ev sahibi başlatabilir. Botlar otomatik hazırdır. İlk sırayı zar belirler.</p>}

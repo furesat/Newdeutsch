@@ -78,7 +78,8 @@ Hızlı oyun / ev kuralları ileride ayrı `mode` olarak eklenebilir; varsayıla
 - **Sahipsiz mülk**: Satın al (para yeterliyse) ya da açık artırma. Para yetmiyorsa önce ipotek edilebilir.
 - **Açık artırma**: İki oyuncu da katılır (reddeden dahil). Her teklif en yüksekten büyük ve nakitten küçük/eşit olmalı.
   En yüksek teklif sahibi çekilemez. Diğer herkes çekilince en yüksek teklif kazanır; kimse teklif vermezse mülk bankada kalır.
-  Süre yok: bağlantı kopması kimseyi kaybettirmez.
+  Süre: sunucu saati 15 sn ile başlar, her teklif kalan süreyi en az 10 sn'ye çıkarır. Süre dolunca çekilmeyen herkes
+  çekilmiş sayılır (bağlantısı kopan da). Süresi olmayan eski kayıtlar süresiz devam eder.
 - **Başkasının mülkü**: kira (aşağıda). İpotekliyse kira yok. Hapisteki sahip de kira alır.
 - **Vergi**: Gelir Vergisi ₺200, Lüks Vergisi ₺100.
 - **Hapse Gir**: doğrudan hapis, Başlangıç parası yok. Hapis köşesine normal gelmek yalnızca ziyarettir.

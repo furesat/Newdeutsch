@@ -19,7 +19,7 @@ function useFonts() {
     const l = document.createElement('link');
     l.id = FONTS_ID;
     l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap';
+    l.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap';
     document.head.appendChild(l);
   }, []);
 }

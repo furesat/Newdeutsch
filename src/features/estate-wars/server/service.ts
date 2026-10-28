@@ -1,13 +1,14 @@
 // Estate Wars — server-authoritative game service (transport-agnostic; api/estate.ts wires it to Vercel).
 // Clients send intents; the server loads the snapshot, validates and applies them with the rules engine,
 // stores the result with a version compare-and-set and pings both phones.
-import { addPlayer, applyAction, createGame, configureLobby, errorMessage, rememberCommand } from '../engine/engine.js';
+import { addPlayer, applyAction, createGame, configureLobby, errorMessage, expireAuction, rememberCommand } from '../engine/engine.js';
 import { RuleError, type Action, type GameState, type LogEntry, type Rng, type LobbySlot } from '../engine/types.js';
 import { toPublicView, type PublicState } from '../engine/view.js';
 import { mapTheme } from '../engine/themes.js';
 import { DEFAULT_SETTINGS } from '../engine/board.js';
 import type { EstateStore, GameRecord } from './store.js';
 import { nextBotDelay, runBotTick } from './botRunner.js';
+import { runAuctionTimer, SYSTEM_COMMAND_PREFIX } from './auctionTimer.js';
 
 export type Broadcast = (topic: string, event: string, payload: Record<string, unknown>) => Promise<void>;
 
@@ -186,7 +187,10 @@ export function createEstateService(deps: ServiceDeps) {
   async function state(body: Record<string, unknown>): Promise<Reply> {
     const a = await authed(body);
     if ('status' in a) return a;
-    a.rec = await runBotTick(a.rec, deps.store, deps.rng, now(), ping);
+    // One clock reading for both: a bot can never act on an auction the timer saw as expired.
+    const t = now();
+    a.rec = await runAuctionTimer(a.rec, deps.store, t, ping);
+    a.rec = await runBotTick(a.rec, deps.store, deps.rng, t, ping);
     await deps.store.touch(a.rec.id, a.seat).catch(() => undefined);
     const me = a.rec.seats.find((x) => x.seat === a.seat);
     if (me) me.lastSeen = now();
@@ -201,17 +205,22 @@ export function createEstateService(deps: ServiceDeps) {
     const commandId = String(body.commandId ?? '');
     const baseVersion = Number(body.baseVersion);
     const action = body.move as Action | undefined;
-    // `bot_<version>_<seat>` ids belong to the server's bot runner; a client could otherwise pre-claim one and stall every bot tick.
-    if (!COMMAND_RE.test(commandId) || commandId.startsWith('bot_') || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type) || !Number.isInteger(baseVersion))
+    // `bot_*` / `sys_*` ids belong to the server (bot runner, auction clock); a client could otherwise pre-claim one and stall it.
+    if (!COMMAND_RE.test(commandId) || commandId.startsWith('bot_') || commandId.startsWith(SYSTEM_COMMAND_PREFIX) || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type) || !Number.isInteger(baseVersion))
       return err(400, 'Geçersiz komut.');
     // A client can never be ahead of the server; a stale one is fine: the command is re-validated
     // against the newest snapshot (trade accepts carry id + revision, bids must beat the current high).
     if (baseVersion > rec.version) return err(409, 'Oyun durumu güncellendi; ekranın yenilendi.', view(rec, seat));
+    const beforeClock = rec.version;
+    rec = await runAuctionTimer(rec, deps.store, now(), ping);
+    if (rec.version !== beforeClock && (action.type === 'BID' || action.type === 'PASS_AUCTION')) return err(409, 'Süre doldu; tokmak indi.', view(rec, seat));
     for (let attempt = 0; attempt < 4; attempt++) {
       if (rec.state.recent.includes(commandId)) return { status: 200, body: { ...view(rec, seat), duplicate: true } };
       let next: GameState;
       try {
-        next = applyAction(rec.state, seat, action, deps.rng, now());
+        // A due auction clock closes first, so a late bid meets the closed auction, not an open one.
+        const t = now();
+        next = applyAction(expireAuction(rec.state, t) ?? rec.state, seat, action, deps.rng, t);
       } catch (e) {
         if (e instanceof RuleError) return err(422, e.message, view(rec, seat));
         throw e;

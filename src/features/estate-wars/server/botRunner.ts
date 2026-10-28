@@ -1,7 +1,7 @@
 // One due bot intent per authenticated heartbeat. No resident worker, timer or browser-provided action.
 import { planBotAction, seededRng } from '../engine/bot/index.js';
 import { offerSignature } from '../engine/bot/trade.js';
-import { applyAction, rememberCommand } from '../engine/engine.js';
+import { applyAction, expireAuction, rememberCommand } from '../engine/engine.js';
 import type { Action, GameState, Rng } from '../engine/types.js';
 import type { EstateStore, GameRecord } from './store.js';
 
@@ -44,6 +44,8 @@ function decisionSeed(id: string, version: number, seat: number): number {
 }
 export async function runBotTick(rec: GameRecord, store: EstateStore, rng: Rng, now: number, ping: (rec: GameRecord, version: number) => Promise<void>): Promise<GameRecord> {
   if ((rec.state.botProgress?.nextAt ?? 0) > now) return rec;
+  // An auction past its deadline belongs to the auction timer, never to a late bot bid.
+  if (expireAuction(rec.state, now)) return rec;
   for (const seat of botActors(rec.state)) {
     const action = planBotAction(rec.state, seat, seededRng(decisionSeed(rec.id, rec.version, seat)));
     if (!action) continue;
