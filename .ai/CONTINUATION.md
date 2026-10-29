@@ -1,7 +1,10 @@
 st: stable
 phase: done
-last: "Estate Wars Turkish letters: supplement fonts for Ğ ğ İ Ş ş (Lilita One/Fredoka lack them) + Estate Wars seat link (continue the same seat on another device) + Estate Wars bot buy threshold .9 → .7 (2-player bots sent ~80 % of streets to auction) + Estate Wars live bot stall fix (bot command ids shorter than the DB minimum of 8 chars → estate_commit 400 → Bağlantı yok) + phone-size check of the new design on main (iPhone SE 320×568, iPhone 13, iPhone 14 Pro Max, Pixel 7) + game-over name fix"
+last: "Estate Wars Turkish letters: supplement fonts for Ğ ğ İ Ş ş + Estate Wars sound after an app switch on iOS (fresh AudioContext on the next tap) + Estate Wars seat link (continue the same seat on another device) + Estate Wars bot buy threshold .9 → .7 (2-player bots sent ~80 % of streets to auction) + Estate Wars live bot stall fix (bot command ids shorter than the DB minimum of 8 chars → estate_commit 400 → Bağlantı yok) + phone-size check of the new design on main (iPhone SE 320×568, iPhone 13, iPhone 14 Pro Max, Pixel 7) + game-over name fix"
 chg:
+- f: src/features/estate-wars/audio/sound.ts, src/features/estate-wars/tests/sound-lifecycle.test.ts
+  a: fix
+  n: "hidden page → context marked stale + suspended; next tap anywhere (window capture pointerdown/touchend/keydown) closes it and builds a fresh one; any non-running state (incl. Safari 'interrupted') resumed; play() skips a stale context; still no context without a tap"
 - f: public/estate-wars/fonts/*, scripts/estate-fonts/build_tr_fonts.py, src/features/estate-wars/ui/estate.css, src/features/estate-wars/tests/turkish-fonts.test.ts, docs/estate-wars/README.md
   a: fix
   n: "EW Display TR (from Lilita One, breve from Fredoka Bold) + EW Fredoka TR 500/600/700, ~1.5 KB each, only U+011E-011F/0130/015E-015F, listed right after the original family; OFL.txt shipped, RFN 'Lilita' not used; guard test checks every font list + files"
@@ -18,6 +21,10 @@ chg:
   a: fix
   n: "game-over ranking: only the name truncates, (sen)/iflas tags shrink-0; panel p-4 below 360 px (was 'Furkan (…' at 320 px)"
 vfy:
+- c: "npm run lint; TZ=Europe/Vienna npm test (1379; 2 new lifecycle tests fail on the old code); estate-e2e (20); Chromium hidden → visible → tap: [closed, running]"
+  r: pass
+- c: "real iPhone Safari app switch"
+  r: skip — to verify by owner
 - c: "npm run lint; TZ=Europe/Vienna npm test (1378); build; responsive (36); estate-e2e (20); Chromium render of ŞANS/İFLAS/Değirmen in the built game"
   r: pass
 - c: "npm run lint; TZ=Europe/Vienna npm test (1374); validate:vocabulary; build; estate-e2e (20, new seat-link step on a third browser); multiplayer e2e (9); responsive (36)"

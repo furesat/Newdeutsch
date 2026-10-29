@@ -16,6 +16,9 @@ let master: GainNode | null = null;
 let reverb: ConvolverNode | null = null;
 let noiseBuffer: AudioBuffer | null = null;
 let lastPlayed: Partial<Record<Sfx, number>> = {};
+/** Set while the page is hidden: iOS leaves the context suspended/"interrupted" or silently dead after an app switch. */
+let stale = false;
+let lifecycleBound = false;
 let footstep = 0;
 
 const COOLDOWN: Partial<Record<Sfx, number>> = {
@@ -114,11 +117,40 @@ function createAudio(): void {
   }
 }
 
+function dropAudio(): void {
+  const old = ctx;
+  ctx = null;
+  master = null;
+  reverb = null;
+  noiseBuffer = null;
+  stale = false;
+  if (old && old.state !== 'closed') void old.close().catch(() => undefined);
+}
+
+/** After WhatsApp, a call or the lock screen, the next tap anywhere builds a fresh context (old one closed). */
+function bindLifecycle(): void {
+  if (lifecycleBound || typeof document === 'undefined') return;
+  lifecycleBound = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'hidden' || !ctx) return;
+    stale = true;
+    void ctx.suspend().catch(() => undefined);
+  });
+  window.addEventListener('pagehide', () => { if (ctx) stale = true; });
+  // Capture phase on window: sheets and overlays count as the unlocking tap too. touchend is what iOS accepts.
+  for (const ev of ['pointerdown', 'touchend', 'keydown'] as const) {
+    window.addEventListener(ev, () => { if (ctx) unlockAudio(); }, { capture: true, passive: true });
+  }
+}
+
 /** Call synchronously from a click / pointer gesture. No automatic playback on page load. */
 export function unlockAudio(): void {
   if (!soundOn()) return;
+  bindLifecycle();
+  if (ctx && (stale || ctx.state === 'closed')) dropAudio();
   createAudio();
-  if (ctx?.state === 'suspended') void ctx.resume().catch(() => undefined);
+  // "suspended" (autoplay, background) and Safari's "interrupted" (calls, other apps) both need resume().
+  if (ctx && ctx.state !== 'running') void ctx.resume().catch(dropAudio);
 }
 
 interface Voice {
@@ -217,7 +249,8 @@ export function play(sfx: Sfx): void {
   // No context creation here: remote game events must not violate autoplay rules.
   const c = ctx;
   // Scheduling during resume is valid: the first tapped effect plays when iOS unlocks.
-  if (!c || c.state === 'closed' || !master) return;
+  // A context from before an app switch stays silent; wait for the next tap to replace it.
+  if (!c || stale || c.state === 'closed' || !master) return;
   const now = performance.now();
   const cooldown = COOLDOWN[sfx] ?? 0;
   if (cooldown && now - (lastPlayed[sfx] ?? -Infinity) < cooldown) return;
