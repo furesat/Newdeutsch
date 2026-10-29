@@ -34,3 +34,18 @@ npm run build
 node scripts/estate-local-server.mjs 4180     # bellek içi sunucu: http://localhost:4180/private/estate-wars
 node scripts/estate-e2e.mjs http://localhost:4180   # iki tarayıcılı uçtan uca maç
 ```
+
+## Yazı tipleri ve Türkçe harfler
+
+Başlıklar Lilita One, ara başlıklar Fredoka, metin Nunito (Google Fonts). Lilita One ve Fredoka'da **Ğ ğ İ Ş ş** yok;
+bu harfler başka bir yazı tipinden çizilip sırıtıyordu. `public/estate-wars/fonts/` içindeki küçük ek yazı tipleri
+(`EW Display TR`, `EW Fredoka TR` 500/600/700, her biri ~1,5 KB) yalnızca bu beş harfi, her yazı tipinin kendi
+harf ve işaretlerinden (S + çengel, G + kısa işaret, I + nokta) üretilmiş olarak taşır. CSS'te özgün ailenin hemen
+ardından gelir (`'Lilita One', 'EW Display TR', …`); tarayıcı yalnızca eksik harfleri oradan alır ve dosya ancak sayfada
+bu harfler varken iner (`unicode-range`). Lilita One'da kısa işaret (breve) olmadığından Ğ/ğ için Fredoka Bold'un
+işareti büyütülerek kullanıldı. Lisans: SIL OFL 1.1 (`fonts/OFL.txt`); “Lilita” ayrılmış ad olduğu için değiştirilmiş
+sürümün adı “EW Display TR”. Yeniden üretmek için (`pip install fonttools brotli`):
+
+    python3 scripts/estate-fonts/build_tr_fonts.py LilitaOne-Regular.ttf "Fredoka[wdth,wght].ttf" public/estate-wars/fonts
+
+Kaynak dosyalar: github.com/google/fonts → `ofl/lilitaone`, `ofl/fredoka`. Koruma: `tests/turkish-fonts.test.ts`.
