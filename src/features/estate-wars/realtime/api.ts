@@ -1,6 +1,7 @@
 // Estate Wars — browser side of /api/estate plus the per-device seat sessions (localStorage).
 import type { Action, PublicState, MapTheme, LobbySlot } from '../engine';
-import { t } from '../i18n';
+import { getLang, t } from '../i18n';
+import { knownMsg, msgText } from '../i18n/messages';
 
 export interface Presence {
   seat: number;
@@ -55,7 +56,8 @@ async function post<T>(body: Record<string, unknown>, tries = 3): Promise<T> {
       }
       if (!r.ok) {
         const snap = typeof data.version === 'number' && data.view ? (data as unknown as RoomSnapshot) : undefined;
-        throw new ApiError(r.status, String(data.error ?? t('err.server')), snap);
+        // Newer servers send a key (`msg`) so the error reads in this player's language.
+        throw new ApiError(r.status, knownMsg(data.msg) ? msgText(getLang(), data.msg, snap?.view.settings.mapTheme) : String(data.error ?? t('err.server')), snap);
       }
       return data as T;
     } catch (e) {

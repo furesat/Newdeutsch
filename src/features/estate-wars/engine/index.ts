@@ -5,3 +5,4 @@ export * from './rules.js';
 export * from './engine.js';
 export * from './view.js';
 export * from './themes.js';
+export * from './messages.js';

@@ -1,4 +1,5 @@
 // Estate Wars — shared game types (pure data, no I/O). Imported by the client and by api/estate.ts.
+import type { Msg } from './messages.js';
 
 export type TileKind = 'go' | 'street' | 'rail' | 'utility' | 'chance' | 'community' | 'tax' | 'jail' | 'parking' | 'gotojail';
 export type GroupId = 'brown' | 'sky' | 'pink' | 'orange' | 'red' | 'yellow' | 'green' | 'navy' | 'rail' | 'utility';
@@ -82,7 +83,7 @@ export type Creditor = number | 'bank';
 /** What happens once a pending payment has been settled. */
 export type Continuation =
   | { kind: 'afterMove' }
-  | { kind: 'payments'; payments: { from: number; to: number; amount: number }[]; reason: string }
+  | { kind: 'payments'; payments: { from: number; to: number; amount: number }[]; reason: string; why?: Msg }
   | { kind: 'jailMove'; dice: [number, number] }
   | { kind: 'resume'; phase: Phase };
 
@@ -121,7 +122,7 @@ export type Phase =
       /** Server clock (ms) when the auction closes; every bid pushes it out. Older saves have none (no timer). */
       endsAt?: number;
     }
-  | { kind: 'debt'; debtor: number; creditor: Creditor; amount: number; reason: string; then: Continuation; rent?: boolean }
+  | { kind: 'debt'; debtor: number; creditor: Creditor; amount: number; reason: string; why?: Msg; then: Continuation; rent?: boolean }
   | { kind: 'postRoll'; canRollAgain: boolean }
   | { kind: 'over' };
 
@@ -156,6 +157,8 @@ export interface LogEntry {
   amount?: number;
   tile?: number;
   card?: string;
+  /** Key + parameters of `text`, so each reader sees it in their own language (older entries have only `text`). */
+  msg?: Msg;
 }
 
 export type MapTheme = 'mixed' | 'cyprus' | 'austria' | 'istanbul';
@@ -233,6 +236,7 @@ export class RuleError extends Error {
   constructor(
     public code: string,
     message: string,
+    public msg?: Msg,
   ) {
     super(message);
   }

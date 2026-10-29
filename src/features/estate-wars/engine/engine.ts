@@ -2,7 +2,8 @@
 // The server is the only caller that persists results; the client uses it read-only (canDo).
 import { BOARD_SIZE, DEFAULT_SETTINGS, GROUP_TILES, JAIL_TILE, OWNABLE, interestOnly, mortgageValue, tile, unmortgageCost } from './board.js';
 import { card, deckCards } from './cards.js';
-import { nameLocative, nameDative } from './themes.js';
+import { describeSide, trText } from './messageText.js';
+import { msg, type Msg, type MsgKey, type MsgParam } from './messages.js';
 import {
   activeSeats,
   buildingCounts,
@@ -36,8 +37,13 @@ interface Ctx {
   now: number;
 }
 
-function fail(code: string, message: string): never {
-  throw new RuleError(code, message);
+function fail(code: string, k: MsgKey, p?: Record<string, MsgParam>): never {
+  const m = msg(k, p);
+  throw new RuleError(code, trText(m), m);
+}
+
+function failCheck(code: string, chk: { reason: string; msg: Msg }): never {
+  throw new RuleError(code, chk.reason, chk.msg);
 }
 
 function clone<T>(v: T): T {
@@ -71,10 +77,10 @@ function newPlayer(seat: number, name: string, pawn: string, settings: Settings)
 }
 
 export function createGame(host: { name: string; pawn: string }, now: number, settings: Settings = DEFAULT_SETTINGS): GameState {
-  if (!Number.isInteger(settings.maxPlayers) || settings.maxPlayers < 2 || settings.maxPlayers > 4) fail('players', '2–4 oyuncu seç.');
+  if (!Number.isInteger(settings.maxPlayers) || settings.maxPlayers < 2 || settings.maxPlayers > 4) fail('players', 'rule.players');
   const name = cleanName(host.name);
-  if (!name) fail('name', 'Bir isim yaz.');
-  if (!PAWNS.includes(host.pawn as Pawn)) fail('pawn', 'Geçersiz piyon.');
+  if (!name) fail('name', 'rule.name');
+  if (!PAWNS.includes(host.pawn as Pawn)) fail('pawn', 'rule.pawn');
   const props: GameState['props'] = {};
   for (const i of OWNABLE) props[String(i)] = { owner: null, mortgaged: false, houses: 0 };
   const s: GameState = {
@@ -96,65 +102,65 @@ export function createGame(host: { name: string; pawn: string }, now: number, se
     endedAt: null,
     recent: [],
   };
-  log({ s, rng: { int: () => 0 }, now }, { kind: 'info', text: `${name} masayı kurdu. Hadi bakalım! 🎲`, seat: 0 });
+  log({ s, rng: { int: () => 0 }, now }, { kind: 'info', msg: msg('ev.created', { name }), seat: 0 });
   return s;
 }
 
 /** Seat a new player in the lobby (server checks the invite). */
 export function addPlayer(state: GameState, p: { name: string; pawn: string }, now: number): { state: GameState; seat: number } {
-  if (state.status !== 'lobby') fail('started', 'Oyun zaten başladı.');
+  if (state.status !== 'lobby') fail('started', 'rule.started');
   const empty = state.players.find(p => p.joined === false && p.kind !== 'bot');
-  if (!empty && state.players.length >= state.settings.maxPlayers) fail('full', 'Masa dolu.');
+  if (!empty && state.players.length >= state.settings.maxPlayers) fail('full', 'rule.full');
   const name = cleanName(p.name);
-  if (!name) fail('name', 'Bir isim yaz.');
-  if (!PAWNS.includes(p.pawn as Pawn)) fail('pawn', 'Geçersiz piyon.');
-  if (state.players.some((x) => x.joined !== false && x.pawn === p.pawn)) fail('pawn', 'Bu piyon alınmış, başka birini seç.');
+  if (!name) fail('name', 'rule.name');
+  if (!PAWNS.includes(p.pawn as Pawn)) fail('pawn', 'rule.pawn');
+  if (state.players.some((x) => x.joined !== false && x.pawn === p.pawn)) fail('pawn', 'rule.pawnTaken');
   const s = clone(state);
   const seat = empty?.seat ?? s.players.length;
   const joined = { ...newPlayer(seat, name, p.pawn, s.settings), kind: 'human' as const, joined: true };
   if (empty) { joined.color = empty.color; s.players[seat] = joined; }
   else s.players.push(joined);
-  log({ s, rng: { int: () => 0 }, now }, { kind: 'info', text: `${name} de masada! Başlasın kapışma. 🤝`, seat });
+  log({ s, rng: { int: () => 0 }, now }, { kind: 'info', msg: msg('ev.joined', { name }), seat });
   return { state: s, seat };
 }
 
 /** Lobby edits preserve occupied human seats and their identity. No seat token exists for a bot. */
 export function configureLobby(state: GameState, seat: number, slots: LobbySlot[], now: number): GameState {
-  if (seat !== 0) fail('host', 'Koltukları yalnızca ev sahibi düzenleyebilir.');
-  if (state.status !== 'lobby') fail('started', 'Oyun başladıktan sonra koltuklar değişmez.');
-  if (!Array.isArray(slots) || slots.length < 2 || slots.length > 4 || slots[0]?.kind !== 'human' || slots.some(slot => !slot || !['human', 'bot'].includes(slot.kind))) fail('slots', 'Ev sahibi dahil 2–4 oyuncu seç.');
+  if (seat !== 0) fail('host', 'rule.hostSeats');
+  if (state.status !== 'lobby') fail('started', 'rule.seatsLocked');
+  if (!Array.isArray(slots) || slots.length < 2 || slots.length > 4 || slots[0]?.kind !== 'human' || slots.some(slot => !slot || !['human', 'bot'].includes(slot.kind))) fail('slots', 'rule.slots');
   const s = clone(state);
-  for (const p of s.players) if (p.joined !== false && p.kind !== 'bot' && (!slots[p.seat] || slots[p.seat].kind !== 'human')) fail('occupied', 'Katılmış insan oyuncu kaldırılamaz veya bot yapılamaz.');
+  for (const p of s.players) if (p.joined !== false && p.kind !== 'bot' && (!slots[p.seat] || slots[p.seat].kind !== 'human')) fail('occupied', 'rule.occupied');
   const takenPawns = new Set(s.players.filter(p => p.joined !== false && p.kind !== 'bot').map(p => p.pawn));
   const colors = new Set(slots.flatMap((slot, i) => slot.kind === 'human' ? [state.players[i]?.kind !== 'bot' ? state.players[i]?.color ?? SEAT_COLORS[i] : SEAT_COLORS[i]] : []));
   s.settings.maxPlayers = slots.length;
   s.players = slots.map((slot, i) => {
-    if (!slot || !['human', 'bot'].includes(slot.kind)) fail('slots', 'Geçersiz koltuk.');
+    if (!slot || !['human', 'bot'].includes(slot.kind)) fail('slots', 'rule.slot');
     const old = state.players[i];
     if (old && old.joined !== false && old.kind !== 'bot') return clone(old);
     if (slot.kind === 'human') return { ...newPlayer(i, 'Davet bekleniyor', PAWNS[i], s.settings), kind: 'human', joined: false };
-    if (!['very_easy', 'easy', 'medium', 'hard'].includes(String(slot.difficulty))) fail('difficulty', 'Bot zorluğunu seç.');
+    if (!['very_easy', 'easy', 'medium', 'hard'].includes(String(slot.difficulty))) fail('difficulty', 'rule.difficulty');
     const pawn = slot.pawn || PAWNS.find(p => !takenPawns.has(p))!;
-    if (!PAWNS.includes(pawn as Pawn) || takenPawns.has(pawn)) fail('pawn', 'Her oyuncunun piyonu farklı olmalı.');
+    if (!PAWNS.includes(pawn as Pawn) || takenPawns.has(pawn)) fail('pawn', 'rule.pawnUnique');
     const color = slot.color || SEAT_COLORS.find(c => !colors.has(c))!;
-    if (!SEAT_COLORS.includes(color) || colors.has(color)) fail('color', 'Her oyuncunun rengi farklı olmalı.');
+    if (!SEAT_COLORS.includes(color) || colors.has(color)) fail('color', 'rule.colorUnique');
     takenPawns.add(pawn); colors.add(color);
     return { ...newPlayer(i, cleanName(slot.name) || ['Şaşkın Şakir', 'Acemi Ali', 'Hesapçı Hakan', 'Emlak Kurdu'][i - 1] || 'Emlakçı', pawn, s.settings), color, kind: 'bot', difficulty: slot.difficulty, joined: true, ready: true };
   });
   // Changing the lobby invalidates readiness for the host, without changing guests' choices.
   s.players[0].ready = false;
-  log({ s, now, rng: { int: () => 0 } }, { kind: 'info', text: 'Ev sahibi masa koltuklarını düzenledi.', seat: 0 });
+  log({ s, now, rng: { int: () => 0 } }, { kind: 'info', msg: msg('ev.seats'), seat: 0 });
   return s;
 }
 
-function log(c: Ctx, e: Omit<LogEntry, 'seq' | 'at'>): void {
+type LogInput = Omit<LogEntry, 'seq' | 'at' | 'text' | 'msg'> & { msg: Msg };
+function log(c: Ctx, e: LogInput): void {
   c.s.seq += 1;
-  c.s.log.push({ ...e, seq: c.s.seq, at: c.now });
+  c.s.log.push({ ...e, text: trText(e.msg), seq: c.s.seq, at: c.now });
   if (c.s.log.length > LOG_LIMIT) c.s.log.splice(0, c.s.log.length - LOG_LIMIT);
 }
 
 const nameOf = (c: Ctx, seat: number) => c.s.players[seat].name;
-const fmt = (n: number) => `₺${n.toLocaleString('tr-TR')}`;
 
 function rollDice(rng: Rng): [number, number] {
   return [rng.int(6) + 1, rng.int(6) + 1];
@@ -171,7 +177,7 @@ function shuffle(ids: string[], rng: Rng): string[] {
 
 // ——— money ———
 
-function pay(c: Ctx, from: Creditor, to: Creditor, amount: number, text: string, rent = false): void {
+function pay(c: Ctx, from: Creditor, to: Creditor, amount: number, m: Msg, rent = false): void {
   if (amount <= 0) return;
   if (from !== 'bank') c.s.players[from].cash -= amount;
   if (to !== 'bank') c.s.players[to].cash += amount;
@@ -179,29 +185,37 @@ function pay(c: Ctx, from: Creditor, to: Creditor, amount: number, text: string,
     c.s.players[from].stats.rentPaid += amount;
     c.s.players[to].stats.rentReceived += amount;
   }
-  log(c, { kind: 'money', text, from: from === 'bank' ? undefined : from, to: to === 'bank' ? undefined : to, amount });
+  log(c, { kind: 'money', msg: m, from: from === 'bank' ? undefined : from, to: to === 'bank' ? undefined : to, amount });
 }
 
 /** Charge a payment now, or open debt resolution when cash is short. */
-function charge(c: Ctx, debtor: number, creditor: Creditor, amount: number, reason: string, then: Continuation, rent = false): void {
+function paidMsg(c: Ctx, debtor: number, creditor: Creditor, amount: number, why: Msg): Msg {
+  return creditor === 'bank'
+    ? msg('ev.paidBank', { name: nameOf(c, debtor), amount, why })
+    : msg('ev.paid', { name: nameOf(c, debtor), to: nameOf(c, creditor), amount, why });
+}
+
+function charge(c: Ctx, debtor: number, creditor: Creditor, amount: number, why: Msg, then: Continuation, rent = false): void {
   if (amount <= 0) {
     proceed(c, then);
     return;
   }
-  const who = creditor === 'bank' ? 'bankaya' : nameDative(nameOf(c, creditor));
   if (c.s.players[debtor].cash >= amount) {
-    pay(c, debtor, creditor, amount, `${nameOf(c, debtor)} ${who} ${fmt(amount)} ödedi (${reason}).`, rent);
+    pay(c, debtor, creditor, amount, paidMsg(c, debtor, creditor, amount, why), rent);
     proceed(c, then);
     return;
   }
-  log(c, { kind: 'info', text: `${nameOf(c, debtor)} ${fmt(amount)} borcu ödeyemiyor: bina sat, ipotek et ya da takas yap.`, seat: debtor, amount });
-  c.s.phase = { kind: 'debt', debtor, creditor, amount, reason, then, rent };
+  log(c, { kind: 'info', msg: msg('ev.cantPay', { name: nameOf(c, debtor), amount }), seat: debtor, amount });
+  c.s.phase = { kind: 'debt', debtor, creditor, amount, reason: trText(why), why, then, rent };
 }
+
+/** Saved games from before structured reasons only carry the Turkish text. */
+const whyOf = (x: { reason: string; why?: Msg }): Msg => x.why ?? msg('why.raw', { text: x.reason });
 
 function proceed(c: Ctx, then: Continuation): void {
   if (c.s.status !== 'playing') return;
   if (then.kind === 'afterMove') afterMove(c);
-  else if (then.kind === 'payments') settlePayments(c, then.payments, then.reason);
+  else if (then.kind === 'payments') settlePayments(c, then.payments, whyOf(then));
   else if (then.kind === 'resume') c.s.phase = then.phase;
   else {
     const seat = c.s.turn.seat;
@@ -217,14 +231,14 @@ function afterMove(c: Ctx): void {
 
 // ——— movement ———
 
-function sendToJail(c: Ctx, seat: number, _why: string): void {
+function sendToJail(c: Ctx, seat: number): void {
   const p = c.s.players[seat];
   const from = p.position;
   p.position = JAIL_TILE;
   p.inJail = true;
   p.jailTurns = 0;
   if (seat === c.s.turn.seat) c.s.turn.doubles = 0;
-  log(c, { kind: 'jail', text: `${p.name} hapse girdi! 🚓`, seat, from, to: JAIL_TILE, path: 'jump' });
+  log(c, { kind: 'jail', msg: msg('ev.jail', { name: p.name }), seat, from, to: JAIL_TILE, path: 'jump' });
 }
 
 function leaveJail(c: Ctx, seat: number): void {
@@ -236,7 +250,7 @@ function leaveJail(c: Ctx, seat: number): void {
 function passGo(c: Ctx, seat: number): void {
   const p = c.s.players[seat];
   p.stats.passedGo += 1;
-  pay(c, 'bank', seat, c.s.settings.goSalary, `${p.name} Başlangıç’tan geçti ve ${fmt(c.s.settings.goSalary)} aldı.`);
+  pay(c, 'bank', seat, c.s.settings.goSalary, msg('ev.passGo', { name: p.name, amount: c.s.settings.goSalary }));
 }
 
 function move(c: Ctx, seat: number, steps: number, rent: RentContext): void {
@@ -244,7 +258,7 @@ function move(c: Ctx, seat: number, steps: number, rent: RentContext): void {
   const from = p.position;
   const to = (from + steps) % BOARD_SIZE;
   p.position = to;
-  log(c, { kind: 'move', text: `${p.name}, ${tile(to).name} durağına ulaştı! 📍`, seat, from, to, path: 'forward' });
+  log(c, { kind: 'move', msg: msg('ev.move', { name: p.name, tile: to }), seat, from, to, path: 'forward' });
   if (from + steps >= BOARD_SIZE) passGo(c, seat);
   landOn(c, seat, rent);
 }
@@ -253,7 +267,7 @@ function moveTo(c: Ctx, seat: number, to: number, collectGo: boolean, rent: Rent
   const p = c.s.players[seat];
   const from = p.position;
   p.position = to;
-  log(c, { kind: 'move', text: `${p.name}, ${tile(to).name} noktasında! 📍`, seat, from, to, path: 'forward' });
+  log(c, { kind: 'move', msg: msg('ev.moveTo', { name: p.name, tile: to }), seat, from, to, path: 'forward' });
   if (collectGo && to < from) passGo(c, seat);
   landOn(c, seat, rent);
 }
@@ -268,11 +282,11 @@ function landOn(c: Ctx, seat: number, rent: RentContext): void {
       afterMove(c);
       return;
     case 'gotojail':
-      sendToJail(c, seat, 'Hapse Gir karesi');
+      sendToJail(c, seat);
       afterMove(c);
       return;
     case 'tax':
-      charge(c, seat, 'bank', t.tax!, t.name, { kind: 'afterMove' });
+      charge(c, seat, 'bank', t.tax!, msg('why.tax', { tile: t.index }), { kind: 'afterMove' });
       return;
     case 'chance':
     case 'community':
@@ -285,18 +299,18 @@ function landOn(c: Ctx, seat: number, rent: RentContext): void {
         return;
       }
       if (pr.owner === seat || pr.mortgaged) {
-        if (pr.mortgaged && pr.owner !== seat) log(c, { kind: 'info', text: `${t.name} ipotekli — kira yok.`, seat, tile: t.index });
+        if (pr.mortgaged && pr.owner !== seat) log(c, { kind: 'info', msg: msg('ev.noRent', { tile: t.index }), seat, tile: t.index });
         afterMove(c);
         return;
       }
       let ctx = rent;
       if (t.kind === 'utility' && rent.utilityTen === -1) {
         const d = rollDice(c.rng);
-        log(c, { kind: 'dice', text: `${p.name} kira için zar attı: ${d[0]} + ${d[1]}.`, seat, dice: d });
+        log(c, { kind: 'dice', msg: msg('ev.rentDice', { name: p.name, d1: d[0], d2: d[1] }), seat, dice: d });
         ctx = { ...rent, utilityTen: d[0] + d[1] };
       }
       const amount = calculateRent(c.s, t.index, ctx);
-      charge(c, seat, pr.owner, amount, `${t.name} kirası`, { kind: 'afterMove' }, true);
+      charge(c, seat, pr.owner, amount, msg('why.rent', { tile: t.index }), { kind: 'afterMove' }, true);
     }
   }
 }
@@ -312,23 +326,24 @@ function drawCard(c: Ctx, seat: number, deck: DeckId): void {
   }
   const cd = card(id);
   const p = c.s.players[seat];
-  log(c, { kind: 'card', text: `${p.name} ${deck === 'chance' ? 'Şans' : 'Topluluk'} kartı çekti: “${cd.title}” — ${cd.text}`, seat, card: id });
+  log(c, { kind: 'card', msg: msg('ev.card', { name: p.name, deck, card: id, cardText: id }), seat, card: id });
   if (cd.effect.type === 'jailFree') p.jailCards.push(id);
   else pile.push(id);
 
   const e = cd.effect;
+  const why = msg('why.card', { card: id });
   switch (e.type) {
     case 'money':
       if (e.amount >= 0) {
-        pay(c, 'bank', seat, e.amount, `${p.name} bankadan ${fmt(e.amount)} aldı.`);
+        pay(c, 'bank', seat, e.amount, msg('ev.bankMoney', { name: p.name, amount: e.amount }));
         afterMove(c);
-      } else charge(c, seat, 'bank', -e.amount, cd.title, { kind: 'afterMove' });
+      } else charge(c, seat, 'bank', -e.amount, why, { kind: 'afterMove' });
       return;
     case 'jailFree':
       afterMove(c);
       return;
     case 'jail':
-      sendToJail(c, seat, cd.title);
+      sendToJail(c, seat);
       afterMove(c);
       return;
     case 'moveTo':
@@ -338,7 +353,7 @@ function drawCard(c: Ctx, seat: number, deck: DeckId): void {
       const from = p.position;
       const to = (from - e.steps + BOARD_SIZE) % BOARD_SIZE;
       p.position = to;
-      log(c, { kind: 'move', text: `${p.name} biraz geri gitti. Durak: ${tile(to).name}!`, seat, from, to, path: 'back' });
+      log(c, { kind: 'move', msg: msg('ev.back', { name: p.name, tile: to }), seat, from, to, path: 'back' });
       landOn(c, seat, { dice: c.s.turn.dice });
       return;
     }
@@ -351,39 +366,39 @@ function drawCard(c: Ctx, seat: number, deck: DeckId): void {
     }
     case 'repairs': {
       const { houses, hotels } = buildingCounts(c.s, seat);
-      charge(c, seat, 'bank', houses * e.perHouse + hotels * e.perHotel, cd.title, { kind: 'afterMove' });
+      charge(c, seat, 'bank', houses * e.perHouse + hotels * e.perHotel, why, { kind: 'afterMove' });
       return;
     }
     case 'payEach': {
       // Two-player table: one creditor. With more seats the first unaffordable payment opens debt.
       const others = activeSeats(c.s).filter((x) => x !== seat);
-      payEachFrom(c, seat, others, e.amount, cd.title);
+      payEachFrom(c, seat, others, e.amount, why);
       return;
     }
     case 'collectEach': {
       const others = activeSeats(c.s).filter((x) => x !== seat);
-      collectEachTo(c, seat, others, e.amount, cd.title);
+      collectEachTo(c, seat, others, e.amount, why);
       return;
     }
   }
 }
 
-function settlePayments(c: Ctx, payments: { from: number; to: number; amount: number }[], reason: string): void {
+function settlePayments(c: Ctx, payments: { from: number; to: number; amount: number }[], why: Msg): void {
   const [payment, ...rest] = payments;
   if (!payment) { afterMove(c); return; }
-  if (c.s.players[payment.from].bankrupt || c.s.players[payment.to].bankrupt) { settlePayments(c, rest, reason); return; }
-  charge(c, payment.from, payment.to, payment.amount, reason, { kind: 'payments', payments: rest, reason });
+  if (c.s.players[payment.from].bankrupt || c.s.players[payment.to].bankrupt) { settlePayments(c, rest, why); return; }
+  charge(c, payment.from, payment.to, payment.amount, why, { kind: 'payments', payments: rest, reason: trText(why), why });
 }
-function payEachFrom(c: Ctx, seat: number, others: number[], amount: number, reason: string): void {
-  settlePayments(c, others.map(to => ({ from: seat, to, amount })), reason);
+function payEachFrom(c: Ctx, seat: number, others: number[], amount: number, why: Msg): void {
+  settlePayments(c, others.map(to => ({ from: seat, to, amount })), why);
 }
-function collectEachTo(c: Ctx, seat: number, others: number[], amount: number, reason: string): void {
-  settlePayments(c, others.map(from => ({ from, to: seat, amount })), reason);
+function collectEachTo(c: Ctx, seat: number, others: number[], amount: number, why: Msg): void {
+  settlePayments(c, others.map(from => ({ from, to: seat, amount })), why);
 }
 
 // ——— bankruptcy ———
 
-function bankrupt(c: Ctx, seat: number, creditor: Creditor, why: string): void {
+function bankrupt(c: Ctx, seat: number, creditor: Creditor, why: Msg): void {
   const s = c.s;
   const p = s.players[seat];
   let proceeds = 0;
@@ -412,14 +427,14 @@ function bankrupt(c: Ctx, seat: number, creditor: Creditor, why: string): void {
   p.inJail = false;
   if (s.trade && (s.trade.from === seat || s.trade.to === seat)) s.trade = null;
   s.mortgageChoices = s.mortgageChoices.filter((m) => m.seat !== seat);
-  log(c, { kind: 'bankrupt', text: `${p.name} iflas etti (${why}).`, seat, amount: cash });
+  log(c, { kind: 'bankrupt', msg: msg('ev.bankrupt', { name: p.name, why }), seat, amount: cash });
   const left = activeSeats(s);
   if (left.length <= 1) {
     s.status = 'over';
     s.winner = left[0] ?? null;
     s.endedAt = c.now;
     s.phase = { kind: 'over' };
-    if (s.winner !== null) log(c, { kind: 'win', text: `${s.players[s.winner].name} oyunu kazandı! Tebrikler! 🏆`, seat: s.winner });
+    if (s.winner !== null) log(c, { kind: 'win', msg: msg('ev.win', { name: s.players[s.winner].name }), seat: s.winner });
     return;
   }
   if (s.turn.seat === seat) endTurn(c);
@@ -443,7 +458,7 @@ function endTurn(c: Ctx): void {
   }
   s.turn = { seat: next, number: s.turn.number + 1, doubles: 0, dice: null };
   s.phase = { kind: 'awaitRoll' };
-  log(c, { kind: 'turn', text: `Sıra ${nameLocative(s.players[next].name)}! 🎲`, seat: next });
+  log(c, { kind: 'turn', msg: msg('ev.turn', { name: s.players[next].name }), seat: next });
 }
 
 // ——— trades ———
@@ -457,21 +472,21 @@ function normSide(raw: unknown): TradeSide {
   const cash = Math.floor(Number(r.cash ?? 0));
   const props = Array.isArray(r.props) ? [...new Set(r.props.map(Number))] : [];
   const jailCards = Array.isArray(r.jailCards) ? [...new Set(r.jailCards.map(String))] : [];
-  if (!Number.isFinite(cash) || cash < 0 || cash > 1_000_000) fail('trade', 'Geçersiz para miktarı.');
-  if (props.length > 28 || jailCards.length > 2) fail('trade', 'Geçersiz teklif.');
+  if (!Number.isFinite(cash) || cash < 0 || cash > 1_000_000) fail('trade', 'rule.cashAmount');
+  if (props.length > 28 || jailCards.length > 2) fail('trade', 'rule.offer');
   return { cash, props, jailCards };
 }
 
 function validateSide(s: GameState, seat: number, side: TradeSide): void {
-  if (s.players[seat].cash < side.cash) fail('trade', `${s.players[seat].name} teklif edilen parayı karşılayamıyor.`);
+  if (s.players[seat].cash < side.cash) fail('trade', 'rule.offerCash', { name: s.players[seat].name });
   for (const i of side.props) {
-    if (!OWNABLE.includes(i)) fail('trade', 'Geçersiz mülk.');
+    if (!OWNABLE.includes(i)) fail('trade', 'rule.property');
     const pr = propOf(s, i);
-    if (pr.owner !== seat) fail('trade', `${tile(i).name} artık ${nameDative(s.players[seat].name)} ait değil.`);
+    if (pr.owner !== seat) fail('trade', 'rule.notOwnedAnymore', { tile: i, name: s.players[seat].name });
     if (tile(i).kind === 'street' && groupBuildings(s, groupOf(i)) > 0)
-      fail('trade', `${tile(i).name}: renk grubunda bina varken mülk devredilemez. Önce binaları sat.`);
+      fail('trade', 'rule.groupBuilt', { tile: i });
   }
-  for (const id of side.jailCards) if (!s.players[seat].jailCards.includes(id)) fail('trade', 'Hapis kartı artık oyuncuda değil.');
+  for (const id of side.jailCards) if (!s.players[seat].jailCards.includes(id)) fail('trade', 'rule.jailCardGone');
 }
 
 function executeTrade(c: Ctx, t: TradeOffer): void {
@@ -483,8 +498,8 @@ function executeTrade(c: Ctx, t: TradeOffer): void {
   // Interest on mortgaged property received is due immediately (10 %).
   const interestA = t.get.props.filter((i) => propOf(s, i).mortgaged).reduce((n, i) => n + interestOnly(i), 0);
   const interestB = t.give.props.filter((i) => propOf(s, i).mortgaged).reduce((n, i) => n + interestOnly(i), 0);
-  if (a.cash - t.give.cash + t.get.cash < interestA) fail('trade', `${a.name} ipotekli mülklerin %10 faizini ödeyemez.`);
-  if (b.cash - t.get.cash + t.give.cash < interestB) fail('trade', `${b.name} ipotekli mülklerin %10 faizini ödeyemez.`);
+  if (a.cash - t.give.cash + t.get.cash < interestA) fail('trade', 'rule.interest', { name: a.name });
+  if (b.cash - t.get.cash + t.give.cash < interestB) fail('trade', 'rule.interest', { name: b.name });
 
   a.cash += t.get.cash - t.give.cash;
   b.cash += t.give.cash - t.get.cash;
@@ -508,18 +523,12 @@ function executeTrade(c: Ctx, t: TradeOffer): void {
   moveCards(t.get.jailCards, b, a);
   a.stats.trades += 1;
   b.stats.trades += 1;
-  log(c, { kind: 'trade', text: `${a.name} ile ${b.name} takas yaptı: ${describeSide(t.give)} ⇄ ${describeSide(t.get)}.`, seat: t.to });
-  if (interestA > 0) pay(c, t.from, 'bank', interestA, `${a.name} devralınan ipotekler için ${fmt(interestA)} faiz ödedi.`);
-  if (interestB > 0) pay(c, t.to, 'bank', interestB, `${b.name} devralınan ipotekler için ${fmt(interestB)} faiz ödedi.`);
+  log(c, { kind: 'trade', msg: msg('ev.trade', { a: a.name, b: b.name, give: t.give, get: t.get }), seat: t.to });
+  if (interestA > 0) pay(c, t.from, 'bank', interestA, msg('ev.interest', { name: a.name, amount: interestA }));
+  if (interestB > 0) pay(c, t.to, 'bank', interestB, msg('ev.interest', { name: b.name, amount: interestB }));
 }
 
-export function describeSide(t: TradeSide): string {
-  const parts: string[] = [];
-  if (t.cash > 0) parts.push(fmt(t.cash));
-  for (const i of t.props) parts.push(tile(i).name);
-  if (t.jailCards.length) parts.push(`${t.jailCards.length} hapis kartı`);
-  return parts.length ? parts.join(', ') : 'hiçbir şey';
-}
+export { describeSide };
 
 // ——— building auction helpers ———
 
@@ -546,7 +555,7 @@ function placeBuilding(c: Ctx, seat: number, i: number, price: number): void {
   }
   p.cash -= price;
   p.stats.built += 1;
-  log(c, { kind: 'build', text: `${p.name} ${tile(i).name} üzerine ${pr.houses === 5 ? 'otel' : `${pr.houses}. evi`} kurdu (${fmt(price)}).`, seat, tile: i, amount: price });
+  log(c, { kind: 'build', msg: pr.houses === 5 ? msg('ev.buildHotel', { name: p.name, tile: i, price }) : msg('ev.buildHouse', { name: p.name, tile: i, n: pr.houses, price }), seat, tile: i, amount: price });
 }
 
 // ——— the reducer ———
@@ -556,7 +565,7 @@ const BUILD_PHASES = new Set<Phase['kind']>(['awaitRoll', 'postRoll']);
 const TRADE_ACCEPT_PHASES = new Set<Phase['kind']>(['awaitRoll', 'postRoll', 'debt']);
 
 export function applyAction(state: GameState, seat: number, action: Action, rng: Rng, now: number): GameState {
-  if (!Number.isInteger(seat) || !state.players[seat] || state.players[seat].joined === false) fail('seat', 'Geçersiz oyuncu.');
+  if (!Number.isInteger(seat) || !state.players[seat] || state.players[seat].joined === false) fail('seat', 'rule.seat');
   const c: Ctx = { s: clone(state), rng, now };
   const s = c.s;
   const me = s.players[seat];
@@ -564,37 +573,37 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
   const ph = s.phase;
 
   const needPlaying = () => {
-    if (s.status !== 'playing') fail('status', s.status === 'over' ? 'Oyun bitti.' : 'Oyun henüz başlamadı.');
-    if (me.bankrupt) fail('bankrupt', 'İflas ettin.');
+    if (s.status !== 'playing') fail('status', s.status === 'over' ? 'rule.over' : 'rule.notStarted');
+    if (me.bankrupt) fail('bankrupt', 'rule.bankrupt');
   };
   const needTurn = () => {
     needPlaying();
-    if (!myTurn) fail('turn', 'Sıra sende değil.');
+    if (!myTurn) fail('turn', 'rule.turn');
   };
   const needManage = (set: Set<Phase['kind']>) => {
     needPlaying();
-    if (!set.has(ph.kind)) fail('phase', 'Şu anda bu işlem yapılamaz.');
+    if (!set.has(ph.kind)) fail('phase', 'rule.phase');
   };
 
   switch (action.type) {
     case 'CONFIGURE_LOBBY': return configureLobby(state, seat, action.slots, now);
     case 'SET_READY': {
-      if (s.status !== 'lobby') fail('status', 'Oyun başladı.');
+      if (s.status !== 'lobby') fail('status', 'rule.inPlay');
       me.ready = !!action.ready;
-      log(c, { kind: 'info', text: `${me.name} ${me.ready ? 'hazır' : 'hazır değil'}.`, seat });
+      log(c, { kind: 'info', msg: msg(me.ready ? 'ev.ready' : 'ev.notReady', { name: me.name }), seat });
       break;
     }
     case 'START': {
-      if (s.status !== 'lobby') fail('status', 'Oyun zaten başladı.');
-      if (seat !== 0) fail('host', 'Oyunu yalnızca ev sahibi başlatabilir.');
-      if (s.players.length < 2 || s.players.length < s.settings.maxPlayers || s.players.some(p => p.joined === false)) fail('players', 'İnsan oyuncuların katılması bekleniyor.');
-      if (!s.players.every((p) => p.ready)) fail('ready', 'Tüm insan oyuncular hazır olmalı.');
+      if (s.status !== 'lobby') fail('status', 'rule.started');
+      if (seat !== 0) fail('host', 'rule.hostStart');
+      if (s.players.length < 2 || s.players.length < s.settings.maxPlayers || s.players.some(p => p.joined === false)) fail('players', 'rule.waitHumans');
+      if (!s.players.every((p) => p.ready)) fail('ready', 'rule.allReady');
       // Highest opening roll starts; ties roll again.
       let starter = 0;
       for (let round = 0; round < 20; round++) {
         const rolls = s.players.map((p) => {
           const d = rollDice(rng);
-          log(c, { kind: 'dice', text: `${p.name} başlangıç zarı: ${d[0]} + ${d[1]}.`, seat: p.seat, dice: d });
+          log(c, { kind: 'dice', msg: msg('ev.startDice', { name: p.name, d1: d[0], d2: d[1] }), seat: p.seat, dice: d });
           return d[0] + d[1];
         });
         const top = Math.max(...rolls);
@@ -602,38 +611,38 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
           starter = rolls.indexOf(top);
           break;
         }
-        log(c, { kind: 'info', text: 'Beraberlik — zarlar yeniden atılıyor.' });
+        log(c, { kind: 'info', msg: msg('ev.tie') });
       }
       s.decks = { chance: shuffle(s.decks.chance, rng), community: shuffle(s.decks.community, rng) };
       s.status = 'playing';
       s.startedAt = now;
       s.turn = { seat: starter, number: 1, doubles: 0, dice: null };
       s.phase = { kind: 'awaitRoll' };
-      log(c, { kind: 'turn', text: `Oyun başladı! İlk zar ${nameLocative(s.players[starter].name)}! 🎲`, seat: starter });
+      log(c, { kind: 'turn', msg: msg('ev.started', { name: s.players[starter].name }), seat: starter });
       break;
     }
     case 'ROLL': {
       needTurn();
-      if (s.mortgageChoices.some((m) => m.seat === seat)) fail('choice', 'Önce devraldığın ipotekli mülkler için karar ver.');
+      if (s.mortgageChoices.some((m) => m.seat === seat)) fail('choice', 'rule.choiceFirst');
       const again = ph.kind === 'postRoll' && ph.canRollAgain;
-      if (ph.kind !== 'awaitRoll' && !again) fail('phase', 'Şu anda zar atamazsın.');
+      if (ph.kind !== 'awaitRoll' && !again) fail('phase', 'rule.noRoll');
       const d = rollDice(rng);
       s.turn.dice = d;
       const isDouble = d[0] === d[1];
-      log(c, { kind: 'dice', text: `${me.name} zarları bıraktı: ${d[0]} + ${d[1]}${isDouble ? ' · Çift geldi! 🎉' : ''}`, seat, dice: d });
+      log(c, { kind: 'dice', msg: msg(isDouble ? 'ev.rollDouble' : 'ev.roll', { name: me.name, d1: d[0], d2: d[1] }), seat, dice: d });
       if (me.inJail) {
         if (isDouble) {
           leaveJail(c, seat);
           s.turn.doubles = 0; // escaping with doubles does not grant another roll
-          log(c, { kind: 'jail', text: `${me.name} çift atarak hapisten çıktı.`, seat });
+          log(c, { kind: 'jail', msg: msg('ev.jailDouble', { name: me.name }), seat });
           move(c, seat, d[0] + d[1], { dice: d });
         } else {
           me.jailTurns += 1;
           if (me.jailTurns >= 3) {
-            log(c, { kind: 'jail', text: `${me.name} üçüncü denemede de çift atamadı; ${fmt(s.settings.jailFine)} ödeyip çıkmalı.`, seat });
-            charge(c, seat, 'bank', s.settings.jailFine, 'hapis cezası', { kind: 'jailMove', dice: d });
+            log(c, { kind: 'jail', msg: msg('ev.jailThird', { name: me.name, fine: s.settings.jailFine }), seat });
+            charge(c, seat, 'bank', s.settings.jailFine, msg('why.jailFine'), { kind: 'jailMove', dice: d });
           } else {
-            log(c, { kind: 'jail', text: `${me.name} çift atamadı, hapiste kalıyor (${me.jailTurns}/3).`, seat });
+            log(c, { kind: 'jail', msg: msg('ev.jailStay', { name: me.name, n: me.jailTurns }), seat });
             s.phase = { kind: 'postRoll', canRollAgain: false };
           }
         }
@@ -642,7 +651,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       if (isDouble) {
         s.turn.doubles += 1;
         if (s.turn.doubles >= 3) {
-          sendToJail(c, seat, 'üst üste üç çift');
+          sendToJail(c, seat);
           s.phase = { kind: 'postRoll', canRollAgain: false };
           break;
         }
@@ -652,68 +661,68 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
     }
     case 'PAY_JAIL': {
       needTurn();
-      if (ph.kind !== 'awaitRoll' || !me.inJail) fail('phase', 'Şu anda hapis cezası ödenemez.');
-      if (me.cash < s.settings.jailFine) fail('cash', 'Yeterli paran yok.');
-      pay(c, seat, 'bank', s.settings.jailFine, `${me.name} ${fmt(s.settings.jailFine)} ödeyip hapisten çıktı.`);
+      if (ph.kind !== 'awaitRoll' || !me.inJail) fail('phase', 'rule.noFine');
+      if (me.cash < s.settings.jailFine) fail('cash', 'rule.cash');
+      pay(c, seat, 'bank', s.settings.jailFine, msg('ev.jailFine', { name: me.name, fine: s.settings.jailFine }));
       leaveJail(c, seat);
       break;
     }
     case 'USE_JAIL_CARD': {
       needTurn();
-      if (ph.kind !== 'awaitRoll' || !me.inJail) fail('phase', 'Şu anda kart kullanılamaz.');
+      if (ph.kind !== 'awaitRoll' || !me.inJail) fail('phase', 'rule.noCardNow');
       const id = me.jailCards.shift();
-      if (!id) fail('card', 'Hapisten çıkış kartın yok.');
+      if (!id) fail('card', 'rule.noJailCard');
       s.decks[card(id).deck].push(id);
       leaveJail(c, seat);
-      log(c, { kind: 'jail', text: `${me.name} hapisten çıkış kartını kullandı.`, seat, card: id });
+      log(c, { kind: 'jail', msg: msg('ev.jailCard', { name: me.name }), seat, card: id });
       break;
     }
     case 'BUY': {
       needTurn();
-      if (ph.kind !== 'buy') fail('phase', 'Satın alınacak mülk yok.');
+      if (ph.kind !== 'buy') fail('phase', 'rule.nothingToBuy');
       const t = tile(ph.tile);
-      if (me.cash < t.price!) fail('cash', 'Yeterli paran yok. İpotek ederek nakit bulabilir ya da açık artırmaya bırakabilirsin.');
+      if (me.cash < t.price!) fail('cash', 'rule.buyCash');
       me.cash -= t.price!;
       propOf(s, ph.tile).owner = seat;
       me.stats.bought += 1;
-      log(c, { kind: 'buy', text: `${me.name}, ${t.name} tapusunu kaptı! ${fmt(t.price!)} ödendi. 🏠`, seat, tile: ph.tile, amount: t.price });
+      log(c, { kind: 'buy', msg: msg('ev.buy', { name: me.name, tile: ph.tile, price: t.price! }), seat, tile: ph.tile, amount: t.price });
       afterMove(c);
       break;
     }
     case 'DECLINE': {
       needTurn();
-      if (ph.kind !== 'buy') fail('phase', 'Satın alınacak mülk yok.');
-      log(c, { kind: 'auction', text: `${tile(ph.tile).name} açık artırmaya çıktı.`, tile: ph.tile });
+      if (ph.kind !== 'buy') fail('phase', 'rule.nothingToBuy');
+      log(c, { kind: 'auction', msg: msg('ev.auction', { tile: ph.tile }), tile: ph.tile });
       s.phase = { kind: 'auction', lot: { type: 'property', tile: ph.tile }, high: 0, highBidder: null, passed: [], targets: {}, minBid: 1, then: { kind: 'afterMove' }, endsAt: now + AUCTION_OPEN_MS };
       break;
     }
     case 'BID': {
       needPlaying();
-      if (ph.kind !== 'auction') fail('phase', 'Açık artırma yok.');
-      if (ph.passed.includes(seat)) fail('passed', 'Açık artırmadan çekildin.');
+      if (ph.kind !== 'auction') fail('phase', 'rule.noAuction');
+      if (ph.passed.includes(seat)) fail('passed', 'rule.passed');
       const amount = Math.floor(Number(action.amount));
       const min = Math.max(ph.minBid, ph.high + 1);
-      if (!Number.isFinite(amount) || amount < min) fail('bid', `En az ${fmt(min)} teklif etmelisin.`);
-      if (amount > me.cash) fail('cash', 'Teklif nakdini aşıyor.');
+      if (!Number.isFinite(amount) || amount < min) fail('bid', 'rule.minBid', { min });
+      if (amount > me.cash) fail('cash', 'rule.bidCash');
       if (ph.lot.type === 'building') {
         const target = Number(action.target ?? ph.targets[String(seat)]);
-        if (!buildingCandidates(s, seat, ph.lot.building).includes(target)) fail('target', 'Binanın kurulacağı geçerli bir arsa seç.');
+        if (!buildingCandidates(s, seat, ph.lot.building).includes(target)) fail('target', 'rule.target');
         ph.targets[String(seat)] = target;
       }
       ph.high = amount;
       ph.highBidder = seat;
       if (ph.endsAt !== undefined) ph.endsAt = Math.max(ph.endsAt, now + AUCTION_BID_MS);
-      log(c, { kind: 'auction', text: `${me.name} masaya ${fmt(amount)} koydu! Kim artırır? 🔨`, seat, amount });
+      log(c, { kind: 'auction', msg: msg('ev.bid', { name: me.name, amount }), seat, amount });
       settleAuction(c);
       break;
     }
     case 'PASS_AUCTION': {
       needPlaying();
-      if (ph.kind !== 'auction') fail('phase', 'Açık artırma yok.');
-      if (ph.passed.includes(seat)) fail('passed', 'Zaten çekildin.');
-      if (ph.highBidder === seat) fail('high', 'En yüksek teklif sende; çekilemezsin.');
+      if (ph.kind !== 'auction') fail('phase', 'rule.noAuction');
+      if (ph.passed.includes(seat)) fail('passed', 'rule.alreadyPassed');
+      if (ph.highBidder === seat) fail('high', 'rule.highBidder');
       ph.passed.push(seat);
-      log(c, { kind: 'auction', text: `${me.name} bu tur pas geçti. 👀`, seat });
+      log(c, { kind: 'auction', msg: msg('ev.pass', { name: me.name }), seat });
       settleAuction(c);
       break;
     }
@@ -721,13 +730,13 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       needManage(BUILD_PHASES);
       const i = Number(action.tile);
       const chk = checkBuild(s, seat, i);
-      if (!chk.ok) fail('build', chk.reason);
+      if (!chk.ok) failCheck('build', chk);
       const building = propOf(s, i).houses === 4 ? 'hotel' : 'house';
       const stock = building === 'house' ? s.bank.houses : s.bank.hotels;
       const rivals = activeSeats(s).filter((x) => x !== seat && buildingCandidates(s, x, building).length > 0 && s.players[x].cash >= tile(i).houseCost!);
       if (stock <= rivals.length) {
         // Scarce stock and another player could build too: the bank auctions the building.
-        log(c, { kind: 'auction', text: `Bankada son ${building === 'house' ? 'ev' : 'otel'}: açık artırma başladı.`, seat });
+        log(c, { kind: 'auction', msg: msg(building === 'house' ? 'ev.lastHouse' : 'ev.lastHotel'), seat });
         s.phase = {
           kind: 'auction',
           lot: { type: 'building', building },
@@ -748,7 +757,7 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       needManage(MANAGE_PHASES);
       const i = Number(action.tile);
       const chk = checkSellBuilding(s, seat, i);
-      if (!chk.ok) fail('sell', chk.reason);
+      if (!chk.ok) failCheck('sell', chk);
       const pr = propOf(s, i);
       const refund = tile(i).houseCost! / 2;
       if (pr.houses === 5) {
@@ -760,15 +769,15 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
         pr.houses -= 1;
       }
       me.cash += refund;
-      log(c, { kind: 'sell', text: `${me.name} ${tile(i).name} üzerindeki bir binayı ${fmt(refund)} karşılığında bankaya sattı.`, seat, tile: i, amount: refund });
+      log(c, { kind: 'sell', msg: msg('ev.sell', { name: me.name, tile: i, amount: refund }), seat, tile: i, amount: refund });
       break;
     }
     case 'SELL_ALL_BUILDINGS': {
       needManage(MANAGE_PHASES);
       const g = action.group;
       const members = GROUP_TILES[g];
-      if (!members || tile(members[0]).kind !== 'street') fail('group', 'Geçersiz grup.');
-      if (members.some((i) => propOf(s, i).owner !== seat)) fail('group', 'Bu grup senin değil.');
+      if (!members || tile(members[0]).kind !== 'street') fail('group', 'rule.group');
+      if (members.some((i) => propOf(s, i).owner !== seat)) fail('group', 'rule.groupNotYours');
       let refund = 0;
       for (const i of members) {
         const pr = propOf(s, i);
@@ -778,36 +787,36 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
         else s.bank.houses += pr.houses;
         pr.houses = 0;
       }
-      if (refund === 0) fail('group', 'Bu grupta bina yok.');
+      if (refund === 0) fail('group', 'rule.groupEmpty');
       me.cash += refund;
-      log(c, { kind: 'sell', text: `${me.name} bir renk grubundaki tüm binaları ${fmt(refund)} karşılığında sattı.`, seat, amount: refund });
+      log(c, { kind: 'sell', msg: msg('ev.sellGroup', { name: me.name, amount: refund }), seat, amount: refund });
       break;
     }
     case 'MORTGAGE': {
       needManage(MANAGE_PHASES);
       const i = Number(action.tile);
       const chk = checkMortgage(s, seat, i);
-      if (!chk.ok) fail('mortgage', chk.reason);
+      if (!chk.ok) failCheck('mortgage', chk);
       propOf(s, i).mortgaged = true;
       me.cash += mortgageValue(i);
-      log(c, { kind: 'mortgage', text: `${me.name} ${tile(i).name} mülkünü ${fmt(mortgageValue(i))} karşılığında ipotek etti.`, seat, tile: i, amount: mortgageValue(i) });
+      log(c, { kind: 'mortgage', msg: msg('ev.mortgage', { name: me.name, tile: i, amount: mortgageValue(i) }), seat, tile: i, amount: mortgageValue(i) });
       break;
     }
     case 'UNMORTGAGE': {
       needManage(BUILD_PHASES);
       const i = Number(action.tile);
       const chk = checkUnmortgage(s, seat, i);
-      if (!chk.ok) fail('mortgage', chk.reason);
+      if (!chk.ok) failCheck('mortgage', chk);
       propOf(s, i).mortgaged = false;
       me.cash -= unmortgageCost(i);
       s.mortgageChoices = s.mortgageChoices.filter((m) => m.tile !== i);
-      log(c, { kind: 'mortgage', text: `${me.name} ${tile(i).name} ipoteğini ${fmt(unmortgageCost(i))} ödeyerek kaldırdı.`, seat, tile: i, amount: unmortgageCost(i) });
+      log(c, { kind: 'mortgage', msg: msg('ev.unmortgage', { name: me.name, tile: i, amount: unmortgageCost(i) }), seat, tile: i, amount: unmortgageCost(i) });
       break;
     }
     case 'MORTGAGE_CHOICE': {
       needPlaying();
       const i = Number(action.tile);
-      if (!s.mortgageChoices.some((m) => m.seat === seat && m.tile === i)) fail('choice', 'Bekleyen bir ipotek kararı yok.');
+      if (!s.mortgageChoices.some((m) => m.seat === seat && m.tile === i)) fail('choice', 'rule.noChoice');
       if (propOf(s, i).owner !== seat || !propOf(s, i).mortgaged) {
         s.mortgageChoices = s.mortgageChoices.filter((m) => m.tile !== i);
         break;
@@ -815,53 +824,52 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
       if (action.lift) {
         // The 10 % was paid when the property changed hands; lifting now costs the principal only.
         const cost = mortgageValue(i);
-        if (me.cash < cost) fail('cash', 'İpoteği kaldırmak için yeterli paran yok.');
+        if (me.cash < cost) fail('cash', 'rule.unmortgageCash');
         // A standing auction bid is committed money.
-        if (ph.kind === 'auction' && ph.highBidder === seat && me.cash - cost < ph.high) fail('cash', 'Açık artırmadaki teklifin için bu parayı ayırman gerekiyor.');
+        if (ph.kind === 'auction' && ph.highBidder === seat && me.cash - cost < ph.high) fail('cash', 'rule.reserveBid');
         me.cash -= cost;
         propOf(s, i).mortgaged = false;
-        log(c, { kind: 'mortgage', text: `${me.name} devraldığı ${tile(i).name} ipoteğini ${fmt(cost)} ödeyerek kaldırdı.`, seat, tile: i, amount: cost });
-      } else log(c, { kind: 'mortgage', text: `${me.name} ${tile(i).name} mülkünü ipotekli tutmayı seçti.`, seat, tile: i });
+        log(c, { kind: 'mortgage', msg: msg('ev.unmortgageTaken', { name: me.name, tile: i, amount: cost }), seat, tile: i, amount: cost });
+      } else log(c, { kind: 'mortgage', msg: msg('ev.keepMortgage', { name: me.name, tile: i }), seat, tile: i });
       s.mortgageChoices = s.mortgageChoices.filter((m) => !(m.seat === seat && m.tile === i));
       break;
     }
     case 'PAY_DEBT': {
       needPlaying();
-      if (ph.kind !== 'debt' || ph.debtor !== seat) fail('phase', 'Ödenecek borcun yok.');
-      if (me.cash < ph.amount) fail('cash', `Borcu ödemek için ${fmt(ph.amount - me.cash)} daha gerekiyor.`);
-      const who = ph.creditor === 'bank' ? 'bankaya' : nameDative(nameOf(c, ph.creditor));
-      pay(c, seat, ph.creditor, ph.amount, `${me.name} ${who} ${fmt(ph.amount)} ödedi (${ph.reason}).`, !!ph.rent);
+      if (ph.kind !== 'debt' || ph.debtor !== seat) fail('phase', 'rule.noDebt');
+      if (me.cash < ph.amount) fail('cash', 'rule.debtCash', { need: ph.amount - me.cash });
+      pay(c, seat, ph.creditor, ph.amount, paidMsg(c, seat, ph.creditor, ph.amount, whyOf(ph)), !!ph.rent);
       proceed(c, ph.then);
       break;
     }
     case 'BANKRUPT': {
       needPlaying();
-      if (ph.kind !== 'debt' || ph.debtor !== seat) fail('phase', 'Borç yokken iflas ilan edilemez. Oyundan çekilmek için “Pes et”i kullan.');
-      if (liquidationValue(s, seat) >= ph.amount) fail('liquid', 'Borcu ödeyebilirsin: bina sat veya mülk ipotek et.');
-      bankrupt(c, seat, ph.creditor, ph.reason);
+      if (ph.kind !== 'debt' || ph.debtor !== seat) fail('phase', 'rule.noDebtBankrupt');
+      if (liquidationValue(s, seat) >= ph.amount) fail('liquid', 'rule.canPay');
+      bankrupt(c, seat, ph.creditor, whyOf(ph));
       break;
     }
     case 'RESIGN': {
       needPlaying();
-      log(c, { kind: 'info', text: `${me.name} oyundan çekildi. Güzel maçtı! 🤝`, seat });
-      bankrupt(c, seat, 'bank', 'pes etti');
+      log(c, { kind: 'info', msg: msg('ev.resign', { name: me.name }), seat });
+      bankrupt(c, seat, 'bank', msg('why.resign'));
       break;
     }
     case 'END_TURN': {
       needTurn();
-      if (ph.kind !== 'postRoll') fail('phase', 'Önce bekleyen işlemi tamamla.');
-      if (ph.canRollAgain) fail('again', 'Çift attın — tekrar zar atmalısın.');
-      if (s.mortgageChoices.some((m) => m.seat === seat)) fail('choice', 'Önce devraldığın ipotekli mülkler için karar ver.');
+      if (ph.kind !== 'postRoll') fail('phase', 'rule.pending');
+      if (ph.canRollAgain) fail('again', 'rule.rollAgain');
+      if (s.mortgageChoices.some((m) => m.seat === seat)) fail('choice', 'rule.choiceFirst');
       endTurn(c);
       break;
     }
     case 'PROPOSE_TRADE': {
       needPlaying();
       const to = Number(action.to);
-      if (!s.players[to] || to === seat || s.players[to].bankrupt) fail('trade', 'Geçersiz takas ortağı.');
+      if (!s.players[to] || to === seat || s.players[to].bankrupt) fail('trade', 'rule.partner');
       const give = normSide(action.give);
       const get = normSide(action.get);
-      if (emptySide(give) && emptySide(get)) fail('trade', 'Boş teklif gönderilemez.');
+      if (emptySide(give) && emptySide(get)) fail('trade', 'rule.emptyOffer');
       validateSide(s, seat, give);
       validateSide(s, to, get);
       let id = `t${s.seq + 1}`;
@@ -870,38 +878,38 @@ export function applyAction(state: GameState, seat: number, action: Action, rng:
         if (action.counterOf && action.counterOf === s.trade.id && s.trade.to === seat) {
           id = s.trade.id;
           rev = s.trade.rev + 1;
-        } else if (s.trade.from !== seat) fail('trade', 'Önce bekleyen teklifi yanıtla.');
+        } else if (s.trade.from !== seat) fail('trade', 'rule.answerFirst');
       }
       s.trade = { id, rev, from: seat, to, give, get, createdAt: now };
-      log(c, { kind: 'trade', text: `${me.name} ${rev > 1 ? 'karşı teklif' : 'takas teklifi'} gönderdi: ${describeSide(give)} ⇄ ${describeSide(get)}.`, seat });
+      log(c, { kind: 'trade', msg: msg(rev > 1 ? 'ev.counter' : 'ev.offer', { name: me.name, give, get }), seat });
       break;
     }
     case 'ACCEPT_TRADE': {
       needPlaying();
       const t = s.trade;
-      if (!t || t.id !== action.id || t.rev !== action.rev) fail('stale', 'Teklif değişti; güncel teklifi incele.');
-      if (t.to !== seat) fail('trade', 'Bu teklifi sen kabul edemezsin.');
-      if (!TRADE_ACCEPT_PHASES.has(ph.kind)) fail('phase', 'Takas, açık artırma veya satın alma kararı bitince tamamlanabilir.');
+      if (!t || t.id !== action.id || t.rev !== action.rev) fail('stale', 'rule.stale');
+      if (t.to !== seat) fail('trade', 'rule.notYourOffer');
+      if (!TRADE_ACCEPT_PHASES.has(ph.kind)) fail('phase', 'rule.tradeLater');
       executeTrade(c, t);
       s.trade = null;
       break;
     }
     case 'REJECT_TRADE': {
       needPlaying();
-      if (!s.trade || s.trade.id !== action.id || s.trade.to !== seat) fail('trade', 'Reddedilecek teklif yok.');
-      log(c, { kind: 'trade', text: `${me.name} takas teklifini reddetti.`, seat });
+      if (!s.trade || s.trade.id !== action.id || s.trade.to !== seat) fail('trade', 'rule.noOffer');
+      log(c, { kind: 'trade', msg: msg('ev.reject', { name: me.name }), seat });
       s.trade = null;
       break;
     }
     case 'CANCEL_TRADE': {
       needPlaying();
-      if (!s.trade || s.trade.id !== action.id || s.trade.from !== seat) fail('trade', 'Geri çekilecek teklif yok.');
-      log(c, { kind: 'trade', text: `${me.name} takas teklifini geri çekti.`, seat });
+      if (!s.trade || s.trade.id !== action.id || s.trade.from !== seat) fail('trade', 'rule.noOwnOffer');
+      log(c, { kind: 'trade', msg: msg('ev.withdraw', { name: me.name }), seat });
       s.trade = null;
       break;
     }
     default:
-      fail('action', 'Bilinmeyen işlem.');
+      fail('action', 'rule.unknown');
   }
   return s;
 }
@@ -914,20 +922,20 @@ function settleAuction(c: Ctx): void {
   const done = active.length === 0 || (active.length === 1 && ph.highBidder === active[0]);
   if (!done) return;
   if (ph.highBidder === null) {
-    log(c, { kind: 'auction', text: 'Teklif gelmedi; banka elinde tutuyor.' });
+    log(c, { kind: 'auction', msg: msg('ev.noBids') });
   } else if (s.players[ph.highBidder].cash < ph.high) {
-    log(c, { kind: 'auction', text: `${s.players[ph.highBidder].name} teklifini karşılayamıyor; açık artırma iptal.` });
+    log(c, { kind: 'auction', msg: msg('ev.bidderBroke', { name: s.players[ph.highBidder].name }) });
   } else if (ph.lot.type === 'property') {
     const w = s.players[ph.highBidder];
     w.cash -= ph.high;
     propOf(s, ph.lot.tile).owner = w.seat;
     w.stats.bought += 1;
-    log(c, { kind: 'buy', text: `${w.name} açık artırmayı ${fmt(ph.high)} ile kazandı: ${tile(ph.lot.tile).name}.`, seat: w.seat, tile: ph.lot.tile, amount: ph.high });
+    log(c, { kind: 'buy', msg: msg('ev.auctionWon', { name: w.name, high: ph.high, tile: ph.lot.tile }), seat: w.seat, tile: ph.lot.tile, amount: ph.high });
   } else {
     const target = ph.targets[String(ph.highBidder)];
     const stockOk = ph.lot.building === 'house' ? s.bank.houses > 0 : s.bank.hotels > 0;
     if (target !== undefined && stockOk && buildingCandidates(s, ph.highBidder, ph.lot.building).includes(target)) placeBuilding(c, ph.highBidder, target, ph.high);
-    else log(c, { kind: 'auction', text: 'Bina artık kurulamıyor; açık artırma iptal.' });
+    else log(c, { kind: 'auction', msg: msg('ev.auctionVoid') });
   }
   proceed(c, ph.then);
 }
@@ -943,7 +951,7 @@ export function expireAuction(state: GameState, now: number): GameState | null {
   const c: Ctx = { s: clone(state), rng: { int: () => 0 }, now };
   const p = c.s.phase as Extract<Phase, { kind: 'auction' }>;
   for (const seat of activeSeats(c.s)) if (seat !== p.highBidder && !p.passed.includes(seat)) p.passed.push(seat);
-  log(c, { kind: 'auction', text: p.highBidder === null ? '⏱ Süre doldu!' : `⏱ Süre doldu! Tokmak indi: ${c.s.players[p.highBidder].name}.` });
+  log(c, { kind: 'auction', msg: p.highBidder === null ? msg('ev.timeUp') : msg('ev.hammer', { name: c.s.players[p.highBidder].name }) });
   settleAuction(c);
   return c.s;
 }
@@ -965,7 +973,12 @@ export function rememberCommand(s: GameState, id: string): void {
 }
 
 export function errorMessage(e: unknown): string {
-  return e instanceof RuleError ? e.message : 'Beklenmeyen bir hata oluştu.';
+  return e instanceof RuleError ? e.message : trText(msg('rule.unexpected'));
+}
+
+/** The structured form of a rule error (for clients that show it in their own language). */
+export function errorMsg(e: unknown): Msg {
+  return e instanceof RuleError && e.msg ? e.msg : msg('rule.unexpected');
 }
 
 export { RuleError };

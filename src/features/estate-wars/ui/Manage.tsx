@@ -2,9 +2,6 @@
 import { Building2, Hotel, Landmark, Unlock } from 'lucide-react';
 import {
   GROUP_COLORS,
- 
- 
-  themeText,
   GROUP_TILES,
   buildingCounts,
   canDo,
@@ -20,7 +17,9 @@ import {
   tile,
   unmortgageCost,
   type Action,
+  type Check,
   type GameState,
+  type MapTheme,
   type GroupId,
   type PublicState,
 } from '../engine';
@@ -28,7 +27,8 @@ import { boardTile, groupLabel } from '../i18n/board';
 import { Deed } from './Deed';
 import { money } from './format';
 import { Sheet } from './Sheet';
-import { t as tNow, useLang, useT } from '../i18n';
+import { translate, useLang, useT, type Lang } from '../i18n';
+import { msgText } from '../i18n/messages';
 
 export interface GameCtx {
   view: PublicState;
@@ -49,17 +49,18 @@ function ActionButton({ g, action, label, reason, tone = 'dark', icon }: { g: Ga
         {icon}
         {label}
       </button>
-      {!allowed && reason && <p className="px-1 text-xs text-[var(--ew-muted)]">{themeText(reason, g.view.settings.mapTheme)}</p>}
+      {!allowed && reason && <p className="px-1 text-xs text-[var(--ew-muted)]">{reason}</p>}
     </div>
   );
 }
 
-// Rule reasons still come from the engine in Turkish (translated in a later phase).
-const reasonOf = (c: { ok: boolean; reason?: string }) => (c.ok ? tNow('mg.notNow') : (c as { reason: string }).reason);
+/** Why a building/mortgage action is off right now, in the reader's language. */
+const reasonOf = (lang: Lang, c: Check, theme?: MapTheme) => (c.ok ? translate(lang, 'mg.notNow') : msgText(lang, c.msg, theme));
 
 export function PropertyActions({ g, index }: { g: GameCtx; index: number }) {
   // Hooks before the ownership check: a trade can change the owner while the sheet stays open.
   const t = useT();
+  const lang = useLang();
   const p = g.view.props[String(index)];
   if (!p || p.owner !== g.me) return null;
   const tl = tile(index);
@@ -73,16 +74,16 @@ export function PropertyActions({ g, index }: { g: GameCtx; index: number }) {
           tone="green"
           icon={level === 4 ? <Hotel size={18} /> : <Building2 size={18} />}
           label={t(level === 4 ? 'mg.buildHotel' : 'mg.buildHouse', { cost: money(tl.houseCost!) })}
-          reason={reasonOf(checkBuild(g.eng, g.me, index))}
+          reason={reasonOf(lang, checkBuild(g.eng, g.me, index), g.view.settings.mapTheme)}
         />
       )}
       {tl.kind === 'street' && level > 0 && (
-        <ActionButton g={g} action={{ type: 'SELL_BUILDING', tile: index }} label={t('mg.sell', { amount: money(tl.houseCost! / 2) })} reason={reasonOf(checkSellBuilding(g.eng, g.me, index))} />
+        <ActionButton g={g} action={{ type: 'SELL_BUILDING', tile: index }} label={t('mg.sell', { amount: money(tl.houseCost! / 2) })} reason={reasonOf(lang, checkSellBuilding(g.eng, g.me, index), g.view.settings.mapTheme)} />
       )}
       {!p.mortgaged ? (
-        <ActionButton g={g} action={{ type: 'MORTGAGE', tile: index }} icon={<Landmark size={18} />} label={t('mg.mortgage', { amount: money(mortgageValue(index)) })} reason={reasonOf(checkMortgage(g.eng, g.me, index))} />
+        <ActionButton g={g} action={{ type: 'MORTGAGE', tile: index }} icon={<Landmark size={18} />} label={t('mg.mortgage', { amount: money(mortgageValue(index)) })} reason={reasonOf(lang, checkMortgage(g.eng, g.me, index), g.view.settings.mapTheme)} />
       ) : (
-        <ActionButton g={g} action={{ type: 'UNMORTGAGE', tile: index }} tone="gold" icon={<Unlock size={18} />} label={t('mg.unmortgage', { amount: money(unmortgageCost(index)) })} reason={reasonOf(checkUnmortgage(g.eng, g.me, index))} />
+        <ActionButton g={g} action={{ type: 'UNMORTGAGE', tile: index }} tone="gold" icon={<Unlock size={18} />} label={t('mg.unmortgage', { amount: money(unmortgageCost(index)) })} reason={reasonOf(lang, checkUnmortgage(g.eng, g.me, index), g.view.settings.mapTheme)} />
       )}
     </div>
   );
