@@ -162,6 +162,27 @@ describe('Estate Wars game log, reasons and errors in German', () => {
     expect(bannerFor(rent, null)).not.toBeNull();
     const tax = { ...rent, msg: { k: 'ev.paid' as const, p: { why: { k: 'why.card' as const, p: { card: 'k03' } } } } };
     expect(bannerFor(tax, null)).toBeNull();
+    // Rent debt from a game saved before reason keys: the stored Turkish reason still counts as rent.
+    const legacyRent = { ...rent, msg: { k: 'ev.paid' as const, p: { why: { k: 'why.raw' as const, p: { text: 'Kars Çarşısı kirası' } } } } };
+    expect(bannerFor(legacyRent, null)).not.toBeNull();
     expect(bannerFor({ seq: 2, at: 0, kind: 'turn', text: 'Das Spiel beginnt!', seat: 0, msg: { k: 'ev.started' } }, null)?.title).toBeTruthy();
+  });
+});
+
+describe('Estate Wars ticker language', () => {
+  it('re-reads the last event when the language changes, without waiting for the next one', async () => {
+    const { renderHook, act } = await import('@testing-library/react');
+    const { started } = await import('./helpers');
+    const { applyAction, toPublicView } = await import('../engine');
+    const { setLang } = await import('../i18n');
+    const { useAnimations } = await import('../animations/useAnimations');
+    setLang('tr');
+    const view = toPublicView(applyAction(started(), 0, { type: 'ROLL' }, { int: () => 2 }, 1));
+    const none: never[] = []; // stable: a new array each render re-queues the hook's effect
+    const { result } = renderHook(() => useAnimations(view, none, true));
+    const before = result.current.anim.ticker;
+    act(() => setLang('de'));
+    expect(result.current.anim.ticker).not.toBe(before);
+    expect(result.current.anim.ticker).not.toMatch(/ulaştı|durağına|zarları bıraktı/);
   });
 });

@@ -20,7 +20,11 @@ export function bannerFor(e: LogEntry, view: PublicState | null): Omit<Banner, '
   const name = (seat?: number) => (seat === undefined ? '' : view?.players[seat]?.name ?? '');
   const k = e.msg?.k;
   const why = e.msg?.p?.why;
-  const isRent = k ? (k === 'ev.paid' && typeof why === 'object' && 'k' in why && why.k === 'why.rent') : /kira/i.test(e.text);
+  // A reason saved before keys existed (`why.raw`) still carries the Turkish "… kirası".
+  const whyKey = typeof why === 'object' && 'k' in why ? why : null;
+  const isRent = k
+    ? k === 'ev.paid' && !!whyKey && (whyKey.k === 'why.rent' || (whyKey.k === 'why.raw' && /kira/i.test(String(whyKey.p?.text ?? ''))))
+    : /kira/i.test(e.text);
   switch (e.kind) {
     case 'dice':
       // Utility rent rolls are not movement doubles.
