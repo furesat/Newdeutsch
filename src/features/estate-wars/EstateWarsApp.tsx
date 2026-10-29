@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ApiError, api, seatTokenFromHash, sessions, type SeatSession } from './realtime/api';
+import { useT } from './i18n';
 import { useRoom } from './realtime/useRoom';
 import { Game } from './ui/Game';
 import { HomeScreen, JoinScreen, LobbyScreen, Logo } from './ui/Screens';
@@ -29,6 +30,7 @@ function Room({ roomId, invite, seatToken, go, onTheme }: { roomId: string; invi
   // The token from a seat link stays in memory only (the hash is dropped at once), so a failed claim can be retried.
   const [claim, setClaim] = useState<'checking' | 'invalid' | 'offline' | null>(() => (seatToken ? 'checking' : null));
   const [attempt, setAttempt] = useState(0);
+  const t = useT();
   useEffect(() => {
     if (seatToken) history.replaceState(history.state, '', location.pathname + location.search);
   }, [seatToken]);
@@ -49,14 +51,14 @@ function Room({ roomId, invite, seatToken, go, onTheme }: { roomId: string; invi
   }, [roomId, seatToken, attempt]);
 
   // While a seat link is being claimed, no old seat of this device keeps polling or sending moves.
-  if (claim === 'checking') return <Message title="Koltuğun açılıyor…" text="Bu cihaza masadaki yerin taşınıyor." go={go} />;
+  if (claim === 'checking') return <Message title={t('app.claiming')} text={t('app.claimingText')} go={go} />;
   if (claim === 'offline')
-    return <Message title="Bağlantı kurulamadı" text="Koltuğun henüz bu cihaza taşınmadı. İnternet bağlantını kontrol edip yeniden dene." go={go} onRetry={() => { setClaim('checking'); setAttempt(n => n + 1); }} />;
+    return <Message title={t('app.claimOfflineTitle')} text={t('app.claimOfflineText')} go={go} onRetry={() => { setClaim('checking'); setAttempt(n => n + 1); }} />;
   if (claim === 'invalid')
-    return <Message title="Koltuk bağlantısı açılamadı" text="Bağlantı geçersiz ya da masa artık yok. Diğer cihazındaki oyunun Ayarlar bölümünden yeni bir bağlantı al." go={go} />;
+    return <Message title={t('app.claimInvalidTitle')} text={t('app.claimInvalidText')} go={go} />;
   if (!session) {
     if (invite) return <JoinScreen roomId={roomId} invite={invite} onJoined={(s) => { setSession(s); go(`/private/estate-wars/room/${roomId}`); }} go={go} />;
-    return <Message title="Bu masaya bu cihazdan erişimin yok" text="Masaya davet bağlantısıyla, masayı kurduğun cihazdan ya da o cihazdaki Ayarlar → “Başka cihazda devam et” bağlantısıyla girebilirsin. Yeni oyuncuysan ev sahibinden davet bağlantısı iste." go={go} />;
+    return <Message title={t('app.noAccessTitle')} text={t('app.noAccessText')} go={go} />;
   }
   // Keyed by token: a different seat starts from a fresh room state, never a snapshot of the previous seat.
   return <SeatRoom key={session.token} roomId={roomId} session={session} go={go} onTheme={onTheme} />;
@@ -65,17 +67,18 @@ function Room({ roomId, invite, seatToken, go, onTheme }: { roomId: string; invi
 function SeatRoom({ roomId, session, go, onTheme }: { roomId: string; session: SeatSession; go: (p: string) => void; onTheme: (theme: MapTheme) => void }) {
   const [lost, setLost] = useState(false);
   const onLost = useCallback(() => setLost(true), []);
+  const t = useT();
   const room = useRoom(lost ? null : session, onLost);
   const currentTheme = room.snap?.view.settings.mapTheme;
   useEffect(() => { if (currentTheme) onTheme(mapTheme(currentTheme)); }, [currentTheme, onTheme]);
 
-  if (lost) return <Message title="Masa bulunamadı" text="Bu masa silinmiş ya da bu cihazın koltuğu artık geçerli değil." go={go} onForget={() => { sessions.remove(roomId); go('/private/estate-wars'); }} />;
+  if (lost) return <Message title={t('app.lostTitle')} text={t('app.lostText')} go={go} onForget={() => { sessions.remove(roomId); go('/private/estate-wars'); }} />;
   if (!room.snap)
     return (
       <div className="grid h-full place-items-center">
         <div className="flex flex-col items-center gap-3">
           <Logo />
-          <p className="animate-pulse text-sm font-bold text-[var(--ew-muted)]">{room.conn === 'offline' ? 'Bağlantı bekleniyor…' : 'Masa yükleniyor…'}</p>
+          <p className="animate-pulse text-sm font-bold text-[var(--ew-muted)]">{t(room.conn === 'offline' ? 'app.waitingConn' : 'app.loading')}</p>
         </div>
       </div>
     );
@@ -84,6 +87,7 @@ function SeatRoom({ roomId, session, go, onTheme }: { roomId: string; session: S
 }
 
 function Message({ title, text, go, onForget, onRetry }: { title: string; text: string; go: (p: string) => void; onForget?: () => void; onRetry?: () => void }) {
+  const t = useT();
   return (
     <div className="ew-safe grid h-full place-items-center">
       <div className="ew-panel flex max-w-[420px] flex-col gap-3 p-5 text-center">
@@ -92,15 +96,15 @@ function Message({ title, text, go, onForget, onRetry }: { title: string; text: 
         <p className="text-[15px] text-[var(--ew-muted)]">{text}</p>
         {onRetry && (
           <button type="button" className="ew-btn" onClick={onRetry}>
-            Yeniden dene
+            {t('common.retry')}
           </button>
         )}
         <button type="button" className={onRetry ? 'ew-btn ew-btn-dark' : 'ew-btn'} onClick={() => go('/private/estate-wars')}>
-          Ana menü
+          {t('common.mainMenu')}
         </button>
         {onForget && (
           <button type="button" className="ew-btn ew-btn-dark" onClick={onForget}>
-            Bu masayı listeden kaldır
+            {t('app.forget')}
           </button>
         )}
       </div>

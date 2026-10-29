@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef } from 'react';
 import { ZoomIn } from 'lucide-react';
+import { useT } from '../i18n';
 
 export function BoardZoom({ value, onChange, open, onOpenChange }: {
   value: number; onChange: (value: number) => void; open: boolean; onOpenChange: (open: boolean) => void;
 }) {
   const id = useId();
+  const t = useT();
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const slider = useRef<HTMLInputElement>(null);
@@ -21,12 +23,12 @@ export function BoardZoom({ value, onChange, open, onOpenChange }: {
   }, [open, onOpenChange]);
   return <div ref={root} className="ew-zoom" onClick={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}
     onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) onOpenChange(false); }}>
-    <button ref={trigger} type="button" className="ew-ghost" aria-label="Tahta yakınlaştırma" aria-expanded={open}
+    <button ref={trigger} type="button" className="ew-ghost" aria-label={t('zoom.label')} aria-expanded={open}
       aria-controls={id} onClick={() => onOpenChange(!open)}><ZoomIn size={16} aria-hidden />{Math.round(value * 100)}%</button>
     {open && <div id={id} className="ew-zoom-panel" role="group" aria-labelledby={`${id}-label`}>
-      <label id={`${id}-label`} htmlFor={`${id}-range`}>Tahta yakınlaştırma</label>
+      <label id={`${id}-label`} htmlFor={`${id}-range`}>{t('zoom.label')}</label>
       <div className="ew-zoom-value"><output htmlFor={`${id}-range`}>{Math.round(value * 100)}%</output>
-        <button type="button" className="ew-ghost" onClick={() => onChange(1)}>Sığdır</button></div>
+        <button type="button" className="ew-ghost" onClick={() => onChange(1)}>{t('zoom.fit')}</button></div>
       <input ref={slider} id={`${id}-range`} type="range" min={100} max={200} step={5} value={Math.round(value * 100)}
         aria-valuetext={`%${Math.round(value * 100)}`} onChange={e => onChange(Number(e.currentTarget.value) / 100)} />
       <div className="ew-zoom-ends"><span>100%</span><span>200%</span></div>

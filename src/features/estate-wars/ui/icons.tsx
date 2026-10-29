@@ -10,14 +10,6 @@ export const PAWN_ICONS: Record<string, LucideIcon> = {
   teapot: Coffee,
 };
 
-export const PAWN_NAMES: Record<string, string> = {
-  rocket: 'Roket',
-  crown: 'Taç',
-  anchor: 'Çapa',
-  tulip: 'Lale',
-  guitar: 'Gitar',
-  teapot: 'Çaydanlık',
-};
 
 export function PawnIcon({ pawn, size = 18, className }: { pawn: string; size?: number; className?: string }) {
   const I = PAWN_ICONS[pawn] ?? Rocket;

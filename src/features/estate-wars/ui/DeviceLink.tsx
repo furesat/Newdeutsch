@@ -2,9 +2,11 @@
 import { useState } from 'react';
 import { Check, MonitorSmartphone } from 'lucide-react';
 import { seatLinkUrl, sessions } from '../realtime/api';
+import { useT } from '../i18n';
 
 export function DeviceLink({ roomId }: { roomId: string }) {
   const [copied, setCopied] = useState(false);
+  const t = useT();
   const session = sessions.get(roomId);
   if (!session) return null;
   const share = async () => {
@@ -12,7 +14,7 @@ export function DeviceLink({ roomId }: { roomId: string }) {
     const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
     if (nav.share) {
       try {
-        await nav.share({ title: 'Estate Wars koltuğum', url });
+        await nav.share({ title: t('dl.shareTitle'), url });
         return;
       } catch {
         // cancelled → fall back to copy
@@ -23,16 +25,16 @@ export function DeviceLink({ roomId }: { roomId: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt('Bağlantıyı kopyala:', url);
+      window.prompt(t('common.copyPrompt'), url);
     }
   };
   return (
     <div className="flex flex-col gap-1.5">
       <button type="button" className="ew-ghost justify-center" onClick={() => void share()}>
-        {copied ? <Check size={16} /> : <MonitorSmartphone size={16} />} {copied ? 'Kopyalandı' : 'Başka cihazda devam et'}
+        {copied ? <Check size={16} /> : <MonitorSmartphone size={16} />} {copied ? t('common.copied') : t('dl.button')}
       </button>
       <p className="text-xs text-[var(--ew-muted)]">
-        Bu bağlantı senin koltuğundur: açan kişi senin yerine oynar. Yalnızca kendi telefonuna ya da bilgisayarına gönder.
+        {t('dl.note')}
       </p>
     </div>
   );

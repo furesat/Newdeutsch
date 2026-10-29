@@ -1,11 +1,12 @@
 // Estate Wars — the 40-tile board, pawns and the centre (decks, dice, last event).
 import { memo, useLayoutEffect, useRef } from 'react';
 import { Car, Gift, HelpCircle, Landmark, Lightbulb, Lock, ParkingCircle, Siren, Train, Droplets, ArrowLeft } from 'lucide-react';
-import { GROUP_COLORS, TILES, themeTile, themeName, type PropState, type PublicState, type Tile } from '../engine';
+import { GROUP_COLORS, TILES, themeTile, type PropState, type PublicState, type Tile } from '../engine';
 import { GRID_TEMPLATE, cell, center, money } from './format';
 import { PawnIcon } from './icons';
 import { Buildings } from './Buildings';
 import { Dice } from './Dice';
+import { mapLabel, useLang, useT } from '../i18n';
 
 interface Props {
   view: PublicState;
@@ -166,6 +167,8 @@ export function Board({ view, size, positions, hops, jumping, highlight, landing
   const resizing = previousSize.current !== size;
   useLayoutEffect(() => { previousSize.current = size; }, [size]);
   const u = (size - 14) / 12.8;
+  const tx = useT();
+  const lang = useLang();
   const pawnsAt = new Map<number, number[]>();
   view.players.forEach((p) => {
     if (p.bankrupt) return;
@@ -174,7 +177,7 @@ export function Board({ view, size, positions, hops, jumping, highlight, landing
   });
   return (
     <div className="ew-board-wrap" data-resizing={resizing} style={{ width: size + 12, height: size + 12, ['--ew-u' as string]: `${u}px` }}>
-      <div className="ew-board" style={{ gridTemplateColumns: GRID_TEMPLATE, gridTemplateRows: GRID_TEMPLATE }} role="group" aria-label="Oyun tahtası">
+      <div className="ew-board" style={{ gridTemplateColumns: GRID_TEMPLATE, gridTemplateRows: GRID_TEMPLATE }} role="group" aria-label={tx('board.label')}>
         {TILES.map((base) => {
           const t = themeTile(base.index, view.settings.mapTheme);
           const p = view.props[String(t.index)];
@@ -182,17 +185,17 @@ export function Board({ view, size, positions, hops, jumping, highlight, landing
           return <BoardTile key={t.index} t={t} p={p} ownerColor={owner} u={u} hl={highlight === t.index} occupied={pawnsAt.has(t.index)} onTile={onTile} />;
         })}
         <div className="ew-center">
-          <div className="ew-deck ew-deck-community absolute" style={{ left: u * 0.9, top: u * 1.1 }} aria-label={`Topluluk destesi, ${view.decks.community} kart`}>
+          <div className="ew-deck ew-deck-community absolute" style={{ left: u * 0.9, top: u * 1.1 }} aria-label={tx('board.communityDeck', { n: view.decks.community })}>
             TOPLULUK
           </div>
-          <div className="ew-deck ew-deck-chance absolute" style={{ right: u * 0.9, bottom: u * 1.1 }} aria-label={`Şans destesi, ${view.decks.chance} kart`}>
+          <div className="ew-deck ew-deck-chance absolute" style={{ right: u * 0.9, bottom: u * 1.1 }} aria-label={tx('board.chanceDeck', { n: view.decks.chance })}>
             ŞANS ?
           </div>
           <div className="ew-logo" aria-hidden>
             ESTATE<span>WARS</span>
           </div>
-          <div className="ew-map-stamp" aria-label={`Rota: ${themeName(view.settings.mapTheme)}`}>
-            {themeName(view.settings.mapTheme)}
+          <div className="ew-map-stamp" aria-label={tx('board.route', { name: mapLabel(lang, view.settings.mapTheme ?? 'mixed') })}>
+            {mapLabel(lang, view.settings.mapTheme ?? 'mixed')}
           </div>
           <Dice dice={dice} rolling={rolling} spin={spin} />
           <p className="ew-ticker" aria-live="polite">
@@ -233,7 +236,7 @@ export function Board({ view, size, positions, hops, jumping, highlight, landing
                 data-hop={hops[seat] ? (hops[seat] % 2 ? 'a' : 'b') : '0'}
                 data-jump={jumping[seat] ? 'true' : 'false'}
                 style={{ left: c.x * size + dx + (side === 'left' || side === 'right' ? depth : off), top: c.y * size + dy + (side === 'left' || side === 'right' ? off : depth), ['--pawn' as string]: pl.color }}
-                aria-label={`${pl.name} piyonu`}
+                aria-label={tx('board.pawn', { name: pl.name })}
               >
                 <span className="ew-pawn-body"><PawnIcon pawn={pl.pawn} size={u * 0.42} /></span>
               </div>

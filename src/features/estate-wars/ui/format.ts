@@ -1,5 +1,6 @@
 // Estate Wars — display helpers.
 import { BOARD_SIZE, GROUP_COLORS, tile, type PublicState } from '../engine';
+import { t } from '../i18n';
 
 export const money = (n: number) => `₺${Math.round(n).toLocaleString('tr-TR')}`;
 
@@ -46,17 +47,9 @@ export function playerName(v: PublicState, seat: number): string {
   return v.players[seat]?.name ?? '—';
 }
 
-export function timeAgo(ms: number): string {
-  const s = Math.max(0, Math.round(ms / 1000));
-  if (s < 60) return `${s} sn`;
-  const m = Math.round(s / 60);
-  if (m < 60) return `${m} dk`;
-  return `${Math.round(m / 60)} sa`;
-}
-
 export function duration(ms: number): string {
   const m = Math.max(0, Math.round(ms / 60000));
-  if (m < 60) return `${m} dk`;
-  return `${Math.floor(m / 60)} sa ${m % 60} dk`;
+  if (m < 60) return t('time.min', { n: m });
+  return t('time.hm', { h: Math.floor(m / 60), m: m % 60 });
 }
 

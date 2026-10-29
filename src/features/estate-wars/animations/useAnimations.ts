@@ -5,6 +5,7 @@ import { BOARD_SIZE, card, type Card, type LogEntry, type PublicState } from '..
 import { play } from '../audio/sound';
 import { themeText } from '../engine/themes';
 import { bannerFor, type Banner } from './banners';
+import { t } from '../i18n';
 
 export interface Float {
   id: number;
@@ -111,7 +112,7 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
         }
         const seat = e.seat;
         const actor = viewRef.current?.players[seat]?.name ?? 'Piyon';
-        patch({ ticker: `${actor} ilerliyor… 🎲`, cameraActive: true, cameraTile: e.from, landing: null });
+        patch({ ticker: t('anim.moving', { name: actor }), cameraActive: true, cameraTile: e.from, landing: null });
         if (e.path === 'jump' || e.kind === 'jail') {
           play('jail');
           patch((s) => ({ jumping: s.jumping.map((j, i) => (i === seat ? true : j)) }));

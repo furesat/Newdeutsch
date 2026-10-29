@@ -16,10 +16,12 @@ import { PortfolioSheet, PropertySheet, type GameCtx } from './Manage';
 import { Sheet } from './Sheet';
 import { TradeSheet } from './Trade';
 import { useReducedMotion } from './motion';
-import { BOT_LABELS } from '../engine/bot/types';
+import { LANGS, botLabel, locale, phraseText, setLang, useLang, useT, PHRASE_KEYS } from '../i18n';
+import { tr as TR } from '../i18n/tr';
 
 const REACTIONS = ['😂', '😡', '😎', '💸', '❤️', '👀'];
-const PHRASES = ['Kiramı öde bakalım! 😂', 'Şu arsaya göz koydum! 👀', 'Bir takas yapalım mı? 🤝', 'Heyecan dorukta! 😎', 'Bugün şanslı günün! 🍀', 'Sıra sende, zarları kap! 🎲'];
+// Sent as the Turkish text the server accepts; shown in each player's own language.
+const PHRASES = PHRASE_KEYS.map((k) => ({ key: k, wire: TR[k] }));
 
 type SheetKind = null | 'portfolio' | 'trade' | 'log' | 'settings' | 'react' | { tile: number };
 
@@ -62,6 +64,8 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
   const me = snap.seat;
   const eng = useMemo(() => fromPublicView(view), [view]);
   const g: GameCtx = { view, eng, me, busy: room.busy, send: room.send, clockOffset: room.clockOffset };
+  const t = useT();
+  const lang = useLang();
   const { reduced: manualReduced, setReduced } = useReducedMotion();
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)') || manualReduced;
   const { anim, dismissCard } = useAnimations(view, room.fresh, reduced);
@@ -149,24 +153,24 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
             const offline = p.kind !== 'bot' && p.seat !== me && (!presence?.lastSeen || snap.serverTime - presence.lastSeen > 45_000);
             const fl = anim.floats.filter((f) => f.seat === p.seat);
             return (
-              <div key={p.seat} className="ew-player-card ew-rail relative flex min-w-0 flex-1 items-center" style={{ '--ew-seat': p.color } as React.CSSProperties} data-turn={turn} data-bankrupt={p.bankrupt || undefined} aria-current={turn ? 'true' : undefined} aria-label={`${p.name}, ${turn ? 'şu an oynuyor' : 'sırasını bekliyor'}`}>
+              <div key={p.seat} className="ew-player-card ew-rail relative flex min-w-0 flex-1 items-center" style={{ '--ew-seat': p.color } as React.CSSProperties} data-turn={turn} data-bankrupt={p.bankrupt || undefined} aria-current={turn ? 'true' : undefined} aria-label={t('game.playerAria', { name: p.name, state: t(turn ? 'game.playing' : 'game.waitingTurn') })}>
                 <span className="ew-rail-chip" aria-hidden="true">
                   <PawnIcon pawn={p.pawn} size={20} />
                 </span>
                 <div className="ew-rail-body min-w-0 flex-1">
                   <p className="ew-rail-tag flex items-center gap-1 truncate">
-                    {p.kind === 'bot' && <Bot size={12} aria-label="Bilgisayar" className="shrink-0" />}<span className="truncate">{p.name}</span>
-                    {p.seat === me && <span className="shrink-0 text-[10px] font-extrabold opacity-75">(sen)</span>}
-                    {p.inJail && <Lock size={12} aria-label="hapiste" className="shrink-0" />}
-                    {offline && !over && <WifiOff size={12} aria-label="bağlantı yok" className="shrink-0" />}
+                    {p.kind === 'bot' && <Bot size={12} aria-label={t('common.bot')} className="shrink-0" />}<span className="truncate">{p.name}</span>
+                    {p.seat === me && <span className="shrink-0 text-[10px] font-extrabold opacity-75">{t('common.you')}</span>}
+                    {p.inJail && <Lock size={12} aria-label={t('game.inJail')} className="shrink-0" />}
+                    {offline && !over && <WifiOff size={12} aria-label={t('game.offline')} className="shrink-0" />}
                   </p>
-                  <p className="ew-rail-cash ew-num" aria-label={`${p.name} nakit ${money(p.cash)}`}>
+                  <p className="ew-rail-cash ew-num" aria-label={t('game.cashAria', { name: p.name, cash: money(p.cash) })}>
                     {money(p.cash)}
-                    {p.kind === 'bot' && <small className="ew-bot-level">{BOT_LABELS[p.difficulty ?? 'medium']}</small>}
-                    {p.bankrupt && <small className="ew-bot-level">İflas etti</small>}
+                    {p.kind === 'bot' && <small className="ew-bot-level">{botLabel(lang, p.difficulty ?? 'medium')}</small>}
+                    {p.bankrupt && <small className="ew-bot-level">{t('game.bankrupt')}</small>}
                   </p>
                 </div>
-                {turn && <span className="ew-turn-indicator" aria-hidden="true">🎲 SIRA</span>}
+                {turn && <span className="ew-turn-indicator" aria-hidden="true">{t('game.turnTag')}</span>}
                 {fl.map((f) => (
                   <span key={f.id} className="ew-float ew-num" style={{ left: '50%', top: 4, color: f.amount >= 0 ? 'var(--ew-good)' : 'var(--ew-bad)' }}>
                     {f.amount >= 0 ? '+' : '−'}
@@ -180,7 +184,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
         <div className="flex items-center justify-between gap-2 px-1 text-xs font-bold text-[var(--ew-muted)]">
           <span className="flex items-center gap-1.5">
             {room.conn === 'live' ? <span className="ew-pulse-dot" aria-hidden /> : room.conn === 'offline' ? <WifiOff size={12} aria-hidden /> : <span className="h-2 w-2 rounded-full bg-[var(--ew-gold)]" aria-hidden />}
-            {room.conn === 'live' ? 'Canlı' : room.conn === 'offline' ? 'Bağlantı yok — yeniden deneniyor' : 'Senkron'} · Tur {view.turn.number}{followCamera ? ' · 🎥 Takip' : view.players[view.turn.seat]?.kind === 'bot' && !anim.busy ? ' · 🤖 Düşünüyor' : ''}
+            {t(room.conn === 'live' ? 'game.live' : room.conn === 'offline' ? 'game.offlineRetry' : 'game.sync')} · {t('game.round', { n: view.turn.number })}{followCamera ? t('game.follow') : view.players[view.turn.seat]?.kind === 'bot' && !anim.busy ? t('game.thinking') : ''}
           </span>
           <BoardZoom value={zoom} onChange={changeZoom} open={zoomOpen} onOpenChange={setZoomOpen} />
         </div>
@@ -209,25 +213,25 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
       <div className="ew-game-side">
         {incoming && (
           <button type="button" className="ew-btn w-full animate-pulse" onClick={() => setSheet('trade')}>
-            <ArrowLeftRight size={18} /> {view.players[view.trade!.from].name} takas teklif etti — incele
+            <ArrowLeftRight size={18} /> {t('game.tradeIncoming', { name: view.players[view.trade!.from].name })}
           </button>
         )}
         {!passiveTurn && <div className="ew-panel p-3">
           {over ? (
             <div className="flex flex-col items-center gap-2 py-1">
               <Trophy className="text-[var(--ew-gold)]" aria-hidden />
-              <p className="ew-display text-lg font-bold">{view.winner !== null ? `${view.players[view.winner].name} kazandı!` : 'Oyun bitti'}</p>
+              <p className="ew-display text-lg font-bold">{view.winner !== null ? t('game.wonBang', { name: view.players[view.winner].name }) : t('game.over')}</p>
             </div>
           ) : (
             <ActionPanel g={g} onPortfolio={() => setSheet('portfolio')} animating={anim.busy} onDeed={(i) => setSheet({ tile: i })} />
           )}
         </div>}
-        <nav className="grid grid-cols-5 gap-1.5" aria-label="Oyun menüsü">
-          <NavBtn label="Mülklerim" onClick={() => setSheet('portfolio')} icon={<HomeIcon size={20} />} />
-          <NavBtn label="Ticaret" onClick={() => setSheet('trade')} icon={<ArrowLeftRight size={20} />} badge={!!incoming} disabled={over} />
-          <NavBtn label="Tepki" onClick={() => setSheet('react')} icon={<SmilePlus size={20} />} />
-          <NavBtn label="Geçmiş" onClick={() => setSheet('log')} icon={<History size={20} />} />
-          <NavBtn label="Ayarlar" onClick={() => setSheet('settings')} icon={<Settings2 size={20} />} />
+        <nav className="grid grid-cols-5 gap-1.5" aria-label={t('nav.menu')}>
+          <NavBtn label={t('nav.portfolio')} onClick={() => setSheet('portfolio')} icon={<HomeIcon size={20} />} />
+          <NavBtn label={t('nav.trade')} onClick={() => setSheet('trade')} icon={<ArrowLeftRight size={20} />} badge={!!incoming} disabled={over} />
+          <NavBtn label={t('nav.react')} onClick={() => setSheet('react')} icon={<SmilePlus size={20} />} />
+          <NavBtn label={t('nav.log')} onClick={() => setSheet('log')} icon={<History size={20} />} />
+          <NavBtn label={t('nav.settings')} onClick={() => setSheet('settings')} icon={<Settings2 size={20} />} />
         </nav>
       </div>
 
@@ -236,38 +240,45 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
       {sheet === 'trade' && <TradeSheet g={g} onClose={close} />}
       {sheet === 'log' && <LogSheet log={view.log} theme={view.settings.mapTheme} onClose={close} />}
       {sheet === 'react' && (
-        <Sheet title="Tepki gönder" onClose={close}>
+        <Sheet title={t('react.title')} onClose={close}>
           <div className="grid grid-cols-6 gap-2">
             {REACTIONS.map((r) => (
-              <button key={r} type="button" className="ew-ghost !min-h-[56px] text-3xl" aria-label={`Tepki ${r}`} onClick={() => { void room.react(r); close(); }}>
+              <button key={r} type="button" className="ew-ghost !min-h-[56px] text-3xl" aria-label={t('react.aria', { r })} onClick={() => { void room.react(r); close(); }}>
                 {r}
               </button>
             ))}
           </div>
           <div className="mt-3 flex flex-col gap-2">
             {PHRASES.map((r) => (
-              <button key={r} type="button" className="ew-ghost justify-start text-left" onClick={() => { void room.react(r); close(); }}>
-                “{r}”
+              <button key={r.key} type="button" className="ew-ghost justify-start text-left" onClick={() => { void room.react(r.wire); close(); }}>
+                “{t(r.key)}”
               </button>
             ))}
           </div>
         </Sheet>
       )}
       {sheet === 'settings' && (
-        <Sheet title="Ayarlar" onClose={close}>
+        <Sheet title={t('nav.settings')} onClose={close}>
           <div className="flex flex-col gap-2">
+            <div className="ew-lang-switch" role="group" aria-label={t('lang.label')}>
+              {LANGS.map((l) => (
+                <button key={l.id} type="button" className="ew-ghost" aria-pressed={lang === l.id} lang={l.id} onClick={() => setLang(l.id)}>
+                  <span aria-hidden>{l.flag}</span> {l.label}
+                </button>
+              ))}
+            </div>
             <button type="button" className="ew-ghost justify-between" aria-pressed={sound} onClick={() => {
               const next = !sound;
               setSoundOn(next);
               setSound(next);
               if (next) { unlockAudio(); play('pop'); }
             }}>
-              <span className="flex items-center gap-2">{sound ? <Volume2 size={18} /> : <VolumeX size={18} />} Ses efektleri</span>
-              <span>{sound ? 'Açık' : 'Kapalı'}</span>
+              <span className="flex items-center gap-2">{sound ? <Volume2 size={18} /> : <VolumeX size={18} />} {t('settings.sound')}</span>
+              <span>{t(sound ? 'common.on' : 'common.off')}</span>
             </button>
             <div className="ew-panel flex flex-col gap-2 rounded-xl p-3">
               <label htmlFor="ew-sfx-volume" className="flex items-center justify-between text-sm font-bold">
-                <span>Efekt ses seviyesi</span>
+                <span>{t('settings.volume')}</span>
                 <span className="ew-num">{volume}%</span>
               </label>
               <input
@@ -278,7 +289,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
                 step={5}
                 value={volume}
                 disabled={!sound}
-                aria-label="Efekt ses seviyesi"
+                aria-label={t('settings.volume')}
                 style={{ width: '100%', accentColor: 'var(--ew-gold)' }}
                 onChange={(e) => {
                   const next = Number(e.currentTarget.value);
@@ -294,7 +305,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
                 disabled={!sound || volume === 0}
                 onClick={() => { unlockAudio(); play('buy'); }}
               >
-                <Volume2 size={16} /> Efekti dinle
+                <Volume2 size={16} /> {t('settings.test')}
               </button>
             </div>
             <button
@@ -303,28 +314,28 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
               aria-pressed={reduced}
               onClick={() => setReduced(!reduced)}
             >
-              <span>Hareketleri azalt</span>
-              <span>{reduced ? 'Açık' : 'Kapalı'}</span>
+              <span>{t('settings.reduce')}</span>
+              <span>{t(reduced ? 'common.on' : 'common.off')}</span>
             </button>
             <p className="mt-2 text-sm text-[var(--ew-muted)]">
-              Oyun sunucuda saklanır: sayfayı kapatsan ya da bağlantın kopsa bile aynı cihazdan kaldığın yerden devam edersin; başka bir cihaza geçmek için aşağıdaki bağlantıyı kullan. Kurallar: klasik mod (ücretsiz parkta para yok, satın alınmayan arsa açık artırmaya çıkar, oyuncular arası borç yok).
+              {t('settings.note')}
             </p>
             {!over && <DeviceLink roomId={snap.roomId} />}
             <button type="button" className="ew-btn ew-btn-dark mt-2" onClick={onHome}>
-              Ana menüye dön
+              {t('settings.home')}
             </button>
             {!over && (
               <button
                 type="button"
                 className="ew-btn ew-btn-red"
                 onClick={() => {
-                  if (window.confirm('Pes edersen oyunu rakibin kazanır. Emin misin?')) {
+                  if (window.confirm(t('settings.resignConfirm'))) {
                     onResign();
                     close();
                   }
                 }}
               >
-                Pes et
+                {t('settings.resign')}
               </button>
             )}
           </div>
@@ -335,11 +346,11 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
       {/* overlays */}
       {anim.banner && <RibbonBanner key={anim.banner.id} banner={anim.banner} />}
       {anim.card && (
-        <div className="ew-card-reveal" onClick={dismissCard} role="dialog" aria-label="Çekilen kart">
+        <div className="ew-card-reveal" onClick={dismissCard} role="dialog" aria-label={t('card.drawn')}>
           <span className="ew-card-rays" aria-hidden="true" />
           <div className="ew-card text-center" data-deck={anim.card.deck}>
             <p className="ew-card-band ew-lilita">
-              {anim.card.deck === 'chance' ? 'Şans' : 'Topluluk'}
+              {t(anim.card.deck === 'chance' ? 'card.chance' : 'card.community')}
               {anim.card.seat !== undefined ? <span className="ew-card-who"> · {view.players[anim.card.seat]?.name}</span> : null}
             </p>
             <h3 className="ew-lilita mt-3 text-[28px] leading-tight">{anim.card.title}</h3>
@@ -350,7 +361,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
                 {money(Math.abs(anim.card.effect.amount))}
               </p>
             )}
-            <p className="mt-4 text-xs font-bold opacity-60">Kapatmak için dokun</p>
+            <p className="mt-4 text-xs font-bold opacity-60">{t('card.tapClose')}</p>
           </div>
         </div>
       )}
@@ -358,7 +369,7 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
         <div key={r.id} className="ew-reaction" style={{ left: r.seat === me ? '30%' : '70%', top: `${42 + (i % 3) * 6}%` }} aria-live="polite">
           <div className={`ew-panel px-3 py-2 text-center ${r.r.length <= 2 ? 'text-5xl' : 'text-[15px] font-extrabold'}`}>
             {r.r.length > 2 && <span className="mr-1 text-xs opacity-70">{view.players[r.seat]?.name}:</span>}
-            {r.r}
+            {phraseText(lang, r.r)}
           </div>
         </div>
       ))}
@@ -374,22 +385,25 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
 }
 
 function NavBtn({ label, icon, onClick, badge, disabled }: { label: string; icon: React.ReactNode; onClick: () => void; badge?: boolean; disabled?: boolean }) {
+  const t = useT();
   return (
     <button type="button" className="ew-ghost relative flex-col !gap-0.5 !px-1 py-1.5 text-[11px]" onClick={onClick} disabled={disabled}>
       {icon}
       <span>{label}</span>
-      {badge && <span className="absolute right-2 top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--ew-bad)]" aria-label="yeni" />}
+      {badge && <span className="absolute right-2 top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--ew-bad)]" aria-label={t('nav.new')} />}
     </button>
   );
 }
 
 function LogSheet({ log, onClose, theme }: { log: LogEntry[]; onClose: () => void; theme?: MapTheme }) {
+  const t = useT();
+  const lang = useLang();
   return (
-    <Sheet title="Oyun geçmişi" onClose={onClose}>
+    <Sheet title={t('log.title')} onClose={onClose}>
       <ol className="flex flex-col gap-1.5">
         {[...log].reverse().map((e) => (
           <li key={e.seq} className="rounded-xl bg-white/5 px-3 py-2 text-[14px] leading-snug">
-            <span className="mr-2 text-[11px] font-bold text-[var(--ew-muted)]">{new Date(e.at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}</span>
+            <span className="mr-2 text-[11px] font-bold text-[var(--ew-muted)]">{new Date(e.at).toLocaleTimeString(locale(lang), { hour: '2-digit', minute: '2-digit' })}</span>
             {themeText(e.text, theme)}
           </li>
         ))}
@@ -420,6 +434,7 @@ function Confetti() {
 
 function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['view']; me: number; eng: GameCtx['eng']; onLog: () => void; onHome: () => void; onClose: () => void }) {
   const won = view.winner === me;
+  const t = useT();
   const rows = view.players
     .map((p) => ({
       p,
@@ -433,15 +448,15 @@ function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['vi
   const champ = view.winner !== null ? view.players[view.winner] : null;
   const mine = rows.find((r) => r.p.seat === me) ?? rows[0];
   const tiles: [string, string][] = [
-    ['Servet', money(mine.worth)],
-    ['Mülk', String(mine.props)],
-    ['Ev · otel', `${mine.houses} · ${mine.hotels}`],
-    ['Toplanan kira', money(mine.p.stats.rentReceived)],
-    ['Ödenen kira', money(mine.p.stats.rentPaid)],
-    ['Takas', String(mine.p.stats.trades)],
+    [t('over.worth'), money(mine.worth)],
+    [t('over.props'), String(mine.props)],
+    [t('over.buildings'), `${mine.houses} · ${mine.hotels}`],
+    [t('over.rentIn'), money(mine.p.stats.rentReceived)],
+    [t('over.rentOut'), money(mine.p.stats.rentPaid)],
+    [t('over.trades'), String(mine.p.stats.trades)],
   ];
   return (
-    <div className="ew-card-reveal ew-victory" role="dialog" aria-label="Oyun sonucu">
+    <div className="ew-card-reveal ew-victory" role="dialog" aria-label={t('over.result')}>
       <span className="ew-victory-spot" aria-hidden="true" />
       <div className="ew-panel ew-scroll relative max-h-full w-full max-w-[420px] p-4 text-center min-[360px]:p-5">
         {champ ? (
@@ -455,9 +470,9 @@ function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['vi
         ) : (
           <Trophy size={44} className="mx-auto text-[var(--ew-gold)]" aria-hidden />
         )}
-        <h2 className="ew-lilita mt-3 text-[34px] leading-none">{won ? 'Kazandın!' : view.winner !== null ? `${view.players[view.winner].name} kazandı` : 'Oyun bitti'}</h2>
-        {view.startedAt && view.endedAt && <p className="mt-1 text-sm text-[var(--ew-muted)]">Süre: {duration(view.endedAt - view.startedAt)} · {view.turn.number} tur</p>}
-        <ol className="mt-4 flex flex-col gap-1.5 text-left" aria-label="Sıralama">
+        <h2 className="ew-lilita mt-3 text-[34px] leading-none">{won ? t('over.youWon') : view.winner !== null ? t('over.won', { name: view.players[view.winner].name }) : t('game.over')}</h2>
+        {view.startedAt && view.endedAt && <p className="mt-1 text-sm text-[var(--ew-muted)]">{t('over.duration', { time: duration(view.endedAt - view.startedAt), n: view.turn.number })}</p>}
+        <ol className="mt-4 flex flex-col gap-1.5 text-left" aria-label={t('over.ranking')}>
           {rows.map((r, i) => (
             <li key={r.p.seat} className="ew-rank" data-me={r.p.seat === me || undefined} data-bankrupt={r.p.bankrupt || undefined}>
               <span className="ew-rank-no ew-lilita">{i + 1}</span>
@@ -467,14 +482,14 @@ function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['vi
               {/* Only the name truncates; the (sen) / iflas tags always stay readable. */}
               <span className="flex min-w-0 flex-1 items-baseline font-extrabold">
                 <span className="truncate">{r.p.name}</span>
-                {r.p.seat === me && <span className="ml-1 shrink-0 text-[11px] text-[var(--ew-muted)]">(sen)</span>}
-                {r.p.bankrupt && <span className="ml-1 shrink-0 text-[11px] text-[var(--ew-muted)]">iflas</span>}
+                {r.p.seat === me && <span className="ml-1 shrink-0 text-[11px] text-[var(--ew-muted)]">{t('common.you')}</span>}
+                {r.p.bankrupt && <span className="ml-1 shrink-0 text-[11px] text-[var(--ew-muted)]">{t('common.bankruptTag')}</span>}
               </span>
               <span className="ew-num ew-lilita text-[17px]">{money(r.worth)}</span>
             </li>
           ))}
         </ol>
-        <p className="ew-label mt-4 text-left">{mine.p.seat === me ? 'Senin maçın' : `${mine.p.name} · maç özeti`}</p>
+        <p className="ew-label mt-4 text-left">{mine.p.seat === me ? t('over.yourMatch') : t('over.matchOf', { name: mine.p.name })}</p>
         <div className="ew-stat-grid">
           {tiles.map(([label, value]) => (
             <div key={label} className="ew-stat">
@@ -485,14 +500,14 @@ function GameOver({ view, me, eng, onLog, onHome, onClose }: { view: GameCtx['vi
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <button type="button" className="ew-btn ew-btn-dark" onClick={onLog}>
-            Geçmiş
+            {t('over.log')}
           </button>
           <button type="button" className="ew-btn ew-shine-btn" onClick={onHome}>
-            Yeni oyun
+            {t('over.new')}
           </button>
         </div>
         <button type="button" className="mt-2 text-sm font-bold text-[var(--ew-muted)] underline" onClick={onClose}>
-          Tahtaya bak
+          {t('over.board')}
         </button>
       </div>
     </div>

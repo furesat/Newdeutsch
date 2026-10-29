@@ -1,7 +1,10 @@
 st: stable
-phase: done
-last: "Estate Wars Turkish letters: supplement fonts for Ğ ğ İ Ş ş + Estate Wars sound after an app switch on iOS (fresh AudioContext on the next tap) + Estate Wars seat link (continue the same seat on another device) + Estate Wars bot buy threshold .9 → .7 (2-player bots sent ~80 % of streets to auction) + Estate Wars live bot stall fix (bot command ids shorter than the DB minimum of 8 chars → estate_commit 400 → Bağlantı yok) + phone-size check of the new design on main (iPhone SE 320×568, iPhone 13, iPhone 14 Pro Max, Pixel 7) + game-over name fix"
+phase: split
+last: "Estate Wars German UI, phase 1 of docs/estate-wars/LANGUAGES.md (i18n module + TR/DE switch + all UI chrome) + Estate Wars Turkish letters: supplement fonts for Ğ ğ İ Ş ş + Estate Wars sound after an app switch on iOS (fresh AudioContext on the next tap) + Estate Wars seat link (continue the same seat on another device) + Estate Wars bot buy threshold .9 → .7 (2-player bots sent ~80 % of streets to auction) + Estate Wars live bot stall fix (bot command ids shorter than the DB minimum of 8 chars → estate_commit 400 → Bağlantı yok) + phone-size check of the new design on main (iPhone SE 320×568, iPhone 13, iPhone 14 Pro Max, Pixel 7) + game-over name fix"
 chg:
+- f: src/features/estate-wars/i18n/{index,tr,de}.ts, ui/*.tsx, EstateWarsApp.tsx, realtime/{api,useRoom}.ts, animations/{banners,useAnimations}.ts, ui/estate.css, tests/i18n.test.tsx, docs/estate-wars/{LANGUAGES,KNOWN_ISSUES}.md, AGENTS.md
+  a: add
+  n: "own TR/DE dictionary (de typed against tr), estate-wars:lang (first visit follows deutschweg:ui-lang), switch on home/join/lobby + Settings, html lang; chat phrases sent as Turkish whitelist text, shown per reader; Trade summary built client-side (themeTile names); unused PAWN_NAMES/timeAgo removed"
 - f: src/features/estate-wars/audio/sound.ts, src/features/estate-wars/tests/sound-lifecycle.test.ts
   a: fix
   n: "hidden page → context marked stale + suspended; next tap anywhere (window capture pointerdown/touchend/keydown) closes it and builds a fresh one; any non-running state (incl. Safari 'interrupted') resumed; play() skips a stale context; still no context without a tap"
@@ -21,6 +24,8 @@ chg:
   a: fix
   n: "game-over ranking: only the name truncates, (sen)/iflas tags shrink-0; panel p-4 below 360 px (was 'Furkan (…' at 320 px)"
 vfy:
+- c: "npm run lint; TZ=Europe/Vienna npm test (1385); validate:vocabulary; build; estate-e2e (20, TR); multiplayer e2e (9); responsive (36); German walk-through 390 + 320 px (home, lobby vs bot, game, options, portfolio, trade, roll): no errors, no overflow"
+  r: pass
 - c: "npm run lint; TZ=Europe/Vienna npm test (1379; 2 new lifecycle tests fail on the old code); estate-e2e (20); Chromium hidden → visible → tap: [closed, running]"
   r: pass
 - c: "real iPhone Safari app switch"
@@ -40,6 +45,8 @@ vfy:
 - c: "npm run lint; vitest src/features/estate-wars (156)"
   r: pass
 next:
+- "LANGUAGES.md phase 2: board corner/tile labels, deck labels, group names, 32 card titles/texts in DE; check fit with scripts/estate-responsive.mjs"
+- "LANGUAGES.md phase 3: structured log entries (key + params) with legacy text fallback, rule/debt reasons, banners on keys, server error codes"
 - "after deploy: the stalled live game resumes on the next heartbeat (no DB change needed); confirm on the phone"
 - "real iOS Safari check of banners/rail/auction clock still to verify"
 risk:
@@ -48,4 +55,4 @@ risk:
 avoid:
 - "no XP, levels, daily streaks, chests, tournaments, skyline score or bank transfers from the design mockups"
 - "no Monopoly name, logo or mascot"
-- "game UI stays Turkish-only (own copy, not src/i18n)"
+- "game copy stays in src/features/estate-wars/i18n (not src/i18n); every new string needs tr + de"

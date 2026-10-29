@@ -1,8 +1,10 @@
 // Estate Wars — bottom sheet (side panel on wide screens), closes with Esc / backdrop.
 import { useEffect, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useT } from '../i18n';
 
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
@@ -41,7 +43,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
         <div className="ew-grabber md:hidden" aria-hidden />
         <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-1">
           <h2 className="ew-display text-xl font-bold">{title}</h2>
-          <button type="button" className="ew-ghost" onClick={onClose} aria-label="Kapat">
+          <button type="button" className="ew-ghost" onClick={onClose} aria-label={t('common.close')}>
             <X size={20} />
           </button>
         </div>
