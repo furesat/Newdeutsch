@@ -36,9 +36,10 @@ export function getLang(): Lang {
 }
 
 export function setLang(lang: Lang): void {
+  // Saved even when unchanged: tapping the language shown on a first visit (taken from the app) pins it.
+  try { localStorage.setItem(PREF, lang); } catch { /* private browsing: this tab only */ }
   if (lang === current) return;
   current = lang;
-  try { localStorage.setItem(PREF, lang); } catch { /* private browsing: this tab only */ }
   if (typeof document !== 'undefined') document.documentElement.lang = lang;
   listeners.forEach((l) => l());
 }

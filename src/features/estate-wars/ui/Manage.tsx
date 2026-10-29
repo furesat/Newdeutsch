@@ -57,11 +57,12 @@ function ActionButton({ g, action, label, reason, tone = 'dark', icon }: { g: Ga
 const reasonOf = (c: { ok: boolean; reason?: string }) => (c.ok ? tNow('mg.notNow') : (c as { reason: string }).reason);
 
 export function PropertyActions({ g, index }: { g: GameCtx; index: number }) {
+  // Hooks before the ownership check: a trade can change the owner while the sheet stays open.
+  const t = useT();
   const p = g.view.props[String(index)];
   if (!p || p.owner !== g.me) return null;
   const tl = tile(index);
   const level = p.houses;
-  const t = useT();
   return (
     <div className="mt-3 grid grid-cols-2 gap-2">
       {tl.kind === 'street' && level < 5 && (

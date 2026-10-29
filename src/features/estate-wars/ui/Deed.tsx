@@ -27,7 +27,7 @@ export function Deed({ index, view, compact = false }: { index: number; view: Pu
             ))}
             <Row label={t('deed.hotel')} value={tl.rent[5]} on={level === 5} />
             {!compact && (
-              <div className="mt-1 border-tl border-black/10 pt-1">
+              <div className="mt-1 border-t border-black/10 pt-1">
                 <Row label={t('deed.cost')} value={tl.houseCost!} />
                 <Row label={t('deed.mortgage')} value={mortgageValue(index)} />
               </div>
@@ -44,7 +44,7 @@ export function Deed({ index, view, compact = false }: { index: number; view: Pu
         )}
         {!compact && tl.kind !== 'street' && <Row label={t('deed.mortgage')} value={mortgageValue(index)} />}
       </div>
-      <div className="flex items-center justify-between gap-2 border-tl border-black/10 px-4 py-2 text-sm">
+      <div className="flex items-center justify-between gap-2 border-t border-black/10 px-4 py-2 text-sm">
         <span className="font-bold">
           {owner ? (
             <>

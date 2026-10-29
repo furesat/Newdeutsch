@@ -49,6 +49,13 @@ describe('Estate Wars languages', () => {
     expect(screen.getByRole('heading', { name: 'Yeni oyun oluştur' })).toBeInTheDocument();
   });
 
+  it('tapping the language already shown (taken from the app) still pins it for the game', async () => {
+    localStorage.setItem('deutschweg:ui-lang', 'de');
+    await app();
+    fireEvent.click(screen.getByRole('button', { name: /Deutsch/ }));
+    expect(localStorage.getItem('estate-wars:lang')).toBe('de');
+  });
+
   it('chat phrases travel in Turkish (server whitelist) and are read in the reader\'s language', async () => {
     const { phraseText } = await import('../i18n');
     const { PHRASES } = await import('../server/service');
