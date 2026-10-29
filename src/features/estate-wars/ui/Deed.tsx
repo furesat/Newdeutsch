@@ -1,11 +1,13 @@
 // Estate Wars — title deed card for streets, stations and companies.
-import { GROUP_COLORS, RAIL_RENT, mortgageValue, themeTile, themeGroupName, unmortgageCost, type PublicState } from '../engine';
+import { GROUP_COLORS, RAIL_RENT, mortgageValue, unmortgageCost, type PublicState } from '../engine';
+import { boardTile, groupLabel } from '../i18n/board';
 import { isLight, money } from './format';
-import { useT } from '../i18n';
+import { useLang, useT } from '../i18n';
 
 export function Deed({ index, view, compact = false }: { index: number; view: PublicState; compact?: boolean }) {
   const t = useT();
-  const tl = themeTile(index, view.settings.mapTheme);
+  const lang = useLang();
+  const tl = boardTile(lang, index, view.settings.mapTheme);
   const p = view.props[String(index)];
   const owner = p && p.owner !== null ? view.players[p.owner] : null;
   const head = tl.group ? GROUP_COLORS[tl.group] : '#33363F';
@@ -13,7 +15,7 @@ export function Deed({ index, view, compact = false }: { index: number; view: Pu
   return (
     <div className="ew-deed">
       <div className="ew-deed-head" style={{ background: `linear-gradient(135deg, ${head}, ${head}cc)`, color: isLight(head) ? '#111418' : '#fff', textShadow: isLight(head) ? 'none' : undefined }}>
-        <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] opacity-85">{t('deed.title')}{tl.group ? ` · ${themeGroupName(tl.group, view.settings.mapTheme)}` : ''}</p>
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] opacity-85">{t('deed.title')}{tl.group ? ` · ${groupLabel(lang, tl.group, view.settings.mapTheme)}` : ''}</p>
         <h3 className="ew-lilita text-[22px] leading-tight">{tl.name}</h3>
         {tl.price ? <p className="ew-num text-sm font-bold opacity-95">{t('deed.price', { amount: money(tl.price) })}</p> : null}
       </div>

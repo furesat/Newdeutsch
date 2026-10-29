@@ -1,9 +1,10 @@
 // Estate Wars — the context action area: exactly the moves that are legal right now.
 import { useEffect, useState } from 'react';
 import { Dices, Gavel, Lock, Ticket, Wallet, Flag, Home as HomeIcon, Hourglass } from 'lucide-react';
-import { AUCTION_BID_MS, AUCTION_OPEN_MS, GROUP_COLORS, canDo, liquidationValue, ownedBy, tile, themeTile, themeGroupName, checkBuild, type Action, type MapTheme } from '../engine';
+import { AUCTION_BID_MS, AUCTION_OPEN_MS, GROUP_COLORS, canDo, liquidationValue, ownedBy, tile, checkBuild, type Action, type MapTheme } from '../engine';
+import { boardTile, groupLabel } from '../i18n/board';
 import { isLight, money } from './format';
-import { useT } from '../i18n';
+import { useLang, useT } from '../i18n';
 import type { GameCtx } from './Manage';
 
 function Btn({ g, action, children, tone = 'gold', big = false, className = '' }: { g: GameCtx; action: Action; children: React.ReactNode; tone?: 'gold' | 'green' | 'red' | 'dark'; big?: boolean; className?: string }) {
@@ -18,7 +19,8 @@ function Btn({ g, action, children, tone = 'gold', big = false, className = '' }
 
 function BuyCard({ index, onDeed, theme }: { index: number; onDeed: () => void; theme?: MapTheme }) {
   const t = useT();
-  const tl = themeTile(index, theme);
+  const lang = useLang();
+  const tl = boardTile(lang, index, theme);
   const color = tl.group ? GROUP_COLORS[tl.group] : '#33363F';
   const rows: [string, string][] =
     tl.kind === 'street' && tl.rent
@@ -29,7 +31,7 @@ function BuyCard({ index, onDeed, theme }: { index: number; onDeed: () => void; 
   return (
     <button type="button" onClick={onDeed} className="ew-buy-card" aria-label={t('buy.openDeed', { name: tl.name })}>
       <span className="ew-buy-card-band" style={{ background: color, color: isLight(color) ? '#111418' : '#fff' }}>
-        <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-85">{t('buy.deed')}{tl.group ? ` · ${themeGroupName(tl.group, theme)}` : ''}</span>
+        <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-85">{t('buy.deed')}{tl.group ? ` · ${groupLabel(lang, tl.group, theme)}` : ''}</span>
         <span className="ew-lilita truncate text-[19px] leading-tight">{tl.name}</span>
       </span>
       <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3 py-2">
@@ -83,6 +85,7 @@ function AuctionClock({ msLeft, total }: { msLeft: number; total: number }) {
 }
 
 function AuctionPanel({ g }: { g: GameCtx }) {
+  const lang = useLang();
   const ph = g.view.phase;
   const [bid, setBid] = useState(0);
   const [target, setTarget] = useState<number | undefined>(undefined);
@@ -111,7 +114,7 @@ function AuctionPanel({ g }: { g: GameCtx }) {
           </p>
           {msLeft !== null && msLeft <= 3000 && <p className="ew-going ew-lilita">{t('auction.going')}</p>}
           <p className="ew-lilita truncate text-lg leading-tight">
-            {ph.lot.type === 'property' ? themeTile(ph.lot.tile, g.view.settings.mapTheme).name : t(ph.lot.building === 'house' ? 'auction.lastHouse' : 'auction.lastHotel')}
+            {ph.lot.type === 'property' ? boardTile(lang, ph.lot.tile, g.view.settings.mapTheme).name : t(ph.lot.building === 'house' ? 'auction.lastHouse' : 'auction.lastHotel')}
           </p>
         </div>
         <div className="text-right">
@@ -132,7 +135,7 @@ function AuctionPanel({ g }: { g: GameCtx }) {
               <select className="ew-input mt-1" value={chosen} onChange={(e) => setTarget(Number(e.target.value))}>
                 {candidates.map((i) => (
                   <option key={i} value={i}>
-                    {themeTile(i, g.view.settings.mapTheme).name}
+                    {boardTile(lang, i, g.view.settings.mapTheme).name}
                   </option>
                 ))}
               </select>
@@ -177,6 +180,7 @@ export function ActionPanel({ g, onPortfolio, animating, onDeed }: { g: GameCtx;
   const other = v.players[v.turn.seat];
   const myChoice = v.mortgageChoices.find((m) => m.seat === g.me);
   const t = useT();
+  const lang = useLang();
 
   if (myChoice) {
     const tl = tile(myChoice.tile);
@@ -184,7 +188,7 @@ export function ActionPanel({ g, onPortfolio, animating, onDeed }: { g: GameCtx;
     return (
       <div className="flex flex-col gap-2">
         <p className="text-[15px]">
-          <strong>{themeTile(tl.index, v.settings.mapTheme).name}</strong> {t('mc.text', { amount: money(principal) })}
+          <strong>{boardTile(lang, tl.index, v.settings.mapTheme).name}</strong> {t('mc.text', { amount: money(principal) })}
         </p>
         <div className="grid grid-cols-2 gap-2">
           <Btn g={g} action={{ type: 'MORTGAGE_CHOICE', tile: myChoice.tile, lift: true }} tone="green">
@@ -236,7 +240,7 @@ export function ActionPanel({ g, onPortfolio, animating, onDeed }: { g: GameCtx;
   }
 
   if (!myTurn) {
-    if (ph.kind === 'buy') return <Waiting text={t('act.deciding', { name: other.name, tile: themeTile(ph.tile, v.settings.mapTheme).name })} />;
+    if (ph.kind === 'buy') return <Waiting text={t('act.deciding', { name: other.name, tile: boardTile(lang, ph.tile, v.settings.mapTheme).name })} />;
     return <Waiting text={t('act.playing', { name: other.name })} />;
   }
 

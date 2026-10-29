@@ -15,9 +15,10 @@ Oyun, öğrenme uygulamasının `src/i18n` sözlüğünden **ayrı** kendi metin
 
 1. **Tamam** — altyapı, dil anahtarı ve tüm arayüz metinleri (ana ekran, davet, lobi, koltuklar, oyuncu rayı, eylem paneli,
    açık artırma, borç, hapis, tapu, mülkler, ticaret, ayarlar, oyun sonu, şeritler, hata ve erişilebilirlik metinleri).
-2. **Sırada** — tahta ve kartlar: köşe/kare etiketleri (BAŞLA, HAPİS, Şans, Topluluk, Vergi…), deste etiketleri, grup adları,
-   32 kartın başlık/metni (`engine/cards.ts`, `themes.ts` — yer adları aynı kalır). Almanca etiketler daha uzun: `scripts/estate-responsive.mjs`
-   ile 9 genişlikte sığma denetlenmeli.
+2. **Tamam** — tahta ve kartlar (`i18n/board.ts`): köşe/deste etiketleri, kare adları ve kısaltmaları, grup adları, 32 kartın başlık/metni
+   (`cardTitle.*` / `cardText.*`, hedef kare `{tile}` ile seçili haritanın adıyla). Motor, kayıtlı oyun ve günlük Türkçe adları korur; dizin/fiyat/kural değişmez.
+   Yalnız yer adları aynı kalır; genel sözcükler çevrilir (Kars Çarşısı → Kars-Basar, Graz Saat Kulesi → Grazer Uhrturm, Viyana → Wien).
+   Köşe sözcükleri en uzun sözcüğe göre küçülür; `scripts/estate-responsive.mjs` 9 genişlik × 4 haritayı Almanca da denetler (köşe + deste taşması dahil).
 3. **Sırada** — oyun geçmişi ve kural metinleri: motor bugün günlüğü ve borç/kural gerekçelerini Türkçe metin olarak kaydediyor
    (iki oyuncu farklı dil seçebilir). Günlüğe yapılandırılmış anahtar + parametre eklenmeli, eski kayıtlar metin olarak gösterilmeli;
    `animations/banners.ts` metin eşleştirmesi yerine bu anahtarlara geçmeli. Sunucu hata mesajları için kod → metin eşlemesi.

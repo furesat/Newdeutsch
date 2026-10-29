@@ -16,6 +16,7 @@ import { PortfolioSheet, PropertySheet, type GameCtx } from './Manage';
 import { Sheet } from './Sheet';
 import { TradeSheet } from './Trade';
 import { useReducedMotion } from './motion';
+import { cardText, cardTitle } from '../i18n/board';
 import { LANGS, botLabel, locale, phraseText, setLang, useLang, useT, PHRASE_KEYS } from '../i18n';
 import { tr as TR } from '../i18n/tr';
 
@@ -353,8 +354,8 @@ export function Game({ room, onHome, onResign }: { room: RoomApi; onHome: () => 
               {t(anim.card.deck === 'chance' ? 'card.chance' : 'card.community')}
               {anim.card.seat !== undefined ? <span className="ew-card-who"> · {view.players[anim.card.seat]?.name}</span> : null}
             </p>
-            <h3 className="ew-lilita mt-3 text-[28px] leading-tight">{anim.card.title}</h3>
-            <p className="mt-2 text-[16px] leading-relaxed">{themeText(anim.card.text, view.settings.mapTheme)}</p>
+            <h3 className="ew-lilita mt-3 text-[28px] leading-tight">{cardTitle(lang, anim.card.id)}</h3>
+            <p className="mt-2 text-[16px] leading-relaxed">{cardText(lang, anim.card.id, view.settings.mapTheme)}</p>
             {anim.card.effect.type === 'money' && (
               <p className="ew-card-stamp ew-lilita ew-num" data-sign={anim.card.effect.amount >= 0 ? 'plus' : 'minus'}>
                 {anim.card.effect.amount >= 0 ? '+' : '−'}

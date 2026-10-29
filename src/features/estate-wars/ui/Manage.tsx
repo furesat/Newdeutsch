@@ -2,8 +2,8 @@
 import { Building2, Hotel, Landmark, Unlock } from 'lucide-react';
 import {
   GROUP_COLORS,
-  themeGroupName,
-  themeTile,
+ 
+ 
   themeText,
   GROUP_TILES,
   buildingCounts,
@@ -24,10 +24,11 @@ import {
   type GroupId,
   type PublicState,
 } from '../engine';
+import { boardTile, groupLabel } from '../i18n/board';
 import { Deed } from './Deed';
 import { money } from './format';
 import { Sheet } from './Sheet';
-import { t as tNow, useT } from '../i18n';
+import { t as tNow, useLang, useT } from '../i18n';
 
 export interface GameCtx {
   view: PublicState;
@@ -88,7 +89,8 @@ export function PropertyActions({ g, index }: { g: GameCtx; index: number }) {
 }
 
 export function PropertySheet({ g, index, onClose }: { g: GameCtx; index: number; onClose: () => void }) {
-  const tl = themeTile(index, g.view.settings.mapTheme);
+  const lang = useLang();
+  const tl = boardTile(lang, index, g.view.settings.mapTheme);
   return (
     <Sheet title={tl.name} onClose={onClose}>
       {isOwnable(index) ? (
@@ -129,6 +131,7 @@ function TileInfo({ index }: { index: number }) {
 }
 
 export function PortfolioSheet({ g, onClose, onOpen }: { g: GameCtx; onClose: () => void; onOpen: (i: number) => void }) {
+  const lang = useLang();
   const mine = ownedBy(g.eng, g.me);
   const me = g.view.players[g.me];
   const counts = buildingCounts(g.eng, g.me);
@@ -154,7 +157,7 @@ export function PortfolioSheet({ g, onClose, onOpen }: { g: GameCtx; onClose: ()
           return (
             <section key={gr} className="ew-panel overflow-hidden">
               <header className="flex items-center justify-between gap-2 px-3 py-2" style={{ borderLeft: `6px solid ${GROUP_COLORS[gr]}` }}>
-                <span className="font-extrabold">{themeGroupName(gr, g.view.settings.mapTheme)}</span>
+                <span className="font-extrabold">{groupLabel(lang, gr, g.view.settings.mapTheme)}</span>
                 <span className="text-xs font-bold text-[var(--ew-muted)]">
                   {owned.length}/{tiles.length} {full && tile(tiles[0]).kind === 'street' ? t('pf.fullGroup') : ''}
                 </span>
@@ -165,7 +168,7 @@ export function PortfolioSheet({ g, onClose, onOpen }: { g: GameCtx; onClose: ()
                   return (
                     <li key={i} className="border-t border-white/5">
                       <button type="button" className="flex w-full items-center justify-between gap-2 px-3 py-3 text-left" onClick={() => onOpen(i)}>
-                        <span className="font-bold">{themeTile(i, g.view.settings.mapTheme).name}</span>
+                        <span className="font-bold">{boardTile(lang, i, g.view.settings.mapTheme).name}</span>
                         <span className="flex items-center gap-1 text-xs font-bold">
                           {p.mortgaged && <span className="rounded bg-black/50 px-1.5 py-0.5">{t('pf.mortgaged')}</span>}
                           {p.houses === 5 ? <span className="rounded bg-red-600 px-1.5 py-0.5">{t('pf.hotel')}</span> : p.houses > 0 ? <span className="rounded bg-green-600 px-1.5 py-0.5">{t('pf.houses', { n: p.houses })}</span> : null}
