@@ -52,9 +52,10 @@ describe('Estate Wars sound after switching apps (iOS Safari)', () => {
     unlockAudio();
     expect(contexts).toHaveLength(1);
     const first = contexts[0];
+    const built = first.nodes; // the master bus, compressor and reverb exist before any sound plays
     play('dice');
     const before = first.nodes;
-    expect(before).toBeGreaterThan(0);
+    expect(before).toBeGreaterThan(built);
 
     setVisibility('hidden'); // WhatsApp, a call, the lock screen…
     expect(first.state).toBe('suspended');
@@ -65,8 +66,9 @@ describe('Estate Wars sound after switching apps (iOS Safari)', () => {
     window.dispatchEvent(new Event('touchend')); // the next tap anywhere on the page
     expect(contexts).toHaveLength(2);
     expect(first.closed).toBe(true);
+    const fresh = contexts[1].nodes;
     play('dice');
-    expect(contexts[1].nodes).toBeGreaterThan(0);
+    expect(contexts[1].nodes).toBeGreaterThan(fresh);
   });
 
   it('resumes Safari\'s "interrupted" state on the next tap', async () => {
