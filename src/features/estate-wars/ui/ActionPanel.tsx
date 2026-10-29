@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Dices, Gavel, Lock, Ticket, Wallet, Flag, Home as HomeIcon, Hourglass } from 'lucide-react';
 import { AUCTION_BID_MS, AUCTION_OPEN_MS, GROUP_COLORS, canDo, liquidationValue, ownedBy, tile, checkBuild, type Action, type MapTheme } from '../engine';
 import { boardTile, groupLabel } from '../i18n/board';
+import { knownMsg, msgText } from '../i18n/messages';
 import { isLight, money } from './format';
 import { useLang, useT } from '../i18n';
 import type { GameCtx } from './Manage';
@@ -215,7 +216,7 @@ export function ActionPanel({ g, onPortfolio, animating, onDeed }: { g: GameCtx;
         <div className="flex items-center justify-between">
           <div>
             <p className="ew-label m-0 text-[var(--ew-bad)]">{t('debt.title')}</p>
-            <p className="text-[15px] font-bold">{ph.reason}</p>
+            <p className="text-[15px] font-bold">{ph.why && knownMsg(ph.why) ? msgText(lang, ph.why, v.settings.mapTheme) : ph.reason}</p>
           </div>
           <p className="ew-num ew-display text-2xl font-bold text-[var(--ew-bad)]">{money(ph.amount)}</p>
         </div>

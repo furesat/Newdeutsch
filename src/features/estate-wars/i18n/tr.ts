@@ -1,5 +1,6 @@
 // Estate Wars — Turkish UI copy (source language; every other dictionary must cover these keys).
-// {name}-style placeholders are filled by translate(). Board/card/log texts come from the engine (later phases).
+// {name}-style placeholders are filled by translate(). Board/card texts: i18n/board.ts; log/rule/server texts: engine/messages.ts.
+import { MSG_TR } from '../engine/messages';
 export const tr = {
   'lang.label': 'Dil',
 
@@ -431,4 +432,6 @@ export const tr = {
   'cardText.k15': 'Yaptığın baklava ikinci oldu. 10 al.',
   'cardTitle.k16': 'Miras',
   'cardText.k16': 'Uzak bir akrabandan miras kaldı. 100 al.',
+  // engine log / reasons / rule and server errors (keys + Turkish templates from engine/messages.ts)
+  ...MSG_TR,
 } as const satisfies Record<string, string>;

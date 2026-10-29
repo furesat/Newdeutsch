@@ -19,7 +19,9 @@ Oyun, öğrenme uygulamasının `src/i18n` sözlüğünden **ayrı** kendi metin
    (`cardTitle.*` / `cardText.*`, hedef kare `{tile}` ile seçili haritanın adıyla). Motor, kayıtlı oyun ve günlük Türkçe adları korur; dizin/fiyat/kural değişmez.
    Yalnız yer adları aynı kalır; genel sözcükler çevrilir (Kars Çarşısı → Kars-Basar, Graz Saat Kulesi → Grazer Uhrturm, Viyana → Wien).
    Köşe sözcükleri en uzun sözcüğe göre küçülür; `scripts/estate-responsive.mjs` 9 genişlik × 4 haritayı Almanca da denetler (köşe + deste taşması dahil).
-3. **Sırada** — oyun geçmişi ve kural metinleri: motor bugün günlüğü ve borç/kural gerekçelerini Türkçe metin olarak kaydediyor
-   (iki oyuncu farklı dil seçebilir). Günlüğe yapılandırılmış anahtar + parametre eklenmeli, eski kayıtlar metin olarak gösterilmeli;
-   `animations/banners.ts` metin eşleştirmesi yerine bu anahtarlara geçmeli. Sunucu hata mesajları için kod → metin eşlemesi.
+3. **Tamam** — oyun geçmişi, kural ve sunucu metinleri (`engine/messages.ts`): motor her günlük satırına `msg` (anahtar + parametre)
+   ekler, `text` aynı Türkçe metin olarak kalır (eski istemciler, kayıtlar). Borç/iflas nedeni `why`, kural kontrolleri `Check.msg`,
+   kural hataları `RuleError.msg`, sunucu yanıtları `{ error, msg }`. İstemci `i18n/messages.ts` ile okuyanın dilinde gösterir
+   (`{name:loc}` / `{to:dat}` yalnız Türkçe hâl ekleri); anahtarı olmayan eski satırlar eskisi gibi Türkçe kalır. Şeritler (`banners.ts`)
+   anahtara bakar, eski satırlarda Türkçe metne. Almanca: `i18n/deMessages.ts` (anahtarlara göre tipli).
 4. İsteğe bağlı — İngilizce (`en.ts`, aynı tip).

@@ -1,7 +1,10 @@
 st: stable
-phase: split
-last: "Estate Wars German board + cards, phase 2 of docs/estate-wars/LANGUAGES.md (corner/deck/tile/group labels, 32 cards; responsive check in German) + Estate Wars German UI, phase 1 of docs/estate-wars/LANGUAGES.md (i18n module + TR/DE switch + all UI chrome) + Estate Wars Turkish letters: supplement fonts for Ğ ğ İ Ş ş + Estate Wars sound after an app switch on iOS (fresh AudioContext on the next tap) + Estate Wars seat link (continue the same seat on another device) + Estate Wars bot buy threshold .9 → .7 (2-player bots sent ~80 % of streets to auction) + Estate Wars live bot stall fix (bot command ids shorter than the DB minimum of 8 chars → estate_commit 400 → Bağlantı yok) + phone-size check of the new design on main (iPhone SE 320×568, iPhone 13, iPhone 14 Pro Max, Pixel 7) + game-over name fix"
+phase: done
+last: "Estate Wars German log/rules/errors, phase 3 of docs/estate-wars/LANGUAGES.md (structured engine messages) + Estate Wars German board + cards, phase 2 of docs/estate-wars/LANGUAGES.md (corner/deck/tile/group labels, 32 cards; responsive check in German) + Estate Wars German UI, phase 1 of docs/estate-wars/LANGUAGES.md (i18n module + TR/DE switch + all UI chrome) + Estate Wars Turkish letters: supplement fonts for Ğ ğ İ Ş ş + Estate Wars sound after an app switch on iOS (fresh AudioContext on the next tap) + Estate Wars seat link (continue the same seat on another device) + Estate Wars bot buy threshold .9 → .7 (2-player bots sent ~80 % of streets to auction) + Estate Wars live bot stall fix (bot command ids shorter than the DB minimum of 8 chars → estate_commit 400 → Bağlantı yok) + phone-size check of the new design on main (iPhone SE 320×568, iPhone 13, iPhone 14 Pro Max, Pixel 7) + game-over name fix"
 chg:
+- f: src/features/estate-wars/engine/{messages,messageText,engine,rules,types,index}.ts, server/service.ts, api/estate.ts, i18n/{messages,deMessages,tr,de,board}.ts, animations/{banners,useAnimations}.ts, ui/{Game,ActionPanel,Manage,Trade}.tsx, tests/i18n.test.tsx, docs/estate-wars/LANGUAGES.md, AGENTS.md
+  a: add
+  n: "LogEntry.msg / debt why / Check.msg / RuleError.msg / server { error, msg }; Turkish text unchanged (engine tests untouched); client renders in reader's language, legacy entries stay Turkish; banners keyed; Trade sideText moved to i18n/board"
 - f: src/features/estate-wars/i18n/{board,tr,de}.ts, ui/{Board,Game,ActionPanel,Deed,Manage,Trade}.tsx, tests/i18n.test.tsx, scripts/estate-responsive.mjs, scripts/fixtures/estate-fit.tsx, docs/estate-wars/LANGUAGES.md, AGENTS.md
   a: add
   n: "boardTile/groupLabel/cardTitle/cardText (Turkish name → German tables, guard: no stale keys, engine fields unchanged); corner words shrink by longest word; card target tile via {tile}; Board aria via tx; responsive adds 36 German layouts + corner/deck overflow checks"
@@ -27,6 +30,8 @@ chg:
   a: fix
   n: "game-over ranking: only the name truncates, (sen)/iflas tags shrink-0; panel p-4 below 360 px (was 'Furkan (…' at 320 px)"
 vfy:
+- c: "npm run lint; TZ=Europe/Vienna npm test (1393); validate:vocabulary; build; estate-e2e (20); multiplayer e2e (9); German log walk-through 390 px vs bot (no Turkish lines, no errors)"
+  r: pass
 - c: "npm run lint; TZ=Europe/Vienna npm test; validate:vocabulary; build; estate-e2e; multiplayer e2e; responsive (72 = 36 TR + 36 DE)"
   r: pass
 - c: "npm run lint; TZ=Europe/Vienna npm test (1385); validate:vocabulary; build; estate-e2e (20, TR); multiplayer e2e (9); responsive (36); German walk-through 390 + 320 px (home, lobby vs bot, game, options, portfolio, trade, roll): no errors, no overflow"
@@ -51,7 +56,7 @@ vfy:
   r: pass
 next:
 - "German native-speaker read of board names/cards (i18n/board.ts, de.ts)"
-- "LANGUAGES.md phase 3: structured log entries (key + params) with legacy text fallback, rule/debt reasons, banners on keys, server error codes"
+- "optional: English (en.ts + deMessages-like en table)"
 - "after deploy: the stalled live game resumes on the next heartbeat (no DB change needed); confirm on the phone"
 - "real iOS Safari check of banners/rail/auction clock still to verify"
 risk:

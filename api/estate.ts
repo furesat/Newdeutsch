@@ -5,7 +5,10 @@
 // (default: the app's VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY). See docs/estate-wars/DEPLOYMENT.md.
 import { createEstateService, cryptoRng } from '../src/features/estate-wars/server/service.js';
 import { SupabaseStore, supabaseBroadcaster } from '../src/features/estate-wars/server/supabaseStore.js';
+import { MSG_TR, type MsgKey } from '../src/features/estate-wars/engine/messages.js';
 import { safeJson } from './_lab.js';
+
+const errorBody = (k: MsgKey) => ({ error: MSG_TR[k], msg: { k } });
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -42,24 +45,24 @@ export default async function handler(req: any, res: any): Promise<void> {
   }
   const raw = typeof req.body === 'string' ? req.body : JSON.stringify(req.body ?? {});
   if (raw.length > MAX_BODY) {
-    res.status(413).json({ error: 'İstek çok büyük.' });
+    res.status(413).json(errorBody('srv.tooLarge'));
     return;
   }
   const body = typeof req.body === 'string' ? safeJson(req.body) : req.body;
   if (!body || typeof body !== 'object') {
-    res.status(400).json({ error: 'Geçersiz istek.' });
+    res.status(400).json(errorBody('srv.badRequest'));
     return;
   }
   const action = String(body.action ?? '');
   const cfg = estateConfig();
   if (!cfg) {
-    res.status(503).json({ error: 'Oyun sunucusu henüz yapılandırılmadı.' });
+    res.status(503).json(errorBody('srv.notConfigured'));
     return;
   }
   if (action === 'create' || action === 'join') {
     const ip = String(req.headers?.['x-forwarded-for'] ?? '').split(',')[0].trim() || 'unknown';
     if (limited(ip)) {
-      res.status(429).json({ error: 'Çok fazla deneme. Bir dakika sonra tekrar dene.' });
+      res.status(429).json(errorBody('srv.rateLimit'));
       return;
     }
   }
@@ -74,7 +77,7 @@ export default async function handler(req: any, res: any): Promise<void> {
     res.status(out.status).json(out.body);
   } catch (e) {
     console.error('estate', action, e instanceof Error ? e.message : 'error');
-    res.status(502).json({ error: 'Sunucuya ulaşılamadı, tekrar dene.' });
+    res.status(502).json(errorBody('srv.unreachable'));
   }
 }
 

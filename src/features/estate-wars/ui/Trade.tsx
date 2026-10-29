@@ -1,23 +1,14 @@
 // Estate Wars — trade composer, incoming offer and counter offer.
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Check, Ticket, X } from 'lucide-react';
-import { GROUP_COLORS, canDo, groupBuildings, ownedBy, tile, type MapTheme, type TradeSide } from '../engine';
-import { boardTile, cardTitle } from '../i18n/board';
+import { GROUP_COLORS, canDo, groupBuildings, ownedBy, tile, type TradeSide } from '../engine';
+import { boardTile, cardTitle, sideText } from '../i18n/board';
 import { money } from './format';
 import type { GameCtx } from './Manage';
 import { Sheet } from './Sheet';
-import { translate, useLang, useT, type Lang } from '../i18n';
+import { useLang, useT } from '../i18n';
 
 const empty = (): TradeSide => ({ cash: 0, props: [], jailCards: [] });
-
-/** One-line summary of a trade side, with the map's place names, in the reader's language. */
-function sideText(lang: Lang, side: TradeSide, theme?: MapTheme): string {
-  const parts: string[] = [];
-  if (side.cash > 0) parts.push(money(side.cash));
-  for (const i of side.props) parts.push(boardTile(lang, i, theme).name);
-  if (side.jailCards.length) parts.push(translate(lang, 'tr.jailCards', { n: side.jailCards.length }));
-  return parts.length ? parts.join(', ') : translate(lang, 'tr.nothing');
-}
 
 function SidePicker({ g, seat, side, onChange, title }: { g: GameCtx; seat: number; side: TradeSide; onChange: (s: TradeSide) => void; title: string }) {
   const lang = useLang();

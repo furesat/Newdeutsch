@@ -1,5 +1,6 @@
 // Estate Wars — pure rule helpers: ownership, rent, buildings, mortgages, wealth.
 import { GROUP_TILES, RAIL_RENT, UTILITY_MULTIPLIER, isOwnable, mortgageValue, tile, unmortgageCost } from './board.js';
+import { MSG_TR, type Msg, type MsgKey } from './messages.js';
 import type { GameState, GroupId, PropState } from './types';
 
 export function propOf(s: GameState, index: number): PropState {
@@ -64,59 +65,59 @@ export function calculateRent(s: GameState, index: number, ctx: RentContext): nu
   return total * UTILITY_MULTIPLIER[countOwnedInGroup(s, p.owner, 'utility')];
 }
 
-export type Check = { ok: true } | { ok: false; reason: string };
+export type Check = { ok: true } | { ok: false; reason: string; msg: Msg };
 const ok: Check = { ok: true };
-const no = (reason: string): Check => ({ ok: false, reason });
+const no = (k: MsgKey): Check => ({ ok: false, reason: MSG_TR[k], msg: { k } });
 
 /** Can `seat` add one building level on `index`? (cash checked separately with `cash`). */
 export function checkBuild(s: GameState, seat: number, index: number, opts: { ignoreCash?: boolean; ignoreStock?: boolean } = {}): Check {
   const t = tile(index);
-  if (t.kind !== 'street') return no('Bu alana bina yapılamaz.');
+  if (t.kind !== 'street') return no('rule.noBuildHere');
   const p = propOf(s, index);
-  if (p.owner !== seat) return no('Bu arsa senin değil.');
+  if (p.owner !== seat) return no('rule.notYourLot');
   const g = t.group!;
-  if (!ownsGroup(s, seat, g)) return no('Önce renk grubunun tamamına sahip olmalısın.');
+  if (!ownsGroup(s, seat, g)) return no('rule.needGroup');
   const members = GROUP_TILES[g].map((i) => propOf(s, i));
-  if (members.some((m) => m.mortgaged)) return no('Grupta ipotekli arsa varken inşaat yapılamaz.');
-  if (p.houses >= 5) return no('Bu arsada zaten otel var.');
+  if (members.some((m) => m.mortgaged)) return no('rule.groupMortgaged');
+  if (p.houses >= 5) return no('rule.hasHotel');
   const min = Math.min(...members.map((m) => m.houses));
-  if (p.houses > min) return no('Dengeli inşaat: önce gruptaki diğer arsalara ev yap.');
+  if (p.houses > min) return no('rule.evenBuild');
   if (!opts.ignoreStock) {
-    if (p.houses < 4 && s.bank.houses <= 0) return no('Bankada ev kalmadı.');
-    if (p.houses === 4 && s.bank.hotels <= 0) return no('Bankada otel kalmadı.');
+    if (p.houses < 4 && s.bank.houses <= 0) return no('rule.noHouses');
+    if (p.houses === 4 && s.bank.hotels <= 0) return no('rule.noHotels');
   }
-  if (!opts.ignoreCash && s.players[seat].cash < t.houseCost!) return no('Yeterli paran yok.');
+  if (!opts.ignoreCash && s.players[seat].cash < t.houseCost!) return no('rule.cash');
   return ok;
 }
 
 export function checkSellBuilding(s: GameState, seat: number, index: number): Check {
   const t = tile(index);
-  if (t.kind !== 'street') return no('Bu alanda bina yok.');
+  if (t.kind !== 'street') return no('rule.noBuildingsHere');
   const p = propOf(s, index);
-  if (p.owner !== seat) return no('Bu arsa senin değil.');
-  if (p.houses === 0) return no('Bu arsada bina yok.');
+  if (p.owner !== seat) return no('rule.notYourLot');
+  if (p.houses === 0) return no('rule.noBuildingsLot');
   const max = Math.max(...GROUP_TILES[t.group!].map((i) => propOf(s, i).houses));
-  if (p.houses < max) return no('Dengeli satış: önce en çok binası olan arsadan sat.');
-  if (p.houses === 5 && s.bank.houses < 4) return no('Bankada oteli eve çevirecek 4 ev yok. Gruptaki tüm binaları birlikte satabilirsin.');
+  if (p.houses < max) return no('rule.evenSell');
+  if (p.houses === 5 && s.bank.houses < 4) return no('rule.hotelBreak');
   return ok;
 }
 
 export function checkMortgage(s: GameState, seat: number, index: number): Check {
-  if (!isOwnable(index)) return no('Bu alan ipotek edilemez.');
+  if (!isOwnable(index)) return no('rule.noMortgageHere');
   const p = propOf(s, index);
-  if (p.owner !== seat) return no('Bu mülk senin değil.');
-  if (p.mortgaged) return no('Zaten ipotekli.');
+  if (p.owner !== seat) return no('rule.notYourProperty');
+  if (p.mortgaged) return no('rule.alreadyMortgaged');
   const t = tile(index);
-  if (t.kind === 'street' && groupBuildings(s, t.group!) > 0) return no('Önce bu renk grubundaki binaları satmalısın.');
+  if (t.kind === 'street' && groupBuildings(s, t.group!) > 0) return no('rule.sellFirst');
   return ok;
 }
 
 export function checkUnmortgage(s: GameState, seat: number, index: number): Check {
-  if (!isOwnable(index)) return no('Bu alan ipotekli olamaz.');
+  if (!isOwnable(index)) return no('rule.notMortgageable');
   const p = propOf(s, index);
-  if (p.owner !== seat) return no('Bu mülk senin değil.');
-  if (!p.mortgaged) return no('Bu mülk ipotekli değil.');
-  if (s.players[seat].cash < unmortgageCost(index)) return no('İpoteği kaldırmak için yeterli paran yok.');
+  if (p.owner !== seat) return no('rule.notYourProperty');
+  if (!p.mortgaged) return no('rule.notMortgaged');
+  if (s.players[seat].cash < unmortgageCost(index)) return no('rule.unmortgageCash');
   return ok;
 }
 

@@ -4,7 +4,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { de } from '../i18n/de';
 import { tr } from '../i18n/tr';
 
-const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+// `{name:loc}` / `{to:dat}` are Turkish case markers on the same parameter.
+const placeholders = (s: string) => [...s.matchAll(/\{(\w+)(?::\w+)?\}/g)].map((m) => m[1]).sort();
 
 afterEach(() => {
   cleanup();
@@ -113,5 +114,75 @@ describe('Estate Wars board and cards in German', () => {
     expect(boardTile('tr', 1).name).toBe('Kars Çarşısı');
     expect(groupLabel('de', 'rail')).toBe('Bahnhöfe');
     expect(groupLabel('de', 'yellow', 'austria')).toBe('Berge');
+  });
+});
+
+describe('Estate Wars game log, reasons and errors in German', () => {
+  it('the engine stores a key with every log line and still writes the same Turkish text', async () => {
+    const { started } = await import('./helpers');
+    const { applyAction } = await import('../engine/engine');
+    const { trText } = await import('../engine/messageText');
+    const s = applyAction(started(), 0, { type: 'ROLL' }, { int: () => 2 }, 1);
+    expect(s.log.length).toBeGreaterThan(0);
+    for (const e of s.log.slice(-4)) {
+      if (!e.msg) continue;
+      expect(trText(e.msg)).toBe(e.text);
+    }
+    expect(s.log.at(-1)?.msg).toBeTruthy();
+  });
+
+  it('a log line reads in each reader\'s language with the chosen board names; old entries stay as they were', async () => {
+    const { logText } = await import('../i18n/messages');
+    const e = { text: '', msg: { k: 'ev.paid' as const, p: { name: 'Mert', to: 'Furkan', amount: 1500, why: { k: 'why.rent' as const, p: { tile: 1 } } } } };
+    expect(logText('tr', e)).toBe("Mert Furkan'a ₺1.500 ödedi (Kars Çarşısı kirası).");
+    expect(logText('de', e)).toBe('Mert hat Furkan ₺1.500 bezahlt (Miete für Kars-Basar).');
+    expect(logText('de', { text: '', msg: { k: 'ev.turn', p: { name: 'Gülben' } } })).toBe('Gülben ist dran! 🎲');
+    expect(logText('tr', { text: '', msg: { k: 'ev.turn', p: { name: 'Gülben' } } })).toBe("Sıra Gülben'de! 🎲");
+    expect(logText('de', { text: 'Eski satır.' })).toBe('Eski satır.');
+    // Unknown keys (a newer server) fall back to the stored text.
+    expect(logText('de', { text: 'Yedek', msg: { k: 'ev.nope' as never } })).toBe('Yedek');
+  });
+
+  it('rule checks and errors carry keys that German covers', async () => {
+    const { started } = await import('./helpers');
+    const { checkBuild } = await import('../engine/rules');
+    const { applyAction, errorMsg } = await import('../engine/engine');
+    const { msgText } = await import('../i18n/messages');
+    const c = checkBuild(started(), 0, 1);
+    expect(c.ok).toBe(false);
+    if (!c.ok) expect(msgText('de', c.msg)).toBe(de[c.msg.k]);
+    let caught: unknown;
+    try { applyAction(started(), 1, { type: 'ROLL' }, { int: () => 0 }, 1); } catch (e) { caught = e; }
+    expect(msgText('de', errorMsg(caught))).toBe('Du bist nicht dran.');
+  });
+
+  it('banners follow the keys, not Turkish wording', async () => {
+    const { bannerFor } = await import('../animations/banners');
+    const rent = { seq: 1, at: 0, kind: 'money' as const, text: 'Mert hat Furkan ₺600 bezahlt (Miete für X).', from: 0, to: 1, amount: 600, msg: { k: 'ev.paid' as const, p: { why: { k: 'why.rent' as const, p: { tile: 1 } } } } };
+    expect(bannerFor(rent, null)).not.toBeNull();
+    const tax = { ...rent, msg: { k: 'ev.paid' as const, p: { why: { k: 'why.card' as const, p: { card: 'k03' } } } } };
+    expect(bannerFor(tax, null)).toBeNull();
+    // Rent debt from a game saved before reason keys: the stored Turkish reason still counts as rent.
+    const legacyRent = { ...rent, msg: { k: 'ev.paid' as const, p: { why: { k: 'why.raw' as const, p: { text: 'Kars Çarşısı kirası' } } } } };
+    expect(bannerFor(legacyRent, null)).not.toBeNull();
+    expect(bannerFor({ seq: 2, at: 0, kind: 'turn', text: 'Das Spiel beginnt!', seat: 0, msg: { k: 'ev.started' } }, null)?.title).toBeTruthy();
+  });
+});
+
+describe('Estate Wars ticker language', () => {
+  it('re-reads the last event when the language changes, without waiting for the next one', async () => {
+    const { renderHook, act } = await import('@testing-library/react');
+    const { started } = await import('./helpers');
+    const { applyAction, toPublicView } = await import('../engine');
+    const { setLang } = await import('../i18n');
+    const { useAnimations } = await import('../animations/useAnimations');
+    setLang('tr');
+    const view = toPublicView(applyAction(started(), 0, { type: 'ROLL' }, { int: () => 2 }, 1));
+    const none: never[] = []; // stable: a new array each render re-queues the hook's effect
+    const { result } = renderHook(() => useAnimations(view, none, true));
+    const before = result.current.anim.ticker;
+    act(() => setLang('de'));
+    expect(result.current.anim.ticker).not.toBe(before);
+    expect(result.current.anim.ticker).not.toMatch(/ulaştı|durağına|zarları bıraktı/);
   });
 });

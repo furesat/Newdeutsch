@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BOARD_SIZE, card, type Card, type LogEntry, type PublicState } from '../engine';
 import { play } from '../audio/sound';
-import { themeText } from '../engine/themes';
+import { getLang, useLang } from '../i18n';
+import { logText } from '../i18n/messages';
 import { bannerFor, type Banner } from './banners';
 import { t } from '../i18n';
 
@@ -45,7 +46,7 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
     dice: view?.turn.dice ?? null,
     rolling: false,
     spin: 0,
-    ticker: themeText(view?.log.at(-1)?.text ?? '', view?.settings.mapTheme),
+    ticker: logText(getLang(), view?.log.at(-1) ?? { text: '' }, view?.settings.mapTheme),
     highlight: null,
     card: null,
     floats: [],
@@ -58,6 +59,10 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
     banner: null,
   }));
   const queue = useRef<LogEntry[]>([]);
+  // The entry behind the ticker, so a language switch re-reads it at once (not only on the next event).
+  const tickerEntry = useRef<Pick<LogEntry, 'text' | 'msg'>>(view?.log.at(-1) ?? { text: '' });
+  const lang = useLang();
+  const shownLang = useRef(lang);
   const running = useRef(false);
   const viewRef = useRef(view);
   viewRef.current = view;
@@ -88,7 +93,8 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
   }, []);
 
   const step = useCallback(async (e: LogEntry) => {
-    const line = themeText(e.text, viewRef.current?.settings.mapTheme);
+    const line = logText(getLang(), e, viewRef.current?.settings.mapTheme);
+    tickerEntry.current = e;
     const b = bannerFor({ ...e, text: line }, viewRef.current);
     if (b) {
       // Non-blocking: the headline rides over the timeline and clears itself.
@@ -207,6 +213,12 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
     }
   }, []);
 
+  useEffect(() => {
+    if (shownLang.current === lang) return;
+    shownLang.current = lang;
+    patch({ ticker: logText(lang, tickerEntry.current, viewRef.current?.settings.mapTheme) });
+  }, [lang]); // patch only wraps the stable setSt
+
   const run = useCallback(async () => {
     if (running.current) return;
     running.current = true;
@@ -215,7 +227,8 @@ export function useAnimations(view: PublicState | null, fresh: LogEntry[], reduc
     if (queue.current.length > 30) {
       const last = queue.current.at(-1);
       queue.current = [];
-      patch({ ticker: themeText(last?.text ?? '', viewRef.current?.settings.mapTheme) });
+      tickerEntry.current = last ?? { text: '' };
+      patch({ ticker: logText(getLang(), tickerEntry.current, viewRef.current?.settings.mapTheme) });
     }
     while (queue.current.length) {
       const e = queue.current.shift()!;

@@ -1,4 +1,5 @@
 // Estate Wars — German UI copy. Typed against the Turkish source: a missing or extra key fails `tsc`.
+import { DE_MESSAGES } from './deMessages';
 import type { tr } from './tr';
 
 export const de: Record<keyof typeof tr, string> = {
@@ -432,4 +433,5 @@ export const de: Record<keyof typeof tr, string> = {
   'cardText.k15': 'Dein Baklava hat den zweiten Platz gemacht. Kassiere 10.',
   'cardTitle.k16': 'Erbschaft',
   'cardText.k16': 'Ein entfernter Verwandter hat dir etwas vererbt. Kassiere 100.',
+  ...DE_MESSAGES,
 };

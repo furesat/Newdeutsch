@@ -3,7 +3,8 @@
 import { GROUP_NAMES } from '../engine/board';
 import { card } from '../engine/cards';
 import { themeGroupName, themeTile } from '../engine/themes';
-import type { GroupId, MapTheme, Tile } from '../engine/types';
+import type { GroupId, MapTheme, Tile, TradeSide } from '../engine/types';
+import { money } from '../ui/format';
 import { translate, type Key, type Lang } from './index';
 
 const SHY = /­/g;
@@ -91,4 +92,13 @@ export function cardText(lang: Lang, id: string, theme?: MapTheme): string {
   const effect = card(id).effect;
   const tile = effect.type === 'moveTo' && effect.tile !== 0 ? boardTile(lang, effect.tile, theme).name : '';
   return translate(lang, `cardText.${id}` as Key, { tile });
+}
+
+/** One-line summary of a trade side, with the map's place names, in the reader's language. */
+export function sideText(lang: Lang, side: TradeSide, theme?: MapTheme): string {
+  const parts: string[] = [];
+  if (side.cash > 0) parts.push(money(side.cash));
+  for (const i of side.props) parts.push(boardTile(lang, i, theme).name);
+  if (side.jailCards.length) parts.push(translate(lang, 'tr.jailCards', { n: side.jailCards.length }));
+  return parts.length ? parts.join(', ') : translate(lang, 'tr.nothing');
 }

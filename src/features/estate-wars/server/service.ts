@@ -1,7 +1,8 @@
 // Estate Wars — server-authoritative game service (transport-agnostic; api/estate.ts wires it to Vercel).
 // Clients send intents; the server loads the snapshot, validates and applies them with the rules engine,
 // stores the result with a version compare-and-set and pings both phones.
-import { addPlayer, applyAction, createGame, configureLobby, errorMessage, expireAuction, rememberCommand } from '../engine/engine.js';
+import { addPlayer, applyAction, createGame, configureLobby, errorMessage, errorMsg, expireAuction, rememberCommand } from '../engine/engine.js';
+import { MSG_TR, msg, type MsgKey } from '../engine/messages.js';
 import { RuleError, type Action, type GameState, type LogEntry, type Rng, type LobbySlot } from '../engine/types.js';
 import { toPublicView, type PublicState } from '../engine/view.js';
 import { mapTheme } from '../engine/themes.js';
@@ -83,7 +84,9 @@ export const cryptoRng: Rng = {
 
 // ——— service ———
 
-const err = (status: number, error: string, extra: Record<string, unknown> = {}): Reply => ({ status, body: { error, ...extra } });
+/** `error` stays Turkish text for older clients; `msg` lets each client show it in its own language. */
+const err = (status: number, k: MsgKey, extra: Record<string, unknown> = {}): Reply => ({ status, body: { error: MSG_TR[k], msg: msg(k), ...extra } });
+const errFrom = (status: number, e: unknown, extra: Record<string, unknown> = {}): Reply => ({ status, body: { error: errorMessage(e), msg: errorMsg(e), ...extra } });
 
 export function createEstateService(deps: ServiceDeps) {
   const now = deps.now ?? (() => Date.now());
@@ -103,12 +106,12 @@ export function createEstateService(deps: ServiceDeps) {
   async function authed(body: Record<string, unknown>): Promise<{ rec: GameRecord; seat: number } | Reply> {
     const roomId = String(body.roomId ?? '');
     const token = String(body.token ?? '');
-    if (!ID_RE.test(roomId) || !TOKEN_RE.test(token)) return err(400, 'Geçersiz istek.');
+    if (!ID_RE.test(roomId) || !TOKEN_RE.test(token)) return err(400, 'srv.badRequest');
     const rec = await deps.store.load(roomId);
-    if (!rec) return err(404, 'Oda bulunamadı.');
+    if (!rec) return err(404, 'srv.noRoom');
     const hash = await sha256(token);
     const seat = rec.seats.find((x) => x.tokenHash === hash)?.seat;
-    if (seat === undefined || rec.state.players[seat]?.kind === 'bot' || rec.state.players[seat]?.joined === false) return err(403, 'Bu odaya erişimin yok.');
+    if (seat === undefined || rec.state.players[seat]?.kind === 'bot' || rec.state.players[seat]?.joined === false) return err(403, 'srv.noAccess');
     return { rec, seat };
   }
 
@@ -118,11 +121,11 @@ export function createEstateService(deps: ServiceDeps) {
     let state: GameState;
     try {
       const count = Array.isArray(body.slots) ? body.slots.length : body.maxPlayers === undefined ? 2 : Number(body.maxPlayers);
-      if (!Number.isInteger(count) || count < 2 || count > 4 || (body.slots !== undefined && !Array.isArray(body.slots))) throw new RuleError('players', '2–4 oyuncu seç.');
+      if (!Number.isInteger(count) || count < 2 || count > 4 || (body.slots !== undefined && !Array.isArray(body.slots))) throw new RuleError('players', MSG_TR['rule.players'], msg('rule.players'));
       state = createGame({ name: String(body.name ?? ''), pawn: String(body.pawn ?? '') }, now(), { ...DEFAULT_SETTINGS, maxPlayers: count, mapTheme: mapTheme(body.mapTheme) });
       if (body.slots || count > 2) state = configureLobby(state, 0, (body.slots ?? Array.from({ length: count }, () => ({ kind: 'human' }))) as LobbySlot[], now());
     } catch (e) {
-      return err(400, errorMessage(e));
+      return errFrom(400, e);
     }
     const id = randomId();
     const token = randomToken();
@@ -135,23 +138,23 @@ export function createEstateService(deps: ServiceDeps) {
   async function join(body: Record<string, unknown>): Promise<Reply> {
     const roomId = String(body.roomId ?? '');
     const invite = String(body.invite ?? '');
-    if (!ID_RE.test(roomId) || !TOKEN_RE.test(invite)) return err(400, 'Davet bağlantısı geçersiz.');
+    if (!ID_RE.test(roomId) || !TOKEN_RE.test(invite)) return err(400, 'srv.badInvite');
     // The browser may bring its own seat key: a retried join (lost response) then finds its seat again.
     const clientToken = typeof body.token === 'string' && TOKEN_RE.test(body.token) ? body.token : null;
     for (let attempt = 0; attempt < 3; attempt++) {
       const rec = await deps.store.load(roomId);
-      if (!rec) return err(404, 'Oda bulunamadı.');
+      if (!rec) return err(404, 'srv.noRoom');
       if (clientToken) {
         const hash = await sha256(clientToken);
         const seated = rec.seats.find((x) => x.tokenHash === hash);
         if (seated) return { status: 200, body: { ...view(rec, seated.seat), token: clientToken } };
       }
-      if (rec.inviteHash !== (await sha256(invite))) return err(403, 'Bu davet kullanılmış ya da geçersiz. Ev sahibinden yeni bağlantı iste.');
+      if (rec.inviteHash !== (await sha256(invite))) return err(403, 'srv.inviteUsed');
       let next: { state: GameState; seat: number };
       try {
         next = addPlayer(rec.state, { name: String(body.name ?? ''), pawn: String(body.pawn ?? '') }, now());
       } catch (e) {
-        return err(400, errorMessage(e));
+        return errFrom(400, e);
       }
       const token = clientToken ?? randomToken();
       const res = await deps.store.join(roomId, {
@@ -164,22 +167,22 @@ export function createEstateService(deps: ServiceDeps) {
         events: newEvents(rec.state, next.state),
       });
       if (res === 'conflict') continue;
-      if (res !== 'ok') return err(403, 'Bu davet kullanılmış ya da masa dolu.');
+      if (res !== 'ok') return err(403, 'srv.inviteFull');
       const fresh = (await deps.store.load(roomId))!;
       await ping(fresh, fresh.version);
       return { status: 200, body: { ...view(fresh, next.seat), token } };
     }
-    return err(409, 'Masa şu an meşgul, tekrar dene.');
+    return err(409, 'srv.busy');
   }
 
   /** Invite preview: who is waiting and which pawns are taken (only with a valid, unused invite). */
   async function peek(body: Record<string, unknown>): Promise<Reply> {
     const roomId = String(body.roomId ?? '');
     const invite = String(body.invite ?? '');
-    if (!ID_RE.test(roomId) || !TOKEN_RE.test(invite)) return err(400, 'Davet bağlantısı geçersiz.');
+    if (!ID_RE.test(roomId) || !TOKEN_RE.test(invite)) return err(400, 'srv.badInvite');
     const rec = await deps.store.load(roomId);
-    if (!rec) return err(404, 'Oda bulunamadı.');
-    if (rec.inviteHash !== (await sha256(invite))) return err(403, 'Bu davet kullanılmış ya da geçersiz. Ev sahibinden yeni bağlantı iste.');
+    if (!rec) return err(404, 'srv.noRoom');
+    if (rec.inviteHash !== (await sha256(invite))) return err(403, 'srv.inviteUsed');
     return { status: 200, body: { host: rec.state.players[0]?.name ?? '', taken: rec.state.players.filter(p => p.joined !== false).map((p) => p.pawn) } };
   }
 
@@ -206,13 +209,13 @@ export function createEstateService(deps: ServiceDeps) {
     const action = body.move as Action | undefined;
     // `bot_*` / `sys_*` ids belong to the server (bot runner, auction clock); a client could otherwise pre-claim one and stall it.
     if (!COMMAND_ID_RE.test(commandId) || commandId.startsWith('bot_') || commandId.startsWith(SYSTEM_COMMAND_PREFIX) || !action || typeof action !== 'object' || !ACTION_TYPES.has(action.type) || !Number.isInteger(baseVersion))
-      return err(400, 'Geçersiz komut.');
+      return err(400, 'srv.badCommand');
     // A client can never be ahead of the server; a stale one is fine: the command is re-validated
     // against the newest snapshot (trade accepts carry id + revision, bids must beat the current high).
-    if (baseVersion > rec.version) return err(409, 'Oyun durumu güncellendi; ekranın yenilendi.', view(rec, seat));
+    if (baseVersion > rec.version) return err(409, 'srv.stale', view(rec, seat));
     const beforeClock = rec.version;
     rec = await runAuctionTimer(rec, deps.store, now(), ping);
-    if (rec.version !== beforeClock && (action.type === 'BID' || action.type === 'PASS_AUCTION')) return err(409, 'Süre doldu; tokmak indi.', view(rec, seat));
+    if (rec.version !== beforeClock && (action.type === 'BID' || action.type === 'PASS_AUCTION')) return err(409, 'srv.hammer', view(rec, seat));
     for (let attempt = 0; attempt < 4; attempt++) {
       if (rec.state.recent.includes(commandId)) return { status: 200, body: { ...view(rec, seat), duplicate: true } };
       let next: GameState;
@@ -221,7 +224,7 @@ export function createEstateService(deps: ServiceDeps) {
         const t = now();
         next = applyAction(expireAuction(rec.state, t) ?? rec.state, seat, action, deps.rng, t);
       } catch (e) {
-        if (e instanceof RuleError) return err(422, e.message, view(rec, seat));
+        if (e instanceof RuleError) return errFrom(422, e, view(rec, seat));
         throw e;
       }
       if (next.players.some(p => p.kind === 'bot')) {
@@ -235,25 +238,25 @@ export function createEstateService(deps: ServiceDeps) {
         command: { id: commandId, seat, type: action.type },
       });
       const fresh = await deps.store.load(rec.id);
-      if (!fresh) return err(404, 'Oda bulunamadı.');
+      if (!fresh) return err(404, 'srv.noRoom');
       if (res === 'ok') {
         await ping(fresh, fresh.version);
         return { status: 200, body: view(fresh, seat) };
       }
       if (res === 'duplicate') return { status: 200, body: { ...view(fresh, seat), duplicate: true } };
-      if (res === 'missing') return err(404, 'Oda bulunamadı.');
+      if (res === 'missing') return err(404, 'srv.noRoom');
       // conflict: someone else committed first → apply again on top of their state
       rec = fresh;
     }
-    return err(409, 'Masa şu an çok meşgul, tekrar dene.', view(rec, seat));
+    return err(409, 'srv.veryBusy', view(rec, seat));
   }
 
   async function rotateInvite(body: Record<string, unknown>): Promise<Reply> {
     const a = await authed(body);
     if ('status' in a) return a;
-    if (a.seat !== 0) return err(403, 'Yeni davet bağlantısını yalnızca masayı kuran oluşturabilir.');
+    if (a.seat !== 0) return err(403, 'srv.hostInvite');
     const invite = randomToken();
-    if (!(await deps.store.rotateInvite(a.rec.id, await sha256(invite)))) return err(409, 'Masa dolu ya da oyun başladı.');
+    if (!(await deps.store.rotateInvite(a.rec.id, await sha256(invite)))) return err(409, 'srv.fullOrStarted');
     return { status: 200, body: { invite } };
   }
 
@@ -261,7 +264,7 @@ export function createEstateService(deps: ServiceDeps) {
     const a = await authed(body);
     if ('status' in a) return a;
     const r = String(body.r ?? '');
-    if (!(REACTIONS as readonly string[]).includes(r) && !(PHRASES as readonly string[]).includes(r)) return err(400, 'Geçersiz tepki.');
+    if (!(REACTIONS as readonly string[]).includes(r) && !(PHRASES as readonly string[]).includes(r)) return err(400, 'srv.badReaction');
     const item = { id: randomToken(9), seat: a.seat, r, at: now() };
     const list = (reactions.get(a.rec.id) ?? []).filter((x) => now() - x.at < 20_000).slice(-9);
     list.push(item);
@@ -288,7 +291,7 @@ export function createEstateService(deps: ServiceDeps) {
       case 'react':
         return react(body);
       default:
-        return err(400, 'Geçersiz istek.');
+        return err(400, 'srv.badRequest');
     }
   }
 

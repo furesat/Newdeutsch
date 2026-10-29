@@ -1,7 +1,8 @@
 // Estate Wars — in-game screen: players bar, board, context actions, sheets and overlays.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeftRight, History, Home as HomeIcon, Settings2, SmilePlus, Volume2, VolumeX, Lock, WifiOff, Trophy, Bot } from 'lucide-react';
-import { fromPublicView, netWorth, themeText, type LogEntry, type MapTheme } from '../engine';
+import { fromPublicView, netWorth, type LogEntry, type MapTheme } from '../engine';
+import { logText } from '../i18n/messages';
 import { useAnimations } from '../animations/useAnimations';
 import { RibbonBanner } from './Banner';
 import { DeviceLink } from './DeviceLink';
@@ -405,7 +406,7 @@ function LogSheet({ log, onClose, theme }: { log: LogEntry[]; onClose: () => voi
         {[...log].reverse().map((e) => (
           <li key={e.seq} className="rounded-xl bg-white/5 px-3 py-2 text-[14px] leading-snug">
             <span className="mr-2 text-[11px] font-bold text-[var(--ew-muted)]">{new Date(e.at).toLocaleTimeString(locale(lang), { hour: '2-digit', minute: '2-digit' })}</span>
-            {themeText(e.text, theme)}
+            {logText(lang, e, theme)}
           </li>
         ))}
       </ol>
