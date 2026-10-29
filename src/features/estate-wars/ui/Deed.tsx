@@ -1,58 +1,60 @@
 // Estate Wars — title deed card for streets, stations and companies.
 import { GROUP_COLORS, RAIL_RENT, mortgageValue, themeTile, themeGroupName, unmortgageCost, type PublicState } from '../engine';
 import { isLight, money } from './format';
+import { useT } from '../i18n';
 
 export function Deed({ index, view, compact = false }: { index: number; view: PublicState; compact?: boolean }) {
-  const t = themeTile(index, view.settings.mapTheme);
+  const t = useT();
+  const tl = themeTile(index, view.settings.mapTheme);
   const p = view.props[String(index)];
   const owner = p && p.owner !== null ? view.players[p.owner] : null;
-  const head = t.group ? GROUP_COLORS[t.group] : '#33363F';
+  const head = tl.group ? GROUP_COLORS[tl.group] : '#33363F';
   const level = p?.houses ?? 0;
   return (
     <div className="ew-deed">
       <div className="ew-deed-head" style={{ background: `linear-gradient(135deg, ${head}, ${head}cc)`, color: isLight(head) ? '#111418' : '#fff', textShadow: isLight(head) ? 'none' : undefined }}>
-        <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] opacity-85">Tapu senedi{t.group ? ` · ${themeGroupName(t.group, view.settings.mapTheme)}` : ''}</p>
-        <h3 className="ew-lilita text-[22px] leading-tight">{t.name}</h3>
-        {t.price ? <p className="ew-num text-sm font-bold opacity-95">Fiyat {money(t.price)}</p> : null}
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] opacity-85">{t('deed.title')}{tl.group ? ` · ${themeGroupName(tl.group, view.settings.mapTheme)}` : ''}</p>
+        <h3 className="ew-lilita text-[22px] leading-tight">{tl.name}</h3>
+        {tl.price ? <p className="ew-num text-sm font-bold opacity-95">{t('deed.price', { amount: money(tl.price) })}</p> : null}
       </div>
       <div className="py-2">
-        {t.kind === 'street' && t.rent && (
+        {tl.kind === 'street' && tl.rent && (
           <>
-            <Row label="Kira" value={t.rent[0]} on={level === 0} />
-            <Row label="Grubun tamamı (boş arsa)" value={t.rent[0] * 2} />
+            <Row label={t('deed.rent')} value={tl.rent[0]} on={level === 0} />
+            <Row label={t('deed.group')} value={tl.rent[0] * 2} />
             {[1, 2, 3, 4].map((h) => (
-              <Row key={h} label={`${h} ev`} value={t.rent![h]} on={level === h} />
+              <Row key={h} label={t('deed.houses', { n: h })} value={tl.rent![h]} on={level === h} />
             ))}
-            <Row label="Otel" value={t.rent[5]} on={level === 5} />
+            <Row label={t('deed.hotel')} value={tl.rent[5]} on={level === 5} />
             {!compact && (
               <div className="mt-1 border-t border-black/10 pt-1">
-                <Row label="Ev / otel bedeli" value={t.houseCost!} />
-                <Row label="İpotek değeri" value={mortgageValue(index)} />
+                <Row label={t('deed.cost')} value={tl.houseCost!} />
+                <Row label={t('deed.mortgage')} value={mortgageValue(index)} />
               </div>
             )}
           </>
         )}
-        {t.kind === 'rail' &&
-          [1, 2, 3, 4].map((n) => <Row key={n} label={`${n} gar sahibiyse`} value={RAIL_RENT[n]} />)}
-        {t.kind === 'utility' && (
+        {tl.kind === 'rail' &&
+          [1, 2, 3, 4].map((n) => <Row key={n} label={t('deed.rail', { n })} value={RAIL_RENT[n]} />)}
+        {tl.kind === 'utility' && (
           <div className="px-4 py-1 text-sm">
-            <p>Bir şirket: zar toplamı × 4</p>
-            <p>İki şirket: zar toplamı × 10</p>
+            <p>{t('deed.util1')}</p>
+            <p>{t('deed.util2')}</p>
           </div>
         )}
-        {!compact && t.kind !== 'street' && <Row label="İpotek değeri" value={mortgageValue(index)} />}
+        {!compact && tl.kind !== 'street' && <Row label={t('deed.mortgage')} value={mortgageValue(index)} />}
       </div>
       <div className="flex items-center justify-between gap-2 border-t border-black/10 px-4 py-2 text-sm">
         <span className="font-bold">
           {owner ? (
             <>
-              Sahibi: <span style={{ color: owner.color }}>●</span> {owner.name}
+              {t('deed.owner')} <span style={{ color: owner.color }}>●</span> {owner.name}
             </>
           ) : (
-            'Banka'
+            t('deed.bank')
           )}
         </span>
-        {p?.mortgaged && <span className="rounded-full bg-black/80 px-2 py-0.5 text-xs font-bold text-white">İpotekli · kaldırma {money(unmortgageCost(index))}</span>}
+        {p?.mortgaged && <span className="rounded-full bg-black/80 px-2 py-0.5 text-xs font-bold text-white">{t('deed.mortgaged', { amount: money(unmortgageCost(index)) })}</span>}
       </div>
     </div>
   );

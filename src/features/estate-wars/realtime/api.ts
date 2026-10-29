@@ -1,5 +1,6 @@
 // Estate Wars — browser side of /api/estate plus the per-device seat sessions (localStorage).
 import type { Action, PublicState, MapTheme, LobbySlot } from '../engine';
+import { t } from '../i18n';
 
 export interface Presence {
   seat: number;
@@ -54,7 +55,7 @@ async function post<T>(body: Record<string, unknown>, tries = 3): Promise<T> {
       }
       if (!r.ok) {
         const snap = typeof data.version === 'number' && data.view ? (data as unknown as RoomSnapshot) : undefined;
-        throw new ApiError(r.status, String(data.error ?? 'Sunucu hatası.'), snap);
+        throw new ApiError(r.status, String(data.error ?? t('err.server')), snap);
       }
       return data as T;
     } catch (e) {
@@ -64,7 +65,7 @@ async function post<T>(body: Record<string, unknown>, tries = 3): Promise<T> {
     }
   }
   void lastErr;
-  throw new ApiError(0, 'Bağlantı yok. İnternetini kontrol et; oyun kaldığı yerden devam edecek.');
+  throw new ApiError(0, t('err.offline'));
 }
 
 export const api = {

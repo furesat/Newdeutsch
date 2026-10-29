@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Action, LogEntry } from '../engine';
 import { ApiError, api, newCommandId, sessions, type Reaction, type RoomSnapshot, type SeatSession } from './api';
+import { t } from '../i18n';
 
 export type Conn = 'connecting' | 'live' | 'polling' | 'offline';
 
@@ -178,7 +179,7 @@ export function useRoom(session: SeatSession | null, onLost: () => void): RoomAp
           if (e.snapshot) adopt(e.snapshot);
           setError(e.message);
           if (e.status === 403 || e.status === 404) onLost();
-        } else setError('Beklenmeyen bir hata oluştu.');
+        } else setError(t('err.unexpected'));
         return false;
       } finally {
         setBusy(false);

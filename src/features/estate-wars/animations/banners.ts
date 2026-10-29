@@ -2,6 +2,7 @@
 // Purely visual: the ticker (aria-live) stays the text channel, so banners are decorative.
 import type { LogEntry, PublicState } from '../engine';
 import { money } from '../ui/format';
+import { t } from '../i18n';
 
 export type BannerTone = 'red' | 'gold';
 export interface Banner {
@@ -20,25 +21,25 @@ export function bannerFor(e: LogEntry, view: PublicState | null): Omit<Banner, '
     case 'dice':
       // Utility rent rolls are not movement doubles.
       if (!e.dice || e.dice[0] !== e.dice[1] || /kira için/i.test(e.text)) return null;
-      return { title: `ÇİFT ${e.dice[0] + e.dice[1]}!`, sub: `${name(e.seat)} çift attı`, tone: 'red' };
+      return { title: t('bn.double', { n: e.dice[0] + e.dice[1] }), sub: t('bn.doubleSub', { name: name(e.seat) }), tone: 'red' };
     case 'money':
       if (e.from === undefined || e.to === undefined || !e.amount || !/kira/i.test(e.text)) return null;
-      return { title: e.amount >= BIG_RENT ? 'KİRA DARBESİ!' : 'KİRA!', sub: `${name(e.from)} → ${name(e.to)} · ${money(e.amount)}`, tone: 'red' };
+      return { title: t(e.amount >= BIG_RENT ? 'bn.rentHit' : 'bn.rent'), sub: `${name(e.from)} → ${name(e.to)} · ${money(e.amount)}`, tone: 'red' };
     case 'auction':
-      if (/Tokmak indi/.test(e.text)) return { title: 'SATILDI!', sub: e.text.replace(/^⏱\s*/, ''), tone: 'gold' };
+      if (/Tokmak indi/.test(e.text)) return { title: t('bn.sold'), sub: e.text.replace(/^⏱\s*/, ''), tone: 'gold' };
       if (!/açık artırma(ya çıktı| başladı)/i.test(e.text)) return null;
-      return { title: 'AÇIK ARTIRMA!', sub: e.text, tone: 'gold' };
+      return { title: t('bn.auction'), sub: e.text, tone: 'gold' };
     case 'turn':
       if (!/^Oyun başladı/.test(e.text)) return null;
-      return { title: 'BAŞLAMA ZAMANI!', sub: `İlk zar: ${name(e.seat)}`, tone: 'red' };
+      return { title: t('bn.start'), sub: t('bn.startSub', { name: name(e.seat) }), tone: 'red' };
     case 'jail':
       // Only the trip into jail; release / stay attempts reuse the same kind.
       if (e.path !== 'jump') return null;
-      return { title: 'HAPSE!', sub: name(e.seat), tone: 'red' };
+      return { title: t('bn.jail'), sub: name(e.seat), tone: 'red' };
     case 'bankrupt':
-      return { title: 'İFLAS!', sub: name(e.seat), tone: 'red' };
+      return { title: t('bn.bankrupt'), sub: name(e.seat), tone: 'red' };
     case 'win':
-      return { title: 'ZAFER!', sub: `${name(e.seat)} masanın sahibi`, tone: 'gold' };
+      return { title: t('bn.win'), sub: t('bn.winSub', { name: name(e.seat) }), tone: 'gold' };
     default:
       return null;
   }

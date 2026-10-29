@@ -1,4 +1,5 @@
 // Estate Wars — two 3D dice; the server decides the faces, this only shows them.
+import { useT } from '../i18n';
 const PIPS: Record<number, number[]> = {
   1: [4],
   2: [0, 8],
@@ -44,9 +45,10 @@ function Die({ value, rolling, spin }: { value: number; rolling: boolean; spin: 
 }
 
 export function Dice({ dice, rolling, spin = 0 }: { dice: [number, number] | null; rolling: boolean; spin?: number }) {
+  const t = useT();
   const [a, b] = dice ?? [5, 2];
   return (
-    <div className="ew-dice" role="img" aria-label={dice ? `Zarlar: ${a} ve ${b}` : 'Zarlar'} style={{ opacity: dice ? 1 : 0.45 }}>
+    <div className="ew-dice" role="img" aria-label={dice ? t('dice.values', { a, b }) : t('dice.label')} style={{ opacity: dice ? 1 : 0.45 }}>
       <Die value={a} rolling={rolling} spin={spin} />
       <Die value={b} rolling={rolling} spin={spin + 1} />
     </div>

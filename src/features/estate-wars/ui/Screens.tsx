@@ -6,9 +6,9 @@ import { ApiError, api, inviteUrl, newSeatToken, sessions, type SeatSession } fr
 import type { RoomApi } from '../realtime/useRoom';
 import { unlockAudio } from '../audio/sound';
 import { MAP_THEMES, type MapTheme } from '../engine';
-import { PAWN_NAMES, PawnIcon } from './icons';
+import { PawnIcon } from './icons';
 import { LobbySeats, slotsFromPlayers } from './LobbySeats';
-import { BOT_LABELS } from '../engine/bot/types';
+import { LANGS, botLabel, mapDetail, mapLabel, pawnName, setLang, useLang, useT } from '../i18n';
 
 const NAME_KEY = 'estate-wars:name';
 
@@ -28,6 +28,21 @@ function rememberName(n: string) {
   }
 }
 
+/** Türkçe / Deutsch switch; the choice stays on this device. */
+export function LangSwitch() {
+  const lang = useLang();
+  const t = useT();
+  return (
+    <div className="ew-lang-switch" role="group" aria-label={t('lang.label')}>
+      {LANGS.map((l) => (
+        <button key={l.id} type="button" className="ew-ghost" aria-pressed={lang === l.id} lang={l.id} onClick={() => setLang(l.id)}>
+          <span aria-hidden>{l.flag}</span> {l.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Logo({ big = false }: { big?: boolean }) {
   return (
     <div className="text-center" aria-label="Estate Wars">
@@ -42,15 +57,17 @@ export function Logo({ big = false }: { big?: boolean }) {
 }
 
 function PawnPicker({ value, onChange, taken = [] }: { value: string; onChange: (p: string) => void; taken?: string[] }) {
+  const t = useT();
+  const lang = useLang();
   return (
     <fieldset>
-      <legend className="ew-label">Piyonun</legend>
+      <legend className="ew-label">{t('pawn.legend')}</legend>
       <div className="ew-pedestal" aria-hidden="true">
         <span className="ew-pedestal-halo" />
         <span key={value} className="ew-pedestal-chip">
           <PawnIcon pawn={value} size={40} />
         </span>
-        <span className="ew-pedestal-name ew-lilita">{PAWN_NAMES[value]}</span>
+        <span className="ew-pedestal-name ew-lilita">{pawnName(lang, value)}</span>
       </div>
       <div className="grid grid-cols-6 gap-2">
         {PAWNS.map((p) => {
@@ -61,7 +78,7 @@ function PawnPicker({ value, onChange, taken = [] }: { value: string; onChange: 
               type="button"
               className="ew-ghost aspect-square !min-h-0 !px-0"
               aria-pressed={value === p}
-              aria-label={`${PAWN_NAMES[p]}${off ? ' (alınmış)' : ''}`}
+              aria-label={`${pawnName(lang, p)}${off ? t('pawn.taken') : ''}`}
               disabled={off}
               style={{ opacity: off ? 0.3 : 1 }}
               onClick={() => onChange(p)}
@@ -84,6 +101,8 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
   const [link, setLink] = useState('');
   const [, bump] = useState(0);
   const list = sessions.list();
+  const t = useT();
+  const lang = useLang();
 
   const create = async () => {
     unlockAudio();
@@ -95,7 +114,7 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
       sessions.save({ roomId: r.roomId, token: r.token, seat: 0, name: name.trim(), invite: r.invite, status: 'lobby' });
       go(`/private/estate-wars/room/${r.roomId}`);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : 'Oda oluşturulamadı.');
+      setError(e instanceof ApiError ? e.message : t('home.createFailed'));
     } finally {
       setBusy(false);
     }
@@ -104,7 +123,7 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
   const openLink = () => {
     const m = link.match(/room\/([a-z0-9]{10})(?:\?(?:.*&)?davet=([A-Za-z0-9_-]+))?/);
     if (!m) {
-      setError('Davet bağlantısını olduğu gibi yapıştır.');
+      setError(t('home.pasteLink'));
       return;
     }
     go(`/private/estate-wars/room/${m[1]}${m[2] ? `?davet=${m[2]}` : ''}`);
@@ -113,20 +132,21 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
   return (
     <div className="ew-safe ew-scroll flex h-full flex-col items-center">
       <div className="flex w-full max-w-[440px] flex-col gap-5 py-6">
+        <LangSwitch />
         <Logo big />
-        <p className="text-center text-[15px] text-[var(--ew-muted)]">2–4 katılımcılı, insanlarla veya botlarla gerçek zamanlı emlak savaşı. Arsa al, ev diz, kirayı topla.</p>
+        <p className="text-center text-[15px] text-[var(--ew-muted)]">{t('home.tagline')}</p>
 
         <section className="ew-panel flex flex-col gap-4 p-4">
-          <h1 className="ew-display text-xl font-bold">Yeni oyun oluştur</h1>
+          <h1 className="ew-display text-xl font-bold">{t('home.createTitle')}</h1>
           <div>
             <label className="ew-label" htmlFor="ew-name">
-              Adın
+              {t('home.yourName')}
             </label>
-            <input id="ew-name" className="ew-input" maxLength={18} autoComplete="nickname" value={name} placeholder="Örn. Furkan" onChange={(e) => setName(e.target.value)} />
+            <input id="ew-name" className="ew-input" maxLength={18} autoComplete="nickname" value={name} placeholder={t('home.namePlaceholder')} onChange={(e) => setName(e.target.value)} />
           </div>
           <div>
-            <p className="ew-label mb-2">Hangi rotada oynayalım? 🌍</p>
-            <div className="ew-theme-grid" role="group" aria-label="Oyun haritası seçimi">
+            <p className="ew-label mb-2">{t('home.routeQuestion')}</p>
+            <div className="ew-theme-grid" role="group" aria-label={t('home.routeGroup')}>
               {MAP_THEMES.map((m) => (
                 <button
                   key={m.id}
@@ -138,29 +158,29 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
                 >
                   <span className="ew-theme-icon" aria-hidden>{m.icon}</span>
                   <span className="flex flex-col items-start">
-                    <strong>{m.label}</strong>
-                    <small>{m.detail}</small>
+                    <strong>{mapLabel(lang, m.id)}</strong>
+                    <small>{mapDetail(lang, m.id)}</small>
                   </span>
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-xs text-[var(--ew-muted)]">Masayı kurunca rota sabitlenir. Tüm cihazlarda aynı yerler görünür.</p>
+            <p className="mt-2 text-xs text-[var(--ew-muted)]">{t('home.routeNote')}</p>
           </div>
           <PawnPicker value={pawn} onChange={setPawn} taken={slots.filter(s => s.kind === 'bot').map(s => s.pawn!).filter(Boolean)} />
           <LobbySeats slots={[{ kind: 'human', name, pawn, color: SEAT_COLORS[0] }, ...slots.slice(1)]} onChange={setSlots} disabled={busy} />
           <button type="button" className="ew-btn ew-btn-big ew-shine-btn" disabled={busy || !name.trim()} onClick={() => void create()}>
-            <Crown size={22} /> Masayı kur
+            <Crown size={22} /> {t('home.create')}
           </button>
         </section>
 
         <section className="ew-panel flex flex-col gap-3 p-4">
-          <h2 className="ew-display text-lg font-bold">Oyuna katıl</h2>
+          <h2 className="ew-display text-lg font-bold">{t('home.joinTitle')}</h2>
           <label className="ew-label m-0" htmlFor="ew-link">
-            Davet bağlantısı
+            {t('home.inviteLink')}
           </label>
           <div className="flex gap-2">
             <input id="ew-link" className="ew-input" value={link} placeholder="https://…/room/…?davet=…" onChange={(e) => setLink(e.target.value)} />
-            <button type="button" className="ew-btn ew-btn-dark shrink-0" onClick={openLink} aria-label="Bağlantıyı aç">
+            <button type="button" className="ew-btn ew-btn-dark shrink-0" onClick={openLink} aria-label={t('home.openLink')}>
               <Link2 size={20} />
             </button>
           </div>
@@ -168,17 +188,17 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
 
         {list.length > 0 && (
           <section className="ew-panel flex flex-col gap-2 p-4">
-            <h2 className="ew-display text-lg font-bold">Devam eden oyunlar</h2>
+            <h2 className="ew-display text-lg font-bold">{t('home.ongoing')}</h2>
             {list.map((s) => (
               <div key={s.roomId} className="flex items-center gap-2">
                 <button type="button" className="ew-ghost flex-1 justify-between text-left" onClick={() => go(`/private/estate-wars/room/${s.roomId}`)}>
                   <span>
-                    {s.name} {s.opponent ? `vs ${s.opponent}` : '· rakip bekleniyor'}
+                    {s.name} {s.opponent ? t('home.vs', { name: s.opponent }) : t('home.waitingOpponent')}
                   </span>
-                  <span className="text-xs text-[var(--ew-muted)]">{s.status === 'over' ? 'bitti' : s.status === 'playing' ? 'sürüyor' : 'lobi'}</span>
+                  <span className="text-xs text-[var(--ew-muted)]">{t(s.status === 'over' ? 'home.status.over' : s.status === 'playing' ? 'home.status.playing' : 'home.status.lobby')}</span>
                 </button>
                 {s.status === 'over' && (
-                  <button type="button" className="ew-ghost" aria-label="Listeden kaldır" onClick={() => { sessions.remove(s.roomId); bump((n) => n + 1); }}>
+                  <button type="button" className="ew-ghost" aria-label={t('home.remove')} onClick={() => { sessions.remove(s.roomId); bump((n) => n + 1); }}>
                     ×
                   </button>
                 )}
@@ -192,7 +212,7 @@ export function HomeScreen({ go, theme, setTheme }: { go: (path: string) => void
           </p>
         )}
         <a href="/spiele" className="text-center text-sm font-bold text-[var(--ew-muted)] underline">
-          ← Diğer oyunlar
+          {t('home.otherGames')}
         </a>
       </div>
     </div>
@@ -205,6 +225,7 @@ export function JoinScreen({ roomId, invite, onJoined, go }: { roomId: string; i
   const [peek, setPeek] = useState<{ host: string; taken: string[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const t = useT();
   // Same seat key for every attempt in this tab (a lost join response can be retried safely).
   const [seatToken] = useState(() => {
     const k = `estate-wars:join:${roomId}`;
@@ -239,7 +260,7 @@ export function JoinScreen({ roomId, invite, onJoined, go }: { roomId: string; i
         setPeek(p);
         if (p.taken.includes('tulip')) setPawn(['rocket', 'crown', 'anchor', 'guitar', 'teapot'].find((x) => !p.taken.includes(x)) ?? 'crown');
       })
-      .catch((e) => setError(e instanceof ApiError ? e.message : 'Davet açılamadı.'));
+      .catch((e) => setError(e instanceof ApiError ? e.message : t('join.openFailed')));
   }, [roomId, invite]);
 
   const join = async () => {
@@ -253,7 +274,7 @@ export function JoinScreen({ roomId, invite, onJoined, go }: { roomId: string; i
       sessions.save(s);
       onJoined(s);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : 'Katılamadın, tekrar dene.');
+      setError(e instanceof ApiError ? e.message : t('join.failed'));
     } finally {
       setBusy(false);
     }
@@ -262,25 +283,26 @@ export function JoinScreen({ roomId, invite, onJoined, go }: { roomId: string; i
   return (
     <div className="ew-safe ew-scroll flex h-full flex-col items-center">
       <div className="flex w-full max-w-[440px] flex-col gap-5 py-6">
+        <LangSwitch />
         <Logo big />
         <section className="ew-panel flex flex-col gap-4 p-4">
-          <h1 className="ew-display text-xl font-bold">{peek ? `${peek.host} seni masaya davet etti` : 'Davet'}</h1>
+          <h1 className="ew-display text-xl font-bold">{peek ? t('join.invitedBy', { host: peek.host }) : t('join.invite')}</h1>
           <div>
             <label className="ew-label" htmlFor="ew-jname">
-              Adın
+              {t('home.yourName')}
             </label>
-            <input id="ew-jname" className="ew-input" maxLength={18} autoComplete="nickname" value={name} placeholder="Örn. Gülben" onChange={(e) => setName(e.target.value)} />
+            <input id="ew-jname" className="ew-input" maxLength={18} autoComplete="nickname" value={name} placeholder={t('join.namePlaceholder')} onChange={(e) => setName(e.target.value)} />
           </div>
           <PawnPicker value={pawn} onChange={setPawn} taken={peek?.taken} />
           <button type="button" className="ew-btn ew-btn-big ew-btn-green" disabled={busy || !name.trim() || !peek} onClick={() => void join()}>
-            <Users size={22} /> Masaya otur
+            <Users size={22} /> {t('join.sit')}
           </button>
         </section>
         {error && (
           <div className="ew-panel flex flex-col gap-3 p-4 text-center" role="alert">
             <p className="font-bold text-[var(--ew-bad)]">{error}</p>
             <button type="button" className="ew-btn ew-btn-dark" onClick={() => go('/private/estate-wars')}>
-              Ana menü
+              {t('common.mainMenu')}
             </button>
           </div>
         )}
@@ -306,6 +328,8 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
       : d.map((slot, i) => (v.players[i] && v.players[i].kind !== 'bot' && v.players[i].joined !== false ? server[i] : slot)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.players, v.settings.maxPlayers]);
+  const t = useT();
+  const lang = useLang();
   const editDraft = (slots: LobbySlot[]) => { setDraft(slots); setEdited(true); };
   const applySeats = async () => { if (await room.send({ type: 'CONFIGURE_LOBBY', slots: draft })) setEdited(false); };
   const url = invite ? inviteUrl(snap.roomId, invite) : '';
@@ -316,7 +340,7 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
       setInvite(r.invite);
       sessions.patch(session.roomId, { invite: r.invite });
     } catch (e) {
-      alert(e instanceof ApiError ? e.message : 'Bağlantı oluşturulamadı.');
+      alert(e instanceof ApiError ? e.message : t('lobby.linkFailed'));
     }
   };
 
@@ -325,7 +349,7 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
     const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
     if (nav.share) {
       try {
-        await nav.share({ title: 'Estate Wars', text: `${me.name} seni Estate Wars masasına çağırıyor!`, url });
+        await nav.share({ title: 'Estate Wars', text: t('lobby.shareText', { name: me.name }), url });
         return;
       } catch {
         // cancelled → fall back to copy
@@ -336,7 +360,7 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt('Bağlantıyı kopyala:', url);
+      window.prompt(t('common.copyPrompt'), url);
     }
   };
 
@@ -344,10 +368,11 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
   return (
     <div className="ew-safe ew-scroll flex h-full flex-col items-center">
       <div className="flex w-full max-w-[440px] flex-col gap-4 py-6">
+        <LangSwitch />
         <Logo />
         <section className="ew-panel p-4">
-          <h1 className="ew-display mb-1 text-xl font-bold">Masa</h1>
-          <p className="mb-3 text-sm text-[var(--ew-muted)]">{MAP_THEMES.find((m) => m.id === (v.settings.mapTheme ?? 'mixed'))?.icon} {MAP_THEMES.find((m) => m.id === (v.settings.mapTheme ?? 'mixed'))?.label ?? 'Karışık rota'}</p>
+          <h1 className="ew-display mb-1 text-xl font-bold">{t('lobby.table')}</h1>
+          <p className="mb-3 text-sm text-[var(--ew-muted)]">{MAP_THEMES.find((m) => m.id === (v.settings.mapTheme ?? 'mixed'))?.icon} {mapLabel(lang, v.settings.mapTheme ?? 'mixed')}</p>
           <ul className="flex flex-col gap-2">
             {Array.from({ length: v.settings.maxPlayers }, (_, i) => v.players[i]).map((p, i) => (
               <li key={i} className="ew-lobby-seat" data-empty={!(p && p.joined !== false) || undefined} data-ready={(p && p.joined !== false && p.ready) || undefined}>
@@ -357,14 +382,14 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
                       <PawnIcon pawn={p.pawn} size={20} />
                     </span>
                     <span className="flex-1 font-extrabold">
-                      {p.name} {p.kind === 'bot' && <small className="block text-xs text-[var(--ew-muted)]">🤖 Bilgisayar · {BOT_LABELS[p.difficulty ?? 'medium']}</small>} {p.seat === snap.seat && <span className="text-xs text-[var(--ew-muted)]">(sen)</span>}
+                      {p.name} {p.kind === 'bot' && <small className="block text-xs text-[var(--ew-muted)]">{t('lobby.botTag', { level: botLabel(lang, p.difficulty ?? 'medium') })}</small>} {p.seat === snap.seat && <span className="text-xs text-[var(--ew-muted)]">{t('common.you')}</span>}
                     </span>
-                    <span className="ew-ready-pill" data-ready={p.ready}>{p.ready ? 'Hazır' : 'Hazırlanıyor'}</span>
+                    <span className="ew-ready-pill" data-ready={p.ready}>{p.ready ? t('lobby.ready') : t('lobby.preparing')}</span>
                   </>
                 ) : (
                   <>
                     <span className="ew-seat-empty" aria-hidden="true" />
-                    <span className="flex-1 py-2 font-bold text-[var(--ew-muted)]">Rakip bekleniyor…</span>
+                    <span className="flex-1 py-2 font-bold text-[var(--ew-muted)]">{t('lobby.waiting')}</span>
                   </>
                 )}
               </li>
@@ -374,38 +399,38 @@ export function LobbyScreen({ room, session, go }: { room: RoomApi; session: Sea
 
         {!full && snap.seat === 0 && (
           <section className="ew-panel flex flex-col gap-3 p-4">
-            <h2 className="ew-display text-lg font-bold">Rakibini davet et</h2>
-            <p className="text-sm text-[var(--ew-muted)]">Bağlantı yalnızca boş insan koltuklarını doldurur. İnsan koltukları dolunca geçersiz olur.</p>
+            <h2 className="ew-display text-lg font-bold">{t('lobby.inviteTitle')}</h2>
+            <p className="text-sm text-[var(--ew-muted)]">{t('lobby.inviteNote')}</p>
             {url ? (
               <>
                 <p className="break-all rounded-xl bg-black/30 p-3 text-xs">{url}</p>
                 <button type="button" className="ew-btn" onClick={() => void share()}>
                   {copied ? <Check size={18} /> : 'share' in navigator ? <Share2 size={18} /> : <Copy size={18} />}
-                  {copied ? 'Kopyalandı' : 'Bağlantıyı paylaş'}
+                  {copied ? t('common.copied') : t('lobby.share')}
                 </button>
               </>
             ) : null}
             <button type="button" className="ew-btn ew-btn-dark" onClick={() => void newInvite()}>
-              <Link2 size={18} /> {url ? 'Yeni bağlantı oluştur' : 'Davet bağlantısı oluştur'}
+              <Link2 size={18} /> {url ? t('lobby.newLink') : t('lobby.createLink')}
             </button>
           </section>
         )}
 
         {snap.seat === 0 && <section className="ew-panel flex flex-col gap-3 p-4">
           <LobbySeats slots={draft} onChange={editDraft} locked={v.players.filter(p => p.kind !== 'bot' && p.joined !== false).map(p => p.seat)} disabled={room.busy} />
-          <button type="button" className="ew-btn ew-btn-dark" disabled={room.busy} onClick={() => void applySeats()}>Koltukları uygula</button>
+          <button type="button" className="ew-btn ew-btn-dark" disabled={room.busy} onClick={() => void applySeats()}>{t('lobby.applySeats')}</button>
         </section>}
         <section className="ew-panel flex flex-col gap-2 p-4">
           <button type="button" className={`ew-btn ${me.ready ? 'ew-btn-dark' : 'ew-btn-green'}`} disabled={room.busy} onClick={() => void room.send({ type: 'SET_READY', ready: !me.ready })}>
-            <Check size={18} /> {me.ready ? 'Hazır değilim' : 'Hazırım'}
+            <Check size={18} /> {me.ready ? t('lobby.notReady') : t('lobby.imReady')}
           </button>
           <button type="button" className={`ew-btn ew-btn-big ${everyoneReady ? 'ew-shine-btn' : ''}`} disabled={snap.seat !== 0 || !everyoneReady || room.busy} onClick={() => { unlockAudio(); void room.send({ type: 'START' }); }}>
-            <Play size={22} /> Oyunu başlat
+            <Play size={22} /> {t('lobby.start')}
           </button>
-          {!everyoneReady && <p className="text-center text-sm text-[var(--ew-muted)]">İnsan oyuncular “Hazırım” deyince ev sahibi başlatabilir. Botlar otomatik hazırdır. İlk sırayı zar belirler.</p>}
+          {!everyoneReady && <p className="text-center text-sm text-[var(--ew-muted)]">{t('lobby.startNote')}</p>}
         </section>
         <button type="button" className="text-sm font-bold text-[var(--ew-muted)] underline" onClick={() => go('/private/estate-wars')}>
-          Ana menü
+          {t('common.mainMenu')}
         </button>
         {room.error && (
           <p className="ew-panel p-3 text-center font-bold text-[var(--ew-bad)]" role="alert">
