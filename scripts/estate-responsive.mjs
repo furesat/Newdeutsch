@@ -39,6 +39,11 @@ const inspectBoard = () => {
         for (let a = 0; a < rects.length; a++) for (let b = a + 1; b < rects.length; b++)
           for (const x of rects[a]) for (const y of rects[b]) if (x.left < y.right && x.right > y.left && x.top < y.bottom && x.bottom > y.top) errors.push('neighbouring label intersection');
         for (const el of document.querySelectorAll('.ew-tile-price')) if (el.scrollWidth > el.clientWidth) errors.push('price overflow');
+        for (const el of document.querySelectorAll('.ew-corner span')) {
+          const r = el.getBoundingClientRect(), tr = el.closest('.ew-tile').getBoundingClientRect();
+          if (r.left < tr.left - .5 || r.right > tr.right + .5 || r.top < tr.top - .5 || r.bottom > tr.bottom + .5) errors.push(`corner label outside tile: ${el.textContent}`);
+        }
+        for (const el of document.querySelectorAll('.ew-deck')) if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) errors.push(`deck label overflow: ${el.textContent}`);
         const intersects = (a, b) => a.left < b.right - .5 && a.right > b.left + .5 && a.top < b.bottom - .5 && a.bottom > b.top + .5;
         for (const el of document.querySelectorAll('.ew-building')) {
           const r = el.getBoundingClientRect(), tile = el.closest('.ew-tile'), tr = tile.getBoundingClientRect();
@@ -93,6 +98,22 @@ try {
       count++;
     }
     console.log(`PASS ${width}px: all four maps, glyph bounds, adjacent labels, prices, zoom and dismissal`);
+  }
+  // German labels are longer: the same glyph/corner/deck checks with the board in German.
+  for (const width of (process.env.ESTATE_FOCUS_ONLY ? [] : [320, 360, 375, 390, 402, 430, 440, 768, 1024])) {
+    for (const theme of ['mixed', 'cyprus', 'austria', 'istanbul']) {
+      await page.setViewportSize({ width, height: 874 });
+      await page.goto(`http://127.0.0.1:${port}/__estate-fit?theme=${theme}&players=${participants}&lang=de`);
+      await page.locator('.ew-tile-name').first().waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('.ew-pawn').first().evaluate(async el => { await Promise.all(el.getAnimations().map(a => a.finished.catch(() => {}))); });
+      assert(await page.locator('.ew-deck-chance').textContent() === 'EREIGNIS ?', 'German deck label');
+      const problems = await page.evaluate(inspectBoard);
+      assert(!problems.length, `de ${width}/${theme}: ${problems.join(', ')}`);
+      if (shots && [320, 402].includes(width)) await page.screenshot({ path: `${shots}/de-${width}-${theme}.png` });
+      count++;
+    }
+    console.log(`PASS ${width}px German: all four maps, labels, corners and decks fit`);
   }
   await page.setViewportSize({ width: 402, height: 874 });
   await page.goto(`http://127.0.0.1:${port}/__estate-fit?theme=mixed&players=${participants}`);

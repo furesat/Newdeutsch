@@ -1,7 +1,8 @@
 // Estate Wars — trade composer, incoming offer and counter offer.
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Check, Ticket, X } from 'lucide-react';
-import { GROUP_COLORS, canDo, card, groupBuildings, ownedBy, tile, themeTile, type MapTheme, type TradeSide } from '../engine';
+import { GROUP_COLORS, canDo, groupBuildings, ownedBy, tile, type MapTheme, type TradeSide } from '../engine';
+import { boardTile, cardTitle } from '../i18n/board';
 import { money } from './format';
 import type { GameCtx } from './Manage';
 import { Sheet } from './Sheet';
@@ -13,12 +14,13 @@ const empty = (): TradeSide => ({ cash: 0, props: [], jailCards: [] });
 function sideText(lang: Lang, side: TradeSide, theme?: MapTheme): string {
   const parts: string[] = [];
   if (side.cash > 0) parts.push(money(side.cash));
-  for (const i of side.props) parts.push(themeTile(i, theme).name);
+  for (const i of side.props) parts.push(boardTile(lang, i, theme).name);
   if (side.jailCards.length) parts.push(translate(lang, 'tr.jailCards', { n: side.jailCards.length }));
   return parts.length ? parts.join(', ') : translate(lang, 'tr.nothing');
 }
 
 function SidePicker({ g, seat, side, onChange, title }: { g: GameCtx; seat: number; side: TradeSide; onChange: (s: TradeSide) => void; title: string }) {
+  const lang = useLang();
   const p = g.view.players[seat];
   const props = ownedBy(g.eng, seat);
   const toggle = (i: number) => onChange({ ...side, props: side.props.includes(i) ? side.props.filter((x) => x !== i) : [...side.props, i] });
@@ -44,7 +46,7 @@ function SidePicker({ g, seat, side, onChange, title }: { g: GameCtx; seat: numb
       {props.length === 0 && <p className="text-sm text-[var(--ew-muted)]">{t('tr.noProps')}</p>}
       <div className="flex flex-wrap gap-2">
         {props.map((i) => {
-          const tl = themeTile(i, g.view.settings.mapTheme);
+          const tl = boardTile(lang, i, g.view.settings.mapTheme);
           const blocked = tl.kind === 'street' && groupBuildings(g.eng, tl.group!) > 0;
           const on = side.props.includes(i);
           const mort = g.view.props[String(i)].mortgaged;
@@ -72,7 +74,7 @@ function SidePicker({ g, seat, side, onChange, title }: { g: GameCtx; seat: numb
           <div className="flex flex-wrap gap-2">
             {p.jailCards.map((id) => (
               <button key={id} type="button" className="ew-ghost text-sm" aria-pressed={side.jailCards.includes(id)} onClick={() => toggleCard(id)}>
-                <Ticket size={14} /> {card(id).title}
+                <Ticket size={14} /> {cardTitle(lang, id)}
               </button>
             ))}
           </div>
@@ -111,6 +113,7 @@ function OfferView({ g }: { g: GameCtx }) {
 }
 
 function SideList({ side, g }: { side: TradeSide; g: GameCtx }) {
+  const lang = useLang();
   const t = useT();
   const items: React.ReactNode[] = [];
   if (side.cash > 0) items.push(<li key="c" className="ew-num font-extrabold">{money(side.cash)}</li>);
@@ -118,11 +121,11 @@ function SideList({ side, g }: { side: TradeSide; g: GameCtx }) {
     items.push(
       <li key={i} className="flex items-center gap-1.5">
         <span className="inline-block h-3 w-3 rounded-sm" style={{ background: tile(i).group ? GROUP_COLORS[tile(i).group!] : '#888' }} />
-        {themeTile(i, g.view.settings.mapTheme).name}
+        {boardTile(lang, i, g.view.settings.mapTheme).name}
         {g.view.props[String(i)].mortgaged ? t('tr.mortLong') : ''}
       </li>,
     );
-  for (const id of side.jailCards) items.push(<li key={id}>🎟 {card(id).title}</li>);
+  for (const id of side.jailCards) items.push(<li key={id}>🎟 {cardTitle(lang, id)}</li>);
   return <ul className="space-y-1 text-[15px]">{items.length ? items : <li className="text-[var(--ew-muted)]">—</li>}</ul>;
 }
 

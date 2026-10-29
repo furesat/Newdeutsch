@@ -66,3 +66,52 @@ describe('Estate Wars languages', () => {
     expect(phraseText('de', '😂')).toBe('😂');
   });
 });
+
+describe('Estate Wars board and cards in German', () => {
+  it('every card has a title and text in both languages; a target tile is named as on the chosen board', async () => {
+    const { CARDS } = await import('../engine/cards');
+    const { cardText, cardTitle } = await import('../i18n/board');
+    for (const c of CARDS) {
+      expect(cardTitle('tr', c.id)).toBe(c.title);
+      expect(cardTitle('de', c.id)).toBeTruthy();
+      expect(cardText('de', c.id, 'austria')).not.toMatch(/\{tile\}/);
+    }
+    expect(cardText('tr', 'c14')).toBe('Boğaziçi Yalısı karesine ilerle.');
+    expect(cardText('de', 'c14')).toBe('Geh vor bis Bosporus-Villa.');
+    expect(cardText('de', 'c14', 'austria')).toBe('Geh vor bis Wiener Ringstraße.');
+  });
+
+  it('German name tables only cover names that exist on some board (no stale entries)', async () => {
+    const { TILES } = await import('../engine/board');
+    const { MAP_THEMES, themeGroupName, themeTile } = await import('../engine/themes');
+    const { DE_GROUP_NAMES, DE_TILE_NAMES, DE_TILE_SHORTS } = await import('../i18n/board');
+    const themes = [undefined, ...MAP_THEMES.map((m) => m.id)];
+    const names = new Set<string>(), shorts = new Set<string>(), groups = new Set<string>();
+    for (const th of themes) {
+      for (const b of TILES) {
+        const tl = themeTile(b.index, th);
+        names.add(tl.name);
+        shorts.add(tl.short.replace(/­/g, ''));
+        if (tl.group) groups.add(themeGroupName(tl.group, th));
+      }
+    }
+    for (const k of Object.keys(DE_TILE_NAMES)) expect(names.has(k), k).toBe(true);
+    for (const k of Object.keys(DE_TILE_SHORTS)) expect(shorts.has(k), k).toBe(true);
+    for (const k of Object.keys(DE_GROUP_NAMES)) expect(groups.has(k), k).toBe(true);
+  });
+
+  it('German keeps the engine untouched: same index, price and rent, only labels change', async () => {
+    const { TILES } = await import('../engine/board');
+    const { boardTile, groupLabel } = await import('../i18n/board');
+    for (const b of TILES) {
+      const de = boardTile('de', b.index);
+      expect([de.index, de.kind, de.price, de.rent, de.group]).toEqual([b.index, b.kind, b.price, b.rent, b.group]);
+    }
+    expect(boardTile('de', 0).short).toBe('Los');
+    expect(boardTile('de', 38).name).toBe('Luxussteuer');
+    expect(boardTile('de', 1).name).toBe('Kars-Basar');
+    expect(boardTile('tr', 1).name).toBe('Kars Çarşısı');
+    expect(groupLabel('de', 'rail')).toBe('Bahnhöfe');
+    expect(groupLabel('de', 'yellow', 'austria')).toBe('Berge');
+  });
+});

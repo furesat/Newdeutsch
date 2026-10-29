@@ -4,9 +4,11 @@ import { createRoot } from 'react-dom/client';
 import { Game } from '../../src/features/estate-wars/ui/Game';
 import { started } from '../../src/features/estate-wars/tests/helpers';
 import { mapTheme, toPublicView, SEAT_COLORS, type LogEntry } from '../../src/features/estate-wars/engine';
+import { setLang } from '../../src/features/estate-wars/i18n';
 import type { RoomApi } from '../../src/features/estate-wars/realtime/useRoom';
 import '../../src/features/estate-wars/ui/tailwind.css';
 import '../../src/features/estate-wars/ui/estate.css';
+setLang(new URLSearchParams(location.search).get('lang') === 'de' ? 'de' : 'tr');
 const state = started();
 state.settings.mapTheme = mapTheme(new URLSearchParams(location.search).get('theme'));
 for (const [index, property] of Object.entries(state.props)) {
