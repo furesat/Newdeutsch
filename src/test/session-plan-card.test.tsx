@@ -37,7 +37,8 @@ describe('home: "how many minutes do you have today?"', () => {
       </MemoryRouter>,
     );
     expect(screen.getByRole('heading', { name: 'Bugün kaç dakikan var?' })).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: '12 dk' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radio', { name: '12 dk' })).toBeChecked();
+    expect(screen.getByRole('group', { name: 'Süre seç' })).toBeInTheDocument();
     const mistakes = await screen.findByRole('link', { name: /2 hata seni bekliyor/ });
     expect(mistakes).toHaveAttribute('href', '/mistakes');
     expect(screen.getByRole('link', { name: /Unutmak üzere olduğun 1 kelime/ })).toHaveAttribute('href', '/review');
@@ -49,5 +50,19 @@ describe('home: "how many minutes do you have today?"', () => {
 
     fireEvent.click(mistakes);
     expect(screen.getByRole('link', { name: /2 hata seni bekliyor.*Yapıldı/ })).toBeInTheDocument();
+  });
+});
+
+describe('home plan card states', () => {
+  it('says so when the plan cannot be built', async () => {
+    const { loadBrain } = await import('@/lib/brain/load');
+    vi.mocked(loadBrain).mockRejectedValueOnce(new Error('idb'));
+    render(
+      <MemoryRouter>
+        <SessionPlanCard />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('Plan hazırlanıyor');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Plan şu an hazırlanamadı');
   });
 });

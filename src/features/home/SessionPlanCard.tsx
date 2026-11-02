@@ -54,14 +54,23 @@ export function SessionPlanCard({ className }: { className?: string }) {
   const [chosen, setChosen] = useState<number | null>(null);
   const minutes = chosen ?? defaultMinutes(journey?.dailyGoalMinutes);
   const [brain, setBrain] = useState<Brain | null>(null);
+  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [done, setDone] = useState<string[]>(() => readDone(profileId));
 
   useEffect(() => setDone(readDone(profileId)), [profileId]);
   useEffect(() => {
     let alive = true;
     loadBrain(course)
-      .then((b) => alive && setBrain(b))
-      .catch(() => alive && setBrain(null));
+      .then((b) => {
+        if (!alive) return;
+        setBrain(b);
+        setState('ready');
+      })
+      .catch(() => {
+        if (!alive) return;
+        setBrain(null);
+        setState('error');
+      });
     return () => {
       alive = false;
     };
@@ -93,20 +102,24 @@ export function SessionPlanCard({ className }: { className?: string }) {
       <h2 id="plan-title" className="flex items-center gap-2 text-[15px] font-bold">
         <Clock size={18} className="text-primary" aria-hidden /> {t('plan.title')}
       </h2>
-      <div role="radiogroup" aria-label={t('plan.pick')} className="flex flex-wrap gap-2">
+      <fieldset className="flex flex-wrap gap-2">
+        <legend className="sr-only">{t('plan.pick')}</legend>
         {PLAN_CHOICES.map((m) => (
-          <button
+          <label
             key={m}
-            type="button"
-            role="radio"
-            aria-checked={m === minutes}
-            onClick={() => setChosen(m)}
-            className={cn('rounded-full px-3 py-1.5 text-sm font-semibold', m === minutes ? 'bg-primary text-white' : 'btn-secondary')}
+            className={cn(
+              'cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold focus-within:ring-2 focus-within:ring-primary',
+              m === minutes ? 'bg-primary text-white' : 'btn-secondary',
+            )}
           >
+            {/* Native radios: arrow keys move between the durations. */}
+            <input type="radio" name="plan-minutes" value={m} checked={m === minutes} onChange={() => setChosen(m)} className="sr-only" />
             {t('plan.minutes', { n: m })}
-          </button>
+          </label>
         ))}
-      </div>
+      </fieldset>
+      {state === 'loading' && <p className="text-sm text-muted" role="status">{t('plan.loading')}</p>}
+      {state === 'error' && <p className="text-sm text-muted" role="alert">{t('plan.error')}</p>}
       {plan.length > 0 && (
         <>
           <ol className="space-y-2" aria-live="polite">
