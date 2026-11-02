@@ -431,6 +431,7 @@ export const en: Record<MessageKey, string> = {
   "plan.pick": "Choose a duration",
   "plan.mistakes": "{n} mistakes are waiting — a short review.",
   "plan.words": "{n} words you are about to forget.",
+  "plan.articles": "{n} nouns with a shaky article — der, die, das?",
   "plan.lesson": "Weak topic: {lesson}",
   "plan.speakSkill": "Speaking: {skill}",
   "plan.speak": "A short speaking round.",

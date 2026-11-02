@@ -431,6 +431,7 @@ export const de: Record<MessageKey, string> = {
   "plan.pick": "Dauer wählen",
   "plan.mistakes": "{n} Fehler warten auf dich – eine kurze Wiederholung.",
   "plan.words": "{n} Wörter, die du bald vergisst.",
+  "plan.articles": "{n} Nomen mit unsicherem Artikel – der, die, das?",
   "plan.lesson": "Schwaches Thema: {lesson}",
   "plan.speakSkill": "Sprechen: {skill}",
   "plan.speak": "Eine kurze Sprechrunde.",

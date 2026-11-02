@@ -33,6 +33,8 @@ export interface KnowledgeNode {
   lastWrong?: number;
   /** En yakın tekrar zamanı (SRS / Artikel kutusu). */
   dueAt?: number;
+  /** Tekrar zamanı kaynağa göre: /review yalnız SRS kartlarını, /artikel yalnız Artikel kutularını gösterir. */
+  dueBy: { srs?: number; article?: number };
   signals: Signal[];
   /** Ders düğümü: kanıt durumu. */
   status?: MasteryStatus;
@@ -56,6 +58,12 @@ export interface Brain {
 
 const DAY = 86_400_000;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
+
+/** Kelime kartı mı: ders/şarkı kelimeleri `v:` / `vocab_`; `f:` gramer kartları, `fx:`/`rp:`/speak cümleleri kelime değildir. */
+export function isVocabCard(c: Pick<SrsCard, 'id'>): boolean {
+  const raw = c.id.includes('::') ? c.id.slice(c.id.indexOf('::') + 2) : c.id;
+  return raw.startsWith('v:') || raw.startsWith('vocab_');
+}
 
 /** Aynı kelime her kayıtta biraz farklı yazılır ("der Bahnhof", "Bahnhof", "Bahnhof, -¨e"): tek anahtar. */
 export function wordKey(de: string): string {
@@ -116,11 +124,11 @@ export function buildBrain(input: BrainInput): Brain {
   const { now } = input;
   const map = new Map<string, Acc>();
   const word = (de: string, extra: Partial<KnowledgeNode> = {}) =>
-    acc(map, wordKey(de), () => ({ id: wordKey(de), kind: 'word', label: de.trim(), strength: 0, confidence: 0, risk: 0, errors: 0, signals: [], ...extra }));
+    acc(map, wordKey(de), () => ({ id: wordKey(de), kind: 'word', label: de.trim(), strength: 0, confidence: 0, risk: 0, errors: 0, dueBy: {}, signals: [], ...extra }));
 
   // ——— SRS kartları (kelime kartları: v:/f: kimlikli, arka yüz Almanca) ———
   for (const c of input.cards ?? []) {
-    if (!c.back?.trim() || c.moduleId === 'speak' || c.moduleId.startsWith('speak-')) continue;
+    if (!c.back?.trim() || !isVocabCard(c)) continue;
     const a = word(c.back, { tr: c.front, moduleId: c.moduleId });
     const n = a.node;
     addSignal(n, 'srs');
@@ -131,6 +139,7 @@ export function buildBrain(input: BrainInput): Brain {
     n.errors += c.lapses;
     n.risk = Math.max(n.risk, c.reps > 0 ? dueRisk(c.dueAt, c.intervalDays, now) : 0.3);
     due(n, c.dueAt);
+    n.dueBy.srs = Math.min(n.dueBy.srs ?? Infinity, c.dueAt);
     seen(n, c.reps > 0 ? c.dueAt - c.intervalDays * DAY : undefined);
   }
 
@@ -161,6 +170,7 @@ export function buildBrain(input: BrainInput): Brain {
     a.attempts += st.right + st.wrong;
     n.errors += st.wrong;
     due(n, st.dueAt);
+    n.dueBy.article = st.dueAt;
     n.risk = Math.max(n.risk, dueRisk(st.dueAt, [0, 1, 2, 4, 8, 16][st.box] ?? 1, now));
   }
 
@@ -169,7 +179,7 @@ export function buildBrain(input: BrainInput): Brain {
   for (const m of input.course?.modules ?? []) for (const l of m.lessons) lessonTitle.set(l.id, { title: l.title, moduleId: m.id });
   const lesson = (id: string) => {
     const meta = lessonTitle.get(id);
-    return acc(map, `l:${id}`, () => ({ id: `l:${id}`, kind: 'lesson', label: meta?.title ?? id, lessonId: id, moduleId: meta?.moduleId, strength: 0, confidence: 0, risk: 0, errors: 0, signals: [] }));
+    return acc(map, `l:${id}`, () => ({ id: `l:${id}`, kind: 'lesson', label: meta?.title ?? id, lessonId: id, moduleId: meta?.moduleId, strength: 0, confidence: 0, risk: 0, errors: 0, dueBy: {}, signals: [] }));
   };
   if (input.evidence) {
     const refs = new Set(input.evidence.items.map((e) => e.ref).filter((r): r is string => !!r && lessonTitle.has(r)));
@@ -204,7 +214,7 @@ export function buildBrain(input: BrainInput): Brain {
   if (input.lab) {
     for (const [id, st] of Object.entries(input.lab.skills) as [SkillId, { score: number; confidence: number; updatedAt: number }][]) {
       if (!st.updatedAt) continue;
-      const a = acc(map, `s:${id}`, () => ({ id: `s:${id}`, kind: 'skill', label: id, strength: 0, confidence: 0, risk: 0, errors: 0, signals: [] }));
+      const a = acc(map, `s:${id}`, () => ({ id: `s:${id}`, kind: 'skill', label: id, strength: 0, confidence: 0, risk: 0, errors: 0, dueBy: {}, signals: [] }));
       addSignal(a.node, 'lab');
       a.votes.push(clamp(st.score / 100));
       a.node.confidence = st.confidence;
@@ -225,10 +235,11 @@ export function buildBrain(input: BrainInput): Brain {
 
 export const nodesOf = (b: Brain, kind: NodeKind) => [...b.nodes.values()].filter((n) => n.kind === kind);
 
-/** Unutulmak üzere olan kelimeler: risk yüksek, en riskli önce (eşitlikte daha çok hata). */
-export function atRiskWords(b: Brain, limit = 8, minRisk = 0.55): KnowledgeNode[] {
+/** Unutulmak üzere olan kelimeler: risk yüksek, en riskli önce (eşitlikte daha çok hata).
+ * `dueIn` verilirse yalnız o kaynakta tekrarı gelmiş olanlar (sayfanın gerçekten gösterebildikleri). */
+export function atRiskWords(b: Brain, limit = 8, minRisk = 0.55, dueIn?: 'srs' | 'article'): KnowledgeNode[] {
   return nodesOf(b, 'word')
-    .filter((n) => n.risk >= minRisk)
+    .filter((n) => n.risk >= minRisk && (!dueIn || (n.dueBy[dueIn] ?? Infinity) <= b.builtAt))
     .sort((a, c) => c.risk - a.risk || c.errors - a.errors || a.label.localeCompare(c.label))
     .slice(0, limit);
 }

@@ -4,7 +4,7 @@ import { COURSE } from '@/content/course';
 import { addEvidence, emptyEvidenceStore } from '../evidence';
 import { defaultLearnerModel } from '../labModel';
 import { addMistake, emptyMistakeStore } from '../mistakes';
-import { atRiskWords, buildBrain, weakLessons, weakestSkill, wordKey } from './model';
+import { atRiskWords, buildBrain, nodesOf, weakLessons, weakestSkill, wordKey } from './model';
 import { MINUTES, planMinutes, planSession } from './plan';
 
 const DAY = 86_400_000;
@@ -63,6 +63,52 @@ describe('one brain — unified learner model', () => {
     const before = JSON.stringify(cards);
     buildBrain({ now: NOW, cards });
     expect(JSON.stringify(cards)).toBe(before);
+  });
+});
+
+describe('one brain — review findings', () => {
+  it('grammar flashcards (f:) and speaking cards are not German words; vocabulary cards (v:, vocab_) are', () => {
+    const b = buildBrain({
+      now: NOW,
+      cards: [
+        card('mastar sonda', 'Modalverb + ?', { id: 'p1::f:m14:modalverb' }),
+        card('Ich hätte gern …', 'sipariş', { id: 'p1::s:order', moduleId: 'speak' }),
+        card('der Bahnhof', 'istasyon', { id: 'p1::v:m08:bahnhof' }),
+        card('Liebe', 'aşk', { id: 'vocab_a1_song_liebe' }),
+      ],
+    });
+    expect(nodesOf(b, 'word').map((n) => n.label).sort()).toEqual(['Liebe', 'der Bahnhof']);
+  });
+
+  it('the review block only counts words /review can show (due SRS cards); Artikel-only words get their own /artikel block', () => {
+    const b = buildBrain({
+      now: NOW,
+      articles: { items: { Tisch: { box: 1, dueAt: NOW - 5 * DAY, right: 0, wrong: 3 } } },
+      practice: { 'm01:Hallo': { seen: 5, wrong: 5, at: NOW - 20 * DAY } },
+    });
+    const plan = planSession({ brain: b, minutes: 12, dueMistakes: 0 });
+    expect(plan.some((x) => x.kind === 'words')).toBe(false);
+    expect(plan.find((x) => x.kind === 'articles')).toMatchObject({ to: '/artikel', vars: { n: 1 } });
+  });
+
+  it('locked modules are left out and a weak lesson is never also offered as "new"', () => {
+    const first = COURSE.modules[1].lessons[0];
+    const locked = COURSE.modules[2].lessons[0];
+    const mk = (ref: string) => ({ source: 'lesson' as const, ref, item: { kind: 'fix' as const, wrong: 'a', correct: `b${ref}` } });
+    const mistakes = addMistake(addMistake(emptyMistakeStore(), mk(first.id), NOW - DAY), mk(locked.id), NOW - DAY);
+    const completed = Object.fromEntries(COURSE.modules[0].lessons.map((l) => [l.id, true]));
+    const plan = planSession({
+      brain: buildBrain({ now: NOW, course: COURSE, mistakes }),
+      minutes: 30,
+      dueMistakes: 0,
+      course: COURSE,
+      completed,
+      isOpen: (id) => id !== COURSE.modules[2].id,
+    });
+    const lessonRefs = plan.flatMap((x) => x.nodes).filter((n) => n.startsWith('l:'));
+    expect(lessonRefs).toContain(`l:${first.id}`);
+    expect(lessonRefs).not.toContain(`l:${locked.id}`);
+    expect(new Set(lessonRefs).size).toBe(lessonRefs.length);
   });
 });
 

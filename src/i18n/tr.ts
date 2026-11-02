@@ -437,6 +437,7 @@ export const tr = {
   "plan.pick": "Süre seç",
   "plan.mistakes": "{n} hata seni bekliyor — kısa bir tekrar.",
   "plan.words": "Unutmak üzere olduğun {n} kelime.",
+  "plan.articles": "Artikeli zayıf {n} isim — der, die, das?",
   "plan.lesson": "Zayıf konu: {lesson}",
   "plan.speakSkill": "Konuşma: {skill}",
   "plan.speak": "Kısa bir konuşma turu.",
