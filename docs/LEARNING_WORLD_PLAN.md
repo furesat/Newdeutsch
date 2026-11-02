@@ -1,0 +1,45 @@
+# Yaşayan Viyana + tek beyin + Sprachmelodie — faz planı
+
+Sahibin üç fikri (2026-11-02). Sıra bilerek **2 → 1 → 3**: tek beyin, şehrin motoru; o olmadan şehir yalnız güzel bir menü olur.
+
+## 2. Tek beyin — birleşik öğrenci modeli
+
+Bugün öğrenme verisi ayrı kv kayıtlarında: SRS kartları, `practice:`, `articles:`, `mistakes:`, `evidence:`, `lab:`, `journey:`.
+Kayıtlar yerinde kalır (göç yok, yedek/bulut biçimi değişmez); beyin onları okuyup tek bir bilgi haritası kurar.
+
+1. **Tamam** — `src/lib/brain/`: `buildBrain` (saf, salt okuma) her kelime (`w:<artikelsiz küçük harf>`), ders (`l:<lessonId>`)
+   ve Sprechen becerisi (`s:<skill>`) için güç / güven / unutulma riski / hata / son görülme / kaynaklar; `loadBrain` aktif profilin
+   kayıtlarını okur. `planSession` "N dakikam var" planı: bekleyen hatalar → unutulmak üzere kelimeler → en zayıf ders → en zayıf
+   konuşma becerisi (süresi saklı) → yeni ders; kalan süre kelime tekrarına. Deterministik; her blok mevcut bir sayfaya gider.
+2. **Sırada** — arayüz: ana sayfada "Bugün … dakikam var" (5/12/20/30) → plan kartları, gerekçeler TR/DE/EN (`plan.*` anahtarları);
+   blok bitince sonraki bloğa geç; Dein Weg'deki günlük hedef varsayılan süre.
+3. Yazma tarafı: oyunlar, Hata Defteri, akıllı pratik, sınav provası ve Sprechen sonuçlarını beyne olay olarak bildirir (tek giriş
+   noktası, mevcut kayıtlar yine güncellenir); kelime düğümleri ders içeriğindeki kelime kimliklerine bağlanır.
+4. Bağlam: `journey` iş bağlamları ve (kullanıcı eklerse) yaklaşan randevu → plana sahne seçimi (ör. doktor randevusu yarın →
+   doktor diyaloğu). Randevu verisi yalnız cihazda; hasta/işveren bilgisi asla (mevcut kural).
+
+## 1. Yaşayan Viyana — ders = yer
+
+Prototip: Wortschatz oyunundaki "Wien bei Nacht" haritası (modül → Bezirk, kelime → pencere).
+
+1. Statik 2.5D izometrik mahalle (SVG, bağımlılık yok): Bäckerei, Billa, Magistrat, Hausarzt, Bahnhof, Hotel-Lobby; her bina bir
+   modüle bağlı; ışıklar beyindeki güce göre yanar; dokununca o modülün dersleri. Mevcut müfredat sayfası kalır (erişilebilir liste).
+2. Gün saati / mevsim (cihaz saati ve Viyana takvimi; canlı hava servisi gerekiyorsa ayrı karar — anahtar/ücret, to verify).
+3. Sahne içi ders: binaya girince ders blokları o sahnenin arka planında oynar.
+4. NPC'ler: mevcut Gespräch Live (Gemini Live) + Avusturya Azure sesleri; sistem talimatına beyinden seviye + son hatalar girer;
+   otel lobisinde du/ihr kuralı. Maliyet/kota: mevcut `LAB_DAILY_LIVE_SESSIONS` sınırı geçerli.
+5. (İsteğe bağlı) react-three-fiber ile 3D — yalnız 2.5D sürüm telefonlarda akıcıysa ve paket boyutu kabul edilirse.
+
+## 3. Sprachmelodie — ses görselleştirme
+
+`api/pronunciation.ts` zaten fonem düzeyinde puan (`Granularity: 'Phoneme'`) döndürüyor.
+
+1. Fonem fonem renklendirilmiş cümle (mevcut puanlardan), zayıf fonemlere dokununca örnek.
+2. Ton eğrisi: kayıt ve model sesin (TTS) perde eğrisi cihazda hesaplanır (Web Audio, otokorelasyon) ve üst üste çizilir; ses
+   sunucuya ancak mevcut değerlendirme çağrısıyla gider.
+3. "ü", "ö", "ch", "r" için ağız şekli animasyonları (SVG).
+
+## Bonus — Alltag kamera modu
+
+Telefon kamerası → nesne → Almancası artikel rengiyle → tek dokunuşla SRS. Görüntü tanıma için bir model gerekir (Gemini görsel;
+görüntü cihazdan çıkar → gizlilik metni + açık rıza; iOS kabuğunda kamera izni). Ayrı karar, şimdilik plan dışı.
