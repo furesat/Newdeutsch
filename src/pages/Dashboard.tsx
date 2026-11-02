@@ -20,6 +20,7 @@ import { MistakesBanner } from '@/features/mistakes/useMistakes';
 import { SmartPracticeBanner } from '@/features/practice/SmartPractice';
 import { JourneyPrompt } from '@/features/journey/JourneyPrompt';
 import { NextActivityCard } from '@/features/home/NextActivityCard';
+import { SessionPlanCard } from '@/features/home/SessionPlanCard';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 export default function Dashboard() {
@@ -166,6 +167,7 @@ export default function Dashboard() {
       )}
 
       <NextActivityCard />
+      <SessionPlanCard />
       <JourneyPrompt />
       <MistakesBanner />
       <SmartPracticeBanner />

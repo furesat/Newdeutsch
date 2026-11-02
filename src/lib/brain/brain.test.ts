@@ -82,11 +82,21 @@ describe('one brain — "I have N minutes" session plan', () => {
     expect(planMinutes(plan)).toBeLessThanOrEqual(12);
   });
 
-  it('a longer session adds the next new lesson; leftover time goes to word review', () => {
+  it('a longer session adds the next new lesson; leftover time goes to speaking when there are few words', () => {
     const plan = planSession({ brain: brainWithEverything(), minutes: 30, dueMistakes: 1, course: COURSE, completed: {} });
     expect(plan.some((b) => b.kind === 'new')).toBe(true);
-    expect(planMinutes(plan)).toBeLessThanOrEqual(30);
-    expect(plan.find((b) => b.kind === 'words')!.minutes).toBeGreaterThan(MINUTES.words);
+    expect(planMinutes(plan)).toBe(30);
+    expect(plan.find((b) => b.kind === 'words')!.minutes).toBe(MINUTES.words);
+    expect(plan.find((b) => b.kind === 'speak')!.minutes).toBeGreaterThan(MINUTES.speak);
+  });
+
+  it('with many words at risk, leftover time becomes more word review (8 words per 3 minutes)', () => {
+    const many = Array.from({ length: 20 }, (_, i) => card(`Wort${i}`, `kelime${i}`, { dueAt: NOW - 3 * DAY, intervalDays: 2 }));
+    const plan = planSession({ brain: buildBrain({ now: NOW, cards: many }), minutes: 20, dueMistakes: 0 });
+    const words = plan.find((b) => b.kind === 'words')!;
+    expect(words.minutes).toBe(3 * MINUTES.words);
+    expect(words.vars.n).toBe(20);
+    expect(planMinutes(plan)).toBe(20);
   });
 
   it('a new learner without any records still gets a plan (speaking + first lesson), deterministic', () => {

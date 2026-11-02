@@ -11,9 +11,10 @@ Kayıtlar yerinde kalır (göç yok, yedek/bulut biçimi değişmez); beyin onla
    ve Sprechen becerisi (`s:<skill>`) için güç / güven / unutulma riski / hata / son görülme / kaynaklar; `loadBrain` aktif profilin
    kayıtlarını okur. `planSession` "N dakikam var" planı: bekleyen hatalar → unutulmak üzere kelimeler → en zayıf ders → en zayıf
    konuşma becerisi (süresi saklı) → yeni ders; kalan süre kelime tekrarına. Deterministik; her blok mevcut bir sayfaya gider.
-2. **Sırada** — arayüz: ana sayfada "Bugün … dakikam var" (5/12/20/30) → plan kartları, gerekçeler TR/DE/EN (`plan.*` anahtarları);
-   blok bitince sonraki bloğa geç; Dein Weg'deki günlük hedef varsayılan süre.
-3. Yazma tarafı: oyunlar, Hata Defteri, akıllı pratik, sınav provası ve Sprechen sonuçlarını beyne olay olarak bildirir (tek giriş
+2. **Tamam** — ana sayfa (klasik + Cam) "Bugün kaç dakikan var?" kartı (`src/features/home/SessionPlanCard.tsx`): 5/12/20/30 dk,
+   varsayılan Dein Weg günlük hedefine en yakın süre; plan blokları gerekçeli bağlantılar (`plan.*` TR/DE/EN); açılan blok bugün
+   "Yapıldı" (yalnız bu sekme, sessionStorage). Artan süre önce kelime tekrarına (her 3 dk için 8 riskli kelime daha varsa), sonra konuşmaya.
+3. **Sırada** — yazma tarafı: oyunlar, Hata Defteri, akıllı pratik, sınav provası ve Sprechen sonuçlarını beyne olay olarak bildirir (tek giriş
    noktası, mevcut kayıtlar yine güncellenir); kelime düğümleri ders içeriğindeki kelime kimliklerine bağlanır.
 4. Bağlam: `journey` iş bağlamları ve (kullanıcı eklerse) yaklaşan randevu → plana sahne seçimi (ör. doktor randevusu yarın →
    doktor diyaloğu). Randevu verisi yalnız cihazda; hasta/işveren bilgisi asla (mevcut kural).

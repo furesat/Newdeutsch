@@ -1,6 +1,6 @@
 // "Bugün N dakikam var" — tek beyinden bir oturum planı. Deterministik: aynı model + süre → aynı plan.
 // Sıra: bekleyen hatalar → unutulmak üzere olan kelimeler → en zayıf ders konusu → en zayıf konuşma becerisi
-// → (süre kalırsa) sıradaki yeni ders. Her blok mevcut bir sayfaya gider ve gösterilebilir bir gerekçe taşır.
+// → (süre kalırsa) sıradaki yeni ders; artan süre önce kelimelere (yeterince varsa), sonra konuşmaya. Her blok mevcut bir sayfaya gider ve gösterilebilir bir gerekçe taşır.
 import type { Course } from '@/types/content';
 import { atRiskWords, weakLessons, weakestSkill, type Brain } from './model';
 
@@ -28,6 +28,7 @@ export interface PlanInput {
 
 export const MINUTES = { mistakes: 2, words: 3, lesson: 4, speak: 3, newLesson: 6 } as const;
 export const MIN_SESSION = 3;
+export const WORDS_PER_BLOCK = 8;
 export const MAX_SESSION = 60;
 
 export function planSession(input: PlanInput): PlanBlock[] {
@@ -44,7 +45,7 @@ export function planSession(input: PlanInput): PlanBlock[] {
   if (input.dueMistakes > 0)
     take({ kind: 'mistakes', minutes: MINUTES.mistakes, to: '/mistakes', reason: 'plan.mistakes', vars: { n: input.dueMistakes }, nodes: [] });
 
-  const words = atRiskWords(input.brain, 8);
+  const words = atRiskWords(input.brain, WORDS_PER_BLOCK);
   if (words.length) take({ kind: 'words', minutes: MINUTES.words, to: '/review', reason: 'plan.words', vars: { n: words.length }, nodes: words.map((w) => w.id) });
 
   // Konuşma bloğunun süresi saklı kalır: zayıf konu blokları onu yiyemez.
@@ -66,12 +67,19 @@ export function planSession(input: PlanInput): PlanBlock[] {
     if (next) take({ kind: 'new', minutes: MINUTES.newLesson, to: `/lesson/${next.id}`, reason: 'plan.new', vars: { lesson: next.title }, nodes: [`l:${next.id}`] });
   }
 
-  // Kalan süre kelime tekrarına gider (en uzun tekrar bloğu: 3 dk'lık katlar).
+  // Kalan süre: önce kelime tekrarı (her 3 dk için 8 riskli kelime daha olmalı), sonra konuşma.
   const w = out.find((b) => b.kind === 'words');
-  if (w && left >= MINUTES.words) {
-    const extra = Math.floor(left / MINUTES.words) * MINUTES.words;
+  if (w) {
+    const more = atRiskWords(input.brain, 64).length - WORDS_PER_BLOCK;
+    const extra = Math.min(Math.floor(left / MINUTES.words), Math.max(0, Math.ceil(more / WORDS_PER_BLOCK))) * MINUTES.words;
     w.minutes += extra;
     left -= extra;
+    w.vars.n = Math.min(atRiskWords(input.brain, 64).length, (w.minutes / MINUTES.words) * WORDS_PER_BLOCK);
+  }
+  const sp = out.find((b) => b.kind === 'speak');
+  if (sp && left > 0) {
+    sp.minutes += left;
+    left = 0;
   }
   return out;
 }

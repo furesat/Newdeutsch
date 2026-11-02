@@ -1,7 +1,10 @@
 st: stable
 phase: split
-last: "Tek beyin phase 1 (docs/LEARNING_WORLD_PLAN.md): src/lib/brain unified learner model + N-minute session planner (pure, read-only, no UI) + Estate Wars German phases 1–3 (merged #316–#318)"
+last: "Tek beyin phase 2: home SessionPlanCard (\"Bugün kaç dakikan var?\" 5/12/20/30, TR/DE/EN) + phase 1 (docs/LEARNING_WORLD_PLAN.md): src/lib/brain unified learner model + N-minute session planner (pure, read-only, no UI) + Estate Wars German phases 1–3 (merged #316–#318)"
 chg:
+- f: src/features/home/SessionPlanCard.tsx, src/pages/Dashboard.tsx, src/features/native/NativeHome.tsx, src/i18n/{tr,de,en}.ts, src/lib/brain/plan.ts, src/test/session-plan-card.test.tsx
+  a: add
+  n: "plan card under the suggestion card (classic + Cam); default minutes = nearest to journey daily goal; opened blocks marked done for today (sessionStorage); leftover minutes → more word review only when 8 more at-risk words exist, else speaking"
 - f: src/lib/brain/{model,plan,load}.ts, src/lib/brain/{brain,load}.test.ts, docs/LEARNING_WORLD_PLAN.md
   a: add
   n: "buildBrain merges SRS cards, practice, articles, mistakes, evidence, lab skills into word/lesson/skill nodes (strength, confidence, risk, errors, signals); planSession(minutes) mistakes → at-risk words → weak lesson → weakest speaking skill (reserved) → new lesson; loadBrain reads only the active profile; no migration, no UI"
@@ -60,8 +63,8 @@ vfy:
 - c: "npm run lint; vitest src/features/estate-wars (156)"
   r: pass
 next:
-- "LEARNING_WORLD_PLAN §2 phase 2: home UI \"Bugün N dakikam var\" (5/12/20/30) → plan cards with plan.* reasons in TR/DE/EN; default = journey daily goal"
-- "then §2 phases 3–4, §1 Lebendiges Wien (2.5D SVG district first), §3 Sprachmelodie"
+- "LEARNING_WORLD_PLAN §2 phase 3: producers (games, Hata Defteri, practice, exam, Sprechen) report events to the brain; word nodes linked to content ids"
+- "then §2 phase 4, §1 Lebendiges Wien (2.5D SVG district first), §3 Sprachmelodie"
 - "German native-speaker read of board names/cards (i18n/board.ts, de.ts)"
 - "optional: English (en.ts + deMessages-like en table)"
 - "after deploy: the stalled live game resumes on the next heartbeat (no DB change needed); confirm on the phone"
