@@ -5,6 +5,7 @@
 import type { Course } from '@/types/content';
 import type { SrsCard } from '@/types/progress';
 import type { ArticleStore } from '../articles';
+import { vocabCardId } from '../cards';
 import { evidenceFor, summarize, type EvidenceStore, type MasteryStatus } from '../evidence';
 import type { LearnerModel as LabModel, SkillId } from '../labModel';
 import type { MistakeStore } from '../mistakes';
@@ -12,7 +13,7 @@ import type { PracticeStore } from '../smartPractice';
 
 export type NodeKind = 'word' | 'lesson' | 'skill';
 /** Bir bilginin hangi kayıttan geldiği (birden çok olabilir). */
-export type Signal = 'srs' | 'practice' | 'article' | 'mistake' | 'evidence' | 'lab';
+export type Signal = 'srs' | 'practice' | 'article' | 'mistake' | 'evidence' | 'lab' | 'game';
 
 export interface KnowledgeNode {
   id: string;
@@ -22,6 +23,8 @@ export interface KnowledgeNode {
   tr?: string;
   moduleId?: string;
   lessonId?: string;
+  /** Kelime: ders içeriğindeki kelime kimlikleri (`v:<moduleId>:<slug>`; aynı kelime birden çok modülde olabilir). */
+  refs?: string[];
   /** 0–1: ne kadar oturmuş. */
   strength: number;
   /** 0–1: bu tahmine ne kadar güveniliyor (kaç kaynaktan, kaç denemeden). */
@@ -54,6 +57,8 @@ export interface BrainInput {
 export interface Brain {
   builtAt: number;
   nodes: Map<string, KnowledgeNode>;
+  /** İçerik kelime kimliği → kelime düğümü kimliği. */
+  byRef: Map<string, string>;
 }
 
 const DAY = 86_400_000;
@@ -126,12 +131,26 @@ export function buildBrain(input: BrainInput): Brain {
   const word = (de: string, extra: Partial<KnowledgeNode> = {}) =>
     acc(map, wordKey(de), () => ({ id: wordKey(de), kind: 'word', label: de.trim(), strength: 0, confidence: 0, risk: 0, errors: 0, dueBy: {}, signals: [], ...extra }));
 
+  const ref = (n: KnowledgeNode, id: string) => {
+    if (!id.startsWith('v:')) return;
+    n.refs ??= [];
+    if (!n.refs.includes(id)) n.refs.push(id);
+  };
+  // Ders içeriğindeki kelimeler: kimlik → görünen biçim (oyun kanıtı kimlikle gelir).
+  const vocab = new Map<string, { de: string; tr: string; moduleId: string }>();
+  for (const m of input.course?.modules ?? [])
+    for (const l of m.lessons)
+      for (const b of l.blocks)
+        if (b.type === 'vocab')
+          for (const it of b.items) if (it.de?.trim() && it.tr?.trim()) vocab.set(vocabCardId(m.id, it.de), { de: it.de, tr: it.tr, moduleId: m.id });
+
   // ——— SRS kartları (kelime kartları: v:/f: kimlikli, arka yüz Almanca) ———
   for (const c of input.cards ?? []) {
     if (!c.back?.trim() || !isVocabCard(c)) continue;
     const a = word(c.back, { tr: c.front, moduleId: c.moduleId });
     const n = a.node;
     addSignal(n, 'srs');
+    ref(n, c.id.includes('::') ? c.id.slice(c.id.indexOf('::') + 2) : c.id);
     n.tr ??= c.front;
     n.moduleId ??= c.moduleId;
     a.votes.push(clamp(c.intervalDays / 21) * (c.lapses > 2 ? 0.7 : 1));
@@ -150,6 +169,7 @@ export function buildBrain(input: BrainInput): Brain {
     const a = word(key.slice(i + 1), { moduleId: key.slice(0, i) });
     const n = a.node;
     addSignal(n, 'practice');
+    ref(n, vocabCardId(key.slice(0, i), key.slice(i + 1)));
     const acc_ = 1 - st.wrong / Math.max(st.seen, 1);
     a.votes.push(clamp(acc_ * Math.min(1, st.seen / 4)));
     a.attempts += st.seen;
@@ -172,6 +192,47 @@ export function buildBrain(input: BrainInput): Brain {
     due(n, st.dueAt);
     n.dueBy.article = st.dueAt;
     n.risk = Math.max(n.risk, dueRisk(st.dueAt, [0, 1, 2, 4, 8, 16][st.box] ?? 1, now));
+  }
+
+  // ——— Oyunlar (öğrenme kanıtı, kaynak 'game'; activityId game:<tür>:<kelime kimliği | küçük harf kelime>) ———
+  // Oyun cevabı tanıma/hatırlama ipucudur, ustalık değil: oyu ders kayıtlarından biraz hafif sayılır.
+  const knownRef = new Map<string, string>();
+  for (const a of map.values()) for (const r of a.node.refs ?? []) knownRef.set(r, a.node.id);
+  const games = new Map<string, { de: string; moduleId?: string; seen: number; wrong: number; at: number; wrongAt?: number }>();
+  for (const e of input.evidence?.items ?? []) {
+    if (e.source !== 'game' || e.correct === undefined) continue;
+    const m = /^game:[a-z]+:(.+)$/.exec(e.activityId);
+    if (!m) continue;
+    const key = m[1];
+    const fromRef = key.startsWith('v:') ? vocab.get(key) : undefined;
+    const existing = key.startsWith('v:') ? knownRef.get(key) : undefined;
+    const id = fromRef ? wordKey(fromRef.de) : existing ?? (key.startsWith('v:') ? undefined : wordKey(key));
+    if (!id) continue;
+    const g = games.get(id) ?? { de: fromRef?.de ?? map.get(id)?.node.label ?? key, moduleId: fromRef?.moduleId ?? e.ref, seen: 0, wrong: 0, at: 0 };
+    g.seen += 1;
+    if (!e.correct) {
+      g.wrong += 1;
+      g.wrongAt = Math.max(g.wrongAt ?? 0, e.at);
+    }
+    g.at = Math.max(g.at, e.at);
+    games.set(id, g);
+    if (key.startsWith('v:')) knownRef.set(key, id);
+  }
+  for (const [id, g] of games) {
+    const a = map.get(id) ?? word(g.de, { moduleId: g.moduleId });
+    const n = a.node;
+    addSignal(n, 'game');
+    const acc_ = 1 - g.wrong / g.seen;
+    a.votes.push(clamp(acc_ * Math.min(1, g.seen / 4) * 0.8));
+    a.attempts += g.seen;
+    n.errors += g.wrong;
+    seen(n, g.at);
+    wrongAt(n, g.wrongAt);
+    n.risk = Math.max(n.risk, clamp((1 - acc_) * 0.6));
+  }
+  for (const [key, id] of knownRef) {
+    const n = map.get(id)?.node;
+    if (n) ref(n, key);
   }
 
   // ——— Ders düğümleri: kanıt + Hata Defteri ———
@@ -223,15 +284,32 @@ export function buildBrain(input: BrainInput): Brain {
     }
   }
 
+  // Kelime düğümleri ders içeriğindeki kimliklere bağlanır (yalnız öğrencinin karşılaştığı kelimeler düğüm olur).
+  for (const [id, v] of vocab) {
+    const n = map.get(wordKey(v.de))?.node;
+    if (!n) continue;
+    ref(n, id);
+    n.tr ??= v.tr;
+    n.moduleId ??= v.moduleId;
+  }
+
   const nodes = new Map<string, KnowledgeNode>();
+  const byRef = new Map<string, string>();
   for (const [id, a] of map) {
     const n = a.node;
     n.strength = a.votes.length ? a.votes.reduce((s, v) => s + v, 0) / a.votes.length : 0;
     if (n.kind !== 'skill') n.confidence = clamp((n.signals.length / 3) * 0.5 + Math.min(a.attempts / 10, 1) * 0.5);
     nodes.set(id, n);
+    for (const r of n.refs ?? []) if (!byRef.has(r)) byRef.set(r, id);
   }
-  return { builtAt: now, nodes };
+  return { builtAt: now, nodes, byRef };
 }
+
+/** Ders içeriğindeki kelime kimliğinin (`v:<moduleId>:<slug>`) bilgi düğümü. */
+export const wordForRef = (b: Brain, id: string): KnowledgeNode | undefined => {
+  const nid = b.byRef.get(id);
+  return nid ? b.nodes.get(nid) : undefined;
+};
 
 export const nodesOf = (b: Brain, kind: NodeKind) => [...b.nodes.values()].filter((n) => n.kind === kind);
 

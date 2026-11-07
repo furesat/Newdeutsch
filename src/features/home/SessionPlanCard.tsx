@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Clock } from 'lucide-react';
 import { courseForLevel, COURSE } from '@/content/course';
+import { onLearning } from '@/lib/brain/events';
 import { loadBrain } from '@/lib/brain/load';
 import type { Brain } from '@/lib/brain/model';
 import { planMinutes, planSession, type PlanBlock } from '@/lib/brain/plan';
@@ -41,6 +42,24 @@ function writeDone(profileId: string, ids: string[]) {
 
 const blockId = (b: PlanBlock) => `${b.kind}:${b.to}`;
 
+/** Bu profilde öğrenme kaydı yazıldıkça artan sayaç (kısa aralıktaki olaylar tek yeniden kuruluma iner). */
+export function useLearningVersion(profileId: string, delayMs = 250): number {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const off = onLearning((e) => {
+      if (e.profileId !== profileId) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => setV((x) => x + 1), delayMs);
+    });
+    return () => {
+      off();
+      clearTimeout(timer);
+    };
+  }, [profileId, delayMs]);
+  return v;
+}
+
 export function SessionPlanCard({ className }: { className?: string }) {
   const { t } = useT();
   const progress = useStore((s) => s.progress);
@@ -56,6 +75,7 @@ export function SessionPlanCard({ className }: { className?: string }) {
   const [brain, setBrain] = useState<Brain | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [done, setDone] = useState<string[]>(() => readDone(profileId));
+  const learned = useLearningVersion(profileId);
 
   useEffect(() => setDone(readDone(profileId)), [profileId]);
   useEffect(() => {
@@ -74,8 +94,8 @@ export function SessionPlanCard({ className }: { className?: string }) {
     return () => {
       alive = false;
     };
-    // Yeniden kur: profil, ders ilerlemesi veya bekleyen hata sayısı değişince.
-  }, [course, profileId, progress.completedLessons, dueMistakes]);
+    // Yeniden kur: profil, ders ilerlemesi, bekleyen hata sayısı veya yeni bir öğrenme kaydı (src/lib/brain/events).
+  }, [course, profileId, progress.completedLessons, dueMistakes, learned]);
 
   const plan = useMemo(
     () =>

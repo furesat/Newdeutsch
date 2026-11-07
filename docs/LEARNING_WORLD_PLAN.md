@@ -14,9 +14,13 @@ Kayıtlar yerinde kalır (göç yok, yedek/bulut biçimi değişmez); beyin onla
 2. **Tamam** — ana sayfa (klasik + Cam) "Bugün kaç dakikan var?" kartı (`src/features/home/SessionPlanCard.tsx`): 5/12/20/30 dk,
    varsayılan Dein Weg günlük hedefine en yakın süre; plan blokları gerekçeli bağlantılar (`plan.*` TR/DE/EN); açılan blok bugün
    "Yapıldı" (yalnız bu sekme, sessionStorage). Artan süre önce kelime tekrarına (her 3 dk için 8 riskli kelime daha varsa), sonra konuşmaya.
-3. **Sırada** — yazma tarafı: oyunlar, Hata Defteri, akıllı pratik, sınav provası ve Sprechen sonuçlarını beyne olay olarak bildirir (tek giriş
-   noktası, mevcut kayıtlar yine güncellenir); kelime düğümleri ders içeriğindeki kelime kimliklerine bağlanır.
-4. Bağlam: `journey` iş bağlamları ve (kullanıcı eklerse) yaklaşan randevu → plana sahne seçimi (ör. doktor randevusu yarın →
+3. **Tamam** — yazma tarafı: öğrenme kaydı yazan her yol (`db.ts` içindeki SRS kartı, akıllı pratik, Artikel-Trainer, Hata Defteri,
+   öğrenme kanıtı = dersler + oyunlar + sınav provası, Sprechen denemesi / beceri modeli) kaydı yerinde güncelledikten sonra
+   `src/lib/brain/events.ts` `reportLearning` ile tek olay bildirir (bellek içi, cihazdan çıkmaz); ana sayfa planı kısa aralıklı
+   olayları tek yeniden kuruluma indirir. Kelime düğümleri ders içeriğindeki kimliklere bağlı (`refs`, `v:<moduleId>:<slug>`,
+   `wordForRef`); oyun cevapları (Wortschatz kimlikle, Galgenmännchen/Glücksrad kelimeyle) kelime düğümüne `game` sinyali olarak
+   girer, ders kayıtlarından hafif sayılır. Sınav provası hataları dersle eşleşmedikçe yalnız Hata Defteri'nde kalır.
+4. **Sırada** — bağlam: `journey` iş bağlamları ve (kullanıcı eklerse) yaklaşan randevu → plana sahne seçimi (ör. doktor randevusu yarın →
    doktor diyaloğu). Randevu verisi yalnız cihazda; hasta/işveren bilgisi asla (mevcut kural).
 
 ## 1. Yaşayan Viyana — ders = yer
