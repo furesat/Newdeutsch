@@ -1,6 +1,6 @@
 st: stable
 phase: done
-last: "Lebendiges Wien: floating 3D emblem per building (src/features/district/emblems.tsx — Melange cup, Vienna coat of arms, Schnitzel, Brezel, Trafik newspaper …; no brand logos, no Red Cross emblem: Ordination plate now Dr. med.); reduced motion stops the float; Lebendiges Wien phase 1 merged (#323)"
+last: "Lebendiges Wien phase 2: the district follows Vienna time (Europe/Vienna) and season — src/lib/brain/sky.ts skyFor (dawn/day/dusk/night from approximate monthly sunrise/sunset, meteorological seasons, Advent 1–24 Dec, New Year 31 Dec evening + 1 Jan); src/features/district/SkyScene.tsx sky gradient, sun/moon/clouds/stars, seasonal street trees, snowfall, Advent lights, fireworks; viertel.now/phase/season/event TR/DE/EN; emblems (#324) and buildings (#323) merged"
 chg:
 - f: src/lib/brain/district.ts, src/features/district/{District,buildings}.tsx, src/pages/Curriculum.tsx, src/index.css, src/i18n/{tr,de,en}.ts
   a: add
@@ -16,5 +16,5 @@ vfy:
   r: pass
 - c: "Chromium 320 tr / 390 de / 1280 en /curriculum map view"
   r: pass (15 links, no overflow, no page errors)
-next: ["LEARNING_WORLD_PLAN §1 phase 2: time of day / season from the device clock + Vienna calendar (no weather service without a separate decision)", "§1.3 lesson inside the building scene", "then §3 Sprachmelodie", "optional: Estate Wars English; native-speaker read of German board/card/log texts"]
+next: ["LEARNING_WORLD_PLAN §1.3: lesson blocks play inside the building scene", "§1.4 NPCs (Gespräch Live in the building, brain level + recent errors in the system prompt)", "then §3 Sprachmelodie", "optional: live weather needs a separate decision (key/cost)"]
 avoid: ["no brand names on buildings (no Billa etc.)", "keep the list view as the accessible default", "never store notes/names with appointments", "never send learning events off the device", "do not apply DB changes to the hotel Supabase project", "pkill -f vitest kills the shell"]

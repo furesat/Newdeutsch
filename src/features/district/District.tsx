@@ -9,6 +9,8 @@ import type { Brain } from '@/lib/brain/model';
 import { BUILDING_SIGN, districtLights, litWindows, WINDOWS_PER_BUILDING, type ModuleLight } from '@/lib/brain/district';
 import { BuildingArt, type Face } from './buildings';
 import { EmblemDefs } from './emblems';
+import { SkyBackground, StreetDecor, Weather, useViennaSky } from './SkyScene';
+import type { MessageKey } from '@/i18n';
 import { isModuleOpen } from '@/lib/moduleAccess';
 import { useStore } from '@/store/useStore';
 import { useT } from '@/i18n';
@@ -37,10 +39,10 @@ function Building({ light, cx, by, label, order, locked, front }: { light: Modul
   );
 }
 
-const STARS = Array.from({ length: 28 }, (_, i) => [((i * 97) % 340) + 10, ((i * 53) % 46) + 8, i % 3 === 0 ? 1.4 : 0.9] as const);
 
-export function District({ course }: { course: Course }) {
+export function District({ course, now }: { course: Course; now?: Date }) {
   const { t, lang } = useT();
+  const sky = useViennaSky(now);
   const progress = useStore((s) => s.progress);
   const moduleLock = useStore((s) => s.settings.moduleLock);
   const profileId = useStore((s) => s.settings.activeProfileId);
@@ -63,6 +65,13 @@ export function District({ course }: { course: Course }) {
 
   return (
     <div className="px-4">
+      <p className="mb-1 text-sm font-semibold" role="status">
+        {t('viertel.now', {
+          phase: t(`viertel.phase.${sky.phase}` as MessageKey),
+          season: t(`viertel.season.${sky.season}` as MessageKey),
+        })}
+        {sky.event && ` · ${t(`viertel.event.${sky.event}` as MessageKey)}`}
+      </p>
       <p className="mb-2 text-sm text-muted">{t('viertel.hint')}</p>
       <svg
         viewBox={`0 0 ${W} ${H}`}
@@ -71,13 +80,11 @@ export function District({ course }: { course: Course }) {
         aria-label={t('viertel.title')}
       >
         <EmblemDefs />
-        <rect width={W} height={H} fill="#141A33" />
-        {STARS.map(([x, y, r], i) => (
-          <circle key={i} cx={x} cy={y} r={r} fill="#C9D2F5" opacity={0.7} />
-        ))}
+        <SkyBackground sky={sky} W={W} H={H} />
         <rect x={W / 2 - 24} y={70} width={48} height={H - 70} fill="#3A4166" />
         <rect x={W / 2 - 18} y={70} width={36} height={H - 70} fill="#2B3150" />
         <line x1={W / 2} y1={76} x2={W / 2} y2={H} stroke="#8A93B8" strokeWidth={2} strokeDasharray="10 12" />
+        <StreetDecor sky={sky} W={W} TOP={TOP} ROW={ROW} rows={rows} />
         {course.modules.map((m, i) => {
           const light = lights[i];
           const col = i % 2;
@@ -99,6 +106,7 @@ export function District({ course }: { course: Course }) {
             </Link>
           );
         })}
+        <Weather sky={sky} W={W} H={H} />
       </svg>
     </div>
   );

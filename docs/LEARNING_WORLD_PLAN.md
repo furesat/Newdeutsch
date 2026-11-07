@@ -37,7 +37,10 @@ Prototip: Wortschatz oyunundaki "Wien bei Nacht" haritası (modül → Bezirk, k
    Supermarkt, Zinshaus, Bahnhof, Ordination, Trafik …; marka adı yok). 12 pencere `moduleLight` gücüyle yanar (tamamlanan dersler +
    beyindeki kelime/ders gücü; yalnız okumak en çok %60, biten modül en az %85 + kırmızı-beyaz-kırmızı bayrak); kilitli bina soluk.
    Her bina türü kendi mimarisiyle çizilir (`src/features/district/buildings.tsx`: cephe çizimi affine matrisle izometrik yüze yapıştırılır; beşik/kırma/mansard çatı, saat kulesi, bakır kubbe, baca dumanı, tente, vitrin, sütunlar, Kino ışıklı tabelası, kırmızı haç, Trafik tabelası, park çeşmesi); çatının üstünde o yerin Viyana simgesi süzülen 3D madalyon olarak (`emblems.tsx`: Melange fincanı, Viyana arması, Wiener Schnitzel, Brezel, Trafik gazetesi, stetoskop …; marka logosu ve Kızılhaç amblemi yok, azaltılmış harekette durur); her bina modül sayfasına bağlantı (etiket: tabela, başlık, ders sayısı, ışık yüzdesi; klavye odak halkası). Liste görünümü aynen kalır.
-2. Gün saati / mevsim (cihaz saati ve Viyana takvimi; canlı hava servisi gerekiyorsa ayrı karar — anahtar/ücret, to verify).
+2. **Tamam** — gün saati / mevsim (`src/lib/brain/sky.ts`, Viyana saati Europe/Vienna; aylık yaklaşık gün doğumu/batımı):
+   gece yıldız + ay, şafak/akşam alçak güneş, gündüz güneş + bulut ve açık zemin; mevsime göre sokak ağaçları (kış çıplak + kar
+   yağışı, ilkbahar çiçek, yaz yeşil, sonbahar turuncu); Advent (1–24 Aralık) ışık zincirleri, Silvester akşamı ve 1 Ocak havai
+   fişek; başlıkta "Viyana'da şimdi: …" (TR/DE/EN). `src/features/district/SkyScene.tsx`. Canlı hava servisi yok (anahtar/ücret: ayrı karar).
 3. Sahne içi ders: binaya girince ders blokları o sahnenin arka planında oynar.
 4. NPC'ler: mevcut Gespräch Live (Gemini Live) + Avusturya Azure sesleri; sistem talimatına beyinden seviye + son hatalar girer;
    otel lobisinde du/ihr kuralı. Maliyet/kota: mevcut `LAB_DAILY_LIVE_SESSIONS` sınırı geçerli.

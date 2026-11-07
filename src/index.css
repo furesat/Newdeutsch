@@ -1694,3 +1694,8 @@ html.cam.theme-tricolor [role='progressbar'] > div {
 @keyframes district-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes district-shadow { 0%, 100% { transform: scale(1); opacity: 0.28; } 50% { transform: scale(0.82); opacity: 0.18; } }
 @media (prefers-reduced-motion: reduce) { .district-float, .district-shadow { animation: none; } }
+.district-snow { animation: district-snow 5.5s linear infinite; transform-box: fill-box; }
+.district-firework { animation: district-firework 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes district-snow { 0% { transform: translate(0, -18px); opacity: 0; } 20% { opacity: 0.85; } 100% { transform: translate(6px, 26px); opacity: 0; } }
+@keyframes district-firework { 0% { transform: scale(0.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(1.15); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .district-snow, .district-firework { animation: none; } }
