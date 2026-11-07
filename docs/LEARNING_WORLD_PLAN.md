@@ -31,8 +31,12 @@ Kayıtlar yerinde kalır (göç yok, yedek/bulut biçimi değişmez); beyin onla
 
 Prototip: Wortschatz oyunundaki "Wien bei Nacht" haritası (modül → Bezirk, kelime → pencere).
 
-1. Statik 2.5D izometrik mahalle (SVG, bağımlılık yok): Bäckerei, Billa, Magistrat, Hausarzt, Bahnhof, Hotel-Lobby; her bina bir
-   modüle bağlı; ışıklar beyindeki güce göre yanar; dokununca o modülün dersleri. Mevcut müfredat sayfası kalır (erişilebilir liste).
+1. **Tamam** — Müfredat'ta "Liste / Mahalle" (`src/features/district/District.tsx`, tembel yüklenir; seçim cihazda
+   `deutschweg:curriculum-view`, varsayılan liste). Statik 2.5D SVG gece sokağı, bağımlılık yok: her A1/A2/B1 (ve İngilizce A1)
+   modülü bir bina (`src/lib/brain/district.ts` `buildingKind`, Almanca tabela: Sprachschule, Kaffeehaus, Magistrat, Bäckerei, Beisl,
+   Supermarkt, Zinshaus, Bahnhof, Ordination, Trafik …; marka adı yok). 12 pencere `moduleLight` gücüyle yanar (tamamlanan dersler +
+   beyindeki kelime/ders gücü; yalnız okumak en çok %60, biten modül en az %85 + kırmızı-beyaz-kırmızı bayrak); kilitli bina soluk.
+   Her bina modül sayfasına bağlantı (etiket: tabela, başlık, ders sayısı, ışık yüzdesi; klavye odak halkası). Liste görünümü aynen kalır.
 2. Gün saati / mevsim (cihaz saati ve Viyana takvimi; canlı hava servisi gerekiyorsa ayrı karar — anahtar/ücret, to verify).
 3. Sahne içi ders: binaya girince ders blokları o sahnenin arka planında oynar.
 4. NPC'ler: mevcut Gespräch Live (Gemini Live) + Avusturya Azure sesleri; sistem talimatına beyinden seviye + son hatalar girer;
