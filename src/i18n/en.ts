@@ -184,6 +184,8 @@ export const en: Record<MessageKey, string> = {
   "viertel.season.autumn": "autumn",
   "viertel.event.advent": "Advent markets",
   "viertel.event.newyear": "New Year's Eve",
+  "scene.at": "Vienna · {phase} · {season}",
+  "scene.aria": "Scene: {place}, Vienna, {phase}, {season}",
   "viertel.hint": "Each module is a building in the neighbourhood. Its windows light up as you know more of the topic; a flag marks a finished module. Tap a building to open the module.",
   "viertel.aria": "{place} — {m}: {a}/{b} lessons, lights {p}%",
   "viertel.ariaLocked": "{place} — {m}: locked, {a}/{b} lessons",

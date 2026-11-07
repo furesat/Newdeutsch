@@ -41,7 +41,10 @@ Prototip: Wortschatz oyunundaki "Wien bei Nacht" haritası (modül → Bezirk, k
    gece yıldız + ay, şafak/akşam alçak güneş, gündüz güneş + bulut ve açık zemin; mevsime göre sokak ağaçları (kış çıplak + kar
    yağışı, ilkbahar çiçek, yaz yeşil, sonbahar turuncu); Advent (1–24 Aralık) ışık zincirleri, Silvester akşamı ve 1 Ocak havai
    fişek; başlıkta "Viyana'da şimdi: …" (TR/DE/EN). `src/features/district/SkyScene.tsx`. Canlı hava servisi yok (anahtar/ücret: ayrı karar).
-3. Sahne içi ders: binaya girince ders blokları o sahnenin arka planında oynar.
+3. **Tamam (ilk adım)** — sahne içi ders: Mahalle görünümü seçiliyse modül sayfasının başında ve dersin ilk adımında o binanın
+   sahnesi (`src/features/district/LessonScene.tsx` + `SceneSlot.tsx`, tembel yüklenir): bina rozetiyle, şu anki Viyana gökyüzü,
+   mevsim ağaçları, "Ordination · Viyana · gece · kış" başlığı. Liste görünümünde değişiklik yok; ders içeriği aynen kalır.
+   Sonraki adım: blokların kendisini sahnenin içine (ör. diyalogda binanın içi, karakterler) yerleştirmek.
 4. NPC'ler: mevcut Gespräch Live (Gemini Live) + Avusturya Azure sesleri; sistem talimatına beyinden seviye + son hatalar girer;
    otel lobisinde du/ihr kuralı. Maliyet/kota: mevcut `LAB_DAILY_LIVE_SESSIONS` sınırı geçerli.
 5. (İsteğe bağlı) react-three-fiber ile 3D — yalnız 2.5D sürüm telefonlarda akıcıysa ve paket boyutu kabul edilirse.

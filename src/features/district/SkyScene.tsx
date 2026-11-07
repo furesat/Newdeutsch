@@ -90,7 +90,7 @@ export function SkyBackground({ sky, W, H }: { sky: Sky; W: number; H: number })
   );
 }
 
-function Tree({ x, y, season }: { x: number; y: number; season: Sky['season'] }) {
+export function Tree({ x, y, season }: { x: number; y: number; season: Sky['season'] }) {
   const trunk = <rect x={x - 1.4} y={y - 16} width={2.8} height={16} fill="#5A3E2B" />;
   if (season === 'winter')
     return (
