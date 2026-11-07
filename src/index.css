@@ -1683,3 +1683,9 @@ html.cam.theme-tricolor [role='progressbar'] > div {
   .ws-star, .ws-play::after, .ws-shake, .ws-fieber-banner, .ws-tile-in, .ws-gem-pulse, .ws-pulse-ring, .ws-window-lit, .ws-landmark-on, .ws-legend-reveal, .ws-chest-wiggle, .ws-rays, .ws-coin { animation: none; }
   .ws-lid { transition: none; }
 }
+
+/* Lebendiges Wien — curriculum neighbourhood view (src/features/district/District.tsx) */
+.district a { cursor: pointer; }
+.district a:focus { outline: none; }
+.district a:focus-visible { outline: 3px solid #ffd66b; outline-offset: 2px; }
+.district-lit { filter: drop-shadow(0 0 3px rgba(255, 214, 107, 0.75)); }

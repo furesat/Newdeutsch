@@ -1,4 +1,5 @@
 import { isModuleOpen } from '@/lib/moduleAccess';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, Check, ArrowRight } from 'lucide-react';
 import { COURSE, COURSE_A2, COURSE_B1, COURSE_EN_A1, contentLangOf, hasCourseInLang, moduleProgressPct } from '@/content/course';
@@ -14,6 +15,17 @@ import { SCENES, c1Image, moduleThumb } from '@/lib/scenes';
 import { useT } from '@/i18n';
 import { SceneImage } from '@/components/ui/SceneImage';
 
+const District = lazy(() => import('@/features/district/District'));
+const VIEW_KEY = 'deutschweg:curriculum-view';
+type View = 'list' | 'map';
+function readView(): View {
+  try {
+    return localStorage.getItem(VIEW_KEY) === 'map' ? 'map' : 'list';
+  } catch {
+    return 'list';
+  }
+}
+
 export default function Curriculum() {
   const level = useStore((s) => s.settings.level);
   const courseLang = useStore((s) => s.settings.courseLang);
@@ -21,6 +33,15 @@ export default function Curriculum() {
   const a1 = courseLang === 'en' ? COURSE_EN_A1 : COURSE;
   const { t } = useT();
   const camTop = useCamUI();
+  const [view, setViewState] = useState<View>(readView);
+  const setView = (v: View) => {
+    setViewState(v);
+    try {
+      localStorage.setItem(VIEW_KEY, v);
+    } catch {
+      /* private mode: this visit only */
+    }
+  };
 
   return (
     <div className="pb-4">
@@ -62,7 +83,33 @@ export default function Curriculum() {
         </p>
       )}
 
-      {level === 'C1' ? <C1List /> : <CourseList course={level === 'A2' ? COURSE_A2 : level === 'B1' ? COURSE_B1 : a1} />}
+      {level !== 'C1' && (
+        <div className="mb-3 flex justify-end px-4" role="group" aria-label={t('curriculum.view')}>
+          <div className="flex rounded-xl border border-border bg-surface p-0.5">
+            {(['list', 'map'] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setView(v)}
+                aria-pressed={view === v}
+                className={cn('min-h-9 rounded-lg px-3 text-sm font-semibold', view === v ? 'bg-primary-soft text-primary' : 'text-muted hover:text-text')}
+              >
+                {v === 'list' ? t('curriculum.viewList') : t('curriculum.viewMap')}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {level === 'C1' ? (
+        <C1List />
+      ) : view === 'map' ? (
+        <Suspense fallback={<div className="px-4"><Skeleton className="h-96 w-full" /></div>}>
+          <District course={level === 'A2' ? COURSE_A2 : level === 'B1' ? COURSE_B1 : a1} />
+        </Suspense>
+      ) : (
+        <CourseList course={level === 'A2' ? COURSE_A2 : level === 'B1' ? COURSE_B1 : a1} />
+      )}
     </div>
   );
 }
