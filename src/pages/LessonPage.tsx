@@ -63,7 +63,7 @@ function BlockView({ block, moduleId, source, blockKey, legacyKeys, onContinue }
     <div className="space-y-5">
       {block.type === 'vocab' && <VocabBlockView block={block} moduleId={moduleId} />}
       {block.type === 'grammar' && <GrammarBlockView block={block} source={source} lang={contentLangOf(moduleId)} />}
-      {block.type === 'dialogue' && <DialogueBlockView block={block} source={source} lang={contentLangOf(moduleId)} />}
+      {block.type === 'dialogue' && <DialogueBlockView block={block} source={source} lang={contentLangOf(moduleId)} moduleId={moduleId} />}
       {block.type === 'reading' && <ReadingBlockView block={block} source={source} lang={contentLangOf(moduleId)} />}
       {block.type === 'culture' && <CultureNoteView block={block} />}
       {block.type === 'flashcards' && <FlashcardBlockView block={block} />}

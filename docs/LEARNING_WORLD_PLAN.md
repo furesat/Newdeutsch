@@ -44,7 +44,12 @@ Prototip: Wortschatz oyunundaki "Wien bei Nacht" haritası (modül → Bezirk, k
 3. **Tamam (ilk adım)** — sahne içi ders: Mahalle görünümü seçiliyse modül sayfasının başında ve dersin ilk adımında o binanın
    sahnesi (`src/features/district/LessonScene.tsx` + `SceneSlot.tsx`, tembel yüklenir): bina rozetiyle, şu anki Viyana gökyüzü,
    mevsim ağaçları, "Ordination · Viyana · gece · kış" başlığı. Liste görünümünde değişiklik yok; ders içeriği aynen kalır.
-   Sonraki adım: blokların kendisini sahnenin içine (ör. diyalogda binanın içi, karakterler) yerleştirmek.
+   **Tamam (ikinci adım)** — diyalog binanın içinde: Mahalle görünümünde her diyalog bloğu, modülün binasının iç mekânında
+   oynar (`src/features/district/DialogueInterior.tsx` + `InteriorSlot.tsx`, tembel): bina türüne göre iç mekân (Kaffeehaus
+   tezgâhı ve Thonet sandalyeleri, Ordination Anmeldung'u, Amt Schalter'ları, Bahnhof peronu, Trafik rafı, sınıf tahtası, park …),
+   pencerede şu anki Viyana gökyüzü; konuşanlar sahnede (cinsiyet konuşan adından/satırlardan, rol aksesuarı: Kellner önlüğü,
+   Ärztin beyaz önlüğü, Schaffner şapkası), dokunulan/odaklanan satırın konuşanı konuşma balonuyla öne çıkar. Süs; metin, ses ve
+   telaffuz alıştırması aynen altta. Sonraki adım: diğer bloklar (okuma, konuşma) için de sahne.
 4. NPC'ler: mevcut Gespräch Live (Gemini Live) + Avusturya Azure sesleri; sistem talimatına beyinden seviye + son hatalar girer;
    otel lobisinde du/ihr kuralı. Maliyet/kota: mevcut `LAB_DAILY_LIVE_SESSIONS` sınırı geçerli.
 5. (İsteğe bağlı) react-three-fiber ile 3D — yalnız 2.5D sürüm telefonlarda akıcıysa ve paket boyutu kabul edilirse.

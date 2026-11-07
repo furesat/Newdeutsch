@@ -38,6 +38,7 @@ import { dialogueVoices, type SpeakerGender } from '@/lib/azureSpeech';
 import { getLang, translate, type MessageKey } from '@/i18n';
 import { WritingTask } from './WritingTask';
 import { SpeakOwn } from './SpeakOwn';
+import { InteriorSlot } from '@/features/district/InteriorSlot';
 import { ReadingQuestions } from './ReadingQuestions';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
@@ -261,8 +262,10 @@ export function GrammarBlockView({ block, source, lang }: { block: GrammarBlock;
   );
 }
 
-export function DialogueBlockView({ block, source, lang }: { block: DialogueBlock; source?: string; lang?: CourseLang }) {
+export function DialogueBlockView({ block, source, lang, moduleId }: { block: DialogueBlock; source?: string; lang?: CourseLang; moduleId?: string }) {
   const speakers = [...new Set(block.lines.map((l) => l.speaker))];
+  // Mahalle görünümünde seçilen/dinlenen satırın konuşanı iç mekân sahnesinde öne çıkar.
+  const [activeSpeaker, setActiveSpeaker] = useState<string | undefined>();
   const accent = useStore((s) => s.settings.ttsAccent);
   const vary = useStore((s) => s.settings.ttsVariety !== false);
   const voices = vary ? dialogueVoices(speakers, accent, (sp) => dialogueSpeakerGender(sp, block.lines)) : {};
@@ -281,11 +284,17 @@ export function DialogueBlockView({ block, source, lang }: { block: DialogueBloc
           )}
         </div>
       )}
+      <InteriorSlot moduleId={moduleId} block={block} active={activeSpeaker} />
       <ol className="space-y-2.5 pt-1">
         {block.lines.map((l, i) => {
           const right = speakers.indexOf(l.speaker) % 2 === 1;
           return (
-            <li key={i} className={cn('flex items-end gap-2', right && 'flex-row-reverse')}>
+            <li
+              key={i}
+              className={cn('flex items-end gap-2', right && 'flex-row-reverse')}
+              onClickCapture={() => setActiveSpeaker(l.speaker)}
+              onFocusCapture={() => setActiveSpeaker(l.speaker)}
+            >
               <span
                 className={cn('dialogue-avatar grid h-8 w-8 shrink-0 place-items-center rounded-full text-[12px] font-bold text-white', right ? 'dialogue-avatar-b' : 'dialogue-avatar-a')}
                 aria-hidden
