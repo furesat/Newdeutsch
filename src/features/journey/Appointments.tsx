@@ -14,6 +14,7 @@ export function Appointments({ journey, profileId }: { journey: JourneyProfile; 
   const [kind, setKind] = useState<AppointmentKind>('doctor');
   const [date, setDate] = useState('');
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const today = todayIso();
   // Geçmiş randevular gösterilmez ve bir sonraki kayıtta düşer.
   const list = (journey.appointments ?? []).filter((a) => a.date >= today);
@@ -21,9 +22,14 @@ export function Appointments({ journey, profileId }: { journey: JourneyProfile; 
 
   async function save(appointments: JourneyProfile['appointments']) {
     setBusy(true);
+    setFailed(false);
     try {
       const next = normalizeJourney({ ...journey, appointments }, profileId);
       if (next) await saveJourney(next, profileId);
+      return true;
+    } catch {
+      setFailed(true);
+      return false;
     } finally {
       setBusy(false);
     }
@@ -63,6 +69,11 @@ export function Appointments({ journey, profileId }: { journey: JourneyProfile; 
       ) : (
         <p className="text-sm text-muted">{t('appt.empty')}</p>
       )}
+      {failed && (
+        <p className="text-sm text-danger" role="alert">
+          {t('appt.error')}
+        </p>
+      )}
       {full ? (
         <p className="text-sm text-muted">{t('appt.max')}</p>
       ) : (
@@ -71,7 +82,7 @@ export function Appointments({ journey, profileId }: { journey: JourneyProfile; 
           onSubmit={(e) => {
             e.preventDefault();
             if (!date || date < today) return;
-            void save([...list, { kind, date }]).then(() => setDate(''));
+            void save([...list, { kind, date }]).then((ok) => ok && setDate(''));
           }}
         >
           <label className="flex min-w-0 flex-col gap-1 text-xs text-muted">

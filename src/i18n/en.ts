@@ -455,6 +455,7 @@ export const en: Record<MessageKey, string> = {
   "appt.date": "Date",
   "appt.add": "Add",
   "appt.remove": "{kind}, {date} — remove",
+  "appt.error": "Couldn't save. Please try again.",
   "appt.empty": "No appointments yet.",
   "appt.max": "You can add up to 5 appointments.",
   "appt.kind.doctor": "Doctor",

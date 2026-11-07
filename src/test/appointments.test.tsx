@@ -33,4 +33,13 @@ describe('Dein Weg: upcoming appointments', () => {
     await waitFor(() => expect(saveJourney).toHaveBeenCalledTimes(2));
     expect(saveJourney.mock.calls[1][0]).not.toHaveProperty('appointments');
   });
+
+  it('a failed save says so and keeps the chosen date', async () => {
+    saveJourney.mockRejectedValueOnce(new Error('quota'));
+    render(<Appointments journey={normalizeJourney({ workContexts: [] }, 'p1')!} profileId="p1" />);
+    fireEvent.change(screen.getByLabelText('Tarih'), { target: { value: iso(2) } });
+    fireEvent.click(screen.getByRole('button', { name: 'Ekle' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Kaydedilemedi');
+    expect(screen.getByLabelText('Tarih')).toHaveValue(iso(2));
+  });
 });

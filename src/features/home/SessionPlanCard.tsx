@@ -43,6 +43,23 @@ function writeDone(profileId: string, ids: string[]) {
 
 const blockId = (b: PlanBlock) => `${b.kind}:${b.to}`;
 
+/** Yerel takvim günü; uygulama öne gelince ve dakikada bir yeniden okunur (gece açık kalan sayfa için). */
+export function useLocalDay(): string {
+  const [day, setDay] = useState(() => new Date().toDateString());
+  useEffect(() => {
+    const check = () => setDay(new Date().toDateString());
+    const timer = setInterval(check, 60_000);
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
+    };
+  }, []);
+  return day;
+}
+
 /** Bu profilde öğrenme kaydı yazıldıkça artan sayaç (kısa aralıktaki olaylar tek yeniden kuruluma iner). */
 export function useLearningVersion(profileId: string, delayMs = 250): number {
   const [v, setV] = useState(0);
@@ -98,12 +115,14 @@ export function SessionPlanCard({ className }: { className?: string }) {
     // Yeniden kur: profil, ders ilerlemesi, bekleyen hata sayısı veya yeni bir öğrenme kaydı (src/lib/brain/events).
   }, [course, profileId, progress.completedLessons, dueMistakes, learned]);
 
+  // Randevuya kalan gün takvim gününe bağlı: gün değişince plan yeniden kurulur.
+  const day = useLocalDay();
   const plan = useMemo(() => {
     if (!brain || !course) return [];
     const isOpen = (id: string) => isModuleOpen(progress, { moduleLock }, id);
-    const scene = pickScene({ journey, course, completed: progress.completedLessons, isOpen });
+    const scene = pickScene({ journey, course, completed: progress.completedLessons, isOpen, now: new Date(day) });
     return planSession({ brain, minutes, dueMistakes, course, completed: progress.completedLessons, isOpen, scene });
-  }, [brain, course, minutes, dueMistakes, progress, moduleLock, journey]);
+  }, [brain, course, minutes, dueMistakes, progress, moduleLock, journey, day]);
   if (!course) return null;
 
   const label = (b: PlanBlock) => {

@@ -461,6 +461,7 @@ export const tr = {
   "appt.date": "Tarih",
   "appt.add": "Ekle",
   "appt.remove": "{kind}, {date} — sil",
+  "appt.error": "Kaydedilemedi. Tekrar dene.",
   "appt.empty": "Henüz randevu yok.",
   "appt.max": "En çok 5 randevu eklenebilir.",
   "appt.kind.doctor": "Doktor",

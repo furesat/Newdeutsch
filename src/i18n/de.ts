@@ -455,6 +455,7 @@ export const de: Record<MessageKey, string> = {
   "appt.date": "Datum",
   "appt.add": "Hinzufügen",
   "appt.remove": "{kind}, {date} — löschen",
+  "appt.error": "Konnte nicht gespeichert werden. Bitte versuch es noch einmal.",
   "appt.empty": "Noch keine Termine.",
   "appt.max": "Höchstens 5 Termine.",
   "appt.kind.doctor": "Arzt",

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { SrsCard } from '@/types/progress';
 import type { VocabBlock } from '@/types/content';
 import { COURSE } from '@/content/course';
-import { useLearningVersion } from '@/features/home/SessionPlanCard';
+import { useLearningVersion, useLocalDay } from '@/features/home/SessionPlanCard';
 import { vocabCardId } from '../cards';
 import { addEvidence, emptyEvidenceStore } from '../evidence';
 import { onLearning, reportLearning } from './events';
@@ -70,5 +70,22 @@ describe('one brain — write side', () => {
     // A content id the brain cannot resolve does not invent a word.
     const lost = buildBrain({ now: NOW, evidence: addEvidence(emptyEvidenceStore(), game('v:zz:unknown', true), NOW) });
     expect([...lost.nodes.keys()].filter((k) => k.startsWith('w:'))).toEqual([]);
+  });
+
+  it('the plan day follows the calendar while the page stays open (timer and resume)', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 7, 23, 59, 30));
+    const { result } = renderHook(() => useLocalDay());
+    expect(result.current).toBe(new Date(2026, 10, 7).toDateString());
+    act(() => {
+      vi.setSystemTime(new Date(2026, 10, 8, 0, 0, 40));
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(result.current).toBe(new Date(2026, 10, 8).toDateString());
+    act(() => {
+      vi.setSystemTime(new Date(2026, 10, 9, 8));
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    expect(result.current).toBe(new Date(2026, 10, 9).toDateString());
   });
 });
