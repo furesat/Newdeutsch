@@ -33,4 +33,16 @@ describe('db writes report learning to the brain', () => {
     ]);
     expect(heard[7].source).toBe('lab');
   });
+
+  it('a failed write reports nothing', async () => {
+    vi.spyOn(db, 'transaction').mockImplementation(((...args: unknown[]) => (args[args.length - 1] as () => Promise<unknown>)()) as never);
+    vi.spyOn(db.kv, 'get').mockResolvedValue(undefined);
+    vi.spyOn(db.kv, 'put').mockRejectedValue(new Error('quota'));
+    const heard: LearningEvent[] = [];
+    const off = onLearning((e) => heard.push(e));
+    await expect(updatePractice((s) => s, 'p9')).rejects.toThrow('quota');
+    await expect(saveLabModel(defaultLearnerModel(), 'p9')).rejects.toThrow('quota');
+    off();
+    expect(heard).toEqual([]);
+  });
 });
