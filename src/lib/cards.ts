@@ -7,6 +7,9 @@ function slug(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '');
 }
 
+/** Ders kelimesinin kararlı içerik kimliği (SRS kartı, Wortschatz oyunu ve beyin aynı kimliği kullanır). */
+export const vocabCardId = (moduleId: string, de: string) => `v:${moduleId}:${slug(de)}`;
+
 
 export function cardFromVocabItem(item: VocabItem, moduleId: string, now = Date.now()): SrsCard {
   const vocabularyItem = vocabItemToVocabularyItem(item, {
@@ -17,7 +20,7 @@ export function cardFromVocabItem(item: VocabItem, moduleId: string, now = Date.
   if (!isValidVocabularyItem(vocabularyItem)) throw new Error('Eksik Türkçe anlamı olan kelime tekrar kartına eklenemez.');
   return newCard(
     {
-      id: `v:${moduleId}:${slug(item.de)}`,
+      id: vocabCardId(moduleId, item.de),
       front: item.tr,
       back: item.de,
       pron: item.pron,

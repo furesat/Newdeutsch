@@ -9,6 +9,7 @@ import type { SrsCard, Progress, Settings, ProfileLearningSettings, Profile } fr
 import type { HumanVoice, LabAttempt, LabRecording } from '@/types/lab';
 import { normalizeLearnerModel, type LearnerModel } from './labModel';
 import { backfillJourney, normalizeJourney } from './journey';
+import { reportLearning } from './brain/events';
 import type { JourneyProfile } from '@/types/journey';
 import { defaultProgress, defaultSettings, defaultProfileLearningSettings, DEFAULT_PROFILE_ID } from '@/types/progress';
 
@@ -186,6 +187,8 @@ export async function upsertCards(cards: SrsCard[]): Promise<void> {
       }
     }
   });
+  const sep0 = cards[0].id.indexOf('::');
+  reportLearning('srs', cards[0].profileId ?? (sep0 === -1 ? activeProfileId : cards[0].id.slice(0, sep0)));
 }
 
 export async function getDueCards(now: number = Date.now(), limit = 40): Promise<SrsCard[]> {
@@ -238,12 +241,14 @@ export async function countAllCards(): Promise<number> {
 
 export async function updateCard(card: SrsCard): Promise<void> {
   await db.cards.put(card);
+  reportLearning('srs', card.profileId ?? activeProfileId);
 }
 
 // ── Speaking Lab denemeleri (aktif profil kapsamlı) ─────────────────
 
 export async function addAttempt(a: Omit<LabAttempt, 'profileId'>): Promise<void> {
   await db.attempts.put({ ...a, profileId: activeProfileId });
+  reportLearning('lab', activeProfileId);
 }
 
 export async function getAttemptsSince(since: number): Promise<LabAttempt[]> {
@@ -367,6 +372,9 @@ export async function updateMistakes(
     const next = fn(await loadMistakes(profileId));
     await db.kv.put({ key: mistakesKey(profileId), value: next });
     return next;
+  }).then((next) => {
+    reportLearning('mistake', profileId);
+    return next;
   });
 }
 
@@ -389,6 +397,7 @@ export async function updateEvidence(
     return next;
   }).then((next) => {
     if (typeof window !== 'undefined') window.dispatchEvent(new Event(EVIDENCE_EVENT));
+    reportLearning('evidence', profileId);
     return next;
   });
 }
@@ -435,6 +444,9 @@ export async function updateArticles(
     const next = fn(await loadArticles(profileId));
     await db.kv.put({ key: articlesKey(profileId), value: next });
     return next;
+  }).then((next) => {
+    reportLearning('article', profileId);
+    return next;
   });
 }
 
@@ -451,6 +463,9 @@ export async function updatePractice(
   return db.transaction('rw', db.kv, async () => {
     const next = fn(await loadPractice(profileId));
     await db.kv.put({ key: `practice:${profileId}`, value: next });
+    return next;
+  }).then((next) => {
+    reportLearning('practice', profileId);
     return next;
   });
 }
@@ -478,6 +493,7 @@ export async function loadLabModel(profileId: string = activeProfileId): Promise
 
 export async function saveLabModel(model: LearnerModel, profileId: string = activeProfileId): Promise<void> {
   await db.kv.put({ key: `lab:${profileId}`, value: model });
+  reportLearning('lab', profileId);
 }
 
 /** Preserve the latest skill state and bind an async write to the initiating profile. */
