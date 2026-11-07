@@ -1689,3 +1689,8 @@ html.cam.theme-tricolor [role='progressbar'] > div {
 .district a:focus { outline: none; }
 .district a:focus-visible { outline: 3px solid #ffd66b; outline-offset: 2px; }
 .district-lit { filter: drop-shadow(0 0 3px rgba(255, 214, 107, 0.75)); }
+.district-float { animation: district-float 3.2s ease-in-out infinite; transform-box: fill-box; }
+.district-shadow { animation: district-shadow 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes district-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes district-shadow { 0%, 100% { transform: scale(1); opacity: 0.28; } 50% { transform: scale(0.82); opacity: 0.18; } }
+@media (prefers-reduced-motion: reduce) { .district-float, .district-shadow { animation: none; } }
