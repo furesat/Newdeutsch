@@ -190,6 +190,8 @@ export const tr = {
   "viertel.season.autumn": "sonbahar",
   "viertel.event.advent": "Advent pazarları",
   "viertel.event.newyear": "Yılbaşı",
+  "scene.at": "Viyana · {phase} · {season}",
+  "scene.aria": "Sahne: {place}, Viyana, {phase}, {season}",
   "viertel.hint": "Her modül mahallede bir bina. Pencereler o konudaki bilgin arttıkça yanar; bayrak modülün bittiğini gösterir. Binaya dokun, modül açılsın.",
   "viertel.aria": "{place} — {m}: {a}/{b} ders, ışıklar %{p}",
   "viertel.ariaLocked": "{place} — {m}: kilitli, {a}/{b} ders",

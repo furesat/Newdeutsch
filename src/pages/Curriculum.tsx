@@ -15,16 +15,10 @@ import { SCENES, c1Image, moduleThumb } from '@/lib/scenes';
 import { useT } from '@/i18n';
 import { SceneImage } from '@/components/ui/SceneImage';
 
+import { readCurriculumView, writeCurriculumView, type CurriculumView } from '@/lib/curriculumView';
+
 const District = lazy(() => import('@/features/district/District'));
-const VIEW_KEY = 'deutschweg:curriculum-view';
-type View = 'list' | 'map';
-function readView(): View {
-  try {
-    return localStorage.getItem(VIEW_KEY) === 'map' ? 'map' : 'list';
-  } catch {
-    return 'list';
-  }
-}
+type View = CurriculumView;
 
 export default function Curriculum() {
   const level = useStore((s) => s.settings.level);
@@ -33,14 +27,10 @@ export default function Curriculum() {
   const a1 = courseLang === 'en' ? COURSE_EN_A1 : COURSE;
   const { t } = useT();
   const camTop = useCamUI();
-  const [view, setViewState] = useState<View>(readView);
+  const [view, setViewState] = useState<View>(readCurriculumView);
   const setView = (v: View) => {
     setViewState(v);
-    try {
-      localStorage.setItem(VIEW_KEY, v);
-    } catch {
-      /* private mode: this visit only */
-    }
+    writeCurriculumView(v);
   };
 
   return (

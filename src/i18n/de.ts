@@ -184,6 +184,8 @@ export const de: Record<MessageKey, string> = {
   "viertel.season.autumn": "Herbst",
   "viertel.event.advent": "Adventmärkte",
   "viertel.event.newyear": "Silvester",
+  "scene.at": "Wien · {phase} · {season}",
+  "scene.aria": "Szene: {place}, Wien, {phase}, {season}",
   "viertel.hint": "Jedes Modul ist ein Haus im Viertel. Die Fenster leuchten, je mehr du dazu kannst; die Fahne zeigt ein fertiges Modul. Tipp auf ein Haus, um das Modul zu öffnen.",
   "viertel.aria": "{place} — {m}: {a}/{b} Lektionen, Licht {p} %",
   "viertel.ariaLocked": "{place} — {m}: gesperrt, {a}/{b} Lektionen",

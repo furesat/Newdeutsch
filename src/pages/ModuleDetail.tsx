@@ -23,6 +23,7 @@ import { cn } from '@/lib/utils';
 import { Landmark } from '@/components/ui/Landmarks';
 import { MistakeSourceProvider } from '@/features/mistakes/mistakeSource';
 import { SmartPractice, SmartPracticeCard } from '@/features/practice/SmartPractice';
+import { SceneSlot } from '@/features/district/SceneSlot';
 
 export default function ModuleDetail() {
   const { id = '' } = useParams();
@@ -149,6 +150,7 @@ function ModuleDetailInner({ id }: { id: string }) {
       <button onClick={() => goBack('/curriculum')} className="-my-2 mb-1 flex items-center gap-1 py-2 text-sm font-semibold text-muted">
         <ChevronLeft size={18} /> {t('nav.curriculum')}
       </button>
+      <SceneSlot module={module} />
 
       <div className="mb-4">
         <p className="text-sm font-semibold text-primary">{t('mod.n', { n: module.order })}</p>
@@ -327,6 +329,7 @@ function CamModule({
       <button type="button" onClick={onBack} className="-my-2 flex items-center gap-1 py-2 text-[15px] font-semibold text-muted">
         <ChevronLeft size={20} aria-hidden /> {t('nav.curriculum')}
       </button>
+      <SceneSlot module={module} />
 
       <section className="module-hero relative overflow-hidden rounded-[30px] text-white">
         {thumb && (
