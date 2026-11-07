@@ -53,7 +53,13 @@ export function moduleLight(
   const lessonsTotal = m.lessons.length;
   const completion = lessonsTotal ? lessonsDone / lessonsTotal : 0;
   const complete = lessonsDone === lessonsTotal && (input.quizScores[m.test.id] ?? 0) >= m.test.passScore;
-  const nodes = input.brain ? [...nodesOf(input.brain, 'word'), ...nodesOf(input.brain, 'lesson')].filter((n) => n.moduleId === m.id) : [];
+  // Aynı kelime birden çok modülde olabilir: düğümün tek moduleId'si yerine içerik kimlikleri (refs, v:<moduleId>:…) de sayılır.
+  const prefix = `v:${m.id}:`;
+  const nodes = input.brain
+    ? [...nodesOf(input.brain, 'word'), ...nodesOf(input.brain, 'lesson')].filter(
+        (n) => n.moduleId === m.id || (n.refs ?? []).some((r) => r.startsWith(prefix)),
+      )
+    : [];
   const known = nodes.length ? nodes.reduce((s, n) => s + n.strength, 0) / nodes.length : 0;
   // Bilgi yoksa yalnız ilerleme (en çok %60): ışık "okudum" değil "biliyorum" demek.
   let strength = nodes.length ? 0.5 * completion + 0.5 * known : 0.6 * completion;

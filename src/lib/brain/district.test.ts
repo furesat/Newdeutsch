@@ -42,4 +42,13 @@ describe('Lebendiges Wien — modules as buildings', () => {
     const lights = districtLights(COURSE_A2, { completed: {}, quizScores: {} });
     expect(lights.map((l) => l.moduleId)).toEqual(COURSE_A2.modules.map((m) => m.id));
   });
+
+  it('a word taught in two modules lights both buildings', () => {
+    const [a, b] = [COURSE.modules[1], COURSE.modules[2]];
+    const card = (m: typeof a) => ({ id: `v:${m.id}:hallo`, front: 'merhaba', back: 'Hallo', moduleId: m.id, ease: 2.5, intervalDays: 21, dueAt: NOW + 20 * 86_400_000, reps: 6, lapses: 0, createdAt: 0 });
+    const brain = buildBrain({ now: NOW, cards: [card(a), card(b)] });
+    const base = { brain, completed: {}, quizScores: {} };
+    expect(moduleLight(a, base).strength).toBeGreaterThan(0);
+    expect(moduleLight(b, base).strength).toBeCloseTo(moduleLight(a, base).strength);
+  });
 });
