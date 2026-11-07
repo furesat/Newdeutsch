@@ -600,7 +600,7 @@ export function BuildingArt({ kind, cx, by, strength, front, complete, delay = 0
     return (
       <g>
         <Park cx={cx} by={by} L={L} Bt={Bt} R={R} T={T} strength={strength} complete={complete} />
-        <Emblem kind="park" x={cx} y={by - B - 64} delay={delay} />
+        <Emblem kind="park" x={cx} y={by - B - 104} delay={delay} />
       </g>
     );
   const d = DESIGNS[kind];
