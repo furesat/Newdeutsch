@@ -24,4 +24,10 @@ describe('curriculum neighbourhood view', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Liste' }));
     expect(screen.queryByRole('group', { name: /Wien-Viertel/ })).toBeNull();
   });
+
+  it('the street shows Vienna right now (phase · season)', async () => {
+    const { District } = await import('@/features/district/District');
+    render(<MemoryRouter><District course={COURSE} now={new Date(Date.UTC(2026, 11, 10, 20))} /></MemoryRouter>);
+    expect(await screen.findByText(/Viyana'da şimdi: gece · kış/)).toHaveTextContent('Advent pazarları');
+  });
 });
