@@ -681,6 +681,13 @@ export interface ProfileSnapshot {
   evidence?: EvidenceStore;
 }
 
+/** Randevular yalnız cihazda (+ yerel yedek) kalır: hesap bulut kaydına girmez. */
+function withoutAppointments(j: JourneyProfile | null): JourneyProfile | undefined {
+  if (!j) return undefined;
+  const { appointments: _deviceOnly, ...rest } = j;
+  return rest;
+}
+
 function cardOfProfile(card: SrsCard, profileId: string): boolean {
   return card.profileId ? card.profileId === profileId : card.id.startsWith(`${profileId}::`);
 }
@@ -703,7 +710,7 @@ export async function exportProfileSnapshot(profile: Profile): Promise<ProfileSn
     progress,
     learning,
     cards,
-    journey: journey ? normalizeJourney(journey.value, id) ?? undefined : undefined,
+    journey: journey ? withoutAppointments(normalizeJourney(journey.value, id)) : undefined,
     lab: lab ? normalizeLearnerModel(lab.value) : undefined,
     replay: replay ? normalizeReplayStore(replay.value) : undefined,
     mistakes: mistakes ? normalizeMistakeStore(mistakes.value) : undefined,
@@ -721,7 +728,12 @@ export async function importProfileSnapshot(snap: ProfileSnapshot): Promise<void
     db.kv.put({ key: profileSettingsKey(id), value: { ...defaultProfileLearningSettings, ...snap.learning } }),
   ];
   const journey = snap.journey ? normalizeJourney(snap.journey, id) : null;
-  if (journey) tasks.push(db.kv.put({ key: `journey:${id}`, value: journey }));
+  if (journey) {
+    // Buluttan gelen kayıtta randevu yoktur; bu cihazdakiler korunur.
+    const local = normalizeJourney((await db.kv.get(`journey:${id}`))?.value, id);
+    const appointments = local?.appointments;
+    tasks.push(db.kv.put({ key: `journey:${id}`, value: { ...withoutAppointments(journey), ...(appointments ? { appointments } : {}) } }));
+  }
   if (snap.lab) tasks.push(db.kv.put({ key: `lab:${id}`, value: normalizeLearnerModel(snap.lab) }));
   if (snap.replay) tasks.push(db.kv.put({ key: `replay:${id}`, value: normalizeReplayStore(snap.replay) }));
   if (snap.mistakes) tasks.push(db.kv.put({ key: `mistakes:${id}`, value: normalizeMistakeStore(snap.mistakes) }));

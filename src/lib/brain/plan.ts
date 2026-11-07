@@ -1,10 +1,11 @@
 // "Bugün N dakikam var" — tek beyinden bir oturum planı. Deterministik: aynı model + süre → aynı plan.
-// Sıra: bekleyen hatalar → unutulmak üzere olan kelimeler → en zayıf ders konusu → en zayıf konuşma becerisi
+// Sıra: bekleyen hatalar → (varsa) yaklaşan randevu / iş bağlamı sahnesi → unutulmak üzere olan kelimeler → en zayıf ders konusu → en zayıf konuşma becerisi
 // → (süre kalırsa) sıradaki yeni ders; artan süre önce kelimelere (yeterince varsa), sonra konuşmaya. Her blok mevcut bir sayfaya gider ve gösterilebilir bir gerekçe taşır.
 import type { Course } from '@/types/content';
 import { atRiskWords, weakLessons, weakestSkill, type Brain } from './model';
+import type { Scene } from './scenes';
 
-export type BlockKind = 'mistakes' | 'words' | 'articles' | 'lesson' | 'speak' | 'new';
+export type BlockKind = 'mistakes' | 'scene' | 'words' | 'articles' | 'lesson' | 'speak' | 'new';
 
 export interface PlanBlock {
   kind: BlockKind;
@@ -24,9 +25,11 @@ export interface PlanInput {
   course?: Course;
   completed?: Record<string, boolean>;
   isOpen?: (moduleId: string) => boolean;
+  /** src/lib/brain/scenes.ts pickScene: randevu / iş bağlamına uyan ders. */
+  scene?: Scene;
 }
 
-export const MINUTES = { mistakes: 2, words: 3, articles: 2, lesson: 4, speak: 3, newLesson: 6 } as const;
+export const MINUTES = { mistakes: 2, scene: 4, words: 3, articles: 2, lesson: 4, speak: 3, newLesson: 6 } as const;
 export const MIN_SESSION = 3;
 export const WORDS_PER_BLOCK = 8;
 export const MAX_SESSION = 60;
@@ -45,6 +48,9 @@ export function planSession(input: PlanInput): PlanBlock[] {
   if (input.dueMistakes > 0)
     take({ kind: 'mistakes', minutes: MINUTES.mistakes, to: '/mistakes', reason: 'plan.mistakes', vars: { n: input.dueMistakes }, nodes: [] });
 
+  if (input.scene && left >= MINUTES.scene + MINUTES.speak)
+    take({ kind: 'scene', minutes: MINUTES.scene, to: `/lesson/${input.scene.lessonId}`, reason: input.scene.reason, vars: { ...input.scene.vars }, nodes: [`l:${input.scene.lessonId}`] });
+
   // /review yalnız tekrarı gelmiş SRS kartlarını gösterir; Artikel kutuları /artikel'de.
   const words = atRiskWords(input.brain, WORDS_PER_BLOCK, 0.55, 'srs');
   if (words.length) take({ kind: 'words', minutes: MINUTES.words, to: '/review', reason: 'plan.words', vars: { n: words.length }, nodes: words.map((w) => w.id) });
@@ -54,7 +60,9 @@ export function planSession(input: PlanInput): PlanBlock[] {
 
   // Konuşma bloğunun süresi saklı kalır: zayıf konu blokları onu yiyemez.
   const open = (moduleId?: string) => !moduleId || (input.isOpen?.(moduleId) ?? true);
-  const weak = weakLessons(input.brain, Infinity).filter((l) => l.lessonId && open(l.moduleId)).slice(0, 3);
+  const weak = weakLessons(input.brain, Infinity)
+    .filter((l) => l.lessonId && open(l.moduleId) && !out.some((b) => b.nodes.includes(l.id)))
+    .slice(0, 3);
   for (const l of weak) {
     if (left < MINUTES.lesson + MINUTES.speak) break;
     take({ kind: 'lesson', minutes: MINUTES.lesson, to: `/lesson/${l.lessonId}`, reason: 'plan.lesson', vars: { lesson: l.label }, nodes: [l.id] });

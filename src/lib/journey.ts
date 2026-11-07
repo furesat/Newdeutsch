@@ -1,4 +1,6 @@
 import type {
+  Appointment,
+  AppointmentKind,
   DestinationCountry,
   ExamProvider,
   JourneyLevel,
@@ -17,6 +19,8 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   'exploring', 'pre-exam', 'post-exam-pre-arrival', 'newly-arrived', 'job-search', 'employed', 'recognition-in-progress', 'long-term-integration',
 ];
 export const JOURNEY_LEVELS: readonly JourneyLevel[] = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
+export const APPOINTMENT_KINDS: readonly AppointmentKind[] = ['doctor', 'office', 'interview', 'flat', 'bank', 'travel'];
+export const MAX_APPOINTMENTS = 5;
 export const EXAM_PROVIDERS: readonly ExamProvider[] = ['goethe', 'oesd', 'oeif', 'telc', 'dtz', 'swiss-recognized', 'none'];
 
 const WORK_GOALS: readonly MigrationGoal[] = ['skilled-work', 'recognition', 'vocational-training'];
@@ -66,6 +70,15 @@ export function normalizeJourney(raw: unknown, profileId: string): JourneyProfil
   const workContexts = Array.isArray(r.workContexts)
     ? [...new Set(r.workContexts.map((c) => optText(c, 40)).filter((c): c is string => !!c))].slice(0, 20)
     : [];
+  const appointments = Array.isArray(r.appointments)
+    ? r.appointments
+        .map((a) => (a && typeof a === 'object' ? (a as Record<string, unknown>) : {}))
+        .map((a) => ({ kind: optPick(APPOINTMENT_KINDS, a.kind), date: optDate(a.date) }))
+        .filter((a): a is Appointment => !!a.kind && !!a.date)
+        .filter((a, i, all) => all.findIndex((b) => b.kind === a.kind && b.date === a.date) === i)
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(0, MAX_APPOINTMENTS)
+    : [];
   const created = typeof r.createdAt === 'number' ? r.createdAt : Date.now();
   return {
     profileId,
@@ -84,6 +97,7 @@ export function normalizeJourney(raw: unknown, profileId: string): JourneyProfil
     professionTrack: optText(r.professionTrack, 40),
     specialization: optText(r.specialization, 40),
     workContexts,
+    ...(appointments.length ? { appointments } : {}),
     journeyStage: pick(JOURNEY_STAGES, r.journeyStage, 'exploring'),
     dailyGoalMinutes: clampMinutes(r.dailyGoalMinutes),
     ...(r.needsSetup === true ? { needsSetup: true } : {}),

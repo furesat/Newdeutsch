@@ -32,6 +32,15 @@ export type ExamProvider = 'goethe' | 'oesd' | 'oeif' | 'telc' | 'dtz' | 'swiss-
 export type JourneyRail = 'core' | 'exam' | 'life' | 'work';
 export type RailWeights = Record<JourneyRail, number>;
 
+/** Yaklaşan randevu türü — yalnız tür + tarih; kişi/hasta/işveren bilgisi asla tutulmaz. */
+export type AppointmentKind = 'doctor' | 'office' | 'interview' | 'flat' | 'bank' | 'travel';
+
+export interface Appointment {
+  kind: AppointmentKind;
+  /** YYYY-MM-DD */
+  date: string;
+}
+
 export interface JourneyProfile {
   profileId: string;
   destinationCountry: DestinationCountry;
@@ -53,6 +62,8 @@ export interface JourneyProfile {
   professionTrack?: string;
   specialization?: string;
   workContexts: string[];
+  /** Kullanıcının eklediği yaklaşan randevular (en çok 5; yalnız cihazda + yerel yedek). */
+  appointments?: Appointment[];
   journeyStage: JourneyStage;
   dailyGoalMinutes: number;
   /** Eski profillerden otomatik türetildi; onboarding v2 kullanıcıya sormalı. */

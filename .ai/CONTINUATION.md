@@ -1,15 +1,18 @@
 st: stable
 phase: done
-last: "Tek beyin phase 3 (docs/LEARNING_WORLD_PLAN.md §2.3): write side — every learning write in db.ts reports one in-memory event (src/lib/brain/events.ts reportLearning/onLearning); home SessionPlanCard rebuilds on events (useLearningVersion, debounced); word nodes link to content vocab ids v:<moduleId>:<slug> (refs, Brain.byRef, wordForRef; cards.ts vocabCardId shared); game evidence (game:<kind>:<id|word>) feeds word nodes as signal 'game', weighted 0.8"
+last: "Tek beyin phase 4 (docs/LEARNING_WORLD_PLAN.md §2.4): /path 'Yaklaşan randevular' (kind + date only, max 5, in journey kv, not cloud); src/lib/brain/scenes.ts pickScene → appointment within 7 days picks the matching lesson of the active course (rehearsal), else work context phone/email/meeting → unfinished lesson; planSession scene block after mistakes (4 min, speak reserved, no duplicate lesson); plan.scene*/plan.appt.*/plan.when.*/appt.* TR/DE/EN"
 chg:
-- f: src/lib/brain/{events,model}.ts, src/lib/brain/events.test.ts, src/lib/db.ts, src/lib/cards.ts, src/features/home/SessionPlanCard.tsx
+- f: src/types/journey.ts, src/lib/journey.ts, src/lib/brain/{scenes,plan}.ts, src/features/journey/Appointments.tsx, src/pages/Path.tsx, src/features/home/SessionPlanCard.tsx, src/i18n/{tr,de,en}.ts
   a: add
-  n: "no record format change, no migration; listeners can't break writers; unresolvable game ids create no word; exam-practice mistakes stay in Hata Defteri unless their ref is a lesson"
+  n: "normalizeJourney keeps only valid kind/date, dedupes, sorts, caps 5; past appointments hidden and dropped on next save; scene lesson ids hand-picked, guard: exactly one per course per kind/context"
+- f: src/lib/brain/scenes.test.ts, src/test/{appointments,session-plan-card}.test.tsx
+  a: add
+  n: "scene selection, plan order, UI add/remove, plan label"
 - f: docs/LEARNING_WORLD_PLAN.md, AGENTS.md, .ai/MAP.md
   a: docs
-  n: "phase 3 done, phase 4 next"
+  n: "§2 (tek beyin) complete; next §1 Lebendiges Wien"
 vfy:
 - c: "npm run lint; npm test; npm run validate:vocabulary; npm run build"
   r: pass
-next: ["LEARNING_WORLD_PLAN §2 phase 4: journey work contexts + optional on-device appointment → plan picks a scene", "then §1 Lebendiges Wien (2.5D SVG district)", "then §3 Sprachmelodie", "optional: Estate Wars English; native-speaker read of German board/card/log texts"]
-avoid: ["never send learning events off the device", "do not change kv record formats for the brain (read-only merge)", "do not apply DB changes to the hotel Supabase project", "pkill -f vitest kills the shell"]
+next: ["LEARNING_WORLD_PLAN §1 phase 1: static 2.5D SVG district (Bäckerei, Billa, Magistrat, Hausarzt, Bahnhof, Hotel-Lobby), buildings ↔ modules, lights from brain strength, curriculum list stays", "then §3 Sprachmelodie", "optional: Estate Wars English; native-speaker read of German board/card/log texts"]
+avoid: ["never store notes/names/patient/employer data with appointments", "never send learning events off the device", "do not change kv record formats for the brain beyond optional fields", "do not apply DB changes to the hotel Supabase project", "pkill -f vitest kills the shell"]

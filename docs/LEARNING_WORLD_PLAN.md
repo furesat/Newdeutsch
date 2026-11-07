@@ -20,8 +20,12 @@ Kayıtlar yerinde kalır (göç yok, yedek/bulut biçimi değişmez); beyin onla
    olayları tek yeniden kuruluma indirir. Kelime düğümleri ders içeriğindeki kimliklere bağlı (`refs`, `v:<moduleId>:<slug>`,
    `wordForRef`); oyun cevapları (Wortschatz kimlikle, Galgenmännchen/Glücksrad kelimeyle) kelime düğümüne `game` sinyali olarak
    girer, ders kayıtlarından hafif sayılır. Sınav provası hataları dersle eşleşmedikçe yalnız Hata Defteri'nde kalır.
-4. **Sırada** — bağlam: `journey` iş bağlamları ve (kullanıcı eklerse) yaklaşan randevu → plana sahne seçimi (ör. doktor randevusu yarın →
-   doktor diyaloğu). Randevu verisi yalnız cihazda; hasta/işveren bilgisi asla (mevcut kural).
+4. **Tamam** — bağlam: Dein Weg'de "Yaklaşan randevular" (`src/features/journey/Appointments.tsx`; doktor, resmî daire, iş görüşmesi,
+   ev görme, banka, yolculuk; yalnız tür + tarih, en çok 5, `journey:<profileId>` içinde `appointments` — cihaz + yerel yedek; hesap bulut kaydından çıkarılır, buluttan gelen kayıt cihazdakileri korur;
+   not/kişi/hasta/işveren bilgisi tutulmaz). `src/lib/brain/scenes.ts` `pickScene`: 7 gün içindeki en yakın randevu → etkin kursta
+   eşleşen ders (bitmiş olsa da prova); randevu yoksa iş bağlamı (telefon / e-posta / toplantı) → henüz bitmemiş ders. Plan bu
+   "sahne" bloğunu hatalardan hemen sonra koyar (4 dk, konuşma süresi saklı kalır, aynı ders iki kez gelmez). Ders eşleşmeleri elle
+   seçildi; her kursta her tür için tam bir ders (guard testi).
 
 ## 1. Yaşayan Viyana — ders = yer
 

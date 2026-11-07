@@ -8,6 +8,7 @@ import { onLearning } from '@/lib/brain/events';
 import { loadBrain } from '@/lib/brain/load';
 import type { Brain } from '@/lib/brain/model';
 import { planMinutes, planSession, type PlanBlock } from '@/lib/brain/plan';
+import { pickScene } from '@/lib/brain/scenes';
 import { isModuleOpen } from '@/lib/moduleAccess';
 import { useDueMistakeCount } from '@/features/mistakes/useMistakes';
 import { useJourney } from '@/features/journey/useJourney';
@@ -41,6 +42,23 @@ function writeDone(profileId: string, ids: string[]) {
 }
 
 const blockId = (b: PlanBlock) => `${b.kind}:${b.to}`;
+
+/** Yerel takvim günü; uygulama öne gelince ve dakikada bir yeniden okunur (gece açık kalan sayfa için). */
+export function useLocalDay(): string {
+  const [day, setDay] = useState(() => new Date().toDateString());
+  useEffect(() => {
+    const check = () => setDay(new Date().toDateString());
+    const timer = setInterval(check, 60_000);
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
+    };
+  }, []);
+  return day;
+}
 
 /** Bu profilde öğrenme kaydı yazıldıkça artan sayaç (kısa aralıktaki olaylar tek yeniden kuruluma iner). */
 export function useLearningVersion(profileId: string, delayMs = 250): number {
@@ -97,18 +115,25 @@ export function SessionPlanCard({ className }: { className?: string }) {
     // Yeniden kur: profil, ders ilerlemesi, bekleyen hata sayısı veya yeni bir öğrenme kaydı (src/lib/brain/events).
   }, [course, profileId, progress.completedLessons, dueMistakes, learned]);
 
-  const plan = useMemo(
-    () =>
-      brain && course
-        ? planSession({ brain, minutes, dueMistakes, course, completed: progress.completedLessons, isOpen: (id) => isModuleOpen(progress, { moduleLock }, id) })
-        : [],
-    [brain, course, minutes, dueMistakes, progress, moduleLock],
-  );
+  // Randevuya kalan gün takvim gününe bağlı: gün değişince plan yeniden kurulur.
+  const day = useLocalDay();
+  const plan = useMemo(() => {
+    if (!brain || !course) return [];
+    const isOpen = (id: string) => isModuleOpen(progress, { moduleLock }, id);
+    const scene = pickScene({ journey, course, completed: progress.completedLessons, isOpen, now: new Date(day) });
+    return planSession({ brain, minutes, dueMistakes, course, completed: progress.completedLessons, isOpen, scene });
+  }, [brain, course, minutes, dueMistakes, progress, moduleLock, journey, day]);
   if (!course) return null;
 
   const label = (b: PlanBlock) => {
     const vars = { ...b.vars };
     if (b.kind === 'speak' && typeof vars.skill === 'string') vars.skill = t(`skill.${vars.skill}` as MessageKey);
+    if (b.kind === 'scene') {
+      if (typeof vars.kind === 'string') vars.kind = t(`plan.appt.${vars.kind}` as MessageKey);
+      if (typeof vars.days === 'number')
+        vars.when = vars.days === 0 ? t('plan.when.today') : vars.days === 1 ? t('plan.when.tomorrow') : t('plan.when.days', { n: vars.days });
+      if (typeof vars.context === 'string') vars.context = t(`jr.ctx.${vars.context}` as MessageKey);
+    }
     return t(b.reason as MessageKey, vars);
   };
   const mark = (b: PlanBlock) => {
