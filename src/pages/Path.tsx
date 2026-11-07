@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { JourneySetup } from '@/features/journey/JourneySetup';
 import { DeinWeg } from '@/features/journey/DeinWeg';
+import { Appointments } from '@/features/journey/Appointments';
 import { useJourney } from '@/features/journey/useJourney';
 
 // /path — "Dein Weg": yolculuk özeti; kurulmamışsa ya da ?edit=1 ise kurulum adımları. noindex.
@@ -65,6 +66,7 @@ export default function Path() {
       ) : (
         <>
           <DeinWeg journey={journey} />
+          <Appointments journey={journey} profileId={profileId} />
           <Card className="space-y-2">
             <h2 className="flex items-center gap-2 font-bold">
               <Compass size={18} aria-hidden /> {t('pl.cardTitle')}

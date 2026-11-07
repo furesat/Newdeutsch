@@ -14,12 +14,14 @@ vi.mock('@/lib/brain/load', () => ({
   ),
 }));
 vi.mock('@/features/mistakes/useMistakes', () => ({ useDueMistakeCount: () => 2 }));
-vi.mock('@/features/journey/useJourney', () => ({ useJourney: () => ({ dailyGoalMinutes: 15 }) }));
+const journeyMock: { current: Record<string, unknown> } = { current: { dailyGoalMinutes: 15 } };
+vi.mock('@/features/journey/useJourney', () => ({ useJourney: () => journeyMock.current }));
 
 import { SessionPlanCard, defaultMinutes } from '@/features/home/SessionPlanCard';
 
 afterEach(() => {
   cleanup();
+  journeyMock.current = { dailyGoalMinutes: 15 };
   sessionStorage.clear();
 });
 
@@ -64,5 +66,18 @@ describe('home plan card states', () => {
     );
     expect(screen.getByRole('status')).toHaveTextContent('Plan hazırlanıyor');
     expect(await screen.findByRole('alert')).toHaveTextContent('Plan şu an hazırlanamadı');
+  });
+
+  it('an appointment tomorrow adds a rehearsal of the matching lesson, labelled in the UI language', async () => {
+    const d = new Date(Date.now() + 86_400_000);
+    const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    journeyMock.current = { dailyGoalMinutes: 15, workContexts: [], appointments: [{ kind: 'doctor', date }] };
+    render(
+      <MemoryRouter>
+        <SessionPlanCard />
+      </MemoryRouter>,
+    );
+    const link = await screen.findByRole('link', { name: /Doktor randevun yarın: .*provası\./ });
+    expect(link).toHaveAttribute('href', '/lesson/m11-l3');
   });
 });
