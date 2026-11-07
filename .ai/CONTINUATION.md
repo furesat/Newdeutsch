@@ -2,9 +2,9 @@ st: stable
 phase: done
 last: "Lebendiges Wien phase 1 (docs/LEARNING_WORLD_PLAN.md §1.1): Curriculum 'Liste / Mahalle' toggle (device pref deutschweg:curriculum-view, default list); lazy src/features/district/District.tsx draws a 2.5D SVG night street, one building per A1/A2/B1/EN-A1 module (German signs, no brand names), 12 windows lit by src/lib/brain/district.ts moduleLight (completion + brain strength; reading alone ≤ 60 %, finished ≥ 85 % + AT flag), locked buildings dimmed, each building a labelled link to /module/:id"
 chg:
-- f: src/lib/brain/district.ts, src/features/district/District.tsx, src/pages/Curriculum.tsx, src/index.css, src/i18n/{tr,de,en}.ts
+- f: src/lib/brain/district.ts, src/features/district/{District,buildings}.tsx, src/pages/Curriculum.tsx, src/index.css, src/i18n/{tr,de,en}.ts
   a: add
-  n: "curriculum.view*/viertel.* keys TR/DE/EN; no new route, no SEO change (curriculum app-internal)"
+  n: "each building kind has its own architecture (buildings.tsx: facades drawn flat and mapped onto iso faces); curriculum.view*/viertel.* keys TR/DE/EN; no new route, no SEO change (curriculum app-internal)"
 - f: src/lib/brain/district.test.ts, src/test/district.test.tsx
   a: add
   n: "every module has a building; light rules; toggle + links + remembered view"
