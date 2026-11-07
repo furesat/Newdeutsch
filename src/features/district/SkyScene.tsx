@@ -152,7 +152,8 @@ export function StreetDecor({ sky, W, TOP, ROW, rows }: { sky: Sky; W: number; T
   );
 }
 
-const FLAKES = Array.from({ length: 46 }, (_, i) => [((i * 61) % 350) + 5, (i * 137) % 2000, i % 4 === 0 ? 1.8 : 1.1] as const);
+/** Kar taneleri: x piksel, y sokağın yüksekliğine oranla (0–1), böylece her kursta sokağın sonuna kadar yağar. */
+const FLAKES = Array.from({ length: 52 }, (_, i) => [((i * 61) % 350) + 5, ((i * 137) % 1000) / 1000, i % 4 === 0 ? 1.8 : 1.1] as const);
 
 /** Üst katman: kar yağışı (kış) ve yılbaşı havai fişekleri. Dokunmayı engellemez. */
 export function Weather({ sky, W, H }: { sky: Sky; W: number; H: number }) {
@@ -161,8 +162,8 @@ export function Weather({ sky, W, H }: { sky: Sky; W: number; H: number }) {
   return (
     <g aria-hidden pointerEvents="none">
       {sky.season === 'winter' &&
-        FLAKES.filter(([, y]) => y < H).map(([x, y, r], i) => (
-          <circle key={i} cx={x} cy={y} r={r} fill="#FFFFFF" opacity={0.85} className="district-snow" style={{ animationDelay: `${(i % 7) * 0.7}s` }} />
+        FLAKES.map(([x, f, r], i) => (
+          <circle key={i} cx={x} cy={20 + f * (H - 40)} r={r} fill="#FFFFFF" opacity={0.85} className="district-snow" style={{ animationDelay: `${(i % 7) * 0.7}s` }} />
         ))}
       {fireworks &&
         [[80, 70, '#FFD66B'], [W - 90, 55, '#FF6B9A'], [W / 2, 110, '#7FD1FF']].map(([x, y, c], i) => (
