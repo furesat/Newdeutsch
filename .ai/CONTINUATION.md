@@ -1,6 +1,6 @@
 st: stable
 phase: done
-last: "Lebendiges Wien phase 1 (docs/LEARNING_WORLD_PLAN.md §1.1): Curriculum 'Liste / Mahalle' toggle (device pref deutschweg:curriculum-view, default list); lazy src/features/district/District.tsx draws a 2.5D SVG night street, one building per A1/A2/B1/EN-A1 module (German signs, no brand names), 12 windows lit by src/lib/brain/district.ts moduleLight (completion + brain strength; reading alone ≤ 60 %, finished ≥ 85 % + AT flag), locked buildings dimmed, each building a labelled link to /module/:id"
+last: "Lebendiges Wien: floating 3D emblem per building (src/features/district/emblems.tsx — Melange cup, Vienna coat of arms, Schnitzel, Brezel, Trafik newspaper …; no brand logos, no Red Cross emblem: Ordination plate now Dr. med.); reduced motion stops the float; Lebendiges Wien phase 1 merged (#323)"
 chg:
 - f: src/lib/brain/district.ts, src/features/district/{District,buildings}.tsx, src/pages/Curriculum.tsx, src/index.css, src/i18n/{tr,de,en}.ts
   a: add

@@ -8,21 +8,22 @@ import { loadBrain } from '@/lib/brain/load';
 import type { Brain } from '@/lib/brain/model';
 import { BUILDING_SIGN, districtLights, litWindows, WINDOWS_PER_BUILDING, type ModuleLight } from '@/lib/brain/district';
 import { BuildingArt, type Face } from './buildings';
+import { EmblemDefs } from './emblems';
 import { isModuleOpen } from '@/lib/moduleAccess';
 import { useStore } from '@/store/useStore';
 import { useT } from '@/i18n';
 
 const W = 360;
 // Bir sütunda iki bina arası: en yüksek bina (≈96 + çatı/kule) + ayak izi (2B) + bayrak + tabela çakışmasın.
-const ROW = 240;
-const TOP = 222;
+const ROW = 262;
+const TOP = 262;
 
 function Building({ light, cx, by, label, order, locked, front }: { light: ModuleLight; cx: number; by: number; label: string; order: number; locked: boolean; front: Face }) {
   const sign = BUILDING_SIGN[light.kind];
   const signW = Math.max(70, sign.length * 6.6 + 14);
   return (
     <g opacity={locked ? 0.45 : 1}>
-      <BuildingArt kind={light.kind} cx={cx} by={by} strength={light.strength} front={front} complete={light.complete} />
+      <BuildingArt kind={light.kind} cx={cx} by={by} strength={light.strength} front={front} complete={light.complete} delay={(order % 5) * 0.45} />
       <rect x={cx - signW / 2} y={by + 9} width={signW} height={19} rx={5} fill="#0E1328" stroke="#3A4470" />
       <text x={cx} y={by + 22.5} textAnchor="middle" fontSize={11} fontWeight={700} fill="#F3E3B5" lang="de">
         {sign}
@@ -69,6 +70,7 @@ export function District({ course }: { course: Course }) {
         role="group"
         aria-label={t('viertel.title')}
       >
+        <EmblemDefs />
         <rect width={W} height={H} fill="#141A33" />
         {STARS.map(([x, y, r], i) => (
           <circle key={i} cx={x} cy={y} r={r} fill="#C9D2F5" opacity={0.7} />

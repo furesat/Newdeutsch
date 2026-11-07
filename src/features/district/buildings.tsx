@@ -4,6 +4,7 @@
 // pencere ışıkları beyindeki güçle (strength) yanar.
 import type { ReactNode } from 'react';
 import type { BuildingKind } from '@/lib/brain/district';
+import { Emblem } from './emblems';
 
 export const A = 62; // ayak izi yarım genişlik (ekran)
 export const B = 31; // ayak izi yarım derinlik
@@ -51,6 +52,8 @@ interface Design {
   frontTop?: () => ReactNode;
   /** Vitrin içi (pencerelerin üstüne): ekmek, raflar, gazeteler. */
   frontOver?: (h: number) => ReactNode;
+  /** Rozet çatının üstünde kule/kubbe/anten varsa bu kadar daha yukarıda süzülür. */
+  emblemLift?: number;
   /** Çatı üstü ayrıntılar (ekran koordinatı): kule, kubbe, baca, bayrak… */
   top?: (g: RoofGeo) => ReactNode;
 }
@@ -173,6 +176,7 @@ function Tower({ g, h, color, cap, clock }: { g: RoofGeo; h: number; color: stri
 
 const DESIGNS: Record<Exclude<BuildingKind, 'park'>, Design> = {
   school: {
+    emblemLift: 30,
     h: 70, wall: '#C9A27A', roof: 'gable', roofColor: '#A4473A', roofRise: 20,
     front: grid([8, 28.7, 49.3], [9, 30], 11, 14, { arch: true }),
     side: grid([12, 46], [9, 30], 11, 14, { arch: true }),
@@ -215,6 +219,7 @@ const DESIGNS: Record<Exclude<BuildingKind, 'park'>, Design> = {
     ),
   },
   home: {
+    emblemLift: 8,
     h: 42, wall: '#F0DCC2', roof: 'gable', roofColor: '#8E3A2E', roofRise: 30,
     front: [{ x: 7, y: 12, w: 13, h: 12 }, { x: 24, y: 12, w: 13, h: 12 }],
     side: [{ x: 13, y: 12, w: 13, h: 12 }, { x: 43, y: 12, w: 13, h: 12 }],
@@ -308,6 +313,7 @@ const DESIGNS: Record<Exclude<BuildingKind, 'park'>, Design> = {
     sideArt: () => [24, 46, 70].map((y) => <Band key={y} y={y} h={2.2} color="#C9AB7E" />),
   },
   station: {
+    emblemLift: 36,
     h: 54, wall: '#C9B8A0', roof: 'gable', roofColor: '#6E8496', roofRise: 14,
     front: [{ x: 9, y: 8, w: 51, h: 40, arch: true, glass: true }],
     side: grid([7, 29, 51], [14], 11, 24, { arch: true }),
@@ -339,6 +345,7 @@ const DESIGNS: Record<Exclude<BuildingKind, 'park'>, Design> = {
     ),
   },
   office: {
+    emblemLift: 30,
     h: 96, wall: '#4C5D72', roof: 'flat', roofColor: '#6B7B8E',
     front: grid([5, 21, 37, 53], [5, 20, 35, 50, 65], 12, 12, { glass: true }),
     side: grid([5, 21, 37, 53], [5, 20, 35, 50, 65], 12, 12, { glass: true }),
@@ -366,9 +373,10 @@ const DESIGNS: Record<Exclude<BuildingKind, 'park'>, Design> = {
     side: grid([8, 29, 50], [5, 21, 38], 11, 11),
     frontArt: (H) => (
       <g>
-        <rect x={6} y={38} width={15} height={14} rx={1.5} fill="#FFFFFF" stroke="#D5D2CA" strokeWidth={0.6} />
-        <rect x={12} y={40} width={3} height={10} fill="#D62839" />
-        <rect x={8.5} y={43.5} width={10} height={3} fill="#D62839" />
+        <rect x={5} y={39} width={18} height={12} rx={1.2} fill="#FFFFFF" stroke="#B8C2CC" strokeWidth={0.6} />
+        <text x={14} y={44} textAnchor="middle" fontSize={3.8} fontWeight={800} fill="#2E4C7E" lang="de">Dr. med.</text>
+        <path d="M8 47 H20" stroke="#2E4C7E" strokeWidth={0.6} />
+        <path d="M9 49 H19" stroke="#9AA8C4" strokeWidth={0.5} />
         <rect x={27} y={37} width={20} height={3} fill="#4F9A87" />
         <Door x={30} w={14} h={20} H={H} color="#6D8C99" />
         <rect x={50} y={41} width={14} height={11} fill={DARK} />
@@ -396,6 +404,7 @@ const DESIGNS: Record<Exclude<BuildingKind, 'park'>, Design> = {
     ),
   },
   hotel: {
+    emblemLift: 14,
     h: 94, wall: '#D9C7A6', roof: 'flat', roofColor: '#8A7659',
     front: grid([8, 29, 50], [6, 21, 36, 51, 66], 11, 10),
     side: grid([8, 29, 50], [6, 21, 36, 51, 66], 11, 10),
@@ -410,6 +419,7 @@ const DESIGNS: Record<Exclude<BuildingKind, 'park'>, Design> = {
     frontTop: () => <Sign x={14} y={-12} w={41} h={9} bg="#1E2340" fg="#FFD66B" text="HOTEL ★★★★" size={5} />,
   },
   exam: {
+    emblemLift: 40,
     h: 76, wall: '#CBBFA8', roof: 'hip', roofColor: '#A23B3B', roofRise: 16,
     front: [...grid([8, 29, 50], [8, 32], 11, 17, { arch: true }), { x: 6, y: 58, w: 13, h: 12 }, { x: 50, y: 58, w: 13, h: 12 }],
     side: grid([8, 29, 50], [8, 32, 56], 11, 15, { arch: true }),
@@ -441,6 +451,7 @@ const DESIGNS: Record<Exclude<BuildingKind, 'park'>, Design> = {
     ),
   },
   kiosk: {
+    emblemLift: 12,
     h: 30, wall: '#F2EEE6', roof: 'flat', roofColor: '#7A2E2E',
     frontTop: () => <Sign x={3} y={-11} w={F - 6} h={9} bg="#C8102E" fg="#FFFFFF" text="TABAK  TRAFIK" size={5} />,
     front: [{ x: 5, y: 9, w: 36, h: 14 }],
@@ -453,6 +464,7 @@ const DESIGNS: Record<Exclude<BuildingKind, 'park'>, Design> = {
     ),
   },
   museum: {
+    emblemLift: 26,
     h: 74, wall: '#E8E1D2', roof: 'flat', roofColor: '#B8AF9C',
     frontTop: () => (
       <g>
@@ -579,12 +591,18 @@ function Roof({ d, L, Bt, R, T, front }: { d: Design; L: P; Bt: P; R: P; T: P; f
   };
 }
 
-export function BuildingArt({ kind, cx, by, strength, front, complete }: { kind: BuildingKind; cx: number; by: number; strength: number; front: Face; complete: boolean }) {
+export function BuildingArt({ kind, cx, by, strength, front, complete, delay = 0 }: { kind: BuildingKind; cx: number; by: number; strength: number; front: Face; complete: boolean; delay?: number }) {
   const L: P = [cx - A, by - B];
   const Bt: P = [cx, by];
   const R: P = [cx + A, by - B];
   const T: P = [cx, by - 2 * B];
-  if (kind === 'park') return <Park cx={cx} by={by} L={L} Bt={Bt} R={R} T={T} strength={strength} complete={complete} />;
+  if (kind === 'park')
+    return (
+      <g>
+        <Park cx={cx} by={by} L={L} Bt={Bt} R={R} T={T} strength={strength} complete={complete} />
+        <Emblem kind="park" x={cx} y={by - B - 104} delay={delay} />
+      </g>
+    );
   const d = DESIGNS[kind];
   const h = d.h;
   const side: Face = front === 'r' ? 'l' : 'r';
@@ -622,7 +640,9 @@ export function BuildingArt({ kind, cx, by, strength, front, complete }: { kind:
       {roof.el}
       {d.frontTop && <g transform={matrixAttr(faceMatrix(front, cx, by, h))}>{d.frontTop()}</g>}
       {d.top?.(geo)}
-      {complete && <Flag at={geo.T} />}
+      {/* Bayrak sokağın tersindeki köşede: rozetle çakışmaz */}
+      {complete && <Flag at={front === 'r' ? geo.L : geo.R} />}
+      <Emblem kind={kind} x={cx} y={by - B - h - (d.roof === 'flat' ? 0 : d.roofRise ?? 0) - (d.emblemLift ?? 0) - 26} delay={delay} />
     </g>
   );
 }
