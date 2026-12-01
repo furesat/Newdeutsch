@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { COURSE } from '@/content/course';
-import { planWords, WEEKS } from '@/features/gulben/plan';
+import { COURSE, COURSE_A2 } from '@/content/course';
+import { GRAMMAR_BANK } from '@/content/grammarBank';
+import { A2_PREVIEW, BRIDGES, GATE, WEEK_STEPS, planWords, WEEKS } from '@/features/gulben/plan';
 
 describe('A2 preparation path', () => {
   it('has eight weeks with real A1 lessons and a unique 400-item study set', () => {
@@ -14,6 +15,36 @@ describe('A2 preparation path', () => {
       const module = COURSE.modules.find((m) => m.id === id);
       expect(module?.lessons.length).toBeGreaterThan(0);
       expect(module?.test.items.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('gives every week real extra work and one A2 bridge with a working self-check', () => {
+    expect(WEEK_STEPS).toHaveLength(8);
+    expect(BRIDGES).toHaveLength(8);
+    expect(GATE).toHaveLength(8);
+    const topic = (id: string) => GRAMMAR_BANK.some((g) => g.id === id);
+    for (const steps of WEEK_STEPS) {
+      expect(steps.length).toBeGreaterThanOrEqual(4);
+      for (const s of steps) if (s.to.startsWith('/grammar?topic=')) expect(topic(s.to.split('=')[1]), s.to).toBe(true);
+    }
+    for (const b of BRIDGES) {
+      expect(b.checks).toHaveLength(3);
+      expect(b.examples.length).toBeGreaterThanOrEqual(5);
+      for (const c of b.checks) {
+        expect(c.options).toContain(c.answer);
+        expect(new Set(c.options).size).toBe(c.options.length);
+      }
+      for (const id of b.grammar) expect(topic(id), id).toBe(true);
+    }
+  });
+
+  it('keeps the whole A1 course in the plan and previews real A2 lessons', () => {
+    const planned = WEEKS.flatMap((w) => w.modules);
+    expect(planned).toContain('m14');
+    expect(new Set(planned).size).toBe(planned.length);
+    for (const p of A2_PREVIEW) {
+      const id = p.to.split('/').pop()!;
+      expect(COURSE_A2.modules.some((m) => m.lessons.some((l) => l.id === id)), id).toBe(true);
     }
   });
 });
