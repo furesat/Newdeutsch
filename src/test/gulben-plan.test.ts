@@ -35,7 +35,13 @@ describe('A2 preparation path', () => {
         expect(new Set(c.options).size).toBe(c.options.length);
       }
       for (const id of b.grammar) expect(topic(id), id).toBe(true);
+      expect(b.story.length).toBeGreaterThan(60);
+      expect(b.mistakes.length).toBeGreaterThanOrEqual(3);
+      const v = b.visual;
+      if (v.kind === 'table') for (const row of v.rows) expect(row).toHaveLength(v.head.length);
+      if (v.kind === 'swap') for (const st of v.states) expect(new Set(st.chips.map((c) => c.id)).size).toBe(st.chips.length);
     }
+    expect(new Set(BRIDGES.map((b) => b.visual.kind)).size).toBeGreaterThanOrEqual(5);
   });
 
   it('keeps the whole A1 course in the plan and previews real A2 lessons', () => {

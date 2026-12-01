@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 const state = vi.hoisted(() => ({ settings: { activeProfileId: 'gulben', language: 'tr' }, progress: { completedLessons: { 'm00-l1': true } as Record<string, boolean> } }));
 vi.mock('@/store/useStore', () => ({ useStore: (select: (s: typeof state) => unknown) => select(state) }));
+vi.mock('@/lib/tts', () => ({ speak: vi.fn() }));
+import { speak } from '@/lib/tts';
 import GulbenPlan from '@/pages/GulbenPlan';
 
 describe('Gülben plan page', () => {
@@ -20,5 +22,21 @@ describe('Gülben plan page', () => {
     fireEvent.click(box);
     expect(box.checked).toBe(true);
     expect(localStorage.getItem('deutschweg:gulben-plan:v1:gulben')).toContain('bridge:0');
+  });
+
+  it('shows explanations and interactive visuals in the bridges', () => {
+    render(<MemoryRouter><GulbenPlan /></MemoryRouter>);
+    expect(screen.getAllByText('Önce fikir').length).toBe(8);
+    expect(screen.getAllByText('Sık yapılan hatalar').length).toBe(8);
+    fireEvent.click(screen.getByRole('button', { name: 'ich war' }));
+    expect(speak).toHaveBeenCalledWith('ich war');
+    fireEvent.click(screen.getByRole('button', { name: 'weil' }));
+    expect(screen.getByText(/bin en sona gider/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Akkusativ' }));
+    expect(screen.getByText(/Ich brauche den Stift/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Wohin?' }));
+    expect(screen.getAllByText(/Ich lege das Buch auf/).length).toBeGreaterThan(0);
+    fireEvent.click(within(screen.getByRole('group', { name: 'Zaman edatı' })).getByRole('button', { name: 'vor' }));
+    expect(screen.getByText(/Vor drei Tagen war ich krank/)).toBeInTheDocument();
   });
 });
