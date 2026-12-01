@@ -42,6 +42,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: "Lernen starten | Deutsch da!", description: "Wähle dein Niveau und deine Lernvorlieben für deinen Einstieg ins Deutschlernen." },
     en: { title: "Start learning | Deutsch da!", description: "Choose your level and learning preferences to begin your German learning journey." },
   },
+  '/gulben': {
+    noindex: true,
+    tr: { title: 'Gülben’in A2 hazırlığı | Deutsch da!', description: 'A1 temelini tekrar eden sekiz haftalık kişisel çalışma yolu.' },
+    de: { title: 'Gülbens A2-Vorbereitung | Deutsch da!', description: 'Ein achtwöchiger Lernweg zur Wiederholung der A1-Grundlagen.' },
+    en: { title: 'Gülben’s A2 preparation | Deutsch da!', description: 'An eight-week study path reviewing A1 foundations.' },
+  },
   '/curriculum': {
     tr: { title: "Almanca müfredatı | Deutsch da!", description: "A1 ve C1 müfredatını keşfet; modülleri, dersleri ve öğrenme hedeflerini incele." },
     de: { title: "Deutsch-Lernplan | Deutsch da!", description: "Entdecke den Lernplan für A1 und C1 mit Modulen, Lektionen und Lernzielen." },

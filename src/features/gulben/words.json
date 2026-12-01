@@ -1,0 +1,2189 @@
+[
+  [
+    {
+      "de": "sein",
+      "tr": "olmak"
+    },
+    {
+      "de": "sprechen",
+      "tr": "konuşmak"
+    },
+    {
+      "de": "müssen",
+      "tr": "zorunda olmak"
+    },
+    {
+      "de": "geben",
+      "tr": "vermek"
+    },
+    {
+      "de": "gut",
+      "tr": "iyi"
+    },
+    {
+      "de": "kalt",
+      "tr": "soğuk"
+    },
+    {
+      "de": "wenig",
+      "tr": "az"
+    },
+    {
+      "de": "oder",
+      "tr": "veya"
+    },
+    {
+      "de": "manchmal",
+      "tr": "bazen"
+    },
+    {
+      "de": "vielleicht",
+      "tr": "belki"
+    },
+    {
+      "de": "Hallo",
+      "tr": "merhaba (her zaman, nötr)",
+      "pron": "halo"
+    },
+    {
+      "de": "null",
+      "tr": "sıfır",
+      "pron": "nul"
+    },
+    {
+      "de": "ich",
+      "tr": "ben"
+    },
+    {
+      "de": "eins",
+      "tr": "bir",
+      "pron": "ayns"
+    },
+    {
+      "de": "Grüß Gott",
+      "tr": "merhaba (🇦🇹 resmî/nötr, gündüz)",
+      "pron": "grüs got"
+    },
+    {
+      "de": "zwei",
+      "tr": "iki",
+      "pron": "tsvay"
+    },
+    {
+      "de": "du",
+      "tr": "sen"
+    },
+    {
+      "de": "drei",
+      "tr": "üç",
+      "pron": "dray"
+    },
+    {
+      "de": "er",
+      "tr": "o (erkek)"
+    },
+    {
+      "de": "vier",
+      "tr": "dört",
+      "pron": "fiir"
+    },
+    {
+      "de": "Guten Morgen",
+      "tr": "günaydın (~10:00’a kadar)",
+      "pron": "gutın morgın"
+    },
+    {
+      "de": "fünf",
+      "tr": "beş",
+      "pron": "fünf"
+    },
+    {
+      "de": "Guten Tag",
+      "tr": "iyi günler (gündüz)",
+      "pron": "gutın tak"
+    },
+    {
+      "de": "sechs",
+      "tr": "altı",
+      "pron": "zeks"
+    },
+    {
+      "de": "Guten Abend",
+      "tr": "iyi akşamlar (~18:00’dan sonra)",
+      "pron": "gutın abınt"
+    },
+    {
+      "de": "sieben",
+      "tr": "yedi",
+      "pron": "ziibın"
+    },
+    {
+      "de": "Gute Nacht",
+      "tr": "iyi geceler (yatmadan önce)",
+      "pron": "gute naht"
+    },
+    {
+      "de": "acht",
+      "tr": "sekiz",
+      "pron": "aht"
+    },
+    {
+      "de": "sie",
+      "tr": "o (kadın); onlar; siz (resmî)"
+    },
+    {
+      "de": "neun",
+      "tr": "dokuz",
+      "pron": "noyn"
+    },
+    {
+      "de": "es",
+      "tr": "o (nötr)"
+    },
+    {
+      "de": "zehn",
+      "tr": "on",
+      "pron": "tsen"
+    },
+    {
+      "de": "wir",
+      "tr": "biz"
+    },
+    {
+      "de": "sechzehn",
+      "tr": "on altı (dikkat: sech-zehn)",
+      "pron": "zehtsen"
+    },
+    {
+      "de": "ihr",
+      "tr": "siz (samimi çoğul)"
+    },
+    {
+      "de": "siebzehn",
+      "tr": "on yedi (sieb-zehn)",
+      "pron": "ziptsen"
+    },
+    {
+      "de": "zwanzig",
+      "tr": "yirmi",
+      "pron": "tsvantsih"
+    },
+    {
+      "de": "wer",
+      "tr": "kim"
+    },
+    {
+      "de": "einundzwanzig",
+      "tr": "yirmi bir (bir-ve-yirmi)",
+      "pron": "ayn-unt-tsvantsih"
+    },
+    {
+      "de": "elf",
+      "tr": "on bir",
+      "pron": "elf"
+    },
+    {
+      "de": "das Glück",
+      "tr": "şans; mutluluk (Viel Glück!)",
+      "pron": "glük",
+      "article": "das"
+    },
+    {
+      "de": "dreißig",
+      "tr": "otuz",
+      "pron": "draysih"
+    },
+    {
+      "de": "zwölf",
+      "tr": "on iki",
+      "pron": "tsvölf"
+    },
+    {
+      "de": "was",
+      "tr": "ne"
+    },
+    {
+      "de": "vierzig",
+      "tr": "kırk",
+      "pron": "firtsih"
+    },
+    {
+      "de": "wo",
+      "tr": "nerede"
+    },
+    {
+      "de": "wie",
+      "tr": "nasıl"
+    },
+    {
+      "de": "Auf Wiedersehen",
+      "tr": "görüşmek üzere (resmî)",
+      "pron": "auf viderzeen"
+    },
+    {
+      "de": "wann",
+      "tr": "ne zaman"
+    },
+    {
+      "de": "Tschüss",
+      "tr": "hoşça kal (samimi)",
+      "pron": "çüs"
+    }
+  ],
+  [
+    {
+      "de": "haben",
+      "tr": "sahip olmak"
+    },
+    {
+      "de": "verstehen",
+      "tr": "anlamak"
+    },
+    {
+      "de": "wollen",
+      "tr": "istemek"
+    },
+    {
+      "de": "finden",
+      "tr": "bulmak"
+    },
+    {
+      "de": "schlecht",
+      "tr": "kötü"
+    },
+    {
+      "de": "schnell",
+      "tr": "hızlı"
+    },
+    {
+      "de": "hell",
+      "tr": "aydınlık"
+    },
+    {
+      "de": "aber",
+      "tr": "ama"
+    },
+    {
+      "de": "nie",
+      "tr": "asla"
+    },
+    {
+      "de": "die Mutter",
+      "tr": "anne",
+      "pron": "muta",
+      "article": "die"
+    },
+    {
+      "de": "der Vater",
+      "tr": "baba",
+      "pron": "fata",
+      "article": "der"
+    },
+    {
+      "de": "die Eltern",
+      "tr": "ebeveynler",
+      "pron": "eltırn",
+      "article": "die"
+    },
+    {
+      "de": "das Kind",
+      "tr": "çocuk",
+      "pron": "kint",
+      "article": "das",
+      "plural": "die Kinder"
+    },
+    {
+      "de": "die Schwester",
+      "tr": "kız kardeş",
+      "pron": "şvesta",
+      "article": "die",
+      "plural": "die Schwestern"
+    },
+    {
+      "de": "der Bruder",
+      "tr": "erkek kardeş",
+      "pron": "bruda",
+      "article": "der",
+      "plural": "die Brüder"
+    },
+    {
+      "de": "die Oma",
+      "tr": "anneanne/babaanne",
+      "pron": "oma",
+      "article": "die"
+    },
+    {
+      "de": "der Opa",
+      "tr": "dede",
+      "pron": "opa",
+      "article": "der"
+    },
+    {
+      "de": "die Tochter",
+      "tr": "kız evlat",
+      "pron": "tohta",
+      "article": "die"
+    },
+    {
+      "de": "der Sohn",
+      "tr": "oğul",
+      "pron": "zon",
+      "article": "der"
+    },
+    {
+      "de": "die Tante",
+      "tr": "teyze/hala",
+      "pron": "tante",
+      "article": "die"
+    },
+    {
+      "de": "der Onkel",
+      "tr": "dayı/amca",
+      "pron": "onkıl",
+      "article": "der"
+    },
+    {
+      "de": "die Familie",
+      "tr": "aile",
+      "pron": "familiye",
+      "article": "die",
+      "plural": "die Familien"
+    },
+    {
+      "de": "der Mann",
+      "tr": "koca; adam",
+      "pron": "man",
+      "article": "der",
+      "plural": "die Männer"
+    },
+    {
+      "de": "die Frau",
+      "tr": "eş (karı); kadın",
+      "pron": "frau",
+      "article": "die",
+      "plural": "die Frauen"
+    },
+    {
+      "de": "die Großeltern",
+      "tr": "büyükanne ve büyükbaba",
+      "pron": "groos-eltırn",
+      "article": "die"
+    },
+    {
+      "de": "das Baby",
+      "tr": "bebek",
+      "pron": "beebi",
+      "article": "das",
+      "plural": "die Babys"
+    },
+    {
+      "de": "der",
+      "tr": "belirli artikel (eril)"
+    },
+    {
+      "de": "die",
+      "tr": "belirli artikel (dişil veya çoğul)"
+    },
+    {
+      "de": "das",
+      "tr": "belirli artikel (nötr)"
+    },
+    {
+      "de": "warum",
+      "tr": "neden"
+    },
+    {
+      "de": "ein",
+      "tr": "bir (eril veya nötr)"
+    },
+    {
+      "de": "heiraten",
+      "tr": "evlenmek",
+      "pron": "hayraatın"
+    },
+    {
+      "de": "wohin",
+      "tr": "nereye"
+    },
+    {
+      "de": "gestorben",
+      "tr": "ölmüş, vefat etmiş",
+      "pron": "geştorbın"
+    },
+    {
+      "de": "tot",
+      "tr": "ölü",
+      "pron": "toot"
+    },
+    {
+      "de": "die Geschwister",
+      "tr": "kardeşler (zaten çoğul)",
+      "pron": "geşvista",
+      "article": "die"
+    },
+    {
+      "de": "kein",
+      "tr": "hiçbir; yok (isimle)"
+    },
+    {
+      "de": "nett",
+      "tr": "kibar",
+      "pron": "net"
+    },
+    {
+      "de": "freundlich",
+      "tr": "cana yakın",
+      "pron": "froyntlih"
+    },
+    {
+      "de": "jung",
+      "tr": "genç",
+      "pron": "yung"
+    },
+    {
+      "de": "alt",
+      "tr": "yaşlı",
+      "pron": "alt"
+    },
+    {
+      "de": "groß",
+      "tr": "uzun / büyük",
+      "pron": "gros"
+    },
+    {
+      "de": "klein",
+      "tr": "kısa / küçük",
+      "pron": "klayn"
+    },
+    {
+      "de": "lustig",
+      "tr": "komik",
+      "pron": "lustih"
+    },
+    {
+      "de": "ruhig",
+      "tr": "sakin",
+      "pron": "ruih"
+    },
+    {
+      "de": "der Mensch",
+      "tr": "insan",
+      "pron": "menş",
+      "article": "der",
+      "plural": "die Menschen"
+    },
+    {
+      "de": "die Leute",
+      "tr": "insanlar (çoğul)",
+      "pron": "loyte"
+    },
+    {
+      "de": "der Junge",
+      "tr": "erkek çocuk",
+      "pron": "yunge",
+      "article": "der",
+      "plural": "die Jungen"
+    },
+    {
+      "de": "das Mädchen",
+      "tr": "kız çocuk",
+      "pron": "meetşın",
+      "article": "das",
+      "plural": "die Mädchen"
+    },
+    {
+      "de": "nicht",
+      "tr": "değil; -me / -ma"
+    }
+  ],
+  [
+    {
+      "de": "machen",
+      "tr": "yapmak"
+    },
+    {
+      "de": "essen",
+      "tr": "yemek"
+    },
+    {
+      "de": "sehen",
+      "tr": "görmek"
+    },
+    {
+      "de": "heißen",
+      "tr": "adı olmak"
+    },
+    {
+      "de": "neu",
+      "tr": "yeni"
+    },
+    {
+      "de": "langsam",
+      "tr": "yavaş"
+    },
+    {
+      "de": "dunkel",
+      "tr": "karanlık"
+    },
+    {
+      "de": "denn",
+      "tr": "çünkü"
+    },
+    {
+      "de": "jetzt",
+      "tr": "şimdi"
+    },
+    {
+      "de": "die Uhr",
+      "tr": "saat",
+      "pron": "ur",
+      "article": "die"
+    },
+    {
+      "de": "die Minute",
+      "tr": "dakika",
+      "pron": "minute",
+      "article": "die"
+    },
+    {
+      "de": "die Stunde",
+      "tr": "saat (süre)",
+      "pron": "iştunde",
+      "article": "die"
+    },
+    {
+      "de": "um",
+      "tr": "saat …’de",
+      "pron": "um"
+    },
+    {
+      "de": "Viertel",
+      "tr": "çeyrek",
+      "pron": "firtıl"
+    },
+    {
+      "de": "halb",
+      "tr": "yarım",
+      "pron": "halp"
+    },
+    {
+      "de": "der Tag",
+      "tr": "gün",
+      "pron": "taak",
+      "article": "der",
+      "plural": "die Tage"
+    },
+    {
+      "de": "die Woche",
+      "tr": "hafta",
+      "pron": "vohe",
+      "article": "die",
+      "plural": "die Wochen"
+    },
+    {
+      "de": "der Monat",
+      "tr": "ay",
+      "pron": "moonat",
+      "article": "der",
+      "plural": "die Monate"
+    },
+    {
+      "de": "das Jahr",
+      "tr": "yıl",
+      "pron": "yaar",
+      "article": "das",
+      "plural": "die Jahre"
+    },
+    {
+      "de": "aufstehen",
+      "tr": "kalkmak (ayrılabilen: auf-)",
+      "pron": "auf-şteen"
+    },
+    {
+      "de": "frühstücken",
+      "tr": "kahvaltı yapmak",
+      "pron": "frü-iştükın"
+    },
+    {
+      "de": "einkaufen",
+      "tr": "alışveriş yapmak (ein-)",
+      "pron": "ayn-kaufın"
+    },
+    {
+      "de": "anrufen",
+      "tr": "telefon etmek (an-)",
+      "pron": "an-ruufın"
+    },
+    {
+      "de": "fernsehen",
+      "tr": "TV izlemek (fern-)",
+      "pron": "fern-zeen"
+    },
+    {
+      "de": "aufräumen",
+      "tr": "toparlamak (auf-)",
+      "pron": "auf-roymın"
+    },
+    {
+      "de": "arbeiten",
+      "tr": "çalışmak",
+      "pron": "arbaytın"
+    },
+    {
+      "de": "kochen",
+      "tr": "pişirmek",
+      "pron": "kohın"
+    },
+    {
+      "de": "schlafen",
+      "tr": "uyumak",
+      "pron": "şlaafın"
+    },
+    {
+      "de": "trinken",
+      "tr": "içmek",
+      "pron": "trinkın"
+    },
+    {
+      "de": "duschen",
+      "tr": "duş almak",
+      "pron": "duşın"
+    },
+    {
+      "de": "beginnen",
+      "tr": "başlamak",
+      "pron": "bıginın"
+    },
+    {
+      "de": "nach Hause gehen",
+      "tr": "eve gitmek",
+      "pron": "nah hauze geen"
+    },
+    {
+      "de": "anfangen",
+      "tr": "başlamak (an-)",
+      "pron": "an-fangın"
+    },
+    {
+      "de": "der Anfang",
+      "tr": "başlangıç",
+      "pron": "an-fang",
+      "article": "der",
+      "plural": "die Anfänge"
+    },
+    {
+      "de": "aufhören",
+      "tr": "bitirmek, bırakmak (auf-)",
+      "pron": "auf-hörın"
+    },
+    {
+      "de": "enden",
+      "tr": "bitmek, sona ermek",
+      "pron": "endın"
+    },
+    {
+      "de": "das Ende",
+      "tr": "son",
+      "pron": "ende",
+      "article": "das"
+    },
+    {
+      "de": "dauern",
+      "tr": "sürmek (Wie lange dauert …?)",
+      "pron": "dauırn"
+    },
+    {
+      "de": "anmachen",
+      "tr": "açmak (ışık, cihaz)",
+      "pron": "an-mahın"
+    },
+    {
+      "de": "ausmachen",
+      "tr": "kapatmak (ışık, cihaz)",
+      "pron": "aus-mahın"
+    },
+    {
+      "de": "das Licht",
+      "tr": "ışık",
+      "pron": "liht",
+      "article": "das",
+      "plural": "die Lichter"
+    },
+    {
+      "de": "holen",
+      "tr": "gidip getirmek, almak",
+      "pron": "hoolın"
+    },
+    {
+      "de": "bringen",
+      "tr": "getirmek",
+      "pron": "bringın"
+    },
+    {
+      "de": "abholen",
+      "tr": "(birini/bir şeyi) gidip almak (ab-)",
+      "pron": "ap-hoolın"
+    },
+    {
+      "de": "warten",
+      "tr": "beklemek",
+      "pron": "vartın"
+    },
+    {
+      "de": "suchen",
+      "tr": "aramak",
+      "pron": "zuuhın"
+    },
+    {
+      "de": "helfen",
+      "tr": "yardım etmek",
+      "pron": "helfın"
+    },
+    {
+      "de": "nehmen",
+      "tr": "almak",
+      "pron": "neemın"
+    },
+    {
+      "de": "bekommen",
+      "tr": "almak, elde etmek",
+      "pron": "bekomın"
+    },
+    {
+      "de": "kriegen",
+      "tr": "almak (konuşma dili)",
+      "pron": "kriigın"
+    }
+  ],
+  [
+    {
+      "de": "gehen",
+      "tr": "gitmek"
+    },
+    {
+      "de": "lesen",
+      "tr": "okumak"
+    },
+    {
+      "de": "wissen",
+      "tr": "bilmek"
+    },
+    {
+      "de": "einfach",
+      "tr": "kolay/basit"
+    },
+    {
+      "de": "lang",
+      "tr": "uzun"
+    },
+    {
+      "de": "auch",
+      "tr": "de/da, ayrıca"
+    },
+    {
+      "de": "dann",
+      "tr": "sonra"
+    },
+    {
+      "de": "der Kaffee",
+      "tr": "kahve",
+      "pron": "kafe",
+      "article": "der"
+    },
+    {
+      "de": "der Supermarkt",
+      "tr": "süpermarket",
+      "pron": "zupa-markt",
+      "article": "der"
+    },
+    {
+      "de": "das Wasser",
+      "tr": "su",
+      "pron": "vasa",
+      "article": "das"
+    },
+    {
+      "de": "das Geschäft",
+      "tr": "dükkân",
+      "pron": "geşeft",
+      "article": "das"
+    },
+    {
+      "de": "der Tee",
+      "tr": "çay",
+      "pron": "tee",
+      "article": "der"
+    },
+    {
+      "de": "kaufen",
+      "tr": "satın almak",
+      "pron": "kaufın"
+    },
+    {
+      "de": "die Milch",
+      "tr": "süt",
+      "pron": "milh",
+      "article": "die"
+    },
+    {
+      "de": "kosten",
+      "tr": "(fiyat) tutmak",
+      "pron": "kostın"
+    },
+    {
+      "de": "das Brot",
+      "tr": "ekmek",
+      "pron": "brot",
+      "article": "das"
+    },
+    {
+      "de": "der Preis",
+      "tr": "fiyat",
+      "pron": "prays",
+      "article": "der"
+    },
+    {
+      "de": "der Käse",
+      "tr": "peynir",
+      "pron": "keze",
+      "article": "der"
+    },
+    {
+      "de": "das Ei",
+      "tr": "yumurta",
+      "pron": "ay",
+      "article": "das"
+    },
+    {
+      "de": "die Suppe",
+      "tr": "çorba",
+      "pron": "zupe",
+      "article": "die"
+    },
+    {
+      "de": "das Sonderangebot",
+      "tr": "indirim/kampanya",
+      "pron": "zonda-angebot",
+      "article": "das"
+    },
+    {
+      "de": "der Salat",
+      "tr": "salata",
+      "pron": "zalat",
+      "article": "der"
+    },
+    {
+      "de": "das Fleisch",
+      "tr": "et",
+      "pron": "flayş",
+      "article": "das"
+    },
+    {
+      "de": "die Eier",
+      "tr": "yumurtalar",
+      "pron": "aya",
+      "article": "die"
+    },
+    {
+      "de": "der Fisch",
+      "tr": "balık",
+      "pron": "fiş",
+      "article": "der"
+    },
+    {
+      "de": "das Angebot",
+      "tr": "indirim, kampanya; teklif",
+      "pron": "an-gebot",
+      "article": "das",
+      "plural": "die Angebote"
+    },
+    {
+      "de": "der Apfel",
+      "tr": "elma",
+      "pron": "apfıl",
+      "article": "der"
+    },
+    {
+      "de": "günstig",
+      "tr": "uygun (fiyat)",
+      "pron": "günstih"
+    },
+    {
+      "de": "der Saft",
+      "tr": "meyve suyu",
+      "pron": "zaft",
+      "article": "der",
+      "plural": "die Säfte"
+    },
+    {
+      "de": "verkaufen",
+      "tr": "satmak",
+      "pron": "fer-kaufın"
+    },
+    {
+      "de": "die Kartoffel",
+      "tr": "patates (🇦🇹 der Erdapfel)",
+      "pron": "kartofıl",
+      "article": "die",
+      "plural": "die Kartoffeln"
+    },
+    {
+      "de": "der Laden",
+      "tr": "dükkân",
+      "pron": "laadın",
+      "article": "der",
+      "plural": "die Läden"
+    },
+    {
+      "de": "der Reis",
+      "tr": "pirinç",
+      "pron": "rays",
+      "article": "der"
+    },
+    {
+      "de": "die Bäckerei",
+      "tr": "fırın (ekmekçi)",
+      "pron": "bekeray",
+      "article": "die",
+      "plural": "die Bäckereien"
+    },
+    {
+      "de": "die Nudeln",
+      "tr": "makarna",
+      "pron": "nuudıln",
+      "article": "die"
+    },
+    {
+      "de": "der Kiosk",
+      "tr": "büfe",
+      "pron": "kiyosk",
+      "article": "der",
+      "plural": "die Kioske"
+    },
+    {
+      "de": "die Butter",
+      "tr": "tereyağı",
+      "pron": "butır",
+      "article": "die"
+    },
+    {
+      "de": "der Kunde",
+      "tr": "müşteri; die Kundin (kadın)",
+      "pron": "kunde",
+      "article": "der",
+      "plural": "die Kunden"
+    },
+    {
+      "de": "der Zucker",
+      "tr": "şeker",
+      "pron": "tsukır",
+      "article": "der"
+    },
+    {
+      "de": "mehr",
+      "tr": "daha fazla",
+      "pron": "meer"
+    },
+    {
+      "de": "die Banane",
+      "tr": "muz",
+      "pron": "banaane",
+      "article": "die",
+      "plural": "die Bananen"
+    },
+    {
+      "de": "die Tomate",
+      "tr": "domates (🇦🇹 der Paradeiser)",
+      "pron": "tomaate",
+      "article": "die",
+      "plural": "die Tomaten"
+    },
+    {
+      "de": "das Hähnchen",
+      "tr": "tavuk (yemek) (🇦🇹 das Hendl)",
+      "pron": "heenhın",
+      "article": "das"
+    },
+    {
+      "de": "das Stück",
+      "tr": "adet/parça",
+      "pron": "iştük",
+      "article": "das"
+    },
+    {
+      "de": "das Brötchen",
+      "tr": "küçük ekmek (AT: die Semmel)",
+      "pron": "bröötşın",
+      "article": "das",
+      "plural": "die Brötchen"
+    },
+    {
+      "de": "die Flasche",
+      "tr": "şişe",
+      "pron": "flaşe",
+      "article": "die"
+    },
+    {
+      "de": "der Kuchen",
+      "tr": "kek, pasta",
+      "pron": "kuuhın",
+      "article": "der",
+      "plural": "die Kuchen"
+    },
+    {
+      "de": "die Packung",
+      "tr": "paket",
+      "pron": "pakung",
+      "article": "die"
+    },
+    {
+      "de": "das Bier",
+      "tr": "bira",
+      "pron": "biir",
+      "article": "das",
+      "plural": "die Biere"
+    },
+    {
+      "de": "ein bisschen",
+      "tr": "biraz",
+      "pron": "ayn bishen"
+    }
+  ],
+  [
+    {
+      "de": "kommen",
+      "tr": "gelmek"
+    },
+    {
+      "de": "schreiben",
+      "tr": "yazmak"
+    },
+    {
+      "de": "spielen",
+      "tr": "oynamak"
+    },
+    {
+      "de": "teuer",
+      "tr": "pahalı"
+    },
+    {
+      "de": "schwierig",
+      "tr": "zor"
+    },
+    {
+      "de": "kurz",
+      "tr": "kısa"
+    },
+    {
+      "de": "sehr",
+      "tr": "çok"
+    },
+    {
+      "de": "zuerst",
+      "tr": "önce"
+    },
+    {
+      "de": "die Wohnung",
+      "tr": "daire",
+      "pron": "voonung",
+      "article": "die"
+    },
+    {
+      "de": "die Bank",
+      "tr": "banka",
+      "pron": "bank",
+      "article": "die"
+    },
+    {
+      "de": "das Haus",
+      "tr": "ev",
+      "pron": "haus",
+      "article": "das"
+    },
+    {
+      "de": "die Post",
+      "tr": "postane",
+      "pron": "post",
+      "article": "die"
+    },
+    {
+      "de": "das Zimmer",
+      "tr": "oda",
+      "pron": "tsima",
+      "article": "das",
+      "plural": "die Zimmer"
+    },
+    {
+      "de": "die Apotheke",
+      "tr": "eczane",
+      "pron": "apoteke",
+      "article": "die"
+    },
+    {
+      "de": "die Küche",
+      "tr": "mutfak",
+      "pron": "kühe",
+      "article": "die"
+    },
+    {
+      "de": "das Krankenhaus",
+      "tr": "hastane",
+      "pron": "krankın-haus",
+      "article": "das"
+    },
+    {
+      "de": "das Schlafzimmer",
+      "tr": "yatak odası",
+      "pron": "şlaf-tsima",
+      "article": "das"
+    },
+    {
+      "de": "das Wohnzimmer",
+      "tr": "oturma odası",
+      "pron": "voon-tsima",
+      "article": "das"
+    },
+    {
+      "de": "das Restaurant",
+      "tr": "restoran",
+      "pron": "restoran",
+      "article": "das"
+    },
+    {
+      "de": "das Kino",
+      "tr": "sinema",
+      "pron": "kino",
+      "article": "das"
+    },
+    {
+      "de": "das Museum",
+      "tr": "müze",
+      "pron": "muzeum",
+      "article": "das"
+    },
+    {
+      "de": "der Balkon",
+      "tr": "balkon",
+      "pron": "balkon",
+      "article": "der"
+    },
+    {
+      "de": "der Park",
+      "tr": "park",
+      "pron": "park",
+      "article": "der"
+    },
+    {
+      "de": "der Garten",
+      "tr": "bahçe",
+      "pron": "gartın",
+      "article": "der"
+    },
+    {
+      "de": "der Bahnhof",
+      "tr": "tren garı",
+      "pron": "baan-hof",
+      "article": "der"
+    },
+    {
+      "de": "das Dorf",
+      "tr": "köy",
+      "pron": "dorf",
+      "article": "das",
+      "plural": "die Dörfer"
+    },
+    {
+      "de": "die Schule",
+      "tr": "okul",
+      "pron": "şuule",
+      "article": "die",
+      "plural": "die Schulen"
+    },
+    {
+      "de": "der Stock",
+      "tr": "kat (binada)",
+      "pron": "ştok",
+      "article": "der"
+    },
+    {
+      "de": "der Flughafen",
+      "tr": "havalimanı",
+      "pron": "fluuk-haafın",
+      "article": "der",
+      "plural": "die Flughäfen"
+    },
+    {
+      "de": "die Kirche",
+      "tr": "kilise",
+      "pron": "kirhe",
+      "article": "die",
+      "plural": "die Kirchen"
+    },
+    {
+      "de": "die Treppe",
+      "tr": "merdiven",
+      "pron": "trepe",
+      "article": "die",
+      "plural": "die Treppen"
+    },
+    {
+      "de": "der Platz",
+      "tr": "meydan; yer",
+      "pron": "plats",
+      "article": "der",
+      "plural": "die Plätze"
+    },
+    {
+      "de": "der Keller",
+      "tr": "bodrum",
+      "pron": "kelır",
+      "article": "der",
+      "plural": "die Keller"
+    },
+    {
+      "de": "das Rathaus",
+      "tr": "belediye binası",
+      "pron": "raat-haus",
+      "article": "das",
+      "plural": "die Rathäuser"
+    },
+    {
+      "de": "die Polizei",
+      "tr": "polis",
+      "pron": "politsay",
+      "article": "die"
+    },
+    {
+      "de": "die Sehenswürdigkeit",
+      "tr": "görülecek yer",
+      "pron": "zeeıns-vürdih-kayt",
+      "article": "die",
+      "plural": "die Sehenswürdigkeiten"
+    },
+    {
+      "de": "das Apartment",
+      "tr": "apart daire",
+      "pron": "apartmınt",
+      "article": "das",
+      "plural": "die Apartments"
+    },
+    {
+      "de": "besichtigen",
+      "tr": "gezip görmek",
+      "pron": "beziştigın"
+    },
+    {
+      "de": "der Raum",
+      "tr": "oda, mekân",
+      "pron": "raum",
+      "article": "der",
+      "plural": "die Räume"
+    },
+    {
+      "de": "der See",
+      "tr": "göl",
+      "pron": "zee",
+      "article": "der",
+      "plural": "die Seen"
+    },
+    {
+      "de": "die Dusche",
+      "tr": "duş",
+      "pron": "duuşe",
+      "article": "die",
+      "plural": "die Duschen"
+    },
+    {
+      "de": "das Meer",
+      "tr": "deniz",
+      "pron": "meer",
+      "article": "das",
+      "plural": "die Meere"
+    },
+    {
+      "de": "baden",
+      "tr": "banyo yapmak (küvette); yüzmek",
+      "pron": "baadın"
+    },
+    {
+      "de": "das Schwimmbad",
+      "tr": "yüzme havuzu",
+      "pron": "şvim-baat",
+      "article": "das",
+      "plural": "die Schwimmbäder"
+    },
+    {
+      "de": "der Herd",
+      "tr": "ocak (mutfak)",
+      "pron": "heert",
+      "article": "der",
+      "plural": "die Herde"
+    },
+    {
+      "de": "das Schild",
+      "tr": "tabela",
+      "pron": "şilt",
+      "article": "das",
+      "plural": "die Schilder"
+    },
+    {
+      "de": "die Maschine",
+      "tr": "makine (Waschmaschine = çamaşır makinesi)",
+      "pron": "maşiine",
+      "article": "die",
+      "plural": "die Maschinen"
+    },
+    {
+      "de": "der Baum",
+      "tr": "ağaç",
+      "pron": "baum",
+      "article": "der",
+      "plural": "die Bäume"
+    },
+    {
+      "de": "der Tisch",
+      "tr": "masa",
+      "pron": "tiş",
+      "article": "der"
+    },
+    {
+      "de": "der Eingang",
+      "tr": "giriş (kapı)",
+      "pron": "ayn-gang",
+      "article": "der",
+      "plural": "die Eingänge"
+    }
+  ],
+  [
+    {
+      "de": "wohnen",
+      "tr": "oturmak"
+    },
+    {
+      "de": "brauchen",
+      "tr": "ihtiyaç duymak"
+    },
+    {
+      "de": "hören",
+      "tr": "duymak/dinlemek"
+    },
+    {
+      "de": "bezahlen",
+      "tr": "ödemek"
+    },
+    {
+      "de": "billig",
+      "tr": "ucuz"
+    },
+    {
+      "de": "richtig",
+      "tr": "doğru"
+    },
+    {
+      "de": "glücklich",
+      "tr": "mutlu"
+    },
+    {
+      "de": "hier",
+      "tr": "burada"
+    },
+    {
+      "de": "Musik hören",
+      "tr": "müzik dinlemek",
+      "pron": "muzik höörın"
+    },
+    {
+      "de": "Filme schauen",
+      "tr": "film izlemek",
+      "pron": "filme şauın"
+    },
+    {
+      "de": "die Firma",
+      "tr": "şirket",
+      "pron": "firma",
+      "article": "die"
+    },
+    {
+      "de": "Sport machen",
+      "tr": "spor yapmak",
+      "pron": "şport mahın"
+    },
+    {
+      "de": "das Büro",
+      "tr": "ofis",
+      "pron": "büro",
+      "article": "das"
+    },
+    {
+      "de": "reisen",
+      "tr": "seyahat etmek",
+      "pron": "rayzın"
+    },
+    {
+      "de": "die Besprechung",
+      "tr": "toplantı",
+      "pron": "beşprehung",
+      "article": "die"
+    },
+    {
+      "de": "fotografieren",
+      "tr": "fotoğraf çekmek",
+      "pron": "foto-grafiirın"
+    },
+    {
+      "de": "das Projekt",
+      "tr": "proje",
+      "pron": "proyekt",
+      "article": "das"
+    },
+    {
+      "de": "malen",
+      "tr": "resim yapmak",
+      "pron": "maalın"
+    },
+    {
+      "de": "schwimmen",
+      "tr": "yüzmek",
+      "pron": "şvimın"
+    },
+    {
+      "de": "selbstständig",
+      "tr": "serbest çalışan",
+      "pron": "zelpşt-iştendih"
+    },
+    {
+      "de": "tanzen",
+      "tr": "dans etmek",
+      "pron": "tantsın"
+    },
+    {
+      "de": "dein",
+      "tr": "senin"
+    },
+    {
+      "de": "Videos machen",
+      "tr": "video çekmek",
+      "pron": "videos mahın"
+    },
+    {
+      "de": "die Pause",
+      "tr": "mola",
+      "pron": "pauze",
+      "article": "die",
+      "plural": "die Pausen"
+    },
+    {
+      "de": "spazieren gehen",
+      "tr": "yürüyüşe çıkmak",
+      "pron": "şpatsiirın geen"
+    },
+    {
+      "de": "der Feierabend",
+      "tr": "mesai bitişi",
+      "pron": "fayır-aabınt",
+      "article": "der"
+    },
+    {
+      "de": "die Freizeit",
+      "tr": "boş zaman",
+      "pron": "fray-tsayt",
+      "article": "die"
+    },
+    {
+      "de": "das Hobby",
+      "tr": "hobi",
+      "pron": "hobi",
+      "article": "das",
+      "plural": "die Hobbys"
+    },
+    {
+      "de": "verdienen",
+      "tr": "(para) kazanmak",
+      "pron": "fer-diinın"
+    },
+    {
+      "de": "der Arbeitsplatz",
+      "tr": "iş yeri",
+      "pron": "arbayts-plats",
+      "article": "der",
+      "plural": "die Arbeitsplätze"
+    },
+    {
+      "de": "Fußball spielen",
+      "tr": "futbol oynamak",
+      "pron": "fuus-bal şpiilın"
+    },
+    {
+      "de": "die Stelle",
+      "tr": "iş, pozisyon; yer",
+      "pron": "ştele",
+      "article": "die",
+      "plural": "die Stellen"
+    },
+    {
+      "de": "Rad fahren",
+      "tr": "bisiklete binmek",
+      "pron": "raat faarın"
+    },
+    {
+      "de": "das Praktikum",
+      "tr": "staj",
+      "pron": "praktikum",
+      "article": "das",
+      "plural": "die Praktika"
+    },
+    {
+      "de": "wandern",
+      "tr": "doğa yürüyüşü yapmak",
+      "pron": "vandırn"
+    },
+    {
+      "de": "das Gespräch",
+      "tr": "görüşme, konuşma",
+      "pron": "geşpreeh",
+      "article": "das",
+      "plural": "die Gespräche"
+    },
+    {
+      "de": "singen",
+      "tr": "şarkı söylemek",
+      "pron": "ziŋın"
+    },
+    {
+      "de": "die Gruppe",
+      "tr": "grup",
+      "pron": "grupe",
+      "article": "die",
+      "plural": "die Gruppen"
+    },
+    {
+      "de": "der Film",
+      "tr": "film",
+      "pron": "film",
+      "article": "der",
+      "plural": "die Filme"
+    },
+    {
+      "de": "welcher",
+      "tr": "hangi"
+    },
+    {
+      "de": "das Lied",
+      "tr": "şarkı",
+      "pron": "liit",
+      "article": "das",
+      "plural": "die Lieder"
+    },
+    {
+      "de": "drucken",
+      "tr": "yazdırmak (yazıcıdan)",
+      "pron": "drukın"
+    },
+    {
+      "de": "die CD",
+      "tr": "CD",
+      "pron": "tse-dee",
+      "article": "die",
+      "plural": "die CDs"
+    },
+    {
+      "de": "der Drucker",
+      "tr": "yazıcı",
+      "pron": "drukır",
+      "article": "der",
+      "plural": "die Drucker"
+    },
+    {
+      "de": "mein",
+      "tr": "benim"
+    },
+    {
+      "de": "der Kugelschreiber",
+      "tr": "tükenmez kalem",
+      "pron": "kuugıl-şraybır",
+      "article": "der",
+      "plural": "die Kugelschreiber"
+    },
+    {
+      "de": "die Party",
+      "tr": "parti",
+      "pron": "parti",
+      "article": "die",
+      "plural": "die Partys"
+    },
+    {
+      "de": "der Bleistift",
+      "tr": "kurşun kalem",
+      "pron": "blay-ştift",
+      "article": "der",
+      "plural": "die Bleistifte"
+    },
+    {
+      "de": "der Verein",
+      "tr": "dernek, kulüp",
+      "pron": "fer-ayn",
+      "article": "der",
+      "plural": "die Vereine"
+    },
+    {
+      "de": "fehlen",
+      "tr": "eksik olmak; (işe/derse) gelmemek",
+      "pron": "feelın"
+    }
+  ],
+  [
+    {
+      "de": "möchten",
+      "tr": "istemek (kibar)"
+    },
+    {
+      "de": "fahren",
+      "tr": "(araçla) gitmek"
+    },
+    {
+      "de": "schön",
+      "tr": "güzel"
+    },
+    {
+      "de": "falsch",
+      "tr": "yanlış"
+    },
+    {
+      "de": "müde",
+      "tr": "yorgun"
+    },
+    {
+      "de": "immer",
+      "tr": "her zaman"
+    },
+    {
+      "de": "dort",
+      "tr": "orada"
+    },
+    {
+      "de": "der Kopf",
+      "tr": "baş",
+      "pron": "kopf",
+      "article": "der",
+      "plural": "die Köpfe"
+    },
+    {
+      "de": "das Wetter",
+      "tr": "hava durumu",
+      "pron": "veta",
+      "article": "das"
+    },
+    {
+      "de": "das Auge",
+      "tr": "göz",
+      "pron": "auge",
+      "article": "das",
+      "plural": "die Augen"
+    },
+    {
+      "de": "die Sonne",
+      "tr": "güneş",
+      "pron": "zone",
+      "article": "die"
+    },
+    {
+      "de": "das Ohr",
+      "tr": "kulak",
+      "pron": "oor",
+      "article": "das",
+      "plural": "die Ohren"
+    },
+    {
+      "de": "der Regen",
+      "tr": "yağmur",
+      "pron": "reegın",
+      "article": "der"
+    },
+    {
+      "de": "die Nase",
+      "tr": "burun",
+      "pron": "naze",
+      "article": "die"
+    },
+    {
+      "de": "der Schnee",
+      "tr": "kar",
+      "pron": "şnee",
+      "article": "der"
+    },
+    {
+      "de": "der Mund",
+      "tr": "ağız",
+      "pron": "munt",
+      "article": "der"
+    },
+    {
+      "de": "der Wind",
+      "tr": "rüzgâr",
+      "pron": "vint",
+      "article": "der"
+    },
+    {
+      "de": "der Arm",
+      "tr": "kol",
+      "pron": "arm",
+      "article": "der",
+      "plural": "die Arme"
+    },
+    {
+      "de": "die Wolke",
+      "tr": "bulut",
+      "pron": "volke",
+      "article": "die"
+    },
+    {
+      "de": "die Hand",
+      "tr": "el",
+      "pron": "hant",
+      "article": "die",
+      "plural": "die Hände"
+    },
+    {
+      "de": "das Bein",
+      "tr": "bacak",
+      "pron": "bayn",
+      "article": "das",
+      "plural": "die Beine"
+    },
+    {
+      "de": "der Fuß",
+      "tr": "ayak",
+      "pron": "fus",
+      "article": "der",
+      "plural": "die Füße"
+    },
+    {
+      "de": "der Bauch",
+      "tr": "karın",
+      "pron": "bauh",
+      "article": "der"
+    },
+    {
+      "de": "regnen",
+      "tr": "yağmur yağmak",
+      "pron": "reegnın"
+    },
+    {
+      "de": "der Rücken",
+      "tr": "sırt",
+      "pron": "rükın",
+      "article": "der"
+    },
+    {
+      "de": "scheinen",
+      "tr": "parlamak (güneş)",
+      "pron": "şaynın"
+    },
+    {
+      "de": "der Hals",
+      "tr": "boğaz/boyun",
+      "pron": "hals",
+      "article": "der"
+    },
+    {
+      "de": "der Grad",
+      "tr": "derece (sıcaklık)",
+      "pron": "graat",
+      "article": "der"
+    },
+    {
+      "de": "der Frühling",
+      "tr": "ilkbahar",
+      "pron": "früling",
+      "article": "der"
+    },
+    {
+      "de": "das Fieber",
+      "tr": "ateş",
+      "pron": "fiiba",
+      "article": "das"
+    },
+    {
+      "de": "der Sommer",
+      "tr": "yaz",
+      "pron": "zoma",
+      "article": "der"
+    },
+    {
+      "de": "der Husten",
+      "tr": "öksürük",
+      "pron": "hustın",
+      "article": "der"
+    },
+    {
+      "de": "der Herbst",
+      "tr": "sonbahar",
+      "pron": "herpst",
+      "article": "der"
+    },
+    {
+      "de": "der Schnupfen",
+      "tr": "nezle",
+      "pron": "şnupfın",
+      "article": "der"
+    },
+    {
+      "de": "der Winter",
+      "tr": "kış",
+      "pron": "vinta",
+      "article": "der"
+    },
+    {
+      "de": "die Erkältung",
+      "tr": "soğuk algınlığı",
+      "pron": "erkeltung",
+      "article": "die"
+    },
+    {
+      "de": "die Schmerzen",
+      "tr": "ağrılar",
+      "pron": "şmertsın",
+      "article": "die"
+    },
+    {
+      "de": "die Grippe",
+      "tr": "grip",
+      "pron": "gripe",
+      "article": "die"
+    },
+    {
+      "de": "die Tablette",
+      "tr": "hap",
+      "pron": "tablete",
+      "article": "die"
+    },
+    {
+      "de": "sich ausruhen",
+      "tr": "dinlenmek",
+      "pron": "zih aus-ruuın"
+    },
+    {
+      "de": "weh tun",
+      "tr": "ağrımak",
+      "pron": "vee tuun"
+    },
+    {
+      "de": "die Jahreszeit",
+      "tr": "mevsim",
+      "pron": "yaares-tsayt",
+      "article": "die",
+      "plural": "die Jahreszeiten"
+    },
+    {
+      "de": "die Kopfschmerzen",
+      "tr": "baş ağrısı",
+      "pron": "kopf-şmertsın",
+      "article": "die"
+    },
+    {
+      "de": "der Geburtstag",
+      "tr": "doğum günü",
+      "pron": "gıburts-taak",
+      "article": "der",
+      "plural": "die Geburtstage"
+    },
+    {
+      "de": "die Bauchschmerzen",
+      "tr": "karın ağrısı",
+      "pron": "bauh-şmertsın",
+      "article": "die"
+    },
+    {
+      "de": "die Jacke",
+      "tr": "ceket",
+      "pron": "yake",
+      "article": "die"
+    },
+    {
+      "de": "die Halsschmerzen",
+      "tr": "boğaz ağrısı",
+      "pron": "hals-şmertsın",
+      "article": "die"
+    },
+    {
+      "de": "der Mantel",
+      "tr": "palto",
+      "pron": "mantıl",
+      "article": "der"
+    },
+    {
+      "de": "die Hilfe",
+      "tr": "yardım (Hilfe!)",
+      "pron": "hilfe",
+      "article": "die"
+    },
+    {
+      "de": "der Pullover",
+      "tr": "kazak",
+      "pron": "pullova",
+      "article": "der"
+    }
+  ],
+  [
+    {
+      "de": "lernen",
+      "tr": "öğrenmek"
+    },
+    {
+      "de": "können",
+      "tr": "-ebilmek"
+    },
+    {
+      "de": "warm",
+      "tr": "sıcak/ılık"
+    },
+    {
+      "de": "viel",
+      "tr": "çok"
+    },
+    {
+      "de": "und",
+      "tr": "ve"
+    },
+    {
+      "de": "oft",
+      "tr": "sık sık"
+    },
+    {
+      "de": "natürlich",
+      "tr": "tabii ki"
+    },
+    {
+      "de": "die Reise",
+      "tr": "seyahat",
+      "pron": "rayze",
+      "article": "die"
+    },
+    {
+      "de": "der Urlaub",
+      "tr": "tatil",
+      "pron": "urlaup",
+      "article": "der"
+    },
+    {
+      "de": "also",
+      "tr": "yani; o hâlde",
+      "pron": "alzo"
+    },
+    {
+      "de": "das Hotel",
+      "tr": "otel",
+      "pron": "hotel",
+      "article": "das"
+    },
+    {
+      "de": "der Koffer",
+      "tr": "bavul",
+      "pron": "kofa",
+      "article": "der"
+    },
+    {
+      "de": "das Foto",
+      "tr": "fotoğraf",
+      "pron": "foto",
+      "article": "das"
+    },
+    {
+      "de": "besuchen",
+      "tr": "ziyaret etmek",
+      "pron": "bezuhın"
+    },
+    {
+      "de": "buchen",
+      "tr": "rezervasyon yapmak",
+      "pron": "buhın"
+    },
+    {
+      "de": "nur",
+      "tr": "sadece",
+      "pron": "nuur"
+    },
+    {
+      "de": "packen",
+      "tr": "bavul hazırlamak",
+      "pron": "pakın"
+    },
+    {
+      "de": "übernachten",
+      "tr": "gecelemek, konaklamak",
+      "pron": "über-nahtın"
+    },
+    {
+      "de": "seit",
+      "tr": "-den beri",
+      "pron": "zayt"
+    },
+    {
+      "de": "das Einzelzimmer",
+      "tr": "tek kişilik oda",
+      "pron": "ayntsıl-tsimır",
+      "article": "das",
+      "plural": "die Einzelzimmer"
+    },
+    {
+      "de": "ab",
+      "tr": "-den itibaren (ab Montag)",
+      "pron": "ap"
+    },
+    {
+      "de": "das Doppelzimmer",
+      "tr": "çift kişilik oda",
+      "pron": "dopıl-tsimır",
+      "article": "das",
+      "plural": "die Doppelzimmer"
+    },
+    {
+      "de": "für",
+      "tr": "için",
+      "pron": "für"
+    },
+    {
+      "de": "schon",
+      "tr": "çoktan; zaten"
+    },
+    {
+      "de": "von",
+      "tr": "-den; -in (sahiplik)",
+      "pron": "fon"
+    },
+    {
+      "de": "die Rezeption",
+      "tr": "resepsiyon",
+      "pron": "retseptsyoon",
+      "article": "die",
+      "plural": "die Rezeptionen"
+    },
+    {
+      "de": "bei",
+      "tr": "yanında, -de (bei mir)",
+      "pron": "bay"
+    },
+    {
+      "de": "der Reiseführer",
+      "tr": "tur rehberi; rehber kitap",
+      "pron": "rayze-füürır",
+      "article": "der",
+      "plural": "die Reiseführer"
+    },
+    {
+      "de": "ohne",
+      "tr": "-sız, -meden",
+      "pron": "oone"
+    },
+    {
+      "de": "der Zoll",
+      "tr": "gümrük",
+      "pron": "tsol",
+      "article": "der"
+    },
+    {
+      "de": "nichts",
+      "tr": "hiçbir şey",
+      "pron": "nihts"
+    },
+    {
+      "de": "der Blick",
+      "tr": "manzara; bakış",
+      "pron": "blik",
+      "article": "der",
+      "plural": "die Blicke"
+    },
+    {
+      "de": "beide",
+      "tr": "ikisi de",
+      "pron": "bayde"
+    },
+    {
+      "de": "fliegen",
+      "tr": "uçmak",
+      "pron": "fliigın"
+    },
+    {
+      "de": "bleiben",
+      "tr": "kalmak",
+      "pron": "blaybın"
+    },
+    {
+      "de": "ankommen",
+      "tr": "varmak",
+      "pron": "an-komın"
+    },
+    {
+      "de": "abfahren",
+      "tr": "hareket etmek",
+      "pron": "ap-faarın"
+    },
+    {
+      "de": "zurückkommen",
+      "tr": "geri dönmek",
+      "pron": "tsurük-komın"
+    },
+    {
+      "de": "pünktlich",
+      "tr": "dakik",
+      "pron": "pünktlih"
+    },
+    {
+      "de": "das Datum",
+      "tr": "tarih",
+      "pron": "daatum",
+      "article": "das"
+    },
+    {
+      "de": "Ich verstehe nicht.",
+      "tr": "Anlamıyorum.",
+      "pron": "ihş feerştee niht"
+    },
+    {
+      "de": "Langsamer, bitte.",
+      "tr": "Daha yavaş, lütfen.",
+      "pron": "langzama bite"
+    },
+    {
+      "de": "Bis bald",
+      "tr": "yakında görüşürüz",
+      "pron": "bis balt"
+    },
+    {
+      "de": "Bis morgen",
+      "tr": "yarın görüşürüz",
+      "pron": "bis morgın"
+    },
+    {
+      "de": "Pfiat di",
+      "tr": "hoşça kal (🇦🇹 samimi)",
+      "pron": "pfiat di"
+    },
+    {
+      "de": "Danke",
+      "tr": "teşekkürler",
+      "pron": "danke"
+    },
+    {
+      "de": "Bitte",
+      "tr": "rica ederim & buyurun",
+      "pron": "bitte"
+    },
+    {
+      "de": "Entschuldigung",
+      "tr": "affedersiniz / pardon",
+      "pron": "entşuldigung"
+    },
+    {
+      "de": "Kein Problem",
+      "tr": "sorun değil",
+      "pron": "kayn problem"
+    },
+    {
+      "de": "der Name",
+      "tr": "isim",
+      "pron": "name",
+      "article": "der"
+    }
+  ]
+]
