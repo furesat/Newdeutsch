@@ -49,4 +49,9 @@ describe('Gülben plan page', () => {
     expect(screen.getByText('Günün 10 kelimesi')).toBeInTheDocument();
     expect(screen.getByText(/Sıradaki ders/)).toBeInTheDocument();
   });
+
+  it('recaps earlier bridges from week 2 on', () => {
+    render(<MemoryRouter><GulbenPlan /></MemoryRouter>);
+    expect(screen.getAllByText('Geçen haftaların tekrarı')).toHaveLength(7);
+  });
 });
