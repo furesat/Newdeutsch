@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE, COURSE_A2 } from '@/content/course';
 import { GRAMMAR_BANK } from '@/content/grammarBank';
-import { A2_PREVIEW, BRIDGES, GATE, WEEK_STEPS, planDay, planWords, WEEKS } from '@/features/gulben/plan';
+import { A2_PREVIEW, BRIDGES, GATE, WEEK_STEPS, planDay, STARTERS, planWords, WEEKS } from '@/features/gulben/plan';
 
 describe('A2 preparation path', () => {
   it('has eight weeks with real A1 lessons and a unique 400-item study set', () => {
@@ -61,5 +61,10 @@ describe('A2 preparation path', () => {
     expect(planDay(new Date(2026, 11, 7))).toEqual({ phase: 'active', week: 0, day: 6 });
     expect(planDay(new Date(2027, 0, 25))).toEqual({ phase: 'active', week: 7, day: 6 });
     expect(planDay(new Date(2027, 0, 26)).phase).toBe('after');
+  });
+
+  it('gives each week five speaking frames', () => {
+    expect(STARTERS).toHaveLength(8);
+    for (const w of STARTERS) { expect(w).toHaveLength(5); for (const [de, tr] of w) expect(de.trim() && tr.trim()).toBeTruthy(); }
   });
 });

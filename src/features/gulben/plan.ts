@@ -241,3 +241,15 @@ export function planDay(now: Date = new Date()): PlanDay {
   if (diff >= 56) return { phase: 'after', week: 7, day: 6 };
   return { phase: 'active', week: Math.floor(diff / 7), day: diff % 7 };
 }
+
+/** Sentence frames for each week's speaking task, so the first attempt is never a blank page. */
+export const STARTERS: [string, string][][] = [
+  [['Ich heiße …', 'Adım …'], ['Ich komme aus …', '… ’lıyım / … ’dan geliyorum'], ['Ich wohne in …', '… ’da yaşıyorum'], ['Ich bin … Jahre alt.', '… yaşındayım.'], ['Ich spreche Türkisch und ein bisschen Deutsch.', 'Türkçe ve biraz Almanca konuşuyorum.']],
+  [['Das ist meine Schwester.', 'Bu benim kız kardeşim.'], ['Mein Bruder heißt …', 'Erkek kardeşimin adı …'], ['Meine Mutter ist freundlich.', 'Annem cana yakın.'], ['Ich habe zwei Kinder.', 'İki çocuğum var.'], ['Wir haben keinen Hund.', 'Köpeğimiz yok.']],
+  [['Ich stehe um sieben Uhr auf.', 'Saat yedide kalkıyorum.'], ['Dann frühstücke ich.', 'Sonra kahvaltı yapıyorum.'], ['Um neun Uhr gehe ich zur Arbeit.', 'Saat dokuzda işe gidiyorum.'], ['Am Abend koche ich.', 'Akşam yemek pişiriyorum.'], ['Ich gehe um elf Uhr ins Bett.', 'Saat on birde yatıyorum.']],
+  [['Ich möchte einen Kaffee, bitte.', 'Bir kahve istiyorum, lütfen.'], ['Was kostet das?', 'Bu ne kadar?'], ['Ich nehme das.', 'Bunu alıyorum.'], ['Haben Sie Milch?', 'Sütünüz var mı?'], ['Die Rechnung, bitte.', 'Hesap, lütfen.']],
+  [['Ich wohne in einer Wohnung.', 'Bir dairede oturuyorum.'], ['Die Küche ist neben dem Bad.', 'Mutfak banyonun yanında.'], ['Wie komme ich zum Bahnhof?', 'İstasyona nasıl giderim?'], ['Gehen Sie geradeaus.', 'Dümdüz gidin.'], ['Dann links, dann rechts.', 'Sonra sola, sonra sağa.']],
+  [['Ich kann gut kochen.', 'İyi yemek yapabiliyorum.'], ['Ich möchte besser Deutsch sprechen.', 'Daha iyi Almanca konuşmak istiyorum.'], ['Am Samstag muss ich arbeiten.', 'Cumartesi çalışmam gerek.'], ['Wollen wir ins Kino gehen?', 'Sinemaya gidelim mi?'], ['Ich habe keine Zeit, weil ich arbeiten muss.', 'Zamanım yok çünkü çalışmam gerek.']],
+  [['Ich habe Kopfschmerzen.', 'Başım ağrıyor.'], ['Ich möchte einen Termin, bitte.', 'Randevu istiyorum, lütfen.'], ['Mir tut der Rücken weh.', 'Sırtım ağrıyor.'], ['Heute ist es kalt und windig.', 'Bugün hava soğuk ve rüzgârlı.'], ['Ich brauche eine Jacke.', 'Bir ceket ihtiyacım var.']],
+  [['Gestern habe ich Pizza gemacht.', 'Dün pizza yaptım.'], ['Am Samstag bin ich nach Graz gefahren.', 'Cumartesi Graz’a gittim.'], ['Dann habe ich einen Freund getroffen.', 'Sonra bir arkadaşla buluştum.'], ['Früher war ich oft müde.', 'Eskiden sık sık yorgundum.'], ['Ich habe viel gelernt.', 'Çok şey öğrendim.']],
+];
