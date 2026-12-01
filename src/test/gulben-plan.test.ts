@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE, COURSE_A2 } from '@/content/course';
 import { GRAMMAR_BANK } from '@/content/grammarBank';
-import { A2_PREVIEW, BRIDGES, GATE, WEEK_STEPS, planWords, WEEKS } from '@/features/gulben/plan';
+import { A2_PREVIEW, BRIDGES, GATE, WEEK_STEPS, planDay, planWords, WEEKS } from '@/features/gulben/plan';
 
 describe('A2 preparation path', () => {
   it('has eight weeks with real A1 lessons and a unique 400-item study set', () => {
@@ -52,5 +52,14 @@ describe('A2 preparation path', () => {
       const id = p.to.split('/').pop()!;
       expect(COURSE_A2.modules.some((m) => m.lessons.some((l) => l.id === id)), id).toBe(true);
     }
+  });
+
+  it('maps calendar days onto the 8-week plan', () => {
+    expect(planDay(new Date(2026, 10, 30)).phase).toBe('before');
+    expect(planDay(new Date(2026, 11, 1))).toEqual({ phase: 'active', week: 0, day: 0 });
+    expect(planDay(new Date(2026, 11, 8))).toEqual({ phase: 'active', week: 1, day: 0 });
+    expect(planDay(new Date(2026, 11, 7))).toEqual({ phase: 'active', week: 0, day: 6 });
+    expect(planDay(new Date(2027, 0, 25))).toEqual({ phase: 'active', week: 7, day: 6 });
+    expect(planDay(new Date(2027, 0, 26)).phase).toBe('after');
   });
 });

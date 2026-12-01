@@ -39,4 +39,14 @@ describe('Gülben plan page', () => {
     fireEvent.click(within(screen.getByRole('group', { name: 'Zaman edatı' })).getByRole('button', { name: 'vor' }));
     expect(screen.getByText(/Vor drei Tagen war ich krank/)).toBeInTheDocument();
   });
+
+  it('shows today with ten words and a next lesson', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 2, 12));
+    render(<MemoryRouter><GulbenPlan /></MemoryRouter>);
+    vi.useRealTimers();
+    expect(screen.getByRole('heading', { name: /Bugün · 1\. hafta · 2\. gün/ })).toBeInTheDocument();
+    expect(screen.getByText('Günün 10 kelimesi')).toBeInTheDocument();
+    expect(screen.getByText(/Sıradaki ders/)).toBeInTheDocument();
+  });
 });
