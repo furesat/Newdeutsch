@@ -1,20 +1,24 @@
 st: stable
 phase: done
-last: "Lebendiges Wien phase 3 (second step): in the neighbourhood view every dialogue block plays inside the module building interior (src/features/district/{DialogueInterior,InteriorSlot}.tsx, lazy): kind-specific interior, Vienna sky in the window, speakers with gender + role props, tapped/focused line's speaker highlighted; interior.aria TR/DE/EN; lesson scene merged (#326)"
+last: "Added Gülben's eight-week A1 foundation path for A2 preparation (not Goethe exam preparation)."
 chg:
-- f: src/features/district/{DialogueInterior,InteriorSlot}.tsx, src/features/lesson/blocks.tsx, src/pages/LessonPage.tsx, src/index.css, src/i18n/{tr,de,en}.ts
+- f: src/features/gulben/{plan.ts,words.json}, src/pages/GulbenPlan.tsx
   a: add
-  n: "DialogueBlockView gets moduleId; list view unchanged; decoration only (text/audio/pronunciation untouched); no route/SEO change"
-- f: src/test/dialogue-interior.test.tsx
-  a: add
-  n: "list view no interior; map view speakers + highlight follows tapped line; every building kind renders"
-- f: docs/LEARNING_WORLD_PLAN.md, .ai/MAP.md
-  a: docs
-  n: "§1.3 second step done"
+  n: "Eight weekly themes, existing A1 modules and tests, 400 fixed structured vocabulary entries, Turkish YouTube links, speaking tasks, profile-scoped device-only checklist. Existing lesson progress remains in the normal profile store."
+- f: src/App.tsx, src/pages/{Curriculum,More}.tsx, src/i18n/{tr,de,en}.ts, src/lib/pageMeta.ts
+  a: edit
+  n: "Lazy noindex /gulben route and navigation; course text remains Turkish."
+- f: src/test/{gulben-plan,page-meta}.test.ts, AGENTS.md, .ai/MAP.md
+  a: edit
+  n: "Content integrity, metadata and route documentation."
 vfy:
-- c: "npm run lint; npm test; npm run validate:vocabulary; npm run build"
+- c: "npm run lint; npm run build"
   r: pass
-- c: "Chromium static render of all 19 interiors"
+- c: "NODE_OPTIONS=--localstorage-file=/tmp/deutschweg-vitest-storage npm test -- src/test/gulben-plan.test.ts src/test/page-meta.test.ts"
   r: pass
-next: ["§1.3 next: scenes for other blocks (reading, speaking)", "§1.4 NPCs (Gespräch Live in the building, brain level + recent errors in the system prompt)", "then §3 Sprachmelodie", "optional: live weather needs a separate decision (key/cost)"]
-avoid: ["no brand names on buildings (no Billa etc.)", "keep the list view as the accessible default", "never store notes/names with appointments", "never send learning events off the device", "do not apply DB changes to the hotel Supabase project", "pkill -f vitest kills the shell"]
+- c: "Full npm test (Node 26 with --localstorage-file): 189 files passed, 8 failed; 1433 tests passed, 14 failed (existing exercise/placement/game UI and storage tests). One storage failure also reproduces on unchanged HEAD; remaining failures not isolated. See /tmp/deutschweg-tests.log in this session."
+  r: fail
+- c: "Browser: local page and video checkbox persist after reload"
+  r: pass
+next: ["Investigate the 14 full-suite failures under the project-supported Node version; focused new-path tests pass.", "Review YouTube videos periodically for availability and instructional quality; link titles and descriptions were researched, not fully watched.", "A1 course data and the 400-word selection benefit from pedagogical review."]
+avoid: ["Do not present the checklist as a proficiency assessment; word/video marks are self-reported and local only.", "Noindex is not access control; do not describe the route as private.", "Do not weaken the existing guest/auth gate."]

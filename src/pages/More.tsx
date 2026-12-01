@@ -19,6 +19,7 @@ export default function More() {
       title: t('more.learn'),
       items: [
         { to: '/spiele', label: t('more.games'), icon: Gamepad2, tint: '#7B1FA2' },
+        { to: '/gulben', label: t('gulben.entry'), icon: BookOpenCheck, tint: '#6CC4B8' },
         { to: '/path', label: t('more.path'), icon: Compass, tint: '#9A8CF5' },
         { to: '/music', label: t('more.music'), icon: Music, tint: '#F2789A' },
         level === 'C1'

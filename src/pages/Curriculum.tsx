@@ -50,6 +50,8 @@ export default function Curriculum() {
         </div>
       )}
 
+      <div className="mb-4 px-4"><Link to="/gulben" className="card block p-4 font-bold text-primary">{t('gulben.entry')} →</Link></div>
+
       {/* Seviye seçici — Müfredat tabı aktif seviyeye göre açılır */}
       <div className="mb-3 flex gap-2 px-4">
         {(['A1', 'A2', 'B1', 'C1'] as const).map((lv) => (

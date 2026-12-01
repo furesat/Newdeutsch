@@ -22,6 +22,7 @@ const Impressum = lazy(() => import('@/pages/Impressum'));
 const Privacy = lazy(() => import('@/pages/Privacy'));
 const Onboarding = lazy(() => import('@/pages/Onboarding'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
+const GulbenPlan = lazy(() => import('@/pages/GulbenPlan'));
 const Curriculum = lazy(() => import('@/pages/Curriculum'));
 const ModuleDetail = lazy(() => import('@/pages/ModuleDetail'));
 const LessonPage = lazy(() => import('@/pages/LessonPage'));
@@ -189,6 +190,7 @@ export default function App() {
               element={onboarded ? <Dashboard /> : <Navigate to="/onboarding" replace />}
             />
             <Route path="/curriculum" element={<Curriculum />} />
+            <Route path="/gulben" element={<GulbenPlan />} />
             <Route path="/module/:id" element={<ModuleDetail />} />
             <Route path="/lesson/:id" element={<LessonPage />} />
             <Route path="/review" element={<Review />} />

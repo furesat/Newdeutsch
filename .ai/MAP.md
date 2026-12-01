@@ -43,3 +43,5 @@ estate:   /private/estate-wars[/room/:id] -> vercel.json rewrite -> estate-wars.
 
 
 estate-bots: engine/compat.ts legacy snapshot defaults; engine/bot/{planner,evaluator,risk,finance,auction,trade,strategies,types}.ts pure public-information policies -> server/botRunner.ts one due CAS intent per authenticated state heartbeat -> existing Supabase RPC/broadcast. ui/LobbySeats.tsx selected 2–4 seats; bots no seat tokens. Migration 20261026235744_estate_multiplayer_bots.sql shared human invites. Tests: scripts/estate-{bot-tournament,multiplayer-e2e,postgres-check,responsive}.mjs; docs/estate-wars/MULTIPLAYER_BOTS.md + SUPABASE_CLAUDE_TASK.md.
+
+A2 preparation: `/gulben` → `src/pages/GulbenPlan.tsx`, `src/features/gulben/{plan.ts,words.json}`; eight-week A1 path reuses COURSE modules and progress; video/word checklist localStorage per active profile, not cloud. Noindex, not access control.
