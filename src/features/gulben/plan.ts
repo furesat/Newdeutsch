@@ -109,6 +109,7 @@ export const BRIDGES: Bridge[] = [
   },
   {
     title: 'seit / vor / nach: zamanı doğru anlat',
+    videos: [{ title: 'A1 Ders 76: Zamansal edatlar (in, vor, nach, für)', id: 'I0AWXIIZ5p0' }],
     story: 'Bir zaman çizgisi düşün ve “şimdi”de dur. seit: geçmişten bugüne uzanan çizgi (hâlâ sürüyor). vor: geçmişte kalmış tek bir nokta (bitti). nach: bir olayın hemen arkasındaki an. Hangisini söyleyeceğini çizginin şekli belirler.',
     visual: { kind: 'timeline', caption: 'Bir sözcük seç ve çizginin nasıl çizildiğini izle.' },
     mistakes: ['✗ seit drei Jahre → ✓ seit drei Jahren (üçü de Dativ; -n ekini kalıpla öğren).', '✗ Ich lerne vor einem Jahr Deutsch → ✓ seit einem Jahr (hâlâ öğreniyorsun).', '✗ nach der Arbeit’ı “iş sonrası” çevirip nach Arbeit yazmak → ✓ nach der Arbeit.'],
@@ -344,6 +345,24 @@ export const INTRO: Bridge[] = [
 
 /** Extra videos per week (index = week). Alphabet and pronunciation for week 1, where they are needed first. */
 export const WEEK_VIDEOS: Record<number, Video[]> = {
+  2: [
+    { title: 'A1 Intensiv Ders 3: Die Uhrzeit, saat sorma ve söyleme', id: '1Hai9GeHMyk' },
+    { title: 'Sıfırdan Almanca A1 Ders 34: Saatler nasıl söylenir? (offizielle Zeit)', id: 'J4VsyRggSUA' },
+    { title: 'Ders 29: Almanca saatler, çeyrek, geçiyor, yarım kalıpları', id: 'Ts9emcyTZpY' },
+  ],
+  3: [
+    { title: 'A1 Ders 18: Akkusativ, “kein” ile olumsuz cümle', id: '3V1btRG0YKo' },
+    { title: 'A1 Ders 11: nicht ve keine, aralarındaki farklar', id: 'cHXTvZUlz9k' },
+    { title: 'Temel A1/A2 Ders 15: Akkusativ, Was / Wen soruları', id: 'Y3a1SfoJI7g' },
+  ],
+  4: [
+    { title: 'A1-A2 Präpositionen mit Dativ: Dativ alan edatlar', id: '9KovMMFCz5U' },
+  ],
+  6: [
+    { title: 'Körperteile und Gesundheit A1/A2: vücudumuzun bölümleri ve hastalıklar', id: 'mTfIm5i7YUI' },
+    { title: 'Temel A1/A2 Ders 33: Almanca vücudumuz, hastalıklarımızı söyleme', id: 'v3h9HC-gzbQ' },
+    { title: '28. Ders: Almanca hastalık', id: 'RYysT0SSeIo' },
+  ],
   1: [
     { title: 'Artikelleri aklımda tutamıyorum diyenlere: 4 etkili yöntem', id: 'tquU9AjWu-0' },
     { title: '21. Ders (A1) Artikel bulma yöntemleri: DAS', id: '93V4II90WcE' },
