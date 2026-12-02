@@ -152,6 +152,8 @@ export const en: Record<MessageKey, string> = {
   "side.fastTrackWeek": "Week {n} / 8",
   "side.fastTrackSoon": "Starts 1 December",
   "side.fastTrackDone": "Done · A2 readiness check",
+  "side.update": "Update app",
+  "side.updating": "Updating…",
   "side.menu": "Main menu",
   "side.days": "{n} days",
   "side.profile": "Profile & badges",

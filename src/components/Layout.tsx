@@ -2,6 +2,7 @@ import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
 import { AcademyNavItem } from '@/features/academy/AcademyNavItem';
 import { useT, type MessageKey } from '@/i18n';
 import { planDay } from '@/features/gulben/schedule';
+import { forceUpdate } from '@/lib/chunkRecovery';
 import { MiniPlayer } from '@/features/music/MiniPlayer';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
@@ -165,6 +166,7 @@ function SidebarNav() {
   const active = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
   const lvl = levelInfo(progress.xp);
   const dueCount = useLiveQuery(() => countDue(), [activeProfileId], 0) ?? 0;
+  const [updating, setUpdating] = useState(false);
   const plan = planDay();
   const fastTrackWeek = plan.phase === 'before' ? T('side.fastTrackSoon') : plan.phase === 'after' ? T('side.fastTrackDone') : T('side.fastTrackWeek', { n: plan.week + 1 });
 
@@ -254,6 +256,15 @@ function SidebarNav() {
           </span>
           <span className="chip bg-surface-2 text-muted">Lv.{lvl.level}</span>
         </div>
+        <button
+          type="button"
+          disabled={updating}
+          onClick={() => { setUpdating(true); void forceUpdate(); }}
+          className="flex w-full items-center gap-2.5 rounded-xl border border-border px-3 py-2 text-sm font-semibold text-text transition-colors hover:bg-surface-2 disabled:opacity-60"
+        >
+          <RefreshCw size={16} aria-hidden className={cn('shrink-0 text-primary', updating && 'animate-spin')} />
+          <span className="flex-1 text-left">{updating ? T('side.updating') : T('side.update')}</span>
+        </button>
         <NavLink
           to="/profile"
           className="flex items-center gap-2.5 rounded-xl p-2.5 hover:bg-surface-2 transition-colors"

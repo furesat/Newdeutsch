@@ -158,6 +158,8 @@ export const tr = {
   'side.fastTrackWeek': '{n}. hafta / 8',
   'side.fastTrackSoon': '1 Aralık’ta başlıyor',
   'side.fastTrackDone': 'Tamamlandı · A2 kapı kontrolü',
+  'side.update': 'Sürümü güncelle',
+  'side.updating': 'Güncelleniyor…',
   'side.menu': 'Ana menü',
   'side.days': '{n} gün',
   'side.profile': 'Profil & Rozetler',

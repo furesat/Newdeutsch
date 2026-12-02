@@ -31,6 +31,16 @@ export async function hardReload(): Promise<void> {
   window.location.reload();
 }
 
+/** Kullanıcının düğmeyle başlattığı güncelleme: HTTP önbelleğindeki index.html'i de tazeleyip sonra sert yeniler. */
+export async function forceUpdate(): Promise<void> {
+  try {
+    await Promise.all([fetch('/', { cache: 'reload' }), fetch('/index.html', { cache: 'reload' })]);
+  } catch {
+    /* çevrimdışı olabilir; yine de yenile */
+  }
+  await hardReload();
+}
+
 /** Otomatik kurtarmayı bir kez dener; yenileme başlatıldıysa true döner. */
 export function recoverOnce(): boolean {
   try {
