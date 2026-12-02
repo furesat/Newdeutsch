@@ -22,12 +22,12 @@ function TableVisual({ v }: { v: Of<'table'> }) {
   const hot = (r: number, c: number) => v.hot?.some(([hr, hc]) => hr === r && hc === c);
   return <Frame caption={v.caption}>
     <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{v.head.map((h) => <th key={h} className="border-b border-border px-2 py-1 text-xs uppercase text-muted">{h}</th>)}</tr></thead>
-      <tbody>{v.rows.map((row, r) => <tr key={row[0]} className="border-b border-border/50">{row.map((cell, c) => {
+      <tbody>{v.rows.map((row, r) => <tr key={r} className="border-b border-border/50">{row.map((cell, c) => {
         const id = `${r}:${c}`;
         const speakable = v.speak?.includes(c);
         const cls = cn('px-2 py-1.5', c === 0 && 'font-semibold text-muted', hot(r, c) && 'bg-amber-100 font-bold text-amber-900', active === id && 'ring-2 ring-primary');
         return <td key={id} className={cls}>{speakable
-          ? <button type="button" className="inline-flex items-center gap-1 text-left" aria-label={`${row[0]} ${cell}`} onClick={() => { setActive(id); speak(c === row.length - 1 && cell.includes(' ') ? cell : `${row[0].split(' ')[0]} ${cell}`); }}><Volume2 size={12} aria-hidden className="shrink-0 text-primary" />{cell}</button>
+          ? <button type="button" className="inline-flex items-center gap-1 text-left" aria-label={c === 0 ? cell : `${row[0]} ${cell}`} onClick={() => { setActive(id); speak(c === 0 || (c === row.length - 1 && cell.includes(' ')) ? cell : `${row[0].split(' ')[0]} ${cell}`); }}><Volume2 size={12} aria-hidden className="shrink-0 text-primary" />{cell}</button>
           : cell}</td>;
       })}</tr>)}</tbody></table></div>
   </Frame>;

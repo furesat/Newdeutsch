@@ -26,8 +26,8 @@ describe('Gülben plan page', () => {
 
   it('shows explanations and interactive visuals in the bridges', () => {
     render(<MemoryRouter><GulbenPlan /></MemoryRouter>);
-    expect(screen.getAllByText('Önce fikir').length).toBe(8);
-    expect(screen.getAllByText('Sık yapılan hatalar').length).toBe(8);
+    expect(screen.getAllByText('Önce fikir').length).toBe(13);
+    expect(screen.getAllByText('Sık yapılan hatalar').length).toBe(13);
     fireEvent.click(screen.getByRole('button', { name: 'ich war' }));
     expect(speak).toHaveBeenCalledWith('ich war');
     fireEvent.click(screen.getByRole('button', { name: 'weil' }));
@@ -53,5 +53,14 @@ describe('Gülben plan page', () => {
   it('recaps earlier bridges from week 2 on', () => {
     render(<MemoryRouter><GulbenPlan /></MemoryRouter>);
     expect(screen.getAllByText('Geçen haftaların tekrarı')).toHaveLength(7);
+  });
+
+  it('explains sein / haben / verb endings in the foundation section', () => {
+    render(<MemoryRouter><GulbenPlan /></MemoryRouter>);
+    expect(screen.getByText('Başlangıç: 5 temel taş')).toBeInTheDocument();
+    expect(screen.getByText(/sein: Almancanın am \/ is \/ are/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'ich bin' }));
+    expect(speak).toHaveBeenCalledWith('ich bin');
+    expect(screen.getAllByText('Anladım')).toHaveLength(5);
   });
 });

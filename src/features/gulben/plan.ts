@@ -241,3 +241,94 @@ export const STARTERS: [string, string][][] = [
   [['Ich habe Kopfschmerzen.', 'Başım ağrıyor.'], ['Ich möchte einen Termin, bitte.', 'Randevu istiyorum, lütfen.'], ['Mir tut der Rücken weh.', 'Sırtım ağrıyor.'], ['Heute ist es kalt und windig.', 'Bugün hava soğuk ve rüzgârlı.'], ['Ich brauche eine Jacke.', 'Bir ceket ihtiyacım var.']],
   [['Gestern habe ich Pizza gemacht.', 'Dün pizza yaptım.'], ['Am Samstag bin ich nach Graz gefahren.', 'Cumartesi Graz’a gittim.'], ['Dann habe ich einen Freund getroffen.', 'Sonra bir arkadaşla buluştum.'], ['Früher war ich oft müde.', 'Eskiden sık sık yorgundum.'], ['Ich habe viel gelernt.', 'Çok şey öğrendim.']],
 ];
+
+/**
+ * "Foundation stones": the very first ideas (who is speaking, sein = am/is/are, haben, verb endings, verb in
+ * second place). Same card shape as the A2 bridges; read in the first two days before week 1 lessons.
+ */
+export const INTRO: Bridge[] = [
+  {
+    title: '1 · ich, du, er…: kimden söz ediyoruz?',
+    story: 'Türkçede “geliyorum” tek kelimedir; “ben” demen gerekmez. Almancada fiilin sonu yetmez: kimin yaptığını ayrıca söylersin, Ich komme. Bu yüzden önce küçük bir kadro tanı: dokuz kişi, altı fiil biçimi.',
+    visual: { kind: 'table', caption: 'Bir satıra dokun, sesli okunsun. Sarı satır: resmî “siz”; büyük S ile yazılır.', head: ['Almanca', 'Türkçesi', 'Ne zaman?'], rows: [['ich', 'ben', 'kendin hakkında'], ['du', 'sen', 'arkadaş, aile, çocuk'], ['er', 'o (erkek)', 'bir erkek'], ['sie', 'o (kadın)', 'bir kadın'], ['es', 'o (nesne)', 'şey, hava, çocuk'], ['wir', 'biz', 'sen + başkaları'], ['ihr', 'siz (samimi)', 'birkaç arkadaşına'], ['sie', 'onlar', 'birkaç kişi'], ['Sie', 'siz (resmî)', 'yabancı, öğretmen, doktor']], hot: [[8, 0], [8, 1], [8, 2]], speak: [0] },
+    mistakes: ['✗ Bin müde. → ✓ Ich bin müde. (zamiri atlama)', '✗ Frau Berger, woher kommst du? → ✓ woher kommen Sie? (yabancıya Sie)', '✗ sie ve Sie’yi karıştırmak: cümle başında bile resmî Sie hep büyük S.'],
+    why: 'Her Almanca cümlenin başı kimin konuştuğunu söyler. Bu dokuz sözcük sonraki her şeyin temeli.',
+    rules: ['Kendin için ich, karşındaki samimi tek kişi için du, yabancı ya da saygı gereken kişi için Sie.', 'er / sie / es üçü de “o”dur; cinsiyet kişinin değil kelimenin cinsiyetine bakar: das Kind = es.', 'sie (küçük s) hem “o (kadın)” hem “onlar” demek olabilir; fiil hangisi olduğunu söyler.'],
+    examples: [['Ich heiße Gülben.', 'Adım Gülben.'], ['Wie heißt du?', 'Senin adın ne?'], ['Wie heißen Sie?', 'Sizin adınız ne? (resmî)'], ['Er kommt aus Wien.', 'O Viyana’lı.'], ['Wir wohnen hier.', 'Biz burada yaşıyoruz.']],
+    checks: [
+      { q: 'Doktora soruyorsun: Woher ___?', options: ['kommst du', 'kommen Sie', 'kommt ihr'], answer: 'kommen Sie', why: 'Doktor yabancı biri: resmî Sie.' },
+      { q: 'Arkadaşına: “Sen yorgunsun.”', options: ['Sie sind müde.', 'Du bist müde.', 'Ich bist müde.'], answer: 'Du bist müde.', why: 'Samimi tek kişi: du.' },
+      { q: 'Das Kind → hangi zamir?', options: ['er', 'sie', 'es'], answer: 'es', why: 'das Kind nötr: es.' },
+    ],
+    grammar: ['3.1'],
+    a2: 'Giriş',
+  },
+  {
+    title: '2 · sein: Almancanın am / is / are’ı',
+    story: 'İngilizcede I am, you are, he is dersin; Almancada aynı iş sein ile yapılır. Türkçede “öğrenciyim” sondaki -im ekiyle söylenir; Almancada ek yok, ayrı bir kelime var: Ich bin Studentin. Bu fiil düzensizdir: ezberlemekten başka yol yok, ama sadece altı biçimi var.',
+    visual: { kind: 'table', caption: 'Dokun ve dinle. İngilizce karşılığı yanında: bin = am, ist = is, sind = are.', head: ['Kişi', 'sein', 'İngilizce', 'Örnek'], rows: [['ich', 'bin', 'am', 'Ich bin müde.'], ['du', 'bist', 'are', 'Du bist nett.'], ['er / sie / es', 'ist', 'is', 'Er ist Lehrer.'], ['wir', 'sind', 'are', 'Wir sind hier.'], ['ihr', 'seid', 'are', 'Ihr seid spät.'], ['sie / Sie', 'sind', 'are', 'Sie sind Ärztin.']], hot: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], speak: [1, 3] },
+    mistakes: ['✗ Ich bist / Er sind → ✓ Ich bin / Er ist (kişiyle fiil uyuşmalı).', '✗ Ich habe 25 Jahre. → ✓ Ich bin 25 Jahre alt. (yaş için sein)', '✗ Ich Gülben. → ✓ Ich bin Gülben. (Türkçedeki gibi fiilsiz bırakma)'],
+    why: 'Kim olduğunu, nerede olduğunu ve nasıl olduğunu sein ile söylersin: kimlik, yer, durum.',
+    rules: ['Kimlik: Ich bin Gülben. Meslek: Er ist Lehrer. (meslekte artikel yok)', 'Yer ve köken: Wir sind in Wien. Ich bin aus der Türkei.', 'Durum ve duygu: Ich bin müde. Das ist gut. Yaş: Ich bin 30 Jahre alt.'],
+    examples: [['Ich bin Gülben.', 'Ben Gülben’im.'], ['Du bist müde.', 'Sen yorgunsun.'], ['Er ist Lehrer.', 'O öğretmen.'], ['Wir sind in Wien.', 'Biz Viyana’dayız.'], ['Sind Sie Frau Berger?', 'Siz Bayan Berger misiniz?']],
+    checks: [
+      { q: 'Wir ___ aus der Türkei.', options: ['bin', 'sind', 'seid'], answer: 'sind', why: 'wir ile sein: sind.' },
+      { q: 'Er ___ 25 Jahre alt.', options: ['ist', 'hat', 'bist'], answer: 'ist', why: 'Yaş sein ile söylenir; er ile: ist.' },
+      { q: 'Arkadaşlarına: “Siz hazırsınız.”', options: ['Ihr seid bereit.', 'Ihr sind bereit.', 'Ihr bist bereit.'], answer: 'Ihr seid bereit.', why: 'ihr ile sein: seid.' },
+    ],
+    grammar: ['3.3'],
+    a2: 'Giriş',
+  },
+  {
+    title: '3 · haben: sahip olmak ve “var”',
+    story: 'Türkçede “bende bir kitap var” dersin; Almanca “ben bir kitaba sahibim” der: Ich habe ein Buch. Duygular da böyle: açlık sana “sahip olunan” bir şeydir, bu yüzden Ich habe Hunger (Ich bin Hunger değil!). Altı biçimi vardır ve du / er için küçük bir değişiklik içerir.',
+    visual: { kind: 'table', caption: 'Dokun ve dinle. Sarı hücreler düzensiz: b düşer.', head: ['Kişi', 'haben', 'Örnek'], rows: [['ich', 'habe', 'Ich habe Hunger.'], ['du', 'hast', 'Du hast Zeit.'], ['er / sie / es', 'hat', 'Sie hat einen Bruder.'], ['wir', 'haben', 'Wir haben ein Auto.'], ['ihr', 'habt', 'Ihr habt Glück.'], ['sie / Sie', 'haben', 'Sie haben Recht.']], hot: [[1, 1], [2, 1], [4, 1]], speak: [1, 2] },
+    mistakes: ['✗ Ich bin Hunger. → ✓ Ich habe Hunger. (açlık, susuzluk, korku: haben)', '✗ du habst / er habt → ✓ du hast / er hat.', '✗ Ich habe 25 Jahre. → ✓ Ich bin 25 Jahre alt.'],
+    why: 'sahip olmak, ailen, zamanın, dertlerin için haben; ayrıca çoğu geçmiş zaman cümlesinin yardımcı fiili.',
+    rules: ['Sahiplik: Ich habe ein Handy. Aile: Sie hat zwei Kinder.', 'Duyguların çoğu: Hunger, Durst, Angst, Zeit, Kopfschmerzen haben.', 'Olumsuz: kein / keine ile: Ich habe keine Zeit. (sonraki haftada ayrıntısı)'],
+    examples: [['Ich habe Hunger.', 'Acıktım.'], ['Hast du Zeit?', 'Vaktin var mı?'], ['Er hat zwei Kinder.', 'İki çocuğu var.'], ['Wir haben ein Auto.', 'Bir arabamız var.'], ['Habt ihr Durst?', 'Susadınız mı?']],
+    checks: [
+      { q: 'Du ___ Zeit.', options: ['habst', 'hast', 'hat'], answer: 'hast', why: 'du ile haben: hast.' },
+      { q: 'Er ___ einen Bruder.', options: ['hat', 'habe', 'habt'], answer: 'hat', why: 'er ile haben: hat.' },
+      { q: '“Acıktım.”', options: ['Ich bin Hunger.', 'Ich habe Hunger.', 'Ich hat Hunger.'], answer: 'Ich habe Hunger.', why: 'Açlık haben ile söylenir.' },
+    ],
+    grammar: ['3.3'],
+    a2: 'Giriş',
+  },
+  {
+    title: '4 · Fiil = kök + kişi eki',
+    story: 'Türkçede gel-iyor-um, gel-iyor-sun, gel-iyor: kök sabit, ek değişir. Almancada da öyle: kom-me, kom-mst… değil, komm-e, komm-st, komm-t. Mastarın son -en ekini at, kalan kök olur; sonra kişiye göre ek takarsın. Düzenli fiillerin hepsi aynı kalıbı izler.',
+    visual: { kind: 'table', caption: 'Üç fiile de aynı ekler gelir. Sarı sütun: ekler.', head: ['Kişi', 'ek', 'kommen', 'wohnen', 'lernen'], rows: [['ich', '-e', 'komme', 'wohne', 'lerne'], ['du', '-st', 'kommst', 'wohnst', 'lernst'], ['er / sie / es', '-t', 'kommt', 'wohnt', 'lernt'], ['wir', '-en', 'kommen', 'wohnen', 'lernen'], ['ihr', '-t', 'kommt', 'wohnt', 'lernt'], ['sie / Sie', '-en', 'kommen', 'wohnen', 'lernen']], hot: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], speak: [2, 3, 4] },
+    mistakes: ['✗ Ich kommst / Du komme → ✓ Ich komme / Du kommst (ek kişiye uymalı).', '✗ Wir kommt → ✓ Wir kommen (wir ve sie ile mastar biçimi).', '✗ Ich komm aus … → ✓ Ich komme aus … (ich’te -e düşmez).'],
+    why: 'Almancadaki fiillerin büyük çoğunluğu düzenlidir: bir kez öğren, yüzlerce fiile uygula.',
+    rules: ['Mastar: kommen → kök komm-. Mastar her zaman -en (ya da -n) ile biter.', 'Ekler: ich -e · du -st · er/sie/es -t · wir -en · ihr -t · sie/Sie -en.', 'Kök d/t ile bitiyorsa araya e girer: arbeiten → du arbeitest, er arbeitet.'],
+    examples: [['Ich komme aus der Türkei.', 'Türkiye’denim.'], ['Wo wohnst du?', 'Nerede yaşıyorsun?'], ['Wir lernen Deutsch.', 'Almanca öğreniyoruz.'], ['Er arbeitet in Wien.', 'Viyana’da çalışıyor.'], ['Was machen Sie?', 'Ne yapıyorsunuz?']],
+    checks: [
+      { q: 'Du ___ Deutsch. (lernen)', options: ['lerne', 'lernst', 'lernt'], answer: 'lernst', why: 'du → -st.' },
+      { q: 'Wir ___ in Wien. (wohnen)', options: ['wohnt', 'wohne', 'wohnen'], answer: 'wohnen', why: 'wir → -en.' },
+      { q: 'Er ___ heute. (arbeiten)', options: ['arbeitet', 'arbeit', 'arbeitt'], answer: 'arbeitet', why: 'Kök t ile bitiyor: araya e girer.' },
+    ],
+    grammar: ['3.2'],
+    a2: 'Giriş',
+  },
+  {
+    title: '5 · Fiil ikinci sırada: cümle ve soru',
+    story: 'Türkçede fiil sonda: “Ben Türkiye’denim”. Almancada fiil ikinci sırada duran bir menteşedir: Ich komme aus der Türkei. Soru kelimesi (W-Frage) varsa fiil yine ikinci sırada kalır, yalnızca ilk sıraya soru kelimesi gelir. “Evet / hayır” sorusunda ise fiil en başa fırlar.',
+    visual: { kind: 'swap', caption: 'Üç düğmeyi sırayla seç: sarı fiilin yerini takip et.', states: [
+      { label: 'Cümle', note: 'Cümle: fiil 2. sırada.', chips: [{ id: 'w', text: 'Ich' }, { id: 'v', text: 'komme', hot: true }, { id: 'p', text: 'aus der Türkei.' }] },
+      { label: 'Soru kelimeli', note: 'W-soru: soru kelimesi 1., fiil yine 2.', chips: [{ id: 'q', text: 'Woher' }, { id: 'v', text: 'kommst', hot: true }, { id: 'w', text: 'du?' }] },
+      { label: 'Evet / hayır', note: 'Evet/hayır sorusu: fiil 1. sıraya çıkar.', chips: [{ id: 'v', text: 'Kommst', hot: true }, { id: 'w', text: 'du' }, { id: 'p', text: 'aus der Türkei?' }] },
+    ] },
+    mistakes: ['✗ Ich aus der Türkei komme. → ✓ Ich komme aus der Türkei. (fiil 2.)', '✗ Woher du kommst? → ✓ Woher kommst du? (soru kelimesinden sonra fiil)', '✗ Du kommst aus Wien? (sohbette olur ama doğru soru) → ✓ Kommst du aus Wien?'],
+    why: 'Fiilin yeri doğru olursa kelime sırası geri kalanı affeder. Tek bir kural: ikinci sıra.',
+    rules: ['Bildirme: ilk öge + fiil + geri kalan. Heute lerne ich Deutsch. (önce Heute gelince özne fiilden sonra gelir)', 'Soru kelimeleri: wer (kim) · was (ne) · wo (nerede) · woher (nereden) · wohin (nereye) · wie (nasıl) · wann (ne zaman) · warum (neden).', 'Evet/hayır sorusu: fiil + özne + …? Kommst du?'],
+    examples: [['Wie heißt du?', 'Adın ne?'], ['Wo wohnst du?', 'Nerede yaşıyorsun?'], ['Was machst du heute?', 'Bugün ne yapıyorsun?'], ['Heute lerne ich Deutsch.', 'Bugün Almanca öğreniyorum.'], ['Bist du müde?', 'Yorgun musun?']],
+    checks: [
+      { q: 'Woher ___ du?', options: ['kommst', 'du kommst', 'komme'], answer: 'kommst', why: 'Soru kelimesinden hemen sonra fiil.' },
+      { q: 'Heute ___ ich Deutsch.', options: ['lerne', 'ich lerne', 'lernen'], answer: 'lerne', why: 'Heute ilk öge; fiil 2., özne ondan sonra.' },
+      { q: '“Yorgun musun?” (evet/hayır)', options: ['Du bist müde?', 'Bist du müde?', 'Müde bist du?'], answer: 'Bist du müde?', why: 'Evet/hayır sorusunda fiil başa.' },
+    ],
+    grammar: ['3.9', '3.10'],
+    a2: 'Giriş',
+  },
+];
