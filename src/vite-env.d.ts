@@ -21,3 +21,6 @@ interface ImportMetaEnv {
   /** Comma list of developer emails that may open every local profile on a device. */
   readonly VITE_ADMIN_EMAILS?: string;
 }
+
+declare const __BUILD_ID__: string;
+declare const __BUILD_TIME__: string;

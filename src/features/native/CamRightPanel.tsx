@@ -1,5 +1,6 @@
 // Masaüstü Cam sağ paneli (xl+): günlük halkalar, tekrar çağrısı, haftalık konuşma, seviye yolu,
 // günün resimli kelimesi ve son kaydedilen kelimeler. Ana sayfada halkalar ve resimli kelime ortada olduğundan gizli.
+import { UpdateButton } from '@/components/UpdateButton';
 import { Link, useLocation } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, BookOpen, Flame, Layers, Mic, Zap } from 'lucide-react';
@@ -117,6 +118,7 @@ export function CamRightPanel() {
           </div>
         </section>
       )}
+      <UpdateButton className="mt-2" />
     </aside>
   );
 }

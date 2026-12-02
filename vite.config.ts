@@ -24,6 +24,8 @@ export default defineConfig({
   define: {
     __SUPABASE_URL__: JSON.stringify(SUPABASE_URL),
     __SUPABASE_ANON_KEY__: JSON.stringify(SUPABASE_ANON_KEY),
+    __BUILD_ID__: JSON.stringify((process.env.VERCEL_GIT_COMMIT_SHA || 'dev').slice(0, 7)),
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
   },
   plugins: [
     react(),

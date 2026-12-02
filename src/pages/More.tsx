@@ -6,6 +6,7 @@ import { useStore } from '@/store/useStore';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
+import { UpdateButton } from '@/components/UpdateButton';
 import { AcademyNavItem } from '@/features/academy/AcademyNavItem';
 
 // iOS uygulamasının 5. sekmesi: alt çubuğa sığmayan bölümler (web'de de erişilebilir, noindex).
@@ -69,6 +70,7 @@ export default function More() {
             </ul>
           </section>
         ))}
+        <UpdateButton className="mt-2" />
       </div>
     </div>
   );

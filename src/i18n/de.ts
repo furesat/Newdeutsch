@@ -152,6 +152,7 @@ export const de: Record<MessageKey, string> = {
   "side.fastTrackWeek": "Woche {n} / 8",
   "side.fastTrackSoon": "Start am 1. Dezember",
   "side.fastTrackDone": "Fertig · A2-Startcheck",
+  "side.version": "Version",
   "side.update": "Version aktualisieren",
   "side.updating": "Aktualisiere …",
   "side.menu": "Hauptmenü",

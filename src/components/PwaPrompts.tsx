@@ -15,7 +15,15 @@ export function PwaPrompts() {
     offlineReady: [offlineReady, setOfflineReady],
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
-  } = useRegisterSW();
+  } = useRegisterSW({
+    // Sayfa açık kalsa da yeni yayını yakala: dakikada bir ve sekmeye dönünce servis çalışanını yokla.
+    onRegisteredSW(_url, reg) {
+      if (!reg) return;
+      const check = () => { if (navigator.onLine) void reg.update().catch(() => undefined); };
+      setInterval(check, 60_000);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+    },
+  });
 
   const [installEvt, setInstallEvt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showIOSHelp, setShowIOSHelp] = useState(false);
