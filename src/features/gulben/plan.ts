@@ -157,6 +157,7 @@ export const BRIDGES: Bridge[] = [
   },
   {
     title: 'weil: fiil cümlenin sonuna gider',
+    videos: [{ title: 'Almanca A2 Ders 16: weil, çünkü, dığı için bağlacı', id: '9v_9kmysQNs' }, { title: 'A2 Ders 1: Nebensätze Kausal - weil / da', id: 'lqxzNtW4lDw' }, { title: 'Almanca Adası 39: A2 dass, wenn, weil yan cümle bağlaçları', id: 'j_bfhCpNUro' }],
     story: 'Türkçede yan cümlede fiil zaten sondadır: “çünkü ben yorgun-um”. Almanca weil’de aynısını yapar: weil ich müde bin. Yani bu, Türkçe konuşan biri için yabancı değil, tanıdık bir düzen! Zorluk, denn ile karıştırmaktır; denn’de fiil yerinde kalır.',
     visual: { kind: 'swap', caption: 'Üç düğmeyi sırayla seç: fiilin (turuncu) nasıl kaydığını izle.', states: [
       { label: 'denn', note: 'denn ana cümle bağlar: bin ikinci sırada kalır.', chips: [{ id: 'i1', text: 'Ich' }, { id: 'bl', text: 'bleibe' }, { id: 'zh', text: 'zu Hause,' }, { id: 'cj', text: 'denn', hot: true }, { id: 'i2', text: 'ich' }, { id: 'bin', text: 'bin', hot: true }, { id: 'mu', text: 'müde' }] },
@@ -320,6 +321,7 @@ export const INTRO: Bridge[] = [
   },
   {
     title: '5 · Fiil ikinci sırada: cümle ve soru',
+    videos: [{ title: 'Almanca A1 Ders 16: W - Soruları (W - Fragen)', id: 'Nm41UHSXmFI' }, { title: 'Sıfırdan Almanca A1 Ders 31: W-Fragen', id: '5wl7tNFLPRo' }, { title: '11. DERS: Satzbau - Cümle yapımı (A1)', id: '9ISeYR6a34s' }, { title: 'A1 Gramer: W-Fragen ve Ja/Nein Fragesätze (5N1K soruları)', id: 'RfF1VQyl2Mg' }],
     story: 'Türkçede fiil sonda: “Ben Türkiye’denim”. Almancada fiil ikinci sırada duran bir menteşedir: Ich komme aus der Türkei. Soru kelimesi (W-Frage) varsa fiil yine ikinci sırada kalır, yalnızca ilk sıraya soru kelimesi gelir. “Evet / hayır” sorusunda ise fiil en başa fırlar.',
     visual: { kind: 'swap', caption: 'Üç düğmeyi sırayla seç: sarı fiilin yerini takip et.', states: [
       { label: 'Cümle', note: 'Cümle: fiil 2. sırada.', chips: [{ id: 'w', text: 'Ich' }, { id: 'v', text: 'komme', hot: true }, { id: 'p', text: 'aus der Türkei.' }] },
@@ -342,6 +344,23 @@ export const INTRO: Bridge[] = [
 
 /** Extra videos per week (index = week). Alphabet and pronunciation for week 1, where they are needed first. */
 export const WEEK_VIDEOS: Record<number, Video[]> = {
+  1: [
+    { title: 'Artikelleri aklımda tutamıyorum diyenlere: 4 etkili yöntem', id: 'tquU9AjWu-0' },
+    { title: '21. Ders (A1) Artikel bulma yöntemleri: DAS', id: '93V4II90WcE' },
+    { title: 'Almanca Artikeller: der, die, das (quiz ve örnekli anlatım)', id: '5lU899_HKc4' },
+  ],
+  5: [
+    { title: 'A1 Intensiv Ders 5: Modalverben “können”', id: 'ZcfDOPi_Ruc' },
+    { title: 'A1 Intensiv Ders 6: Modalverben “müssen”', id: 'hTQHIlRQQ68' },
+    { title: 'A1 Intensiv Ders 7: Modalverben “dürfen”', id: 'CCo1Xy4KcPs' },
+    { title: '20. Ders A1: Modalverben möchten / sollen / wollen', id: 'jKcVbnvVDH0' },
+  ],
+  7: [
+    { title: 'Temel A1/A2 Ders 25 (1): Perfekt, haben ve sein', id: '48QFoo37Nd4' },
+    { title: 'Temel A1/A2 Ders 25 (2): Perfekt, haben ve sein', id: '91GCuF1Tv4s' },
+    { title: 'A1 Ders 30: Perfekt, düzensiz fiiller (Starke Verben)', id: '5HeTmOzFp0k' },
+    { title: 'Almanca geçmiş zaman Perfekt: haben ve sein', id: '7rSlnRv7ZA8' },
+  ],
   0: [
     { title: '1. Ders (A1) Alman Alfabesi / Deutsches Alphabet', id: 'xTiopL8ALNg' },
     { title: 'Almanca Alfabe', id: 'AljMoTqTxFU' },
