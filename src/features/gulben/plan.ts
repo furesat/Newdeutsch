@@ -52,7 +52,10 @@ export type Visual =
   | { kind: 'case'; caption: string; rows: [string, string][]; notes: [string, string] }
   | { kind: 'timeline'; caption: string }
   | { kind: 'place'; caption: string };
+export type Video = { title: string; id: string };
 export type Bridge = {
+  /** Extra explanations on YouTube (titles as listed; quality not curated). */
+  videos?: Video[];
   title: string;
   /** One calm analogy that explains the idea before any rule. */
   story: string;
@@ -249,6 +252,7 @@ export const STARTERS: [string, string][][] = [
 export const INTRO: Bridge[] = [
   {
     title: '1 · ich, du, er…: kimden söz ediyoruz?',
+    videos: [{ title: '25. Ders (A1) Personalpronomen (kişi zamirleri)', id: 'UwVsxDl_6fQ' }, { title: 'Almanca - Türkçe A1 “Kişi zamirleri / die Personalpronomen”', id: 'N50wb2xL3DQ' }],
     story: 'Türkçede “geliyorum” tek kelimedir; “ben” demen gerekmez. Almancada fiilin sonu yetmez: kimin yaptığını ayrıca söylersin, Ich komme. Bu yüzden önce küçük bir kadro tanı: dokuz kişi, altı fiil biçimi.',
     visual: { kind: 'table', caption: 'Bir satıra dokun, sesli okunsun. Sarı satır: resmî “siz”; büyük S ile yazılır.', head: ['Almanca', 'Türkçesi', 'Ne zaman?'], rows: [['ich', 'ben', 'kendin hakkında'], ['du', 'sen', 'arkadaş, aile, çocuk'], ['er', 'o (erkek)', 'bir erkek'], ['sie', 'o (kadın)', 'bir kadın'], ['es', 'o (nesne)', 'şey, hava, çocuk'], ['wir', 'biz', 'sen + başkaları'], ['ihr', 'siz (samimi)', 'birkaç arkadaşına'], ['sie', 'onlar', 'birkaç kişi'], ['Sie', 'siz (resmî)', 'yabancı, öğretmen, doktor']], hot: [[8, 0], [8, 1], [8, 2]], speak: [0] },
     mistakes: ['✗ Bin müde. → ✓ Ich bin müde. (zamiri atlama)', '✗ Frau Berger, woher kommst du? → ✓ woher kommen Sie? (yabancıya Sie)', '✗ sie ve Sie’yi karıştırmak: cümle başında bile resmî Sie hep büyük S.'],
@@ -265,6 +269,7 @@ export const INTRO: Bridge[] = [
   },
   {
     title: '2 · sein: Almancanın am / is / are’ı',
+    videos: [{ title: 'Sıfırdan Almanca A1 Ders 16: haben/sein çekimi ve kullanımı', id: 'nG-8rDKOxfk' }, { title: '8. DERS - Almanca Yardımcı Fiiller Sein ve Haben', id: 'st9Z57G1ONw' }, { title: '29. Ders (A1) Sein & Haben (kullanım alanları ve farkları)', id: 'JOTKJyB94Nk' }],
     story: 'İngilizcede I am, you are, he is dersin; Almancada aynı iş sein ile yapılır. Türkçede “öğrenciyim” sondaki -im ekiyle söylenir; Almancada ek yok, ayrı bir kelime var: Ich bin Studentin. Bu fiil düzensizdir: ezberlemekten başka yol yok, ama sadece altı biçimi var.',
     visual: { kind: 'table', caption: 'Dokun ve dinle. İngilizce karşılığı yanında: bin = am, ist = is, sind = are.', head: ['Kişi', 'sein', 'İngilizce', 'Örnek'], rows: [['ich', 'bin', 'am', 'Ich bin müde.'], ['du', 'bist', 'are', 'Du bist nett.'], ['er / sie / es', 'ist', 'is', 'Er ist Lehrer.'], ['wir', 'sind', 'are', 'Wir sind hier.'], ['ihr', 'seid', 'are', 'Ihr seid spät.'], ['sie / Sie', 'sind', 'are', 'Sie sind Ärztin.']], hot: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], speak: [1, 3] },
     mistakes: ['✗ Ich bist / Er sind → ✓ Ich bin / Er ist (kişiyle fiil uyuşmalı).', '✗ Ich habe 25 Jahre. → ✓ Ich bin 25 Jahre alt. (yaş için sein)', '✗ Ich Gülben. → ✓ Ich bin Gülben. (Türkçedeki gibi fiilsiz bırakma)'],
@@ -281,6 +286,7 @@ export const INTRO: Bridge[] = [
   },
   {
     title: '3 · haben: sahip olmak ve “var”',
+    videos: [{ title: 'Almanca HABEN Çekimi Kolay Anlatım (A1)', id: 'yeR1SCxcGqQ' }, { title: 'Haben & sein fiillerinin şimdiki ve geçmiş zaman çekimleri (A1 Ders 12)', id: 'klJuoNXDw0E' }],
     story: 'Türkçede “bende bir kitap var” dersin; Almanca “ben bir kitaba sahibim” der: Ich habe ein Buch. Duygular da böyle: açlık sana “sahip olunan” bir şeydir, bu yüzden Ich habe Hunger (Ich bin Hunger değil!). Altı biçimi vardır ve du / er için küçük bir değişiklik içerir.',
     visual: { kind: 'table', caption: 'Dokun ve dinle. Sarı hücreler düzensiz: b düşer.', head: ['Kişi', 'haben', 'Örnek'], rows: [['ich', 'habe', 'Ich habe Hunger.'], ['du', 'hast', 'Du hast Zeit.'], ['er / sie / es', 'hat', 'Sie hat einen Bruder.'], ['wir', 'haben', 'Wir haben ein Auto.'], ['ihr', 'habt', 'Ihr habt Glück.'], ['sie / Sie', 'haben', 'Sie haben Recht.']], hot: [[1, 1], [2, 1], [4, 1]], speak: [1, 2] },
     mistakes: ['✗ Ich bin Hunger. → ✓ Ich habe Hunger. (açlık, susuzluk, korku: haben)', '✗ du habst / er habt → ✓ du hast / er hat.', '✗ Ich habe 25 Jahre. → ✓ Ich bin 25 Jahre alt.'],
@@ -297,6 +303,7 @@ export const INTRO: Bridge[] = [
   },
   {
     title: '4 · Fiil = kök + kişi eki',
+    videos: [{ title: 'Sıfırdan Almanca A1 Ders 14: Düzenli fiil nedir? ve çekimi', id: '_N78ZjrWWf8' }, { title: 'Almanca A1 - Bölüm 8: Düzenli fiil çekimi', id: 'vH-LM7-81CA' }, { title: '1- Almanca fiil çekimi (düzenli fiil)', id: 'MIvPogx_FUw' }],
     story: 'Türkçede gel-iyor-um, gel-iyor-sun, gel-iyor: kök sabit, ek değişir. Almancada da öyle: kom-me, kom-mst… değil, komm-e, komm-st, komm-t. Mastarın son -en ekini at, kalan kök olur; sonra kişiye göre ek takarsın. Düzenli fiillerin hepsi aynı kalıbı izler.',
     visual: { kind: 'table', caption: 'Üç fiile de aynı ekler gelir. Sarı sütun: ekler.', head: ['Kişi', 'ek', 'kommen', 'wohnen', 'lernen'], rows: [['ich', '-e', 'komme', 'wohne', 'lerne'], ['du', '-st', 'kommst', 'wohnst', 'lernst'], ['er / sie / es', '-t', 'kommt', 'wohnt', 'lernt'], ['wir', '-en', 'kommen', 'wohnen', 'lernen'], ['ihr', '-t', 'kommt', 'wohnt', 'lernt'], ['sie / Sie', '-en', 'kommen', 'wohnen', 'lernen']], hot: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], speak: [2, 3, 4] },
     mistakes: ['✗ Ich kommst / Du komme → ✓ Ich komme / Du kommst (ek kişiye uymalı).', '✗ Wir kommt → ✓ Wir kommen (wir ve sie ile mastar biçimi).', '✗ Ich komm aus … → ✓ Ich komme aus … (ich’te -e düşmez).'],
@@ -332,3 +339,12 @@ export const INTRO: Bridge[] = [
     a2: 'Giriş',
   },
 ];
+
+/** Extra videos per week (index = week). Alphabet and pronunciation for week 1, where they are needed first. */
+export const WEEK_VIDEOS: Record<number, Video[]> = {
+  0: [
+    { title: '1. Ders (A1) Alman Alfabesi / Deutsches Alphabet', id: 'xTiopL8ALNg' },
+    { title: 'Almanca Alfabe', id: 'AljMoTqTxFU' },
+    { title: 'Almanca Harf Birleşimleri (A1): ch, sch, ei, ie, eu', id: '5lC5S6SItRY' },
+  ],
+};

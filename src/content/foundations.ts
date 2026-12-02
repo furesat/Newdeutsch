@@ -45,6 +45,55 @@ export const foundations: Module = {
           pitfalls: ['ie ≠ ei: "ie" = ii, "ei" = ay. Liebe (liibe) ↔ Wein (vayn).'],
         },
         {
+          type: 'grammar',
+          title: '🔤 Alfabe: harflerin adları (26 harf)',
+          explanationMd:
+            'Almanca alfabede 26 harf var; Türkçeden farklı olarak **q, w, x** vardır ve **ç, ğ, ı, ş** yoktur. Harflerin **adlarını** bilmek, adını ya da e-postanı söylemek için şarttır: telefonda ve resmî yerlerde sürekli “Wie schreibt man das?” (Bu nasıl yazılıyor?) diye sorulur. Önemli üç harf adı: **e = “e”**, **i = “i”**, **j = “yot”**, **w = “ve”**, **v = “fau”**, **z = “tset”**. Tabloyu sesli oku, sonra kendi adını harfle.',
+          tables: [
+            {
+              headers: ['Harf', 'Adı (okunuş)', 'Örnek kelime'],
+              rows: [
+                ['A', 'a', 'Apfel (elma)'],
+                ['B', 'be', 'Banane (muz)'],
+                ['C', 'tse', 'Computer'],
+                ['D', 'de', 'Dusche (duş)'],
+                ['E', 'e', 'Eis (dondurma)'],
+                ['F', 'ef', 'Film'],
+                ['G', 'ge', 'Garten (bahçe)'],
+                ['H', 'ha', 'Haus (ev)'],
+                ['I', 'i', 'Insel (ada)'],
+                ['J', 'yot', 'Jacke (ceket)'],
+                ['K', 'ka', 'Kaffee (kahve)'],
+                ['L', 'el', 'Lampe (lamba)'],
+                ['M', 'em', 'Milch (süt)'],
+              ],
+            },
+            {
+              headers: ['Harf', 'Adı (okunuş)', 'Örnek kelime'],
+              rows: [
+                ['N', 'en', 'Nacht (gece)'],
+                ['O', 'o', 'Ofen (fırın)'],
+                ['P', 'pe', 'Pizza'],
+                ['Q', 'ku', 'Quark (lor)'],
+                ['R', 'er', 'Reis (pirinç)'],
+                ['S', 'es', 'Salz (tuz)'],
+                ['T', 'te', 'Tisch (masa)'],
+                ['U', 'u', 'Uhr (saat)'],
+                ['V', 'fau', 'Vogel (kuş)'],
+                ['W', 've', 'Wasser (su)'],
+                ['X', 'iks', 'Xylophon'],
+                ['Y', 'üpsilon', 'Yoga'],
+                ['Z', 'tset', 'Zug (tren)'],
+              ],
+            },
+          ],
+          examples: [
+            { de: 'Wie schreibt man das? – G, Ü, L, B, E, N.', tr: 'Bu nasıl yazılıyor? – G, Ü, L, B, E, N. (ge, üü, el, be, e, en)' },
+            { de: 'Wie ist Ihr Name? Buchstabieren Sie bitte.', tr: 'Adınız ne? Lütfen harf harf söyleyin.' },
+          ],
+          pitfalls: ['v harfinin adı “fau”, w harfinin adı “ve”: karıştırma. Wien = V-I-E-N değil, W-I-E-N (ve-i-e-en).', 'ß ayrı bir harf adıdır: “es-tset”. Alfabeye 26’dan ayrı sayılır.'],
+        },
+        {
           type: 'vocab',
           title: 'Özel Harfler',
           items: [

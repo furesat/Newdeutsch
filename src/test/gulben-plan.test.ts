@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE, COURSE_A2 } from '@/content/course';
 import { GRAMMAR_BANK } from '@/content/grammarBank';
-import { A2_PREVIEW, BRIDGES, GATE, INTRO, WEEK_STEPS, planDay, STARTERS, planWords, WEEKS } from '@/features/gulben/plan';
+import { A2_PREVIEW, BRIDGES, GATE, INTRO, WEEK_STEPS, planDay, STARTERS, WEEK_VIDEOS, planWords, WEEKS } from '@/features/gulben/plan';
 
 describe('A2 preparation path', () => {
   it('has eight weeks with real A1 lessons and a unique 400-item study set', () => {
@@ -67,5 +67,12 @@ describe('A2 preparation path', () => {
   it('gives each week five speaking frames', () => {
     expect(STARTERS).toHaveLength(8);
     for (const w of STARTERS) { expect(w).toHaveLength(5); for (const [de, tr] of w) expect(de.trim() && tr.trim()).toBeTruthy(); }
+  });
+
+  it('lists extra YouTube videos with well-formed ids and no duplicates', () => {
+    const vids = [...INTRO, ...BRIDGES].flatMap((b) => b.videos ?? []).concat(Object.values(WEEK_VIDEOS).flat());
+    expect(vids.length).toBeGreaterThanOrEqual(10);
+    for (const v of vids) { expect(v.id).toMatch(/^[\w-]{11}$/); expect(v.title.trim()).not.toBe(''); }
+    expect(new Set(vids.map((v) => v.id)).size).toBe(vids.length);
   });
 });
