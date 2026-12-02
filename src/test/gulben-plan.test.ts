@@ -76,3 +76,19 @@ describe('A2 preparation path', () => {
     expect(new Set(vids.map((v) => v.id)).size).toBe(vids.length);
   });
 });
+
+import { A1_DEPTH } from '@/content/a1Depth';
+describe('A1 depth blocks', () => {
+  it('attach to real lessons, right after the first grammar block, with a table or examples', () => {
+    for (const [id, block] of Object.entries(A1_DEPTH)) {
+      const lesson = COURSE.modules.flatMap((m) => m.lessons).find((l) => l.id === id);
+      expect(lesson, id).toBeTruthy();
+      const at = lesson!.blocks.findIndex((b) => b === block);
+      expect(at, id).toBeGreaterThan(0);
+      expect(lesson!.blocks[at - 1].type).toBe('grammar');
+      expect(block.explanationMd.length).toBeGreaterThan(200);
+      expect(block.examples.length).toBeGreaterThanOrEqual(3);
+      for (const t of block.tables ?? []) for (const r of t.rows) expect(r).toHaveLength(t.headers.length);
+    }
+  });
+});

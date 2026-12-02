@@ -18,6 +18,7 @@ import { m11 } from './modules/m11';
 import { m12 } from './modules/m12';
 import { m13 } from './modules/m13';
 import { m14 } from './modules/m14';
+import { A1_DEPTH } from './a1Depth';
 import { COURSE_A2 } from './a2';
 import { COURSE_B1 } from './b1';
 import { COURSE_EN_A1 } from './en';
@@ -28,6 +29,15 @@ export const COURSE: Course = {
   title: 'Deutsch da! A1',
   modules: [foundations, m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14],
 };
+
+// Her ders için varsa derinleştirme bloğunu ilk dil bilgisi bloğunun hemen arkasına koy.
+for (const m of COURSE.modules)
+  for (const l of m.lessons) {
+    const extra = A1_DEPTH[l.id];
+    if (!extra) continue;
+    const at = l.blocks.findIndex((b) => b.type === 'grammar');
+    l.blocks.splice(at < 0 ? 0 : at + 1, 0, extra);
+  }
 
 export { COURSE_A2, COURSE_B1, COURSE_EN_A1 };
 
