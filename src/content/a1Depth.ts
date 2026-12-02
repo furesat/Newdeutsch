@@ -1478,5 +1478,499 @@ export const A1_DEPTH: Record<string, GrammarBlock> = {
       "“in Juli” ✗ → im Juli.",
       "“am Sommer” ✗ → im Sommer; am yalnızca günlerle (am Montag, am Wochenende)."
     ]
+  },
+  "m02-l3": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: telefon, e-posta ve adres",
+    "explanationMd": "**Telefon numarası** rakam rakam okunur: 0664 123 45 67 → null sechs sechs vier, eins zwei drei, vier fünf, sechs sieben. Telefonda **2** için sık **zwo** denir (zwei ile karışmasın diye). **E-posta**da sembolleri söylersin. **Adres**te önce sokak ve numara, sonra posta kodu ve şehir gelir (Avusturya’da 4 haneli). Anlamazsan: **Können Sie das bitte wiederholen / buchstabieren?**",
+    "tables": [
+      {
+        "headers": [
+          "Sembol",
+          "Almanca",
+          "Örnek"
+        ],
+        "rows": [
+          [
+            "@",
+            "at",
+            "anna at mail Punkt at"
+          ],
+          [
+            ".",
+            "Punkt",
+            "anna Punkt berger"
+          ],
+          [
+            "-",
+            "Bindestrich",
+            "anna Bindestrich berger"
+          ],
+          [
+            "_",
+            "Unterstrich",
+            "anna Unterstrich b"
+          ]
+        ]
+      },
+      {
+        "headers": [
+          "Soru",
+          "Cevap kalıbı"
+        ],
+        "rows": [
+          [
+            "Wie ist Ihre Telefonnummer?",
+            "Meine Nummer ist …"
+          ],
+          [
+            "Wie ist Ihre E-Mail-Adresse?",
+            "Meine E-Mail ist … at … Punkt …"
+          ],
+          [
+            "Wie ist Ihre Adresse?",
+            "Hauptstraße zwölf, 1010 Wien"
+          ],
+          [
+            "Wie schreibt man das?",
+            "G, Ü, L, B, E, N"
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Meine Handynummer ist null sechs sechs vier, eins zwei drei, vier fünf, sechs sieben.",
+        "tr": "Cep numaram 0664 123 45 67."
+      },
+      {
+        "de": "Meine E-Mail ist gülben Punkt eser at mail Punkt at.",
+        "tr": "E-postam gülben.eser@mail.at."
+      },
+      {
+        "de": "Ich wohne in der Hauptstraße zwölf, 1010 Wien.",
+        "tr": "Hauptstraße 12, 1010 Viyana’da oturuyorum."
+      }
+    ],
+    "pitfalls": [
+      "“@” için “et” ✗ → at (İngilizce gibi okunur).",
+      "Telefon numarasını sayı olarak değil rakam rakam söyle: “bin altı yüz altmış dört” ✗."
+    ]
+  },
+  "m05-l2": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: restoranda sipariş ve hesap",
+    "explanationMd": "Sipariş için üç kalıp yeter: **Ich nehme …** (… alıyorum), **Ich möchte …** (… istiyorum), **Ich hätte gern …** (… rica ederim, en kibar). **hätte gern** bir kalıp olarak öğrenilir. Hesap için **Die Rechnung, bitte.** Garson **Zusammen oder getrennt?** (birlikte mi, ayrı mı) diye sorabilir. Bahşiş: hesabı yuvarlarken **Stimmt so.** dersin (üstü kalsın).",
+    "tables": [
+      {
+        "headers": [
+          "Durum",
+          "Kalıp"
+        ],
+        "rows": [
+          [
+            "Sipariş",
+            "Ich nehme die Suppe. · Ich möchte einen Kaffee. · Ich hätte gern ein Wasser."
+          ],
+          [
+            "Soru",
+            "Was empfehlen Sie? · Haben Sie …? · Was ist das?"
+          ],
+          [
+            "Hesap",
+            "Die Rechnung, bitte. · Zusammen oder getrennt?"
+          ],
+          [
+            "Bahşiş",
+            "Stimmt so. · Das macht 12 Euro."
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Ich hätte gern einen Tee und ein Stück Kuchen.",
+        "tr": "Bir çay ve bir dilim pasta rica ediyorum."
+      },
+      {
+        "de": "Zahlen, bitte! – Zusammen oder getrennt?",
+        "tr": "Hesap lütfen! – Birlikte mi, ayrı mı?"
+      },
+      {
+        "de": "Das macht zwölf Euro. – Stimmt so.",
+        "tr": "Toplam on iki Euro. – Üstü kalsın."
+      }
+    ],
+    "pitfalls": [
+      "“Ich will einen Kaffee” ✗ (çok sert) → Ich möchte / Ich hätte gern einen Kaffee.",
+      "“Ich möchte ein Kaffee” ✗ → einen Kaffee (der Kaffee eril, Akkusativ)."
+    ]
+  },
+  "m05-l3": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: beğeni ve öğünler",
+    "explanationMd": "Yemeğin tadı için **schmecken** kullanılır ve **Dativ** ister: **Das schmeckt mir gut.** Yemek özne, sen “bana” kısmısın. Öğünler **nötr**dür; “…de, …için” **zum** (zu + dem) ile söylenir: **zum Frühstück**. Sevip sevmediğini **gern / nicht gern** ve **Ich mag …** ile de anlatabilirsin.",
+    "tables": [
+      {
+        "headers": [
+          "Öğün",
+          "Almanca",
+          "Örnek"
+        ],
+        "rows": [
+          [
+            "kahvaltı",
+            "das Frühstück",
+            "Zum Frühstück esse ich Brot."
+          ],
+          [
+            "öğle yemeği",
+            "das Mittagessen",
+            "Zum Mittagessen gibt es Suppe."
+          ],
+          [
+            "akşam yemeği",
+            "das Abendessen",
+            "Zum Abendessen koche ich."
+          ]
+        ]
+      },
+      {
+        "headers": [
+          "Kalıp",
+          "Anlamı"
+        ],
+        "rows": [
+          [
+            "Das schmeckt mir gut.",
+            "Bu bana lezzetli geliyor."
+          ],
+          [
+            "Das schmeckt mir nicht.",
+            "Bunu beğenmedim (tadı)."
+          ],
+          [
+            "Das schmeckt lecker!",
+            "Çok lezzetli!"
+          ],
+          [
+            "Ich mag Fisch (nicht).",
+            "Balığı severim (sevmem)."
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Wie schmeckt dir die Suppe? – Sie schmeckt mir sehr gut.",
+        "tr": "Çorba nasıl? – Çok lezzetli."
+      },
+      {
+        "de": "Zum Frühstück trinke ich Tee.",
+        "tr": "Kahvaltıda çay içerim."
+      },
+      {
+        "de": "Fisch schmeckt mir nicht.",
+        "tr": "Balık hoşuma gitmiyor."
+      }
+    ],
+    "pitfalls": [
+      "“Ich schmecke die Suppe” ✗ → Die Suppe schmeckt mir (yemek özne).",
+      "“im Frühstück” ✗ → zum Frühstück (öğünle zum)."
+    ]
+  },
+  "m06-l2": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: miktar ve ödeme",
+    "explanationMd": "Miktar söylerken **birim + isim**, araya **von** gerekmez: **ein Kilo Äpfel**. **Kilo, Gramm, Liter, Pfund** sayıdan sonra **tekil kalır** (zwei Kilo). **Dişil** birimler çoğul olur (zwei Flaschen, drei Packungen). Ödeme: **Ich zahle bar.** / **mit Karte.** Soru: **Kann ich mit Karte zahlen?**",
+    "tables": [
+      {
+        "headers": [
+          "Birim",
+          "Örnek"
+        ],
+        "rows": [
+          [
+            "ein Kilo / ein Pfund",
+            "ein Kilo Äpfel · ein Pfund Käse"
+          ],
+          [
+            "hundert Gramm",
+            "hundert Gramm Schinken"
+          ],
+          [
+            "ein Liter",
+            "ein Liter Milch"
+          ],
+          [
+            "eine Flasche",
+            "zwei Flaschen Wasser"
+          ],
+          [
+            "eine Packung",
+            "drei Packungen Nudeln"
+          ],
+          [
+            "ein Stück",
+            "ein Stück Kuchen"
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Ich möchte ein Kilo Tomaten und zwei Flaschen Wasser.",
+        "tr": "Bir kilo domates ve iki şişe su istiyorum."
+      },
+      {
+        "de": "Kann ich mit Karte zahlen? – Nein, nur bar.",
+        "tr": "Kartla ödeyebilir miyim? – Hayır, sadece nakit."
+      },
+      {
+        "de": "Hundert Gramm Käse, bitte.",
+        "tr": "Yüz gram peynir, lütfen."
+      }
+    ],
+    "pitfalls": [
+      "“zwei Kilos” ✗ → zwei Kilo (Kilo tekil).",
+      "“zwei Flasche” ✗ → zwei Flaschen (dişil birim çoğul)."
+    ]
+  },
+  "m06-l3": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: giysi almak (beden, uyum, deneme)",
+    "explanationMd": "**passen** (uymak) ve **stehen** (yakışmak) **Dativ** ister: **Die Hose passt mir.** · **Das Hemd steht dir gut.** Beden: **Welche Größe haben Sie?** – **Ich habe Größe 38.** Denemek için ayrılabilen fiil **anprobieren**: **Kann ich das anprobieren?** · Ich probiere die Hose **an**.",
+    "tables": [
+      {
+        "headers": [
+          "Almanca",
+          "Anlamı"
+        ],
+        "rows": [
+          [
+            "zu groß",
+            "çok büyük"
+          ],
+          [
+            "zu klein",
+            "çok küçük"
+          ],
+          [
+            "zu eng",
+            "çok dar"
+          ],
+          [
+            "zu weit",
+            "çok bol"
+          ],
+          [
+            "Das passt mir.",
+            "Bana uyuyor."
+          ],
+          [
+            "Das steht mir gut.",
+            "Bana yakışıyor."
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Haben Sie das in Größe 40?",
+        "tr": "Bunun 40 bedeni var mı?"
+      },
+      {
+        "de": "Kann ich die Jacke anprobieren?",
+        "tr": "Ceketi deneyebilir miyim?"
+      },
+      {
+        "de": "Die Hose ist zu eng, aber der Pullover passt mir.",
+        "tr": "Pantolon çok dar ama kazak bana uyuyor."
+      }
+    ],
+    "pitfalls": [
+      "“Das passt mich” ✗ → Das passt mir (Dativ).",
+      "“Ich anprobiere” ✗ → Ich probiere die Hose an (ön ek sona)."
+    ]
+  },
+  "m07-l1": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: es gibt ve haben",
+    "explanationMd": "Bir yerde **neyin bulunduğunu** söylemek için **es gibt + Akkusativ** kullanılır: **In der Wohnung gibt es einen Balkon.** **gibt** çoğulda da değişmez. **haben** ise sahiplik bildirir: **Die Wohnung hat einen Balkon.** İkisi de Akkusativ ister: eril isimde **einen**.",
+    "tables": [
+      {
+        "headers": [
+          "Nesne",
+          "es gibt …"
+        ],
+        "rows": [
+          [
+            "der Balkon",
+            "Es gibt einen Balkon."
+          ],
+          [
+            "die Küche",
+            "Es gibt eine Küche."
+          ],
+          [
+            "das Bad",
+            "Es gibt ein Bad."
+          ],
+          [
+            "die Zimmer (çoğul)",
+            "Es gibt drei Zimmer."
+          ],
+          [
+            "kein + isim",
+            "Es gibt keinen Aufzug."
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "In der Wohnung gibt es zwei Zimmer und eine Küche.",
+        "tr": "Dairede iki oda ve bir mutfak var."
+      },
+      {
+        "de": "Gibt es hier einen Supermarkt?",
+        "tr": "Burada bir market var mı?"
+      },
+      {
+        "de": "Es gibt keinen Balkon.",
+        "tr": "Balkon yok."
+      }
+    ],
+    "pitfalls": [
+      "“Es gibt ein Balkon” ✗ → einen Balkon (Akkusativ).",
+      "“Es geben zwei Zimmer” ✗ → es gibt zwei Zimmer (gibt hep tekil)."
+    ]
+  },
+  "m11-l1": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: vücut bölümleri ve çoğulları",
+    "explanationMd": "Vücut bölümlerini **artikel + çoğul** biçimiyle öğren; çoğulları düzensizdir. Ağrıdan söz ederken çoğul sık gelir: **die Füße**. Sahiplik için **mein / dein**: **mein Kopf, meine Hand** (iyelik kuralı geçerli).",
+    "tables": [
+      {
+        "headers": [
+          "Tekil",
+          "Çoğul",
+          "Anlamı"
+        ],
+        "rows": [
+          [
+            "der Kopf",
+            "die Köpfe",
+            "baş"
+          ],
+          [
+            "die Hand",
+            "die Hände",
+            "el"
+          ],
+          [
+            "der Fuß",
+            "die Füße",
+            "ayak"
+          ],
+          [
+            "das Auge",
+            "die Augen",
+            "göz"
+          ],
+          [
+            "das Ohr",
+            "die Ohren",
+            "kulak"
+          ],
+          [
+            "der Arm",
+            "die Arme",
+            "kol"
+          ],
+          [
+            "das Bein",
+            "die Beine",
+            "bacak"
+          ],
+          [
+            "der Finger",
+            "die Finger",
+            "parmak"
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Meine Hände sind kalt.",
+        "tr": "Ellerim soğuk."
+      },
+      {
+        "de": "Er hat große Füße.",
+        "tr": "Büyük ayakları var."
+      },
+      {
+        "de": "Ich sehe mit den Augen und höre mit den Ohren.",
+        "tr": "Gözlerimle görür, kulaklarımla duyarım."
+      }
+    ],
+    "pitfalls": [
+      "“die Hand” çoğulda “die Hände”dir; “die Hands” ✗.",
+      "Ağrıyan yer çoğulsa fiil tun: Mir tun die Füße weh."
+    ]
+  },
+  "m11-l3": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: doktorda konuşma",
+    "explanationMd": "Doktora **Sie** ile konuşursun. Doktor soruları kalıptır: **Wo tut es weh?** · **Seit wann haben Sie das?** (cevap: **seit zwei Tagen**) · **Haben Sie Fieber?** Talimatlar emir kipidir: **Nehmen Sie die Tabletten dreimal täglich.** Kendi cümlen: **Ich habe Fieber und Husten.** · **Ich brauche ein Rezept.**",
+    "tables": [
+      {
+        "headers": [
+          "Durum",
+          "Kalıp"
+        ],
+        "rows": [
+          [
+            "Randevu",
+            "Ich möchte einen Termin. · Haben Sie heute noch einen Termin frei?"
+          ],
+          [
+            "Belirti",
+            "Ich habe Fieber und Husten. · Ich fühle mich schlecht."
+          ],
+          [
+            "Doktor sorar",
+            "Wo tut es weh? · Seit wann haben Sie das? · Haben Sie Fieber?"
+          ],
+          [
+            "Tedavi",
+            "Nehmen Sie die Tabletten dreimal täglich. · Bleiben Sie im Bett."
+          ],
+          [
+            "Reçete",
+            "Ich brauche ein Rezept."
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Seit wann haben Sie Husten? – Seit drei Tagen.",
+        "tr": "Öksürüğünüz ne zamandır var? – Üç gündür."
+      },
+      {
+        "de": "Ich möchte einen Termin für morgen.",
+        "tr": "Yarın için randevu istiyorum."
+      },
+      {
+        "de": "Nehmen Sie die Tabletten nach dem Essen.",
+        "tr": "Hapları yemekten sonra alın."
+      }
+    ],
+    "pitfalls": [
+      "“Seit wann” cevabı seit + Dativ: seit drei Tagen (Tage → Tagen).",
+      "Doktora “du” ✗ → Sie: Haben Sie Fieber?"
+    ]
   }
 };
