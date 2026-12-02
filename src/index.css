@@ -1701,3 +1701,15 @@ html.cam.theme-tricolor [role='progressbar'] > div {
 .district-speaker { animation: district-speaker 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes district-speaker { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { .district-snow, .district-firework, .district-speaker { animation: none; } }
+
+/* Gülben planı: tema ile uyumlu onay kutusu (tarayıcı varsayılanı yerine). */
+.check {
+  appearance: none; flex: none; width: 1.4rem; height: 1.4rem; border-radius: 0.55rem; cursor: pointer;
+  border: 2px solid rgb(var(--muted) / 0.65); background: rgb(var(--surface-2) / 0.6);
+  display: inline-grid; place-content: center; transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.check:hover { border-color: rgb(var(--primary)); }
+.check:checked { background: rgb(var(--primary)); border-color: rgb(var(--primary)); }
+.check:checked::after { content: ''; width: 0.38rem; height: 0.7rem; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.check:active { transform: scale(0.9); }
+.check:focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; }

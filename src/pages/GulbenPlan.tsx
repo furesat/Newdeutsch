@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Volume2 } from 'lucide-react';
+import { Check, Volume2 } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { ProgressBar } from '@/components/ui/primitives';
 import { COURSE } from '@/content/course';
 import { A2_PREVIEW, BRIDGES, EXTRA_VIDEOS, GATE, WEEKS, planDay, STARTERS, WEEK_STEPS, planWords, type Bridge, type BridgeCheck } from '@/features/gulben/plan';
-import { GRAMMAR_BANK } from '@/content/grammarBank';
 import { BridgeVisual } from '@/features/gulben/visuals';
 import { speak } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
@@ -58,14 +57,14 @@ function Plan({ profile }: { profile: string }) {
         const done = lessons.filter((l) => progress.completedLessons[l.id]).length;
         const videoKey = `video:${i}`;
         return <details key={week.title} className="card overflow-hidden" open={i === today.week || undefined}>
-          <summary className="cursor-pointer p-4"><span className="text-xs font-bold uppercase text-primary">{i + 1}. {text.week}</span><h2 className="mt-1 inline text-lg font-bold"> · {week.title}</h2><span className="mt-1 block text-sm text-muted">{done} / {lessons.length} {text.done}</span></summary>
+          <summary className="cursor-pointer p-4"><span className="chip bg-primary text-primary-fg">{i + 1}. {text.week}</span><h2 className="mt-1 inline text-lg font-bold"> · {week.title}</h2><span className="mt-1 block text-sm text-muted">{done} / {lessons.length} {text.done}</span></summary>
           <div className="space-y-4 border-t border-border p-4">
             <p>{week.focus}</p><ProgressBar value={lessons.length ? done / lessons.length * 100 : 0} label={`${i + 1}. ${text.week}`} />
             <Steps week={i} lessons={lessons} marks={marks} progress={progress.completedLessons} toggle={toggle} text={text} />
-            <div><h3 className="font-bold">{text.lessons}</h3><p className="mb-2 text-sm text-muted">{text.hint}</p><ul className="space-y-2">{modules.map((m) => <li key={m.id}><Link className="text-primary underline" to={`/module/${m.id}`}>{m.title} →</Link></li>)}</ul></div>
-            <div><h3 className="font-bold">{text.video}</h3><a className="text-primary underline" href={`https://www.youtube.com/watch?v=${week.video[2]}`} target="_blank" rel="noreferrer">{week.video[0]} · {week.video[1]} ↗</a>{EXTRA_VIDEOS[i] && <p className="mt-2"><a className="text-primary underline" href={EXTRA_VIDEOS[i].url} target="_blank" rel="noreferrer">{EXTRA_VIDEOS[i].title} · {EXTRA_VIDEOS[i].channel} ↗</a></p>}<label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={marks.includes(videoKey)} onChange={() => toggle(videoKey)} /> {text.watched}</label><p className="mt-1 text-xs text-muted">{text.external}</p></div>
+            <div><h3 className="font-bold">{text.lessons}</h3><p className="mb-2 text-sm text-muted">{text.hint}</p><ul className="flex flex-wrap gap-2">{modules.map((m) => <li key={m.id}><Link className="inline-flex rounded-full border border-border bg-surface-2/60 px-3 py-1.5 text-sm font-semibold text-text transition-colors hover:border-primary/60 hover:text-primary" to={`/module/${m.id}`}>{m.title} →</Link></li>)}</ul></div>
+            <div><h3 className="font-bold">{text.video}</h3><a className="inline-flex rounded-xl border border-border bg-surface-2/60 px-3 py-2 text-sm font-semibold text-text transition-colors hover:border-primary/60 hover:text-primary" href={`https://www.youtube.com/watch?v=${week.video[2]}`} target="_blank" rel="noreferrer">{week.video[0]} · {week.video[1]} ↗</a>{EXTRA_VIDEOS[i] && <p className="mt-2"><a className="inline-flex rounded-xl border border-border bg-surface-2/60 px-3 py-2 text-sm font-semibold text-text transition-colors hover:border-primary/60 hover:text-primary" href={EXTRA_VIDEOS[i].url} target="_blank" rel="noreferrer">{EXTRA_VIDEOS[i].title} · {EXTRA_VIDEOS[i].channel} ↗</a></p>}<label className="mt-2 flex items-center gap-2 text-sm"><input className="check" type="checkbox" checked={marks.includes(videoKey)} onChange={() => toggle(videoKey)} /> {text.watched}</label><p className="mt-1 text-xs text-muted">{text.external}</p></div>
             <div><h3 className="font-bold">{text.speaking}</h3><p>{week.task}</p><h4 className="mt-2 text-sm font-bold">{text.starters}</h4><ul className="space-y-1 text-sm">{STARTERS[i].map(([de, tr]) => <li key={de} className="flex items-start gap-2"><button type="button" aria-label={`${text.listen}: ${de}`} className="mt-0.5 text-primary" onClick={() => speak(de)}><Volume2 size={14} aria-hidden /></button><span><strong>{de}</strong> <span className="text-muted">· {tr}</span></span></li>)}</ul></div>
-            <details><summary className="cursor-pointer font-bold">{text.weeklyWords} · {words[i].length}</summary><p className="my-2 text-sm text-muted">{text.wordHint}</p><ul className="divide-y divide-border">{words[i].map((w) => <li key={w.de}><label className="flex items-start gap-3 py-2"><input className="mt-1" type="checkbox" checked={marks.includes(`word:${w.de}`)} onChange={() => toggle(`word:${w.de}`)} /><span><strong>{w.de}</strong> — {w.tr}{w.example && <span className="block text-sm text-muted">{w.example.de} · {w.example.tr}</span>}</span></label></li>)}</ul></details>
+            <details><summary className="cursor-pointer font-bold">{text.weeklyWords} · {words[i].length}</summary><p className="my-2 text-sm text-muted">{text.wordHint}</p><ul className="divide-y divide-border">{words[i].map((w) => <li key={w.de}><label className="flex items-start gap-3 py-2"><input className="check" type="checkbox" checked={marks.includes(`word:${w.de}`)} onChange={() => toggle(`word:${w.de}`)} /><span><strong>{w.de}</strong> — {w.tr}{w.example && <span className="block text-sm text-muted">{w.example.de} · {w.example.tr}</span>}</span></label></li>)}</ul></details>
             <Recap week={i} text={text} />
             <BridgeCard bridge={BRIDGES[i]} bridgeKey={`bridge:${i}`} marks={marks} toggle={toggle} text={text} preview={i === 7} />
           </div>
@@ -74,7 +73,7 @@ function Plan({ profile }: { profile: string }) {
       <section className="card space-y-3 p-4">
         <h2 className="text-lg font-bold">{text.gateTitle}</h2>
         <p className="text-sm text-muted">{text.gateIntro}</p>
-        <ul className="space-y-2">{GATE.map((item, k) => <li key={item}><label className="flex items-start gap-3 text-sm"><input className="mt-1" type="checkbox" checked={marks.includes(`gate:${k}`)} onChange={() => toggle(`gate:${k}`)} /><span>{item}</span></label></li>)}</ul>
+        <ul className="space-y-2">{GATE.map((item, k) => <li key={item}><label className="flex items-start gap-3 text-sm"><input className="check" type="checkbox" checked={marks.includes(`gate:${k}`)} onChange={() => toggle(`gate:${k}`)} /><span>{item}</span></label></li>)}</ul>
       </section>
     </div>
   </div>;
@@ -90,11 +89,11 @@ function Steps({ week, lessons, marks, progress, toggle, text }: { week: number;
     <h3 className="font-bold">{text.steps}</h3>
     <p className="mb-2 text-sm text-muted">{text.total} {Math.round(minutes / 60 * 2) / 2} {text.hours}</p>
     <ul className="space-y-2">
-      {lessons.map((l) => <li key={l.id} className="flex items-start gap-3 text-sm"><input className="mt-1" type="checkbox" checked={Boolean(progress[l.id])} readOnly tabIndex={-1} aria-label={l.title} /><Link className="text-primary underline" to={`/lesson/${l.id}`}>{text.lessonStep}: {l.title} →</Link><span className="text-muted">25 {text.minutes}</span></li>)}
+      {lessons.map((l) => { const ok = Boolean(progress[l.id]); return <li key={l.id}><Link to={`/lesson/${l.id}`} className="flex items-center gap-3 rounded-xl border border-border bg-surface-2/50 px-3 py-2.5 text-sm transition-colors hover:border-primary/60"><span aria-hidden className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${ok ? 'bg-primary text-primary-fg' : 'border-2 border-muted/60'}`}>{ok && <Check size={14} strokeWidth={3} />}</span><span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold uppercase tracking-wide text-muted">{text.lessonStep}{ok ? ' ✓' : ''}</span><span className={`block font-semibold ${ok ? 'text-muted line-through' : 'text-text'}`}>{l.title}</span></span><span className="chip bg-surface-2 text-muted">25 {text.minutes}</span></Link></li>; })}
       {extra.map((st, k) => {
         const id = `step:${week}:${k}`;
-        const topic = st.to.startsWith('/grammar?topic=') ? GRAMMAR_BANK.find((t) => t.id === st.to.split('=')[1]) : undefined;
-        return <li key={id} className="flex items-start gap-3 text-sm"><input className="mt-1" type="checkbox" checked={marks.includes(id)} onChange={() => toggle(id)} aria-label={st.label} /><Link className="text-primary underline" to={st.to}>{topic ? `Gramer: ${st.label}` : st.label} →</Link><span className="text-muted">{st.min} {text.minutes}</span></li>;
+        const topic = st.to.startsWith('/grammar?topic=');
+        return <li key={id} className="flex items-center gap-3 rounded-xl border border-border bg-surface-2/50 px-3 py-2.5 text-sm"><input className="check" type="checkbox" checked={marks.includes(id)} onChange={() => toggle(id)} aria-label={st.label} /><Link className="min-w-0 flex-1 font-semibold text-text hover:text-primary" to={st.to}>{topic && <span className="block text-[11px] font-semibold uppercase tracking-wide text-muted">Gramer</span>}{st.label} →</Link><span className="chip bg-surface-2 text-muted">{st.min} {text.minutes}</span></li>;
       })}
     </ul>
   </div>;
@@ -109,9 +108,9 @@ function BridgeCard({ bridge, bridgeKey, marks, toggle, text, preview }: { bridg
     <div><h4 className="text-sm font-bold">{text.examples}</h4><ul className="space-y-1 text-sm">{bridge.examples.map(([de, tr]) => <li key={de} className="flex items-start gap-2"><button type="button" aria-label={`${text.listen}: ${de}`} className="mt-0.5 text-primary" onClick={() => speak(de)}><Volume2 size={14} aria-hidden /></button><span><strong>{de}</strong> <span className="text-muted">· {tr}</span></span></li>)}</ul></div>
     <div><h4 className="text-sm font-bold">{text.mistakes}</h4><ul className="list-disc space-y-1 pl-5 text-sm">{bridge.mistakes.map((m) => <li key={m}>{m}</li>)}</ul></div>
     <div><h4 className="text-sm font-bold">{text.check}</h4><CheckList checks={bridge.checks} text={text} /></div>
-    <p className="text-sm"><Link className="text-primary underline" to={`/grammar?topic=${bridge.grammar[0]}`}>{text.grammarMore} →</Link></p>
-    {preview && <div><h4 className="text-sm font-bold">{text.previewTitle}</h4><p className="text-xs text-muted">{text.previewHint}</p><ul className="mt-1 space-y-1 text-sm">{A2_PREVIEW.map((p) => <li key={p.to}><Link className="text-primary underline" to={p.to}>{p.label} →</Link></li>)}</ul></div>}
-    <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={marks.includes(bridgeKey)} onChange={() => toggle(bridgeKey)} /> {text.bridgeDone}</label>
+    <p className="text-sm"><Link className="font-semibold text-text hover:text-primary" to={`/grammar?topic=${bridge.grammar[0]}`}>{text.grammarMore} →</Link></p>
+    {preview && <div><h4 className="text-sm font-bold">{text.previewTitle}</h4><p className="text-xs text-muted">{text.previewHint}</p><ul className="mt-1 space-y-1 text-sm">{A2_PREVIEW.map((p) => <li key={p.to}><Link className="font-semibold text-text hover:text-primary" to={p.to}>{p.label} →</Link></li>)}</ul></div>}
+    <label className="flex items-center gap-2 text-sm font-semibold"><input className="check" type="checkbox" checked={marks.includes(bridgeKey)} onChange={() => toggle(bridgeKey)} /> {text.bridgeDone}</label>
   </div>;
 }
 
@@ -126,9 +125,9 @@ function TodayCard({ today, words, marks, progress, toggle, text }: { today: Ret
   return <section className="card space-y-3 border-primary/40 p-4" aria-labelledby="gulben-today">
     <h2 id="gulben-today" className="text-lg font-bold">{text.today} · {today.week + 1}. {text.week} · {today.day + 1}. {text.dayWord}</h2>
     {note && <p className="text-sm text-muted">{note}</p>}
-    {today.phase !== 'after' && today.day < 5 && <p className="text-sm">{nextLesson ? <>{text.nextLesson}: <Link className="font-semibold text-primary underline" to={`/lesson/${nextLesson.id}`}>{nextLesson.title} →</Link></> : text.allLessons}</p>}
-    {dayWords.length > 0 && <div><h3 className="font-bold">{text.todayWords}</h3><ul className="divide-y divide-border">{dayWords.map((w) => <li key={w.de} className="flex items-center gap-3 py-1.5 text-sm"><input type="checkbox" checked={marks.includes(`word:${w.de}`)} onChange={() => toggle(`word:${w.de}`)} aria-label={w.de} /><button type="button" aria-label={`${text.listen}: ${w.de}`} className="text-primary" onClick={() => speak(w.de)}><Volume2 size={14} aria-hidden /></button><span><strong>{w.de}</strong> — {w.tr}</span></li>)}</ul></div>}
-    {today.day < 6 && steps.length > 0 && <div><h3 className="font-bold">{text.nextSteps}</h3><ul className="space-y-1 text-sm">{steps.map(({ st, id }) => <li key={id}><Link className="text-primary underline" to={st.to}>{st.label} →</Link></li>)}</ul></div>}
+    {today.phase !== 'after' && today.day < 5 && <p className="text-sm">{nextLesson ? <>{text.nextLesson}: <Link className="font-semibold text-text hover:text-primary" to={`/lesson/${nextLesson.id}`}>{nextLesson.title} →</Link></> : text.allLessons}</p>}
+    {dayWords.length > 0 && <div><h3 className="font-bold">{text.todayWords}</h3><ul className="divide-y divide-border">{dayWords.map((w) => <li key={w.de} className="flex items-center gap-3 py-1.5 text-sm"><input className="check" type="checkbox" checked={marks.includes(`word:${w.de}`)} onChange={() => toggle(`word:${w.de}`)} aria-label={w.de} /><button type="button" aria-label={`${text.listen}: ${w.de}`} className="text-primary" onClick={() => speak(w.de)}><Volume2 size={14} aria-hidden /></button><span><strong>{w.de}</strong> — {w.tr}</span></li>)}</ul></div>}
+    {today.day < 6 && steps.length > 0 && <div><h3 className="font-bold">{text.nextSteps}</h3><ul className="space-y-1 text-sm">{steps.map(({ st, id }) => <li key={id}><Link className="font-semibold text-text hover:text-primary" to={st.to}>{st.label} →</Link></li>)}</ul></div>}
   </section>;
 }
 
