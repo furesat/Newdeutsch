@@ -50,7 +50,7 @@ function Plan({ profile }: { profile: string }) {
         {storageError && <p role="alert" className="text-sm text-danger">{text.error}</p>}
       </section>
       <details className="card overflow-hidden" open={today.phase !== 'active' || today.week === 0 || undefined}>
-        <summary className="cursor-pointer p-4"><span className="chip bg-primary text-primary-fg">1–2. {text.dayWord}</span><h2 className="mt-1 text-lg font-bold">{text.introTitle}</h2><span className="mt-1 block text-sm text-muted">{INTRO.filter((_, k) => marks.includes(`intro:${k}`)).length} / {INTRO.length} · {text.introHint}</span></summary>
+        <summary className="cursor-pointer p-4"><span className="chip bg-primary/25 text-text">1–2. {text.dayWord}</span><h2 className="mt-1 text-lg font-bold">{text.introTitle}</h2><span className="mt-1 block text-sm text-muted">{INTRO.filter((_, k) => marks.includes(`intro:${k}`)).length} / {INTRO.length} · {text.introHint}</span></summary>
         <div className="reading-soft space-y-4 border-t border-border p-4">{INTRO.map((b, k) => <BridgeCard key={b.title} bridge={b} bridgeKey={`intro:${k}`} marks={marks} toggle={toggle} text={text} preview={false} intro />)}</div>
       </details>
       <TodayCard today={today} words={words} marks={marks} progress={progress.completedLessons} toggle={toggle} text={text} />
@@ -60,7 +60,7 @@ function Plan({ profile }: { profile: string }) {
         const done = lessons.filter((l) => progress.completedLessons[l.id]).length;
         const videoKey = `video:${i}`;
         return <details key={week.title} className="card overflow-hidden" open={i === today.week || undefined}>
-          <summary className="cursor-pointer p-4"><span className="chip bg-primary text-primary-fg">{i + 1}. {text.week}</span><h2 className="mt-1 inline text-lg font-bold"> · {week.title}</h2><span className="mt-1 block text-sm text-muted">{done} / {lessons.length} {text.done}</span></summary>
+          <summary className="cursor-pointer p-4"><span className="chip bg-primary/25 text-text">{i + 1}. {text.week}</span><h2 className="mt-1 inline text-lg font-bold"> · {week.title}</h2><span className="mt-1 block text-sm text-muted">{done} / {lessons.length} {text.done}</span></summary>
           <div className="reading-soft space-y-4 border-t border-border p-4">
             <p>{week.focus}</p><ProgressBar value={lessons.length ? done / lessons.length * 100 : 0} label={`${i + 1}. ${text.week}`} />
             <Steps week={i} lessons={lessons} marks={marks} progress={progress.completedLessons} toggle={toggle} text={text} />

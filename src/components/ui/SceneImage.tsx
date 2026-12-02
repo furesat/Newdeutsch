@@ -2,6 +2,7 @@
 // gradyanı görünür; görsel gelince yavaşça belirir. Dekoratifse alt="" bırakın.
 import { useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { isPortrait } from '@/lib/scenes';
 
 export function SceneImage({
   src,
@@ -20,7 +21,7 @@ export function SceneImage({
 }) {
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
   return (
-    <div className={cn('scene relative overflow-hidden', className)}>
+    <div className={cn('scene relative overflow-hidden', isPortrait(src) && 'portrait-scene', className)}>
       {state !== 'error' && (
         <img
           src={src}

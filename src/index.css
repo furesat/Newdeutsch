@@ -1747,3 +1747,32 @@ html.cam.dark .hl {
   background-color: rgb(179 132 240 / 0.22);
   box-shadow: inset 0 0 0 1px rgb(179 132 240 / 0.55);
 }
+
+/* Dikey (900×1600) portre fotoğraflar alçak şerit olarak gösterilince geniş ekranda yalnızca ince bir dilim kalıyor
+   ve yüz ortadan kesiliyordu. Geniş ekranda şerit genişliğe orantılı yükselir ve 720 px ile sınırlanır; telefondaki oran korunur.
+   Yalnızca sabit yükseklikli (h-4x / h-5x) şeritler etkilenir; tam ekran kahramanlar olduğu gibi kalır. */
+@media (min-width: 640px) {
+  .portrait-scene:is([class*=' h-4'], [class*=' h-5']):not([class*='-mx-']) {
+    height: auto !important;
+    aspect-ratio: 16 / 8.5;
+    width: 100%;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Koyu cam temada vurgu rengi YAZI olarak çok parlıyordu (özellikle saf kırmızı seçilince, mor/lacivert zeminde).
+   Yazı ve simge olarak kullanılan vurgu, beyazla karıştırılarak yumuşatılır; düğme/rozet zeminleri değişmez. */
+html.cam.dark .text-primary,
+html.cam.dark .hover\:text-primary:hover,
+html.cam.dark .group:hover .group-hover\:text-primary {
+  color: color-mix(in srgb, rgb(var(--primary)) 52%, white);
+}
+/* Aynı yumuşatma: vurgu renkli kenarlıklar ve yarı saydam vurgu zeminleri (bg-primary/10 vb.). */
+html.cam.dark [class*='border-primary'] {
+  border-color: color-mix(in srgb, color-mix(in srgb, rgb(var(--primary)) 50%, white) 55%, transparent);
+}
+html.cam.dark [class*='bg-primary/'] {
+  background-color: color-mix(in srgb, color-mix(in srgb, rgb(var(--primary)) 50%, rgb(150 120 220)) 20%, transparent);
+}
