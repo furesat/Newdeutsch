@@ -1736,3 +1736,14 @@ html.cam.dark .reading {
   backdrop-filter: blur(18px) saturate(110%);
 }
 html.cam.dark .reading-soft { background-color: rgb(12 16 32 / 0.62); }
+
+/* Vurgu: parlak sarı yerine tema rengi (yarı saydam) — koyu zeminde göz yormaz, açık temada da okunur. */
+.hl {
+  background-color: rgb(var(--primary) / 0.18);
+  color: rgb(var(--text));
+  box-shadow: inset 0 0 0 1px rgb(var(--primary) / 0.5);
+}
+html.cam.dark .hl {
+  background-color: rgb(179 132 240 / 0.22);
+  box-shadow: inset 0 0 0 1px rgb(179 132 240 / 0.55);
+}
