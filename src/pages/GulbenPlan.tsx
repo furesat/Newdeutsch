@@ -51,7 +51,7 @@ function Plan({ profile }: { profile: string }) {
       </section>
       <details className="card overflow-hidden" open={today.phase !== 'active' || today.week === 0 || undefined}>
         <summary className="cursor-pointer p-4"><span className="chip bg-primary text-primary-fg">1–2. {text.dayWord}</span><h2 className="mt-1 text-lg font-bold">{text.introTitle}</h2><span className="mt-1 block text-sm text-muted">{INTRO.filter((_, k) => marks.includes(`intro:${k}`)).length} / {INTRO.length} · {text.introHint}</span></summary>
-        <div className="space-y-4 border-t border-border p-4">{INTRO.map((b, k) => <BridgeCard key={b.title} bridge={b} bridgeKey={`intro:${k}`} marks={marks} toggle={toggle} text={text} preview={false} intro />)}</div>
+        <div className="reading-soft space-y-4 border-t border-border p-4">{INTRO.map((b, k) => <BridgeCard key={b.title} bridge={b} bridgeKey={`intro:${k}`} marks={marks} toggle={toggle} text={text} preview={false} intro />)}</div>
       </details>
       <TodayCard today={today} words={words} marks={marks} progress={progress.completedLessons} toggle={toggle} text={text} />
       {WEEKS.map((week, i) => {
@@ -61,7 +61,7 @@ function Plan({ profile }: { profile: string }) {
         const videoKey = `video:${i}`;
         return <details key={week.title} className="card overflow-hidden" open={i === today.week || undefined}>
           <summary className="cursor-pointer p-4"><span className="chip bg-primary text-primary-fg">{i + 1}. {text.week}</span><h2 className="mt-1 inline text-lg font-bold"> · {week.title}</h2><span className="mt-1 block text-sm text-muted">{done} / {lessons.length} {text.done}</span></summary>
-          <div className="space-y-4 border-t border-border p-4">
+          <div className="reading-soft space-y-4 border-t border-border p-4">
             <p>{week.focus}</p><ProgressBar value={lessons.length ? done / lessons.length * 100 : 0} label={`${i + 1}. ${text.week}`} />
             <Steps week={i} lessons={lessons} marks={marks} progress={progress.completedLessons} toggle={toggle} text={text} />
             <div><h3 className="font-bold">{text.lessons}</h3><p className="mb-2 text-sm text-muted">{text.hint}</p><ul className="flex flex-wrap gap-2">{modules.map((m) => <li key={m.id}><Link className="inline-flex rounded-full border border-border bg-surface-2/60 px-3 py-1.5 text-sm font-semibold text-text transition-colors hover:border-primary/60 hover:text-primary" to={`/module/${m.id}`}>{m.title} →</Link></li>)}</ul></div>
@@ -105,9 +105,9 @@ function Steps({ week, lessons, marks, progress, toggle, text }: { week: number;
 }
 
 function BridgeCard({ bridge, bridgeKey, marks, toggle, text, preview, intro = false }: { bridge: Bridge; bridgeKey: string; marks: string[]; toggle: (id: string) => void; text: Text; preview: boolean; intro?: boolean }) {
-  return <div className="space-y-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
+  return <div className="reading space-y-4 p-4">
     <div><span className="text-xs font-bold uppercase text-primary">{intro ? text.introLabel : `${text.bridgeTitle} · ${bridge.a2}`}</span><h3 className="mt-1 text-base font-bold">{bridge.title}</h3><p className="text-sm text-muted">{bridge.why}</p>{!intro && <p className="text-xs text-muted">{text.bridgeIntro}</p>}</div>
-    <div className="rounded-lg bg-surface p-3"><h4 className="text-sm font-bold">{text.idea}</h4><p className="text-sm">{bridge.story}</p></div>
+    <div className="rounded-lg bg-surface-2/80 p-3"><h4 className="text-sm font-bold">{text.idea}</h4><p className="text-[15px]">{bridge.story}</p></div>
     <BridgeVisual visual={bridge.visual} />
     <div><h4 className="text-sm font-bold">{text.rules}</h4><ul className="list-disc space-y-1 pl-5 text-sm">{bridge.rules.map((r) => <li key={r}>{r}</li>)}</ul></div>
     <div><h4 className="text-sm font-bold">{text.examples}</h4><ul className="space-y-1 text-sm">{bridge.examples.map(([de, tr]) => <li key={de} className="flex items-start gap-2"><button type="button" aria-label={`${text.listen}: ${de}`} className="mt-0.5 text-primary" onClick={() => speak(de)}><Volume2 size={14} aria-hidden /></button><span><strong>{de}</strong> <span className="text-muted">· {tr}</span></span></li>)}</ul></div>

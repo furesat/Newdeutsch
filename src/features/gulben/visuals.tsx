@@ -14,7 +14,7 @@ function Segmented({ label, options, value, onChange }: { label: string; options
 }
 
 function Frame({ caption, children }: { caption: string; children: ReactNode }) {
-  return <figure className="space-y-3 rounded-xl border border-border bg-surface p-3"><figcaption className="text-xs text-muted">{caption}</figcaption>{children}</figure>;
+  return <figure className="space-y-3 rounded-xl border border-border bg-surface-2/70 p-3"><figcaption className="text-xs text-muted">{caption}</figcaption>{children}</figure>;
 }
 
 function TableVisual({ v }: { v: Of<'table'> }) {
