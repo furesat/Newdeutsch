@@ -87,7 +87,7 @@ function TimelineVisual({ v }: { v: Of<'timeline'> }) {
   </Frame>;
 }
 
-const PLACE_ROWS = [['der Tisch', 'dem Tisch', 'den Tisch'], ['die Lampe', 'der Lampe', 'die Lampe'], ['das Regal', 'dem Regal', 'das Regal']];
+const PLACE_ROWS = [['der Tisch', 'dem Tisch', 'den Tisch'], ['die Kommode', 'der Kommode', 'die Kommode'], ['das Regal', 'dem Regal', 'das Regal']];
 function PlaceVisual({ v }: { v: Of<'place'> }) {
   const [wohin, setWohin] = useState(0);
   const [run, setRun] = useState(0);

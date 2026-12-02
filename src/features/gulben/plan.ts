@@ -3,13 +3,13 @@ import words from './words.json';
 
 // A1 dersleri mevcut kurstan gelir; sıra ve haftalık görevler bu plana özeldir.
 export const WEEKS = [
-  { title: 'Tanışma ve ilk cümleler', focus: 'Alfabe, selamlaşma, soru sözcükleri, sein / haben ve kişi zamirleri.', modules: ['m00', 'm01', 'm02'], video: ['Sein ve haben', 'German with Begi Begi', 'YFXBI1-aDsE'], task: 'Kendini, nereli olduğunu ve nerede yaşadığını 5 cümleyle anlat.' },
-  { title: 'Aile, artikeller ve iyelik', focus: 'der / die / das, çoğul, mein / dein ve basit olumsuzluk.', modules: ['m03'], video: ['Artikel nedir?', 'German with Begi Begi', 'prCfES7w7wQ'], task: 'Aileni ve bir arkadaşını 5 basit cümleyle tanıt.' },
+  { title: 'Tanışma ve ilk cümleler', focus: 'Alfabe, selamlaşma, soru sözcükleri, sein / haben ve kişi zamirleri.', modules: ['m00', 'm01'], video: ['Sein ve haben', 'German with Begi Begi', 'YFXBI1-aDsE'], task: 'Kendini, nereli olduğunu ve nerede yaşadığını 5 cümleyle anlat.' },
+  { title: 'Sayılar, aile ve artikeller', focus: 'Sayılar, yaş, meslek ve iletişim bilgileri; der / die / das, çoğul, mein / dein ve basit olumsuzluk.', modules: ['m02', 'm03'], video: ['Artikel nedir?', 'German with Begi Begi', 'prCfES7w7wQ'], task: 'Aileni ve bir arkadaşını 5 basit cümleyle tanıt.' },
   { title: 'Günlük hayat ve saat', focus: 'Şimdiki zaman, fiil çekimi, saatler, kelime sırası ve ayrılabilen fiiller.', modules: ['m04'], video: ['Saatler', 'Hadi Almanca', 'IMD9fB6zdws'], task: 'Bir gününü saatleriyle anlat: Ich stehe um sieben Uhr auf.' },
   { title: 'Yemek ve alışveriş', focus: 'Akkusativ, möchten, fiyat sorma ve sipariş verme.', modules: ['m05', 'm06'], video: ['Akkusativ nedir?', 'İleri Eğitim', 'YG7gcM6fSrY'], task: 'Bir alışveriş listesi yaz ve üç ürün için fiyat sor.' },
   { title: 'Ev, şehir ve ulaşım', focus: 'Wo / wohin, basit yönler ve sık kullanılan Dativ edatları.', modules: ['m07', 'm08'], video: ['Dativ nedir?', 'German with Begi Begi', '0v9FefGFG4w'], task: 'Evini anlat ve istasyona nasıl gideceğini sor.' },
   { title: 'Boş zaman, iş ve planlar', focus: 'können, müssen, wollen; modal fiil ve mastarın yeri.', modules: ['m09', 'm10'], video: ['Modal fiiller ve cümle yapısı', "Almanca'nın Kodları", 'yXbvqYCK7vc'], task: 'Neler yapabildiğini, yapmak istediğini ve yapman gerektiğini söyle.' },
-  { title: 'Sağlık, hava ve günlük ihtiyaçlar', focus: 'Doktor, vücut, hava, kıyafet ve basit rica cümleleri.', modules: ['m11', 'm12'], video: ['A1 genel tekrar: sorular ve olumsuzluk', 'Master Of Language Hacking | Türkçe', 'Kb1dvpef8H8'], task: 'Randevu iste, bir şikâyetini ve bugünkü havayı anlat.' },
+  { title: 'Sağlık, hava ve günlük ihtiyaçlar', focus: 'Doktor, vücut, hava, kıyafet ve basit rica cümleleri.', modules: ['m11', 'm12'], video: ['Körperteile und Gesundheit: vücut bölümleri ve hastalıklar', 'Türkçe anlatım', 'mTfIm5i7YUI'], task: 'Randevu iste, bir şikâyetini ve bugünkü havayı anlat.' },
   { title: 'Geçmişe giriş ve tekrar', focus: 'Perfekt: haben / sein ile basit geçmiş; tüm A1 konularını karıştırarak tekrar ve sınav provası.', modules: ['m13', 'm14'], video: ['Perfekt: geçmiş zamana giriş', 'Master Of Language Hacking | Türkçe', 'BWcyN6zxMyo'], task: 'Dün ne yaptığını 5 cümleyle anlat; zorlandığın derslere dön.' },
 ] as const;
 
@@ -35,7 +35,7 @@ const ARTICLES: Step = { to: '/artikel', label: 'Artikel antrenörü: der / die 
 /** Extra weekly work. Index = week. Lessons, the video, the words and the speaking task are listed separately. */
 export const WEEK_STEPS: Step[][] = [
   [g('3.2', 'Fiil çekimi: kök + kişi eki'), g('3.3', 'sein ve haben'), REVIEW, SPEAK],
-  [g('3.5', 'İsim = artikel + sözcük'), g('3.6', 'Çoğul biçimleri'), g('3.14', 'mein / dein / kein'), ARTICLES, ARTICLES, REVIEW],
+  [g('3.5', 'İsim = artikel + sözcük'), g('3.6', 'Çoğul biçimleri'), g('3.14', 'mein / dein / kein'), { ...ARTICLES, label: 'Artikel antrenörü (1. tur): der / die / das' }, { ...ARTICLES, label: 'Artikel antrenörü (2. tur, başka bir gün)' }, REVIEW],
   [g('3.9', 'Cümlede fiil ikinci sırada'), g('3.12', 'Ayrılabilen fiiller'), g('3.21', 'um / am / im: saat, gün, ay'), LISTEN, REVIEW],
   [g('3.7', 'Akkusativ: wen / was?'), g('3.8', 'kein ve nicht'), ARTICLES, SPEAK, REVIEW],
   [g('3.10', 'Soru sözcükleri: wo / wohin / woher'), g('3.16', 'Edat + hâl'), g('3.22', 'Dativ: dem / der / den'), LISTEN, REVIEW],
@@ -263,7 +263,7 @@ export const STARTERS: [string, string][][] = [
   [['Ich möchte einen Kaffee, bitte.', 'Bir kahve istiyorum, lütfen.'], ['Was kostet das?', 'Bu ne kadar?'], ['Ich nehme das.', 'Bunu alıyorum.'], ['Haben Sie Milch?', 'Sütünüz var mı?'], ['Die Rechnung, bitte.', 'Hesap, lütfen.']],
   [['Ich wohne in einer Wohnung.', 'Bir dairede oturuyorum.'], ['Die Küche ist neben dem Bad.', 'Mutfak banyonun yanında.'], ['Wie komme ich zum Bahnhof?', 'İstasyona nasıl giderim?'], ['Gehen Sie geradeaus.', 'Dümdüz gidin.'], ['Dann links, dann rechts.', 'Sonra sola, sonra sağa.']],
   [['Ich kann gut kochen.', 'İyi yemek yapabiliyorum.'], ['Ich möchte besser Deutsch sprechen.', 'Daha iyi Almanca konuşmak istiyorum.'], ['Am Samstag muss ich arbeiten.', 'Cumartesi çalışmam gerek.'], ['Wollen wir ins Kino gehen?', 'Sinemaya gidelim mi?'], ['Ich habe keine Zeit, weil ich arbeiten muss.', 'Zamanım yok çünkü çalışmam gerek.']],
-  [['Ich habe Kopfschmerzen.', 'Başım ağrıyor.'], ['Ich möchte einen Termin, bitte.', 'Randevu istiyorum, lütfen.'], ['Mir tut der Rücken weh.', 'Sırtım ağrıyor.'], ['Heute ist es kalt und windig.', 'Bugün hava soğuk ve rüzgârlı.'], ['Ich brauche eine Jacke.', 'Bir ceket ihtiyacım var.']],
+  [['Ich habe Kopfschmerzen.', 'Başım ağrıyor.'], ['Ich möchte einen Termin, bitte.', 'Randevu istiyorum, lütfen.'], ['Mir tut der Rücken weh.', 'Sırtım ağrıyor.'], ['Heute ist es kalt und windig.', 'Bugün hava soğuk ve rüzgârlı.'], ['Ich brauche eine Jacke.', 'Bir cekete ihtiyacım var.']],
   [['Gestern habe ich Pizza gemacht.', 'Dün pizza yaptım.'], ['Am Samstag bin ich nach Graz gefahren.', 'Cumartesi Graz’a gittim.'], ['Dann habe ich einen Freund getroffen.', 'Sonra bir arkadaşla buluştum.'], ['Früher war ich oft müde.', 'Eskiden sık sık yorgundum.'], ['Ich habe viel gelernt.', 'Çok şey öğrendim.']],
 ];
 
@@ -379,7 +379,6 @@ export const WEEK_VIDEOS: Record<number, Video[]> = {
     { title: 'A1-A2 Präpositionen mit Dativ: Dativ alan edatlar', id: '9KovMMFCz5U' },
   ],
   6: [
-    { title: 'Körperteile und Gesundheit A1/A2: vücudumuzun bölümleri ve hastalıklar', id: 'mTfIm5i7YUI' },
     { title: 'Temel A1/A2 Ders 33: Almanca vücudumuz, hastalıklarımızı söyleme', id: 'v3h9HC-gzbQ' },
     { title: '28. Ders: Almanca hastalık', id: 'RYysT0SSeIo' },
   ],
@@ -395,6 +394,7 @@ export const WEEK_VIDEOS: Record<number, Video[]> = {
     { title: '20. Ders A1: Modalverben möchten / sollen / wollen', id: 'jKcVbnvVDH0' },
   ],
   7: [
+    { title: 'A1 genel tekrar: sorular ve olumsuzluk (Master Of Language Hacking)', id: 'Kb1dvpef8H8' },
     { title: 'Temel A1/A2 Ders 25 (1): Perfekt, haben ve sein', id: '48QFoo37Nd4' },
     { title: 'Temel A1/A2 Ders 25 (2): Perfekt, haben ve sein', id: '91GCuF1Tv4s' },
     { title: 'A1 Ders 30: Perfekt, düzensiz fiiller (Starke Verben)', id: '5HeTmOzFp0k' },
