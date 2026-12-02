@@ -1,6 +1,7 @@
 import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
 import { AcademyNavItem } from '@/features/academy/AcademyNavItem';
 import { useT, type MessageKey } from '@/i18n';
+import { planDay } from '@/features/gulben/schedule';
 import { MiniPlayer } from '@/features/music/MiniPlayer';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
@@ -11,7 +12,7 @@ import { CompactTitleBar } from '@/features/native/CompactTitleBar';
 import { CamRightPanel } from '@/features/native/CamRightPanel';
 import {
   Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User,
-  Flame, Zap, Settings, BookOpen, Mic, Ellipsis, Gamepad2 } from 'lucide-react';
+  Flame, Zap, Settings, BookOpen, Mic, Ellipsis, Gamepad2, Rocket } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useStore } from '@/store/useStore';
 import { countDue } from '@/lib/db';
@@ -164,6 +165,8 @@ function SidebarNav() {
   const active = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
   const lvl = levelInfo(progress.xp);
   const dueCount = useLiveQuery(() => countDue(), [activeProfileId], 0) ?? 0;
+  const plan = planDay();
+  const fastTrackWeek = plan.phase === 'before' ? T('side.fastTrackSoon') : plan.phase === 'after' ? T('side.fastTrackDone') : T('side.fastTrackWeek', { n: plan.week + 1 });
 
   const tabs = TABS.map((t) =>
     t.to === '/exam' && level === 'C1'
@@ -226,6 +229,18 @@ function SidebarNav() {
           <span className="flex-1">{T('more.games')}</span>
         </NavLink>
         <AcademyNavItem variant="sidebar" />
+        <NavLink
+          to="/gulben"
+          className={({ isActive }) =>
+            cn('mt-2 flex items-center gap-3 rounded-xl border border-primary/30 px-3 py-2.5 text-sm font-semibold transition-colors', isActive ? 'bg-primary-soft text-primary' : 'text-text hover:bg-surface-2')
+          }
+        >
+          <Rocket size={19} aria-hidden className="text-primary" />
+          <span className="flex-1">
+            {T('side.fastTrack')}
+            <span className="block text-[11px] font-normal text-muted">{fastTrackWeek}</span>
+          </span>
+        </NavLink>
       </nav>
 
       {/* Bottom: stats + profile */}
