@@ -18,34 +18,6 @@ export const foundations: Module = {
       blocks: [
         {
           type: 'grammar',
-          title: '🔊 Telaffuz: En Kritik Kurallar',
-          explanationMd:
-            'Almanca yazıldığı gibi okunur. Türkçe bilen biri için büyük avantaj: **ö** ve **ü** sesleri Türkçede zaten var! En kritik 3 ses: **w = v**, **z = ts**, **sch = ş**. Bunları otomatikleştirirsen okuman %80 düzelir.',
-          tables: [
-            {
-              headers: ['Harf/grup', 'Okunuş', 'Örnek'],
-              rows: [
-                ['w', 'v', 'Wasser [vaser] = su'],
-                ['v', 'f', 'Vater [fater] = baba'],
-                ['z', 'ts', 'Zeit [tsayt] = zaman'],
-                ['s (sesliden önce)', 'z', 'Sonne [zone] = güneş'],
-                ['sch', 'ş', 'Schule [şuule] = okul'],
-                ['ei', 'ay', 'mein [mayn] = benim'],
-                ['ie', 'uzun i', 'Liebe [liibe] = sevgi'],
-                ['eu / äu', 'oy', 'Deutsch [doyç] = Almanca'],
-                ['ä', 'e', 'Käse [keze] = peynir'],
-                ['j', 'y', 'ja [ya] = evet'],
-              ],
-            },
-          ],
-          examples: [
-            { de: 'Ich spreche ein bisschen Deutsch.', tr: 'Biraz Almanca konuşuyorum.' },
-            { de: 'Wie schreibt man das?', tr: 'Bu nasıl yazılıyor?' },
-          ],
-          pitfalls: ['ie ≠ ei: "ie" = ii, "ei" = ay. Liebe (liibe) ↔ Wein (vayn).'],
-        },
-        {
-          type: 'grammar',
           title: '🔤 Alfabe: harflerin adları (26 harf)',
           explanationMd:
             'Almanca alfabede 26 harf var; Türkçeden farklı olarak **q, w, x** vardır ve **ç, ğ, ı, ş** yoktur. Harflerin **adlarını** bilmek, adını ya da e-postanı söylemek için şarttır: telefonda ve resmî yerlerde sürekli “Wie schreibt man das?” (Bu nasıl yazılıyor?) diye sorulur. Önemli üç harf adı: **e = “e”**, **i = “i”**, **j = “yot”**, **w = “ve”**, **v = “fau”**, **z = “tset”**. Tabloyu sesli oku, sonra kendi adını harfle.',
@@ -92,6 +64,34 @@ export const foundations: Module = {
             { de: 'Wie ist Ihr Name? Buchstabieren Sie bitte.', tr: 'Adınız ne? Lütfen harf harf söyleyin.' },
           ],
           pitfalls: ['v harfinin adı “fau”, w harfinin adı “ve”: karıştırma. Wien = V-I-E-N değil, W-I-E-N (ve-i-e-en).', 'ß ayrı bir harf adıdır: “es-tset”. Alfabeye 26’dan ayrı sayılır.'],
+        },
+        {
+          type: 'grammar',
+          title: '🔊 Telaffuz: En Kritik Kurallar',
+          explanationMd:
+            'Almanca yazıldığı gibi okunur. Türkçe bilen biri için büyük avantaj: **ö** ve **ü** sesleri Türkçede zaten var! En kritik 3 ses: **w = v**, **z = ts**, **sch = ş**. Bunları otomatikleştirirsen okuman %80 düzelir.',
+          tables: [
+            {
+              headers: ['Harf/grup', 'Okunuş', 'Örnek'],
+              rows: [
+                ['w', 'v', 'Wasser [vaser] = su'],
+                ['v', 'f', 'Vater [fater] = baba'],
+                ['z', 'ts', 'Zeit [tsayt] = zaman'],
+                ['s (sesliden önce)', 'z', 'Sonne [zone] = güneş'],
+                ['sch', 'ş', 'Schule [şuule] = okul'],
+                ['ei', 'ay', 'mein [mayn] = benim'],
+                ['ie', 'uzun i', 'Liebe [liibe] = sevgi'],
+                ['eu / äu', 'oy', 'Deutsch [doyç] = Almanca'],
+                ['ä', 'e', 'Käse [keze] = peynir'],
+                ['j', 'y', 'ja [ya] = evet'],
+              ],
+            },
+          ],
+          examples: [
+            { de: 'Ich spreche ein bisschen Deutsch.', tr: 'Biraz Almanca konuşuyorum.' },
+            { de: 'Wie schreibt man das?', tr: 'Bu nasıl yazılıyor?' },
+          ],
+          pitfalls: ['ie ≠ ei: "ie" = ii, "ei" = ay. Liebe (liibe) ↔ Wein (vayn).'],
         },
         {
           type: 'vocab',
