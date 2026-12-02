@@ -4,7 +4,7 @@ import { Check, Volume2 } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { ProgressBar } from '@/components/ui/primitives';
 import { COURSE } from '@/content/course';
-import { A2_PREVIEW, BRIDGES, EXTRA_VIDEOS, GATE, INTRO, WEEKS, WEEK_VIDEOS, planDay, STARTERS, WEEK_STEPS, planWords, type Bridge, type BridgeCheck, type Video } from '@/features/gulben/plan';
+import { A2_PREVIEW, BONUS, BRIDGES, EXTRA_VIDEOS, GATE, INTRO, WEEKS, WEEK_VIDEOS, planDay, STARTERS, WEEK_STEPS, planWords, type Bridge, type BridgeCheck, type Video } from '@/features/gulben/plan';
 import { BridgeVisual } from '@/features/gulben/visuals';
 import { speak } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
@@ -70,6 +70,7 @@ function Plan({ profile }: { profile: string }) {
             <details><summary className="cursor-pointer font-bold">{text.weeklyWords} · {words[i].length}</summary><p className="my-2 text-sm text-muted">{text.wordHint}</p><ul className="divide-y divide-border">{words[i].map((w) => <li key={w.de}><label className="flex items-start gap-3 py-2"><input className="check" type="checkbox" checked={marks.includes(`word:${w.de}`)} onChange={() => toggle(`word:${w.de}`)} /><span><strong>{w.de}</strong> — {w.tr}{w.example && <span className="block text-sm text-muted">{w.example.de} · {w.example.tr}</span>}</span></label></li>)}</ul></details>
             <Recap week={i} text={text} />
             <BridgeCard bridge={BRIDGES[i]} bridgeKey={`bridge:${i}`} marks={marks} toggle={toggle} text={text} preview={i === 7} />
+            {BONUS[i] && <BridgeCard bridge={BONUS[i]} bridgeKey={`bonus:${i}`} marks={marks} toggle={toggle} text={text} preview={false} />}
           </div>
         </details>;
       })}

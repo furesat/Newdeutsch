@@ -1152,5 +1152,331 @@ export const A1_DEPTH: Record<string, GrammarBlock> = {
       "“Was kostet die Äpfel?” ✗ → Was kosten die Äpfel? (çoğul).",
       "Fiyatta nokta değil virgül: 2,50 €."
     ]
+  },
+  "m01-l3": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: ülke ve şehir (aus / in)",
+    "explanationMd": "**aus** (nereden) ve **in** (nerede) ülke adıyla kullanılır. **Çoğu ülkede artikel yoktur:** Ich komme aus Deutschland, aus Österreich, aus Italien. Bazı ülkelerde **artikel vardır** ve aus / in’den sonra **Dativ** olur: **aus der Türkei, in der Türkei** (die Türkei dişil → der). Şehirlerde artikel yok: aus Wien, in Graz. Sorular: **Woher kommst du?** (nereden) · **Wo wohnst du?** (nerede).",
+    "tables": [
+      {
+        "headers": [
+          "Yer",
+          "aus (nereden)",
+          "in (nerede)"
+        ],
+        "rows": [
+          [
+            "Deutschland",
+            "aus Deutschland",
+            "in Deutschland"
+          ],
+          [
+            "Österreich",
+            "aus Österreich",
+            "in Österreich"
+          ],
+          [
+            "Italien",
+            "aus Italien",
+            "in Italien"
+          ],
+          [
+            "die Türkei",
+            "aus der Türkei",
+            "in der Türkei"
+          ],
+          [
+            "die Schweiz",
+            "aus der Schweiz",
+            "in der Schweiz"
+          ],
+          [
+            "die USA",
+            "aus den USA",
+            "in den USA"
+          ],
+          [
+            "Wien (şehir)",
+            "aus Wien",
+            "in Wien"
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Ich komme aus der Türkei und wohne in Wien.",
+        "tr": "Türkiye’denim ve Viyana’da yaşıyorum."
+      },
+      {
+        "de": "Woher kommst du? – Aus Italien.",
+        "tr": "Nerelisin? – İtalya’dan."
+      },
+      {
+        "de": "Wir wohnen in der Schweiz.",
+        "tr": "İsviçre’de yaşıyoruz."
+      }
+    ],
+    "pitfalls": [
+      "“Ich komme aus Türkei” ✗ → aus der Türkei (artikelli ülkelerde der).",
+      "“Ich wohne in der Wien” ✗ → şehirlerde artikel yok: in Wien."
+    ]
+  },
+  "m09-l1": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: gern, nicht gern, lieber",
+    "explanationMd": "**gern** eylemi **severek** yaptığını söyler: **Ich spiele gern Fußball.** Fiil 2. sırada kalır, **gern** hemen arkasından gelir. Zıddı: **nicht gern**. Daha çok sevdiğin: **lieber**; en çok sevdiğin: **am liebsten**. Bir şeyi (isim) sevmek için ise **Ich mag + isim** kullanılır.",
+    "tables": [
+      {
+        "headers": [
+          "Kalıp",
+          "Anlamı",
+          "Örnek"
+        ],
+        "rows": [
+          [
+            "gern",
+            "severek",
+            "Ich lese gern."
+          ],
+          [
+            "nicht gern",
+            "sevmeyerek",
+            "Ich koche nicht gern."
+          ],
+          [
+            "lieber",
+            "tercihen",
+            "Ich schwimme lieber."
+          ],
+          [
+            "am liebsten",
+            "en çok",
+            "Am liebsten tanze ich."
+          ],
+          [
+            "Ich mag + isim",
+            "… severim",
+            "Ich mag Musik."
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Was machst du gern? – Ich höre gern Musik.",
+        "tr": "Ne yapmayı seversin? – Müzik dinlemeyi severim."
+      },
+      {
+        "de": "Ich spiele nicht gern Karten.",
+        "tr": "Kağıt oynamayı sevmem."
+      },
+      {
+        "de": "Am Wochenende gehe ich am liebsten spazieren.",
+        "tr": "Hafta sonu en çok yürüyüşe çıkmayı severim."
+      }
+    ],
+    "pitfalls": [
+      "“Ich gern spiele Fußball” ✗ → Ich spiele gern Fußball (fiil 2. sırada).",
+      "“Ich gern Kaffee” ✗ → Ich trinke gern Kaffee / Ich mag Kaffee."
+    ]
+  },
+  "m11-l2": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: ağrıyı anlatmanın iki yolu",
+    "explanationMd": "Ağrıyı iki kalıpla söylersin. **1) haben + …schmerzen** (birleşik isim): **Ich habe Kopfschmerzen.** **2) Mir tut … weh** (Dativ): **Mir tut der Kopf weh.** Burada ağrıyan yer cümlenin öznesidir, sen “bana” kısmısın (**mir**). Ağrıyan yer çoğulsa fiil **tun** olur: Mir tun die Füße weh.",
+    "tables": [
+      {
+        "headers": [
+          "Yer",
+          "haben ile",
+          "weh tun ile"
+        ],
+        "rows": [
+          [
+            "der Kopf",
+            "Kopfschmerzen",
+            "Mir tut der Kopf weh."
+          ],
+          [
+            "der Bauch",
+            "Bauchschmerzen",
+            "Mir tut der Bauch weh."
+          ],
+          [
+            "der Rücken",
+            "Rückenschmerzen",
+            "Mir tut der Rücken weh."
+          ],
+          [
+            "der Hals",
+            "Halsschmerzen",
+            "Mir tut der Hals weh."
+          ],
+          [
+            "der Zahn",
+            "Zahnschmerzen",
+            "Mir tut der Zahn weh."
+          ],
+          [
+            "die Füße (çoğul)",
+            "Fußschmerzen",
+            "Mir tun die Füße weh."
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Ich habe seit gestern Halsschmerzen.",
+        "tr": "Dünden beri boğazım ağrıyor."
+      },
+      {
+        "de": "Mir tut der Rücken weh.",
+        "tr": "Sırtım ağrıyor."
+      },
+      {
+        "de": "Wo tut es weh? – Hier, am Bauch.",
+        "tr": "Nerende ağrıyor? – Burada, karnımda."
+      }
+    ],
+    "pitfalls": [
+      "“Ich tue Kopf weh” ✗ → Mir tut der Kopf weh (ağrıyan yer özne).",
+      "Çoğul yer: tun (Mir tun die Füße weh), tut değil."
+    ]
+  },
+  "m12-l1": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: hava durumu",
+    "explanationMd": "Hava anlatırken **es** kullanılır; bu “es” gerçek bir şey değildir, kalıbın parçasıdır: **Es regnet.** İki kalıp yeter: **Es + fiil** (regnet, schneit) ve **Es ist + sıfat** (kalt, warm, sonnig). Soru: **Wie ist das Wetter?** Sıcaklık: **Es hat 20 Grad.**",
+    "tables": [
+      {
+        "headers": [
+          "Kalıp",
+          "Anlamı"
+        ],
+        "rows": [
+          [
+            "Es regnet.",
+            "Yağmur yağıyor."
+          ],
+          [
+            "Es schneit.",
+            "Kar yağıyor."
+          ],
+          [
+            "Es ist sonnig.",
+            "Hava güneşli."
+          ],
+          [
+            "Es ist bewölkt.",
+            "Hava bulutlu."
+          ],
+          [
+            "Es ist windig.",
+            "Hava rüzgârlı."
+          ],
+          [
+            "Es ist kalt / warm / heiß.",
+            "Soğuk / ılık / sıcak."
+          ],
+          [
+            "Es hat 20 Grad.",
+            "Hava 20 derece."
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Wie ist das Wetter heute? – Es ist sonnig und warm.",
+        "tr": "Bugün hava nasıl? – Güneşli ve ılık."
+      },
+      {
+        "de": "Im Winter schneit es oft.",
+        "tr": "Kışın sık sık kar yağar."
+      },
+      {
+        "de": "Morgen regnet es.",
+        "tr": "Yarın yağmur yağacak."
+      }
+    ],
+    "pitfalls": [
+      "“Das ist kalt” ✗ (hava için) → Es ist kalt.",
+      "Fiil hep es ile tekil: es regnet, es schneit (“es regnen” ✗)."
+    ]
+  },
+  "m12-l2": {
+    "type": "grammar",
+    "title": "🧱 Adım adım: aylar, mevsimler ve im / am / um",
+    "explanationMd": "Ay ve mevsim adları **eril** olduğundan **in dem = im** ile kullanılır: **im Januar, im Sommer**. Gün için **am** (am Montag), saat için **um** (um acht Uhr). Üçünü ayır: **um** saat · **am** gün · **im** ay ve mevsim.",
+    "tables": [
+      {
+        "headers": [
+          "Mevsim",
+          "Aylar"
+        ],
+        "rows": [
+          [
+            "der Frühling",
+            "im März, im April, im Mai"
+          ],
+          [
+            "der Sommer",
+            "im Juni, im Juli, im August"
+          ],
+          [
+            "der Herbst",
+            "im September, im Oktober, im November"
+          ],
+          [
+            "der Winter",
+            "im Dezember, im Januar, im Februar"
+          ]
+        ]
+      },
+      {
+        "headers": [
+          "Soru",
+          "Edat",
+          "Örnek"
+        ],
+        "rows": [
+          [
+            "Saat kaçta?",
+            "um",
+            "um acht Uhr"
+          ],
+          [
+            "Hangi gün?",
+            "am",
+            "am Montag"
+          ],
+          [
+            "Hangi ay / mevsim?",
+            "im",
+            "im Juli / im Sommer"
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "de": "Im Sommer fahre ich ans Meer.",
+        "tr": "Yazın denize giderim."
+      },
+      {
+        "de": "Mein Geburtstag ist im März.",
+        "tr": "Doğum günüm Mart’ta."
+      },
+      {
+        "de": "Am Montag habe ich Kurs.",
+        "tr": "Pazartesi kursum var."
+      }
+    ],
+    "pitfalls": [
+      "“in Juli” ✗ → im Juli.",
+      "“am Sommer” ✗ → im Sommer; am yalnızca günlerle (am Montag, am Wochenende)."
+    ]
   }
 };

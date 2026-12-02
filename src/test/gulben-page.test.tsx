@@ -26,13 +26,13 @@ describe('Gülben plan page', () => {
 
   it('shows explanations and interactive visuals in the bridges', () => {
     render(<MemoryRouter><GulbenPlan /></MemoryRouter>);
-    expect(screen.getAllByText('Önce fikir').length).toBe(13);
-    expect(screen.getAllByText('Sık yapılan hatalar').length).toBe(13);
+    expect(screen.getAllByText('Önce fikir').length).toBe(14);
+    expect(screen.getAllByText('Sık yapılan hatalar').length).toBe(14);
     fireEvent.click(screen.getByRole('button', { name: 'ich war' }));
     expect(speak).toHaveBeenCalledWith('ich war');
     fireEvent.click(screen.getByRole('button', { name: 'weil' }));
     expect(screen.getByText(/bin en sona gider/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Akkusativ' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Akkusativ' })[0]);
     expect(screen.getByText(/Ich brauche den Stift/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Wohin?' }));
     expect(screen.getAllByText(/Ich lege das Buch auf/).length).toBeGreaterThan(0);

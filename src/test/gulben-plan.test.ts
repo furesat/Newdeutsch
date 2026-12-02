@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE, COURSE_A2 } from '@/content/course';
 import { GRAMMAR_BANK } from '@/content/grammarBank';
-import { A2_PREVIEW, BRIDGES, GATE, INTRO, WEEK_STEPS, planDay, STARTERS, WEEK_VIDEOS, planWords, WEEKS } from '@/features/gulben/plan';
+import { A2_PREVIEW, BONUS, BRIDGES, GATE, INTRO, WEEK_STEPS, planDay, STARTERS, WEEK_VIDEOS, planWords, WEEKS } from '@/features/gulben/plan';
 
 describe('A2 preparation path', () => {
   it('has eight weeks with real A1 lessons and a unique 400-item study set', () => {
@@ -28,7 +28,7 @@ describe('A2 preparation path', () => {
       expect(steps.length).toBeGreaterThanOrEqual(4);
       for (const s of steps) if (s.to.startsWith('/grammar?topic=')) expect(topic(s.to.split('=')[1]), s.to).toBe(true);
     }
-    for (const b of [...INTRO, ...BRIDGES]) {
+    for (const b of [...INTRO, ...BRIDGES, ...Object.values(BONUS)]) {
       expect(b.checks).toHaveLength(3);
       expect(b.examples.length).toBeGreaterThanOrEqual(5);
       for (const c of b.checks) {

@@ -55,7 +55,7 @@ function CaseVisual({ v }: { v: Of<'case'> }) {
     <ul className="grid gap-2 sm:grid-cols-2">{v.rows.map(([nom, ak]) => {
       const changes = nom !== ak;
       const text = akk ? ak : nom;
-      return <li key={nom} className={cn('flex items-center justify-between rounded-lg border px-3 py-2', changes ? (akk ? 'border-amber-400 bg-amber-100' : 'border-border bg-surface-2') : 'border-border bg-surface opacity-70')}>
+      return <li key={nom} className={cn('flex items-center justify-between rounded-lg border px-3 py-2', changes ? (akk ? 'border-amber-400 bg-amber-100 text-amber-900' : 'border-border bg-surface-2') : 'border-border bg-surface opacity-70')}>
         <AnimatePresence mode="wait" initial={false}><motion.strong key={text} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 8, opacity: 0 }} transition={{ duration: 0.18 }}>{text}</motion.strong></AnimatePresence>
         <span className="text-xs text-muted">{changes ? (akk ? 'değişti' : 'eril') : 'aynı'}</span>
       </li>;

@@ -146,7 +146,7 @@ export const BRIDGES: Bridge[] = [
     visual: { kind: 'place', caption: 'Wo? ve Wohin? düğmesini dene; kitap hareket edince hâl değişir.' },
     mistakes: ['✗ Ich gehe in dem Park (wohin) → ✓ in den Park.', '✗ Das Buch liegt auf den Tisch → ✓ auf dem Tisch (duruyor = wo).', '✗ zum Arzt’ı bu kurala sokmak: zu / nach / mit her zaman Dativ’dir.'],
     why: 'A2 Modül 3’ün ana konusu bu. Şimdi sadece fikri tanı: durma yeri mi soruyorsun, gidilen yer mi?',
-    rules: ['in, an, auf, unter, über, vor, hinter, neben, zwischen: iki hâlli edatlar.', 'Wo? (nerede duruyor) → Dativ: auf dem Tisch, in der Küche.', 'Wohin? (nereye koyuyor/gidiyor) → Akkusativ: auf den Tisch, in die Küche. Yalnızca der ve das değişir; die → der/die.'],
+    rules: ['in, an, auf, unter, über, vor, hinter, neben, zwischen: iki hâlli edatlar.', 'Wo? (nerede duruyor) → Dativ: auf dem Tisch, in der Küche.', 'Wohin? (nereye koyuyor/gidiyor) → Akkusativ: auf den Tisch, in die Küche. Wo?’da der / das → dem, die → der olur; Wohin?’de yalnızca der → den değişir, die ve das aynı kalır.'],
     examples: [['Das Buch liegt auf dem Tisch.', 'Kitap masanın üstünde duruyor.'], ['Ich lege das Buch auf den Tisch.', 'Kitabı masanın üstüne koyuyorum.'], ['Die Lampe steht neben dem Sofa.', 'Lamba kanepenin yanında duruyor.'], ['Wir gehen in die Stadt.', 'Şehre gidiyoruz.'], ['Wir sind in der Stadt.', 'Şehirdeyiz.']],
     checks: [
       { q: 'Die Katze sitzt auf ___ Stuhl. (wo?)', options: ['dem', 'den', 'der'], answer: 'dem', why: 'Wo? → Dativ; der Stuhl → dem Stuhl.' },
@@ -215,6 +215,26 @@ export const BRIDGES: Bridge[] = [
   },
 ];
 
+/** Optional second bridge for a week (index = week). Adjective endings fit week 7 (clothes, weather). */
+export const BONUS: Record<number, Bridge> = {
+  6: {
+    title: 'Sıfat çekimi: ein roter Mantel',
+    story: 'ein / eine / ein bir ismin cinsiyetini her zaman göstermez: “ein Mantel” de “ein Hemd” de aynı görünür. Bu yüzden Almanca, eksik ipucunu sıfatın sonuna koyar: ein rot-er Mantel (eril), ein rot-es Hemd (nötr). Dişilde zaten eine var, sıfat sadece -e alır.',
+    visual: { kind: 'case', caption: 'Düğmeyle hâli değiştir: yalnızca eril satır değişir (er → en). Ek, cinsiyet ipucudur.', rows: [['ein roter Mantel', 'einen roten Mantel'], ['eine rote Jacke', 'eine rote Jacke'], ['ein rotes Hemd', 'ein rotes Hemd'], ['rote Schuhe', 'rote Schuhe']], notes: ['Nominativ (özne): Ein roter Mantel ist teuer.', 'Akkusativ (nesne): Ich brauche einen roten Mantel.'] },
+    mistakes: ['✗ ein rot Mantel → ✓ ein roter Mantel (isimden önce sıfat ek alır).', '✗ Ich brauche ein roter Mantel → ✓ einen roten Mantel (nesne: eril değişir).', '✗ Der Mantel ist roter → ✓ Der Mantel ist rot (sein’dan sonra ek yok).'],
+    why: 'A2 Modül 4’te (alışveriş, giysi) her cümlede sıfat çekimi gelir. Şimdilik yalnızca ein-ile olan bu küçük tablo yeter.',
+    rules: ['Sıfat isimden önceyse ek alır: ein roter Mantel. sein’dan sonraysa ek almaz: Der Mantel ist rot.', 'ein ile: eril -er (Nominativ) / -en (Akkusativ) · dişil -e · nötr -es · çoğul -e.', 'Artikelsiz çoğulda da -e: rote Schuhe, neue Jeans.'],
+    examples: [['Ich brauche eine warme Jacke.', 'Sıcak bir ceket lazım.'], ['Er trägt einen blauen Pullover.', 'Mavi bir kazak giyiyor.'], ['Das ist ein schönes Kleid.', 'Bu güzel bir elbise.'], ['Ich suche neue Schuhe.', 'Yeni ayakkabılar arıyorum.'], ['Meine Schwester hat eine rote Tasche.', 'Kız kardeşimin kırmızı bir çantası var.']],
+    checks: [
+      { q: 'Das ist ein ___ Hemd. (das Hemd, neu)', options: ['neu', 'neuer', 'neues'], answer: 'neues', why: 'Nötr ve ein ile: -es.' },
+      { q: 'Ich brauche einen ___ Mantel. (rot)', options: ['rote', 'roten', 'rotes'], answer: 'roten', why: 'Eril Akkusativ: -en.' },
+      { q: 'Der Mantel ist ___. (rot)', options: ['rot', 'roter', 'roten'], answer: 'rot', why: 'sein’dan sonra sıfat ek almaz.' },
+    ],
+    grammar: ['adjektivdeklination'],
+    a2: 'A2 Modül 4 · Alışveriş, Giysi ve Şikâyet',
+  },
+};
+
 /** A2 doors: lessons Gülben can open for a first look at the real A2 course. */
 export const A2_PREVIEW: { to: string; label: string }[] = [
   { to: '/lesson/a2-m01-l1', label: 'A2 Ders 1 · Hafta Sonu: Perfekt Pekiştirme' },
@@ -273,7 +293,7 @@ export const INTRO: Bridge[] = [
     title: '2 · sein: Almancanın am / is / are’ı',
     videos: [{ title: 'Sıfırdan Almanca A1 Ders 16: haben/sein çekimi ve kullanımı', id: 'nG-8rDKOxfk' }, { title: '8. DERS - Almanca Yardımcı Fiiller Sein ve Haben', id: 'st9Z57G1ONw' }, { title: '29. Ders (A1) Sein & Haben (kullanım alanları ve farkları)', id: 'JOTKJyB94Nk' }],
     story: 'İngilizcede I am, you are, he is dersin; Almancada aynı iş sein ile yapılır. Türkçede “öğrenciyim” sondaki -im ekiyle söylenir; Almancada ek yok, ayrı bir kelime var: Ich bin Studentin. Bu fiil düzensizdir: ezberlemekten başka yol yok, ama sadece altı biçimi var.',
-    visual: { kind: 'table', caption: 'Dokun ve dinle. İngilizce karşılığı yanında: bin = am, ist = is, sind = are.', head: ['Kişi', 'sein', 'İngilizce', 'Örnek'], rows: [['ich', 'bin', 'am', 'Ich bin müde.'], ['du', 'bist', 'are', 'Du bist nett.'], ['er / sie / es', 'ist', 'is', 'Er ist Lehrer.'], ['wir', 'sind', 'are', 'Wir sind hier.'], ['ihr', 'seid', 'are', 'Ihr seid spät.'], ['sie / Sie', 'sind', 'are', 'Sie sind Ärztin.']], hot: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], speak: [1, 3] },
+    visual: { kind: 'table', caption: 'Dokun ve dinle. İngilizce karşılığı yanında: bin = am, ist = is, sind = are.', head: ['Kişi', 'sein', 'İngilizce', 'Örnek'], rows: [['ich', 'bin', 'am', 'Ich bin müde.'], ['du', 'bist', 'are', 'Du bist nett.'], ['er / sie / es', 'ist', 'is', 'Er ist Lehrer.'], ['wir', 'sind', 'are', 'Wir sind hier.'], ['ihr', 'seid', 'are', 'Ihr seid müde.'], ['sie / Sie', 'sind', 'are', 'Sie sind Ärztin.']], hot: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], speak: [1, 3] },
     mistakes: ['✗ Ich bist / Er sind → ✓ Ich bin / Er ist (kişiyle fiil uyuşmalı).', '✗ Ich habe 25 Jahre. → ✓ Ich bin 25 Jahre alt. (yaş için sein)', '✗ Ich Gülben. → ✓ Ich bin Gülben. (Türkçedeki gibi fiilsiz bırakma)'],
     why: 'Kim olduğunu, nerede olduğunu ve nasıl olduğunu sein ile söylersin: kimlik, yer, durum.',
     rules: ['Kimlik: Ich bin Gülben. Meslek: Er ist Lehrer. (meslekte artikel yok)', 'Yer ve köken: Wir sind in Wien. Ich bin aus der Türkei.', 'Durum ve duygu: Ich bin müde. Das ist gut. Yaş: Ich bin 30 Jahre alt.'],
