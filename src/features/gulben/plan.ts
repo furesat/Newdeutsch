@@ -78,7 +78,7 @@ export const BRIDGES: Bridge[] = [
   {
     title: 'war / hatte: dünü anlatmanın en kısa yolu',
     story: 'Dün için iki küçük kısayol var: “…deydim” = war, “…im vardı” = hatte. Perfekt de doğru (ich bin gewesen; Avusturya’da çok duyarsın) ama war / hatte iki hecedir ve sohbette en rahat olanıdır. Bu ikisini cebinde taşı.',
-    visual: { kind: 'table', caption: 'Bir hücreye dokun: sesli okunur. Turuncu hücreler ich ve er için aynıdır.', head: ['Kişi', 'sein → war', 'haben → hatte'], rows: [['ich', 'war', 'hatte'], ['du', 'warst', 'hattest'], ['er / sie / es', 'war', 'hatte'], ['wir', 'waren', 'hatten'], ['ihr', 'wart', 'hattet'], ['sie / Sie', 'waren', 'hatten']], hot: [[0, 1], [2, 1], [0, 2], [2, 2]], speak: [1, 2] },
+    visual: { kind: 'table', caption: 'Bir hücreye dokun: sesli okunur. Sarı hücreler ich ve er için aynıdır.', head: ['Kişi', 'sein → war', 'haben → hatte'], rows: [['ich', 'war', 'hatte'], ['du', 'warst', 'hattest'], ['er / sie / es', 'war', 'hatte'], ['wir', 'waren', 'hatten'], ['ihr', 'wart', 'hattet'], ['sie / Sie', 'waren', 'hatten']], hot: [[0, 1], [2, 1], [0, 2], [2, 2]], speak: [1, 2] },
     mistakes: ['✗ ich ware, er wart → ✓ ich war, er war (ich ve er aynıdır, ek yok).', '✗ du war → ✓ du warst (du her zaman -st alır).', '✗ Ich habte → ✓ Ich hatte (haben’de b düşer).'],
     why: 'A2’nin ilk haftasında herkes “eskiden / dün” anlatır. sein ve haben için Almanlar konuşmada Perfekt değil, kısa biçimi kullanır.',
     rules: ['sein → war: ich war · du warst · er/sie/es war · wir waren · ihr wart · sie/Sie waren.', 'haben → hatte: ich hatte · du hattest · er hatte · wir hatten · ihr hattet · sie/Sie hatten.', 'ich ve er/sie/es biçimleri aynıdır: ich war, er war.'],
@@ -126,7 +126,7 @@ export const BRIDGES: Bridge[] = [
   {
     title: 'mir / dir / ihm: “hoşuma gidiyor” nasıl kurulur',
     story: 'Türkçede “bana güzel geliyor / bana lezzetli” dersin; Almanca da böyledir. Yemek özne, sen “bana” kısmısın: Das Essen schmeckt mir. “Ich schmecke” yemeğin değil, senin tadından söz eder. Kişiyi Dativ’e (mir, dir, ihm…) koy, yeter.',
-    visual: { kind: 'table', caption: 'Turuncu hücreler Akkusativ’den farklı olanlar. wir ve ihr aynı kalır.', head: ['Kişi', 'Akkusativ (kimi?)', 'Dativ (kime?)'], rows: [['ich', 'mich', 'mir'], ['du', 'dich', 'dir'], ['er', 'ihn', 'ihm'], ['sie (tek)', 'sie', 'ihr'], ['wir', 'uns', 'uns'], ['ihr', 'euch', 'euch'], ['sie (çoğul)', 'sie', 'ihnen'], ['Sie (resmî)', 'Sie', 'Ihnen']], hot: [[0, 2], [1, 2], [2, 2], [3, 2], [6, 2], [7, 2]], speak: [2] },
+    visual: { kind: 'table', caption: 'Sarı hücreler Akkusativ’den farklı olanlar. wir ve ihr aynı kalır.', head: ['Kişi', 'Akkusativ (kimi?)', 'Dativ (kime?)'], rows: [['ich', 'mich', 'mir'], ['du', 'dich', 'dir'], ['er', 'ihn', 'ihm'], ['sie (tek)', 'sie', 'ihr'], ['wir', 'uns', 'uns'], ['ihr', 'euch', 'euch'], ['sie (çoğul)', 'sie', 'ihnen'], ['Sie (resmî)', 'Sie', 'Ihnen']], hot: [[0, 2], [1, 2], [2, 2], [3, 2], [6, 2], [7, 2]], speak: [2] },
     mistakes: ['✗ Ich gefalle das Bild → ✓ Das Bild gefällt mir.', '✗ Kannst du mich helfen? → ✓ Kannst du mir helfen? (helfen Dativ ister).', '✗ Wir danken sie → ✓ Wir danken Ihnen (resmî Sie, büyük harf).'],
     why: 'A2’nin ikinci modülü Dativ ile başlar. Önce küçük bir kapı: Das schmeckt mir. Çevirirken değil, kalıp olarak öğren.',
     rules: ['ich → mir · du → dir · er → ihm · sie → ihr · wir → uns · ihr → euch · sie → ihnen · Sie → Ihnen.', 'Dativ isteyen sık fiiller: schmecken, gefallen, helfen, gehören, passen, danken.', 'Das schmeckt mir: yemek özne, sen “kime?” kısmısın.'],
@@ -159,7 +159,7 @@ export const BRIDGES: Bridge[] = [
     title: 'weil: fiil cümlenin sonuna gider',
     videos: [{ title: 'Almanca A2 Ders 16: weil, çünkü, dığı için bağlacı', id: '9v_9kmysQNs' }, { title: 'A2 Ders 1: Nebensätze Kausal - weil / da', id: 'lqxzNtW4lDw' }, { title: 'Almanca Adası 39: A2 dass, wenn, weil yan cümle bağlaçları', id: 'j_bfhCpNUro' }],
     story: 'Türkçede yan cümlede fiil zaten sondadır: “çünkü ben yorgun-um”. Almanca weil’de aynısını yapar: weil ich müde bin. Yani bu, Türkçe konuşan biri için yabancı değil, tanıdık bir düzen! Zorluk, denn ile karıştırmaktır; denn’de fiil yerinde kalır.',
-    visual: { kind: 'swap', caption: 'Üç düğmeyi sırayla seç: fiilin (turuncu) nasıl kaydığını izle.', states: [
+    visual: { kind: 'swap', caption: 'Üç düğmeyi sırayla seç: fiilin (sarı) nasıl kaydığını izle.', states: [
       { label: 'denn', note: 'denn ana cümle bağlar: bin ikinci sırada kalır.', chips: [{ id: 'i1', text: 'Ich' }, { id: 'bl', text: 'bleibe' }, { id: 'zh', text: 'zu Hause,' }, { id: 'cj', text: 'denn', hot: true }, { id: 'i2', text: 'ich' }, { id: 'bin', text: 'bin', hot: true }, { id: 'mu', text: 'müde' }] },
       { label: 'weil', note: 'weil yan cümle kurar: bin en sona gider.', chips: [{ id: 'i1', text: 'Ich' }, { id: 'bl', text: 'bleibe' }, { id: 'zh', text: 'zu Hause,' }, { id: 'cj', text: 'weil', hot: true }, { id: 'i2', text: 'ich' }, { id: 'mu', text: 'müde' }, { id: 'bin', text: 'bin', hot: true }] },
       { label: 'weil + modal', note: 'Modal varsa çekimli modal en sonda durur.', chips: [{ id: 'i1', text: 'Ich' }, { id: 'bl', text: 'bleibe' }, { id: 'zh', text: 'zu Hause,' }, { id: 'cj', text: 'weil', hot: true }, { id: 'i2', text: 'ich' }, { id: 'mu', text: 'arbeiten' }, { id: 'bin', text: 'muss', hot: true }] },
@@ -195,7 +195,7 @@ export const BRIDGES: Bridge[] = [
   {
     title: 'A2’nin ilk dersi: Perfekt ve “eskiden”',
     story: 'Perfekt bir çerçevedir: başta yardımcı fiil (haben ya da sein), en sonda Partizip; aralarına ne istersen koyabilirsin. Türkçedeki “yapmıştım” gibi düşün: işin kendisi sona gider, yardımcı fiil öne gelir.',
-    visual: { kind: 'swap', caption: 'Şimdiki zamandan Perfekt’e geç: yardımcı fiil öne gelir, Partizip (turuncu) sona uçar.', states: [
+    visual: { kind: 'swap', caption: 'Şimdiki zamandan Perfekt’e geç: yardımcı fiil öne gelir, Partizip (sarı) sona uçar.', states: [
       { label: 'Şimdi', note: 'Präsens: tek fiil, ikinci sırada.', chips: [{ id: 'i', text: 'Ich' }, { id: 'v', text: 'mache' }, { id: 't', text: 'heute' }, { id: 'p', text: 'Pizza' }] },
       { label: 'Perfekt (haben)', note: 'haben + Partizip: ikisi cümleyi çerçeveler.', chips: [{ id: 'i', text: 'Ich' }, { id: 'v', text: 'habe', hot: true }, { id: 't', text: 'gestern' }, { id: 'p', text: 'Pizza' }, { id: 'g', text: 'gemacht', hot: true }] },
       { label: 'Perfekt (sein)', note: 'Hareket varsa sein: bin … gefahren.', chips: [{ id: 'i', text: 'Ich' }, { id: 'v', text: 'bin', hot: true }, { id: 't', text: 'gestern' }, { id: 'p', text: 'nach Graz' }, { id: 'g', text: 'gefahren', hot: true }] },
@@ -289,7 +289,7 @@ export const INTRO: Bridge[] = [
     title: '3 · haben: sahip olmak ve “var”',
     videos: [{ title: 'Almanca HABEN Çekimi Kolay Anlatım (A1)', id: 'yeR1SCxcGqQ' }, { title: 'Haben & sein fiillerinin şimdiki ve geçmiş zaman çekimleri (A1 Ders 12)', id: 'klJuoNXDw0E' }],
     story: 'Türkçede “bende bir kitap var” dersin; Almanca “ben bir kitaba sahibim” der: Ich habe ein Buch. Duygular da böyle: açlık sana “sahip olunan” bir şeydir, bu yüzden Ich habe Hunger (Ich bin Hunger değil!). Altı biçimi vardır ve du / er için küçük bir değişiklik içerir.',
-    visual: { kind: 'table', caption: 'Dokun ve dinle. Sarı hücreler düzensiz: b düşer.', head: ['Kişi', 'haben', 'Örnek'], rows: [['ich', 'habe', 'Ich habe Hunger.'], ['du', 'hast', 'Du hast Zeit.'], ['er / sie / es', 'hat', 'Sie hat einen Bruder.'], ['wir', 'haben', 'Wir haben ein Auto.'], ['ihr', 'habt', 'Ihr habt Glück.'], ['sie / Sie', 'haben', 'Sie haben Recht.']], hot: [[1, 1], [2, 1], [4, 1]], speak: [1, 2] },
+    visual: { kind: 'table', caption: 'Dokun ve dinle. Sarı hücreler düzensiz: b düşer (hast, hat). ihr habt düzenlidir.', head: ['Kişi', 'haben', 'Örnek'], rows: [['ich', 'habe', 'Ich habe Hunger.'], ['du', 'hast', 'Du hast Zeit.'], ['er / sie / es', 'hat', 'Sie hat einen Bruder.'], ['wir', 'haben', 'Wir haben ein Auto.'], ['ihr', 'habt', 'Ihr habt Glück.'], ['sie / Sie', 'haben', 'Sie haben Recht.']], hot: [[1, 1], [2, 1]], speak: [1, 2] },
     mistakes: ['✗ Ich bin Hunger. → ✓ Ich habe Hunger. (açlık, susuzluk, korku: haben)', '✗ du habst / er habt → ✓ du hast / er hat.', '✗ Ich habe 25 Jahre. → ✓ Ich bin 25 Jahre alt.'],
     why: 'sahip olmak, ailen, zamanın, dertlerin için haben; ayrıca çoğu geçmiş zaman cümlesinin yardımcı fiili.',
     rules: ['Sahiplik: Ich habe ein Handy. Aile: Sie hat zwei Kinder.', 'Duyguların çoğu: Hunger, Durst, Angst, Zeit, Kopfschmerzen haben.', 'Olumsuz: kein / keine ile: Ich habe keine Zeit. (sonraki haftada ayrıntısı)'],
@@ -305,7 +305,7 @@ export const INTRO: Bridge[] = [
   {
     title: '4 · Fiil = kök + kişi eki',
     videos: [{ title: 'Sıfırdan Almanca A1 Ders 14: Düzenli fiil nedir? ve çekimi', id: '_N78ZjrWWf8' }, { title: 'Almanca A1 - Bölüm 8: Düzenli fiil çekimi', id: 'vH-LM7-81CA' }, { title: '1- Almanca fiil çekimi (düzenli fiil)', id: 'MIvPogx_FUw' }],
-    story: 'Türkçede gel-iyor-um, gel-iyor-sun, gel-iyor: kök sabit, ek değişir. Almancada da öyle: kom-me, kom-mst… değil, komm-e, komm-st, komm-t. Mastarın son -en ekini at, kalan kök olur; sonra kişiye göre ek takarsın. Düzenli fiillerin hepsi aynı kalıbı izler.',
+    story: 'Türkçede gel-iyor-um, gel-iyor-sun, gel-iyor: kök sabit, ek değişir. Almancada da öyle. Mastarın sonundaki -en ekini at: kommen → komm. Kalan kök sabittir; kişiye göre ek takarsın: komm-e, komm-st, komm-t. Düzenli fiillerin hepsi aynı kalıbı izler.',
     visual: { kind: 'table', caption: 'Üç fiile de aynı ekler gelir. Sarı sütun: ekler.', head: ['Kişi', 'ek', 'kommen', 'wohnen', 'lernen'], rows: [['ich', '-e', 'komme', 'wohne', 'lerne'], ['du', '-st', 'kommst', 'wohnst', 'lernst'], ['er / sie / es', '-t', 'kommt', 'wohnt', 'lernt'], ['wir', '-en', 'kommen', 'wohnen', 'lernen'], ['ihr', '-t', 'kommt', 'wohnt', 'lernt'], ['sie / Sie', '-en', 'kommen', 'wohnen', 'lernen']], hot: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], speak: [2, 3, 4] },
     mistakes: ['✗ Ich kommst / Du komme → ✓ Ich komme / Du kommst (ek kişiye uymalı).', '✗ Wir kommt → ✓ Wir kommen (wir ve sie ile mastar biçimi).', '✗ Ich komm aus … → ✓ Ich komme aus … (ich’te -e düşmez).'],
     why: 'Almancadaki fiillerin büyük çoğunluğu düzenlidir: bir kez öğren, yüzlerce fiile uygula.',

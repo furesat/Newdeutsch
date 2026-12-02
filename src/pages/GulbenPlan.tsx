@@ -8,7 +8,6 @@ import { A2_PREVIEW, BRIDGES, EXTRA_VIDEOS, GATE, INTRO, WEEKS, WEEK_VIDEOS, pla
 import { BridgeVisual } from '@/features/gulben/visuals';
 import { speak } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
-import { useLang } from '@/i18n';
 
 const ui = {
   tr: { subtitle: '8 hafta · A1 temelini güçlendir', words: 'Kelime tekrarı', progress: 'İşaretlenen kelimeler', error: 'Bu cihazda kayıt yapılamadı; işaretler sayfa kapanınca kaybolabilir.', week: 'hafta', done: 'ders tamamlandı', lessons: 'Dersler ve konu testleri', hint: 'Modülü açıp dersleri sırayla çalış; sonundaki test eksiklerini görmene yardımcı olur.', video: 'Türkçe video dersi', watched: 'İzledim', external: 'YouTube’da açılır; bağlantı veya erişim zamanla değişebilir.', speaking: 'Konuşma görevi', weeklyWords: 'Bu haftanın kelimeleri', wordHint: 'Anlamı hatırladıktan ve kelimeyle bir cümle kurduktan sonra işaretle.', steps: 'Bu haftanın işleri', minutes: 'dk', total: 'Toplam yaklaşık', hours: 'saat', lessonStep: 'Ders', bridgeTitle: 'A2’ye köprü', bridgeIntro: 'Şubat’ta karşına çıkacak bir konuya sakin bir ön bakış (yaklaşık 15 dk). Ezber değil, tanışma.', rules: 'Kural', examples: 'Örnekler', check: 'Kendini dene', correct: 'Doğru', wrong: 'Tekrar dene', bridgeDone: 'Köprüyü bitirdim', grammarMore: 'Gramer bankasında aç', gateTitle: 'A2 kapı kontrolü', gateIntro: 'Şubat’ta A2’ye girmeden önce bunların çoğunu yapabiliyorsan hazırsın. Yapamadıkların sorun değil: A2 zaten bunları tekrar eder.', previewTitle: 'A2’yi önceden gör', previewHint: 'Gerçek A2 derslerinden ilk ikisi. Anlamadığın yer olursa not al; ilk haftada rahat edersin.', weekendNote: 'Haftada 5 gün, günde yaklaşık 25 dakika. 6. gün hafif tekrar, 7. gün dinlen.', idea: 'Önce fikir', mistakes: 'Sık yapılan hatalar', listen: 'Dinle', today: 'Bugün', dayWord: 'gün', before: 'Plan 1 Aralık’ta başlıyor; istersen şimdiden 1. haftayla ısın.', after: 'Plan bitti. A2 kapı kontrolüne bak ve eksiklerine dön.', restDay: 'Bugün dinlen. Sadece dilersen birkaç kelimeye göz at.', lightDay: 'Hafif gün: bu haftanın işaretlenmemiş kelimelerine ve kartlarına bak.', nextLesson: 'Sıradaki ders', allLessons: 'Bu haftanın dersleri bitti. Konu testini çöz.', todayWords: 'Günün 10 kelimesi', nextSteps: 'Sıradaki adımlar', recap: 'Geçen haftaların tekrarı', recapHint: 'Aralıklı tekrar: eski konuları kısa sorularla taze tut (3 dk).', starters: 'Cümle kalıpları (sesli söyle, sonra kendi bilgilerinle değiştir)', introTitle: 'Başlangıç: 5 temel taş', introHint: 'am / is / are = sein, haben, fiil ekleri ve fiilin yeri burada. İlk iki günde sakin sakin oku; dersler bunun üstüne kurulu.', introLabel: 'Giriş · temel taş', introLead: 'Her şeyin temeli. Ezber değil, anlama: örneklere dokun, dinle, sonra kendini dene.', introDone: 'Anladım', introToday: 'Önce “Başlangıç: 5 temel taş” bölümünü oku (yaklaşık 15 dk her biri).', moreVideos: 'Ek videolar (YouTube)', moreVideosNote: 'Farklı anlatımlar; başlıklar listelendiği gibidir, içeriği izleyip beğendiğini seç.' },
@@ -26,7 +25,7 @@ export default function GulbenPlan() {
 }
 function Plan({ profile }: { profile: string }) {
   const progress = useStore((s) => s.progress);
-  const text = ui[useLang()];
+  const text = ui.tr; // içerik Türkçe: etiketler de Türkçe kalsın (karışık dil olmasın)
   const words = useMemo(planWords, []);
   const key = `deutschweg:gulben-plan:v1:${profile}`;
   const [marks, setMarks] = useState(() => readMarks(key));
@@ -105,7 +104,7 @@ function Steps({ week, lessons, marks, progress, toggle, text }: { week: number;
 
 function BridgeCard({ bridge, bridgeKey, marks, toggle, text, preview, intro = false }: { bridge: Bridge; bridgeKey: string; marks: string[]; toggle: (id: string) => void; text: Text; preview: boolean; intro?: boolean }) {
   return <div className="space-y-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
-    <div><span className="text-xs font-bold uppercase text-primary">{intro ? text.introLabel : `${text.bridgeTitle} · ${bridge.a2}`}</span><h3 className="mt-1 text-base font-bold">{bridge.title}</h3><p className="text-sm text-muted">{bridge.why}</p><p className="text-xs text-muted">{intro ? text.introLead : text.bridgeIntro}</p></div>
+    <div><span className="text-xs font-bold uppercase text-primary">{intro ? text.introLabel : `${text.bridgeTitle} · ${bridge.a2}`}</span><h3 className="mt-1 text-base font-bold">{bridge.title}</h3><p className="text-sm text-muted">{bridge.why}</p>{!intro && <p className="text-xs text-muted">{text.bridgeIntro}</p>}</div>
     <div className="rounded-lg bg-surface p-3"><h4 className="text-sm font-bold">{text.idea}</h4><p className="text-sm">{bridge.story}</p></div>
     <BridgeVisual visual={bridge.visual} />
     <div><h4 className="text-sm font-bold">{text.rules}</h4><ul className="list-disc space-y-1 pl-5 text-sm">{bridge.rules.map((r) => <li key={r}>{r}</li>)}</ul></div>
@@ -122,7 +121,8 @@ function BridgeCard({ bridge, bridgeKey, marks, toggle, text, preview, intro = f
 function TodayCard({ today, words, marks, progress, toggle, text }: { today: ReturnType<typeof planDay>; words: ReturnType<typeof planWords>; marks: string[]; progress: Record<string, unknown>; toggle: (id: string) => void; text: Text }) {
   const week = WEEKS[today.week];
   const lessons = week.modules.flatMap((id) => COURSE.modules.find((m) => m.id === id)!.lessons);
-  const nextLesson = lessons.find((l) => !progress[l.id]);
+  const perDay = Math.max(1, Math.ceil(lessons.length / 5));
+  const nextLessons = lessons.filter((l) => !progress[l.id]).slice(0, perDay);
   const studyDay = today.phase === 'active' && today.day < 5 || today.phase === 'before';
   const dayWords = studyDay ? words[today.week].slice(today.day * 10, today.day * 10 + 10) : [];
   const steps = WEEK_STEPS[today.week].map((st, k) => ({ st, id: `step:${today.week}:${k}` })).filter(({ id }) => !marks.includes(id)).slice(0, 2);
@@ -131,7 +131,7 @@ function TodayCard({ today, words, marks, progress, toggle, text }: { today: Ret
     <h2 id="gulben-today" className="text-lg font-bold">{text.today} · {today.week + 1}. {text.week} · {today.day + 1}. {text.dayWord}</h2>
     {note && <p className="text-sm text-muted">{note}</p>}
     {today.phase === 'active' && today.week === 0 && today.day < 2 && <p className="rounded-xl bg-primary-soft p-3 text-sm font-semibold">{text.introToday}</p>}
-    {today.phase !== 'after' && today.day < 5 && <p className="text-sm">{nextLesson ? <>{text.nextLesson}: <Link className="font-semibold text-text hover:text-primary" to={`/lesson/${nextLesson.id}`}>{nextLesson.title} →</Link></> : text.allLessons}</p>}
+    {today.phase !== 'after' && today.day < 5 && (nextLessons.length ? <div><h3 className="font-bold">{text.nextLesson}</h3><ul className="mt-1 space-y-1 text-sm">{nextLessons.map((l) => <li key={l.id}><Link className="font-semibold text-text hover:text-primary" to={`/lesson/${l.id}`}>{l.title} →</Link></li>)}</ul></div> : <p className="text-sm">{text.allLessons}</p>)}
     {dayWords.length > 0 && <div><h3 className="font-bold">{text.todayWords}</h3><ul className="divide-y divide-border">{dayWords.map((w) => <li key={w.de} className="flex items-center gap-3 py-1.5 text-sm"><input className="check" type="checkbox" checked={marks.includes(`word:${w.de}`)} onChange={() => toggle(`word:${w.de}`)} aria-label={w.de} /><button type="button" aria-label={`${text.listen}: ${w.de}`} className="text-primary" onClick={() => speak(w.de)}><Volume2 size={14} aria-hidden /></button><span><strong>{w.de}</strong> — {w.tr}</span></li>)}</ul></div>}
     {today.day < 6 && steps.length > 0 && <div><h3 className="font-bold">{text.nextSteps}</h3><ul className="space-y-1 text-sm">{steps.map(({ st, id }) => <li key={id}><Link className="font-semibold text-text hover:text-primary" to={st.to}>{st.label} →</Link></li>)}</ul></div>}
   </section>;
