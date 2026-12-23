@@ -8,7 +8,8 @@
 -- The RLS rules of user_profile_state stay as they are (own rows only).
 --
 -- Run: Supabase → SQL Editor → paste this whole file → Run (safe to run again).
--- Then add the teacher (replace the e-mail with the one used to sign in):
+-- Since 0008 a row here means OWNER (sees all hotels, manages teachers). Teachers are added in the app.
+-- Add the owner (replace the e-mail with the one used to sign in):
 --   insert into public.team_teachers (user_id)
 --   select id from auth.users where email = 'teacher@example.com'
 --   on conflict do nothing;

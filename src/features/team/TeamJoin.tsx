@@ -5,7 +5,7 @@ import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/primitives';
 import { LoginPanel } from '@/features/auth/LoginScreen';
 import { useAuth } from '@/lib/auth';
-import { DEPARTMENTS, hasLinkKey, joinTeam, pendingJoin, saveMembership, TEAM_HOME, useTeamAccess, type Department } from '@/lib/teamAccess';
+import { DEPARTMENTS, HOTEL_NAMES, HOTELS, hasLinkKey, joinTeam, pendingJoin, saveMembership, TEAM_HOME, useTeamAccess, type Department, type Hotel } from '@/lib/teamAccess';
 import { useStore } from '@/store/useStore';
 import { LANG_NAMES, setLang, useAppLang, useT } from '@/i18n';
 import type { CourseLang } from '@/types/progress';
@@ -129,22 +129,23 @@ export default function TeamJoin() {
 /** Hesap hazır: ad, Almanca düzeyi ve bölüm. Seçimler hesabın profiline yazılır. */
 function Setup() {
   const c = useTeamCopy();
-  const { seen } = useTeacherCopy();
+  const { seen, hotel: hotelLabel } = useTeacherCopy();
   const auth = useAuth();
   const app = useAppLang();
   const onboarded = useStore((s) => s.settings.onboarded);
   const profile = useStore((s) => s.settings.profiles.find((p) => p.id === s.settings.activeProfileId));
   const [name, setName] = useState(() => auth.name ?? (onboarded ? profile?.name ?? '' : ''));
+  const [hotel, setHotel] = useState<Hotel>();
   const [dept, setDept] = useState<Department>();
   const [basics, setBasics] = useState<boolean>();
 
   function start() {
-    if (!dept || basics === undefined || !name.trim()) return;
+    if (!hotel || !dept || basics === undefined || !name.trim()) return;
     const store = useStore.getState();
     if (profile) store.updateProfile(profile.id, { name: name.trim() });
     store.setSettings({ courseLang: app, ...(onboarded ? {} : { level: 'A1' as const }) });
     if (!onboarded) store.finishOnboarding(10);
-    saveMembership(dept, basics, true);
+    saveMembership(dept, basics, { share: true, hotel });
   }
 
   return (
@@ -171,6 +172,14 @@ function Setup() {
         </div>
       </fieldset>
       <fieldset>
+        <legend className="mb-1.5 text-sm font-semibold">{hotelLabel}</legend>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {HOTELS.map((h) => (
+            <Choice key={h} on={hotel === h} onClick={() => setHotel(h)}>{HOTEL_NAMES[h]}</Choice>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
         <legend className="mb-1.5 text-sm font-semibold">{c.dept}</legend>
         <div className="grid grid-cols-2 gap-2">
           {DEPARTMENTS.map((d) => (
@@ -179,7 +188,7 @@ function Setup() {
         </div>
       </fieldset>
       <p className="text-sm text-muted">{seen}</p>
-      <Button full size="lg" type="submit" disabled={!dept || basics === undefined || !name.trim()}>{c.start}</Button>
+      <Button full size="lg" type="submit" disabled={!hotel || !dept || basics === undefined || !name.trim()}>{c.start}</Button>
     </form>
   );
 }
