@@ -8,6 +8,7 @@ import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
 import { UpdateButton } from '@/components/UpdateButton';
 import { TeamLink } from '@/features/team/TeamLink';
+import { useHiddenEntry } from '@/lib/turkishOnly';
 import { AcademyNavItem } from '@/features/academy/AcademyNavItem';
 
 // iOS uygulamasının 5. sekmesi: alt çubuğa sığmayan bölümler (web'de de erişilebilir, noindex).
@@ -15,6 +16,7 @@ export default function More() {
   const cam = useCamUI();
   const level = useStore((s) => s.settings.level);
   const { t } = useT();
+  const hidden = useHiddenEntry();
   const groups = [
     {
       id: 'learn',
@@ -58,7 +60,7 @@ export default function More() {
               {g.title}
             </h2>
             <ul className="card divide-y divide-border overflow-hidden p-0">
-              {g.items.map((it) => (
+              {g.items.filter((it) => !hidden(it.to)).map((it) => (
                 <li key={it.to}>
                   <Link to={it.to} className="flex items-center gap-3 px-4 py-3">
                     <span className="grid h-8 w-8 place-items-center rounded-lg text-white" style={{ background: it.tint }}>

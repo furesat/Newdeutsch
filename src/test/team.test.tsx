@@ -26,6 +26,7 @@ import { pickProfileLearningSettings } from '@/lib/db';
 import { buildModulePlaylist } from '@/lib/listening';
 import { cardsFromLesson } from '@/lib/cards';
 import { moduleHero } from '@/lib/scenes';
+import More from '@/pages/More';
 import TeamHome from '@/features/team/TeamHome';
 import EarRound from '@/features/team/EarRound';
 import TeamJoin, { browserLang } from '@/features/team/TeamJoin';
@@ -300,6 +301,19 @@ describe('team UI', () => {
     expect(screen.getByRole('status')).toHaveTextContent('2 / 3');
     expect(document.querySelector('a[href="/lesson/eder-m00-l1"]')).toBeTruthy();
     useStore.setState((s) => ({ progress: { ...s.progress, completedLessons: {} } }));
+  });
+  it('menus hide the Turkish-only sections from staff learning in another language', () => {
+    const links = () => {
+      cleanup();
+      render(<MemoryRouter><More /></MemoryRouter>);
+      return ['/gulben', '/spiele', '/grammar', '/review', '/artikel'].filter((to) => document.querySelector(`a[href="${to}"]`));
+    };
+    saveMembership('service', true);
+    expect(links()).toEqual(['/gulben', '/spiele', '/grammar', '/artikel']);
+    useStore.setState((s) => ({ settings: { ...s.settings, courseLang: 'es' } }));
+    expect(links()).toEqual(['/artikel']);
+    useStore.setState((s) => ({ settings: { ...s.settings, team: undefined, courseLang: 'en' } }));
+    expect(links()).toEqual(['/spiele', '/grammar', '/artikel']);
   });
   it('join: without the link it stays locked', async () => {
     render(<MemoryRouter initialEntries={['/eder#k=wrongkey']}><TeamJoin /></MemoryRouter>);
