@@ -1,0 +1,321 @@
+// Sıfırdan başlayanlar için temel modül: sesler, sayılar, kendini tanıtma, artikel ve cümle kurma.
+// Üçüncü sütun İspanyolcadır ve İspanyolca konuşanın takıldığı yere göre yazılmıştır (birebir çeviri değildir).
+import type { TeamModule } from './build';
+
+export const m00: TeamModule = {
+  n: 0,
+  title: ['Almancaya ilk adım', 'First steps in German', 'Primeros pasos en alemán'],
+  de: 'Die ersten Schritte',
+  goal: ['Selam verebilir, sayıları anlayabilir ve kendimi tanıtabilirim.', 'I can greet people, understand numbers and introduce myself.', 'Puedo saludar, entender números y presentarme.'],
+  icon: 'Sparkles',
+  lessons: [
+    {
+      title: ['İlk kelimeler ve sesler', 'First words and sounds', 'Primeras palabras y sonidos'],
+      can: ['Selam verebilir, teşekkür edebilir ve Almanca sesleri tanıyabilirim.', 'I can say hello and thank you, and I know the German sounds.', 'Puedo saludar y dar las gracias, y conozco los sonidos del alemán.'],
+      min: 12,
+      words: [
+        { w: ['Hallo!', 'Merhaba!', 'Hello!', '¡Hola!'], ex: ['Hallo, willkommen in Maria Alm!', 'Merhaba, Maria Alm’e hoş geldiniz!', 'Hello, welcome to Maria Alm!', '¡Hola, bienvenidos a Maria Alm!'] },
+        { w: ['Guten Morgen!', 'Günaydın!', 'Good morning!', '¡Buenos días!'], ex: ['Guten Morgen! Der Kaffee ist fertig.', 'Günaydın! Kahve hazır.', 'Good morning! The coffee is ready.', '¡Buenos días! El café está listo.'] },
+        { w: ['Guten Abend!', 'İyi akşamlar!', 'Good evening!', '¡Buenas tardes! / ¡Buenas noches!'], ex: ['Guten Abend im Hotel Eder!', 'Eder Otel’e iyi akşamlar!', 'Good evening at Hotel Eder!', '¡Buenas noches en el Hotel Eder!'] },
+        { w: ['bitte', 'lütfen; buyurun', 'please; here you are', 'por favor; aquí tiene'], ex: ['Einen Kaffee, bitte.', 'Bir kahve lütfen.', 'A coffee, please.', 'Un café, por favor.'] },
+        { w: ['danke', 'teşekkürler', 'thank you', 'gracias'], ex: ['Danke, sehr nett!', 'Teşekkürler, çok naziksiniz!', 'Thank you, very kind!', '¡Gracias, muy amable!'] },
+        { w: ['ja', 'evet', 'yes', 'sí'], ex: ['Ja, das ist richtig.', 'Evet, bu doğru.', 'Yes, that is right.', 'Sí, es correcto.'] },
+        { w: ['nein', 'hayır', 'no', 'no'], ex: ['Nein, das ist nicht mein Zimmer.', 'Hayır, bu benim odam değil.', 'No, that is not my room.', 'No, esa no es mi habitación.'] },
+        { w: ['Entschuldigung', 'affedersiniz; özür dilerim', 'excuse me; sorry', 'perdón; disculpe'], ex: ['Entschuldigung, wo ist die Küche?', 'Affedersiniz, mutfak nerede?', 'Excuse me, where is the kitchen?', 'Perdón, ¿dónde está la cocina?'] },
+        { w: ['Tschüss!', 'Hoşça kal!', 'Bye!', '¡Adiós!'], ex: ['Tschüss, bis morgen!', 'Hoşça kal, yarın görüşürüz!', 'Bye, see you tomorrow!', '¡Adiós, hasta mañana!'] },
+        { w: ['gut', 'iyi', 'good, well', 'bien; bueno'], ex: ['Mir geht es gut.', 'İyiyim.', 'I am fine.', 'Estoy bien.'] },
+      ],
+      dialogue: {
+        at: ['İlk iş günü, Frida’nın personel girişi', 'First day at work, staff entrance of the Frida', 'Primer día de trabajo, entrada del personal del Frida'],
+        lines: [
+          ['Lena', 'Guten Morgen! Willkommen im Frida!', 'Günaydın! Frida’ya hoş geldin!', 'Good morning! Welcome to the Frida!', '¡Buenos días! ¡Bienvenida al Frida!'],
+          ['Carmen', 'Hallo! Danke!', 'Merhaba! Teşekkürler!', 'Hello! Thank you!', '¡Hola! ¡Gracias!'],
+          ['Lena', 'Wie geht es dir?', 'Nasılsın?', 'How are you?', '¿Cómo estás?'],
+          ['Carmen', 'Gut, danke. Und dir?', 'İyiyim, teşekkürler. Sen?', 'Fine, thank you. And you?', 'Bien, gracias. ¿Y tú?'],
+          ['Lena', 'Auch gut! Einen Kaffee?', 'Ben de iyiyim! Kahve?', 'Fine too! A coffee?', '¡También bien! ¿Un café?'],
+          ['Carmen', 'Ja, bitte!', 'Evet, lütfen!', 'Yes, please!', '¡Sí, por favor!'],
+        ],
+      },
+      grammar: {
+        title: ['Almanca nasıl okunur?', 'How German is pronounced', 'Cómo se pronuncia el alemán'],
+        md: [
+          'Almanca çoğunlukla yazıldığı gibi okunur. **ei** = ay (*nein*), **ie** = uzun i (*Wien*), **eu/äu** = oy (*heute*), **z** = ts (*Zimmer*), **w** = v (*Wasser*), **sch** = ş (*Schnee*), **ä** = e, **ß** = s. Kelime başında **sp/st** = şp/şt (*Stock*).',
+          'German is mostly read as it is written. **ei** = "eye" (*nein*), **ie** = "ee" (*Wien*), **eu/äu** = "oy" (*heute*), **z** = "ts" (*Zimmer*), **w** = "v" (*Wasser*), **v** often = "f" (*vier*), **sch** = "sh" (*Schnee*), **j** = "y" (*ja*). For **ü** say "ee" with rounded lips. At the start of a word **sp/st** = "shp/sht" (*Stock*).',
+          'El alemán se lee casi siempre como se escribe. **h** al principio sí suena, como una j muy suave (*Hotel*). **z** = "ts" (*Zimmer*). **w** = v con los dientes en el labio (*Wasser*). **v** suele sonar "f" (*vier*). **j** = "y" (*ja*). **ei** = "ai" (*nein*), **ie** = "i" larga (*Wien*), **eu/äu** = "oi" (*heute*). **sch** = "sh" (*Schnee*). Para **ü** di "i" con los labios de "u"; para **ö** di "e" con los labios de "o".',
+        ],
+        ex: [
+          ['Hier ist Zimmer zwei.', 'Burası iki numaralı oda.', 'This is room two.', 'Aquí está la habitación dos.'],
+          ['Ich wohne in Wien.', 'Viyana’da yaşıyorum.', 'I live in Vienna.', 'Vivo en Viena.'],
+          ['Heute ist viel Schnee in Maria Alm.', 'Bugün Maria Alm’de çok kar var.', 'There is a lot of snow in Maria Alm today.', 'Hoy hay mucha nieve en Maria Alm.'],
+        ],
+        pit: [
+          ['"Wien" (Viyana) ile "Wein" (şarap) aynı değil: ie = i, ei = ay.', '"Wien" (Vienna) is not "Wein" (wine): ie = "ee", ei = "eye".', 'No confundas "Wien" (Viena, suena "vin") con "Wein" (vino, suena "vain").'],
+          ['Kelime başındaki st/sp önüne ı ekleme: Stock tek hecedir.', 'The final -e is spoken: "danke" has two syllables, "dan-ke".', 'No pongas una "e" delante: Stock suena "shtok", nunca "eshtok".'],
+        ],
+      },
+      reading: {
+        title: ['İlk gün', 'The first day', 'El primer día'],
+        text: [
+          'Carmen ist neu im Hotel Frida in Maria Alm. Am Morgen sagt sie: Guten Morgen! Lena sagt: Willkommen! Carmen trinkt einen Kaffee. Am Abend sagt sie: Tschüss, bis morgen!',
+          'Carmen, Maria Alm’deki Frida Otel’de yeni. Sabah “Günaydın!” diyor. Lena “Hoş geldin!” diyor. Carmen bir kahve içiyor. Akşam “Hoşça kal, yarın görüşürüz!” diyor.',
+          'Carmen is new at Hotel Frida in Maria Alm. In the morning she says: Good morning! Lena says: Welcome! Carmen drinks a coffee. In the evening she says: Bye, see you tomorrow!',
+          'Carmen es nueva en el Hotel Frida de Maria Alm. Por la mañana dice: ¡Buenos días! Lena dice: ¡Bienvenida! Carmen toma un café. Por la noche dice: ¡Adiós, hasta mañana!',
+        ],
+        qa: [['Wo ist Carmen neu?', 'Im Hotel Frida.'], ['Was trinkt sie?', 'Einen Kaffee.'], ['Was sagt sie am Abend?', 'Tschüss, bis morgen!']],
+      },
+      note: {
+        title: ['Buranın selamı', 'The greeting here', 'El saludo de aquí'],
+        md: [
+          'Salzburg’da "Guten Tag" yerine çoğunlukla **Griaß di** (bir kişiye) ve **Griaß eich** (birkaç kişiye) duyarsın. Karşılık olarak "Hallo" demen yeterli. Lehçe için sonda iki modül var.',
+          'In Salzburg you will mostly hear **Griaß di** (to one person) and **Griaß eich** (to several) instead of "Guten Tag". Answering "Hallo" is perfectly fine. Two modules at the end teach the dialect.',
+          'En Salzburgo casi no oirás "Guten Tag", sino **Griaß di** (a una persona) y **Griaß eich** (a varias). Puedes contestar "Hallo" sin problema. Al final hay dos módulos de dialecto.',
+        ],
+      },
+      ex: [
+        { k: 'mcb', q: ['Bir misafir "Danke!" diyor. Ne diyorsun?', 'A guest says "Danke!" What do you answer?', 'Un huésped dice "Danke!" ¿Qué contestas?'], o: [['Bitte!', 'Bitte!', 'Bitte!'], ['Tschüss!', 'Tschüss!', 'Tschüss!'], ['Nein!', 'Nein!', 'Nein!']] },
+        { k: 'mcb', q: ['"Zimmer" kelimesinin ilk sesi nedir?', 'What is the first sound in "Zimmer"?', '¿Cómo suena la Z de "Zimmer"?'], audio: 'Zimmer', o: [['ts', 'ts', 'ts'], ['z', 'z as in zoo', 'como la z de "zapato"'], ['s', 's as in sun', 'como la s de "sol"']] },
+        { k: 'fill', q: 'Guten ___! Das Frühstück ist fertig.', a: 'Morgen', hint: ['sabah selamı', 'greeting in the morning', 'saludo de la mañana'] },
+        { k: 'order', s: ['Entschuldigung, wo ist die Küche?', 'Affedersiniz, mutfak nerede?', 'Excuse me, where is the kitchen?', 'Perdón, ¿dónde está la cocina?'] },
+        { k: 'dict', s: ['Danke, mir geht es gut.', 'Teşekkürler, iyiyim.', 'Thank you, I am fine.', 'Gracias, estoy bien.'] },
+        { k: 'say', s: ['Guten Morgen!', 'Günaydın!', 'Good morning!', '¡Buenos días!'] },
+      ],
+      spot: [['Guten Morgen! Wie geht es du?', 5, 'dir', ['Wie geht es … hep "dir" ile.', 'Wie geht es … always with "dir".', 'Wie geht es … siempre con "dir" (= a ti).']]],
+      speak: [
+        ['Guten Morgen! Willkommen im Hotel Eder!', 'Günaydın! Eder Otel’e hoş geldiniz!', 'Good morning! Welcome to Hotel Eder!', '¡Buenos días! ¡Bienvenidos al Hotel Eder!'],
+        ['Danke, sehr nett!', 'Teşekkürler, çok naziksiniz!', 'Thank you, very kind!', '¡Gracias, muy amable!'],
+        ['Tschüss, bis morgen!', 'Hoşça kal, yarın görüşürüz!', 'Bye, see you tomorrow!', '¡Adiós, hasta mañana!'],
+      ],
+    },
+    {
+      title: ['Sayılar, oda numaraları, saat', 'Numbers, room numbers, time', 'Números, habitaciones y horas'],
+      can: ['Oda numarasını ve saati anlayıp söyleyebilirim.', 'I can understand and say room numbers and times.', 'Puedo entender y decir números de habitación y horas.'],
+      min: 14,
+      words: [
+        { w: ['eins', 'bir', 'one', 'uno'], ex: ['Zimmer eins ist frei.', 'Bir numaralı oda boş.', 'Room one is free.', 'La habitación uno está libre.'] },
+        { w: ['zwei', 'iki', 'two', 'dos'], ex: ['Wir brauchen zwei Handtücher.', 'İki havluya ihtiyacımız var.', 'We need two towels.', 'Necesitamos dos toallas.'] },
+        { w: ['drei', 'üç', 'three', 'tres'], ex: ['Eder, Sepp und Frida: Das sind drei Hotels.', 'Eder, Sepp ve Frida: Bunlar üç otel.', 'Eder, Sepp and Frida: that makes three hotels.', 'Eder, Sepp y Frida: son tres hoteles.'] },
+        { w: ['zehn', 'on', 'ten', 'diez'], ex: ['Ich komme in zehn Minuten.', 'On dakikaya geliyorum.', 'I am coming in ten minutes.', 'Llego en diez minutos.'] },
+        { w: ['zwölf', 'on iki', 'twelve', 'doce'], ex: ['Es ist zwölf Uhr.', 'Saat on iki.', 'It is twelve o’clock.', 'Son las doce.'] },
+        { w: ['zwanzig', 'yirmi', 'twenty', 'veinte'], ex: ['Zwanzig Gäste essen heute im Eder.', 'Bugün Eder’de yirmi misafir yemek yiyor.', 'Twenty guests are eating at the Eder today.', 'Hoy comen veinte huéspedes en el Eder.'] },
+        { w: ['hundert', 'yüz', 'hundred', 'cien'], ex: ['Hundert Gäste sind im Hotel.', 'Otelde yüz misafir var.', 'There are a hundred guests in the hotel.', 'Hay cien huéspedes en el hotel.'] },
+        { w: ['die Zimmernummer', 'oda numarası', 'room number', 'el número de habitación'], pl: 'die Zimmernummern', ex: ['Wie ist die Zimmernummer?', 'Oda numarası kaç?', 'What is the room number?', '¿Cuál es el número de habitación?'] },
+        { w: ['die Uhr', 'saat', 'clock, watch', 'el reloj'], pl: 'die Uhren', ex: ['Die Uhr ist in der Küche.', 'Saat mutfakta.', 'The clock is in the kitchen.', 'El reloj está en la cocina.'] },
+        { w: ['das Telefon', 'telefon', 'telephone', 'el teléfono'], pl: 'die Telefone', ex: ['Das Telefon ist an der Rezeption.', 'Telefon resepsiyonda.', 'The telephone is at reception.', 'El teléfono está en la recepción.'] },
+      ],
+      dialogue: {
+        at: ['Telsizde: Hangi oda?', 'On the radio: which room?', 'Por radio: ¿qué habitación?'],
+        lines: [
+          ['Murat', 'Hallo Carmen! Zimmer vierundzwanzig braucht Handtücher.', 'Merhaba Carmen! Yirmi dört numaralı odaya havlu lazım.', 'Hello Carmen! Room twenty-four needs towels.', '¡Hola, Carmen! La habitación veinticuatro necesita toallas.'],
+          ['Carmen', 'Wie bitte? Zweiundvierzig?', 'Efendim? Kırk iki mi?', 'Pardon? Forty-two?', '¿Cómo? ¿Cuarenta y dos?'],
+          ['Murat', 'Nein: zwei, vier. Vierundzwanzig.', 'Hayır: iki, dört. Yirmi dört.', 'No: two, four. Twenty-four.', 'No: dos, cuatro. Veinticuatro.'],
+          ['Carmen', 'Ah, zwei, vier! Wie viele Handtücher?', 'Ha, iki, dört! Kaç havlu?', 'Ah, two, four! How many towels?', '¡Ah, dos, cuatro! ¿Cuántas toallas?'],
+          ['Murat', 'Drei, bitte.', 'Üç tane lütfen.', 'Three, please.', 'Tres, por favor.'],
+          ['Carmen', 'Alles klar. Ich komme in fünf Minuten.', 'Tamam. Beş dakikaya geliyorum.', 'All right. I will be there in five minutes.', 'Entendido. Llego en cinco minutos.'],
+        ],
+      },
+      grammar: {
+        title: ['Sayılar ve saat', 'Numbers and time', 'Números y horas'],
+        md: [
+          '1–12: eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf. 13–19: **-zehn** (*dreizehn*). 20, 30, 40: zwanzig, dreißig, vierzig. 21’den sonra **önce birlik** söylenir: 24 = *vier**und**zwanzig*. 93 = *drei**und**neunzig*. Saat: *Es ist acht Uhr.* 8.30 = **halb neun**.',
+          '1–12: eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf. 13–19: **-zehn** (*dreizehn*). 20, 30, 40: zwanzig, dreißig, vierzig. From 21 on the **ones come first**: 24 = *vier**und**zwanzig* ("four and twenty"). 93 = *drei**und**neunzig*. Time: *Es ist acht Uhr.* 8:30 = **halb neun** (half way to nine).',
+          '1–12: eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf. 13–19: **-zehn** (*dreizehn*). 20, 30, 40: zwanzig, dreißig, vierzig. Desde el 21 se dice **primero la unidad**: 24 = *vier**und**zwanzig* ("cuatro y veinte"). 93 = *drei**und**neunzig*. La hora: *Es ist acht Uhr* (siempre "es ist", nunca plural). 8:30 = **halb neun**, "media para las nueve".',
+        ],
+        ex: [
+          ['Das Frida hat dreiundneunzig Zimmer.', 'Frida’nın doksan üç odası var.', 'The Frida has ninety-three rooms.', 'El Frida tiene noventa y tres habitaciones.'],
+          ['Es ist halb acht.', 'Saat yedi buçuk.', 'It is half past seven.', 'Son las siete y media.'],
+          ['Ich arbeite von sieben bis drei Uhr.', 'Yediden üçe kadar çalışıyorum.', 'I work from seven to three o’clock.', 'Trabajo de siete a tres.'],
+        ],
+        pit: [
+          ['halb neun = 8.30, 9.30 değil!', 'halb neun = 8:30, not 9:30!', '¡halb neun = 8:30, no 9:30!'],
+          ['Emin değilsen rakamları tek tek söyle: zwei, vier.', 'If you are not sure, say the digits one by one: zwei, vier.', 'Si dudas, di las cifras una por una: zwei, vier.'],
+        ],
+      },
+      reading: {
+        title: ['Carmen’in günü', 'Carmen’s day', 'El día de Carmen'],
+        text: [
+          'Carmen arbeitet im Frida. Sie beginnt um sieben Uhr. Heute hat sie zwölf Zimmer. Um zehn Uhr macht sie eine Pause. Um halb drei ist sie fertig. Dann geht sie ins Dorf Maria Alm.',
+          'Carmen Frida’da çalışıyor. Saat yedide başlıyor. Bugün on iki odası var. Saat onda mola veriyor. İki buçukta işi bitiyor. Sonra Maria Alm köyüne gidiyor.',
+          'Carmen works at the Frida. She starts at seven o’clock. Today she has twelve rooms. At ten o’clock she takes a break. At half past two she is finished. Then she goes to the village of Maria Alm.',
+          'Carmen trabaja en el Frida. Empieza a las siete. Hoy tiene doce habitaciones. A las diez hace una pausa. A las dos y media termina. Después va al pueblo, a Maria Alm.',
+        ],
+        qa: [['Wann beginnt Carmen?', 'Um sieben Uhr.'], ['Wie viele Zimmer hat sie heute?', 'Zwölf.'], ['Wann ist sie fertig?', 'Um halb drei.']],
+      },
+      note: {
+        title: ['24 saat ve fiyatlar', '24-hour clock and prices', 'Reloj de 24 horas y precios'],
+        md: [
+          'Vardiya planında saatler 24 saatlik yazılır: *15 Uhr* = öğleden sonra 3. Konuşurken "drei Uhr" da denir. Ondalık virgülle yazılır: 4,50 € = *vier Euro fünfzig*.',
+          'Shift plans use the 24-hour clock: *15 Uhr* = 3 pm. In conversation people also say "drei Uhr". Prices are written with a comma: 4,50 € = *vier Euro fünfzig*.',
+          'En el plan de turnos se usa el reloj de 24 horas: *15 Uhr* = las 3 de la tarde. Hablando también se dice "drei Uhr". Los precios llevan coma: 4,50 € = *vier Euro fünfzig*.',
+        ],
+      },
+      ex: [
+        { k: 'mc', q: ['Dinlemeden: "vierunddreißig" kaç?', 'Which number is "vierunddreißig"?', '¿Qué número es "vierunddreißig"?'], o: ['34', '43', '304'] },
+        { k: 'mc', q: ['8.30 nasıl söylenir?', 'How do you say 8:30?', '¿Cómo se dice 8:30?'], o: ['halb neun', 'halb acht', 'acht halb'] },
+        { k: 'mcb', q: ['Dinle: Hangi oda?', 'Listen: which room?', 'Escucha: ¿qué habitación?'], audio: 'Zimmer zweihundertfünfzehn, bitte.', o: [['215', '215', '215'], ['251', '251', '251'], ['205', '205', '205']] },
+        { k: 'fill', q: 'Das Frida hat dreiund___ Zimmer. (93)', a: 'neunzig' },
+        { k: 'order', s: ['Ich komme in fünf Minuten.', 'Beş dakikaya geliyorum.', 'I will come in five minutes.', 'Llego en cinco minutos.'] },
+        { k: 'dict', s: ['Es ist halb acht.', 'Saat yedi buçuk.', 'It is half past seven.', 'Son las siete y media.'] },
+      ],
+      spot: [['Es sind acht Uhr.', 1, 'ist', ['Saat söylerken hep "Es ist".', 'For the time it is always "Es ist".', 'Para la hora siempre "Es ist", también con las ocho.']]],
+      speak: [
+        ['Wie ist die Zimmernummer?', 'Oda numarası kaç?', 'What is the room number?', '¿Cuál es el número de habitación?'],
+        ['Das Frida hat dreiundneunzig Zimmer.', 'Frida’nın doksan üç odası var.', 'The Frida has ninety-three rooms.', 'El Frida tiene noventa y tres habitaciones.'],
+        ['Ich komme in fünf Minuten.', 'Beş dakikaya geliyorum.', 'I will come in five minutes.', 'Llego en cinco minutos.'],
+      ],
+    },
+    {
+      title: ['Kendimi tanıtıyorum', 'Introducing myself', 'Me presento'],
+      can: ['Adımı, nereli olduğumu ve ne iş yaptığımı söyleyebilirim.', 'I can say my name, where I am from and what I do.', 'Puedo decir mi nombre, de dónde soy y en qué trabajo.'],
+      min: 13,
+      words: [
+        { w: ['heißen', 'adı olmak', 'to be called', 'llamarse'], ex: ['Ich heiße Carmen.', 'Benim adım Carmen.', 'My name is Carmen.', 'Me llamo Carmen.'] },
+        { w: ['kommen aus', '-den gelmek, -li olmak', 'to come from', 'venir de, ser de'], ex: ['Ich komme aus Spanien.', 'İspanya’dan geliyorum.', 'I come from Spain.', 'Soy de España.'] },
+        { w: ['wohnen', 'oturmak, yaşamak', 'to live', 'vivir'], ex: ['Ich wohne jetzt in Maria Alm.', 'Şimdi Maria Alm’de yaşıyorum.', 'I live in Maria Alm now.', 'Ahora vivo en Maria Alm.'] },
+        { w: ['arbeiten', 'çalışmak', 'to work', 'trabajar'], ex: ['Ich arbeite im Hotel Eder.', 'Eder Otel’de çalışıyorum.', 'I work at Hotel Eder.', 'Trabajo en el Hotel Eder.'] },
+        { w: ['sprechen', 'konuşmak', 'to speak', 'hablar'], ex: ['Ich spreche Spanisch und Englisch.', 'İspanyolca ve İngilizce konuşuyorum.', 'I speak Spanish and English.', 'Hablo español e inglés.'] },
+        { w: ['verstehen', 'anlamak', 'to understand', 'entender'], ex: ['Ich verstehe das nicht.', 'Bunu anlamıyorum.', 'I do not understand that.', 'No entiendo eso.'] },
+        { w: ['langsam', 'yavaş', 'slow, slowly', 'despacio, lento'], ex: ['Bitte langsam!', 'Yavaş lütfen!', 'Slowly, please!', '¡Despacio, por favor!'] },
+        { w: ['noch einmal', 'bir kez daha', 'once more', 'otra vez'], ex: ['Noch einmal, bitte.', 'Bir kez daha lütfen.', 'Once more, please.', 'Otra vez, por favor.'] },
+        { w: ['der Kollege', 'iş arkadaşı', 'colleague', 'el compañero'], pl: 'die Kollegen', ex: ['Das ist mein Kollege Murat.', 'Bu, iş arkadaşım Murat.', 'This is my colleague Murat.', 'Este es mi compañero Murat.'] },
+        { w: ['neu', 'yeni', 'new', 'nuevo'], ex: ['Ich bin neu hier.', 'Burada yeniyim.', 'I am new here.', 'Soy nuevo aquí.'] },
+      ],
+      dialogue: {
+        at: ['Personel odasında tanışma', 'Meeting in the staff room', 'En la sala del personal'],
+        lines: [
+          ['Seppi', 'Servus! Bist du neu hier?', 'Selam! Burada yeni misin?', 'Hi! Are you new here?', '¡Hola! ¿Eres nueva aquí?'],
+          ['Carmen', 'Ja. Ich heiße Carmen. Und du?', 'Evet. Adım Carmen. Ya senin?', 'Yes. My name is Carmen. And you?', 'Sí. Me llamo Carmen. ¿Y tú?'],
+          ['Seppi', 'Ich bin der Seppi. Woher kommst du?', 'Ben Seppi. Nerelisin?', 'I am Seppi. Where do you come from?', 'Yo soy Seppi. ¿De dónde eres?'],
+          ['Carmen', 'Bitte langsam. Ich lerne Deutsch.', 'Yavaş lütfen. Almanca öğreniyorum.', 'Slowly, please. I am learning German.', 'Despacio, por favor. Estoy aprendiendo alemán.'],
+          ['Seppi', 'Klar! Woher … kommst … du?', 'Tabii! Nerelisin?', 'Sure! Where … do you … come from?', '¡Claro! ¿De dónde… eres?'],
+          ['Carmen', 'Ah! Ich komme aus Spanien. Ich arbeite im Frida.', 'Ha! İspanya’dan geliyorum. Frida’da çalışıyorum.', 'Ah! I come from Spain. I work at the Frida.', '¡Ah! Soy de España. Trabajo en el Frida.'],
+        ],
+      },
+      grammar: {
+        title: ['Fiil çekimi: ich, du, er/sie, wir, ihr', 'Verb endings: ich, du, er/sie, wir, ihr', 'Los verbos: ich, du, er/sie, wir, ihr'],
+        md: [
+          'Ekler: ich komm**e**, du komm**st**, er/sie komm**t**, wir komm**en**, ihr komm**t**, sie komm**en**. *sein* düzensiz: ich **bin**, du **bist**, er/sie **ist**, wir **sind**, ihr **seid**, sie **sind**. Özne her zaman söylenir: **Ich** komme, yalnız "komme" değil.',
+          'Endings: ich komm**e**, du komm**st**, er/sie komm**t**, wir komm**en**, ihr komm**t**, sie komm**en**. *sein* (to be) is irregular: ich **bin**, du **bist**, er/sie **ist**, wir **sind**, ihr **seid**, sie **sind**. **ihr** means "you" to several people. There is no -ing form: *Ich lerne Deutsch* = I learn / I am learning German.',
+          'Terminaciones: ich komm**e**, du komm**st**, er/sie komm**t**, wir komm**en**, ihr komm**t**, sie komm**en**. *sein* vale para **ser y estar**: ich **bin**, du **bist**, er/sie **ist**, wir **sind**, ihr **seid**, sie **sind**. **ihr** = vosotros / ustedes (con confianza). No hay forma "-ando / -iendo": *Ich lerne Deutsch* = aprendo / estoy aprendiendo alemán.',
+        ],
+        ex: [
+          ['Ich bin müde.', 'Yorgunum.', 'I am tired.', 'Estoy cansado.'],
+          ['Woher kommt ihr?', 'Siz nerelisiniz?', 'Where do you come from?', '¿De dónde son ustedes?'],
+          ['Wir arbeiten in Maria Alm.', 'Maria Alm’de çalışıyoruz.', 'We work in Maria Alm.', 'Trabajamos en Maria Alm.'],
+        ],
+        pit: [
+          ['Özneyi atma: "Komme aus Spanien" eksik, "Ich komme aus Spanien" doğru.', 'Not "I am from" word for word: say "Ich komme aus …".', 'En español dices "Trabajo en el Frida". En alemán el sujeto es obligatorio: **Ich** arbeite im Frida.'],
+          ['Yaş söylerken sein: Ich bin 30 Jahre alt.', 'Age: Ich bin 30 Jahre alt.', 'La edad va con sein, no con haben: Ich **bin** 30 Jahre alt.'],
+        ],
+      },
+      reading: {
+        title: ['Ekibimiz', 'Our team', 'Nuestro equipo'],
+        text: [
+          'Das ist unser Team im Hotel Eder. Carmen kommt aus Spanien und arbeitet im Housekeeping. Diego kommt aus Argentinien. Er arbeitet in der Küche. Murat kommt aus der Türkei und ist Techniker. Alle lernen Deutsch und wohnen in Maria Alm.',
+          'Bu, Eder Otel’deki ekibimiz. Carmen İspanya’dan geliyor ve kat hizmetlerinde çalışıyor. Diego Arjantin’den geliyor. Mutfakta çalışıyor. Murat Türkiye’den geliyor ve teknisyen. Hepsi Almanca öğreniyor ve Maria Alm’de yaşıyor.',
+          'This is our team at Hotel Eder. Carmen comes from Spain and works in housekeeping. Diego comes from Argentina. He works in the kitchen. Murat comes from Turkey and is a technician. They are all learning German and live in Maria Alm.',
+          'Este es nuestro equipo del Hotel Eder. Carmen es de España y trabaja en la limpieza de habitaciones. Diego es de Argentina. Trabaja en la cocina. Murat es de Turquía y es técnico. Todos aprenden alemán y viven en Maria Alm.',
+        ],
+        qa: [['Woher kommt Carmen?', 'Aus Spanien.'], ['Wo arbeitet Diego?', 'In der Küche.'], ['Was lernen alle?', 'Deutsch.']],
+      },
+      note: {
+        title: ['Anlamadığında üç cümle', 'Three phrases when you do not understand', 'Tres frases si no entiendes'],
+        md: [
+          '**Wie bitte?** (Efendim?), **Bitte langsam.** (Yavaş lütfen.), **Können wir das auf Englisch machen?** (Bunu İngilizce yapabilir miyiz?). Anlamadan "ja" deme: alerji, güvenlik ve oda numarasında mutlaka tekrar sor.',
+          '**Wie bitte?** (Pardon?), **Bitte langsam.** (Slowly, please.), **Können wir das auf Englisch machen?** (Can we do this in English?). Never say "ja" if you did not understand: with allergies, safety and room numbers always ask again.',
+          '**Wie bitte?** (¿Cómo dice?), **Bitte langsam.** (Despacio, por favor.), **Spricht hier jemand Spanisch?** (¿Alguien habla español aquí?). No digas "ja" si no has entendido: con alergias, seguridad y números de habitación pregunta siempre otra vez.',
+        ],
+      },
+      ex: [
+        { k: 'mc', q: ['"Nerelisin?" nasıl denir?', 'How do you ask "Where do you come from?"', '¿Cómo se pregunta "¿De dónde eres?"?'], o: ['Woher kommst du?', 'Wo kommst du?', 'Wer kommst du?'] },
+        { k: 'fill', q: 'Ich ___ im Hotel Eder.', a: 'arbeite', hint: ['arbeiten', 'arbeiten', 'arbeiten'] },
+        { k: 'fill', q: 'Wir ___ neu hier.', a: 'sind', hint: ['sein', 'sein', 'sein'] },
+        { k: 'order', s: ['Ich spreche Spanisch und Englisch.', 'İspanyolca ve İngilizce konuşuyorum.', 'I speak Spanish and English.', 'Hablo español e inglés.'] },
+        { k: 'tf', text: 'Diego kommt aus Argentinien. Er arbeitet in der Küche.', s: 'Diego arbeitet in der Küche.', a: true },
+        { k: 'say', s: ['Noch einmal, bitte.', 'Bir kez daha lütfen.', 'Once more, please.', 'Otra vez, por favor.'], alts: ['Nochmal, bitte.'] },
+      ],
+      spot: [['Er kommen aus Spanien.', 1, 'kommt', ['er/sie → -t', 'er/sie → -t', 'er/sie → -t']]],
+      speak: [
+        ['Ich bin neu hier.', 'Burada yeniyim.', 'I am new here.', 'Soy nuevo aquí.'],
+        ['Ich arbeite im Hotel Sepp.', 'Sepp Otel’de çalışıyorum.', 'I work at Hotel Sepp.', 'Trabajo en el Hotel Sepp.'],
+        ['Bitte langsam, ich lerne Deutsch.', 'Yavaş lütfen, Almanca öğreniyorum.', 'Slowly, please, I am learning German.', 'Despacio, por favor, estoy aprendiendo alemán.'],
+      ],
+    },
+    {
+      title: ['der, die, das ve ilk cümleler', 'der, die, das and first sentences', 'der, die, das y primeras frases'],
+      can: ['Artikeli tanıyabilir, soru sorabilir ve "değil / yok" diyebilirim.', 'I know the articles, can ask questions and say "not / no".', 'Conozco los artículos, puedo preguntar y decir que no.'],
+      min: 14,
+      words: [
+        { w: ['der Stuhl', 'sandalye', 'chair', 'la silla'], pl: 'die Stühle', ex: ['Der Stuhl ist kaputt.', 'Sandalye kırık.', 'The chair is broken.', 'La silla está rota.'] },
+        { w: ['die Tür', 'kapı', 'door', 'la puerta'], pl: 'die Türen', ex: ['Die Tür ist offen.', 'Kapı açık.', 'The door is open.', 'La puerta está abierta.'] },
+        { w: ['das Fenster', 'pencere', 'window', 'la ventana'], pl: 'die Fenster', ex: ['Das Fenster ist zu.', 'Pencere kapalı.', 'The window is closed.', 'La ventana está cerrada.'] },
+        { w: ['die Küche', 'mutfak', 'kitchen', 'la cocina'], pl: 'die Küchen', ex: ['Die Küche im Sepp ist groß.', 'Sepp’teki mutfak büyük.', 'The kitchen at the Sepp is big.', 'La cocina del Sepp es grande.'] },
+        { w: ['das Bad', 'banyo', 'bathroom', 'el baño'], pl: 'die Bäder', ex: ['Das Bad ist sauber.', 'Banyo temiz.', 'The bathroom is clean.', 'El baño está limpio.'] },
+        { w: ['wo', 'nerede', 'where', 'dónde'], ex: ['Wo ist der Schlüssel?', 'Anahtar nerede?', 'Where is the key?', '¿Dónde está la llave?'] },
+        { w: ['was', 'ne', 'what', 'qué'], ex: ['Was ist das?', 'Bu ne?', 'What is that?', '¿Qué es eso?'] },
+        { w: ['wann', 'ne zaman', 'when', 'cuándo'], ex: ['Wann beginnt der Dienst im Frida?', 'Frida’da vardiya ne zaman başlıyor?', 'When does the shift at the Frida start?', '¿Cuándo empieza el turno en el Frida?'] },
+        { w: ['nicht', 'değil (olumsuzluk)', 'not', 'no (con verbos y adjetivos)'], ex: ['Das ist nicht mein Schlüssel.', 'Bu benim anahtarım değil.', 'That is not my key.', 'Esa no es mi llave.'] },
+        { w: ['kein', 'hiç, yok (isimle)', 'no, not a', 'ningún; no … (con sustantivos)'], ex: ['Ich habe keine Zeit.', 'Zamanım yok.', 'I have no time.', 'No tengo tiempo.'] },
+      ],
+      dialogue: {
+        at: ['Bu ne? İlk tur', 'What is that? The first tour', '¿Qué es eso? La primera vuelta'],
+        lines: [
+          ['Lena', 'Das ist die Küche. Und hier ist das Bad.', 'Burası mutfak. Burası da banyo.', 'This is the kitchen. And here is the bathroom.', 'Esta es la cocina. Y aquí está el baño.'],
+          ['Diego', 'Was ist das?', 'Bu ne?', 'What is that?', '¿Qué es eso?'],
+          ['Lena', 'Das ist ein Schlüssel. Der Schlüssel ist für das Skidepot.', 'Bu bir anahtar. Anahtar kayak deposu için.', 'That is a key. The key is for the ski depot.', 'Es una llave. La llave es para el guardaesquís.'],
+          ['Diego', 'Und wo ist das Skidepot?', 'Peki kayak deposu nerede?', 'And where is the ski depot?', '¿Y dónde está el guardaesquís?'],
+          ['Lena', 'Im Keller. Nicht hier.', 'Bodrumda. Burada değil.', 'In the basement. Not here.', 'En el sótano. Aquí no.'],
+          ['Diego', 'Danke! Ich habe keine Fragen mehr.', 'Teşekkürler! Başka sorum yok.', 'Thank you! I have no more questions.', '¡Gracias! No tengo más preguntas.'],
+        ],
+      },
+      grammar: {
+        title: ['Artikel ve cümle sırası', 'Articles and word order', 'Artículos y orden de la frase'],
+        md: [
+          'Her ismin artikeli var: **der** (eril), **die** (dişil), **das** (nötr); çoğul hep **die**. "Bir": **ein** (der/das), **eine** (die). Olumsuz: isimle **kein/keine**, diğerleriyle **nicht**. Fiil düz cümlede **2. sırada**: *Heute **arbeite** ich im Eder.* Evet/hayır sorusunda **başta**: **Hast** du Zeit?',
+          'Every noun has an article: **der** (masculine), **die** (feminine), **das** (neuter); the plural is always **die**. "a": **ein** (der/das), **eine** (die). Negation: **kein/keine** with nouns, **nicht** with the rest. The verb is always in **second position**: *Heute **arbeite** ich im Eder.* In yes/no questions it comes **first**, without "do": *Hast du Zeit?*',
+          'Hay tres géneros: **der** (masculino), **die** (femenino), **das** (neutro); en plural siempre **die**. "Un / una": **ein** (der/das), **eine** (die). Para negar: **kein/keine** con sustantivos, **nicht** con lo demás, y va **después** del verbo. El verbo va siempre en **segundo lugar**: *Heute **arbeite** ich im Eder.* En preguntas de sí o no va **primero**: *Hast du Zeit?*',
+        ],
+        ex: [
+          ['Heute arbeite ich im Eder.', 'Bugün Eder’de çalışıyorum.', 'Today I am working at the Eder.', 'Hoy trabajo en el Eder.'],
+          ['Ist das Zimmer fertig?', 'Oda hazır mı?', 'Is the room ready?', '¿Está lista la habitación?'],
+          ['Ich habe keinen Schlüssel.', 'Anahtarım yok.', 'I do not have a key.', 'No tengo llave.'],
+        ],
+        pit: [
+          ['İsimleri artikeliyle ezberle: "Tür" değil, "die Tür".', 'Learn every noun with its article: not "Tür" but "die Tür".', 'El género no coincide con el español: la silla = **der** Stuhl, la ventana = **das** Fenster, el sol = **die** Sonne. Aprende cada palabra con su artículo.'],
+          ['İsimler büyük harfle yazılır.', 'All nouns start with a capital letter.', '"No tengo tiempo" = Ich habe **keine** Zeit. Nunca "Ich nicht habe Zeit".'],
+        ],
+      },
+      reading: {
+        title: ['Küçük bir tur', 'A little tour', 'Una pequeña visita'],
+        text: [
+          'Diego ist im Hotel Sepp in Maria Alm. Die Küche ist groß und das Fenster ist offen. Ein Stuhl ist kaputt. Diego hat keinen Schlüssel für das Lager. Er fragt: Wo ist der Schlüssel? Lena sagt: An der Rezeption.',
+          'Diego, Maria Alm’deki Sepp Otel’de. Mutfak büyük ve pencere açık. Bir sandalye kırık. Diego’da deponun anahtarı yok. Soruyor: Anahtar nerede? Lena diyor ki: Resepsiyonda.',
+          'Diego is at Hotel Sepp in Maria Alm. The kitchen is big and the window is open. One chair is broken. Diego has no key for the store room. He asks: Where is the key? Lena says: At reception.',
+          'Diego está en el Hotel Sepp de Maria Alm. La cocina es grande y la ventana está abierta. Una silla está rota. Diego no tiene llave del almacén. Pregunta: ¿Dónde está la llave? Lena dice: En la recepción.',
+        ],
+        qa: [['Wo ist Diego?', 'Im Hotel Sepp.'], ['Was ist kaputt?', 'Ein Stuhl.'], ['Wo ist der Schlüssel?', 'An der Rezeption.']],
+      },
+      note: {
+        title: ['Artikel için renk yöntemi', 'A colour trick for articles', 'Un truco de colores para los artículos'],
+        md: [
+          'Uygulamada der, die ve das hep aynı üç renkle gösterilir. Otelde eşyalara bakıp artikeliyle söyle: *der Stuhl, die Tür, das Fenster*. Günde beş kelime yeter.',
+          'The app always shows der, die and das in the same three colours. Look at things in the hotel and say them with the article: *der Stuhl, die Tür, das Fenster*. Five words a day are enough.',
+          'En la app, der, die y das tienen siempre los mismos tres colores. Mira las cosas del hotel y dilas con su artículo: *der Stuhl, die Tür, das Fenster*. Con cinco palabras al día basta.',
+        ],
+      },
+      ex: [
+        { k: 'mc', q: ['Hangisi doğru?', 'Which one is correct?', '¿Cuál es correcta?'], o: ['Heute arbeite ich im Eder.', 'Heute ich arbeite im Eder.', 'Ich heute arbeite im Eder.'] },
+        { k: 'fill', q: 'Ich habe ___ Zeit.', a: 'keine', hint: ['yok', 'no', 'no tengo'] },
+        { k: 'fill', q: '___ Fenster ist offen.', a: 'Das', hint: ['artikel', 'article', 'artículo'] },
+        { k: 'order', s: ['Wo ist der Schlüssel?', 'Anahtar nerede?', 'Where is the key?', '¿Dónde está la llave?'] },
+        { k: 'mcb', q: ['Dinle: Ne kırık?', 'Listen: what is broken?', 'Escucha: ¿qué está roto?'], audio: 'Entschuldigung, der Stuhl ist kaputt.', o: [['sandalye', 'the chair', 'la silla'], ['kapı', 'the door', 'la puerta'], ['pencere', 'the window', 'la ventana']] },
+        { k: 'dict', s: ['Das ist nicht mein Schlüssel.', 'Bu benim anahtarım değil.', 'That is not my key.', 'Esa no es mi llave.'] },
+      ],
+      spot: [['Ich habe nicht Zeit.', 2, 'keine', ['İsimle: kein/keine.', 'With a noun: kein/keine.', 'Con un sustantivo: kein/keine.']]],
+      speak: [
+        ['Wo ist der Schlüssel für das Frida?', 'Frida’nın anahtarı nerede?', 'Where is the key for the Frida?', '¿Dónde está la llave del Frida?'],
+        ['Was ist das?', 'Bu ne?', 'What is that?', '¿Qué es eso?'],
+        ['Heute arbeite ich im Eder.', 'Bugün Eder’de çalışıyorum.', 'Today I am working at the Eder.', 'Hoy trabajo en el Eder.'],
+      ],
+    },
+  ],
+};

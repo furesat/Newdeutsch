@@ -24,7 +24,7 @@ export default function Curriculum() {
   const level = useStore((s) => s.settings.level);
   const courseLang = useStore((s) => s.settings.courseLang);
   const setSettings = useStore((s) => s.setSettings);
-  const a1 = courseLang === 'en' ? COURSE_EN_A1 : COURSE;
+  const a1 = (courseLang ?? 'tr') === 'tr' ? COURSE : COURSE_EN_A1;
   const { t } = useT();
   const camTop = useCamUI();
   const [view, setViewState] = useState<View>(readCurriculumView);
@@ -69,7 +69,7 @@ export default function Curriculum() {
         ))}
       </div>
 
-      {courseLang === 'en' && (
+      {(courseLang ?? 'tr') !== 'tr' && (
         <p className="mx-4 mb-3 rounded-xl bg-surface-2 px-3 py-2 text-sm text-muted" role="note">
           {hasCourseInLang(level, 'en') ? t('curriculum.enPartial', { n: a1.modules.length }) : t('curriculum.trOnly')}
         </p>

@@ -16,6 +16,9 @@ import { GuestGuard } from '@/features/auth/GuestGuard';
 import { AccountProfileGate } from '@/features/auth/AccountProfileGate';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { isNativeApp } from '@/lib/pwa';
+import { isTeamPath, pendingJoin, TEAM_HOME, useMembership, useTeamAccess } from '@/lib/teamAccess';
+import { syncNow } from '@/lib/sync';
+import { TeamLink } from '@/features/team/TeamLink';
 
 const Landing = lazy(() => import('@/pages/Landing'));
 const Impressum = lazy(() => import('@/pages/Impressum'));
@@ -47,6 +50,9 @@ const Profile = lazy(() => import('@/pages/Profile'));
 const More = lazy(() => import('@/pages/More'));
 const Settings = lazy(() => import('@/pages/Settings'));
 const Academy = lazy(() => import('@/features/academy/AcademyApp'));
+// Personel bölümü (özel bağlantı, docs/EDER_TEAM.md).
+const TeamHome = lazy(() => import('@/features/team/TeamHome'));
+const TeamJoin = lazy(() => import('@/features/team/TeamJoin'));
 const Games = lazy(() => import('@/pages/Games'));
 const GamePlay = lazy(() => import('@/pages/GamePlay'));
 // Private standalone game (own look, no Deutsch da! chrome or account); see docs/estate-wars.
@@ -107,6 +113,8 @@ export default function App() {
 
   const auth = useAuth();
   const { pathname } = useLocation();
+  const teamAccess = useTeamAccess();
+  const membership = useMembership();
 
   useTheme();
   usePageMeta();
@@ -119,6 +127,13 @@ export default function App() {
   useEffect(() => {
     void hydrate();
   }, [hydrate]);
+
+  // Bağlantı kopukken yapılan dersler internet gelince hesaba yazılır.
+  useEffect(() => {
+    const push = () => void syncNow();
+    window.addEventListener('online', push);
+    return () => window.removeEventListener('online', push);
+  }, []);
 
   useEffect(() => {
     setAzureVoice(useAzure !== false);
@@ -160,6 +175,22 @@ export default function App() {
     );
   }
 
+  // Personel girişten (Google, e-posta onayı) /app'e döner: kurulumu bitmediyse /eder'de sürsün.
+  if (auth.status === 'signedIn' && (pathname === '/app' || pathname === '/onboarding') && (pendingJoin.has() || (teamAccess && !membership && !onboarded)))
+    return <Navigate to={TEAM_HOME} replace />;
+
+  // Personel bölümü: bağlantı anahtarı, hesap (misafir olmaz), sonra kısa kurulum. Hazır olunca normal düzende açılır.
+  const teamLogin = auth.status === 'signedOut' || auth.status === 'guest';
+  if (isTeamPath(pathname) && (!teamAccess || teamLogin || !membership)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<PageFallback />}>
+          {teamLogin ? <TeamJoin /> : <AccountProfileGate><TeamJoin /></AccountProfileGate>}
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
   // Supabase yapılandırılmışsa: oturum yoksa ve misafir seçilmediyse giriş ekranı.
   if (auth.status === 'signedOut') {
     return (
@@ -187,10 +218,12 @@ export default function App() {
             <Route path="/" element={<Navigate to="/app" replace />} />
             <Route
               path="/app"
-              element={onboarded ? <Dashboard /> : <Navigate to="/onboarding" replace />}
+              element={onboarded ? <><TeamLink variant="home" /><Dashboard /></> : <Navigate to="/onboarding" replace />}
             />
             <Route path="/curriculum" element={<Curriculum />} />
             <Route path="/gulben" element={<GulbenPlan />} />
+            {/* Personel bağlantısı gerekir (yukarıdaki kapı); noindex, sitemap'te yok. */}
+            <Route path="/eder" element={<TeamHome />} />
             <Route path="/module/:id" element={<ModuleDetail />} />
             <Route path="/lesson/:id" element={<LessonPage />} />
             <Route path="/review" element={<Review />} />

@@ -69,7 +69,7 @@ export function buildModulePlaylist(mod: Module, opts: ListenOptions): ListenIte
             type: 'line',
             speaker: line.speaker,
             // Diyalog: Almanca satır, kısa ara, Türkçesi, tekrar Almanca (gölgeleme için boşluk).
-            steps: [say('de', speakable(line.de)), pause(700), say('tr', speakable(line.tr)), pause(500), say('de', speakable(line.de)), pause(1800)],
+            steps: [say('de', speakable(line.de)), pause(700), ...(line.tr.trim() ? [say('tr', speakable(line.tr)), pause(500)] : []), say('de', speakable(line.de)), pause(1800)],
           });
         });
       }

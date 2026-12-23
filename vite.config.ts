@@ -108,6 +108,8 @@ export default defineConfig({
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
           motion: ['framer-motion'],
           icons: ['lucide-react'],
+          // Ayrı parça: ana dosya 2 MiB PWA önbellek sınırının altında kalsın (docs/EDER_TEAM.md).
+          'team-content': [path.resolve(__dirname, 'src/content/team/index.ts')],
           db: ['dexie', 'dexie-react-hooks'],
         },
       },

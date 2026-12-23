@@ -1,0 +1,28 @@
+// Ana dile göre ek uyarılar: aynı ders, İngilizce ve İspanyolca konuşanın farklı takıldığı yer.
+// Anahtar: modül-ders. Dil bilgisi bloğunun "sık yapılan hatalar" listesine eklenir.
+export const TIPS: Record<string, { en: string; es: string }> = {
+  '1-1': { en: '"There is / there are" = es gibt: Es gibt drei Hotels.', es: '"Hay" = es gibt: Es gibt drei Hotels. "Tiene" = hat: Das Frida hat 93 Zimmer.' },
+  '1-2': { en: 'halb vier = 3:30, not 4:30.', es: 'halb vier = las tres y media (3:30), no las cuatro y media.' },
+  '2-1': { en: 'The ch in Kirche is soft, like the h in "huge".', es: 'El adjetivo va antes del sustantivo: una montaña alta = ein hoher Berg.' },
+  '2-2': { en: '"to go": gehen on foot, fahren by bus, car or train.', es: '"Ir" = gehen a pie, pero fahren en autobús, coche o tren.' },
+  '3-1': { en: 'No "do" in questions: Do you ski? = Fährst du Ski?', es: 'No olvides el sujeto: "Esquiamos hoy" = Wir fahren heute Ski.' },
+  '3-2': { en: '"to bring" and "to take" somewhere are both bringen: Ich bringe die Ski in den Keller.', es: '"Llevar" a un sitio = bringen; "llevar" ropa = tragen.' },
+  '4-1': { en: 'For the ü in Hütte say "ee" and round your lips.', es: 'Para la ü de Hütte di "i" con los labios de "u".' },
+  '4-2': { en: '"I am cold" = Mir ist kalt, never "Ich bin kalt".', es: '"Hace frío" = Es ist kalt. "Tengo frío" = Mir ist kalt, nunca "Ich habe kalt".' },
+  '5-1': { en: 'False friend: bekommen = to get, not "become". Ihr bekommt eine Zimmerkarte.', es: 'La h se pronuncia: haben, helfen, Huber suenan con una j muy suave.' },
+  '5-2': { en: 'Compare "to call somebody up": the small part moves away from the verb.', es: 'En español "devolver" no se separa; en alemán sí: zurückrufen → Ich rufe zurück.' },
+  '6-1': { en: '"I cleaned" and "I have cleaned" are the same: Ich habe geputzt.', es: 'Como "he limpiado", pero el participio va al final: Ich habe das Bad geputzt.' },
+  '6-2': { en: 'w sounds like English v: Wasser, Waschbecken.', es: '"Me falta una toalla" se dice más fácil así: Ich brauche noch ein Handtuch.' },
+  '7-1': { en: 'False friend: ich will = I want. For orders say Ich möchte or Ich hätte gern.', es: '"Quiero" = Ich möchte o Ich hätte gern. "Ich will" suena brusco.' },
+  '7-2': { en: 'False friend: das Menü is a set meal; the menu is die Speisekarte.', es: 'Ojo: das Menü es el menú fijo; la carta es die Speisekarte.' },
+  '8-1': { en: '"hot": heiß for temperature, scharf for spicy food.', es: '"Caliente" = heiß; "picante" = scharf; warm es solo templado.' },
+  '8-2': { en: 'False friend: das Gift = poison. Watch for it on cleaning products.', es: 'Aprende esta palabra: das Gift = veneno. Puede estar en los productos de limpieza.' },
+  '9-1': { en: 'may I = darf ich, can I = kann ich: Darf ich rutschen?', es: '"Poder" son dos verbos: können (saber, ser capaz) y dürfen (tener permiso).' },
+  '9-2': { en: '"There is no power" = Es gibt keinen Strom.', es: '"No funciona" = geht nicht: Das Licht geht nicht.' },
+  '10-1': { en: '"free": frei for time and rooms, kostenlos for no charge.', es: 'Tengo fiebre = Ich habe Fieber, sin artículo. Pero la edad va con sein: Ich bin 30.' },
+  '10-2': { en: '"My head hurts" = Mein Kopf tut weh.', es: '"Me duele la cabeza" = Mein Kopf tut weh.' },
+  '11-1': { en: 'dir becomes da in dialect: Wia geht’s da?', es: 'Buena noticia: aquí mucha gente pronuncia la r con la lengua, como en español.' },
+  '11-2': { en: 'oa is two quick vowels, "o-a": koa, woaß.', es: 'oa suena como en "canoa": koa (kein), woaß (weiß).' },
+  '12-1': { en: 'auffi = up, owi = down, eini = in, aussi = out.', es: 'Piensa en verbos: auffi = subir, owi = bajar, eini = entrar, aussi = salir.' },
+  '12-2': { en: 'Speck is smoked pork, often served cold in thin slices.', es: 'Speck es tocino o panceta ahumada: siempre es cerdo.' },
+};

@@ -110,12 +110,13 @@ function profileSettingsKey(id: string): string {
   return `profileSettings:${id}`;
 }
 
-export function pickProfileLearningSettings(settings: Pick<Settings, 'favorites' | 'savedWords' | 'level' | 'courseLang'>): ProfileLearningSettings {
+export function pickProfileLearningSettings(settings: Pick<Settings, 'favorites' | 'savedWords' | 'level' | 'courseLang' | 'team'>): ProfileLearningSettings {
   return {
     favorites: [...(settings.favorites ?? [])],
     savedWords: [...(settings.savedWords ?? [])],
     level: settings.level ?? defaultProfileLearningSettings.level,
-    courseLang: settings.courseLang === 'en' ? 'en' : 'tr',
+    courseLang: settings.courseLang ?? 'tr',
+    team: settings.team,
   };
 }
 

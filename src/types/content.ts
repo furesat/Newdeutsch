@@ -9,7 +9,9 @@ export interface Course {
   title: string;
   /** Anlatım dili: 'tr' (varsayılan) Türkçe konuşanlar, 'en' İngilizce konuşanlar için yazılmış kurs.
    *  'en' kursunda içerikteki `tr` alanları öğrencinin dilindeki (İngilizce) anlamı taşır. */
-  lang?: 'tr' | 'en';
+  lang?: 'tr' | 'en' | 'es' | 'de';
+  /** Personel kursu (özel bağlantı): seviye seçiminde ve Sözlük'te görünmez. */
+  team?: boolean;
   modules: Module[];
 }
 

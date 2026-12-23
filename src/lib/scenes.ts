@@ -52,7 +52,7 @@ const A1_MODULE_THUMBS: Record<string, string> = {
 
 /** A1 modülünün konu görseli (yoksa undefined). */
 /** İngilizce anlatımlı A1 modülleri (en-m01) Türkçe A1'deki aynı konunun görselini kullanır. */
-const sceneId = (moduleId: string) => moduleId.replace(/^en-/, '');
+const sceneId = (moduleId: string) => moduleId.replace(/^(en|es|de)-/, '');
 
 export function moduleThumb(moduleId: string): string | undefined {
   const name = A1_MODULE_THUMBS[sceneId(moduleId)];
@@ -61,6 +61,20 @@ export function moduleThumb(moduleId: string): string | undefined {
 
 /** Yüksek çözünürlüklü modül başlık görselleri (varsa); yoksa küçük konu görseli. */
 const MODULE_HERO: Record<string, string> = {
+  // Personel kursu (Eder Hotels): genel sahneler; gerçek otel fotoğrafı değildir.
+  'eder-m00': '/images/portraits/gulben-selfie-winken.webp',
+  'eder-m01': '/images/generated-2026-10/speaking/real-ai-hero.webp',
+  'eder-m02': '/images/landing/cta.webp',
+  'eder-m03': '/images/landing/cta.webp',
+  'eder-m04': '/images/landing/how.webp',
+  'eder-m05': '/images/generated-2026-10/speaking/real-priorities-hero.webp',
+  'eder-m06': `${base}tag-wohnung.webp`,
+  'eder-m07': `${base}tag-fruehstueck.webp`,
+  'eder-m08': '/images/learning-generated/21-die-kueche.avif',
+  'eder-m09': `${base}familie-lesen.webp`,
+  'eder-m10': `${base}tag-planer.webp`,
+  'eder-m11': '/images/generated-2026-10/speaking/real-nature-hero.webp',
+  'eder-m12': `${base}edelweiss.webp`,
   m00: `${base}tag-wegweiser.webp`,
   m01: '/images/portraits/gulben-selfie-winken.webp',
   m02: '/images/portraits/gulben-notizbuch-ausweis.webp',

@@ -19,8 +19,8 @@ export interface SavedWord {
   wordType?: string; // isim | fiil | sıfat | zarf | bağlaç | …
   example?: { de: string; tr: string }; // örnek cümle
   status?: 'complete' | 'incomplete'; // invalid legacy entries are hidden from normal practice
-  /** 'en': anlam İngilizce (İngilizce anlatımlı kurstan kaydedildi); yoksa Türkçe. */
-  meaningLang?: 'en';
+  /** Anlamın dili (İngilizce, İspanyolca ya da Almanca anlatımlı kurstan kaydedildi); yoksa Türkçe. */
+  meaningLang?: 'en' | 'es' | 'de';
 }
 
 export interface SrsCard {
@@ -101,13 +101,23 @@ export interface Profile {
 /** Kurs seviyesi: A1 (sıfırdan) veya doğrudan C1 (ileri). */
 export type CourseLevel = 'A1' | 'A2' | 'B1' | 'C1';
 /** Derslerin anlatım dili (profil başına). Yoksa 'tr'. */
-export type CourseLang = 'tr' | 'en';
+export type CourseLang = 'tr' | 'en' | 'es' | 'de';
+
+/** Personel bölümü üyeliği: hesapla birlikte taşınır (yeni telefonda bağlantı yeniden gerekmez). */
+export interface TeamMembership {
+  /** Bağlantı anahtarının etiketi; anahtar değişince geçersiz olur (src/lib/teamAccess.ts). */
+  tag: string;
+  dept: 'reception' | 'housekeeping' | 'service' | 'kitchen' | 'family' | 'tech';
+  /** true: sıfırdan başlıyor, yol temel modülle açılır. */
+  basics: boolean;
+}
 
 export interface ProfileLearningSettings {
   favorites: string[];
   savedWords: SavedWord[];
   level: CourseLevel;
   courseLang?: CourseLang;
+  team?: TeamMembership;
 }
 
 export interface Settings {
@@ -126,6 +136,7 @@ export interface Settings {
   reduceMotion: boolean;
   level: CourseLevel; // aktif kurs seviyesi (A1 | A2 | C1) — uygulama buna göre açılır
   courseLang?: CourseLang; // derslerin anlatım dili (profil başına; yoksa tr)
+  team?: TeamMembership; // personel bölümü (profil başına)
   profiles: Profile[];
   activeProfileId: string;
 }
@@ -162,6 +173,7 @@ export const defaultProfileLearningSettings: ProfileLearningSettings = {
   savedWords: [],
   level: 'A1',
   courseLang: 'tr',
+  team: undefined, // profil değişince öncekinin üyeliği taşınmasın
 };
 
 export const defaultSettings: Settings = {

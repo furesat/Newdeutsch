@@ -42,6 +42,13 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: "Lernen starten | Deutsch da!", description: "Wähle dein Niveau und deine Lernvorlieben für deinen Einstieg ins Deutschlernen." },
     en: { title: "Start learning | Deutsch da!", description: "Choose your level and learning preferences to begin your German learning journey." },
   },
+  // Staff area opened by a private link (src/lib/teamAccess.ts).
+  '/eder': {
+    noindex: true,
+    tr: { title: 'Eder Hotels Team | Deutsch da!', description: 'Ekibimiz için otel Almancası: işimiz, Maria Alm ve yöre lehçesi.' },
+    de: { title: 'Eder Hotels Team | Deutsch da!', description: 'Hotel-Deutsch für unser Team: unsere Arbeit, Maria Alm und der Dialekt der Region.' },
+    en: { title: 'Eder Hotels Team | Deutsch da!', description: 'Hotel German for our team: our work, Maria Alm and the local dialect.' },
+  },
   '/gulben': {
     noindex: true,
     tr: { title: 'Gülben’in A2 hazırlığı | Deutsch da!', description: 'A1 temelini tekrar eden sekiz haftalık kişisel çalışma yolu.' },

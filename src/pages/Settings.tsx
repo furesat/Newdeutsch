@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTeamAccess } from '@/lib/teamAccess';
 import { CourseLangPicker } from '@/features/course/CourseLangPicker';
 import { AiAccessCard } from '@/features/speaking/AiAccessCard';
-import { LANG_NAMES, UI_LANGS, getLang, setLang, translate, useT, type MessageKey } from '@/i18n';
+import { LANG_NAMES, UI_LANGS, getLang, setLang, translate, useAppLang, useT, type MessageKey } from '@/i18n';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, Download, Upload, Trash2, BookOpen, Languages, Moon, Sun, Monitor, Palette, Cloud, CloudOff, RefreshCw, Check, LogIn, LogOut, KeyRound } from 'lucide-react';
 import type { ThemeMode } from '@/lib/theme';
@@ -59,7 +60,9 @@ export default function Settings() {
   const navigate = useNavigate();
   const settings = useStore((s) => s.settings);
   const setSettings = useStore((s) => s.setSettings);
-  const { t, lang, locale } = useT();
+  const { t, locale } = useT();
+  const appLang = useAppLang();
+  const team = useTeamAccess();
   const goBack = useGoBack();
   const setAccent = useStore((s) => s.setAccent);
   const activeProfile = settings.profiles.find((p) => p.id === settings.activeProfileId) ?? settings.profiles[0];
@@ -123,17 +126,17 @@ export default function Settings() {
 
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{t('settings.language')}</h2>
       <Card className="mb-4 space-y-2">
-        <div role="radiogroup" aria-label={t('settings.language')} className="grid grid-cols-3 gap-1.5 rounded-xl bg-surface-2 p-1">
-          {UI_LANGS.map((l) => (
+        <div role="radiogroup" aria-label={t('settings.language')} className={cn('grid gap-1.5 rounded-xl bg-surface-2 p-1', team || appLang === 'es' ? 'grid-cols-4' : 'grid-cols-3')}>
+          {(team || appLang === 'es' ? [...UI_LANGS, 'es' as const] : UI_LANGS).map((l) => (
             <button
               key={l}
               type="button"
               role="radio"
-              aria-checked={lang === l}
+              aria-checked={appLang === l}
               onClick={() => setLang(l)}
               className={cn(
                 'rounded-lg py-2 text-sm font-semibold transition-colors',
-                lang === l ? 'bg-surface text-primary shadow-soft' : 'text-muted',
+                appLang === l ? 'bg-surface text-primary shadow-soft' : 'text-muted',
               )}
             >
               {LANG_NAMES[l]}

@@ -139,6 +139,22 @@ const PROMPTS = {
     match: 'Match each word with its meaning.',
     sort: 'Sort by article: put each noun in the right box.',
   },
+  es: {
+    article: (noun: string, tr: string) => `¿Qué artículo? **${noun}** (${tr})`,
+    toDe: (tr: string) => `¿Cómo se dice en alemán **${tr}**?`,
+    listen: '🎧 Escucha: ¿qué has oído?',
+    meaning: (de: string) => `¿Qué significa **${de}**?`,
+    match: 'Une cada palabra con su significado.',
+    sort: 'Ordena por artículo: pon cada sustantivo en su caja.',
+  },
+  de: {
+    article: (noun: string, tr: string) => `Welcher Artikel? **${noun}** (${tr})`,
+    toDe: (tr: string) => `Welches Wort passt? **${tr}**`,
+    listen: '🎧 Hör zu: Was passt?',
+    meaning: (de: string) => `Was bedeutet **${de}**?`,
+    match: 'Was passt zusammen?',
+    sort: 'Sortier nach dem Artikel: Leg jedes Nomen in die richtige Box.',
+  },
 };
 type Prompts = (typeof PROMPTS)['tr'];
 

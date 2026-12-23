@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { WordActionMenu, type WordActionMenuState } from '@/components/WordActionMenu';
-import { getCourseDictionary } from '@/content/course';
+import { getCourseDictionary, getTeamDictionary } from '@/content/course';
 import type { CourseLang } from '@/types/progress';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
@@ -43,7 +43,7 @@ function addHit(index: DictionaryIndex, key: string, hit: TappableDictionaryHit)
 function dictIndex(lang: CourseLang): DictionaryIndex {
   if (!_dictIndex[lang]) {
     const index: DictionaryIndex = { singles: new Map(), phrases: [] };
-    for (const d of getCourseDictionary(lang)) {
+    for (const d of [...getCourseDictionary(lang), ...getTeamDictionary(lang)]) {
       const canonicalWords = wordsOf(d.de);
       if (!canonicalWords.length) continue;
       const hit: TappableDictionaryHit = {
@@ -144,7 +144,7 @@ export function TappableText({
       example: hit.example,
       level: hit.level ?? (source?.startsWith('C1') ? 'C1' : 'A1'),
       isFavorite: isSaved(hit.de),
-      meaningLang: lang === 'en' ? 'en' : undefined,
+      meaningLang: lang === 'tr' ? undefined : lang,
       position: e ? { x: e.clientX, y: e.clientY } : undefined,
     });
   }
@@ -166,7 +166,7 @@ export function TappableText({
       example: hit?.example,
       level: hit?.level ?? (source?.startsWith('C1') ? 'C1' : 'A1'),
       isFavorite: isSaved(hit?.de ?? w),
-      meaningLang: lang === 'en' ? 'en' : undefined,
+      meaningLang: lang === 'tr' ? undefined : lang,
       position: e ? { x: e.clientX, y: e.clientY } : undefined,
     });
   }

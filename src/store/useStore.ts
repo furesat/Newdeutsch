@@ -522,7 +522,7 @@ export const useStore = create<StoreState>((set, get) => ({
     };
     const next = { ...get().settings, profiles: [...get().settings.profiles, profile] };
     set({ settings: next });
-    void saveProfileLearningSettings(pickProfileLearningSettings({ ...next, favorites: [], savedWords: [], level: 'A1' }), id);
+    void saveProfileLearningSettings(pickProfileLearningSettings({ ...next, favorites: [], savedWords: [], level: 'A1', team: undefined }), id);
     persistSettings(next);
     return id;
   },

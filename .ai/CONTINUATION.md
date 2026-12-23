@@ -1,24 +1,25 @@
 st: stable
 phase: done
-last: "Added Gülben's eight-week A1 foundation path for A2 preparation (not Goethe exam preparation)."
+last: "Staff area /eder: Spanish and German-in-German added (all lessons), basics module m00, account required, progress and membership travel with the account."
 chg:
-- f: src/features/gulben/{plan.ts,words.json}, src/pages/GulbenPlan.tsx
+- f: src/content/team/{basics,es,de,tips,build,index}.ts, src/content/course.ts
   a: add
-  n: "Eight weekly themes, existing A1 modules and tests, 400 fixed structured vocabulary entries, Turkish YouTube links, speaking tasks, profile-scoped device-only checklist. Existing lesson progress remains in the normal profile store."
-- f: src/App.tsx, src/pages/{Curriculum,More}.tsx, src/i18n/{tr,de,en}.ts, src/lib/pageMeta.ts
+  n: "es-eder-mNN, m00 basics, tips per mother tongue; practiceCourse() feeds Artikel and Unterwegs in the learner's language"
+- f: src/i18n/{es,index}.ts
+  a: add
+  n: "Spanish = partial layer over English; getLang() stays en, getAppLang() is es; texts redraw when a dictionary arrives"
+- f: src/features/team/*, src/lib/teamAccess.ts, src/features/auth/{LoginScreen,AccountProfileGate,GuestGuard}.tsx, src/App.tsx
   a: edit
-  n: "Lazy noindex /gulben route and navigation; course text remains Turkish."
-- f: src/test/{gulben-plan,page-meta}.test.ts, AGENTS.md, .ai/MAP.md
+  n: "Link → account (no guest) → setup; settings.team per profile; retry instead of an empty profile when the cloud fails; push on online"
+- f: src/pages/{Listen,Articles,Settings,Curriculum,Review,Vocabulary}.tsx, api/tts.ts, src/lib/smartPractice.ts
   a: edit
-  n: "Content integrity, metadata and route documentation."
+  n: "es/en meanings and voices"
 vfy:
-- c: "npm run lint; npm run build"
+- c: "npm run lint; npm test; npm run build"
   r: pass
-- c: "NODE_OPTIONS=--localstorage-file=/tmp/deutschweg-vitest-storage npm test -- src/test/gulben-plan.test.ts src/test/page-meta.test.ts"
+- c: "Chromium 390 es / 1440 en with a fake Supabase server: sign-up, setup, lesson, sync, sync failure, new phone without link, cloud down"
   r: pass
-- c: "Full npm test (Node 26 with --localstorage-file): 189 files passed, 8 failed; 1433 tests passed, 14 failed (existing exercise/placement/game UI and storage tests). One storage failure also reproduces on unchanged HEAD; remaining failures not isolated. See /tmp/deutschweg-tests.log in this session."
-  r: fail
-- c: "Browser: local page and video checkbox persist after reload"
-  r: pass
-next: ["Investigate the 14 full-suite failures under the project-supported Node version; focused new-path tests pass.", "Review YouTube videos periodically for availability and instructional quality; link titles and descriptions were researched, not fully watched.", "A1 course data and the 400-word selection benefit from pedagogical review."]
-avoid: ["Do not present the checklist as a proficiency assessment; word/video marks are self-reported and local only.", "Noindex is not access control; do not describe the route as private.", "Do not weaken the existing guest/auth gate."]
+- c: "Real Google / e-mail sign-up on the live project; real phones; es/en Azure voices"
+  r: skip
+next: ["Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and use of its name"]
+avoid: ["No internal hotel information in src/content/team: it ships in the public bundle", "Never commit the plain link key", "No guest mode for /eder"]

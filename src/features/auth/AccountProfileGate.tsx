@@ -2,8 +2,11 @@
 //   1) buluttaki profili geri yükle (aynı e-postayla başka cihazda kullanıldıysa),
 //   2) yoksa bu cihazda kullanılan (etkin, hesapsız) profili hesaba bağla ve buluta yükle,
 //   3) o da yoksa yeni profil aç.
+// Bulut okunamazsa yeni profil AÇILMAZ (eski ilerleme kaybolmuş görünürdü): tekrar dene ekranı çıkar.
 // Seçim ekranı yok; başka hesabın profili açılmaz. Başlangıç cevapları (journey) dahil her şey profille gider.
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Button } from '@/components/ui/primitives';
+import { useT } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { isAdmin, useAuth, type AuthState } from '@/lib/auth';
 import { defaultProfileName, ownProfiles, visibleProfiles } from '@/lib/profileOwner';
@@ -54,6 +57,8 @@ export function AccountProfileGate({ children }: { children: ReactNode }) {
   const setSettings = useStore((s) => s.setSettings);
   const working = useRef(false);
   const syncedFor = useRef<string | null>(null);
+  const [offline, setOffline] = useState(false);
+  const { t } = useT();
 
   // Geliştirici de önce kendi profiline sahip olur; sonra başka profilleri görüntüleyebilir.
   const admin = isAdmin(auth);
@@ -63,14 +68,16 @@ export function AccountProfileGate({ children }: { children: ReactNode }) {
 
   // Görünür etkin profil yok → bul, bağla ya da aç.
   useEffect(() => {
-    if (activeOk || working.current) return;
+    if (activeOk || offline || working.current) return;
     working.current = true;
     void (async () => {
       if (auth.status === 'signedIn' && auth.userId && own.length === 0) {
         const uid = auth.userId;
-        syncedFor.current = uid;
         // 1) Bulut
-        const remote = await withTimeout(pullAccountProfiles(uid), 8000, 'error' as const);
+        let remote = await withTimeout(pullAccountProfiles(uid), 8000, 'error' as const);
+        if (remote === 'error') remote = await withTimeout(pullAccountProfiles(uid), 15000, 'error' as const);
+        if (remote === 'error') return setOffline(true);
+        syncedFor.current = uid;
         if (Array.isArray(remote) && remote.length) {
           const adopted = await importAccountProfiles(uid, remote, new Set(profiles.map((p) => p.id)));
           await adoptProfiles(adopted.length ? adopted : remote.map((r) => ({ ...r.snapshot.profile, ownerId: uid })), remote[0].snapshot.profile.id);
@@ -98,7 +105,7 @@ export function AccountProfileGate({ children }: { children: ReactNode }) {
     })().finally(() => {
       working.current = false;
     });
-  }, [activeOk, visible, own.length, profiles, activeId, auth, addProfile, switchProfile, adoptProfiles, setSettings]);
+  }, [activeOk, visible, own.length, profiles, activeId, auth, addProfile, switchProfile, adoptProfiles, setSettings, offline]);
 
   // Hesabın profili zaten bu cihazda: oturum başına bir kez buluttakiyle eşitle (yeni/daha güncel olanları al, sonra yükle).
   useEffect(() => {
@@ -117,6 +124,15 @@ export function AccountProfileGate({ children }: { children: ReactNode }) {
   }, [activeOk, auth, adoptProfiles]);
 
   if (activeOk) return <>{children}</>;
+  if (offline)
+    return (
+      <div className="grid min-h-[100dvh] place-items-center bg-bg px-6 text-center text-text">
+        <div className="max-w-sm space-y-4">
+          <p role="alert" className="text-lg font-semibold">{t('auth.err.network')}</p>
+          <Button full onClick={() => setOffline(false)}>{t('quiz.retry')}</Button>
+        </div>
+      </div>
+    );
   return (
     <div className="grid min-h-[100dvh] place-items-center bg-bg">
       <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" aria-hidden />

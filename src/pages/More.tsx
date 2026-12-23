@@ -7,6 +7,7 @@ import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
 import { UpdateButton } from '@/components/UpdateButton';
+import { TeamLink } from '@/features/team/TeamLink';
 import { AcademyNavItem } from '@/features/academy/AcademyNavItem';
 
 // iOS uygulamasının 5. sekmesi: alt çubuğa sığmayan bölümler (web'de de erişilebilir, noindex).
@@ -49,6 +50,7 @@ export default function More() {
       <PageHeader title={t('more.title')} />
       <div className="space-y-6 px-4">
         {cam && <SceneImage src={PORTRAITS.hundSee} className="photo-tile-static h-48 rounded-[28px]" imgClassName={PORTRAIT_BANNER_FOCUS.hundSee} />}
+        <TeamLink variant="more" />
         <AcademyNavItem variant="more" />
         {groups.map((g) => (
           <section key={g.id} aria-labelledby={`more-${g.id}`}>

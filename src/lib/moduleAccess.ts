@@ -1,5 +1,6 @@
 import type { Course } from '@/types/content';
 import type { Progress, Settings } from '@/types/progress';
+import { isTeamModuleId } from '@/content/team';
 
 // Modül kilidi isteğe bağlı (Ayarlar → Modül kilidi). Varsayılan: kapalı, her modüle girilebilir.
 // progress.unlockedModules yine tutulur: kilit açılınca sıralı ilerleme kaldığı yerden sürer.
@@ -15,7 +16,7 @@ export function isModuleOpen(
 ): boolean {
   // Üst seviye kursların ilk modülü (a2-m01 …) kilitte de açık: A1'i bitirmek şart değil.
   // İngilizce anlatımlı A1'in başlangıç modülleri (en-m00, en-m01) Türkçe A1'deki m00/m01 gibi hep açık.
-  return !moduleLockOn(settings) || progress.unlockedModules.includes(moduleId) || /^[a-z]\d-m01$/.test(moduleId) || /^en-m0[01]$/.test(moduleId);
+  return !moduleLockOn(settings) || progress.unlockedModules.includes(moduleId) || /^[a-z]\d-m01$/.test(moduleId) || /^en-m0[01]$/.test(moduleId) || isTeamModuleId(moduleId);
 }
 
 /** Pratik araçları (Artikel, Yolda Almanca) için modüller: açık olanlar + dersi bitirilmiş olanlar. */

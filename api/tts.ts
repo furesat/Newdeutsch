@@ -71,14 +71,18 @@ export default async function handler(req: any, res: any): Promise<void> {
       return;
     }
 
-    // tr-TR: Yolda Almanca reads the Turkish meaning (voice name to verify in Azure voice list).
+    // tr-TR / es-ES / en-GB: Yolda Almanca reads the meaning (voice name to verify in Azure voice list).
     const lang = voice.startsWith('de-AT')
       ? 'de-AT'
       : voice.startsWith('de-CH')
         ? 'de-CH'
         : voice.startsWith('tr-TR')
           ? 'tr-TR'
-          : 'de-DE';
+          : voice.startsWith('es-ES')
+            ? 'es-ES'
+            : voice.startsWith('en-GB')
+              ? 'en-GB'
+              : 'de-DE';
     const ssml =
       `<speak version='1.0' xml:lang='${lang}'>` +
       `<voice xml:lang='${lang}' name='${escapeXml(voice)}'>` +
