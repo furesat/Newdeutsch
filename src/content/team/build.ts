@@ -1,0 +1,158 @@
+// Personel kursu (Eder Hotels) — kısa yazım biçiminden normal ders modülü üretir.
+// Her ders bir kez yazılır; Türkçe ve İngilizce anlatımlı sürümler buradan çıkar. Böylece mevcut ders
+// motoru (kartlar, telaffuz, hata defteri, test, akıllı pratik) değişmeden kullanılır.
+import type { Article, Block, Exercise, Lesson, Module, SortItems, VocabItem } from '@/types/content';
+
+export type TeamLang = 'tr' | 'en';
+/** [Türkçe, English] */
+export type Bi = readonly [string, string];
+/** [Deutsch, Türkçe, English] */
+export type Tri = readonly [string, string, string];
+/** Kelime: çoğul ve örnek cümle isteğe bağlı. Lehçe kelimelerinde örnek cümle standart Almancadır. */
+export interface TeamWord { w: Tri; pl?: string; ex?: Tri }
+
+export type TeamExercise =
+  | { k: 'mc'; q: Bi; o: readonly string[]; why?: Bi }
+  /** Seçenekleri de öğrencinin dilinde olan soru (ilk seçenek doğru). */
+  | { k: 'mcb'; q: Bi; o: readonly Bi[]; audio?: string; why?: Bi }
+  | { k: 'fill'; q: string; a: string; alts?: string[]; hint?: Bi }
+  | { k: 'tf'; text: string; s: string; a: boolean }
+  | { k: 'order'; s: Tri }
+  | { k: 'say'; s: Tri; alts?: string[] }
+  | { k: 'dict'; s: Tri };
+
+export interface TeamLesson {
+  title: Bi;
+  can: Bi;
+  min: number;
+  words: TeamWord[];
+  grammar: { title: Bi; md: Bi; ex: Tri[]; pit?: Bi[] };
+  dialogue: { at: Bi; lines: readonly (readonly [string, string, string, string])[] };
+  reading: { title: Bi; text: Tri; qa: readonly (readonly [string, string])[] };
+  note: { title: Bi; md: Bi };
+  ex: TeamExercise[];
+  /** [cümle, yanlış kelimenin sırası, doğrusu, açıklama] */
+  spot: readonly (readonly [string, number, string, Bi])[];
+  speak: Tri[];
+  /** Yalnızca lehçe derslerinde: isim artikeli yerine bu gruplama kullanılır. */
+  sort?: { q: Bi; buckets: readonly Bi[]; items: readonly (readonly [string, number])[] };
+}
+
+export interface TeamModule {
+  n: number;
+  title: Bi;
+  de: string;
+  goal: Bi;
+  icon: string;
+  lessons: TeamLesson[];
+}
+
+const pick = (lang: TeamLang) => (b: Bi) => b[lang === 'tr' ? 0 : 1];
+/** MarkdownLite iç içe vurguyu bilmez: içinde **kalın** olan *italik* parçanın dış yıldızları kaldırılır. */
+const flat = (md: string) => md.replace(/(?<!\*)\*(?!\*)((?:\*\*[^*]+\*\*|[^*])+)\*(?!\*)/g, (all, inner: string) => (inner.includes('**') ? inner : all));
+const art = (de: string) => /^(der|die|das)\s/.exec(de)?.[1] as Article | undefined;
+const bare = (de: string) => de.replace(/^(der|die|das)\s+/, '');
+
+/** Cümleyi kararlı biçimde karıştırır (sıra her derlemede aynı; ekranda ayrıca karıştırılır). */
+function scramble(s: string): string[] {
+  const words = s.split(' ');
+  return words.map((w, i) => ({ w, k: (i * 7 + w.length * 3) % 11 })).sort((a, b) => a.k - b.k).map((x) => x.w);
+}
+
+function exercise(e: TeamExercise, lang: TeamLang): Exercise {
+  const p = pick(lang);
+  const m = (s: Tri) => (lang === 'tr' ? s[1] : s[2]);
+  switch (e.k) {
+    case 'mc':
+      return { kind: 'mc', promptMd: p(e.q), options: [...e.o], correctIndex: 0, explanation: e.why && p(e.why) };
+    case 'mcb':
+      return { kind: 'mc', promptMd: p(e.q), options: e.o.map(p), correctIndex: 0, audioText: e.audio, explanation: e.why && p(e.why) };
+    case 'fill':
+      return { kind: 'fill', promptMd: e.hint ? `${e.q} (${p(e.hint)})` : e.q, blanks: [{ answer: e.a, alts: e.alts }] };
+    case 'tf':
+      return { kind: 'tf', textDe: e.text, statement: e.s, answer: e.a };
+    case 'order':
+      return { kind: 'order', promptMd: `"${m(e.s)}"`, words: scramble(e.s[0]), answer: e.s[0] };
+    case 'say':
+      return { kind: 'translate', direction: 'tr-de', prompt: `"${m(e.s)}"`, answer: e.s[0], alts: e.alts };
+    case 'dict':
+      return { kind: 'dictation', audioText: e.s[0], answer: e.s[0], tr: m(e.s) };
+  }
+}
+
+function vocab(words: TeamWord[], lang: TeamLang): VocabItem[] {
+  return words.map(({ w, pl, ex }) => ({
+    de: w[0],
+    tr: lang === 'tr' ? w[1] : w[2],
+    article: art(w[0]),
+    plural: pl,
+    example: ex && { de: ex[0], tr: lang === 'tr' ? ex[1] : ex[2] },
+  }));
+}
+
+function sortItem(l: TeamLesson, lang: TeamLang): SortItems | undefined {
+  const p = pick(lang);
+  if (l.sort) return { kind: 'sort', promptMd: p(l.sort.q), buckets: l.sort.buckets.map(p), items: l.sort.items.map(([text, bucket]) => ({ text, bucket })) };
+  const nouns = l.words.map((x) => x.w[0]).filter(art);
+  const buckets = (['der', 'die', 'das'] as const).filter((a) => nouns.some((n) => art(n) === a));
+  if (buckets.length < 2 || nouns.length < 3) return undefined;
+  return {
+    kind: 'sort',
+    promptMd: lang === 'tr' ? 'Kelimeleri artikeline göre ayır.' : 'Sort the nouns by article.',
+    buckets: [...buckets],
+    items: nouns.slice(0, 8).filter((n, i, a) => a.indexOf(n) === i).map((n) => ({ text: bare(n), bucket: buckets.indexOf(art(n)!) })),
+  };
+}
+
+const matchItem = (words: TeamWord[], lang: TeamLang): Exercise => ({
+  kind: 'match',
+  promptMd: lang === 'tr' ? 'Anlamıyla eşleştir.' : 'Match each word with its meaning.',
+  pairs: words.map(({ w }) => ({ left: w[0], right: lang === 'tr' ? w[1] : w[2] })),
+});
+
+function lesson(l: TeamLesson, moduleId: string, i: number, lang: TeamLang): Lesson {
+  const p = pick(lang);
+  const m = (s: Tri) => ({ de: s[0], tr: lang === 'tr' ? s[1] : s[2] });
+  const sorted = sortItem(l, lang);
+  const blocks: Block[] = [
+    { type: 'vocab', title: p(l.title), items: vocab(l.words, lang) },
+    { type: 'dialogue', situation: p(l.dialogue.at), register: 'informell', lines: l.dialogue.lines.map(([speaker, de, tr, en]) => ({ speaker, de, tr: lang === 'tr' ? tr : en })) },
+    { type: 'grammar', title: p(l.grammar.title), explanationMd: flat(p(l.grammar.md)), examples: l.grammar.ex.map(m), pitfalls: l.grammar.pit?.map(p) },
+    { type: 'reading', title: p(l.reading.title), textDe: l.reading.text[0], textTr: m(l.reading.text).tr, questions: l.reading.qa.map(([q, a]) => ({ q, a })) },
+    { type: 'culture', title: p(l.note.title), bodyMd: flat(p(l.note.md)), austria: true },
+    { type: 'speaking', prompt: lang === 'tr' ? 'Dinle ve sesli söyle. Sonra bakmadan tekrar et.' : 'Listen and say it aloud. Then repeat without looking.', modelPhrases: l.speak.map((s) => s[0]) },
+    {
+      type: 'exercise',
+      title: lang === 'tr' ? 'Pekiştirme: iş başında' : 'Practice: on the job',
+      items: [
+        matchItem(l.words.slice(0, 5), lang),
+        ...(sorted ? [sorted] : []),
+        ...l.ex.map((e) => exercise(e, lang)),
+        ...l.spot.map(([sentence, wrongIndex, fix, why]): Exercise => ({ kind: 'spot', sentence, wrongIndex, fix, explanation: p(why) })),
+        ...l.speak.slice(0, 2).map((s, k): Exercise => ({ kind: 'speak', text: s[0], tr: m(s).tr, fromMemory: k === 1 })),
+      ],
+    },
+  ];
+  return { id: `${moduleId}-l${i + 1}`, order: i + 1, title: p(l.title), canDo: p(l.can), estMinutes: l.min, blocks };
+}
+
+export function buildTeamModule(m: TeamModule, lang: TeamLang): Module {
+  const id = `${lang === 'en' ? 'en-' : ''}eder-m${String(m.n).padStart(2, '0')}`;
+  const p = pick(lang);
+  const lessons = m.lessons.map((l, i) => lesson(l, id, i, lang));
+  // Test: her dersten eşleştirme (ders sonunda görülmeyen kelimeler) + bilgi ve cümle soruları.
+  const items = m.lessons.flatMap((l): Exercise[] => [
+    matchItem(l.words.slice(-5), lang),
+    ...l.ex.filter((_, i) => i !== 1).map((e) => exercise(e, lang)),
+  ]);
+  return {
+    id,
+    order: m.n,
+    title: p(m.title),
+    titleDe: m.de,
+    goal: p(m.goal),
+    icon: m.icon,
+    lessons,
+    test: { id: `${id}-test`, title: lang === 'tr' ? `${p(m.title)} · test` : `${p(m.title)} · test`, items, passScore: 70 },
+  };
+}

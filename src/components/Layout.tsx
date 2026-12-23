@@ -1,5 +1,6 @@
 import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
 import { AcademyNavItem } from '@/features/academy/AcademyNavItem';
+import { TeamLink } from '@/features/team/TeamLink';
 import { useT, type MessageKey } from '@/i18n';
 import { planDay } from '@/features/gulben/schedule';
 import { UpdateButton } from '@/components/UpdateButton';
@@ -43,7 +44,7 @@ const NATIVE_TABS = [
   { to: '/curriculum', label: 'nav.learn' as MessageKey, icon: BookOpen, match: (p: string) => /^\/(curriculum|module|lesson|c1)(\/|$)/.test(p) },
   { to: '/sprechen', label: 'nav.speak' as MessageKey, icon: Mic, match: (p: string) => p.startsWith('/sprechen') },
   { to: '/review', label: 'nav.review' as MessageKey, icon: RefreshCw, match: (p: string) => p.startsWith('/review') },
-  { to: '/more', label: 'nav.more' as MessageKey, icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings|spiele)(\/|$)/.test(p) },
+  { to: '/more', label: 'nav.more' as MessageKey, icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings|spiele|eder)(\/|$)/.test(p) },
 ];
 
 function NativeTabBar({ pathname, collapsed, onExpand, onCollapse }: { pathname: string; collapsed: boolean; onExpand: () => void; onCollapse: () => void }) {
@@ -229,6 +230,7 @@ function SidebarNav() {
           <Gamepad2 size={19} aria-hidden />
           <span className="flex-1">{T('more.games')}</span>
         </NavLink>
+        <TeamLink variant="sidebar" />
         <AcademyNavItem variant="sidebar" />
         <NavLink
           to="/gulben"

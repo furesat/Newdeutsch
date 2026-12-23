@@ -16,6 +16,8 @@ import { GuestGuard } from '@/features/auth/GuestGuard';
 import { AccountProfileGate } from '@/features/auth/AccountProfileGate';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { isNativeApp } from '@/lib/pwa';
+import { isTeamPath, useTeamAccess } from '@/lib/teamAccess';
+import { TeamLink } from '@/features/team/TeamLink';
 
 const Landing = lazy(() => import('@/pages/Landing'));
 const Impressum = lazy(() => import('@/pages/Impressum'));
@@ -47,6 +49,9 @@ const Profile = lazy(() => import('@/pages/Profile'));
 const More = lazy(() => import('@/pages/More'));
 const Settings = lazy(() => import('@/pages/Settings'));
 const Academy = lazy(() => import('@/features/academy/AcademyApp'));
+// Personel bölümü (özel bağlantı, docs/EDER_TEAM.md).
+const TeamHome = lazy(() => import('@/features/team/TeamHome'));
+const TeamJoin = lazy(() => import('@/features/team/TeamJoin'));
 const Games = lazy(() => import('@/pages/Games'));
 const GamePlay = lazy(() => import('@/pages/GamePlay'));
 // Private standalone game (own look, no Deutsch da! chrome or account); see docs/estate-wars.
@@ -107,6 +112,7 @@ export default function App() {
 
   const auth = useAuth();
   const { pathname } = useLocation();
+  const teamAccess = useTeamAccess();
 
   useTheme();
   usePageMeta();
@@ -160,6 +166,17 @@ export default function App() {
     );
   }
 
+  // Personel bölümü: bağlantı anahtarı, sonra kısa kurulum. Hesap istemez; hazır olunca normal düzende açılır.
+  if (isTeamPath(pathname) && (!teamAccess || auth.status === 'signedOut' || !onboarded)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<PageFallback />}>
+          <TeamJoin />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
   // Supabase yapılandırılmışsa: oturum yoksa ve misafir seçilmediyse giriş ekranı.
   if (auth.status === 'signedOut') {
     return (
@@ -187,10 +204,12 @@ export default function App() {
             <Route path="/" element={<Navigate to="/app" replace />} />
             <Route
               path="/app"
-              element={onboarded ? <Dashboard /> : <Navigate to="/onboarding" replace />}
+              element={onboarded ? <><TeamLink variant="home" /><Dashboard /></> : <Navigate to="/onboarding" replace />}
             />
             <Route path="/curriculum" element={<Curriculum />} />
             <Route path="/gulben" element={<GulbenPlan />} />
+            {/* Personel bağlantısı gerekir (yukarıdaki kapı); noindex, sitemap'te yok. */}
+            <Route path="/eder" element={<TeamHome />} />
             <Route path="/module/:id" element={<ModuleDetail />} />
             <Route path="/lesson/:id" element={<LessonPage />} />
             <Route path="/review" element={<Review />} />

@@ -13,6 +13,8 @@ import { contentLangOf, getModule, moduleProgressPct, nextModuleOf } from '@/con
 import type { Module } from '@/types/content';
 import { useCamUI } from '@/lib/camUI';
 import { isModuleOpen } from '@/lib/moduleAccess';
+import { isTeamModuleId } from '@/content/team';
+import { TEAM_HOME } from '@/lib/teamAccess';
 import { PORTRAIT_FOCUS, isPortrait, moduleHero } from '@/lib/scenes';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { ProgressTrail, ScoreGauge } from '@/components/ui/LineArt';
@@ -30,6 +32,9 @@ export default function ModuleDetail() {
   // Modül değişince (sonraki modüle geç) test durumu sıfırlansın.
   return <ModuleDetailInner key={id} id={id} />;
 }
+
+/** Personel modülleri müfredata değil /eder'e döner. */
+const parentOf = (id: string) => (isTeamModuleId(id) ? TEAM_HOME : '/curriculum');
 
 function ModuleDetailInner({ id }: { id: string }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -115,6 +120,7 @@ function ModuleDetailInner({ id }: { id: string }) {
               setTestMode(true);
             }}
             nextModuleId={nextModuleOf(module.id)?.id}
+            backTo={parentOf(module.id)}
             onClose={() => {
               setTestMode(false);
               setResult(null);
@@ -138,7 +144,7 @@ function ModuleDetailInner({ id }: { id: string }) {
         lessonSkill={lessonSkill}
         moduleSkill={moduleSkill}
         completed={progress.completedLessons}
-        onBack={() => goBack('/curriculum')}
+        onBack={() => goBack(parentOf(module.id))}
         onTest={() => setTestMode(true)}
         onPractice={() => setPractice(true)}
       />
@@ -147,8 +153,8 @@ function ModuleDetailInner({ id }: { id: string }) {
 
   return (
     <div className="px-4 pb-4 pt-5">
-      <button onClick={() => goBack('/curriculum')} className="-my-2 mb-1 flex items-center gap-1 py-2 text-sm font-semibold text-muted">
-        <ChevronLeft size={18} /> {t('nav.curriculum')}
+      <button onClick={() => goBack(parentOf(module.id))} className="-my-2 mb-1 flex items-center gap-1 py-2 text-sm font-semibold text-muted">
+        <ChevronLeft size={18} /> {isTeamModuleId(module.id) ? 'Eder Team' : t('nav.curriculum')}
       </button>
       <SceneSlot module={module} />
 
@@ -246,6 +252,7 @@ function QuizResult({
   onRetry,
   onClose,
   nextModuleId,
+  backTo,
 }: {
   score: number;
   passed: boolean;
@@ -253,6 +260,7 @@ function QuizResult({
   onRetry: () => void;
   onClose: () => void;
   nextModuleId?: string;
+  backTo: string;
 }) {
   const { t, lang } = useT();
   return (
@@ -279,7 +287,7 @@ function QuizResult({
           </Link>
         )}
         {passed && !nextModuleId && (
-          <Link to="/curriculum" className="btn-primary btn-md w-full">{t('mod.backCurr')}</Link>
+          <Link to={backTo} className="btn-primary btn-md w-full">{t(backTo === TEAM_HOME ? 'lesson.continue' : 'mod.backCurr')}</Link>
         )}
         <Button full variant={passed ? 'secondary' : 'primary'} onClick={onRetry}>
           <RotateCcw size={18} /> {t('quiz.retry')}
@@ -327,7 +335,7 @@ function CamModule({
   return (
     <div className="space-y-4 px-4 pb-8 pt-4 lg:mx-auto lg:max-w-2xl">
       <button type="button" onClick={onBack} className="-my-2 flex items-center gap-1 py-2 text-[15px] font-semibold text-muted">
-        <ChevronLeft size={20} aria-hidden /> {t('nav.curriculum')}
+        <ChevronLeft size={20} aria-hidden /> {isTeamModuleId(module.id) ? 'Eder Team' : t('nav.curriculum')}
       </button>
       <SceneSlot module={module} />
 

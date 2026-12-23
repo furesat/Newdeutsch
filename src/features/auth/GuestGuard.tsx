@@ -5,12 +5,14 @@ import { Lock } from 'lucide-react';
 import { Button, Card } from '@/components/ui/primitives';
 import { leaveGuest, useAuth } from '@/lib/auth';
 import { GUEST_LESSON_COUNT, guestCanOpen } from '@/lib/guestAccess';
+import { teamGuestCanOpen, useTeamAccess } from '@/lib/teamAccess';
 import { useT } from '@/i18n';
 
 export function GuestGuard({ children }: { children: ReactNode }) {
   const { status } = useAuth();
   const { pathname, search } = useLocation();
-  if (status !== 'guest' || guestCanOpen(pathname, search)) return <>{children}</>;
+  const team = useTeamAccess();
+  if (status !== 'guest' || guestCanOpen(pathname, search) || (team && teamGuestCanOpen(pathname))) return <>{children}</>;
   return <GuestLocked />;
 }
 
