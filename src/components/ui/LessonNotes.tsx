@@ -65,7 +65,7 @@ export function LessonNotes({ lessonId }: { lessonId: string }) {
             className="input resize-none text-sm leading-relaxed"
             aria-label={tt('notes.aria')}
           />
-          <p className="mt-1 text-right text-[11px] text-muted">Otomatik kaydedilir</p>
+          <p className="mt-1 text-right text-[11px] text-muted">{tt('notes.auto')}</p>
         </div>
       </div>
     </div>

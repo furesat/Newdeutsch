@@ -34,6 +34,14 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 
 ## Content
 
+**No typing** (owner's decision, 2026-12-23: open answers are too hard for beginners). Every question in the staff lessons and tests is tapped:
+- Reading: three choices. Right answer in the lesson (`reading.qa`), two wrong ones in `choices.ts` (`READING_WRONG`).
+- Gap (`k: 'fill'`): three choices (`FILL_WRONG`). Find the mistake: tap the word, then choose the fix (`SPOT_WRONG`).
+- `say` and `dict`: tap the words into order; `dict` (and `say` in the German-in-German version) is heard first. Very short sentences get extra words (`EXTRA_WORDS`). Other correct orders: `orders.ts`.
+- Speaking without a microphone: order the words instead of typing. The free "your own answer" part is off (`repeatOnly`).
+- New lessons need their entries in `choices.ts`; `team.test.tsx` fails otherwise. The general A1–B1 courses are unchanged.
+
+
 - `src/content/team/{region,departments,team}.ts`, one authoring format → all languages (`build.ts`). Every sentence is `[Deutsch, Türkçe, English, Español?]`.
 - `basics.ts` = `m00`, four lessons from zero (sounds, numbers and time, introducing yourself, articles and word order), Spanish inline and written for Spanish speakers.
 - `es.ts` = Spanish for m01–m12, keyed by the German sentence or, for explanations, by the English text. Changing a text changes its key: the test reports it.

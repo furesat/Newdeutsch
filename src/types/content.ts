@@ -90,7 +90,8 @@ export interface ReadingBlock {
   title?: string;
   textDe: string;
   textTr?: string;
-  questions: { q: string; a: string }[];
+  /** wrong: verilirse soru çoktan seçmelidir (a = doğru şık); yoksa öğrenci cevabını yazar. */
+  questions: { q: string; a: string; wrong?: readonly string[] }[];
 }
 
 export interface CultureNote {
@@ -116,6 +117,8 @@ export interface SpeakingBlock {
   type: 'speaking';
   prompt: string; // TR yönerge
   modelPhrases: string[]; // örnek DE cümleler
+  /** true: yalnız tekrar; "kendi cevabın" bölümü çıkmaz (yeni başlayanlar). */
+  repeatOnly?: boolean;
 }
 
 // ── Exercise engine ───────────────────────────────────────────────────
@@ -170,6 +173,9 @@ export interface WordOrder {
   answer: string;
   /** Aynı kelimelerle kurulan, yine doğru olan başka dizilimler. */
   alts?: string[];
+  /** Cümleye girmeyen fazladan kelimeler. */
+  extra?: readonly string[];
+  audioText?: string; // verilirse önce dinlenir, sonra dizilir
 }
 export interface DialogueComplete {
   kind: 'dialogue-complete';
@@ -200,6 +206,8 @@ export interface SpotError {
   wrongIndex: number;
   /** Doğru kelime (noktalama olmadan). */
   fix: string;
+  /** Verilirse düzeltme yazılmaz, fix ile bu yanlış şıklar arasından seçilir. */
+  wrong?: readonly string[];
   alts?: string[];
   explanation?: string;
 }
@@ -219,6 +227,8 @@ export interface SpeakItem {
   tr: string;
   /** true: önce yalnız Türkçe görünür, cümle hafızadan söylenir (sonra açılır). */
   fromMemory?: boolean;
+  /** true: mikrofon yoksa cümle yazılmaz, kelimeleri dizilir. */
+  tiles?: boolean;
 }
 
 export interface ExerciseBlock {

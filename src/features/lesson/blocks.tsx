@@ -468,7 +468,7 @@ export function SpeakingBlockView({ block, speakKey }: { block: SpeakingBlock; s
             {tt('blk.noMic')}
           </p>
         )}
-        {speakKey && <SpeakOwn speakKey={speakKey} prompt={block.prompt} />}
+        {speakKey && !block.repeatOnly && <SpeakOwn speakKey={speakKey} prompt={block.prompt} />}
       </Card>
     </section>
   );

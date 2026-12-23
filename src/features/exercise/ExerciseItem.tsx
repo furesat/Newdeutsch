@@ -5,7 +5,7 @@ import { getLang, translate, type MessageKey } from '@/i18n';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 import { motion } from 'framer-motion';
 import { Check, X, Volume2, Lightbulb, Turtle } from 'lucide-react';
-import type { Exercise, DialogueComplete, SortItems, SpeakItem, SpotError } from '@/types/content';
+import type { Exercise, DialogueComplete, SortItems, SpeakItem, SpotError, WordOrder } from '@/types/content';
 import { PronunciationFeedback, PronunciationMicButton, usePronunciationPractice } from '@/components/ui/PronunciationPractice';
 import { isBlankLine } from '@/types/content';
 import { checkAnswer, sameSentence } from '@/lib/answer';
@@ -370,7 +370,7 @@ function TextInputItem({
           />
           {hint && <HintToggle hint={hint} />}
           {submitted && tr && (
-            <p className="text-sm text-muted">Anlamı: {tr}</p>
+            <p className="text-sm text-muted">{tt('ex.meaning', { t: tr })}</p>
           )}
         </div>
       )}
@@ -465,7 +465,7 @@ function MatchItem({ item, onDone }: { item: Extract<Exercise, { kind: 'match' }
 
 // ── Word order ────────────────────────────────────────────────────────
 function OrderItem({ item, onDone }: { item: Extract<Exercise, { kind: 'order' }>; onDone: ItemProps['onDone'] }) {
-  const pool = useMemo(() => shuffle(item.words.map((w, i) => ({ w, i }))), [item]);
+  const pool = useMemo(() => shuffle([...item.words, ...(item.extra ?? [])].map((w, i) => ({ w, i }))), [item]);
   const [chosen, setChosen] = useState<{ w: string; i: number }[]>([]);
   const remaining = pool.filter((p) => !chosen.some((c) => c.i === p.i));
 
@@ -478,7 +478,8 @@ function OrderItem({ item, onDone }: { item: Extract<Exercise, { kind: 'order' }
       {(submitted) => (
         <div className="space-y-3">
           {item.promptMd && <MarkdownLite text={item.promptMd} className="text-sm font-medium" />}
-          <div className="flex min-h-[52px] flex-wrap gap-2 rounded-xl border border-dashed border-border bg-surface-2 p-2">
+          {item.audioText && <AudioPrompt text={item.audioText} />}
+          <div className="flex min-h-[62px] flex-wrap gap-2 rounded-xl border border-dashed border-border bg-surface-2 p-2">
             {chosen.length === 0 && <span className="self-center px-2 text-sm text-muted">{tt('ex.orderHint')}</span>}
             {chosen.map((c, idx) => (
               <button
@@ -486,7 +487,7 @@ function OrderItem({ item, onDone }: { item: Extract<Exercise, { kind: 'order' }
                 type="button"
                 disabled={submitted}
                 onClick={() => setChosen((cs) => cs.filter((_, j) => j !== idx))}
-                className="rounded-lg border border-primary/40 bg-primary-soft px-3 py-1.5 text-sm font-medium"
+                className="min-h-[44px] rounded-lg border border-primary/40 bg-primary-soft px-3.5 text-base font-medium"
               >
                 {c.w}
               </button>
@@ -497,9 +498,9 @@ function OrderItem({ item, onDone }: { item: Extract<Exercise, { kind: 'order' }
               <button
                 key={p.i}
                 type="button"
-                disabled={submitted}
+                disabled={submitted || chosen.length === item.words.length}
                 onClick={() => setChosen((cs) => [...cs, p])}
-                className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium hover:bg-surface-2"
+                className="min-h-[44px] rounded-lg border border-border bg-surface px-3.5 text-base font-medium hover:bg-surface-2 disabled:opacity-50"
               >
                 {p.w}
               </button>
@@ -516,6 +517,7 @@ function SpotItem({ item, onDone }: { item: SpotError; onDone: ItemProps['onDone
   const tokens = useMemo(() => spotTokens(item.sentence), [item]);
   const [picked, setPicked] = useState<number | null>(null);
   const [fix, setFix] = useState('');
+  const options = useMemo(() => item.wrong && shuffle([item.fix, ...item.wrong]), [item]);
   const inputId = useId();
   return (
     <Shell
@@ -528,7 +530,7 @@ function SpotItem({ item, onDone }: { item: SpotError; onDone: ItemProps['onDone
         <div className="space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('ex.spotTitle')}</p>
           {item.promptMd && <MarkdownLite text={item.promptMd} className="text-sm font-medium" />}
-          <p className="text-xs text-muted">{tt('ex.spotHint')}</p>
+          <p className="text-xs text-muted">{tt(options ? 'ex.spotPick' : 'ex.spotHint')}</p>
           <div lang="de" className="flex flex-wrap gap-1.5 rounded-xl bg-surface-2 p-3">
             {tokens.map((t, i) => {
               const isPicked = picked === i;
@@ -542,7 +544,7 @@ function SpotItem({ item, onDone }: { item: SpotError; onDone: ItemProps['onDone
                   aria-pressed={isPicked}
                   onClick={() => {
                     setPicked(i);
-                    setFix(t.word);
+                    if (!options) setFix(t.word);
                   }}
                   className={cn(
                     'rounded-lg border px-2.5 py-1.5 text-base font-medium transition-colors',
@@ -565,7 +567,19 @@ function SpotItem({ item, onDone }: { item: SpotError; onDone: ItemProps['onDone
               );
             })}
           </div>
-          {picked !== null && (
+          {picked !== null && options && (
+            <div role="group" aria-labelledby={inputId} className="space-y-1.5">
+              <p id={inputId} className="text-xs font-semibold text-muted">{tt('ex.spotFix')}</p>
+              <div className="flex flex-wrap gap-2">
+                {options.map((o) => (
+                  <button key={o} type="button" lang="de" disabled={submitted} aria-pressed={fix === o} onClick={() => setFix(o)} className={cn('min-h-[44px] rounded-lg border px-4 text-base font-medium', fix === o ? 'border-primary bg-primary-soft' : 'border-border bg-surface hover:bg-surface-2')}>
+                    {o}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {picked !== null && !options && (
             <div className="space-y-1">
               <label htmlFor={inputId} className="text-xs font-semibold text-muted">
                 {tt('ex.spotFix')}
@@ -691,6 +705,11 @@ export const SPEAK_PASS = 60;
 function SpeakItemView({ item, onDone }: { item: SpeakItem; onDone: ItemProps['onDone'] }) {
   const pron = usePronunciationPractice(item.text);
   const [typed, setTyped] = useState(false);
+  const sentence = useMemo<WordOrder>(
+    () => ({ kind: 'order', promptMd: item.tr ? `"${item.tr}"` : undefined, words: item.text.split(' '), answer: item.text, audioText: item.fromMemory ? undefined : item.text }),
+    [item],
+  );
+  if ((!pron.supported || typed) && item.tiles) return <OrderItem item={sentence} onDone={onDone} />;
   if (!pron.supported || typed) {
     // Mikrofon/konuşma tanıma yoksa: aynı cümleyi yazarak üret (nesnel kontrol).
     return (
@@ -734,7 +753,7 @@ function SpeakItemView({ item, onDone }: { item: SpeakItem; onDone: ItemProps['o
         </Button>
       ) : (
         <button type="button" onClick={() => setTyped(true)} className="w-full text-center text-sm font-medium text-muted underline">
-          {tt('ex.speakTypeInstead')}
+          {tt(item.tiles ? 'ex.speakTilesInstead' : 'ex.speakTypeInstead')}
         </button>
       )}
     </div>

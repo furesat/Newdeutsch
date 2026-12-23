@@ -73,7 +73,7 @@ export const m05: TeamModule = {
         { k: 'order', s: ['Könntet ihr bitte hier unterschreiben?', 'Burayı imzalar mısınız?', 'Could you please sign here?'] },
         { k: 'mcb', q: ['Dinle: Misafir ne soruyor?', 'Listen: what is the guest asking?'], audio: 'Können wir mit Karte bezahlen?', o: [['kartla ödeme', 'paying by card'], ['oda kartı', 'the key card'], ['harita', 'a map']] },
         { k: 'tf', text: 'Familie Huber reist am Sonntag ab.', s: 'Familie Huber kommt am Sonntag an.', a: false },
-        { k: 'say', alts: ['Das ist eure Zimmerkarte.'], s: ['Hier ist eure Zimmerkarte.', 'İşte oda kartınız.', 'Here is your key card.'] },
+        { k: 'say', s: ['Hier ist eure Zimmerkarte.', 'İşte oda kartınız.', 'Here is your key card.'] },
       ],
       spot: [['Kann ich euch noch hilfe?', 4, 'helfen', ['Sonda mastar: helfen.', 'Infinitive at the end: helfen.']]],
       speak: [
@@ -144,9 +144,9 @@ export const m05: TeamModule = {
         { k: 'order', s: ['Ich rufe den Techniker an.', 'Teknisyeni arıyorum.', 'I am calling the technician.'] },
         { k: 'mcb', q: ['Dinle: Sorun ne?', 'Listen: what is the problem?'], audio: 'Der Föhn in unserem Zimmer ist kaputt.', o: [['saç kurutma makinesi bozuk', 'the hairdryer is broken'], ['televizyon bozuk', 'the TV is broken'], ['oda soğuk', 'the room is cold']] },
         { k: 'tf', text: 'Die Rezeption im Eder ist von 8 bis 22 Uhr geöffnet.', s: 'Um 23 Uhr ist die Rezeption im Eder besetzt.', a: false },
-        { k: 'say', s: ['Kannst du das bitte buchstabieren?', 'Bunu heceler misin?', 'Can you spell that, please?'], alts: ['Kannst du das buchstabieren?', 'Kannst du es bitte buchstabieren?'] },
+        { k: 'say', s: ['Kannst du das bitte buchstabieren?', 'Bunu heceler misin?', 'Can you spell that, please?'] },
       ],
-      spot: [['Ich anrufe euch später.', 1, 'rufe', ['Ön ek sona gider: Ich rufe euch später an.', 'The prefix goes to the end: Ich rufe euch später an.']]],
+      spot: [['Ich anrufe euch später an.', 1, 'rufe', ['Ön ek sona gider: Ich rufe euch später an.', 'The prefix goes to the end: Ich rufe euch später an.']]],
       speak: [
         ['Ich kümmere mich sofort darum.', 'Hemen ilgileniyorum.', 'I will take care of it right away.'],
         ['Welche Zimmernummer habt ihr?', 'Oda numaranız kaç?', 'What is your room number?'],
@@ -226,7 +226,7 @@ export const m06: TeamModule = {
         { k: 'order', s: ['Ich habe die Betten schon gemacht.', 'Yatakları yaptım bile.', 'I have already made the beds.'] },
         { k: 'mcb', q: ['Dinle: Ne eksik?', 'Listen: what is missing?'], audio: 'In Zimmer 214 fehlen zwei Handtücher.', o: [['iki havlu', 'two towels'], ['iki yastık', 'two pillows'], ['iki bornoz', 'two bathrobes']] },
         { k: 'tf', text: 'Das Zimmer Nature im Frida hat ein Baumhaus als Kinderbett.', s: 'Im Zimmer Nature schlafen Kinder in einem Baumhaus.', a: true },
-        { k: 'say', s: ['Das Zimmer ist fertig.', 'Oda hazır.', 'The room is ready.'], alts: ['Das Zimmer ist jetzt fertig.'] },
+        { k: 'say', s: ['Das Zimmer ist fertig.', 'Oda hazır.', 'The room is ready.'] },
       ],
       spot: [['Ich habe das Bett gemachen.', 4, 'gemacht', ['machen → gemacht.', 'machen → gemacht.']]],
       speak: [
@@ -298,7 +298,7 @@ export const m06: TeamModule = {
         { k: 'order', s: ['Ich komme später wieder.', 'Daha sonra tekrar gelirim.', 'I will come back later.'] },
         { k: 'mcb', q: ['Dinle: Ne sorunu var?', 'Listen: what is the problem?'], audio: 'Das Waschbecken im Bad ist verstopft.', o: [['lavabo tıkalı', 'the sink is blocked'], ['lamba bozuk', 'the lamp is broken'], ['su soğuk', 'the water is cold']] },
         { k: 'tf', text: 'Fundsachen kommen immer zur Rezeption.', s: 'Einen gefundenen Ring darf ich behalten.', a: false },
-        { k: 'say', s: ['Die Lampe geht nicht.', 'Lamba çalışmıyor.', 'The lamp does not work.'], alts: ['Die Lampe funktioniert nicht.', 'Die Lampe ist kaputt.'] },
+        { k: 'say', s: ['Die Lampe geht nicht.', 'Lamba çalışmıyor.', 'The lamp does not work.'] },
       ],
       spot: [['Es fehlt drei Bademäntel.', 1, 'fehlen', ['Üç bornoz çoğul → fehlen.', 'Three bathrobes = plural → fehlen.']]],
       speak: [
@@ -380,7 +380,7 @@ export const m07: TeamModule = {
         { k: 'order', s: ['Der Tisch beim Fenster ist für euch.', 'Pencere kenarındaki masa sizin.', 'The table by the window is for you.'] },
         { k: 'mc', q: ['Sepp’te 12.30’da misafir geldi. Ne dersin?', 'A guest comes at 12:30 at the Sepp. What do you say?'], o: ['Brunch gibt es noch bis 13 Uhr.', 'Es gibt leider nichts mehr.', 'Frühstück ist um 7 Uhr.'] },
         { k: 'tf', text: 'Im Frida gibt es am Nachmittag eine süße Jause.', s: 'Die Jause gibt es am Abend.', a: false },
-        { k: 'say', s: ['Darf ich schon abräumen?', 'Toplayabilir miyim?', 'May I clear the table?'], alts: ['Darf ich abräumen?', 'Kann ich schon abräumen?'] },
+        { k: 'say', s: ['Darf ich schon abräumen?', 'Toplayabilir miyim?', 'May I clear the table?'] },
       ],
       spot: [['Ich hätte gern ein Kaffee.', 3, 'einen', ['der Kaffee → einen Kaffee.', 'der Kaffee → einen Kaffee.']]],
       speak: [
@@ -451,7 +451,7 @@ export const m07: TeamModule = {
         { k: 'order', s: ['Hat jemand am Tisch eine Allergie?', 'Masada alerjisi olan var mı?', 'Does anyone at the table have an allergy?'] },
         { k: 'mcb', q: ['Menüde G harfi:', 'The letter G on the menu:'], o: [['süt', 'milk'], ['gluten', 'gluten'], ['balık', 'fish']] },
         { k: 'tf', text: 'Speckknödel sind mit Speck. Speck ist Schweinefleisch.', s: 'Speckknödel sind vegetarisch.', a: false },
-        { k: 'say', s: ['Hat es euch geschmeckt?', 'Beğendiniz mi?', 'Did you enjoy it?'], alts: ['Hat es geschmeckt?'] },
+        { k: 'say', s: ['Hat es euch geschmeckt?', 'Beğendiniz mi?', 'Did you enjoy it?'] },
       ],
       spot: [['Einmal die Kasnocken mit Zwiebeln, sie mag keine Zwiebeln.', 3, 'ohne', ['Soğan sevmiyorsa: ohne.', 'She does not like onions: ohne.']]],
       speak: [
@@ -533,7 +533,7 @@ export const m08: TeamModule = {
         { k: 'order', s: ['Schneid bitte die Zwiebeln ganz klein.', 'Soğanları çok küçük doğra lütfen.', 'Please cut the onions very small.'] },
         { k: 'mcb', q: ['Dinle: Ne yapmalısın?', 'Listen: what should you do?'], audio: 'Schälst du bitte die Erdäpfel?', o: [['patates soymak', 'peel potatoes'], ['soğan doğramak', 'cut onions'], ['bulaşık yıkamak', 'wash up']] },
         { k: 'tf', text: 'Das Abendessen im Frida beginnt um 17:30 Uhr.', s: 'Um 17 Uhr muss in der Küche im Frida schon viel fertig sein.', a: true },
-        { k: 'say', s: ['Achtung, heiß!', 'Dikkat, sıcak!', 'Careful, hot!'], alts: ['Vorsicht, heiß!'] },
+        { k: 'say', s: ['Achtung, heiß!', 'Dikkat, sıcak!', 'Careful, hot!'] },
       ],
       spot: [['Geb mir bitte den Topf.', 0, 'Gib', ['geben → Gib!', 'geben → Gib!']]],
       speak: [
@@ -604,7 +604,7 @@ export const m08: TeamModule = {
         { k: 'order', s: ['Schreib bitte das Datum auf die Dose.', 'Kutunun üstüne tarihi yaz lütfen.', 'Please write the date on the container.'] },
         { k: 'mcb', q: ['Dinle: Ne bitti?', 'Listen: what is out of stock?'], audio: 'Wir brauchen neue Butter. Die Butter ist aus.', o: [['tereyağı', 'butter'], ['süt', 'milk'], ['yumurta', 'eggs']] },
         { k: 'tf', text: 'Die Milch ist seit gestern abgelaufen.', s: 'Die Milch ist noch gut.', a: false },
-        { k: 'say', s: ['Das müssen wir wegwerfen.', 'Bunu atmamız lazım.', 'We have to throw this away.'], alts: ['Wir müssen das wegwerfen.'] },
+        { k: 'say', s: ['Das müssen wir wegwerfen.', 'Bunu atmamız lazım.', 'We have to throw this away.'] },
       ],
       spot: [['Hier darfst wir nicht rauchen.', 1, 'dürfen', ['wir → dürfen.', 'wir → dürfen.']]],
       speak: [

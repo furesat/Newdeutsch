@@ -1,8 +1,9 @@
 // Okuma soruları (audit P0-05): cevap önce öğrenciden gelir, model cevap sonra görünür.
-// richtig/falsch → nesnel; açık soru → kendi cevabı + model karşılaştırma → öz değerlendirme.
+// Yanlış şıkları olan soru (personel dersleri) → çoktan seçmeli; richtig/falsch → nesnel; açık soru → kendi cevabı + model karşılaştırma → öz değerlendirme.
 import { useId, useState } from 'react';
 import { Check, X } from 'lucide-react';
-import { mcSeed } from '@/lib/mcShuffle';
+import { mcSeed, randomSeed, shuffleMc } from '@/lib/mcShuffle';
+import type { ReadingBlock } from '@/types/content';
 import { recordObjective, recordSelfReport, useEvidenceSource } from '@/features/exercise/evidenceSource';
 import { useT } from '@/i18n';
 import { cn } from '@/lib/utils';
@@ -16,12 +17,67 @@ export function trueFalseOf(q: { q: string; a: string }): boolean | null {
   return null;
 }
 
-export function ReadingQuestions({ textDe, questions, translationSeen }: { textDe: string; questions: { q: string; a: string }[]; translationSeen: boolean }) {
+export function ReadingQuestions({ textDe, questions, translationSeen }: { textDe: string; questions: ReadingBlock['questions']; translationSeen: boolean }) {
   return (
     <div className="space-y-2">
-      {questions.map((q, i) => (
-        <ReadingQuestion key={i} activityId={`read:${mcSeed(textDe, q.q).toString(36)}`} q={q} translationSeen={translationSeen} />
-      ))}
+      {questions.map((q, i) => {
+        const props = { activityId: `read:${mcSeed(textDe, q.q).toString(36)}`, translationSeen };
+        return q.wrong?.length ? <ChoiceQuestion key={i} q={q.q} right={q.a} wrong={q.wrong} {...props} /> : <ReadingQuestion key={i} q={q} {...props} />;
+      })}
+    </div>
+  );
+}
+
+/** Çoktan seçmeli okuma sorusu: dokununca doğru cevap görünür. */
+function ChoiceQuestion({ q, right, wrong, activityId, translationSeen }: { q: string; right: string; wrong: readonly string[]; activityId: string; translationSeen: boolean }) {
+  const { t } = useT();
+  const ctx = useEvidenceSource();
+  const [picked, setPicked] = useState<string | null>(null);
+  const [seed] = useState(randomSeed);
+  const options = [right, ...wrong];
+  const { order } = shuffleMc(options.length, 0, mcSeed(q, seed));
+  const id = useId();
+
+  function pick(o: string) {
+    if (picked !== null) return;
+    setPicked(o);
+    if (ctx) recordObjective(ctx, activityId, { skill: 'reading', strength: 'recognition' }, { correct: o === right, assistance: translationSeen ? ['model-shown'] : [] });
+  }
+
+  return (
+    <div className="space-y-2.5 rounded-xl border border-border bg-surface p-3">
+      <p id={id} className="font-medium" lang="de">{q}</p>
+      <div role="group" aria-labelledby={id} className="grid gap-2">
+        {order.map((i) => {
+          const o = options[i];
+          const ok = picked !== null && o === right;
+          const bad = picked === o && o !== right;
+          return (
+            <button
+              key={o}
+              type="button"
+              lang="de"
+              disabled={picked !== null}
+              aria-pressed={picked === o}
+              onClick={() => pick(o)}
+              className={cn(
+                'flex min-h-[48px] items-center justify-between gap-2 rounded-xl border px-4 py-2 text-left font-medium',
+                picked === null && 'border-border bg-surface-2 hover:bg-surface',
+                ok && 'border-teal bg-teal/15 text-teal',
+                bad && 'border-danger bg-danger/15 text-danger',
+                picked !== null && !ok && !bad && 'border-border opacity-60',
+              )}
+            >
+              <span>{o}</span>
+              {ok && <Check size={18} className="shrink-0" aria-hidden />}
+              {bad && <X size={18} className="shrink-0" aria-hidden />}
+            </button>
+          );
+        })}
+      </div>
+      <p aria-live="polite" className={picked === null ? 'sr-only' : cn('text-sm font-semibold', picked === right ? 'text-teal' : 'text-danger')}>
+        {picked === null ? '' : picked === right ? t('ex.correct') : t('ex.wrong')}
+      </p>
     </div>
   );
 }

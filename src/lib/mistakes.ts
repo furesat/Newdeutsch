@@ -186,7 +186,7 @@ export function mistakeSummary(item: MistakeItem): { prompt: string; answer: str
     case 'translate':
       return { prompt: item.prompt, answer: item.answer };
     case 'order':
-      return { prompt: stripMd(item.promptMd ?? item.words.join(' / ')), answer: item.answer };
+      return { prompt: stripMd(item.promptMd || item.words.join(' / ')), answer: item.answer };
     case 'dialogue-complete': {
       const blanks = item.lines.filter((l): l is { blank: true; answer: string } => 'blank' in l);
       return { prompt: stripMd(item.promptMd ?? ''), answer: blanks.map((b) => b.answer).join(' · ') };
