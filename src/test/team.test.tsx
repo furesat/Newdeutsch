@@ -13,6 +13,8 @@ vi.mock('@/lib/db', async (orig) => ({
 import { COURSE_EDER, COURSE_EDER_DE, COURSE_EDER_EN, COURSE_EDER_ES, isTeamModuleId } from '@/content/team';
 import { ES } from '@/content/team/es';
 import { REPLIES } from '@/content/team/replies';
+import { ORDER_ALTS } from '@/content/team/orders';
+import { normalizeLoose } from '@/lib/answer';
 import { TIPS } from '@/content/team/tips';
 import { es } from '@/i18n/es';
 import { en } from '@/i18n/en';
@@ -122,6 +124,14 @@ describe('team content', () => {
   });
   it('order items can be solved from their words', () => {
     for (const { l } of lessons) for (const b of l.blocks) if (b.type === 'exercise') for (const it of b.items) if (it.kind === 'order') expect([...it.words].sort()).toEqual(it.answer.split(' ').sort());
+  });
+  it('other correct word orders use the same words and belong to an item', () => {
+    const bag = (s: string) => normalizeLoose(s).split(' ').sort();
+    const answers = lessons.flatMap(({ l }) => l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items.flatMap((it) => (it.kind === 'order' ? [it.answer] : [])) : [])));
+    for (const [a, alts] of Object.entries(ORDER_ALTS)) {
+      expect(answers).toContain(a);
+      for (const x of alts) expect(bag(x), x).toEqual(bag(a));
+    }
   });
   it('multiple choice options are distinct', () => {
     for (const { l } of lessons) for (const b of l.blocks) if (b.type === 'exercise') for (const it of b.items) if (it.kind === 'mc') expect(new Set(it.options).size, it.promptMd).toBe(it.options.length);

@@ -4,6 +4,7 @@
 import type { Article, Block, Exercise, Lesson, Module, SortItems, VocabItem } from '@/types/content';
 import { DE_STANDARD, DE_TEXT, DE_WORD } from './de';
 import { ES } from './es';
+import { ORDER_ALTS } from './orders';
 import { REPLIES, type Reply } from './replies';
 import { TIPS } from './tips';
 
@@ -92,7 +93,7 @@ function exercise(e: TeamExercise, lang: TeamLang): Exercise {
     case 'tf':
       return { kind: 'tf', textDe: e.text, statement: e.s, answer: e.a };
     case 'order':
-      return { kind: 'order', promptMd: lang === 'de' ? fixed('order', lang) : `"${m(e.s)}"`, words: scramble(e.s[0]), answer: e.s[0] };
+      return { kind: 'order', promptMd: lang === 'de' ? fixed('order', lang) : `"${m(e.s)}"`, words: scramble(e.s[0]), answer: e.s[0], ...(ORDER_ALTS[e.s[0]] && { alts: [...ORDER_ALTS[e.s[0]]] }) };
     case 'say':
       // Çeviri yoksa aynı cümle dinlenip yazılır.
       if (lang === 'de') return { kind: 'dictation', audioText: e.s[0], answer: e.s[0], tr: m(e.s) };

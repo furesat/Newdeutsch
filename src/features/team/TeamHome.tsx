@@ -222,7 +222,7 @@ function DeptPicker({ value, label, names, onPick }: { value: Department; label:
           type="button"
           aria-pressed={value === d}
           onClick={() => onPick(d)}
-          className={cn('min-h-[44px] rounded-full border px-4 text-sm font-semibold', value === d ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text')}
+          className={cn('min-h-[44px] rounded-full border px-4 text-sm font-semibold', value === d ? 'border-text bg-text text-bg' : 'border-border bg-surface text-text')}
         >
           {names[d]}
         </button>

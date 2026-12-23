@@ -240,7 +240,7 @@ export const m10: TeamModule = {
       min: 12,
       words: [
         { w: ['die Hilfe', 'yardım', 'help'], pl: 'die Hilfen', ex: ['Wir brauchen Hilfe!', 'Yardıma ihtiyacımız var!', 'We need help!'] },
-        { w: ['der Notruf', 'acil çağrı', 'emergency call'], pl: 'die Notrufe', ex: ['Ruf den Notruf 144!', 'Acil 144’ü ara!', 'Call the emergency number 144!'] },
+        { w: ['der Notruf', 'acil çağrı', 'emergency call'], pl: 'die Notrufe', ex: ['Wähl den Notruf 144!', 'Acil 144’ü ara!', 'Call the emergency number 144!'] },
         { w: ['die Rettung', 'ambulans', 'ambulance'], ex: ['Die Rettung kommt gleich.', 'Ambulans hemen geliyor.', 'The ambulance is on its way.'] },
         { w: ['die Feuerwehr', 'itfaiye', 'fire brigade'], pl: 'die Feuerwehren', ex: ['Die Feuerwehr hat die Nummer 122.', 'İtfaiyenin numarası 122.', 'The fire brigade’s number is 122.'] },
         { w: ['es brennt', 'yangın var', 'there is a fire'], ex: ['In der Küche brennt es!', 'Mutfakta yangın var!', 'There is a fire in the kitchen!'] },
@@ -253,13 +253,13 @@ export const m10: TeamModule = {
       dialogue: {
         at: ['144’ü aramak', 'Calling 144'],
         lines: [
-          ['Daniel', 'Notruf Rettung, wo genau ist der Notfallort?', 'Ambulans acil hattı, olay yeri tam nerede?', 'Ambulance emergency, where exactly is the emergency?'],
+          ['Paul', 'Notruf Rettung, wo genau ist der Notfallort?', 'Ambulans acil hattı, olay yeri tam nerede?', 'Ambulance emergency, where exactly is the emergency?'],
           ['Emma', 'Hotel Eder, Am Dorfplatz 5 in Maria Alm.', 'Eder Otel, Am Dorfplatz 5, Maria Alm.', 'Hotel Eder, Am Dorfplatz 5 in Maria Alm.'],
-          ['Daniel', 'Was ist passiert?', 'Ne oldu?', 'What has happened?'],
+          ['Paul', 'Was ist passiert?', 'Ne oldu?', 'What has happened?'],
           ['Emma', 'Ein Mann ist gestürzt. Er blutet am Kopf.', 'Bir adam düştü. Başı kanıyor.', 'A man has fallen. His head is bleeding.'],
-          ['Daniel', 'Ist er wach?', 'Bilinci açık mı?', 'Is he awake?'],
+          ['Paul', 'Ist er wach?', 'Bilinci açık mı?', 'Is he awake?'],
           ['Emma', 'Ja, er spricht mit uns.', 'Evet, bizimle konuşuyor.', 'Yes, he is talking to us.'],
-          ['Daniel', 'Gut. Bleib bei ihm. Die Rettung ist unterwegs.', 'İyi. Yanında kal. Ambulans yolda.', 'Good. Stay with him. The ambulance is on its way.'],
+          ['Paul', 'Gut. Bleiben Sie bei ihm. Die Rettung ist unterwegs.', 'İyi. Yanında kalın. Ambulans yolda.', 'Good. Stay with him. The ambulance is on its way.'],
         ],
       },
       grammar: {
@@ -432,9 +432,9 @@ export const m11: TeamModule = {
       reading: {
         title: ['Lehçeden Hochdeutsch’a', 'From dialect to standard German'],
         text: [
-          'Seppi sagt: "Kimmst heit a?" Emma versteht nur "heit". Sie fragt: "Auf Hochdeutsch, bitte!" Seppi lacht und sagt: "Kommst du heute auch?" Jetzt versteht Emma alles. Nach der Arbeit im Frida gehen sie zusammen zum Dorfplatz in Maria Alm. Dort sagt Seppi: "Gemma!" Und Emma antwortet: "Passt!"',
+          'Seppi sagt: "Kimmst heit a?" Emma versteht nur "heit". Sie sagt: "Auf Hochdeutsch, bitte!" Seppi lacht und sagt: "Kommst du heute auch?" Jetzt versteht Emma alles. Nach der Arbeit im Frida gehen sie zusammen zum Dorfplatz in Maria Alm. Dort sagt Seppi: "Gemma!" Und Emma antwortet: "Passt!"',
           'Seppi "Kimmst heit a?" diyor. Emma sadece "heit" kelimesini anlıyor. "Hochdeutsch lütfen!" diyor. Seppi gülüp "Kommst du heute auch?" diyor. Şimdi Emma her şeyi anlıyor. Frida’daki işten sonra birlikte Maria Alm köy meydanına gidiyorlar. Orada Seppi "Gemma!" diyor. Emma da "Passt!" diye cevap veriyor.',
-          'Seppi says: "Kimmst heit a?" Emma only understands "heit". She asks: "In standard German, please!" Seppi laughs and says: "Are you coming today too?" Now Emma understands everything. After work at the Frida they go to the village square in Maria Alm together. There Seppi says: "Gemma!" And Emma answers: "Passt!"',
+          'Seppi says: "Kimmst heit a?" Emma only understands "heit". She says: "In standard German, please!" Seppi laughs and says: "Are you coming today too?" Now Emma understands everything. After work at the Frida they go to the village square in Maria Alm together. There Seppi says: "Gemma!" And Emma answers: "Passt!"',
         ],
         qa: [['Was versteht Emma zuerst?', 'Nur "heit".'], ['Was bedeutet "Kimmst heit a?"', 'Kommst du heute auch?'], ['Wohin gehen sie nach der Arbeit?', 'Zum Dorfplatz.']],
       },
@@ -606,7 +606,7 @@ export const m12: TeamModule = {
         { k: 'mcb', q: ['Almabtrieb nedir?', 'What is the Almabtrieb?'], o: [['ineklerin yayladan vadiye inişi', 'the cows coming down from the alp'], ['kayak yarışı', 'a ski race'], ['köy pazarı', 'a village market']] },
         { k: 'order', s: ['Ich esse kein Schweinefleisch.', 'Domuz eti yemiyorum.', 'I don’t eat pork.'] },
         { k: 'tf', text: 'Perchten tragen große Masken aus Holz.', s: 'Perchten tragen Masken.', a: true },
-        { k: 'say', s: ['Das ist ein altes Fest.', 'Bu eski bir şenlik.', 'It is an old festival.'] },
+        { k: 'say', alts: ['Es ist ein altes Fest.'], s: ['Das ist ein altes Fest.', 'Bu eski bir şenlik.', 'It is an old festival.'] },
       ],
       spot: [['Das ist Nocken mit viel Käse.', 1, 'sind', ['Nocken çoğul → Das sind.', 'Nocken is plural → Das sind.']]],
       speak: [

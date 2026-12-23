@@ -472,7 +472,7 @@ function OrderItem({ item, onDone }: { item: Extract<Exercise, { kind: 'order' }
   return (
     <Shell
       canSubmit={chosen.length === item.words.length}
-      evaluate={() => ({ correct: sameSentence(chosen.map((c) => c.w).join(' '), item.answer), correctText: item.answer })}
+      evaluate={() => ({ correct: [item.answer, ...(item.alts ?? [])].some((a) => sameSentence(chosen.map((c) => c.w).join(' '), a)), correctText: item.answer })}
       onDone={onDone}
     >
       {(submitted) => (

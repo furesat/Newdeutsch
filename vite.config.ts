@@ -110,6 +110,10 @@ export default defineConfig({
           icons: ['lucide-react'],
           // Ayrı parça: ana dosya 2 MiB PWA önbellek sınırının altında kalsın (docs/EDER_TEAM.md).
           'team-content': [path.resolve(__dirname, 'src/content/team/index.ts')],
+          'course-a1': [path.resolve(__dirname, 'src/content/a1Depth.ts'), ...Array.from({ length: 14 }, (_, i) => path.resolve(__dirname, `src/content/modules/m${String(i + 1).padStart(2, '0')}.ts`))],
+          'course-a2': [path.resolve(__dirname, 'src/content/a2/index.ts')],
+          'course-b1': [path.resolve(__dirname, 'src/content/b1/index.ts')],
+          'course-en': [path.resolve(__dirname, 'src/content/en/index.ts')],
           db: ['dexie', 'dexie-react-hooks'],
         },
       },

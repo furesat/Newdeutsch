@@ -105,11 +105,11 @@ export const m00: TeamModule = {
       dialogue: {
         at: ['Telsizde: Hangi oda?', 'On the radio: which room?', 'Por radio: ¿qué habitación?'],
         lines: [
-          ['Murat', 'Hallo Carmen! Zimmer vierundzwanzig braucht Handtücher.', 'Merhaba Carmen! Yirmi dört numaralı odaya havlu lazım.', 'Hello Carmen! Room twenty-four needs towels.', '¡Hola, Carmen! La habitación veinticuatro necesita toallas.'],
+          ['Mert', 'Hallo Carmen! Zimmer vierundzwanzig braucht Handtücher.', 'Merhaba Carmen! Yirmi dört numaralı odaya havlu lazım.', 'Hello Carmen! Room twenty-four needs towels.', '¡Hola, Carmen! La habitación veinticuatro necesita toallas.'],
           ['Carmen', 'Wie bitte? Zweiundvierzig?', 'Efendim? Kırk iki mi?', 'Pardon? Forty-two?', '¿Cómo? ¿Cuarenta y dos?'],
-          ['Murat', 'Nein: zwei, vier. Vierundzwanzig.', 'Hayır: iki, dört. Yirmi dört.', 'No: two, four. Twenty-four.', 'No: dos, cuatro. Veinticuatro.'],
+          ['Mert', 'Nein: zwei, vier. Vierundzwanzig.', 'Hayır: iki, dört. Yirmi dört.', 'No: two, four. Twenty-four.', 'No: dos, cuatro. Veinticuatro.'],
           ['Carmen', 'Ah, zwei, vier! Wie viele Handtücher?', 'Ha, iki, dört! Kaç havlu?', 'Ah, two, four! How many towels?', '¡Ah, dos, cuatro! ¿Cuántas toallas?'],
-          ['Murat', 'Drei, bitte.', 'Üç tane lütfen.', 'Three, please.', 'Tres, por favor.'],
+          ['Mert', 'Drei, bitte.', 'Üç tane lütfen.', 'Three, please.', 'Tres, por favor.'],
           ['Carmen', 'Alles klar. Ich komme in fünf Minuten.', 'Tamam. Beş dakikaya geliyorum.', 'All right. I will be there in five minutes.', 'Entendido. Llego en cinco minutos.'],
         ],
       },
@@ -143,13 +143,13 @@ export const m00: TeamModule = {
       note: {
         title: ['24 saat ve fiyatlar', '24-hour clock and prices', 'Reloj de 24 horas y precios'],
         md: [
-          'Vardiya planında saatler 24 saatlik yazılır: *15 Uhr* = öğleden sonra 3. Konuşurken "drei Uhr" da denir. Ondalık virgülle yazılır: 4,50 € = *vier Euro fünfzig*.',
+          'Vardiya planında saatler 24 saatlik yazılır: *15 Uhr* = öğleden sonra 3. Konuşurken "drei Uhr" da denir. Fiyatlar virgülle yazılır: 4,50 € = *vier Euro fünfzig*.',
           'Shift plans use the 24-hour clock: *15 Uhr* = 3 pm. In conversation people also say "drei Uhr". Prices are written with a comma: 4,50 € = *vier Euro fünfzig*.',
           'En el plan de turnos se usa el reloj de 24 horas: *15 Uhr* = las 3 de la tarde. Hablando también se dice "drei Uhr". Los precios llevan coma: 4,50 € = *vier Euro fünfzig*.',
         ],
       },
       ex: [
-        { k: 'mc', q: ['Dinlemeden: "vierunddreißig" kaç?', 'Which number is "vierunddreißig"?', '¿Qué número es "vierunddreißig"?'], o: ['34', '43', '304'] },
+        { k: 'mc', q: ['"vierunddreißig" hangi sayı?', 'Which number is "vierunddreißig"?', '¿Qué número es "vierunddreißig"?'], o: ['34', '43', '304'] },
         { k: 'mc', q: ['8.30 nasıl söylenir?', 'How do you say 8:30?', '¿Cómo se dice 8:30?'], o: ['halb neun', 'halb acht', 'acht halb'] },
         { k: 'mcb', q: ['Dinle: Hangi oda?', 'Listen: which room?', 'Escucha: ¿qué habitación?'], audio: 'Zimmer zweihundertfünfzehn, bitte.', o: [['215', '215', '215'], ['251', '251', '251'], ['205', '205', '205']] },
         { k: 'fill', q: 'Das Frida hat dreiund___ Zimmer. (93)', a: 'neunzig' },
@@ -203,7 +203,7 @@ export const m00: TeamModule = {
           ['Wir arbeiten in Maria Alm.', 'Maria Alm’de çalışıyoruz.', 'We work in Maria Alm.', 'Trabajamos en Maria Alm.'],
         ],
         pit: [
-          ['Özneyi atma: "Komme aus Spanien" eksik, "Ich komme aus Spanien" doğru.', 'Not "I am from" word for word: say "Ich komme aus …".', 'En español dices "Trabajo en el Frida". En alemán el sujeto es obligatorio: **Ich** arbeite im Frida.'],
+          ['Özneyi atma: "Komme aus Spanien" eksik, "Ich komme aus Spanien" doğru.', 'For your country say "Ich komme aus …": "from" is aus here, not von.', 'En español dices "Trabajo en el Frida". En alemán el sujeto es obligatorio: **Ich** arbeite im Frida.'],
           ['Yaş söylerken sein: Ich bin 30 Jahre alt.', 'Age: Ich bin 30 Jahre alt.', 'La edad va con sein, no con haben: Ich **bin** 30 Jahre alt.'],
         ],
       },
@@ -270,9 +270,9 @@ export const m00: TeamModule = {
       grammar: {
         title: ['Artikel ve cümle sırası', 'Articles and word order', 'Artículos y orden de la frase'],
         md: [
-          'Her ismin artikeli var: **der** (eril), **die** (dişil), **das** (nötr); çoğul hep **die**. "Bir": **ein** (der/das), **eine** (die). Olumsuz: isimle **kein/keine**, diğerleriyle **nicht**. Fiil düz cümlede **2. sırada**: *Heute **arbeite** ich im Eder.* Evet/hayır sorusunda **başta**: **Hast** du Zeit?',
-          'Every noun has an article: **der** (masculine), **die** (feminine), **das** (neuter); the plural is always **die**. "a": **ein** (der/das), **eine** (die). Negation: **kein/keine** with nouns, **nicht** with the rest. The verb is always in **second position**: *Heute **arbeite** ich im Eder.* In yes/no questions it comes **first**, without "do": *Hast du Zeit?*',
-          'Hay tres géneros: **der** (masculino), **die** (femenino), **das** (neutro); en plural siempre **die**. "Un / una": **ein** (der/das), **eine** (die). Para negar: **kein/keine** con sustantivos, **nicht** con lo demás, y va **después** del verbo. El verbo va siempre en **segundo lugar**: *Heute **arbeite** ich im Eder.* En preguntas de sí o no va **primero**: *Hast du Zeit?*',
+          'Her ismin artikeli var: **der** (eril), **die** (dişil), **das** (nötr); çoğul hep **die**. "Bir": **ein** (der/das), **eine** (die). Olumsuz: artikelsiz ya da ein ile gelen isimde **kein/keine** (keine Zeit), mein/der ile ve diğerlerinde **nicht** (nicht mein Schlüssel). Fiil düz cümlede **2. sırada**: *Heute **arbeite** ich im Eder.* Evet/hayır sorusunda **başta**: **Hast** du Zeit?',
+          'Every noun has an article: **der** (masculine), **die** (feminine), **das** (neuter); the plural is always **die**. "a": **ein** (der/das), **eine** (die). Negation: **kein/keine** for nouns with ein or without an article (keine Zeit), **nicht** with mein/der and everything else (nicht mein Schlüssel). The verb is always in **second position**: *Heute **arbeite** ich im Eder.* In yes/no questions it comes **first**, without "do": *Hast du Zeit?*',
+          'Hay tres géneros: **der** (masculino), **die** (femenino), **das** (neutro); en plural siempre **die**. "Un / una": **ein** (der/das), **eine** (die). Para negar: **kein/keine** con sustantivos con ein o sin artículo (keine Zeit); **nicht** con mein/der y con lo demás (nicht mein Schlüssel), **después** del verbo. El verbo va siempre en **segundo lugar**: *Heute **arbeite** ich im Eder.* En preguntas de sí o no va **primero**: *Hast du Zeit?*',
         ],
         ex: [
           ['Heute arbeite ich im Eder.', 'Bugün Eder’de çalışıyorum.', 'Today I am working at the Eder.', 'Hoy trabajo en el Eder.'],

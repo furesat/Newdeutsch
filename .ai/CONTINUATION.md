@@ -1,17 +1,20 @@
 st: active
 phase: review
-last: "Maria Alm guide for new staff at /eder/ort; Turkish-only sections hidden from menus for staff learning in another language (src/lib/turkishOnly.ts); /gulben is now called Hızlandırılmış A1 (route and saved marks unchanged); Readable staff link /eder-collection#<word>; Staff listening round /eder/hoeren added on top of the Frida dog rule (PR #331)."
+last: "Full review of the staff section: 34 lessons re-read in 4 languages, other correct word orders accepted (orders.ts), Spanish app texts completed for lessons/settings/dictionary/exam, accessibility fixes, course content split into own chunks."
 chg:
-- f: src/features/team/{EarRound.tsx,plan.ts,copy.ts,TeamHome.tsx}, src/App.tsx, src/lib/pageMeta.ts
-  a: add
-  n: "Hear a guest or colleague, choose the answer; finished lessons only, half from the own job"
-- f: src/content/team/{more,replies}.ts
+- f: src/content/team/*.ts, src/content/team/orders.ts
   a: edit
-  n: "Dogs at the Frida: two at a time, 30 euros per night (confirmed by the owner)"
+  n: "One name per person across lessons; wording fixes tr/en/es/de; ORDER_ALTS for word-order items (type: alts)"
+- f: src/i18n/es.ts, src/components/ui/SpeakButton.tsx, src/pages/LessonPage.tsx, src/features/lesson/blocks.tsx
+  a: edit
+  n: "192 Spanish keys; speak button label follows the UI language, larger touch area; single main landmark, h2 block headings"
+- f: vite.config.ts
+  a: edit
+  n: "course-a1/a2/b1/en chunks: main was close to the 2 MiB PWA precache limit"
 vfy:
 - c: "npm run lint; npm test; npm run build"
   r: pass
-- c: "Chromium phone size, Spanish account on a fake Supabase: full round"
+- c: "Chromium phone size, Spanish account on a fake Supabase: full round, axe check in light and dark"
   r: pass
 - c: "Real accounts, real phones, native speakers"
   r: skip
