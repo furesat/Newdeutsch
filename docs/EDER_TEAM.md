@@ -21,6 +21,7 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 ## Teacher panel (`/eder/lehrer`)
 
 - Shows per person: name, department, finished staff lessons, best result / last attempt / attempts / date per module test, days studied, last save. A second view lists every test with average and who has not passed. Export as CSV for Excel.
+- **Language**: switch German / Turkish on the login and on every state of the panel (`TeacherLang.tsx`); it sets the app language. First visit: Turkish phone → Turkish, otherwise German. Own login screen `TeacherLogin.tsx`; after Google/Microsoft the teacher comes back to the panel (`pendingTeacher`), not to the learner setup.
 - **Access is decided in the database**, not in the app (`supabase/migrations/0007_team_teachers.sql`, `0008_team_teacher_grants.sql`). RLS on `user_profile_state` is unchanged.
   - **Owner** = a row in `team_teachers`, added only in the SQL Editor. Sees the whole Eder Collection and has the tab "Öğretmenler" to give, change and remove access. Never add an ordinary teacher here.
   - **Teacher** = a row in `team_teacher_grants` (e-mail + `eder`, `frida`, `sepp` or `all`), written only through `team_grant_set()` / `team_grant_remove()` by the owner. Works before the person has an account: it applies when somebody signs in with that confirmed e-mail. "Confirm email" in Supabase Auth must stay ON.

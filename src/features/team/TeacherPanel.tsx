@@ -5,12 +5,13 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, Download, RefreshCw } from 'lucide-react';
 import { Button, EmptyState, ProgressBar } from '@/components/ui/primitives';
 import { useAppLang, useT } from '@/i18n';
-import { DEPARTMENTS, HOTEL_NAMES, HOTELS, TEAM_HOME, useMembership, type Department, type Hotel } from '@/lib/teamAccess';
+import { DEPARTMENTS, HOTEL_NAMES, HOTELS, pendingTeacher, TEAM_HOME, useMembership, type Department, type Hotel } from '@/lib/teamAccess';
 import { cn, daysBetween, todayStr } from '@/lib/utils';
 import type { Course } from '@/types/content';
 import { fillCopy, useTeamCopy } from './copy';
 import { teamCourse } from './plan';
 import { Pick } from './Pick';
+import { TeacherLang } from './TeacherLang';
 import { useTeacherCopy } from './teacherCopy';
 import { Teachers } from './Teachers';
 import { activeIn, idle, lastDay, lessonsDone, lessonsIn, lessonTotal, loadOverview, passed, sortStudents, testRows, toCsv, type Overview, type OverviewError, type Sort, type Student } from './teacher';
@@ -46,14 +47,18 @@ export default function TeacherPanel() {
     setBusy(false);
   }, []);
   useEffect(() => void load(), [load]);
+  useEffect(() => pendingTeacher.clear(), []);
 
   const all = useMemo(() => (data && typeof data === 'object' ? data.students : []), [data]);
   const list = useMemo(() => sortStudents(all.filter((s) => (!dept || s.dept === dept) && (!hotel || s.hotel === hotel)), sort, course), [all, dept, hotel, sort, course]);
 
   const back = (
+    <div className="flex flex-wrap items-center justify-between gap-3">
     <Link to={member ? TEAM_HOME : '/app'} className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-muted hover:text-text">
       <ArrowLeft size={18} aria-hidden /> {member ? c.backTeam : t('nav.home')}
     </Link>
+    <TeacherLang />
+    </div>
   );
 
   if (!data)

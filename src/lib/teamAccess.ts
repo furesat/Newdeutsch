@@ -101,33 +101,38 @@ export function saveMembership(dept: Department, basics: boolean, extra: Pick<Te
 }
 
 /** Giriş başka sayfaya (Google, e-posta) götürür ve /app'e döner: bu işaretle personel yine /eder'e gelir. */
-export const pendingJoin = {
+const pendingFlag = (key: string) => ({
   set(): void {
     try {
-      sessionStorage.setItem(PENDING, '1');
+      sessionStorage.setItem(key, '1');
     } catch {
       /* özel mod */
     }
   },
   has(): boolean {
     try {
-      return sessionStorage.getItem(PENDING) === '1';
+      return sessionStorage.getItem(key) === '1';
     } catch {
       return false;
     }
   },
   clear(): void {
     try {
-      sessionStorage.removeItem(PENDING);
+      sessionStorage.removeItem(key);
     } catch {
       /* özel mod */
     }
   },
-};
+});
+export const pendingJoin = pendingFlag(PENDING);
+/** Aynısı öğretmen için: giriş bitince öğrenci kurulumuna değil panele döner. */
+export const pendingTeacher = pendingFlag('deutschweg:teacher-login');
+
+export const isTeacherPath = (pathname: string): boolean => pathname.replace(/\/$/, '') === TEACHER_PATH;
 
 /** Yalnızca personel bağlantısıyla açılan adresler. */
 export function isTeamPath(pathname: string): boolean {
-  if (pathname.replace(/\/$/, '') === TEACHER_PATH) return false;
+  if (isTeacherPath(pathname)) return false;
   if (/^\/eder(-collection)?(\/|$)/i.test(pathname)) return true;
   const m = /^\/(?:module|lesson)\/([^/]+)/.exec(pathname);
   return !!m && isTeamModuleId(decodeURIComponent(m[1]));

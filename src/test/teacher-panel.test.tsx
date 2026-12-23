@@ -76,6 +76,7 @@ describe('teacher overview data', () => {
 describe('teacher panel screen', () => {
   beforeEach(() => {
     rpc.mockReset();
+    localStorage.setItem('deutschweg:teacher-lang', '1');
     rpc.mockResolvedValue({ data: null, error: null });
     useStore.setState((s) => ({ progress: defaultProgress, settings: { ...s.settings, team: undefined, courseLang: 'tr' } }));
   });
@@ -113,6 +114,22 @@ describe('teacher panel screen', () => {
     show(<TeacherPanel />);
     expect(await screen.findByText('Eder Frida')).toBeInTheDocument();
     expect(screen.queryByLabelText('Otel')).toBeNull();
+  });
+
+  it('switches between German and Turkish and keeps the choice', async () => {
+    rpc.mockResolvedValue({ data: raw, error: null });
+    localStorage.removeItem('deutschweg:teacher-lang');
+    useStore.setState((s) => ({ settings: { ...s.settings, onboarded: false } }));
+    show(<TeacherPanel />);
+    // Test tarayıcısı İngilizce: ilk açılış Almanca.
+    expect(await screen.findByRole('heading', { name: 'Lehrerbereich' })).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole('button', { name: 'Türkçe' }));
+    expect(await screen.findByRole('heading', { name: 'Öğretmen paneli' })).toBeInTheDocument();
+    cleanup();
+    show(<TeacherPanel />);
+    expect(await screen.findByRole('heading', { name: 'Öğretmen paneli' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Deutsch' }));
+    expect(await screen.findByText('Sepp Hotel · Service')).toBeInTheDocument();
   });
 
   it('lets the owner give, change and remove access; other teachers do not see it', async () => {

@@ -16,7 +16,7 @@ import { GuestGuard } from '@/features/auth/GuestGuard';
 import { AccountProfileGate } from '@/features/auth/AccountProfileGate';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { isNativeApp } from '@/lib/pwa';
-import { isTeamPath, pendingJoin, TEAM_HOME, useMembership, useTeamAccess } from '@/lib/teamAccess';
+import { isTeacherPath, isTeamPath, pendingJoin, pendingTeacher, TEACHER_PATH, TEAM_HOME, useMembership, useTeamAccess } from '@/lib/teamAccess';
 import { syncNow } from '@/lib/sync';
 import { TeamLink } from '@/features/team/TeamLink';
 import { useTeamContent } from '@/features/team/useTeamContent';
@@ -55,6 +55,7 @@ const Academy = lazy(() => import('@/features/academy/AcademyApp'));
 const TeamHome = lazy(() => import('@/features/team/TeamHome'));
 const EarRound = lazy(() => import('@/features/team/EarRound'));
 const PlaceGuide = lazy(() => import('@/features/team/PlaceGuide'));
+const TeacherLogin = lazy(() => import('@/features/team/TeacherLogin'));
 const TeacherPanel = lazy(() => import('@/features/team/TeacherPanel'));
 const TeamJoin = lazy(() => import('@/features/team/TeamJoin'));
 const Games = lazy(() => import('@/pages/Games'));
@@ -184,6 +185,8 @@ export default function App() {
     );
   }
 
+  if (auth.status === 'signedIn' && (pathname === '/app' || pathname === '/onboarding') && pendingTeacher.has()) return <Navigate to={TEACHER_PATH} replace />;
+
   // Personel girişten (Google, e-posta onayı) /app'e döner: kurulumu bitmediyse /eder'de sürsün.
   if (auth.status === 'signedIn' && (pathname === '/app' || pathname === '/onboarding') && (pendingJoin.has() || (teamAccess && !membership && !onboarded)))
     return <Navigate to={TEAM_HOME} replace />;
@@ -199,6 +202,15 @@ export default function App() {
       </ErrorBoundary>
     );
   }
+
+  if (isTeacherPath(pathname) && teamLogin)
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<PageFallback />}>
+          <TeacherLogin />
+        </Suspense>
+      </ErrorBoundary>
+    );
 
   if (!teamContent) return <Splash />;
 
@@ -238,7 +250,7 @@ export default function App() {
             <Route path="/eder-collection" element={<Navigate to={TEAM_HOME} replace />} />
             <Route path="/eder/ort" element={<PlaceGuide />} />
             <Route path="/eder/hoeren" element={<EarRound />} />
-            {/* Öğretmen: yetki veritabanında (team_teachers); personel bağlantısı istemez. */}
+            {/* Öğretmen: yetki veritabanında (team_role()); personel bağlantısı istemez. */}
             <Route path="/eder/lehrer" element={<TeacherPanel />} />
             <Route path="/module/:id" element={<ModuleDetail />} />
             <Route path="/lesson/:id" element={<LessonPage />} />
