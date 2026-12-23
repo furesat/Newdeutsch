@@ -3,16 +3,18 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { countDue } from '@/lib/db';
-import { ArrowRight, Check, ChevronRight, Ear, Map as MapIcon, Phone, RefreshCw, Search } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Ear, GraduationCap, Map as MapIcon, Phone, RefreshCw, Search } from 'lucide-react';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { Button, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
 import { todayStr, cn } from '@/lib/utils';
 import { randomSeed } from '@/lib/mcShuffle';
 import { onSyncStatus, syncNow, type SyncStatus } from '@/lib/sync';
-import { DEPARTMENTS, pendingJoin, saveMembership, useMembership, type Department } from '@/lib/teamAccess';
+import { DEPARTMENTS, pendingJoin, saveMembership, TEACHER_PATH, useMembership, type Department } from '@/lib/teamAccess';
 import type { CourseLang } from '@/types/progress';
 import { fillCopy, useTeamCopy } from './copy';
+import { checkTeacher } from './teacher';
+import { useTeacherCopy } from './teacherCopy';
 import { VillageScene } from './VillageScene';
 import { AT_VOICE, BASICS, PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, phrases, searchPhrases, sentenceOfDay, teamCourse } from './plan';
 
@@ -20,6 +22,7 @@ const SOS = ['144', '122', '133', '140'] as const;
 
 export default function TeamHome() {
   const c = useTeamCopy();
+  const { seen } = useTeacherCopy();
   const courseLang = useStore((s) => s.settings.courseLang);
   const completed = useStore((s) => s.progress.completedLessons);
   const name = useStore((s) => (s.settings.profiles.find((p) => p.id === s.settings.activeProfileId) ?? s.settings.profiles[0])?.name ?? '');
@@ -79,6 +82,8 @@ export default function TeamHome() {
       </header>
 
       <div className="space-y-8 px-4 pt-4">
+        {membership && !membership.share && <SeenNotice onOk={() => saveMembership(dept, basics, true)} />}
+        <TeacherCard />
         <section className="card space-y-4 p-5" aria-label={c.next}>
           {next ? (
             <>
@@ -178,8 +183,42 @@ export default function TeamHome() {
         </section>
 
         <p className="text-sm text-muted">{c.source}</p>
+        {membership?.share && <p className="text-sm text-muted">{seen}</p>}
       </div>
     </div>
+  );
+}
+
+/** Panelden önce katılanlar: öğretmenin neyi göreceğini okuyup onaylar; onaylamadan panelde görünmez. */
+function SeenNotice({ onOk }: { onOk: () => void }) {
+  const c = useTeacherCopy();
+  return (
+    <section className="card space-y-3 p-4" aria-labelledby="team-seen">
+      <h2 id="team-seen" className="font-bold">{c.seenTitle}</h2>
+      <p>{c.seen}</p>
+      <Button variant="secondary" onClick={onOk}>{c.seenOk}</Button>
+    </section>
+  );
+}
+
+/** Yalnız öğretmen hesabında görünen kısayol. */
+function TeacherCard() {
+  const c = useTeacherCopy();
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    let off = false;
+    void checkTeacher().then((ok) => !off && setOn(ok));
+    return () => {
+      off = true;
+    };
+  }, []);
+  if (!on) return null;
+  return (
+    <Link to={TEACHER_PATH} className="card flex items-center gap-3 px-4 py-3">
+      <GraduationCap size={20} className="shrink-0 text-primary" aria-hidden />
+      <span className="min-w-0 flex-1"><span className="block font-semibold">{c.title}</span><span className="block text-sm text-muted">{c.text}</span></span>
+      <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden />
+    </Link>
   );
 }
 

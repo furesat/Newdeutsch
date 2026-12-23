@@ -26,4 +26,5 @@ export const COURSE_EDER_DE: Course = course('de');
 /** Anlatım diline göre personel kursu. */
 export const TEAM_COURSES: Record<TeamLang, Course> = { tr: COURSE_EDER, en: COURSE_EDER_EN, es: COURSE_EDER_ES, de: COURSE_EDER_DE };
 
-export const isTeamModuleId = (id: string): boolean => /^(en-|es-|de-)?eder-m\d{2}/.test(id);
+export { isTeamModuleId } from './ids';
+export { REPLIES } from './replies';

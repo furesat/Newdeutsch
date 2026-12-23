@@ -1,7 +1,13 @@
 st: active
 phase: review
-last: "Full review of the staff section: 34 lessons re-read in 4 languages, other correct word orders accepted (orders.ts), Spanish app texts completed for lessons/settings/dictionary/exam, accessibility fixes, course content split into own chunks."
+last: "Teacher panel /eder/lehrer (needs migration 0007 + a team_teachers row in Supabase); staff lessons load only for staff; before that full review of the staff section (texts, word orders, 192 Spanish keys, accessibility, course chunks)."
 chg:
+- f: src/features/team/{TeacherPanel.tsx,teacher.ts,teacherCopy.ts}, supabase/migrations/0007_team_teachers.sql, src/pages/Privacy.tsx
+  a: add
+  n: "Access checked in the database; only staff with settings.team.share; progress.quizLog"
+- f: src/content/course.ts, src/content/team/ids.ts, src/features/team/useTeamContent.ts, src/App.tsx
+  a: edit
+  n: "loadTeamCourses(): team content is a dynamic chunk, App waits for it; tests load it in setup.ts"
 - f: src/content/team/*.ts, src/content/team/orders.ts
   a: edit
   n: "One name per person across lessons; wording fixes tr/en/es/de; ORDER_ALTS for word-order items (type: alts)"
@@ -18,5 +24,5 @@ vfy:
   r: pass
 - c: "Real accounts, real phones, native speakers"
   r: skip
-next: ["Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
+next: ["Run migration 0007 in Supabase and add the teacher account", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
 avoid: ["No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder"]

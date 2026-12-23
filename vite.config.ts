@@ -108,8 +108,7 @@ export default defineConfig({
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
           motion: ['framer-motion'],
           icons: ['lucide-react'],
-          // Ayrı parça: ana dosya 2 MiB PWA önbellek sınırının altında kalsın (docs/EDER_TEAM.md).
-          'team-content': [path.resolve(__dirname, 'src/content/team/index.ts')],
+          // Ayrı parçalar: ana dosya 2 MiB PWA önbellek sınırının altında kalsın. Personel dersleri kendi parçasında, gerekince iner (docs/EDER_TEAM.md).
           'course-a1': [path.resolve(__dirname, 'src/content/a1Depth.ts'), ...Array.from({ length: 14 }, (_, i) => path.resolve(__dirname, `src/content/modules/m${String(i + 1).padStart(2, '0')}.ts`))],
           'course-a2': [path.resolve(__dirname, 'src/content/a2/index.ts')],
           'course-b1': [path.resolve(__dirname, 'src/content/b1/index.ts')],

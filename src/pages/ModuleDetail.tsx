@@ -14,7 +14,7 @@ import { contentLangOf, getModule, moduleProgressPct } from '@/content/course';
 import type { Module } from '@/types/content';
 import { useCamUI } from '@/lib/camUI';
 import { isModuleOpen } from '@/lib/moduleAccess';
-import { isTeamModuleId } from '@/content/team';
+import { isTeamModuleId } from '@/content/team/ids';
 import { TEAM_HOME } from '@/lib/teamAccess';
 import { PORTRAIT_FOCUS, isPortrait, moduleHero } from '@/lib/scenes';
 import { SceneImage } from '@/components/ui/SceneImage';

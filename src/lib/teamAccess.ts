@@ -2,7 +2,7 @@
 // Yeni bağlantı = yeni özet; eski özetle açılmış cihazlar o anda kapanır (docs/EDER_TEAM.md).
 // Bu bir "kapı"dır, sır saklama değildir: içerik uygulama paketindedir ve yalnızca herkese açık otel bilgisi taşır.
 import { useSyncExternalStore } from 'react';
-import { isTeamModuleId } from '@/content/team';
+import { isTeamModuleId } from '@/content/team/ids';
 import { useStore } from '@/store/useStore';
 import type { TeamMembership } from '@/types/progress';
 
@@ -15,6 +15,8 @@ const TAG = `eder:${TEAM_KEY_HASH.slice(0, 12)}`;
 export const TEAM_HOME = '/eder';
 /** Paylaşılan güzel adres; anahtar doğrulanınca TEAM_HOME'a geçer. */
 export const TEAM_LINK = '/eder-collection';
+/** Öğretmen paneli: personel kaydı istemez, yetkiyi veritabanı denetler. */
+export const TEACHER_PATH = '/eder/lehrer';
 /** Adresin sonunda anahtar var mı? (Google dönüşündeki #access_token=… değildir.) */
 export const hasLinkKey = (hash: string): boolean => /^#(k=)?[a-z0-9-]+$/i.test(hash);
 
@@ -87,8 +89,9 @@ export async function joinTeam(input: string, ...hashes: string[]): Promise<bool
 export function useMembership(): TeamMembership | undefined {
   return useStore((st) => (isMember(st.settings.team) ? st.settings.team : undefined));
 }
-export function saveMembership(dept: Department, basics: boolean): void {
-  useStore.getState().setSettings({ team: { tag: TAG, dept, basics } });
+/** share: öğretmenin neyi gördüğü ekranda anlatıldı (kurulum ya da ekip sayfası). Verilmezse eskisi kalır. */
+export function saveMembership(dept: Department, basics: boolean, share = useStore.getState().settings.team?.share): void {
+  useStore.getState().setSettings({ team: { tag: TAG, dept, basics, ...(share ? { share } : {}) } });
 }
 
 /** Giriş başka sayfaya (Google, e-posta) götürür ve /app'e döner: bu işaretle personel yine /eder'e gelir. */
@@ -118,6 +121,7 @@ export const pendingJoin = {
 
 /** Yalnızca personel bağlantısıyla açılan adresler. */
 export function isTeamPath(pathname: string): boolean {
+  if (pathname.replace(/\/$/, '') === TEACHER_PATH) return false;
   if (/^\/eder(-collection)?(\/|$)/i.test(pathname)) return true;
   const m = /^\/(?:module|lesson)\/([^/]+)/.exec(pathname);
   return !!m && isTeamModuleId(decodeURIComponent(m[1]));

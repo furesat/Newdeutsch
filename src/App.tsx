@@ -19,6 +19,7 @@ import { isNativeApp } from '@/lib/pwa';
 import { isTeamPath, pendingJoin, TEAM_HOME, useMembership, useTeamAccess } from '@/lib/teamAccess';
 import { syncNow } from '@/lib/sync';
 import { TeamLink } from '@/features/team/TeamLink';
+import { useTeamContent } from '@/features/team/useTeamContent';
 
 const Landing = lazy(() => import('@/pages/Landing'));
 const Impressum = lazy(() => import('@/pages/Impressum'));
@@ -54,6 +55,7 @@ const Academy = lazy(() => import('@/features/academy/AcademyApp'));
 const TeamHome = lazy(() => import('@/features/team/TeamHome'));
 const EarRound = lazy(() => import('@/features/team/EarRound'));
 const PlaceGuide = lazy(() => import('@/features/team/PlaceGuide'));
+const TeacherPanel = lazy(() => import('@/features/team/TeacherPanel'));
 const TeamJoin = lazy(() => import('@/features/team/TeamJoin'));
 const Games = lazy(() => import('@/pages/Games'));
 const GamePlay = lazy(() => import('@/pages/GamePlay'));
@@ -102,6 +104,17 @@ function PageFallback() {
   );
 }
 
+function Splash() {
+  return (
+    <div className="grid min-h-[100dvh] place-items-center bg-bg">
+      <div className="flex flex-col items-center gap-3">
+        <BrandMark size={64} className="animate-pulse" />
+        <p className="text-sm text-muted">Deutsch da! yükleniyor…</p>
+      </div>
+    </div>
+  );
+}
+
 // Read once at load: Supabase OAuth / e-mail confirmation returns with these params.
 const AUTH_RETURN = typeof window !== 'undefined' && /[?&#](code|access_token|error_description|type=signup)=?/.test(window.location.search + window.location.hash);
 
@@ -119,6 +132,7 @@ export default function App() {
   const membership = useMembership();
   // Genel ana sayfa Türkçe örnekler gösterir; başka dilde öğrenen personelin ana sayfası /eder.
   const courseLang = useStore((s) => s.settings.courseLang ?? 'tr');
+  const teamContent = useTeamContent(teamAccess || !!membership || pathname.startsWith('/eder') || isTeamPath(pathname) || courseLang === 'es' || courseLang === 'de');
 
   useTheme();
   usePageMeta();
@@ -154,16 +168,7 @@ export default function App() {
     );
   }
 
-  if (!hydrated || auth.status === 'loading') {
-    return (
-      <div className="grid min-h-[100dvh] place-items-center bg-bg">
-        <div className="flex flex-col items-center gap-3">
-          <BrandMark size={64} className="animate-pulse" />
-          <p className="text-sm text-muted">Deutsch da! yükleniyor…</p>
-        </div>
-      </div>
-    );
-  }
+  if (!hydrated || auth.status === 'loading') return <Splash />;
 
   // Tanıtım sayfası (docs/LANDING_PLAN.md): /welcome ve / (web), uygulama düzeninin dışında.
   // Since 2026-10-20 the app lives at /app; / is always the landing on the web (iOS shell → /app).
@@ -194,6 +199,8 @@ export default function App() {
       </ErrorBoundary>
     );
   }
+
+  if (!teamContent) return <Splash />;
 
   // Supabase yapılandırılmışsa: oturum yoksa ve misafir seçilmediyse giriş ekranı.
   if (auth.status === 'signedOut') {
@@ -231,6 +238,8 @@ export default function App() {
             <Route path="/eder-collection" element={<Navigate to={TEAM_HOME} replace />} />
             <Route path="/eder/ort" element={<PlaceGuide />} />
             <Route path="/eder/hoeren" element={<EarRound />} />
+            {/* Öğretmen: yetki veritabanında (team_teachers); personel bağlantısı istemez. */}
+            <Route path="/eder/lehrer" element={<TeacherPanel />} />
             <Route path="/module/:id" element={<ModuleDetail />} />
             <Route path="/lesson/:id" element={<LessonPage />} />
             <Route path="/review" element={<Review />} />

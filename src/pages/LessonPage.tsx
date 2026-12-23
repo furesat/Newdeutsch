@@ -12,7 +12,7 @@ import { motion } from 'framer-motion';
 import { X, ArrowLeft, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
 import { useNextModuleId } from '@/features/team/useNextModule';
 import { useTeamCopy } from '@/features/team/copy';
-import { isTeamModuleId } from '@/content/team';
+import { isTeamModuleId } from '@/content/team/ids';
 import { TEAM_HOME } from '@/lib/teamAccess';
 import { contentLangOf, getLesson } from '@/content/course';
 import type { Block } from '@/types/content';

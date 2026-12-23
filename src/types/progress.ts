@@ -60,6 +60,8 @@ export interface Progress {
   /** Best score since MC options are shuffled (2026-10-20). quizScores keeps older history,
    *  which may come from unshuffled MC (answer mostly first) — not mastery evidence. */
   assessedQuizScores?: Record<string, number>;
+  /** Last attempt per quiz: s = score, n = number of attempts, at = day. Kept since the teacher panel (2026-12-23). */
+  quizLog?: Record<string, { s: number; n: number; at: string }>;
   xp: number;
   streakDays: number;
   lastActiveDate: string; // YYYY-MM-DD
@@ -110,6 +112,8 @@ export interface TeamMembership {
   dept: 'reception' | 'housekeeping' | 'service' | 'kitchen' | 'family' | 'tech';
   /** true: sıfırdan başlıyor, yol temel modülle açılır. */
   basics: boolean;
+  /** Kişi "öğretmenin ilerlemeni görür" bilgisini gördü; yoksa öğretmen paneli onu listelemez. */
+  share?: boolean;
 }
 
 export interface ProfileLearningSettings {

@@ -22,7 +22,6 @@ import { A1_DEPTH } from './a1Depth';
 import { COURSE_A2 } from './a2';
 import { COURSE_B1 } from './b1';
 import { COURSE_EN_A1 } from './en';
-import { COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_DE, COURSE_EDER_ES, TEAM_COURSES } from './team';
 import type { CourseLang } from '@/types/progress';
 
 export const COURSE: Course = {
@@ -41,11 +40,38 @@ for (const m of COURSE.modules)
     l.blocks.splice(at < 0 ? 0 : at + 1, 0, extra);
   }
 
-export { COURSE_A2, COURSE_B1, COURSE_EN_A1, COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_ES, COURSE_EDER_DE };
+export { COURSE_A2, COURSE_B1, COURSE_EN_A1 };
 
 /** Ders dosyalarıyla yazılmış kurslar (C1 ayrı: public/c1 markdown). /module ve /lesson rotaları hepsini açar.
- *  İngilizce konuşanlar için yazılmış kurslar (lang 'en', modül id'leri en-…) de buradadır. */
-export const TYPED_COURSES: Course[] = [COURSE, COURSE_A2, COURSE_B1, COURSE_EN_A1, COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_ES, COURSE_EDER_DE];
+ *  İngilizce konuşanlar için yazılmış kurslar (lang 'en', modül id'leri en-…) de buradadır.
+ *  Personel kursları (eder-…) yalnız gerekince indirilir ve loadTeamCourses() ile eklenir. */
+export const TYPED_COURSES: Course[] = [COURSE, COURSE_A2, COURSE_B1, COURSE_EN_A1];
+
+type TeamContent = Pick<typeof import('./team'), 'TEAM_COURSES' | 'REPLIES'>;
+let team: TeamContent | undefined;
+let teamLoad: Promise<void> | undefined;
+
+/** Personel derslerini indirir ve kurs listesine ekler (bir kez). İndirilemezse sonraki çağrı yeniden dener. */
+export function loadTeamCourses(): Promise<void> {
+  teamLoad ??= import('./team').then(
+    (m) => {
+      team = m;
+      TYPED_COURSES.push(...Object.values(m.TEAM_COURSES));
+    },
+    (err: unknown) => {
+      teamLoad = undefined;
+      throw err;
+    },
+  );
+  return teamLoad;
+}
+export const teamCoursesReady = (): boolean => !!team;
+
+/** Personel içeriği; yalnız yüklendikten sonra açılan ekranlarda kullanılır (App.tsx bekletir). */
+export function teamContent(): TeamContent {
+  if (!team) throw new Error('team content not loaded');
+  return team;
+}
 
 /** Anlamların dilini gösteren kısa etiket (kart yüzü, dinleme sırası). */
 export const MEANING_LABEL = { tr: 'review.front', en: 'review.frontEn', es: 'review.frontEs', de: 'review.frontDe' } as const;
@@ -261,7 +287,8 @@ export function getDictionary(): DictionaryEntry[] {
 export function getTeamDictionary(lang: CourseLang): DictionaryEntry[] {
   const seen = new Set<string>();
   const out: DictionaryEntry[] = [];
-  for (const module of TEAM_COURSES[lang].modules)
+  if (!team) return out;
+  for (const module of team.TEAM_COURSES[lang].modules)
     for (const lesson of module.lessons)
       for (const block of lesson.blocks)
         if (block.type === 'vocab') for (const item of block.items) addDictionaryEntry(out, seen, item, module.id, module.title);
@@ -288,10 +315,10 @@ export function getCourseDictionary(lang: CourseLang): DictionaryEntry[] {
 }
 
 /** Pratik araçlarının (Artikel, Yolda Almanca) kelime kaynağı: anlamları öğrencinin dilinde olan modüller. */
-export function practiceCourse(lang: CourseLang = 'tr', team = false): Course {
+export function practiceCourse(lang: CourseLang = 'tr', member = false): Course {
   if (lang === 'tr') return COURSE;
-  if (lang !== 'en') return TEAM_COURSES[lang];
-  return team ? { ...COURSE_EN_A1, modules: [...TEAM_COURSES.en.modules, ...COURSE_EN_A1.modules] } : COURSE_EN_A1;
+  if (lang !== 'en') return team?.TEAM_COURSES[lang] ?? COURSE_EN_A1;
+  return member && team ? { ...COURSE_EN_A1, modules: [...team.TEAM_COURSES.en.modules, ...COURSE_EN_A1.modules] } : COURSE_EN_A1;
 }
 /** Hiç ders bitirmemişken de çalışılabilen ilk modüller (Türkçe kursta m00/m01 zaten açık gelir). */
 export const practiceStarters = (course: Course): string[] => (course === COURSE ? [] : course.modules.slice(0, 2).map((m) => m.id));
