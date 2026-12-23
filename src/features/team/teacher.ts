@@ -1,7 +1,7 @@
 // Öğretmen paneli: Supabase'deki team_overview() yanıtını okur, doğrular ve özetler (saf; testler: src/test/teacher-panel.test.tsx).
 // Satırları öğrencinin cihazı yazar: her alan burada yeniden denetlenir.
 import { getSupabase } from '@/lib/supabase';
-import { DEPARTMENTS, type Department } from '@/lib/teamAccess';
+import { DEPARTMENTS, HOTEL_NAMES, HOTELS, type Department, type Hotel } from '@/lib/teamAccess';
 import type { Course } from '@/types/content';
 import { daysBetween } from '@/lib/utils';
 import { moduleByOrder } from './plan';
@@ -11,6 +11,7 @@ export interface Student {
   key: string;
   name: string;
   dept?: Department;
+  hotel?: Hotel;
   synced: string;
   /** "0-1" = modül 0, ders 1 (anlatım dilinden bağımsız). */
   lessons: Set<string>;
@@ -18,7 +19,8 @@ export interface Student {
   /** Çalışılan günler, eskiden yeniye (en çok son 120 gün). */
   days: string[];
 }
-export interface Overview { students: Student[]; waiting: number }
+/** scope: 'all' = Eder Collection'ın bütün otelleri; yoksa öğretmenin tek oteli. */
+export interface Overview { students: Student[]; waiting: number; scope: Hotel | 'all' }
 export type OverviewError = 'denied' | 'missing' | 'error';
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -64,13 +66,14 @@ export function parseOverview(raw: unknown): Overview {
       key: String(p.key ?? i),
       name: String(p.name ?? '').trim() || '–',
       dept: DEPARTMENTS.find((d) => d === p.dept),
+      hotel: HOTELS.find((h) => h === p.hotel),
       synced: String(p.synced ?? ''),
       lessons,
       tests,
       days: [...new Set(arr(p.days).map(String).filter((d) => DAY.test(d)))].sort(),
     };
   });
-  return { students, waiting: typeof root.waiting === 'number' ? root.waiting : 0 };
+  return { students, waiting: typeof root.waiting === 'number' ? root.waiting : 0, scope: HOTELS.find((h) => h === root.scope) ?? 'all' };
 }
 
 function errorKind(e: { code?: string } | null): OverviewError {
@@ -142,15 +145,15 @@ export function testRows(list: Student[], course: Course): TestRow[] {
 }
 
 /** Excel (de/tr ayarı) için noktalı virgüllü tablo. Formül gibi başlayan metin düz metin kalır. */
-export function toCsv(list: Student[], course: Course, head: { name: string; dept: string; lessons: string; last: string; test: string }, depts: Record<Department, string>): string {
+export function toCsv(list: Student[], course: Course, head: { name: string; hotel: string; dept: string; lessons: string; last: string; test: string }, depts: Record<Department, string>): string {
   const cell = (v: string | number) => {
     const s = String(v);
     const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
     return /[";\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
   };
   const rows: (string | number)[][] = [
-    [head.name, head.dept, head.lessons, head.last, ...course.modules.map((m) => `${head.test} ${m.order}: ${m.titleDe} (%)`)],
-    ...list.map((s) => [s.name, s.dept ? depts[s.dept] : '', lessonsDone(s, course), lastDay(s) ?? '', ...course.modules.map((m) => s.tests.get(m.order)?.best ?? '')]),
+    [head.name, head.hotel, head.dept, head.lessons, head.last, ...course.modules.map((m) => `${head.test} ${m.order}: ${m.titleDe} (%)`)],
+    ...list.map((s) => [s.name, s.hotel ? HOTEL_NAMES[s.hotel] : '', s.dept ? depts[s.dept] : '', lessonsDone(s, course), lastDay(s) ?? '', ...course.modules.map((m) => s.tests.get(m.order)?.best ?? '')]),
   ];
   return `\uFEFF${rows.map((r) => r.map(cell).join(';')).join('\r\n')}\r\n`;
 }

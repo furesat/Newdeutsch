@@ -20,6 +20,11 @@ export const TEACHER_PATH = '/eder/lehrer';
 /** Adresin sonunda anahtar var mı? (Google dönüşündeki #access_token=… değildir.) */
 export const hasLinkKey = (hash: string): boolean => /^#(k=)?[a-z0-9-]+$/i.test(hash);
 
+export type Hotel = NonNullable<TeamMembership['hotel']>;
+/** Otel adları her dilde aynıdır. */
+export const HOTEL_NAMES: Record<Hotel, string> = { eder: 'Eder Hotel', frida: 'Eder Frida', sepp: 'Sepp Hotel' };
+export const HOTELS = Object.keys(HOTEL_NAMES) as Hotel[];
+
 export type Department = TeamMembership['dept'];
 export const DEPARTMENTS: Department[] = ['reception', 'housekeeping', 'service', 'kitchen', 'family', 'tech'];
 
@@ -89,9 +94,10 @@ export async function joinTeam(input: string, ...hashes: string[]): Promise<bool
 export function useMembership(): TeamMembership | undefined {
   return useStore((st) => (isMember(st.settings.team) ? st.settings.team : undefined));
 }
-/** share: öğretmenin neyi gördüğü ekranda anlatıldı (kurulum ya da ekip sayfası). Verilmezse eskisi kalır. */
-export function saveMembership(dept: Department, basics: boolean, share = useStore.getState().settings.team?.share): void {
-  useStore.getState().setSettings({ team: { tag: TAG, dept, basics, ...(share ? { share } : {}) } });
+/** share: öğretmenin neyi gördüğü ekranda anlatıldı (kurulum ya da ekip sayfası). Verilmeyen alan eskisi gibi kalır. */
+export function saveMembership(dept: Department, basics: boolean, extra: Pick<TeamMembership, 'share' | 'hotel'> = {}): void {
+  const { share, hotel } = { ...useStore.getState().settings.team, ...extra };
+  useStore.getState().setSettings({ team: { tag: TAG, dept, basics, ...(share ? { share } : {}), ...(hotel ? { hotel } : {}) } });
 }
 
 /** Giriş başka sayfaya (Google, e-posta) götürür ve /app'e döner: bu işaretle personel yine /eder'e gelir. */

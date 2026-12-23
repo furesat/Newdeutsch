@@ -114,6 +114,8 @@ export interface TeamMembership {
   basics: boolean;
   /** Kişi "öğretmenin ilerlemeni görür" bilgisini gördü; yoksa öğretmen paneli onu listelemez. */
   share?: boolean;
+  /** Çalıştığı otel: öğretmen yalnız kendi otelindekileri görür (yoksa yalnız Eder Collection'ın tamamını gören). */
+  hotel?: 'eder' | 'frida' | 'sepp';
 }
 
 export interface ProfileLearningSettings {

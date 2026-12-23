@@ -10,7 +10,7 @@ import { useStore } from '@/store/useStore';
 import { todayStr, cn } from '@/lib/utils';
 import { randomSeed } from '@/lib/mcShuffle';
 import { onSyncStatus, syncNow, type SyncStatus } from '@/lib/sync';
-import { DEPARTMENTS, pendingJoin, saveMembership, useMembership, type Department } from '@/lib/teamAccess';
+import { DEPARTMENTS, HOTEL_NAMES, HOTELS, pendingJoin, saveMembership, useMembership, type Department, type Hotel } from '@/lib/teamAccess';
 import type { CourseLang } from '@/types/progress';
 import { fillCopy, useTeamCopy } from './copy';
 import { TeacherCard } from './TeacherCard';
@@ -22,7 +22,7 @@ const SOS = ['144', '122', '133', '140'] as const;
 
 export default function TeamHome() {
   const c = useTeamCopy();
-  const { seen, seenStop } = useTeacherCopy();
+  const { seen, seenStop, hotel: hotelLabel } = useTeacherCopy();
   const courseLang = useStore((s) => s.settings.courseLang);
   const completed = useStore((s) => s.progress.completedLessons);
   const name = useStore((s) => (s.settings.profiles.find((p) => p.id === s.settings.activeProfileId) ?? s.settings.profiles[0])?.name ?? '');
@@ -82,7 +82,7 @@ export default function TeamHome() {
       </header>
 
       <div className="space-y-8 px-4 pt-4">
-        {membership && !membership.share && <SeenNotice onOk={() => saveMembership(dept, basics, true)} />}
+        {membership && !(membership.share && membership.hotel) && <SeenNotice hotel={membership.hotel} onOk={(hotel) => saveMembership(dept, basics, { share: true, hotel })} />}
         <TeacherCard />
         <section className="card space-y-4 p-5" aria-label={c.next}>
           {next ? (
@@ -137,7 +137,7 @@ export default function TeamHome() {
 
         <section aria-labelledby="team-job" className="space-y-3">
           <h2 id="team-job" className="text-lg font-bold">{c.group_job}</h2>
-          <DeptPicker value={dept} label={c.dept} names={c.dep} onPick={(d) => saveMembership(d, basics)} />
+          <Pills items={DEPARTMENTS} value={dept} label={c.dept} names={c.dep} onPick={(d) => saveMembership(d, basics)} />
           {list(jobModules(dept))}
         </section>
 
@@ -183,10 +183,12 @@ export default function TeamHome() {
         </section>
 
         <p className="text-sm text-muted">{c.source}</p>
-        {membership?.share && (
-          <div>
+        {membership?.share && membership.hotel && (
+          <div className="space-y-2">
+            <p className="text-sm font-semibold">{hotelLabel}</p>
+            <HotelPicker value={membership.hotel} label={hotelLabel} onPick={(hotel) => saveMembership(dept, basics, { hotel })} />
             <p className="text-sm text-muted">{seen}</p>
-            <button type="button" className="min-h-[44px] text-sm font-semibold text-muted underline underline-offset-4" onClick={() => saveMembership(dept, basics, false)}>{seenStop}</button>
+            <button type="button" className="min-h-[44px] text-sm font-semibold text-muted underline underline-offset-4" onClick={() => saveMembership(dept, basics, { share: false })}>{seenStop}</button>
           </div>
         )}
       </div>
@@ -194,14 +196,17 @@ export default function TeamHome() {
   );
 }
 
-/** Panelden önce katılanlar: öğretmenin neyi göreceğini okuyup onaylar; onaylamadan panelde görünmez. */
-function SeenNotice({ onOk }: { onOk: () => void }) {
+/** Oteli ya da onayı eksik olan (panelden önce katılan ya da onayını geri alan) çalışan: önce otelini seçer, neyin görüneceğini okur. */
+function SeenNotice({ hotel, onOk }: { hotel?: Hotel; onOk: (h: Hotel) => void }) {
   const c = useTeacherCopy();
+  const [pick, setPick] = useState(hotel);
   return (
     <section className="card space-y-3 p-4" aria-labelledby="team-seen">
       <h2 id="team-seen" className="font-bold">{c.seenTitle}</h2>
+      <p className="text-sm font-semibold">{c.hotel}</p>
+      <HotelPicker value={pick} label={c.hotel} onPick={setPick} />
       <p>{c.seen}</p>
-      <Button variant="secondary" onClick={onOk}>{c.seenOk}</Button>
+      <Button variant="secondary" disabled={!pick} onClick={() => pick && onOk(pick)}>{c.seenOk}</Button>
     </section>
   );
 }
@@ -236,10 +241,10 @@ function SaveState() {
   );
 }
 
-function DeptPicker({ value, label, names, onPick }: { value: Department; label: string; names: Record<Department, string>; onPick: (d: Department) => void }) {
+function Pills<T extends string>({ items, value, label, names, onPick }: { items: readonly T[]; value?: T; label: string; names: Record<T, string>; onPick: (d: T) => void }) {
   return (
     <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
-      {DEPARTMENTS.map((d) => (
+      {items.map((d) => (
         <button
           key={d}
           type="button"
@@ -253,6 +258,7 @@ function DeptPicker({ value, label, names, onPick }: { value: Department; label:
     </div>
   );
 }
+const HotelPicker = (p: { value?: Hotel; label: string; onPick: (h: Hotel) => void }) => <Pills items={HOTELS} names={HOTEL_NAMES} {...p} />;
 
 function Finder({ lang, dept }: { lang: CourseLang | undefined; dept: Department }) {
   const c = useTeamCopy();
