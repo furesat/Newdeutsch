@@ -55,6 +55,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: 'Eder Collection | Deutsch da!', description: 'Hotel-Deutsch für unser Team: unsere Arbeit, Maria Alm und der Dialekt der Region.' },
     en: { title: 'Eder Collection | Deutsch da!', description: 'Hotel German for our team: our work, Maria Alm and the local dialect.' },
   },
+  '/eder/ort': {
+    noindex: true,
+    tr: { title: 'Maria Alm rehberi | Deutsch da!', description: 'Yeni gelen çalışanlar için otobüs, gondol, adresler ve ilk günler.' },
+    de: { title: 'Maria Alm für Neue | Deutsch da!', description: 'Bus, Gondeln, wichtige Orte und die ersten Tage für neue Mitarbeitende.' },
+    en: { title: 'Maria Alm for newcomers | Deutsch da!', description: 'Buses, gondolas, useful places and first days for new staff.' },
+  },
   '/eder/hoeren': {
     noindex: true,
     tr: { title: 'Duy ve cevap ver | Deutsch da!', description: 'Otelde duyacağın cümleleri dinle, doğru cevabı seç.' },

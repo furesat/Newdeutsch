@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { countDue } from '@/lib/db';
-import { ArrowRight, Check, ChevronRight, Ear, Phone, RefreshCw, Search } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Ear, Map as MapIcon, Phone, RefreshCw, Search } from 'lucide-react';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { Button, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
@@ -103,6 +103,12 @@ export default function TeamHome() {
         </section>
 
         <DueCards />
+
+        <Link to="/eder/ort" className="card flex items-center gap-3 px-4 py-3">
+          <MapIcon size={20} className="shrink-0 text-primary" aria-hidden />
+          <span className="min-w-0 flex-1"><span className="block font-semibold">{c.guide}</span><span className="block text-sm text-muted">{c.guideText}</span></span>
+          <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden />
+        </Link>
 
         {done > 0 && (
           <Link to="/eder/hoeren" className="card flex items-center gap-3 px-4 py-3">

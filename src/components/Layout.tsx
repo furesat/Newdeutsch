@@ -2,6 +2,7 @@ import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
 import { AcademyNavItem } from '@/features/academy/AcademyNavItem';
 import { TeamLink } from '@/features/team/TeamLink';
 import { useT, type MessageKey } from '@/i18n';
+import { useHiddenEntry } from '@/lib/turkishOnly';
 import { planDay } from '@/features/gulben/schedule';
 import { UpdateButton } from '@/components/UpdateButton';
 import { MiniPlayer } from '@/features/music/MiniPlayer';
@@ -160,6 +161,7 @@ function hasFooterLandmarks(pathname: string) {
 
 function SidebarNav() {
   const T = useT().t;
+  const hidden = useHiddenEntry();
   const progress = useStore((s) => s.progress);
   const level = useStore((s) => s.settings.level);
   const profiles = useStore((s) => s.settings.profiles);
@@ -221,6 +223,7 @@ function SidebarNav() {
             )}
           </NavLink>
         ))}
+        {!hidden('/spiele') && (
         <NavLink
           to="/spiele"
           className={({ isActive }) =>
@@ -230,8 +233,10 @@ function SidebarNav() {
           <Gamepad2 size={19} aria-hidden />
           <span className="flex-1">{T('more.games')}</span>
         </NavLink>
+        )}
         <TeamLink variant="sidebar" />
         <AcademyNavItem variant="sidebar" />
+        {!hidden('/gulben') && (
         <NavLink
           to="/gulben"
           className={({ isActive }) =>
@@ -244,6 +249,7 @@ function SidebarNav() {
             <span className="block text-[11px] font-normal text-muted">{fastTrackWeek}</span>
           </span>
         </NavLink>
+        )}
       </nav>
 
       {/* Bottom: stats + profile */}

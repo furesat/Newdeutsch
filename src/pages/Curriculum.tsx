@@ -1,3 +1,4 @@
+import { useHiddenEntry } from '@/lib/turkishOnly';
 import { isModuleOpen } from '@/lib/moduleAccess';
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -26,6 +27,7 @@ export default function Curriculum() {
   const setSettings = useStore((s) => s.setSettings);
   const a1 = (courseLang ?? 'tr') === 'tr' ? COURSE : COURSE_EN_A1;
   const { t } = useT();
+  const hidden = useHiddenEntry();
   const camTop = useCamUI();
   const [view, setViewState] = useState<View>(readCurriculumView);
   const setView = (v: View) => {
@@ -50,7 +52,7 @@ export default function Curriculum() {
         </div>
       )}
 
-      <div className="mb-4 px-4"><Link to="/gulben" className="card block p-4 font-bold text-primary">{t('gulben.entry')} →</Link></div>
+      {!hidden('/gulben') && <div className="mb-4 px-4"><Link to="/gulben" className="card block p-4 font-bold text-primary">{t('gulben.entry')} →</Link></div>}
 
       {/* Seviye seçici — Müfredat tabı aktif seviyeye göre açılır */}
       <div className="mb-3 flex gap-2 px-4">
