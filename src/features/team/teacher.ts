@@ -20,7 +20,10 @@ export interface Student {
   days: string[];
 }
 /** scope: 'all' = Eder Collection'ın bütün otelleri; yoksa öğretmenin tek oteli. */
-export interface Overview { students: Student[]; waiting: number; scope: Hotel | 'all' }
+export interface Overview { students: Student[]; waiting: number; scope: Hotel | 'all'; /** Öğretmenleri yönetebilir. */ owner: boolean }
+
+export type Scope = Hotel | 'all';
+export interface Grant { email: string; hotel: Scope; /** Bu e-postayla giriş yapılmış. */ joined: boolean }
 export type OverviewError = 'denied' | 'missing' | 'error';
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -73,7 +76,7 @@ export function parseOverview(raw: unknown): Overview {
       days: [...new Set(arr(p.days).map(String).filter((d) => DAY.test(d)))].sort(),
     };
   });
-  return { students, waiting: typeof root.waiting === 'number' ? root.waiting : 0, scope: HOTELS.find((h) => h === root.scope) ?? 'all' };
+  return { students, waiting: typeof root.waiting === 'number' ? root.waiting : 0, scope: HOTELS.find((h) => h === root.scope) ?? 'all', owner: root.owner === true };
 }
 
 function errorKind(e: { code?: string } | null): OverviewError {
@@ -97,12 +100,37 @@ export async function checkTeacher(): Promise<boolean> {
   try {
     const sb = await getSupabase();
     if (!sb) return false;
-    const { data, error } = await sb.from('team_teachers').select('user_id').limit(1);
-    return !error && !!data?.length;
+    const { data, error } = await sb.rpc('team_role');
+    return !error && typeof data === 'string';
   } catch {
     return false;
   }
 }
+
+/** Öğretmen listesi (yalnız yönetici); okunamazsa null. */
+export async function loadGrants(): Promise<Grant[] | null> {
+  try {
+    const sb = await getSupabase();
+    if (!sb) return null;
+    const { data, error } = await sb.rpc('team_grants');
+    if (error || !Array.isArray(data)) return null;
+    return data.map(obj).map((g) => ({ email: String(g.email ?? ''), hotel: HOTELS.find((h) => h === g.hotel) ?? 'all', joined: g.joined === true }));
+  } catch {
+    return null;
+  }
+}
+
+async function call(fn: string, args: Record<string, string>): Promise<boolean> {
+  try {
+    const sb = await getSupabase();
+    if (!sb) return false;
+    return !(await sb.rpc(fn, args)).error;
+  } catch {
+    return false;
+  }
+}
+export const setGrant = (email: string, hotel: Scope): Promise<boolean> => call('team_grant_set', { p_email: email.trim().toLowerCase(), p_hotel: hotel });
+export const removeGrant = (email: string): Promise<boolean> => call('team_grant_remove', { p_email: email });
 
 export const lastDay = (s: Student): string | undefined => s.days.at(-1);
 /** Son `n` günde (bugün dahil) çalışılan gün sayısı. */

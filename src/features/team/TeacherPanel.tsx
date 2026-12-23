@@ -1,5 +1,5 @@
 // Öğretmen paneli (/eder/lehrer): ekipten herkesin dersleri ve test sonuçları. Erişimi veritabanı denetler
-// (supabase/migrations/0007_team_teachers.sql); bu sayfa yalnız gelen özeti gösterir ve cihaza yazmaz.
+// (supabase/migrations/0008_team_teacher_grants.sql); bu sayfa yalnız gelen özeti gösterir ve cihaza yazmaz.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, Download, RefreshCw } from 'lucide-react';
@@ -10,7 +10,9 @@ import { cn, daysBetween, todayStr } from '@/lib/utils';
 import type { Course } from '@/types/content';
 import { fillCopy, useTeamCopy } from './copy';
 import { teamCourse } from './plan';
+import { Pick } from './Pick';
 import { useTeacherCopy } from './teacherCopy';
+import { Teachers } from './Teachers';
 import { activeIn, idle, lastDay, lessonsDone, lessonsIn, lessonTotal, loadOverview, passed, sortStudents, testRows, toCsv, type Overview, type OverviewError, type Sort, type Student } from './teacher';
 
 /** Yüzde, dilin yazımıyla (tr %75, de 75 %); satır sonunda bölünmez. */
@@ -30,7 +32,7 @@ export default function TeacherPanel() {
   const pct = usePct();
   const [data, setData] = useState<Overview | OverviewError>();
   const [busy, setBusy] = useState(false);
-  const [view, setView] = useState<'person' | 'test'>('person');
+  const [view, setView] = useState<'person' | 'test' | 'teachers'>('person');
   const [dept, setDept] = useState<Department | ''>('');
   const [hotel, setHotel] = useState<Hotel | ''>('');
   const [sort, setSort] = useState<Sort>('name');
@@ -98,9 +100,21 @@ export default function TeacherPanel() {
         <Button variant="secondary" onClick={() => void load()} disabled={busy}><RefreshCw size={16} className={cn(busy && 'animate-spin')} aria-hidden /> {c.refresh}</Button>
       </header>
 
-      {data.waiting > 0 && <p className="card px-4 py-3">{fillCopy(c.waiting, { n: data.waiting })}</p>}
+      {(all.length > 0 || data.owner) && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label={c.view}>
+          {([['person', c.byPerson], ['test', c.byTest], ...(data.owner ? [['teachers', c.teachers]] : [])] as [typeof view, string][]).map(([v, label]) => (
+            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={cn('min-h-[44px] flex-auto rounded-full border px-4 font-semibold sm:flex-none sm:px-8', view === v ? 'border-text bg-text text-bg' : 'border-border bg-surface text-text')}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {!all.length ? (
+      {view !== 'teachers' && data.waiting > 0 && <p className="card px-4 py-3">{fillCopy(c.waiting, { n: data.waiting })}</p>}
+
+      {view === 'teachers' ? (
+        <Teachers />
+      ) : !all.length ? (
         <EmptyState title={c.empty} desc={c.emptyText} />
       ) : (
         <>
@@ -112,14 +126,6 @@ export default function TeacherPanel() {
               </div>
             ))}
           </dl>
-
-          <div className="flex gap-2" role="group" aria-label={c.view}>
-            {([['person', c.byPerson], ['test', c.byTest]] as const).map(([v, label]) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={cn('min-h-[44px] flex-1 rounded-full border px-4 font-semibold sm:flex-none sm:px-8', view === v ? 'border-text bg-text text-bg' : 'border-border bg-surface text-text')}>
-                {label}
-              </button>
-            ))}
-          </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             {data.scope === 'all' && <Pick label={c.hotelCol} value={hotel} onChange={(v) => setHotel(v as Hotel | '')} options={[['', c.allHotels], ...HOTELS.map((h) => [h, HOTEL_NAMES[h]] as [string, string])]} />}
@@ -153,17 +159,6 @@ export default function TeacherPanel() {
         </>
       )}
     </div>
-  );
-}
-
-function Pick({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: [string, string][] }) {
-  return (
-    <label className="block space-y-1">
-      <span className="text-sm font-semibold">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="min-h-[44px] w-full rounded-xl border border-border bg-surface px-3 text-base text-text">
-        {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-      </select>
-    </label>
   );
 }
 

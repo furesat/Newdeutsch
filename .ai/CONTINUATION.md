@@ -1,6 +1,6 @@
 st: active
 phase: review
-last: "Teachers see only their hotel, all = Eder Collection (migration 0008, settings.team.hotel). Before: teacher panel /eder/lehrer (0007 applied 2026-12-23, owner added); staff lessons load only for staff; before that full review of the staff section (texts, word orders, 192 Spanish keys, accessibility, course chunks)."
+last: "Teachers see only their hotel, all = Eder Collection (migration 0008, settings.team.hotel); the owner manages teachers in the panel (Teachers.tsx, team_teacher_grants). Before: teacher panel /eder/lehrer (0007 applied 2026-12-23, owner added); staff lessons load only for staff; before that full review of the staff section (texts, word orders, 192 Spanish keys, accessibility, course chunks)."
 chg:
 - f: src/features/team/{TeacherPanel.tsx,teacher.ts,teacherCopy.ts}, supabase/migrations/0007_team_teachers.sql, src/pages/Privacy.tsx
   a: add
@@ -24,5 +24,5 @@ vfy:
   r: pass
 - c: "Real accounts, real phones, native speakers"
   r: skip
-next: ["Add hotel teachers to team_teachers when the owner names them", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
+next: ["Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
 avoid: ["No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder"]

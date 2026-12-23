@@ -19,10 +19,9 @@ vi.mock('@/lib/db', async (orig) => ({
 }));
 vi.mock('@/lib/sync', async (orig) => ({ ...(await orig<typeof import('@/lib/sync')>()), triggerSync: vi.fn() }));
 const rpc = vi.fn();
-const teacherRows = vi.fn(() => ({ data: [] as unknown[], error: null }));
 vi.mock('@/lib/supabase', () => ({
   supabaseEnabled: false,
-  getSupabase: () => Promise.resolve({ rpc, from: () => ({ select: () => ({ limit: () => Promise.resolve(teacherRows()) }) }) }),
+  getSupabase: () => Promise.resolve({ rpc }),
 }));
 import TeacherPanel from '@/features/team/TeacherPanel';
 import TeamHome from '@/features/team/TeamHome';
@@ -49,7 +48,7 @@ describe('teacher overview data', () => {
     expect(zoe.tests.get(0)).toEqual({ best: 90, last: 80, date: '2026-12-22', tries: 3 });
     expect(bo.dept).toBeUndefined();
     expect(bo.tests.size + bo.lessons.size + bo.days.length).toBe(0);
-    expect(parseOverview(null)).toEqual({ students: [], waiting: 0, scope: 'all' });
+    expect(parseOverview(null)).toEqual({ students: [], waiting: 0, scope: 'all', owner: false });
   });
 
   it('counts passes, activity and test rows', () => {
@@ -77,7 +76,7 @@ describe('teacher overview data', () => {
 describe('teacher panel screen', () => {
   beforeEach(() => {
     rpc.mockReset();
-    teacherRows.mockReturnValue({ data: [], error: null });
+    rpc.mockResolvedValue({ data: null, error: null });
     useStore.setState((s) => ({ progress: defaultProgress, settings: { ...s.settings, team: undefined, courseLang: 'tr' } }));
   });
   afterEach(async () => {
@@ -114,6 +113,39 @@ describe('teacher panel screen', () => {
     show(<TeacherPanel />);
     expect(await screen.findByText('Eder Frida')).toBeInTheDocument();
     expect(screen.queryByLabelText('Otel')).toBeNull();
+  });
+
+  it('lets the owner give, change and remove access; other teachers do not see it', async () => {
+    let grants = [{ email: 'a@x.at', hotel: 'sepp', joined: false }];
+    rpc.mockImplementation(async (fn: string) => ({ data: fn === 'team_overview' ? { scope: 'all', owner: true, waiting: 0, people: [] } : fn === 'team_grants' ? grants : null, error: null }));
+    show(<TeacherPanel />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Öğretmenler' }));
+    expect(await screen.findByText('a@x.at')).toBeInTheDocument();
+    expect(screen.getByText('Henüz giriş yapmadı')).toBeInTheDocument();
+    const give = screen.getByRole('button', { name: 'Yetki ver' });
+    expect(give).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('E-posta adresi'), { target: { value: 'ayse@gmail' } });
+    fireEvent.change(screen.getAllByLabelText('Göreceği otel')[0], { target: { value: 'frida' } });
+    fireEvent.click(give);
+    expect(screen.getByText('E-posta adresini kontrol et.')).toBeInTheDocument();
+    expect(rpc).not.toHaveBeenCalledWith('team_grant_set', expect.anything());
+    fireEvent.change(screen.getByLabelText('E-posta adresi'), { target: { value: ' Ayse@Gmail.com ' } });
+    grants = [...grants, { email: 'ayse@gmail.com', hotel: 'frida', joined: true }];
+    fireEvent.click(give);
+    expect(await screen.findByText('ayse@gmail.com artık öğretmen.')).toBeInTheDocument();
+    expect(rpc).toHaveBeenCalledWith('team_grant_set', { p_email: 'ayse@gmail.com', p_hotel: 'frida' });
+    // Kaldırmadan önce sorar.
+    fireEvent.click(screen.getAllByRole('button', { name: 'Yetkiyi kaldır' })[0]);
+    expect(rpc).not.toHaveBeenCalledWith('team_grant_remove', expect.anything());
+    grants = grants.slice(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Evet, kaldır' }));
+    expect(await screen.findByText('a@x.at artık öğretmen değil.')).toBeInTheDocument();
+    expect(rpc).toHaveBeenCalledWith('team_grant_remove', { p_email: 'a@x.at' });
+    cleanup();
+    rpc.mockImplementation(async () => ({ data: raw, error: null }));
+    show(<TeacherPanel />);
+    expect(await screen.findByText('Zoe')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Öğretmenler' })).toBeNull();
   });
 
   it.each([
@@ -153,7 +185,7 @@ describe('teacher panel screen', () => {
   });
 
   it('shows the shortcut only to teachers', async () => {
-    teacherRows.mockReturnValue({ data: [{ user_id: 'x' }], error: null });
+    rpc.mockResolvedValue({ data: 'frida', error: null });
     saveMembership('kitchen', true, { share: true, hotel: 'sepp' });
     show(<TeamHome />);
     await waitFor(() => expect(screen.getByText(TEACHER_COPY.tr.title).closest('a')).toHaveAttribute('href', TEACHER_PATH));
@@ -176,13 +208,17 @@ describe('teacher panel screen', () => {
 });
 
 describe('teacher panel migration', () => {
-  const sql = readFileSync('supabase/migrations/0008_team_teacher_hotel.sql', 'utf8');
+  const sql = readFileSync('supabase/migrations/0008_team_teacher_grants.sql', 'utf8');
   it('checks the teacher first, needs the notice and never returns mail or ids', () => {
     expect(sql).toMatch(/raise exception 'not a teacher'/);
     expect(sql).toMatch(/scope = 'all' or s\.data #>> '\{snapshot,learning,team,hotel\}' = scope/);
+    // Yetki yalnız doğrulanmış e-postaya; listeyi yalnız yönetici okur ve değiştirir.
+    expect(sql).toMatch(/email_confirmed_at is not null/);
+    expect(sql.match(/is distinct from 'owner'/g)).toHaveLength(3);
+    expect(sql).toMatch(/revoke all on public\.team_teacher_grants from anon, authenticated;/);
     expect(sql).toMatch(/\{team,share\}' = 'true'/);
-    expect(sql).toMatch(/revoke all on function public\.team_overview\(\) from public, anon;/);
-    expect(sql).not.toMatch(/'email'|'user_id',|lessonNotes|savedWords/);
+    expect(sql).toMatch(/revoke all on function .*team_overview\(\).*team_grant_set\(text, text\).* from public, anon;/);
+    expect(sql.slice(sql.indexOf('function public.team_overview'), sql.indexOf('function public.team_grants'))).not.toMatch(/'email'|'user_id',|lessonNotes|savedWords/);
   });
   it('has the same placeholders in every language', () => {
     const vars = (s: string) => [...s.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort();
