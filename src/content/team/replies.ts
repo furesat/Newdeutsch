@@ -75,6 +75,7 @@ export const REPLIES: Record<string, readonly Reply[]> = {
   ],
   '5-3': [
     ['Darf unser Hund in den Wellnessbereich?', 'Nein, das geht leider nicht.', 'Ja, er bekommt einen Bademantel.', 'Der Hund ist im Computer.'],
+    ['Wir möchten mit Hund ins Frida. Geht das?', 'Ja, gern. Ein Hund kostet 30 Euro pro Nacht.', 'Nein, Hunde sind im Frida verboten.', 'Ja, er darf auch in die Wasserwelt.'],
     ['Können wir bis 14 Uhr im Zimmer bleiben?', 'Ich sehe nach, ob das Zimmer frei ist.', 'Ja, die Garage ist unter dem Hotel.', 'Nein, der Hund ist angemeldet.'],
     ['Wo können wir beim Frida parken?', 'Vor dem Hotel oder in der Tiefgarage.', 'Im Skidepot im Keller.', 'In der Malwerkstatt.'],
   ],

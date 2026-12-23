@@ -1,22 +1,19 @@
-st: stable
-phase: done
-last: "Staff training deepened: 34 lessons, conversation step in every lesson, one more job lesson per department, facts tied to the right hotel."
+st: active
+phase: review
+last: "Staff listening round /eder/hoeren added on top of the Frida dog rule (PR #331)."
 chg:
-- f: src/content/team/{more,replies}.ts, build.ts, departments.ts, team.ts, region.ts, tips.ts
+- f: src/features/team/{EarRound.tsx,plan.ts,copy.ts,TeamHome.tsx}, src/App.tsx, src/lib/pageMeta.ts
   a: add
-  n: "6 lessons, 102 reply situations; times now name the hotel; invented New Year sentence removed"
-- f: src/features/team/{plan,useNextModule,TeamHome,copy}, src/pages/{LessonPage,ModuleDetail,Profile}.tsx, src/App.tsx, src/components/Layout.tsx
+  n: "Hear a guest or colleague, choose the answer; finished lessons only, half from the own job"
+- f: src/content/team/{more,replies}.ts
   a: edit
-  n: "Next module follows the department path; due cards on /eder; /app -> /eder for staff not learning in Turkish"
-- f: src/i18n/badges.ts, src/components/Celebration.tsx
-  a: add
-  n: "Badges in DE/EN/ES"
+  n: "Dogs at the Frida: two at a time, 30 euros per night (confirmed by the owner)"
 vfy:
 - c: "npm run lint; npm test; npm run build"
   r: pass
-- c: "Chromium: all 34 Spanish lessons and 13 module tests solved by clicking, fake Supabase"
+- c: "Chromium phone size, Spanish account on a fake Supabase: full round"
   r: pass
 - c: "Real accounts, real phones, native speakers"
   r: skip
-next: ["Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times, dog and alcohol rules"]
-avoid: ["No internal hotel information or prices in src/content/team", "Never commit the plain link key", "No guest mode for /eder"]
+next: ["Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
+avoid: ["No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder"]

@@ -3,6 +3,7 @@ import type { Course, Lesson, Module } from '@/types/content';
 import type { Department } from '@/lib/teamAccess';
 import type { CourseLang } from '@/types/progress';
 import { TEAM_COURSES } from '@/content/team';
+import { REPLIES } from '@/content/team/replies';
 import { mcSeed, mulberry32 } from '@/lib/mcShuffle';
 
 export const teamCourse = (lang: CourseLang | undefined): Course => TEAM_COURSES[lang ?? 'tr'];
@@ -115,4 +116,35 @@ export function dialectQuestion(course: Course, seed: number): DialectQuestion {
     [options[i], options[j]] = [options[j], options[i]];
   }
   return { de: pick.de, standard: pick.example?.de ?? '', answer: pick.tr, options };
+}
+
+/** Lehçe yazımlı metni yalnızca Avusturya sesi okur (Konuşmacı kulağı ile aynı kural). */
+export const AT_VOICE = 'de-AT-IngridNeural';
+
+export interface EarQuestion { heard: string; answer: string; options: string[]; lessonId: string; dialect: boolean }
+
+/** Kulak turu: yalnız bitirilen derslerin konuşma cümleleri; en az yarısı (varsa) kendi işinden. Bitmiş ders yoksa boş. */
+export function earRound(d: Department, completed: Record<string, boolean>, seed: number, size = 8): EarQuestion[] {
+  const rnd = mulberry32(seed);
+  const shuffle = <T,>(list: readonly T[]): T[] => {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const jobs = jobModules(d);
+  const own: EarQuestion[] = [];
+  const rest: EarQuestion[] = [];
+  for (const [key, rows] of Object.entries(REPLIES)) {
+    const [n, l] = key.split('-').map(Number);
+    const lessonId = `eder-m${String(n).padStart(2, '0')}-l${l}`;
+    if (!lessonDone(lessonId, completed)) continue;
+    for (const [heard, answer, ...wrong] of rows) (jobs.includes(n) ? own : rest).push({ heard, answer, options: shuffle([answer, ...wrong]), lessonId, dialect: TALK.includes(n) });
+  }
+  const a = shuffle(own);
+  const b = shuffle(rest);
+  const nOwn = Math.min(a.length, Math.max(Math.ceil(size / 2), size - b.length));
+  return shuffle([...a.slice(0, nOwn), ...b.slice(0, size - nOwn)]);
 }

@@ -11,6 +11,7 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 - Opening the link: language (Español / English / Deutsch / Türkçe) → **account is required** (Google, Microsoft, passkey or e-mail + password; no guest mode) → name, German level, department.
 - Progress, words, cards, mistakes and the membership (`settings.team`: link tag, department, level) are saved to the account (`user_profile_state`, RLS). On a new phone signing in is enough; the link is not needed again.
 - If the cloud cannot be read at sign-in, no empty profile is opened: a retry screen appears. `/eder` shows whether the last progress reached the account; it is pushed again when the phone is back online.
+- `/eder/hoeren` is a listening round of up to 8 sentences from `replies.ts`: finished lessons only, at least half from the own job, wrong answers come back at the end.
 - E-mail sign-up needs confirmation (`mailer_autoconfirm: false`, read 2026-12-23). The built-in Supabase mail service has a very low hourly limit: for a whole team use Google / Microsoft or set up custom SMTP.
 - The Supabase project was **paused** on 2026-12-23 (sign-in impossible) and restored on the owner's request. Free projects pause again after a period without activity.
 - **New link** (someone leaves, link leaked): pick a new random key, put `sha256(key)` into `TEAM_KEY_HASH`, deploy. Everybody needs the new link, accounts included; progress stays.
@@ -44,6 +45,7 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 | Almer Wallfahrt, Saturday after 24 August | berchtesgaden.de |
 | Pinzgau words Mötz, Iachtaug, agratt, Doggl; region differences | salzburg24.at (Sept 2026), salzburgerland.com |
 | Dogs, parking, late check-out, painting workshop, Tiki Bar and package drinks | FAQ pages of the three hotels, read again 2026-12-23. Prices are left out on purpose |
+| Frida: dogs allowed, two at the same time, 30 euros per night; check-in 15, check-out 11 | FAQ page and Furkan (works at the hotel), 2026-12-23 |
 | Alcohol from 16, spirits from 18 | salzburg.gv.at (Jugendschutz) |
 
 To verify by the hotel: number of rooms at Hotel eder and Hotel SEPP (not published, therefore not taught), current times, assembly points.
