@@ -63,7 +63,8 @@ export const ACHIEVEMENTS: Achievement[] = [
     title: 'Modül Ustası',
     desc: 'İlk modül testini geçtin.',
     icon: 'Trophy',
-    check: (p) => Object.keys(p.quizScores).length >= 1,
+    // Personel testleri %70, genel kursun testleri %60 ile geçilir; deneme sınavının kendi rozeti var.
+    check: (p) => Object.entries(p.quizScores).some(([id, s]) => id !== 'exam-a1' && s >= (id.includes('eder-') ? 70 : 60)),
   },
   {
     id: 'first-exam',

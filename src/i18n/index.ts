@@ -119,7 +119,7 @@ export function useT() {
   // app: en ↔ es geçişinde lang aynı kalır ama metinler değişir. version: sözlük sonradan yüklenir.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const t = useCallback((key: MessageKey, vars?: Record<string, string | number>) => translate(lang, key, vars), [app, version]);
-  return { t, lang, locale: LOCALES[lang] };
+  return { t, lang, locale: app === 'es' ? 'es-ES' : LOCALES[lang] };
 }
 
 export type { MessageKey };
@@ -127,5 +127,5 @@ export type { MessageKey };
 /** Yüzde, dile uygun biçimde: tr "%17", de "17 %", en "17%". */
 export function formatPct(n: number, lang: UiLang): string {
   const v = Math.round(n);
-  return lang === 'tr' ? `%${v}` : lang === 'de' ? `${v} %` : `${v}%`;
+  return lang === 'tr' ? `%${v}` : lang === 'de' || getAppLang() === 'es' ? `${v} %` : `${v}%`;
 }

@@ -217,7 +217,7 @@ export default function Review() {
       <div className="pb-6 pt-5">
         {!flipped && (
           <form
-            className="mb-3 flex gap-2"
+            className="mb-3 flex flex-wrap gap-2"
             onSubmit={(e) => {
               e.preventDefault();
               if (typed.trim()) checkTyped();
@@ -231,7 +231,7 @@ export default function Review() {
               autoCapitalize="off"
               aria-label={t('review.typeAria')}
               placeholder={t('review.typePlaceholder')}
-              className="input min-w-0 flex-1"
+              className="input min-w-[12rem] flex-1"
             />
             <Button type="submit" variant="secondary" disabled={!typed.trim()}>
               {t('review.check')}

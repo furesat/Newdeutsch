@@ -402,7 +402,7 @@ function FlipCard({ front, back }: { front: string; back: string }) {
         }
       }}
       className="relative h-28 w-full cursor-pointer text-left [perspective:1000px]"
-      aria-label={`Kart: ${front}`}
+      aria-label={front}
     >
       <motion.div
         className="relative h-full w-full [transform-style:preserve-3d]"

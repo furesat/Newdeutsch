@@ -63,6 +63,7 @@ const tr = {
   seen: 'Öğretmenin adını, bölümünü, bitirdiğin dersleri, test sonuçlarını ve çalıştığın günleri görür. Notlarını, hatalarını ve ses kayıtlarını görmez.',
   seenTitle: 'Yeni: öğretmenin ilerlemeni görebilir',
   seenOk: 'Tamam, görebilir',
+  seenStop: 'Artık görmesin',
 };
 type Copy = typeof tr;
 
@@ -127,6 +128,7 @@ const de: Copy = {
   seen: 'Deine Lehrkraft sieht deinen Namen, deine Abteilung, deine fertigen Lektionen, deine Testergebnisse und die Tage, an denen du gelernt hast. Notizen, Fehler und Sprachaufnahmen sieht sie nicht.',
   seenTitle: 'Neu: Deine Lehrkraft kann deinen Fortschritt sehen',
   seenOk: 'In Ordnung',
+  seenStop: 'Nicht mehr zeigen',
 };
 
 const en: Copy = {
@@ -190,6 +192,7 @@ const en: Copy = {
   seen: 'Your teacher sees your name, your department, the lessons you finished, your test results and the days you studied. They do not see your notes, mistakes or voice recordings.',
   seenTitle: 'New: your teacher can see your progress',
   seenOk: 'OK, that’s fine',
+  seenStop: 'Stop sharing',
 };
 
 const es: Copy = {
@@ -253,6 +256,7 @@ const es: Copy = {
   seen: 'Tu profesor ve tu nombre, tu departamento, las lecciones terminadas, los resultados de los tests y los días que has estudiado. No ve tus notas, tus errores ni tus grabaciones de voz.',
   seenTitle: 'Nuevo: tu profesor puede ver tu progreso',
   seenOk: 'De acuerdo',
+  seenStop: 'Dejar de compartir',
 };
 
 export const TEACHER_COPY: Record<AppLang, Copy> = { tr, de, en, es };

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLang } from '@/i18n';
@@ -119,9 +119,19 @@ describe('teacher panel screen', () => {
     expect(useStore.getState().settings.team?.share).toBe(true);
     expect(screen.queryByText(TEACHER_COPY.tr.seenTitle)).toBeNull();
     expect(screen.getByText(TEACHER_COPY.tr.seen)).toBeInTheDocument();
-    saveMembership('service', true);
+    act(() => saveMembership('service', true));
     expect(useStore.getState().settings.team).toMatchObject({ dept: 'service', share: true });
     expect(screen.queryByText(TEACHER_COPY.tr.title)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: TEACHER_COPY.tr.seenStop }));
+    expect(useStore.getState().settings.team).toEqual({ tag: expect.stringMatching(/^eder:/), dept: 'service', basics: true });
+  });
+
+  it('gives the module badge only for a passed test', () => {
+    const { recordQuiz } = useStore.getState();
+    recordQuiz('es-eder-m00-test', 63);
+    expect(useStore.getState().progress.achievements).not.toContain('first-module');
+    recordQuiz('es-eder-m00-test', 71);
+    expect(useStore.getState().progress.achievements).toContain('first-module');
   });
 
   it('shows the shortcut only to teachers', async () => {

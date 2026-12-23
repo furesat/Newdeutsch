@@ -204,13 +204,15 @@ export function useCountUp(target: number, ms = 1300): number {
 /** Yarım daire neon gösterge: yay dolar, ortadaki yüzde sayarak yükselir; isteğe bağlı geçme çizgisi. */
 export function ScoreGauge({ value, caption, pass, className }: { value: number; caption: string; pass?: number; className?: string }) {
   const uid = useId().replace(/:/g, '');
+  const { locale } = useT();
+  const pct = (n: number) => new Intl.NumberFormat(locale, { style: 'percent' }).format(n);
   const v = Math.max(0, Math.min(1, value));
   const shown = useCountUp(v);
   const arc = 'M20 110 A 90 90 0 0 1 200 110';
   const passPt = pass === undefined ? null : { a: Math.PI * (1 - pass) };
   return (
     <figure className={cn('m-0', className)}>
-      <svg viewBox="0 0 220 124" className="mx-auto w-full max-w-[260px]" role="img" aria-label={`${caption}: yüzde ${Math.round(v * 100)}`}>
+      <svg viewBox="0 0 220 124" className="mx-auto w-full max-w-[260px]" role="img" aria-label={`${caption}: ${pct(v)}`}>
         <defs>
           <DuskGradient id={`g${uid}`} x2={220} />
         </defs>
@@ -229,7 +231,7 @@ export function ScoreGauge({ value, caption, pass, className }: { value: number;
           />
         )}
         <text x="110" y="100" textAnchor="middle" fontSize="38" fontWeight="800" fill="currentColor" className="tabular-nums">
-          %{Math.round(shown * 100)}
+          {pct(shown)}
         </text>
       </svg>
       <figcaption className="-mt-1 text-[13px] font-semibold text-muted">{caption}</figcaption>

@@ -23,7 +23,7 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 - Shows per person: name, department, finished staff lessons, best result / last attempt / attempts / date per module test, days studied, last save. A second view lists every test with average and who has not passed. Export as CSV for Excel.
 - **Access is decided in the database**, not in the app: `supabase/migrations/0007_team_teachers.sql` adds `team_teachers` (rows only by the owner, SQL Editor) and `team_overview()` (security definer; error 42501 for everybody else). RLS on `user_profile_state` is unchanged.
 - Add a teacher: `insert into public.team_teachers (user_id) select id from auth.users where email = '…' on conflict do nothing;` (the person must have signed in once). Remove: delete the row.
-- **Only staff who saw the notice** (`settings.team.share`): new people see it in the setup, earlier members get a card on `/eder`. Until then they are only counted ("waiting"). Other users of deutschda.org are never included. Not returned: e-mail, notes, words, mistakes, answers, recordings. The privacy page says the same in TR/DE/EN: keep all three places in step.
+- **Only staff who saw the notice** (`settings.team.share`): new people see it in the setup, earlier members get a card on `/eder`. Until then they are only counted ("waiting"). The notice can be withdrawn at the bottom of `/eder`; the person then disappears from the list again. Other users of deutschda.org are never included. Not returned: e-mail, notes, words, mistakes, answers, recordings. The privacy page says the same in TR/DE/EN: keep all three places in step.
 - `progress.quizLog` (last score, attempts, day) exists since 2026-12-23; older tests have only the best score.
 - Results come from the person's own account data, so they are a learning aid, not proof for an official exam.
 - Open: the hotel should clarify with its employment-law adviser / works council whether staff learning data may be evaluated this way.
@@ -37,7 +37,7 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 - `more.ts` = one more job lesson per department (m05–m08 lesson 3, m09 lessons 3 and 4), all four languages inline.
 - `replies.ts` = "your turn": three situations per lesson (heard sentence, right answer, two wrong ones), German only, shown as its own step after the dialogue.
 - `tips.ts` = one extra pitfall per hotel lesson for English and for Spanish speakers.
-- Interface: `src/i18n/es.ts` is a partial layer over English (`getLang()` stays `en`, `getAppLang()` says `es`). Not in Spanish: general A1–B1 course (English A1 instead), Goethe, C1, games, Sprechen.
+- Interface: `src/i18n/es.ts` is a partial layer over English (`getLang()` stays `en`, `getAppLang()` says `es`). Sprechen, Dein Weg, games and grammar are hidden from staff who do not learn in Turkish; their middle tab opens `/eder/hoeren`. Not in Spanish: general A1–B1 course (English A1 instead), Goethe, C1, games, Sprechen.
 - Another explanation language (hr, hu, ro, uk …) = a new column + a builder language + a `Course.lang` value.
 - Guests are addressed with du/ihr (hotel culture); hint about Sie in `eder-m02-l2`.
 

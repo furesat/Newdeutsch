@@ -14,6 +14,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CompactTitleBar } from '@/features/native/CompactTitleBar';
 import { CamRightPanel } from '@/features/native/CamRightPanel';
 import {
+  Ear,
   Home, Map, Music, RefreshCw, GraduationCap, BookOpenCheck, User,
   Flame, Zap, Settings, BookOpen, Mic, Ellipsis, Gamepad2, Rocket } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -48,11 +49,20 @@ const NATIVE_TABS = [
   { to: '/more', label: 'nav.more' as MessageKey, icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings|spiele)(\/|$)/.test(p) },
 ];
 
+/** Konuşma laboratuvarının cümleleri Türkçe açıklamalıdır: başka dilde öğrenen personelde ortadaki düğme dinleme turunu açar. */
+function useNativeTabs() {
+  const hidden = useHiddenEntry();
+  return hidden('/sprechen')
+    ? NATIVE_TABS.map((x) => (x.to === '/sprechen' ? { ...x, to: '/eder/hoeren', label: 'ex.listen' as MessageKey, icon: Ear, match: (p: string) => p === '/eder/hoeren' } : x))
+    : NATIVE_TABS;
+}
+
 function NativeTabBar({ pathname, collapsed, onExpand, onCollapse }: { pathname: string; collapsed: boolean; onExpand: () => void; onCollapse: () => void }) {
   const T = useT().t;
   const activeProfileId = useStore((s) => s.settings.activeProfileId);
   const due = useLiveQuery(() => countDue(), [activeProfileId], 0) ?? 0;
-  const current = NATIVE_TABS.find((x) => x.match(pathname)) ?? NATIVE_TABS[0];
+  const tabs = useNativeTabs();
+  const current = tabs.find((x) => x.match(pathname)) ?? tabs[0];
   return (
     <>
       {/* Açıkken dışarı dokununca geri kapanır (ana sayfa hariç). */}
@@ -100,9 +110,9 @@ function NativeTabBar({ pathname, collapsed, onExpand, onCollapse }: { pathname:
         transition={{ duration: 0.22 }}
         className="grid h-16 grid-cols-5 items-center px-1.5"
       >
-        {NATIVE_TABS.map((t) => {
+        {tabs.map((t) => {
           const active = t.match(pathname);
-          if (t.to === '/sprechen')
+          if (t.to === '/sprechen' || t.to === '/eder/hoeren')
             return (
               <li key={t.to} className="relative flex justify-center">
                 <Link
