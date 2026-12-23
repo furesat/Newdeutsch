@@ -116,7 +116,7 @@ export const m01: TeamModule = {
         ex: [
           ['Die Anreise im Sepp ist ab 15 Uhr.', 'Sepp’te giriş 15’ten itibaren.', 'Arrival at the Sepp is from 3 pm.'],
           ['Brunch gibt es im Sepp von 7:30 bis 13 Uhr.', 'Sepp’te brunch 7.30’dan 13’e kadar.', 'Brunch at the Sepp is from 7:30 to 1 pm.'],
-          ['Im Eder beginnt die Anreise um 14 Uhr.', 'Eder’de giriş saat 14’te başlıyor.', 'At the Eder arrival starts at 2 pm.'],
+          ['Im Eder beginnt die Anreise um 15 Uhr.', 'Eder’de giriş saat 15’te başlıyor.', 'At the Eder arrival starts at 3 pm.'],
         ],
         pit: [['"in 15 Uhr" yok: um 15 Uhr.', 'Never "in 15 Uhr": um 15 Uhr.']],
       },
@@ -132,15 +132,15 @@ export const m01: TeamModule = {
       note: {
         title: ['Saat tablosu (Aralık 2026)', 'Timetable (December 2026)'],
         md: [
-          '**Eder:** giriş 14’ten, çıkış 11’e kadar, resepsiyon 8–22, kahvaltı 7.30–10.30, akşam 18–20. **Sepp:** giriş 15’ten, çıkış 12’ye kadar, resepsiyon 8–17.30, brunch 7.30–13, akşam 18.30–20. **Frida:** giriş 15’ten, çıkış 11’e kadar, resepsiyon 7.30–21, kahvaltı 7–10.30, öğle 12–14, Jause 14–17, akşam 17.30–20.30. Saatler değişebilir; emin değilsen resepsiyona sor.',
-          '**Eder:** check-in from 2 pm, check-out by 11, reception 8–22, breakfast 7:30–10:30, dinner 18–20. **Sepp:** check-in from 3 pm, check-out by 12, reception 8–17:30, brunch 7:30–13, dinner 18:30–20. **Frida:** check-in from 3 pm, check-out by 11, reception 7:30–21, breakfast 7–10:30, lunch 12–14, Jause 14–17, dinner 17:30–20:30. Times can change; if unsure, ask reception.',
+          '**Eder:** giriş 15’ten, çıkış 11’e kadar, resepsiyon 8–22, kahvaltı 7.30–10.30, akşam 18–20. **Sepp:** giriş 15’ten, çıkış 11’e kadar, resepsiyon 8–17.30, brunch 7.30–13, akşam 18.30–20. **Frida:** giriş 15’ten, çıkış 11’e kadar, resepsiyon 7.30–21, kahvaltı 7–10.30, öğle 12–14, Jause 14–17, akşam 17.30–20.30. Saatler değişebilir; emin değilsen resepsiyona sor.',
+          '**Eder:** check-in from 3 pm, check-out by 11, reception 8–22, breakfast 7:30–10:30, dinner 18–20. **Sepp:** check-in from 3 pm, check-out by 11, reception 8–17:30, brunch 7:30–13, dinner 18:30–20. **Frida:** check-in from 3 pm, check-out by 11, reception 7:30–21, breakfast 7–10:30, lunch 12–14, Jause 14–17, dinner 17:30–20:30. Times can change; if unsure, ask reception.',
         ],
       },
       ex: [
         { k: 'mc', q: ['Frida’da giriş saati?', 'Check-in time at the Frida?'], o: ['ab 15 Uhr', 'ab 11 Uhr', 'ab 18 Uhr'] },
         { k: 'fill', q: 'Frühstück gibt es im Frida von 7 Uhr ___ 10:30 Uhr.', a: 'bis' },
         { k: 'fill', q: 'Das Zimmer ist ___ 15 Uhr fertig.', a: 'ab', alts: ['um'], hint: ['-den itibaren', 'from'] },
-        { k: 'order', s: ['Die Abreise im Sepp ist bis 12 Uhr.', 'Sepp’te çıkış saat 12’ye kadar.', 'Departure at the Sepp is by 12.', 'En el Sepp la salida es hasta las 12 h.'] },
+        { k: 'order', s: ['Die Abreise im Sepp ist bis 11 Uhr.', 'Sepp’te çıkış saat 11’e kadar.', 'Departure at the Sepp is by 11.', 'En el Sepp la salida es hasta las 11 h.'] },
         { k: 'tf', text: 'Brunch gibt es im Sepp von 7:30 bis 13 Uhr.', s: 'Um 12 Uhr gibt es noch Brunch.', a: true },
         { k: 'say', s: ['Wann gibt es Frühstück?', 'Kahvaltı ne zaman?', 'When is breakfast?'], alts: ['Wann ist Frühstück?', 'Wann ist das Frühstück?'] },
       ],
