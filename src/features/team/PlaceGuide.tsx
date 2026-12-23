@@ -42,7 +42,7 @@ export default function PlaceGuide() {
           {STOPS.map((s, i) => (
             <li key={s.name} className={cn('relative pl-9', i < STOPS.length - 1 && 'pb-4')}>
               {i < STOPS.length - 1 && <span aria-hidden className="absolute bottom-0 left-[11px] top-3 w-0.5 bg-primary/40" />}
-              <span aria-hidden className={cn('absolute left-0 top-0 grid h-6 w-6 place-items-center rounded-full border-2 border-primary', s.lift ? 'bg-primary text-white' : 'bg-surface')}>{s.lift && <CableCar size={13} />}</span>
+              <span aria-hidden className={cn('absolute left-0 top-0 grid h-6 w-6 place-items-center rounded-full border-2 border-primary', s.lift ? 'bg-surface text-primary' : 'bg-surface')}>{s.lift && <CableCar size={13} />}</span>
               <p><span className="block font-bold leading-snug" lang="de">{s.name}</span><span className="text-muted">{x(s.text)}</span></p>
             </li>
           ))}

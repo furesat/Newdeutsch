@@ -124,7 +124,7 @@ function ReadingQuestion({ q, activityId, translationSeen }: { q: { q: string; a
           )}
         </div>
       ) : (
-        <button type="button" onClick={() => setRevealed(true)} className="text-xs font-semibold text-muted underline decoration-dotted underline-offset-4">
+        <button type="button" onClick={() => setRevealed(true)} className="min-h-[36px] text-xs font-semibold text-muted underline decoration-dotted underline-offset-4">
           {t('rd.show')}
         </button>
       )}

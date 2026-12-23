@@ -13,6 +13,8 @@ import { onSyncStatus, syncNow, type SyncStatus } from '@/lib/sync';
 import { DEPARTMENTS, pendingJoin, saveMembership, useMembership, type Department } from '@/lib/teamAccess';
 import type { CourseLang } from '@/types/progress';
 import { fillCopy, useTeamCopy } from './copy';
+import { TeacherCard } from './TeacherCard';
+import { useTeacherCopy } from './teacherCopy';
 import { VillageScene } from './VillageScene';
 import { AT_VOICE, BASICS, PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, phrases, searchPhrases, sentenceOfDay, teamCourse } from './plan';
 
@@ -20,6 +22,7 @@ const SOS = ['144', '122', '133', '140'] as const;
 
 export default function TeamHome() {
   const c = useTeamCopy();
+  const { seen, seenStop } = useTeacherCopy();
   const courseLang = useStore((s) => s.settings.courseLang);
   const completed = useStore((s) => s.progress.completedLessons);
   const name = useStore((s) => (s.settings.profiles.find((p) => p.id === s.settings.activeProfileId) ?? s.settings.profiles[0])?.name ?? '');
@@ -79,6 +82,8 @@ export default function TeamHome() {
       </header>
 
       <div className="space-y-8 px-4 pt-4">
+        {membership && !membership.share && <SeenNotice onOk={() => saveMembership(dept, basics, true)} />}
+        <TeacherCard />
         <section className="card space-y-4 p-5" aria-label={c.next}>
           {next ? (
             <>
@@ -178,8 +183,26 @@ export default function TeamHome() {
         </section>
 
         <p className="text-sm text-muted">{c.source}</p>
+        {membership?.share && (
+          <div>
+            <p className="text-sm text-muted">{seen}</p>
+            <button type="button" className="min-h-[44px] text-sm font-semibold text-muted underline underline-offset-4" onClick={() => saveMembership(dept, basics, false)}>{seenStop}</button>
+          </div>
+        )}
       </div>
     </div>
+  );
+}
+
+/** Panelden önce katılanlar: öğretmenin neyi göreceğini okuyup onaylar; onaylamadan panelde görünmez. */
+function SeenNotice({ onOk }: { onOk: () => void }) {
+  const c = useTeacherCopy();
+  return (
+    <section className="card space-y-3 p-4" aria-labelledby="team-seen">
+      <h2 id="team-seen" className="font-bold">{c.seenTitle}</h2>
+      <p>{c.seen}</p>
+      <Button variant="secondary" onClick={onOk}>{c.seenOk}</Button>
+    </section>
   );
 }
 
@@ -222,7 +245,7 @@ function DeptPicker({ value, label, names, onPick }: { value: Department; label:
           type="button"
           aria-pressed={value === d}
           onClick={() => onPick(d)}
-          className={cn('min-h-[44px] rounded-full border px-4 text-sm font-semibold', value === d ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text')}
+          className={cn('min-h-[44px] rounded-full border px-4 text-sm font-semibold', value === d ? 'border-text bg-text text-bg' : 'border-border bg-surface text-text')}
         >
           {names[d]}
         </button>

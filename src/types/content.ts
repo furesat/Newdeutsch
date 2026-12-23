@@ -168,6 +168,8 @@ export interface WordOrder {
   promptMd?: string;
   words: string[];
   answer: string;
+  /** Aynı kelimelerle kurulan, yine doğru olan başka dizilimler. */
+  alts?: string[];
 }
 export interface DialogueComplete {
   kind: 'dialogue-complete';

@@ -17,7 +17,7 @@ export const TIPS: Record<string, { en: string; es: string }> = {
   '6-3': { en: '"some soap" needs no word for "some": Wir brauchen Seife.', es: '"Ya no queda jabón" = Wir haben keine Seife mehr. "Todavía" = noch, "ya" = schon.' },
   '7-1': { en: 'False friend: ich will = I want. For orders say Ich möchte or Ich hätte gern.', es: '"Quiero" = Ich möchte o Ich hätte gern. "Ich will" suena brusco.' },
   '7-2': { en: 'False friend: das Menü is a set meal; the menu is die Speisekarte.', es: 'Ojo: das Menü es el menú fijo; la carta es die Speisekarte.' },
-  '7-3': { en: '"a glass of water" has no "of" in German: ein Glas Wasser.', es: '"Una copa de vino" sin "de": ein Glas Wein. Ojo: "zusammen" = todo junto en una cuenta.' },
+  '7-3': { en: 'bar means cash, not a bar: Zahlt ihr bar oder mit Karte?', es: '"Una copa de vino" sin "de": ein Glas Wein. Ojo: "zusammen" = todo junto en una cuenta.' },
   '8-1': { en: '"hot": heiß for temperature, scharf for spicy food.', es: '"Caliente" = heiß; "picante" = scharf; warm es solo templado.' },
   '8-2': { en: 'False friend: das Gift = poison. Watch for it on cleaning products.', es: 'Aprende esta palabra: das Gift = veneno. Puede estar en los productos de limpieza.' },
   '8-3': { en: 'False friend: the German "Chef" is any boss, not only a cook.', es: 'Falso amigo: "Chef" en alemán es cualquier jefe, no solo el de cocina.' },

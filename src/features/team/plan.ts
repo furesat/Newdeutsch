@@ -2,11 +2,10 @@
 import type { Course, Lesson, Module } from '@/types/content';
 import type { Department } from '@/lib/teamAccess';
 import type { CourseLang } from '@/types/progress';
-import { TEAM_COURSES } from '@/content/team';
-import { REPLIES } from '@/content/team/replies';
+import { teamContent } from '@/content/course';
 import { mcSeed, mulberry32 } from '@/lib/mcShuffle';
 
-export const teamCourse = (lang: CourseLang | undefined): Course => TEAM_COURSES[lang ?? 'tr'];
+export const teamCourse = (lang: CourseLang | undefined): Course => teamContent().TEAM_COURSES[lang ?? 'tr'];
 
 /** Bölüm → modül sırası (6'sı da resepsiyon/kat/servis/mutfak/aile-teknik modüllerine bağlı). */
 export const DEPT_MODULE: Record<Department, number> = { reception: 5, housekeeping: 6, service: 7, kitchen: 8, family: 9, tech: 9 };
@@ -137,7 +136,7 @@ export function earRound(d: Department, completed: Record<string, boolean>, seed
   const jobs = jobModules(d);
   const own: EarQuestion[] = [];
   const rest: EarQuestion[] = [];
-  for (const [key, rows] of Object.entries(REPLIES)) {
+  for (const [key, rows] of Object.entries(teamContent().REPLIES)) {
     const [n, l] = key.split('-').map(Number);
     const lessonId = `eder-m${String(n).padStart(2, '0')}-l${l}`;
     if (!lessonDone(lessonId, completed)) continue;

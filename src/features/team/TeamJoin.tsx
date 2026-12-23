@@ -10,6 +10,7 @@ import { useStore } from '@/store/useStore';
 import { LANG_NAMES, setLang, useAppLang, useT } from '@/i18n';
 import type { CourseLang } from '@/types/progress';
 import { cn } from '@/lib/utils';
+import { useTeacherCopy } from './teacherCopy';
 import { useTeamCopy } from './copy';
 import { VillageScene } from './VillageScene';
 
@@ -128,6 +129,7 @@ export default function TeamJoin() {
 /** Hesap hazır: ad, Almanca düzeyi ve bölüm. Seçimler hesabın profiline yazılır. */
 function Setup() {
   const c = useTeamCopy();
+  const { seen } = useTeacherCopy();
   const auth = useAuth();
   const app = useAppLang();
   const onboarded = useStore((s) => s.settings.onboarded);
@@ -142,7 +144,7 @@ function Setup() {
     if (profile) store.updateProfile(profile.id, { name: name.trim() });
     store.setSettings({ courseLang: app, ...(onboarded ? {} : { level: 'A1' as const }) });
     if (!onboarded) store.finishOnboarding(10);
-    saveMembership(dept, basics);
+    saveMembership(dept, basics, true);
   }
 
   return (
@@ -176,6 +178,7 @@ function Setup() {
           ))}
         </div>
       </fieldset>
+      <p className="text-sm text-muted">{seen}</p>
       <Button full size="lg" type="submit" disabled={!dept || basics === undefined || !name.trim()}>{c.start}</Button>
     </form>
   );

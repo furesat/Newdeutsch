@@ -12,7 +12,7 @@ import { motion } from 'framer-motion';
 import { X, ArrowLeft, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
 import { useNextModuleId } from '@/features/team/useNextModule';
 import { useTeamCopy } from '@/features/team/copy';
-import { isTeamModuleId } from '@/content/team';
+import { isTeamModuleId } from '@/content/team/ids';
 import { TEAM_HOME } from '@/lib/teamAccess';
 import { contentLangOf, getLesson } from '@/content/course';
 import type { Block } from '@/types/content';
@@ -200,7 +200,7 @@ export default function LessonPage() {
       </header>
 
       <div className="grid flex-1 gap-4 px-4 py-5 pb-24 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <main className="min-w-0">
+        <div className="min-w-0">
           {step === 0 && <SceneSlot module={activeModule} />}
           {step === 0 && <Warmup key={activeLesson.id} moduleId={activeModule.id} lessonId={activeLesson.id} />}
           <motion.div
@@ -223,7 +223,7 @@ export default function LessonPage() {
             )}
             {current.type === 'exercise' ? (
               <div className="space-y-4">
-                {current.title && <h3 className="flex items-center gap-2 text-lg font-bold"><PencilLine size={18} className="shrink-0 text-muted" aria-hidden /> {current.title}</h3>}
+                {current.title && <h2 className="flex items-center gap-2 text-lg font-bold"><PencilLine size={18} className="shrink-0 text-muted" aria-hidden /> {current.title}</h2>}
                 <MistakeSourceProvider value={{ source: 'lesson', ref: activeLesson.id, label: activeLesson.title }}>
                   <EvidenceSourceProvider value={{ source: 'lesson', ref: activeLesson.id, level: levelOfModuleId(activeModule.id) }}>
                     <ExercisePlayer
@@ -243,7 +243,7 @@ export default function LessonPage() {
             )}
           </motion.div>
           <LessonNotes lessonId={activeLesson.id} />
-        </main>
+        </div>
         <LessonVocabularyPanel items={lessonVocabulary} />
       </div>
 
@@ -284,7 +284,7 @@ export default function LessonPage() {
       {confirmExit && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-6" role="dialog" aria-modal="true">
           <div className="card w-full max-w-xs space-y-4 p-5 text-center">
-            <h3 className="text-lg font-bold">{t('lesson.exitQ')}</h3>
+            <h2 className="text-lg font-bold">{t('lesson.exitQ')}</h2>
             <p className="text-sm text-muted">{t('lesson.exitDesc')}</p>
             <div className="grid grid-cols-2 gap-2">
               <Button variant="secondary" onClick={() => setConfirmExit(false)}>{t('lesson.stay')}</Button>

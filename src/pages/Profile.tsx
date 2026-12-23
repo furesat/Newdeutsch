@@ -19,6 +19,8 @@ import { Icon } from '@/components/ui/Icon';
 import { todayStr, cn } from '@/lib/utils';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_BANNER_FOCUS } from '@/lib/scenes';
+import { doneCount, teamCourse } from '@/features/team/plan';
+import { useMembership } from '@/lib/teamAccess';
 import { LearningMetricsCard } from '@/features/profile/LearningMetricsCard';
 
 export default function Profile() {
@@ -40,8 +42,14 @@ export default function Profile() {
 
   const appLang = useAppLang();
   const turkishCourse = useStore((st) => (st.settings.courseLang ?? 'tr') === 'tr');
-  const totalLessons = useMemo(() => COURSE.modules.reduce((n, m) => n + m.lessons.length, 0), []);
-  const doneLessons = Object.values(progress.completedLessons).filter(Boolean).length;
+  // Personelde sayaç personel kursunu gösterir (genel A1'in 43 dersini değil).
+  const team = !!useMembership();
+  const courseLang = useStore((st) => st.settings.courseLang);
+  const course = team ? teamCourse(courseLang) : COURSE;
+  const totalLessons = useMemo(() => course.modules.reduce((n, m) => n + m.lessons.length, 0), [course]);
+  const doneLessons = team
+    ? course.modules.reduce((n, m) => n + doneCount(m, progress.completedLessons), 0)
+    : Object.values(progress.completedLessons).filter(Boolean).length;
   const accuracy = progress.exercisesAnswered
     ? Math.round((progress.exercisesCorrect / progress.exercisesAnswered) * 100)
     : 0;
@@ -64,7 +72,7 @@ export default function Profile() {
     { icon: Zap, label: 'XP', n: progress.xp, cls: 'text-primary' },
     { icon: BookMarked, label: t('prof.words'), n: progress.wordsLearned, cls: 'text-info' },
     { icon: CheckCircle2, label: t('prof.lessons'), n: doneLessons, suffix: `/${totalLessons}`, cls: 'text-teal' },
-    { icon: Target, label: t('prof.accuracy'), n: accuracy, prefix: lang === 'tr' ? '%' : undefined, suffix: lang === 'de' ? ' %' : lang === 'en' ? '%' : undefined, cls: 'text-die' },
+    { icon: Target, label: t('prof.accuracy'), n: accuracy, prefix: lang === 'tr' ? '%' : undefined, suffix: lang === 'de' || appLang === 'es' ? ' %' : lang === 'en' ? '%' : undefined, cls: 'text-die' },
   ];
 
   return (

@@ -52,7 +52,7 @@ export const reception3: TeamLesson = {
       'Im Frida sind Hunde erlaubt, aber nur zwei Hunde gleichzeitig. Ein Hund kostet 30 Euro pro Nacht. Die Gäste sollen ihn vorher anmelden. Ins Restaurant und in die Wasserwelt darf er nicht. Auch im Eder und im Sepp sind Hunde auf Anfrage erlaubt und kosten 30 Euro pro Nacht. In den Wellnessbereich dürfen sie nicht. Beim Frida kann man vor dem Hotel oder in der Tiefgarage parken. Eine späte Abreise ist möglich, wenn das Zimmer frei ist. Sie kostet extra.',
       'Frida’da köpek serbest, ama aynı anda yalnızca iki köpek olabilir. Bir köpek gecelik 30 euro. Misafirler onu önceden bildirmeli. Restorana ve su dünyasına giremez. Eder ve Sepp’te de köpek önceden sorularak kabul edilir ve gecelik 30 eurodur. Wellness bölümüne giremez. Frida’da otelin önüne ya da yeraltı garajına park edilebilir. Oda boşsa geç çıkış mümkündür. Ek ücretlidir.',
       'Dogs are allowed at the Frida, but only two dogs at the same time. A dog costs 30 euros per night. The guests should register it in advance. It may not enter the restaurant or the water world. Dogs are also allowed on request at the Eder and the Sepp and cost 30 euros per night. They may not enter the wellness area. At the Frida you can park in front of the hotel or in the underground garage. A late check-out is possible if the room is free. It costs extra.',
-      'En el Frida se admiten perros, pero solo dos a la vez. Un perro cuesta 30 euros por noche. Los huéspedes deben avisar antes. No puede entrar en el restaurante ni en la zona de agua. En el Eder y el Sepp también se admiten perros si se pregunta antes, y cuestan 30 euros por noche. No pueden entrar en la zona de wellness. En el Frida se puede aparcar delante del hotel o en el garaje subterráneo. La salida tardía es posible si la habitación está libre. Cuesta un suplemento.',
+      'En el Frida se admiten perros, pero solo dos a la vez. Un perro cuesta 30 euros por noche. Los huéspedes deben avisar antes. No puede entrar en el restaurante ni en la zona de agua. En el Eder y el Sepp también se admiten perros si se pregunta antes, y cuestan 30 euros por noche. No pueden entrar en la zona de wellness. En el Frida se puede aparcar delante del hotel o en el garaje subterráneo. La salida tardía es posible si la habitación está libre. Tiene un suplemento.',
     ],
     qa: [['Wie viele Hunde dürfen gleichzeitig im Frida sein?', 'Zwei.'], ['Was kostet ein Hund im Frida?', '30 Euro pro Nacht.'], ['Wo kann man beim Frida parken?', 'Vor dem Hotel oder in der Tiefgarage.'], ['Wann ist eine späte Abreise möglich?', 'Wenn das Zimmer frei ist.']],
   },
@@ -252,7 +252,7 @@ export const kitchen3: TeamLesson = {
     { w: ['das Gemüse', 'sebze', 'vegetables', 'la verdura'], ex: ['Wasch bitte das Gemüse.', 'Sebzeleri yıka lütfen.', 'Please wash the vegetables.', 'Lava la verdura, por favor.'], d: 'zum Beispiel Karotten und Salat' },
     { w: ['das Fleisch', 'et', 'meat', 'la carne'], ex: ['Das Fleisch bleibt im Kühlhaus.', 'Et soğuk odada kalır.', 'The meat stays in the cold store.', 'La carne se queda en la cámara fría.'], d: 'zum Beispiel vom Rind oder Huhn' },
     { w: ['vorbereiten', 'hazırlamak', 'to prepare', 'preparar'], ex: ['Wir bereiten das Frühstück für das Frida vor.', 'Frida’nın kahvaltısını hazırlıyoruz.', 'We are preparing breakfast for the Frida.', 'Preparamos el desayuno para el Frida.'], d: 'alles machen, bevor es losgeht' },
-    { w: ['rühren', 'karıştırmak', 'to stir', 'remover'], ex: ['Rühr bitte die Suppe um.', 'Çorbayı karıştır lütfen.', 'Please stir the soup.', 'Remueve la sopa, por favor.'], d: 'mit dem Löffel im Kreis bewegen' },
+    { w: ['umrühren', 'karıştırmak', 'to stir', 'remover'], ex: ['Rühr bitte die Suppe um.', 'Çorbayı karıştır lütfen.', 'Please stir the soup.', 'Remueve la sopa, por favor.'], d: 'mit dem Löffel im Kreis bewegen' },
     { w: ['genug', 'yeterince', 'enough', 'suficiente'], ex: ['Haben wir genug Eier?', 'Yeterince yumurtamız var mı?', 'Do we have enough eggs?', '¿Tenemos suficientes huevos?'], d: 'so viel, wie man braucht' },
   ],
   dialogue: {
@@ -295,7 +295,7 @@ export const kitchen3: TeamLesson = {
   note: {
     title: ['Kesik ve yanık', 'Cuts and burns', 'Cortes y quemaduras', 'Schnitt und Verbrennung'],
     md: [
-      'Kendini kestin mi? İşi bırak ve söyle: *"Ich habe mich geschnitten."* Yandın mı? *"Ich habe mich verbrannt."* Yanığı hemen ılık-serin akan suyun altına tut. İlk yardım kutusunun yerini bugün sor: *"Wo ist der Verbandskasten?"* Ağır durumda **144**.',
+      'Kendini kestin mi? İşi bırak ve söyle: *"Ich habe mich geschnitten."* Yandın mı? *"Ich habe mich verbrannt."* Yanığı hemen serin akan suyun altına tut. İlk yardım kutusunun yerini bugün sor: *"Wo ist der Verbandskasten?"* Ağır durumda **144**.',
       'Did you cut yourself? Stop and say so: *"Ich habe mich geschnitten."* Burnt yourself? *"Ich habe mich verbrannt."* Hold a burn under cool running water at once. Ask today where the first-aid kit is: *"Wo ist der Verbandskasten?"* In a serious case call **144**.',
       '¿Te has cortado? Para y dilo: *"Ich habe mich geschnitten."* ¿Te has quemado? *"Ich habe mich verbrannt."* Pon la quemadura enseguida bajo agua corriente fresca. Pregunta hoy dónde está el botiquín: *"Wo ist der Verbandskasten?"* Si es grave, llama al **144**.',
       'Hast du dich geschnitten? Hör auf zu arbeiten und sag es: *"Ich habe mich geschnitten."* Verbrannt? *"Ich habe mich verbrannt."* Halte die Stelle sofort unter kühles, fließendes Wasser. Frag heute, wo der Verbandskasten ist: *"Wo ist der Verbandskasten?"* Ist es schlimm, ruf **144**.',
@@ -386,7 +386,7 @@ export const family3: TeamLesson = {
     { k: 'order', s: ['Hab keine Angst, ich bleibe bei dir.', 'Korkma, yanındayım.', 'Don’t be afraid, I will stay with you.', 'No tengas miedo, me quedo contigo.'] },
     { k: 'mcb', q: ['Dinle: Çocuğun nesi var?', 'Listen: what is wrong with the child?', 'Escucha: ¿qué le pasa al niño?', 'Hör zu: Was hat das Kind?'], audio: 'Mein Knie tut weh.', o: [['Dizi acıyor.', 'Its knee hurts.', 'Le duele la rodilla.', 'Schmerzen am Knie.'], ['Karnı aç.', 'It is hungry.', 'Tiene hambre.', 'Großen Hunger.'], ['Yorgun.', 'It is tired.', 'Está cansado.', 'Es möchte schlafen.']] },
     { k: 'tf', text: 'Die Malwerkstatt im Frida ist von 14 bis 17 Uhr offen.', s: 'Um 18 Uhr malen die Kinder dort noch.', a: false },
-    { k: 'say', s: ['Warum weinst du?', 'Neden ağlıyorsun?', 'Why are you crying?', '¿Por qué lloras?'] },
+    { k: 'say', alts: ['Wieso weinst du?'], s: ['Warum weinst du?', 'Neden ağlıyorsun?', 'Why are you crying?', '¿Por qué lloras?'] },
   ],
   spot: [['Ist das eure Kind?', 2, 'euer', ['das Kind → euer Kind', 'das Kind → euer Kind', 'das Kind → euer Kind', 'das Kind → euer Kind']]],
   speak: [
@@ -416,7 +416,7 @@ export const tech4: TeamLesson = {
   dialogue: {
     at: ['Hotel Sepp, 21 numaralı oda', 'Hotel Sepp, room 21', 'Hotel Sepp, habitación 21', 'Hotel Sepp, Zimmer 21'],
     lines: [
-      ['Murat', 'Guten Tag, Haustechnik! Darf ich hereinkommen?', 'İyi günler, teknik servis! Girebilir miyim?', 'Hello, maintenance! May I come in?', '¡Buenos días, mantenimiento! ¿Puedo pasar?'],
+      ['Murat', 'Hallo, Haustechnik! Darf ich hereinkommen?', 'Merhaba, teknik servis! Girebilir miyim?', 'Hello, maintenance! May I come in?', '¡Hola, mantenimiento! ¿Puedo pasar?'],
       ['Herr Maier', 'Ja, bitte. Die Heizung wird nicht warm.', 'Evet, buyurun. Kalorifer ısınmıyor.', 'Yes, please. The heating does not get warm.', 'Sí, pase. La calefacción no calienta.'],
       ['Murat', 'Ich schaue sie mir an. Seit wann ist das so?', 'Bir bakayım. Ne zamandan beri böyle?', 'I will have a look at it. Since when has it been like this?', 'Voy a mirarla. ¿Desde cuándo está así?'],
       ['Herr Maier', 'Seit gestern Abend. Dauert es lange?', 'Dün akşamdan beri. Uzun sürer mi?', 'Since yesterday evening. Will it take long?', 'Desde ayer por la noche. ¿Tarda mucho?'],
@@ -443,7 +443,7 @@ export const tech4: TeamLesson = {
   reading: {
     title: ['Karlı sabah', 'A snowy morning', 'Una mañana con nieve', 'Ein Morgen mit viel Schnee'],
     text: [
-      'In der Nacht hat es in Maria Alm viel geschneit. Murat beginnt schon um fünf Uhr. Zuerst räumt er den Eingang vom Eder. Dann streut er Salz, denn die Stiege ist glatt. Auch der Notausgang muss frei sein. Vom Dach vom Sepp hängen große Eiszapfen. Das ist gefährlich. Murat sperrt den Weg ab und ruft seinen Chef an.',
+      'In der Nacht hat es in Maria Alm viel geschneit. Murat beginnt schon um fünf Uhr. Zuerst räumt er den Eingang vom Eder. Dann streut er Salz, denn die Stiege ist glatt. Auch der Notausgang muss frei sein. Am Dach vom Sepp hängen große Eiszapfen. Das ist gefährlich. Murat sperrt den Weg ab und ruft seinen Chef an.',
       'Gece Maria Alm’de çok kar yağdı. Murat saat beşte başlıyor bile. Önce Eder’in girişini temizliyor. Sonra tuz serpiyor, çünkü merdiven kaygan. Acil çıkış da açık olmalı. Sepp’in çatısından büyük buz sarkıtları sarkıyor. Bu tehlikeli. Murat yolu kapatıyor ve şefini arıyor.',
       'It snowed a lot in Maria Alm during the night. Murat starts as early as five o’clock. First he clears the entrance of the Eder. Then he puts down salt, because the steps are slippery. The emergency exit has to be clear, too. Big icicles hang from the roof of the Sepp. That is dangerous. Murat closes off the path and calls his boss.',
       'Por la noche ha nevado mucho en Maria Alm. Murat empieza ya a las cinco. Primero limpia la entrada del Eder. Luego echa sal, porque la escalera resbala. La salida de emergencia también tiene que estar libre. Del tejado del Sepp cuelgan grandes carámbanos. Es peligroso. Murat cierra el paso y llama a su jefe.',
@@ -464,8 +464,8 @@ export const tech4: TeamLesson = {
     { k: 'fill', q: 'Die Heizung ist ___ gestern kalt.', a: 'seit' },
     { k: 'order', s: ['Ich drehe kurz das Wasser ab.', 'Suyu kısa süre kapatıyorum.', 'I am turning the water off for a moment.', 'Cierro el agua un momento.'] },
     { k: 'mcb', q: ['Dinle: Ne yapman gerekiyor?', 'Listen: what do you have to do?', 'Escucha: ¿qué tienes que hacer?', 'Hör zu: Was sollst du machen?'], audio: 'Kannst du bitte vor dem Eingang Schnee räumen?', o: [['kar temizlemek', 'clear snow', 'quitar la nieve', 'den Weg frei machen'], ['ışığı onarmak', 'repair the light', 'reparar la luz', 'das Licht reparieren'], ['suyu kapatmak', 'turn off the water', 'cerrar el agua', 'das Wasser abdrehen']] },
-    { k: 'tf', text: 'Vom Dach hängen Eiszapfen. Murat sperrt den Weg ab.', s: 'Gäste sollen jetzt dort stehen.', a: false },
-    { k: 'say', s: ['Seit wann ist das so?', 'Ne zamandan beri böyle?', 'Since when has it been like this?', '¿Desde cuándo está así?'] },
+    { k: 'tf', text: 'Vom Dach hängen Eiszapfen. Murat sperrt den Weg ab.', s: 'Gäste dürfen jetzt dort gehen.', a: false },
+    { k: 'say', alts: ['Seit wann ist es so?'], s: ['Seit wann ist das so?', 'Ne zamandan beri böyle?', 'Since when has it been like this?', '¿Desde cuándo está así?'] },
   ],
   spot: [['Ich komme seit zehn Minuten, warte bitte.', 2, 'in', ['Gelecek: in zehn Minuten.', 'In the future: in zehn Minuten.', 'En el futuro: in zehn Minuten.', 'In der Zukunft: in zehn Minuten.']]],
   speak: [

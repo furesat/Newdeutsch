@@ -10,7 +10,7 @@ export const BADGES: Record<string, readonly [Text, Text, Text]> = {
   "lesson-25": [["Lernprofi", "Du hast 25 Lektionen fertig."], ["Lesson lover", "You finished 25 lessons."], ["Amante de las lecciones", "Has terminado 25 lecciones."]],
   "c1-first": [["C1-Reise", "Du hast deine erste C1-Lektion fertig."], ["C1 traveller", "You finished your first C1 lesson."], ["Viaje al C1", "Has terminado tu primera lección C1."]],
   "c1-lesson-10": [["C1-Profi", "Du hast 10 C1-Lektionen fertig."], ["C1 master", "You finished 10 C1 lessons."], ["Maestro C1", "Has terminado 10 lecciones C1."]],
-  "first-module": [["Modul geschafft", "Du hast deinen ersten Modultest gemacht."], ["Module master", "You took your first module test."], ["Módulo superado", "Has hecho tu primer test de módulo."]],
+  "first-module": [["Modul geschafft", "Du hast deinen ersten Modultest bestanden."], ["Module master", "You passed your first module test."], ["Módulo superado", "Has aprobado tu primer test de módulo."]],
   "first-exam": [["Generalprobe", "Du hast deine erste Übungsprüfung gemacht."], ["Dress rehearsal", "You finished your first mock exam."], ["Ensayo general", "Has hecho tu primer examen de prueba."]],
   "perfect-quiz": [["Fehlerfrei! 💯", "Volle Punktzahl in einem Test."], ["Flawless! 💯", "Full marks in a test."], ["¡Sin fallos! 💯", "Puntuación máxima en un test."]],
   "perfect-quiz-5": [["Perfekt", "Volle Punktzahl in 5 Tests."], ["Perfectionist", "Full marks in 5 tests."], ["Perfeccionista", "Puntuación máxima en 5 tests."]],

@@ -63,8 +63,11 @@ const lessonObjective = (mod: Module, lesson: Lesson, prev?: Lesson): LearningOb
 
 let cache: Map<string, LearningObjective> | null = null;
 let byRef: Map<string, string[]> | null = null;
+let built = 0; // kurs sayısı: personel dersleri sonradan eklenirse dizin yenilenir
+const stale = () => !cache || built !== TYPED_COURSES.length;
 
 function build() {
+  built = TYPED_COURSES.length;
   cache = new Map();
   byRef = new Map();
   for (const course of TYPED_COURSES)
@@ -81,25 +84,25 @@ function build() {
 }
 
 export function allObjectives(): LearningObjective[] {
-  if (!cache) build();
+  if (stale()) build();
   return [...cache!.values()];
 }
 
 export function objectivesForLesson(lessonId: string): LearningObjective[] {
-  if (!cache) build();
+  if (stale()) build();
   const o = cache!.get(`obj:${lessonId}`);
   return o ? [o] : [];
 }
 
 export function objectiveById(id: string): LearningObjective | undefined {
-  if (!cache) build();
+  if (stale()) build();
   return cache!.get(id);
 }
 
 /** Kanıtın ref'i (ders/modül kimliği) → bağlı hedefler. */
 export function objectiveIdsForRef(ref: string | undefined): string[] {
   if (!ref) return [];
-  if (!byRef) build();
+  if (stale()) build();
   return byRef!.get(ref) ?? [];
 }
 
@@ -120,7 +123,7 @@ export function unlinkedContent(): string[] {
 
 /** Hedefin kanıtları hangi ref'lerde: ders hedefi → ders; modül hedefi → modül testi + dersleri. */
 export function refsForObjective(id: string): string[] {
-  if (!byRef) build();
+  if (stale()) build();
   const refs: string[] = [];
   for (const [ref, ids] of byRef!) if (ids.includes(id)) refs.push(ref);
   return refs;

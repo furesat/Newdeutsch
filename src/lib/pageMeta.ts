@@ -67,6 +67,13 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: 'Hören und antworten | Deutsch da!', description: 'Hör Sätze aus dem Hotelalltag und wähl die passende Antwort.' },
     en: { title: 'Listen and answer | Deutsch da!', description: 'Listen to sentences you hear at the hotel and choose the right answer.' },
   },
+  // Teacher panel: access is checked by the database (team_teachers).
+  '/eder/lehrer': {
+    noindex: true,
+    tr: { title: 'Öğretmen paneli | Deutsch da!', description: 'Ekibin dersleri ve test sonuçları. Yalnız öğretmenler için.' },
+    de: { title: 'Lehrerbereich | Deutsch da!', description: 'Lektionen und Testergebnisse des Teams. Nur für Lehrende.' },
+    en: { title: 'Teacher panel | Deutsch da!', description: 'Lessons and test results of the team. For teachers only.' },
+  },
   '/gulben': {
     noindex: true,
     tr: { title: 'Hızlandırılmış A1 | Deutsch da!', description: 'A1 temelini tekrar eden sekiz haftalık çalışma yolu.' },

@@ -2,6 +2,7 @@ import { Volume2 } from 'lucide-react';
 import { speak, ttsSupported } from '@/lib/tts';
 import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
+import { useT } from '@/i18n';
 import type { SpeakerGender } from '@/lib/azureSpeech';
 
 export function SpeakButton({
@@ -22,6 +23,7 @@ export function SpeakButton({
   size?: number;
 }) {
   const settings = useStore((s) => s.settings);
+  const { t } = useT();
   if (!ttsSupported()) return null;
   return (
     <button
@@ -30,9 +32,9 @@ export function SpeakButton({
         e.stopPropagation();
         speak(text, { rate: settings.ttsRate, accent: settings.ttsAccent, voice, gender, vary: settings.ttsVariety !== false });
       }}
-      aria-label={label ?? `Dinle: ${text}`}
+      aria-label={label ?? `${t('ex.listen')}: ${text}`}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full p-1.5 text-primary transition-colors hover:bg-primary-soft active:scale-90',
+        'relative inline-flex shrink-0 items-center after:absolute after:-inset-1.5 after:content-[\'\'] justify-center rounded-full p-1.5 text-primary transition-colors hover:bg-primary-soft active:scale-90',
         className,
       )}
     >

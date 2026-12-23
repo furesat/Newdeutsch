@@ -16,7 +16,7 @@ export const m05: TeamModule = {
       min: 13,
       words: [
         { w: ['willkommen', 'hoş geldiniz', 'welcome'], ex: ['Herzlich willkommen in Maria Alm!', 'Maria Alm’e hoş geldiniz!', 'A warm welcome to Maria Alm!'] },
-        { w: ['die Reservierung', 'rezervasyon', 'reservation'], pl: 'die Reservierungen', ex: ['Ich finde eure Reservierung.', 'Rezervasyonunuzu buluyorum.', 'I am finding your reservation.'] },
+        { w: ['die Reservierung', 'rezervasyon', 'reservation'], pl: 'die Reservierungen', ex: ['Ich habe eure Reservierung gefunden.', 'Rezervasyonunuzu buldum.', 'I have found your reservation.'] },
         { w: ['der Ausweis', 'kimlik', 'ID card'], pl: 'die Ausweise', ex: ['Kann ich bitte euren Ausweis haben?', 'Kimliğinizi alabilir miyim?', 'Can I have your ID, please?'] },
         { w: ['der Meldeschein', 'konaklama kayıt formu', 'registration form'], pl: 'die Meldescheine', ex: ['Bitte füllt den Meldeschein aus.', 'Lütfen kayıt formunu doldurun.', 'Please fill in the registration form.'] },
         { w: ['die Zimmerkarte', 'oda kartı', 'room key card'], pl: 'die Zimmerkarten', ex: ['Hier ist eure Zimmerkarte.', 'İşte oda kartınız.', 'Here is your key card.'] },
@@ -30,11 +30,11 @@ export const m05: TeamModule = {
         at: ['Frida’da giriş', 'Check-in at the Frida'],
         lines: [
           ['Lena', 'Griaß eich und herzlich willkommen im Frida!', 'Merhaba, Frida’ya hoş geldiniz!', 'Hello and a warm welcome to the Frida!'],
-          ['Martin', 'Hallo! Wir haben eine Reservierung. Familie Huber.', 'Merhaba! Rezervasyonumuz var. Huber ailesi.', 'Hello! We have a reservation. The Huber family.'],
+          ['Thomas', 'Hallo! Wir haben eine Reservierung. Familie Huber.', 'Merhaba! Rezervasyonumuz var. Huber ailesi.', 'Hello! We have a reservation. The Huber family.'],
           ['Lena', 'Super, ich habe euch gefunden. Kann ich bitte die Ausweise haben?', 'Harika, buldum. Kimlikleri alabilir miyim?', 'Great, I found you. Can I have your IDs, please?'],
-          ['Martin', 'Hier, bitte. Wo ist unser Zimmer?', 'Buyurun. Odamız nerede?', 'Here you are. Where is our room?'],
+          ['Thomas', 'Hier, bitte. Wo ist unser Zimmer?', 'Buyurun. Odamız nerede?', 'Here you are. Where is our room?'],
           ['Lena', 'Im zweiten Stock. Der Lift ist dort rechts.', 'İkinci katta. Asansör orada sağda.', 'On the second floor. The lift is over there on the right.'],
-          ['Martin', 'Danke! Wann gibt es Abendessen?', 'Teşekkürler! Akşam yemeği ne zaman?', 'Thanks! When is dinner?'],
+          ['Thomas', 'Danke! Wann gibt es Abendessen?', 'Teşekkürler! Akşam yemeği ne zaman?', 'Thanks! When is dinner?'],
           ['Lena', 'Von 17:30 bis 20:30 Uhr. Schönen Urlaub!', '17.30’dan 20.30’a kadar. İyi tatiller!', 'From 5:30 to 8:30 pm. Enjoy your holiday!'],
         ],
       },
@@ -73,7 +73,7 @@ export const m05: TeamModule = {
         { k: 'order', s: ['Könntet ihr bitte hier unterschreiben?', 'Burayı imzalar mısınız?', 'Could you please sign here?'] },
         { k: 'mcb', q: ['Dinle: Misafir ne soruyor?', 'Listen: what is the guest asking?'], audio: 'Können wir mit Karte bezahlen?', o: [['kartla ödeme', 'paying by card'], ['oda kartı', 'the key card'], ['harita', 'a map']] },
         { k: 'tf', text: 'Familie Huber reist am Sonntag ab.', s: 'Familie Huber kommt am Sonntag an.', a: false },
-        { k: 'say', s: ['Hier ist eure Zimmerkarte.', 'İşte oda kartınız.', 'Here is your key card.'] },
+        { k: 'say', alts: ['Das ist eure Zimmerkarte.'], s: ['Hier ist eure Zimmerkarte.', 'İşte oda kartınız.', 'Here is your key card.'] },
       ],
       spot: [['Kann ich euch noch hilfe?', 4, 'helfen', ['Sonda mastar: helfen.', 'Infinitive at the end: helfen.']]],
       speak: [
@@ -102,11 +102,11 @@ export const m05: TeamModule = {
         at: ['Oda çok sıcak', 'The room is too hot'],
         lines: [
           ['Julia', 'Entschuldigung, in unserem Zimmer ist es viel zu warm.', 'Pardon, odamız fazla sıcak.', 'Excuse me, it is much too warm in our room.'],
-          ['Murat', 'Oje, das tut mir leid. Welche Zimmernummer habt ihr?', 'Eyvah, üzgünüm. Oda numaranız kaç?', 'Oh dear, I am sorry. What is your room number?'],
+          ['Mert', 'Oje, das tut mir leid. Welche Zimmernummer habt ihr?', 'Eyvah, üzgünüm. Oda numaranız kaç?', 'Oh dear, I am sorry. What is your room number?'],
           ['Julia', 'Zweihundertvierzehn.', 'İki yüz on dört.', 'Two hundred and fourteen.'],
-          ['Murat', 'Danke. Ich kümmere mich sofort darum.', 'Teşekkürler. Hemen ilgileniyorum.', 'Thank you. I will take care of it right away.'],
+          ['Mert', 'Danke. Ich kümmere mich sofort darum.', 'Teşekkürler. Hemen ilgileniyorum.', 'Thank you. I will take care of it right away.'],
           ['Julia', 'Wie lange dauert das?', 'Ne kadar sürer?', 'How long will it take?'],
-          ['Murat', 'Unser Techniker kommt in zehn Minuten. Ich rufe euch danach an.', 'Teknisyenimiz on dakikada geliyor. Sonra sizi ararım.', 'Our technician will be there in ten minutes. I will call you afterwards.'],
+          ['Mert', 'Unser Techniker kommt in zehn Minuten. Ich rufe euch danach an.', 'Teknisyenimiz on dakikada geliyor. Sonra sizi ararım.', 'Our technician will be there in ten minutes. I will call you afterwards.'],
         ],
       },
       grammar: {
@@ -170,7 +170,7 @@ export const m06: TeamModule = {
       min: 12,
       words: [
         { w: ['das Bett', 'yatak', 'bed'], pl: 'die Betten', ex: ['Ich mache das Bett.', 'Yatağı yapıyorum.', 'I am making the bed.'] },
-        { w: ['das Handtuch', 'havlu', 'towel'], pl: 'die Handtücher', ex: ['Hier sind frische Handtücher.', 'Temiz havlular burada.', 'Here are fresh towels.'] },
+        { w: ['das Handtuch', 'havlu', 'towel'], pl: 'die Handtücher', ex: ['Hier sind frische Handtücher.', 'İşte temiz havlular.', 'Here are fresh towels.'] },
         { w: ['das Leintuch', 'çarşaf', 'bed sheet'], pl: 'die Leintücher', ex: ['Das Leintuch ist sauber.', 'Çarşaf temiz.', 'The sheet is clean.'] },
         { w: ['der Polster', 'yastık', 'pillow'], pl: 'die Pölster', ex: ['Der Gast braucht noch einen Polster.', 'Misafirin bir yastığa daha ihtiyacı var.', 'The guest needs one more pillow.'] },
         { w: ['die Decke', 'yorgan, battaniye', 'blanket, duvet'], pl: 'die Decken', ex: ['Die Decke liegt auf dem Bett.', 'Yorgan yatağın üstünde.', 'The duvet is on the bed.'] },
@@ -230,7 +230,7 @@ export const m06: TeamModule = {
       ],
       spot: [['Ich habe das Bett gemachen.', 4, 'gemacht', ['machen → gemacht.', 'machen → gemacht.']]],
       speak: [
-        ['Hier sind frische Handtücher.', 'Temiz havlular burada.', 'Here are fresh towels.'],
+        ['Hier sind frische Handtücher.', 'İşte temiz havlular.', 'Here are fresh towels.'],
         ['Zimmer zweihundertvierzehn ist fertig.', '214 numaralı oda hazır.', 'Room two hundred and fourteen is ready.'],
         ['Ich fange mit den Abreisen an.', 'Çıkışlardan başlıyorum.', 'I will start with the departures.'],
       ],
@@ -441,8 +441,8 @@ export const m07: TeamModule = {
       note: {
         title: ['Alerjen harfleri', 'Allergen letters'],
         md: [
-          'Avusturya menülerinde harf kodu vardır: **A** gluten, **C** yumurta, **D** balık, **E** yer fıstığı, **G** süt, **H** kabuklu yemiş, **L** kereviz, **M** hardal. Speck domuz etidir; misafire söyle. Emin değilsen her zaman mutfağa sor.',
-          'Austrian menus use letter codes: **A** gluten, **C** egg, **D** fish, **E** peanut, **G** milk, **H** tree nuts, **L** celery, **M** mustard. Speck is pork; tell the guest. If you are not sure, always ask the kitchen.',
+          'Avusturya menülerinde harf kodu vardır: **A** gluten, **C** yumurta, **D** balık, **E** yer fıstığı, **G** süt, **H** kabuklu yemiş, **L** kereviz, **M** hardal. Bu yalnızca bir kısmı: toplam 14 alerjen var. Speck domuz etidir; misafire söyle. Emin değilsen her zaman mutfağa sor.',
+          'Austrian menus use letter codes: **A** gluten, **C** egg, **D** fish, **E** peanut, **G** milk, **H** tree nuts, **L** celery, **M** mustard. This is only part of the list: there are 14 allergens in total. Speck is pork; tell the guest. If you are not sure, always ask the kitchen.',
         ],
       },
       ex: [

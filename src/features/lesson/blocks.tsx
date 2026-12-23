@@ -105,9 +105,9 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
   return (
     <section>
       {block.title && (
-        <h3 className="mb-2 flex items-center gap-2 text-lg font-bold">
+        <h2 className="mb-2 flex items-center gap-2 text-lg font-bold">
           <span className="block-accent h-5 w-1.5 rounded-full bg-primary" aria-hidden /> {stripLeadingEmoji(block.title)}
-        </h3>
+        </h2>
       )}
       <div role="list" className="space-y-2">
         {block.items.map((it) => {
@@ -222,9 +222,9 @@ function TableView({ table }: { table: GrammarTable }) {
 export function GrammarBlockView({ block, source, lang }: { block: GrammarBlock; source?: string; lang?: CourseLang }) {
   return (
     <section className="space-y-3">
-      <h3 className="flex items-center gap-2 text-lg font-bold text-info">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-info">
         <span className="block-accent h-5 w-1.5 shrink-0 rounded-full bg-info" aria-hidden /> {stripLeadingEmoji(block.title)}
-      </h3>
+      </h2>
       <MarkdownLite text={block.explanationMd} className="text-[15px]" />
       {block.tables?.map((t, i) => <TableView key={i} table={t} />)}
       {block.examples.length > 0 && (
@@ -275,9 +275,9 @@ export function DialogueBlockView({ block, source, lang, moduleId }: { block: Di
   const voices = vary ? dialogueVoices(speakers, accent, (sp) => dialogueSpeakerGender(sp, block.lines)) : {};
   return (
     <section className="space-y-2">
-      <h3 className="flex items-center gap-2 text-lg font-bold">
+      <h2 className="flex items-center gap-2 text-lg font-bold">
         <MessagesSquare size={20} className="text-muted" aria-hidden /> {tt('block.dialogue')}
-      </h3>
+      </h2>
       {block.situation && (
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
           <Chip className="bg-surface-2">{block.situation}</Chip>
@@ -332,9 +332,9 @@ export function ReadingBlockView({ block, source, lang }: { block: ReadingBlock;
   const [trSeen, setTrSeen] = useState(false);
   return (
     <section className="space-y-3">
-      <h3 className="flex items-center gap-2 text-lg font-bold">
+      <h2 className="flex items-center gap-2 text-lg font-bold">
         <BookOpen size={20} className="text-muted" aria-hidden /> {block.title ?? tt('blk.reading')}
-      </h3>
+      </h2>
       <Card className="space-y-2">
         <div className="flex items-start gap-2">
           <SpeakButton text={block.textDe} size={16} />
@@ -376,9 +376,9 @@ export function CultureNoteView({ block }: { block: CultureNote }) {
 export function FlashcardBlockView({ block }: { block: FlashcardBlock }) {
   return (
     <section className="space-y-2">
-      <h3 className="flex items-center gap-2 text-lg font-bold">
+      <h2 className="flex items-center gap-2 text-lg font-bold">
         <Layers size={20} className="text-muted" aria-hidden /> {tt('blk.cards')}
-      </h3>
+      </h2>
       <div className="grid gap-2">
         {block.cards.map((c, i) => (
           <FlipCard key={i} front={c.front} back={c.back} />
@@ -402,7 +402,7 @@ function FlipCard({ front, back }: { front: string; back: string }) {
         }
       }}
       className="relative h-28 w-full cursor-pointer text-left [perspective:1000px]"
-      aria-label={`Kart: ${front}`}
+      aria-label={front}
     >
       <motion.div
         className="relative h-full w-full [transform-style:preserve-3d]"
@@ -447,9 +447,9 @@ export function SpeakingBlockView({ block, speakKey }: { block: SpeakingBlock; s
   const gender = block.modelPhrases.map((p) => textGender(p.split(' = ')[0])).find(Boolean);
   return (
     <section className="space-y-3">
-      <h3 className="flex items-center gap-2 text-lg font-bold text-teal">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-teal">
         <MessageSquareQuote size={20} /> {tt('blk.speaking')}
-      </h3>
+      </h2>
       <Card className="space-y-3 border-teal/30 bg-teal/5">
         <p className="text-[15px]">{block.prompt}</p>
         <div className="space-y-2">

@@ -1,6 +1,6 @@
 import type { Course } from '@/types/content';
 import type { Progress, Settings } from '@/types/progress';
-import { isTeamModuleId } from '@/content/team';
+import { isTeamModuleId } from '@/content/team/ids';
 
 // Modül kilidi isteğe bağlı (Ayarlar → Modül kilidi). Varsayılan: kapalı, her modüle girilebilir.
 // progress.unlockedModules yine tutulur: kilit açılınca sıralı ilerleme kaldığı yerden sürer.

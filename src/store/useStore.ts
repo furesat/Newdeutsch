@@ -296,6 +296,7 @@ export const useStore = create<StoreState>((set, get) => ({
       ...progress,
       quizScores: { ...progress.quizScores, [quizId]: best },
       assessedQuizScores: { ...progress.assessedQuizScores, [quizId]: Math.max(progress.assessedQuizScores?.[quizId] ?? 0, score) },
+      quizLog: { ...progress.quizLog, [quizId]: { s: score, n: (progress.quizLog?.[quizId]?.n ?? 0) + 1, at: todayStr() } },
       xp: progress.xp + 30,
       perfectQuizCount: (progress.perfectQuizCount ?? 0) + (isPerfect ? 1 : 0),
     };
