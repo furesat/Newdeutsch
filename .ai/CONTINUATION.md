@@ -1,6 +1,6 @@
 st: active
 phase: review
-last: "Turkish-only sections hidden from menus for staff learning in another language (src/lib/turkishOnly.ts); /gulben is now called Hızlandırılmış A1 (route and saved marks unchanged); Readable staff link /eder-collection#<word>; Staff listening round /eder/hoeren added on top of the Frida dog rule (PR #331)."
+last: "Maria Alm guide for new staff at /eder/ort; Turkish-only sections hidden from menus for staff learning in another language (src/lib/turkishOnly.ts); /gulben is now called Hızlandırılmış A1 (route and saved marks unchanged); Readable staff link /eder-collection#<word>; Staff listening round /eder/hoeren added on top of the Frida dog rule (PR #331)."
 chg:
 - f: src/features/team/{EarRound.tsx,plan.ts,copy.ts,TeamHome.tsx}, src/App.tsx, src/lib/pageMeta.ts
   a: add

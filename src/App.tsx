@@ -53,6 +53,7 @@ const Academy = lazy(() => import('@/features/academy/AcademyApp'));
 // Personel bölümü (özel bağlantı, docs/EDER_TEAM.md).
 const TeamHome = lazy(() => import('@/features/team/TeamHome'));
 const EarRound = lazy(() => import('@/features/team/EarRound'));
+const PlaceGuide = lazy(() => import('@/features/team/PlaceGuide'));
 const TeamJoin = lazy(() => import('@/features/team/TeamJoin'));
 const Games = lazy(() => import('@/pages/Games'));
 const GamePlay = lazy(() => import('@/pages/GamePlay'));
@@ -228,6 +229,7 @@ export default function App() {
             {/* Personel bağlantısı gerekir (yukarıdaki kapı); noindex, sitemap'te yok. */}
             <Route path="/eder" element={<TeamHome />} />
             <Route path="/eder-collection" element={<Navigate to={TEAM_HOME} replace />} />
+            <Route path="/eder/ort" element={<PlaceGuide />} />
             <Route path="/eder/hoeren" element={<EarRound />} />
             <Route path="/module/:id" element={<ModuleDetail />} />
             <Route path="/lesson/:id" element={<LessonPage />} />

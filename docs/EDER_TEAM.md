@@ -48,6 +48,11 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 | Dogs, parking, late check-out, painting workshop, Tiki Bar and package drinks | FAQ pages of the three hotels, read again 2026-12-23. Prices are left out on purpose |
 | Frida: dogs allowed, two at the same time, 30 euros per night; check-in 15, check-out 11 | FAQ page and Furkan (works at the hotel), 2026-12-23 |
 | Eder, Sepp: dogs on request, 30 euros per dog per night, not in the wellness area | hoteleder.com/faq, edersepp.com/en/faq, read 2026-12-23. Where a time differs, the website wins (Furkan) |
+| Guide: lines 620, 621, shuttles, ski pass rule, valley stations, parking | hochkoenig.at (Anreise ins Skigebiet), winter 2026/27, read 2026-12-23 |
+| Guide: stops of line 620 | moovitapp.com, transitapp.com (not official); the timetable from 2026-12-13 could not be read, so the page links to salzburg-verkehr.at |
+| Guide: heights and capacity of the lifts | skiamade.com lift table |
+| Guide: Gemeindeamt, bank, pharmacy, doctor, supermarket | maria-alm.at, raiffeisen.at, hochkoenig-apotheke.at, doktor-gems.at, herold.at (Billa) |
+| Guide: registration in 3 days, Anmeldebescheinigung in 4 months, 141, 1450 | oesterreich.gv.at, wko.at, gesundheit.gv.at |
 | Alcohol from 16, spirits from 18 | salzburg.gv.at (Jugendschutz) |
 
 To verify by the hotel: number of rooms at Hotel eder and Hotel SEPP (not published, therefore not taught), current times, assembly points.

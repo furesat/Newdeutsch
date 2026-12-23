@@ -28,6 +28,8 @@ import { cardsFromLesson } from '@/lib/cards';
 import { moduleHero } from '@/lib/scenes';
 import More from '@/pages/More';
 import TeamHome from '@/features/team/TeamHome';
+import * as guide from '@/content/team/guide';
+import PlaceGuide from '@/features/team/PlaceGuide';
 import EarRound from '@/features/team/EarRound';
 import TeamJoin, { browserLang } from '@/features/team/TeamJoin';
 
@@ -314,6 +316,19 @@ describe('team UI', () => {
     expect(links()).toEqual(['/artikel']);
     useStore.setState((s) => ({ settings: { ...s.settings, team: undefined, courseLang: 'en' } }));
     expect(links()).toEqual(['/spiele', '/grammar', '/artikel']);
+  });
+  it('guide: complete in four languages, with map, phone and German sentences', () => {
+    const walk = (v: unknown): void => {
+      if (Array.isArray(v) && v.length && v.every((s) => typeof s === 'string')) for (const s of v) expect(s.trim(), String(v[0])).not.toBe('');
+      else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+    };
+    walk(guide);
+    const all = JSON.stringify([guide.BUS_SAY, guide.LIFT_SAY, guide.PLACE_SAY, guide.FIRST_SAY]);
+    expect(all).not.toMatch(/\bIhnen\b|\bSie\b/);
+    render(<MemoryRouter><PlaceGuide /></MemoryRouter>);
+    expect(screen.getByRole('heading', { level: 1, name: 'Maria Alm rehberi' })).toBeInTheDocument();
+    expect(document.querySelector('a[href="tel:+4365847705"]')).toBeTruthy();
+    expect(document.querySelectorAll('a[href^="https://www.google.com/maps"]').length).toBe(guide.LIFTS.length + guide.PLACES.length);
   });
   it('join: without the link it stays locked', async () => {
     render(<MemoryRouter initialEntries={['/eder#k=wrongkey']}><TeamJoin /></MemoryRouter>);
