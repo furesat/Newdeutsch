@@ -1,7 +1,10 @@
 st: active
 phase: review
-last: "Staff lessons and tests need no typing any more: choices.ts (reading, gaps, fixes), word tiles for sentences and dictation. Before: Teachers see only their hotel, all = Eder Collection (migration 0008, settings.team.hotel); the owner manages teachers in the panel (Teachers.tsx, team_teacher_grants). Before: teacher panel /eder/lehrer (0007 applied 2026-12-23, owner added); staff lessons load only for staff; before that full review of the staff section (texts, word orders, 192 Spanish keys, accessibility, course chunks)."
+last: "Picture rounds /eder/bilder (picture + sound, no translation, 11 topics, progress.pics). Before: Staff lessons and tests need no typing any more: choices.ts (reading, gaps, fixes), word tiles for sentences and dictation. Before: Teachers see only their hotel, all = Eder Collection (migration 0008, settings.team.hotel); the owner manages teachers in the panel (Teachers.tsx, team_teacher_grants). Before: teacher panel /eder/lehrer (0007 applied 2026-12-23, owner added); staff lessons load only for staff; before that full review of the staff section (texts, word orders, 192 Spanish keys, accessibility, course chunks)."
 chg:
+- f: src/features/team/{Pictures.tsx,PictureScene.tsx,pictures.ts,picturesCopy.ts}, src/content/team/{pictures.ts,pictureArt.json}
+  a: add
+  n: "Three stages per topic; pictures Microsoft Fluent Emoji (MIT)"
 - f: src/features/team/{TeacherPanel.tsx,teacher.ts,teacherCopy.ts}, supabase/migrations/0007_team_teachers.sql, src/pages/Privacy.tsx
   a: add
   n: "Access checked in the database; only staff with settings.team.share; progress.quizLog"

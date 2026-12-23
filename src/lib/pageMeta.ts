@@ -61,6 +61,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: 'Maria Alm für Neue | Deutsch da!', description: 'Bus, Gondeln, wichtige Orte und die ersten Tage für neue Mitarbeitende.' },
     en: { title: 'Maria Alm for newcomers | Deutsch da!', description: 'Buses, gondolas, useful places and first days for new staff.' },
   },
+  '/eder/bilder': {
+    noindex: true,
+    tr: { title: 'Resimlerle öğren | Deutsch da!', description: 'Otel kelimelerini resim ve sesle, çeviri olmadan öğren.' },
+    de: { title: 'Mit Bildern lernen | Deutsch da!', description: 'Wörter aus dem Hotel mit Bild und Ton lernen, ohne Übersetzung.' },
+    en: { title: 'Learn with pictures | Deutsch da!', description: 'Learn hotel words with pictures and sound, without translation.' },
+  },
   '/eder/hoeren': {
     noindex: true,
     tr: { title: 'Duy ve cevap ver | Deutsch da!', description: 'Otelde duyacağın cümleleri dinle, doğru cevabı seç.' },

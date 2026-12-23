@@ -62,6 +62,8 @@ export interface Progress {
   assessedQuizScores?: Record<string, number>;
   /** Last attempt per quiz: s = score, n = number of attempts, at = day. Kept since the teacher panel (2026-12-23). */
   quizLog?: Record<string, { s: number; n: number; at: string }>;
+  /** Picture rounds of the staff area: "topic-stage" → best score in percent. */
+  pics?: Record<string, number>;
   xp: number;
   streakDays: number;
   lastActiveDate: string; // YYYY-MM-DD
