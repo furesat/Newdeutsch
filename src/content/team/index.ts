@@ -1,5 +1,5 @@
 // Eder Hotels personel kursu (özel bağlantıyla açılan /eder bölümü; docs/EDER_TEAM.md).
-// Tek yazım, üç anlatım dili: eder-mNN (Türkçe), en-eder-mNN (İngilizce), es-eder-mNN (İspanyolca).
+// Tek yazım, dört anlatım dili: eder-mNN (Türkçe), en-eder-… (İngilizce), es-eder-… (İspanyolca), de-eder-… (Almanca).
 // Burada yalnızca otellerin herkese açık bilgileri durur: içerik uygulama paketinde olduğu için gizli bilgi EKLEME.
 import type { Course } from '@/types/content';
 import { buildTeamModule, type TeamLang } from './build';
@@ -22,7 +22,8 @@ const course = (lang: TeamLang): Course => ({
 export const COURSE_EDER: Course = course('tr');
 export const COURSE_EDER_EN: Course = course('en');
 export const COURSE_EDER_ES: Course = course('es');
+export const COURSE_EDER_DE: Course = course('de');
 /** Anlatım diline göre personel kursu. */
-export const TEAM_COURSES: Record<TeamLang, Course> = { tr: COURSE_EDER, en: COURSE_EDER_EN, es: COURSE_EDER_ES };
+export const TEAM_COURSES: Record<TeamLang, Course> = { tr: COURSE_EDER, en: COURSE_EDER_EN, es: COURSE_EDER_ES, de: COURSE_EDER_DE };
 
-export const isTeamModuleId = (id: string): boolean => /^(en-|es-)?eder-m\d{2}/.test(id);
+export const isTeamModuleId = (id: string): boolean => /^(en-|es-|de-)?eder-m\d{2}/.test(id);

@@ -10,7 +10,7 @@ vi.mock('@/lib/db', async (orig) => ({
   saveProgress: vi.fn(async () => undefined),
   saveProfileLearningSettings: vi.fn(async () => undefined),
 }));
-import { COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_ES, isTeamModuleId } from '@/content/team';
+import { COURSE_EDER, COURSE_EDER_DE, COURSE_EDER_EN, COURSE_EDER_ES, isTeamModuleId } from '@/content/team';
 import { ES } from '@/content/team/es';
 import { TIPS } from '@/content/team/tips';
 import { es } from '@/i18n/es';
@@ -22,6 +22,7 @@ import { courseForLevel, getDictionary, hasCourseInLang, practiceCourse } from '
 import { DEPARTMENTS, hasTeamAccess, isTeamPath, joinTeam, keyFrom, saveMembership, TEAM_KEY_HASH } from '@/lib/teamAccess';
 import { dialectQuestion, lessonDone, nextLesson, phrases, searchPhrases, sentenceOfDay, teamPath } from '@/features/team/plan';
 import { pickProfileLearningSettings } from '@/lib/db';
+import { buildModulePlaylist } from '@/lib/listening';
 import { cardsFromLesson } from '@/lib/cards';
 import { moduleHero } from '@/lib/scenes';
 import TeamHome from '@/features/team/TeamHome';
@@ -31,7 +32,7 @@ vi.mock('@/lib/sync', async (orig) => ({ ...(await orig<typeof import('@/lib/syn
 
 const KEY = 'testkey123';
 const HASH = createHash('sha256').update(KEY).digest('hex');
-const courses = [COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_ES];
+const courses = [COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_ES, COURSE_EDER_DE];
 const lessons = courses.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => ({ m, l, lang: c.lang }))));
 
 beforeEach(() => {
@@ -79,9 +80,10 @@ describe('team link', () => {
 });
 
 describe('team content', () => {
-  it('has the same modules in all three languages', () => {
+  it('has the same modules in all four languages', () => {
     expect(COURSE_EDER.modules.map((m) => `en-${m.id}`)).toEqual(COURSE_EDER_EN.modules.map((m) => m.id));
     expect(COURSE_EDER.modules.map((m) => `es-${m.id}`)).toEqual(COURSE_EDER_ES.modules.map((m) => m.id));
+    expect(COURSE_EDER.modules.map((m) => `de-${m.id}`)).toEqual(COURSE_EDER_DE.modules.map((m) => m.id));
     expect(COURSE_EDER.modules).toHaveLength(13);
     for (const { l } of lessons) expect(isTeamModuleId(l.id)).toBe(true);
   });
@@ -98,13 +100,14 @@ describe('team content', () => {
     expect(text).not.toMatch(/\b82 Zimmer/);
   });
   it('names our hotels or our region several times in every lesson', () => {
-    for (const { l } of lessons) {
+    // Almanca anlatımda çeviri satırı yoktur, adlar yalnız bir kez geçer.
+    for (const { l, lang } of lessons) {
       const german = JSON.stringify(l.blocks.filter((b) => b.type !== 'culture'));
-      expect((german.match(/Maria Alm|Frida|\bEder\b|\bSepp\b|Hochkönig|Pinzgau|Natrun/g) ?? []).length, l.id).toBeGreaterThan(2);
+      expect((german.match(/Maria Alm|Frida|\bEder\b|\bSepp\b|Hochkönig|Pinzgau|Natrun/g) ?? []).length, l.id).toBeGreaterThan(lang === 'de' ? 1 : 2);
     }
   });
   it('has no Turkish left in the English version', () => {
-    const strip = JSON.stringify([COURSE_EDER_EN, COURSE_EDER_ES]);
+    const strip = JSON.stringify([COURSE_EDER_EN, COURSE_EDER_ES, COURSE_EDER_DE]);
     expect(strip.match(/[ğışİŞĞ]/g)).toBeNull();
   });
   it('guests are addressed with du/ihr, never Sie', () => {
@@ -228,6 +231,24 @@ describe('Spanish version', () => {
   });
 });
 
+describe('German explained in German', () => {
+  const english = /\b(the|you|your|and|with|what|which|where|how|guest|room)\b/i;
+  it('leaves no English in lessons', () => {
+    const walk = (a: unknown): string[] => (typeof a === 'string' ? [a] : a && typeof a === 'object' ? Object.values(a).flatMap(walk) : []);
+    for (const s of walk(COURSE_EDER_DE.modules)) expect(s).not.toMatch(english);
+  });
+  it('describes every word without repeating it, each description once', () => {
+    const words = COURSE_EDER_DE.modules.flatMap((m) => m.lessons.flatMap((l) => l.blocks.flatMap((b) => (b.type === 'vocab' ? b.items : []))));
+    expect(words.length).toBeGreaterThan(270);
+    expect(new Set(words.map((w) => w.tr)).size).toBe(words.length);
+    for (const w of words) expect(w.tr.toLowerCase().split(/[^a-zäöüß]+/), w.de).not.toContain(w.de.replace(/^(der|die|das) /, '').toLowerCase());
+  });
+  it('plays dialogues without an empty translation step', () => {
+    const items = buildModulePlaylist(COURSE_EDER_DE.modules[1], { vocab: true, dialogues: true, order: 'de-tr' });
+    for (const it of items) for (const s of it.steps) if (s.kind === 'say') expect(s.text.trim(), it.id).not.toBe('');
+  });
+});
+
 describe('team UI', () => {
   it('join asks for an account first and offers no guest mode', async () => {
     __setAuthState({ status: 'signedOut' });
@@ -240,7 +261,7 @@ describe('team UI', () => {
     expect(document.body.textContent).not.toMatch(/guest|misafir/i);
   });
   it('picks the language of the phone', () => {
-    expect([browserLang('es-AR'), browserLang('tr-TR'), browserLang('hr-HR'), browserLang('en-US')]).toEqual(['es', 'tr', 'en', 'en']);
+    expect([browserLang('es-AR'), browserLang('tr-TR'), browserLang('hr-HR'), browserLang('de-AT')]).toEqual(['es', 'tr', 'en', 'de']);
   });
   it('home shows the next lesson and searches phrases', () => {
     render(<MemoryRouter><TeamHome /></MemoryRouter>);

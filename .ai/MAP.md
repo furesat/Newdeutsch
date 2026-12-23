@@ -46,4 +46,4 @@ estate-bots: engine/compat.ts legacy snapshot defaults; engine/bot/{planner,eval
 
 A2 preparation: `/gulben` → `src/pages/GulbenPlan.tsx`, `src/features/gulben/{plan.ts,words.json}`; eight-week A1 path reuses COURSE modules and progress; video/word checklist localStorage per active profile, not cloud. Noindex, not access control.
 
-team: `/eder` (private link `#k=`) -> src/lib/teamAccess.ts (hash, settings.team membership, path rules) -> gate in App.tsx -> src/features/team/{TeamJoin,TeamHome,TeamLink,plan,copy}; content src/content/team/{basics,region,departments,team}.ts + es.ts + tips.ts via build.ts -> TEAM_COURSES (tr/en/es) in TYPED_COURSES (Course.team); docs/EDER_TEAM.md
+team: `/eder` (private link `#k=`) -> src/lib/teamAccess.ts (hash, settings.team membership, path rules) -> gate in App.tsx -> src/features/team/{TeamJoin,TeamHome,TeamLink,plan,copy}; content src/content/team/{basics,region,departments,team}.ts + es.ts + de.ts + tips.ts via build.ts -> TEAM_COURSES (tr/en/es/de) in TYPED_COURSES (Course.team); docs/EDER_TEAM.md

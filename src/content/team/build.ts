@@ -1,11 +1,12 @@
 // Personel kursu (Eder Hotels) — kısa yazım biçiminden normal ders modülü üretir.
-// Her ders bir kez yazılır; Türkçe, İngilizce ve İspanyolca anlatımlı sürümler buradan çıkar. Böylece mevcut ders
+// Her ders bir kez yazılır; Türkçe, İngilizce, İspanyolca ve Almanca anlatımlı sürümler buradan çıkar. Böylece mevcut ders
 // motoru (kartlar, telaffuz, hata defteri, test, akıllı pratik) değişmeden kullanılır.
 import type { Article, Block, Exercise, Lesson, Module, SortItems, VocabItem } from '@/types/content';
+import { DE_STANDARD, DE_TEXT, DE_WORD } from './de';
 import { ES } from './es';
 import { TIPS } from './tips';
 
-export type TeamLang = 'tr' | 'en' | 'es';
+export type TeamLang = 'tr' | 'en' | 'es' | 'de';
 /** [Türkçe, English, Español?] — İspanyolca yoksa es.ts'ten İngilizce metinle bulunur. */
 export type Bi = readonly [string, string, string?];
 /** [Deutsch, Türkçe, English, Español?] — İspanyolca yoksa es.ts'ten Almanca metinle bulunur. */
@@ -49,17 +50,19 @@ export interface TeamModule {
   lessons: TeamLesson[];
 }
 
-const pick = (lang: TeamLang) => (b: Bi): string => (lang === 'tr' ? b[0] : lang === 'en' ? b[1] : (b[2] ?? ES[b[1]] ?? b[1]));
-/** Almanca cümlenin öğrencinin dilindeki karşılığı. */
-const meaning = (lang: TeamLang) => (s: Tri): string => (lang === 'tr' ? s[1] : lang === 'en' ? s[2] : (s[3] ?? ES[s[0]] ?? s[2]));
+const pick = (lang: TeamLang) => (b: Bi): string => (lang === 'tr' ? b[0] : lang === 'en' ? b[1] : lang === 'de' ? (DE_TEXT[b[1]] ?? b[1]) : (b[2] ?? ES[b[1]] ?? b[1]));
+/** Almanca cümlenin öğrencinin dilindeki karşılığı. Almanca anlatımda kelimenin tarifi; düz cümlede boş. */
+const meaning = (lang: TeamLang) => (s: Tri): string => (lang === 'tr' ? s[1] : lang === 'en' ? s[2] : lang === 'de' ? (DE_WORD[s[0]] ?? DE_STANDARD[s[0]] ?? '') : (s[3] ?? ES[s[0]] ?? s[2]));
 /** Dersin sabit yönergeleri. */
 const FIXED = {
-  sort: ['Kelimeleri artikeline göre ayır.', 'Sort the nouns by article.', 'Ordena los sustantivos por artículo.'],
-  match: ['Anlamıyla eşleştir.', 'Match each word with its meaning.', 'Une cada palabra con su significado.'],
-  speak: ['Dinle ve sesli söyle. Sonra bakmadan tekrar et.', 'Listen and say it aloud. Then repeat without looking.', 'Escucha y dilo en voz alta. Después repite sin mirar.'],
-  practice: ['Pekiştirme: iş başında', 'Practice: on the job', 'Práctica: en el trabajo'],
+  sort: ['Kelimeleri artikeline göre ayır.', 'Sort the nouns by article.', 'Ordena los sustantivos por artículo.', 'Sortier die Nomen nach dem Artikel.'],
+  match: ['Anlamıyla eşleştir.', 'Match each word with its meaning.', 'Une cada palabra con su significado.', 'Was passt zusammen?'],
+  speak: ['Dinle ve sesli söyle. Sonra bakmadan tekrar et.', 'Listen and say it aloud. Then repeat without looking.', 'Escucha y dilo en voz alta. Después repite sin mirar.', 'Hör zu und sprich laut nach. Dann wiederhole, ohne hinzuschauen.'],
+  practice: ['Pekiştirme: iş başında', 'Practice: on the job', 'Práctica: en el trabajo', 'Übung: bei der Arbeit'],
+  order: ['', '', '', 'Bring die Wörter in die richtige Reihenfolge.'],
 } as const;
-const PREFIX: Record<TeamLang, string> = { tr: '', en: 'en-', es: 'es-' };
+const fixed = (key: keyof typeof FIXED, lang: TeamLang): string => FIXED[key][(['tr', 'en', 'es', 'de'] as const).indexOf(lang)];
+const PREFIX: Record<TeamLang, string> = { tr: '', en: 'en-', es: 'es-', de: 'de-' };
 /** MarkdownLite iç içe vurguyu bilmez: içinde **kalın** olan *italik* parçanın dış yıldızları kaldırılır. */
 const flat = (md: string) => md.replace(/(?<!\*)\*(?!\*)((?:\*\*[^*]+\*\*|[^*])+)\*(?!\*)/g, (all, inner: string) => (inner.includes('**') ? inner : all));
 const art = (de: string) => /^(der|die|das)\s/.exec(de)?.[1] as Article | undefined;
@@ -84,8 +87,10 @@ function exercise(e: TeamExercise, lang: TeamLang): Exercise {
     case 'tf':
       return { kind: 'tf', textDe: e.text, statement: e.s, answer: e.a };
     case 'order':
-      return { kind: 'order', promptMd: `"${m(e.s)}"`, words: scramble(e.s[0]), answer: e.s[0] };
+      return { kind: 'order', promptMd: lang === 'de' ? fixed('order', lang) : `"${m(e.s)}"`, words: scramble(e.s[0]), answer: e.s[0] };
     case 'say':
+      // Çeviri yoksa aynı cümle dinlenip yazılır.
+      if (lang === 'de') return { kind: 'dictation', audioText: e.s[0], answer: e.s[0], tr: m(e.s) };
       return { kind: 'translate', direction: 'tr-de', prompt: `"${m(e.s)}"`, answer: e.s[0], alts: e.alts };
     case 'dict':
       return { kind: 'dictation', audioText: e.s[0], answer: e.s[0], tr: m(e.s) };
@@ -111,7 +116,7 @@ function sortItem(l: TeamLesson, lang: TeamLang): SortItems | undefined {
   if (buckets.length < 2 || nouns.length < 3) return undefined;
   return {
     kind: 'sort',
-    promptMd: p(FIXED.sort),
+    promptMd: fixed('sort', lang),
     buckets: [...buckets],
     items: nouns.slice(0, 8).filter((n, i, a) => a.indexOf(n) === i).map((n) => ({ text: bare(n), bucket: buckets.indexOf(art(n)!) })),
   };
@@ -119,13 +124,13 @@ function sortItem(l: TeamLesson, lang: TeamLang): SortItems | undefined {
 
 const matchItem = (words: TeamWord[], lang: TeamLang): Exercise => ({
   kind: 'match',
-  promptMd: pick(lang)(FIXED.match),
+  promptMd: fixed('match', lang),
   pairs: words.map(({ w }) => ({ left: w[0], right: meaning(lang)(w) })),
 });
 
 function lesson(l: TeamLesson, moduleId: string, i: number, lang: TeamLang, n: number): Lesson {
   const p = pick(lang);
-  const tip = lang === 'tr' ? undefined : TIPS[`${n}-${i + 1}`]?.[lang];
+  const tip = lang === 'tr' || lang === 'de' ? undefined : TIPS[`${n}-${i + 1}`]?.[lang];
   const m = (s: Tri) => ({ de: s[0], tr: meaning(lang)(s) });
   const sorted = sortItem(l, lang);
   const blocks: Block[] = [
@@ -134,16 +139,16 @@ function lesson(l: TeamLesson, moduleId: string, i: number, lang: TeamLang, n: n
     { type: 'grammar', title: p(l.grammar.title), explanationMd: flat(p(l.grammar.md)), examples: l.grammar.ex.map(m), pitfalls: tip ? [...(l.grammar.pit?.map(p) ?? []), tip] : l.grammar.pit?.map(p) },
     { type: 'reading', title: p(l.reading.title), textDe: l.reading.text[0], textTr: m(l.reading.text).tr, questions: l.reading.qa.map(([q, a]) => ({ q, a })) },
     { type: 'culture', title: p(l.note.title), bodyMd: flat(p(l.note.md)), austria: true },
-    { type: 'speaking', prompt: p(FIXED.speak), modelPhrases: l.speak.map((s) => s[0]) },
+    { type: 'speaking', prompt: fixed('speak', lang), modelPhrases: l.speak.map((s) => s[0]) },
     {
       type: 'exercise',
-      title: p(FIXED.practice),
+      title: fixed('practice', lang),
       items: [
         matchItem(l.words.slice(0, 5), lang),
         ...(sorted ? [sorted] : []),
         ...l.ex.map((e) => exercise(e, lang)),
         ...l.spot.map(([sentence, wrongIndex, fix, why]): Exercise => ({ kind: 'spot', sentence, wrongIndex, fix, explanation: p(why) })),
-        ...l.speak.slice(0, 2).map((s, k): Exercise => ({ kind: 'speak', text: s[0], tr: m(s).tr, fromMemory: k === 1 })),
+        ...l.speak.slice(0, 2).map((s, k): Exercise => ({ kind: 'speak', text: s[0], tr: m(s).tr, fromMemory: k === 1 && lang !== 'de' })),
       ],
     },
   ];
@@ -162,11 +167,11 @@ export function buildTeamModule(m: TeamModule, lang: TeamLang): Module {
   return {
     id,
     order: m.n,
-    title: p(m.title),
+    title: lang === 'de' ? m.de : p(m.title),
     titleDe: m.de,
     goal: p(m.goal),
     icon: m.icon,
     lessons,
-    test: { id: `${id}-test`, title: `${p(m.title)} · test`, items, passScore: 70 },
+    test: { id: `${id}-test`, title: `${lang === 'de' ? m.de : p(m.title)} · ${lang === 'de' ? 'Test' : 'test'}`, items, passScore: 70 },
   };
 }

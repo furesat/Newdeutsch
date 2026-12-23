@@ -12,8 +12,9 @@ export function CourseLangPicker({ value, onChange }: { value: CourseLang; onCha
     { v: 'tr', title: t('cl.tr'), desc: t('cl.trD') },
     { v: 'en', title: t('cl.en'), desc: t('cl.enD') },
   ];
-  // İspanyolca anlatım yalnızca personel kursunda var.
+  // İspanyolca ve Almanca anlatım yalnızca personel kursunda var.
   if (team || value === 'es') options.push({ v: 'es', title: t('cl.es'), desc: t('cl.esD') });
+  if (team || value === 'de') options.push({ v: 'de', title: t('cl.de'), desc: t('cl.deD') });
   return (
     <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('cl.title')}>
       {options.map((o) => (

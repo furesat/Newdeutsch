@@ -14,12 +14,12 @@ import { useTeamCopy } from './copy';
 import { VillageScene } from './VillageScene';
 
 /** Ekipte en çok konuşulan dil önde. */
-const LANGS: CourseLang[] = ['es', 'en', 'tr'];
+const LANGS: CourseLang[] = ['es', 'en', 'de', 'tr'];
 const field = 'w-full rounded-xl border border-border bg-surface px-3 py-3 text-base text-text outline-none focus-visible:ring-2 focus-visible:ring-primary';
 
 export function browserLang(nav = typeof navigator === 'undefined' ? '' : navigator.language): CourseLang {
   const l = nav.toLowerCase().slice(0, 2);
-  return l === 'tr' || l === 'es' ? l : 'en';
+  return l === 'tr' || l === 'es' || l === 'de' ? l : 'en';
 }
 
 function Choice({ on, onClick, children, lang }: { on: boolean; onClick: () => void; children: string; lang?: string }) {
@@ -78,7 +78,7 @@ export default function TeamJoin() {
       <VillageScene className="h-40 w-full sm:h-56" />
       <div className="mx-auto w-full max-w-md space-y-5 px-5 py-6">
         <p className="text-sm font-bold text-muted">{c.name}</p>
-        <div role="group" aria-label={c.explainIn} className="grid grid-cols-3 gap-2">
+        <div role="group" aria-label={c.explainIn} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {LANGS.map((l) => (
             <Choice key={l} lang={l} on={lang === l} onClick={() => setLang(l)}>{LANG_NAMES[l]}</Choice>
           ))}
@@ -131,7 +131,6 @@ function Setup() {
   const auth = useAuth();
   const app = useAppLang();
   const onboarded = useStore((s) => s.settings.onboarded);
-  const courseLang = useStore((s) => s.settings.courseLang);
   const profile = useStore((s) => s.settings.profiles.find((p) => p.id === s.settings.activeProfileId));
   const [name, setName] = useState(() => auth.name ?? (onboarded ? profile?.name ?? '' : ''));
   const [dept, setDept] = useState<Department>();
@@ -141,8 +140,7 @@ function Setup() {
     if (!dept || basics === undefined || !name.trim()) return;
     const store = useStore.getState();
     if (profile) store.updateProfile(profile.id, { name: name.trim() });
-    // Almanca arayüzde açıklama dili ayrıca seçilmemişse İngilizce.
-    store.setSettings({ courseLang: app === 'de' ? (onboarded ? courseLang : 'en') : app, ...(onboarded ? {} : { level: 'A1' as const }) });
+    store.setSettings({ courseLang: app, ...(onboarded ? {} : { level: 'A1' as const }) });
     if (!onboarded) store.finishOnboarding(10);
     saveMembership(dept, basics);
   }

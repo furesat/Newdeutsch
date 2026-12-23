@@ -698,7 +698,7 @@ function SpeakItemView({ item, onDone }: { item: SpeakItem; onDone: ItemProps['o
         prompt={
           <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt('ex.speakTypeTitle')}</p>
-            <p className="text-lg font-semibold">{item.tr}</p>
+            {item.tr && <p className="text-lg font-semibold">{item.tr}</p>}
           </div>
         }
         answer={item.text}
@@ -713,7 +713,7 @@ function SpeakItemView({ item, onDone }: { item: SpeakItem; onDone: ItemProps['o
   return (
     <div className="space-y-3">
       <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tt(item.fromMemory ? 'ex.speakMemoryTitle' : 'ex.speakTitle')}</p>
-      <p className="text-sm text-muted">{item.tr}</p>
+      {item.tr && <p className="text-sm text-muted">{item.tr}</p>}
       <div className="flex items-center gap-3 rounded-xl bg-surface-2 p-3">
         {showText ? (
           <>

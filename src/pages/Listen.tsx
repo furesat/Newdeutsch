@@ -28,6 +28,7 @@ const MEANING_VOICE: Record<CourseLang, { voice: string; lang: string }> = {
   tr: { voice: 'tr-TR-EmelNeural', lang: 'tr-TR' },
   en: { voice: 'en-GB-SoniaNeural', lang: 'en-GB' },
   es: { voice: 'es-ES-ElviraNeural', lang: 'es-ES' },
+  de: { voice: 'de-DE-KatjaNeural', lang: 'de-DE' },
 };
 const RATES = [0.85, 1] as const;
 
@@ -54,7 +55,7 @@ export default function Listen() {
   const mod = modules.find((m) => m.id === moduleId);
   const items = useMemo(() => (mod ? buildModulePlaylist(mod, opts) : []), [mod, opts]);
   const minutes = Math.max(1, Math.round(estimateSeconds(items, rate) / 60));
-  const title = (m: (typeof modules)[number]) => (lang === contentLangOf(m.id) ? m.title : `${m.titleDe} · ${m.title}`);
+  const title = (m: (typeof modules)[number]) => (lang === contentLangOf(m.id) ? m.title : m.title === m.titleDe ? m.title : `${m.titleDe} · ${m.title}`);
 
   if (playing && mod)
     return <ListenPlayer items={playing} rate={rate} title={title(mod)} meaning={contentLangOf(mod.id)} onExit={() => setPlaying(null)} />;

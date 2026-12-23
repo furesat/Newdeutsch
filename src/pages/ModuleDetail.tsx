@@ -161,7 +161,7 @@ function ModuleDetailInner({ id }: { id: string }) {
       <div className="mb-4">
         <p className="text-sm font-semibold text-primary">{t('mod.n', { n: module.order })}</p>
         <h1 className="text-2xl font-extrabold">{lang === contentLangOf(module.id) ? module.title : module.titleDe}</h1>
-        <p className="text-muted">{lang === contentLangOf(module.id) ? module.titleDe : module.title}</p>
+        {module.title !== module.titleDe && <p className="text-muted">{lang === contentLangOf(module.id) ? module.titleDe : module.title}</p>}
         <p className="mt-2 rounded-xl bg-surface-2 p-3 text-sm">⭐ {module.goal}</p>
         {unlocked && <ProgressBar value={pct} className="mt-3" />}
       </div>
@@ -351,7 +351,7 @@ function CamModule({
           <div className="min-w-0">
             <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/70">{t('mod.n', { n: module.order })}</p>
             <h1 className="text-[26px] font-bold leading-tight">{lang === contentLangOf(module.id) ? module.title : module.titleDe}</h1>
-            <p className="text-[14px] text-white/80">{lang === contentLangOf(module.id) ? module.titleDe : module.title}</p>
+            {module.title !== module.titleDe && <p className="text-[14px] text-white/80">{lang === contentLangOf(module.id) ? module.titleDe : module.title}</p>}
             <p className="mt-1 flex items-center gap-3 text-[12px] text-white/70">
               <span>{t('mod.lessons', { n: module.lessons.length })}</span>
               <span className="flex items-center gap-1"><Clock size={12} aria-hidden /> ~{minutes} {t('unit.min')}</span>

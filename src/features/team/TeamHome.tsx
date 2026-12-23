@@ -43,7 +43,7 @@ export default function TeamHome() {
             <Link to={`/module/${m.id}`} className="flex min-h-[60px] items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2">
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold leading-snug">{m.title}</span>
-                <span className="block text-sm text-muted" lang="de">{m.titleDe}</span>
+                {m.titleDe !== m.title && <span className="block text-sm text-muted" lang="de">{m.titleDe}</span>}
               </span>
               {k === m.lessons.length ? (
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-teal text-white"><Check size={14} strokeWidth={3} aria-label={fillCopy(c.lessons, { done: k, total: k })} /></span>

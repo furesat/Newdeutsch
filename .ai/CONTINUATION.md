@@ -1,8 +1,8 @@
 st: stable
 phase: done
-last: "Staff area /eder: Spanish added (all lessons + interface layer), basics module m00, account required, progress and membership travel with the account."
+last: "Staff area /eder: Spanish and German-in-German added (all lessons), basics module m00, account required, progress and membership travel with the account."
 chg:
-- f: src/content/team/{basics,es,tips,build,index}.ts, src/content/course.ts
+- f: src/content/team/{basics,es,de,tips,build,index}.ts, src/content/course.ts
   a: add
   n: "es-eder-mNN, m00 basics, tips per mother tongue; practiceCourse() feeds Artikel and Unterwegs in the learner's language"
 - f: src/i18n/{es,index}.ts

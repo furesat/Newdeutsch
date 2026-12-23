@@ -158,7 +158,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
                 <div className="text-sm text-muted">{it.tr}</div>
                 {it.example && (
                   <div className="mt-1 text-xs italic text-muted">
-                    {it.example.de} — {it.example.tr}
+                    {it.example.de}{it.example.tr && ` — ${it.example.tr}`}
                   </div>
                 )}
                 {it.plural && <div className="text-xs text-muted">{tt('blk.plural', { p: it.plural })}</div>}
@@ -234,7 +234,7 @@ export function GrammarBlockView({ block, source, lang }: { block: GrammarBlock;
               <SpeakButton text={ex.de} size={16} />
               <div className="min-w-0 flex-1">
                 <div className="font-medium"><TappableText text={ex.de} source={source} lang={lang} /></div>
-                <TranslationText>{ex.tr}</TranslationText>
+                {ex.tr && <TranslationText>{ex.tr}</TranslationText>}
               </div>
               <PronunciationPractice
                 text={ex.de}
@@ -276,7 +276,7 @@ export function DialogueBlockView({ block, source, lang, moduleId }: { block: Di
   return (
     <section className="space-y-2">
       <h3 className="flex items-center gap-2 text-lg font-bold">
-        <MessagesSquare size={20} className="text-muted" aria-hidden /> Diyalog
+        <MessagesSquare size={20} className="text-muted" aria-hidden /> {tt('block.dialogue')}
       </h3>
       {block.situation && (
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
@@ -311,7 +311,7 @@ export function DialogueBlockView({ block, source, lang, moduleId }: { block: Di
                   <SpeakButton text={l.de} voice={voices[l.speaker]} size={15} className="-my-1 -mr-1.5" />
                 </div>
                 <div lang="de" className="font-medium"><TappableText text={l.de} source={source} lang={lang} /></div>
-                <TranslationText>{l.tr}</TranslationText>
+                {l.tr && <TranslationText>{l.tr}</TranslationText>}
                 <PronunciationPractice
                   text={l.de}
                   buttonClassName="mt-1 h-8 w-8"

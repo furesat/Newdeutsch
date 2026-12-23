@@ -27,8 +27,8 @@ export const moduleByOrder = (course: Course, n: number): Module => course.modul
 
 /** Ders hangi anlatım dilinde bitirildiyse bitmiş sayılır (dil değiştirince ilerleme kaybolmasın). */
 export function lessonDone(id: string, completed: Record<string, boolean>): boolean {
-  const own = id.replace(/^(en|es)-/, '');
-  return ['', 'en-', 'es-'].some((p) => completed[p + own]);
+  const own = id.replace(/^(en|es|de)-/, '');
+  return ['', 'en-', 'es-', 'de-'].some((p) => completed[p + own]);
 }
 export const doneCount = (m: Module, completed: Record<string, boolean>) => m.lessons.filter((l) => lessonDone(l.id, completed)).length;
 

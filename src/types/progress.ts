@@ -19,8 +19,8 @@ export interface SavedWord {
   wordType?: string; // isim | fiil | sıfat | zarf | bağlaç | …
   example?: { de: string; tr: string }; // örnek cümle
   status?: 'complete' | 'incomplete'; // invalid legacy entries are hidden from normal practice
-  /** Anlamın dili (İngilizce / İspanyolca anlatımlı kurstan kaydedildi); yoksa Türkçe. */
-  meaningLang?: 'en' | 'es';
+  /** Anlamın dili (İngilizce, İspanyolca ya da Almanca anlatımlı kurstan kaydedildi); yoksa Türkçe. */
+  meaningLang?: 'en' | 'es' | 'de';
 }
 
 export interface SrsCard {
@@ -101,7 +101,7 @@ export interface Profile {
 /** Kurs seviyesi: A1 (sıfırdan) veya doğrudan C1 (ileri). */
 export type CourseLevel = 'A1' | 'A2' | 'B1' | 'C1';
 /** Derslerin anlatım dili (profil başına). Yoksa 'tr'. */
-export type CourseLang = 'tr' | 'en' | 'es';
+export type CourseLang = 'tr' | 'en' | 'es' | 'de';
 
 /** Personel bölümü üyeliği: hesapla birlikte taşınır (yeni telefonda bağlantı yeniden gerekmez). */
 export interface TeamMembership {
