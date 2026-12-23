@@ -49,6 +49,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: 'Eder Hotels Team | Deutsch da!', description: 'Hotel-Deutsch für unser Team: unsere Arbeit, Maria Alm und der Dialekt der Region.' },
     en: { title: 'Eder Hotels Team | Deutsch da!', description: 'Hotel German for our team: our work, Maria Alm and the local dialect.' },
   },
+  '/eder-collection': {
+    noindex: true,
+    tr: { title: 'Eder Collection | Deutsch da!', description: 'Ekibimiz için otel Almancası: işimiz, Maria Alm ve yöre lehçesi.' },
+    de: { title: 'Eder Collection | Deutsch da!', description: 'Hotel-Deutsch für unser Team: unsere Arbeit, Maria Alm und der Dialekt der Region.' },
+    en: { title: 'Eder Collection | Deutsch da!', description: 'Hotel German for our team: our work, Maria Alm and the local dialect.' },
+  },
   '/eder/hoeren': {
     noindex: true,
     tr: { title: 'Duy ve cevap ver | Deutsch da!', description: 'Otelde duyacağın cümleleri dinle, doğru cevabı seç.' },
@@ -57,9 +63,9 @@ export const PAGE_META: Record<string, RouteMeta> = {
   },
   '/gulben': {
     noindex: true,
-    tr: { title: 'Gülben’in A2 hazırlığı | Deutsch da!', description: 'A1 temelini tekrar eden sekiz haftalık kişisel çalışma yolu.' },
-    de: { title: 'Gülbens A2-Vorbereitung | Deutsch da!', description: 'Ein achtwöchiger Lernweg zur Wiederholung der A1-Grundlagen.' },
-    en: { title: 'Gülben’s A2 preparation | Deutsch da!', description: 'An eight-week study path reviewing A1 foundations.' },
+    tr: { title: 'Hızlandırılmış A1 | Deutsch da!', description: 'A1 temelini tekrar eden sekiz haftalık çalışma yolu.' },
+    de: { title: 'A1 im Schnelldurchlauf | Deutsch da!', description: 'Ein achtwöchiger Lernweg zur Wiederholung der A1-Grundlagen.' },
+    en: { title: 'A1 Fast Track | Deutsch da!', description: 'An eight-week study path reviewing A1 foundations.' },
   },
   '/curriculum': {
     tr: { title: "Almanca müfredatı | Deutsch da!", description: "A1 ve C1 müfredatını keşfet; modülleri, dersleri ve öğrenme hedeflerini incele." },

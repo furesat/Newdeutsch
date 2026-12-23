@@ -399,6 +399,8 @@ export const es: Partial<Record<MessageKey, string>> = {
   "auth.guestMode": "Estás como invitado; tu progreso se queda en este teléfono.",
   "auth.guestUpgrade": "Entrar o crear cuenta",
   "auth.guestBadge": "Invitado",
+  'gulben.entry': 'A1 intensivo',
+  'side.fastTrack': 'A1 intensivo',
   "more.title": "Más",
   "more.learn": "Aprender",
   "more.account": "Cuenta",

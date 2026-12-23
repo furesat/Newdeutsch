@@ -6,7 +6,8 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 
 ## Private link
 
-- Link: `https://www.deutschda.org/eder#k=<key>`. The key is **not** in the repo (public repo); `src/lib/teamAccess.ts` holds its SHA-256.
+- Link to share: `https://www.deutschda.org/eder-collection#<word>` (`TEAM_WORD_HASH`). A readable word is easier to guess than the long key; it only opens the sign-up, and lessons hold no internal information. The word is not in the repo either.
+- Older link, still valid: `https://www.deutschda.org/eder#k=<key>`. The key is **not** in the repo (public repo); `src/lib/teamAccess.ts` holds its SHA-256.
 - The key sits after `#`, so it never reaches server logs; it is removed from the address bar after it was checked.
 - Opening the link: language (Español / English / Deutsch / Türkçe) → **account is required** (Google, Microsoft, passkey or e-mail + password; no guest mode) → name, German level, department.
 - Progress, words, cards, mistakes and the membership (`settings.team`: link tag, department, level) are saved to the account (`user_profile_state`, RLS). On a new phone signing in is enough; the link is not needed again.

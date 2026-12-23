@@ -20,7 +20,7 @@ import { getLang, loadLang, setLang, translate } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { __setAuthState } from '@/lib/auth';
 import { courseForLevel, getDictionary, hasCourseInLang, practiceCourse } from '@/content/course';
-import { DEPARTMENTS, hasTeamAccess, isTeamPath, joinTeam, keyFrom, saveMembership, TEAM_KEY_HASH } from '@/lib/teamAccess';
+import { DEPARTMENTS, hasTeamAccess, hasLinkKey, isTeamPath, joinTeam, keyFrom, saveMembership, TEAM_KEY_HASH } from '@/lib/teamAccess';
 import { dialectQuestion, earRound, jobModules, lessonDone, nextLesson, phrases, searchPhrases, sentenceOfDay, teamPath } from '@/features/team/plan';
 import { pickProfileLearningSettings } from '@/lib/db';
 import { buildModulePlaylist } from '@/lib/listening';
@@ -48,6 +48,8 @@ describe('team link', () => {
   it('reads the key from a full link or a bare key', () => {
     expect(keyFrom('https://www.deutschda.org/eder#k=abc123')).toBe('abc123');
     expect(keyFrom(' ABC123 ')).toBe('abc123');
+    expect(keyFrom('https://www.deutschda.org/eder-collection#Some-Word ')).toBe('some-word');
+    expect(['#k=abc', '#some-word', '', '#access_token=x&type=signup'].map(hasLinkKey)).toEqual([true, true, false, false]);
   });
   it('opens only with the right key', async () => {
     expect(await joinTeam('wrong', HASH)).toBe(false);
@@ -62,11 +64,11 @@ describe('team link', () => {
   });
   it('keeps the plain key out of the repo', () => {
     expect(TEAM_KEY_HASH).toMatch(/^[0-9a-f]{64}$/);
-    for (const f of ['docs/EDER_TEAM.md', 'src/lib/teamAccess.ts', 'AGENTS.md']) expect(readFileSync(f, 'utf8')).not.toMatch(/#k=[a-z0-9]{12,}/);
+    for (const f of ['docs/EDER_TEAM.md', 'src/lib/teamAccess.ts', 'AGENTS.md']) expect(readFileSync(f, 'utf8')).not.toMatch(/#k=[a-z0-9]{12,}|eder-collection#[a-z]/);
   });
   it('gates the home and every team lesson, nothing else', () => {
-    for (const p of ['/eder', '/module/eder-m01', '/module/en-eder-m12', '/module/es-eder-m00', '/lesson/eder-m05-l2']) expect(isTeamPath(p), p).toBe(true);
-    for (const p of ['/', '/app', '/module/m01', '/lesson/en-m01-l1', '/ederx']) expect(isTeamPath(p), p).toBe(false);
+    for (const p of ['/eder', '/eder-collection', '/module/eder-m01', '/module/en-eder-m12', '/module/es-eder-m00', '/lesson/eder-m05-l2']) expect(isTeamPath(p), p).toBe(true);
+    for (const p of ['/', '/app', '/module/m01', '/lesson/en-m01-l1', '/ederx', '/eder-collectionx']) expect(isTeamPath(p), p).toBe(false);
   });
   it('membership travels with the account: no link needed on a new phone', () => {
     expect(hasTeamAccess()).toBe(false);

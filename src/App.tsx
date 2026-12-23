@@ -227,6 +227,7 @@ export default function App() {
             <Route path="/gulben" element={<GulbenPlan />} />
             {/* Personel bağlantısı gerekir (yukarıdaki kapı); noindex, sitemap'te yok. */}
             <Route path="/eder" element={<TeamHome />} />
+            <Route path="/eder-collection" element={<Navigate to={TEAM_HOME} replace />} />
             <Route path="/eder/hoeren" element={<EarRound />} />
             <Route path="/module/:id" element={<ModuleDetail />} />
             <Route path="/lesson/:id" element={<LessonPage />} />

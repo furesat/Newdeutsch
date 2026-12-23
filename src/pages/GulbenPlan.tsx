@@ -39,7 +39,7 @@ function Plan({ profile }: { profile: string }) {
   const totalWords = words.reduce((n, batch) => n + batch.length, 0);
   const reviewed = words.flat().filter((w) => marks.includes(`word:${w.de}`)).length;
   return <div className="pb-8">
-    <PageHeader title="Gülben’in A2’ye hazırlık yolu" subtitle={text.subtitle} />
+    <PageHeader title="Hızlandırılmış A1" subtitle={text.subtitle} />
     <div className="space-y-4 px-4">
       <section className="card space-y-3 p-4">
         <p>Amaç A2 kursunda karşılaşacağın konulara aşina olmak. Önce temel cümleleri kur, sonra kursunda geliştir. Bu bir sınav hazırlığı değil.</p>
