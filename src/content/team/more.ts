@@ -1,6 +1,6 @@
 // Bölüm dersleri, 2. kat: her bölüm için bir gerçek iş dersi daha (m05–m08 üçüncü ders, m09 üçüncü ve dördüncü).
 // Metin sırası: [Türkçe, English, Español, Deutsch]; cümlelerde [Deutsch, Türkçe, English, Español].
-// Otel kuralları otellerin SSS sayfalarından (23 Aralık 2026); fiyat yazılmaz, çünkü değişir.
+// Otel kuralları otellerin SSS sayfalarından (23 Aralık 2026); fiyat yazılmaz, çünkü değişir (tek istisna: Frida'da köpek ücreti, Furkan 23 Aralık 2026'da onayladı).
 import type { TeamLesson } from './build';
 
 /** Resepsiyon: köpek, araba, geç çıkış. */
@@ -49,12 +49,12 @@ export const reception3: TeamLesson = {
   reading: {
     title: ['Kısa kurallar', 'Short rules', 'Reglas cortas', 'Kurze Regeln'],
     text: [
-      'Hunde sind in unseren Hotels nur auf Anfrage erlaubt. Im Eder und im Sepp dürfen sie nicht in den Wellnessbereich und nicht ins Bett. Im Frida dürfen sie auch nicht ins Restaurant und nicht in die Wasserwelt. Beim Frida kann man vor dem Hotel oder in der Tiefgarage parken. Eine späte Abreise ist möglich, wenn das Zimmer frei ist. Sie kostet extra.',
-      'Köpekler otellerimizde yalnızca önceden sorulursa kabul edilir. Eder ve Sepp’te wellness bölümüne ve yatağa giremezler. Frida’da restorana ve su dünyasına da giremezler. Frida’da otelin önüne ya da yeraltı garajına park edilebilir. Oda boşsa geç çıkış mümkündür. Ek ücretlidir.',
-      'Dogs are allowed in our hotels on request only. At the Eder and the Sepp they may not enter the wellness area or the bed. At the Frida they are also not allowed in the restaurant or the water world. At the Frida you can park in front of the hotel or in the underground garage. A late check-out is possible if the room is free. It costs extra.',
-      'En nuestros hoteles los perros solo se admiten si se pregunta antes. En el Eder y el Sepp no pueden entrar en el wellness ni subir a la cama. En el Frida tampoco pueden entrar en el restaurante ni en la zona de agua. En el Frida se puede aparcar delante del hotel o en el garaje subterráneo. La salida tardía es posible si la habitación está libre. Cuesta un suplemento.',
+      'Im Frida sind Hunde erlaubt, aber nur zwei Hunde gleichzeitig. Ein Hund kostet 30 Euro pro Nacht. Die Gäste sollen ihn vorher anmelden. Ins Restaurant und in die Wasserwelt darf er nicht. Auch im Eder und im Sepp sind Hunde auf Anfrage erlaubt, aber nicht im Wellnessbereich. Beim Frida kann man vor dem Hotel oder in der Tiefgarage parken. Eine späte Abreise ist möglich, wenn das Zimmer frei ist. Sie kostet extra.',
+      'Frida’da köpek serbest, ama aynı anda yalnızca iki köpek olabilir. Bir köpek gecelik 30 euro. Misafirler onu önceden bildirmeli. Restorana ve su dünyasına giremez. Eder ve Sepp’te de köpek önceden sorularak kabul edilir, ama wellness bölümüne giremez. Frida’da otelin önüne ya da yeraltı garajına park edilebilir. Oda boşsa geç çıkış mümkündür. Ek ücretlidir.',
+      'Dogs are allowed at the Frida, but only two dogs at the same time. A dog costs 30 euros per night. The guests should register it in advance. It may not enter the restaurant or the water world. Dogs are also allowed on request at the Eder and the Sepp, but not in the wellness area. At the Frida you can park in front of the hotel or in the underground garage. A late check-out is possible if the room is free. It costs extra.',
+      'En el Frida se admiten perros, pero solo dos a la vez. Un perro cuesta 30 euros por noche. Los huéspedes deben avisar antes. No puede entrar en el restaurante ni en la zona de agua. En el Eder y el Sepp también se admiten perros si se pregunta antes, pero no en la zona de wellness. En el Frida se puede aparcar delante del hotel o en el garaje subterráneo. La salida tardía es posible si la habitación está libre. Cuesta un suplemento.',
     ],
-    qa: [['Dürfen Hunde im Eder in den Wellnessbereich?', 'Nein.'], ['Wo kann man beim Frida parken?', 'Vor dem Hotel oder in der Tiefgarage.'], ['Wann ist eine späte Abreise möglich?', 'Wenn das Zimmer frei ist.']],
+    qa: [['Wie viele Hunde dürfen gleichzeitig im Frida sein?', 'Zwei.'], ['Was kostet ein Hund im Frida?', '30 Euro pro Nacht.'], ['Wo kann man beim Frida parken?', 'Vor dem Hotel oder in der Tiefgarage.'], ['Wann ist eine späte Abreise möglich?', 'Wenn das Zimmer frei ist.']],
   },
   note: {
     title: ['Söz vermeden önce bak', 'Check before you promise', 'Comprueba antes de prometer', 'Erst nachsehen, dann versprechen'],
@@ -70,7 +70,7 @@ export const reception3: TeamLesson = {
     { k: 'fill', q: 'Das ist ___ nicht möglich.', a: 'leider', hint: ['maalesef', 'unfortunately', 'lamentablemente', 'schlechte Nachricht'] },
     { k: 'order', s: ['Ich sehe schnell im Computer nach.', 'Hemen bilgisayardan bakayım.', 'I will quickly check on the computer.', 'Lo miro rápido en el ordenador.'] },
     { k: 'mcb', q: ['Dinle: Misafir ne istiyor?', 'Listen: what does the guest want?', 'Escucha: ¿qué quiere el huésped?', 'Hör zu: Was möchte der Gast?'], audio: 'Wo kann ich hier mein Auto laden?', o: [['arabayı şarj etmek', 'to charge the car', 'cargar el coche', 'das Auto laden'], ['arabayı yıkamak', 'to wash the car', 'lavar el coche', 'das Auto waschen'], ['araba kiralamak', 'to rent a car', 'alquilar un coche', 'ein Auto mieten']] },
-    { k: 'tf', text: 'Eine späte Abreise ist möglich, wenn das Zimmer frei ist.', s: 'Alle Gäste dürfen immer bis 18 Uhr bleiben.', a: false },
+    { k: 'tf', text: 'Im Frida sind nur zwei Hunde gleichzeitig erlaubt.', s: 'Es sind schon zwei Hunde im Frida. Ein dritter Hund ist kein Problem.', a: false },
     { k: 'say', s: ['Habt ihr noch einen Wunsch?', 'Başka bir isteğiniz var mı?', 'Is there anything else you would like?', '¿Desean algo más?'], alts: ['Habt ihr noch Wünsche?'] },
   ],
   spot: [['Wenn das Zimmer frei sind, geht das.', 4, 'ist', ['das Zimmer (tekil) → ist', 'das Zimmer (singular) → ist', 'das Zimmer (singular) → ist', 'das Zimmer (Singular) → ist']]],

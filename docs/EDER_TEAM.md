@@ -44,6 +44,7 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 | Almer Wallfahrt, Saturday after 24 August | berchtesgaden.de |
 | Pinzgau words Mötz, Iachtaug, agratt, Doggl; region differences | salzburg24.at (Sept 2026), salzburgerland.com |
 | Dogs, parking, late check-out, painting workshop, Tiki Bar and package drinks | FAQ pages of the three hotels, read again 2026-12-23. Prices are left out on purpose |
+| Frida: dogs allowed, two at the same time, 30 euros per night; check-in 15, check-out 11 | FAQ page and Furkan (works at the hotel), 2026-12-23 |
 | Alcohol from 16, spirits from 18 | salzburg.gv.at (Jugendschutz) |
 
 To verify by the hotel: number of rooms at Hotel eder and Hotel SEPP (not published, therefore not taught), current times, assembly points.
