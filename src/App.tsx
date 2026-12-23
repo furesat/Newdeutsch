@@ -52,6 +52,7 @@ const Settings = lazy(() => import('@/pages/Settings'));
 const Academy = lazy(() => import('@/features/academy/AcademyApp'));
 // Personel bölümü (özel bağlantı, docs/EDER_TEAM.md).
 const TeamHome = lazy(() => import('@/features/team/TeamHome'));
+const EarRound = lazy(() => import('@/features/team/EarRound'));
 const TeamJoin = lazy(() => import('@/features/team/TeamJoin'));
 const Games = lazy(() => import('@/pages/Games'));
 const GamePlay = lazy(() => import('@/pages/GamePlay'));
@@ -226,6 +227,7 @@ export default function App() {
             <Route path="/gulben" element={<GulbenPlan />} />
             {/* Personel bağlantısı gerekir (yukarıdaki kapı); noindex, sitemap'te yok. */}
             <Route path="/eder" element={<TeamHome />} />
+            <Route path="/eder/hoeren" element={<EarRound />} />
             <Route path="/module/:id" element={<ModuleDetail />} />
             <Route path="/lesson/:id" element={<LessonPage />} />
             <Route path="/review" element={<Review />} />

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { countDue } from '@/lib/db';
-import { ArrowRight, Check, ChevronRight, Phone, RefreshCw, Search } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Ear, Phone, RefreshCw, Search } from 'lucide-react';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { Button, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
@@ -14,10 +14,8 @@ import { DEPARTMENTS, pendingJoin, saveMembership, useMembership, type Departmen
 import type { CourseLang } from '@/types/progress';
 import { fillCopy, useTeamCopy } from './copy';
 import { VillageScene } from './VillageScene';
-import { BASICS, PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, phrases, searchPhrases, sentenceOfDay, teamCourse } from './plan';
+import { AT_VOICE, BASICS, PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, phrases, searchPhrases, sentenceOfDay, teamCourse } from './plan';
 
-/** Lehçe yazımlı metni yalnızca Avusturya sesi okur (Konuşmacı kulağı ile aynı kural). */
-const AT_VOICE = 'de-AT-IngridNeural';
 const SOS = ['144', '122', '133', '140'] as const;
 
 export default function TeamHome() {
@@ -105,6 +103,14 @@ export default function TeamHome() {
         </section>
 
         <DueCards />
+
+        {done > 0 && (
+          <Link to="/eder/hoeren" className="card flex items-center gap-3 px-4 py-3">
+            <Ear size={20} className="shrink-0 text-primary" aria-hidden />
+            <span className="min-w-0 flex-1"><span className="block font-semibold">{c.ear}</span><span className="block text-sm text-muted">{c.earText}</span></span>
+            <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden />
+          </Link>
+        )}
 
         <section aria-labelledby="team-day">
           <h2 id="team-day" className="mb-2 text-lg font-bold">{c.today}</h2>

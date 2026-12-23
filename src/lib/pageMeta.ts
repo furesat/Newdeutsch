@@ -49,6 +49,12 @@ export const PAGE_META: Record<string, RouteMeta> = {
     de: { title: 'Eder Hotels Team | Deutsch da!', description: 'Hotel-Deutsch für unser Team: unsere Arbeit, Maria Alm und der Dialekt der Region.' },
     en: { title: 'Eder Hotels Team | Deutsch da!', description: 'Hotel German for our team: our work, Maria Alm and the local dialect.' },
   },
+  '/eder/hoeren': {
+    noindex: true,
+    tr: { title: 'Duy ve cevap ver | Deutsch da!', description: 'Otelde duyacağın cümleleri dinle, doğru cevabı seç.' },
+    de: { title: 'Hören und antworten | Deutsch da!', description: 'Hör Sätze aus dem Hotelalltag und wähl die passende Antwort.' },
+    en: { title: 'Listen and answer | Deutsch da!', description: 'Listen to sentences you hear at the hotel and choose the right answer.' },
+  },
   '/gulben': {
     noindex: true,
     tr: { title: 'Gülben’in A2 hazırlığı | Deutsch da!', description: 'A1 temelini tekrar eden sekiz haftalık kişisel çalışma yolu.' },

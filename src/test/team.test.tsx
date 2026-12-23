@@ -12,6 +12,7 @@ vi.mock('@/lib/db', async (orig) => ({
 }));
 import { COURSE_EDER, COURSE_EDER_DE, COURSE_EDER_EN, COURSE_EDER_ES, isTeamModuleId } from '@/content/team';
 import { ES } from '@/content/team/es';
+import { REPLIES } from '@/content/team/replies';
 import { TIPS } from '@/content/team/tips';
 import { es } from '@/i18n/es';
 import { en } from '@/i18n/en';
@@ -20,12 +21,13 @@ import { useStore } from '@/store/useStore';
 import { __setAuthState } from '@/lib/auth';
 import { courseForLevel, getDictionary, hasCourseInLang, practiceCourse } from '@/content/course';
 import { DEPARTMENTS, hasTeamAccess, isTeamPath, joinTeam, keyFrom, saveMembership, TEAM_KEY_HASH } from '@/lib/teamAccess';
-import { dialectQuestion, lessonDone, nextLesson, phrases, searchPhrases, sentenceOfDay, teamPath } from '@/features/team/plan';
+import { dialectQuestion, earRound, jobModules, lessonDone, nextLesson, phrases, searchPhrases, sentenceOfDay, teamPath } from '@/features/team/plan';
 import { pickProfileLearningSettings } from '@/lib/db';
 import { buildModulePlaylist } from '@/lib/listening';
 import { cardsFromLesson } from '@/lib/cards';
 import { moduleHero } from '@/lib/scenes';
 import TeamHome from '@/features/team/TeamHome';
+import EarRound from '@/features/team/EarRound';
 import TeamJoin, { browserLang } from '@/features/team/TeamJoin';
 
 vi.mock('@/lib/sync', async (orig) => ({ ...(await orig<typeof import('@/lib/sync')>()), triggerSync: vi.fn() }));
@@ -268,6 +270,34 @@ describe('team UI', () => {
     expect(screen.getByRole('link', { name: /Başla/ })).toHaveAttribute('href', '/lesson/eder-m00-l1');
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'havlu' } });
     expect(screen.getByText('das Handtuch')).toBeInTheDocument();
+  });
+  it('ear round asks only about finished lessons, mostly the own job', () => {
+    expect(earRound('kitchen', {}, 1)).toEqual([]);
+    const one = earRound('kitchen', { 'es-eder-m08-l1': true }, 1);
+    expect(one).toHaveLength(3);
+    expect(one.every((q) => q.lessonId === 'eder-m08-l1' && q.options.length === 3 && q.options.includes(q.answer))).toBe(true);
+    const all = Object.fromEntries(COURSE_EDER.modules.flatMap((m) => m.lessons.map((l) => [l.id, true])));
+    for (const d of DEPARTMENTS)
+      for (let seed = 0; seed < 20; seed++) {
+        const r = earRound(d, all, seed);
+        expect(new Set(r.map((q) => q.heard)).size).toBe(8);
+        expect(r.filter((q) => jobModules(d).includes(Number(q.lessonId.slice(6, 8)))).length).toBeGreaterThanOrEqual(4);
+      }
+  });
+  it('ear round: a wrong answer comes back at the end and is listed with its lesson', () => {
+    useStore.setState((s) => ({ progress: { ...s.progress, completedLessons: { 'eder-m00-l1': true } } }));
+    render(<MemoryRouter><EarRound /></MemoryRouter>);
+    const rows = REPLIES['0-1'];
+    const answer = (right: boolean) => {
+      const row = rows.find((r) => r.slice(1).every((o) => screen.queryByRole('button', { name: o })))!;
+      fireEvent.click(screen.getByRole('button', { name: right ? row[1] : row[2] }));
+      fireEvent.click(screen.getByRole('button', { name: 'Devam et' }));
+    };
+    answer(false);
+    for (let i = 0; i < 3; i++) answer(true);
+    expect(screen.getByRole('status')).toHaveTextContent('2 / 3');
+    expect(document.querySelector('a[href="/lesson/eder-m00-l1"]')).toBeTruthy();
+    useStore.setState((s) => ({ progress: { ...s.progress, completedLessons: {} } }));
   });
   it('join: without the link it stays locked', async () => {
     render(<MemoryRouter initialEntries={['/eder#k=wrongkey']}><TeamJoin /></MemoryRouter>);
