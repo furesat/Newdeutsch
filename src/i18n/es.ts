@@ -476,6 +476,7 @@ export const es: Partial<Record<MessageKey, string>> = {
   "prof.lessons": "Lecciones",
   "prof.accuracy": "Aciertos",
   "prof.edit": "Editar perfil",
+  "prof.sub": "Nivel {n} · camino a Austria",
   "prof.level": "Nivel {n}",
   "prof.calendar": "Calendario de estudio",
   "prof.calHint": "Últimas 5 semanas · {c} = días de estudio",

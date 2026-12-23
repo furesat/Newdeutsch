@@ -40,11 +40,11 @@ const TABS = [
 
 // Cam (iOS uygulaması + mobil web): 5 sekmeli yüzen cam çubuk; masaüstü web yan menü kullanır.
 const NATIVE_TABS = [
-  { to: '/app', label: 'nav.today' as MessageKey, icon: Home, match: (p: string) => p === '/app' },
+  { to: '/app', label: 'nav.today' as MessageKey, icon: Home, match: (p: string) => p === '/app' || p === '/eder' },
   { to: '/curriculum', label: 'nav.learn' as MessageKey, icon: BookOpen, match: (p: string) => /^\/(curriculum|module|lesson|c1)(\/|$)/.test(p) },
   { to: '/sprechen', label: 'nav.speak' as MessageKey, icon: Mic, match: (p: string) => p.startsWith('/sprechen') },
   { to: '/review', label: 'nav.review' as MessageKey, icon: RefreshCw, match: (p: string) => p.startsWith('/review') },
-  { to: '/more', label: 'nav.more' as MessageKey, icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings|spiele|eder)(\/|$)/.test(p) },
+  { to: '/more', label: 'nav.more' as MessageKey, icon: Ellipsis, match: (p: string) => /^\/(more|music|exam|vocabulary|dictionary|grammar|profile|settings|spiele)(\/|$)/.test(p) },
 ];
 
 function NativeTabBar({ pathname, collapsed, onExpand, onCollapse }: { pathname: string; collapsed: boolean; onExpand: () => void; onCollapse: () => void }) {

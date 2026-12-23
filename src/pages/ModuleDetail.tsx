@@ -9,7 +9,8 @@ import { formatPct, useT } from '@/i18n';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, Lock, Check, Play, ClipboardCheck, X, RotateCcw, Target, Clock, ArrowRight } from 'lucide-react';
-import { contentLangOf, getModule, moduleProgressPct, nextModuleOf } from '@/content/course';
+import { useNextModuleId } from '@/features/team/useNextModule';
+import { contentLangOf, getModule, moduleProgressPct } from '@/content/course';
 import type { Module } from '@/types/content';
 import { useCamUI } from '@/lib/camUI';
 import { isModuleOpen } from '@/lib/moduleAccess';
@@ -54,6 +55,7 @@ function ModuleDetailInner({ id }: { id: string }) {
   // Ana sayfadaki günlük görev → /module/:id?practice=1 pratiği doğrudan açar.
   const [practice, setPractice] = useState(() => searchParams.get('practice') === '1');
   const cam = useCamUI();
+  const nextId = useNextModuleId(module?.id);
 
   if (!module) {
     return (
@@ -119,7 +121,7 @@ function ModuleDetailInner({ id }: { id: string }) {
               setResult(null);
               setTestMode(true);
             }}
-            nextModuleId={nextModuleOf(module.id)?.id}
+            nextModuleId={nextId}
             backTo={parentOf(module.id)}
             onClose={() => {
               setTestMode(false);

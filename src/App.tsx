@@ -115,6 +115,8 @@ export default function App() {
   const { pathname } = useLocation();
   const teamAccess = useTeamAccess();
   const membership = useMembership();
+  // Genel ana sayfa Türkçe örnekler gösterir; başka dilde öğrenen personelin ana sayfası /eder.
+  const courseLang = useStore((s) => s.settings.courseLang ?? 'tr');
 
   useTheme();
   usePageMeta();
@@ -218,7 +220,7 @@ export default function App() {
             <Route path="/" element={<Navigate to="/app" replace />} />
             <Route
               path="/app"
-              element={onboarded ? <><TeamLink variant="home" /><Dashboard /></> : <Navigate to="/onboarding" replace />}
+              element={membership && courseLang !== 'tr' ? <Navigate to={TEAM_HOME} replace /> : onboarded ? <><TeamLink variant="home" /><Dashboard /></> : <Navigate to="/onboarding" replace />}
             />
             <Route path="/curriculum" element={<Curriculum />} />
             <Route path="/gulben" element={<GulbenPlan />} />

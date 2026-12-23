@@ -4,7 +4,8 @@ import { Icon } from '@/components/ui/Icon';
 import { useStore } from '@/store/useStore';
 import { ACHIEVEMENTS } from '@/lib/gamification';
 import { haptic } from '@/lib/haptics';
-import { getLang, translate, type MessageKey } from '@/i18n';
+import { getLang, translate, useAppLang, type MessageKey } from '@/i18n';
+import { badgeText } from '@/i18n/badges';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 const COLORS = ['#E63946', '#2A9D8F', '#F4A261', '#457B9D', '#E76F8E'];
@@ -45,6 +46,7 @@ export function Celebration() {
   }, [current, clear]);
 
   const ach = ACHIEVEMENTS.find((a) => a.id === current);
+  const lang = useAppLang();
 
   return (
     <AnimatePresence>
@@ -72,8 +74,8 @@ export function Celebration() {
               </span>
               <span className="text-left">
                 <span className="block text-xs font-semibold text-primary">{tt('cel.badge')}</span>
-                <span className="block font-bold">{ach.title}</span>
-                <span className="block text-xs text-muted">{ach.desc}</span>
+                <span className="block font-bold">{badgeText(ach, lang).title}</span>
+                <span className="block text-xs text-muted">{badgeText(ach, lang).desc}</span>
               </span>
             </motion.button>
           </motion.div>

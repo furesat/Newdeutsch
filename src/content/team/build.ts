@@ -4,15 +4,17 @@
 import type { Article, Block, Exercise, Lesson, Module, SortItems, VocabItem } from '@/types/content';
 import { DE_STANDARD, DE_TEXT, DE_WORD } from './de';
 import { ES } from './es';
+import { REPLIES, type Reply } from './replies';
 import { TIPS } from './tips';
 
 export type TeamLang = 'tr' | 'en' | 'es' | 'de';
-/** [Türkçe, English, Español?] — İspanyolca yoksa es.ts'ten İngilizce metinle bulunur. */
-export type Bi = readonly [string, string, string?];
+/** [Türkçe, English, Español?, Deutsch?] — son ikisi yoksa es.ts / de.ts'ten İngilizce metinle bulunur. */
+export type Bi = readonly [string, string, string?, string?];
 /** [Deutsch, Türkçe, English, Español?] — İspanyolca yoksa es.ts'ten Almanca metinle bulunur. */
 export type Tri = readonly [string, string, string, string?];
 /** Kelime: çoğul ve örnek cümle isteğe bağlı. Lehçe kelimelerinde örnek cümle standart Almancadır. */
-export interface TeamWord { w: Tri; pl?: string; ex?: Tri }
+/** d: Almanca anlatım için kelimenin tarifi (yoksa de.ts). */
+export interface TeamWord { w: Tri; pl?: string; ex?: Tri; d?: string }
 
 export type TeamExercise =
   | { k: 'mc'; q: Bi; o: readonly string[]; why?: Bi }
@@ -50,15 +52,18 @@ export interface TeamModule {
   lessons: TeamLesson[];
 }
 
-const pick = (lang: TeamLang) => (b: Bi): string => (lang === 'tr' ? b[0] : lang === 'en' ? b[1] : lang === 'de' ? (DE_TEXT[b[1]] ?? b[1]) : (b[2] ?? ES[b[1]] ?? b[1]));
+const pick = (lang: TeamLang) => (b: Bi): string => (lang === 'tr' ? b[0] : lang === 'en' ? b[1] : lang === 'de' ? (b[3] ?? DE_TEXT[b[1]] ?? b[1]) : (b[2] ?? ES[b[1]] ?? b[1]));
 /** Almanca cümlenin öğrencinin dilindeki karşılığı. Almanca anlatımda kelimenin tarifi; düz cümlede boş. */
 const meaning = (lang: TeamLang) => (s: Tri): string => (lang === 'tr' ? s[1] : lang === 'en' ? s[2] : lang === 'de' ? (DE_WORD[s[0]] ?? DE_STANDARD[s[0]] ?? '') : (s[3] ?? ES[s[0]] ?? s[2]));
+const wordMeaning = (x: TeamWord, lang: TeamLang): string => (lang === 'de' && x.d) || meaning(lang)(x.w);
 /** Dersin sabit yönergeleri. */
 const FIXED = {
   sort: ['Kelimeleri artikeline göre ayır.', 'Sort the nouns by article.', 'Ordena los sustantivos por artículo.', 'Sortier die Nomen nach dem Artikel.'],
   match: ['Anlamıyla eşleştir.', 'Match each word with its meaning.', 'Une cada palabra con su significado.', 'Was passt zusammen?'],
   speak: ['Dinle ve sesli söyle. Sonra bakmadan tekrar et.', 'Listen and say it aloud. Then repeat without looking.', 'Escucha y dilo en voz alta. Después repite sin mirar.', 'Hör zu und sprich laut nach. Dann wiederhole, ohne hinzuschauen.'],
   practice: ['Pekiştirme: iş başında', 'Practice: on the job', 'Práctica: en el trabajo', 'Übung: bei der Arbeit'],
+  reply: ['Dinle ve oku: Ne cevap verirsin?', 'Listen and read: what do you answer?', 'Escucha y lee: ¿qué contestas?', 'Hör zu und lies: Was antwortest du?'],
+  replies: ['Şimdi sen: konuşma', 'Your turn: conversation', 'Ahora tú: conversación', 'Jetzt du: Gespräch'],
   order: ['', '', '', 'Bring die Wörter in die richtige Reihenfolge.'],
 } as const;
 const fixed = (key: keyof typeof FIXED, lang: TeamLang): string => FIXED[key][(['tr', 'en', 'es', 'de'] as const).indexOf(lang)];
@@ -99,9 +104,9 @@ function exercise(e: TeamExercise, lang: TeamLang): Exercise {
 
 function vocab(words: TeamWord[], lang: TeamLang): VocabItem[] {
   const m = meaning(lang);
-  return words.map(({ w, pl, ex }) => ({
+  return words.map(({ w, pl, ex, d }) => ({
     de: w[0],
-    tr: m(w),
+    tr: wordMeaning({ w, d }, lang),
     article: art(w[0]),
     plural: pl,
     example: ex && { de: ex[0], tr: m(ex) },
@@ -125,17 +130,24 @@ function sortItem(l: TeamLesson, lang: TeamLang): SortItems | undefined {
 const matchItem = (words: TeamWord[], lang: TeamLang): Exercise => ({
   kind: 'match',
   promptMd: fixed('match', lang),
-  pairs: words.map(({ w }) => ({ left: w[0], right: meaning(lang)(w) })),
+  pairs: words.map((x) => ({ left: x.w[0], right: wordMeaning(x, lang) })),
 });
+
+/** Konuşma sorusu: duyulan cümle hem okunur hem dinlenir. */
+function reply([heard, right, ...wrong]: Reply, lang: TeamLang): Exercise {
+  return { kind: 'mc', promptMd: `${fixed('reply', lang)}\n\n**„${heard}“**`, options: [right, ...wrong], correctIndex: 0, audioText: heard };
+}
 
 function lesson(l: TeamLesson, moduleId: string, i: number, lang: TeamLang, n: number): Lesson {
   const p = pick(lang);
   const tip = lang === 'tr' || lang === 'de' ? undefined : TIPS[`${n}-${i + 1}`]?.[lang];
   const m = (s: Tri) => ({ de: s[0], tr: meaning(lang)(s) });
   const sorted = sortItem(l, lang);
+  const replies = (REPLIES[`${n}-${i + 1}`] ?? []).map((r) => reply(r, lang));
   const blocks: Block[] = [
     { type: 'vocab', title: p(l.title), items: vocab(l.words, lang) },
     { type: 'dialogue', situation: p(l.dialogue.at), register: 'informell', lines: l.dialogue.lines.map(([speaker, ...line]) => ({ speaker, ...m(line) })) },
+    ...(replies.length ? [{ type: 'exercise' as const, title: fixed('replies', lang), items: replies }] : []),
     { type: 'grammar', title: p(l.grammar.title), explanationMd: flat(p(l.grammar.md)), examples: l.grammar.ex.map(m), pitfalls: tip ? [...(l.grammar.pit?.map(p) ?? []), tip] : l.grammar.pit?.map(p) },
     { type: 'reading', title: p(l.reading.title), textDe: l.reading.text[0], textTr: m(l.reading.text).tr, questions: l.reading.qa.map(([q, a]) => ({ q, a })) },
     { type: 'culture', title: p(l.note.title), bodyMd: flat(p(l.note.md)), austria: true },
