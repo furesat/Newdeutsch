@@ -144,7 +144,7 @@ export function TappableText({
       example: hit.example,
       level: hit.level ?? (source?.startsWith('C1') ? 'C1' : 'A1'),
       isFavorite: isSaved(hit.de),
-      meaningLang: lang === 'en' ? 'en' : undefined,
+      meaningLang: lang === 'tr' ? undefined : lang,
       position: e ? { x: e.clientX, y: e.clientY } : undefined,
     });
   }
@@ -166,7 +166,7 @@ export function TappableText({
       example: hit?.example,
       level: hit?.level ?? (source?.startsWith('C1') ? 'C1' : 'A1'),
       isFavorite: isSaved(hit?.de ?? w),
-      meaningLang: lang === 'en' ? 'en' : undefined,
+      meaningLang: lang === 'tr' ? undefined : lang,
       position: e ? { x: e.clientX, y: e.clientY } : undefined,
     });
   }

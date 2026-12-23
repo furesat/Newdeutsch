@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { defaultProgress, defaultProfileLearningSettings, defaultSettings, type Profile } from '@/types/progress';
 
 const pull = vi.fn();
@@ -62,6 +62,19 @@ describe('account profile gate', () => {
     renderGate();
     expect(await screen.findByText('app')).toBeTruthy();
     await waitFor(() => expect(useStore.getState().settings.onboarded).toBe(true));
+  });
+
+  it('does not open an empty profile when the cloud cannot be read; retry brings the old one back', async () => {
+    const cloud: Profile = { id: 'p_far', name: 'Carmen', email: 'c@example.com', accent: 'teal', createdAt: 1 };
+    pull.mockResolvedValueOnce('error').mockResolvedValueOnce('error');
+    pull.mockResolvedValue([{ snapshot: { profile: cloud, progress: defaultProgress, learning: defaultProfileLearningSettings, cards: [] }, updatedAt: 5 }]);
+    act(() => __setAuthState({ status: 'signedIn', userId: 'u9', email: 'c@example.com' }));
+    renderGate();
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(useStore.getState().settings.profiles.some((p) => p.ownerId === 'u9')).toBe(false);
+    fireEvent.click(screen.getByRole('button'));
+    expect(await screen.findByText('app')).toBeTruthy();
+    expect(active()?.id).toBe('p_far');
   });
 
   it('links the profile already used on this device instead of creating a second one', async () => {

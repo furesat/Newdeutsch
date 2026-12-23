@@ -40,6 +40,10 @@ import { WritingTask } from './WritingTask';
 import { SpeakOwn } from './SpeakOwn';
 import { InteriorSlot } from '@/features/district/InteriorSlot';
 import { ReadingQuestions } from './ReadingQuestions';
+const meaningLangOf = (moduleId: string) => {
+  const l = contentLangOf(moduleId);
+  return l === 'tr' ? undefined : l;
+};
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
 /** Başlık başındaki dekoratif emoji (🟦, 🟩 …) yerine tasarımın renk çubuğu kullanılır. */
@@ -88,7 +92,7 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
       source: `A1 · ${moduleId}`,
       level: 'A1',
       example: item.example,
-      meaningLang: contentLangOf(moduleId) === 'en' ? 'en' : undefined,
+      meaningLang: meaningLangOf(moduleId),
     });
     void upsertCards([cardFromVocabItem(item, moduleId)]);
   }
@@ -116,13 +120,13 @@ export function VocabBlockView({ block, moduleId }: { block: VocabBlock; moduleI
               onContextMenu={(e) => {
                 e.preventDefault();
                 cancelLongPress();
-                setMenuWord({ de: it.de, tr: it.tr, pron: it.pron, article: it.article, source: `A1 · ${moduleId}`, example: it.example, level: 'A1', meaningLang: contentLangOf(moduleId) === 'en' ? 'en' : undefined, isFavorite: fav });
+                setMenuWord({ de: it.de, tr: it.tr, pron: it.pron, article: it.article, source: `A1 · ${moduleId}`, example: it.example, level: 'A1', meaningLang: meaningLangOf(moduleId), isFavorite: fav });
               }}
               onPointerDown={(e) => {
                 if (e.pointerType === 'mouse' && e.button !== 0) return;
                 cancelLongPress();
                 longPressTimer.current = window.setTimeout(
-                  () => setMenuWord({ de: it.de, tr: it.tr, pron: it.pron, article: it.article, source: `A1 · ${moduleId}`, example: it.example, level: 'A1', meaningLang: contentLangOf(moduleId) === 'en' ? 'en' : undefined, isFavorite: fav }),
+                  () => setMenuWord({ de: it.de, tr: it.tr, pron: it.pron, article: it.article, source: `A1 · ${moduleId}`, example: it.example, level: 'A1', meaningLang: meaningLangOf(moduleId), isFavorite: fav }),
                   450,
                 );
               }}

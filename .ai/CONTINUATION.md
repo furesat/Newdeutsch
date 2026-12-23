@@ -1,25 +1,25 @@
 st: stable
 phase: done
-last: "Staff area /eder for Eder Hotels: private link, 12 modules / 24 lessons in TR + EN on the existing lesson engine."
+last: "Staff area /eder: Spanish added (all lessons + interface layer), basics module m00, account required, progress and membership travel with the account."
 chg:
-- f: src/content/team/*, src/content/course.ts, src/types/content.ts
+- f: src/content/team/{basics,es,tips,build,index}.ts, src/content/course.ts
   a: add
-  n: "Course.team; eder-mNN / en-eder-mNN; excluded from level choice and the public dictionary"
-- f: src/lib/teamAccess.ts, src/features/team/*, src/App.tsx, src/features/auth/GuestGuard.tsx
+  n: "es-eder-mNN, m00 basics, tips per mother tongue; practiceCourse() feeds Artikel and Unterwegs in the learner's language"
+- f: src/i18n/{es,index}.ts
   a: add
-  n: "Link gate (SHA-256 only), join screen, staff home, phrase finder, dialect round; staff guests open A1-B1 + review tools"
-- f: src/pages/{ModuleDetail,More}.tsx, src/components/{Layout,ui/TappableText}.tsx, src/lib/{scenes,pageMeta,moduleAccess}.ts, vite.config.ts
+  n: "Spanish = partial layer over English; getLang() stays en, getAppLang() is es; texts redraw when a dictionary arrives"
+- f: src/features/team/*, src/lib/teamAccess.ts, src/features/auth/{LoginScreen,AccountProfileGate,GuestGuard}.tsx, src/App.tsx
   a: edit
-  n: "Entries, pictures, noindex metadata, separate team-content chunk (main chunk is close to the 2 MiB PWA limit)"
-- f: docs/EDER_TEAM.md, src/test/{team.test.tsx,page-meta.test.ts}, AGENTS.md, .ai/MAP.md
-  a: docs
-  n: "Fact sources, link rotation, guards"
+  n: "Link → account (no guest) → setup; settings.team per profile; retry instead of an empty profile when the cloud fails; push on online"
+- f: src/pages/{Listen,Articles,Settings,Curriculum,Review,Vocabulary}.tsx, api/tts.ts, src/lib/smartPractice.ts
+  a: edit
+  n: "es/en meanings and voices"
 vfy:
-- c: "npm run lint; npm test; npm run validate:vocabulary; npm run build"
+- c: "npm run lint; npm test; npm run build"
   r: pass
-- c: "Chromium 390 tr / 1440 en with fake Supabase: locked page, link, join, home, search, lesson steps, module, reload"
+- c: "Chromium 390 es / 1440 en with a fake Supabase server: sign-up, setup, lesson, sync, sync failure, new phone without link, cloud down"
   r: pass
-- c: "Live link on real phones; TTS of dialect spellings"
+- c: "Real Google / e-mail sign-up on the live project; real phones; es/en Azure voices"
   r: skip
-next: ["Native Pinzgau speaker reads eder-m11/m12", "Hotel confirms times and approves use of its name", "More explanation languages when the team needs them"]
-avoid: ["No internal hotel information in src/content/team: it ships in the public bundle", "Never commit the plain link key"]
+next: ["Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and use of its name"]
+avoid: ["No internal hotel information in src/content/team: it ships in the public bundle", "Never commit the plain link key", "No guest mode for /eder"]

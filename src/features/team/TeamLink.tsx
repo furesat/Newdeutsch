@@ -1,14 +1,13 @@
 // Personel bağlantısı açılmış cihazlarda /eder'e giriş (ana sayfa, yan menü, Diğer). Başkasına görünmez.
 import { Link, NavLink } from 'react-router-dom';
 import { ChevronRight, Mountain } from 'lucide-react';
-import { useLang } from '@/i18n';
 import { TEAM_HOME, useTeamAccess } from '@/lib/teamAccess';
 import { cn } from '@/lib/utils';
-import { TEAM_COPY } from './copy';
+import { useTeamCopy } from './copy';
 
 export function TeamLink({ variant }: { variant: 'home' | 'sidebar' | 'more' }) {
   const access = useTeamAccess();
-  const c = TEAM_COPY[useLang()];
+  const c = useTeamCopy();
   if (!access) return null;
   if (variant === 'sidebar')
     return (

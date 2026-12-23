@@ -1,31 +1,34 @@
 // Personel ana sayfası (/eder): sıradaki ders, günün cümlesi, hızlı arama, bölümler, lehçe turu, acil numaralar.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronRight, Phone, Search } from 'lucide-react';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { Button, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
-import { useLang } from '@/i18n';
 import { todayStr, cn } from '@/lib/utils';
 import { randomSeed } from '@/lib/mcShuffle';
-import { DEPARTMENTS, setDepartment, useDepartment, type Department } from '@/lib/teamAccess';
-import { TEAM_COPY, fillCopy } from './copy';
+import { onSyncStatus, syncNow, type SyncStatus } from '@/lib/sync';
+import { DEPARTMENTS, pendingJoin, saveMembership, useMembership, type Department } from '@/lib/teamAccess';
+import type { CourseLang } from '@/types/progress';
+import { fillCopy, useTeamCopy } from './copy';
 import { VillageScene } from './VillageScene';
-import { PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, phrases, searchPhrases, sentenceOfDay, teamCourse } from './plan';
+import { BASICS, PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, phrases, searchPhrases, sentenceOfDay, teamCourse } from './plan';
 
 /** Lehçe yazımlı metni yalnızca Avusturya sesi okur (Konuşmacı kulağı ile aynı kural). */
 const AT_VOICE = 'de-AT-IngridNeural';
 const SOS = ['144', '122', '133', '140'] as const;
 
 export default function TeamHome() {
-  const lang = useLang();
-  const c = TEAM_COPY[lang];
+  const c = useTeamCopy();
   const courseLang = useStore((s) => s.settings.courseLang);
   const completed = useStore((s) => s.progress.completedLessons);
   const name = useStore((s) => (s.settings.profiles.find((p) => p.id === s.settings.activeProfileId) ?? s.settings.profiles[0])?.name ?? '');
-  const dept = useDepartment() ?? 'reception';
+  const membership = useMembership();
+  const dept = membership?.dept ?? 'reception';
+  const basics = membership?.basics ?? true;
+  useEffect(() => pendingJoin.clear(), []);
   const course = teamCourse(courseLang);
-  const next = nextLesson(course, dept, completed);
+  const next = nextLesson(course, dept, completed, basics);
   const done = course.modules.reduce((n, m) => n + doneCount(m, completed), 0);
   const total = course.modules.reduce((n, m) => n + m.lessons.length, 0);
   const day = useMemo(() => sentenceOfDay(course, dept, todayStr()), [course, dept]);
@@ -54,6 +57,16 @@ export default function TeamHome() {
       })}
     </ul>
   );
+
+  const baseSection = (
+    <section aria-labelledby="team-base" className="space-y-3">
+      <h2 id="team-base" className="text-lg font-bold">{c.group_base}</h2>
+      {list(BASICS)}
+    </section>
+  );
+  // Oyunlar ve Gramer Bankası yalnız Türkçe açıklamalıdır.
+  const turkish = (courseLang ?? 'tr') === 'tr';
+  const more: [string, string][] = [['/curriculum', c.course], ['/review', c.review], ['/artikel', c.articles], ['/unterwegs', c.listen], ...(turkish ? [['/spiele', c.games], ['/grammar', c.grammar]] as [string, string][] : [])];
 
   return (
     <div className="mx-auto max-w-3xl pb-8">
@@ -85,6 +98,7 @@ export default function TeamHome() {
           <div className="space-y-1.5">
             <ProgressBar value={(done / total) * 100} label={fillCopy(c.progress, { done, total })} />
             <p className="text-sm text-muted">{fillCopy(c.progress, { done, total })}</p>
+            <SaveState />
           </div>
         </section>
 
@@ -98,9 +112,11 @@ export default function TeamHome() {
 
         <Finder lang={courseLang} dept={dept} />
 
+        {basics && baseSection}
+
         <section aria-labelledby="team-job" className="space-y-3">
           <h2 id="team-job" className="text-lg font-bold">{c.group_job}</h2>
-          <DeptPicker value={dept} label={c.dept} names={c.dep} />
+          <DeptPicker value={dept} label={c.dept} names={c.dep} onPick={(d) => saveMembership(d, basics)} />
           {list(jobModules(dept))}
         </section>
 
@@ -120,6 +136,8 @@ export default function TeamHome() {
           {list(otherModules(dept))}
         </section>
 
+        {!basics && baseSection}
+
         <section aria-labelledby="team-sos" className="space-y-3">
           <h2 id="team-sos" className="text-lg font-bold">{c.sos}</h2>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -137,7 +155,7 @@ export default function TeamHome() {
         <section aria-labelledby="team-more" className="space-y-3">
           <div><h2 id="team-more" className="text-lg font-bold">{c.more}</h2><p className="text-muted">{c.moreText}</p></div>
           <ul className="flex flex-wrap gap-2">
-            {([['/curriculum', c.course], ['/review', c.review], ['/artikel', c.articles], ['/unterwegs', c.listen], ['/spiele', c.games], ['/grammar', c.grammar]] as const).map(([to, label]) => (
+            {more.map(([to, label]) => (
               <li key={to}><Link to={to} className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-4 font-semibold hover:border-primary/60">{label}</Link></li>
             ))}
           </ul>
@@ -149,7 +167,22 @@ export default function TeamHome() {
   );
 }
 
-function DeptPicker({ value, label, names }: { value: Department; label: string; names: Record<Department, string> }) {
+/** İlerleme hesaba yazıldı mı? Yazılamadıysa açıkça söyler ve elle denetir. */
+function SaveState() {
+  const c = useTeamCopy();
+  const [s, setS] = useState<SyncStatus>('disabled');
+  useEffect(() => onSyncStatus(setS), []);
+  if (s === 'disabled') return null;
+  if (s === 'idle' || s === 'syncing') return <p className="text-sm text-muted" role="status">{s === 'idle' ? c.saved : c.saving}</p>;
+  return (
+    <div className="space-y-2 rounded-xl bg-danger/10 p-3" role="alert">
+      <p className="text-sm font-semibold">{c.unsaved}</p>
+      <Button variant="secondary" onClick={() => void syncNow()}>{c.saveNow}</Button>
+    </div>
+  );
+}
+
+function DeptPicker({ value, label, names, onPick }: { value: Department; label: string; names: Record<Department, string>; onPick: (d: Department) => void }) {
   return (
     <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
       {DEPARTMENTS.map((d) => (
@@ -157,7 +190,7 @@ function DeptPicker({ value, label, names }: { value: Department; label: string;
           key={d}
           type="button"
           aria-pressed={value === d}
-          onClick={() => setDepartment(d)}
+          onClick={() => onPick(d)}
           className={cn('min-h-[44px] rounded-full border px-4 text-sm font-semibold', value === d ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text')}
         >
           {names[d]}
@@ -167,8 +200,8 @@ function DeptPicker({ value, label, names }: { value: Department; label: string;
   );
 }
 
-function Finder({ lang, dept }: { lang: 'tr' | 'en' | undefined; dept: Department }) {
-  const c = TEAM_COPY[useLang()];
+function Finder({ lang, dept }: { lang: CourseLang | undefined; dept: Department }) {
+  const c = useTeamCopy();
   const [q, setQ] = useState('');
   const all = useMemo(() => phrases(teamCourse(lang)), [lang]);
   const hits = useMemo(() => searchPhrases(all, q, dept), [all, q, dept]);
@@ -204,8 +237,8 @@ function Finder({ lang, dept }: { lang: 'tr' | 'en' | undefined; dept: Departmen
   );
 }
 
-function DialectRound({ lang }: { lang: 'tr' | 'en' | undefined }) {
-  const c = TEAM_COPY[useLang()];
+function DialectRound({ lang }: { lang: CourseLang | undefined }) {
+  const c = useTeamCopy();
   const [seed, setSeed] = useState(randomSeed);
   const [picked, setPicked] = useState<string | null>(null);
   const q = useMemo(() => dialectQuestion(teamCourse(lang), seed), [lang, seed]);

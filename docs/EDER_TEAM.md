@@ -1,21 +1,28 @@
 # Eder Hotels · Team (`/eder`)
 
 German for the staff of Eder Hotels GmbH: hotel facts, Maria Alm, six departments, Salzburg / Pinzgau dialect.
-It is not a second app: modules `eder-m01…m12` (Turkish explanations) and `en-eder-m01…m12` (English) are normal
-typed courses, so lessons, tests, review cards, pronunciation, Hata Defteri and smart practice work unchanged.
+It is not a second app: modules `eder-m00…m12` (Turkish explanations), `en-eder-…` (English) and `es-eder-…` (Spanish) are normal
+typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pronunciation, Hata Defteri and smart practice work unchanged.
 
 ## Private link
 
 - Link: `https://www.deutschda.org/eder#k=<key>`. The key is **not** in the repo (public repo); `src/lib/teamAccess.ts` holds its SHA-256.
 - The key sits after `#`, so it never reaches server logs; it is removed from the address bar after it was checked.
-- Opening the link: name + explanation language + department → guest mode, no account, no personal data sent anywhere.
-- Staff guests may open the whole A1–B1 course and the review tools. Pages that spend AI quota (Sprechen, C1, exams) still need an account.
-- **New link** (someone leaves, link leaked): pick a new random key, put `sha256(key)` into `TEAM_KEY_HASH`, deploy. Every device needs the new link; progress on the device stays.
+- Opening the link: language (Español / English / Türkçe) → **account is required** (Google, Microsoft, passkey or e-mail + password; no guest mode) → name, German level, department.
+- Progress, words, cards, mistakes and the membership (`settings.team`: link tag, department, level) are saved to the account (`user_profile_state`, RLS). On a new phone signing in is enough; the link is not needed again.
+- If the cloud cannot be read at sign-in, no empty profile is opened: a retry screen appears. `/eder` shows whether the last progress reached the account; it is pushed again when the phone is back online.
+- E-mail sign-up needs confirmation (`mailer_autoconfirm: false`, read 2026-12-23). The built-in Supabase mail service has a very low hourly limit: for a whole team use Google / Microsoft or set up custom SMTP.
+- The Supabase project was **paused** on 2026-12-23 (sign-in impossible) and restored on the owner's request. Free projects pause again after a period without activity.
+- **New link** (someone leaves, link leaked): pick a new random key, put `sha256(key)` into `TEAM_KEY_HASH`, deploy. Everybody needs the new link, accounts included; progress stays.
 - This is a door, not a vault: the lesson text ships in the app bundle. **Only put public hotel information here** — no prices, codes, guest data, internal rules.
 
 ## Content
 
-- `src/content/team/{region,departments,team}.ts`, one authoring format → both languages (`build.ts`). Every sentence is `[Deutsch, Türkçe, English]`.
+- `src/content/team/{region,departments,team}.ts`, one authoring format → all languages (`build.ts`). Every sentence is `[Deutsch, Türkçe, English, Español?]`.
+- `basics.ts` = `m00`, four lessons from zero (sounds, numbers and time, introducing yourself, articles and word order), Spanish inline and written for Spanish speakers.
+- `es.ts` = Spanish for m01–m12, keyed by the German sentence or, for explanations, by the English text. Changing a text changes its key: the test reports it.
+- `tips.ts` = one extra pitfall per hotel lesson for English and for Spanish speakers.
+- Interface: `src/i18n/es.ts` is a partial layer over English (`getLang()` stays `en`, `getAppLang()` says `es`). Not in Spanish: general A1–B1 course (English A1 instead), Goethe, C1, games, Sprechen.
 - Another explanation language (hr, hu, ro, uk …) = a new column + a builder language + a `Course.lang` value.
 - Guests are addressed with du/ihr (hotel culture); hint about Sie in `eder-m02-l2`.
 
@@ -35,6 +42,7 @@ typed courses, so lessons, tests, review cards, pronunciation, Hata Defteri and 
 | Pinzgau words Mötz, Iachtaug, agratt, Doggl; region differences | salzburg24.at (Sept 2026), salzburgerland.com |
 
 To verify by the hotel: number of rooms at Hotel eder and Hotel SEPP (not published, therefore not taught), current times, assembly points.
+To verify by a native Spanish speaker: `es.ts`, `basics.ts`, `tips.ts` and `src/i18n/es.ts` (written by the AI, not reviewed).
 To verify by a local speaker: all spellings and meanings in `eder-m11` / `eder-m12` that are not in the table (general Central Bavarian forms).
 
 ## Pictures

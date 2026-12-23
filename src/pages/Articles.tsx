@@ -8,7 +8,8 @@ import { PageHeader } from '@/components/Layout';
 import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { PronunciationPractice } from '@/components/ui/PronunciationPractice';
-import { COURSE } from '@/content/course';
+import { practiceCourse, practiceStarters } from '@/content/course';
+import { useTeamAccess } from '@/lib/teamAccess';
 import {
   answerArticle,
   articleHint,
@@ -42,12 +43,15 @@ export default function Articles() {
   const profileId = useStore((s) => s.settings.activeProfileId);
   const unlockedModules = useStore((s) => s.progress.unlockedModules);
   const completedLessons = useStore((s) => s.progress.completedLessons);
+  const courseLang = useStore((s) => s.settings.courseLang);
+  const team = useTeamAccess();
+  const course = useMemo(() => practiceCourse(courseLang, team), [courseLang, team]);
   // Çalışılan modüller: sırayla açılanlar + kilitsiz modda dersi bitirilenler.
   const unlocked = useMemo(
-    () => studiedModuleIds(COURSE, { unlockedModules, completedLessons }),
-    [unlockedModules, completedLessons],
+    () => studiedModuleIds(course, { unlockedModules: [...unlockedModules, ...practiceStarters(course)], completedLessons }),
+    [course, unlockedModules, completedLessons],
   );
-  const nouns = useMemo(() => collectArticleNouns(COURSE), []);
+  const nouns = useMemo(() => collectArticleNouns(course), [course]);
   const store = useLiveQuery(() => loadArticles(profileId), [profileId]);
   const [session, setSession] = useState<ArticleNoun[] | null>(null);
   const now = Date.now();

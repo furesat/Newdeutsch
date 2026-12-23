@@ -22,7 +22,8 @@ import { A1_DEPTH } from './a1Depth';
 import { COURSE_A2 } from './a2';
 import { COURSE_B1 } from './b1';
 import { COURSE_EN_A1 } from './en';
-import { COURSE_EDER, COURSE_EDER_EN } from './team';
+import { COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_ES, TEAM_COURSES } from './team';
+import type { CourseLang } from '@/types/progress';
 
 export const COURSE: Course = {
   id: 'a1',
@@ -40,22 +41,26 @@ for (const m of COURSE.modules)
     l.blocks.splice(at < 0 ? 0 : at + 1, 0, extra);
   }
 
-export { COURSE_A2, COURSE_B1, COURSE_EN_A1, COURSE_EDER, COURSE_EDER_EN };
+export { COURSE_A2, COURSE_B1, COURSE_EN_A1, COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_ES };
 
 /** Ders dosyalarıyla yazılmış kurslar (C1 ayrı: public/c1 markdown). /module ve /lesson rotaları hepsini açar.
  *  İngilizce konuşanlar için yazılmış kurslar (lang 'en', modül id'leri en-…) de buradadır. */
-export const TYPED_COURSES: Course[] = [COURSE, COURSE_A2, COURSE_B1, COURSE_EN_A1, COURSE_EDER, COURSE_EDER_EN];
+export const TYPED_COURSES: Course[] = [COURSE, COURSE_A2, COURSE_B1, COURSE_EN_A1, COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_ES];
+
+/** Anlamların dilini gösteren kısa etiket (kart yüzü, dinleme sırası). */
+export const MEANING_LABEL = { tr: 'review.front', en: 'review.frontEn', es: 'review.frontEs' } as const;
 
 /** Kurs dilinde yazılmış bir sürümü olan seviyeler; diğerleri şimdilik Türkçe anlatımla açılır. */
-export function hasCourseInLang(level: string, lang: 'tr' | 'en' | undefined): boolean {
+export function hasCourseInLang(level: string, lang: CourseLang | undefined): boolean {
   return (lang ?? 'tr') === 'tr' || TYPED_COURSES.some((c) => !c.team && c.level === level && c.lang === lang);
 }
 
-/** Aktif seviyenin ders kursu (C1 → undefined). Kurs dili 'en' ise o dilde yazılmış sürüm (yoksa Türkçe). */
-export function courseForLevel(level: string, lang: 'tr' | 'en' = 'tr'): Course | undefined {
+/** Aktif seviyenin ders kursu (C1 → undefined). Kurs dili 'en' ise o dilde yazılmış sürüm (yoksa Türkçe).
+ *  Genel kursun İspanyolcası yok: 'es' seçen İngilizce anlatımı alır. */
+export function courseForLevel(level: string, lang: CourseLang = 'tr'): Course | undefined {
   const own = (c: Course) => (c.lang ?? 'tr') === 'tr';
   return (
-    (lang === 'en' ? TYPED_COURSES.find((c) => !c.team && c.level === level && c.lang === 'en') : undefined) ??
+    (lang !== 'tr' ? TYPED_COURSES.find((c) => !c.team && c.level === level && c.lang === 'en') : undefined) ??
     TYPED_COURSES.find((c) => !c.team && c.level === level && own(c))
   );
 }
@@ -66,7 +71,7 @@ export function courseOfModule(id: string): Course {
 }
 
 /** Modülün anlatım dili (başlık ve açıklamalar bu dilde yazılmıştır). */
-export function contentLangOf(moduleId: string): 'tr' | 'en' {
+export function contentLangOf(moduleId: string): CourseLang {
   return courseOfModule(moduleId).lang ?? 'tr';
 }
 
@@ -253,10 +258,10 @@ export function getDictionary(): DictionaryEntry[] {
 }
 
 /** Personel kursunun kelimeleri: yalnız metindeki kelime menüsü için, herkese açık Sözlük'e karışmaz. */
-export function getTeamDictionary(lang: 'tr' | 'en'): DictionaryEntry[] {
+export function getTeamDictionary(lang: CourseLang): DictionaryEntry[] {
   const seen = new Set<string>();
   const out: DictionaryEntry[] = [];
-  for (const module of (lang === 'en' ? COURSE_EDER_EN : COURSE_EDER).modules)
+  for (const module of TEAM_COURSES[lang].modules)
     for (const lesson of module.lessons)
       for (const block of lesson.blocks)
         if (block.type === 'vocab') for (const item of block.items) addDictionaryEntry(out, seen, item, module.id, module.title);
@@ -265,8 +270,9 @@ export function getTeamDictionary(lang: 'tr' | 'en'): DictionaryEntry[] {
 
 let _dictEn: DictionaryEntry[] | null = null;
 /** Kelime menüsü için İngilizce anlatımlı kursun sözlüğü (anlamlar İngilizce); Türkçe Sözlük'e karışmaz. */
-export function getCourseDictionary(lang: 'tr' | 'en'): DictionaryEntry[] {
+export function getCourseDictionary(lang: CourseLang): DictionaryEntry[] {
   if (lang === 'tr') return getDictionary();
+  if (lang === 'es') return []; // İspanyolca anlamlar yalnız personel kursunda (getTeamDictionary)
   if (_dictEn) return _dictEn;
   const seen = new Set<string>();
   const out: DictionaryEntry[] = [];
@@ -280,6 +286,15 @@ export function getCourseDictionary(lang: 'tr' | 'en'): DictionaryEntry[] {
   _dictEn = out;
   return out;
 }
+
+/** Pratik araçlarının (Artikel, Yolda Almanca) kelime kaynağı: anlamları öğrencinin dilinde olan modüller. */
+export function practiceCourse(lang: CourseLang = 'tr', team = false): Course {
+  if (lang === 'tr') return COURSE;
+  if (lang === 'es') return TEAM_COURSES.es;
+  return team ? { ...COURSE_EN_A1, modules: [...TEAM_COURSES.en.modules, ...COURSE_EN_A1.modules] } : COURSE_EN_A1;
+}
+/** Hiç ders bitirmemişken de çalışılabilen ilk modüller (Türkçe kursta m00/m01 zaten açık gelir). */
+export const practiceStarters = (course: Course): string[] => (course === COURSE ? [] : course.modules.slice(0, 2).map((m) => m.id));
 
 export function moduleProgressPct(
   module: Module,

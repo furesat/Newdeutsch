@@ -3,14 +3,16 @@
 // Bu bir "kapı"dır, sır saklama değildir: içerik uygulama paketindedir ve yalnızca herkese açık otel bilgisi taşır.
 import { useSyncExternalStore } from 'react';
 import { isTeamModuleId } from '@/content/team';
+import { useStore } from '@/store/useStore';
+import type { TeamMembership } from '@/types/progress';
 
 export const TEAM_KEY_HASH = '9819c61af0be492191710d2f77a50560a6f5fb78e4fde6bcbe88ec7085e1ec6a';
 const STORE = 'deutschweg:team';
-const DEPT = 'deutschweg:team-dept';
+const PENDING = 'deutschweg:team-join';
 const TAG = `eder:${TEAM_KEY_HASH.slice(0, 12)}`;
 export const TEAM_HOME = '/eder';
 
-export type Department = 'reception' | 'housekeeping' | 'service' | 'kitchen' | 'family' | 'tech';
+export type Department = TeamMembership['dept'];
 export const DEPARTMENTS: Department[] = ['reception', 'housekeeping', 'service', 'kitchen', 'family', 'tech'];
 
 const listeners = new Set<() => void>();
@@ -35,7 +37,10 @@ function write(key: string, value: string): void {
   emit();
 }
 
-export const hasTeamAccess = (): boolean => read(STORE) === TAG;
+const isMember = (team: TeamMembership | undefined) => team?.tag === TAG;
+
+/** Bağlantı bu cihazda açıldıysa ya da hesabın profili zaten ekipteyse (yeni telefonda yalnız giriş yeter). */
+export const hasTeamAccess = (): boolean => read(STORE) === TAG || isMember(useStore.getState().settings.team);
 
 const subscribe = (cb: () => void) => {
   listeners.add(cb);
@@ -43,7 +48,9 @@ const subscribe = (cb: () => void) => {
 };
 
 export function useTeamAccess(): boolean {
-  return useSyncExternalStore(subscribe, hasTeamAccess, () => false);
+  const device = useSyncExternalStore(subscribe, () => read(STORE) === TAG, () => false);
+  const account = useStore((st) => isMember(st.settings.team));
+  return device || account;
 }
 
 /** Bağlantının tamamı, "k=…" ya da yalnız anahtar yapıştırılabilir. */
@@ -70,24 +77,42 @@ export async function joinTeam(input: string, hash = TEAM_KEY_HASH): Promise<boo
   return true;
 }
 
-export function getDepartment(): Department | undefined {
-  const v = read(DEPT) as Department | null;
-  return v && DEPARTMENTS.includes(v) ? v : undefined;
+/** Etkin profilin ekip kaydı (bölüm, başlangıç düzeyi); kurulum yapılmadıysa ya da bağlantı değiştiyse yok. */
+export function useMembership(): TeamMembership | undefined {
+  return useStore((st) => (isMember(st.settings.team) ? st.settings.team : undefined));
 }
-export const setDepartment = (d: Department): void => write(DEPT, d);
-export function useDepartment(): Department | undefined {
-  return useSyncExternalStore(subscribe, getDepartment, () => undefined);
+export function saveMembership(dept: Department, basics: boolean): void {
+  useStore.getState().setSettings({ team: { tag: TAG, dept, basics } });
 }
+
+/** Giriş başka sayfaya (Google, e-posta) götürür ve /app'e döner: bu işaretle personel yine /eder'e gelir. */
+export const pendingJoin = {
+  set(): void {
+    try {
+      sessionStorage.setItem(PENDING, '1');
+    } catch {
+      /* özel mod */
+    }
+  },
+  has(): boolean {
+    try {
+      return sessionStorage.getItem(PENDING) === '1';
+    } catch {
+      return false;
+    }
+  },
+  clear(): void {
+    try {
+      sessionStorage.removeItem(PENDING);
+    } catch {
+      /* özel mod */
+    }
+  },
+};
 
 /** Yalnızca personel bağlantısıyla açılan adresler. */
 export function isTeamPath(pathname: string): boolean {
   if (/^\/eder(\/|$)/.test(pathname)) return true;
   const m = /^\/(?:module|lesson)\/([^/]+)/.exec(pathname);
   return !!m && isTeamModuleId(decodeURIComponent(m[1]));
-}
-
-/** Hesapsız personel, misafirden farklı olarak bütün A1–B1 kursunu ve tekrar araçlarını kullanır.
- *  Yapay zekâ kotası harcayan sayfalar (Sprechen, C1 geri bildirimi, sınavlar) hesap ister. */
-export function teamGuestCanOpen(pathname: string): boolean {
-  return /^\/(eder|module|lesson|review|mistakes|artikel|unterwegs|dictionary|vocabulary|grammar|spiele)(\/|$)/.test(pathname);
 }

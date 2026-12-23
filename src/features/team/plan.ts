@@ -1,13 +1,15 @@
 // Personel yolu: bölüme göre ders sırası, ilerleme, cümle arama ve lehçe soruları (saf; testler: src/test/team.test.tsx).
 import type { Course, Lesson, Module } from '@/types/content';
 import type { Department } from '@/lib/teamAccess';
-import { COURSE_EDER, COURSE_EDER_EN } from '@/content/team';
+import type { CourseLang } from '@/types/progress';
+import { TEAM_COURSES } from '@/content/team';
 import { mcSeed, mulberry32 } from '@/lib/mcShuffle';
 
-export const teamCourse = (lang: 'tr' | 'en' | undefined): Course => (lang === 'en' ? COURSE_EDER_EN : COURSE_EDER);
+export const teamCourse = (lang: CourseLang | undefined): Course => TEAM_COURSES[lang ?? 'tr'];
 
 /** Bölüm → modül sırası (6'sı da resepsiyon/kat/servis/mutfak/aile-teknik modüllerine bağlı). */
 export const DEPT_MODULE: Record<Department, number> = { reception: 5, housekeeping: 6, service: 7, kitchen: 8, family: 9, tech: 9 };
+export const BASICS = [0];
 export const PLACE = [1, 2, 3, 4];
 export const TALK = [11, 12];
 const JOBS = [5, 6, 7, 8, 9];
@@ -15,20 +17,23 @@ const JOBS = [5, 6, 7, 8, 9];
 export const jobModules = (d: Department) => [DEPT_MODULE[d], 10];
 export const otherModules = (d: Department) => JOBS.filter((n) => n !== DEPT_MODULE[d]);
 
-/** Önce otel, sonra kendi işi, selamlaşma ve ekip; çevre ve diğer bölümler sonra. */
-export const teamPath = (d: Department): number[] => [1, DEPT_MODULE[d], 11, 10, 2, 3, 4, 12, ...otherModules(d)];
+/** Yeni başlayanda temel modül en başta, bilende en sonda. Önce otel, sonra kendi işi, selamlaşma ve ekip; çevre ve diğer bölümler sonra. */
+export const teamPath = (d: Department, basics = true): number[] => {
+  const path = [1, DEPT_MODULE[d], 11, 10, 2, 3, 4, 12, ...otherModules(d)];
+  return basics ? [...BASICS, ...path] : [...path, ...BASICS];
+};
 
 export const moduleByOrder = (course: Course, n: number): Module => course.modules.find((m) => m.order === n)!;
 
-/** Ders her iki anlatım dilinde de bitmiş sayılır (dil değiştirince ilerleme kaybolmasın). */
+/** Ders hangi anlatım dilinde bitirildiyse bitmiş sayılır (dil değiştirince ilerleme kaybolmasın). */
 export function lessonDone(id: string, completed: Record<string, boolean>): boolean {
-  const twin = id.startsWith('en-') ? id.slice(3) : `en-${id}`;
-  return !!(completed[id] || completed[twin]);
+  const own = id.replace(/^(en|es)-/, '');
+  return ['', 'en-', 'es-'].some((p) => completed[p + own]);
 }
 export const doneCount = (m: Module, completed: Record<string, boolean>) => m.lessons.filter((l) => lessonDone(l.id, completed)).length;
 
-export function nextLesson(course: Course, d: Department, completed: Record<string, boolean>): { module: Module; lesson: Lesson } | undefined {
-  for (const n of teamPath(d)) {
+export function nextLesson(course: Course, d: Department, completed: Record<string, boolean>, basics = true): { module: Module; lesson: Lesson } | undefined {
+  for (const n of teamPath(d, basics)) {
     const module = moduleByOrder(course, n);
     const lesson = module.lessons.find((l) => !lessonDone(l.id, completed));
     if (lesson) return { module, lesson };

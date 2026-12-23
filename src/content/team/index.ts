@@ -1,16 +1,17 @@
 // Eder Hotels personel kursu (özel bağlantıyla açılan /eder bölümü; docs/EDER_TEAM.md).
-// Tek yazım, iki anlatım dili: eder-mNN (Türkçe) ve en-eder-mNN (İngilizce).
+// Tek yazım, üç anlatım dili: eder-mNN (Türkçe), en-eder-mNN (İngilizce), es-eder-mNN (İspanyolca).
 // Burada yalnızca otellerin herkese açık bilgileri durur: içerik uygulama paketinde olduğu için gizli bilgi EKLEME.
 import type { Course } from '@/types/content';
 import { buildTeamModule, type TeamLang } from './build';
+import { m00 } from './basics';
 import { m01, m02, m03, m04 } from './region';
 import { m05, m06, m07, m08 } from './departments';
 import { m09, m10, m11, m12 } from './team';
 
-const MODULES = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12];
+const MODULES = [m00, m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12];
 
 const course = (lang: TeamLang): Course => ({
-  id: lang === 'en' ? 'eder-en' : 'eder',
+  id: lang === 'tr' ? 'eder' : `eder-${lang}`,
   level: 'A1',
   lang,
   team: true,
@@ -20,5 +21,8 @@ const course = (lang: TeamLang): Course => ({
 
 export const COURSE_EDER: Course = course('tr');
 export const COURSE_EDER_EN: Course = course('en');
+export const COURSE_EDER_ES: Course = course('es');
+/** Anlatım diline göre personel kursu. */
+export const TEAM_COURSES: Record<TeamLang, Course> = { tr: COURSE_EDER, en: COURSE_EDER_EN, es: COURSE_EDER_ES };
 
-export const isTeamModuleId = (id: string): boolean => /^(en-)?eder-m\d{2}/.test(id);
+export const isTeamModuleId = (id: string): boolean => /^(en-|es-)?eder-m\d{2}/.test(id);

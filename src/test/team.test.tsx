@@ -1,26 +1,45 @@
 // Personel bölümü (Eder Hotels): bağlantı kapısı, ders içeriği, yol, arama, lehçe turu.
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { COURSE_EDER, COURSE_EDER_EN, isTeamModuleId } from '@/content/team';
-import { courseForLevel, getDictionary, hasCourseInLang } from '@/content/course';
-import { DEPARTMENTS, hasTeamAccess, isTeamPath, joinTeam, keyFrom, TEAM_KEY_HASH, teamGuestCanOpen } from '@/lib/teamAccess';
+vi.mock('@/lib/db', async (orig) => ({
+  ...(await orig<typeof import('@/lib/db')>()),
+  saveSettings: vi.fn(async () => undefined),
+  saveProgress: vi.fn(async () => undefined),
+  saveProfileLearningSettings: vi.fn(async () => undefined),
+}));
+import { COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_ES, isTeamModuleId } from '@/content/team';
+import { ES } from '@/content/team/es';
+import { TIPS } from '@/content/team/tips';
+import { es } from '@/i18n/es';
+import { en } from '@/i18n/en';
+import { getLang, loadLang, setLang, translate } from '@/i18n';
+import { useStore } from '@/store/useStore';
+import { __setAuthState } from '@/lib/auth';
+import { courseForLevel, getDictionary, hasCourseInLang, practiceCourse } from '@/content/course';
+import { DEPARTMENTS, hasTeamAccess, isTeamPath, joinTeam, keyFrom, saveMembership, TEAM_KEY_HASH } from '@/lib/teamAccess';
 import { dialectQuestion, lessonDone, nextLesson, phrases, searchPhrases, sentenceOfDay, teamPath } from '@/features/team/plan';
+import { pickProfileLearningSettings } from '@/lib/db';
 import { cardsFromLesson } from '@/lib/cards';
 import { moduleHero } from '@/lib/scenes';
 import TeamHome from '@/features/team/TeamHome';
-import TeamJoin from '@/features/team/TeamJoin';
+import TeamJoin, { browserLang } from '@/features/team/TeamJoin';
 
 vi.mock('@/lib/sync', async (orig) => ({ ...(await orig<typeof import('@/lib/sync')>()), triggerSync: vi.fn() }));
 
 const KEY = 'testkey123';
 const HASH = createHash('sha256').update(KEY).digest('hex');
-const courses = [COURSE_EDER, COURSE_EDER_EN];
+const courses = [COURSE_EDER, COURSE_EDER_EN, COURSE_EDER_ES];
 const lessons = courses.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => ({ m, l, lang: c.lang }))));
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  useStore.setState((s) => ({ settings: { ...s.settings, team: undefined, courseLang: 'tr' } }));
+});
+afterEach(() => __setAuthState({ status: 'disabled' }));
 
 describe('team link', () => {
   it('reads the key from a full link or a bare key', () => {
@@ -43,19 +62,27 @@ describe('team link', () => {
     for (const f of ['docs/EDER_TEAM.md', 'src/lib/teamAccess.ts', 'AGENTS.md']) expect(readFileSync(f, 'utf8')).not.toMatch(/#k=[a-z0-9]{12,}/);
   });
   it('gates the home and every team lesson, nothing else', () => {
-    for (const p of ['/eder', '/module/eder-m01', '/module/en-eder-m12', '/lesson/eder-m05-l2']) expect(isTeamPath(p), p).toBe(true);
+    for (const p of ['/eder', '/module/eder-m01', '/module/en-eder-m12', '/module/es-eder-m00', '/lesson/eder-m05-l2']) expect(isTeamPath(p), p).toBe(true);
     for (const p of ['/', '/app', '/module/m01', '/lesson/en-m01-l1', '/ederx']) expect(isTeamPath(p), p).toBe(false);
   });
-  it('opens learning pages for staff without an account, not the AI ones', () => {
-    for (const p of ['/lesson/m05-l1', '/review', '/artikel', '/spiele/wortschatz']) expect(teamGuestCanOpen(p), p).toBe(true);
-    for (const p of ['/sprechen', '/exam', '/akademie', '/c1/lesson/c1-1-1-1', '/gulben']) expect(teamGuestCanOpen(p), p).toBe(false);
+  it('membership travels with the account: no link needed on a new phone', () => {
+    expect(hasTeamAccess()).toBe(false);
+    saveMembership('kitchen', true);
+    localStorage.clear();
+    expect(hasTeamAccess()).toBe(true);
+    expect(pickProfileLearningSettings(useStore.getState().settings).team).toMatchObject({ dept: 'kitchen', basics: true });
+  });
+  it('a membership from an old link no longer opens the area', () => {
+    useStore.setState((s) => ({ settings: { ...s.settings, team: { tag: 'eder:000000000000', dept: 'tech', basics: false } } }));
+    expect(hasTeamAccess()).toBe(false);
   });
 });
 
 describe('team content', () => {
-  it('has the same twelve modules in both languages', () => {
+  it('has the same modules in all three languages', () => {
     expect(COURSE_EDER.modules.map((m) => `en-${m.id}`)).toEqual(COURSE_EDER_EN.modules.map((m) => m.id));
-    expect(COURSE_EDER.modules).toHaveLength(12);
+    expect(COURSE_EDER.modules.map((m) => `es-${m.id}`)).toEqual(COURSE_EDER_ES.modules.map((m) => m.id));
+    expect(COURSE_EDER.modules).toHaveLength(13);
     for (const { l } of lessons) expect(isTeamModuleId(l.id)).toBe(true);
   });
   it('stays out of level choice and the public dictionary', () => {
@@ -77,7 +104,7 @@ describe('team content', () => {
     }
   });
   it('has no Turkish left in the English version', () => {
-    const strip = JSON.stringify(COURSE_EDER_EN);
+    const strip = JSON.stringify([COURSE_EDER_EN, COURSE_EDER_ES]);
     expect(strip.match(/[ğışİŞĞ]/g)).toBeNull();
   });
   it('guests are addressed with du/ihr, never Sie', () => {
@@ -100,7 +127,7 @@ describe('team content', () => {
     for (const { m, l } of lessons) expect(cardsFromLesson(l, m.id), l.id).toHaveLength(10);
   });
   it('module pictures exist', () => {
-    for (const m of [...COURSE_EDER.modules, ...COURSE_EDER_EN.modules]) expect(existsSync(`public${moduleHero(m.id)}`), m.id).toBe(true);
+    for (const m of courses.flatMap((c) => c.modules)) expect(existsSync(`public${moduleHero(m.id)}`), m.id).toBe(true);
   });
 });
 
@@ -109,15 +136,18 @@ describe('team plan', () => {
     for (const d of DEPARTMENTS) expect([...teamPath(d)].sort((a, b) => a - b), d).toEqual(COURSE_EDER.modules.map((m) => m.order));
   });
   it('moves on after a lesson and keeps progress when the language changes', () => {
-    expect(nextLesson(COURSE_EDER, 'kitchen', {})?.lesson.id).toBe('eder-m01-l1');
-    expect(nextLesson(COURSE_EDER_EN, 'kitchen', { 'eder-m01-l1': true, 'eder-m01-l2': true })?.lesson.id).toBe('en-eder-m08-l1');
+    expect(nextLesson(COURSE_EDER, 'kitchen', {})?.lesson.id).toBe('eder-m00-l1');
+    // Biraz bilen temel modülü atlar; Türkçede biten ders İspanyolcada da bitmiştir.
+    expect(nextLesson(COURSE_EDER_ES, 'kitchen', {}, false)?.lesson.id).toBe('es-eder-m01-l1');
+    expect(nextLesson(COURSE_EDER_ES, 'kitchen', { 'eder-m01-l1': true, 'en-eder-m01-l2': true }, false)?.lesson.id).toBe('es-eder-m08-l1');
     expect(lessonDone('eder-m01-l1', { 'en-eder-m01-l1': true })).toBe(true);
   });
-  it('finds phrases in Turkish, English and German without special letters', () => {
+  it('finds phrases in Turkish, English, Spanish and German without special letters', () => {
     const tr = phrases(COURSE_EDER);
     expect(searchPhrases(tr, 'havlu').some((p) => p.de.includes('Handtuch'))).toBe(true);
     expect(searchPhrases(tr, 'handtucher').length).toBeGreaterThan(0);
     expect(searchPhrases(phrases(COURSE_EDER_EN), 'allergy').length).toBeGreaterThan(0);
+    expect(searchPhrases(phrases(COURSE_EDER_ES), 'habitacion').length).toBeGreaterThan(0);
     expect(searchPhrases(tr, 'x')).toEqual([]);
   });
   it('sentence of the day is stable, dialect questions have one right answer', () => {
@@ -130,10 +160,91 @@ describe('team plan', () => {
   });
 });
 
+describe('Spanish version', () => {
+  it('translates everything: no English left, no unused entry', () => {
+    // Metin alanlarını İngilizce sürümle yan yana karşılaştırır; aynı kalabilen: Almanca, sayılar, kısa dil bilgisi terimleri.
+    const pairs: [string, string][] = [];
+    const walk = (a: unknown, b: unknown, key = '') => {
+      if (typeof a === 'string' && typeof b === 'string') pairs.push([a, b]);
+      else if (Array.isArray(a) && Array.isArray(b)) a.forEach((x, i) => walk(x, b[i], key));
+      else if (a && b && typeof a === 'object') for (const k of Object.keys(a)) walk((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k], k);
+    };
+    walk(COURSE_EDER_EN, COURSE_EDER_ES);
+    const same = new Set(pairs.filter(([a, b]) => a === b).map(([a]) => a));
+    for (const s of same) expect(s, s).not.toMatch(/\b(the|you|your|and|with|is a|what|which|where|how)\b/);
+    const used = JSON.stringify(COURSE_EDER_EN);
+    for (const [k, v] of Object.entries(ES)) {
+      expect(v.trim(), k).not.toBe('');
+      expect(used.includes(JSON.stringify(k).slice(1, -1)) || k.includes('*'), k).toBe(true);
+    }
+  });
+  it('keeps the bold and italic marks balanced', () => {
+    for (const v of Object.values(ES)) expect((v.match(/\*\*/g) ?? []).length % 2, v).toBe(0);
+  });
+  it('gives English and Spanish speakers their own tip in every hotel lesson', () => {
+    expect(Object.keys(TIPS)).toHaveLength(24);
+    for (const c of [COURSE_EDER_EN, COURSE_EDER_ES])
+      for (const m of c.modules.filter((x) => x.order > 0))
+        m.lessons.forEach((l, i) => expect(JSON.stringify(l.blocks), l.id).toContain(JSON.stringify(TIPS[`${m.order}-${i + 1}`][c.lang as 'en' | 'es']).slice(1, -1)));
+  });
+  it('makes a review card from every word', () => {
+    for (const m of COURSE_EDER_ES.modules) for (const l of m.lessons) expect(cardsFromLesson(l, m.id).length, l.id).toBeGreaterThanOrEqual(9);
+  });
+  it('interface: every Spanish key exists and keeps its placeholders', () => {
+    for (const [k, v] of Object.entries(es)) {
+      const source = en[k as keyof typeof en];
+      expect(source, k).toBeTruthy();
+      const vars = (s: string) => new Set(s.match(/\{\w+\}/g) ?? []);
+      for (const x of vars(v!)) expect(vars(source).has(x), `${k} ${x}`).toBe(true);
+    }
+  });
+  it('interface: Spanish sits on top of English and switches cleanly', async () => {
+    await loadLang('es');
+    setLang('es');
+    expect(getLang()).toBe('en');
+    expect(document.documentElement.lang).toBe('es');
+    expect(translate(getLang(), 'ex.continue')).toBe('Continuar');
+    expect(translate(getLang(), 'gram.intro')).toBe(en['gram.intro']);
+    setLang('en');
+    expect(translate(getLang(), 'ex.continue')).toBe('Continue');
+    setLang('tr');
+  });
+  it('shows the new language as soon as its dictionary has loaded', async () => {
+    vi.resetModules();
+    const i18n = await import('@/i18n');
+    function Probe() {
+      return <p>{i18n.useT().t('auth.signUp')}</p>;
+    }
+    localStorage.setItem('deutschweg:ui-lang', 'es'); // seçildi, sözlük henüz yok
+    render(<Probe />);
+    expect(screen.getByText('Hesap oluştur')).toBeInTheDocument();
+    act(() => i18n.setLang('es'));
+    expect(await screen.findByText('Crear cuenta')).toBeInTheDocument();
+    i18n.setLang('tr');
+  });
+  it('the general course falls back to English, not Turkish', () => {
+    expect(courseForLevel('A1', 'es')?.id).toBe('a1-en');
+    expect(practiceCourse('es').id).toBe('eder-es');
+  });
+});
+
 describe('team UI', () => {
+  it('join asks for an account first and offers no guest mode', async () => {
+    __setAuthState({ status: 'signedOut' });
+    render(<MemoryRouter initialEntries={['/eder']}><TeamJoin /></MemoryRouter>);
+    localStorage.setItem('deutschweg:team', `eder:${TEAM_KEY_HASH.slice(0, 12)}`);
+    cleanup();
+    render(<MemoryRouter initialEntries={['/eder']}><TeamJoin /></MemoryRouter>);
+    expect(document.querySelector('input[type=password]')).toHaveAttribute('autocomplete', 'new-password');
+    await waitFor(() => expect(document.body.textContent).toMatch(/Create account|Hesap oluştur/));
+    expect(document.body.textContent).not.toMatch(/guest|misafir/i);
+  });
+  it('picks the language of the phone', () => {
+    expect([browserLang('es-AR'), browserLang('tr-TR'), browserLang('hr-HR'), browserLang('en-US')]).toEqual(['es', 'tr', 'en', 'en']);
+  });
   it('home shows the next lesson and searches phrases', () => {
     render(<MemoryRouter><TeamHome /></MemoryRouter>);
-    expect(screen.getByRole('link', { name: /Başla/ })).toHaveAttribute('href', '/lesson/eder-m01-l1');
+    expect(screen.getByRole('link', { name: /Başla/ })).toHaveAttribute('href', '/lesson/eder-m00-l1');
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'havlu' } });
     expect(screen.getByText('das Handtuch')).toBeInTheDocument();
   });

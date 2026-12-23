@@ -52,7 +52,7 @@ const A1_MODULE_THUMBS: Record<string, string> = {
 
 /** A1 modülünün konu görseli (yoksa undefined). */
 /** İngilizce anlatımlı A1 modülleri (en-m01) Türkçe A1'deki aynı konunun görselini kullanır. */
-const sceneId = (moduleId: string) => moduleId.replace(/^en-/, '');
+const sceneId = (moduleId: string) => moduleId.replace(/^(en|es)-/, '');
 
 export function moduleThumb(moduleId: string): string | undefined {
   const name = A1_MODULE_THUMBS[sceneId(moduleId)];
@@ -62,6 +62,7 @@ export function moduleThumb(moduleId: string): string | undefined {
 /** Yüksek çözünürlüklü modül başlık görselleri (varsa); yoksa küçük konu görseli. */
 const MODULE_HERO: Record<string, string> = {
   // Personel kursu (Eder Hotels): genel sahneler; gerçek otel fotoğrafı değildir.
+  'eder-m00': '/images/portraits/gulben-selfie-winken.webp',
   'eder-m01': '/images/generated-2026-10/speaking/real-ai-hero.webp',
   'eder-m02': '/images/landing/cta.webp',
   'eder-m03': '/images/landing/cta.webp',

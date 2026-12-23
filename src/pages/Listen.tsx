@@ -5,7 +5,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Headphones, Pause, Play, SkipBack, SkipForward, Square } from 'lucide-react';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, ProgressBar } from '@/components/ui/primitives';
-import { COURSE } from '@/content/course';
+import { contentLangOf, MEANING_LABEL, practiceCourse, practiceStarters } from '@/content/course';
+import { useTeamAccess } from '@/lib/teamAccess';
+import type { CourseLang } from '@/types/progress';
 import {
   buildModulePlaylist,
   estimateSeconds,
@@ -21,20 +23,28 @@ import { useStore } from '@/store/useStore';
 import { cn } from '@/lib/utils';
 import { useT } from '@/i18n';
 
-const TR_VOICE = 'tr-TR-EmelNeural'; // to verify in the Azure voice list; device tr-TR voice is the fallback
+/** Anlamı okuyan ses (Azure ses listesinde doğrulanacak); olmazsa aynı dilde cihaz sesi. */
+const MEANING_VOICE: Record<CourseLang, { voice: string; lang: string }> = {
+  tr: { voice: 'tr-TR-EmelNeural', lang: 'tr-TR' },
+  en: { voice: 'en-GB-SoniaNeural', lang: 'en-GB' },
+  es: { voice: 'es-ES-ElviraNeural', lang: 'es-ES' },
+};
 const RATES = [0.85, 1] as const;
 
 export default function Listen() {
   const { t, lang } = useT();
+  const courseLang = useStore((s) => s.settings.courseLang) ?? 'tr';
+  const team = useTeamAccess();
+  const course = useMemo(() => practiceCourse(courseLang, team), [courseLang, team]);
   const unlockedModules = useStore((s) => s.progress.unlockedModules);
   const lock = useStore((s) => moduleLockOn(s.settings));
   // Kilit kapalıysa her modül dinlenebilir.
-  const unlocked = useMemo(() => (lock ? unlockedModules : COURSE.modules.map((m) => m.id)), [lock, unlockedModules]);
-  const modules = useMemo(() => listenableModules(COURSE, unlocked), [unlocked]);
+  const unlocked = useMemo(() => (lock ? [...unlockedModules, ...practiceStarters(course)] : course.modules.map((m) => m.id)), [lock, unlockedModules, course]);
+  const modules = useMemo(() => listenableModules(course, unlocked), [course, unlocked]);
   const completedLessons = useStore((s) => s.progress.completedLessons);
   // Varsayılan: en son çalışılan modül (kilitsizken listede tüm modüller olsa da).
   const [moduleId, setModuleId] = useState(() => {
-    const studied = studiedModuleIds(COURSE, { unlockedModules, completedLessons });
+    const studied = studiedModuleIds(course, { unlockedModules: [...unlockedModules, ...practiceStarters(course)], completedLessons });
     const pick = [...modules].reverse().find((m) => studied.includes(m.id)) ?? modules[0];
     return pick?.id ?? '';
   });
@@ -44,10 +54,10 @@ export default function Listen() {
   const mod = modules.find((m) => m.id === moduleId);
   const items = useMemo(() => (mod ? buildModulePlaylist(mod, opts) : []), [mod, opts]);
   const minutes = Math.max(1, Math.round(estimateSeconds(items, rate) / 60));
-  const title = (m: (typeof modules)[number]) => (lang === 'tr' ? m.title : `${m.titleDe} · ${m.title}`);
+  const title = (m: (typeof modules)[number]) => (lang === contentLangOf(m.id) ? m.title : `${m.titleDe} · ${m.title}`);
 
   if (playing && mod)
-    return <ListenPlayer items={playing} rate={rate} title={title(mod)} onExit={() => setPlaying(null)} />;
+    return <ListenPlayer items={playing} rate={rate} title={title(mod)} meaning={contentLangOf(mod.id)} onExit={() => setPlaying(null)} />;
 
   return (
     <div className="space-y-4 px-4 pb-8 pt-5">
@@ -78,7 +88,7 @@ export default function Listen() {
             <label key={o} className="flex min-h-11 items-start gap-3 py-1 text-sm">
               <input type="radio" name="listen-order" className="mt-1" checked={opts.order === o} onChange={() => setOpts((x) => ({ ...x, order: o }))} />
               <span>
-                <span className="block font-medium">{t(o === 'de-tr' ? 'listen.orderDeTr' : 'listen.orderTrDe')}</span>
+                <span className="block font-medium">{t(o === 'de-tr' ? 'listen.orderDeTr' : 'listen.orderTrDe', { l: t(MEANING_LABEL[courseLang]) })}</span>
                 <span className="block text-xs text-muted">{t(o === 'de-tr' ? 'listen.orderDeTrHint' : 'listen.orderTrDeHint')}</span>
               </span>
             </label>
@@ -110,7 +120,7 @@ export default function Listen() {
   );
 }
 
-function ListenPlayer({ items, rate, title, onExit }: { items: ListenItem[]; rate: number; title: string; onExit: () => void }) {
+function ListenPlayer({ items, rate, title, meaning, onExit }: { items: ListenItem[]; rate: number; title: string; meaning: CourseLang; onExit: () => void }) {
   const { t } = useT();
   const music = useMusicPlayer();
   const pauseMusic = useRef(music.controls.pause);
@@ -144,7 +154,7 @@ function ListenPlayer({ items, rate, title, onExit }: { items: ListenItem[]; rat
               step.text,
               step.lang === 'de'
                 ? { voice: deVoice, lang: accent, rate, useAzure }
-                : { voice: TR_VOICE, lang: 'tr-TR', rate: Math.max(rate, 0.95), useAzure },
+                : { ...MEANING_VOICE[meaning], rate: Math.max(rate, 0.95), useAzure },
               c.signal,
             );
         }
@@ -157,7 +167,7 @@ function ListenPlayer({ items, rate, title, onExit }: { items: ListenItem[]; rat
       }
     })();
     return () => c.abort();
-  }, [idx, running, done, items, rate, useAzure, accent]);
+  }, [idx, running, done, items, rate, useAzure, accent, meaning]);
 
   useEffect(() => () => ctrl.current?.abort(), []);
 

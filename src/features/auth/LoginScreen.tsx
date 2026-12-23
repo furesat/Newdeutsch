@@ -49,7 +49,24 @@ function ProviderIcon({ provider }: { provider: OAuthProvider }) {
 
 export function LoginScreen() {
   const { t } = useT();
-  const [mode, setMode] = useState<'signIn' | 'signUp'>('signIn');
+  return (
+    <main className="grid min-h-[100dvh] place-items-center bg-bg px-4 py-10">
+      <div className="w-full max-w-sm space-y-5">
+        <header className="flex flex-col items-center gap-3 text-center">
+          <BrandMark size={72} />
+          <h1 className="text-2xl font-extrabold">{t('auth.title')}</h1>
+          <p className="text-sm text-muted">{t('auth.subtitle')}</p>
+        </header>
+        <LoginPanel guest />
+      </div>
+    </main>
+  );
+}
+
+/** Giriş / kayıt formu. Personel bölümü (/eder) misafir seçeneği olmadan, kayıt açık olarak kullanır. */
+export function LoginPanel({ initialMode = 'signIn', guest = false }: { initialMode?: 'signIn' | 'signUp'; guest?: boolean }) {
+  const { t } = useT();
+  const [mode, setMode] = useState<'signIn' | 'signUp'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
@@ -99,14 +116,7 @@ export function LoginScreen() {
   }
 
   return (
-    <main className="grid min-h-[100dvh] place-items-center bg-bg px-4 py-10">
-      <div className="w-full max-w-sm space-y-5">
-        <header className="flex flex-col items-center gap-3 text-center">
-          <BrandMark size={72} />
-          <h1 className="text-2xl font-extrabold">{t('auth.title')}</h1>
-          <p className="text-sm text-muted">{t('auth.subtitle')}</p>
-        </header>
-
+    <>
         <Card className="space-y-4">
           <form className="space-y-3" onSubmit={submit} noValidate>
             <label className="block text-sm font-semibold">
@@ -231,14 +241,15 @@ export function LoginScreen() {
           )}
         </Card>
 
-        <div className="space-y-2 text-center">
-          <Button variant="ghost" full onClick={continueAsGuest} disabled={busy}>
-            {t('auth.guest')}
-          </Button>
-          <p className="text-xs text-muted">{t('auth.guestHint', { n: GUEST_LESSON_COUNT })}</p>
-        </div>
-      </div>
-    </main>
+        {guest && (
+          <div className="space-y-2 text-center">
+            <Button variant="ghost" full onClick={continueAsGuest} disabled={busy}>
+              {t('auth.guest')}
+            </Button>
+            <p className="text-xs text-muted">{t('auth.guestHint', { n: GUEST_LESSON_COUNT })}</p>
+          </div>
+        )}
+    </>
   );
 }
 

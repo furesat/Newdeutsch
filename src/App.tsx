@@ -16,7 +16,8 @@ import { GuestGuard } from '@/features/auth/GuestGuard';
 import { AccountProfileGate } from '@/features/auth/AccountProfileGate';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { isNativeApp } from '@/lib/pwa';
-import { isTeamPath, useTeamAccess } from '@/lib/teamAccess';
+import { isTeamPath, pendingJoin, TEAM_HOME, useMembership, useTeamAccess } from '@/lib/teamAccess';
+import { syncNow } from '@/lib/sync';
 import { TeamLink } from '@/features/team/TeamLink';
 
 const Landing = lazy(() => import('@/pages/Landing'));
@@ -113,6 +114,7 @@ export default function App() {
   const auth = useAuth();
   const { pathname } = useLocation();
   const teamAccess = useTeamAccess();
+  const membership = useMembership();
 
   useTheme();
   usePageMeta();
@@ -125,6 +127,13 @@ export default function App() {
   useEffect(() => {
     void hydrate();
   }, [hydrate]);
+
+  // Bağlantı kopukken yapılan dersler internet gelince hesaba yazılır.
+  useEffect(() => {
+    const push = () => void syncNow();
+    window.addEventListener('online', push);
+    return () => window.removeEventListener('online', push);
+  }, []);
 
   useEffect(() => {
     setAzureVoice(useAzure !== false);
@@ -166,12 +175,17 @@ export default function App() {
     );
   }
 
-  // Personel bölümü: bağlantı anahtarı, sonra kısa kurulum. Hesap istemez; hazır olunca normal düzende açılır.
-  if (isTeamPath(pathname) && (!teamAccess || auth.status === 'signedOut' || !onboarded)) {
+  // Personel girişten (Google, e-posta onayı) /app'e döner: kurulumu bitmediyse /eder'de sürsün.
+  if (auth.status === 'signedIn' && (pathname === '/app' || pathname === '/onboarding') && (pendingJoin.has() || (teamAccess && !membership && !onboarded)))
+    return <Navigate to={TEAM_HOME} replace />;
+
+  // Personel bölümü: bağlantı anahtarı, hesap (misafir olmaz), sonra kısa kurulum. Hazır olunca normal düzende açılır.
+  const teamLogin = auth.status === 'signedOut' || auth.status === 'guest';
+  if (isTeamPath(pathname) && (!teamAccess || teamLogin || !membership)) {
     return (
       <ErrorBoundary>
         <Suspense fallback={<PageFallback />}>
-          <TeamJoin />
+          {teamLogin ? <TeamJoin /> : <AccountProfileGate><TeamJoin /></AccountProfileGate>}
         </Suspense>
       </ErrorBoundary>
     );
