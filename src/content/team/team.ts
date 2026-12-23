@@ -1,5 +1,6 @@
 // Aile + havuz + teknik, ekipte çalışmak ve güvenlik, lehçe.
 import type { TeamModule } from './build';
+import { family3, tech4 } from './more';
 
 export const m09: TeamModule = {
   n: 9,
@@ -150,6 +151,8 @@ export const m09: TeamModule = {
         ['Ich bin in zehn Minuten dort.', 'On dakikada oradayım.', 'I will be there in ten minutes.'],
       ],
     },
+    family3,
+    tech4,
   ],
 };
 
@@ -298,7 +301,7 @@ export const m10: TeamModule = {
       ],
       spot: [['Ein Mann hat gestürzt.', 2, 'ist', ['stürzen → sein: ist gestürzt.', 'stürzen → sein: ist gestürzt.']]],
       speak: [
-        ['Wir brauchen eine Rettung.', 'Ambulansa ihtiyacımız var.', 'We need an ambulance.'],
+        ['Wir brauchen die Rettung!', 'Ambulansa ihtiyacımız var!', 'We need an ambulance!', '¡Necesitamos una ambulancia!'],
         ['Hotel Eder, Am Dorfplatz 5 in Maria Alm.', 'Eder Otel, Am Dorfplatz 5, Maria Alm.', 'Hotel Eder, Am Dorfplatz 5 in Maria Alm.'],
         ['Bitte bleibt ruhig!', 'Lütfen sakin olun!', 'Please stay calm!'],
       ],

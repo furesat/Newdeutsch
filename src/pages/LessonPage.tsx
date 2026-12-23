@@ -10,7 +10,11 @@ import { useT, type MessageKey } from '@/i18n';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { X, ArrowLeft, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
-import { contentLangOf, getLesson, nextModuleOf } from '@/content/course';
+import { useNextModuleId } from '@/features/team/useNextModule';
+import { useTeamCopy } from '@/features/team/copy';
+import { isTeamModuleId } from '@/content/team';
+import { TEAM_HOME } from '@/lib/teamAccess';
+import { contentLangOf, getLesson } from '@/content/course';
 import type { Block } from '@/types/content';
 import {
   VocabBlockView,
@@ -101,6 +105,7 @@ export default function LessonPage() {
   const nextLesson = module && lessonIndex >= 0 ? module.lessons[lessonIndex + 1] : undefined;
 
   const testPassed = useStore((s) => (module ? (s.progress.quizScores[module.test.id] ?? -1) >= module.test.passScore : false));
+  const nextModuleId = useNextModuleId(module?.id);
   const finished = finishedLessonId === id;
 
   useEffect(() => {
@@ -162,7 +167,7 @@ export default function LessonPage() {
         minutes={activeLesson.estMinutes}
         nextLesson={nextLesson ? { id: nextLesson.id, title: nextLesson.title } : undefined}
         testPassed={testPassed}
-        nextModuleId={nextModuleOf(activeModule.id)?.id}
+        nextModuleId={nextModuleId}
       />
     );
   }
@@ -373,6 +378,7 @@ function LessonSummary({
   const { t } = useT();
   const cam = useCamUI();
   const evidence = useEvidenceStore();
+  const team = useTeamCopy();
   const skill = summarize(evidenceFor(evidence, [lessonId]));
   return (
     <div className="grid min-h-[100dvh] place-items-center p-6">
@@ -429,7 +435,11 @@ function LessonSummary({
               {t('lesson.toTest')} <ArrowRight size={18} />
             </Link>
           )}
-          <Link to={`/module/${moduleId}`} className="btn-secondary btn-lg w-full">{t('quiz.backModule')}</Link>
+          {isTeamModuleId(moduleId) ? (
+            <Link to={TEAM_HOME} className="btn-secondary btn-lg w-full">{team.toHome}</Link>
+          ) : (
+            <Link to={`/module/${moduleId}`} className="btn-secondary btn-lg w-full">{t('quiz.backModule')}</Link>
+          )}
           <Link to="/review" className="btn-secondary btn-lg w-full">{t('lesson.review')}</Link>
         </div>
       </motion.div>

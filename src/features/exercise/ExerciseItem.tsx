@@ -207,7 +207,7 @@ function FillItem({ item, onDone }: { item: Extract<Exercise, { kind: 'fill' }>;
                     disabled={submitted}
                     onChange={(e) => setVals((v) => v.map((x, j) => (j === i ? e.target.value : x)))}
                     className="w-28 rounded-lg border border-border bg-surface px-2 py-1 text-center focus:border-primary focus:outline-none"
-                    aria-label={`Boşluk ${i + 1}`}
+                    aria-label={`${tt('ex.answerAria')} ${i + 1}`}
                   />
                 )}
               </span>

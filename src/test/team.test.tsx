@@ -185,7 +185,7 @@ describe('Spanish version', () => {
     for (const v of Object.values(ES)) expect((v.match(/\*\*/g) ?? []).length % 2, v).toBe(0);
   });
   it('gives English and Spanish speakers their own tip in every hotel lesson', () => {
-    expect(Object.keys(TIPS)).toHaveLength(24);
+    expect(Object.keys(TIPS)).toHaveLength(30);
     for (const c of [COURSE_EDER_EN, COURSE_EDER_ES])
       for (const m of c.modules.filter((x) => x.order > 0))
         m.lessons.forEach((l, i) => expect(JSON.stringify(l.blocks), l.id).toContain(JSON.stringify(TIPS[`${m.order}-${i + 1}`][c.lang as 'en' | 'es']).slice(1, -1)));

@@ -41,6 +41,14 @@ export function nextLesson(course: Course, d: Department, completed: Record<stri
   return undefined;
 }
 
+/** Bölüm yolunda bu modülden sonra bitmemiş ilk modül (kurs sırası değil: resepsiyoncu mutfağa yollanmaz). */
+export function nextTeamModule(course: Course, id: string, d: Department, completed: Record<string, boolean>, basics = true): Module | undefined {
+  const path = teamPath(d, basics).map((n) => moduleByOrder(course, n));
+  const at = path.findIndex((m) => m.id === id);
+  const open = (m: Module) => m.id !== id && doneCount(m, completed) < m.lessons.length;
+  return path.slice(at + 1).find(open) ?? path.find(open);
+}
+
 export interface Phrase { de: string; tr: string; module: number; word: boolean }
 
 /** Derslerdeki bütün cümle ve kelimeler (tekrarsız). Lehçe modülleri aramaya katılmaz. */

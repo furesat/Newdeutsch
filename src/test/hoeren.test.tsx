@@ -63,6 +63,6 @@ describe('Dinleme egzersizi render', () => {
       />,
     );
     expect(screen.getByRole('button', { name: 'Dinle' })).toBeInTheDocument();
-    expect(screen.getByLabelText('Boşluk 1')).toBeInTheDocument();
+    expect(screen.getByLabelText('Cevap 1')).toBeInTheDocument();
   });
 });

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useT } from '@/i18n';
+import { useAppLang, useT } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { Settings as SettingsIcon, Flame, Zap, BookMarked, CheckCircle2, Target, Check, Pencil, Plus, Mail } from 'lucide-react';
 import { useStore } from '@/store/useStore';
@@ -8,6 +8,7 @@ import { visibleProfiles } from '@/lib/profileOwner';
 import { COURSE } from '@/content/course';
 import { CAN_DO } from '@/content/cando';
 import { ACHIEVEMENTS, levelInfo } from '@/lib/gamification';
+import { badgeText } from '@/i18n/badges';
 import { useCamUI } from '@/lib/camUI';
 import { CountUp, ProgressTrail } from '@/components/ui/LineArt';
 import { PageHeader } from '@/components/Layout';
@@ -37,6 +38,8 @@ export default function Profile() {
   const cam = useCamUI();
   const canDoDone = CAN_DO.filter((c) => progress.canDo[c.id]).length;
 
+  const appLang = useAppLang();
+  const turkishCourse = useStore((st) => (st.settings.courseLang ?? 'tr') === 'tr');
   const totalLessons = useMemo(() => COURSE.modules.reduce((n, m) => n + m.lessons.length, 0), []);
   const doneLessons = Object.values(progress.completedLessons).filter(Boolean).length;
   const accuracy = progress.exercisesAnswered
@@ -219,8 +222,8 @@ export default function Profile() {
                   <Icon name={a.icon} size={24} />
                 </div>
                 <div>
-                  <p className="text-xs font-bold leading-tight">{a.title}</p>
-                  <p className="mt-0.5 text-[10px] text-muted leading-tight">{a.desc}</p>
+                  <p className="text-xs font-bold leading-tight">{badgeText(a, appLang).title}</p>
+                  <p className="mt-0.5 text-[10px] text-muted leading-tight">{badgeText(a, appLang).desc}</p>
                 </div>
                 {earned && (
                   <span className="rounded-full bg-teal/15 px-2 py-0.5 text-[10px] font-bold text-teal">
@@ -233,7 +236,8 @@ export default function Profile() {
         </div>
       </section>
 
-      {/* A1 Can-Do checklist */}
+      {/* Can-Do metinleri Türkçedir; başka dilde öğrenene gösterilmez. */}
+      {turkishCourse && (
       <section className="mt-5">
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-sm font-bold uppercase tracking-wide text-muted">{t('prof.cando')}</h2>
@@ -271,6 +275,7 @@ export default function Profile() {
           })}
         </Card>
       </section>
+      )}
 
       {editing && <ProfileEditor profile={active} onClose={() => setEditing(false)} />}
     </div>

@@ -22,6 +22,8 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 - `basics.ts` = `m00`, four lessons from zero (sounds, numbers and time, introducing yourself, articles and word order), Spanish inline and written for Spanish speakers.
 - `es.ts` = Spanish for m01–m12, keyed by the German sentence or, for explanations, by the English text. Changing a text changes its key: the test reports it.
 - `de.ts` = German explained in simple German: explanations, a description for every word, standard German for dialect sentences. Plain sentences have no translation; translation exercises become dictations.
+- `more.ts` = one more job lesson per department (m05–m08 lesson 3, m09 lessons 3 and 4), all four languages inline.
+- `replies.ts` = "your turn": three situations per lesson (heard sentence, right answer, two wrong ones), German only, shown as its own step after the dialogue.
 - `tips.ts` = one extra pitfall per hotel lesson for English and for Spanish speakers.
 - Interface: `src/i18n/es.ts` is a partial layer over English (`getLang()` stays `en`, `getAppLang()` says `es`). Not in Spanish: general A1–B1 course (English A1 instead), Goethe, C1, games, Sprechen.
 - Another explanation language (hr, hu, ro, uk …) = a new column + a builder language + a `Course.lang` value.
@@ -41,6 +43,8 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 | Church tower 76 m | alpen-guide.de (not an official source) |
 | Almer Wallfahrt, Saturday after 24 August | berchtesgaden.de |
 | Pinzgau words Mötz, Iachtaug, agratt, Doggl; region differences | salzburg24.at (Sept 2026), salzburgerland.com |
+| Dogs, parking, late check-out, painting workshop, Tiki Bar and package drinks | FAQ pages of the three hotels, read again 2026-12-23. Prices are left out on purpose |
+| Alcohol from 16, spirits from 18 | salzburg.gv.at (Jugendschutz) |
 
 To verify by the hotel: number of rooms at Hotel eder and Hotel SEPP (not published, therefore not taught), current times, assembly points.
 To verify by a native Spanish speaker: `es.ts`, `basics.ts`, `tips.ts` and `src/i18n/es.ts` (written by the AI, not reviewed).

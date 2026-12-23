@@ -1,7 +1,9 @@
 // Personel ana sayfası (/eder): sıradaki ders, günün cümlesi, hızlı arama, bölümler, lehçe turu, acil numaralar.
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronRight, Phone, Search } from 'lucide-react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { countDue } from '@/lib/db';
+import { ArrowRight, Check, ChevronRight, Phone, RefreshCw, Search } from 'lucide-react';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { Button, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
@@ -102,6 +104,8 @@ export default function TeamHome() {
           </div>
         </section>
 
+        <DueCards />
+
         <section aria-labelledby="team-day">
           <h2 id="team-day" className="mb-2 text-lg font-bold">{c.today}</h2>
           <div className="flex items-start gap-2">
@@ -164,6 +168,21 @@ export default function TeamHome() {
         <p className="text-sm text-muted">{c.source}</p>
       </div>
     </div>
+  );
+}
+
+/** Günü gelen tekrar kartları: ders bitince en çok unutulan yer burasıdır. */
+function DueCards() {
+  const c = useTeamCopy();
+  const profileId = useStore((s) => s.settings.activeProfileId);
+  const due = useLiveQuery(() => countDue(), [profileId], 0) ?? 0;
+  if (!due) return null;
+  return (
+    <Link to="/review" className="card flex items-center gap-3 px-4 py-3">
+      <RefreshCw size={20} className="shrink-0 text-primary" aria-hidden />
+      <span className="min-w-0 flex-1"><span className="block font-semibold">{fillCopy(c.due, { n: due })}</span><span className="block text-sm text-muted">{c.dueText}</span></span>
+      <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden />
+    </Link>
   );
 }
 

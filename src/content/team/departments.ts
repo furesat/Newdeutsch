@@ -1,6 +1,7 @@
 // Bölümler: resepsiyon, kat hizmetleri, servis, mutfak, aile + teknik, ekip ve güvenlik.
 // Misafire du/ihr (dağ oteli kültürü). Otel bilgileri: docs/EDER_TEAM.md.
 import type { TeamModule } from './build';
+import { housekeeping3, kitchen3, reception3, service3 } from './more';
 
 export const m05: TeamModule = {
   n: 5,
@@ -91,7 +92,7 @@ export const m05: TeamModule = {
         { w: ['zurückrufen', 'geri aramak', 'to call back'], ex: ['Wir rufen dich gleich zurück.', 'Seni hemen geri arayacağız.', 'We will call you right back.'] },
         { w: ['buchstabieren', 'hecelemek', 'to spell'], ex: ['Kannst du das bitte buchstabieren?', 'Bunu heceler misin?', 'Can you spell that, please?'] },
         { w: ['frei', 'boş, müsait', 'free, available'], ex: ['Im Frida haben wir noch Zimmer frei.', 'Frida’da hâlâ boş odamız var.', 'We still have rooms available at the Frida.'] },
-        { w: ['ausgebucht', 'tamamen dolu', 'fully booked'], ex: ['Das Hotel Sepp ist zu Silvester ausgebucht.', 'Sepp Otel yılbaşında tamamen dolu.', 'Hotel Sepp is fully booked at New Year.'] },
+        { w: ['ausgebucht', 'tamamen dolu', 'fully booked'], ex: ['Zu Silvester sind viele Hotels in Maria Alm ausgebucht.', 'Yılbaşında Maria Alm’de birçok otel tamamen dolu.', 'At New Year many hotels in Maria Alm are fully booked.', 'En Nochevieja muchos hoteles de Maria Alm están completos.'] },
         { w: ['die Beschwerde', 'şikâyet', 'complaint'], pl: 'die Beschwerden', ex: ['Ich nehme die Beschwerde auf.', 'Şikâyeti not alıyorum.', 'I am taking down the complaint.'] },
         { w: ['kaputt', 'bozuk', 'broken'], ex: ['Der Föhn ist kaputt.', 'Saç kurutma makinesi bozuk.', 'The hairdryer is broken.'] },
         { w: ['sich kümmern um', 'ilgilenmek', 'to take care of'], ex: ['Ich kümmere mich sofort darum.', 'Hemen ilgileniyorum.', 'I will take care of it right away.'] },
@@ -152,6 +153,7 @@ export const m05: TeamModule = {
         ['Wir rufen dich gleich zurück.', 'Seni hemen geri arayacağız.', 'We will call you right back.'],
       ],
     },
+    reception3,
   ],
 };
 
@@ -305,6 +307,7 @@ export const m06: TeamModule = {
         ['Ich melde das sofort.', 'Bunu hemen bildiriyorum.', 'I will report it right away.'],
       ],
     },
+    housekeeping3,
   ],
 };
 
@@ -327,7 +330,7 @@ export const m07: TeamModule = {
         { w: ['der Saft', 'meyve suyu', 'juice'], pl: 'die Säfte', ex: ['Der Saft steht am Buffet.', 'Meyve suyu büfede.', 'The juice is at the buffet.'] },
         { w: ['der Verlängerte', 'sulandırılmış kahve', 'espresso with extra water'], pl: 'die Verlängerten', ex: ['Einen Verlängerten, bitte.', 'Bir Verlängerter lütfen.', 'One Verlängerter, please.'] },
         { w: ['die Melange', 'sütlü kahve (Viyana usulü)', 'Viennese coffee with milk'], pl: 'die Melangen', ex: ['Eine Melange ist Kaffee mit Milch.', 'Melange sütlü kahvedir.', 'A Melange is coffee with milk.'] },
-        { w: ['das Buffet', 'büfe', 'buffet'], pl: 'die Buffets', ex: ['Das Buffet ist bis 10:30 Uhr offen.', 'Büfe 10.30’a kadar açık.', 'The buffet is open until 10:30.'] },
+        { w: ['das Buffet', 'büfe', 'buffet'], pl: 'die Buffets', ex: ['Das Buffet im Eder ist bis 10:30 Uhr offen.', 'Eder’de büfe 10.30’a kadar açık.', 'The buffet at the Eder is open until 10:30.', 'El bufé del Eder está abierto hasta las 10:30.'] },
         { w: ['bringen', 'getirmek', 'to bring'], ex: ['Ich bringe euch den Kaffee.', 'Kahvenizi getiriyorum.', 'I will bring you the coffee.'] },
         { w: ['abräumen', 'masayı toplamak', 'to clear away'], ex: ['Darf ich schon abräumen?', 'Toplayabilir miyim?', 'May I clear the table?'] },
       ],
@@ -457,6 +460,7 @@ export const m07: TeamModule = {
         ['Ich frage sofort in der Küche.', 'Hemen mutfağa soruyorum.', 'I will ask the kitchen right away.'],
       ],
     },
+    service3,
   ],
 };
 
@@ -609,5 +613,6 @@ export const m08: TeamModule = {
         ['Was fehlt noch?', 'Başka ne eksik?', 'What else is missing?'],
       ],
     },
+    kitchen3,
   ],
 };

@@ -1,25 +1,22 @@
 st: stable
 phase: done
-last: "Staff area /eder: Spanish and German-in-German added (all lessons), basics module m00, account required, progress and membership travel with the account."
+last: "Staff training deepened: 34 lessons, conversation step in every lesson, one more job lesson per department, facts tied to the right hotel."
 chg:
-- f: src/content/team/{basics,es,de,tips,build,index}.ts, src/content/course.ts
+- f: src/content/team/{more,replies}.ts, build.ts, departments.ts, team.ts, region.ts, tips.ts
   a: add
-  n: "es-eder-mNN, m00 basics, tips per mother tongue; practiceCourse() feeds Artikel and Unterwegs in the learner's language"
-- f: src/i18n/{es,index}.ts
+  n: "6 lessons, 102 reply situations; times now name the hotel; invented New Year sentence removed"
+- f: src/features/team/{plan,useNextModule,TeamHome,copy}, src/pages/{LessonPage,ModuleDetail,Profile}.tsx, src/App.tsx, src/components/Layout.tsx
+  a: edit
+  n: "Next module follows the department path; due cards on /eder; /app -> /eder for staff not learning in Turkish"
+- f: src/i18n/badges.ts, src/components/Celebration.tsx
   a: add
-  n: "Spanish = partial layer over English; getLang() stays en, getAppLang() is es; texts redraw when a dictionary arrives"
-- f: src/features/team/*, src/lib/teamAccess.ts, src/features/auth/{LoginScreen,AccountProfileGate,GuestGuard}.tsx, src/App.tsx
-  a: edit
-  n: "Link → account (no guest) → setup; settings.team per profile; retry instead of an empty profile when the cloud fails; push on online"
-- f: src/pages/{Listen,Articles,Settings,Curriculum,Review,Vocabulary}.tsx, api/tts.ts, src/lib/smartPractice.ts
-  a: edit
-  n: "es/en meanings and voices"
+  n: "Badges in DE/EN/ES"
 vfy:
 - c: "npm run lint; npm test; npm run build"
   r: pass
-- c: "Chromium 390 es / 1440 en with a fake Supabase server: sign-up, setup, lesson, sync, sync failure, new phone without link, cloud down"
+- c: "Chromium: all 34 Spanish lessons and 13 module tests solved by clicking, fake Supabase"
   r: pass
-- c: "Real Google / e-mail sign-up on the live project; real phones; es/en Azure voices"
+- c: "Real accounts, real phones, native speakers"
   r: skip
-next: ["Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and use of its name"]
-avoid: ["No internal hotel information in src/content/team: it ships in the public bundle", "Never commit the plain link key", "No guest mode for /eder"]
+next: ["Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times, dog and alcohol rules"]
+avoid: ["No internal hotel information or prices in src/content/team", "Never commit the plain link key", "No guest mode for /eder"]
