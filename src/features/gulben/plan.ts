@@ -280,7 +280,7 @@ export const INTRO: Bridge[] = [
     mistakes: ['✗ Bin müde. → ✓ Ich bin müde. (zamiri atlama)', '✗ Frau Berger, woher kommst du? → ✓ woher kommen Sie? (yabancıya Sie)', '✗ sie ve Sie’yi karıştırmak: cümle başında bile resmî Sie hep büyük S.'],
     why: 'Her Almanca cümlenin başı kimin konuştuğunu söyler. Bu dokuz sözcük sonraki her şeyin temeli.',
     rules: ['Kendin için ich, karşındaki samimi tek kişi için du, yabancı ya da saygı gereken kişi için Sie.', 'er / sie / es üçü de “o”dur; cinsiyet kişinin değil kelimenin cinsiyetine bakar: das Kind = es.', 'sie (küçük s) hem “o (kadın)” hem “onlar” demek olabilir; fiil hangisi olduğunu söyler.'],
-    examples: [['Ich heiße Gülben.', 'Adım Gülben.'], ['Wie heißt du?', 'Senin adın ne?'], ['Wie heißen Sie?', 'Sizin adınız ne? (resmî)'], ['Er kommt aus Wien.', 'O Viyana’lı.'], ['Wir wohnen hier.', 'Biz burada yaşıyoruz.']],
+    examples: [['Ich heiße Elif.', 'Adım Elif.'], ['Wie heißt du?', 'Senin adın ne?'], ['Wie heißen Sie?', 'Sizin adınız ne? (resmî)'], ['Er kommt aus Wien.', 'O Viyana’lı.'], ['Wir wohnen hier.', 'Biz burada yaşıyoruz.']],
     checks: [
       { q: 'Doktora soruyorsun: Woher ___?', options: ['kommst du', 'kommen Sie', 'kommt ihr'], answer: 'kommen Sie', why: 'Doktor yabancı biri: resmî Sie.' },
       { q: 'Arkadaşına: “Sen yorgunsun.”', options: ['Sie sind müde.', 'Du bist müde.', 'Ich bist müde.'], answer: 'Du bist müde.', why: 'Samimi tek kişi: du.' },
@@ -294,10 +294,10 @@ export const INTRO: Bridge[] = [
     videos: [{ title: 'Sıfırdan Almanca A1 Ders 16: haben/sein çekimi ve kullanımı', id: 'nG-8rDKOxfk' }, { title: '8. DERS - Almanca Yardımcı Fiiller Sein ve Haben', id: 'st9Z57G1ONw' }, { title: '29. Ders (A1) Sein & Haben (kullanım alanları ve farkları)', id: 'JOTKJyB94Nk' }],
     story: 'İngilizcede I am, you are, he is dersin; Almancada aynı iş sein ile yapılır. Türkçede “öğrenciyim” sondaki -im ekiyle söylenir; Almancada ek yok, ayrı bir kelime var: Ich bin Studentin. Bu fiil düzensizdir: ezberlemekten başka yol yok, ama sadece altı biçimi var.',
     visual: { kind: 'table', caption: 'Dokun ve dinle. İngilizce karşılığı yanında: bin = am, ist = is, sind = are.', head: ['Kişi', 'sein', 'İngilizce', 'Örnek'], rows: [['ich', 'bin', 'am', 'Ich bin müde.'], ['du', 'bist', 'are', 'Du bist nett.'], ['er / sie / es', 'ist', 'is', 'Er ist Lehrer.'], ['wir', 'sind', 'are', 'Wir sind hier.'], ['ihr', 'seid', 'are', 'Ihr seid müde.'], ['sie / Sie', 'sind', 'are', 'Sie sind Ärztin.']], hot: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], speak: [1, 3] },
-    mistakes: ['✗ Ich bist / Er sind → ✓ Ich bin / Er ist (kişiyle fiil uyuşmalı).', '✗ Ich habe 25 Jahre. → ✓ Ich bin 25 Jahre alt. (yaş için sein)', '✗ Ich Gülben. → ✓ Ich bin Gülben. (Türkçedeki gibi fiilsiz bırakma)'],
+    mistakes: ['✗ Ich bist / Er sind → ✓ Ich bin / Er ist (kişiyle fiil uyuşmalı).', '✗ Ich habe 25 Jahre. → ✓ Ich bin 25 Jahre alt. (yaş için sein)', '✗ Ich Elif. → ✓ Ich bin Elif. (Türkçedeki gibi fiilsiz bırakma)'],
     why: 'Kim olduğunu, nerede olduğunu ve nasıl olduğunu sein ile söylersin: kimlik, yer, durum.',
-    rules: ['Kimlik: Ich bin Gülben. Meslek: Er ist Lehrer. (meslekte artikel yok)', 'Yer ve köken: Wir sind in Wien. Ich bin aus der Türkei.', 'Durum ve duygu: Ich bin müde. Das ist gut. Yaş: Ich bin 30 Jahre alt.'],
-    examples: [['Ich bin Gülben.', 'Ben Gülben’im.'], ['Du bist müde.', 'Sen yorgunsun.'], ['Er ist Lehrer.', 'O öğretmen.'], ['Wir sind in Wien.', 'Biz Viyana’dayız.'], ['Sind Sie Frau Berger?', 'Siz Bayan Berger misiniz?']],
+    rules: ['Kimlik: Ich bin Elif. Meslek: Er ist Lehrer. (meslekte artikel yok)', 'Yer ve köken: Wir sind in Wien. Ich bin aus der Türkei.', 'Durum ve duygu: Ich bin müde. Das ist gut. Yaş: Ich bin 30 Jahre alt.'],
+    examples: [['Ich bin Elif.', 'Ben Elif’im.'], ['Du bist müde.', 'Sen yorgunsun.'], ['Er ist Lehrer.', 'O öğretmen.'], ['Wir sind in Wien.', 'Biz Viyana’dayız.'], ['Sind Sie Frau Berger?', 'Siz Bayan Berger misiniz?']],
     checks: [
       { q: 'Wir ___ aus der Türkei.', options: ['bin', 'sind', 'seid'], answer: 'sind', why: 'wir ile sein: sind.' },
       { q: 'Er ___ 25 Jahre alt.', options: ['ist', 'hat', 'bist'], answer: 'ist', why: 'Yaş sein ile söylenir; er ile: ist.' },

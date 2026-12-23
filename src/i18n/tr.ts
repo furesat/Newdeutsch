@@ -61,7 +61,7 @@ export const tr = {
   'nav.c1': 'C1 Müfredat',
   // Daha fazla
   'more.title': 'Daha fazla',
-  "gulben.entry": "Gülben’in A2’ye hazırlık yolu",
+  "gulben.entry": "Hızlandırılmış A1",
   'more.learn': 'Öğren',
   'more.account': 'Hesap',
   'more.music': 'Müzik ile Almanca',

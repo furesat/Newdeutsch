@@ -5,7 +5,7 @@ import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/primitives';
 import { LoginPanel } from '@/features/auth/LoginScreen';
 import { useAuth } from '@/lib/auth';
-import { DEPARTMENTS, joinTeam, pendingJoin, saveMembership, TEAM_HOME, useTeamAccess, type Department } from '@/lib/teamAccess';
+import { DEPARTMENTS, hasLinkKey, joinTeam, pendingJoin, saveMembership, TEAM_HOME, useTeamAccess, type Department } from '@/lib/teamAccess';
 import { useStore } from '@/store/useStore';
 import { LANG_NAMES, setLang, useAppLang, useT } from '@/i18n';
 import type { CourseLang } from '@/types/progress';
@@ -46,7 +46,7 @@ export default function TeamJoin() {
   const lang = useAppLang();
   const c = useTeamCopy();
   const onboarded = useStore((s) => s.settings.onboarded);
-  const [state, setState] = useState<'checking' | 'locked' | 'wrong'>(/k=/.test(hash) ? 'checking' : 'locked');
+  const [state, setState] = useState<'checking' | 'locked' | 'wrong'>(hasLinkKey(hash) ? 'checking' : 'locked');
   const [link, setLink] = useState('');
   const tried = useRef(false);
   const needsLogin = auth.status === 'signedOut' || auth.status === 'guest';
@@ -65,7 +65,7 @@ export default function TeamJoin() {
   }, [needsLogin]);
 
   useEffect(() => {
-    if (tried.current || !/k=/.test(hash)) return;
+    if (tried.current || !hasLinkKey(hash)) return;
     tried.current = true;
     void joinTeam(hash).then((ok) => {
       if (ok) navigate(TEAM_HOME, { replace: true }); // anahtar adres çubuğunda ve geçmişte kalmasın

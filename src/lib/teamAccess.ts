@@ -7,10 +7,16 @@ import { useStore } from '@/store/useStore';
 import type { TeamMembership } from '@/types/progress';
 
 export const TEAM_KEY_HASH = '9819c61af0be492191710d2f77a50560a6f5fb78e4fde6bcbe88ec7085e1ec6a';
+/** Okunur parolalı kısa bağlantı (/eder-collection#…): aynı kapı, aynı üyelik. Değiştirmek için yalnız bu özeti değiştir. */
+export const TEAM_WORD_HASH = '1841687b568a4f8475db0327c52dd3cc95c7fbc02ae88a1e3d1093708fee46a3';
 const STORE = 'deutschweg:team';
 const PENDING = 'deutschweg:team-join';
 const TAG = `eder:${TEAM_KEY_HASH.slice(0, 12)}`;
 export const TEAM_HOME = '/eder';
+/** Paylaşılan güzel adres; anahtar doğrulanınca TEAM_HOME'a geçer. */
+export const TEAM_LINK = '/eder-collection';
+/** Adresin sonunda anahtar var mı? (Google dönüşündeki #access_token=… değildir.) */
+export const hasLinkKey = (hash: string): boolean => /^#(k=)?[a-z0-9-]+$/i.test(hash);
 
 export type Department = TeamMembership['dept'];
 export const DEPARTMENTS: Department[] = ['reception', 'housekeeping', 'service', 'kitchen', 'family', 'tech'];
@@ -53,9 +59,9 @@ export function useTeamAccess(): boolean {
   return device || account;
 }
 
-/** Bağlantının tamamı, "k=…" ya da yalnız anahtar yapıştırılabilir. */
+/** Bağlantının tamamı ("#k=…" ya da "#parola") ya da yalnız anahtar yapıştırılabilir. */
 export function keyFrom(input: string): string {
-  const m = /[#?&]k=([a-z0-9]+)/i.exec(input);
+  const m = /[#?&](?:k=)?([a-z0-9-]+)\s*$/i.exec(input);
   return (m ? m[1] : input).trim().toLowerCase();
 }
 
@@ -65,11 +71,11 @@ async function sha256(text: string): Promise<string> {
 }
 
 /** Anahtar doğruysa bu cihazda personel bölümünü açar. */
-export async function joinTeam(input: string, hash = TEAM_KEY_HASH): Promise<boolean> {
+export async function joinTeam(input: string, ...hashes: string[]): Promise<boolean> {
   const key = keyFrom(input);
   if (!key) return false;
   try {
-    if ((await sha256(key)) !== hash) return false;
+    if (!(hashes.length ? hashes : [TEAM_KEY_HASH, TEAM_WORD_HASH]).includes(await sha256(key))) return false;
   } catch {
     return false;
   }
@@ -112,7 +118,7 @@ export const pendingJoin = {
 
 /** Yalnızca personel bağlantısıyla açılan adresler. */
 export function isTeamPath(pathname: string): boolean {
-  if (/^\/eder(\/|$)/.test(pathname)) return true;
+  if (/^\/eder(-collection)?(\/|$)/i.test(pathname)) return true;
   const m = /^\/(?:module|lesson)\/([^/]+)/.exec(pathname);
   return !!m && isTeamModuleId(decodeURIComponent(m[1]));
 }

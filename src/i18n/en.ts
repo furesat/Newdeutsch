@@ -60,7 +60,7 @@ export const en: Record<MessageKey, string> = {
   "nav.bottom": "Main menu",
   "nav.c1": "C1 curriculum",
   "more.title": "More",
-  "gulben.entry": "Gülben’s preparation for A2",
+  "gulben.entry": "A1 Fast Track",
   "more.learn": "Learn",
   "more.account": "Account",
   "more.music": "German with music",

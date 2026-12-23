@@ -11,6 +11,8 @@ import GulbenPlan from '@/pages/GulbenPlan';
 describe('Gülben plan page', () => {
   it('lists weekly work, a bridge self-check and the A2 gate; marks persist per profile', () => {
     render(<MemoryRouter><GulbenPlan /></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: 'Hızlandırılmış A1' })).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain('Gülben');
     expect(screen.getAllByText('Bu haftanın işleri').length).toBe(8);
     expect(screen.getAllByText(/A2’ye köprü/).length).toBeGreaterThanOrEqual(8);
     expect(screen.getByText('A2 kapı kontrolü')).toBeInTheDocument();
