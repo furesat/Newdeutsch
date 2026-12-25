@@ -602,31 +602,31 @@
     },
     "es-eder-m05-l2": {
       "title": "Verbos que se separan",
-      "seconds": 198,
-      "version": "eb608c27",
+      "seconds": 216,
+      "version": "a76cb7d8",
       "chapters": [
         {
-          "at": 10,
+          "at": 12,
           "title": "Un verbo, dos partes"
         },
         {
-          "at": 51,
+          "at": 53,
           "title": "La parte pequeña cambia el significado"
         },
         {
-          "at": 87,
+          "at": 94,
           "title": "¿Qué verbos se separan?"
         },
         {
-          "at": 123,
+          "at": 136,
           "title": "¿Cuándo queda unido?"
         },
         {
-          "at": 140,
+          "at": 155,
           "title": "Diálogo"
         },
         {
-          "at": 155,
+          "at": 170,
           "title": "Ponte a prueba"
         }
       ]
