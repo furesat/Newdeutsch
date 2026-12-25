@@ -31,6 +31,37 @@
         }
       ]
     },
+    "a2-m06-l1": {
+      "title": "weil, dass, wenn: fiil sona",
+      "seconds": 215,
+      "version": "6af2248d",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "İki cümleden bir cümle"
+        },
+        {
+          "at": 57,
+          "title": "Aynı kapıdan geçenler"
+        },
+        {
+          "at": 96,
+          "title": "Fiil, virgül, fiil"
+        },
+        {
+          "at": 131,
+          "title": "İki fiil varsa"
+        },
+        {
+          "at": 158,
+          "title": "Diyalog"
+        },
+        {
+          "at": 171,
+          "title": "Kendini dene"
+        }
+      ]
+    },
     "en-m05-l1": {
       "title": "Why einen Kaffee?",
       "seconds": 210,
