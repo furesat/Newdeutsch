@@ -393,31 +393,31 @@
     },
     "en-m05-l1": {
       "title": "Why einen Kaffee?",
-      "seconds": 210,
-      "version": "bd44d690",
+      "seconds": 224,
+      "version": "4d7a7050",
       "chapters": [
         {
-          "at": 11,
+          "at": 13,
           "title": "Who does what?"
         },
         {
-          "at": 60,
+          "at": 66,
           "title": "ein, kein, mein"
         },
         {
-          "at": 101,
+          "at": 111,
           "title": "Which verbs need it?"
         },
         {
-          "at": 140,
+          "at": 151,
           "title": "The small words"
         },
         {
-          "at": 153,
+          "at": 166,
           "title": "Dialogue"
         },
         {
-          "at": 164,
+          "at": 177,
           "title": "Try it yourself"
         }
       ]
