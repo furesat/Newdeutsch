@@ -4,7 +4,16 @@
 // Depo "Private" oluşturulmalı; arşiv hatası sesi asla engellemez (yalnızca loglanır).
 import { createHash } from 'node:crypto';
 
+/** Depo reddederse (kota doldu, askıya alındı) bu süre boyunca hiç denenmez: her istek boşuna iki tur beklemesin. */
+const PAUSE_MS = 60 * 60 * 1000;
+let pausedUntil = 0;
+
+function noteFailure(e: unknown): void {
+  if (/suspended|403|forbidden/i.test(e instanceof Error ? e.message : String(e))) pausedUntil = Date.now() + PAUSE_MS;
+}
+
 export function ttsStoreEnabled(): boolean {
+  if (Date.now() < pausedUntil) return false;
   return !!(process.env.BLOB_READ_WRITE_TOKEN?.trim() || process.env.BLOB_STORE_ID?.trim());
 }
 
@@ -23,6 +32,7 @@ export async function readStoredSpeech(path: string): Promise<Buffer | null> {
     const buf = Buffer.from(await new Response(hit.stream).arrayBuffer());
     return buf.length ? buf : null;
   } catch (e) {
+    noteFailure(e);
     console.warn('[tts-store] read failed', e instanceof Error ? e.message : e);
     return null;
   }
@@ -39,6 +49,7 @@ export async function saveStoredSpeech(path: string, buf: Buffer): Promise<void>
       allowOverwrite: true,
     });
   } catch (e) {
+    noteFailure(e);
     console.warn('[tts-store] save failed', e instanceof Error ? e.message : e);
   }
 }

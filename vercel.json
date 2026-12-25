@@ -3,6 +3,7 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "git": { "deploymentEnabled": { "nous/**": false } },
   "rewrites": [
     { "source": "/private/estate-wars", "destination": "/estate-wars.html" },
     { "source": "/private/estate-wars/:path*", "destination": "/estate-wars.html" },

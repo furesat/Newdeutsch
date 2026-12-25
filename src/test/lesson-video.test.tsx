@@ -1,6 +1,9 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import LessonPage from '@/pages/LessonPage';
+import { useStore } from '@/store/useStore';
 import videos from '@/content/videos.json';
 import { getLesson } from '@/content/course';
 import { STAFF_VIDEOS, VIDEO_OF, VIDEO_TOPICS } from '@/content/videoTopics';
@@ -71,5 +74,26 @@ describe('ders videoları', () => {
     expect([film.currentTime, started]).toEqual([65, 1]);
     fireEvent.error(film);
     expect(screen.getByRole('status').textContent).toContain('açılamadı');
+    film.load = () => { started += 10; };
+    fireEvent.click(screen.getByRole('button', { name: 'Tekrar dene' }));
+    expect(started).toBe(12);
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('kaldığı adımdan açılan derste ilk adımın videosu ekranda ölü kalmaz', async () => {
+    const progress = useStore.getState().progress;
+    useStore.setState({ hydrated: true, progress: { ...progress, lessonResume: {} } });
+    render(
+      <MemoryRouter initialEntries={['/lesson/m01-l1']}>
+        <Routes><Route path="/lesson/:id" element={<LessonPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByLabelText(/^Ders videosu: /)).toBeTruthy();
+    act(() => useStore.setState({ progress: { ...progress, lessonResume: { 'm01-l1': { step: 2 } } as never } }));
+    expect(screen.getAllByText(/^3\/\d+$/).length).toBeGreaterThan(0);
+    expect(document.querySelector('video')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /^Ders videosu/ }));
+    expect(document.querySelectorAll('video')).toHaveLength(1);
+    useStore.setState({ progress });
   });
 });
