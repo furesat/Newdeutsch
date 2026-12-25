@@ -25,6 +25,7 @@ describe('ders videoları', () => {
   it('videosu olmayan ders için bir şey döndürmez', () => {
     expect(lessonVideo('m99-l9', LIST)).toBeUndefined();
     expect(lessonVideo('constructor', LIST)).toBeUndefined();
+    expect(lessonVideo('en-m01-l1', { 'en-m01-l1': LIST['m01-l1'] })?.lang).toBe('en');
     expect(clock(95)).toBe('1:35');
     expect(clock(60)).toBe('1:00');
   });

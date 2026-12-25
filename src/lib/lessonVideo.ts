@@ -7,6 +7,8 @@ export type Chapter = { at: number; title: string };
 export interface LessonVideoInfo {
   title: string;
   seconds: number;
+  /** Anlatımın dili (altyazı da bu dildedir). */
+  lang: 'tr' | 'en';
   /** Videonun bölümleri: başladığı saniye ve adı. */
   chapters: Chapter[];
   src: string;
@@ -21,7 +23,7 @@ export function lessonVideo(lessonId: string, list: Record<string, Entry> = vide
   if (!Object.prototype.hasOwnProperty.call(list, lessonId)) return undefined;
   const { title, seconds, version, chapters = [] } = list[lessonId];
   const file = (end: string) => `/videos/lessons/${lessonId}.${end}?v=${encodeURIComponent(version)}`;
-  return { title, seconds, chapters, src: file('mp4'), captions: file('vtt'), poster: file('webp') };
+  return { title, seconds, lang: lessonId.startsWith('en-') ? 'en' : 'tr', chapters, src: file('mp4'), captions: file('vtt'), poster: file('webp') };
 }
 
 export function clock(seconds: number): string {

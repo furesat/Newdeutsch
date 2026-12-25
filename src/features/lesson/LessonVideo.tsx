@@ -32,7 +32,7 @@ export function LessonVideo({ video }: { video: LessonVideoInfo }) {
         onError={() => setFailed(true)}
         className="aspect-video w-full rounded-3xl border border-border bg-surface-2"
       >
-        <track kind="captions" src={video.captions} srcLang="tr" label="Deutsch + Türkçe" />
+        <track kind="captions" src={video.captions} srcLang={video.lang} label={video.lang === 'en' ? 'Deutsch + English' : 'Deutsch + Türkçe'} />
       </video>
       {video.chapters.length > 1 && (
         <ul aria-label={t('lesson.videoChapters')} className="mt-2 flex flex-wrap gap-2">
