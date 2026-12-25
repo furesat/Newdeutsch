@@ -304,27 +304,27 @@
     },
     "en-m00-l1": {
       "title": "der, die, das: how to learn them",
-      "seconds": 187,
-      "version": "b9a82013",
+      "seconds": 217,
+      "version": "98025cb8",
       "chapters": [
         {
-          "at": 12,
+          "at": 15,
           "title": "Three groups"
         },
         {
-          "at": 50,
+          "at": 59,
           "title": "Look at the end of the word"
         },
         {
-          "at": 81,
+          "at": 97,
           "title": "Groups of meaning"
         },
         {
-          "at": 119,
+          "at": 139,
           "title": "How does it stay in your head?"
         },
         {
-          "at": 134,
+          "at": 155,
           "title": "Try it yourself"
         }
       ]
