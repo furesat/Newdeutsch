@@ -212,6 +212,33 @@
           "title": "Kendini dene"
         }
       ]
+    },
+    "m13-l2": {
+      "title": "Perfekt: haben mı, sein mı?",
+      "seconds": 198,
+      "version": "f60bc78a",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "İki parçalı geçmiş"
+        },
+        {
+          "at": 52,
+          "title": "Ne zaman sein?"
+        },
+        {
+          "at": 111,
+          "title": "Partizip nasıl kurulur?"
+        },
+        {
+          "at": 145,
+          "title": "Diyalog"
+        },
+        {
+          "at": 158,
+          "title": "Kendini dene"
+        }
+      ]
     }
   }
 }
