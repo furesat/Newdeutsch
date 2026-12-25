@@ -93,6 +93,37 @@
         }
       ]
     },
+    "en-m04-l3": {
+      "title": "The verb is always second",
+      "seconds": 208,
+      "version": "09e18d67",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Second place"
+        },
+        {
+          "at": 55,
+          "title": "A place is not a word"
+        },
+        {
+          "at": 93,
+          "title": "What about questions?"
+        },
+        {
+          "at": 119,
+          "title": "What if there are two verbs?"
+        },
+        {
+          "at": 146,
+          "title": "Dialogue"
+        },
+        {
+          "at": 160,
+          "title": "Try it yourself"
+        }
+      ]
+    },
     "en-m05-l1": {
       "title": "Why einen Kaffee?",
       "seconds": 210,
