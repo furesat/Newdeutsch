@@ -75,4 +75,6 @@ To verify by a local speaker: all spellings and meanings in `eder-m11` / `eder-m
 
 ## Pictures
 
-Generic scenes that already exist in the app plus an own SVG drawing of the village. No hotel photos or logos.
+Generic scenes that already exist in the app plus an own SVG drawing of the village. No hotel photos.
+
+**Logo**: "Viva Las Eders" (`public/images/brand/las-eders.svg`), taken unchanged from theedercollection.com (`logo-las-eders-dunkelgruen.svg`, read 2026-12-25) at the owner's request. Shown with `LasEdersLogo.tsx` on the setup, `/eder`, the guide, the teacher login and the menu entries. Keep the original green on white; do not recolour. The hotel's written permission is not in the repo (docs/CONTENT_RIGHTS.md).

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { isRomantic, phraseOfTheDay, greetingOfTheDay } from '@/content/romantic';
-import { defaultSettings, defaultProfiles, type Profile } from '@/types/progress';
+import { defaultSettings, type Profile } from '@/types/progress';
 import { useStore } from '@/store/useStore';
 import Curriculum from '@/pages/Curriculum';
 
@@ -34,17 +34,16 @@ describe('kurs seviyesi', () => {
 });
 
 describe('romantik profil', () => {
-  const gulben = defaultProfiles.find((p) => p.id === 'p_default') as Profile;
-  const furkan = defaultProfiles.find((p) => p.id === 'p_furkan') as Profile;
+  const before: Profile = { id: 'p_default', name: 'Gülben Eser', email: '', accent: 'rose', createdAt: 0 };
 
-  it('Gülben profili romantik (işaret + ad)', () => {
-    expect(isRomantic(gulben)).toBe(true);
-    expect(isRomantic({ ...gulben, romantic: false })).toBe(true); // ad yine eşleşir
-    expect(isRomantic({ ...furkan, name: 'Gülben Yeni' })).toBe(true);
+  it('işaretli profil ve satıştan önce açılmış Gülben profili romantik kalır', () => {
+    expect(isRomantic({ ...before, romantic: true, name: 'Ana' })).toBe(true);
+    expect(isRomantic(before)).toBe(true);
   });
 
-  it('Furkan profili romantik değil', () => {
-    expect(isRomantic(furkan)).toBe(false);
+  it('yeni müşteri, adı Gülben olsa da, özel metin görmez', () => {
+    expect(isRomantic({ ...before, id: 'p_new', createdAt: Date.UTC(2027, 0, 5) })).toBe(false);
+    expect(isRomantic(defaultSettings.profiles[0])).toBe(false);
     expect(isRomantic(undefined)).toBe(false);
   });
 

@@ -83,6 +83,7 @@ it('profil değiştirirken aktif profil kelime haznesini sızdırmaz', async () 
   useStore.setState({
     settings: {
       ...defaultSettings,
+      profiles: [...defaultSettings.profiles, { ...defaultSettings.profiles[0], id: 'p_furkan', name: 'İkinci profil' }],
       activeProfileId: 'p_default',
       favorites: ['das Haus'],
       savedWords: [{ id: 'gulben-haus', de: 'das Haus', tr: 'ev', level: 'A1', addedAt: 1 }],

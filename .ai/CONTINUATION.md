@@ -1,28 +1,27 @@
 st: active
-phase: review
-last: "Teachers see only their hotel, all = Eder Collection (migration 0008, settings.team.hotel); the owner manages teachers in the panel (Teachers.tsx, team_teacher_grants). Before: teacher panel /eder/lehrer (0007 applied 2026-12-23, owner added); staff lessons load only for staff; before that full review of the staff section (texts, word orders, 192 Spanish keys, accessibility, course chunks)."
+phase: split
+last: "Sales readiness phase 1: Las Eders logo in the staff area, neutral default profile, songs switch removes songs from UI and build, self-hosted app fonts, all lessons walked through in the browser. PR #337 (staff area: tap instead of type, pictures) is still open and touches TeamHome.tsx too."
 chg:
-- f: src/features/team/{TeacherPanel.tsx,teacher.ts,teacherCopy.ts}, supabase/migrations/0007_team_teachers.sql, src/pages/Privacy.tsx
+- f: src/features/team/LasEdersLogo.tsx, public/images/brand/las-eders.svg
   a: add
-  n: "Access checked in the database; only staff with settings.team.share; progress.quizLog"
-- f: src/content/course.ts, src/content/team/ids.ts, src/features/team/useTeamContent.ts, src/App.tsx
+  n: "Original green on white, never recolour"
+- f: src/types/progress.ts, src/content/romantic.ts, src/features/auth/AccountProfileGate.tsx
+  a: fix
+  n: "No real names in the bundle; SEED_PROFILE_IDS keeps old installs working"
+- f: vite.config.ts, src/lib/turkishOnly.ts, src/components/Layout.tsx, src/pages/{Landing,Dashboard}.tsx
   a: edit
-  n: "loadTeamCourses(): team content is a dynamic chunk, App waits for it; tests load it in setup.ts"
-- f: src/content/team/*.ts, src/content/team/orders.ts
-  a: edit
-  n: "One name per person across lessons; wording fixes tr/en/es/de; ORDER_ALTS for word-order items (type: alts)"
-- f: src/i18n/es.ts, src/components/ui/SpeakButton.tsx, src/pages/LessonPage.tsx, src/features/lesson/blocks.tsx
-  a: edit
-  n: "192 Spanish keys; speak button label follows the UI language, larger touch area; single main landmark, h2 block headings"
-- f: vite.config.ts
-  a: edit
-  n: "course-a1/a2/b1/en chunks: main was close to the 2 MiB PWA precache limit"
+  n: "VITE_SONGS_AUDIO=off: no songs in menus, landing, sitemap, manifest or dist"
+- f: docs/SALES_READINESS.md
+  a: docs
+  n: "Open points, most need the owner"
 vfy:
 - c: "npm run lint; npm test; npm run build"
   r: pass
-- c: "Chromium phone size, Spanish account on a fake Supabase: full round, axe check in light and dark"
+- c: "axe scan, 24 pages, light and dark"
+  r: fail (14 colour-contrast findings, older than this change: accent Gül with white text)
+- c: "Chromium: 484 routes, 2840 lesson steps, 390 px and 1440 px"
   r: pass
 - c: "Real accounts, real phones, native speakers"
   r: skip
-next: ["Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
-avoid: ["No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder"]
+next: ["Owner: songs off in Vercel, postal address, price and buyer, terms, logo permission (docs/SALES_READINESS.md)", "Then phase 2: offer page and payment or invoice", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
+avoid: ["No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder", "No real names or e-mail in defaultProfiles"]

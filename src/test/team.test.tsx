@@ -340,6 +340,16 @@ describe('team UI', () => {
     expect(document.querySelector('a[href="tel:+4365847705"]')).toBeTruthy();
     expect(document.querySelectorAll('a[href^="https://www.google.com/maps"]').length).toBe(guide.LIFTS.length + guide.PLACES.length);
   });
+  it('shows the Las Eders logo in its original colour on every entry screen', async () => {
+    const svg = readFileSync('public/images/brand/las-eders.svg', 'utf8');
+    expect(svg).toContain('#385725');
+    expect(svg).not.toMatch(/<script|https?:\/\/(?!www\.w3\.org)/);
+    render(<MemoryRouter initialEntries={['/eder']}><TeamHome /></MemoryRouter>);
+    expect(screen.getByRole('img', { name: 'Viva Las Eders' })).toHaveAttribute('src', '/images/brand/las-eders.svg');
+    cleanup();
+    render(<MemoryRouter initialEntries={['/eder']}><TeamJoin /></MemoryRouter>);
+    expect(screen.getByRole('img', { name: 'Viva Las Eders' })).toBeInTheDocument();
+  });
   it('join: without the link it stays locked', async () => {
     render(<MemoryRouter initialEntries={['/eder#k=wrongkey']}><TeamJoin /></MemoryRouter>);
     await waitFor(() => expect(screen.getByRole('alert')).toBeInTheDocument());

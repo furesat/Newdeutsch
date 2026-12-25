@@ -53,7 +53,7 @@ export const GAMES: GameInfo[] = [
     group: 'classic',
     status: 'ready',
     levels: 'A1–C1',
-    font: { family: 'Bungee', css: "'Bungee', 'Plus Jakarta Sans', sans-serif" },
+    font: { family: 'Bungee', css: "'Bungee', 'Plus Jakarta Sans Variable', sans-serif" },
     colors: { from: '#2A0E61', to: '#7B1FA2', accent: '#FFC83D', ink: '#FFFFFF' },
     title: { tr: 'Çarkıfelek', de: 'Glücksrad', en: 'Wheel of Fortune' },
     text: {

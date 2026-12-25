@@ -1,5 +1,6 @@
 // Maria Alm rehberi (/eder/ort): ilk günler, otobüs hattı, gondollar, adresler. İçerik: src/content/team/guide.ts.
 import type { ReactNode } from 'react';
+import { LasEdersLogo } from './LasEdersLogo';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CableCar, ExternalLink, MapPin, Phone } from 'lucide-react';
 import { SpeakButton } from '@/components/ui/SpeakButton';
@@ -108,7 +109,7 @@ export default function PlaceGuide() {
     <div className="mx-auto max-w-2xl space-y-8 px-4 pb-8 pt-5">
       <header className="space-y-3">
         <Link to={TEAM_HOME} className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-muted"><ArrowLeft size={18} aria-hidden /> {c.toHome}</Link>
-        <h1 className="text-2xl font-extrabold">{c.guide}</h1>
+        <div className="flex items-center gap-3"><LasEdersLogo size={56} decorative /><h1 className="text-2xl font-extrabold">{c.guide}</h1></div>
         <p>{c.guideText}</p>
         <nav aria-label={c.guide}>
           <ul className="flex flex-wrap gap-2">

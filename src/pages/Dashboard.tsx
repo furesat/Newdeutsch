@@ -6,6 +6,7 @@ import { Flame, Zap, RefreshCw, GraduationCap, BookOpen, ArrowRight, Play, Music
 import { COURSE, courseForLevel, getDictionary } from '@/content/course';
 import { isModuleOpen } from '@/lib/moduleAccess';
 import { useC1 } from '@/content/c1';
+import { songsEnabled } from '@/lib/contentRights';
 import { isRomantic, greetingOfTheDay, phraseOfTheDay } from '@/content/romantic';
 import { useStore } from '@/store/useStore';
 import { Card, ProgressRing, Chip } from '@/components/ui/primitives';
@@ -248,18 +249,20 @@ export default function Dashboard() {
         </section>
       )}
 
-      <Link to="/music" className="block">
-        <Card className="flex items-center gap-3 bg-gradient-to-br from-primary/10 to-surface">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-white">
-            <Music size={20} />
-          </div>
-          <div className="flex-1">
-            <p className="font-bold">🎵 {tt('music.title')}</p>
-            <p className="text-xs text-muted">{tt('music.subtitle')}</p>
-          </div>
-          <ArrowRight size={18} className="text-muted" />
-        </Card>
-      </Link>
+      {songsEnabled() && (
+        <Link to="/music" className="block">
+          <Card className="flex items-center gap-3 bg-gradient-to-br from-primary/10 to-surface">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-white">
+              <Music size={20} />
+            </div>
+            <div className="flex-1">
+              <p className="font-bold">🎵 {tt('music.title')}</p>
+              <p className="text-xs text-muted">{tt('music.subtitle')}</p>
+            </div>
+            <ArrowRight size={18} className="text-muted" />
+          </Card>
+        </Link>
+      )}
 
       {/* Diğer seviyeye geçiş kısayolu */}
       <Link to={isC1 ? '/curriculum' : '/c1'} className="block">

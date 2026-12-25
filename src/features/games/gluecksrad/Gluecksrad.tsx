@@ -53,8 +53,8 @@ import {
 const GAME = 'gluecksrad';
 const SPIN_MS = 4200;
 const SEG_COLORS = ['#FF4D6D', '#FFC83D', '#4CC9F0', '#9B5DE5', '#06D6A0', '#FF8C42'];
-const TITLE_FONT = "'Bungee', 'Plus Jakarta Sans', sans-serif";
-const BODY_FONT = "'Rubik', 'Inter', sans-serif";
+const TITLE_FONT = "'Bungee', 'Plus Jakarta Sans Variable', sans-serif";
+const BODY_FONT = "'Rubik', 'Inter Variable', sans-serif";
 // Host lines that are also read out (others are shown only, so they never talk over the answer).
 const VOICED: HostEvent[] = ['roundStart', 'bankrupt', 'joker', 'final', 'finalWin', 'finalLose', 'showEnd', 'record'];
 

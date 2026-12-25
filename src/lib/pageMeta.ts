@@ -8,9 +8,9 @@ type RouteMeta = Record<UiLang, PageMeta> & { noindex?: boolean };
 // Only documented App routes. Course content remains in its original language.
 export const PAGE_META: Record<string, RouteMeta> = {
   '/': {
-    tr: { title: "Deutsch da! | Türkçe açıklamalarla Almanca öğren", description: "A1’den C1’e Almanca: Türkçe açıklamalı dersler, konuşma alıştırmaları, Goethe biçiminde deneme sınavları, şarkılar ve akıllı tekrar. Avusturya, Almanya ve İsviçre için." },
-    de: { title: "Deutsch da! | Deutsch lernen mit türkischen Erklärungen", description: "Deutsch von A1 bis C1: Lektionen mit türkischen Erklärungen, Sprechtraining, Übungstests im Goethe-Format, Lieder und kluge Wiederholung. Für Österreich, Deutschland und die Schweiz." },
-    en: { title: "Deutsch da! | Learn German with Turkish explanations", description: "German from A1 to C1: lessons explained in Turkish, speaking practice, mock tests in the Goethe format, songs and smart review. For Austria, Germany and Switzerland." },
+    tr: { title: "Deutsch da! | Türkçe açıklamalarla Almanca öğren", description: "A1’den C1’e Almanca: Türkçe açıklamalı dersler, konuşma alıştırmaları, Goethe biçiminde deneme sınavları ve akıllı tekrar. Avusturya, Almanya ve İsviçre için." },
+    de: { title: "Deutsch da! | Deutsch lernen mit türkischen Erklärungen", description: "Deutsch von A1 bis C1: Lektionen mit türkischen Erklärungen, Sprechtraining, Übungstests im Goethe-Format und kluge Wiederholung. Für Österreich, Deutschland und die Schweiz." },
+    en: { title: "Deutsch da! | Learn German with Turkish explanations", description: "German from A1 to C1: lessons explained in Turkish, speaking practice, mock tests in the Goethe format and smart review. For Austria, Germany and Switzerland." },
   },
   // The app's home (today's plan); the public landing is /.
   '/app': {
@@ -21,9 +21,9 @@ export const PAGE_META: Record<string, RouteMeta> = {
   },
   // Same page as / for visitors; its canonical (index.html) stays the root URL.
   '/welcome': {
-    tr: { title: "Deutsch da! nedir? | Almanca öğrenme uygulaması", description: "A1’den C1’e Almanca: Türkçe açıklamalı dersler, konuşma alıştırmaları, Goethe biçiminde deneme sınavları, şarkılar ve akıllı tekrar. Avusturya, Almanya ve İsviçre için." },
-    de: { title: "Was ist Deutsch da!? | Deutsch-Lern-App", description: "Deutsch von A1 bis C1: Lektionen mit türkischen Erklärungen, Sprechtraining, Übungstests im Goethe-Format, Lieder und kluge Wiederholung. Für Österreich, Deutschland und die Schweiz." },
-    en: { title: "What is Deutsch da!? | German learning app", description: "German from A1 to C1: lessons explained in Turkish, speaking practice, mock tests in the Goethe format, songs and smart review. For Austria, Germany and Switzerland." },
+    tr: { title: "Deutsch da! nedir? | Almanca öğrenme uygulaması", description: "A1’den C1’e Almanca: Türkçe açıklamalı dersler, konuşma alıştırmaları, Goethe biçiminde deneme sınavları ve akıllı tekrar. Avusturya, Almanya ve İsviçre için." },
+    de: { title: "Was ist Deutsch da!? | Deutsch-Lern-App", description: "Deutsch von A1 bis C1: Lektionen mit türkischen Erklärungen, Sprechtraining, Übungstests im Goethe-Format und kluge Wiederholung. Für Österreich, Deutschland und die Schweiz." },
+    en: { title: "What is Deutsch da!? | German learning app", description: "German from A1 to C1: lessons explained in Turkish, speaking practice, mock tests in the Goethe format and smart review. For Austria, Germany and Switzerland." },
   },
   // Operator details; reachable without an account (rendered outside the app Layout).
   '/impressum': {

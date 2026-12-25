@@ -10,7 +10,7 @@ const settings = {
   activeProfileId: 'p_default',
   profiles: [
     { ...defaultSettings.profiles[0], id: 'p_default', name: 'Gülben Yeni' },
-    { ...defaultSettings.profiles[1], id: 'p_furkan', name: 'Furkan Yeni' },
+    { ...defaultSettings.profiles[0], id: 'p_furkan', name: 'Furkan Yeni' },
   ],
 };
 

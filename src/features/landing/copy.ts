@@ -11,7 +11,7 @@ const tr = {
   heroKicker: 'Türkçe konuşanlar için Almanca',
   heroTitle: 'Almanca, tam da hayatının ortasında.',
   heroText:
-    'Türkçe açıklamalarla A1’den C1’e: dersler, konuşma alıştırmaları, sınav provası, şarkılar ve akıllı tekrar tek bir uygulamada. Avusturya, Almanya ve İsviçre’deki günlük hayat, iş ve sınavlar için.',
+    'Türkçe açıklamalarla A1’den C1’e: dersler, konuşma alıştırmaları, sınav provası ve akıllı tekrar tek bir uygulamada. Avusturya, Almanya ve İsviçre’deki günlük hayat, iş ve sınavlar için.',
   start: 'Başla',
   how: 'Nasıl çalışır?',
   haveAccount: 'Zaten kullanıyorum',
@@ -106,7 +106,7 @@ const de: LandingCopy = {
   heroKicker: 'Deutsch für Türkischsprachige',
   heroTitle: 'Deutsch, mitten in deinem Leben.',
   heroText:
-    'Von A1 bis C1 mit türkischen Erklärungen: Lektionen, Sprechtraining, Prüfungsvorbereitung, Lieder und kluge Wiederholung in einer App. Für Alltag, Beruf und Prüfungen in Österreich, Deutschland und der Schweiz.',
+    'Von A1 bis C1 mit türkischen Erklärungen: Lektionen, Sprechtraining, Prüfungsvorbereitung und kluge Wiederholung in einer App. Für Alltag, Beruf und Prüfungen in Österreich, Deutschland und der Schweiz.',
   start: 'Loslegen',
   how: 'So funktioniert’s',
   haveAccount: 'Ich nutze es schon',
@@ -198,7 +198,7 @@ const en: LandingCopy = {
   heroKicker: 'German for Turkish speakers',
   heroTitle: 'German, right in the middle of your life.',
   heroText:
-    'From A1 to C1 with Turkish explanations: lessons, speaking practice, exam preparation, songs and smart review in one app. For everyday life, work and exams in Austria, Germany and Switzerland.',
+    'From A1 to C1 with Turkish explanations: lessons, speaking practice, exam preparation and smart review in one app. For everyday life, work and exams in Austria, Germany and Switzerland.',
   start: 'Get started',
   how: 'How it works',
   haveAccount: 'I already use it',
