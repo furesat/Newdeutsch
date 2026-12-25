@@ -31,4 +31,13 @@ export const ORDER_ALTS: Record<string, readonly string[]> = {
   'Das ist nicht mein Schlüssel.': ['Mein Schlüssel ist das nicht.'],
   'Das Frida hat 93 Zimmer.': ['93 Zimmer hat das Frida.'],
   'Die Getränke kommen sofort.': ['Sofort kommen die Getränke.'],
+  'In Saalfelden steigt ihr in den Bus um.': ['Ihr steigt in Saalfelden in den Bus um.'],
+  'Oben gibt es eine schöne Terrasse.': ['Es gibt oben eine schöne Terrasse.'],
+  'Hast du einen Tipp für uns?': ['Hast du für uns einen Tipp?'],
+  'Ich möchte meinen Wohnsitz anmelden.': ['Meinen Wohnsitz möchte ich anmelden.'],
+  'Hier ist mein Reisepass.': ['Mein Reisepass ist hier.'],
+  'Was heißt das hier im Vertrag?': ['Was heißt das im Vertrag hier?'],
+  'Ich brauche heute einen Termin.': ['Heute brauche ich einen Termin.', 'Ich brauche einen Termin heute.'],
+  'Ich habe seit gestern Fieber.': ['Seit gestern habe ich Fieber.'],
+  'Ich zahle heute mit Karte.': ['Heute zahle ich mit Karte.'],
 };

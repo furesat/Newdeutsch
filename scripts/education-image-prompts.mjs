@@ -127,8 +127,10 @@ eder-m00-l3|a small hotel team in work clothes introducing themselves to a new c
 eder-m00-l4|a key, a cup and a folded towel standing side by side on a wooden table
 eder-m01-l1|a modern alpine hotel facade in larch wood in a village, evening windows, no sign
 eder-m01-l2|an old wooden inn room with a tiled stove and a wall clock without numerals, an old family photograph on the wall
+eder-m01-l3|a wooden alpine hut terrace with set tables in the sun beside a gondola top station, guests arriving
 eder-m02-l1|an Austrian mountain village with a slender church tower in a green valley, morning mist
 eder-m02-l2|a hotel employee pointing the way to a guest in front of the hotel entrance, mountains behind
+eder-m02-l3|a family walking to a small mountain lake in a larch forest, one child pointing at a deer behind a fence
 eder-m03-l1|a wide groomed ski slope with skiers and a gondola lift in the morning sun
 eder-m03-l2|skis, helmets and boots neatly placed in a heated hotel ski room
 eder-m04-l1|hikers on an alpine meadow path with flowers and a wooden hut
@@ -155,6 +157,10 @@ eder-m11-l1|two villagers greeting each other with a raised hand on a snowy vill
 eder-m11-l2|two hotel colleagues joking during a short break in the kitchen doorway
 eder-m12-l1|a mountain farm with a wooden fence, hay barn and cows, two farmers talking
 eder-m12-l2|a festive wooden table with dumpling soup, cheese noodles in a pan and bread, people in traditional dress seated
+eder-m13-l1|a newcomer handing a passport and a blank form to a friendly clerk at the counter of a small town office
+eder-m13-l2|a hotel manager and a new employee going through a contract without readable text at a table, pen still lying down
+eder-m13-l3|a doctor listening to a coughing patient in a small village practice, blank card on the desk
+eder-m13-l4|a person returning empty plastic bottles to a machine in a small supermarket, cloth bag over the shoulder
 `;
 
 // Bu derslerde ışık sahneden gelir (sabah, öğle, kar…): ortak akşam paleti yerine doğal renkler.

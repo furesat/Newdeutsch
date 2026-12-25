@@ -1,5 +1,6 @@
 // Oteller, Maria Alm, kış ve yaz. Bilgi kaynakları ve tarihleri: docs/EDER_TEAM.md (Aralık 2026).
 import type { TeamModule } from './build';
+import { houses3, trips3 } from './arrival';
 
 export const m01: TeamModule = {
   n: 1,
@@ -151,6 +152,7 @@ export const m01: TeamModule = {
         ['Unsere Geschichte beginnt 1961.', 'Hikâyemiz 1961’de başlıyor.', 'Our story begins in 1961.'],
       ],
     },
+    houses3,
   ],
 };
 
@@ -303,6 +305,7 @@ export const m02: TeamModule = {
         ['Ich zeige es euch auf der Karte.', 'Size haritada göstereyim.', 'I will show you on the map.'],
       ],
     },
+    trips3,
   ],
 };
 

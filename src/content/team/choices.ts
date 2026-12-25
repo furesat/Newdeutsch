@@ -37,6 +37,12 @@ export const READING_WRONG: Record<string, readonly (readonly [string, string])[
   '11-2': [['Alles.', 'Nur "Kimmst".'], ['Hast du heute Zeit?', 'Kommst du morgen auch?'], ['Zum Bahnhof.', 'Ins Hotel Sepp.']],
   '12-1': [['Die Leute waren früher sehr laut.', 'Alle Leute kommen aus Wien.'], ['Neben Wien.', 'Neben dem Burgenland.'], ['Dirndl.', 'Bua.']],
   '12-2': [['Im Mai.', 'Ende August.'], ['Einen Christbaum.', 'Ein Zelt.'], ['Almer Wallfahrt.', 'Perchtenlauf.']],
+  '1-3': [['Drei.', 'Elf.'], ['Beim Bahnhof in Saalfelden.', 'Im Keller vom Frida.'], ['Essen.', 'Auf der Terrasse sitzen.']],
+  '2-3': [['Einen Bahnhof.', 'Ein Museum mit alten Bildern.'], ['Affen.', 'Fische.'], ['Im Juli.', 'Am Wochenende.']],
+  '13-1': [['Erst im nächsten Jahr.', 'In den ersten vier Monaten.'], ['Nur ihr Handy.', 'Den Zimmerschlüssel und die Ski.'], ['Nur die Bank.', 'Nur ein Gast.']],
+  '13-2': [['Nur einen Tag.', 'Zehn Jahre.'], ['14 Stunden.', '60 Stunden.'], ['Er geht nach Hause.', 'Er wirft die Kopie weg.']],
+  '13-3': [['Am Abend, nach dem Dienst.', 'Um acht Uhr, im Dienst.'], ['Ein Handtuch.', 'Den Dienstplan.'], ['An die Bank.', 'An seine Mama.']],
+  '13-4': [['Am Samstag ist alles gratis.', 'Am Montag kommt kein Bus.'], ['In den Supermarkt bringen.', 'Leer trinken.'], ['Viele haben Besuch.', 'Der Bus schläft auch.']],
 };
 
 /** Boşluk doldurma: cümle → iki yanlış kelime. */
@@ -82,6 +88,12 @@ export const FILL_WRONG: Record<string, readonly [string, string]> = {
   'a bissl = ein ___': ['Bissen', 'Besen'],
   'bacheiwoam = angenehm ___': ['kalt', 'nass'],
   'Das ___ Kasnocken.': ['ist', 'seid'],
+  'Dort ___ man gut essen.': ['können', 'kannst'],
+  '___ Regen gehen wir ins Museum.': ['Mit', 'Zu'],
+  'Haben ___ einen Termin?': ['du', 'er'],
+  'Ich arbeite 40 Stunden ___ Woche.': ['von', 'mit'],
+  'Ich ___ seit gestern Fieber.': ['bin', 'hat'],
+  'Ich kaufe am Samstag ___.': ['zurück', 'mit'],
 };
 
 /** Hata avcısı: hatalı cümle → düzeltme için iki yanlış şık. */
@@ -117,6 +129,12 @@ export const SPOT_WRONG: Record<string, readonly [string, string]> = {
   'Wenn ich krank bist, rufe ich an.': ['ist', 'sind'],
   'Ein Mann hat gestürzt.': ['sind', 'bin'],
   'Das ist Nocken mit viel Käse.': ['bin', 'seid'],
+  'Dort kann man gut isst.': ['esst', 'esse'],
+  'In Sommer gehen viele Gäste zum See.': ['Am', 'Auf'],
+  'Können du das bitte wiederholen?': ['er', 'ihr'],
+  'Nach die Saison fahre ich nach Hause.': ['das', 'den'],
+  'Ich bin seit gestern Husten.': ['hat', 'ist'],
+  'Ich gebe die Flaschen ein.': ['an', 'zu'],
 };
 
 /** Çok kısa cümlelerde kelime dizerken araya konan, cümleye girmeyen kelimeler. */

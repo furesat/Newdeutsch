@@ -1,22 +1,39 @@
 st: active
 phase: active
-last: "Place for drawn lesson videos: list, player on the first step of a lesson, first video for m01-l1 (4:34, five chapters with jump buttons). New videos come as pull requests from Singra (singra_lesson_video)."
+last: "Lesson videos: list, player with chapter buttons on step 1, first video m01-l1 (4:34); new ones come as pull requests from Singra (singra_lesson_video, docs/LESSON_VIDEOS.md). Before that: Staff area: module eder-m13 (first weeks in Austria), m01-l3 all six houses, m02-l3 trips, and a much larger guide /eder/ort with a first-steps checklist, work rights, everyday life and trips. Sources read 2026-12-25: docs/EDER_TEAM.md."
 chg:
-- f: src/content/videos.json, public/videos/lessons, src/lib/lessonVideo.ts, src/features/lesson/LessonVideo.tsx, src/pages/LessonPage.tsx
+- f: src/content/videos.json, public/videos/lessons, src/lib/lessonVideo.ts, src/features/lesson/LessonVideo.tsx, src/pages/LessonPage.tsx, src/i18n/{tr,de,en,es}.ts
   a: add
   n: "Video replaces the cover on step 1; lessons without a video stay as they were; not precached"
-- f: src/i18n/{tr,de,en,es}.ts
-  a: edit
-  n: "lesson.video, lesson.videoError"
-- f: docs/LESSON_VIDEOS.md, src/test/lesson-video.test.tsx
+- f: src/content/team/{arrival,guide,build,replies,choices,orders,tips}.ts, src/features/team/{PlaceGuide,TeamHome}.tsx, src/features/team/{plan,copy}.ts
   a: add
-  n: "How a video arrives; every listed video needs its lesson and three files"
+  n: "New lessons in four languages; dialogue.formal marks Sie; ticks in deutschweg:eder-first:<profileId>"
+- f: public/images/{vocab,lessons,c1-lessons,modules}, src/lib/scenes.ts, src/content/covers.json
+  a: add
+  n: "Word cards 128/128; covers 37/223, the rest wait for the ChatGPT limit (resets 2026-12-26 23:49 CET)"
+- f: src/features/team/LasEdersLogo.tsx, public/images/brand/las-eders.svg
+  a: add
+  n: "Original green on white, never recolour"
+- f: src/types/progress.ts, src/content/romantic.ts, src/features/auth/AccountProfileGate.tsx
+  a: fix
+  n: "No real names in the bundle; SEED_PROFILE_IDS keeps old installs working"
+- f: vite.config.ts, src/lib/turkishOnly.ts, src/components/Layout.tsx, src/pages/{Landing,Dashboard}.tsx
+  a: edit
+  n: "VITE_SONGS_AUDIO=off: no songs in menus, landing, sitemap, manifest or dist"
+- f: src/features/team/{Pictures.tsx,PictureScene.tsx,pictures.ts,picturesCopy.ts}, src/content/team/{pictures.ts,pictureArt.json,choices.ts}
+  a: add
+  n: "Picture + sound, 11 topics, progress.pics; pictures Microsoft Fluent Emoji (MIT)"
+- f: docs/SALES_READINESS.md
+  a: docs
+  n: "Open points, most need the owner"
 vfy:
 - c: "npm run lint; npm test; npm run build"
   r: pass
-- c: "Chromium 390 px and 1280 px: m01-l1 plays with captions track"
+- c: "axe scan, 25 pages, light and dark"
+  r: fail (14 colour-contrast findings, older than this change: accent Gül with white text)
+- c: "Chromium: 484 routes, 2840 lesson steps, 390 px and 1440 px"
   r: pass
-- c: "Real iPhone, native speakers"
+- c: "Real accounts, real phones, native speakers"
   r: skip
-next: ["Videos for the other lessons through Singra", "Make the 186 missing covers from docs/image-prompts/education.json, then scripts/education-image-thumbs.py", "Owner: songs off in Vercel, postal address, price and buyer, terms, logo permission (docs/SALES_READINESS.md)", "Then phase 2: offer page and payment or invoice", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
-avoid: ["No macOS voices in videos (licence: personal use only)", "No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder", "No real names or e-mail in defaultProfiles"]
+next: ["Videos for the other lessons through Singra", "Make the 192 missing covers (6 new staff lessons included) from docs/image-prompts/education.json, then scripts/education-image-thumbs.py", "Hotel pilot: one staff member and one teacher, link to first test result on real phones", "Owner: logo and staff-data agreement with the hotel, songs, Impressum address (docs/SALES_READINESS.md)", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times, alcohol rules and the work/arrival information", "Check the guide again when the season or the collective agreement changes"]
+avoid: ["No macOS voices in videos (licence: personal use only)", "No offer page, price or payment: owner decided on 2026-12-25 that there is no paid sale for now", "No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder", "No real names or e-mail in defaultProfiles"]
