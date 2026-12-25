@@ -110,7 +110,7 @@ export const es: Partial<Record<MessageKey, string>> = {
   "lesson.toTest": "Ir al test del módulo",
   "lesson.nextModule": "Ir al siguiente módulo",
   "lesson.video": "Vídeo de la lección",
-  "lesson.videoError": "El vídeo no se puede abrir ahora. Comprueba tu conexión a internet; la lección continúa abajo.",
+  "lesson.videoError": "El vídeo no se puede abrir ahora. Comprueba tu conexión a internet; la lección continúa abajo.", "lesson.videoChapters": 'Capítulos del vídeo',
   "review.title": "Repaso de palabras",
   "review.cards": "{a} / {b} tarjetas",
   "review.none": "Hoy no hay tarjetas pendientes",

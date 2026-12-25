@@ -7,7 +7,7 @@ import { clock, lessonVideo } from '@/lib/lessonVideo';
 import { LessonVideo } from '@/features/lesson/LessonVideo';
 
 const FOLDER = 'public/videos/lessons';
-const LIST = { 'm01-l1': { title: 'Selamlaşma', seconds: 95, version: 'ab12' } };
+const LIST = { 'm01-l1': { title: 'Selamlaşma', seconds: 95, version: 'ab12', chapters: [{ at: 13, title: 'Kelimeler' }, { at: 65, title: 'Kural' }] } };
 
 describe('ders videoları', () => {
   it('listedeki her videonun dersi, filmi, altyazısı ve kapağı var; fazlası yok', () => {
@@ -37,6 +37,10 @@ describe('ders videoları', () => {
     expect(film.controls).toBe(true);
     expect(container.querySelector('track[kind="captions"]')?.getAttribute('src')).toBe('/videos/lessons/m01-l1.vtt?v=ab12');
     expect(screen.queryByRole('status')).toBeNull();
+    let started = 0;
+    film.play = () => { started += 1; return Promise.resolve(); };
+    fireEvent.click(screen.getByRole('button', { name: 'Kural 1:05' }));
+    expect([film.currentTime, started]).toEqual([65, 1]);
     fireEvent.error(film);
     expect(screen.getByRole('status').textContent).toContain('açılamadı');
   });

@@ -1,6 +1,6 @@
 st: active
 phase: active
-last: "Place for drawn lesson videos: list, player on the first step of a lesson, first video for m01-l1. New videos come as pull requests from Singra (singra_lesson_video)."
+last: "Place for drawn lesson videos: list, player on the first step of a lesson, first video for m01-l1 (4:34, five chapters with jump buttons). New videos come as pull requests from Singra (singra_lesson_video)."
 chg:
 - f: src/content/videos.json, public/videos/lessons, src/lib/lessonVideo.ts, src/features/lesson/LessonVideo.tsx, src/pages/LessonPage.tsx
   a: add

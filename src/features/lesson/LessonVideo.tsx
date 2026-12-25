@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Clapperboard } from 'lucide-react';
 import { useT } from '@/i18n';
 import { clock, type LessonVideoInfo } from '@/lib/lessonVideo';
@@ -7,7 +7,13 @@ import { clock, type LessonVideoInfo } from '@/lib/lessonVideo';
 export function LessonVideo({ video }: { video: LessonVideoInfo }) {
   const { t } = useT();
   const heading = useId();
+  const player = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
+  const jump = (at: number) => {
+    if (!player.current) return;
+    player.current.currentTime = at;
+    void player.current.play()?.catch(() => undefined);
+  };
   return (
     <section aria-labelledby={heading} className="mb-4">
       <h2 id={heading} className="mb-2 flex items-center gap-2 text-sm font-bold">
@@ -16,6 +22,7 @@ export function LessonVideo({ video }: { video: LessonVideoInfo }) {
         <span className="font-semibold tabular-nums text-muted">{clock(video.seconds)}</span>
       </h2>
       <video
+        ref={player}
         controls
         playsInline
         preload="none"
@@ -27,6 +34,21 @@ export function LessonVideo({ video }: { video: LessonVideoInfo }) {
       >
         <track kind="captions" src={video.captions} srcLang="tr" label="Deutsch + Türkçe" />
       </video>
+      {video.chapters.length > 1 && (
+        <ul aria-label={t('lesson.videoChapters')} className="mt-2 flex flex-wrap gap-2">
+          {video.chapters.map((c) => (
+            <li key={c.at}>
+              <button
+                type="button"
+                onClick={() => jump(c.at)}
+                className="min-h-11 rounded-full border border-border bg-surface-2 px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                {c.title} <span className="tabular-nums text-muted">{clock(c.at)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       {failed && <p role="status" className="mt-2 text-sm text-muted">{t('lesson.videoError')}</p>}
     </section>
   );
