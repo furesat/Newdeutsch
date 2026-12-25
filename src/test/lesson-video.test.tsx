@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import videos from '@/content/videos.json';
 import { getLesson } from '@/content/course';
-import { clock, lessonVideo } from '@/lib/lessonVideo';
+import { VIDEO_OF, VIDEO_TOPICS } from '@/content/videoTopics';
+import { GRAMMAR_BANK } from '@/content/grammarBank';
+import { clock, lessonVideo, topicVideo, videoLang } from '@/lib/lessonVideo';
 import { LessonVideo } from '@/features/lesson/LessonVideo';
 
 const FOLDER = 'public/videos/lessons';
@@ -28,6 +30,21 @@ describe('ders videoları', () => {
     expect(lessonVideo('en-m01-l1', { 'en-m01-l1': LIST['m01-l1'] })?.lang).toBe('en');
     expect(clock(95)).toBe('1:35');
     expect(clock(60)).toBe('1:00');
+  });
+
+  it('zor konular: her dersi var, aynı dildeki ders videoyu paylaşır, es ve de kendi videosunu ister', () => {
+    for (const { tr, en, staff, bank } of VIDEO_TOPICS) {
+      for (const id of [tr, en, staff, `en-${staff}`, `es-${staff}`, `de-${staff}`]) expect(getLesson(id), id).toBeTruthy();
+      for (const id of bank) expect(GRAMMAR_BANK.some((g) => g.id === id), id).toBe(true);
+    }
+    for (const [lesson, owner] of Object.entries(VIDEO_OF)) expect(videoLang(lesson), lesson).toBe(videoLang(owner));
+    const list = { 'm05-l1': LIST['m01-l1'], 'es-eder-m07-l1': LIST['m01-l1'] };
+    expect(lessonVideo('eder-m07-l1', list)?.src).toBe('/videos/lessons/m05-l1.mp4?v=ab12');
+    expect(lessonVideo('en-eder-m07-l1', list)).toBeUndefined();
+    expect(lessonVideo('es-eder-m07-l1', list)?.lang).toBe('es');
+    expect(lessonVideo('de-eder-m07-l1', list)).toBeUndefined();
+    expect(topicVideo('3.7', list)?.lang).toBe('tr');
+    expect(topicVideo('genitiv', list)).toBeUndefined();
   });
 
   it('adıyla ve altyazısıyla gösterir, kendiliğinden başlamaz, açılmazsa söyler', () => {

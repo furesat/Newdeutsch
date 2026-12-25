@@ -3,10 +3,12 @@ import { Clapperboard } from 'lucide-react';
 import { useT } from '@/i18n';
 import { clock, type LessonVideoInfo } from '@/lib/lessonVideo';
 
+const CAPTIONS = { tr: 'Deutsch + Türkçe', en: 'Deutsch + English', es: 'Deutsch + Español', de: 'Deutsch' };
+
 /** Dersin başındaki çizgi anlatımlı video. Kendiliğinden başlamaz; oynatılana kadar yalnız kapağı iner. */
-export function LessonVideo({ video }: { video: LessonVideoInfo }) {
+export function LessonVideo({ video, heading: Heading = 'h2' }: { video: LessonVideoInfo; heading?: 'h2' | 'h4' }) {
   const { t } = useT();
-  const heading = useId();
+  const headingId = useId();
   const player = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
   const jump = (at: number) => {
@@ -15,12 +17,12 @@ export function LessonVideo({ video }: { video: LessonVideoInfo }) {
     void player.current.play()?.catch(() => undefined);
   };
   return (
-    <section aria-labelledby={heading} className="mb-4">
-      <h2 id={heading} className="mb-2 flex items-center gap-2 text-sm font-bold">
+    <section aria-labelledby={headingId} className="mb-4">
+      <Heading id={headingId} className="mb-2 flex items-center gap-2 text-sm font-bold">
         <Clapperboard size={16} className="shrink-0 text-muted" aria-hidden />
         {t('lesson.video')}
         <span className="font-semibold tabular-nums text-muted">{clock(video.seconds)}</span>
-      </h2>
+      </Heading>
       <video
         ref={player}
         controls
@@ -32,7 +34,7 @@ export function LessonVideo({ video }: { video: LessonVideoInfo }) {
         onError={() => setFailed(true)}
         className="aspect-video w-full rounded-3xl border border-border bg-surface-2"
       >
-        <track kind="captions" src={video.captions} srcLang={video.lang} label={video.lang === 'en' ? 'Deutsch + English' : 'Deutsch + Türkçe'} />
+        <track kind="captions" src={video.captions} srcLang={video.lang} label={CAPTIONS[video.lang]} />
       </video>
       {video.chapters.length > 1 && (
         <ul aria-label={t('lesson.videoChapters')} className="mt-2 flex flex-wrap gap-2">

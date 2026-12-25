@@ -4,7 +4,7 @@ last: "Lesson videos: list, player with chapter buttons on step 1, first video m
 chg:
 - f: src/content/videos.json, public/videos/lessons, src/lib/lessonVideo.ts, src/features/lesson/LessonVideo.tsx, src/pages/LessonPage.tsx, src/i18n/{tr,de,en,es}.ts
   a: add
-  n: "Video replaces the cover on step 1; lessons without a video stay as they were; not precached"
+  n: "Hard topics in tr/en/es/de: src/content/videoTopics.ts; staff lessons and Grammar Bank share videos. Video replaces the cover on step 1; lessons without a video stay as they were; not precached"
 - f: src/content/team/{arrival,guide,build,replies,choices,orders,tips}.ts, src/features/team/{PlaceGuide,TeamHome}.tsx, src/features/team/{plan,copy}.ts
   a: add
   n: "New lessons in four languages; dialogue.formal marks Sie; ticks in deutschweg:eder-first:<profileId>"
@@ -35,5 +35,5 @@ vfy:
   r: pass
 - c: "Real accounts, real phones, native speakers"
   r: skip
-next: ["Videos for the other lessons through Singra", "Make the 192 missing covers (6 new staff lessons included) from docs/image-prompts/education.json, then scripts/education-image-thumbs.py", "Hotel pilot: one staff member and one teacher, link to first test result on real phones", "Owner: logo and staff-data agreement with the hotel, songs, Impressum address (docs/SALES_READINESS.md)", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times, alcohol rules and the work/arrival information", "Check the guide again when the season or the collective agreement changes"]
+next: ["Send the hard-topic videos made in Singra (list action) once the player is on main, then the other lessons", "Make the 192 missing covers (6 new staff lessons included) from docs/image-prompts/education.json, then scripts/education-image-thumbs.py", "Hotel pilot: one staff member and one teacher, link to first test result on real phones", "Owner: logo and staff-data agreement with the hotel, songs, Impressum address (docs/SALES_READINESS.md)", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times, alcohol rules and the work/arrival information", "Check the guide again when the season or the collective agreement changes"]
 avoid: ["No macOS voices in videos (licence: personal use only)", "No offer page, price or payment: owner decided on 2026-12-25 that there is no paid sale for now", "No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder", "No real names or e-mail in defaultProfiles"]

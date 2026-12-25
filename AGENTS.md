@@ -164,6 +164,13 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-12-25 — Lesson videos: place, player, hard topics in four languages
+
+chg:
+- f: src/content/{videos.json,videoTopics.ts}, src/lib/lessonVideo.ts, src/features/lesson/LessonVideo.tsx, src/pages/{LessonPage,Grammar}.tsx
+  a: add
+  n: drawn 3-6 minute videos made in Singra (public/videos/lessons, not precached), on step 1 of a lesson; eight hard topics share one video per language with staff lessons and the Grammar Bank; docs/LESSON_VIDEOS.md
+
 ## 2026-12-25 — Staff: arriving in Austria, all houses, trips
 
 chg:
