@@ -62,6 +62,37 @@
         }
       ]
     },
+    "de-eder-m03-l2": {
+      "title": "Wo oder wohin?",
+      "seconds": 236,
+      "version": "ce669b53",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Eine Frage"
+        },
+        {
+          "at": 65,
+          "title": "Neun kleine Wörter"
+        },
+        {
+          "at": 114,
+          "title": "Das Verb hilft dir"
+        },
+        {
+          "at": 158,
+          "title": "Kurze Formen"
+        },
+        {
+          "at": 174,
+          "title": "Dialog"
+        },
+        {
+          "at": 184,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "en-m00-l1": {
       "title": "der, die, das: how to learn them",
       "seconds": 187,
