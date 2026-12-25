@@ -124,6 +124,37 @@
         }
       ]
     },
+    "en-m12-l3": {
+      "title": "wenn, weil, dass: verb to the end",
+      "seconds": 225,
+      "version": "28c41bbb",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Two sentences become one"
+        },
+        {
+          "at": 59,
+          "title": "The same door"
+        },
+        {
+          "at": 103,
+          "title": "Verb, comma, verb"
+        },
+        {
+          "at": 139,
+          "title": "What if there are two verbs?"
+        },
+        {
+          "at": 167,
+          "title": "Dialogue"
+        },
+        {
+          "at": 180,
+          "title": "Try it yourself"
+        }
+      ]
+    },
     "m01-l1": {
       "title": "Selamlaşma ve Vedalaşma",
       "seconds": 274,
