@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import LessonPage from '@/pages/LessonPage';
 import { useStore } from '@/store/useStore';
@@ -60,7 +60,7 @@ describe('ders videoları', () => {
     expect(topicVideo('genitiv', list)).toBeUndefined();
   });
 
-  it('adıyla ve altyazısıyla gösterir, kendiliğinden başlamaz, açılmazsa söyler', () => {
+  it('adıyla ve altyazısıyla gösterir, kendiliğinden başlamaz, açılmazsa indirip oynatır, o da olmazsa söyler', async () => {
     const { container } = render(<LessonVideo video={lessonVideo('m01-l1', LIST)!} />);
     const film = screen.getByLabelText('Ders videosu: Selamlaşma') as HTMLVideoElement;
     expect(film.getAttribute('src')).toBe('/videos/lessons/m01-l1.mp4?v=ab12');
@@ -72,12 +72,23 @@ describe('ders videoları', () => {
     film.play = () => { started += 1; return Promise.resolve(); };
     fireEvent.click(screen.getByRole('button', { name: 'Kural 1:05' }));
     expect([film.currentTime, started]).toEqual([65, 1]);
-    fireEvent.error(film);
-    expect(screen.getByRole('status').textContent).toContain('açılamadı');
+    // Oynatıcı dosyayı çekemezse videonun tamamı indirilir ve telefondan oynatılır.
     film.load = () => { started += 10; };
+    const get = vi.fn(async () => new Response(new Blob(['x']), { status: 200, headers: { 'content-type': 'video/mp4' } }));
+    vi.stubGlobal('fetch', get);
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: () => 'blob:film', revokeObjectURL: vi.fn() }));
+    fireEvent.error(film);
+    expect(screen.getByRole('status').textContent).toContain('indiriliyor');
+    await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
+    expect([film.getAttribute('src'), film.currentTime, started]).toEqual(['blob:film', 65, 12]);
+    // O da olmazsa sebebi ekranda yazar.
+    fireEvent.error(film);
+    expect(screen.getByRole('status').textContent).toMatch(/açılamadı.*\(L/);
+    get.mockResolvedValueOnce(new Response('<html>', { status: 403, headers: { 'content-type': 'text/html' } }));
     fireEvent.click(screen.getByRole('button', { name: 'Tekrar dene' }));
-    expect(started).toBe(12);
-    expect(screen.queryByRole('status')).toBeNull();
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('H403 text/html'));
+    expect(get).toHaveBeenCalledTimes(2);
+    vi.unstubAllGlobals();
   });
 
   it('kaldığı adımdan açılan derste ilk adımın videosu ekranda ölü kalmaz', async () => {

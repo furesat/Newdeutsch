@@ -272,6 +272,7 @@ export const en: Record<MessageKey, string> = {
   "lesson.toTest": "Go to the module test",
   "lesson.nextModule": "Go to the next module",
   "lesson.video": "Lesson video",
+  "lesson.videoLoading": "The video is loading, this takes a few seconds.",
   "lesson.videoError": "The video cannot be opened right now. Check your internet connection; the lesson continues below.", "lesson.videoChapters": 'Video chapters',
   "sp.title": "Smart practice",
   "sp.desc": "New questions every round; words you struggle with come back more often, earlier modules are mixed in.",
