@@ -664,31 +664,31 @@
     },
     "es-eder-m08-l2": {
       "title": "poder, deber, querer en alemán",
-      "seconds": 194,
-      "version": "43602a69",
+      "seconds": 204,
+      "version": "af8aec3e",
       "chapters": [
         {
           "at": 9,
           "title": "Un solo modelo"
         },
         {
-          "at": 49,
+          "at": 50,
           "title": "Seis verbos, seis significados"
         },
         {
-          "at": 94,
+          "at": 97,
           "title": "Las terminaciones"
         },
         {
-          "at": 123,
+          "at": 130,
           "title": "La pareja peligrosa"
         },
         {
-          "at": 135,
+          "at": 145,
           "title": "Diálogo"
         },
         {
-          "at": 150,
+          "at": 160,
           "title": "Ponte a prueba"
         }
       ]
