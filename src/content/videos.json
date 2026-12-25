@@ -88,6 +88,37 @@
           "title": "Kendini dene"
         }
       ]
+    },
+    "m05-l1": {
+      "title": "Akkusativ: ein Kaffee, einen Kaffee",
+      "seconds": 211,
+      "version": "15ab77a5",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "Kim yapıyor, neyi yapıyor?"
+        },
+        {
+          "at": 61,
+          "title": "ein, kein, mein"
+        },
+        {
+          "at": 103,
+          "title": "Hangi fiiller ister?"
+        },
+        {
+          "at": 142,
+          "title": "Küçük kelimeler"
+        },
+        {
+          "at": 155,
+          "title": "Diyalog"
+        },
+        {
+          "at": 166,
+          "title": "Kendini dene"
+        }
+      ]
     }
   }
 }
