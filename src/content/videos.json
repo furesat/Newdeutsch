@@ -811,27 +811,27 @@
     },
     "m03-l1": {
       "title": "der, die, das: nasıl öğrenilir?",
-      "seconds": 180,
-      "version": "6e9cc4f7",
+      "seconds": 189,
+      "version": "0b345387",
       "chapters": [
         {
           "at": 13,
           "title": "Üç grup"
         },
         {
-          "at": 47,
+          "at": 49,
           "title": "Kelimenin sonuna bak"
         },
         {
-          "at": 73,
+          "at": 76,
           "title": "Anlam grupları"
         },
         {
-          "at": 111,
+          "at": 118,
           "title": "Beynine nasıl yerleşir?"
         },
         {
-          "at": 128,
+          "at": 136,
           "title": "Kendini dene"
         }
       ]
