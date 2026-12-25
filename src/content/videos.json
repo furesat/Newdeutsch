@@ -784,27 +784,27 @@
     },
     "m01-l1": {
       "title": "Selamlaşma ve Vedalaşma",
-      "seconds": 274,
-      "version": "91cad632",
+      "seconds": 279,
+      "version": "e526796a",
       "chapters": [
         {
-          "at": 13,
+          "at": 12,
           "title": "Kelimeler"
         },
         {
-          "at": 105,
+          "at": 102,
           "title": "Kural"
         },
         {
-          "at": 184,
+          "at": 190,
           "title": "Diyalog"
         },
         {
-          "at": 236,
+          "at": 241,
           "title": "Okuma"
         },
         {
-          "at": 251,
+          "at": 257,
           "title": "Kendini dene"
         }
       ]
