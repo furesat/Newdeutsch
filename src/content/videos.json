@@ -62,6 +62,37 @@
         }
       ]
     },
+    "en-m04-l2": {
+      "title": "Verbs that split in two",
+      "seconds": 198,
+      "version": "d5ad69b6",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "One verb, two parts"
+        },
+        {
+          "at": 54,
+          "title": "The small part changes the meaning"
+        },
+        {
+          "at": 86,
+          "title": "Which verbs split?"
+        },
+        {
+          "at": 121,
+          "title": "When does it stay together?"
+        },
+        {
+          "at": 138,
+          "title": "Dialogue"
+        },
+        {
+          "at": 154,
+          "title": "Try it yourself"
+        }
+      ]
+    },
     "en-m05-l1": {
       "title": "Why einen Kaffee?",
       "seconds": 210,
