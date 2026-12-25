@@ -757,27 +757,27 @@
     },
     "es-eder-m10-l2": {
       "title": "Perfekt: ¿haben o sein?",
-      "seconds": 208,
-      "version": "023d3f1f",
+      "seconds": 220,
+      "version": "fd2bdaa3",
       "chapters": [
         {
           "at": 9,
           "title": "Un pasado con dos partes"
         },
         {
-          "at": 57,
+          "at": 63,
           "title": "¿Cuándo uso sein?"
         },
         {
-          "at": 120,
+          "at": 128,
           "title": "Cómo se forma el participio"
         },
         {
-          "at": 156,
+          "at": 164,
           "title": "Diálogo"
         },
         {
-          "at": 169,
+          "at": 177,
           "title": "Ponte a prueba"
         }
       ]
