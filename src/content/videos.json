@@ -931,15 +931,15 @@
     },
     "m10-l1": {
       "title": "können, müssen, dürfen",
-      "seconds": 180,
-      "version": "a106200c",
+      "seconds": 190,
+      "version": "c2fffc19",
       "chapters": [
         {
           "at": 12,
           "title": "Tek kalıp"
         },
         {
-          "at": 46,
+          "at": 44,
           "title": "Altı fiil, altı anlam"
         },
         {
@@ -947,15 +947,15 @@
           "title": "Ekler nasıl?"
         },
         {
-          "at": 109,
+          "at": 114,
           "title": "Tehlikeli ikili"
         },
         {
-          "at": 121,
+          "at": 130,
           "title": "Diyalog"
         },
         {
-          "at": 136,
+          "at": 146,
           "title": "Kendini dene"
         }
       ]
