@@ -155,6 +155,37 @@
         }
       ]
     },
+    "de-eder-m08-l3": {
+      "title": "Das Verb steht auf Platz 2",
+      "seconds": 225,
+      "version": "2eda8f21",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Platz zwei"
+        },
+        {
+          "at": 56,
+          "title": "Ein Platz ist nicht ein Wort"
+        },
+        {
+          "at": 98,
+          "title": "Und bei Fragen?"
+        },
+        {
+          "at": 127,
+          "title": "Und bei zwei Verben?"
+        },
+        {
+          "at": 162,
+          "title": "Dialog"
+        },
+        {
+          "at": 175,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "de-eder-m10-l1": {
       "title": "weil, wenn, dass: Verb ans Ende",
       "seconds": 224,
