@@ -1,5 +1,787 @@
 {
   "lessons": {
+    "a2-m03-l1": {
+      "title": "wo? mu, wohin? mi",
+      "seconds": 216,
+      "version": "934eae63",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Tek soru"
+        },
+        {
+          "at": 60,
+          "title": "Dokuz edat"
+        },
+        {
+          "at": 101,
+          "title": "Fiil ipucu verir"
+        },
+        {
+          "at": 140,
+          "title": "Kısa biçimler"
+        },
+        {
+          "at": 153,
+          "title": "Diyalog"
+        },
+        {
+          "at": 163,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "a2-m06-l1": {
+      "title": "weil, dass, wenn: fiil sona",
+      "seconds": 215,
+      "version": "6af2248d",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "İki cümleden bir cümle"
+        },
+        {
+          "at": 57,
+          "title": "Aynı kapıdan geçenler"
+        },
+        {
+          "at": 96,
+          "title": "Fiil, virgül, fiil"
+        },
+        {
+          "at": 131,
+          "title": "İki fiil varsa"
+        },
+        {
+          "at": 158,
+          "title": "Diyalog"
+        },
+        {
+          "at": 171,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "de-eder-m00-l4": {
+      "title": "der, die, das: so lernst du sie",
+      "seconds": 206,
+      "version": "9c708c61",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Drei Gruppen"
+        },
+        {
+          "at": 58,
+          "title": "Schau auf das Ende"
+        },
+        {
+          "at": 93,
+          "title": "Wörter in Gruppen"
+        },
+        {
+          "at": 134,
+          "title": "So bleibt es im Kopf"
+        },
+        {
+          "at": 151,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "de-eder-m03-l2": {
+      "title": "Wo oder wohin?",
+      "seconds": 236,
+      "version": "ce669b53",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Eine Frage"
+        },
+        {
+          "at": 65,
+          "title": "Neun kleine Wörter"
+        },
+        {
+          "at": 114,
+          "title": "Das Verb hilft dir"
+        },
+        {
+          "at": 158,
+          "title": "Kurze Formen"
+        },
+        {
+          "at": 174,
+          "title": "Dialog"
+        },
+        {
+          "at": 184,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "de-eder-m05-l2": {
+      "title": "Verben in zwei Teilen",
+      "seconds": 204,
+      "version": "5216d983",
+      "chapters": [
+        {
+          "at": 14,
+          "title": "Ein Verb, zwei Teile"
+        },
+        {
+          "at": 55,
+          "title": "Der kleine Teil ist wichtig"
+        },
+        {
+          "at": 88,
+          "title": "Welche Verben sind trennbar?"
+        },
+        {
+          "at": 129,
+          "title": "Wann bleibt das Verb zusammen?"
+        },
+        {
+          "at": 144,
+          "title": "Dialog"
+        },
+        {
+          "at": 158,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "de-eder-m07-l1": {
+      "title": "Warum einen Kaffee?",
+      "seconds": 217,
+      "version": "46b7f743",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "Wer macht was?"
+        },
+        {
+          "at": 60,
+          "title": "ein, kein, mein"
+        },
+        {
+          "at": 103,
+          "title": "Welche Verben?"
+        },
+        {
+          "at": 144,
+          "title": "Kleine Wörter"
+        },
+        {
+          "at": 159,
+          "title": "Dialog"
+        },
+        {
+          "at": 170,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "de-eder-m08-l2": {
+      "title": "können, müssen, dürfen",
+      "seconds": 207,
+      "version": "9a653177",
+      "chapters": [
+        {
+          "at": 14,
+          "title": "Eine Regel"
+        },
+        {
+          "at": 54,
+          "title": "Sechs Verben"
+        },
+        {
+          "at": 99,
+          "title": "Die Formen"
+        },
+        {
+          "at": 130,
+          "title": "Achtung!"
+        },
+        {
+          "at": 144,
+          "title": "Dialog"
+        },
+        {
+          "at": 158,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "de-eder-m08-l3": {
+      "title": "Das Verb steht auf Platz 2",
+      "seconds": 225,
+      "version": "2eda8f21",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Platz zwei"
+        },
+        {
+          "at": 56,
+          "title": "Ein Platz ist nicht ein Wort"
+        },
+        {
+          "at": 98,
+          "title": "Und bei Fragen?"
+        },
+        {
+          "at": 127,
+          "title": "Und bei zwei Verben?"
+        },
+        {
+          "at": 162,
+          "title": "Dialog"
+        },
+        {
+          "at": 175,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "de-eder-m10-l1": {
+      "title": "weil, wenn, dass: Verb ans Ende",
+      "seconds": 224,
+      "version": "83a809e9",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Aus zwei Sätzen wird einer"
+        },
+        {
+          "at": 59,
+          "title": "Vier Wörter, eine Regel"
+        },
+        {
+          "at": 96,
+          "title": "Verb, Komma, Verb"
+        },
+        {
+          "at": 135,
+          "title": "Und bei zwei Verben?"
+        },
+        {
+          "at": 167,
+          "title": "Dialog"
+        },
+        {
+          "at": 180,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "de-eder-m10-l2": {
+      "title": "Perfekt: haben oder sein?",
+      "seconds": 216,
+      "version": "fad50bea",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Zwei Teile"
+        },
+        {
+          "at": 60,
+          "title": "Wann nehme ich sein?"
+        },
+        {
+          "at": 125,
+          "title": "So baust du das Partizip"
+        },
+        {
+          "at": 160,
+          "title": "Dialog"
+        },
+        {
+          "at": 173,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "en-m00-l1": {
+      "title": "der, die, das: how to learn them",
+      "seconds": 187,
+      "version": "b9a82013",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Three groups"
+        },
+        {
+          "at": 50,
+          "title": "Look at the end of the word"
+        },
+        {
+          "at": 81,
+          "title": "Groups of meaning"
+        },
+        {
+          "at": 119,
+          "title": "How does it stay in your head?"
+        },
+        {
+          "at": 134,
+          "title": "Try it yourself"
+        }
+      ]
+    },
+    "en-m04-l2": {
+      "title": "Verbs that split in two",
+      "seconds": 198,
+      "version": "d5ad69b6",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "One verb, two parts"
+        },
+        {
+          "at": 54,
+          "title": "The small part changes the meaning"
+        },
+        {
+          "at": 86,
+          "title": "Which verbs split?"
+        },
+        {
+          "at": 121,
+          "title": "When does it stay together?"
+        },
+        {
+          "at": 138,
+          "title": "Dialogue"
+        },
+        {
+          "at": 154,
+          "title": "Try it yourself"
+        }
+      ]
+    },
+    "en-m04-l3": {
+      "title": "The verb is always second",
+      "seconds": 208,
+      "version": "09e18d67",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Second place"
+        },
+        {
+          "at": 55,
+          "title": "A place is not a word"
+        },
+        {
+          "at": 93,
+          "title": "What about questions?"
+        },
+        {
+          "at": 119,
+          "title": "What if there are two verbs?"
+        },
+        {
+          "at": 146,
+          "title": "Dialogue"
+        },
+        {
+          "at": 160,
+          "title": "Try it yourself"
+        }
+      ]
+    },
+    "en-m05-l1": {
+      "title": "Why einen Kaffee?",
+      "seconds": 210,
+      "version": "bd44d690",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Who does what?"
+        },
+        {
+          "at": 60,
+          "title": "ein, kein, mein"
+        },
+        {
+          "at": 101,
+          "title": "Which verbs need it?"
+        },
+        {
+          "at": 140,
+          "title": "The small words"
+        },
+        {
+          "at": 153,
+          "title": "Dialogue"
+        },
+        {
+          "at": 164,
+          "title": "Try it yourself"
+        }
+      ]
+    },
+    "en-m07-l2": {
+      "title": "Where, or where to?",
+      "seconds": 223,
+      "version": "68f2a8e1",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "One question"
+        },
+        {
+          "at": 58,
+          "title": "Nine prepositions"
+        },
+        {
+          "at": 107,
+          "title": "The verb helps you"
+        },
+        {
+          "at": 144,
+          "title": "Short forms"
+        },
+        {
+          "at": 160,
+          "title": "Dialogue"
+        },
+        {
+          "at": 170,
+          "title": "Try it yourself"
+        }
+      ]
+    },
+    "en-m09-l3": {
+      "title": "can, must, may in German",
+      "seconds": 200,
+      "version": "98c67d82",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "One pattern"
+        },
+        {
+          "at": 51,
+          "title": "Six verbs, six meanings"
+        },
+        {
+          "at": 101,
+          "title": "The endings"
+        },
+        {
+          "at": 126,
+          "title": "The dangerous pair"
+        },
+        {
+          "at": 140,
+          "title": "Dialogue"
+        },
+        {
+          "at": 155,
+          "title": "Try it yourself"
+        }
+      ]
+    },
+    "en-m12-l3": {
+      "title": "wenn, weil, dass: verb to the end",
+      "seconds": 225,
+      "version": "28c41bbb",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Two sentences become one"
+        },
+        {
+          "at": 59,
+          "title": "The same door"
+        },
+        {
+          "at": 103,
+          "title": "Verb, comma, verb"
+        },
+        {
+          "at": 139,
+          "title": "What if there are two verbs?"
+        },
+        {
+          "at": 167,
+          "title": "Dialogue"
+        },
+        {
+          "at": 180,
+          "title": "Try it yourself"
+        }
+      ]
+    },
+    "en-m13-l2": {
+      "title": "Perfekt: haben or sein?",
+      "seconds": 208,
+      "version": "816d601b",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "A past with two parts"
+        },
+        {
+          "at": 56,
+          "title": "When do I need sein?"
+        },
+        {
+          "at": 116,
+          "title": "How to build the participle"
+        },
+        {
+          "at": 154,
+          "title": "Dialogue"
+        },
+        {
+          "at": 167,
+          "title": "Try it yourself"
+        }
+      ]
+    },
+    "es-eder-m00-l4": {
+      "title": "der, die, das: cómo aprenderlos",
+      "seconds": 187,
+      "version": "87b946d2",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Tres grupos"
+        },
+        {
+          "at": 51,
+          "title": "Mira el final de la palabra"
+        },
+        {
+          "at": 82,
+          "title": "Grupos de significado"
+        },
+        {
+          "at": 121,
+          "title": "¿Cómo se queda en la cabeza?"
+        },
+        {
+          "at": 136,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m03-l2": {
+      "title": "¿Dónde o adónde?",
+      "seconds": 220,
+      "version": "698657af",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Una sola pregunta"
+        },
+        {
+          "at": 60,
+          "title": "Nueve preposiciones"
+        },
+        {
+          "at": 102,
+          "title": "El verbo te ayuda"
+        },
+        {
+          "at": 141,
+          "title": "Formas cortas"
+        },
+        {
+          "at": 157,
+          "title": "Diálogo"
+        },
+        {
+          "at": 167,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m05-l2": {
+      "title": "Verbos que se separan",
+      "seconds": 198,
+      "version": "eb608c27",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "Un verbo, dos partes"
+        },
+        {
+          "at": 51,
+          "title": "La parte pequeña cambia el significado"
+        },
+        {
+          "at": 87,
+          "title": "¿Qué verbos se separan?"
+        },
+        {
+          "at": 123,
+          "title": "¿Cuándo queda unido?"
+        },
+        {
+          "at": 140,
+          "title": "Diálogo"
+        },
+        {
+          "at": 155,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m07-l1": {
+      "title": "¿Por qué einen Kaffee?",
+      "seconds": 211,
+      "version": "5b022036",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "¿Quién hace qué?"
+        },
+        {
+          "at": 60,
+          "title": "ein, kein, mein"
+        },
+        {
+          "at": 105,
+          "title": "¿Con qué verbos?"
+        },
+        {
+          "at": 143,
+          "title": "Las palabras pequeñas"
+        },
+        {
+          "at": 156,
+          "title": "Diálogo"
+        },
+        {
+          "at": 167,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m08-l2": {
+      "title": "poder, deber, querer en alemán",
+      "seconds": 194,
+      "version": "43602a69",
+      "chapters": [
+        {
+          "at": 9,
+          "title": "Un solo modelo"
+        },
+        {
+          "at": 49,
+          "title": "Seis verbos, seis significados"
+        },
+        {
+          "at": 94,
+          "title": "Las terminaciones"
+        },
+        {
+          "at": 123,
+          "title": "La pareja peligrosa"
+        },
+        {
+          "at": 135,
+          "title": "Diálogo"
+        },
+        {
+          "at": 150,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m08-l3": {
+      "title": "El verbo, siempre segundo",
+      "seconds": 207,
+      "version": "442c2004",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "El segundo lugar"
+        },
+        {
+          "at": 54,
+          "title": "Un lugar no es una palabra"
+        },
+        {
+          "at": 92,
+          "title": "¿Y en las preguntas?"
+        },
+        {
+          "at": 121,
+          "title": "¿Y si hay dos verbos?"
+        },
+        {
+          "at": 148,
+          "title": "Diálogo"
+        },
+        {
+          "at": 161,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m10-l1": {
+      "title": "weil, wenn, dass: el verbo al final",
+      "seconds": 220,
+      "version": "488ae0d1",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Dos frases se unen"
+        },
+        {
+          "at": 65,
+          "title": "La misma puerta"
+        },
+        {
+          "at": 102,
+          "title": "Verbo, coma, verbo"
+        },
+        {
+          "at": 138,
+          "title": "¿Y si hay dos verbos?"
+        },
+        {
+          "at": 163,
+          "title": "Diálogo"
+        },
+        {
+          "at": 176,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m10-l2": {
+      "title": "Perfekt: ¿haben o sein?",
+      "seconds": 208,
+      "version": "023d3f1f",
+      "chapters": [
+        {
+          "at": 9,
+          "title": "Un pasado con dos partes"
+        },
+        {
+          "at": 57,
+          "title": "¿Cuándo uso sein?"
+        },
+        {
+          "at": 120,
+          "title": "Cómo se forma el participio"
+        },
+        {
+          "at": 156,
+          "title": "Diálogo"
+        },
+        {
+          "at": 169,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "m01-l1": {
       "title": "Selamlaşma ve Vedalaşma",
       "seconds": 274,
@@ -23,6 +805,184 @@
         },
         {
           "at": 251,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "m03-l1": {
+      "title": "der, die, das: nasıl öğrenilir?",
+      "seconds": 180,
+      "version": "6e9cc4f7",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Üç grup"
+        },
+        {
+          "at": 47,
+          "title": "Kelimenin sonuna bak"
+        },
+        {
+          "at": 73,
+          "title": "Anlam grupları"
+        },
+        {
+          "at": 111,
+          "title": "Beynine nasıl yerleşir?"
+        },
+        {
+          "at": 128,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "m04-l2": {
+      "title": "Ayrılabilen fiiller",
+      "seconds": 190,
+      "version": "aeef98f0",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Bir fiil, iki parça"
+        },
+        {
+          "at": 52,
+          "title": "Küçük parça anlamı değiştirir"
+        },
+        {
+          "at": 82,
+          "title": "Hangi fiiller ayrılır?"
+        },
+        {
+          "at": 116,
+          "title": "Ne zaman birleşik kalır?"
+        },
+        {
+          "at": 131,
+          "title": "Diyalog"
+        },
+        {
+          "at": 146,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "m04-l3": {
+      "title": "Fiil hep ikinci sırada",
+      "seconds": 201,
+      "version": "c0f1ee31",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "İkinci sıra"
+        },
+        {
+          "at": 52,
+          "title": "Sıra kelime saymaz"
+        },
+        {
+          "at": 88,
+          "title": "Sorularda ne olur?"
+        },
+        {
+          "at": 115,
+          "title": "İki fiil varsa"
+        },
+        {
+          "at": 143,
+          "title": "Diyalog"
+        },
+        {
+          "at": 156,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "m05-l1": {
+      "title": "Akkusativ: ein Kaffee, einen Kaffee",
+      "seconds": 211,
+      "version": "15ab77a5",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "Kim yapıyor, neyi yapıyor?"
+        },
+        {
+          "at": 61,
+          "title": "ein, kein, mein"
+        },
+        {
+          "at": 103,
+          "title": "Hangi fiiller ister?"
+        },
+        {
+          "at": 142,
+          "title": "Küçük kelimeler"
+        },
+        {
+          "at": 155,
+          "title": "Diyalog"
+        },
+        {
+          "at": 166,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "m10-l1": {
+      "title": "können, müssen, dürfen",
+      "seconds": 180,
+      "version": "a106200c",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Tek kalıp"
+        },
+        {
+          "at": 46,
+          "title": "Altı fiil, altı anlam"
+        },
+        {
+          "at": 81,
+          "title": "Ekler nasıl?"
+        },
+        {
+          "at": 109,
+          "title": "Tehlikeli ikili"
+        },
+        {
+          "at": 121,
+          "title": "Diyalog"
+        },
+        {
+          "at": 136,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "m13-l2": {
+      "title": "Perfekt: haben mı, sein mı?",
+      "seconds": 198,
+      "version": "f60bc78a",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "İki parçalı geçmiş"
+        },
+        {
+          "at": 52,
+          "title": "Ne zaman sein?"
+        },
+        {
+          "at": 111,
+          "title": "Partizip nasıl kurulur?"
+        },
+        {
+          "at": 145,
+          "title": "Diyalog"
+        },
+        {
+          "at": 158,
           "title": "Kendini dene"
         }
       ]
