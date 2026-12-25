@@ -362,31 +362,31 @@
     },
     "en-m04-l3": {
       "title": "The verb is always second",
-      "seconds": 208,
-      "version": "09e18d67",
+      "seconds": 218,
+      "version": "4fc77c1a",
       "chapters": [
         {
-          "at": 12,
+          "at": 13,
           "title": "Second place"
         },
         {
-          "at": 55,
+          "at": 58,
           "title": "A place is not a word"
         },
         {
-          "at": 93,
+          "at": 100,
           "title": "What about questions?"
         },
         {
-          "at": 119,
+          "at": 127,
           "title": "What if there are two verbs?"
         },
         {
-          "at": 146,
+          "at": 154,
           "title": "Dialogue"
         },
         {
-          "at": 160,
+          "at": 168,
           "title": "Try it yourself"
         }
       ]
