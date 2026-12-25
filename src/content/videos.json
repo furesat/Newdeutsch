@@ -155,6 +155,37 @@
         }
       ]
     },
+    "de-eder-m08-l2": {
+      "title": "können, müssen, dürfen",
+      "seconds": 207,
+      "version": "9a653177",
+      "chapters": [
+        {
+          "at": 14,
+          "title": "Eine Regel"
+        },
+        {
+          "at": 54,
+          "title": "Sechs Verben"
+        },
+        {
+          "at": 99,
+          "title": "Die Formen"
+        },
+        {
+          "at": 130,
+          "title": "Achtung!"
+        },
+        {
+          "at": 144,
+          "title": "Dialog"
+        },
+        {
+          "at": 158,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "de-eder-m08-l3": {
       "title": "Das Verb steht auf Platz 2",
       "seconds": 225,
