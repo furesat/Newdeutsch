@@ -133,6 +133,25 @@ describe('team content', () => {
       for (const x of alts) expect(bag(x), x).toEqual(bag(a));
     }
   });
+  it('never asks a beginner to type: every question is tapped', () => {
+    const texts = lessons.flatMap(({ l }) => l.blocks.filter((b) => b.type === 'reading'));
+    for (const b of texts) for (const q of b.type === 'reading' ? b.questions : []) {
+      expect(q.wrong, q.q).toHaveLength(2);
+      expect(new Set([q.a, ...q.wrong!]).size, q.q).toBe(3);
+    }
+    const items = [...lessons.flatMap(({ l }) => l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items : []))), ...courses.flatMap((c) => c.modules.flatMap((m) => m.test.items))];
+    for (const it of items) {
+      expect(['fill', 'dictation', 'translate', 'dialogue-complete']).not.toContain(it.kind);
+      if (it.kind === 'mc') expect(it.options.length, it.promptMd).toBeGreaterThanOrEqual(3);
+      if (it.kind === 'spot') expect(new Set([it.fix, ...(it.wrong ?? []), it.sentence.split(' ')[it.wrongIndex].replace(/[?.,!]/g, '')]).size, it.sentence).toBe(4);
+      if (it.kind === 'speak') expect(it.tiles).toBe(true);
+      // Fazladan kelime cümlede geçmez; kısa cümle tek dokunuşla çözülmez.
+      if (it.kind === 'order') {
+        for (const x of it.extra ?? []) expect(it.words).not.toContain(x);
+        expect(it.words.length + (it.extra?.length ?? 0), it.answer).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
   it('multiple choice options are distinct', () => {
     for (const { l } of lessons) for (const b of l.blocks) if (b.type === 'exercise') for (const it of b.items) if (it.kind === 'mc') expect(new Set(it.options).size, it.promptMd).toBe(it.options.length);
   });
@@ -339,6 +358,16 @@ describe('team UI', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Maria Alm rehberi' })).toBeInTheDocument();
     expect(document.querySelector('a[href="tel:+4365847705"]')).toBeTruthy();
     expect(document.querySelectorAll('a[href^="https://www.google.com/maps"]').length).toBe(guide.LIFTS.length + guide.PLACES.length);
+  });
+  it('shows the Las Eders logo in its original colour on every entry screen', async () => {
+    const svg = readFileSync('public/images/brand/las-eders.svg', 'utf8');
+    expect(svg).toContain('#385725');
+    expect(svg).not.toMatch(/<script|https?:\/\/(?!www\.w3\.org)/);
+    render(<MemoryRouter initialEntries={['/eder']}><TeamHome /></MemoryRouter>);
+    expect(screen.getByRole('img', { name: 'Viva Las Eders' })).toHaveAttribute('src', '/images/brand/las-eders.svg');
+    cleanup();
+    render(<MemoryRouter initialEntries={['/eder']}><TeamJoin /></MemoryRouter>);
+    expect(screen.getByRole('img', { name: 'Viva Las Eders' })).toBeInTheDocument();
   });
   it('join: without the link it stays locked', async () => {
     render(<MemoryRouter initialEntries={['/eder#k=wrongkey']}><TeamJoin /></MemoryRouter>);

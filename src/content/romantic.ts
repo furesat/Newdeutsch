@@ -3,10 +3,13 @@
 // minik sürprizler gösterilir. Almanca cümleler aynı zamanda öğreticidir.
 import type { Profile } from '@/types/progress';
 
-/** Profil romantik mi? (işaretli ya da adı Gülben olan profil) */
+/** Satış sürümünden önce açılan profiller. Sonrasında aynı adı taşıyan müşteriye özel metin gösterilmez. */
+const PERSONAL_UNTIL = Date.UTC(2026, 11, 26);
+
+/** Profil romantik mi? (işaretli ya da satıştan önce açılmış Gülben profili) */
 export function isRomantic(profile?: Profile | null): boolean {
   if (!profile) return false;
-  return profile.romantic === true || /gülben|gulben/i.test(profile.name);
+  return profile.romantic === true || (profile.createdAt < PERSONAL_UNTIL && /gülben|gulben/i.test(profile.name));
 }
 
 /** Üst köşede dönen sıcak selamlamalar. */

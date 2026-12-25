@@ -32,8 +32,8 @@ export default {
         das: 'rgb(var(--c-das) / <alpha-value>)',
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'Sora', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans Variable"', 'Sora', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Inter Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         xl: '1rem',

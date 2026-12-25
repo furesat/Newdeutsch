@@ -51,7 +51,7 @@ async function loadCards(profileId: string): Promise<Map<string, SrsCard>> {
 }
 
 export default function Wortschatz() {
-  useGameFonts(['Playfair Display:wght@600;800', 'Inter:wght@400;600;700']);
+  useGameFonts(['Playfair Display:wght@600;800']);
   const { w, lang } = useWsText();
   const { gt } = useGamesText();
   const profileId = useStore((s) => s.settings.activeProfileId);
@@ -278,7 +278,7 @@ function Tile({ onClick, disabled, icon, title, text, accent, children }: { onCl
 
 function Stage({ children, fieber }: { children: ReactNode; fieber: boolean }) {
   return (
-    <div className={cn('ws-stage relative min-h-[100dvh] overflow-hidden px-4 pb-28 pt-5 md:px-8 lg:pb-12', fieber && 'ws-stage-fieber')} style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className={cn('ws-stage relative min-h-[100dvh] overflow-hidden px-4 pb-28 pt-5 md:px-8 lg:pb-12', fieber && 'ws-stage-fieber')} style={{ fontFamily: "'Inter Variable', sans-serif" }}>
       <NightSky />
       <div aria-hidden className="ws-skyline pointer-events-none absolute inset-x-0 bottom-0 h-40" />
       <div className="relative mx-auto max-w-5xl">{children}</div>

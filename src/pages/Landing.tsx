@@ -17,6 +17,7 @@ import { speak } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 import { LANDING_COPY, type LandingCopy } from '@/features/landing/copy';
 import { LANDING_FEATURE_IMAGES, LANDING_IMAGES } from '@/features/landing/images';
+import { songsEnabled } from '@/lib/contentRights';
 import { LANDING_STATS, screenSrc } from '@/features/landing/stats';
 import { LANDING_PHRASES } from '@/features/landing/phrases';
 import { CountUp, Marquee, Reveal, RotatingWord } from '@/features/landing/motion';
@@ -347,11 +348,11 @@ export default function Landing() {
           <div className="mx-auto max-w-6xl px-4">
             <Reveal><h2 id="features-title" className={H2}>{c.featuresTitle}</h2></Reveal>
             <ul className="mt-10 grid auto-rows-[minmax(13rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[1, 0, 4, 5, 2, 3].map((fi, order) => {
+              {(songsEnabled() ? [1, 0, 4, 5, 2, 3] : [1, 0, 4, 5, 2]).map((fi, order) => {
                 const f = c.features[fi];
                 const Icon = FEATURE_ICONS[fi] ?? BookOpen;
                 const photo = LANDING_FEATURE_IMAGES[fi];
-                const span = fi === 1 ? 'sm:col-span-2 lg:row-span-2' : fi === 0 || fi === 2 || fi === 3 ? 'sm:col-span-2' : '';
+                const span = fi === 2 && !songsEnabled() ? 'sm:col-span-2 lg:col-span-4' : fi === 1 ? 'sm:col-span-2 lg:row-span-2' : fi === 0 || fi === 2 || fi === 3 ? 'sm:col-span-2' : '';
                 return (
                   <li key={f.title} className={span}>
                     <Reveal delay={order * 0.06} className="h-full">
@@ -561,7 +562,7 @@ export default function Landing() {
               <li><Link to="/curriculum" className="hover:text-text">{c.links.curriculum}</Link></li>
               <li><Link to="/dictionary" className="hover:text-text">{c.links.dictionary}</Link></li>
               <li><Link to="/exam" className="hover:text-text">{c.links.exam}</Link></li>
-              <li><Link to="/music" className="hover:text-text">{c.links.music}</Link></li>
+              {songsEnabled() && <li><Link to="/music" className="hover:text-text">{c.links.music}</Link></li>}
               <li>
                 <a href={ABOUT_URL[lang]} target="_blank" rel="noopener" className="hover:text-text">
                   {c.links.about}

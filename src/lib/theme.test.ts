@@ -28,14 +28,11 @@ describe('theme/accent', () => {
 });
 
 describe('varsayılan profiller', () => {
-  it('ilk profil Gülben Eser, ikinci Furkan Yonat', () => {
-    expect(defaultProfiles[0].name).toBe('Gülben Eser');
-    expect(defaultProfiles[1].name).toBe('Furkan Yonat');
-  });
-
-  it('aktif profil varsayılan olarak Gülben Eser', () => {
-    const active = defaultSettings.profiles.find((p) => p.id === defaultSettings.activeProfileId);
-    expect(active?.name).toBe('Gülben Eser');
+  it('yeni cihaz tek, tarafsız bir profille başlar: gerçek ad ya da e-posta gönderilmez', () => {
+    expect(defaultProfiles).toHaveLength(1);
+    expect(defaultProfiles[0]).toMatchObject({ id: 'p_default', name: 'Profil', email: '' });
+    expect(defaultProfiles[0].romantic).toBeUndefined();
+    expect(defaultSettings.activeProfileId).toBe('p_default');
   });
 
   it('her profilin accenti geçerli bir renk anahtarı', () => {

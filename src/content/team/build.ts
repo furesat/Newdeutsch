@@ -2,6 +2,7 @@
 // Her ders bir kez yazılır; Türkçe, İngilizce, İspanyolca ve Almanca anlatımlı sürümler buradan çıkar. Böylece mevcut ders
 // motoru (kartlar, telaffuz, hata defteri, test, akıllı pratik) değişmeden kullanılır.
 import type { Article, Block, Exercise, Lesson, Module, SortItems, VocabItem } from '@/types/content';
+import { EXTRA_WORDS, FILL_WRONG, READING_WRONG, SPOT_WRONG } from './choices';
 import { DE_STANDARD, DE_TEXT, DE_WORD } from './de';
 import { ES } from './es';
 import { ORDER_ALTS } from './orders';
@@ -24,7 +25,7 @@ export type TeamExercise =
   | { k: 'fill'; q: string; a: string; alts?: string[]; hint?: Bi }
   | { k: 'tf'; text: string; s: string; a: boolean }
   | { k: 'order'; s: Tri }
-  | { k: 'say'; s: Tri; alts?: string[] }
+  | { k: 'say'; s: Tri }
   | { k: 'dict'; s: Tri };
 
 export interface TeamLesson {
@@ -66,6 +67,7 @@ const FIXED = {
   reply: ['Dinle ve oku: Ne cevap verirsin?', 'Listen and read: what do you answer?', 'Escucha y lee: ¿qué contestas?', 'Hör zu und lies: Was antwortest du?'],
   replies: ['Şimdi sen: konuşma', 'Your turn: conversation', 'Ahora tú: conversación', 'Jetzt du: Gespräch'],
   order: ['', '', '', 'Bring die Wörter in die richtige Reihenfolge.'],
+  heard: ['Dinle ve kelimeleri sıraya koy.', 'Listen and put the words in order.', 'Escucha y ordena las palabras.', 'Hör zu und bring die Wörter in die richtige Reihenfolge.'],
 } as const;
 const fixed = (key: keyof typeof FIXED, lang: TeamLang): string => FIXED[key][(['tr', 'en', 'es', 'de'] as const).indexOf(lang)];
 const PREFIX: Record<TeamLang, string> = { tr: '', en: 'en-', es: 'es-', de: 'de-' };
@@ -80,26 +82,38 @@ function scramble(s: string): string[] {
   return words.map((w, i) => ({ w, k: (i * 7 + w.length * 3) % 11 })).sort((a, b) => a.k - b.k).map((x) => x.w);
 }
 
+/** Kelimeleri dokunarak cümle kurma; heard: cümle önce dinlenir (Almanca anlatımda çeviri olmadığı için hep dinlenir). */
+function tiles(s: Tri, lang: TeamLang, heard: boolean): Exercise {
+  const de = s[0];
+  const alts = heard ? undefined : ORDER_ALTS[de];
+  return {
+    kind: 'order',
+    promptMd: heard ? fixed('heard', lang) : lang === 'de' ? fixed('order', lang) : `"${meaning(lang)(s)}"`,
+    words: scramble(de),
+    answer: de,
+    ...(alts && { alts: [...alts] }),
+    ...(EXTRA_WORDS[de] && { extra: EXTRA_WORDS[de] }),
+    ...(heard && { audioText: de }),
+  };
+}
+
 function exercise(e: TeamExercise, lang: TeamLang): Exercise {
   const p = pick(lang);
-  const m = meaning(lang);
   switch (e.k) {
     case 'mc':
       return { kind: 'mc', promptMd: p(e.q), options: [...e.o], correctIndex: 0, explanation: e.why && p(e.why) };
     case 'mcb':
       return { kind: 'mc', promptMd: p(e.q), options: e.o.map(p), correctIndex: 0, audioText: e.audio, explanation: e.why && p(e.why) };
     case 'fill':
-      return { kind: 'fill', promptMd: e.hint ? `${e.q} (${p(e.hint)})` : e.q, blanks: [{ answer: e.a, alts: e.alts }] };
+      return { kind: 'mc', promptMd: e.hint ? `${e.q} (${p(e.hint)})` : e.q, options: [e.a, ...(FILL_WRONG[e.q] ?? [])], correctIndex: 0 };
     case 'tf':
       return { kind: 'tf', textDe: e.text, statement: e.s, answer: e.a };
     case 'order':
-      return { kind: 'order', promptMd: lang === 'de' ? fixed('order', lang) : `"${m(e.s)}"`, words: scramble(e.s[0]), answer: e.s[0], ...(ORDER_ALTS[e.s[0]] && { alts: [...ORDER_ALTS[e.s[0]]] }) };
+      return tiles(e.s, lang, false);
     case 'say':
-      // Çeviri yoksa aynı cümle dinlenip yazılır.
-      if (lang === 'de') return { kind: 'dictation', audioText: e.s[0], answer: e.s[0], tr: m(e.s) };
-      return { kind: 'translate', direction: 'tr-de', prompt: `"${m(e.s)}"`, answer: e.s[0], alts: e.alts };
+      return tiles(e.s, lang, lang === 'de');
     case 'dict':
-      return { kind: 'dictation', audioText: e.s[0], answer: e.s[0], tr: m(e.s) };
+      return tiles(e.s, lang, true);
   }
 }
 
@@ -150,9 +164,9 @@ function lesson(l: TeamLesson, moduleId: string, i: number, lang: TeamLang, n: n
     { type: 'dialogue', situation: p(l.dialogue.at), register: 'informell', lines: l.dialogue.lines.map(([speaker, ...line]) => ({ speaker, ...m(line) })) },
     ...(replies.length ? [{ type: 'exercise' as const, title: fixed('replies', lang), items: replies }] : []),
     { type: 'grammar', title: p(l.grammar.title), explanationMd: flat(p(l.grammar.md)), examples: l.grammar.ex.map(m), pitfalls: tip ? [...(l.grammar.pit?.map(p) ?? []), tip] : l.grammar.pit?.map(p) },
-    { type: 'reading', title: p(l.reading.title), textDe: l.reading.text[0], textTr: m(l.reading.text).tr, questions: l.reading.qa.map(([q, a]) => ({ q, a })) },
+    { type: 'reading', title: p(l.reading.title), textDe: l.reading.text[0], textTr: m(l.reading.text).tr, questions: l.reading.qa.map(([q, a], k) => ({ q, a, wrong: READING_WRONG[`${n}-${i + 1}`]?.[k] })) },
     { type: 'culture', title: p(l.note.title), bodyMd: flat(p(l.note.md)), austria: true },
-    { type: 'speaking', prompt: fixed('speak', lang), modelPhrases: l.speak.map((s) => s[0]) },
+    { type: 'speaking', prompt: fixed('speak', lang), modelPhrases: l.speak.map((s) => s[0]), repeatOnly: true },
     {
       type: 'exercise',
       title: fixed('practice', lang),
@@ -160,8 +174,8 @@ function lesson(l: TeamLesson, moduleId: string, i: number, lang: TeamLang, n: n
         matchItem(l.words.slice(0, 5), lang),
         ...(sorted ? [sorted] : []),
         ...l.ex.map((e) => exercise(e, lang)),
-        ...l.spot.map(([sentence, wrongIndex, fix, why]): Exercise => ({ kind: 'spot', sentence, wrongIndex, fix, explanation: p(why) })),
-        ...l.speak.slice(0, 2).map((s, k): Exercise => ({ kind: 'speak', text: s[0], tr: m(s).tr, fromMemory: k === 1 && lang !== 'de' })),
+        ...l.spot.map(([sentence, wrongIndex, fix, why]): Exercise => ({ kind: 'spot', sentence, wrongIndex, fix, wrong: SPOT_WRONG[sentence], explanation: p(why) })),
+        ...l.speak.slice(0, 2).map((s, k): Exercise => ({ kind: 'speak', text: s[0], tr: m(s).tr, fromMemory: k === 1 && lang !== 'de', tiles: true })),
       ],
     },
   ];

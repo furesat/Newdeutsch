@@ -62,6 +62,8 @@ export interface Progress {
   assessedQuizScores?: Record<string, number>;
   /** Last attempt per quiz: s = score, n = number of attempts, at = day. Kept since the teacher panel (2026-12-23). */
   quizLog?: Record<string, { s: number; n: number; at: string }>;
+  /** Picture rounds of the staff area: "topic-stage" → best score in percent. */
+  pics?: Record<string, number>;
   xp: number;
   streakDays: number;
   lastActiveDate: string; // YYYY-MM-DD
@@ -169,10 +171,11 @@ export const defaultProgress: Progress = {
 
 export const DEFAULT_PROFILE_ID = 'p_default';
 
-export const defaultProfiles: Profile[] = [
-  { id: DEFAULT_PROFILE_ID, name: 'Gülben Eser', email: '', accent: 'rose', romantic: true, createdAt: 0 },
-  { id: 'p_furkan', name: 'Furkan Yonat', email: 'furkanyonat@gmail.com', accent: 'blue', createdAt: 0 },
-];
+/** Yeni cihaz tek, adsız bir profille başlar. Buraya gerçek kişi adı ya da e-posta yazma: her kullanıcıya gider. */
+export const defaultProfiles: Profile[] = [{ id: DEFAULT_PROFILE_ID, name: 'Profil', email: '', accent: 'rose', createdAt: 0 }];
+
+/** Hazır gelen profil kimlikleri (p_furkan: 2026-12-25 öncesi kurulumlar). Her cihazda aynıdır, hesaba kendi kimliğiyle bağlanmaz. */
+export const SEED_PROFILE_IDS: readonly string[] = [DEFAULT_PROFILE_ID, 'p_furkan'];
 
 export const defaultProfileLearningSettings: ProfileLearningSettings = {
   favorites: [],

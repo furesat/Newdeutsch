@@ -42,6 +42,7 @@ interface StoreState {
   /** SRS kartı puanlandı (bugünün tekrar sayacı). */
   recordReview: () => void;
   recordQuiz: (quizId: string, score: number) => void;
+  recordPics: (key: string, score: number) => void;
   saveC1Activity: (profileId: string, id: string, value: import('@/content/c1activities').C1ActivityProgress) => void;
   saveGoethe: (profileId: string, value: GoetheProgress) => void;
   saveGoetheA2: (profileId: string, value: GoetheA2Progress) => void;
@@ -312,6 +313,13 @@ export const useStore = create<StoreState>((set, get) => ({
     const earned = newlyEarned(next);
     next.achievements = [...next.achievements, ...earned];
     set((s) => ({ progress: next, celebrations: [...s.celebrations, ...earned] }));
+    persist(next);
+  },
+
+  recordPics: (key, score) => {
+    const { progress } = get();
+    const next: Progress = { ...progress, pics: { ...progress.pics, [key]: Math.max(progress.pics?.[key] ?? 0, score) } };
+    set({ progress: next });
     persist(next);
   },
 

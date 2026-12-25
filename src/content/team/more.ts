@@ -71,7 +71,7 @@ export const reception3: TeamLesson = {
     { k: 'order', s: ['Ich sehe schnell im Computer nach.', 'Hemen bilgisayardan bakayım.', 'I will quickly check on the computer.', 'Lo miro rápido en el ordenador.'] },
     { k: 'mcb', q: ['Dinle: Misafir ne istiyor?', 'Listen: what does the guest want?', 'Escucha: ¿qué quiere el huésped?', 'Hör zu: Was möchte der Gast?'], audio: 'Wo kann ich hier mein Auto laden?', o: [['arabayı şarj etmek', 'to charge the car', 'cargar el coche', 'das Auto laden'], ['arabayı yıkamak', 'to wash the car', 'lavar el coche', 'das Auto waschen'], ['araba kiralamak', 'to rent a car', 'alquilar un coche', 'ein Auto mieten']] },
     { k: 'tf', text: 'Im Frida sind nur zwei Hunde gleichzeitig erlaubt.', s: 'Es sind schon zwei Hunde im Frida. Ein dritter Hund ist kein Problem.', a: false },
-    { k: 'say', s: ['Habt ihr noch einen Wunsch?', 'Başka bir isteğiniz var mı?', 'Is there anything else you would like?', '¿Desean algo más?'], alts: ['Habt ihr noch Wünsche?'] },
+    { k: 'say', s: ['Habt ihr noch einen Wunsch?', 'Başka bir isteğiniz var mı?', 'Is there anything else you would like?', '¿Desean algo más?'] },
   ],
   spot: [['Wenn das Zimmer frei sind, geht das.', 4, 'ist', ['das Zimmer (tekil) → ist', 'das Zimmer (singular) → ist', 'das Zimmer (singular) → ist', 'das Zimmer (Singular) → ist']]],
   speak: [
@@ -228,7 +228,7 @@ export const service3: TeamLesson = {
     { k: 'order', s: ['Was darf ich euch bringen?', 'Size ne getireyim?', 'What can I bring you?', '¿Qué les traigo?'] },
     { k: 'mcb', q: ['Dinle: Misafir ne içiyor?', 'Listen: what is the guest drinking?', 'Escucha: ¿qué bebe el huésped?', 'Hör zu: Was trinkt der Gast?'], audio: 'Ich hätte gern ein alkoholfreies Bier.', o: [['alkolsüz bira', 'alcohol-free beer', 'cerveza sin alcohol', 'alkoholfreies Bier'], ['beyaz şarap', 'white wine', 'vino blanco', 'Weißwein'], ['elma suyu', 'apple juice', 'zumo de manzana', 'Apfelsaft']] },
     { k: 'tf', text: 'Im Frida sind Getränke mit dem Paket von 7 bis 22 Uhr dabei.', s: 'Um 23 Uhr sind die Getränke im Paket dabei.', a: false },
-    { k: 'say', s: ['Die Getränke kommen sofort.', 'İçecekler hemen geliyor.', 'The drinks are coming right away.', 'Las bebidas vienen enseguida.'], alts: ['Die Getränke kommen gleich.'] },
+    { k: 'say', s: ['Die Getränke kommen sofort.', 'İçecekler hemen geliyor.', 'The drinks are coming right away.', 'Las bebidas vienen enseguida.'] },
   ],
   spot: [['Ich hätte gern eine Glas Wasser.', 3, 'ein', ['das Glas → ein Glas', 'das Glas → ein Glas', 'das Glas → ein Glas', 'das Glas → ein Glas']]],
   speak: [
@@ -307,7 +307,7 @@ export const kitchen3: TeamLesson = {
     { k: 'order', s: ['Hol bitte die Eier aus dem Kühlhaus.', 'Yumurtaları soğuk odadan getir lütfen.', 'Please get the eggs from the cold store.', 'Trae los huevos de la cámara fría, por favor.'] },
     { k: 'mcb', q: ['Dinle: Ne olmuş?', 'Listen: what happened?', 'Escucha: ¿qué ha pasado?', 'Hör zu: Was ist passiert?'], audio: 'Au! Ich habe mich geschnitten.', o: [['Biri kendini kesti.', 'Somebody has cut themselves.', 'Alguien se ha cortado.', 'Jemand hat eine Wunde am Finger.'], ['Çorba bitti.', 'The soup is finished.', 'Se ha acabado la sopa.', 'Die Suppe ist aus.'], ['Bardak kirli.', 'The glass is dirty.', 'El vaso está sucio.', 'Das Glas ist schmutzig.']] },
     { k: 'tf', text: 'Scharfe Messer legt man nie ins Wasser.', s: 'Messer kommen mit den Tellern ins Wasser.', a: false },
-    { k: 'say', s: ['Was soll ich machen?', 'Ne yapayım?', 'What shall I do?', '¿Qué hago?'], alts: ['Was soll ich jetzt machen?', 'Was kann ich machen?'] },
+    { k: 'say', s: ['Was soll ich machen?', 'Ne yapayım?', 'What shall I do?', '¿Qué hago?'] },
   ],
   spot: [['Wie viel Eier brauchen wir im Eder?', 1, 'viele', ['Sayılabilen şeylerde: wie viele.', 'With things you can count: wie viele.', 'Con cosas que se cuentan: wie viele.', 'Was man zählen kann: wie viele.']]],
   speak: [
@@ -386,7 +386,7 @@ export const family3: TeamLesson = {
     { k: 'order', s: ['Hab keine Angst, ich bleibe bei dir.', 'Korkma, yanındayım.', 'Don’t be afraid, I will stay with you.', 'No tengas miedo, me quedo contigo.'] },
     { k: 'mcb', q: ['Dinle: Çocuğun nesi var?', 'Listen: what is wrong with the child?', 'Escucha: ¿qué le pasa al niño?', 'Hör zu: Was hat das Kind?'], audio: 'Mein Knie tut weh.', o: [['Dizi acıyor.', 'Its knee hurts.', 'Le duele la rodilla.', 'Schmerzen am Knie.'], ['Karnı aç.', 'It is hungry.', 'Tiene hambre.', 'Großen Hunger.'], ['Yorgun.', 'It is tired.', 'Está cansado.', 'Es möchte schlafen.']] },
     { k: 'tf', text: 'Die Malwerkstatt im Frida ist von 14 bis 17 Uhr offen.', s: 'Um 18 Uhr malen die Kinder dort noch.', a: false },
-    { k: 'say', alts: ['Wieso weinst du?'], s: ['Warum weinst du?', 'Neden ağlıyorsun?', 'Why are you crying?', '¿Por qué lloras?'] },
+    { k: 'say', s: ['Warum weinst du?', 'Neden ağlıyorsun?', 'Why are you crying?', '¿Por qué lloras?'] },
   ],
   spot: [['Ist das eure Kind?', 2, 'euer', ['das Kind → euer Kind', 'das Kind → euer Kind', 'das Kind → euer Kind', 'das Kind → euer Kind']]],
   speak: [
@@ -465,7 +465,7 @@ export const tech4: TeamLesson = {
     { k: 'order', s: ['Ich drehe kurz das Wasser ab.', 'Suyu kısa süre kapatıyorum.', 'I am turning the water off for a moment.', 'Cierro el agua un momento.'] },
     { k: 'mcb', q: ['Dinle: Ne yapman gerekiyor?', 'Listen: what do you have to do?', 'Escucha: ¿qué tienes que hacer?', 'Hör zu: Was sollst du machen?'], audio: 'Kannst du bitte vor dem Eingang Schnee räumen?', o: [['kar temizlemek', 'clear snow', 'quitar la nieve', 'den Weg frei machen'], ['ışığı onarmak', 'repair the light', 'reparar la luz', 'das Licht reparieren'], ['suyu kapatmak', 'turn off the water', 'cerrar el agua', 'das Wasser abdrehen']] },
     { k: 'tf', text: 'Vom Dach hängen Eiszapfen. Murat sperrt den Weg ab.', s: 'Gäste dürfen jetzt dort gehen.', a: false },
-    { k: 'say', alts: ['Seit wann ist es so?'], s: ['Seit wann ist das so?', 'Ne zamandan beri böyle?', 'Since when has it been like this?', '¿Desde cuándo está así?'] },
+    { k: 'say', s: ['Seit wann ist das so?', 'Ne zamandan beri böyle?', 'Since when has it been like this?', '¿Desde cuándo está así?'] },
   ],
   spot: [['Ich komme seit zehn Minuten, warte bitte.', 2, 'in', ['Gelecek: in zehn Minuten.', 'In the future: in zehn Minuten.', 'En el futuro: in zehn Minuten.', 'In der Zukunft: in zehn Minuten.']]],
   speak: [

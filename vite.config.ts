@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 // Supabase config is injected at build time from whichever env var name is
 // present (Vite needs VITE_*, but the Vercel project exposes the values under
@@ -20,6 +21,9 @@ const SUPABASE_ANON_KEY =
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
   '';
 
+// Şarkılar kapalıysa (docs/CONTENT_RIGHTS.md) kayıtlar, sözler ve çeviriler yayına hiç konmaz; adresleri de açılmaz.
+const SONGS_OFF = (process.env.VITE_SONGS_AUDIO ?? '').toLowerCase() === 'off';
+
 export default defineConfig({
   define: {
     __SUPABASE_URL__: JSON.stringify(SUPABASE_URL),
@@ -29,6 +33,16 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    {
+      name: 'songs-off',
+      apply: 'build',
+      writeBundle: ({ dir }) => {
+        if (!SONGS_OFF || !dir) return;
+        rmSync(path.join(dir, 'songs'), { recursive: true, force: true });
+        const map = path.join(dir, 'sitemap.xml');
+        writeFileSync(map, readFileSync(map, 'utf8').replace(/\s*<url>(?:(?!<\/url>)[\s\S])*\/music<\/loc>[\s\S]*?<\/url>/, ''));
+      },
+    },
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
@@ -59,12 +73,7 @@ export default defineConfig({
             url: '/review',
             description: 'SRS kart tekrarına git',
           },
-          {
-            name: 'Müzik ile Öğren',
-            short_name: 'Müzik',
-            url: '/music',
-            description: 'Şarkılarla Almanca öğren',
-          },
+          ...(SONGS_OFF ? [] : [{ name: 'Müzik ile Öğren', short_name: 'Müzik', url: '/music', description: 'Şarkılarla Almanca öğren' }]),
         ],
       },
       workbox: {

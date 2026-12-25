@@ -18,15 +18,17 @@ These are commercial recordings by major artists, published as MP3 at `/songs/*.
 | einer-dieser-steine.mp3 | Einer dieser Steine | Sido feat. Mark Forster | not documented | not documented | **to verify** |
 
 **Switch:** set `VITE_SONGS_AUDIO="off"` in the Vercel environment and redeploy.
-- `/music` and `/music/:id` then show "Şarkılar şu an kapalı" instead of audio and lyrics.
+- `/music` and `/music/:id` then show "Şarkılar şu an kapalı" instead of audio and lyrics; menus, home, landing card, footer link, app shortcut and sitemap entry disappear.
 - Song progress and saved song words stay.
 - The default is unchanged (on), because removing the songs is the owner's decision.
-- The files themselves stay in the repo and in the deployment until the owner removes them from `public/songs`. The switch hides the UI; the URLs stay reachable.
-- When the switch is off, the landing page still mentions songs. Update that text as well.
+- The build then leaves out the whole `songs` folder (recordings, lyrics, translations), so the URLs no longer work either. The files stay in the repo, which is public, until the owner removes them.
+- Single words from the songs stay in the dictionary.
 
 **Safe alternatives:** licensed tracks, original songs, or tracks whose licence explicitly allows online learning use.
 
 ## 2 · Images
+
+`src/content/team/pictureArt.json` (staff picture rounds): Microsoft Fluent Emoji, flat style, MIT licence, © Microsoft Corporation (https://github.com/microsoft/fluentui-emoji), taken from the npm package `@iconify-json/fluent-emoji-flat`. `tisch`, `handtuch` and `polster` were drawn for this project. Licence text: `public/licenses/fluent-emoji.txt`.
 
 | Folder | Count | Source (from docs/AGENTS.md) | Open point |
 |---|---:|---|---|
@@ -38,6 +40,7 @@ These are commercial recordings by major artists, published as MP3 at `/songs/*.
 | public/images/generated-2026-10 | 7 | generated with user-approved face references | **consent for the face references** |
 | public/images/learning-generated | 71 | generated | generator terms |
 | public/images/words | 9 | user-supplied abstract scenes | owner rights |
+| public/images/brand/las-eders.svg | 1 | official logo of The Eder Collection, from their website, used only in the staff area | **written permission of Eder Hotels GmbH** |
 | public/images/brand, songs | 2 | own logo / song cover | — |
 
 ## 3 · Audio produced by services

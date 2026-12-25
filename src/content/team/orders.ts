@@ -22,4 +22,13 @@ export const ORDER_ALTS: Record<string, readonly string[]> = {
   'Ich drehe kurz das Wasser ab.': ['Ich drehe das Wasser kurz ab.'],
   'Können wir am Samstag den Dienst tauschen?': ['Können wir den Dienst am Samstag tauschen?'],
   'Ein Gast ist auf der Stiege gestürzt.': ['Auf der Stiege ist ein Gast gestürzt.'],
+  'Heute gibt es viel Schnee.': ['Es gibt heute viel Schnee.'],
+  'Den Schlüssel gibt es an der Rezeption.': ['Es gibt den Schlüssel an der Rezeption.', 'An der Rezeption gibt es den Schlüssel.'],
+  'Kannst du das bitte buchstabieren?': ['Kannst du bitte das buchstabieren?'],
+  'Hier ist eure Zimmerkarte.': ['Eure Zimmerkarte ist hier.'],
+  'Auf dem Leintuch ist ein Fleck.': ['Ein Fleck ist auf dem Leintuch.'],
+  'Das müssen wir wegwerfen.': ['Wir müssen das wegwerfen.'],
+  'Das ist nicht mein Schlüssel.': ['Mein Schlüssel ist das nicht.'],
+  'Das Frida hat 93 Zimmer.': ['93 Zimmer hat das Frida.'],
+  'Die Getränke kommen sofort.': ['Sofort kommen die Getränke.'],
 };

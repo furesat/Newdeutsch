@@ -13,9 +13,9 @@ import { defaultProfileName, ownProfiles, visibleProfiles } from '@/lib/profileO
 import { importAccountProfiles, pullAccountProfiles, withTimeout } from '@/lib/accountSync';
 import { exportProfileSnapshot, importProfileSnapshot } from '@/lib/db';
 import { triggerSync } from '@/lib/sync';
-import { defaultProfiles, type Profile } from '@/types/progress';
+import { SEED_PROFILE_IDS, type Profile } from '@/types/progress';
 
-const SEED_IDS = new Set(defaultProfiles.map((p) => p.id));
+const SEED_IDS = new Set(SEED_PROFILE_IDS);
 
 function newProfileId(): string {
   return `p_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;

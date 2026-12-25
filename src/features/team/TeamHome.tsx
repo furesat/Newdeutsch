@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { countDue } from '@/lib/db';
-import { ArrowRight, Check, ChevronRight, Ear, Map as MapIcon, Phone, RefreshCw, Search } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Ear, Images, Map as MapIcon, Phone, RefreshCw, Search } from 'lucide-react';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { Button, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
@@ -13,6 +13,8 @@ import { onSyncStatus, syncNow, type SyncStatus } from '@/lib/sync';
 import { DEPARTMENTS, HOTEL_NAMES, HOTELS, pendingJoin, saveMembership, useMembership, type Department, type Hotel } from '@/lib/teamAccess';
 import type { CourseLang } from '@/types/progress';
 import { fillCopy, useTeamCopy } from './copy';
+import { LasEdersLogo } from './LasEdersLogo';
+import { usePicCopy } from './picturesCopy';
 import { TeacherCard } from './TeacherCard';
 import { useTeacherCopy } from './teacherCopy';
 import { VillageScene } from './VillageScene';
@@ -22,6 +24,7 @@ const SOS = ['144', '122', '133', '140'] as const;
 
 export default function TeamHome() {
   const c = useTeamCopy();
+  const pics = usePicCopy();
   const { seen, seenStop, hotel: hotelLabel } = useTeacherCopy();
   const courseLang = useStore((s) => s.settings.courseLang);
   const completed = useStore((s) => s.progress.completedLessons);
@@ -75,9 +78,12 @@ export default function TeamHome() {
     <div className="mx-auto max-w-3xl pb-8">
       <header className="relative overflow-hidden text-white lg:mt-5 lg:rounded-3xl">
         <VillageScene className="h-60 w-full sm:h-72" />
-        <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-[#0b1a2e]/85 to-transparent px-5 pb-12 pt-6">
-          <p className="text-sm font-semibold text-white/85">{c.name}</p>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight">{fillCopy(c.hello, { name })}</h1>
+        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 bg-gradient-to-b from-[#0b1a2e]/85 to-transparent px-5 pb-12 pt-6">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-white/85">{c.name}</p>
+            <h1 className="mt-1 break-words text-3xl font-extrabold tracking-tight">{fillCopy(c.hello, { name })}</h1>
+          </div>
+          <LasEdersLogo size={92} />
         </div>
       </header>
 
@@ -108,6 +114,12 @@ export default function TeamHome() {
         </section>
 
         <DueCards />
+
+        <Link to="/eder/bilder" className="card flex items-center gap-3 px-4 py-3">
+          <Images size={20} className="shrink-0 text-primary" aria-hidden />
+          <span className="min-w-0 flex-1"><span className="block font-semibold">{pics.title}</span><span className="block text-sm text-muted">{pics.text}</span></span>
+          <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden />
+        </Link>
 
         <Link to="/eder/ort" className="card flex items-center gap-3 px-4 py-3">
           <MapIcon size={20} className="shrink-0 text-primary" aria-hidden />

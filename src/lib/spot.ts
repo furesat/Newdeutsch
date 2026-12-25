@@ -25,6 +25,8 @@ export function checkSpot(item: SpotError, pickedIndex: number | null, correctio
   // checkAnswer tolerates missing umlauts (lasst ≈ lässt); retyping the wrong word unchanged must never pass.
   const wrong = spotTokens(item.sentence)[item.wrongIndex]?.word ?? '';
   if (correction.trim().toLocaleLowerCase('de') === wrong.toLocaleLowerCase('de')) return false;
+  // Şıklar arasından seçildiyse yazım toleransı olmaz (keine / keinen farklı cevaptır).
+  if (item.wrong) return correction === item.fix;
   return checkAnswer(correction, item.fix, item.alts);
 }
 

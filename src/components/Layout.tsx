@@ -2,6 +2,7 @@ import { NavLink, useLocation, useNavigate, Link } from 'react-router-dom';
 import { AcademyNavItem } from '@/features/academy/AcademyNavItem';
 import { TeamLink } from '@/features/team/TeamLink';
 import { useT, type MessageKey } from '@/i18n';
+import { songsEnabled } from '@/lib/contentRights';
 import { useHiddenEntry } from '@/lib/turkishOnly';
 import { planDay } from '@/features/gulben/schedule';
 import { UpdateButton } from '@/components/UpdateButton';
@@ -182,7 +183,7 @@ function SidebarNav() {
   const plan = planDay();
   const fastTrackWeek = plan.phase === 'before' ? T('side.fastTrackSoon') : plan.phase === 'after' ? T('side.fastTrackDone') : T('side.fastTrackWeek', { n: plan.week + 1 });
 
-  const tabs = TABS.map((t) =>
+  const tabs = TABS.filter((t) => !hidden(t.to)).map((t) =>
     t.to === '/exam' && level === 'C1'
       ? { ...t, to: '/c1', label: 'nav.c1' as MessageKey, icon: GraduationCap }
       : t,
@@ -460,7 +461,7 @@ export function Layout({ children }: { children: ReactNode }) {
           aria-label={T('nav.bottom')}
         >
           <ul className="flex items-stretch justify-around">
-            {TABS.map((t) => (
+            {TABS.filter((t) => t.to !== '/music' || songsEnabled()).map((t) => (
               <li key={t.to} className="flex-1">
                 <NavLink
                   to={t.to}

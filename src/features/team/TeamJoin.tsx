@@ -12,6 +12,7 @@ import type { CourseLang } from '@/types/progress';
 import { cn } from '@/lib/utils';
 import { useTeacherCopy } from './teacherCopy';
 import { useTeamCopy } from './copy';
+import { LasEdersLogo } from './LasEdersLogo';
 import { VillageScene } from './VillageScene';
 
 /** Ekipte en çok konuşulan dil önde. */
@@ -78,7 +79,10 @@ export default function TeamJoin() {
     <main className="min-h-[100dvh] bg-bg text-text">
       <VillageScene className="h-40 w-full sm:h-56" />
       <div className="mx-auto w-full max-w-md space-y-5 px-5 py-6">
-        <p className="text-sm font-bold text-muted">{c.name}</p>
+        <div className="-mt-20 flex flex-col items-center gap-3">
+          <LasEdersLogo size={128} className="relative" />
+          <p className="text-sm font-bold text-muted">{c.name}</p>
+        </div>
         <div role="group" aria-label={c.explainIn} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {LANGS.map((l) => (
             <Choice key={l} lang={l} on={lang === l} onClick={() => setLang(l)}>{LANG_NAMES[l]}</Choice>
@@ -134,7 +138,7 @@ function Setup() {
   const app = useAppLang();
   const onboarded = useStore((s) => s.settings.onboarded);
   const profile = useStore((s) => s.settings.profiles.find((p) => p.id === s.settings.activeProfileId));
-  const [name, setName] = useState(() => auth.name ?? (onboarded ? profile?.name ?? '' : ''));
+  const [name, setName] = useState(() => auth.name ?? (onboarded && profile && profile.name !== 'Profil' ? profile.name : ''));
   const [hotel, setHotel] = useState<Hotel>();
   const [dept, setDept] = useState<Department>();
   const [basics, setBasics] = useState<boolean>();

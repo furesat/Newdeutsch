@@ -1,4 +1,5 @@
 // Cam "Bugün" ekranı: Alp akşamı sahneleri + Fitness halkaları. Klasik web Dashboard'u değişmez.
+import { useHiddenEntry } from '@/lib/turkishOnly';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -95,7 +96,9 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
   const week = weekSpeakMinutes(weekAttempts);
 
   const profile = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
-  const firstName = profile?.name.trim().split(/\s+/)[0] ?? '';
+  // Adını yazmamış kullanıcıya "Profil" diye seslenme.
+  const firstName = profile && profile.name !== 'Profil' ? profile.name.trim().split(/\s+/)[0] : '';
+  const hidden = useHiddenEntry();
   const now = new Date();
   const hello = greeting(now.getHours());
   const { reviews, lessons } = todayCounts(progress.today, now);
@@ -161,7 +164,7 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
         <div className="relative flex min-h-[300px] flex-col justify-end gap-1 p-5 text-white">
           <p className="text-[14px] capitalize text-white/80">{date}</p>
           <h1 ref={titleRef} className="text-[32px] font-bold leading-[1.1] tracking-tight">
-            {hello},
+            {hello}{firstName && ','}
             {firstName && (
               <>
                 <br />
@@ -278,8 +281,8 @@ export function NativeHome({ dueCount, next, line }: NativeHomeProps) {
             {t('home.allModules')} <ChevronRight size={15} aria-hidden />
           </Link>
         </div>
-        <ul className="grid grid-cols-6 gap-2">
-          {QUICK.map((q) => (
+        <ul className="grid auto-cols-fr grid-flow-col gap-2">
+          {QUICK.filter((q) => !hidden(q.to)).map((q) => (
             <li key={q.to}>
               <Link to={q.to} className="flex flex-col items-center gap-1.5">
                 <span className="glass grid h-12 w-12 place-items-center rounded-2xl" style={{ color: q.tint }}>

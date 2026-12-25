@@ -9,7 +9,7 @@ const WARMUP_KINDS = new Set<Exercise['kind']>(['fill', 'mc', 'tf', 'translate',
 function lessonItems(course: Course, lessonId: string): Exercise[] {
   for (const m of course.modules)
     for (const l of m.lessons)
-      if (l.id === lessonId) return l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items.filter((i) => WARMUP_KINDS.has(i.kind)) : []));
+      if (l.id === lessonId) return l.blocks.flatMap((b) => (b.type === 'exercise' ? b.items.filter((i) => WARMUP_KINDS.has(i.kind) && !(i.kind === 'order' && i.audioText)) : []));
   return [];
 }
 
