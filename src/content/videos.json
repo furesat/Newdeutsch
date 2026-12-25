@@ -488,6 +488,33 @@
         }
       ]
     },
+    "es-eder-m10-l2": {
+      "title": "Perfekt: ¿haben o sein?",
+      "seconds": 208,
+      "version": "023d3f1f",
+      "chapters": [
+        {
+          "at": 9,
+          "title": "Un pasado con dos partes"
+        },
+        {
+          "at": 57,
+          "title": "¿Cuándo uso sein?"
+        },
+        {
+          "at": 120,
+          "title": "Cómo se forma el participio"
+        },
+        {
+          "at": 156,
+          "title": "Diálogo"
+        },
+        {
+          "at": 169,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "m01-l1": {
       "title": "Selamlaşma ve Vedalaşma",
       "seconds": 274,
