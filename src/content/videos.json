@@ -364,6 +364,37 @@
         }
       ]
     },
+    "es-eder-m07-l1": {
+      "title": "¿Por qué einen Kaffee?",
+      "seconds": 211,
+      "version": "5b022036",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "¿Quién hace qué?"
+        },
+        {
+          "at": 60,
+          "title": "ein, kein, mein"
+        },
+        {
+          "at": 105,
+          "title": "¿Con qué verbos?"
+        },
+        {
+          "at": 143,
+          "title": "Las palabras pequeñas"
+        },
+        {
+          "at": 156,
+          "title": "Diálogo"
+        },
+        {
+          "at": 167,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "m01-l1": {
       "title": "Selamlaşma ve Vedalaşma",
       "seconds": 274,
