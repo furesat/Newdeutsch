@@ -142,7 +142,7 @@ export const m01: TeamModule = {
         { k: 'fill', q: 'Das Zimmer ist ___ 15 Uhr fertig.', a: 'ab', alts: ['um'], hint: ['-den itibaren', 'from'] },
         { k: 'order', s: ['Die Abreise im Sepp ist bis 12 Uhr.', 'Sepp’te çıkış saat 12’ye kadar.', 'Departure at the Sepp is by 12.', 'En el Sepp la salida es hasta las 12 h.'] },
         { k: 'tf', text: 'Brunch gibt es im Sepp von 7:30 bis 13 Uhr.', s: 'Um 12 Uhr gibt es noch Brunch.', a: true },
-        { k: 'say', s: ['Wann gibt es Frühstück?', 'Kahvaltı ne zaman?', 'When is breakfast?'], alts: ['Wann ist Frühstück?', 'Wann ist das Frühstück?'] },
+        { k: 'say', s: ['Wann gibt es Frühstück?', 'Kahvaltı ne zaman?', 'When is breakfast?'] },
       ],
       spot: [['Die Anreise ist in 15 Uhr.', 3, 'um', ['Saatle birlikte: um (ya da ab).', 'With clock times: um (or ab).']]],
       speak: [
@@ -223,7 +223,7 @@ export const m02: TeamModule = {
         { k: 'order', s: ['Maria Alm liegt im Pinzgau.', 'Maria Alm Pinzgau’da.', 'Maria Alm is in the Pinzgau.'] },
         { k: 'tf', text: 'Das Steinerne Meer ist ein Gebirge.', s: 'Im Steinernen Meer kann man mit dem Schiff fahren.', a: false },
         { k: 'fill', q: 'Wie ___ ist es ins Dorf?', a: 'weit', hint: ['uzaklık', 'distance'] },
-        { k: 'say', s: ['Die Aussicht ist wunderschön.', 'Manzara harika.', 'The view is beautiful.'], alts: ['Die Aussicht ist sehr schön.', 'Die Aussicht ist schön.'] },
+        { k: 'say', s: ['Die Aussicht ist wunderschön.', 'Manzara harika.', 'The view is beautiful.'] },
       ],
       spot: [['Wie hohe ist der Kirchturm?', 1, 'hoch', ['ist ile sıfat ek almaz: hoch.', 'With ist the adjective has no ending: hoch.']]],
       speak: [
@@ -375,7 +375,7 @@ export const m03: TeamModule = {
         { k: 'mc', q: ['Yeni başlayan misafir için hangi renk?', 'Which colour for a beginner?'], o: ['eine blaue Piste', 'eine rote Piste', 'eine schwarze Piste'] },
         { k: 'order', s: ['Die Königstour hat sechs Gipfel.', 'Königstour’da altı zirve var.', 'The Königstour has six peaks.'] },
         { k: 'tf', text: 'Das Skigebiet Hochkönig verbindet Maria Alm, Dienten und Mühlbach.', s: 'Dienten gehört zum Skigebiet.', a: true },
-        { k: 'say', s: ['Heute gibt es viel Schnee.', 'Bugün çok kar var.', 'There is a lot of snow today.'], alts: ['Es gibt heute viel Schnee.'] },
+        { k: 'say', s: ['Heute gibt es viel Schnee.', 'Bugün çok kar var.', 'There is a lot of snow today.'] },
       ],
       spot: [['Er fahrt heute mit den Kindern Ski.', 1, 'fährt', ['er/sie → fährt (ä ile).', 'er/sie → fährt (with ä).']]],
       speak: [
@@ -446,7 +446,7 @@ export const m03: TeamModule = {
         { k: 'order', s: ['Der Skibus fährt zur Gondel.', 'Kayak otobüsü gondola gidiyor.', 'The ski bus goes to the gondola.'] },
         { k: 'mcb', q: ['Dinle: Misafir ne istiyor?', 'Listen: what does the guest want?'], audio: 'Wo kann ich hier Ski ausleihen?', o: [['kayak kiralamak', 'to rent skis'], ['kayak satmak', 'to sell skis'], ['kayak okuluna gitmek', 'to go to ski school']] },
         { k: 'tf', text: 'Im Hotel Sepp ist der Skiraum im ersten Stock.', s: 'Der Skiraum im Hotel Sepp ist im Keller.', a: false },
-        { k: 'say', s: ['Den Schlüssel gibt es an der Rezeption.', 'Anahtar resepsiyonda.', 'You get the key at reception.'], alts: ['Der Schlüssel ist an der Rezeption.', 'Den Schlüssel bekommt ihr an der Rezeption.'] },
+        { k: 'say', s: ['Den Schlüssel gibt es an der Rezeption.', 'Anahtar resepsiyonda.', 'You get the key at reception.'] },
       ],
       spot: [['Die Schuhe sind ins Skidepot.', 3, 'im', ['Hareket yok (sind) → im Skidepot.', 'No movement (sind) → im Skidepot.']]],
       speak: [
@@ -527,7 +527,7 @@ export const m04: TeamModule = {
         { k: 'order', s: ['Der Weg ist leicht und schön.', 'Yol kolay ve güzel.', 'The path is easy and beautiful.'] },
         { k: 'tf', text: 'Die Hochkönig Card ist im Sommer inklusive.', s: 'Im Sommer ist die Hochkönig Card dabei.', a: true },
         { k: 'mcb', q: ['Dinle: Yol nasıl?', 'Listen: what is the path like?'], audio: 'Der Weg ist lang und anstrengend.', o: [['uzun ve yorucu', 'long and tiring'], ['kısa ve kolay', 'short and easy'], ['düz ve sıkıcı', 'flat and boring']] },
-        { k: 'say', s: ['Hast du einen Tipp?', 'Bir önerin var mı?', 'Do you have a tip?'], alts: ['Hast du einen Tipp für uns?'] },
+        { k: 'say', s: ['Hast du einen Tipp?', 'Bir önerin var mı?', 'Do you have a tip?'] },
       ],
       spot: [['Nimmt genug Wasser mit, ihr zwei!', 0, 'Nehmt', ['İki kişiye: Nehmt!', 'To two people: Nehmt!']]],
       speak: [

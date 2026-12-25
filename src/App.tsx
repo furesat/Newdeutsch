@@ -55,6 +55,7 @@ const Academy = lazy(() => import('@/features/academy/AcademyApp'));
 const TeamHome = lazy(() => import('@/features/team/TeamHome'));
 const EarRound = lazy(() => import('@/features/team/EarRound'));
 const PlaceGuide = lazy(() => import('@/features/team/PlaceGuide'));
+const Pictures = lazy(() => import('@/features/team/Pictures'));
 const TeacherLogin = lazy(() => import('@/features/team/TeacherLogin'));
 const TeacherPanel = lazy(() => import('@/features/team/TeacherPanel'));
 const TeamJoin = lazy(() => import('@/features/team/TeamJoin'));
@@ -249,6 +250,7 @@ export default function App() {
             <Route path="/eder" element={<TeamHome />} />
             <Route path="/eder-collection" element={<Navigate to={TEAM_HOME} replace />} />
             <Route path="/eder/ort" element={<PlaceGuide />} />
+            <Route path="/eder/bilder" element={<Pictures />} />
             <Route path="/eder/hoeren" element={<EarRound />} />
             {/* Öğretmen: yetki veritabanında (team_role()); personel bağlantısı istemez. */}
             <Route path="/eder/lehrer" element={<TeacherPanel />} />

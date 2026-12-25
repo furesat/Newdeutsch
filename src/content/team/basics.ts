@@ -231,7 +231,7 @@ export const m00: TeamModule = {
         { k: 'fill', q: 'Wir ___ neu hier.', a: 'sind', hint: ['sein', 'sein', 'sein'] },
         { k: 'order', s: ['Ich spreche Spanisch und Englisch.', 'İspanyolca ve İngilizce konuşuyorum.', 'I speak Spanish and English.', 'Hablo español e inglés.'] },
         { k: 'tf', text: 'Diego kommt aus Argentinien. Er arbeitet in der Küche.', s: 'Diego arbeitet in der Küche.', a: true },
-        { k: 'say', s: ['Noch einmal, bitte.', 'Bir kez daha lütfen.', 'Once more, please.', 'Otra vez, por favor.'], alts: ['Nochmal, bitte.'] },
+        { k: 'say', s: ['Noch einmal, bitte.', 'Bir kez daha lütfen.', 'Once more, please.', 'Otra vez, por favor.'] },
       ],
       spot: [['Er kommen aus Spanien.', 1, 'kommt', ['er/sie → -t', 'er/sie → -t', 'er/sie → -t']]],
       speak: [

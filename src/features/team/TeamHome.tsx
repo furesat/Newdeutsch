@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { countDue } from '@/lib/db';
-import { ArrowRight, Check, ChevronRight, Ear, Map as MapIcon, Phone, RefreshCw, Search } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Ear, Images, Map as MapIcon, Phone, RefreshCw, Search } from 'lucide-react';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { Button, ProgressBar } from '@/components/ui/primitives';
 import { useStore } from '@/store/useStore';
@@ -14,6 +14,7 @@ import { DEPARTMENTS, HOTEL_NAMES, HOTELS, pendingJoin, saveMembership, useMembe
 import type { CourseLang } from '@/types/progress';
 import { fillCopy, useTeamCopy } from './copy';
 import { LasEdersLogo } from './LasEdersLogo';
+import { usePicCopy } from './picturesCopy';
 import { TeacherCard } from './TeacherCard';
 import { useTeacherCopy } from './teacherCopy';
 import { VillageScene } from './VillageScene';
@@ -23,6 +24,7 @@ const SOS = ['144', '122', '133', '140'] as const;
 
 export default function TeamHome() {
   const c = useTeamCopy();
+  const pics = usePicCopy();
   const { seen, seenStop, hotel: hotelLabel } = useTeacherCopy();
   const courseLang = useStore((s) => s.settings.courseLang);
   const completed = useStore((s) => s.progress.completedLessons);
@@ -112,6 +114,12 @@ export default function TeamHome() {
         </section>
 
         <DueCards />
+
+        <Link to="/eder/bilder" className="card flex items-center gap-3 px-4 py-3">
+          <Images size={20} className="shrink-0 text-primary" aria-hidden />
+          <span className="min-w-0 flex-1"><span className="block font-semibold">{pics.title}</span><span className="block text-sm text-muted">{pics.text}</span></span>
+          <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden />
+        </Link>
 
         <Link to="/eder/ort" className="card flex items-center gap-3 px-4 py-3">
           <MapIcon size={20} className="shrink-0 text-primary" aria-hidden />

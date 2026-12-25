@@ -142,7 +142,7 @@ export const m09: TeamModule = {
         { k: 'order', s: ['Der Lift ist heute außer Betrieb.', 'Asansör bugün hizmet dışı.', 'The lift is out of order today.'] },
         { k: 'mcb', q: ['Dinle: Sorun ne?', 'Listen: what is the problem?'], audio: 'In Zimmer 305 ist kein Strom.', o: [['elektrik yok', 'no electricity'], ['su yok', 'no water'], ['anahtar yok', 'no key']] },
         { k: 'tf', text: 'Die Heizung in Zimmer 207 ist kaputt. Das ist dringend.', s: 'Der Techniker kann damit bis morgen warten.', a: false },
-        { k: 'say', s: ['Ist es dringend?', 'Acil mi?', 'Is it urgent?'], alts: ['Ist das dringend?'] },
+        { k: 'say', s: ['Ist es dringend?', 'Acil mi?', 'Is it urgent?'] },
       ],
       spot: [['Die Steckdose ist neben das Bett.', 4, 'dem', ['Wo? → Dativ: neben dem Bett.', 'Wo? → dative: neben dem Bett.']]],
       speak: [
@@ -297,7 +297,7 @@ export const m10: TeamModule = {
         { k: 'mc', q: ['Dağda kayak kazası, dağ kurtarma:', 'Ski accident on the mountain, mountain rescue:'], o: ['140', '1450', '122'] },
         { k: 'order', s: ['Ein Gast ist auf der Stiege gestürzt.', 'Bir misafir merdivende düştü.', 'A guest has fallen on the stairs.'] },
         { k: 'tf', text: 'Bei Feueralarm nehmen wir die Stiege.', s: 'Bei Feueralarm darf man den Lift nehmen.', a: false },
-        { k: 'say', s: ['Wir brauchen Hilfe!', 'Yardıma ihtiyacımız var!', 'We need help!'], alts: ['Wir brauchen Hilfe'] },
+        { k: 'say', s: ['Wir brauchen Hilfe!', 'Yardıma ihtiyacımız var!', 'We need help!'] },
       ],
       spot: [['Ein Mann hat gestürzt.', 2, 'ist', ['stürzen → sein: ist gestürzt.', 'stürzen → sein: ist gestürzt.']]],
       speak: [
@@ -606,7 +606,7 @@ export const m12: TeamModule = {
         { k: 'mcb', q: ['Almabtrieb nedir?', 'What is the Almabtrieb?'], o: [['ineklerin yayladan vadiye inişi', 'the cows coming down from the alp'], ['kayak yarışı', 'a ski race'], ['köy pazarı', 'a village market']] },
         { k: 'order', s: ['Ich esse kein Schweinefleisch.', 'Domuz eti yemiyorum.', 'I don’t eat pork.'] },
         { k: 'tf', text: 'Perchten tragen große Masken aus Holz.', s: 'Perchten tragen Masken.', a: true },
-        { k: 'say', alts: ['Es ist ein altes Fest.'], s: ['Das ist ein altes Fest.', 'Bu eski bir şenlik.', 'It is an old festival.'] },
+        { k: 'say', s: ['Das ist ein altes Fest.', 'Bu eski bir şenlik.', 'It is an old festival.'] },
       ],
       spot: [['Das ist Nocken mit viel Käse.', 1, 'sind', ['Nocken çoğul → Das sind.', 'Nocken is plural → Das sind.']]],
       speak: [

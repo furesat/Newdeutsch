@@ -78,6 +78,7 @@ export function evidenceShape(item: Exercise): { skill: SkillFamily; strength: E
     case 'translate':
       return item.direction === 'tr-de' ? { skill: 'vocabulary-recall', strength: 'recall' } : { skill: 'reading', strength: 'recall' };
     case 'order':
+      return item.audioText ? { skill: 'listening', strength: 'recognition' } : { skill: 'grammar-in-context', strength: 'recall' };
     case 'dialogue-complete':
     case 'spot':
       return { skill: 'grammar-in-context', strength: 'recall' };

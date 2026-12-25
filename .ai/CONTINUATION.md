@@ -1,6 +1,6 @@
 st: active
-phase: split
-last: "Sales readiness phase 1: Las Eders logo in the staff area, neutral default profile, songs switch removes songs from UI and build, self-hosted app fonts, all lessons walked through in the browser. PR #337 (staff area: tap instead of type, pictures) is still open and touches TeamHome.tsx too."
+phase: done
+last: "Sales readiness phase 1: Las Eders logo in the staff area, neutral default profile, songs switch removes songs from UI and build, self-hosted app fonts, all lessons walked through in the browser. Includes PR #337: staff lessons without typing (choices.ts, word tiles) and picture rounds /eder/bilder."
 chg:
 - f: src/features/team/LasEdersLogo.tsx, public/images/brand/las-eders.svg
   a: add
@@ -11,13 +11,16 @@ chg:
 - f: vite.config.ts, src/lib/turkishOnly.ts, src/components/Layout.tsx, src/pages/{Landing,Dashboard}.tsx
   a: edit
   n: "VITE_SONGS_AUDIO=off: no songs in menus, landing, sitemap, manifest or dist"
+- f: src/features/team/{Pictures.tsx,PictureScene.tsx,pictures.ts,picturesCopy.ts}, src/content/team/{pictures.ts,pictureArt.json,choices.ts}
+  a: add
+  n: "Picture + sound, 11 topics, progress.pics; pictures Microsoft Fluent Emoji (MIT)"
 - f: docs/SALES_READINESS.md
   a: docs
   n: "Open points, most need the owner"
 vfy:
 - c: "npm run lint; npm test; npm run build"
   r: pass
-- c: "axe scan, 24 pages, light and dark"
+- c: "axe scan, 25 pages, light and dark"
   r: fail (14 colour-contrast findings, older than this change: accent Gül with white text)
 - c: "Chromium: 484 routes, 2840 lesson steps, 390 px and 1440 px"
   r: pass

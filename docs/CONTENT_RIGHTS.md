@@ -28,6 +28,8 @@ These are commercial recordings by major artists, published as MP3 at `/songs/*.
 
 ## 2 · Images
 
+`src/content/team/pictureArt.json` (staff picture rounds): Microsoft Fluent Emoji, flat style, MIT licence, © Microsoft Corporation (https://github.com/microsoft/fluentui-emoji), taken from the npm package `@iconify-json/fluent-emoji-flat`. `tisch`, `handtuch` and `polster` were drawn for this project. Licence text: `public/licenses/fluent-emoji.txt`.
+
 | Folder | Count | Source (from docs/AGENTS.md) | Open point |
 |---|---:|---|---|
 | public/images/vocab | 100 | generated with ChatGPT image tools (docs/IMAGE_PHOTOGRAPHY_PROMPT.md) | generator terms; any real people? |

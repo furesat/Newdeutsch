@@ -12,6 +12,7 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 - Opening the link: language (Español / English / Deutsch / Türkçe) → **account is required** (Google, Microsoft, passkey or e-mail + password; no guest mode) → name, German level, department.
 - Progress, words, cards, mistakes and the membership (`settings.team`: link tag, department, level) are saved to the account (`user_profile_state`, RLS). On a new phone signing in is enough; the link is not needed again.
 - If the cloud cannot be read at sign-in, no empty profile is opened: a retry screen appears. `/eder` shows whether the last progress reached the account; it is pushed again when the phone is back online.
+- `/eder/bilder` (topic: `?t=zimmer`) teaches words with picture and sound only, no translation: 11 topics in `src/content/team/pictures.ts`, topics of the own department first. Three stages: hear → picture, picture → word and article, sentence → picture (counting; auf/unter/neben + dative). Wrong answers come back at the end; the score counts first tries; 80 % completes a stage (`progress.pics`). Pictures: `pictureArt.json`, Microsoft Fluent Emoji (MIT) plus three own drawings (table, towel, pillow). The teacher panel does not show these rounds.
 - `/eder/hoeren` is a listening round of up to 8 sentences from `replies.ts`: finished lessons only, at least half from the own job, wrong answers come back at the end.
 - E-mail sign-up needs confirmation (`mailer_autoconfirm: false`, read 2026-12-23). The built-in Supabase mail service has a very low hourly limit: for a whole team use Google / Microsoft or set up custom SMTP.
 - The Supabase project was **paused** on 2026-12-23 (sign-in impossible) and restored on the owner's request. Free projects pause again after a period without activity.
@@ -33,6 +34,14 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 - Open: the hotel should clarify with its employment-law adviser / works council whether staff learning data may be evaluated this way.
 
 ## Content
+
+**No typing** (owner's decision, 2026-12-23: open answers are too hard for beginners). Every question in the staff lessons and tests is tapped:
+- Reading: three choices. Right answer in the lesson (`reading.qa`), two wrong ones in `choices.ts` (`READING_WRONG`).
+- Gap (`k: 'fill'`): three choices (`FILL_WRONG`). Find the mistake: tap the word, then choose the fix (`SPOT_WRONG`).
+- `say` and `dict`: tap the words into order; `dict` (and `say` in the German-in-German version) is heard first. Very short sentences get extra words (`EXTRA_WORDS`). Other correct orders: `orders.ts`.
+- Speaking without a microphone: order the words instead of typing. The free "your own answer" part is off (`repeatOnly`).
+- New lessons need their entries in `choices.ts`; `team.test.tsx` fails otherwise. The general A1–B1 courses are unchanged.
+
 
 - `src/content/team/{region,departments,team}.ts`, one authoring format → all languages (`build.ts`). Every sentence is `[Deutsch, Türkçe, English, Español?]`.
 - `basics.ts` = `m00`, four lessons from zero (sounds, numbers and time, introducing yourself, articles and word order), Spanish inline and written for Spanish speakers.
