@@ -426,6 +426,37 @@
         }
       ]
     },
+    "es-eder-m10-l1": {
+      "title": "weil, wenn, dass: el verbo al final",
+      "seconds": 220,
+      "version": "488ae0d1",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Dos frases se unen"
+        },
+        {
+          "at": 65,
+          "title": "La misma puerta"
+        },
+        {
+          "at": 102,
+          "title": "Verbo, coma, verbo"
+        },
+        {
+          "at": 138,
+          "title": "¿Y si hay dos verbos?"
+        },
+        {
+          "at": 163,
+          "title": "Diálogo"
+        },
+        {
+          "at": 176,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "m01-l1": {
       "title": "Selamlaşma ve Vedalaşma",
       "seconds": 274,
