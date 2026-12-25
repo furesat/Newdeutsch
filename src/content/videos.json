@@ -62,6 +62,33 @@
         }
       ]
     },
+    "de-eder-m00-l4": {
+      "title": "der, die, das: so lernst du sie",
+      "seconds": 206,
+      "version": "9c708c61",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Drei Gruppen"
+        },
+        {
+          "at": 58,
+          "title": "Schau auf das Ende"
+        },
+        {
+          "at": 93,
+          "title": "Wörter in Gruppen"
+        },
+        {
+          "at": 134,
+          "title": "So bleibt es im Kopf"
+        },
+        {
+          "at": 151,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "de-eder-m03-l2": {
       "title": "Wo oder wohin?",
       "seconds": 236,
