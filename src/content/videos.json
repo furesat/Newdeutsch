@@ -302,6 +302,37 @@
         }
       ]
     },
+    "es-eder-m03-l2": {
+      "title": "¿Dónde o adónde?",
+      "seconds": 220,
+      "version": "698657af",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Una sola pregunta"
+        },
+        {
+          "at": 60,
+          "title": "Nueve preposiciones"
+        },
+        {
+          "at": 102,
+          "title": "El verbo te ayuda"
+        },
+        {
+          "at": 141,
+          "title": "Formas cortas"
+        },
+        {
+          "at": 157,
+          "title": "Diálogo"
+        },
+        {
+          "at": 167,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "m01-l1": {
       "title": "Selamlaşma ve Vedalaşma",
       "seconds": 274,
