@@ -962,27 +962,27 @@
     },
     "m13-l2": {
       "title": "Perfekt: haben mı, sein mı?",
-      "seconds": 198,
-      "version": "f60bc78a",
+      "seconds": 200,
+      "version": "b1870b4e",
       "chapters": [
         {
-          "at": 10,
+          "at": 9,
           "title": "İki parçalı geçmiş"
         },
         {
-          "at": 52,
+          "at": 56,
           "title": "Ne zaman sein?"
         },
         {
-          "at": 111,
+          "at": 114,
           "title": "Partizip nasıl kurulur?"
         },
         {
-          "at": 145,
+          "at": 146,
           "title": "Diyalog"
         },
         {
-          "at": 158,
+          "at": 159,
           "title": "Kendini dene"
         }
       ]
