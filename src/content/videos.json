@@ -93,6 +93,37 @@
         }
       ]
     },
+    "de-eder-m07-l1": {
+      "title": "Warum einen Kaffee?",
+      "seconds": 217,
+      "version": "46b7f743",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "Wer macht was?"
+        },
+        {
+          "at": 60,
+          "title": "ein, kein, mein"
+        },
+        {
+          "at": 103,
+          "title": "Welche Verben?"
+        },
+        {
+          "at": 144,
+          "title": "Kleine Wörter"
+        },
+        {
+          "at": 159,
+          "title": "Dialog"
+        },
+        {
+          "at": 170,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "en-m00-l1": {
       "title": "der, die, das: how to learn them",
       "seconds": 187,
