@@ -31,6 +31,37 @@
         }
       ]
     },
+    "en-m05-l1": {
+      "title": "Why einen Kaffee?",
+      "seconds": 210,
+      "version": "bd44d690",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Who does what?"
+        },
+        {
+          "at": 60,
+          "title": "ein, kein, mein"
+        },
+        {
+          "at": 101,
+          "title": "Which verbs need it?"
+        },
+        {
+          "at": 140,
+          "title": "The small words"
+        },
+        {
+          "at": 153,
+          "title": "Dialogue"
+        },
+        {
+          "at": 164,
+          "title": "Try it yourself"
+        }
+      ]
+    },
     "en-m07-l2": {
       "title": "Where, or where to?",
       "seconds": 223,
