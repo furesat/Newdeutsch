@@ -364,6 +364,37 @@
         }
       ]
     },
+    "m10-l1": {
+      "title": "können, müssen, dürfen",
+      "seconds": 180,
+      "version": "a106200c",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Tek kalıp"
+        },
+        {
+          "at": 46,
+          "title": "Altı fiil, altı anlam"
+        },
+        {
+          "at": 81,
+          "title": "Ekler nasıl?"
+        },
+        {
+          "at": 109,
+          "title": "Tehlikeli ikili"
+        },
+        {
+          "at": 121,
+          "title": "Diyalog"
+        },
+        {
+          "at": 136,
+          "title": "Kendini dene"
+        }
+      ]
+    },
     "m13-l2": {
       "title": "Perfekt: haben mı, sein mı?",
       "seconds": 198,
