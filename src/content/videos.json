@@ -486,31 +486,31 @@
     },
     "en-m12-l3": {
       "title": "wenn, weil, dass: verb to the end",
-      "seconds": 225,
-      "version": "28c41bbb",
+      "seconds": 237,
+      "version": "b2cb5e96",
       "chapters": [
         {
-          "at": 12,
+          "at": 11,
           "title": "Two sentences become one"
         },
         {
-          "at": 59,
+          "at": 61,
           "title": "The same door"
         },
         {
-          "at": 103,
+          "at": 107,
           "title": "Verb, comma, verb"
         },
         {
-          "at": 139,
+          "at": 148,
           "title": "What if there are two verbs?"
         },
         {
-          "at": 167,
+          "at": 178,
           "title": "Dialogue"
         },
         {
-          "at": 180,
+          "at": 191,
           "title": "Try it yourself"
         }
       ]
