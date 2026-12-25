@@ -726,31 +726,31 @@
     },
     "es-eder-m10-l1": {
       "title": "weil, wenn, dass: el verbo al final",
-      "seconds": 220,
-      "version": "488ae0d1",
+      "seconds": 235,
+      "version": "24f44e04",
       "chapters": [
         {
-          "at": 12,
+          "at": 14,
           "title": "Dos frases se unen"
         },
         {
-          "at": 65,
+          "at": 71,
           "title": "La misma puerta"
         },
         {
-          "at": 102,
+          "at": 110,
           "title": "Verbo, coma, verbo"
         },
         {
-          "at": 138,
+          "at": 147,
           "title": "¿Y si hay dos verbos?"
         },
         {
-          "at": 163,
+          "at": 175,
           "title": "Diálogo"
         },
         {
-          "at": 176,
+          "at": 188,
           "title": "Ponte a prueba"
         }
       ]
