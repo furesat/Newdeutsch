@@ -157,8 +157,13 @@ eder-m12-l1|a mountain farm with a wooden fence, hay barn and cows, two farmers 
 eder-m12-l2|a festive wooden table with dumpling soup, cheese noodles in a pan and bread, people in traditional dress seated
 `;
 
+// Bu derslerde ışık sahneden gelir (sabah, öğle, kar…): ortak akşam paleti yerine doğal renkler.
+const dayStyle = style
+  .replace('a German learning app for Turkish speakers living in Austria', 'a German learning app for adults of many different origins living and working in Austria')
+  .replace(/Harmonious subdued dusk palette:[^.]*\./, 'Natural true-to-life colours; time of day, weather and light follow the scene, varied from picture to picture, no pink or sunset grading.');
+
 const out = [];
-const add = (id, size, kind, text) => out.push({ id, size, prompt: [style, text, master, kind, negative].join('\n\n') });
+const add = (id, size, kind, text, look = style) => out.push({ id, size, prompt: [look, text, master, kind, negative].join('\n\n') });
 for (const m of req.matchAll(/^\|\s*\d+\s*\|\s*`((?:vocab|lessons|c1-lessons)\/[^`]+)\.png`\s*\|(.*)\|\s*$/gm)) {
   const what = m[2].split('|').at(-1).trim();
   if (m[1].startsWith('vocab/')) add(m[1], '1024x1024', /person|holiday|reception/.test(what) ? scene : object, `Square 1:1. Single clear subject for a vocabulary flashcard: ${what}. Plain softly blurred background.`);
@@ -167,7 +172,7 @@ for (const m of req.matchAll(/^\|\s*\d+\s*\|\s*`((?:vocab|lessons|c1-lessons)\/[
 for (const [id, what] of Object.entries(MODULES)) add(`modules/${id}`, '1536x1024', scene, `Landscape 3:2 module cover. ${what}.`);
 for (const row of LESSONS.trim().split('\n')) {
   const [id, what] = row.split('|');
-  add(`lessons/${id}`, '1536x1024', scene, `Landscape 3:2 lesson cover. ${what}.`);
+  add(`lessons/${id}`, '1536x1024', scene, `Landscape 3:2 lesson cover. ${what}.`, dayStyle);
 }
 
 const missing = out.filter(({ id }) => !fs.existsSync(`public/images/${id}.webp`));
