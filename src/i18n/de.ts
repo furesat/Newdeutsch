@@ -271,6 +271,8 @@ export const de: Record<MessageKey, string> = {
   "lesson.nextLesson": "Nächste Lektion",
   "lesson.toTest": "Weiter zum Modultest",
   "lesson.nextModule": "Weiter zum nächsten Modul",
+  "lesson.video": "Lernvideo",
+  "lesson.videoError": "Das Video lässt sich gerade nicht öffnen. Prüfe deine Internetverbindung; die Lektion geht unten weiter.",
   "sp.title": "Smartes Üben",
   "sp.desc": "Jede Runde neue Fragen; schwierige Wörter kommen öfter, frühere Module werden eingemischt.",
   "sp.stats": "{p}/{n} Wörter geübt · {w} schwach",

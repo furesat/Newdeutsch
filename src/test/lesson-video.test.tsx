@@ -1,0 +1,43 @@
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import videos from '@/content/videos.json';
+import { getLesson } from '@/content/course';
+import { clock, lessonVideo } from '@/lib/lessonVideo';
+import { LessonVideo } from '@/features/lesson/LessonVideo';
+
+const FOLDER = 'public/videos/lessons';
+const LIST = { 'm01-l1': { title: 'Selamlaşma', seconds: 95, version: 'ab12' } };
+
+describe('ders videoları', () => {
+  it('listedeki her videonun dersi, filmi, altyazısı ve kapağı var; fazlası yok', () => {
+    const ids = Object.keys(videos.lessons);
+    for (const id of ids) {
+      expect(getLesson(id), id).toBeTruthy();
+      expect(statSync(`${FOLDER}/${id}.mp4`).size, id).toBeLessThan(25 * 1024 * 1024);
+      expect(readFileSync(`${FOLDER}/${id}.vtt`, 'utf8').startsWith('WEBVTT'), id).toBe(true);
+      expect(existsSync(`${FOLDER}/${id}.webp`), id).toBe(true);
+    }
+    const files = existsSync(FOLDER) ? readdirSync(FOLDER).filter((f) => !f.startsWith('.')) : [];
+    expect(files.sort()).toEqual(ids.flatMap((id) => ['mp4', 'vtt', 'webp'].map((end) => `${id}.${end}`)).sort());
+  });
+
+  it('videosu olmayan ders için bir şey döndürmez', () => {
+    expect(lessonVideo('m99-l9', LIST)).toBeUndefined();
+    expect(lessonVideo('constructor', LIST)).toBeUndefined();
+    expect(clock(95)).toBe('1:35');
+    expect(clock(60)).toBe('1:00');
+  });
+
+  it('adıyla ve altyazısıyla gösterir, kendiliğinden başlamaz, açılmazsa söyler', () => {
+    const { container } = render(<LessonVideo video={lessonVideo('m01-l1', LIST)!} />);
+    const film = screen.getByLabelText('Ders videosu: Selamlaşma') as HTMLVideoElement;
+    expect(film.getAttribute('src')).toBe('/videos/lessons/m01-l1.mp4?v=ab12');
+    expect(film.autoplay).toBe(false);
+    expect(film.controls).toBe(true);
+    expect(container.querySelector('track[kind="captions"]')?.getAttribute('src')).toBe('/videos/lessons/m01-l1.vtt?v=ab12');
+    expect(screen.queryByRole('status')).toBeNull();
+    fireEvent.error(film);
+    expect(screen.getByRole('status').textContent).toContain('açılamadı');
+  });
+});

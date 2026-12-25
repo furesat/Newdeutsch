@@ -1,0 +1,33 @@
+import { useId, useState } from 'react';
+import { Clapperboard } from 'lucide-react';
+import { useT } from '@/i18n';
+import { clock, type LessonVideoInfo } from '@/lib/lessonVideo';
+
+/** Dersin başındaki çizgi anlatımlı video. Kendiliğinden başlamaz; oynatılana kadar yalnız kapağı iner. */
+export function LessonVideo({ video }: { video: LessonVideoInfo }) {
+  const { t } = useT();
+  const heading = useId();
+  const [failed, setFailed] = useState(false);
+  return (
+    <section aria-labelledby={heading} className="mb-4">
+      <h2 id={heading} className="mb-2 flex items-center gap-2 text-sm font-bold">
+        <Clapperboard size={16} className="shrink-0 text-muted" aria-hidden />
+        {t('lesson.video')}
+        <span className="font-semibold tabular-nums text-muted">{clock(video.seconds)}</span>
+      </h2>
+      <video
+        controls
+        playsInline
+        preload="none"
+        poster={video.poster}
+        src={video.src}
+        aria-label={`${t('lesson.video')}: ${video.title}`}
+        onError={() => setFailed(true)}
+        className="aspect-video w-full rounded-3xl border border-border bg-surface-2"
+      >
+        <track kind="captions" src={video.captions} srcLang="tr" label="Deutsch + Türkçe" />
+      </video>
+      {failed && <p role="status" className="mt-2 text-sm text-muted">{t('lesson.videoError')}</p>}
+    </section>
+  );
+}

@@ -1,33 +1,22 @@
 st: active
 phase: active
-last: "Sales readiness phase 1: Las Eders logo in the staff area, neutral default profile, songs switch removes songs from UI and build, self-hosted app fonts, all lessons walked through in the browser. Includes PR #337: staff lessons without typing (choices.ts, word tiles) and picture rounds /eder/bilder."
+last: "Place for drawn lesson videos: list, player on the first step of a lesson, first video for m01-l1. New videos come as pull requests from Singra (singra_lesson_video)."
 chg:
-- f: public/images/{vocab,lessons,c1-lessons,modules}, src/lib/scenes.ts, src/content/covers.json
+- f: src/content/videos.json, public/videos/lessons, src/lib/lessonVideo.ts, src/features/lesson/LessonVideo.tsx, src/pages/LessonPage.tsx
   a: add
-  n: "Word cards 128/128; covers 37/223, the rest wait for the ChatGPT limit (resets 2026-12-26 23:49 CET)"
-- f: src/features/team/LasEdersLogo.tsx, public/images/brand/las-eders.svg
-  a: add
-  n: "Original green on white, never recolour"
-- f: src/types/progress.ts, src/content/romantic.ts, src/features/auth/AccountProfileGate.tsx
-  a: fix
-  n: "No real names in the bundle; SEED_PROFILE_IDS keeps old installs working"
-- f: vite.config.ts, src/lib/turkishOnly.ts, src/components/Layout.tsx, src/pages/{Landing,Dashboard}.tsx
+  n: "Video replaces the cover on step 1; lessons without a video stay as they were; not precached"
+- f: src/i18n/{tr,de,en,es}.ts
   a: edit
-  n: "VITE_SONGS_AUDIO=off: no songs in menus, landing, sitemap, manifest or dist"
-- f: src/features/team/{Pictures.tsx,PictureScene.tsx,pictures.ts,picturesCopy.ts}, src/content/team/{pictures.ts,pictureArt.json,choices.ts}
+  n: "lesson.video, lesson.videoError"
+- f: docs/LESSON_VIDEOS.md, src/test/lesson-video.test.tsx
   a: add
-  n: "Picture + sound, 11 topics, progress.pics; pictures Microsoft Fluent Emoji (MIT)"
-- f: docs/SALES_READINESS.md
-  a: docs
-  n: "Open points, most need the owner"
+  n: "How a video arrives; every listed video needs its lesson and three files"
 vfy:
 - c: "npm run lint; npm test; npm run build"
   r: pass
-- c: "axe scan, 25 pages, light and dark"
-  r: fail (14 colour-contrast findings, older than this change: accent Gül with white text)
-- c: "Chromium: 484 routes, 2840 lesson steps, 390 px and 1440 px"
+- c: "Chromium 390 px and 1280 px: m01-l1 plays with captions track"
   r: pass
-- c: "Real accounts, real phones, native speakers"
+- c: "Real iPhone, native speakers"
   r: skip
-next: ["Make the 186 missing covers from docs/image-prompts/education.json, then scripts/education-image-thumbs.py", "Owner: songs off in Vercel, postal address, price and buyer, terms, logo permission (docs/SALES_READINESS.md)", "Then phase 2: offer page and payment or invoice", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
-avoid: ["No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder", "No real names or e-mail in defaultProfiles"]
+next: ["Videos for the other lessons through Singra", "Make the 186 missing covers from docs/image-prompts/education.json, then scripts/education-image-thumbs.py", "Owner: songs off in Vercel, postal address, price and buyer, terms, logo permission (docs/SALES_READINESS.md)", "Then phase 2: offer page and payment or invoice", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
+avoid: ["No macOS voices in videos (licence: personal use only)", "No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder", "No real names or e-mail in defaultProfiles"]

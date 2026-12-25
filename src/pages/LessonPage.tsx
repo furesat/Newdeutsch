@@ -27,6 +27,7 @@ import {
   TaskBlockView,
 } from '@/features/lesson/blocks';
 import { ExercisePlayer } from '@/features/exercise/ExercisePlayer';
+import { LessonVideo } from '@/features/lesson/LessonVideo';
 import { Warmup } from '@/features/lesson/Warmup';
 import { LessonNotes } from '@/components/ui/LessonNotes';
 import { Button, ProgressBar, EmptyState, Card } from '@/components/ui/primitives';
@@ -41,6 +42,7 @@ import { Landmark } from '@/components/ui/Landmarks';
 import { CountUp, ProgressTrail } from '@/components/ui/LineArt';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_FOCUS, isPortrait, lessonImage } from '@/lib/scenes';
+import { lessonVideo } from '@/lib/lessonVideo';
 import { useCamUI } from '@/lib/camUI';
 import { SceneSlot } from '@/features/district/SceneSlot';
 import { cn } from '@/lib/utils';
@@ -173,6 +175,7 @@ export default function LessonPage() {
   }
 
   const current = blocks[step];
+  const video = lessonVideo(activeLesson.id);
   const progress = ((step) / total) * 100;
 
   return (
@@ -201,7 +204,8 @@ export default function LessonPage() {
 
       <div className="grid flex-1 gap-4 px-4 py-5 pb-24 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
-          {step === 0 && <SceneImage src={lessonImage(activeLesson.id)} eager className="mb-4 aspect-[2/1] max-h-72 w-full rounded-3xl" imgClassName={isPortrait(lessonImage(activeLesson.id)) ? PORTRAIT_FOCUS : undefined} />}
+          {step === 0 && video && <LessonVideo key={activeLesson.id} video={video} />}
+          {step === 0 && !video && <SceneImage src={lessonImage(activeLesson.id)} eager className="mb-4 aspect-[2/1] max-h-72 w-full rounded-3xl" imgClassName={isPortrait(lessonImage(activeLesson.id)) ? PORTRAIT_FOCUS : undefined} />}
           {step === 0 && <SceneSlot module={activeModule} />}
           {step === 0 && <Warmup key={activeLesson.id} moduleId={activeModule.id} lessonId={activeLesson.id} />}
           <motion.div
