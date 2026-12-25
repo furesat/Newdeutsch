@@ -22,3 +22,23 @@ export const VIDEO_OF: Record<string, string> = Object.fromEntries(
 export const TOPIC_VIDEO: Record<string, string> = Object.fromEntries(
   VIDEO_TOPICS.flatMap(({ tr, bank }) => bank.map((id) => [id, tr])),
 );
+
+/** Kendi videosu olan İspanyolca ve Almanca otel dersleri. Dersler kodla üretilir; Singra dersi adından bulsun diye adlar burada açık yazılır. */
+export const STAFF_VIDEOS: { id: string }[] = [
+  { id: 'es-eder-m00-l4' },
+  { id: 'de-eder-m00-l4' },
+  { id: 'es-eder-m08-l3' },
+  { id: 'de-eder-m08-l3' },
+  { id: 'es-eder-m05-l2' },
+  { id: 'de-eder-m05-l2' },
+  { id: 'es-eder-m07-l1' },
+  { id: 'de-eder-m07-l1' },
+  { id: 'es-eder-m08-l2' },
+  { id: 'de-eder-m08-l2' },
+  { id: 'es-eder-m10-l2' },
+  { id: 'de-eder-m10-l2' },
+  { id: 'es-eder-m03-l2' },
+  { id: 'de-eder-m03-l2' },
+  { id: 'es-eder-m10-l1' },
+  { id: 'de-eder-m10-l1' },
+];
