@@ -277,6 +277,8 @@ export const tr = {
   "lesson.nextLesson": "Sonraki derse geç",
   "lesson.toTest": "Modül testine geç",
   "lesson.nextModule": "Sonraki modüle geç",
+  "lesson.video": "Ders videosu",
+  "lesson.videoError": "Video şu an açılamadı. İnternet bağlantını kontrol et; ders aşağıda devam ediyor.", "lesson.videoChapters": 'Videonun bölümleri',
   "sp.title": "Akıllı pratik",
   "sp.desc": "Her turda yeni sorular; zorlandığın kelimeler daha sık gelir, önceki modüller de araya karışır.",
   "sp.stats": "{p}/{n} kelime çalışıldı · {w} zayıf",

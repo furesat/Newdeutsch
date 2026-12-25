@@ -9,6 +9,8 @@ import { getModule } from '@/content/course';
 import { PageHeader } from '@/components/Layout';
 import { Button, Card, EmptyState } from '@/components/ui/primitives';
 import { cn } from '@/lib/utils';
+import { LessonVideo } from '@/features/lesson/LessonVideo';
+import { topicVideo } from '@/lib/lessonVideo';
 import { mcSeed, randomSeed, shuffleMc } from '@/lib/mcShuffle';
 
 type ReadingMode = 'both' | 'formula' | 'story';
@@ -130,9 +132,11 @@ function TopicLinks({ topic, onOpen }: { topic: BankTopic; onOpen: (id: string) 
 }
 
 function TopicLesson({ topic, mode, onOpen }: { topic: BankTopic; mode: ReadingMode; onOpen: (id: string) => void }) {
+  const video = topicVideo(topic.id);
   const { t } = useT();
   return (
     <div className="space-y-5 border-t border-border p-4 sm:p-5">
+      {video && <LessonVideo video={video} heading="h4" />}
       <div className={cn('grid gap-3', mode === 'both' && 'lg:grid-cols-2')}>
         {mode !== 'story' && (
           <section aria-labelledby={`formula-${topic.id}`} className="min-w-0 rounded-xl border border-primary/30 bg-primary/5 p-4">

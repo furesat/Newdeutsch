@@ -1,0 +1,31 @@
+{
+  "lessons": {
+    "m01-l1": {
+      "title": "Selamlaşma ve Vedalaşma",
+      "seconds": 274,
+      "version": "91cad632",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Kelimeler"
+        },
+        {
+          "at": 105,
+          "title": "Kural"
+        },
+        {
+          "at": 184,
+          "title": "Diyalog"
+        },
+        {
+          "at": 236,
+          "title": "Okuma"
+        },
+        {
+          "at": 251,
+          "title": "Kendini dene"
+        }
+      ]
+    }
+  }
+}

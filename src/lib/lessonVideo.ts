@@ -1,0 +1,48 @@
+import videos from '@/content/videos.json';
+import { TOPIC_VIDEO, VIDEO_OF } from '@/content/videoTopics';
+
+// Çizgi anlatımlı ders videoları. Singra üretir ve buraya koyar (docs/LESSON_VIDEOS.md):
+// public/videos/lessons/<dersId>.mp4 + .vtt (altyazı) + .webp (kapak), kaydı src/content/videos.json içinde.
+export type Chapter = { at: number; title: string };
+
+export type VideoLang = 'tr' | 'en' | 'es' | 'de';
+
+export interface LessonVideoInfo {
+  title: string;
+  seconds: number;
+  /** Anlatımın dili (altyazı da bu dildedir). */
+  lang: VideoLang;
+  /** Videonun bölümleri: başladığı saniye ve adı. */
+  chapters: Chapter[];
+  src: string;
+  captions: string;
+  poster: string;
+}
+
+type Entry = { title: string; seconds: number; version: string; chapters?: Chapter[] };
+
+/** en-…, es-… ve de-… dersleri kendi dilinde, geri kalan hepsi Türkçe anlatılır. */
+export function videoLang(lessonId: string): VideoLang {
+  const lang = /^(en|es|de)-/.exec(lessonId)?.[1];
+  return (lang as VideoLang | undefined) ?? 'tr';
+}
+
+/** Dersin videosu, kendi yoksa aynı konuyu anlatan başka dersinki; o da yoksa undefined. `v` değişince yenilenen video eski önbellekten gelmez. */
+export function lessonVideo(lessonId: string, list: Record<string, Entry> = videos.lessons): LessonVideoInfo | undefined {
+  const has = (id: string) => Object.prototype.hasOwnProperty.call(list, id);
+  const shared = Object.prototype.hasOwnProperty.call(VIDEO_OF, lessonId) ? VIDEO_OF[lessonId] : undefined;
+  const id = has(lessonId) ? lessonId : shared;
+  if (!id || !has(id)) return undefined;
+  const { title, seconds, version, chapters = [] } = list[id];
+  const file = (end: string) => `/videos/lessons/${id}.${end}?v=${encodeURIComponent(version)}`;
+  return { title, seconds, lang: videoLang(id), chapters, src: file('mp4'), captions: file('vtt'), poster: file('webp') };
+}
+
+/** Dil Bilgisi Bankası konusunun videosu (banka Türkçe anlatır). */
+export function topicVideo(topicId: string, list: Record<string, Entry> = videos.lessons): LessonVideoInfo | undefined {
+  return Object.prototype.hasOwnProperty.call(TOPIC_VIDEO, topicId) ? lessonVideo(TOPIC_VIDEO[topicId], list) : undefined;
+}
+
+export function clock(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(Math.round(seconds) % 60).padStart(2, '0')}`;
+}
