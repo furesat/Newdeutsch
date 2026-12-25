@@ -32,7 +32,8 @@ These are commercial recordings by major artists, published as MP3 at `/songs/*.
 
 | Folder | Count | Source (from docs/AGENTS.md) | Open point |
 |---|---:|---|---|
-| public/images/vocab | 100 | generated with ChatGPT image tools (docs/IMAGE_PHOTOGRAPHY_PROMPT.md) | generator terms; any real people? |
+| public/images/vocab | 128 | generated with ChatGPT image tools (docs/IMAGE_PHOTOGRAPHY_PROMPT.md) | generator terms; any real people? |
+| public/images/lessons, c1-lessons, modules | 223 planned | generated with ChatGPT image tools (docs/image-prompts/education.json), no real people or hotels | generator terms |
 | public/images/landing | 8 | generated (docs/LANDING_IMAGE_PROMPTS.md) | generator terms |
 | public/images/goethe-a1, goethe-a2 | 26 | generated; original exam-style adverts | no official logos/forms (checked in docs/GOETHE_A1.md) |
 | public/images/portraits | 19 | user-supplied photos, several showing a named person ("gulben-*") | **written consent of every person shown**, right of withdrawal |

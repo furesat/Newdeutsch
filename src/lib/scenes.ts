@@ -1,3 +1,5 @@
+import covers from '@/content/covers.json';
+
 // Tasarım sahneleri (Alp akşamı paleti). Dosyalar public/images/scenes/ altında, webp.
 const base = '/images/scenes/';
 
@@ -56,13 +58,24 @@ const sceneId = (moduleId: string) => moduleId.replace(/^(en|es|de)-/, '');
 
 export function moduleThumb(moduleId: string): string | undefined {
   const id = sceneId(moduleId);
-  if (/^(a2|b1)-/.test(id)) return `/images/modules/thumb/${id}.webp`;
-  const name = A1_MODULE_THUMBS[id];
-  return name ? `${thumbs}${name}.avif` : undefined;
+  const name = A1_MODULE_THUMBS[SAME_TOPIC[id] ?? id];
+  return cover('modules', id, true) ?? (name ? `${thumbs}${name}.avif` : undefined);
 }
 
-// Ders kapakları: public/images/lessons/<ders>.webp (960 px) + thumb/<ders>.webp (256 px kare); C1: c1-lessons/c1-<kod>.webp.
-// Üretim ve ekleme: docs/IMAGE_REQUESTS.md. Her dersin görseli testle denetlenir (word-images.test.ts).
+/** Kendi kapağı henüz üretilmemiş A2/B1 modülü, aynı konudaki A1 modülünün görselini gösterir. */
+const SAME_TOPIC: Record<string, string> = {
+  'a2-m01': 'm03', 'a2-m02': 'm03', 'a2-m03': 'm07', 'a2-m04': 'm06', 'a2-m05': 'm11', 'a2-m06': 'm10', 'a2-m07': 'm10',
+  'a2-m08': 'm13', 'a2-m09': 'm09', 'a2-m10': 'm02', 'a2-m11': 'm12', 'a2-m12': 'm05', 'a2-m13': 'm14',
+  'b1-m01': 'm03', 'b1-m02': 'm10', 'b1-m03': 'm07', 'b1-m04': 'm11', 'b1-m05': 'm06', 'b1-m06': 'm09', 'b1-m07': 'm13',
+  'b1-m08': 'm10', 'b1-m09': 'm08', 'b1-m10': 'm02', 'b1-m11': 'm09', 'b1-m12': 'm01', 'b1-m13': 'm14',
+};
+
+/** Üretilmiş kapak (960 px; small = 256 px kare); yoksa undefined. Liste: scripts/education-image-thumbs.py. */
+function cover(folder: 'lessons' | 'c1-lessons' | 'modules', id: string, small = false): string | undefined {
+  return (covers[folder] as string[]).includes(id) ? `/images/${folder}/${small ? 'thumb/' : ''}${id}.webp` : undefined;
+}
+
+// Ders kapakları (docs/IMAGE_REQUESTS.md); kapağı olmayan ders modülünün görselini gösterir.
 /** İngilizce A1'de konusu Türkçe A1'deki aynı sıradan farklı olan dersler. */
 const EN_LESSON_IMAGE: Record<string, string> = {
   'en-m02-l1': 'm00-l2',
@@ -77,17 +90,32 @@ const EN_LESSON_IMAGE: Record<string, string> = {
   'en-m11-l3': 'b1-m04-l3',
 };
 
-export function lessonImage(lessonId: string, small = false): string {
-  return `/images/lessons/${small ? 'thumb/' : ''}${EN_LESSON_IMAGE[lessonId] ?? sceneId(lessonId)}.webp`;
+export function lessonImage(lessonId: string, small = false): string | undefined {
+  const moduleId = lessonId.replace(/-l\d+$/, '');
+  return cover('lessons', EN_LESSON_IMAGE[lessonId] ?? sceneId(lessonId), small) ?? (small ? moduleThumb(moduleId) : undefined) ?? moduleHero(moduleId);
 }
 
 /** C1 dersi: kod "2.1" → c1-2-1. */
-export function c1LessonImage(code: string, small = false): string {
-  return `/images/c1-lessons/${small ? 'thumb/' : ''}c1-${code.replace(/\./g, '-')}.webp`;
+export function c1LessonImage(code: string, small = false): string | undefined {
+  return cover('c1-lessons', `c1-${code.replace(/\./g, '-')}`, small) ?? c1Image(Number(code.split('.')[0]), small ? 'thumb' : 'card');
 }
 
 /** Yüksek çözünürlüklü modül başlık görselleri (varsa); yoksa küçük konu görseli. */
 const MODULE_HERO: Record<string, string> = {
+  // Personel kursu (Eder Hotels): genel sahneler; gerçek otel fotoğrafı değildir.
+  'eder-m00': '/images/portraits/gulben-selfie-winken.webp',
+  'eder-m01': '/images/generated-2026-10/speaking/real-ai-hero.webp',
+  'eder-m02': '/images/landing/cta.webp',
+  'eder-m03': '/images/landing/cta.webp',
+  'eder-m04': '/images/landing/how.webp',
+  'eder-m05': '/images/generated-2026-10/speaking/real-priorities-hero.webp',
+  'eder-m06': `${base}tag-wohnung.webp`,
+  'eder-m07': `${base}tag-fruehstueck.webp`,
+  'eder-m08': '/images/learning-generated/21-die-kueche.avif',
+  'eder-m09': `${base}familie-lesen.webp`,
+  'eder-m10': `${base}tag-planer.webp`,
+  'eder-m11': '/images/generated-2026-10/speaking/real-nature-hero.webp',
+  'eder-m12': `${base}edelweiss.webp`,
   m00: `${base}tag-wegweiser.webp`,
   m01: '/images/portraits/gulben-selfie-winken.webp',
   m02: '/images/portraits/gulben-notizbuch-ausweis.webp',
@@ -107,10 +135,8 @@ const MODULE_HERO: Record<string, string> = {
 
 export function moduleHero(moduleId: string): string | undefined {
   const id = sceneId(moduleId);
-  // Personel kursu (Eder Hotels): genel sahneler; gerçek otel fotoğrafı değildir.
-  if (id.startsWith('eder-')) return lessonImage(`${id}-l1`);
-  if (/^(a2|b1)-/.test(id)) return `/images/modules/${id}.webp`;
-  return MODULE_HERO[id] ?? moduleThumb(id);
+  const own = id.startsWith('eder-') ? cover('lessons', `${id}-l1`) : cover('modules', id);
+  return own ?? MODULE_HERO[SAME_TOPIC[id] ?? id] ?? moduleThumb(id);
 }
 
 // Dikey (portre) sahneler — public/images/portraits/ (900×1600 webp). Kırparken yüz üst üçte birde.

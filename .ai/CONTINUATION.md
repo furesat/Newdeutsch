@@ -1,7 +1,10 @@
 st: active
-phase: done
+phase: active
 last: "Sales readiness phase 1: Las Eders logo in the staff area, neutral default profile, songs switch removes songs from UI and build, self-hosted app fonts, all lessons walked through in the browser. Includes PR #337: staff lessons without typing (choices.ts, word tiles) and picture rounds /eder/bilder."
 chg:
+- f: public/images/{vocab,lessons,c1-lessons,modules}, src/lib/scenes.ts, src/content/covers.json
+  a: add
+  n: "Word cards 128/128; covers 37/223, the rest wait for the ChatGPT limit (resets 2026-12-26 23:49 CET)"
 - f: src/features/team/LasEdersLogo.tsx, public/images/brand/las-eders.svg
   a: add
   n: "Original green on white, never recolour"
@@ -26,5 +29,5 @@ vfy:
   r: pass
 - c: "Real accounts, real phones, native speakers"
   r: skip
-next: ["Owner: songs off in Vercel, postal address, price and buyer, terms, logo permission (docs/SALES_READINESS.md)", "Then phase 2: offer page and payment or invoice", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
+next: ["Make the 186 missing covers from docs/image-prompts/education.json, then scripts/education-image-thumbs.py", "Owner: songs off in Vercel, postal address, price and buyer, terms, logo permission (docs/SALES_READINESS.md)", "Then phase 2: offer page and payment or invoice", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
 avoid: ["No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder", "No real names or e-mail in defaultProfiles"]

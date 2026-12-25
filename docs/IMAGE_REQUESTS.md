@@ -4,6 +4,15 @@
 
 **Çalışma şekli:** Her mesajda en fazla 10 satır üret (ör. “1. bölüm, 1–10”). Her görseli tablodaki dosya adıyla ver. Bir satırdaki nesne belirsizse tahmin etme, sor.
 
+## Durum (25.12.2026)
+
+Bölüm 1 (128 kelime kartı) tamam. Kapaklar üretiliyor (Singra üzerinden Codex `$imagegen`, ChatGPT aboneliği); listeye A2/B1 modülleri ile A2, B1 ve personel (Eder) dersleri de eklendi. Hazır olanlar: `src/content/covers.json`. Kapağı olmayan ders kendi modülünün görselini gösterir.
+
+- **İstemler:** `node scripts/education-image-prompts.mjs` yalnız eksik olanları `docs/image-prompts/education.json` içine yazar.
+- **Dosyalar:** `public/images/{vocab,lessons,c1-lessons,modules}/`; küçük kareler `python3 scripts/education-image-thumbs.py` ile `thumb/` altına; aynı betik `covers.json` listesini yazar.
+- **Bağlama:** `lessonImage`, `c1LessonImage`, `moduleThumb`, `moduleHero` (`src/lib/scenes.ts`), kelimeler `src/content/vocabImages.ts`. `word-images.test.ts` her dersin ve modülün gerçek bir görseli olduğunu denetler.
+- Görseller yapay zekâ üretimidir; gerçek oteli, çalışanı ya da misafiri göstermez.
+
 ## Neden bu görseller?
 
 Uygulamada modül görselleri zaten var (`public/images/learning-generated/`, `public/images/generated-2026-10/c1/`, `portraits/`, `scenes/`). Eksik olanlar şunlar:

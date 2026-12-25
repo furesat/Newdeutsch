@@ -12,7 +12,7 @@ export function SceneImage({
   imgClassName,
   children,
 }: {
-  src: string;
+  src?: string;
   alt?: string;
   eager?: boolean;
   className?: string;
@@ -22,7 +22,7 @@ export function SceneImage({
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
   return (
     <div className={cn('scene relative overflow-hidden', isPortrait(src) && 'portrait-scene', className)}>
-      {state !== 'error' && (
+      {src && state !== 'error' && (
         <img
           src={src}
           alt={alt}
