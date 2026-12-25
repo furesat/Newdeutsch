@@ -4,6 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "git": { "deploymentEnabled": { "nous/**": false } },
+  "ignoreCommand": "git diff --quiet \"${VERCEL_GIT_PREVIOUS_SHA:-none}\" HEAD -- . ':!docs' ':!.ai' ':!AGENTS.md' ':!README.md' 2>/dev/null || exit 1",
   "rewrites": [
     { "source": "/private/estate-wars", "destination": "/estate-wars.html" },
     { "source": "/private/estate-wars/:path*", "destination": "/estate-wars.html" },
