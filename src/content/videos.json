@@ -455,31 +455,31 @@
     },
     "en-m09-l3": {
       "title": "can, must, may in German",
-      "seconds": 200,
-      "version": "98c67d82",
+      "seconds": 214,
+      "version": "d93ce05b",
       "chapters": [
         {
-          "at": 12,
+          "at": 11,
           "title": "One pattern"
         },
         {
-          "at": 51,
+          "at": 53,
           "title": "Six verbs, six meanings"
         },
         {
-          "at": 101,
+          "at": 107,
           "title": "The endings"
         },
         {
-          "at": 126,
+          "at": 138,
           "title": "The dangerous pair"
         },
         {
-          "at": 140,
+          "at": 153,
           "title": "Dialogue"
         },
         {
-          "at": 155,
+          "at": 168,
           "title": "Try it yourself"
         }
       ]
