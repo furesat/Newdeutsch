@@ -546,6 +546,37 @@
         }
       ]
     },
+    "es-eder-m08-l3": {
+      "title": "El verbo, siempre segundo",
+      "seconds": 207,
+      "version": "442c2004",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "El segundo lugar"
+        },
+        {
+          "at": 54,
+          "title": "Un lugar no es una palabra"
+        },
+        {
+          "at": 92,
+          "title": "¿Y en las preguntas?"
+        },
+        {
+          "at": 121,
+          "title": "¿Y si hay dos verbos?"
+        },
+        {
+          "at": 148,
+          "title": "Diálogo"
+        },
+        {
+          "at": 161,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "es-eder-m10-l1": {
       "title": "weil, wenn, dass: el verbo al final",
       "seconds": 220,
