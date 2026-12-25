@@ -302,6 +302,33 @@
         }
       ]
     },
+    "m03-l1": {
+      "title": "der, die, das: nasıl öğrenilir?",
+      "seconds": 180,
+      "version": "6e9cc4f7",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Üç grup"
+        },
+        {
+          "at": 47,
+          "title": "Kelimenin sonuna bak"
+        },
+        {
+          "at": 73,
+          "title": "Anlam grupları"
+        },
+        {
+          "at": 111,
+          "title": "Beynine nasıl yerleşir?"
+        },
+        {
+          "at": 128,
+          "title": "Kendini dene"
+        }
+      ]
+    },
     "m04-l2": {
       "title": "Ayrılabilen fiiller",
       "seconds": 190,
