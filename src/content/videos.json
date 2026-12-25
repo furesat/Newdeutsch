@@ -869,31 +869,31 @@
     },
     "m04-l3": {
       "title": "Fiil hep ikinci sırada",
-      "seconds": 201,
-      "version": "c0f1ee31",
+      "seconds": 210,
+      "version": "ac044099",
       "chapters": [
         {
-          "at": 11,
+          "at": 9,
           "title": "İkinci sıra"
         },
         {
-          "at": 52,
+          "at": 49,
           "title": "Sıra kelime saymaz"
         },
         {
-          "at": 88,
+          "at": 92,
           "title": "Sorularda ne olur?"
         },
         {
-          "at": 115,
+          "at": 120,
           "title": "İki fiil varsa"
         },
         {
-          "at": 143,
+          "at": 149,
           "title": "Diyalog"
         },
         {
-          "at": 156,
+          "at": 162,
           "title": "Kendini dene"
         }
       ]
