@@ -40,7 +40,7 @@ import { upsertCards } from '@/lib/db';
 import { Landmark } from '@/components/ui/Landmarks';
 import { CountUp, ProgressTrail } from '@/components/ui/LineArt';
 import { SceneImage } from '@/components/ui/SceneImage';
-import { PORTRAITS } from '@/lib/scenes';
+import { PORTRAITS, lessonImage } from '@/lib/scenes';
 import { useCamUI } from '@/lib/camUI';
 import { SceneSlot } from '@/features/district/SceneSlot';
 import { cn } from '@/lib/utils';
@@ -201,6 +201,7 @@ export default function LessonPage() {
 
       <div className="grid flex-1 gap-4 px-4 py-5 pb-24 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
+          {step === 0 && <SceneImage src={lessonImage(activeLesson.id)} eager className="mb-4 aspect-[2/1] max-h-72 w-full rounded-3xl" />}
           {step === 0 && <SceneSlot module={activeModule} />}
           {step === 0 && <Warmup key={activeLesson.id} moduleId={activeModule.id} lessonId={activeLesson.id} />}
           <motion.div

@@ -55,26 +55,39 @@ const A1_MODULE_THUMBS: Record<string, string> = {
 const sceneId = (moduleId: string) => moduleId.replace(/^(en|es|de)-/, '');
 
 export function moduleThumb(moduleId: string): string | undefined {
-  const name = A1_MODULE_THUMBS[sceneId(moduleId)];
+  const id = sceneId(moduleId);
+  if (/^(a2|b1)-/.test(id)) return `/images/modules/thumb/${id}.webp`;
+  const name = A1_MODULE_THUMBS[id];
   return name ? `${thumbs}${name}.avif` : undefined;
+}
+
+// Ders kapakları: public/images/lessons/<ders>.webp (960 px) + thumb/<ders>.webp (256 px kare); C1: c1-lessons/c1-<kod>.webp.
+// Üretim ve ekleme: docs/IMAGE_REQUESTS.md. Her dersin görseli testle denetlenir (word-images.test.ts).
+/** İngilizce A1'de konusu Türkçe A1'deki aynı sıradan farklı olan dersler. */
+const EN_LESSON_IMAGE: Record<string, string> = {
+  'en-m02-l1': 'm00-l2',
+  'en-m02-l2': 'a2-m02-l2',
+  'en-m06-l2': 'm06-l3',
+  'en-m06-l3': 'm06-l2',
+  'en-m08-l2': 'm08-l3',
+  'en-m08-l3': 'm08-l2',
+  'en-m09-l2': 'm09-l3',
+  'en-m09-l3': 'm09-l2',
+  'en-m11-l2': 'm11-l3',
+  'en-m11-l3': 'b1-m04-l3',
+};
+
+export function lessonImage(lessonId: string, small = false): string {
+  return `/images/lessons/${small ? 'thumb/' : ''}${EN_LESSON_IMAGE[lessonId] ?? sceneId(lessonId)}.webp`;
+}
+
+/** C1 dersi: kod "2.1" → c1-2-1. */
+export function c1LessonImage(code: string, small = false): string {
+  return `/images/c1-lessons/${small ? 'thumb/' : ''}c1-${code.replace(/\./g, '-')}.webp`;
 }
 
 /** Yüksek çözünürlüklü modül başlık görselleri (varsa); yoksa küçük konu görseli. */
 const MODULE_HERO: Record<string, string> = {
-  // Personel kursu (Eder Hotels): genel sahneler; gerçek otel fotoğrafı değildir.
-  'eder-m00': '/images/portraits/gulben-selfie-winken.webp',
-  'eder-m01': '/images/generated-2026-10/speaking/real-ai-hero.webp',
-  'eder-m02': '/images/landing/cta.webp',
-  'eder-m03': '/images/landing/cta.webp',
-  'eder-m04': '/images/landing/how.webp',
-  'eder-m05': '/images/generated-2026-10/speaking/real-priorities-hero.webp',
-  'eder-m06': `${base}tag-wohnung.webp`,
-  'eder-m07': `${base}tag-fruehstueck.webp`,
-  'eder-m08': '/images/learning-generated/21-die-kueche.avif',
-  'eder-m09': `${base}familie-lesen.webp`,
-  'eder-m10': `${base}tag-planer.webp`,
-  'eder-m11': '/images/generated-2026-10/speaking/real-nature-hero.webp',
-  'eder-m12': `${base}edelweiss.webp`,
   m00: `${base}tag-wegweiser.webp`,
   m01: '/images/portraits/gulben-selfie-winken.webp',
   m02: '/images/portraits/gulben-notizbuch-ausweis.webp',
@@ -93,7 +106,11 @@ const MODULE_HERO: Record<string, string> = {
 };
 
 export function moduleHero(moduleId: string): string | undefined {
-  return MODULE_HERO[sceneId(moduleId)] ?? moduleThumb(moduleId);
+  const id = sceneId(moduleId);
+  // Personel kursu (Eder Hotels): genel sahneler; gerçek otel fotoğrafı değildir.
+  if (id.startsWith('eder-')) return lessonImage(`${id}-l1`);
+  if (/^(a2|b1)-/.test(id)) return `/images/modules/${id}.webp`;
+  return MODULE_HERO[id] ?? moduleThumb(id);
 }
 
 // Dikey (portre) sahneler — public/images/portraits/ (900×1600 webp). Kırparken yüz üst üçte birde.

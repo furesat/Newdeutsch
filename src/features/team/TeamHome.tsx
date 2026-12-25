@@ -5,7 +5,9 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { countDue } from '@/lib/db';
 import { ArrowRight, Check, ChevronRight, Ear, Images, Map as MapIcon, Phone, RefreshCw, Search } from 'lucide-react';
 import { SpeakButton } from '@/components/ui/SpeakButton';
+import { SceneImage } from '@/components/ui/SceneImage';
 import { Button, ProgressBar } from '@/components/ui/primitives';
+import { lessonImage } from '@/lib/scenes';
 import { useStore } from '@/store/useStore';
 import { todayStr, cn } from '@/lib/utils';
 import { randomSeed } from '@/lib/mcShuffle';
@@ -47,6 +49,7 @@ export default function TeamHome() {
         return (
           <li key={m.id}>
             <Link to={`/module/${m.id}`} className="flex min-h-[60px] items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2">
+              <SceneImage src={lessonImage(m.lessons[0].id, true)} className="h-14 w-14 shrink-0 rounded-2xl" />
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold leading-snug">{m.title}</span>
                 {m.titleDe !== m.title && <span className="block text-sm text-muted" lang="de">{m.titleDe}</span>}

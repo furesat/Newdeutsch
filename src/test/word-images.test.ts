@@ -33,7 +33,7 @@ describe('A1 kelime kartı görselleri', () => {
       for (const l of m.lessons)
         for (const b of l.blocks) if (b.type === 'vocab') for (const it of b.items) words.add(it.de.replace(/^(der|die|das)\s+/, '').toLowerCase());
     for (const k of VOCAB_IMAGE_KEYS) {
-      expect(words.has(k)).toBe(true);
+      expect(words.has(k), k).toBe(true);
       const src = vocabImage(k)!;
       expect(existsSync(resolve('public' + src))).toBe(true);
     }
@@ -47,6 +47,27 @@ describe('vocabImage parçalı kelimeler', () => {
     const { vocabImage } = await import('@/content/vocabImages');
     expect(vocabImage('das Kind → die Kinder')).toBe('/images/vocab/kind.webp');
     expect(vocabImage('das Obst / die Kasse')).toBe('/images/vocab/kasse.webp');
+  });
+});
+
+describe('Ders ve modül kapakları', () => {
+  it('her dersin ve modülün kendi kapağı var (büyük + küçük)', async () => {
+    const { c1Image, c1LessonImage, lessonImage, moduleHero, moduleThumb } = await import('@/lib/scenes');
+    const { TYPED_COURSES } = await import('@/content/course');
+    const { TEAM_COURSES } = await import('@/content/team');
+    const { parseC1 } = await import('@/content/c1');
+    const wanted = new Set<string | undefined>();
+    for (const c of [...TYPED_COURSES, ...Object.values(TEAM_COURSES)])
+      for (const m of c.modules) {
+        wanted.add(moduleHero(m.id));
+        if (!m.id.includes('eder-')) wanted.add(moduleThumb(m.id));
+        for (const l of m.lessons) [false, true].forEach((s) => wanted.add(lessonImage(l.id, s)));
+      }
+    for (const m of parseC1(readFileSync(resolve('public/c1/modules.md'), 'utf8'))) {
+      wanted.add(c1Image(m.num, 'card'));
+      for (const l of m.lessons) [false, true].forEach((s) => wanted.add(c1LessonImage(l.code, s)));
+    }
+    expect([...wanted].filter((src) => !src || !existsSync(resolve('public' + src)))).toEqual([]);
   });
 });
 

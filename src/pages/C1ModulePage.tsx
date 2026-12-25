@@ -4,9 +4,10 @@ import { ArrowLeft, ArrowRight, Check, ClipboardCheck } from 'lucide-react';
 import { useC1, findC1Module } from '@/content/c1';
 import { useStore } from '@/store/useStore';
 import { Card, Skeleton, EmptyState } from '@/components/ui/primitives';
+import { LessonThumb } from '@/components/ui/LessonThumb';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { useCamUI } from '@/lib/camUI';
-import { c1Image } from '@/lib/scenes';
+import { c1Image, c1LessonImage } from '@/lib/scenes';
 import { getLang, translate, type MessageKey } from '@/i18n';
 const tt = (key: MessageKey, vars?: Record<string, string | number>) => translate(getLang(), key, vars);
 
@@ -63,9 +64,7 @@ export default function C1ModulePage() {
             <li key={l.id}>
               <Link to={`/c1/lesson/${l.id}`}>
                 <Card className="flex items-center gap-3 p-3 transition-transform hover:-translate-y-0.5">
-                  <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-xs font-bold ${done ? 'bg-teal text-white' : 'bg-surface-2 text-muted'}`}>
-                    {done ? <Check size={18} /> : l.code}
-                  </div>
+                  <LessonThumb src={c1LessonImage(l.code, true)} done={!!done}>{done ? <Check size={22} /> : l.code}</LessonThumb>
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-semibold text-muted">{tt('c1.lessonN', { n: l.code })}</p>
                     <p className="truncate font-semibold">{l.title}</p>
