@@ -56,7 +56,7 @@ describe('teacher overview data', () => {
     expect([idle(zoe, today), idle(ana, today), idle(bo, today)]).toEqual([false, true, true]);
     expect(activeIn(zoe, today, 14)).toBe(1);
     const rows = testRows(students, course);
-    expect(rows).toHaveLength(13);
+    expect(rows).toHaveLength(course.modules.length);
     expect(rows[0]).toMatchObject({ taken: 1, passed: 1, average: 90 });
     expect(rows[1].below.map((s) => s.name)).toEqual(['=Ana;1']);
     expect(rows[2].average).toBeUndefined();

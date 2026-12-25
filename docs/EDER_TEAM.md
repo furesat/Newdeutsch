@@ -1,7 +1,7 @@
 # Eder Hotels · Team (`/eder`)
 
 German for the staff of Eder Hotels GmbH: hotel facts, Maria Alm, six departments, Salzburg / Pinzgau dialect.
-It is not a second app: modules `eder-m00…m12` (Turkish explanations), `en-eder-…` (English) `es-eder-…` (Spanish) and `de-eder-…` (German) are normal
+It is not a second app: modules `eder-m00…m13` (Turkish explanations), `en-eder-…` (English) `es-eder-…` (Spanish) and `de-eder-…` (German) are normal
 typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pronunciation, Hata Defteri and smart practice work unchanged.
 
 ## Private link
@@ -48,6 +48,8 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 - `es.ts` = Spanish for m01–m12, keyed by the German sentence or, for explanations, by the English text. Changing a text changes its key: the test reports it.
 - `de.ts` = German explained in simple German: explanations, a description for every word, standard German for dialect sentences. Plain sentences have no translation; translation exercises become dictations.
 - `more.ts` = one more job lesson per department (m05–m08 lesson 3, m09 lessons 3 and 4), all four languages inline.
+- `arrival.ts` = `m13` "Neu in Österreich" (town office, contract and pay, doctor and e-card, everyday life) plus `m01` lesson 3 (all six houses, getting here) and `m02` lesson 3 (trips by season and weather), all four languages inline. `m13` teaches **Sie** for offices and doctors; everywhere else guests stay du/ihr. In the path it follows the own job (`ARRIVAL` in `plan.ts`).
+- `/eder/ort` (`guide.ts`, `PlaceGuide.tsx`): checklist for the first weeks (ticks in localStorage `deutschweg:eder-first:<profileId>`, this device only), houses, work rights, everyday life, bus, lifts, trips, addresses. No amounts for fees or wages; the text is information, not legal advice.
 - `replies.ts` = "your turn": three situations per lesson (heard sentence, right answer, two wrong ones), German only, shown as its own step after the dialogue.
 - `tips.ts` = one extra pitfall per hotel lesson for English and for Spanish speakers.
 - Interface: `src/i18n/es.ts` is a partial layer over English (`getLang()` stays `en`, `getAppLang()` says `es`). Sprechen, Dein Weg, games and grammar are hidden from staff who do not learn in Turkish; their middle tab opens `/eder/hoeren`. Not in Spanish: general A1–B1 course (English A1 instead), Goethe, C1, games, Sprechen.
@@ -76,10 +78,20 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 | Guide: heights and capacity of the lifts | skiamade.com lift table |
 | Guide: Gemeindeamt, bank, pharmacy, doctor, supermarket | maria-alm.at, raiffeisen.at, hochkoenig-apotheke.at, doktor-gems.at, herold.at (Billa) |
 | Guide: registration in 3 days, Anmeldebescheinigung in 4 months, 141, 1450 | oesterreich.gv.at, wko.at, gesundheit.gv.at |
+| Read 2026-12-25: guests ride 620/621 and all public transport in Salzburg with the Guest Mobility Ticket (guest card and HochkönigCard alone are not valid) | hochkoenig.at (arrival to the ski region, arrival and mobility), salzburg-verkehr.at, theedercollection.com |
+| Read 2026-12-25: registration 3 days, deregistration 3 days before/after; Anmeldebescheinigung in 4 months, in person, fee | oesterreich.gv.at (Melden, Seite.120810) |
+| Read 2026-12-25: seasonal visa for people from outside the EU | migration.gv.at (Saisoniers) |
+| Read 2026-12-25: e-card photo, insurance valid without the card | chipkarte.at, wko.at |
+| Read 2026-12-25: 40 h, 11 h and 36 h rest, rota two weeks ahead, trial month, extra payments, 4 months for overtime claims | wko.at (collective agreement hotel and catering, text from November 2024; wage agreement 2026), arbeiterkammer.at |
+| Read 2026-12-25: sick leave, private diagnosis | arbeiterkammer.at, wko.at |
+| Read 2026-12-25: Arbeiterkammer Pinzgau, Bezirkshauptmannschaft Zell am See, UNDOK | sbg.arbeiterkammer.at, oesterreich.gv.at, undok.at |
+| Read 2026-12-25: deposit 25 cents, not on milk; winter tyres 1 Nov – 15 April; alcohol limits | oesterreich.gv.at, recycling-pfand.at |
+| Read 2026-12-25: six businesses, tom Almhütte 1,166 m and hours, eleven apartments, Maria & Josef | theedercollection.com, edertom.com, ederapartments.com |
+| Read 2026-12-25: Prinzenberg, Jufenalm, Biberg, ice rink, Krimml, Großglockner, Kitzsteinhorn, Nationalparkwelten | salzburgerland.com, jufenalm.at, skiamade.com, theedercollection.com, wasserfaelle-krimml.at, grossglockner.at, kitzsteinhorn.at, nationalparkzentrum.at |
 | Alcohol from 16, spirits from 18 | salzburg.gv.at (Jugendschutz) |
 
-To verify by the hotel: number of rooms at Hotel eder and Hotel SEPP (not published, therefore not taught), current times, assembly points.
-To verify by a native Spanish speaker: `es.ts`, `basics.ts`, `tips.ts` and `src/i18n/es.ts` (written by the AI, not reviewed).
+To verify by the hotel: the work and arrival information in `arrival.ts` and `guide.ts` (who signs the Meldezettel, where e-card photos are taken), number of rooms at Hotel eder and Hotel SEPP (not published, therefore not taught), current times, assembly points.
+To verify by a native Spanish speaker: `es.ts`, `basics.ts`, `tips.ts`, `arrival.ts`, `guide.ts` and `src/i18n/es.ts` (written by the AI, not reviewed).
 To verify by a local speaker: all spellings and meanings in `eder-m11` / `eder-m12` that are not in the table (general Central Bavarian forms).
 
 ## Pictures

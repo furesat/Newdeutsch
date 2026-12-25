@@ -34,7 +34,8 @@ export interface TeamLesson {
   min: number;
   words: TeamWord[];
   grammar: { title: Bi; md: Bi; ex: Tri[]; pit?: Bi[] };
-  dialogue: { at: Bi; lines: readonly (readonly [string, string, string, string, string?])[] };
+  /** formal: Amt oder Arzt (Sie). */
+  dialogue: { at: Bi; formal?: boolean; lines: readonly (readonly [string, string, string, string, string?])[] };
   reading: { title: Bi; text: Tri; qa: readonly (readonly [string, string])[] };
   note: { title: Bi; md: Bi };
   ex: TeamExercise[];
@@ -161,7 +162,7 @@ function lesson(l: TeamLesson, moduleId: string, i: number, lang: TeamLang, n: n
   const replies = (REPLIES[`${n}-${i + 1}`] ?? []).map((r) => reply(r, lang));
   const blocks: Block[] = [
     { type: 'vocab', title: p(l.title), items: vocab(l.words, lang) },
-    { type: 'dialogue', situation: p(l.dialogue.at), register: 'informell', lines: l.dialogue.lines.map(([speaker, ...line]) => ({ speaker, ...m(line) })) },
+    { type: 'dialogue', situation: p(l.dialogue.at), register: l.dialogue.formal ? 'formell' : 'informell', lines: l.dialogue.lines.map(([speaker, ...line]) => ({ speaker, ...m(line) })) },
     ...(replies.length ? [{ type: 'exercise' as const, title: fixed('replies', lang), items: replies }] : []),
     { type: 'grammar', title: p(l.grammar.title), explanationMd: flat(p(l.grammar.md)), examples: l.grammar.ex.map(m), pitfalls: tip ? [...(l.grammar.pit?.map(p) ?? []), tip] : l.grammar.pit?.map(p) },
     { type: 'reading', title: p(l.reading.title), textDe: l.reading.text[0], textTr: m(l.reading.text).tr, questions: l.reading.qa.map(([q, a], k) => ({ q, a, wrong: READING_WRONG[`${n}-${i + 1}`]?.[k] })) },

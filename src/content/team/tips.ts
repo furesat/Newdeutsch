@@ -31,4 +31,10 @@ export const TIPS: Record<string, { en: string; es: string }> = {
   '11-2': { en: 'oa is two quick vowels, "o-a": koa, woaß.', es: 'oa suena como en "canoa": koa (kein), woaß (weiß).' },
   '12-1': { en: 'auffi = up, owi = down, eini = in, aussi = out.', es: 'Piensa en verbos: auffi = subir, owi = bajar, eini = entrar, aussi = salir.' },
   '12-2': { en: 'Speck is smoked pork, often served cold in thin slices.', es: 'Speck es tocino o panceta ahumada: siempre es cerdo.' },
+  '1-3': { en: 'No "to" after kann: Dort kann man essen, never "zu essen".', es: '"Se puede comer" = man kann essen. El infinitivo va siempre al final.' },
+  '2-3': { en: '"When it rains" = wenn es regnet. "wann" only asks for a time.', es: '"Cuando llueve" = wenn es regnet. "wann" es solo para preguntar.' },
+  '13-1': { en: 'English has one "you". In an office choose Sie; among colleagues du.', es: 'Sie es "usted". Al hablar suena igual que sie (ella, ellos); al escribir va con mayúscula.' },
+  '13-2': { en: '"I have worked here since May" uses the present: Ich arbeite seit Mai hier.', es: '"Llevo dos meses aquí" = Ich bin seit zwei Monaten hier, con el verbo en presente.' },
+  '13-3': { en: 'False friend: das Rezept is a prescription (or a recipe). A receipt is der Kassabon.', es: '"Me duele la espalda" = Mein Rücken tut weh. Lo que duele es el sujeto de la frase.' },
+  '13-4': { en: 'Works like "I pick it up": the small word goes to the end. Ich nehme die Flasche mit.', es: '"Hacer la compra" es una sola palabra: einkaufen. En la frase se separa: Ich kaufe ein.' },
 };

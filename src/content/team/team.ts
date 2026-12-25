@@ -251,6 +251,7 @@ export const m10: TeamModule = {
         { w: ['der Sammelplatz', 'toplanma yeri', 'assembly point'], pl: 'die Sammelplätze', ex: ['Alle gehen zum Sammelplatz.', 'Herkes toplanma yerine gidiyor.', 'Everyone goes to the assembly point.'] },
       ],
       dialogue: {
+        formal: true,
         at: ['144’ü aramak', 'Calling 144'],
         lines: [
           ['Paul', 'Notruf Rettung, wo genau ist der Notfallort?', 'Ambulans acil hattı, olay yeri tam nerede?', 'Ambulance emergency, where exactly is the emergency?'],

@@ -116,6 +116,7 @@ const MODULE_HERO: Record<string, string> = {
   'eder-m10': `${base}tag-planer.webp`,
   'eder-m11': '/images/generated-2026-10/speaking/real-nature-hero.webp',
   'eder-m12': `${base}edelweiss.webp`,
+  'eder-m13': '/images/portraits/gulben-notizbuch-ausweis.webp',
   m00: `${base}tag-wegweiser.webp`,
   m01: '/images/portraits/gulben-selfie-winken.webp',
   m02: '/images/portraits/gulben-notizbuch-ausweis.webp',
