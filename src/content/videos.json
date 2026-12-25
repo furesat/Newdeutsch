@@ -155,6 +155,33 @@
         }
       ]
     },
+    "en-m13-l2": {
+      "title": "Perfekt: haben or sein?",
+      "seconds": 208,
+      "version": "816d601b",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "A past with two parts"
+        },
+        {
+          "at": 56,
+          "title": "When do I need sein?"
+        },
+        {
+          "at": 116,
+          "title": "How to build the participle"
+        },
+        {
+          "at": 154,
+          "title": "Dialogue"
+        },
+        {
+          "at": 167,
+          "title": "Try it yourself"
+        }
+      ]
+    },
     "m01-l1": {
       "title": "Selamlaşma ve Vedalaşma",
       "seconds": 274,
