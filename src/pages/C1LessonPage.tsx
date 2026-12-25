@@ -1,3 +1,5 @@
+import { SceneImage } from '@/components/ui/SceneImage';
+import { c1LessonImage } from '@/lib/scenes';
 import { useMemo, useState } from 'react';
 import { parseC1Activities } from '@/content/c1activities';
 import { C1Activities } from '@/features/c1/Activities';
@@ -102,6 +104,7 @@ function C1LessonInner({ module, lesson }: { module: C1Module; lesson: C1Lesson 
       </div>
 
       <div className="flex-1 px-4 py-4">
+        {step === 0 && <SceneImage src={c1LessonImage(lesson.code)} eager className="mb-4 aspect-[2/1] max-h-72 w-full rounded-3xl" />}
         <motion.div key={step} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }}>
           {section ? <SectionView section={section} source={source} /> : <C1Markdown text={lesson.bodyMd} source={source} />}
         </motion.div>

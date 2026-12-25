@@ -164,6 +164,16 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-12-25 — Lesson and module covers, phase 1
+
+chg:
+- f: public/images/{vocab,lessons,c1-lessons,modules}/, scripts/education-image-{prompts.mjs,thumbs.py}, docs/image-prompts/education.json
+  a: add
+  n: last 28 A1 word cards (128 of 128) + first 37 of 223 covers for A1/A2/B1/C1/staff lessons and A2/B1 modules (AI generated, WebP; prompts for the missing ones: docs/image-prompts/education.json; docs/IMAGE_REQUESTS.md)
+- f: src/lib/scenes.ts, src/content/covers.json, src/components/ui/LessonThumb.tsx, src/pages/{ModuleDetail,LessonPage,C1ModulePage,C1LessonPage}.tsx, src/features/team/TeamHome.tsx
+  a: edit
+  n: cover on the first step of a lesson, thumbs in the lesson and staff module lists; a lesson without its own cover shows its module picture; word-images.test.ts checks that every picture exists
+
 ## 2026-12-25 — Sales readiness phase 1
 
 chg:

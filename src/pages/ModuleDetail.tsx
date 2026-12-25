@@ -16,7 +16,8 @@ import { useCamUI } from '@/lib/camUI';
 import { isModuleOpen } from '@/lib/moduleAccess';
 import { isTeamModuleId } from '@/content/team/ids';
 import { TEAM_HOME } from '@/lib/teamAccess';
-import { PORTRAIT_FOCUS, isPortrait, moduleHero } from '@/lib/scenes';
+import { PORTRAIT_FOCUS, isPortrait, lessonImage, moduleHero } from '@/lib/scenes';
+import { LessonThumb } from '@/components/ui/LessonThumb';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { ProgressTrail, ScoreGauge } from '@/components/ui/LineArt';
 import { useStore } from '@/store/useStore';
@@ -180,14 +181,9 @@ function ModuleDetailInner({ id }: { id: string }) {
           const done = progress.completedLessons[l.id];
           const inner = (
             <Card className={cn('flex items-center gap-3', !unlocked && 'opacity-70')}>
-              <div
-                className={cn(
-                  'grid h-10 w-10 shrink-0 place-items-center rounded-xl',
-                  done ? 'bg-teal text-white' : unlocked ? 'bg-primary-soft text-primary' : 'bg-surface-2 text-muted',
-                )}
-              >
-                {done ? <Check size={20} /> : unlocked ? <Play size={18} fill="currentColor" /> : <Lock size={16} />}
-              </div>
+              <LessonThumb src={lessonImage(l.id, true)} done={!!done} dim={!unlocked}>
+                {done ? <Check size={22} /> : unlocked ? <Play size={18} fill="currentColor" /> : <Lock size={16} />}
+              </LessonThumb>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-bold">{l.title}</p>
                 <p className="truncate text-xs text-muted">{l.canDo}</p>
@@ -395,15 +391,9 @@ function CamModule({
             const current = unlocked && i === nextIdx;
             const node = (
               <div className={cn('glass flex items-center gap-3 rounded-[22px] p-3', current && 'lesson-current', !unlocked && 'opacity-70')}>
-                <span
-                  className={cn(
-                    'relative z-[1] grid h-11 w-11 shrink-0 place-items-center rounded-full',
-                    done || current ? 'dusk-cta text-white' : 'bg-text/10 text-muted',
-                    current && 'mic-breath',
-                  )}
-                >
-                  {done ? <Check size={20} strokeWidth={3} aria-hidden /> : unlocked ? <Play size={17} fill="currentColor" className="ml-0.5" aria-hidden /> : <Lock size={16} aria-hidden />}
-                </span>
+                <LessonThumb src={lessonImage(l.id, true)} done={done} dim={!unlocked} className={cn('z-[1]', current && 'mic-breath')}>
+                  {done ? <Check size={22} strokeWidth={3} aria-hidden /> : unlocked ? <Play size={18} fill="currentColor" className="ml-0.5" aria-hidden /> : <Lock size={16} aria-hidden />}
+                </LessonThumb>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[12px] font-semibold text-muted">
                     {t('mod.lessonN', { n: i + 1 })}
