@@ -124,6 +124,37 @@
         }
       ]
     },
+    "de-eder-m10-l1": {
+      "title": "weil, wenn, dass: Verb ans Ende",
+      "seconds": 224,
+      "version": "83a809e9",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Aus zwei Sätzen wird einer"
+        },
+        {
+          "at": 59,
+          "title": "Vier Wörter, eine Regel"
+        },
+        {
+          "at": 96,
+          "title": "Verb, Komma, Verb"
+        },
+        {
+          "at": 135,
+          "title": "Und bei zwei Verben?"
+        },
+        {
+          "at": 167,
+          "title": "Dialog"
+        },
+        {
+          "at": 180,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "en-m00-l1": {
       "title": "der, die, das: how to learn them",
       "seconds": 187,
