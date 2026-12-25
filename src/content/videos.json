@@ -186,6 +186,37 @@
         }
       ]
     },
+    "en-m09-l3": {
+      "title": "can, must, may in German",
+      "seconds": 200,
+      "version": "98c67d82",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "One pattern"
+        },
+        {
+          "at": 51,
+          "title": "Six verbs, six meanings"
+        },
+        {
+          "at": 101,
+          "title": "The endings"
+        },
+        {
+          "at": 126,
+          "title": "The dangerous pair"
+        },
+        {
+          "at": 140,
+          "title": "Dialogue"
+        },
+        {
+          "at": 155,
+          "title": "Try it yourself"
+        }
+      ]
+    },
     "en-m12-l3": {
       "title": "wenn, weil, dass: verb to the end",
       "seconds": 225,
