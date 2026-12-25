@@ -271,6 +271,37 @@
         }
       ]
     },
+    "m04-l3": {
+      "title": "Fiil hep ikinci sırada",
+      "seconds": 201,
+      "version": "c0f1ee31",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "İkinci sıra"
+        },
+        {
+          "at": 52,
+          "title": "Sıra kelime saymaz"
+        },
+        {
+          "at": 88,
+          "title": "Sorularda ne olur?"
+        },
+        {
+          "at": 115,
+          "title": "İki fiil varsa"
+        },
+        {
+          "at": 143,
+          "title": "Diyalog"
+        },
+        {
+          "at": 156,
+          "title": "Kendini dene"
+        }
+      ]
+    },
     "m05-l1": {
       "title": "Akkusativ: ein Kaffee, einen Kaffee",
       "seconds": 211,
