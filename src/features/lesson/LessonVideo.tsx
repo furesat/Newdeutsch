@@ -51,7 +51,22 @@ export function LessonVideo({ video, heading: Heading = 'h2' }: { video: LessonV
           ))}
         </ul>
       )}
-      {failed && <p role="status" className="mt-2 text-sm text-muted">{t('lesson.videoError')}</p>}
+      {failed && (
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <p role="status" className="text-sm text-muted">{t('lesson.videoError')}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setFailed(false);
+              player.current?.load();
+              void player.current?.play()?.catch(() => undefined);
+            }}
+            className="min-h-11 rounded-full border border-border bg-surface-2 px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            {t('quiz.retry')}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

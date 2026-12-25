@@ -111,6 +111,18 @@ describe('/api/tts permanent archive (Vercel Blob)', () => {
     vi.stubEnv('BLOB_STORE_ID', 'store_test');
     expect(ttsStoreEnabled()).toBe(true);
   });
+  it('leaves a suspended store alone for a while instead of asking it for every sentence', async () => {
+    vi.resetModules();
+    const { get } = await import('@vercel/blob');
+    const store = await import('../../api/_ttsStore');
+    vi.stubEnv('BLOB_READ_WRITE_TOKEN', 'vercel_blob_rw_test');
+    vi.mocked(get).mockRejectedValueOnce(new Error('Vercel Blob: This store has been suspended.'));
+    expect(store.ttsStoreEnabled()).toBe(true);
+    expect(await store.readStoredSpeech('tts/v2/x/y.mp3')).toBeNull();
+    expect(store.ttsStoreEnabled()).toBe(false);
+    await store.saveStoredSpeech('tts/v2/x/y.mp3', Buffer.from([1]));
+    expect(blob.puts).toBe(0);
+  });
   it('keys by voice and text only — one file per sentence, speed applied on the client', () => {
     const a = ttsStorePath('de-AT-IngridNeural', 'Hallo');
     expect(a).toMatch(/^tts\/v2\/de-AT-IngridNeural\/[0-9a-f]{64}\.mp3$/);

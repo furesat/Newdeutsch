@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useT, type MessageKey } from '@/i18n';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { X, ArrowLeft, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon } from 'lucide-react';
+import { X, ArrowLeft, ArrowRight, Star, PencilLine, BookA, GraduationCap, MessagesSquare, BookOpen, Globe2, Layers, Mic, ListChecks, type LucideIcon, Clapperboard } from 'lucide-react';
 import { useNextModuleId } from '@/features/team/useNextModule';
 import { useTeamCopy } from '@/features/team/copy';
 import { isTeamModuleId } from '@/content/team/ids';
@@ -42,7 +42,7 @@ import { Landmark } from '@/components/ui/Landmarks';
 import { CountUp, ProgressTrail } from '@/components/ui/LineArt';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_FOCUS, isPortrait, lessonImage } from '@/lib/scenes';
-import { lessonVideo } from '@/lib/lessonVideo';
+import { clock, lessonVideo } from '@/lib/lessonVideo';
 import { useCamUI } from '@/lib/camUI';
 import { SceneSlot } from '@/features/district/SceneSlot';
 import { cn } from '@/lib/utils';
@@ -89,6 +89,7 @@ export default function LessonPage() {
   const [step, setStep] = useState(0);
   const [finishedLessonId, setFinishedLessonId] = useState<string | null>(null);
   const [confirmExit, setConfirmExit] = useState(false);
+  const [watching, setWatching] = useState(false);
   const { t } = useT();
 
   const hydrated = useStore((s) => s.hydrated);
@@ -112,6 +113,7 @@ export default function LessonPage() {
 
   useEffect(() => {
     setConfirmExit(false);
+    setWatching(false);
   }, [id]);
 
   useEffect(() => {
@@ -204,10 +206,15 @@ export default function LessonPage() {
 
       <div className="grid flex-1 gap-4 px-4 py-5 pb-24 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
-          {step === 0 && video && <LessonVideo key={activeLesson.id} video={video} />}
+          {video && (step === 0 || watching) && <LessonVideo key={`video-${activeLesson.id}`} video={video} />}
+          {video && step > 0 && !watching && (
+            <Button variant="secondary" size="md" className="mb-4" onClick={() => setWatching(true)}>
+              <Clapperboard size={16} aria-hidden /> {t('lesson.video')} <span className="tabular-nums text-muted">{clock(video.seconds)}</span>
+            </Button>
+          )}
           {step === 0 && !video && <SceneImage src={lessonImage(activeLesson.id)} eager className="mb-4 aspect-[2/1] max-h-72 w-full rounded-3xl" imgClassName={isPortrait(lessonImage(activeLesson.id)) ? PORTRAIT_FOCUS : undefined} />}
           {step === 0 && <SceneSlot module={activeModule} />}
-          {step === 0 && <Warmup key={activeLesson.id} moduleId={activeModule.id} lessonId={activeLesson.id} />}
+          {step === 0 && <Warmup key={`warmup-${activeLesson.id}`} moduleId={activeModule.id} lessonId={activeLesson.id} />}
           <motion.div
             key={step}
             initial={cam ? { opacity: 0, x: 28 } : { opacity: 0, y: 10 }}
