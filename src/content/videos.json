@@ -695,31 +695,31 @@
     },
     "es-eder-m08-l3": {
       "title": "El verbo, siempre segundo",
-      "seconds": 207,
-      "version": "442c2004",
+      "seconds": 222,
+      "version": "d45a4c3d",
       "chapters": [
         {
           "at": 12,
           "title": "El segundo lugar"
         },
         {
-          "at": 54,
+          "at": 57,
           "title": "Un lugar no es una palabra"
         },
         {
-          "at": 92,
+          "at": 100,
           "title": "¿Y en las preguntas?"
         },
         {
-          "at": 121,
+          "at": 131,
           "title": "¿Y si hay dos verbos?"
         },
         {
-          "at": 148,
+          "at": 161,
           "title": "Diálogo"
         },
         {
-          "at": 161,
+          "at": 175,
           "title": "Ponte a prueba"
         }
       ]
