@@ -838,31 +838,31 @@
     },
     "m04-l2": {
       "title": "Ayrılabilen fiiller",
-      "seconds": 190,
-      "version": "aeef98f0",
+      "seconds": 204,
+      "version": "b9cba4bc",
       "chapters": [
         {
-          "at": 13,
+          "at": 11,
           "title": "Bir fiil, iki parça"
         },
         {
-          "at": 52,
+          "at": 49,
           "title": "Küçük parça anlamı değiştirir"
         },
         {
-          "at": 82,
+          "at": 84,
           "title": "Hangi fiiller ayrılır?"
         },
         {
-          "at": 116,
+          "at": 127,
           "title": "Ne zaman birleşik kalır?"
         },
         {
-          "at": 131,
+          "at": 143,
           "title": "Diyalog"
         },
         {
-          "at": 146,
+          "at": 158,
           "title": "Kendini dene"
         }
       ]
