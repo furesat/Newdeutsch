@@ -62,6 +62,33 @@
         }
       ]
     },
+    "en-m00-l1": {
+      "title": "der, die, das: how to learn them",
+      "seconds": 187,
+      "version": "b9a82013",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Three groups"
+        },
+        {
+          "at": 50,
+          "title": "Look at the end of the word"
+        },
+        {
+          "at": 81,
+          "title": "Groups of meaning"
+        },
+        {
+          "at": 119,
+          "title": "How does it stay in your head?"
+        },
+        {
+          "at": 134,
+          "title": "Try it yourself"
+        }
+      ]
+    },
     "en-m04-l2": {
       "title": "Verbs that split in two",
       "seconds": 198,
