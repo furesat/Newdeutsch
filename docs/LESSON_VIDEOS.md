@@ -19,6 +19,6 @@ Verimli yol: tek sahne planı yazılır; Almanca cümleler, tablolar ve çizimle
 
 ## Kurallar
 - Kelime, cümle ve çeviri dersin kendisinden alınır (`src/content/modules`, `a2`, `b1`).
-- Ses, uygulamanın kendi sesidir (`/api/tts`). macOS sesleri kullanılmaz: lisansları yalnız kişisel kullanım içindir.
+- Ses, uygulamanın kendi sesidir (`/api/tts`). Anlatım sesleri: tr Harper, en Emily, es Marta (`…:MAI-Voice-2.1`, Azure önizleme), de Katja; öğretilen Almancayı öbür Almanca sesler söyler. Bir açıklamayı tek ses okur, uzun metin cümle sınırından bölünür. macOS sesleri kullanılmaz: lisansları yalnız kişisel kullanım içindir.
 - Gerçek kişi, misafir, otel bilgisi yok.
 - Videolar önceden indirilmez (PWA); yalnız oynatılınca iner.
