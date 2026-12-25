@@ -93,7 +93,7 @@ describe('team content', () => {
     expect(COURSE_EDER.modules.map((m) => `en-${m.id}`)).toEqual(COURSE_EDER_EN.modules.map((m) => m.id));
     expect(COURSE_EDER.modules.map((m) => `es-${m.id}`)).toEqual(COURSE_EDER_ES.modules.map((m) => m.id));
     expect(COURSE_EDER.modules.map((m) => `de-${m.id}`)).toEqual(COURSE_EDER_DE.modules.map((m) => m.id));
-    expect(COURSE_EDER.modules).toHaveLength(13);
+    expect(COURSE_EDER.modules).toHaveLength(14);
     for (const { l } of lessons) expect(isTeamModuleId(l.id)).toBe(true);
   });
   it('stays out of level choice and the public dictionary', () => {
@@ -120,7 +120,11 @@ describe('team content', () => {
     expect(strip.match(/[ğışİŞĞ]/g)).toBeNull();
   });
   it('guests are addressed with du/ihr, never Sie', () => {
-    for (const { l } of lessons) for (const b of l.blocks) if (b.type === 'dialogue') for (const x of b.lines) expect(x.de, l.id).not.toMatch(/\bIhnen\b|(können|möchten|haben) Sie\b/);
+    // m13 spielt im Gemeindeamt und beim Arzt: dort ist Sie richtig und wird gelehrt.
+    for (const { m, l } of lessons) if (m.order !== 13) for (const b of l.blocks) if (b.type === 'dialogue') for (const x of b.lines) expect(x.de, l.id).not.toMatch(/\bIhnen\b|(können|möchten|haben) Sie\b/);
+  });
+  it('a dialogue is marked formal exactly when it uses Sie', () => {
+    for (const { l } of lessons) for (const b of l.blocks) if (b.type === 'dialogue') expect(b.register === 'formell', l.id).toBe(b.lines.some((x) => /\w+(en|ind) Sie\b/.test(x.de)));
   });
   it('order items can be solved from their words', () => {
     for (const { l } of lessons) for (const b of l.blocks) if (b.type === 'exercise') for (const it of b.items) if (it.kind === 'order') expect([...it.words].sort()).toEqual(it.answer.split(' ').sort());
@@ -178,7 +182,7 @@ describe('team plan', () => {
     expect(nextLesson(COURSE_EDER, 'kitchen', {})?.lesson.id).toBe('eder-m00-l1');
     // Biraz bilen temel modülü atlar; Türkçede biten ders İspanyolcada da bitmiştir.
     expect(nextLesson(COURSE_EDER_ES, 'kitchen', {}, false)?.lesson.id).toBe('es-eder-m01-l1');
-    expect(nextLesson(COURSE_EDER_ES, 'kitchen', { 'eder-m01-l1': true, 'en-eder-m01-l2': true }, false)?.lesson.id).toBe('es-eder-m08-l1');
+    expect(nextLesson(COURSE_EDER_ES, 'kitchen', { 'eder-m01-l1': true, 'en-eder-m01-l2': true, 'de-eder-m01-l3': true }, false)?.lesson.id).toBe('es-eder-m08-l1');
     expect(lessonDone('eder-m01-l1', { 'en-eder-m01-l1': true })).toBe(true);
   });
   it('finds phrases in Turkish, English, Spanish and German without special letters', () => {
@@ -221,7 +225,7 @@ describe('Spanish version', () => {
     for (const v of Object.values(ES)) expect((v.match(/\*\*/g) ?? []).length % 2, v).toBe(0);
   });
   it('gives English and Spanish speakers their own tip in every hotel lesson', () => {
-    expect(Object.keys(TIPS)).toHaveLength(30);
+    expect(Object.keys(TIPS)).toHaveLength(36);
     for (const c of [COURSE_EDER_EN, COURSE_EDER_ES])
       for (const m of c.modules.filter((x) => x.order > 0))
         m.lessons.forEach((l, i) => expect(JSON.stringify(l.blocks), l.id).toContain(JSON.stringify(TIPS[`${m.order}-${i + 1}`][c.lang as 'en' | 'es']).slice(1, -1)));
@@ -271,7 +275,8 @@ describe('German explained in German', () => {
   const english = /\b(the|you|your|and|with|what|which|where|how|guest|room)\b/i;
   it('leaves no English in lessons', () => {
     const walk = (a: unknown): string[] => (typeof a === 'string' ? [a] : a && typeof a === 'object' ? Object.values(a).flatMap(walk) : []);
-    for (const s of walk(COURSE_EDER_DE.modules)) expect(s).not.toMatch(english);
+    // Tek istisna: Biletin resmî adı.
+    for (const s of walk(COURSE_EDER_DE.modules)) expect(s.replace(/Guest Mobility Ticket/g, '')).not.toMatch(english);
   });
   it('describes every word without repeating it, each description once', () => {
     const words = COURSE_EDER_DE.modules.flatMap((m) => m.lessons.flatMap((l) => l.blocks.flatMap((b) => (b.type === 'vocab' ? b.items : []))));
@@ -358,6 +363,22 @@ describe('team UI', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Maria Alm rehberi' })).toBeInTheDocument();
     expect(document.querySelector('a[href="tel:+4365847705"]')).toBeTruthy();
     expect(document.querySelectorAll('a[href^="https://www.google.com/maps"]').length).toBe(guide.LIFTS.length + guide.PLACES.length);
+  });
+  it('guide: first steps can be ticked and stay ticked for this profile', () => {
+    const view = () => render(<MemoryRouter><PlaceGuide /></MemoryRouter>);
+    const box = () => screen.getByRole('checkbox', { name: /adresini kaydet/ });
+    view();
+    expect(screen.getAllByRole('checkbox')).toHaveLength(guide.FIRST.length);
+    fireEvent.click(box());
+    cleanup();
+    view();
+    expect(box()).toBeChecked();
+    expect(screen.getByRole('status')).toHaveTextContent(`1 / ${guide.FIRST.length}`);
+    fireEvent.click(box());
+    expect(box()).not.toBeChecked();
+  });
+  it('guide: guests ride the 620 with the Guest Mobility Ticket', () => {
+    for (const t of guide.BUS_TIP) expect(t).toContain('Guest Mobility Ticket');
   });
   it('shows the Las Eders logo in its original colour on every entry screen', async () => {
     const svg = readFileSync('public/images/brand/las-eders.svg', 'utf8');

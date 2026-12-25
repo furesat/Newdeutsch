@@ -174,4 +174,34 @@ export const REPLIES: Record<string, readonly Reply[]> = {
     ['A Hoibe, bitte!', 'Kommt sofort! Ein halber Liter Bier.', 'Kommt sofort! Ein halbes Brot.', 'Kommt sofort! Ein halbes Zimmer.'],
     ['Magst du ein Schnapsl?', 'Danke, für mich ein Almdudler.', 'Danke, ich trage keine Tracht.', 'Danke, die Kühe sind im Tal.'],
   ],
+  '1-3': [
+    ['Wir kommen ohne Auto. Geht das?', 'Ja, mit dem Zug nach Saalfelden und dann mit dem Bus.', 'Ja, die Almhütte hat eine Terrasse.', 'Nein, das Frühstück ist um sieben Uhr.'],
+    ['Wo kann ich ein kleines Geschenk kaufen?', 'Im Dorfladen am Dorfplatz.', 'Im Skidepot im Keller.', 'Auf der Autobahn.'],
+    ['Kann man auf der Almhütte schlafen?', 'Nein, aber man kann dort gut essen.', 'Ja, mit einer Vignette.', 'Nein, der Zug ist schon weg.'],
+  ],
+  '2-3': [
+    ['Es regnet. Was können wir machen?', 'Bei Regen lohnt sich ein Museum.', 'Geht im Prinzensee schwimmen!', 'Der Hirsch ist sehr groß.'],
+    ['Ist die Großglocknerstraße im Jänner offen?', 'Nein, sie ist im Winter gesperrt.', 'Ja, sie ist immer offen.', 'Ja, mit dem Schlitten.'],
+    ['Wie weit ist der See von der Bergstation?', 'Nur zehn Minuten zu Fuß.', 'Nur zehn Euro.', 'Er ist 380 Meter hoch.'],
+  ],
+  '13-1': [
+    ['Haben Sie Ihren Reisepass dabei?', 'Ja, hier bitte.', 'Ja, ich bin müde.', 'Nein, ich esse später.'],
+    ['Wann sind Sie eingezogen?', 'Vorgestern.', 'In Zimmer 12.', 'Mit dem Bus.'],
+    ['Bitte füllen Sie das Formular aus.', 'Gern. Haben Sie einen Stift?', 'Gern. Ich trinke es kalt.', 'Danke, ich habe schon gegessen.'],
+  ],
+  '13-2': [
+    ['Hast du den Vertrag schon unterschrieben?', 'Noch nicht, ich habe noch eine Frage.', 'Ja, er schmeckt gut.', 'Nein, er ist aus Spanien.'],
+    ['Wie lange bleibst du bei uns?', 'Die ganze Saison, bis April.', 'Mit dem Fahrrad.', 'Vierzig Euro.'],
+    ['Stimmen die Stunden auf deiner Lohnabrechnung?', 'Ich vergleiche sie mit meiner Liste.', 'Ich ziehe sie morgen an.', 'Ich komme um neun Uhr aus Wien.'],
+  ],
+  '13-3': [
+    ['Seit wann haben Sie Fieber?', 'Seit gestern Abend.', 'Bis nächsten Sommer.', 'In der Apotheke.'],
+    ['Haben Sie Ihre e-card dabei?', 'Ja, hier ist sie.', 'Ja, zweimal am Tag.', 'Nein, ich nehme den Bus.'],
+    ['Nehmen Sie die Tabletten nach dem Essen.', 'Gut. Wie oft am Tag?', 'Gut. Mit Milch oder Zucker?', 'Gut. In welchem Stock?'],
+  ],
+  '13-4': [
+    ['Brauchst du ein Sackerl?', 'Nein danke, ich habe eine Tasche.', 'Ja, ich bin sehr müde.', 'Nein, heute ist Dienstag.'],
+    ['Zahlst du bar oder mit Karte?', 'Mit Karte, bitte.', 'Mit Käse, bitte.', 'Am Sonntag, bitte.'],
+    ['Wohin mit den leeren Flaschen?', 'Zurück in den Supermarkt.', 'Zurück in den Kühlschrank.', 'Unter das Bett.'],
+  ],
 };

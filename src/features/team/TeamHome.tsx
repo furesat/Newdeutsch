@@ -20,7 +20,7 @@ import { usePicCopy } from './picturesCopy';
 import { TeacherCard } from './TeacherCard';
 import { useTeacherCopy } from './teacherCopy';
 import { VillageScene } from './VillageScene';
-import { AT_VOICE, BASICS, PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, phrases, searchPhrases, sentenceOfDay, teamCourse } from './plan';
+import { ARRIVAL, AT_VOICE, BASICS, PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, phrases, searchPhrases, sentenceOfDay, teamCourse } from './plan';
 
 const SOS = ['144', '122', '133', '140'] as const;
 
@@ -154,6 +154,11 @@ export default function TeamHome() {
           <h2 id="team-job" className="text-lg font-bold">{c.group_job}</h2>
           <Pills items={DEPARTMENTS} value={dept} label={c.dept} names={c.dep} onPick={(d) => saveMembership(d, basics)} />
           {list(jobModules(dept))}
+        </section>
+
+        <section aria-labelledby="team-arrival" className="space-y-3">
+          <h2 id="team-arrival" className="text-lg font-bold">{c.group_arrival}</h2>
+          {list(ARRIVAL)}
         </section>
 
         <section aria-labelledby="team-place" className="space-y-3">

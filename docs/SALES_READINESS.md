@@ -1,6 +1,17 @@
 # Sales readiness
 
-Status 2026-12-25. What stands between the app and a paid offer. Not legal advice.
+Status 2026-12-25. Not legal advice.
+
+**Owner decision (2026-12-25): no paid sale for now.** The app is internal; Eder Hotels may use it if they want to. Priority is a staff area (`/eder`) the hotel can start with, so price, payment, terms of sale and an offer page wait until the owner brings up selling.
+
+## Before the hotel uses it (free of charge too)
+
+1. The hotel agrees to the logo, and to how staff learning data is handled (docs/EDER_TEAM.md: teacher panel, works council).
+2. The hotel confirms opening times and alcohol rules in the staff lessons.
+3. One real staff member and one real teacher go from the link to the first test result on their own phones.
+4. Songs: a free offer does not replace a licence. The staff link does not need them; `VITE_SONGS_AUDIO=off` removes them (owner decides).
+5. Impressum address and the draft privacy page: the site is public, so this does not depend on selling.
+6. Custom SMTP before a whole team signs up by e-mail.
 
 ## Done in the code
 
@@ -12,7 +23,7 @@ Status 2026-12-25. What stands between the app and a paid offer. Not legal advic
 | App fonts served from our own domain (games still use Google Fonts, named in the privacy page) | PLATFORM_BUILD_VERIFIED |
 | Las Eders logo in the staff area | PLATFORM_BUILD_VERIFIED |
 
-## Blocks a paid offer: needs the owner
+## Only when it is sold (points 1, 2, 5, 6, 7 also matter for hotel use, see above)
 
 1. **Songs**: 8 commercial recordings with full lyrics, no licence documented. Set `VITE_SONGS_AUDIO=off` in Vercel, or get licences (docs/CONTENT_RIGHTS.md).
 2. **Impressum**: postal address missing (`src/pages/Impressum.tsx`); company data once there is a company.

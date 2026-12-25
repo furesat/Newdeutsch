@@ -12,14 +12,16 @@ export const DEPT_MODULE: Record<Department, number> = { reception: 5, housekeep
 export const BASICS = [0];
 export const PLACE = [1, 2, 3, 4];
 export const TALK = [11, 12];
+/** Avusturya'da ilk haftalar: kendi işinden hemen sonra. */
+export const ARRIVAL = [13];
 const JOBS = [5, 6, 7, 8, 9];
 
 export const jobModules = (d: Department) => [DEPT_MODULE[d], 10];
 export const otherModules = (d: Department) => JOBS.filter((n) => n !== DEPT_MODULE[d]);
 
-/** Yeni başlayanda temel modül en başta, bilende en sonda. Önce otel, sonra kendi işi, selamlaşma ve ekip; çevre ve diğer bölümler sonra. */
+/** Yeni başlayanda temel modül en başta, bilende en sonda. Önce otel, sonra kendi işi, ilk haftalar, selamlaşma ve ekip; çevre ve diğer bölümler sonra. */
 export const teamPath = (d: Department, basics = true): number[] => {
-  const path = [1, DEPT_MODULE[d], 11, 10, 2, 3, 4, 12, ...otherModules(d)];
+  const path = [1, DEPT_MODULE[d], ...ARRIVAL, 11, 10, 2, 3, 4, 12, ...otherModules(d)];
   return basics ? [...BASICS, ...path] : [...path, ...BASICS];
 };
 
