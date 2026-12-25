@@ -209,6 +209,37 @@
         }
       ]
     },
+    "m04-l2": {
+      "title": "Ayrılabilen fiiller",
+      "seconds": 190,
+      "version": "aeef98f0",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Bir fiil, iki parça"
+        },
+        {
+          "at": 52,
+          "title": "Küçük parça anlamı değiştirir"
+        },
+        {
+          "at": 82,
+          "title": "Hangi fiiller ayrılır?"
+        },
+        {
+          "at": 116,
+          "title": "Ne zaman birleşik kalır?"
+        },
+        {
+          "at": 131,
+          "title": "Diyalog"
+        },
+        {
+          "at": 146,
+          "title": "Kendini dene"
+        }
+      ]
+    },
     "m05-l1": {
       "title": "Akkusativ: ein Kaffee, einen Kaffee",
       "seconds": 211,
