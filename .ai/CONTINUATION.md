@@ -29,5 +29,5 @@ vfy:
   r: pass
 - c: "Real accounts, real phones, native speakers"
   r: skip
-next: ["Make the 186 missing covers from docs/image-prompts/education.json, then scripts/education-image-thumbs.py", "Owner: songs off in Vercel, postal address, price and buyer, terms, logo permission (docs/SALES_READINESS.md)", "Then phase 2: offer page and payment or invoice", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
-avoid: ["No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder", "No real names or e-mail in defaultProfiles"]
+next: ["Make the 186 missing covers from docs/image-prompts/education.json, then scripts/education-image-thumbs.py", "Hotel pilot: one staff member and one teacher, link to first test result on real phones", "Owner: logo and staff-data agreement with the hotel, songs, Impressum address (docs/SALES_READINESS.md)", "Native Spanish and Pinzgau speakers read the lessons", "Custom SMTP before a whole team signs up by e-mail", "Hotel confirms times and alcohol rules"]
+avoid: ["No offer page, price or payment: owner decided on 2026-12-25 that there is no paid sale for now", "No internal hotel information in src/content/team; no prices except the confirmed dog fee", "Never commit the plain link key", "No guest mode for /eder", "No real names or e-mail in defaultProfiles"]
