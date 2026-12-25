@@ -2,31 +2,31 @@
   "lessons": {
     "a2-m03-l1": {
       "title": "wo? mu, wohin? mi",
-      "seconds": 216,
-      "version": "934eae63",
+      "seconds": 224,
+      "version": "15b1de5b",
       "chapters": [
         {
           "at": 12,
           "title": "Tek soru"
         },
         {
-          "at": 60,
+          "at": 64,
           "title": "Dokuz edat"
         },
         {
-          "at": 101,
+          "at": 106,
           "title": "Fiil ipucu verir"
         },
         {
-          "at": 140,
+          "at": 145,
           "title": "Kısa biçimler"
         },
         {
-          "at": 153,
+          "at": 161,
           "title": "Diyalog"
         },
         {
-          "at": 163,
+          "at": 171,
           "title": "Kendini dene"
         }
       ]
