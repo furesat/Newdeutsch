@@ -93,6 +93,37 @@
         }
       ]
     },
+    "de-eder-m05-l2": {
+      "title": "Verben in zwei Teilen",
+      "seconds": 204,
+      "version": "5216d983",
+      "chapters": [
+        {
+          "at": 14,
+          "title": "Ein Verb, zwei Teile"
+        },
+        {
+          "at": 55,
+          "title": "Der kleine Teil ist wichtig"
+        },
+        {
+          "at": 88,
+          "title": "Welche Verben sind trennbar?"
+        },
+        {
+          "at": 129,
+          "title": "Wann bleibt das Verb zusammen?"
+        },
+        {
+          "at": 144,
+          "title": "Dialog"
+        },
+        {
+          "at": 158,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "de-eder-m07-l1": {
       "title": "Warum einen Kaffee?",
       "seconds": 217,
