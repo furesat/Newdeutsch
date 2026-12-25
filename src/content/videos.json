@@ -515,6 +515,33 @@
         }
       ]
     },
+    "es-eder-m00-l4": {
+      "title": "der, die, das: cómo aprenderlos",
+      "seconds": 187,
+      "version": "87b946d2",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Tres grupos"
+        },
+        {
+          "at": 51,
+          "title": "Mira el final de la palabra"
+        },
+        {
+          "at": 82,
+          "title": "Grupos de significado"
+        },
+        {
+          "at": 121,
+          "title": "¿Cómo se queda en la cabeza?"
+        },
+        {
+          "at": 136,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "es-eder-m03-l2": {
       "title": "¿Dónde o adónde?",
       "seconds": 220,
