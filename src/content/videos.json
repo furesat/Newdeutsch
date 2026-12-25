@@ -633,31 +633,31 @@
     },
     "es-eder-m07-l1": {
       "title": "¿Por qué einen Kaffee?",
-      "seconds": 211,
-      "version": "5b022036",
+      "seconds": 228,
+      "version": "5ec3c60d",
       "chapters": [
         {
-          "at": 11,
+          "at": 12,
           "title": "¿Quién hace qué?"
         },
         {
-          "at": 60,
+          "at": 66,
           "title": "ein, kein, mein"
         },
         {
-          "at": 105,
+          "at": 112,
           "title": "¿Con qué verbos?"
         },
         {
-          "at": 143,
+          "at": 151,
           "title": "Las palabras pequeñas"
         },
         {
-          "at": 156,
+          "at": 170,
           "title": "Diálogo"
         },
         {
-          "at": 167,
+          "at": 181,
           "title": "Ponte a prueba"
         }
       ]
