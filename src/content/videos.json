@@ -517,27 +517,27 @@
     },
     "en-m13-l2": {
       "title": "Perfekt: haben or sein?",
-      "seconds": 208,
-      "version": "816d601b",
+      "seconds": 220,
+      "version": "b79c0a0a",
       "chapters": [
         {
           "at": 10,
           "title": "A past with two parts"
         },
         {
-          "at": 56,
+          "at": 59,
           "title": "When do I need sein?"
         },
         {
-          "at": 116,
+          "at": 122,
           "title": "How to build the participle"
         },
         {
-          "at": 154,
+          "at": 164,
           "title": "Dialogue"
         },
         {
-          "at": 167,
+          "at": 177,
           "title": "Try it yourself"
         }
       ]
