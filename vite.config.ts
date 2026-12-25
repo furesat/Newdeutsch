@@ -82,7 +82,8 @@ export default defineConfig({
         globIgnores: ['images/**'],
         navigateFallback: '/index.html',
         // Estate Wars has its own page (estate-wars.html via vercel.json); never answer it with the app shell.
-        navigateFallbackDenylist: [/^\/private\/estate-wars/],
+        // Uzantılı adresler (video, resim, sitemap.xml) dosyadır; doğrudan açılınca uygulama değil dosyanın kendisi gelir.
+        navigateFallbackDenylist: [/^\/private\/estate-wars/, /^[^?]*\.[a-z0-9]+(\?|$)/i],
         cleanupOutdatedCaches: true,
         // Sahne fotoğrafları önceden indirilmez; ilk görüntülenişte önbelleğe alınır (çevrimdışı da görünür).
         runtimeCaching: [

@@ -24,6 +24,15 @@ describe('ders videoları', () => {
     expect(files.sort()).toEqual(ids.flatMap((id) => ['mp4', 'vtt', 'webp'].map((end) => `${id}.${end}`)).sort());
   });
 
+  it('dosya linkleri kurulu uygulamada ana sayfaya düşmez, sayfa linkleri uygulamayı açar', () => {
+    const list = /navigateFallbackDenylist: \[(.+)\],/.exec(readFileSync('vite.config.ts', 'utf8'))![1];
+    const deny = [...list.matchAll(/\/(\^.+?)\/(i?)(?=,|$)/g)].map((m) => new RegExp(m[1], m[2]));
+    expect(deny).toHaveLength(2);
+    const file = (path: string) => deny.some((r) => r.test(path));
+    for (const path of ['/videos/lessons/m03-l1.mp4', '/videos/lessons/m03-l1.mp4?v=ab12', '/sitemap.xml', '/private/estate-wars/room/x']) expect(file(path), path).toBe(true);
+    for (const path of ['/', '/lesson/m03-l1', '/app?code=a.b', '/grammar?topic=3.3', '/eder']) expect(file(path), path).toBe(false);
+  });
+
   it('videosu olmayan ders için bir şey döndürmez', () => {
     expect(lessonVideo('m99-l9', LIST)).toBeUndefined();
     expect(lessonVideo('constructor', LIST)).toBeUndefined();
