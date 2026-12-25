@@ -155,6 +155,33 @@
         }
       ]
     },
+    "de-eder-m10-l2": {
+      "title": "Perfekt: haben oder sein?",
+      "seconds": 216,
+      "version": "fad50bea",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Zwei Teile"
+        },
+        {
+          "at": 60,
+          "title": "Wann nehme ich sein?"
+        },
+        {
+          "at": 125,
+          "title": "So baust du das Partizip"
+        },
+        {
+          "at": 160,
+          "title": "Dialog"
+        },
+        {
+          "at": 173,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "en-m00-l1": {
       "title": "der, die, das: how to learn them",
       "seconds": 187,
