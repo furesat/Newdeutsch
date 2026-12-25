@@ -453,6 +453,37 @@
         }
       ]
     },
+    "es-eder-m05-l2": {
+      "title": "Verbos que se separan",
+      "seconds": 198,
+      "version": "eb608c27",
+      "chapters": [
+        {
+          "at": 10,
+          "title": "Un verbo, dos partes"
+        },
+        {
+          "at": 51,
+          "title": "La parte pequeña cambia el significado"
+        },
+        {
+          "at": 87,
+          "title": "¿Qué verbos se separan?"
+        },
+        {
+          "at": 123,
+          "title": "¿Cuándo queda unido?"
+        },
+        {
+          "at": 140,
+          "title": "Diálogo"
+        },
+        {
+          "at": 155,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "es-eder-m07-l1": {
       "title": "¿Por qué einen Kaffee?",
       "seconds": 211,
