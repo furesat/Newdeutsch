@@ -1,0 +1,33 @@
+{
+ "lesson": "es-eder-m05-l2",
+ "title": "Una queja: cuatro pasos",
+ "title_de": "Eine Beschwerde lösen",
+ "level": "A1",
+ "format": "wide",
+ "lang": "es",
+ "scenes": [
+  {"type": "title", "say": "TODO: Misafir kızgın, sen Almancada takıldın. Dört adım bunu çözer: dinle, özür dile, yaz, ne yapacağını söyle. Sakinleştirici bir girişle başla.", "draw": "bell"},
+  {"type": "chapter", "title": "Palabras"},
+  {"type": "word", "de": "die Beschwerde", "tr": "la queja", "example": {"de": "Ich nehme die Beschwerde auf.", "tr": "Tomo nota de la queja."}, "draw": "TODO: kırmızı ünlem işaretli konuşma balonu"},
+  {"type": "word", "de": "kaputt", "tr": "roto, averiado", "example": {"de": "Der Föhn ist kaputt.", "tr": "El secador está roto."}, "draw": "TODO: saç kurutma makinesi, yanında kırmızı çarpı"},
+  {"type": "word", "de": "es tut mir leid", "tr": "lo siento", "example": {"de": "Das tut mir sehr leid.", "tr": "Lo siento mucho."}, "draw": "heart"},
+  {"type": "word", "de": "sich kümmern um", "tr": "ocuparse de", "example": {"de": "Ich kümmere mich sofort darum.", "tr": "Me ocupo de eso ahora mismo."}, "draw": "TODO: alet: anahtar (İngiliz anahtarı) ve yeşil onay"},
+  {"type": "recall", "items": [["die Beschwerde", "la queja"], ["kaputt", "roto, averiado"], ["es tut mir leid", "lo siento"], ["sich kümmern um", "ocuparse de"]]},
+  {"type": "chapter", "title": "En el trabajo"},
+  {"type": "word", "de": "die Zimmernummer", "tr": "el número de habitación", "example": {"de": "Welche Zimmernummer habt ihr?", "tr": "¿Qué número de habitación tienen?"}, "draw": "door"},
+  {"type": "word", "de": "der Techniker", "tr": "el técnico", "example": {"de": "Der Techniker kommt in zehn Minuten.", "tr": "El técnico viene en diez minutos."}, "draw": "TODO: alet çantası"},
+  {"type": "word", "de": "zurückrufen", "tr": "devolver la llamada", "example": {"de": "Wir rufen euch gleich zurück.", "tr": "Les llamamos enseguida."}, "draw": "phone"},
+  {"type": "chapter", "title": "La regla"},
+  {"type": "rule", "title": "Cuatro pasos, cuatro frases", "rows": [["1. Escucha", "Was ist passiert?"], ["2. Pide perdón", "Das tut mir leid."], ["3. Apunta", "Welche Zimmernummer habt ihr?"], ["4. Di qué harás", "Ich kümmere mich sofort darum."]], "say": "TODO: Dört adımın sırası neden önemli: önce duyguyu, sonra sorunu çöz. Misafir önce anlaşıldığını hissetmeli. Son adımdan sonra yeniden sormayı da ekle."},
+  {"type": "mistake", "wrong": "Das ist nicht mein Problem.", "right": "Ich kümmere mich sofort darum.", "say": "TODO: Dil bilgisi olarak doğru ama misafire asla söylenmez. Çözümü bilmesen bile ikinci cümleyi söyle ve bir iş arkadaşını çağır."},
+  {"type": "chapter", "title": "Diálogo"},
+  {"type": "dialogue", "place": "Hace demasiado calor", "lines": [{"who": "Emma", "as": "cat", "de": "Entschuldigung, in unserem Zimmer ist es viel zu warm.", "tr": "Perdone, en nuestra habitación hace demasiado calor."}, {"who": "Mert", "as": "owl", "de": "Oje, das tut mir leid. Welche Zimmernummer habt ihr?", "tr": "Vaya, lo siento. ¿Qué número de habitación tienen?"}, {"who": "Emma", "as": "cat", "de": "Zweihundertvierzehn.", "tr": "Doscientos catorce."}, {"who": "Mert", "as": "owl", "de": "Danke. Ich kümmere mich sofort darum.", "tr": "Gracias. Me ocupo ahora mismo."}, {"who": "Emma", "as": "cat", "de": "Wie lange dauert das?", "tr": "¿Cuánto tarda?"}, {"who": "Mert", "as": "owl", "de": "Unser Techniker kommt in zehn Minuten. Ich rufe euch danach an.", "tr": "Nuestro técnico llega en diez minutos. Después les llamo."}]},
+  {"type": "chapter", "title": "Paso a paso"},
+  {"type": "story", "title": "Cuatro pasos: Vier Schritte", "lines": [{"de": "Ein Gast ist unzufrieden. Was machst du?", "tr": "Un huésped no está contento. ¿Qué haces?"}, {"de": "Erstens: Hör gut zu.", "tr": "Primero: escucha bien."}, {"de": "Zweitens: Sag, dass es dir leidtut.", "tr": "Segundo: di que lo sientes."}, {"de": "Drittens: Schreib die Zimmernummer und das Problem auf.", "tr": "Tercero: apunta el número de habitación y el problema."}, {"de": "Viertens: Sag, was du jetzt machst.", "tr": "Cuarto: di qué vas a hacer ahora."}, {"de": "Und ganz wichtig: Frag später noch einmal nach!", "tr": "Y muy importante: ¡vuelve a preguntar más tarde!"}]},
+  {"type": "chapter", "title": "Ponte a prueba"},
+  {"type": "quiz", "question": "Huésped: *Unser Föhn ist kaputt!* ¿Qué dices?", "options": ["Das ist nicht mein Problem.", "Das tut mir leid.", "Schönen Urlaub noch!"], "answer": 1, "speak": "de", "say": "TODO: Önce özür dile, sonra çöz."},
+  {"type": "quiz", "question": "kümmern: Ich ...", "options": ["kümmere mich sofort darum.", "sofort darum kümmere mich."], "answer": 0, "speak": "de", "say": "TODO: Fiil ikinci sırada, mich hemen ardından."},
+  {"type": "repeat", "lines": [{"de": "Das tut mir sehr leid.", "tr": "Lo siento mucho."}, {"de": "Welche Zimmernummer habt ihr?", "tr": "¿Qué número de habitación tienen?"}, {"de": "Ich kümmere mich sofort darum.", "tr": "Me ocupo de eso ahora mismo."}]},
+  {"type": "recap", "points": ["Das tut mir leid.", "Welche Zimmernummer habt ihr?", "Ich kümmere mich sofort darum.", "Ist jetzt alles in Ordnung?"], "say": "TODO: Bir cümlede özet ve bugün işte denenecek küçük bir görev."}
+ ]
+}

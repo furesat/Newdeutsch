@@ -1,0 +1,33 @@
+{
+ "lesson": "eder-m05-l2",
+ "title": "Misafir şikâyeti: dört adım",
+ "title_de": "Eine Beschwerde lösen",
+ "level": "A1",
+ "format": "wide",
+ "lang": "tr",
+ "scenes": [
+  {"type": "title", "say": "TODO: Misafir kızgın, sen Almancada takıldın. Dört adım bunu çözer: dinle, özür dile, yaz, ne yapacağını söyle. Sakinleştirici bir girişle başla.", "draw": "bell"},
+  {"type": "chapter", "title": "Kelimeler"},
+  {"type": "word", "de": "die Beschwerde", "tr": "şikâyet", "example": {"de": "Ich nehme die Beschwerde auf.", "tr": "Şikâyeti not alıyorum."}, "draw": "TODO: kırmızı ünlem işaretli konuşma balonu"},
+  {"type": "word", "de": "kaputt", "tr": "bozuk", "example": {"de": "Der Föhn ist kaputt.", "tr": "Saç kurutma makinesi bozuk."}, "draw": "TODO: saç kurutma makinesi, yanında kırmızı çarpı"},
+  {"type": "word", "de": "es tut mir leid", "tr": "üzgünüm", "example": {"de": "Das tut mir sehr leid.", "tr": "Çok üzgünüm."}, "draw": "heart"},
+  {"type": "word", "de": "sich kümmern um", "tr": "ilgilenmek", "example": {"de": "Ich kümmere mich sofort darum.", "tr": "Hemen ilgileniyorum."}, "draw": "TODO: alet: anahtar (İngiliz anahtarı) ve yeşil onay"},
+  {"type": "recall", "items": [["die Beschwerde", "şikâyet"], ["kaputt", "bozuk"], ["es tut mir leid", "üzgünüm"], ["sich kümmern um", "ilgilenmek"]]},
+  {"type": "chapter", "title": "İş başında"},
+  {"type": "word", "de": "die Zimmernummer", "tr": "oda numarası", "example": {"de": "Welche Zimmernummer habt ihr?", "tr": "Oda numaranız kaç?"}, "draw": "door"},
+  {"type": "word", "de": "der Techniker", "tr": "teknisyen", "example": {"de": "Der Techniker kommt in zehn Minuten.", "tr": "Teknisyen on dakikaya geliyor."}, "draw": "TODO: alet çantası"},
+  {"type": "word", "de": "zurückrufen", "tr": "geri aramak", "example": {"de": "Wir rufen euch gleich zurück.", "tr": "Sizi hemen geri arayacağız."}, "draw": "phone"},
+  {"type": "chapter", "title": "Kural"},
+  {"type": "rule", "title": "Dört adım, dört cümle", "rows": [["1. Dinle", "Was ist passiert?"], ["2. Özür dile", "Das tut mir leid."], ["3. Yaz", "Welche Zimmernummer habt ihr?"], ["4. Ne yapacağını söyle", "Ich kümmere mich sofort darum."]], "say": "TODO: Dört adımın sırası neden önemli: önce duyguyu, sonra sorunu çöz. Misafir önce anlaşıldığını hissetmeli. Son adımdan sonra yeniden sormayı da ekle."},
+  {"type": "mistake", "wrong": "Das ist nicht mein Problem.", "right": "Ich kümmere mich sofort darum.", "say": "TODO: Dil bilgisi olarak doğru ama misafire asla söylenmez. Çözümü bilmesen bile ikinci cümleyi söyle ve bir iş arkadaşını çağır."},
+  {"type": "chapter", "title": "Diyalog"},
+  {"type": "dialogue", "place": "Oda çok sıcak", "lines": [{"who": "Emma", "as": "cat", "de": "Entschuldigung, in unserem Zimmer ist es viel zu warm.", "tr": "Pardon, odamız fazla sıcak."}, {"who": "Mert", "as": "owl", "de": "Oje, das tut mir leid. Welche Zimmernummer habt ihr?", "tr": "Eyvah, üzgünüm. Oda numaranız kaç?"}, {"who": "Emma", "as": "cat", "de": "Zweihundertvierzehn.", "tr": "İki yüz on dört."}, {"who": "Mert", "as": "owl", "de": "Danke. Ich kümmere mich sofort darum.", "tr": "Teşekkürler. Hemen ilgileniyorum."}, {"who": "Emma", "as": "cat", "de": "Wie lange dauert das?", "tr": "Ne kadar sürer?"}, {"who": "Mert", "as": "owl", "de": "Unser Techniker kommt in zehn Minuten. Ich rufe euch danach an.", "tr": "Teknisyenimiz on dakikaya geliyor. Sonra sizi ararım."}]},
+  {"type": "chapter", "title": "Adım adım"},
+  {"type": "story", "title": "Şikâyette 4 adım: Vier Schritte", "lines": [{"de": "Ein Gast ist unzufrieden. Was machst du?", "tr": "Misafir memnun değil. Ne yaparsın?"}, {"de": "Erstens: Hör gut zu.", "tr": "Birincisi: İyi dinle."}, {"de": "Zweitens: Sag, dass es dir leidtut.", "tr": "İkincisi: Üzgün olduğunu söyle."}, {"de": "Drittens: Schreib die Zimmernummer und das Problem auf.", "tr": "Üçüncüsü: Oda numarasını ve sorunu yaz."}, {"de": "Viertens: Sag, was du jetzt machst.", "tr": "Dördüncüsü: Şimdi ne yapacağını söyle."}, {"de": "Und ganz wichtig: Frag später noch einmal nach!", "tr": "Ve çok önemli: Sonra bir kez daha sor!"}]},
+  {"type": "chapter", "title": "Kendini dene"},
+  {"type": "quiz", "question": "Misafir: *Unser Föhn ist kaputt!* Ne dersin?", "options": ["Das ist nicht mein Problem.", "Das tut mir leid.", "Schönen Urlaub noch!"], "answer": 1, "speak": "de", "say": "TODO: Önce özür dile, sonra çöz."},
+  {"type": "quiz", "question": "kümmern: Ich ...", "options": ["kümmere mich sofort darum.", "sofort darum kümmere mich."], "answer": 0, "speak": "de", "say": "TODO: Fiil ikinci sırada, mich hemen ardından."},
+  {"type": "repeat", "lines": [{"de": "Das tut mir sehr leid.", "tr": "Çok üzgünüm."}, {"de": "Welche Zimmernummer habt ihr?", "tr": "Oda numaranız kaç?"}, {"de": "Ich kümmere mich sofort darum.", "tr": "Hemen ilgileniyorum."}]},
+  {"type": "recap", "points": ["Das tut mir leid.", "Welche Zimmernummer habt ihr?", "Ich kümmere mich sofort darum.", "Ist jetzt alles in Ordnung?"], "say": "TODO: Bir cümlede özet ve bugün işte denenecek küçük bir görev."}
+ ]
+}
