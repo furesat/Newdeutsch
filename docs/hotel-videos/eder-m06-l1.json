@@ -1,0 +1,33 @@
+{
+ "lesson": "eder-m06-l1",
+ "title": "Oda temizliği: baştan sona",
+ "title_de": "Das Zimmer putzen",
+ "level": "A1",
+ "format": "wide",
+ "lang": "tr",
+ "scenes": [
+  {"type": "title", "say": "TODO: Boş bir oda, bir araba dolusu havlu ve az zaman. Bu videoda odadaki eşyaların adı, işlerin sırası ve amirine ne söyleyeceğin var.", "draw": "bed"},
+  {"type": "chapter", "title": "Kelimeler"},
+  {"type": "word", "de": "das Handtuch", "tr": "havlu", "example": {"de": "Hier sind frische Handtücher.", "tr": "İşte temiz havlular."}, "draw": "TODO: üst üste katlanmış üç havlu"},
+  {"type": "word", "de": "das Leintuch", "tr": "çarşaf", "example": {"de": "Das Leintuch ist sauber.", "tr": "Çarşaf temiz."}, "draw": "TODO: katlı beyaz çarşaf, bir köşesi açık"},
+  {"type": "word", "de": "der Polster", "tr": "yastık", "example": {"de": "Der Gast braucht noch einen Polster.", "tr": "Misafirin bir yastığa daha ihtiyacı var."}, "draw": "TODO: kabarık yastık"},
+  {"type": "word", "de": "die Decke", "tr": "yorgan, battaniye", "example": {"de": "Die Decke liegt auf dem Bett.", "tr": "Yorgan yatağın üstünde."}, "draw": "bed"},
+  {"type": "word", "de": "der Mistkübel", "tr": "çöp kovası", "example": {"de": "Ich leere den Mistkübel aus.", "tr": "Çöp kovasını boşaltıyorum."}, "draw": "TODO: kapaklı çöp kovası"},
+  {"type": "recall", "items": [["das Handtuch", "havlu"], ["das Leintuch", "çarşaf"], ["der Polster", "yastık"], ["die Decke", "yorgan, battaniye"]]},
+  {"type": "chapter", "title": "İş başında"},
+  {"type": "word", "de": "putzen", "tr": "temizlemek", "example": {"de": "Ich putze das Bad.", "tr": "Banyoyu temizliyorum."}, "draw": "TODO: kova, sünger ve köpük"},
+  {"type": "word", "de": "staubsaugen", "tr": "süpürmek", "example": {"de": "Hast du schon staubgesaugt?", "tr": "Süpürdün mü?"}, "draw": "TODO: elektrik süpürgesi: gövde, hortum, başlık"},
+  {"type": "chapter", "title": "Kural"},
+  {"type": "rule", "title": "Biten iş: haben + geputzt", "rows": [["Ich", "habe", "das Bad", "geputzt."], ["Ich", "habe", "das Bett", "gemacht."], ["Ich", "habe", "schon", "staubgesaugt."], ["Hast", "du", "die Betten", "gemacht?"]], "say": "TODO: Amirin bitmiş işi sorar, cevap Perfekt ile verilir: haben ikinci sırada, ge ile başlayan biçim sonda. Kısa bir benzetme: iş bitti, fiil de sona gitti."},
+  {"type": "mistake", "wrong": "Ich habe geputzt das Bad.", "right": "Ich habe das Bad geputzt.", "say": "TODO: geputzt en sonda durur; bu dili konuşanların neden araya koyduğunu açıkla."},
+  {"type": "chapter", "title": "Diyalog"},
+  {"type": "dialogue", "place": "Sabah, katta", "lines": [{"who": "Mirl", "as": "owl", "de": "Guten Morgen! Du machst heute den zweiten Stock.", "tr": "Günaydın! Bugün ikinci kat sende."}, {"who": "Emma", "as": "fox", "de": "Okay. Wie viele Abreisen gibt es?", "tr": "Tamam. Kaç çıkış var?"}, {"who": "Mirl", "as": "owl", "de": "Sechs Abreisen und acht Bleiber.", "tr": "Altı çıkış, sekiz devam eden."}, {"who": "Emma", "as": "fox", "de": "Gibt es genug Handtücher?", "tr": "Yeterince havlu var mı?"}, {"who": "Mirl", "as": "owl", "de": "Ja, im Wagen. Bei den Abreisen bitte alles frisch beziehen.", "tr": "Evet, arabada. Çıkışlarda her şeyi yeniden ser lütfen."}, {"who": "Emma", "as": "fox", "de": "Alles klar. Ich fange mit den Abreisen an.", "tr": "Anladım. Çıkışlardan başlıyorum."}]},
+  {"type": "chapter", "title": "Adım adım"},
+  {"type": "story", "title": "Bir odanın sırası: Schritt für Schritt", "lines": [{"de": "Zuerst öffne ich das Fenster.", "tr": "Önce pencereyi açarım."}, {"de": "Dann leere ich den Mistkübel aus und ziehe das Bett ab.", "tr": "Sonra çöp kovasını boşaltır, yatağın çarşafını çıkarırım."}, {"de": "Danach putze ich das Bad und lege frische Handtücher hin.", "tr": "Ardından banyoyu temizler, temiz havlu koyarım."}, {"de": "Zum Schluss mache ich das Bett, wische Staub und sauge.", "tr": "En son yatağı yapar, toz alır ve süpürürüm."}, {"de": "Dann melde ich: Das Zimmer ist fertig!", "tr": "Sonra bildiririm: Oda hazır!"}]},
+  {"type": "chapter", "title": "Kendini dene"},
+  {"type": "quiz", "question": "Banyo bitti. Amirine ne dersin?", "options": ["Ich habe das Bad geputzt.", "Ich habe geputzt das Bad."], "answer": 0, "speak": "de", "say": "TODO: geputzt sonda."},
+  {"type": "quiz", "question": "Önce ne yaparsın?", "options": ["Ich sauge den Boden.", "Ich öffne das Fenster.", "Ich mache das Bett."], "answer": 1, "speak": "de", "say": "TODO: Temiz hava ile başlanır, süpürmek en sona kalır."},
+  {"type": "repeat", "lines": [{"de": "Hier sind frische Handtücher.", "tr": "İşte temiz havlular."}, {"de": "Ich fange mit den Abreisen an.", "tr": "Çıkışlardan başlıyorum."}, {"de": "Das Zimmer ist fertig.", "tr": "Oda hazır."}]},
+  {"type": "recap", "points": ["das Handtuch, das Leintuch, der Polster", "Ich habe das Bad geputzt.", "Ich fange mit den Abreisen an.", "Das Zimmer ist fertig."], "say": "TODO: Bir cümlede özet ve bugün işte denenecek küçük bir görev."}
+ ]
+}

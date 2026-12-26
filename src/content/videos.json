@@ -120,37 +120,6 @@
         }
       ]
     },
-    "de-eder-m05-l2": {
-      "title": "Verben in zwei Teilen",
-      "seconds": 204,
-      "version": "5216d983",
-      "chapters": [
-        {
-          "at": 14,
-          "title": "Ein Verb, zwei Teile"
-        },
-        {
-          "at": 55,
-          "title": "Der kleine Teil ist wichtig"
-        },
-        {
-          "at": 88,
-          "title": "Welche Verben sind trennbar?"
-        },
-        {
-          "at": 129,
-          "title": "Wann bleibt das Verb zusammen?"
-        },
-        {
-          "at": 144,
-          "title": "Dialog"
-        },
-        {
-          "at": 158,
-          "title": "Jetzt du"
-        }
-      ]
-    },
     "de-eder-m07-l1": {
       "title": "Warum einen Kaffee?",
       "seconds": 217,
@@ -178,6 +147,37 @@
         },
         {
           "at": 170,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "de-eder-m08-l1": {
+      "title": "Verben in zwei Teilen",
+      "seconds": 204,
+      "version": "5216d983",
+      "chapters": [
+        {
+          "at": 14,
+          "title": "Ein Verb, zwei Teile"
+        },
+        {
+          "at": 55,
+          "title": "Der kleine Teil ist wichtig"
+        },
+        {
+          "at": 88,
+          "title": "Welche Verben sind trennbar?"
+        },
+        {
+          "at": 129,
+          "title": "Wann bleibt das Verb zusammen?"
+        },
+        {
+          "at": 144,
+          "title": "Dialog"
+        },
+        {
+          "at": 158,
           "title": "Jetzt du"
         }
       ]
@@ -600,37 +600,6 @@
         }
       ]
     },
-    "es-eder-m05-l2": {
-      "title": "Verbos que se separan",
-      "seconds": 216,
-      "version": "a76cb7d8",
-      "chapters": [
-        {
-          "at": 12,
-          "title": "Un verbo, dos partes"
-        },
-        {
-          "at": 53,
-          "title": "La parte pequeña cambia el significado"
-        },
-        {
-          "at": 94,
-          "title": "¿Qué verbos se separan?"
-        },
-        {
-          "at": 136,
-          "title": "¿Cuándo queda unido?"
-        },
-        {
-          "at": 155,
-          "title": "Diálogo"
-        },
-        {
-          "at": 170,
-          "title": "Ponte a prueba"
-        }
-      ]
-    },
     "es-eder-m07-l1": {
       "title": "¿Por qué einen Kaffee?",
       "seconds": 228,
@@ -658,6 +627,37 @@
         },
         {
           "at": 181,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m08-l1": {
+      "title": "Verbos que se separan",
+      "seconds": 216,
+      "version": "a76cb7d8",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Un verbo, dos partes"
+        },
+        {
+          "at": 53,
+          "title": "La parte pequeña cambia el significado"
+        },
+        {
+          "at": 94,
+          "title": "¿Qué verbos se separan?"
+        },
+        {
+          "at": 136,
+          "title": "¿Cuándo queda unido?"
+        },
+        {
+          "at": 155,
+          "title": "Diálogo"
+        },
+        {
+          "at": 170,
           "title": "Ponte a prueba"
         }
       ]

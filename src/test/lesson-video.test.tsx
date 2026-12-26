@@ -6,7 +6,7 @@ import LessonPage from '@/pages/LessonPage';
 import { useStore } from '@/store/useStore';
 import videos from '@/content/videos.json';
 import { getLesson } from '@/content/course';
-import { STAFF_VIDEOS, VIDEO_OF, VIDEO_TOPICS } from '@/content/videoTopics';
+import { HOTEL_VIDEOS, STAFF_VIDEOS, VIDEO_OF, VIDEO_TOPICS } from '@/content/videoTopics';
 import { GRAMMAR_BANK } from '@/content/grammarBank';
 import { clock, lessonVideo, topicVideo, videoInLang, videoLang, videoLessons } from '@/lib/lessonVideo';
 import { VideoMark, VideoShelf } from '@/features/lesson/VideoShelf';
@@ -51,6 +51,12 @@ describe('ders videoları', () => {
       for (const id of bank) expect(GRAMMAR_BANK.some((g) => g.id === id), id).toBe(true);
     }
     expect(STAFF_VIDEOS.map((v) => v.id)).toEqual(VIDEO_TOPICS.flatMap(({ staff }) => [`es-${staff}`, `de-${staff}`]));
+    // Otel işi videoları: dersi var ve hiçbir zor konunun dersine çakışmaz (yoksa biri ötekinin yerine geçer).
+    expect(HOTEL_VIDEOS).toHaveLength(12);
+    for (const { id } of HOTEL_VIDEOS) {
+      expect(getLesson(id), id).toBeTruthy();
+      expect([...STAFF_VIDEOS.map((v) => v.id), ...Object.keys(VIDEO_OF)]).not.toContain(id);
+    }
     for (const [lesson, owner] of Object.entries(VIDEO_OF)) expect(videoLang(lesson), lesson).toBe(videoLang(owner));
     const list = { 'm05-l1': LIST['m01-l1'], 'es-eder-m07-l1': LIST['m01-l1'] };
     expect(lessonVideo('eder-m07-l1', list)?.src).toBe('/videos/lessons/m05-l1.mp4?v=ab12');
@@ -126,7 +132,8 @@ describe('ders videoları', () => {
     for (const lang of ['tr', 'en', 'es', 'de'] as const)
       for (const team of [false, true]) {
         const list = videoLessons(lang, team);
-        expect(list, `${lang} ${team}`).toHaveLength(lang === 'tr' && !team ? 9 : 8);
+        const hotel = team ? HOTEL_VIDEOS.filter((x) => videoLang(x.id) === lang && x.id in videos.lessons).length : 0;
+        expect(list, `${lang} ${team}`).toHaveLength((lang === 'tr' && !team ? 9 : 8) + hotel);
         for (const { lessonId, video } of list) {
           expect(getLesson(lessonId), lessonId).toBeTruthy();
           expect(video.lang, lessonId).toBe(lang);
@@ -139,7 +146,7 @@ describe('ders videoları', () => {
     expect(videoLessons('tr').at(-1)?.lessonId).toBe('a2-m06-l1');
 
     render(<MemoryRouter><VideoShelf /><VideoShelf team /><VideoMark lessons={[{ id: 'eder-m00-l4' }]} /><VideoMark lessons={[{ id: 'eder-m00-l1' }]} /></MemoryRouter>);
-    expect(screen.getAllByRole('heading', { name: /^Ders videoları/ }).map((h) => h.textContent)).toEqual(['Ders videoları 9', 'Ders videoları 8']);
+    expect(screen.getAllByRole('heading', { name: /^Ders videoları/ }).map((h) => h.textContent)).toEqual(['Ders videoları 9', `Ders videoları ${videoLessons('tr', true).length}`]);
     expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toContain('/lesson/eder-m00-l4');
     expect(screen.getAllByText('Videolu')).toHaveLength(1);
   });

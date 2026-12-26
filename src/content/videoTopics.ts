@@ -5,7 +5,7 @@
 export const VIDEO_TOPICS: { topic: string; tr: string; en: string; staff: string; bank: string[] }[] = [
   { topic: 'der, die, das', tr: 'm03-l1', en: 'en-m00-l1', staff: 'eder-m00-l4', bank: ['3.5'] },
   { topic: 'Verb auf Platz 2', tr: 'm04-l3', en: 'en-m04-l3', staff: 'eder-m08-l3', bank: ['3.9'] },
-  { topic: 'trennbare Verben', tr: 'm04-l2', en: 'en-m04-l2', staff: 'eder-m05-l2', bank: ['3.12'] },
+  { topic: 'trennbare Verben', tr: 'm04-l2', en: 'en-m04-l2', staff: 'eder-m08-l1', bank: ['3.12'] },
   { topic: 'Akkusativ', tr: 'm05-l1', en: 'en-m05-l1', staff: 'eder-m07-l1', bank: ['3.7', '3.15'] },
   { topic: 'Modalverben', tr: 'm10-l1', en: 'en-m09-l3', staff: 'eder-m08-l2', bank: ['3.11'] },
   { topic: 'Perfekt', tr: 'm13-l2', en: 'en-m13-l2', staff: 'eder-m10-l2', bank: ['3.17'] },
@@ -29,8 +29,8 @@ export const STAFF_VIDEOS: { id: string }[] = [
   { id: 'de-eder-m00-l4' },
   { id: 'es-eder-m08-l3' },
   { id: 'de-eder-m08-l3' },
-  { id: 'es-eder-m05-l2' },
-  { id: 'de-eder-m05-l2' },
+  { id: 'es-eder-m08-l1' },
+  { id: 'de-eder-m08-l1' },
   { id: 'es-eder-m07-l1' },
   { id: 'de-eder-m07-l1' },
   { id: 'es-eder-m08-l2' },
@@ -41,4 +41,20 @@ export const STAFF_VIDEOS: { id: string }[] = [
   { id: 'de-eder-m03-l2' },
   { id: 'es-eder-m10-l1' },
   { id: 'de-eder-m10-l1' },
+];
+
+/** Otel işini anlatan videolar (docs/hotel-videos): her dilin kendi videosu var, derse aittir, başka yerde paylaşılmaz. */
+export const HOTEL_VIDEOS: { id: string }[] = [
+  { id: 'eder-m05-l1' },
+  { id: 'en-eder-m05-l1' },
+  { id: 'es-eder-m05-l1' },
+  { id: 'de-eder-m05-l1' },
+  { id: 'eder-m05-l2' },
+  { id: 'en-eder-m05-l2' },
+  { id: 'es-eder-m05-l2' },
+  { id: 'de-eder-m05-l2' },
+  { id: 'eder-m06-l1' },
+  { id: 'en-eder-m06-l1' },
+  { id: 'es-eder-m06-l1' },
+  { id: 'de-eder-m06-l1' },
 ];
