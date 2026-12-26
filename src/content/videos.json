@@ -333,6 +333,37 @@
         }
       ]
     },
+    "en-eder-m05-l1": {
+      "title": "Check-in and check-out",
+      "seconds": 230,
+      "version": "114bfc26",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Words"
+        },
+        {
+          "at": 68,
+          "title": "At work"
+        },
+        {
+          "at": 101,
+          "title": "The rule"
+        },
+        {
+          "at": 142,
+          "title": "Dialogue"
+        },
+        {
+          "at": 166,
+          "title": "Step by step"
+        },
+        {
+          "at": 181,
+          "title": "Try it yourself"
+        }
+      ]
+    },
     "en-m00-l1": {
       "title": "der, die, das: how to learn them",
       "seconds": 217,
