@@ -364,6 +364,37 @@
         }
       ]
     },
+    "eder-m06-l1": {
+      "title": "Oda temizliği: baştan sona",
+      "seconds": 206,
+      "version": "e5721ebf",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Kelimeler"
+        },
+        {
+          "at": 66,
+          "title": "İş başında"
+        },
+        {
+          "at": 81,
+          "title": "Kural"
+        },
+        {
+          "at": 113,
+          "title": "Diyalog"
+        },
+        {
+          "at": 139,
+          "title": "Adım adım"
+        },
+        {
+          "at": 158,
+          "title": "Kendini dene"
+        }
+      ]
+    },
     "en-eder-m05-l1": {
       "title": "Check-in and check-out",
       "seconds": 230,
