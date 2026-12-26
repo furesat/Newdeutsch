@@ -550,6 +550,37 @@
         }
       ]
     },
+    "en-eder-m06-l1": {
+      "title": "Cleaning a room: start to finish",
+      "seconds": 221,
+      "version": "161f4bf1",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Words"
+        },
+        {
+          "at": 70,
+          "title": "At work"
+        },
+        {
+          "at": 86,
+          "title": "The rule"
+        },
+        {
+          "at": 122,
+          "title": "Dialogue"
+        },
+        {
+          "at": 149,
+          "title": "Step by step"
+        },
+        {
+          "at": 168,
+          "title": "Try it yourself"
+        }
+      ]
+    },
     "en-m00-l1": {
       "title": "der, die, das: how to learn them",
       "seconds": 217,
