@@ -72,22 +72,35 @@ describe('ders videoları', () => {
     film.play = () => { started += 1; return Promise.resolve(); };
     fireEvent.click(screen.getByRole('button', { name: 'Kural 1:05' }));
     expect([film.currentTime, started]).toEqual([65, 1]);
-    // Oynatıcı dosyayı çekemezse videonun tamamı indirilir ve telefondan oynatılır.
-    film.load = () => { started += 10; };
-    const get = vi.fn(async () => new Response(new Blob(['x']), { status: 200, headers: { 'content-type': 'video/mp4' } }));
+    // Açılmazsa önce sade bir oynatıcı, sonra indirilmiş video denenir; seçilen yerden sürer.
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
+    const get = vi.fn(async () => new Response('x', { status: 200, headers: { 'content-type': 'video/mp4' } }));
     vi.stubGlobal('fetch', get);
     vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: () => 'blob:film', revokeObjectURL: vi.fn() }));
-    fireEvent.error(film);
+    const now = () => container.querySelector('video')!;
+    fireEvent.error(now());
+    expect(now()).not.toBe(film);
+    expect([now().getAttribute('src'), now().getAttribute('poster'), now().querySelector('track'), now().currentTime]).toEqual(['/videos/lessons/m01-l1.mp4?v=ab12', null, null, 65]);
+    expect(get).not.toHaveBeenCalled();
+    fireEvent.error(now());
     expect(screen.getByRole('status').textContent).toContain('indiriliyor');
-    await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
-    expect([film.getAttribute('src'), film.currentTime, started]).toEqual(['blob:film', 65, 12]);
-    // O da olmazsa sebebi ekranda yazar.
-    fireEvent.error(film);
-    expect(screen.getByRole('status').textContent).toMatch(/açılamadı.*\(L/);
+    await waitFor(() => expect(now().getAttribute('src')).toBe('blob:film'));
+    expect([screen.queryByRole('status'), now().currentTime]).toEqual([null, 65]);
+    // O da olmazsa sebebi yazar, videoyu ayrı sayfada açtırır.
+    fireEvent.error(now());
+    expect(screen.getByRole('status').textContent).toMatch(/açılamadı.*\(F.*B.*L.*S0\)/);
+    expect(screen.getByRole('link', { name: 'Videoyu ayrı sayfada aç' }).getAttribute('href')).toBe('/videos/lessons/m01-l1.mp4?v=ab12');
     get.mockResolvedValueOnce(new Response('<html>', { status: 403, headers: { 'content-type': 'text/html' } }));
+    const broken = now();
     fireEvent.click(screen.getByRole('button', { name: 'Tekrar dene' }));
+    expect(now()).not.toBe(broken);
+    fireEvent.error(now());
     await waitFor(() => expect(screen.getByRole('status').textContent).toContain('H403 text/html'));
-    expect(get).toHaveBeenCalledTimes(2);
+    const stuck = now();
+    fireEvent.click(screen.getByRole('button', { name: 'Tekrar dene' }));
+    expect(now()).not.toBe(stuck);
+    expect(screen.queryByRole('status')).toBeNull();
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
 

@@ -5,63 +5,71 @@ import { clock, type LessonVideoInfo } from '@/lib/lessonVideo';
 
 const CAPTIONS = { tr: 'Deutsch + Türkçe', en: 'Deutsch + English', es: 'Deutsch + Español', de: 'Deutsch' };
 
+/** full: altyazı ve kapakla; bare: yalnız film; local: indirilmiş film. */
+type Way = 'full' | 'bare' | 'local';
+
 /** Dersin başındaki çizgi anlatımlı video. Kendiliğinden başlamaz; oynatılana kadar yalnız kapağı iner. */
 export function LessonVideo({ video, heading: Heading = 'h2' }: { video: LessonVideoInfo; heading?: 'h2' | 'h4' }) {
   const { t } = useT();
   const headingId = useId();
   const player = useRef<HTMLVideoElement>(null);
+  const [way, setWay] = useState<Way>('full');
   const [state, setState] = useState<'ok' | 'loading' | 'failed'>('ok');
-  const [detail, setDetail] = useState('');
-  const local = useRef<string | null>(null);
-  const alive = useRef(true);
+  const [local, setLocal] = useState<string | null>(null);
+  const [tried, setTried] = useState<string[]>([]);
+  const [round, setRound] = useState(0);
+  const at = useRef(0);
+  const run = useRef(0);
+  useEffect(() => () => { run.current += 1; }, []);
+  useEffect(() => () => { if (local) URL.revokeObjectURL(local); }, [local]);
+  // Yeni oynatıcı kaldığı yerden sürer. Telefon kendiliğinden başlatmaya izin vermezse öğrenci bir kez daha basar.
   useEffect(() => {
-    alive.current = true;
-    return () => {
-      alive.current = false;
-      if (local.current) URL.revokeObjectURL(local.current);
-      local.current = null;
-    };
-  }, []);
-
-  /** Bazı telefonlarda (iPhone Safari) oynatıcı dosyayı parça parça çekemiyor. O zaman videonun tamamı indirilip telefondan oynatılır. */
-  const loadWhole = async () => {
     const el = player.current;
-    if (!el) return;
-    const at = el.currentTime;
-    const first = el.error ? `M${el.error.code}` : 'M?';
+    if (way === 'full' || !el) return;
+    if (at.current > 0) el.currentTime = at.current;
+    void el.play()?.catch(() => undefined);
+  }, [way, local, round]);
+
+  /** Bazı telefonlarda (iPhone Safari) ilk oynatıcı açılmıyor: önce altyazısız ve kapaksız yeni bir oynatıcı, sonra tamamı indirilmiş video denenir. */
+  const download = async (before: string[]) => {
+    const mine = (run.current += 1);
     setState('loading');
     try {
       const answer = await fetch(video.src, { cache: 'reload' });
       const type = answer.headers.get('content-type') ?? '';
       if (!answer.ok || !type.startsWith('video/')) throw new Error(`H${answer.status} ${type.split(';')[0]}`);
-      const film = await answer.blob();
-      if (!alive.current || !player.current) return;
-      if (local.current) URL.revokeObjectURL(local.current);
-      local.current = URL.createObjectURL(new Blob([film], { type: 'video/mp4' }));
-      player.current.src = local.current;
-      player.current.load();
-      if (at > 0) player.current.currentTime = at;
+      const film = await answer.arrayBuffer();
+      if (mine !== run.current) return;
+      setLocal(URL.createObjectURL(new Blob([film], { type: 'video/mp4' })));
+      setWay('local');
       setState('ok');
-      void player.current.play()?.catch(() => undefined);
     } catch (e) {
-      if (!alive.current) return;
-      setDetail(`${first} · ${e instanceof Error ? e.message : 'N'}`);
+      if (mine !== run.current) return;
+      setTried([...before, e instanceof Error ? e.message : 'N']);
       setState('failed');
     }
   };
   const onError = () => {
-    if (state === 'loading') return;
-    if (!local.current) {
-      void loadWhole();
-      return;
-    }
-    const error = player.current?.error;
-    setDetail(`L${error?.code ?? '?'} ${error?.message ?? ''}`.trim());
-    setState('failed');
+    if (state !== 'ok') return;
+    const el = player.current;
+    if (el?.currentTime) at.current = el.currentTime;
+    const next = [...tried, `${way[0].toUpperCase()}${el?.error?.code ?? '?'} ${el?.error?.message ?? ''}`.trim()];
+    setTried(next);
+    if (way === 'full') setWay('bare');
+    else if (way === 'bare') void download(next);
+    else setState('failed');
   };
-  const jump = (at: number) => {
+  const again = () => {
+    setTried([]);
+    setRound((n) => n + 1);
+    setLocal(null);
+    setState('ok');
+    setWay('bare');
+  };
+  const jump = (to: number) => {
     if (!player.current) return;
-    player.current.currentTime = at;
+    at.current = to;
+    player.current.currentTime = to;
     void player.current.play()?.catch(() => undefined);
   };
   return (
@@ -72,31 +80,40 @@ export function LessonVideo({ video, heading: Heading = 'h2' }: { video: LessonV
         <span className="font-semibold tabular-nums text-muted">{clock(video.seconds)}</span>
       </Heading>
       <video
+        key={`${way}-${round}`}
         ref={player}
         controls
         playsInline
-        preload="none"
-        poster={video.poster}
-        src={video.src}
+        preload={way === 'full' ? 'none' : 'metadata'}
+        poster={way === 'full' ? video.poster : undefined}
+        src={way === 'local' && local ? local : video.src}
         aria-label={`${t('lesson.video')}: ${video.title}`}
         onError={onError}
         className="aspect-video w-full rounded-3xl border border-border bg-surface-2"
       >
-        <track kind="captions" src={video.captions} srcLang={video.lang} label={CAPTIONS[video.lang]} />
+        {way === 'full' && <track kind="captions" src={video.captions} srcLang={video.lang} label={CAPTIONS[video.lang]} />}
       </video>
       {state === 'loading' && <p role="status" className="mt-2 text-sm text-muted">{t('lesson.videoLoading')}</p>}
       {state === 'failed' && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <p role="status" className="text-sm text-muted">
-            {t('lesson.videoError')} <span className="whitespace-nowrap">({detail})</span>
+            {t('lesson.videoError')} <span className="break-words">({[...tried, navigator.serviceWorker?.controller ? 'S1' : 'S0'].join(', ')})</span>
           </p>
           <button
             type="button"
-            onClick={() => void loadWhole()}
+            onClick={again}
             className="min-h-11 rounded-full border border-border bg-surface-2 px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             {t('quiz.retry')}
           </button>
+          <a
+            href={video.src}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface-2 px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            {t('lesson.videoOpen')}
+          </a>
         </div>
       )}
       {video.chapters.length > 1 && (
