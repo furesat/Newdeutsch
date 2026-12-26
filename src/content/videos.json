@@ -302,6 +302,37 @@
         }
       ]
     },
+    "eder-m05-l1": {
+      "title": "Check-in ve check-out",
+      "seconds": 217,
+      "version": "a9778985",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Kelimeler"
+        },
+        {
+          "at": 62,
+          "title": "İş başında"
+        },
+        {
+          "at": 93,
+          "title": "Kural"
+        },
+        {
+          "at": 128,
+          "title": "Diyalog"
+        },
+        {
+          "at": 151,
+          "title": "Adım adım"
+        },
+        {
+          "at": 165,
+          "title": "Kendini dene"
+        }
+      ]
+    },
     "en-m00-l1": {
       "title": "der, die, das: how to learn them",
       "seconds": 217,
