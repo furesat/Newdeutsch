@@ -1,5 +1,5 @@
 import videos from '@/content/videos.json';
-import { TOPIC_VIDEO, VIDEO_OF, VIDEO_TOPICS } from '@/content/videoTopics';
+import { HOTEL_VIDEOS, TOPIC_VIDEO, VIDEO_OF, VIDEO_TOPICS } from '@/content/videoTopics';
 import type { CourseLang } from '@/types/progress';
 
 // Çizgi anlatımlı ders videoları. Singra üretir ve buraya koyar (docs/LESSON_VIDEOS.md):
@@ -53,7 +53,7 @@ export function videoInLang(lessonId: string, lang: CourseLang = 'tr', list: Rec
 /** Seçilen kurs dilinde videosu olan dersler, kurs sırasıyla. team: otel dersleri, yoksa genel kurs. */
 export function videoLessons(lang: CourseLang = 'tr', team = false, list: Record<string, Entry> = videos.lessons): { lessonId: string; video: LessonVideoInfo }[] {
   const ids = team
-    ? VIDEO_TOPICS.map((x) => (lang === 'tr' ? x.staff : `${lang}-${x.staff}`))
+    ? [...HOTEL_VIDEOS.map((x) => x.id).filter((id) => videoLang(id) === lang), ...VIDEO_TOPICS.map((x) => (lang === 'tr' ? x.staff : `${lang}-${x.staff}`))]
     : lang === 'tr'
       ? ['m01-l1', ...VIDEO_TOPICS.map((x) => x.tr)]
       : VIDEO_TOPICS.map((x) => x.en);

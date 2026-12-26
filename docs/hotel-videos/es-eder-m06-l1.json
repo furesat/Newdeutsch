@@ -1,0 +1,33 @@
+{
+ "lesson": "es-eder-m06-l1",
+ "title": "Limpiar una habitación paso a paso",
+ "title_de": "Das Zimmer putzen",
+ "level": "A1",
+ "format": "wide",
+ "lang": "es",
+ "scenes": [
+  {"type": "title", "say": "TODO: Boş bir oda, bir araba dolusu havlu ve az zaman. Bu videoda odadaki eşyaların adı, işlerin sırası ve amirine ne söyleyeceğin var.", "draw": "bed"},
+  {"type": "chapter", "title": "Palabras"},
+  {"type": "word", "de": "das Handtuch", "tr": "la toalla", "example": {"de": "Hier sind frische Handtücher.", "tr": "Aquí tienen toallas limpias."}, "draw": "TODO: üst üste katlanmış üç havlu"},
+  {"type": "word", "de": "das Leintuch", "tr": "la sábana", "example": {"de": "Das Leintuch ist sauber.", "tr": "La sábana está limpia."}, "draw": "TODO: katlı beyaz çarşaf, bir köşesi açık"},
+  {"type": "word", "de": "der Polster", "tr": "la almohada", "example": {"de": "Der Gast braucht noch einen Polster.", "tr": "El huésped necesita otra almohada."}, "draw": "TODO: kabarık yastık"},
+  {"type": "word", "de": "die Decke", "tr": "el edredón, la manta", "example": {"de": "Die Decke liegt auf dem Bett.", "tr": "El edredón está sobre la cama."}, "draw": "bed"},
+  {"type": "word", "de": "der Mistkübel", "tr": "el cubo de basura", "example": {"de": "Ich leere den Mistkübel aus.", "tr": "Vacío el cubo de basura."}, "draw": "TODO: kapaklı çöp kovası"},
+  {"type": "recall", "items": [["das Handtuch", "la toalla"], ["das Leintuch", "la sábana"], ["der Polster", "la almohada"], ["die Decke", "el edredón, la manta"]]},
+  {"type": "chapter", "title": "En el trabajo"},
+  {"type": "word", "de": "putzen", "tr": "limpiar", "example": {"de": "Ich putze das Bad.", "tr": "Limpio el baño."}, "draw": "TODO: kova, sünger ve köpük"},
+  {"type": "word", "de": "staubsaugen", "tr": "pasar la aspiradora", "example": {"de": "Hast du schon staubgesaugt?", "tr": "¿Ya pasaste la aspiradora?"}, "draw": "TODO: elektrik süpürgesi: gövde, hortum, başlık"},
+  {"type": "chapter", "title": "La regla"},
+  {"type": "rule", "title": "Trabajo terminado: haben + geputzt", "rows": [["Ich", "habe", "das Bad", "geputzt."], ["Ich", "habe", "das Bett", "gemacht."], ["Ich", "habe", "schon", "staubgesaugt."], ["Hast", "du", "die Betten", "gemacht?"]], "say": "TODO: Amirin bitmiş işi sorar, cevap Perfekt ile verilir: haben ikinci sırada, ge ile başlayan biçim sonda. Kısa bir benzetme: iş bitti, fiil de sona gitti."},
+  {"type": "mistake", "wrong": "Ich habe geputzt das Bad.", "right": "Ich habe das Bad geputzt.", "say": "TODO: geputzt en sonda durur; bu dili konuşanların neden araya koyduğunu açıkla."},
+  {"type": "chapter", "title": "Diálogo"},
+  {"type": "dialogue", "place": "Por la mañana, en la planta", "lines": [{"who": "Mirl", "as": "owl", "de": "Guten Morgen! Du machst heute den zweiten Stock.", "tr": "¡Buenos días! Hoy haces el segundo piso."}, {"who": "Emma", "as": "fox", "de": "Okay. Wie viele Abreisen gibt es?", "tr": "Vale. ¿Cuántas salidas hay?"}, {"who": "Mirl", "as": "owl", "de": "Sechs Abreisen und acht Bleiber.", "tr": "Seis salidas y ocho que se quedan."}, {"who": "Emma", "as": "fox", "de": "Gibt es genug Handtücher?", "tr": "¿Hay suficientes toallas?"}, {"who": "Mirl", "as": "owl", "de": "Ja, im Wagen. Bei den Abreisen bitte alles frisch beziehen.", "tr": "Sí, en el carro. En las salidas cambia todo, por favor."}, {"who": "Emma", "as": "fox", "de": "Alles klar. Ich fange mit den Abreisen an.", "tr": "Entendido. Empiezo por las salidas."}]},
+  {"type": "chapter", "title": "Paso a paso"},
+  {"type": "story", "title": "El orden: Schritt für Schritt", "lines": [{"de": "Zuerst öffne ich das Fenster.", "tr": "Primero abro la ventana."}, {"de": "Dann leere ich den Mistkübel aus und ziehe das Bett ab.", "tr": "Luego vacío el cubo y quito las sábanas."}, {"de": "Danach putze ich das Bad und lege frische Handtücher hin.", "tr": "Después limpio el baño y pongo toallas limpias."}, {"de": "Zum Schluss mache ich das Bett, wische Staub und sauge.", "tr": "Al final hago la cama, quito el polvo y paso la aspiradora."}, {"de": "Dann melde ich: Das Zimmer ist fertig!", "tr": "Entonces aviso: ¡la habitación está lista!"}]},
+  {"type": "chapter", "title": "Ponte a prueba"},
+  {"type": "quiz", "question": "El baño está listo. ¿Qué le dices a tu jefe?", "options": ["Ich habe das Bad geputzt.", "Ich habe geputzt das Bad."], "answer": 0, "speak": "de", "say": "TODO: geputzt sonda."},
+  {"type": "quiz", "question": "¿Qué haces primero?", "options": ["Ich sauge den Boden.", "Ich öffne das Fenster.", "Ich mache das Bett."], "answer": 1, "speak": "de", "say": "TODO: Temiz hava ile başlanır, süpürmek en sona kalır."},
+  {"type": "repeat", "lines": [{"de": "Hier sind frische Handtücher.", "tr": "Aquí tienen toallas limpias."}, {"de": "Ich fange mit den Abreisen an.", "tr": "Empiezo por las salidas."}, {"de": "Das Zimmer ist fertig.", "tr": "La habitación está lista."}]},
+  {"type": "recap", "points": ["das Handtuch, das Leintuch, der Polster", "Ich habe das Bad geputzt.", "Ich fange mit den Abreisen an.", "Das Zimmer ist fertig."], "say": "TODO: Bir cümlede özet ve bugün işte denenecek küçük bir görev."}
+ ]
+}
