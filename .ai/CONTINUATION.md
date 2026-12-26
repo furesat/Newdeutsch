@@ -1,6 +1,6 @@
 st: active
 phase: active
-last: "AI teacher in the app (prepared, not live without the owner's word). Lesson videos: 25 videos (tr/en/es) spoken again with the new voices Harper, Emily, Marta; player also opens from later steps and has a retry. 33 videos live: m01-l1 plus eight hard topics in tr/en/es/de; new ones come as pull requests from Singra (singra_lesson_video, docs/LESSON_VIDEOS.md). Before that: Staff area: module eder-m13 (first weeks in Austria), m01-l3 all six houses, m02-l3 trips, and a much larger guide /eder/ort with a first-steps checklist, work rights, everyday life and trips. Sources read 2026-12-25: docs/EDER_TEAM.md."
+last: "AI teacher in the app (live since 2026-12-26, owner said publish; checked on www.deutschda.org in Chromium with a real answer). Lesson videos: 25 videos (tr/en/es) spoken again with the new voices Harper, Emily, Marta; player also opens from later steps and has a retry. 33 videos live: m01-l1 plus eight hard topics in tr/en/es/de; new ones come as pull requests from Singra (singra_lesson_video, docs/LESSON_VIDEOS.md). Before that: Staff area: module eder-m13 (first weeks in Austria), m01-l3 all six houses, m02-l3 trips, and a much larger guide /eder/ort with a first-steps checklist, work rights, everyday life and trips. Sources read 2026-12-25: docs/EDER_TEAM.md."
 chg:
 - f: src/features/lesson/{AskSingra.tsx,askGrammar.ts,singra-helfer.js}, src/components/Layout.tsx, src/index.css, src/pages/Privacy.tsx, src/test/ask-singra.test.tsx
   a: add
