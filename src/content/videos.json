@@ -120,6 +120,99 @@
         }
       ]
     },
+    "de-eder-m05-l1": {
+      "title": "Check-in und Check-out",
+      "seconds": 220,
+      "version": "5d5dd8ad",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Wörter"
+        },
+        {
+          "at": 70,
+          "title": "Bei der Arbeit"
+        },
+        {
+          "at": 103,
+          "title": "Die Regel"
+        },
+        {
+          "at": 133,
+          "title": "Dialog"
+        },
+        {
+          "at": 154,
+          "title": "Schritt für Schritt"
+        },
+        {
+          "at": 169,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "de-eder-m05-l2": {
+      "title": "Beschwerde: vier Schritte",
+      "seconds": 224,
+      "version": "44484b2f",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Wörter"
+        },
+        {
+          "at": 64,
+          "title": "Bei der Arbeit"
+        },
+        {
+          "at": 90,
+          "title": "Die Regel"
+        },
+        {
+          "at": 128,
+          "title": "Dialog"
+        },
+        {
+          "at": 152,
+          "title": "Schritt für Schritt"
+        },
+        {
+          "at": 173,
+          "title": "Jetzt du"
+        }
+      ]
+    },
+    "de-eder-m06-l1": {
+      "title": "Ein Zimmer putzen",
+      "seconds": 212,
+      "version": "e4d16e83",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Wörter"
+        },
+        {
+          "at": 71,
+          "title": "Bei der Arbeit"
+        },
+        {
+          "at": 87,
+          "title": "Die Regel"
+        },
+        {
+          "at": 118,
+          "title": "Dialog"
+        },
+        {
+          "at": 142,
+          "title": "Schritt für Schritt"
+        },
+        {
+          "at": 161,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "de-eder-m07-l1": {
       "title": "Warum einen Kaffee?",
       "seconds": 217,
@@ -299,6 +392,192 @@
         {
           "at": 173,
           "title": "Jetzt du"
+        }
+      ]
+    },
+    "eder-m05-l1": {
+      "title": "Check-in ve check-out",
+      "seconds": 217,
+      "version": "a9778985",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Kelimeler"
+        },
+        {
+          "at": 62,
+          "title": "İş başında"
+        },
+        {
+          "at": 93,
+          "title": "Kural"
+        },
+        {
+          "at": 128,
+          "title": "Diyalog"
+        },
+        {
+          "at": 151,
+          "title": "Adım adım"
+        },
+        {
+          "at": 165,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "eder-m05-l2": {
+      "title": "Misafir şikâyeti: dört adım",
+      "seconds": 221,
+      "version": "443b5478",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Kelimeler"
+        },
+        {
+          "at": 60,
+          "title": "İş başında"
+        },
+        {
+          "at": 85,
+          "title": "Kural"
+        },
+        {
+          "at": 121,
+          "title": "Diyalog"
+        },
+        {
+          "at": 146,
+          "title": "Adım adım"
+        },
+        {
+          "at": 168,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "eder-m06-l1": {
+      "title": "Oda temizliği: baştan sona",
+      "seconds": 206,
+      "version": "e5721ebf",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Kelimeler"
+        },
+        {
+          "at": 66,
+          "title": "İş başında"
+        },
+        {
+          "at": 81,
+          "title": "Kural"
+        },
+        {
+          "at": 113,
+          "title": "Diyalog"
+        },
+        {
+          "at": 139,
+          "title": "Adım adım"
+        },
+        {
+          "at": 158,
+          "title": "Kendini dene"
+        }
+      ]
+    },
+    "en-eder-m05-l1": {
+      "title": "Check-in and check-out",
+      "seconds": 230,
+      "version": "114bfc26",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Words"
+        },
+        {
+          "at": 68,
+          "title": "At work"
+        },
+        {
+          "at": 101,
+          "title": "The rule"
+        },
+        {
+          "at": 142,
+          "title": "Dialogue"
+        },
+        {
+          "at": 166,
+          "title": "Step by step"
+        },
+        {
+          "at": 181,
+          "title": "Try it yourself"
+        }
+      ]
+    },
+    "en-eder-m05-l2": {
+      "title": "A guest complains: four steps",
+      "seconds": 231,
+      "version": "520a3bf5",
+      "chapters": [
+        {
+          "at": 15,
+          "title": "Words"
+        },
+        {
+          "at": 67,
+          "title": "At work"
+        },
+        {
+          "at": 94,
+          "title": "The rule"
+        },
+        {
+          "at": 126,
+          "title": "Dialogue"
+        },
+        {
+          "at": 153,
+          "title": "Step by step"
+        },
+        {
+          "at": 175,
+          "title": "Try it yourself"
+        }
+      ]
+    },
+    "en-eder-m06-l1": {
+      "title": "Cleaning a room: start to finish",
+      "seconds": 221,
+      "version": "161f4bf1",
+      "chapters": [
+        {
+          "at": 11,
+          "title": "Words"
+        },
+        {
+          "at": 70,
+          "title": "At work"
+        },
+        {
+          "at": 86,
+          "title": "The rule"
+        },
+        {
+          "at": 122,
+          "title": "Dialogue"
+        },
+        {
+          "at": 149,
+          "title": "Step by step"
+        },
+        {
+          "at": 168,
+          "title": "Try it yourself"
         }
       ]
     },
@@ -596,6 +875,99 @@
         },
         {
           "at": 187,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m05-l1": {
+      "title": "Check-in y check-out",
+      "seconds": 231,
+      "version": "4127db49",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Palabras"
+        },
+        {
+          "at": 67,
+          "title": "En el trabajo"
+        },
+        {
+          "at": 100,
+          "title": "La regla"
+        },
+        {
+          "at": 143,
+          "title": "Diálogo"
+        },
+        {
+          "at": 167,
+          "title": "Paso a paso"
+        },
+        {
+          "at": 182,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m05-l2": {
+      "title": "Una queja: cuatro pasos",
+      "seconds": 223,
+      "version": "8cca1ec7",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Palabras"
+        },
+        {
+          "at": 61,
+          "title": "En el trabajo"
+        },
+        {
+          "at": 88,
+          "title": "La regla"
+        },
+        {
+          "at": 124,
+          "title": "Diálogo"
+        },
+        {
+          "at": 151,
+          "title": "Paso a paso"
+        },
+        {
+          "at": 172,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
+    "es-eder-m06-l1": {
+      "title": "Limpiar una habitación paso a paso",
+      "seconds": 215,
+      "version": "bdc9c8bb",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Palabras"
+        },
+        {
+          "at": 71,
+          "title": "En el trabajo"
+        },
+        {
+          "at": 86,
+          "title": "La regla"
+        },
+        {
+          "at": 120,
+          "title": "Diálogo"
+        },
+        {
+          "at": 147,
+          "title": "Paso a paso"
+        },
+        {
+          "at": 165,
           "title": "Ponte a prueba"
         }
       ]
