@@ -1776,3 +1776,14 @@ html.cam.dark [class*='border-primary'] {
 html.cam.dark [class*='bg-primary/'] {
   background-color: color-mix(in srgb, color-mix(in srgb, rgb(var(--primary)) 50%, rgb(150 120 220)) 20%, transparent);
 }
+
+/* The Singra teacher (src/features/lesson/singra-helfer.js) takes the colours of the app. */
+singra-helfer {
+  --singra-paper: rgb(var(--surface));
+  --singra-ink: rgb(var(--text));
+  --singra-soft: rgb(var(--muted));
+  --singra-wash: rgb(var(--surface-2));
+  --singra-line: rgb(var(--border));
+  --singra-accent: #3b3f73;
+  --singra-font: inherit;
+}

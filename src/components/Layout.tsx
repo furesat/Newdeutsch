@@ -6,6 +6,7 @@ import { songsEnabled } from '@/lib/contentRights';
 import { useHiddenEntry } from '@/lib/turkishOnly';
 import { planDay } from '@/features/gulben/schedule';
 import { UpdateButton } from '@/components/UpdateButton';
+import { AskSingra } from '@/features/lesson/AskSingra';
 import { MiniPlayer } from '@/features/music/MiniPlayer';
 import { useMusicPlayer } from '@/features/music/MusicPlayer';
 import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
@@ -396,6 +397,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <div aria-hidden className="status-strip pointer-events-none fixed inset-x-0 top-0 z-50 h-[env(safe-area-inset-top,0px)] bg-bg" />
       <Celebration />
       <PwaPrompts />
+      <AskSingra lifted={miniShown} />
       <div className="flex">
         {/* Left sidebar — desktop only */}
         <SidebarNav />
