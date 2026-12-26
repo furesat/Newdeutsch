@@ -272,6 +272,7 @@ export const de: Record<MessageKey, string> = {
   "lesson.toTest": "Weiter zum Modultest",
   "lesson.nextModule": "Weiter zum nächsten Modul",
   "lesson.video": "Lernvideo",
+  "lesson.videoOpen": "Video auf eigener Seite öffnen",
   "lesson.videoLoading": "Das Video wird geladen, das dauert ein paar Sekunden.",
   "lesson.videoError": "Das Video lässt sich gerade nicht öffnen. Prüfe deine Internetverbindung; die Lektion geht unten weiter.", "lesson.videoChapters": 'Kapitel des Videos',
   "sp.title": "Smartes Üben",
