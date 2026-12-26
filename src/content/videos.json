@@ -662,6 +662,37 @@
         }
       ]
     },
+    "es-eder-m05-l1": {
+      "title": "Check-in y check-out",
+      "seconds": 231,
+      "version": "4127db49",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Palabras"
+        },
+        {
+          "at": 67,
+          "title": "En el trabajo"
+        },
+        {
+          "at": 100,
+          "title": "La regla"
+        },
+        {
+          "at": 143,
+          "title": "Diálogo"
+        },
+        {
+          "at": 167,
+          "title": "Paso a paso"
+        },
+        {
+          "at": 182,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "es-eder-m07-l1": {
       "title": "¿Por qué einen Kaffee?",
       "seconds": 228,
