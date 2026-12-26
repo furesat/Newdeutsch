@@ -457,6 +457,37 @@
         }
       ]
     },
+    "en-eder-m05-l2": {
+      "title": "A guest complains: four steps",
+      "seconds": 231,
+      "version": "520a3bf5",
+      "chapters": [
+        {
+          "at": 15,
+          "title": "Words"
+        },
+        {
+          "at": 67,
+          "title": "At work"
+        },
+        {
+          "at": 94,
+          "title": "The rule"
+        },
+        {
+          "at": 126,
+          "title": "Dialogue"
+        },
+        {
+          "at": 153,
+          "title": "Step by step"
+        },
+        {
+          "at": 175,
+          "title": "Try it yourself"
+        }
+      ]
+    },
     "en-m00-l1": {
       "title": "der, die, das: how to learn them",
       "seconds": 217,
