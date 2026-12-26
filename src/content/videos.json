@@ -755,6 +755,37 @@
         }
       ]
     },
+    "es-eder-m06-l1": {
+      "title": "Limpiar una habitación paso a paso",
+      "seconds": 215,
+      "version": "bdc9c8bb",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Palabras"
+        },
+        {
+          "at": 71,
+          "title": "En el trabajo"
+        },
+        {
+          "at": 86,
+          "title": "La regla"
+        },
+        {
+          "at": 120,
+          "title": "Diálogo"
+        },
+        {
+          "at": 147,
+          "title": "Paso a paso"
+        },
+        {
+          "at": 165,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "es-eder-m07-l1": {
       "title": "¿Por qué einen Kaffee?",
       "seconds": 228,
