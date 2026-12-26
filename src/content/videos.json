@@ -817,6 +817,37 @@
         }
       ]
     },
+    "es-eder-m05-l2": {
+      "title": "Una queja: cuatro pasos",
+      "seconds": 223,
+      "version": "8cca1ec7",
+      "chapters": [
+        {
+          "at": 12,
+          "title": "Palabras"
+        },
+        {
+          "at": 61,
+          "title": "En el trabajo"
+        },
+        {
+          "at": 88,
+          "title": "La regla"
+        },
+        {
+          "at": 124,
+          "title": "Diálogo"
+        },
+        {
+          "at": 151,
+          "title": "Paso a paso"
+        },
+        {
+          "at": 172,
+          "title": "Ponte a prueba"
+        }
+      ]
+    },
     "es-eder-m06-l1": {
       "title": "Limpiar una habitación paso a paso",
       "seconds": 215,
