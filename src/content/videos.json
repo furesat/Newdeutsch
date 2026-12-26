@@ -182,6 +182,37 @@
         }
       ]
     },
+    "de-eder-m06-l1": {
+      "title": "Ein Zimmer putzen",
+      "seconds": 212,
+      "version": "e4d16e83",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Wörter"
+        },
+        {
+          "at": 71,
+          "title": "Bei der Arbeit"
+        },
+        {
+          "at": 87,
+          "title": "Die Regel"
+        },
+        {
+          "at": 118,
+          "title": "Dialog"
+        },
+        {
+          "at": 142,
+          "title": "Schritt für Schritt"
+        },
+        {
+          "at": 161,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "de-eder-m07-l1": {
       "title": "Warum einen Kaffee?",
       "seconds": 217,
