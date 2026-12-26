@@ -151,6 +151,37 @@
         }
       ]
     },
+    "de-eder-m05-l2": {
+      "title": "Beschwerde: vier Schritte",
+      "seconds": 224,
+      "version": "44484b2f",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Wörter"
+        },
+        {
+          "at": 64,
+          "title": "Bei der Arbeit"
+        },
+        {
+          "at": 90,
+          "title": "Die Regel"
+        },
+        {
+          "at": 128,
+          "title": "Dialog"
+        },
+        {
+          "at": 152,
+          "title": "Schritt für Schritt"
+        },
+        {
+          "at": 173,
+          "title": "Jetzt du"
+        }
+      ]
+    },
     "de-eder-m07-l1": {
       "title": "Warum einen Kaffee?",
       "seconds": 217,
