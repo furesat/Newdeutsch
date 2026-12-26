@@ -364,6 +364,37 @@
         }
       ]
     },
+    "eder-m05-l2": {
+      "title": "Misafir şikâyeti: dört adım",
+      "seconds": 221,
+      "version": "443b5478",
+      "chapters": [
+        {
+          "at": 13,
+          "title": "Kelimeler"
+        },
+        {
+          "at": 60,
+          "title": "İş başında"
+        },
+        {
+          "at": 85,
+          "title": "Kural"
+        },
+        {
+          "at": 121,
+          "title": "Diyalog"
+        },
+        {
+          "at": 146,
+          "title": "Adım adım"
+        },
+        {
+          "at": 168,
+          "title": "Kendini dene"
+        }
+      ]
+    },
     "eder-m06-l1": {
       "title": "Oda temizliği: baştan sona",
       "seconds": 206,
