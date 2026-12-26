@@ -22,3 +22,5 @@ Verimli yol: tek sahne planı yazılır; Almanca cümleler, tablolar ve çizimle
 - Ses, uygulamanın kendi sesidir (`/api/tts`). Anlatım sesleri: tr Harper, en Emily, es Marta (`…:MAI-Voice-2.1`, Azure önizleme), de Katja; öğretilen Almancayı öbür Almanca sesler söyler. Bir açıklamayı tek ses okur, uzun metin cümle sınırından bölünür. macOS sesleri kullanılmaz: lisansları yalnız kişisel kullanım içindir.
 - Gerçek kişi, misafir, otel bilgisi yok.
 - Videolar önceden indirilmez (PWA); yalnız oynatılınca iner.
+- Videolu dersler Müfredat ve /eder sayfasındaki "Ders videoları" rafında ve ders satırlarındaki "Videolu" işaretinde görünür (`src/features/lesson/VideoShelf.tsx`). Anlatım kurs dilini izler: İspanyolca/Almanca seçiliyken İngilizce ders, konunun o dildeki videosunu gösterir (`videoInLang`).
+- Video açılmazsa oynatıcı sırayla dener: tam oynatıcı (F), altyazısız ve kapaksız oynatıcı (B), tamamı indirilmiş film (L). Hiçbiri olmazsa kodları yazar ve filmi ayrı sayfada açtırır. `S1`: sayfayı service worker yönetiyor.

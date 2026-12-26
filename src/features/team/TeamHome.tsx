@@ -18,6 +18,7 @@ import { fillCopy, useTeamCopy } from './copy';
 import { LasEdersLogo } from './LasEdersLogo';
 import { usePicCopy } from './picturesCopy';
 import { TeacherCard } from './TeacherCard';
+import { VideoMark, VideoShelf } from '@/features/lesson/VideoShelf';
 import { useTeacherCopy } from './teacherCopy';
 import { VillageScene } from './VillageScene';
 import { ARRIVAL, AT_VOICE, BASICS, PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, phrases, searchPhrases, sentenceOfDay, teamCourse } from './plan';
@@ -53,6 +54,7 @@ export default function TeamHome() {
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold leading-snug">{m.title}</span>
                 {m.titleDe !== m.title && <span className="block text-sm text-muted" lang="de">{m.titleDe}</span>}
+                <VideoMark lessons={m.lessons} className="mt-1" />
               </span>
               {k === m.lessons.length ? (
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-teal text-white"><Check size={14} strokeWidth={3} aria-label={fillCopy(c.lessons, { done: k, total: k })} /></span>
@@ -115,6 +117,8 @@ export default function TeamHome() {
             <SaveState />
           </div>
         </section>
+
+        <VideoShelf team />
 
         <DueCards />
 

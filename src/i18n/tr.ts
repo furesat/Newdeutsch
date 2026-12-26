@@ -278,6 +278,8 @@ export const tr = {
   "lesson.toTest": "Modül testine geç",
   "lesson.nextModule": "Sonraki modüle geç",
   "lesson.video": "Ders videosu",
+  "lesson.videos": "Ders videoları",
+  "lesson.videoMark": "Videolu",
   "lesson.videoOpen": "Videoyu ayrı sayfada aç",
   "lesson.videoLoading": "Video indiriliyor, birkaç saniye sürer.",
   "lesson.videoError": "Video şu an açılamadı. İnternet bağlantını kontrol et; ders aşağıda devam ediyor.", "lesson.videoChapters": 'Videonun bölümleri',
