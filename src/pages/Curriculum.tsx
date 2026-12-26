@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { useCamUI } from '@/lib/camUI';
 import { SCENES, c1Image, moduleThumb } from '@/lib/scenes';
 import { useT } from '@/i18n';
+import { VideoMark, VideoShelf } from '@/features/lesson/VideoShelf';
 import { SceneImage } from '@/components/ui/SceneImage';
 
 import { readCurriculumView, writeCurriculumView, type CurriculumView } from '@/lib/curriculumView';
@@ -76,6 +77,8 @@ export default function Curriculum() {
           {hasCourseInLang(level, 'en') ? t('curriculum.enPartial', { n: a1.modules.length }) : t('curriculum.trOnly')}
         </p>
       )}
+
+      {level !== 'C1' && <VideoShelf className="mb-5 px-4" />}
 
       {level !== 'C1' && (
         <div className="mb-3 flex justify-end px-4" role="group" aria-label={t('curriculum.view')}>
@@ -160,6 +163,7 @@ function CourseList({ course }: { course: Course }) {
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-semibold text-muted">{t('mod.n', { n: m.order })}</span>
                         {complete && <span className="text-[10px] font-bold uppercase text-teal">{t('mod.done')}</span>}
+                        <VideoMark lessons={m.lessons} className="ml-auto" />
                       </div>
                       <p className={cn('truncate font-bold', !unlocked && 'text-muted')} lang={lang === contentLangOf(m.id) ? undefined : 'de'}>{lang === contentLangOf(m.id) ? m.title : m.titleDe}</p>
                       <p className="truncate text-xs text-muted">{lang === contentLangOf(m.id) ? m.titleDe : m.title} · {t('mod.lessons', { n: m.lessons.length })}</p>

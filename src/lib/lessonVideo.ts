@@ -1,5 +1,6 @@
 import videos from '@/content/videos.json';
-import { TOPIC_VIDEO, VIDEO_OF } from '@/content/videoTopics';
+import { TOPIC_VIDEO, VIDEO_OF, VIDEO_TOPICS } from '@/content/videoTopics';
+import type { CourseLang } from '@/types/progress';
 
 // Çizgi anlatımlı ders videoları. Singra üretir ve buraya koyar (docs/LESSON_VIDEOS.md):
 // public/videos/lessons/<dersId>.mp4 + .vtt (altyazı) + .webp (kapak), kaydı src/content/videos.json içinde.
@@ -41,6 +42,29 @@ export function lessonVideo(lessonId: string, list: Record<string, Entry> = vide
 /** Dil Bilgisi Bankası konusunun videosu (banka Türkçe anlatır). */
 export function topicVideo(topicId: string, list: Record<string, Entry> = videos.lessons): LessonVideoInfo | undefined {
   return Object.prototype.hasOwnProperty.call(TOPIC_VIDEO, topicId) ? lessonVideo(TOPIC_VIDEO[topicId], list) : undefined;
+}
+
+/** Genel kursun İspanyolca/Almanca anlatımı yok, İngilizce dersler açılır; konunun seçilen dilde videosu varsa o gösterilir. */
+export function videoInLang(lessonId: string, lang: CourseLang = 'tr', list: Record<string, Entry> = videos.lessons): LessonVideoInfo | undefined {
+  const topic = lang === 'es' || lang === 'de' ? VIDEO_TOPICS.find((x) => x.en === lessonId) : undefined;
+  return (topic && lessonVideo(`${lang}-${topic.staff}`, list)) ?? lessonVideo(lessonId, list);
+}
+
+/** Seçilen kurs dilinde videosu olan dersler, kurs sırasıyla. team: otel dersleri, yoksa genel kurs. */
+export function videoLessons(lang: CourseLang = 'tr', team = false, list: Record<string, Entry> = videos.lessons): { lessonId: string; video: LessonVideoInfo }[] {
+  const ids = team
+    ? VIDEO_TOPICS.map((x) => (lang === 'tr' ? x.staff : `${lang}-${x.staff}`))
+    : lang === 'tr'
+      ? ['m01-l1', ...VIDEO_TOPICS.map((x) => x.tr)]
+      : VIDEO_TOPICS.map((x) => x.en);
+  return ids
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+    // A2 dersleri A1'den sonra gelir.
+    .sort((a, b) => Number(a.startsWith('a2-')) - Number(b.startsWith('a2-')))
+    .flatMap((lessonId) => {
+      const video = videoInLang(lessonId, lang, list);
+      return video ? [{ lessonId, video }] : [];
+    });
 }
 
 export function clock(seconds: number): string {
