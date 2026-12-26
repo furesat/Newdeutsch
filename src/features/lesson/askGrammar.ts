@@ -12,10 +12,13 @@ const NAMES: [RegExp, string][] = [
   [/word order|söz dizimi|sıra|orden/i, 'fiil konum'],
   [/plural|çoğul/i, 'çoğul'],
   [/article|artikel|artículo/i, 'artikel'],
-  [/\b(den|dem)\b.*\b(den|dem)\b|accusative|dative|belirtme|yönelme|acusativo/i, 'Akkusativ Dativ temel'],
+  [/accusative|dative|belirtme|yönelme|acusativo/i, 'Akkusativ Dativ temel'],
   [/\b(weil|denn|çünkü|because|porque)\b/i, 'weil denn Nebensatz neden bağlaç'],
   [/polite|kibar|cortés|höflich/i, 'nezaket kibar Konjunktiv'],
 ];
+
+/** Akkusativ and Dativ, the basic page of each. */
+const BOTH = ['Nominativ ve Akkusativ', 'Dativ (temel)'];
 
 const text = (g: BankTopic) =>
   [g.title, g.formula, g.steps.join(' '), g.block.explanationMd, g.story, ...[...g.block.examples, ...g.moreExamples].map((e) => `${e.de} = ${e.tr}`), ...(g.block.pitfalls ?? []), ...g.checks.map((c) => `${c.answer} ${c.explanation}`)].join('\n');
@@ -27,6 +30,9 @@ export function grammarFor(question: string, most = 3): BankTopic[] {
   const more = NAMES.filter(([re]) => re.test(question)).map(([, w]) => w).join(' ');
   const ask = [...new Set(words(`${question} ${more}`))].filter((w) => !COMMON.has(w));
   const rare = (w: string) => Math.log(index!.length / (1 + index!.filter((x) => x.all.has(w)).length));
+  // "den or dem?" asks for two cases at once: the learner needs the page of each, not three pages on one of them.
+  const both = /\bdem\b.*\bde[nr]\b|\bde[nr]\b.*\bdem\b/i.test(question) ? BOTH.flatMap((id) => index!.filter((x) => x.topic.title === id).slice(0, 1).map((x) => x.topic)) : [];
+  if (both.length) return both.slice(0, most);
   return index
     .map((x) => ({ topic: x.topic, score: ask.reduce((n, w) => n + (x.all.has(w) ? rare(w) * (x.title.has(w) ? 2.5 : 1) : 0), 0) * BASIC[x.topic.level] }))
     .filter((x) => x.score > 1.5)

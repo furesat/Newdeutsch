@@ -46,7 +46,8 @@ describe('Ask Singra', () => {
   it('opens the right page of the Grammar Bank', () => {
     const first = (q: string) => grammarFor(q).map((g) => g.title).join(' | ');
     expect(first('Ich habe gestern nach Salzburg gegangen. Doğru mu?')).toMatch(/Perfekt/);
-    expect(first('When do I use "den" and when "dem"?')).toMatch(/Dativ/);
+    expect(first('When do I use "den" and when "dem"?')).toBe('Nominativ ve Akkusativ | Dativ (temel)');
+    expect(first('dem mi den mi?')).toBe('Nominativ ve Akkusativ | Dativ (temel)');
     expect(first('weil ile denn arasındaki fark ne?')).toMatch(/weil/);
     expect(grammarNotes('Dativ ne zaman kullanılır?').length).toBeLessThan(4300);
     expect(grammarNotes('?')).toBe('');
