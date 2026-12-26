@@ -8,7 +8,8 @@ import videos from '@/content/videos.json';
 import { getLesson } from '@/content/course';
 import { STAFF_VIDEOS, VIDEO_OF, VIDEO_TOPICS } from '@/content/videoTopics';
 import { GRAMMAR_BANK } from '@/content/grammarBank';
-import { clock, lessonVideo, topicVideo, videoLang } from '@/lib/lessonVideo';
+import { clock, lessonVideo, topicVideo, videoInLang, videoLang, videoLessons } from '@/lib/lessonVideo';
+import { VideoMark, VideoShelf } from '@/features/lesson/VideoShelf';
 import { LessonVideo } from '@/features/lesson/LessonVideo';
 
 const FOLDER = 'public/videos/lessons';
@@ -119,5 +120,27 @@ describe('ders videoları', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Ders videosu/ }));
     expect(document.querySelectorAll('video')).toHaveLength(1);
     useStore.setState({ progress });
+  });
+
+  it('raf her kurs dilinde videolu dersleri o dilin anlatımıyla gösterir', () => {
+    for (const lang of ['tr', 'en', 'es', 'de'] as const)
+      for (const team of [false, true]) {
+        const list = videoLessons(lang, team);
+        expect(list, `${lang} ${team}`).toHaveLength(lang === 'tr' && !team ? 9 : 8);
+        for (const { lessonId, video } of list) {
+          expect(getLesson(lessonId), lessonId).toBeTruthy();
+          expect(video.lang, lessonId).toBe(lang);
+        }
+      }
+    // Genel kurs Almancada İngilizce derslere düşer; video yine Almanca olur.
+    expect(videoInLang('en-m00-l1', 'de')?.src).toContain('/de-eder-m00-l4.mp4');
+    expect(videoInLang('en-m00-l1', 'en')?.lang).toBe('en');
+    expect(videoLessons('tr').map((x) => x.lessonId).slice(0, 2)).toEqual(['m01-l1', 'm03-l1']);
+    expect(videoLessons('tr').at(-1)?.lessonId).toBe('a2-m06-l1');
+
+    render(<MemoryRouter><VideoShelf /><VideoShelf team /><VideoMark lessons={[{ id: 'eder-m00-l4' }]} /><VideoMark lessons={[{ id: 'eder-m00-l1' }]} /></MemoryRouter>);
+    expect(screen.getAllByRole('heading', { name: /^Ders videoları/ }).map((h) => h.textContent)).toEqual(['Ders videoları 9', 'Ders videoları 8']);
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toContain('/lesson/eder-m00-l4');
+    expect(screen.getAllByText('Videolu')).toHaveLength(1);
   });
 });

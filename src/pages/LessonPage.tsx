@@ -42,7 +42,7 @@ import { Landmark } from '@/components/ui/Landmarks';
 import { CountUp, ProgressTrail } from '@/components/ui/LineArt';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { PORTRAITS, PORTRAIT_FOCUS, isPortrait, lessonImage } from '@/lib/scenes';
-import { clock, lessonVideo } from '@/lib/lessonVideo';
+import { clock, videoInLang } from '@/lib/lessonVideo';
 import { useCamUI } from '@/lib/camUI';
 import { SceneSlot } from '@/features/district/SceneSlot';
 import { cn } from '@/lib/utils';
@@ -92,6 +92,7 @@ export default function LessonPage() {
   const [watching, setWatching] = useState(false);
   const { t } = useT();
 
+  const courseLang = useStore((s) => s.settings.courseLang);
   const hydrated = useStore((s) => s.hydrated);
   const resume = useStore((s) => s.progress.lessonResume?.[id]);
   const completeLesson = useStore((s) => s.completeLesson);
@@ -177,7 +178,7 @@ export default function LessonPage() {
   }
 
   const current = blocks[step];
-  const video = lessonVideo(activeLesson.id);
+  const video = videoInLang(activeLesson.id, courseLang);
   const progress = ((step) / total) * 100;
 
   return (

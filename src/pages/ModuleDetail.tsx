@@ -17,6 +17,7 @@ import { isModuleOpen } from '@/lib/moduleAccess';
 import { isTeamModuleId } from '@/content/team/ids';
 import { TEAM_HOME } from '@/lib/teamAccess';
 import { PORTRAIT_FOCUS, isPortrait, lessonImage, moduleHero } from '@/lib/scenes';
+import { VideoMark } from '@/features/lesson/VideoShelf';
 import { LessonThumb } from '@/components/ui/LessonThumb';
 import { SceneImage } from '@/components/ui/SceneImage';
 import { ProgressTrail, ScoreGauge } from '@/components/ui/LineArt';
@@ -188,6 +189,7 @@ function ModuleDetailInner({ id }: { id: string }) {
                 <p className="truncate font-bold">{l.title}</p>
                 <p className="truncate text-xs text-muted">{l.canDo}</p>
                 {unlocked && <SkillStatus summary={lessonSkill[l.id]} className="mt-0.5" />}
+                    <VideoMark lessons={[l]} className="mt-1" />
               </div>
               <span className="shrink-0 text-xs text-muted">{l.estMinutes} {t('unit.min')}</span>
             </Card>
@@ -405,6 +407,7 @@ function CamModule({
                     <Target size={12} className="shrink-0" aria-hidden /> <span className="truncate">{l.canDo}</span>
                   </span>
                   {unlocked && <SkillStatus summary={lessonSkill[l.id]} className="mt-0.5" />}
+                    <VideoMark lessons={[l]} className="mt-1" />
                 </span>
                 <span className="shrink-0 text-[12px] tabular-nums text-muted">{l.estMinutes} {t('unit.min')}</span>
               </div>
