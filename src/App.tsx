@@ -55,7 +55,7 @@ const Academy = lazy(() => import('@/features/academy/AcademyApp'));
 const TeamHome = lazy(() => import('@/features/team/TeamHome'));
 const EarRound = lazy(() => import('@/features/team/EarRound'));
 const PlaceGuide = lazy(() => import('@/features/team/PlaceGuide'));
-const Pictures = lazy(() => import('@/features/team/Pictures'));
+const Pictures = lazy(() => import('@/features/team/PicturesPage'));
 const TeacherLogin = lazy(() => import('@/features/team/TeacherLogin'));
 const TeacherPanel = lazy(() => import('@/features/team/TeacherPanel'));
 const TeamJoin = lazy(() => import('@/features/team/TeamJoin'));

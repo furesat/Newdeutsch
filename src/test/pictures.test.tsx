@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ART from '@/content/team/pictureArt.json';
 import { ANCHORS, PIC_TOPICS } from '@/content/team/pictures';
-import Pictures from '@/features/team/Pictures';
+import Pictures from '@/features/team/PicturesPage';
 import { countSentence, full, jobTopics, otherTopics, picRound, placeSentence, sceneKey, STAGES } from '@/features/team/pictures';
 import { PIC_COPY } from '@/features/team/picturesCopy';
 import { DEPARTMENTS, saveMembership } from '@/lib/teamAccess';
