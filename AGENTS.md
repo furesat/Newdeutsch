@@ -164,6 +164,21 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2026-12-31 — Staff course review: two lessons, test visibility, fixes
+
+chg:
+- f: src/content/team/*, src/features/team/{TeamHome,TeamJoin,plan,copy}, src/i18n/index.ts
+  a: add
+  n: eder-m00-l5 (days, months, dates, spelling) and eder-m10-l3 (working safely); pending module test on /eder; an explicit Turkish choice is stored so the phone language no longer replaces it; two German content fixes
+- f: three test files
+  a: fix
+  n: main CI red since the 2026-12-27 dependency update (jsdom 29), test-only
+vfy:
+- c: npm run lint / npm test (1549) / npm run validate:vocabulary / npm run build
+  r: pass
+- c: human German/Spanish teacher reads the two new lessons
+  r: skip — to verify
+
 ## 2026-12-25 — Lesson videos: place, player, hard topics in four languages
 
 chg:

@@ -41,7 +41,8 @@ beforeEach(() => {
     'fetch',
     vi.fn(async (u: string) => {
       requested.push(u);
-      return new Response(new Blob(['mp3'], { type: 'audio/mpeg' }));
+      // jsdom'un Blob'u Node'un Response'una verilemez; uygulamanın okuduğu iki alanı vermek yeter.
+      return { ok: true, blob: async () => new Blob(['mp3'], { type: 'audio/mpeg' }) };
     }),
   );
   URL.createObjectURL = vi.fn(() => 'blob:x');

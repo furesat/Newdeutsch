@@ -474,3 +474,81 @@ export const tech4: TeamLesson = {
     ['Vor dem Hotel Eder ist es glatt.', 'Hotel Eder’in önü kaygan.', 'It is slippery in front of Hotel Eder.', 'Delante del Hotel Eder resbala.'],
   ],
 };
+
+/** Ekip: temizlik ilaçları, kayma, iş kazası. Bütün bölümler için. */
+export const safety3: TeamLesson = {
+  title: ['Güvenli çalışmak: ilaçlar ve iş kazası', 'Working safely: cleaning agents and accidents', 'Trabajar seguro: productos y accidentes', 'Sicher arbeiten: Putzmittel und Unfälle'],
+  can: ['Uyarıları anlar, emin değilsem sorar ve iş kazasını bildirebilirim.', 'I understand warnings, ask when unsure and can report an accident at work.', 'Entiendo las advertencias, pregunto si dudo y sé avisar de un accidente.', 'Ich verstehe Warnungen, frage nach und kann einen Arbeitsunfall melden.'],
+  min: 12,
+  words: [
+    { w: ['das Putzmittel', 'temizlik ilacı', 'cleaning agent', 'el producto de limpieza'], pl: 'die Putzmittel', ex: ['Die Putzmittel stehen im Wagen.', 'Temizlik ilaçları arabada.', 'The cleaning agents are on the trolley.', 'Los productos están en el carro.'], d: 'damit macht man sauber' },
+    { w: ['das Etikett', 'etiket', 'label', 'la etiqueta'], pl: 'die Etiketten', ex: ['Lies zuerst das Etikett.', 'Önce etiketi oku.', 'Read the label first.', 'Primero lee la etiqueta.'], d: 'Zettel auf der Flasche' },
+    { w: ['mischen', 'karıştırmak', 'to mix', 'mezclar'], ex: ['Putzmittel darf man nicht mischen.', 'Temizlik ilaçları karıştırılmaz.', 'Cleaning agents must not be mixed.', 'Los productos no se mezclan.'], d: 'zwei Sachen zusammengeben' },
+    { w: ['gefährlich', 'tehlikeli', 'dangerous', 'peligroso'], ex: ['Das ist gefährlich!', 'Bu tehlikeli!', 'That is dangerous!', '¡Eso es peligroso!'], d: 'man kann sich verletzen' },
+    { w: ['die Schutzbrille', 'koruyucu gözlük', 'safety goggles', 'las gafas de protección'], pl: 'die Schutzbrillen', ex: ['Trag bitte eine Schutzbrille.', 'Lütfen koruyucu gözlük tak.', 'Please wear safety goggles.', 'Ponte gafas de protección, por favor.'], d: 'sie schützt die Augen' },
+    { w: ['lüften', 'havalandırmak', 'to air a room', 'ventilar'], ex: ['Bitte das Bad gut lüften.', 'Banyoyu iyi havalandır lütfen.', 'Please air the bathroom well.', 'Ventila bien el baño, por favor.'], d: 'das Fenster aufmachen, damit frische Luft kommt' },
+    { w: ['rutschig', 'kaygan', 'slippery', 'resbaladizo'], ex: ['Vorsicht, der Boden ist rutschig!', 'Dikkat, zemin kaygan!', 'Careful, the floor is slippery!', '¡Cuidado, el suelo resbala!'], d: 'man fällt leicht hin' },
+    { w: ['heben', 'kaldırmak', 'to lift', 'levantar'], ex: ['Kannst du mir beim Heben helfen?', 'Kaldırmama yardım eder misin?', 'Can you help me lift this?', '¿Me ayudas a levantarlo?'], d: 'etwas nach oben bewegen' },
+    { w: ['der Unfall', 'kaza', 'accident', 'el accidente'], pl: 'die Unfälle', ex: ['Ich hatte einen Unfall bei der Arbeit.', 'İş kazası geçirdim.', 'I had an accident at work.', 'He tenido un accidente en el trabajo.'], d: 'etwas Schlimmes passiert plötzlich' },
+    { w: ['der Verbandskasten', 'ilk yardım kutusu', 'first-aid box', 'el botiquín'], pl: 'die Verbandskästen', ex: ['Wo ist der Verbandskasten?', 'İlk yardım kutusu nerede?', 'Where is the first-aid box?', '¿Dónde está el botiquín?'], d: 'dort sind Pflaster und Verband' },
+  ],
+  dialogue: {
+    at: ['Banyo temizliğinden önce', 'Before cleaning a bathroom', 'Antes de limpiar un baño', 'Vor dem Badputzen'],
+    lines: [
+      ['Carmen', 'Petra, darf ich diese zwei Mittel mischen?', 'Petra, bu iki ilacı karıştırabilir miyim?', 'Petra, may I mix these two products?', 'Petra, ¿puedo mezclar estos dos productos?'],
+      ['Petra', 'Nein, bitte nie! Dabei kann giftiges Gas entstehen.', 'Hayır, asla! Zehirli gaz çıkabilir.', 'No, never! That can create poisonous gas.', '¡No, nunca! Puede salir un gas tóxico.'],
+      ['Carmen', 'Oh! Welches nehme ich für die Bäder im Frida?', 'Aa! Frida’daki banyolar için hangisini alayım?', 'Oh! Which one do I use for the bathrooms at the Frida?', '¡Ah! ¿Cuál uso para los baños del Frida?'],
+      ['Petra', 'Lies das Etikett. Und trag Handschuhe.', 'Etiketi oku. Eldiven de tak.', 'Read the label. And wear gloves.', 'Lee la etiqueta. Y ponte guantes.'],
+      ['Carmen', 'Soll ich das Fenster aufmachen?', 'Pencereyi açayım mı?', 'Should I open the window?', '¿Abro la ventana?'],
+      ['Petra', 'Ja, immer gut lüften.', 'Evet, hep iyi havalandır.', 'Yes, always air it well.', 'Sí, ventila siempre bien.'],
+    ],
+  },
+  grammar: {
+    title: ['Uyarılar: nie, nicht dürfen, Vorsicht', 'Warnings: nie, nicht dürfen, Vorsicht', 'Advertencias: nie, nicht dürfen, Vorsicht', 'Warnungen: nie, nicht dürfen, Vorsicht'],
+    md: [
+      '**nie** = asla: *Bitte nie mischen!* **nicht dürfen** = yasak: *Du darfst das nicht mischen.* Tehlikeyi **Vorsicht** ile haber ver: *Vorsicht, rutschig!* İzin sor: **Darf ich …?**',
+      '**nie** = never: *Bitte nie mischen!* **nicht dürfen** = not allowed: *Du darfst das nicht mischen.* Warn with **Vorsicht**: *Vorsicht, rutschig!* Ask for permission: **Darf ich …?**',
+      '**nie** = nunca: *Bitte nie mischen!* **nicht dürfen** = prohibido: *Du darfst das nicht mischen.* Avisa con **Vorsicht**: *Vorsicht, rutschig!* Pide permiso: **Darf ich …?**',
+      '**nie** bedeutet zu keiner Zeit: *Bitte nie mischen!* **nicht dürfen** bedeutet verboten: *Du darfst das nicht mischen.* Warne mit **Vorsicht**: *Vorsicht, rutschig!* Frag um Erlaubnis: **Darf ich …?**',
+    ],
+    ex: [
+      ['Du darfst diese Mittel nicht mischen.', 'Bu ilaçları karıştıramazsın.', 'You must not mix these products.', 'No debes mezclar estos productos.'],
+      ['Vorsicht, die Stiege ist rutschig!', 'Dikkat, merdiven kaygan!', 'Careful, the stairs are slippery!', '¡Cuidado, la escalera resbala!'],
+      ['Darf ich dich etwas fragen?', 'Sana bir şey sorabilir miyim?', 'May I ask you something?', '¿Puedo preguntarte algo?'],
+    ],
+    pit: [['"nicht müssen" yasak demek değil: yasak için nicht dürfen.', '"nicht müssen" does not forbid anything: use nicht dürfen.', '"nicht müssen" no prohíbe: usa nicht dürfen.', '"nicht müssen" ist kein Verbot: Für Verbote sag nicht dürfen.']],
+  },
+  reading: {
+    title: ['Küçük bir iş kazası', 'A small accident at work', 'Un pequeño accidente', 'Ein kleiner Unfall'],
+    text: [
+      'Carmen putzt ein Bad im Frida. Der Boden ist nass und sie rutscht aus. Ihre Hand tut weh. Sie arbeitet nicht einfach weiter, sondern sagt es sofort ihrer Chefin. Die Chefin schreibt den Unfall auf. Dann geht Carmen zur Ärztin und sagt: Das ist bei der Arbeit passiert.',
+      'Carmen Frida’da bir banyo temizliyor. Zemin ıslak ve ayağı kayıyor. Eli acıyor. Öylece çalışmaya devam etmiyor, hemen şefine söylüyor. Şefi kazayı yazıyor. Sonra Carmen doktora gidip “Bu iş yerinde oldu” diyor.',
+      'Carmen is cleaning a bathroom at the Frida. The floor is wet and she slips. Her hand hurts. She does not just carry on but tells her manager at once. The manager writes down the accident. Then Carmen goes to the doctor and says: this happened at work.',
+      'Carmen limpia un baño en el Frida. El suelo está mojado y resbala. Le duele la mano. No sigue trabajando sin más, avisa enseguida a su jefa. La jefa anota el accidente. Luego Carmen va a la médica y dice: esto pasó en el trabajo.',
+    ],
+    qa: [['Was passiert im Bad?', 'Carmen rutscht aus.'], ['Wem sagt sie es sofort?', 'Ihrer Chefin.'], ['Was sagt sie bei der Ärztin?', 'Das ist bei der Arbeit passiert.']],
+  },
+  note: {
+    title: ['İş kazası ve zehirlenme', 'Accidents at work and poisoning', 'Accidentes y envenenamientos', 'Arbeitsunfall und Vergiftung'],
+    md: [
+      'Küçük de olsa her kazayı **hemen** amirine söyle ve yazdır; doktorda işte olduğunu belirt. Zehirlenme şüphesinde Avusturya **Vergiftungsinformationszentrale: 01 406 43 43** (7/24); ağır durumda **144**. Gözüne ilaç kaçarsa hemen bol suyla uzun süre yıka. Bu ders dil dersidir; otelin kendi güvenlik talimatı geçerlidir.',
+      'Report every accident to your manager **at once**, however small, and have it written down; tell the doctor it happened at work. If you suspect poisoning, call the Austrian **Vergiftungsinformationszentrale: 01 406 43 43** (day and night); in serious cases **144**. If a product gets into your eyes, rinse at once with plenty of water for a long time. This is a language lesson; your hotel’s own safety instructions apply.',
+      'Avisa de cada accidente a tu responsable **enseguida**, aunque sea pequeño, y que quede anotado; di al médico que fue en el trabajo. Si sospechas un envenenamiento, llama a la **Vergiftungsinformationszentrale** de Austria: **01 406 43 43** (día y noche); en casos graves, **144**. Si un producto te entra en los ojos, enjuaga enseguida con mucha agua y durante un buen rato. Esto es una clase de idioma; valen las normas de seguridad de tu hotel.',
+      'Sag jeden Unfall **sofort** deiner Führungskraft, auch einen kleinen, und lass ihn aufschreiben. Sag beim Arzt, dass es bei der Arbeit passiert ist. Bei Verdacht auf Vergiftung: **Vergiftungsinformationszentrale 01 406 43 43** (Tag und Nacht), in schweren Fällen **144**. Kommt ein Putzmittel in die Augen, spüle sofort lange mit viel Wasser. Das ist eine Sprachlektion: Es gelten die Sicherheitsregeln von deinem Hotel.',
+    ],
+  },
+  ex: [
+    { k: 'mcb', q: ['Etikette "Nicht mischen!" yazıyor. Ne demek?', 'The label says "Nicht mischen!". What does it mean?', 'La etiqueta dice "Nicht mischen!". ¿Qué significa?', 'Auf dem Etikett steht "Nicht mischen!". Was heißt das?'], o: [['Karıştırma!', 'Do not mix!', '¡No mezclar!', 'Nicht zusammengeben!'], ['Sallama!', 'Do not shake!', '¡No agitar!', 'Nicht schütteln!'], ['Dokunma!', 'Do not touch!', '¡No tocar!', 'Nicht angreifen!']] },
+    { k: 'fill', q: 'Du ___ das nicht mischen.', a: 'darfst' },
+    { k: 'order', s: ['Lies zuerst das Etikett.', 'Önce etiketi oku.', 'Read the label first.', 'Primero lee la etiqueta.'] },
+    { k: 'mcb', q: ['Dinle: Uyarı ne?', 'Listen: what is the warning?', 'Escucha: ¿cuál es el aviso?', 'Hör zu: Wovor warnt die Person?'], audio: 'Vorsicht, der Boden ist rutschig!', o: [['zemin kaygan', 'the floor is slippery', 'el suelo resbala', 'vor dem Boden'], ['su sıcak', 'the water is hot', 'el agua quema', 'vor dem Wasser'], ['kapı açık', 'the door is open', 'la puerta está abierta', 'vor der Tür']] },
+    { k: 'tf', text: 'Carmen sagt den Unfall sofort der Chefin.', s: 'Carmen arbeitet weiter und sagt nichts.', a: false },
+    { k: 'say', s: ['Wo ist der Verbandskasten?', 'İlk yardım kutusu nerede?', 'Where is the first-aid box?', '¿Dónde está el botiquín?'] },
+  ],
+  spot: [['Du darf das nicht mischen.', 1, 'darfst', ['du → darfst.', 'du → darfst.', 'du → darfst.', 'du → darfst.']]],
+  speak: [
+    ['Darf ich diese zwei Mittel mischen?', 'Bu iki ilacı karıştırabilir miyim?', 'May I mix these two products?', '¿Puedo mezclar estos dos productos?'],
+    ['Vorsicht, der Boden ist rutschig!', 'Dikkat, zemin kaygan!', 'Careful, the floor is slippery!', '¡Cuidado, el suelo resbala!'],
+    ['Ich hatte einen Unfall bei der Arbeit.', 'İş kazası geçirdim.', 'I had an accident at work.', 'He tenido un accidente en el trabajo.'],
+  ],
+};

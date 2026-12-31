@@ -23,7 +23,7 @@ import { useStore } from '@/store/useStore';
 import { __setAuthState } from '@/lib/auth';
 import { courseForLevel, getDictionary, hasCourseInLang, practiceCourse } from '@/content/course';
 import { DEPARTMENTS, hasTeamAccess, hasLinkKey, isTeamPath, joinTeam, keyFrom, saveMembership, TEAM_KEY_HASH } from '@/lib/teamAccess';
-import { dialectQuestion, earRound, jobModules, lessonDone, nextLesson, phrases, searchPhrases, sentenceOfDay, teamPath } from '@/features/team/plan';
+import { dialectQuestion, earRound, jobModules, lessonDone, nextLesson, phrases, searchPhrases, sentenceOfDay, teamPath, moduleByOrder, pendingTest } from '@/features/team/plan';
 import { pickProfileLearningSettings } from '@/lib/db';
 import { buildModulePlaylist } from '@/lib/listening';
 import { cardsFromLesson } from '@/lib/cards';
@@ -225,7 +225,7 @@ describe('Spanish version', () => {
     for (const v of Object.values(ES)) expect((v.match(/\*\*/g) ?? []).length % 2, v).toBe(0);
   });
   it('gives English and Spanish speakers their own tip in every hotel lesson', () => {
-    expect(Object.keys(TIPS)).toHaveLength(36);
+    expect(Object.keys(TIPS)).toHaveLength(37);
     for (const c of [COURSE_EDER_EN, COURSE_EDER_ES])
       for (const m of c.modules.filter((x) => x.order > 0))
         m.lessons.forEach((l, i) => expect(JSON.stringify(l.blocks), l.id).toContain(JSON.stringify(TIPS[`${m.order}-${i + 1}`][c.lang as 'en' | 'es']).slice(1, -1)));
@@ -309,6 +309,13 @@ describe('team UI', () => {
     expect(screen.getByRole('link', { name: /Başla/ })).toHaveAttribute('href', '/lesson/eder-m00-l1');
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'havlu' } });
     expect(screen.getByText('das Handtuch')).toBeInTheDocument();
+  });
+  it('offers the test of a finished module until it is passed', () => {
+    const m = moduleByOrder(COURSE_EDER, 0);
+    const done = Object.fromEntries(m.lessons.map((l) => [`es-${l.id}`, true]));
+    expect(pendingTest(COURSE_EDER, 'kitchen', done, {})?.id).toBe(m.id);
+    expect(pendingTest(COURSE_EDER, 'kitchen', done, { [m.test.id]: 60 })?.id).toBe(m.id);
+    expect(pendingTest(COURSE_EDER, 'kitchen', done, { [`es-${m.test.id}`]: 80 })).toBeUndefined();
   });
   it('ear round asks only about finished lessons, mostly the own job', () => {
     expect(earRound('kitchen', {}, 1)).toEqual([]);

@@ -34,6 +34,22 @@ export function lessonDone(id: string, completed: Record<string, boolean>): bool
 }
 export const doneCount = (m: Module, completed: Record<string, boolean>) => m.lessons.filter((l) => lessonDone(l.id, completed)).length;
 
+/** Modül sınavının en iyi puanı; hangi dilde çözüldüyse sayılır. */
+export function testBest(module: Module, scores: Record<string, number>): number | undefined {
+  const own = module.test.id.replace(/^(en|es|de)-/, '');
+  const found = ['', 'en-', 'es-', 'de-'].map((p) => scores[p + own]).filter((v) => v !== undefined);
+  return found.length ? Math.max(...found) : undefined;
+}
+
+export const testPassed = (module: Module, scores: Record<string, number>) => (testBest(module, scores) ?? -1) >= module.test.passScore;
+
+/** Bölüm yolunda dersleri bitmiş ama sınavı geçilmemiş ilk modül. */
+export function pendingTest(course: Course, d: Department, completed: Record<string, boolean>, scores: Record<string, number>, basics = true): Module | undefined {
+  return teamPath(d, basics)
+    .map((n) => moduleByOrder(course, n))
+    .find((m) => doneCount(m, completed) === m.lessons.length && !testPassed(m, scores));
+}
+
 export function nextLesson(course: Course, d: Department, completed: Record<string, boolean>, basics = true): { module: Module; lesson: Lesson } | undefined {
   for (const n of teamPath(d, basics)) {
     const module = moduleByOrder(course, n);

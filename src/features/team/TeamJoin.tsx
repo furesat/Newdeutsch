@@ -7,7 +7,7 @@ import { LoginPanel } from '@/features/auth/LoginScreen';
 import { useAuth } from '@/lib/auth';
 import { DEPARTMENTS, HOTEL_NAMES, HOTELS, hasLinkKey, joinTeam, pendingJoin, saveMembership, TEAM_HOME, useTeamAccess, type Department, type Hotel } from '@/lib/teamAccess';
 import { useStore } from '@/store/useStore';
-import { LANG_NAMES, setLang, useAppLang, useT } from '@/i18n';
+import { hasLangChoice, LANG_NAMES, setLang, useAppLang, useT } from '@/i18n';
 import type { CourseLang } from '@/types/progress';
 import { cn } from '@/lib/utils';
 import { useTeacherCopy } from './teacherCopy';
@@ -55,7 +55,7 @@ export default function TeamJoin() {
 
   // İlk açılışta telefonun diliyle konuş (kayıtlı bir tercih yoksa arayüz Türkçedir).
   useEffect(() => {
-    if (!onboarded && lang === 'tr') setLang(browserLang());
+    if (!onboarded && !hasLangChoice()) setLang(browserLang());
     // yalnız ilk açılışta
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

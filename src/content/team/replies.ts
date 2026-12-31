@@ -23,6 +23,11 @@ export const REPLIES: Record<string, readonly Reply[]> = {
     ['Hast du kurz Zeit?', 'Nein, ich habe jetzt keine Zeit.', 'Nein, das ist kein Stuhl.', 'Ja, die Tür ist offen.'],
     ['Was ist das?', 'Das ist der Schlüssel für das Skidepot.', 'Das ist um neun Uhr.', 'Das Fenster ist im Keller.'],
   ],
+  '0-5': [
+    ['Welcher Tag ist heute?', 'Heute ist Mittwoch.', 'Es ist halb neun.', 'Ich komme aus Spanien.'],
+    ['Wann hast du frei?', 'Am Sonntag und am Montag.', 'Drei Handtücher, bitte.', 'Im zweiten Stock.'],
+    ['Wie schreibt man deinen Vornamen?', 'C, A, R, M, E, N.', 'Am ersten März.', 'Ich arbeite im Frida.'],
+  ],
   '1-1': [
     ['Wir haben zwei Kinder. Welches Hotel passt?', 'Das Frida ist unser Familienhotel.', 'Das Sepp ist nur für Erwachsene, das passt gut.', 'Wir haben drei Hotels, danke.'],
     ['Wie viele Zimmer hat das Frida?', 'Dreiundneunzig.', 'Um 15 Uhr.', 'Im zweiten Stock.'],
@@ -153,6 +158,11 @@ export const REPLIES: Record<string, readonly Reply[]> = {
     ['Wo genau ist der Notfallort?', 'Hotel Eder, Am Dorfplatz 5 in Maria Alm.', 'Hier ist es sehr schön.', 'Ich heiße Ivana.'],
     ['Ich rieche Rauch!', 'Alle hinaus! Ich rufe 122 an.', 'Mach bitte das Fenster zu und warte.', 'Nehmt schnell den Lift!'],
     ['Ein Gast ist gestürzt und blutet.', 'Bleib bei ihm. Ich rufe 144 an.', 'Er soll allein aufstehen und gehen.', 'Bring ihm die Rechnung.'],
+  ],
+  '10-3': [
+    ['Kann ich die zwei Putzmittel mischen?', 'Nein, bitte nie mischen!', 'Ja, dann wirkt es besser.', 'Ja, im Wagen.'],
+    ['Du hast Putzmittel im Auge!', 'Ich spüle es sofort mit viel Wasser.', 'Ich warte bis morgen.', 'Ich reibe fest mit der Hand.'],
+    ['Der Boden ist noch nass.', 'Dann stelle ich das Schild auf.', 'Dann laufe ich schnell darüber.', 'Dann drehe ich das Licht ab.'],
   ],
   '11-1': [
     ['Griaß di! Wia geht’s da?', 'Servus! Danke, gut. Und dir?', 'Pfiat di, bis morgen!', 'Mahlzeit, ich bin satt.'],
