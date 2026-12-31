@@ -207,11 +207,11 @@ export const m06: TeamModule = {
       reading: {
         title: ['Bir odanın sırası', 'The order for one room'],
         text: [
-          'Zuerst öffne ich das Fenster. Dann leere ich die Mistkübel aus und ziehe die Betten ab. Danach putze ich das Bad und lege frische Handtücher hin. Zum Schluss mache ich die Betten, wische Staub und sauge. Im Frida haben viele Zimmer auch ein Kinderbett, zum Beispiel ein Baumhaus im Zimmer Nature. Das beziehe ich natürlich auch frisch. Dann melde ich: Das Zimmer ist fertig!',
-          'Önce pencereyi açarım. Sonra çöp kovalarını boşaltır, yatakların çarşaflarını çıkarırım. Ardından banyoyu temizler, temiz havlu koyarım. En son yatakları yapar, toz alır ve süpürürüm. Frida’da birçok odada çocuk yatağı da var, örneğin Nature odasında ağaç ev. Onu da tabii temiz sererim. Sonra bildiririm: Oda hazır!',
-          'First I open the window. Then I empty the bins and strip the beds. After that I clean the bathroom and put out fresh towels. Finally I make the beds, dust and vacuum. At the Frida many rooms also have a children’s bed, for example a tree house in the Nature room. Of course I change that too. Then I report: the room is ready!',
+          'Ivana erzählt: Zuerst öffne ich das Fenster. Dann leere ich die Mistkübel aus und ziehe die Betten ab. Danach putze ich das Bad und lege frische Handtücher hin. Zum Schluss mache ich die Betten, wische Staub und sauge. Im Frida haben viele Zimmer auch ein Kinderbett, zum Beispiel ein Baumhaus im Zimmer Nature. Das beziehe ich natürlich auch frisch. Dann melde ich: Das Zimmer ist fertig!',
+          'Ivana anlatıyor: Önce pencereyi açarım. Sonra çöp kovalarını boşaltır, yatakların çarşaflarını çıkarırım. Ardından banyoyu temizler, temiz havlu koyarım. En son yatakları yapar, toz alır ve süpürürüm. Frida’da birçok odada çocuk yatağı da var, örneğin Nature odasında ağaç ev. Onu da tabii temiz sererim. Sonra bildiririm: Oda hazır!',
+          'Ivana says: First I open the window. Then I empty the bins and strip the beds. After that I clean the bathroom and put out fresh towels. Finally I make the beds, dust and vacuum. At the Frida many rooms also have a children’s bed, for example a tree house in the Nature room. Of course I change that too. Then I report: the room is ready!',
         ],
-        qa: [['Was macht sie zuerst?', 'Sie öffnet das Fenster.'], ['Was macht sie nach dem Bad?', 'Sie macht die Betten.'], ['Was meldet sie am Ende?', 'Das Zimmer ist fertig.']],
+        qa: [['Was macht Ivana zuerst?', 'Sie öffnet das Fenster.'], ['Was macht sie nach dem Bad?', 'Sie macht die Betten.'], ['Was meldet sie am Ende?', 'Das Zimmer ist fertig.']],
       },
       note: {
         title: ['Avusturya kelimeleri', 'Austrian words'],

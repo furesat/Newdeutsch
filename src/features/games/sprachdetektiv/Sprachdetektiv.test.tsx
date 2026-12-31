@@ -36,7 +36,7 @@ function click(name: string) {
   fireEvent.click(
     screen.getByRole('button', {
       name: (accessible) =>
-        accessible === name || accessible.startsWith(name + ' '),
+        accessible.startsWith(name), // blok alt satırlar ada boşluksuz eklenir
     }),
   );
 }

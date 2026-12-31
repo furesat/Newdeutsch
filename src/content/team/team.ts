@@ -1,6 +1,6 @@
 // Aile + havuz + teknik, ekipte çalışmak ve güvenlik, lehçe.
 import type { TeamModule } from './build';
-import { family3, tech4 } from './more';
+import { family3, tech4, safety3 } from './more';
 
 export const m09: TeamModule = {
   n: 9,
@@ -307,6 +307,7 @@ export const m10: TeamModule = {
         ['Bitte bleibt ruhig!', 'Lütfen sakin olun!', 'Please stay calm!'],
       ],
     },
+    safety3,
   ],
 };
 

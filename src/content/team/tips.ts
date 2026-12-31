@@ -27,6 +27,7 @@ export const TIPS: Record<string, { en: string; es: string }> = {
   '9-4': { en: '"for an hour" up to now is seit, not "für": seit einer Stunde.', es: '"Desde hace una hora" = seit einer Stunde; "dentro de una hora" = in einer Stunde.' },
   '10-1': { en: '"free": frei for time and rooms, kostenlos for no charge.', es: 'Tengo fiebre = Ich habe Fieber, sin artículo. Pero la edad va con sein: Ich bin 30.' },
   '10-2': { en: '"My head hurts" = Mein Kopf tut weh.', es: '"Me duele la cabeza" = Mein Kopf tut weh.' },
+  '10-3': { en: 'English "gift" is a present; German "das Gift" is poison.', es: '"Das Gift" en alemán es veneno, no un regalo.' },
   '11-1': { en: 'dir becomes da in dialect: Wia geht’s da?', es: 'Buena noticia: aquí mucha gente pronuncia la r con la lengua, como en español.' },
   '11-2': { en: 'oa is two quick vowels, "o-a": koa, woaß.', es: 'oa suena como en "canoa": koa (kein), woaß (weiß).' },
   '12-1': { en: 'auffi = up, owi = down, eini = in, aussi = out.', es: 'Piensa en verbos: auffi = subir, owi = bajar, eini = entrar, aussi = salir.' },

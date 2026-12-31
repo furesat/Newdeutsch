@@ -43,6 +43,15 @@ function isLang(v: unknown): v is AppLang {
   return v === 'tr' || v === 'de' || v === 'en' || v === 'es';
 }
 
+/** Bu cihazda bir arayüz dili seçildi mi? (Seçilmediyse personel girişi telefonun dilini kullanır.) */
+export function hasLangChoice(): boolean {
+  try {
+    return isLang(localStorage.getItem(KEY));
+  } catch {
+    return false;
+  }
+}
+
 export function getAppLang(): AppLang {
   try {
     const v = localStorage.getItem(KEY);
@@ -58,8 +67,7 @@ const base = (lang: AppLang): UiLang => (lang === 'es' ? 'en' : lang);
 
 export function setLang(lang: AppLang): void {
   try {
-    if (lang === 'tr') localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, lang);
+    localStorage.setItem(KEY, lang); // 'tr' de yazılır: "Türkçe seçildi" ile "hiç seçilmedi" ayrı şeyler
   } catch {
     /* özel mod */
   }

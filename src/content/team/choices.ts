@@ -7,6 +7,7 @@ export const READING_WRONG: Record<string, readonly (readonly [string, string])[
   '0-2': [['Um zehn Uhr.', 'Um halb drei.'], ['Sieben.', 'Zehn.'], ['Um sieben Uhr.', 'Um drei Uhr.']],
   '0-3': [['Aus Argentinien.', 'Aus der Türkei.'], ['Im Housekeeping.', 'An der Rezeption.'], ['Spanisch.', 'Englisch.']],
   '0-4': [['Im Hotel Eder.', 'Im Frida.'], ['Ein Fenster.', 'Ein Schlüssel.'], ['In der Küche.', 'Im Lager.']],
+  '0-5': [['Am Mittwoch und am Sonntag.', 'Von Donnerstag bis Samstag.'], ['Er hat Frühdienst.', 'Er arbeitet am Abend.'], ['Am ersten Mai.', 'Am dritten März.']],
   '1-1': [['Am Bahnhof.', 'Am See.'], ['Nur für Kinder.', 'Für Familien mit Kindern.'], ['39 Zimmer.', '160 Zimmer.']],
   '1-2': [['Ein Auto.', 'Ein Schwimmbad.'], ['Opa Sepp mit seiner Frau Franzi.', 'Lena von der Rezeption.'], ['Rund 16.', 'Rund 60.']],
   '2-1': [['In Tirol, in der Nähe von Innsbruck.', 'In Wien, in der Hauptstadt.'], ['76 Meter hoch.', '2.941 Meter hoch.'], ['Im Mai.', 'Im Dezember.']],
@@ -33,6 +34,7 @@ export const READING_WRONG: Record<string, readonly (readonly [string, string])[
   '9-4': [['Um sieben Uhr.', 'Um neun Uhr.'], ['Die Stiege ist schmutzig.', 'Die Stiege ist neu.'], ['Er macht ein Foto.', 'Er geht nach Hause.']],
   '10-1': [['Am Sonntag.', 'Am Montag.'], ['Sie ist krank.', 'Sie möchte Ski fahren.'], ['Ihre Schwester.', 'Einen Gast.']],
   '10-2': [['Die Stiege.', 'Den Notausgang.'], ['Zurück ins Haus.', 'In den Keller.'], ['Wie das Wetter ist.', 'Was das Zimmer kostet.']],
+  '10-3': [['Carmen findet einen Ring.', 'Carmen macht eine Pause.'], ['Einem Gast.', 'Ihrer Mama.'], ['Ich habe seit gestern Fieber.', 'Ich möchte meinen Wohnsitz anmelden.']],
   '11-1': [['Mahlzeit.', 'Pfiat di.'], ['Gute Nacht.', 'Guten Morgen.'], ['Von "Guten Tag".', 'Von "Bis morgen".']],
   '11-2': [['Alles.', 'Nur "Kimmst".'], ['Hast du heute Zeit?', 'Kommst du morgen auch?'], ['Zum Bahnhof.', 'Ins Hotel Sepp.']],
   '12-1': [['Die Leute waren früher sehr laut.', 'Alle Leute kommen aus Wien.'], ['Neben Wien.', 'Neben dem Burgenland.'], ['Dirndl.', 'Bua.']],
@@ -47,6 +49,8 @@ export const READING_WRONG: Record<string, readonly (readonly [string, string])[
 
 /** Boşluk doldurma: cümle → iki yanlış kelime. */
 export const FILL_WRONG: Record<string, readonly [string, string]> = {
+  '___ Sonntag habe ich frei.': ['Im', 'Um'],
+  'Du ___ das nicht mischen.': ['darf', 'dürfen'],
   'Guten ___! Das Frühstück ist fertig.': ['Abend', 'Nacht'],
   'Das Frida hat dreiund___ Zimmer. (93)': ['neunzehn', 'neun'],
   'Ich ___ im Hotel Eder.': ['arbeitest', 'arbeiten'],
@@ -98,6 +102,8 @@ export const FILL_WRONG: Record<string, readonly [string, string]> = {
 
 /** Hata avcısı: hatalı cümle → düzeltme için iki yanlış şık. */
 export const SPOT_WRONG: Record<string, readonly [string, string]> = {
+  'Im Montag beginne ich.': ['Um', 'In'],
+  'Du darf das nicht mischen.': ['dürfen', 'dürft'],
   'Guten Morgen! Wie geht es du?': ['dich', 'mich'],
   'Es sind acht Uhr.': ['bin', 'seid'],
   'Er kommen aus Spanien.': ['komme', 'kommst'],

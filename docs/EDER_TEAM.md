@@ -44,13 +44,14 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 
 
 - `src/content/team/{region,departments,team}.ts`, one authoring format → all languages (`build.ts`). Every sentence is `[Deutsch, Türkçe, English, Español?]`.
-- `basics.ts` = `m00`, four lessons from zero (sounds, numbers and time, introducing yourself, articles and word order), Spanish inline and written for Spanish speakers.
+- `basics.ts` = `m00`, five lessons from zero (sounds, numbers and time, introducing yourself, articles and word order, days, months, dates and spelling), Spanish inline and written for Spanish speakers.
 - `es.ts` = Spanish for m01–m12, keyed by the German sentence or, for explanations, by the English text. Changing a text changes its key: the test reports it.
 - `de.ts` = German explained in simple German: explanations, a description for every word, standard German for dialect sentences. Plain sentences have no translation; translation exercises become dictations.
-- `more.ts` = one more job lesson per department (m05–m08 lesson 3, m09 lessons 3 and 4), all four languages inline.
+- `more.ts` = one more job lesson per department (m05–m08 lesson 3, m09 lessons 3 and 4, m10 lesson 3 working safely: cleaning agents, accidents at work, poison centre), all four languages inline.
 - `arrival.ts` = `m13` "Neu in Österreich" (town office, contract and pay, doctor and e-card, everyday life) plus `m01` lesson 3 (all six houses, getting here) and `m02` lesson 3 (trips by season and weather), all four languages inline. `m13` teaches **Sie** for offices and doctors; everywhere else guests stay du/ihr. In the path it follows the own job (`ARRIVAL` in `plan.ts`).
 - `/eder/ort` (`guide.ts`, `PlaceGuide.tsx`): checklist for the first weeks (ticks in localStorage `deutschweg:eder-first:<profileId>`, this device only), houses, work rights, everyday life, bus, lifts, trips, addresses. No amounts for fees or wages; the text is information, not legal advice.
 - `replies.ts` = "your turn": three situations per lesson (heard sentence, right answer, two wrong ones), German only, shown as its own step after the dialogue.
+- A module whose lessons are done but whose test is below the pass score is marked on `/eder` and offered on the next-lesson card (`pendingTest` in `plan.ts`).
 - `tips.ts` = one extra pitfall per hotel lesson for English and for Spanish speakers.
 - Interface: `src/i18n/es.ts` is a partial layer over English (`getLang()` stays `en`, `getAppLang()` says `es`). Sprechen, Dein Weg, games and grammar are hidden from staff who do not learn in Turkish; their middle tab opens `/eder/hoeren`. Not in Spanish: general A1–B1 course (English A1 instead), Goethe, C1, games, Sprechen.
 - Another explanation language (hr, hu, ro, uk …) = a new column + a builder language + a `Course.lang` value.
@@ -89,6 +90,7 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 | Read 2026-12-25: six businesses, tom Almhütte 1,166 m and hours, eleven apartments, Maria & Josef | theedercollection.com, edertom.com, ederapartments.com |
 | Read 2026-12-25: Prinzenberg, Jufenalm, Biberg, ice rink, Krimml, Großglockner, Kitzsteinhorn, Nationalparkwelten | salzburgerland.com, jufenalm.at, skiamade.com, theedercollection.com, wasserfaelle-krimml.at, grossglockner.at, kitzsteinhorn.at, nationalparkzentrum.at |
 | Alcohol from 16, spirits from 18 | salzburg.gv.at (Jugendschutz) |
+| Poison information centre 01 406 43 43, day and night (read 2026-12-31) | gesundheit.gv.at/service/notruf/vergiftungsinformationszentrale.html |
 
 To verify by the hotel: the work and arrival information in `arrival.ts` and `guide.ts` (who signs the Meldezettel, where e-card photos are taken), number of rooms at Hotel eder and Hotel SEPP (not published, therefore not taught), current times, assembly points.
 To verify by a native Spanish speaker: `es.ts`, `basics.ts`, `tips.ts`, `arrival.ts`, `guide.ts` and `src/i18n/es.ts` (written by the AI, not reviewed).

@@ -21,7 +21,7 @@ import { TeacherCard } from './TeacherCard';
 import { VideoMark, VideoShelf } from '@/features/lesson/VideoShelf';
 import { useTeacherCopy } from './teacherCopy';
 import { VillageScene } from './VillageScene';
-import { ARRIVAL, AT_VOICE, BASICS, PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, phrases, searchPhrases, sentenceOfDay, teamCourse } from './plan';
+import { ARRIVAL, AT_VOICE, BASICS, PLACE, TALK, dialectQuestion, doneCount, jobModules, moduleByOrder, nextLesson, otherModules, pendingTest, phrases, searchPhrases, sentenceOfDay, teamCourse, testPassed } from './plan';
 
 const SOS = ['144', '122', '133', '140'] as const;
 
@@ -32,12 +32,14 @@ export default function TeamHome() {
   const courseLang = useStore((s) => s.settings.courseLang);
   const completed = useStore((s) => s.progress.completedLessons);
   const name = useStore((s) => (s.settings.profiles.find((p) => p.id === s.settings.activeProfileId) ?? s.settings.profiles[0])?.name ?? '');
+  const scores = useStore((s) => s.progress.quizScores);
   const membership = useMembership();
   const dept = membership?.dept ?? 'reception';
   const basics = membership?.basics ?? true;
   useEffect(() => pendingJoin.clear(), []);
   const course = teamCourse(courseLang);
   const next = nextLesson(course, dept, completed, basics);
+  const pending = pendingTest(course, dept, completed, scores, basics);
   const done = course.modules.reduce((n, m) => n + doneCount(m, completed), 0);
   const total = course.modules.reduce((n, m) => n + m.lessons.length, 0);
   const day = useMemo(() => sentenceOfDay(course, dept, todayStr()), [course, dept]);
@@ -55,6 +57,7 @@ export default function TeamHome() {
                 <span className="block font-semibold leading-snug">{m.title}</span>
                 {m.titleDe !== m.title && <span className="block text-sm text-muted" lang="de">{m.titleDe}</span>}
                 <VideoMark lessons={m.lessons} className="mt-1" />
+                {k === m.lessons.length && !testPassed(m, scores) && <span className="mt-1 block text-sm font-semibold text-primary">{c.testOpen}</span>}
               </span>
               {k === m.lessons.length ? (
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-teal text-white"><Check size={14} strokeWidth={3} aria-label={fillCopy(c.lessons, { done: k, total: k })} /></span>
@@ -110,6 +113,9 @@ export default function TeamHome() {
               <p className="font-semibold">{c.allDone}</p>
               <Link to="/review" className="btn-primary btn-lg w-full">{c.review}</Link>
             </>
+          )}
+          {pending && (
+            <Link to={`/module/${pending.id}?test=1`} className="btn-secondary h-auto w-full py-3 text-center leading-snug">{fillCopy(c.testDo, { m: pending.title })}</Link>
           )}
           <div className="space-y-1.5">
             <ProgressBar value={(done / total) * 100} label={fillCopy(c.progress, { done, total })} />
