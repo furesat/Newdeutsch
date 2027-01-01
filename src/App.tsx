@@ -175,7 +175,7 @@ export default function App() {
 
   if (!hydrated || auth.status === 'loading') return <Splash />;
 
-  // German Eder project presentation, outside authentication/layout. Invitations and members still take the original route.
+  // Eder team presentation (four languages), outside authentication/layout. Invitations and members still take the original route.
   if (isEderPresentation) return (
     <ErrorBoundary><Suspense fallback={<PageFallback />}><EderPresentation /></Suspense></ErrorBoundary>
   );

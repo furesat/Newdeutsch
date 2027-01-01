@@ -1,225 +1,324 @@
-import { useEffect } from 'react';
+// Eder ekip kursunun herkese açık tanıtımı (/eder, /eder?info=1). Giriş kuralları değişmez: presentationRoute.ts.
+// Kurs içeriği burada yüklenmez; ders adları src/content/team/outline.json içinde (test korur).
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Briefcase, ClipboardCheck, GraduationCap, Headphones, Images, Mic, Repeat, Search, ShieldCheck, Smartphone, Volume2 } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Eye, EyeOff, Volume2, X } from 'lucide-react';
 import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
 import { PoweredByFures } from '@/components/ui/PoweredBy';
+import outline from '@/content/team/outline.json';
+import { LasEdersLogo } from '@/features/team/LasEdersLogo';
+import { usePresentationLang } from '@/features/team/presentationLang';
+import { PRESENTATION, TRY, type PresentationCopy } from '@/features/team/presentationCopy';
+import { LessonVideo } from '@/features/lesson/LessonVideo';
+import { hasLangChoice, LANG_NAMES, setLang, type AppLang } from '@/i18n';
+import { lessonVideo } from '@/lib/lessonVideo';
+import { DEPARTMENTS, type Department } from '@/lib/teamAccess';
+import { speak, ttsSupported } from '@/lib/tts';
+import { cn } from '@/lib/utils';
 
 const ROOT = '/images/landing/eder/';
 const LEARN = '/eder?learn=1';
-const H2 = 'text-3xl font-extrabold leading-tight tracking-tight md:text-5xl';
-const section = 'mx-auto max-w-6xl scroll-mt-24 px-4 py-14 md:py-20';
+const LANGS: AppLang[] = ['de', 'en', 'es', 'tr'];
+const AT_VOICE = 'de-AT-IngridNeural';
+const H2 = 'text-balance text-3xl font-extrabold leading-tight tracking-tight md:text-[2.75rem]';
+const WRAP = 'mx-auto max-w-6xl px-5';
+const LEAD = 'mt-4 max-w-2xl text-lg leading-relaxed text-muted';
+const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]';
 
-const shots = {
-  lernplan: { width: 737, height: 575, alt: 'Nächste Lektion, Lernfortschritt und Videothek im Team-Dashboard' },
-  abteilungen: { width: 737, height: 810, alt: 'Abteilungsauswahl und Module zu Österreich, Hotels und Region' },
-  dialekt: { width: 737, height: 507, alt: 'Dialektfrage mit drei Antwortmöglichkeiten und Pinzgauerisch-Modulen' },
-  lektion: { width: 1075, height: 835, alt: 'Lernvideo Check-in und Check-out mit Kapiteln, Wortschatz und Fortschrittsanzeige' },
-  bilder: { width: 745, height: 830, alt: 'Elf Bildwortschatz-Themen, gruppiert nach eigener Abteilung und weiteren Themen' },
-  'bild-uebung': { width: 745, height: 830, alt: 'Bildwortschatz Zimmer mit Gegenständen, Artikeln und drei Übungsstufen' },
-  ort: { width: 745, height: 350, alt: 'Maria Alm für Neue mit acht Bereichen von den ersten Tagen bis zu wichtigen Orten' },
-  oberflaeche: { width: 1045, height: 175, alt: 'Oberflächensprache: Türkçe, Deutsch, English, Español' },
-  kurssprache: { width: 1045, height: 267, alt: 'Vier unabhängig wählbare Kurssprachen für die Hotel-Lektionen' },
-  modultest: { width: 650, height: 942, alt: 'Rezeption mit Lernzielen, Nachweis des Könnens, smartem Üben und Modultest' },
-  'mobil-lernplan': { width: 375, height: 660, alt: 'Mobiler Team-Lernplan mit nächster Lektion und Videothek' },
-  'mobil-lektion': { width: 375, height: 812, alt: 'Mobiles Check-in-Lernvideo mit Wortschatz und Lektionsnavigation' },
-  'mobil-bilder': { width: 375, height: 812, alt: 'Mobiler Bildwortschatz Zimmer mit Gegenständen und Artikeln' },
-  'mobil-sprachen': { width: 375, height: 447, alt: 'Mobile Auswahl aller vier Erklärungssprachen' },
-} as const;
-
-function Shot({ name, caption, eager = false }: { name: keyof typeof shots; caption?: string; eager?: boolean }) {
-  const shot = shots[name];
-  return <figure className="min-w-0 overflow-hidden rounded-[1.5rem] border border-border bg-surface shadow-xl shadow-[#1D4ED8]/10">
-    <a href={ROOT + name + '.png'} target="_blank" rel="noopener noreferrer" aria-label={'Originalansicht öffnen: ' + shot.alt} className="block rounded-t-[1.5rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-      <img src={ROOT + name + '.png'} alt={shot.alt} width={shot.width} height={shot.height} loading={eager ? 'eager' : 'lazy'} decoding="async" className="block h-auto w-full" />
-    </a>
-    {caption && <figcaption className="px-4 py-3 text-sm leading-relaxed text-muted">{caption}</figcaption>}
-  </figure>;
+function Phone({ lang, name, alt, className }: { lang: AppLang; name: string; alt: string; className?: string }) {
+  return (
+    <div className={cn('rounded-[2.1rem] bg-[#0F1B3D] p-1.5 shadow-2xl shadow-[#0F1B3D]/25', className)}>
+      <img src={`${ROOT}${lang}-${name}.webp`} alt={alt} width={560} height={1212} loading={name === 'home' ? 'eager' : 'lazy'} decoding="async" className="block h-auto w-full rounded-[1.75rem]" />
+    </div>
+  );
 }
 
-const departments = [
-  ['Rezeption', 'Anreise, Abreise, Reservierung, Telefonate, Beschwerden und Extrawünsche.'],
-  ['Housekeeping', 'Zimmer, Reinigung, Wäsche, Ausstattung, Fundsachen und Gästewünsche.'],
-  ['Service', 'Bestellungen, Getränke, Speisen, Allergien, Empfehlungen und Rechnung.'],
-  ['Küche', 'Zutaten, Arbeitsabläufe, Anweisungen, Hygiene und Zusammenarbeit.'],
-  ['Kinder & Pool', 'Gästekontakt, Familien, Regeln, Aufsicht und verständliche Hinweise.'],
-  ['Technik', 'Störungen, Reparaturmeldungen, Geräte, Sicherheit und Übergaben.'],
-] as const;
-
-const modules = [
-  ['00', 'Die ersten Schritte', 'Laute, Zahlen, Uhrzeit, Vorstellung, Artikel, Satzbau, Tage und Daten.'],
-  ['01', 'Unsere Hotels', 'Die sechs Häuser der Eder Collection und Orientierung bei der Anreise.'],
-  ['02', 'Maria Alm & Umgebung', 'Orte erklären, Gästen Ausflüge empfehlen und Wege beschreiben.'],
-  ['03', 'Winter & Skifahren', 'Ski, Lift, Talstation, Ausrüstung und Orientierung.'],
-  ['04', 'Sommer, Berge & Wetter', 'Wandern, Wetter und passende Ausflugstipps.'],
-  ['05', 'Rezeption', 'Check-in, Check-out, Telefon, Beschwerden und Wünsche.'],
-  ['06', 'Housekeeping', 'Zimmerpflege und Kommunikation im Arbeitsalltag.'],
-  ['07', 'Restaurant & Service', 'Bestellen, servieren und auf Gäste eingehen.'],
-  ['08', 'Küche', 'Abläufe, Arbeitsanweisungen und relevante Grammatik.'],
-  ['09', 'Kinder, Pool & Technik', 'Situationen aus Betreuung, Freizeit und Technik.'],
-  ['10', 'Team, Dienstplan & Sicherheit', 'Zusammenarbeit, Dienstzeiten und sicheres Arbeiten.'],
-  ['11', 'Dialekt: Griaß di & Co.', 'Häufige österreichische Redewendungen verstehen.'],
-  ['12', 'Pinzgauerisch', 'Regionale Wörter mit hochdeutscher Bedeutung und Audio.'],
-  ['13', 'Neu in Österreich', 'Behörden, Arbeit, Gesundheit und Alltag sprachlich bewältigen.'],
-] as const;
-
-const features = [
-  { icon: Volume2, title: 'Deutsch hören', text: 'Wörter, Beispielsätze und Dialoge anhören. Österreichische Stimme, verschiedene Sprecher und Sprechtempo sind einstellbar; bei Verfügbarkeit natürliche Sprachausgabe, sonst Gerätestimme.' },
-  { icon: Mic, title: 'Aussprache üben', text: 'Wörter und Sätze nachsprechen und Aussprache testen, wenn Mikrofon und unterstützte Spracherkennung verfügbar sind. Ohne Mikrofon bleiben Wortreihenfolge-Übungen nutzbar.' },
-  { icon: BookOpen, title: 'Lesen und Grammatik', text: 'Wortschatz mit Artikeln, Plural und Beispielen, einfache Regeln, Dialoge, Leseverstehen und Übungen mit Auswahlantworten. Keine langen freien Texteingaben im Teamkurs.' },
-  { icon: Headphones, title: 'Hören und antworten', text: 'Bis zu acht Situationen aus abgeschlossenen Lektionen. Mindestens die Hälfte aus der eigenen Abteilung, falsche Antworten erscheinen am Ende erneut.' },
-  { icon: Search, title: 'Schnell gebraucht', text: 'Wörter und Sätze im Teamkurs auf Deutsch oder in der gewählten Erklärungssprache suchen, anhören und im Arbeitsalltag wiederfinden. Dazu ein täglich wechselnder Satz.' },
-  { icon: Repeat, title: 'Karten und Fehlerheft', text: 'Persönliche Favoriten, gespeicherte Wörter, Wiederholungskarten und gezielte Wiederholung falscher Antworten helfen, Gelerntes langfristig zu behalten.' },
-  { icon: ClipboardCheck, title: 'Smartes Üben und Tests', text: 'Neue Fragen pro Runde, schwierige Wörter häufiger, ältere Inhalte gemischt. Modultests, beste Ergebnisse, Wiederholungen und ein eigener Nachweis des Könnens ergänzen den reinen Lernfortschritt.' },
-  { icon: Smartphone, title: 'Lernen auf jedem Gerät', text: 'Web-App für Smartphone, Tablet und Computer. Konto-Synchronisierung speichert Lektionen, Fortschritt, Lernkarten und Mitgliedschaft. Offline erfasster Fortschritt wird bei erneuter Verbindung synchronisiert.' },
-  { icon: BookOpen, title: 'Artikeltrainer und Wortschatz', text: 'Artikel der Nomen trainieren (der, die, das), eigene Wortlisten aufbauen und gespeicherte Begriffe wiederholen. Die Wortschatzsuche unterstützt den schnellen Zugriff.' },
-  { icon: Headphones, title: 'Unterwegs hören', text: 'Wörter und Dialoge als Hörfolge üben, etwa beim Spaziergang oder auf dem Weg zur Arbeit. Die App hat ergänzende allgemeine Deutschlektionen; der Umfang dieser Zusatzangebote hängt von der Kurssprache ab.' },
-  { icon: ClipboardCheck, title: 'Tagesziel und Profil', text: 'Persönliche Lernstatistik, XP, Level, Lerntage und Wiederholungsziel machen regelmäßiges Lernen sichtbar. Lernzeit, Niveau und optionale Modulsperre lassen sich einstellen.' },
-  { icon: Smartphone, title: 'Darstellung und Bedienung', text: 'Heller, dunkler oder systemabhängiger Modus, Farbthemen, Schriftgröße, reduzierte Animationen und verschiedene Glas-Stile. Die Einstellungen bieten zudem Datensicherung und Wiederherstellung.' },
-] as const;
-
-const languages = [
-  ['DE', 'Deutsch', 'Einfache deutsche Erklärungen; geeignet für Lernende, die direkt auf Deutsch üben möchten.'],
-  ['EN', 'English', 'Englische Erklärungen und Übersetzungen für den Einstieg in die deutsche Hotelsprache.'],
-  ['ES', 'Español', 'Spanische Erklärungen und Übersetzungen im Teamkurs; die deutsche Zielsprache bleibt gleich.'],
-  ['TR', 'Türkçe', 'Türkische Erklärungen und Übersetzungen für den gesamten Teamkurs.'],
-] as const;
+function TryIt({ c, lang }: { c: PresentationCopy; lang: AppLang }) {
+  const [dept, setDept] = useState<Department>('service');
+  const [picked, setPicked] = useState<number | null>(null);
+  const q = TRY[dept];
+  const module = outline[lang][q.module];
+  const lessons = q.lessons ? q.lessons.map((i) => module.lessons[i]) : module.lessons;
+  const right = picked === q.right;
+  return (
+    <>
+      <div role="group" aria-label={c.deptLabel} className="mt-8 flex flex-wrap gap-2">
+        {DEPARTMENTS.map((d) => (
+          <button
+            key={d}
+            type="button"
+            aria-pressed={d === dept}
+            onClick={() => { setDept(d); setPicked(null); }}
+            className={cn('min-h-12 rounded-full border px-5 font-semibold transition-colors', FOCUS, d === dept ? 'border-[#0F1B3D] bg-[#0F1B3D] text-white' : 'border-border bg-white text-text hover:border-[#1D4ED8]')}
+          >
+            {c.depts[d]}
+          </button>
+        ))}
+      </div>
+      <div className="mt-6 grid overflow-hidden rounded-[2rem] border border-border bg-white lg:grid-cols-2">
+        <div className="flex flex-col">
+          <img src={`${ROOT}${dept === 'reception' ? 'reception-800' : dept}.webp`} alt={c.photo[dept]} width={900} height={600} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
+          <div className="p-6 md:p-8">
+            <h3 className="text-lg font-extrabold">{c.deptLessons}</h3>
+            <ul className="mt-3 space-y-2">
+              {lessons.map((l) => <li key={l} className="flex gap-3"><Check size={20} className="mt-0.5 shrink-0 text-[#1D4ED8]" aria-hidden /><span>{l}</span></li>)}
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-border bg-[#F0F4FB] p-6 md:p-8 lg:border-l lg:border-t-0">
+          <p className="font-semibold text-muted">{c.heard[q.who]}</p>
+          <div className="mt-3 flex items-start gap-3 rounded-3xl rounded-tl-md bg-white p-4 shadow-sm">
+            {ttsSupported() && (
+              <button type="button" onClick={() => speak(q.heard)} aria-label={`${c.listen}: ${q.heard}`} className={cn('grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#1D4ED8] text-white hover:bg-[#1A43B8]', FOCUS)}>
+                <Volume2 size={22} aria-hidden />
+              </button>
+            )}
+            <p lang="de" className="self-center text-xl font-bold leading-snug">{q.heard}</p>
+          </div>
+          <p className="mt-7 font-semibold text-muted">{c.ask}</p>
+          <div className="mt-3 grid gap-2.5">
+            {q.answers.map((a, i) => {
+              const mine = picked === i;
+              const good = mine && i === q.right;
+              return (
+                <button
+                  key={a}
+                  type="button"
+                  lang="de"
+                  aria-pressed={mine}
+                  onClick={() => setPicked(i)}
+                  className={cn('flex min-h-14 items-center justify-between gap-3 rounded-2xl border-2 bg-white px-4 py-3 text-left font-semibold transition-colors', FOCUS, good ? 'border-[#15803D] bg-[#F0FDF4]' : mine ? 'border-[#C8102E] bg-[#FEF2F4]' : 'border-transparent hover:border-[#1D4ED8]')}
+                >
+                  {a}
+                  {mine && (good ? <Check size={22} className="shrink-0 text-[#15803D]" aria-hidden /> : <X size={22} className="shrink-0 text-[#C8102E]" aria-hidden />)}
+                </button>
+              );
+            })}
+          </div>
+          <div role="status" className="mt-5 min-h-[6.5rem]">
+            {picked !== null && <p className={cn('text-lg font-extrabold', right ? 'text-[#15803D]' : 'text-[#C8102E]')}>{right ? c.right : c.wrong}</p>}
+            {right && lang !== 'de' && <p className="mt-1 leading-relaxed text-muted">{c.means} {q.means[lang][0]} → {q.means[lang][1]}</p>}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
 
 export default function EderPresentation() {
+  const lang = usePresentationLang();
+  const c = PRESENTATION[lang];
+  const video = lessonVideo(`${lang === 'tr' ? '' : `${lang}-`}eder-m05-l1`);
+
+  useEffect(() => {
+    // Videonun ve düğmelerin sözlüğü de sayfanın dilinde olsun (personel girişindeki kural).
+    if (!hasLangChoice()) setLang(lang);
+  }, [lang]);
   useEffect(() => {
     document.documentElement.classList.add('landing-open');
-    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const previous = canonical?.getAttribute('href');
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const before = canonical?.href;
     if (canonical) canonical.href = 'https://www.deutschda.org/eder';
     return () => {
       document.documentElement.classList.remove('landing-open');
-      if (canonical && previous) canonical.setAttribute('href', previous);
+      if (canonical && before) canonical.href = before;
     };
   }, []);
-  return <div lang="de" className="landing-theme min-h-[100dvh] overflow-x-clip bg-bg text-text">
-    <a href="#eder_main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-3">Zum Inhalt springen</a>
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-bg/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-        <Link to="/welcome" className="flex items-center gap-2" aria-label="Deutsch da! Startseite"><BrandMark size={36} /><span className="text-lg"><BrandWordmark /></span></Link>
-        <nav aria-label="Projektübersicht" className="ml-5 hidden gap-5 text-sm font-semibold text-muted lg:flex">
-          <a href="#eder_funktionen" className="hover:text-text">Funktionen</a><a href="#eder_sprachen" className="hover:text-text">Sprachen</a><a href="#eder_module" className="hover:text-text">Lernplan</a><a href="#eder_lehrer" className="hover:text-text">Lehrerbereich</a>
-        </nav>
-        <Link to={LEARN} className="landing-btn landing-btn-outline landing-btn-sm ml-auto">Team öffnen <ArrowRight size={16} aria-hidden /></Link>
-      </div>
-    </header>
-    <main id="eder_main">
-      <section className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="landing-aurora absolute -left-32 top-10 h-[28rem] w-[28rem] rounded-full bg-[#C8102E]/10 blur-3xl" />
-          <div className="landing-aurora absolute right-[-8rem] top-[-6rem] h-[32rem] w-[32rem] rounded-full bg-[#1D4ED8]/12 blur-3xl" />
+
+  const nav = [['try', c.nav.try], ['lesson', c.nav.lesson], ['plan', c.nav.plan], ['teachers', c.nav.teachers]] as const;
+  return (
+    <div lang={lang} className="landing-theme min-h-screen bg-bg text-text">
+      <header className="sticky top-0 z-30 border-b border-border bg-white">
+        <div className={cn(WRAP, 'flex min-h-[4.25rem] items-center gap-3')}>
+          <LasEdersLogo size={52} className="border border-border" />
+          <nav aria-label={c.navLabel} className="ml-4 hidden gap-1 lg:flex">
+            {nav.map(([id, label]) => <a key={id} href={`#${id}`} className={cn('inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold hover:text-[#1D4ED8]', FOCUS)}>{label}</a>)}
+          </nav>
+          <div className="relative ml-auto">
+            <select
+              aria-label={c.langLabel}
+              value={lang}
+              onChange={(e) => setLang(e.target.value as AppLang)}
+              className={cn('min-h-11 appearance-none rounded-full border border-border bg-white pl-4 pr-9 text-sm font-semibold text-text', FOCUS)}
+            >
+              {LANGS.map((l) => <option key={l} value={l} lang={l}>{LANG_NAMES[l]}</option>)}
+            </select>
+            <ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" aria-hidden />
+          </div>
+          <Link to={LEARN} className="landing-btn landing-btn-red landing-btn-sm !hidden !min-h-11 sm:!inline-flex">{c.open}</Link>
         </div>
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 md:grid-cols-[1fr_1.05fr] md:py-24">
+      </header>
+
+      <main>
+        <section className={cn(WRAP, 'grid items-center gap-10 pb-12 pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:pt-16')}>
           <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-primary">Deutsch da! · Eder Hotels Team</p>
-            <h1 className="mt-4 text-5xl font-extrabold leading-[1.04] tracking-tight md:text-6xl lg:text-7xl"><span className="text-[#C8102E]">Deutsch lernen.</span><span className="block">Im Hotelalltag ankommen.</span></h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Ein digitaler Deutschkurs für Mitarbeitende der Eder Collection in Maria Alm. Vom ersten Wort bis zum Gespräch mit Gästen: praxisnah, nach Abteilung aufgebaut, in vier Erklärungssprachen und mit persönlichem Lernfortschritt.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3"><Link to={LEARN} className="landing-btn landing-btn-red landing-shine">Zum Team-Lernbereich <ArrowRight size={18} aria-hidden /></Link><a href="#eder_funktionen" className="landing-btn landing-btn-outline">So funktioniert es</a></div>
-            <p className="mt-4 text-sm text-muted">Der Kurszugang bleibt Mitarbeitern mit persönlichem Konto und Team-Link vorbehalten.</p>
+            <h1 className="text-balance text-[2.6rem] font-extrabold leading-[1.05] tracking-tight md:text-6xl">{c.title}</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted md:text-xl">{c.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#try" className="landing-btn landing-btn-red">{c.tryIt}</a>
+              <Link to={LEARN} className="landing-btn landing-btn-outline">{c.open} <ArrowRight size={18} aria-hidden /></Link>
+            </div>
           </div>
-          <div className="relative min-w-0">
-            <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-[#1D4ED8]/15 to-[#C8102E]/10 blur-2xl" aria-hidden />
-            <div className="relative"><Shot name="lernplan" caption="Originalansicht: Persönlicher Lernplan mit nächster Lektion und Videothek." eager /></div>
+          <div className="relative pb-14 sm:pb-10">
+            <img src={`${ROOT}reception.webp`} srcSet={`${ROOT}reception-800.webp 800w, ${ROOT}reception.webp 1536w`} sizes="(min-width: 1024px) 58vw, 100vw" alt={c.heroAlt} width={1536} height={1024} className="aspect-[4/3] w-full rounded-[2rem] object-cover object-[35%_50%] sm:aspect-[3/2]" />
+            <Phone lang={lang} name="home" alt={c.homeAlt} className="absolute bottom-0 right-4 w-[32%] max-w-[10rem] sm:right-6" />
+          </div>
+        </section>
+        <div className={WRAP}><dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border py-8 md:grid-cols-4">
+          {c.facts.map(([n, label]) => <div key={label} className="flex flex-col-reverse justify-end"><dt className="text-muted">{label}</dt><dd className="text-4xl font-extrabold tabular-nums tracking-tight text-[#1D4ED8]">{n}</dd></div>)}
+        </dl></div>
+
+        <section id="try" className={cn(WRAP, 'scroll-mt-20 py-16 md:py-24')}>
+          <h2 className={H2}>{c.tryTitle}</h2>
+          <p className={LEAD}>{c.tryText}</p>
+          <TryIt c={c} lang={lang} />
+        </section>
+
+        <section id="lesson" className="scroll-mt-16 bg-white py-16 md:py-24">
+          <div className={WRAP}>
+            <h2 className={H2}>{c.lessonTitle}</h2>
+            <p className={LEAD}>{c.lessonText}</p>
+            <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+              <div className="min-w-0">
+                {video && <LessonVideo key={lang} video={video} heading="h3" />}
+                <p className="text-muted">{c.videoText}</p>
+              </div>
+              <ol className="space-y-6">
+                {c.steps.map(([title, text], i) => (
+                  <li key={title} className="flex gap-4">
+                    <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#1D4ED8] font-extrabold text-white">{i + 1}</span>
+                    <div><h3 className="text-lg font-extrabold">{title}</h3><p className="mt-1 leading-relaxed text-muted">{text}</p></div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section className={cn(WRAP, 'grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2')}>
+          <div>
+            <h2 className={H2}>{c.moreTitle}</h2>
+            <dl className="mt-8 divide-y divide-border border-y border-border">
+              {c.more.map(([title, text]) => <div key={title} className="py-5"><dt className="text-lg font-extrabold">{title}</dt><dd className="mt-1 leading-relaxed text-muted">{text}</dd></div>)}
+            </dl>
+          </div>
+          <div className="mx-auto flex w-full max-w-md items-start gap-4 sm:gap-6">
+            <Phone lang={lang} name="bilder" alt={c.bilderAlt} className="w-1/2" />
+            <Phone lang={lang} name="uebung" alt={c.uebungAlt} className="mt-14 w-1/2" />
+          </div>
+        </section>
+
+        <section className="bg-[#0F1B3D] text-white">
+          <div className={cn(WRAP, 'grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]')}>
+            <div>
+              <h2 className={H2}>{c.placeTitle}</h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85">{c.placeText}</p>
+              <h3 className="mt-10 text-2xl font-extrabold">{c.dialectTitle}</h3>
+              <p className="mt-2 text-white/85">{c.dialectText}</p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {c.dialect.map(([at, means]) => (
+                  <li key={at}>
+                    <button type="button" onClick={() => speak(at, { voice: AT_VOICE })} className="flex min-h-16 w-full items-center gap-3 rounded-2xl border border-white/25 px-4 py-3 text-left hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                      <Volume2 size={20} className="shrink-0" aria-hidden />
+                      <span><span lang="de-AT" className="block text-lg font-extrabold">{at}</span><span className="block text-white/85">{means}</span></span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Phone lang={lang} name="ort" alt={c.placeAlt} className="mx-auto w-full max-w-[16rem] !bg-white/20" />
+          </div>
+        </section>
+
+        <section id="plan" className={cn(WRAP, 'scroll-mt-20 py-16 md:py-24')}>
+          <h2 className={H2}>{c.planTitle}</h2>
+          <p className={LEAD}>{c.planText}</p>
+          <ol className="mt-8 border-t border-border lg:columns-2 lg:gap-12">
+            {outline[lang].map((m) => (
+              <li key={m.title} className="break-inside-avoid border-b border-border">
+                <details className="group">
+                  <summary className={cn('flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-lg py-3 [&::-webkit-details-marker]:hidden', FOCUS)}>
+                    <span className="min-w-0 flex-1 text-lg font-bold leading-snug">{m.title}</span>
+                    <span className="shrink-0 text-sm text-muted">{c.lessonsN.replace('{n}', String(m.lessons.length))}</span>
+                    <ChevronDown size={20} className="shrink-0 text-[#1D4ED8] transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
+                  </summary>
+                  <div className="pb-5 pr-8">
+                    <p className="leading-relaxed text-muted">{m.goal}</p>
+                    <ul className="mt-3 list-disc space-y-1 pl-5">{m.lessons.map((l) => <li key={l}>{l}</li>)}</ul>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="teachers" className="scroll-mt-16 bg-white py-16 md:py-24">
+          <div className={cn(WRAP, 'grid gap-10 lg:grid-cols-2 lg:gap-16')}>
+            <div>
+              <h2 className={H2}>{c.teachTitle}</h2>
+              <p className={LEAD}>{c.teachText}</p>
+              <Link to="/eder/lehrer" className="landing-btn landing-btn-outline mt-7">{c.teachOpen} <ArrowRight size={18} aria-hidden /></Link>
+            </div>
+            <div className="grid gap-8 sm:grid-cols-2">
+              {([[Eye, c.seenTitle, c.seen], [EyeOff, c.unseenTitle, c.unseen]] as const).map(([Icon, title, list]) => (
+                <div key={title} className="border-t-4 border-[#1D4ED8] pt-5">
+                  <h3 className="flex items-center gap-2 text-xl font-extrabold"><Icon size={22} className="text-[#1D4ED8]" aria-hidden /> {title}</h3>
+                  <ul className="mt-4 space-y-3">{list.map((x) => <li key={x} className="leading-snug">{x}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={cn(WRAP, 'grid gap-14 py-16 md:py-24 lg:grid-cols-2 lg:gap-16')}>
+          <div>
+            <h2 className={H2}>{c.joinTitle}</h2>
+            <ol className="mt-8 space-y-7">
+              {c.join.map(([title, text], i) => (
+                <li key={title} className="flex gap-4">
+                  <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#1D4ED8] font-extrabold text-white">{i + 1}</span>
+                  <div><h3 className="text-lg font-extrabold">{title}</h3><p className="mt-1 leading-relaxed text-muted">{text}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h2 className={H2}>{c.faqTitle}</h2>
+            <div className="mt-6 divide-y divide-border border-y border-border">
+              {c.faq.map(([q, a]) => (
+                <details key={q} className="group">
+                  <summary className={cn('flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 rounded-lg py-3 text-lg font-bold [&::-webkit-details-marker]:hidden', FOCUS)}>
+                    {q}<ChevronDown size={20} className="shrink-0 text-[#1D4ED8] transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
+                  </summary>
+                  <p className="pb-5 pr-8 leading-relaxed text-muted">{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={cn(WRAP, 'pb-16 md:pb-24')}>
+          <div className="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-[#1D4ED8] p-8 text-white md:flex-row md:items-center md:p-12">
+            <div><h2 className="text-balance text-3xl font-extrabold tracking-tight md:text-4xl">{c.endTitle}</h2><p className="mt-2 text-lg text-white/90">{c.endText}</p></div>
+            <Link to={LEARN} className="landing-btn shrink-0 bg-white text-[#0F1B3D] focus-visible:!outline-white">{c.open} <ArrowRight size={18} aria-hidden /></Link>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-border">
+        <div className={cn(WRAP, 'flex flex-col gap-6 py-9 md:flex-row md:items-start md:justify-between')}>
+          <div className="space-y-3">
+            <div className="flex items-center gap-2"><BrandMark size={28} /><BrandWordmark /></div>
+            <p className="max-w-xl text-sm leading-relaxed text-muted">{c.note}</p>
+          </div>
+          <div className="space-y-2">
+            <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
+              {([['/welcome', c.product], ['/impressum', c.imprint], ['/datenschutz', c.privacy]] as const).map(([to, label]) => <Link key={to} to={to} className={cn('inline-flex min-h-11 items-center hover:underline', FOCUS)}>{label}</Link>)}
+            </div>
+            <PoweredByFures />
           </div>
         </div>
-      </section>
-      <section aria-label="Umfang des Teamkurses" className="border-y border-border/60 bg-surface/50">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-8 text-center md:grid-cols-4">
-          {[['42','Lektionen'],['14','Module'],['6','Abteilungen'],['4','Erklärungssprachen']].map(([n,label])=><div key={label}><p className="text-4xl font-extrabold tabular-nums text-[#1D4ED8] md:text-5xl">{n}</p><p className="mt-1 font-semibold text-muted">{label}</p></div>)}
-        </div>
-      </section>
-      <section aria-labelledby="eder_mobil" className={section}>
-        <h2 id="eder_mobil" className={H2}>Deutsch da! auf dem Smartphone</h2>
-        <p className="mt-3 max-w-3xl text-lg text-muted">Lernplan, Lernvideo, Bildwortschatz und Spracheinstellungen in der echten mobilen Webansicht. Die Bedienung passt sich dem kleinen Bildschirm an, damit das Team auch zwischendurch üben kann.</p>
-        <div className="mt-8 grid items-start justify-items-center gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {([
-            ['mobil-lernplan', 'Lernplan'],
-            ['mobil-lektion', 'Video und Wortschatz'],
-            ['mobil-bilder', 'Bilder und Artikel'],
-            ['mobil-sprachen', 'Kurssprache wählen'],
-          ] as const).map(([name,caption])=><div key={name} className="w-full max-w-[320px]"><div className="rounded-[2rem] bg-[#0F1B3D] p-1.5 shadow-xl shadow-[#1D4ED8]/15"><Shot name={name} /></div><p className="mt-3 text-center font-semibold">{caption}</p></div>)}
-        </div>
-        <p className="mt-5 text-xs text-muted">Originalaufnahmen der responsiven Web-App bei Smartphone-Bildschirmgröße; keine nachgebauten Mockups.</p>
-      </section>
-      <section id="eder_funktionen" className={section}>
-        <h2 className={H2}>Ein Lernsystem für die Praxis</h2>
-        <p className="mt-3 max-w-3xl text-lg text-muted">Ein persönlicher Einstieg nach Hotel, Abteilung und Vorkenntnissen. Die Startseite empfiehlt die nächste passende Lektion, zeigt offene Modultests und macht den Lernstand sichtbar.</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{features.map(({icon: Icon,title,text})=><article key={title} className="rounded-3xl border border-border bg-surface/70 p-5"><Icon size={25} className="mb-4 text-[#1D4ED8]" aria-hidden /><h3 className="text-lg font-extrabold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{text}</p></article>)}</div>
-        <div className="mt-12 grid items-start gap-8 md:grid-cols-[1.25fr_0.75fr]">
-          <Shot name="lektion" caption="Check-in und Check-out: Lernvideo mit Kapitelmarken, Wortschatz, Audio und acht Lektionsschritten." />
-          <div className="md:pt-4">
-            <h3 className="text-2xl font-extrabold">Schritt für Schritt lernen</h3>
-            <p className="mt-3 leading-relaxed text-muted">Jede Lektion verfolgt ein konkretes Kann-Ziel. Wörter, Grammatik, Hör- und Lesetexte, Dialoge, passende Antworten, Lückentexte, Fehler erkennen und Satzpuzzle bauen aufeinander auf. Eigene Notizen und Favoriten bleiben persönlich. Wenn der optionale KI-Lehrer verfügbar und der lokale Dienst erreichbar ist, kann man Verständnisfragen zu einer Lektion stellen; die Funktion ist keine garantierte Live-Betreuung.</p>
-            <p className="mt-4 leading-relaxed text-muted">In der deutschen Kursansicht stehen derzeit elf Team-Lernvideos bereit, etwa Check-in, Beschwerden, Zimmerreinigung, Artikel, Modalverben und Perfekt. Die Videoauswahl unterscheidet sich nach Sprache; nicht jede Lektion hat bereits ein Video.</p>
-          </div>
-        </div>
-        <div className="mt-12 grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr]">
-          <Shot name="modultest" caption="Beispiel Rezeption: drei Lektionen, adaptives Üben, 18 Testfragen, bestanden ab 70 %." />
-          <div><h3 className="text-2xl font-extrabold">Lernfortschritt ist nicht gleich Können.</h3><p className="mt-3 leading-relaxed text-muted">Neben erledigten Lektionen erfasst das System richtige Antworten beim ersten Versuch ohne Tipp und wiederholt relevante Inhalte an anderen Tagen. Der Modultest zeigt, was bereits sitzt. Ein noch nicht bestandener Test erscheint auf dem persönlichen Lernweg erneut.</p><p className="mt-3 text-sm text-muted">Die Ergebnisse dienen der Lernbegleitung und sind kein amtlicher Sprachnachweis.</p></div>
-        </div>
-      </section>
-      <section id="eder_sprachen" className="border-y border-border/60 bg-surface/40">
-        <div className={section}>
-          <h2 className={H2}>Vier Sprachen. Ein Lernziel.</h2><p className="mt-3 max-w-3xl text-lg text-muted">Die Arbeits- und Zielsprache ist Deutsch. Mitarbeitende können unabhängig davon die Sprache für Menüs und die Erklärungssprache der Hotel-Lektionen wählen. Der Lernfortschritt wird pro Kurssprache gespeichert.</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{languages.map(([code,name,desc])=><article className="rounded-3xl border border-border bg-bg p-5" key={code}><div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-[#1D4ED8] to-[#C8102E] text-lg font-extrabold text-white">{code}</div><h3 className="mt-4 text-xl font-extrabold">{name}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{desc}</p></article>)}</div>
-          <div className="mt-8 grid gap-5">
-            <Shot name="oberflaeche" caption="Einstellungen: Oberflächensprache für Menüs und Bedienelemente." />
-            <Shot name="kurssprache" caption="Einstellungen: Erklärungssprache des Kurses separat umstellen." />
-          </div>
-          <p className="mt-5 text-sm leading-relaxed text-muted">Hinweis: Der spezialisierte Hotelkurs liegt in allen vier Sprachen vor. Die spanische Oberfläche ergänzt teilweise englische Texte. Der allgemeine Deutschkurs und Zusatzfunktionen sind nicht in allen Erklärungssprachen gleich umfangreich; für Deutsch und Spanisch wird der allgemeine A1-Kurs auf Englisch angeboten.</p>
-        </div>
-      </section>
-      <section id="eder_module" className={section}>
-        <h2 className={H2}>Deutsch für jede Abteilung</h2><p className="mt-3 max-w-3xl text-lg text-muted">Die Abteilung bestimmt, welche Lektionen zuerst empfohlen werden. Alle 42 Lektionen bleiben im Teamkurs verfügbar.</p>
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
-          <div className="grid gap-3 sm:grid-cols-2">{departments.map(([title,text])=><article key={title} className="rounded-2xl border border-border bg-surface/60 p-4"><Briefcase size={20} className="text-primary" aria-hidden /><h3 className="mt-2 font-extrabold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-muted">{text}</p></article>)}</div>
-          <Shot name="abteilungen" caption="Echte Abteilungsauswahl und regionale Kursmodule. Die Reihenfolge passt sich dem Arbeitsbereich an." />
-        </div>
-        <h3 className="mt-12 text-2xl font-extrabold">Der komplette Lernplan</h3>
-        <ol className="mt-5 grid gap-3 md:grid-cols-2">{modules.map(([n,title,desc])=><li key={n} className="flex gap-4 rounded-2xl border border-border bg-surface/50 p-4"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#1D4ED8]/10 font-bold text-[#1D4ED8]">{n}</span><div><h4 className="font-extrabold">{title}</h4><p className="mt-1 text-sm leading-relaxed text-muted">{desc}</p></div></li>)}</ol>
-      </section>
-      <section className="border-y border-border/60 bg-surface/40">
-        <div className={section}>
-          <div className="flex items-center gap-3"><Images size={32} className="text-[#1D4ED8]" aria-hidden /><h2 className={H2}>Mit Bildern lernen</h2></div>
-          <p className="mt-3 max-w-3xl text-lg text-muted">Elf Themen ohne Übersetzung: zuerst Bilder antippen und deutsche Wörter hören. Danach in drei Stufen Hören, Bild, Wort mit Artikel und ganze Sätze zuordnen. Ab 80 % ist eine Stufe geschafft; Fehler kommen am Ende erneut.</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2"><Shot name="bilder" caption="Elf Themen, passend zur Abteilung sortiert." /><Shot name="bild-uebung" caption="Thema Zimmer: Gegenstände, Artikel und drei Übungsstufen." /></div>
-        </div>
-      </section>
-      <section className={section}>
-        <h2 className={H2}>Maria Alm verstehen. In Österreich ankommen.</h2>
-        <div className="mt-8 grid items-start gap-8 md:grid-cols-2">
-          <article><Shot name="ort" caption="Der digitale Ortsguide mit Checkliste für neue Mitarbeitende." /><h3 className="mt-5 text-2xl font-extrabold">Maria Alm für Neue</h3><p className="mt-2 leading-relaxed text-muted">Checkliste für die ersten Wochen, die Häuser der Eder Collection, Arbeit und Rechte, Alltag, Bus, Gondeln, Ausflüge und wichtige Adressen. Mit Quellen und nützlichen deutschen Fragen für den Einstieg. Die Checkliste bleibt auf dem jeweiligen Gerät; Informationen sind Orientierung und keine Rechtsberatung.</p></article>
-          <article><Shot name="dialekt" caption="Dialektübung mit Hörbeispiel und Auswahlantworten." /><h3 className="mt-5 text-2xl font-extrabold">Salzburger Dialekt und Pinzgauerisch</h3><p className="mt-2 leading-relaxed text-muted">Regionale Ausdrücke verstehen, anhören und Hochdeutsch zuordnen. Die Hotel-Dialoge verwenden du und ihr; für Behörden und Arztbesuche lernt man auch die höfliche Sie-Form. Notruf-Kurzlinks und regionale Orientierung ergänzen den Kurs.</p></article>
-        </div>
-      </section>
-      <section id="eder_lehrer" className="border-y border-border/60 bg-surface/40">
-        <div className={section}>
-          <div className="flex items-center gap-3"><GraduationCap size={34} className="text-[#1D4ED8]" aria-hidden /><h2 className={H2}>Lernbegleitung für Lehrende</h2></div>
-          <p className="mt-4 max-w-3xl text-lg text-muted">Der separat geschützte Lehrerbereich bündelt den Lernstand, ohne private Lerninhalte offenzulegen. Die Oberfläche lässt sich zwischen Deutsch und Türkisch umstellen.</p>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <article className="rounded-3xl border border-border bg-bg p-6"><h3 className="text-xl font-extrabold">Teilnehmerübersicht</h3><p className="mt-2 leading-relaxed text-muted">Name, Hotel, Abteilung, abgeschlossene Teamlektionen, Lerntage und letzter gespeicherter Stand, sobald der Hinweis zur Freigabe bestätigt wurde.</p></article>
-            <article className="rounded-3xl border border-border bg-bg p-6"><h3 className="text-xl font-extrabold">Tests und Auswertung</h3><p className="mt-2 leading-relaxed text-muted">Bestes und letztes Testergebnis, Versuche, Datum sowie Testübersicht mit Durchschnitt und noch nicht bestandenen Tests. CSV-Export für Excel.</p></article>
-            <article className="rounded-3xl border border-border bg-bg p-6"><h3 className="text-xl font-extrabold">Rollen und Datenschutz</h3><p className="mt-2 leading-relaxed text-muted">Lehrkräfte sehen nur zugewiesene Hotels; die Leitung kann Zugriff vergeben und widerrufen. Private Notizen, Wortlisten, Fehler, Antworten und Sprachaufnahmen werden nicht angezeigt. Die Freigabe kann beendet werden.</p></article>
-          </div>
-          <div className="mt-6 flex flex-wrap items-center gap-4"><Link to="/eder/lehrer" className="landing-btn landing-btn-outline">Zum geschützten Lehrerbereich <ArrowRight size={18} aria-hidden /></Link><span className="text-sm text-muted">Keine echten Mitarbeiterdaten in dieser Präsentation.</span></div>
-          <p className="mt-5 text-sm text-muted">Die Lernstandsübersicht dient der Unterstützung beim Lernen, nicht der automatischen Personalbewertung. Die organisatorische Freigabe und datenschutzrechtliche Prüfung durch den Betrieb stehen gesondert an.</p>
-        </div>
-      </section>
-      <section className={section}>
-        <h2 className={H2}>So kommt das Team hinein</h2>
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
-          {[
-            ['Team-Link öffnen', 'Den persönlichen Team-Link erhalten und öffnen oder ihn auf der Team-Anmeldeseite eingeben. Kein Gastzugang.'],
-            ['Konto und Sprache wählen', 'Mit den verfügbaren Anmeldeverfahren anmelden: Google, Microsoft, Passkey oder E-Mail und Passwort. Danach die Erklärungssprache wählen.'],
-            ['Hotel, Abteilung und Niveau', 'Hotel Eder, Eder FriDa oder Hotel SEPP auswählen. Vorkenntnisse und Abteilung angeben; anschließend startet der persönliche Lernweg.'],
-          ].map(([title,text],i)=><li className="rounded-3xl border border-border bg-surface/60 p-6" key={title}><span className="grid h-10 w-10 place-items-center rounded-full bg-[#1D4ED8] text-lg font-extrabold text-white">{i+1}</span><h3 className="mt-4 text-xl font-extrabold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{text}</p></li>)}
-        </ol>
-        <div className="mt-12 rounded-[2rem] bg-gradient-to-br from-[#0F1B3D] to-[#1D4ED8] p-8 text-white md:p-12"><ShieldCheck size={30} aria-hidden /><h2 className="mt-4 text-3xl font-extrabold md:text-4xl">Bereit für die nächste Lektion?</h2><p className="mt-3 max-w-2xl text-white/85">Der Eder-Teamkurs ist Teil von Deutsch da! und keine separate App. Die bestehenden Zugangsbeschränkungen bleiben unverändert.</p><Link to={LEARN} className="landing-btn landing-btn-red landing-shine mt-6">Zum Team-Lernbereich <ArrowRight size={18} aria-hidden /></Link></div>
-      </section>
-    </main>
-    <footer className="border-t border-border/60"><div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-9 md:flex-row md:items-center md:justify-between"><div className="space-y-2"><div className="flex items-center gap-2"><BrandMark size={28} /><BrandWordmark /></div><p className="max-w-xl text-xs leading-relaxed text-muted">Projektvorstellung · Stand 01.01.2027. Originale Ausschnitte der laufenden Anwendung ohne Namen und Kontaktdaten. Keine offizielle Zertifizierung oder Partnerschaftsaussage.</p><PoweredByFures /></div><nav aria-label="Rechtliches" className="flex gap-4 text-sm text-muted"><Link to="/welcome">Deutsch da!</Link><Link to="/impressum">Impressum</Link><Link to="/datenschutz">Datenschutz</Link></nav></div></footer>
-  </div>;
+      </footer>
+    </div>
+  );
 }

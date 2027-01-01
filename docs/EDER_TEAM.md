@@ -4,10 +4,15 @@ German for the staff of Eder Hotels GmbH: hotel facts, Maria Alm, six department
 It is not a second app: modules `eder-m00…m13` (Turkish explanations), `en-eder-…` (English) `es-eder-…` (Spanish) and `de-eder-…` (German) are normal
 typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pronunciation, Hata Defteri and smart practice work unchanged.
 
-## German project presentation
+## Presentation page (`/eder`, `/eder?info=1`)
 
-- `/eder` shows a German, noindex overview to visitors without an active account or invitation. `/eder?info=1` shows it to existing users; `/eder?learn=1` explicitly opens the existing private access flow. Member dashboards, invitation hashes and all protected subroutes keep their existing gates. No staff account or access key is exposed.
-- Screenshots in `public/images/landing/eder` are fourteen real cropped views captured 2027-01-01 (ten desktop, four smartphone-size responsive web screenshots). No employee name, e-mail or teacher dashboard data is shown. Module and lesson counts reflect the live course at capture. This is informational, not certification or hotel endorsement.
+- `/eder` shows a noindex presentation to visitors without an active account or invitation. `/eder?info=1` shows it to existing users; `/eder?learn=1` opens the private access flow. Member dashboards, invitation hashes and protected subroutes keep their gates (`presentationRoute.ts`).
+- Four languages with a switch in the header (`presentationCopy.ts`: `de` is the master, the others must have the same keys). Language: chosen app language, else phone language, else German (`presentationLang.ts`).
+- Try-it block: one real sentence per department from `replies.ts`. Sound only on tap. Sample video: check-in lesson in the page language.
+- Lesson and module names come from `src/content/team/outline.json`, so the full course is not downloaded. After a course change run `npx vitest run src/test/eder-presentation.test.ts -u`; the test also checks the numbers, sentences and files on the page.
+- App screens `public/images/landing/eder/<lang>-<name>.webp` are real, taken 2027-01-01 with the sample profile "Alex": `npx vite --port 5180` without Supabase settings, `node scripts/eder-screens.mjs <folder>`, then save as 560 px wide WebP.
+- The six photos (reception, housekeeping, service, kitchen, family, tech) are AI generated. They do not show the Eder Hotels; the footer says so. Never present them as the real hotels.
+- Informational only: no certification or hotel endorsement, no prices, no staff data.
 
 ## Private link
 

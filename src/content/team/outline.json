@@ -1,0 +1,514 @@
+{
+ "de": [
+  {
+   "title": "Die ersten Schritte",
+   "goal": "Ich kann grüßen, Zahlen verstehen und mich vorstellen.",
+   "lessons": [
+    "Erste Wörter und Laute",
+    "Zahlen, Zimmernummern, Uhrzeit",
+    "Ich stelle mich vor",
+    "der, die, das und erste Sätze",
+    "Tage, Monate, Datum und Buchstaben"
+   ]
+  },
+  {
+   "title": "Unsere Hotels",
+   "goal": "Ich kann unsere drei Hotels vorstellen und Gästen richtig Auskunft geben.",
+   "lessons": [
+    "Drei Hotels, drei Stile",
+    "Zeiten und unsere Geschichte",
+    "Almhütte, Dorfladen, Apartments und Anreise"
+   ]
+  },
+  {
+   "title": "Maria Alm & Umgebung",
+   "goal": "Ich kann unser Dorf und die Region beschreiben und den Weg erklären.",
+   "lessons": [
+    "Unser Dorf Maria Alm",
+    "Wege und Ausflüge",
+    "Ein Ausflug für jedes Wetter"
+   ]
+  },
+  {
+   "title": "Winter & Skifahren",
+   "goal": "Ich kann unser Skigebiet erklären und Skigästen helfen.",
+   "lessons": [
+    "Das Skigebiet Hochkönig",
+    "Skidepot, Skibus, Ausrüstung"
+   ]
+  },
+  {
+   "title": "Sommer, Berge & Wetter",
+   "goal": "Ich kann eine Wanderung empfehlen und über das Wetter sprechen.",
+   "lessons": [
+    "Wandern und Sommer",
+    "Wie ist das Wetter?"
+   ]
+  },
+  {
+   "title": "Rezeption",
+   "goal": "Ich kann einchecken, telefonieren und Beschwerden lösen.",
+   "lessons": [
+    "Anreise und Abreise",
+    "Telefon und Beschwerden",
+    "Extrawünsche: Hund, Auto, späte Abreise"
+   ]
+  },
+  {
+   "title": "Housekeeping",
+   "goal": "Ich kenne die Dinge im Zimmer und kann mit Gästen und dem Team sprechen.",
+   "lessons": [
+    "Das Zimmer putzen",
+    "Der Gast ist im Zimmer",
+    "Wäsche und Zimmerkontrolle"
+   ]
+  },
+  {
+   "title": "Restaurant & Service",
+   "goal": "Ich kann beim Frühstück und beim Abendessen mit Gästen sprechen.",
+   "lessons": [
+    "Frühstück und Brunch",
+    "Abendservice und Allergien",
+    "Getränke und Rechnung"
+   ]
+  },
+  {
+   "title": "Küche",
+   "goal": "Ich verstehe Anweisungen in der Küche und arbeite sicher.",
+   "lessons": [
+    "Werkzeuge und Anweisungen",
+    "Hygiene und Lager",
+    "Abwasch und Vorbereitung"
+   ]
+  },
+  {
+   "title": "Kinder, Pool & Technik",
+   "goal": "Ich kann Familien im Frida helfen und einen Defekt beschreiben.",
+   "lessons": [
+    "Ein Familientag im Frida",
+    "Haustechnik",
+    "Mit Kindern sprechen",
+    "Reparatur im Zimmer und Schnee"
+   ]
+  },
+  {
+   "title": "Team, Dienstplan & Sicherheit",
+   "goal": "Ich kann über Dienst, Urlaub und Krankheit sprechen und Hilfe rufen.",
+   "lessons": [
+    "Dienst, freie Tage, Krankheit",
+    "Notfälle",
+    "Sicher arbeiten: Putzmittel und Unfälle"
+   ]
+  },
+  {
+   "title": "Dialekt: Griaß di & Co.",
+   "goal": "Ich verstehe Grüße und häufige Sätze im Dialekt.",
+   "lessons": [
+    "Hallo und Tschüss",
+    "Sätze, die du bei der Arbeit hörst"
+   ]
+  },
+  {
+   "title": "Pinzgauerisch",
+   "goal": "Ich erkenne typische Wörter aus dem Pinzgau.",
+   "lessons": [
+    "Wörter aus dem Pinzgau",
+    "Am Tisch und bei Festen"
+   ]
+  },
+  {
+   "title": "Neu in Österreich",
+   "goal": "Ich kann Wohnsitz, Arbeitsvertrag, Arzt und Alltag auf Deutsch erledigen.",
+   "lessons": [
+    "Auf dem Gemeindeamt: Wohnsitz anmelden",
+    "Arbeitsvertrag und Lohn",
+    "Arzt, Apotheke, e-card",
+    "Einkaufen, Sonntag, Pfand"
+   ]
+  }
+ ],
+ "en": [
+  {
+   "title": "First steps in German",
+   "goal": "I can greet people, understand numbers and introduce myself.",
+   "lessons": [
+    "First words and sounds",
+    "Numbers, room numbers, time",
+    "Introducing myself",
+    "der, die, das and first sentences",
+    "Days, months, dates and spelling"
+   ]
+  },
+  {
+   "title": "Our hotels",
+   "goal": "I can introduce our three hotels and give guests the right information.",
+   "lessons": [
+    "Three hotels, three styles",
+    "Times and our story",
+    "Hut, shop, apartments and getting here"
+   ]
+  },
+  {
+   "title": "Maria Alm and around",
+   "goal": "I can describe our village and region and give directions.",
+   "lessons": [
+    "Our village Maria Alm",
+    "Directions and trips",
+    "A trip for every weather"
+   ]
+  },
+  {
+   "title": "Winter and skiing",
+   "goal": "I can explain our ski area and help skiing guests.",
+   "lessons": [
+    "The Hochkönig ski area",
+    "Ski room, ski bus, equipment"
+   ]
+  },
+  {
+   "title": "Summer, mountains, weather",
+   "goal": "I can suggest a hike and talk about the weather.",
+   "lessons": [
+    "Hiking and summer",
+    "What is the weather like?"
+   ]
+  },
+  {
+   "title": "Reception",
+   "goal": "I can handle check-in, phone calls and complaints.",
+   "lessons": [
+    "Check-in and check-out",
+    "Phone calls and complaints",
+    "Special requests: dog, car, late check-out"
+   ]
+  },
+  {
+   "title": "Housekeeping",
+   "goal": "I know the things in a room and can talk to guests and the team.",
+   "lessons": [
+    "Cleaning the room",
+    "The guest is in the room",
+    "Laundry and room check"
+   ]
+  },
+  {
+   "title": "Restaurant and service",
+   "goal": "I can talk to guests at breakfast and dinner.",
+   "lessons": [
+    "Breakfast and brunch",
+    "Dinner service and allergies",
+    "Drinks and the bill"
+   ]
+  },
+  {
+   "title": "Kitchen",
+   "goal": "I understand instructions in the kitchen and work safely.",
+   "lessons": [
+    "Tools and instructions",
+    "Hygiene and storage",
+    "Dishwashing and preparation"
+   ]
+  },
+  {
+   "title": "Kids, pool, maintenance",
+   "goal": "I can help families at the Frida and describe a fault.",
+   "lessons": [
+    "A family day at the Frida",
+    "Hotel maintenance",
+    "Talking to children",
+    "Repairs in the room, and snow"
+   ]
+  },
+  {
+   "title": "Working in the team and safety",
+   "goal": "I can talk about shifts, leave and illness, and call for help.",
+   "lessons": [
+    "Shifts, leave, illness",
+    "Emergencies",
+    "Working safely: cleaning agents and accidents"
+   ]
+  },
+  {
+   "title": "Dialect 1: everyday Salzburg",
+   "goal": "I understand greetings and common dialect phrases.",
+   "lessons": [
+    "Hello and goodbye",
+    "Phrases you will hear at work"
+   ]
+  },
+  {
+   "title": "Dialect 2: only in the Pinzgau",
+   "goal": "I recognise words typical of the Pinzgau.",
+   "lessons": [
+    "Pinzgau words",
+    "At the table and at festivals"
+   ]
+  },
+  {
+   "title": "Your first weeks in Austria",
+   "goal": "I can register my address and deal with my contract, the doctor and everyday errands in German.",
+   "lessons": [
+    "At the town office: registering",
+    "Contract and pay",
+    "Doctor, pharmacy, e-card",
+    "Shopping, Sundays, deposit"
+   ]
+  }
+ ],
+ "es": [
+  {
+   "title": "Primeros pasos en alemán",
+   "goal": "Puedo saludar, entender números y presentarme.",
+   "lessons": [
+    "Primeras palabras y sonidos",
+    "Números, habitaciones y horas",
+    "Me presento",
+    "der, die, das y primeras frases",
+    "Días, meses, fechas y deletrear"
+   ]
+  },
+  {
+   "title": "Nuestros hoteles",
+   "goal": "Puedo presentar nuestros tres hoteles y dar la información correcta a los huéspedes.",
+   "lessons": [
+    "Tres hoteles, tres estilos",
+    "Horarios y nuestra historia",
+    "Refugio, tienda, apartamentos y cómo llegar"
+   ]
+  },
+  {
+   "title": "Maria Alm y sus alrededores",
+   "goal": "Puedo describir nuestro pueblo y la región y explicar el camino.",
+   "lessons": [
+    "Nuestro pueblo, Maria Alm",
+    "Indicaciones y excursiones",
+    "Una excursión para cada tiempo"
+   ]
+  },
+  {
+   "title": "Invierno y esquí",
+   "goal": "Puedo explicar nuestra zona de esquí y ayudar a los huéspedes que esquían.",
+   "lessons": [
+    "La zona de esquí Hochkönig",
+    "Guardaesquís, autobús y material"
+   ]
+  },
+  {
+   "title": "Verano, montañas y tiempo",
+   "goal": "Puedo recomendar una caminata y hablar del tiempo.",
+   "lessons": [
+    "Senderismo y verano",
+    "¿Qué tiempo hace?"
+   ]
+  },
+  {
+   "title": "Recepción",
+   "goal": "Puedo hacer la entrada, atender el teléfono y resolver quejas.",
+   "lessons": [
+    "Entrada y salida",
+    "Teléfono y quejas",
+    "Peticiones: perro, coche, salida tardía"
+   ]
+  },
+  {
+   "title": "Limpieza de habitaciones",
+   "goal": "Conozco las cosas de la habitación y puedo hablar con huéspedes y compañeros.",
+   "lessons": [
+    "Limpiar la habitación",
+    "El huésped está en la habitación",
+    "Ropa y control de la habitación"
+   ]
+  },
+  {
+   "title": "Restaurante y servicio",
+   "goal": "Puedo hablar con los huéspedes en el desayuno y la cena.",
+   "lessons": [
+    "Desayuno y brunch",
+    "Cena y alergias",
+    "Bebidas y la cuenta"
+   ]
+  },
+  {
+   "title": "Cocina",
+   "goal": "Entiendo las instrucciones en la cocina y trabajo con seguridad.",
+   "lessons": [
+    "Utensilios e instrucciones",
+    "Higiene y almacén",
+    "Lavar platos y preparar"
+   ]
+  },
+  {
+   "title": "Niños, piscina y mantenimiento",
+   "goal": "Puedo ayudar a las familias en el Frida y describir una avería.",
+   "lessons": [
+    "Un día en familia en el Frida",
+    "Mantenimiento del hotel",
+    "Hablar con los niños",
+    "Reparar en la habitación y nieve"
+   ]
+  },
+  {
+   "title": "Trabajar en equipo y seguridad",
+   "goal": "Puedo hablar de turnos, días libres y enfermedad, y pedir ayuda.",
+   "lessons": [
+    "Turnos, días libres, enfermedad",
+    "Emergencias",
+    "Trabajar seguro: productos y accidentes"
+   ]
+  },
+  {
+   "title": "Dialecto 1: el día a día en Salzburgo",
+   "goal": "Entiendo los saludos y frases comunes en dialecto.",
+   "lessons": [
+    "Hola y adiós",
+    "Frases que oirás en el trabajo"
+   ]
+  },
+  {
+   "title": "Dialecto 2: solo en el Pinzgau",
+   "goal": "Reconozco palabras típicas del Pinzgau.",
+   "lessons": [
+    "Palabras del Pinzgau",
+    "En la mesa y en las fiestas"
+   ]
+  },
+  {
+   "title": "Tus primeras semanas en Austria",
+   "goal": "Puedo registrar mi domicilio y resolver en alemán el contrato, el médico y las cosas del día a día.",
+   "lessons": [
+    "En el ayuntamiento: registrarse",
+    "Contrato y sueldo",
+    "Médico, farmacia, e-card",
+    "Compras, domingos, depósito"
+   ]
+  }
+ ],
+ "tr": [
+  {
+   "title": "Almancaya ilk adım",
+   "goal": "Selam verebilir, sayıları anlayabilir ve kendimi tanıtabilirim.",
+   "lessons": [
+    "İlk kelimeler ve sesler",
+    "Sayılar, oda numaraları, saat",
+    "Kendimi tanıtıyorum",
+    "der, die, das ve ilk cümleler",
+    "Günler, aylar, tarih ve harfler"
+   ]
+  },
+  {
+   "title": "Otellerimiz",
+   "goal": "Üç otelimizi tanıtabilir, misafire doğru bilgiyi verebilirim.",
+   "lessons": [
+    "Üç otel, üç tarz",
+    "Saatler ve hikâyemiz",
+    "Hütte, dükkân, daireler ve yol"
+   ]
+  },
+  {
+   "title": "Maria Alm ve çevresi",
+   "goal": "Köyümüzü ve bölgeyi anlatabilir, yol tarif edebilirim.",
+   "lessons": [
+    "Köyümüz Maria Alm",
+    "Yol tarifi ve geziler",
+    "Her havaya bir gezi"
+   ]
+  },
+  {
+   "title": "Kış ve kayak",
+   "goal": "Kayak bölgemizi anlatabilir, kayakçı misafire yardım edebilirim.",
+   "lessons": [
+    "Hochkönig kayak bölgesi",
+    "Kayak deposu, Skibus, ekipman"
+   ]
+  },
+  {
+   "title": "Yaz, dağlar, hava",
+   "goal": "Yürüyüş önerebilir, havadan konuşabilirim.",
+   "lessons": [
+    "Yürüyüş ve yaz",
+    "Hava nasıl?"
+   ]
+  },
+  {
+   "title": "Resepsiyon",
+   "goal": "Giriş, telefon ve şikâyet konuşmalarını yönetebilirim.",
+   "lessons": [
+    "Giriş ve çıkış",
+    "Telefon ve şikâyet",
+    "Özel istekler: köpek, araba, geç çıkış"
+   ]
+  },
+  {
+   "title": "Kat hizmetleri",
+   "goal": "Odadaki eşyaları bilir, misafirle ve ekiple konuşabilirim.",
+   "lessons": [
+    "Oda temizliği",
+    "Misafir odada",
+    "Çamaşır ve oda kontrolü"
+   ]
+  },
+  {
+   "title": "Restoran ve servis",
+   "goal": "Kahvaltıda ve akşam servisinde misafirle rahat konuşabilirim.",
+   "lessons": [
+    "Kahvaltı ve brunch",
+    "Akşam servisi ve alerjiler",
+    "İçecekler ve hesap"
+   ]
+  },
+  {
+   "title": "Mutfak",
+   "goal": "Mutfakta talimatları anlar, güvenli çalışırım.",
+   "lessons": [
+    "Aletler ve talimatlar",
+    "Hijyen ve depo",
+    "Bulaşık ve hazırlık"
+   ]
+  },
+  {
+   "title": "Çocuklar, havuz, teknik",
+   "goal": "Frida’daki ailelere yardım eder, arızayı anlatabilirim.",
+   "lessons": [
+    "Frida’da aile günü",
+    "Otel tekniği",
+    "Çocuklarla konuşmak",
+    "Odada tamir ve kar"
+   ]
+  },
+  {
+   "title": "Ekipte çalışmak ve güvenlik",
+   "goal": "Vardiya, izin ve hastalık konuşabilir, acil durumda yardım çağırabilirim.",
+   "lessons": [
+    "Vardiya, izin, hastalık",
+    "Acil durum",
+    "Güvenli çalışmak: ilaçlar ve iş kazası"
+   ]
+  },
+  {
+   "title": "Lehçe 1: Salzburg’da günlük dil",
+   "goal": "Selamları ve sık duyulan lehçe cümlelerini anlarım.",
+   "lessons": [
+    "Selam ve veda",
+    "İşte duyacağın cümleler"
+   ]
+  },
+  {
+   "title": "Lehçe 2: Pinzgau’ya özgü",
+   "goal": "Pinzgau’ya özgü kelimeleri tanır, yöreyi daha iyi anlarım.",
+   "lessons": [
+    "Pinzgau kelimeleri",
+    "Sofrada ve kutlamalarda"
+   ]
+  },
+  {
+   "title": "Avusturya’da ilk haftalar",
+   "goal": "Adres kaydı, iş sözleşmesi, doktor ve günlük işleri Almanca halledebilirim.",
+   "lessons": [
+    "Belediyede: adres kaydı",
+    "Sözleşme ve maaş",
+    "Doktor, eczane, e-card",
+    "Alışveriş, pazar günü, Pfand"
+   ]
+  }
+ ]
+}
