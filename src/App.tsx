@@ -16,12 +16,14 @@ import { GuestGuard } from '@/features/auth/GuestGuard';
 import { AccountProfileGate } from '@/features/auth/AccountProfileGate';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { isNativeApp } from '@/lib/pwa';
-import { isTeacherPath, isTeamPath, pendingJoin, pendingTeacher, TEACHER_PATH, TEAM_HOME, useMembership, useTeamAccess } from '@/lib/teamAccess';
+import { hasLinkKey, isTeacherPath, isTeamPath, pendingJoin, pendingTeacher, TEACHER_PATH, TEAM_HOME, useMembership, useTeamAccess } from '@/lib/teamAccess';
 import { syncNow } from '@/lib/sync';
 import { TeamLink } from '@/features/team/TeamLink';
 import { useTeamContent } from '@/features/team/useTeamContent';
+import { showEderPresentation } from '@/features/team/presentationRoute';
 
 const Landing = lazy(() => import('@/pages/Landing'));
+const EderPresentation = lazy(() => import('@/pages/EderPresentation'));
 const Impressum = lazy(() => import('@/pages/Impressum'));
 const Privacy = lazy(() => import('@/pages/Privacy'));
 const Onboarding = lazy(() => import('@/pages/Onboarding'));
@@ -129,15 +131,16 @@ export default function App() {
   const useAzure = useStore((s) => s.settings.useAzureVoice);
 
   const auth = useAuth();
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const teamAccess = useTeamAccess();
   const membership = useMembership();
   // Genel ana sayfa Türkçe örnekler gösterir; başka dilde öğrenen personelin ana sayfası /eder.
   const courseLang = useStore((s) => s.settings.courseLang ?? 'tr');
-  const teamContent = useTeamContent(teamAccess || !!membership || pathname.startsWith('/eder') || isTeamPath(pathname) || courseLang === 'es' || courseLang === 'de');
+  const isEderPresentation = !isNativeApp() && showEderPresentation({ pathname, search, hasInvite: hasLinkKey(hash), hasAccess: teamAccess, hasMembership: !!membership, pendingJoin: pendingJoin.has(), signedIn: auth.status === 'signedIn' });
+  const teamContent = useTeamContent(!isEderPresentation && (teamAccess || !!membership || pathname.startsWith('/eder') || isTeamPath(pathname) || courseLang === 'es' || courseLang === 'de'));
 
   useTheme();
-  usePageMeta();
+  usePageMeta(isEderPresentation);
   useTrackNavHistory();
 
   useEffect(() => {
@@ -171,6 +174,11 @@ export default function App() {
   }
 
   if (!hydrated || auth.status === 'loading') return <Splash />;
+
+  // German Eder project presentation, outside authentication/layout. Invitations and members still take the original route.
+  if (isEderPresentation) return (
+    <ErrorBoundary><Suspense fallback={<PageFallback />}><EderPresentation /></Suspense></ErrorBoundary>
+  );
 
   // Tanıtım sayfası (docs/LANDING_PLAN.md): /welcome ve / (web), uygulama düzeninin dışında.
   // Since 2026-10-20 the app lives at /app; / is always the landing on the web (iOS shell → /app).
