@@ -4,7 +4,7 @@ last: "German Eder project overview at /eder for new visitors and /eder?info=1 f
 chg:
 - f: src/pages/EderPresentation.tsx, src/features/team/presentationRoute.ts, src/App.tsx, src/lib/pageMeta.ts, public/images/landing/eder, src/test/eder-presentation.test.ts
   a: add
-  n: "German noindex project overview, ten actual cropped screenshots, explicit learn/info routes; existing access and teacher checks unchanged"
+  n: "German noindex project overview, fourteen actual cropped screenshots (desktop and mobile), explicit learn/info routes; existing access and teacher checks unchanged"
 - f: src/content/team/{basics,more,team,replies,choices,tips,arrival,departments,es}.ts
   a: add
   n: "Two staff lessons in four languages (AI written, need a native check); fixed grammar in m13 probation dialogue and named the person in the m06 reading"

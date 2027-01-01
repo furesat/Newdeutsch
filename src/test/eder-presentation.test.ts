@@ -21,8 +21,8 @@ describe('Eder project presentation and protected routing', () => {
       expect(showEderPresentation({ ...visitor, pathname, search: '?info=1' })).toBe(false);
     }
   });
-  it('includes all ten captured screenshots', () => {
-    for (const name of ['lernplan','abteilungen','dialekt','lektion','bilder','bild-uebung','ort','oberflaeche','kurssprache','modultest']) {
+  it('includes all fourteen desktop and mobile captures', () => {
+    for (const name of ['lernplan','abteilungen','dialekt','lektion','bilder','bild-uebung','ort','oberflaeche','kurssprache','modultest','mobil-lernplan','mobil-lektion','mobil-bilder','mobil-sprachen']) {
       expect(existsSync('public/images/landing/eder/' + name + '.png')).toBe(true);
     }
   });
