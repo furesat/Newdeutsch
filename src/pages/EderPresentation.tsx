@@ -67,6 +67,10 @@ const features = [
   { icon: Repeat, title: 'Karten und Fehlerheft', text: 'Persönliche Favoriten, gespeicherte Wörter, Wiederholungskarten und gezielte Wiederholung falscher Antworten helfen, Gelerntes langfristig zu behalten.' },
   { icon: ClipboardCheck, title: 'Smartes Üben und Tests', text: 'Neue Fragen pro Runde, schwierige Wörter häufiger, ältere Inhalte gemischt. Modultests, beste Ergebnisse, Wiederholungen und ein eigener Nachweis des Könnens ergänzen den reinen Lernfortschritt.' },
   { icon: Smartphone, title: 'Lernen auf jedem Gerät', text: 'Web-App für Smartphone, Tablet und Computer. Konto-Synchronisierung speichert Lektionen, Fortschritt, Lernkarten und Mitgliedschaft. Offline erfasster Fortschritt wird bei erneuter Verbindung synchronisiert.' },
+  { icon: BookOpen, title: 'Artikeltrainer und Wortschatz', text: 'Artikel der Nomen trainieren (der, die, das), eigene Wortlisten aufbauen und gespeicherte Begriffe wiederholen. Die Wortschatzsuche unterstützt den schnellen Zugriff.' },
+  { icon: Headphones, title: 'Unterwegs hören', text: 'Wörter und Dialoge als Hörfolge üben, etwa beim Spaziergang oder auf dem Weg zur Arbeit. Die App hat ergänzende allgemeine Deutschlektionen; der Umfang dieser Zusatzangebote hängt von der Kurssprache ab.' },
+  { icon: ClipboardCheck, title: 'Tagesziel und Profil', text: 'Persönliche Lernstatistik, XP, Level, Lerntage und Wiederholungsziel machen regelmäßiges Lernen sichtbar. Lernzeit, Niveau und optionale Modulsperre lassen sich einstellen.' },
+  { icon: Smartphone, title: 'Darstellung und Bedienung', text: 'Heller, dunkler oder systemabhängiger Modus, Farbthemen, Schriftgröße, reduzierte Animationen und verschiedene Glas-Stile. Die Einstellungen bieten zudem Datensicherung und Wiederherstellung.' },
 ] as const;
 
 const languages = [
