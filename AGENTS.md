@@ -172,7 +172,7 @@ chg:
   n: /eder and /eder?info=1 in four languages with switch; try-it sentence per department, sample video, dialect sounds, course plan, FAQ; outline.json guarded by src/test/eder-presentation.test.ts (-u after course changes)
 - f: public/images/landing/eder/*.webp, scripts/eder-screens.mjs
   a: add
-  n: six AI photos (labelled as illustrations) + real app screens per language; 14 old PNG captures removed
+  n: six AI photos (labelled as illustrations) + real app screens per language; 14 old PNG captures removed; computer view with side menu in the light calm style from 768 px, phone view below (owner's choice)
 vfy:
 - c: npm run lint / npm test / npm run build; Chromium 320-1440 in de/en/es/tr
   r: pass

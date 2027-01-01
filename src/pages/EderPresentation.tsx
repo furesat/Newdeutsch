@@ -25,11 +25,14 @@ const WRAP = 'mx-auto max-w-6xl px-5';
 const LEAD = 'mt-4 max-w-2xl text-lg leading-relaxed text-muted';
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]';
 
-function Phone({ lang, name, alt, className }: { lang: AppLang; name: string; alt: string; className?: string }) {
+/** Uygulama ekranı: geniş ekranda bilgisayar görünümü, telefonda telefon görünümü (küçük ekranda yazılar okunsun). */
+function AppScreen({ lang, name, alt, className }: { lang: AppLang; name: 'home' | 'bilder' | 'uebung' | 'ort'; alt: string; className?: string }) {
+  const [w, h] = name === 'home' ? [1440, 900] : [1440, 995];
   return (
-    <div className={cn('rounded-[2.1rem] bg-[#0F1B3D] p-1.5 shadow-2xl shadow-[#0F1B3D]/25', className)}>
-      <img src={`${ROOT}${lang}-${name}.webp`} alt={alt} width={560} height={1212} loading={name === 'home' ? 'eager' : 'lazy'} decoding="async" className="block h-auto w-full rounded-[1.75rem]" />
-    </div>
+    <picture className={cn('mx-auto block w-full max-w-[17rem] md:max-w-none', className)}>
+      <source media="(min-width: 768px)" srcSet={`${ROOT}${lang}-${name}-pc.webp`} width={w} height={h} />
+      <img src={`${ROOT}${lang}-${name}.webp`} alt={alt} width={560} height={1212} loading="lazy" decoding="async" className="block h-auto w-full rounded-[2rem] border-[6px] border-[#0F1B3D] shadow-2xl shadow-[#0F1B3D]/20 md:rounded-2xl md:border md:border-border" />
+    </picture>
   );
 }
 
@@ -159,11 +162,9 @@ export default function EderPresentation() {
               <Link to={LEARN} className="landing-btn landing-btn-outline">{c.open} <ArrowRight size={18} aria-hidden /></Link>
             </div>
           </div>
-          <div className="relative pb-14 sm:pb-10">
-            <img src={`${ROOT}reception.webp`} srcSet={`${ROOT}reception-800.webp 800w, ${ROOT}reception.webp 1536w`} sizes="(min-width: 1024px) 58vw, 100vw" alt={c.heroAlt} width={1536} height={1024} className="aspect-[4/3] w-full rounded-[2rem] object-cover object-[35%_50%] sm:aspect-[3/2]" />
-            <Phone lang={lang} name="home" alt={c.homeAlt} className="absolute bottom-0 right-4 w-[32%] max-w-[10rem] sm:right-6" />
-          </div>
+                      <img src={`${ROOT}reception.webp`} srcSet={`${ROOT}reception-800.webp 800w, ${ROOT}reception.webp 1536w`} sizes="(min-width: 1024px) 58vw, 100vw" alt={c.heroAlt} width={1536} height={1024} className="aspect-[4/3] w-full rounded-[2rem] object-cover object-[35%_50%] sm:aspect-[3/2]" />
         </section>
+        <div className={cn(WRAP, 'pb-12')}><AppScreen lang={lang} name="home" alt={c.homeAlt} /></div>
         <div className={WRAP}><dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border py-8 md:grid-cols-4">
           {c.facts.map(([n, label]) => <div key={label} className="flex flex-col-reverse justify-end"><dt className="text-muted">{label}</dt><dd className="text-4xl font-extrabold tabular-nums tracking-tight text-[#1D4ED8]">{n}</dd></div>)}
         </dl></div>
@@ -202,14 +203,14 @@ export default function EderPresentation() {
               {c.more.map(([title, text]) => <div key={title} className="py-5"><dt className="text-lg font-extrabold">{title}</dt><dd className="mt-1 leading-relaxed text-muted">{text}</dd></div>)}
             </dl>
           </div>
-          <div className="mx-auto flex w-full max-w-md items-start gap-4 sm:gap-6">
-            <Phone lang={lang} name="bilder" alt={c.bilderAlt} className="w-1/2" />
-            <Phone lang={lang} name="uebung" alt={c.uebungAlt} className="mt-14 w-1/2" />
+          <div className="grid gap-8 md:gap-6">
+            <AppScreen lang={lang} name="bilder" alt={c.bilderAlt} />
+            <AppScreen lang={lang} name="uebung" alt={c.uebungAlt} className="hidden md:block" />
           </div>
         </section>
 
         <section className="bg-[#0F1B3D] text-white">
-          <div className={cn(WRAP, 'grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]')}>
+          <div className={cn(WRAP, 'grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2')}>
             <div>
               <h2 className={H2}>{c.placeTitle}</h2>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85">{c.placeText}</p>
@@ -226,7 +227,7 @@ export default function EderPresentation() {
                 ))}
               </ul>
             </div>
-            <Phone lang={lang} name="ort" alt={c.placeAlt} className="mx-auto w-full max-w-[16rem] !bg-white/20" />
+            <AppScreen lang={lang} name="ort" alt={c.placeAlt} />
           </div>
         </section>
 

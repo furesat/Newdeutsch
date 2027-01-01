@@ -35,7 +35,7 @@ describe('Eder project presentation and protected routing', () => {
     expect(presentationLang('tr', false, 'hu-HU')).toBe('de');
   });
   it('has every photo and every app screen in four languages', () => {
-    const files = ['reception', 'reception-800', 'housekeeping', 'service', 'kitchen', 'family', 'tech', ...LANGS.flatMap((l) => ['home', 'bilder', 'uebung', 'ort'].map((n) => `${l}-${n}`))];
+    const files = ['reception', 'reception-800', 'housekeeping', 'service', 'kitchen', 'family', 'tech', ...LANGS.flatMap((l) => ['home', 'bilder', 'uebung', 'ort'].flatMap((n) => [`${l}-${n}`, `${l}-${n}-pc`]))];
     for (const name of files) expect(existsSync(`public/images/landing/eder/${name}.webp`), name).toBe(true);
   });
   // Ders adları kurstan üretilir. Kurs değişince: npx vitest run src/test/eder-presentation.test.ts -u

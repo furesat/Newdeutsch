@@ -10,7 +10,7 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 - Four languages with a switch in the header (`presentationCopy.ts`: `de` is the master, the others must have the same keys). Language: chosen app language, else phone language, else German (`presentationLang.ts`).
 - Try-it block: one real sentence per department from `replies.ts`. Sound only on tap. Sample video: check-in lesson in the page language.
 - Lesson and module names come from `src/content/team/outline.json`, so the full course is not downloaded. After a course change run `npx vitest run src/test/eder-presentation.test.ts -u`; the test also checks the numbers, sentences and files on the page.
-- App screens `public/images/landing/eder/<lang>-<name>.webp` are real, taken 2027-01-01 with the sample profile "Alex": `npx vite --port 5180` without Supabase settings, `node scripts/eder-screens.mjs <folder>`, then save as 560 px wide WebP.
+- App screens `public/images/landing/eder/<lang>-<name>.webp` (phone) and `…-pc.webp` (computer with side menu, shown from 768 px) are real, light theme with the calm glass style (owner's choice), taken 2027-01-01 with the sample profile "Alex": `npx vite --port 5180` without Supabase settings, `node scripts/eder-screens.mjs <folder>`, then save as WebP (phone 560 px, computer 1440 px wide).
 - The six photos (reception, housekeeping, service, kitchen, family, tech) are AI generated. They do not show the Eder Hotels; the footer says so. Never present them as the real hotels.
 - Informational only: no certification or hotel endorsement, no prices, no staff data.
 
