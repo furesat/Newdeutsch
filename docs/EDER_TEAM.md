@@ -7,7 +7,7 @@ typed courses (plus `es-eder-…`, Spanish), so lessons, tests, review cards, pr
 ## German project presentation
 
 - `/eder` shows a German, noindex overview to visitors without an active account or invitation. `/eder?info=1` shows it to existing users; `/eder?learn=1` explicitly opens the existing private access flow. Member dashboards, invitation hashes and all protected subroutes keep their existing gates. No staff account or access key is exposed.
-- Screenshots in `public/images/landing/eder` are real cropped views captured 2027-01-01. No employee name, e-mail or teacher dashboard data is shown. Module and lesson counts reflect the live course at capture. This is informational, not certification or hotel endorsement.
+- Screenshots in `public/images/landing/eder` are fourteen real cropped views captured 2027-01-01 (ten desktop, four smartphone-size responsive web screenshots). No employee name, e-mail or teacher dashboard data is shown. Module and lesson counts reflect the live course at capture. This is informational, not certification or hotel endorsement.
 
 ## Private link
 
