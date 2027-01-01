@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown, Eye, EyeOff, Volume2, X } from 'lucide-react';
 import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
-import { PoweredByFures } from '@/components/ui/PoweredBy';
+import { PoweredBySingra } from '@/components/ui/PoweredBy';
 import outline from '@/content/team/outline.json';
 import { LasEdersLogo } from '@/features/team/LasEdersLogo';
 import { usePresentationLang } from '@/features/team/presentationLang';
@@ -316,7 +316,7 @@ export default function EderPresentation() {
             <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
               {([['/welcome', c.product], ['/impressum', c.imprint], ['/datenschutz', c.privacy]] as const).map(([to, label]) => <Link key={to} to={to} className={cn('inline-flex min-h-11 items-center hover:underline', FOCUS)}>{label}</Link>)}
             </div>
-            <PoweredByFures />
+            <PoweredBySingra />
           </div>
         </div>
       </footer>

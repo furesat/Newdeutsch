@@ -17,7 +17,7 @@ import { authErrorCode, leaveGuest, passkeyEnabled, registerPasskey, signOut, us
 import { useGoBack } from '@/lib/navHistory';
 import { supabaseEnabled, getDeviceId, syncNow, onSyncStatus, onLastSyncedAt, triggerSync, type SyncStatus } from '@/lib/sync';
 import { ttsSupported } from '@/lib/tts';
-import { PoweredByFures } from '@/components/ui/PoweredBy';
+import { PoweredBySingra } from '@/components/ui/PoweredBy';
 import { cn } from '@/lib/utils';
 import { useCamUI, setClassicPreferred, useCamStyle, setCamStyle, CAM_STYLES, type CamStyle } from '@/lib/camUI';
 import { remindersAvailable, loadReminderPref, updateReminderPref, type ReminderPref } from '@/lib/nativeReminders';
@@ -443,7 +443,7 @@ export default function Settings() {
         <span className="mx-2 text-muted" aria-hidden>·</span>
         <Link to="/datenschutz" className="text-muted underline-offset-4 hover:text-text hover:underline">{t('set.privacy')}</Link>
       </p>
-      <PoweredByFures className="mt-3 justify-center pb-4" />
+      <PoweredBySingra className="mt-3 justify-center pb-4" />
     </div>
   );
 }
