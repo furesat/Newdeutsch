@@ -20,6 +20,10 @@ const shots = {
   oberflaeche: { width: 1045, height: 175, alt: 'Oberflächensprache: Türkçe, Deutsch, English, Español' },
   kurssprache: { width: 1045, height: 267, alt: 'Vier unabhängig wählbare Kurssprachen für die Hotel-Lektionen' },
   modultest: { width: 650, height: 942, alt: 'Rezeption mit Lernzielen, Nachweis des Könnens, smartem Üben und Modultest' },
+  'mobil-lernplan': { width: 375, height: 660, alt: 'Mobiler Team-Lernplan mit nächster Lektion und Videothek' },
+  'mobil-lektion': { width: 375, height: 812, alt: 'Mobiles Check-in-Lernvideo mit Wortschatz und Lektionsnavigation' },
+  'mobil-bilder': { width: 375, height: 812, alt: 'Mobiler Bildwortschatz Zimmer mit Gegenständen und Artikeln' },
+  'mobil-sprachen': { width: 375, height: 447, alt: 'Mobile Auswahl aller vier Erklärungssprachen' },
 } as const;
 
 function Shot({ name, caption, eager = false }: { name: keyof typeof shots; caption?: string; eager?: boolean }) {
@@ -67,6 +71,10 @@ const features = [
   { icon: Repeat, title: 'Karten und Fehlerheft', text: 'Persönliche Favoriten, gespeicherte Wörter, Wiederholungskarten und gezielte Wiederholung falscher Antworten helfen, Gelerntes langfristig zu behalten.' },
   { icon: ClipboardCheck, title: 'Smartes Üben und Tests', text: 'Neue Fragen pro Runde, schwierige Wörter häufiger, ältere Inhalte gemischt. Modultests, beste Ergebnisse, Wiederholungen und ein eigener Nachweis des Könnens ergänzen den reinen Lernfortschritt.' },
   { icon: Smartphone, title: 'Lernen auf jedem Gerät', text: 'Web-App für Smartphone, Tablet und Computer. Konto-Synchronisierung speichert Lektionen, Fortschritt, Lernkarten und Mitgliedschaft. Offline erfasster Fortschritt wird bei erneuter Verbindung synchronisiert.' },
+  { icon: BookOpen, title: 'Artikeltrainer und Wortschatz', text: 'Artikel der Nomen trainieren (der, die, das), eigene Wortlisten aufbauen und gespeicherte Begriffe wiederholen. Die Wortschatzsuche unterstützt den schnellen Zugriff.' },
+  { icon: Headphones, title: 'Unterwegs hören', text: 'Wörter und Dialoge als Hörfolge üben, etwa beim Spaziergang oder auf dem Weg zur Arbeit. Die App hat ergänzende allgemeine Deutschlektionen; der Umfang dieser Zusatzangebote hängt von der Kurssprache ab.' },
+  { icon: ClipboardCheck, title: 'Tagesziel und Profil', text: 'Persönliche Lernstatistik, XP, Level, Lerntage und Wiederholungsziel machen regelmäßiges Lernen sichtbar. Lernzeit, Niveau und optionale Modulsperre lassen sich einstellen.' },
+  { icon: Smartphone, title: 'Darstellung und Bedienung', text: 'Heller, dunkler oder systemabhängiger Modus, Farbthemen, Schriftgröße, reduzierte Animationen und verschiedene Glas-Stile. Die Einstellungen bieten zudem Datensicherung und Wiederherstellung.' },
 ] as const;
 
 const languages = [
@@ -122,6 +130,19 @@ export default function EderPresentation() {
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-8 text-center md:grid-cols-4">
           {[['42','Lektionen'],['14','Module'],['6','Abteilungen'],['4','Erklärungssprachen']].map(([n,label])=><div key={label}><p className="text-4xl font-extrabold tabular-nums text-[#1D4ED8] md:text-5xl">{n}</p><p className="mt-1 font-semibold text-muted">{label}</p></div>)}
         </div>
+      </section>
+      <section aria-labelledby="eder_mobil" className={section}>
+        <h2 id="eder_mobil" className={H2}>Deutsch da! auf dem Smartphone</h2>
+        <p className="mt-3 max-w-3xl text-lg text-muted">Lernplan, Lernvideo, Bildwortschatz und Spracheinstellungen in der echten mobilen Webansicht. Die Bedienung passt sich dem kleinen Bildschirm an, damit das Team auch zwischendurch üben kann.</p>
+        <div className="mt-8 grid items-start justify-items-center gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {([
+            ['mobil-lernplan', 'Lernplan'],
+            ['mobil-lektion', 'Video und Wortschatz'],
+            ['mobil-bilder', 'Bilder und Artikel'],
+            ['mobil-sprachen', 'Kurssprache wählen'],
+          ] as const).map(([name,caption])=><div key={name} className="w-full max-w-[320px]"><div className="rounded-[2rem] bg-[#0F1B3D] p-1.5 shadow-xl shadow-[#1D4ED8]/15"><Shot name={name} /></div><p className="mt-3 text-center font-semibold">{caption}</p></div>)}
+        </div>
+        <p className="mt-5 text-xs text-muted">Originalaufnahmen der responsiven Web-App bei Smartphone-Bildschirmgröße; keine nachgebauten Mockups.</p>
       </section>
       <section id="eder_funktionen" className={section}>
         <h2 className={H2}>Ein Lernsystem für die Praxis</h2>
