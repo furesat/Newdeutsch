@@ -4,7 +4,7 @@ import type { Department } from '@/lib/teamAccess';
 
 const tr = {
   name: 'Eder Hotels · Team',
-  presentation: 'Almanca proje tanıtımı',
+  presentation: 'Kursun tanıtımı',
   locked: 'Bu bölüm ekibimize özel',
   lockedText: 'Sana gönderilen bağlantıyı aç ya da buraya yapıştır.',
   linkLabel: 'Bağlantı',
@@ -105,7 +105,7 @@ type Copy = typeof tr;
 
 const de: Copy = {
   name: 'Eder Hotels · Team',
-  presentation: 'Projektvorstellung',
+  presentation: 'Der Kurs im Überblick',
   locked: 'Dieser Bereich ist für unser Team',
   lockedText: 'Öffne den Link, den du bekommen hast, oder füge ihn hier ein.',
   linkLabel: 'Link',
@@ -205,7 +205,7 @@ const de: Copy = {
 
 const en: Copy = {
   name: 'Eder Hotels · Team',
-  presentation: 'Project overview (German)',
+  presentation: 'About this course',
   locked: 'This area is for our team',
   lockedText: 'Open the link you were sent, or paste it here.',
   linkLabel: 'Link',
@@ -305,7 +305,7 @@ const en: Copy = {
 
 const es: Copy = {
   name: 'Eder Hotels · Team',
-  presentation: 'Presentación del proyecto (alemán)',
+  presentation: 'Presentación del curso',
   locked: 'Esta parte es para nuestro equipo',
   lockedText: 'Abre el enlace que te enviaron o pégalo aquí.',
   linkLabel: 'Enlace',

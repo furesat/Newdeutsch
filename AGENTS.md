@@ -164,6 +164,21 @@ Fill from **verified repo files only**. Keep current. Don't bloat.
 
 ## Recent Changes
 
+## 2027-01-01 — Staff presentation page rebuilt
+
+chg:
+- f: src/pages/EderPresentation.tsx, src/features/team/{presentationCopy,presentationLang}.ts, src/content/team/outline.json, src/lib/pageMeta.ts
+  a: edit
+  n: /eder and /eder?info=1 in four languages with switch; try-it sentence per department, sample video, dialect sounds, course plan, FAQ; outline.json guarded by src/test/eder-presentation.test.ts (-u after course changes)
+- f: public/images/landing/eder/*.webp, scripts/eder-screens.mjs
+  a: add
+  n: six AI photos (labelled as illustrations) + real app screens per language; 14 old PNG captures removed
+vfy:
+- c: npm run lint / npm test / npm run build; Chromium 320-1440 in de/en/es/tr
+  r: pass
+- c: native speaker reads the page texts
+  r: skip — to verify
+
 ## 2026-12-31 — Staff course review: two lessons, test visibility, fixes
 
 chg:

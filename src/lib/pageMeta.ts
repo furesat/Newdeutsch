@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { matchPath, useLocation } from 'react-router-dom';
-import { LOCALES, UI_LANGS, useLang, type UiLang } from '@/i18n';
+import { LOCALES, UI_LANGS, useLang, type AppLang, type UiLang } from '@/i18n';
+import { usePresentationLang } from '@/features/team/presentationLang';
 
 type PageMeta = { title: string; description: string };
 type RouteMeta = Record<UiLang, PageMeta> & { noindex?: boolean };
@@ -259,12 +260,19 @@ function setMeta(attribute: 'name' | 'property', key: string, content: string) {
   tag.content = content;
 }
 
-export function updatePageMeta(pathname: string, lang: UiLang, ederPresentation = false): void {
-  const meta = ederPresentation
-    ? { title: 'Eder Hotels Team | Deutsch da! – Projektvorstellung', description: 'Deutsch für Mitarbeitende: 42 Lektionen, 14 Module, vier Sprachen und sechs Abteilungen. Einblick in Lernen, Tests und Lernbegleitung.', noindex: true }
-    : getPageMeta(pathname, lang);
+/** /eder tanıtım sayfası (dört dil). */
+const EDER_META: Record<AppLang, PageMeta> = {
+  de: { title: 'Deutsch für das Eder-Hotels-Team | Deutsch da!', description: 'Der Deutschkurs für das Team der Eder Hotels: 42 kurze Lektionen für sechs Abteilungen, erklärt auf Deutsch, Englisch, Spanisch und Türkisch.' },
+  en: { title: 'German for the Eder Hotels team | Deutsch da!', description: 'The German course for the Eder Hotels team: 42 short lessons for six departments, explained in German, English, Spanish and Turkish.' },
+  es: { title: 'Alemán para el equipo de Eder Hotels | Deutsch da!', description: 'El curso de alemán para el equipo de los Eder Hotels: 42 lecciones cortas para seis departamentos, explicadas en alemán, inglés, español y turco.' },
+  tr: { title: 'Eder Hotels ekibi için Almanca | Deutsch da!', description: 'Eder Hotels ekibinin Almanca kursu: altı bölüm için 42 kısa ders; Almanca, İngilizce, İspanyolca ve Türkçe anlatım.' },
+};
+
+/** eder: tanıtım sayfası açıksa onun dili. */
+export function updatePageMeta(pathname: string, lang: UiLang, eder?: AppLang): void {
+  const meta = eder ? { ...EDER_META[eder], noindex: true } : getPageMeta(pathname, lang);
   document.title = meta.title;
-  document.documentElement.lang = lang;
+  document.documentElement.lang = eder ?? lang;
   setMeta('name', 'description', meta.description);
   setMeta('property', 'og:title', meta.title);
   setMeta('property', 'og:description', meta.description);
@@ -286,6 +294,8 @@ export function updatePageMeta(pathname: string, lang: UiLang, ederPresentation 
 export function usePageMeta(ederPresentation = false): void {
   const { pathname } = useLocation();
   const uiLang = useLang();
-  const lang = ederPresentation ? 'de' : uiLang;
-  useEffect(() => updatePageMeta(pathname, lang, ederPresentation), [pathname, lang, ederPresentation]);
+  const pageLang = usePresentationLang();
+  const eder = ederPresentation ? pageLang : undefined;
+  const lang = eder ? (eder === 'es' ? 'en' : eder) : uiLang;
+  useEffect(() => updatePageMeta(pathname, lang, eder), [pathname, lang, eder]);
 }

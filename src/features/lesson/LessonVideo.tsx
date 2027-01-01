@@ -9,7 +9,7 @@ const CAPTIONS = { tr: 'Deutsch + Türkçe', en: 'Deutsch + English', es: 'Deuts
 type Way = 'full' | 'bare' | 'local';
 
 /** Dersin başındaki çizgi anlatımlı video. Kendiliğinden başlamaz; oynatılana kadar yalnız kapağı iner. */
-export function LessonVideo({ video, heading: Heading = 'h2' }: { video: LessonVideoInfo; heading?: 'h2' | 'h4' }) {
+export function LessonVideo({ video, heading: Heading = 'h2' }: { video: LessonVideoInfo; heading?: 'h2' | 'h3' | 'h4' }) {
   const { t } = useT();
   const headingId = useId();
   const player = useRef<HTMLVideoElement>(null);
