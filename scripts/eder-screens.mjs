@@ -1,6 +1,6 @@
 // Eder tanıtım sayfasının telefon görüntüleri (public/images/landing/eder/<dil>-<ad>.webp), gerçek uygulamadan.
 // Örnek profil kullanır, gerçek kişi adı yoktur. Önce: npx vite --port 5180 (Supabase ayarı olmadan), sonra: node scripts/eder-screens.mjs <geçici klasör>
-// PNG'ler geçici klasöre yazılır; sayfada 560 px geniş WebP olarak durur (docs/EDER_TEAM.md).
+// PNG'ler geçici klasöre yazılır; sayfada WebP olarak durur: tel 560 px, pc 1440 px geniş (docs/EDER_TEAM.md).
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
@@ -12,12 +12,15 @@ const LANGS = process.argv[3] ? [process.argv[3]] : ['de', 'en', 'es', 'tr'];
 const NEXT = { de: 'Weiter', en: 'Next|Continue', es: 'Siguiente|Continuar', tr: 'Devam|İleri|Sonraki' };
 
 const browser = await chromium.launch();
-for (const lang of LANGS) {
+// Görünüm: açık tema, "Sakin Mat" cam. pc: kenar menülü bilgisayar ekranı; tel: telefon.
+const VIEWS = { tel: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, pc: { viewport: { width: 1440, height: 900 } } };
+for (const lang of LANGS) for (const [view, size] of Object.entries(VIEWS)) {
   const pre = lang === 'tr' ? '' : `${lang}-`;
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'light', reducedMotion: 'reduce' });
+  const ctx = await browser.newContext({ ...size, deviceScaleFactor: 2, colorScheme: 'light', reducedMotion: 'reduce' });
   await ctx.addInitScript(([l, tag]) => {
     localStorage.setItem('deutschweg:ui-lang', l);
     localStorage.setItem('deutschweg:team', tag);
+    localStorage.setItem('deutschweg:cam-style', 'calm');
   }, [lang, TAG]);
   const page = await ctx.newPage();
   page.setDefaultTimeout(6000);
@@ -40,14 +43,18 @@ for (const lang of LANGS) {
     db.close();
   }, [lang, TAG, pre]);
 
+  // Ana sayfa sağ panelle birlikte, diğerleri daha dar: küçük gösterilince yazılar okunsun.
   const shot = async (name, path, prepare) => {
     if (ONLY && ONLY !== name) return;
+    if (view === 'pc') await page.setViewportSize(name === 'home' ? { width: 1440, height: 900 } : { width: 1100, height: 760 });
     await page.goto(URL + path);
     await page.waitForTimeout(1800);
 await page.addStyleTag({ content: 'singra-helfer, a[href*="info=1"], nav.fixed, nav .fixed, .native-tabbar { display: none !important }' });
+    // Yerel sürüm yazısı görüntüye girmesin.
+    await page.evaluate(() => document.querySelectorAll('aside p, aside button, aside span, aside div').forEach((el) => { if (/^(Version|Versión|Sürüm): ?dev/.test(el.textContent?.trim() ?? '')) el.style.visibility = 'hidden'; }));
     await prepare?.();
     await page.waitForTimeout(500);
-    await page.screenshot({ path: `${OUT}/${lang}-${name}.png` });
+    await page.screenshot({ path: `${OUT}/${lang}-${name}${view === 'pc' ? '-pc' : ''}.png` });
   };
   const next = async (n) => { for (let i = 0; i < n; i++) { await page.getByRole('button', { name: new RegExp(`^(${NEXT[lang]})`) }).last().click(); await page.waitForTimeout(400); } };
   await shot('home', '/eder');

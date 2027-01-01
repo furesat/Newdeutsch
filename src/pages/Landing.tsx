@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
 import { SceneImage } from '@/components/ui/SceneImage';
-import { PoweredByFures } from '@/components/ui/PoweredBy';
+import { PoweredBySingra } from '@/components/ui/PoweredBy';
 import { LANG_NAMES, UI_LANGS, setLang, useLang, type UiLang } from '@/i18n';
 import { useStore } from '@/store/useStore';
 import { useAuth } from '@/lib/auth';
@@ -28,12 +28,6 @@ export const SITE_URL = 'https://www.deutschda.org/';
 const FEATURE_ICONS: LucideIcon[] = [BookOpen, Mic, ClipboardCheck, Music, Repeat, Headphones];
 // Icon animations by function (src/index.css li-*): page turns, mic pulses, check ticks, note bobs, repeat spins, headphones listen.
 const FEATURE_ANIM = ['li-book', 'li-mic', 'li-check', 'li-music', 'li-repeat', 'li-listen'];
-// Fures Tech case study of this app (TR/DE/EN).
-const ABOUT_URL: Record<UiLang, string> = {
-  tr: 'https://fures.tech/tr/projeler/deutsch-da',
-  de: 'https://fures.tech/de/referenzen/deutsch-da',
-  en: 'https://fures.tech/en/projects/deutsch-da',
-};
 const NUMBER_LOCALE: Record<UiLang, string> = { tr: 'tr-TR', de: 'de-DE', en: 'en-GB' };
 // Mavi · beyaz · kırmızı: seviyeler maviden kırmızıya.
 const LEVEL_TONES = ['from-[#3B82F6] to-[#1D4ED8]', 'from-[#1D4ED8] to-[#1E3A8A]', 'from-[#E11D48] to-[#C8102E]', 'from-[#C8102E] to-[#8B0A20]'];
@@ -554,7 +548,7 @@ export default function Landing() {
             </div>
             <p className="max-w-md text-sm text-muted">{c.independent}</p>
             <p className="text-xs text-muted">© {new Date().getFullYear()} Deutsch da! · deutschda.org</p>
-            <PoweredByFures />
+            <PoweredBySingra />
           </div>
           <nav aria-label={c.footerLinks}>
             <p className="mb-2 text-sm font-bold">{c.footerLinks}</p>
@@ -563,11 +557,6 @@ export default function Landing() {
               <li><Link to="/dictionary" className="hover:text-text">{c.links.dictionary}</Link></li>
               <li><Link to="/exam" className="hover:text-text">{c.links.exam}</Link></li>
               {songsEnabled() && <li><Link to="/music" className="hover:text-text">{c.links.music}</Link></li>}
-              <li>
-                <a href={ABOUT_URL[lang]} target="_blank" rel="noopener" className="hover:text-text">
-                  {c.links.about}
-                </a>
-              </li>
               <li><Link to="/impressum" className="hover:text-text">{c.links.impressum}</Link></li>
               <li><Link to="/datenschutz" className="hover:text-text">{c.links.privacy}</Link></li>
             </ul>

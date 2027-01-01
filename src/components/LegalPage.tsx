@@ -4,7 +4,7 @@ import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { BrandMark, BrandWordmark } from '@/components/ui/BrandMark';
-import { PoweredByFures } from '@/components/ui/PoweredBy';
+import { PoweredBySingra } from '@/components/ui/PoweredBy';
 import { LANG_NAMES, UI_LANGS, setLang, useLang } from '@/i18n';
 import { cn } from '@/lib/utils';
 
@@ -53,7 +53,7 @@ export function LegalPage({ title, back, langLabel, children }: { title: string;
       <footer className="border-t border-border/60">
         <div className="mx-auto max-w-3xl px-4 py-6">
           <p className="text-xs text-muted">© {new Date().getFullYear()} Deutsch da! · deutschda.org</p>
-          <PoweredByFures className="mt-2" />
+          <PoweredBySingra className="mt-2" />
         </div>
       </footer>
     </div>

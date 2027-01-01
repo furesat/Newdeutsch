@@ -1,20 +1,27 @@
-// "Powered by Fures" satırı (Serakıncı sitesindeki gibi): logo fures.tech'e gider. Logo: public/images/brand/fures.webp
-// (fures.at ve Serakıncı ile aynı dosyadan küçültüldü).
+// "Powered by Singra" line: logo and name lead to singra.space. The logo is the official Singra mark in one colour
+// (same paths as src/features/lesson/singra-helfer.js), so it follows the text colour in every theme.
 import { cn } from '@/lib/utils';
 
-export const FURES_URL = 'https://fures.tech';
+export const SINGRA_URL = 'https://singra.space';
 
-export function PoweredByFures({ className }: { className?: string }) {
+const RINGS =
+  'M38.754 45.805A60 60 0 1 1 49.605 33.754A9.5 9.5 0 0 0 49.565 33.62A50.27 50.27 0 1 0 38.617 45.779A9.5 9.5 0 0 0 38.754 45.805ZM38.306 45.711A37.2 37.2 0 1 1 49.464 33.319A9.5 9.5 0 0 0 49.378 33.082A31.168 31.168 0 1 0 38.062 45.649A9.5 9.5 0 0 0 38.306 45.711ZM37.491 45.478A23.064 23.064 0 1 1 49.148 32.532A9.5 9.5 0 0 0 48.929 32.084A19.324 19.324 0 1 0 37.022 45.308A9.5 9.5 0 0 0 37.491 45.478ZM35.854 44.753A14.3 14.3 0 1 1 48.256 30.98A9.5 9.5 0 0 0 47.479 30.02A11.981 11.981 0 1 0 34.819 44.081A9.5 9.5 0 0 0 35.854 44.753ZM32.033 40.772A8.866 8.866 0 0 1 43.897 27.595A9.5 9.5 0 0 0 32.033 40.772Z';
+
+export function PoweredBySingra({ className }: { className?: string }) {
   return (
     <p className={cn('flex items-center gap-1.5 text-xs text-muted', className)}>
       <span>Powered by</span>
       <a
-        href={FURES_URL}
+        href={SINGRA_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="inline-flex items-center gap-1.5 rounded text-sm font-bold text-text hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <img src="/images/brand/fures.webp" alt="Fures" width={58} height={19} loading="lazy" decoding="async" className="h-[19px] w-auto" />
+        <svg viewBox="-60 -60 120 120" width={20} height={20} fill="currentColor" aria-hidden="true">
+          <path d={RINGS} />
+          <circle cx="40.501" cy="36.468" r="5.5" />
+        </svg>
+        Singra
       </a>
     </p>
   );
