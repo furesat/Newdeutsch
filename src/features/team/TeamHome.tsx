@@ -97,6 +97,7 @@ export default function TeamHome() {
 
       <div className="space-y-8 px-4 pt-4">
         {membership && !(membership.share && membership.hotel) && <SeenNotice hotel={membership.hotel} onOk={(hotel) => saveMembership(dept, basics, { share: true, hotel })} />}
+        <Link to="/eder?info=1" className="block text-sm font-semibold text-primary underline-offset-4 hover:underline">{c.presentation}</Link>
         <TeacherCard />
         <section className="card space-y-4 p-5" aria-label={c.next}>
           {next ? (

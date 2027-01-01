@@ -1,7 +1,10 @@
 st: active
 phase: active
-last: "Staff area review: two new lessons (m00-l5 days/dates/spelling, m10-l3 working safely), two German errors fixed, module test shown on /eder, Turkish choice no longer overridden by the phone language, 11 tests red on main since the 2026-12-27 dependency update fixed (test-only). Before that: AI teacher in the app (prepared, not live without the owner's word). 12 hotel-work videos live (HOTEL_VIDEOS, four languages, docs/hotel-videos). Lesson videos: 25 videos (tr/en/es) spoken again with the new voices Harper, Emily, Marta; player also opens from later steps and has a retry. 45 videos live: m01-l1, eight hard topics and three hotel topics in tr/en/es/de; new ones come as pull requests from Singra (singra_lesson_video, docs/LESSON_VIDEOS.md). Before that: Staff area: module eder-m13 (first weeks in Austria), m01-l3 all six houses, m02-l3 trips, and a much larger guide /eder/ort with a first-steps checklist, work rights, everyday life and trips. Sources read 2026-12-25: docs/EDER_TEAM.md."
+last: "German Eder project overview at /eder for new visitors and /eder?info=1 for members; real anonymized screenshots; original team access preserved. Staff area review: two new lessons (m00-l5 days/dates/spelling, m10-l3 working safely), two German errors fixed, module test shown on /eder, Turkish choice no longer overridden by the phone language, 11 tests red on main since the 2026-12-27 dependency update fixed (test-only). Before that: AI teacher in the app (prepared, not live without the owner's word). 12 hotel-work videos live (HOTEL_VIDEOS, four languages, docs/hotel-videos). Lesson videos: 25 videos (tr/en/es) spoken again with the new voices Harper, Emily, Marta; player also opens from later steps and has a retry. 45 videos live: m01-l1, eight hard topics and three hotel topics in tr/en/es/de; new ones come as pull requests from Singra (singra_lesson_video, docs/LESSON_VIDEOS.md). Before that: Staff area: module eder-m13 (first weeks in Austria), m01-l3 all six houses, m02-l3 trips, and a much larger guide /eder/ort with a first-steps checklist, work rights, everyday life and trips. Sources read 2026-12-25: docs/EDER_TEAM.md."
 chg:
+- f: src/pages/EderPresentation.tsx, src/features/team/presentationRoute.ts, src/App.tsx, src/lib/pageMeta.ts, public/images/landing/eder, src/test/eder-presentation.test.ts
+  a: add
+  n: "German noindex project overview, ten actual cropped screenshots, explicit learn/info routes; existing access and teacher checks unchanged"
 - f: src/content/team/{basics,more,team,replies,choices,tips,arrival,departments,es}.ts
   a: add
   n: "Two staff lessons in four languages (AI written, need a native check); fixed grammar in m13 probation dialogue and named the person in the m06 reading"
@@ -39,6 +42,8 @@ chg:
   a: docs
   n: "Open points, most need the owner"
 vfy:
+- c: "Eder presentation route and original screenshots captured from live site, 2027-01-01"
+  r: "SOURCE_READY; CI/preview pending"
 - c: "npm run lint; npm test; npm run build"
   r: pass
 - c: "axe scan, 25 pages, light and dark"

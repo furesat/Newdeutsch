@@ -259,8 +259,10 @@ function setMeta(attribute: 'name' | 'property', key: string, content: string) {
   tag.content = content;
 }
 
-export function updatePageMeta(pathname: string, lang: UiLang): void {
-  const meta = getPageMeta(pathname, lang);
+export function updatePageMeta(pathname: string, lang: UiLang, ederPresentation = false): void {
+  const meta = ederPresentation
+    ? { title: 'Eder Hotels Team | Deutsch da! – Projektvorstellung', description: 'Deutsch für Mitarbeitende: 42 Lektionen, 14 Module, vier Sprachen und sechs Abteilungen. Einblick in Lernen, Tests und Lernbegleitung.', noindex: true }
+    : getPageMeta(pathname, lang);
   document.title = meta.title;
   document.documentElement.lang = lang;
   setMeta('name', 'description', meta.description);
@@ -281,8 +283,9 @@ export function updatePageMeta(pathname: string, lang: UiLang): void {
   else document.head.querySelector('meta[name="robots"]')?.remove();
 }
 
-export function usePageMeta(): void {
+export function usePageMeta(ederPresentation = false): void {
   const { pathname } = useLocation();
-  const lang = useLang();
-  useEffect(() => updatePageMeta(pathname, lang), [pathname, lang]);
+  const uiLang = useLang();
+  const lang = ederPresentation ? 'de' : uiLang;
+  useEffect(() => updatePageMeta(pathname, lang, ederPresentation), [pathname, lang, ederPresentation]);
 }
